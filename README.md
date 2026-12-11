@@ -1,12 +1,16 @@
 <div align="center">
 
+<img src="docs/img/icon.png" width="140" alt="Dayi Player logo">
+
 # Dayi Player
+
+**Android TV, Fire TV, telefon ve tabletler için hızlı, modern bir canlı TV oynatıcı — kendi IPTV aboneliğiniz için.**
 
 **A fast, modern live-TV player for Android TV, Fire TV, phones and tablets — for your own IPTV subscription.**
 
-Free and open-source IPTV player · a TiviMate alternative where every feature is free
+Ücretsiz ve açık kaynaklı IPTV oynatıcı · tüm özelliklerin ücretsiz olduğu bir TiviMate alternatifi
 
-TV, phone and tablet · remote and touch · M3U links · Xtream Codes · Stalker portals · full TV guide · 41 languages · every feature free
+Free and open-source IPTV player · a TiviMate alternative where every feature is free
 
 [![GitHub stars](https://img.shields.io/github/stars/ozdek/dayi-player?style=flat&logo=github&label=stars&color=yellow)](https://github.com/ozdek/dayi-player/stargazers)
 [![Downloads](https://img.shields.io/github/downloads/ozdek/dayi-player/total?label=downloads&color=brightgreen)](https://github.com/ozdek/dayi-player/releases)
@@ -18,24 +22,359 @@ TV, phone and tablet · remote and touch · M3U links · Xtream Codes · Stalker
 [![Made by ozdek](https://img.shields.io/badge/made%20by-ozdek-ff69b4.svg)](https://github.com/ozdek)
 [![Follow @ozdek on GitHub](https://img.shields.io/github/followers/ozdek?label=follow%20%40ozdek&style=social)](https://github.com/ozdek)
 
-Used on thousands of TVs and phones. If Dayi Player is useful to you, **[give it a ⭐ on GitHub](https://github.com/ozdek/dayi-player)**: it helps
-others find it.
+Binlerce TV ve telefonda kullanılıyor. Dayi Player işinize yarıyorsa **[GitHub'da ⭐ verin](https://github.com/ozdek/dayi-player)**: başkalarının bulmasına yardımcı olur.
 
-[![Watch Dayi Player in 60 seconds](docs/video/dayiplayer-launch.jpg)](https://ozdek.github.io/dayi-player/video/dayiplayer-launch.mp4)
+Used on thousands of TVs and phones. If Dayi Player is useful to you, **[give it a ⭐ on GitHub](https://github.com/ozdek/dayi-player)**: it helps others find it.
 
-**▶ [Watch Dayi Player in 60 seconds](https://ozdek.github.io/dayi-player/video/dayiplayer-launch.mp4)**
+[![Dayi Player](docs/video/dayiplayer-launch.jpg)](https://ozdek.github.io/dayi-player/)
 
-[Website](https://ozdek.github.io/dayi-player/) · [Download](#-download) · [Features](#-features) · [Screenshots](#-screenshots) · [Remote control](#-remote-control) · [Build](#-building-from-source) · [Community](#-community) · [Support](#-support-dayiplayer) · [Contributing](CONTRIBUTING.md) · [Legal](#%EF%B8%8F-legal)
+**[Web sitesi / Website](https://ozdek.github.io/dayi-player/)**
+
+🇹🇷 [Türkçe](#-türkçe) · 🇬🇧 [English](#-english)
 
 </div>
 
 > [!IMPORTANT]
+> **Dayi Player yalnızca bir oynatıcıdır.** Herhangi bir kanal, oynatma listesi, yayın veya abonelik sağlamaz,
+> satmaz, barındırmaz veya depolamaz. Kendi sağlayıcınızdan aldığınız aboneliği siz eklersiniz.
+> İzlediğiniz her şey — kanallar, rehber verileri ve logolar — doğrudan o sağlayıcıdan TV'nize gelir.
+>
 > **Dayi Player is a player only.** It does not provide, sell, host or store any channels, playlists, streams or
-> subscriptions, and it never did. You add the subscription you already have from your own provider.
+> subscriptions. You add the subscription you already have from your own provider.
 > Everything you watch — channels, guide data and logos — comes straight from that provider to your TV.
-> See [Legal](#%EF%B8%8F-legal).
 
 ---
+
+# 🇹🇷 Türkçe
+
+## 📸 Ekran Görüntüleri
+
+Tüm ekran görüntüleri, Dayi Player'ın **test oynatma listesi** ile bir Android TV emülatöründe alınmıştır: uydurma kanallar
+("Aurora News", "Beacon Sports"…), projenin kendi test videosu ve oluşturulmuş bir rehber. Gerçek yayıncı
+içeriği gösterilmemektedir. Film ve Diziler, Blender Foundation'ın açık filmlerini (CC-BY) çizilmiş afişlerle,
+Sporlar ise uydurma bir skor tablosu göstermektedir.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/18-sports.png" alt="Skorlu Sporlar"><br><sub><b>Sporlar</b> (yeni) — canlı skorlar, takımlarınız önce, her maçı gösteren kanallar</sub></td>
+    <td align="center"><img src="docs/screenshots/20-settings-sports.png" alt="Ayarlar, Sporlar"><br><sub><b>Ayarlar → Sporlar</b> (yeni) — skorlar açık/kapalı, ligleriniz ve takımlarınız</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/13-movies-series.png" alt="Film ve Diziler"><br><sub><b>Film ve Diziler</b> — öne çıkan yapım, İzlemeye devam</sub></td>
+    <td align="center"><img src="docs/screenshots/15-film-page.png" alt="Film sayfası"><br><sub><b>Film sayfası</b> — puanlar, oyuncular, Devam et, Fragman, Listem</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/16-series-page.png" alt="Dizi sayfası"><br><sub><b>Dizi sayfası</b> — resimli sezonlar ve bölümler</sub></td>
+    <td align="center"><img src="docs/screenshots/17-library-groups.png" alt="Grupları yönet"><br><sub><b>Grupları yönet</b> (yeni) — istemediğiniz film ve dizi gruplarını gizleyin</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/screenshots/19-app-icon.png" width="50%" alt="Uygulama simgesi"><br><sub><b>Uygulama simgesi</b> (yeni) — seçebileceğiniz sekiz stil</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/02-tv-guide.png" alt="Canlı önizlemeli TV rehberi"><br><sub><b>TV rehberi</b> — canlı önizleme, kalan dakikalar, oynayan kanal yeşil işaretli</sub></td>
+    <td align="center"><img src="docs/screenshots/06-player-options.png" alt="Oynatıcı seçenekleri"><br><sub><b>Oynatıcı seçenekleri</b> (OK) — her kutucuğun altında mevcut değer</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/03-groups.png" alt="Gruplar"><br><sub><b>Gruplar</b> (Sol) — simgeler ve kanal sayıları</sub></td>
+    <td align="center"><img src="docs/screenshots/05-fullscreen-info.png" alt="Bilgi çubuğu"><br><sub><b>Bilgi çubuğu</b> — şimdi/sonraki, ilerleme, yayın rozetleri</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/07-channel-list.png" alt="Kanal listesi"><br><sub><b>Kanal listesi</b> şu an yayınlananlarla</sub></td>
+    <td align="center"><img src="docs/screenshots/04-menu.png" alt="Yan menü"><br><sub><b>Yan menü</b> (Tekrar Sol) — Arama, TV, Ayarlar</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/09-settings-playlists.png" alt="Oynatma listeleri"><br><sub><b>Oynatma listeleri</b> — hesap durumu, süre sonu, bağlantılar</sub></td>
+    <td align="center"><img src="docs/screenshots/10-settings-appearance.png" alt="Görünüm ayarları"><br><sub><b>Görünüm</b> — renkler, yazı tipleri, saat, ekranlar</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/11-settings-playback.png" alt="Oynatma ayarları"><br><sub><b>Oynatma</b> — arabellek, kod çözücüler, altyazılar, surround</sub></td>
+    <td align="center"><img src="docs/screenshots/12-about.png" alt="Hakkında"><br><sub><b>Hakkında</b> — yapımcı, lisans ve yasal uyarı</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-welcome.png" alt="Hoş geldiniz"><br><sub><b>İlk açılış</b> — oynatma listenizi ekleyin</sub></td>
+    <td align="center"><img src="docs/screenshots/08-settings-general.png" alt="Genel ayarlar"><br><sub><b>Genel ayarlar</b></sub></td>
+  </tr>
+</table>
+
+---
+
+### 📱 Telefon ve tabletlerde
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/img/phone-home.webp" width="200" alt="Telefon: üstte video, gruplar ve kanal listesi"><br><sub><b>Telefon</b> — video, gruplar, kanallar</sub></td>
+    <td align="center"><img src="docs/img/phone-guide.webp" width="200" alt="Telefon TV rehberi"><br><sub><b>Dokunmatik TV rehberi</b></sub></td>
+    <td align="center"><img src="docs/img/phone-programme.webp" width="200" alt="İzle butonlu program detayları"><br><sub><b>Bir programa dokunun</b> → İzle</sub></td>
+    <td align="center"><img src="docs/img/phone-settings.webp" width="200" alt="Telefon ayarları"><br><sub><b>Ayarlar</b> telefonda</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/img/phone-library.webp" width="200" alt="Telefonda Film ve Diziler"><br><sub><b>Film ve Diziler</b> telefonda (yeni)</sub></td>
+    <td align="center" colspan="2"><img src="docs/img/phone-sports.webp" width="200" alt="Telefonda Sporlar"><br><sub><b>Sporlar</b> skorlu, Arama'nın üstünde (yeni)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/img/tablet-home.webp" width="300" alt="Dik tutulan tablet"><br><sub><b>Tablet</b> — her kanalın yanında sıradaki</sub></td>
+    <td align="center" colspan="2"><img src="docs/img/phone-options.webp" width="420" alt="Tüm oynatıcı seçenekleriyle tam ekran"><br><sub><b>Tam ekran</b> — TV'deki gibi tüm oynatıcı seçenekleri</sub></td>
+  </tr>
+</table>
+
+---
+
+## 📥 İndir
+
+En son imzalı APK'yı **[Sürümler sayfasından](https://github.com/ozdek/dayi-player/releases)** indirin
+(`Dayi Player-<sürüm>.apk`). Tek APK; Fire TV (Fire OS 7 ve 8), Android TV / Google TV kutuları ve
+TV'ler, Android telefon ve tabletlerde çalışır. Her biri kendi düzenini alır: TV uygulaması kumandayla,
+telefon ve tabletlerde dokunmatik düzenler ve cihazı çevirdiğinizde değişir.
+
+### Fire TV veya Android TV'ye kurulum
+
+**Downloader uygulaması ile (bilgisayar gerekmez):**
+1. TV'de: *Ayarlar → Fire TV'm → Geliştirici seçenekleri* → **Bilinmeyen kaynaklardan uygulamalar**'ı açın (Downloader için). Geliştirici seçenekleri yoksa: *Ayarlar → Fire TV'm → Hakkında* → cihaz adına 7 kez OK basın.
+2. Amazon Appstore'dan **Downloader**'ı yükleyin, açın ve **`5556077`** kodunu (veya **`ozdek.github.io/dayi-player/apk`** adresini) girin. İkisi de her zaman en yeni Dayi Player'ı indirir.
+3. Yükleyin, sonra uygulamalarınızdan **Dayi Player**'ı açın.
+
+**Bilgisayar ile (adb):**
+1. TV'de **ADB hata ayıklama**'yı da açın ve IP adresini not edin (*Ayarlar → Fire TV'm → Hakkında → Ağ*).
+2. Bilgisayarda:
+   ```bash
+   adb connect <TV-IP>:5555
+   adb install -r "Dayi Player.apk"
+   ```
+   İlk seferde TV'deki "USB hata ayıklamaya izin ver?" istemini kabul edin.
+
+### İlk açılış
+
+Sağlayıcınızın oynatma listesini nasıl verdiğini seçin — **M3U bağlantısı**, **Xtream Codes** (sunucu, kullanıcı adı,
+şifre) veya **yerel `.m3u` dosyası** — Dayi Player kanalları, grupları ve TV rehberini kendisi yükler.
+Giriş bilgileriniz yalnızca TV'de saklanır ve *Ayarlar → Oynatma Listeleri*'nden düzenlenebilir veya silinebilir.
+
+Kumandayla yazmak yavaştır: **Telefonunuzla daha kolay** aynı ekranda bir QR kodu gösterir. Telefonunuzla tarayın
+(aynı Wi-Fi), giriş bilgilerini, bir bağlantıyı veya M3U dosyasını telefondan gönderin; oynatma listesi TV'ye yüklenir.
+
+---
+
+## ✨ Özellikler
+
+Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
+
+### 🆕 Daha fazla izleyin
+- **Yayın tekrarı (Catch-up)**: yayınlanmış programlar sağlayıcının arşivinden oynar (TV rehberinde ↺, kanal listesinde kanal adından sonra bir saat); Huawei/ZTE `playseek` bağlantıları ve oynatma listesinde duyurulmayan kanallarda yayın tekrarını deneme seçeneği
+- **Sporlar**: TV rehberinizden şu an ve bugün daha sonra olan maçlar, oynamaya bir OK uzakta (veya hatırlatıcı); puanları ve fikstürü açın (**Ayarlar → Sporlar**, varsayılan kapalı) — canlı skorlar, dünden yarına, seçtiğiniz liglerde, her maçı gösteren kanallarla (*GÖSTERİYOR* / *BELKİ*), takımlarınızı takip edin; futbol alt liglere, kupalara ve uluslararası turnuvalara kadar, ragbi, golf, NASCAR ve daha fazlası; **maç detayları** (kadrolar, goller ve kartlar, form, lig tablosu), **spoilersız skorlar**, **önce en iyi kalite** ve seçerken maçın **önizlemesi** (her biri siz açana kadar kapalı); sağlayıcınızın **etkinlik kanalları** (CANLI ETKİNLİKLER, PPV) maçlarıyla adlandırılmış ve **Yalnızca canlı etkinlikler**; spor izlemiyorsanız **Sporları Göster** kapalı menülerden kaldırır
+- **Radar**: son yarım saatte başlayan ve sonraki ikide başlayacak olan, kanallarınız genelinde, türe göre (sporlar, filmler, diziler, haberler, çocuk, belgeseller), kendi TV rehberinizden
+- **Film ve Diziler** (Xtream hesapları ve Xtream panellerinden M3U bağlantıları için): öne çıkan yapımın büyük resmi, satırlar (İzlemeye devam, Yeni eklenen, Listem, Favoriler, grup başına bir), arama, sıralama ve türler; arka plan resmi, fragman, oyuncular, resimli sezonlar ve bölümler içeren sayfalar; kaldığınız yerden devam edin, **İzlemeye devam sonraki bölümü sunar** (kartı kaldırmak için OK'a basılı tutun), sonraki bölüm kendiliğinden oynar (arka arkaya üçten sonra *Hâlâ izliyor musunuz?*), jenerik atlama, "Yeni bölümler" rozetleri, **istemediğiniz grupları gizleyin** veya **kendi sıranıza koyun**, seçtiğiniz ses ve altyazı yapım başına hatırlanır; filmleri ve bölümleri **indirin** ve bir **Hız** düğmesi (0,5×–2×, 1,1×, 1,15× ve 1,2× ile; arşiv programları için de) (her ikisi siz açana kadar kapalı)
+- **Başka oynatma listesinden oynat**: oynatılamayan kanal, aynı kanalı diğer oynatma listelerinizden oynatır
+- **Kendi ücretsiz anahtarlarınızla isteğe bağlı ekstralar** ([nasıl alınır](docs/API_KEYS.md)): IMDb ve Rotten Tomatoes puanları, oyuncu sayfaları, **Bugünün En İyi 10'u**, **Bunu izlediğiniz için…** ve internetten altyazılar
+- **Kayıt**: izlediğiniz kanal veya TV rehberinden programlar, cihaza veya **USB sürücüye**, seçtiğiniz dakika kadar erken başlayıp geç bitirerek
+- **Canlı TV'yi geri sar** (varsayılan kapalı): Dayi Player son 15 dakika ile 2 saati cihazda tutar
+- **Profiller** (varsayılan kapalı): her kişinin kendi favorileri, son kanalları, İzlemeye devam, Listem ve takımları, ve yalnızca seçtiğiniz grupları gösteren ve çıkmak için PIN gerektiren **çocuk profili**
+- **Çoklu görünüm**: aynı anda **dört kanala** kadar, dört eşit resim veya **bir büyük üç küçük** olarak (*Ana resim yap* yer değiştirir); seçili olanın sesi açık; hesabınızın izin verdiğinden fazla yayın olmaz
+- **Ebeveyn kontrolü**: seçili kanallar, gruplar ve Ayarlar için PIN; bir süre açık kal veya her seferinde sor, beş yanlış PIN'den sonra bekleme ve unutulan PIN için **kurtarma kelimesi**
+- **Hatırlatıcılar** (1–15 dakika önce, geri sayımla; Ayarlar'da listelenir); **arama** sonraki programları, arşivi, filmleri ve dizileri bulur, son aramalarınızı ve izlediğiniz programları tutar (yayın tekrarından tekrar oynatın), cihazın dinleyebildiği yerde **sesli arama** düğmesiyle
+- **TV rehberi zaman farkı** (yanlış saat dilimindeki rehberler için)
+- **DRM kanalları**: `#KODIPROP` satırlarından Widevine, ClearKey ve PlayReady (sağlayıcının lisans sunucusu veya oynatma listenizdeki anahtarlar) ve **DASH (.mpd)** yayınları
+
+### 📱 Telefon ve tabletler
+- **Her yerde dokunmatik**: her ekranda dokunma, uzun basma ve kaydırma, dokunsal geri bildirimle
+- Düzen cihaza uyar: **TV**, **telefon** veya **tablet**, çevirdiğinizde değişir
+- **Telefonlar**: üstte video, şu an yayınlanan, altında **Kanallar · Bu kanal · TV rehberi** (göz atarken video oynamaya devam eder; programları için kanalın logosuna dokunun), alt çubuk (Canlı, TV rehberi, Arama, Ayarlar); **tam ekran** için telefonu çevirin, isterseniz otomatik döndürme kapalıyken bile (Ayarlar → Oynatma)
+- **Dokunmatik TV rehberi**: zamanı sürükleyin, detaylar ve *İzle* için programa dokunun
+- Video üzerinde **Seçenekler**, TV'deki gibi tüm oynatıcı seçeneklerini açar
+- **Tabletler**: dik tutunca telefon gibi, yanında sıradaki; yatay tutunca TV uygulaması gibi, dokunmatikle
+- **Hareket navigasyonu** ve **üç düğmeli navigasyon** ile çalışır; kenardan kenara, kamera kesiğinden uzak
+
+### 📺 Oynatma
+- Media3 (ExoPlayer) motoru, **donanım kod çözme** ve otomatik yazılım geri dönüşüyle
+- Kod çözemeyen TV'lerde **AC3 / E-AC3 / DTS** ses, dahili FFmpeg ses kod çözücü aracılığıyla
+- Telefon ve tabletlerde **arka planda oynamaya devam** (varsayılan kapalı), bildirimde oynat/duraklat ve durdur
+- **Hızlı kanal başlatma**; sonraki kanal yüklenirken son resim ekranda kalır (veya isterseniz siyah ekran)
+- **Tüm uygulama için tek video yüzeyi** — tam ekran ve rehber arasında siyah flaş yok; resim ikisi arasında kayar
+- **Geri dönüşlü otomatik yeniden bağlanma**, donmuş yayın izleyici ve net hata mesajları (sağlayıcıda kanal kapalı, hesap başka yerde meşgul, erişim reddedildi, bağlantı yok, desteklenmeyen format) *Tekrar dene / Sonraki kanal / Başka oynatıcı* ile
+- **Arabellek boyutu** (küçük → çok büyük), yazılım video ve ses kod çözücüleri, tünellenmiş oynatma, yenileme hızı eşleştirme, **ses geçişi** anahtarı ve çok noktaya yayın kanalları için **UDP proxy** (udpxy)
+- **Canlı TV'yi duraklatın**, sonra *Canlıya dön*
+- **Ses parçaları**, "tüm kanallar için bu dili kullan", **surround** tercihi
+- **Altyazılar**: kanal başına veya tüm kanallar için, TV'nin altyazı stilini takip et, taşıyan kanallarda **kapalı altyazılar (CC)**; **İngilizce kanallar varsayılan altyazılı**, Hintçe ve diğer kanallar değil (değiştirilebilir)
+- **Ses senkronizasyonu** (−500 ile +500 ms), kanal başına veya tümü için
+- **Görüntü modu** (Sığdır, Uzat, Doldur, 16:9, 4:3) ve **yakınlaştırma**, kanal başına veya tümü için
+- **Video kalitesi** (otomatik veya sabit çözünürlük), **istatistik** katmanı (codec, bit hızı, arabellek, atlanan kareler)
+- **Uyku zamanlayıcı**, **resim içinde resim** (seçenek kartı veya Ana Sayfa düğmesinde), her-zaman-başka-oynatıcıda-aç
+- Müzik kanalları için **ekran kapatma**: resim siyaha döner, ses devam eder, herhangi bir düğme geri getirir
+- **Android TV ana ekran satırları**: ana ekranda **Favoriler** ve **Son** kanallarınız; birini seçip izlemeye başlayın; bitirmediğiniz filmler ve bölümler **Sonraki İzle** satırında (varsayılan kapalı)
+
+### 🧭 Gezinme
+- **TV rehberi** canlı önizleme, şu anki program, **kalan dakikalar**, açıklamalar ve resimlerle; oynayan kanalın **yeşil "canlı" kenarlığı** var
+- Rehber **saate ayak uydurur** ve *şimdi*ye döner; tutulan geçmiş günler (1–7) ve gelecek sağlayıcınızın yayınladığı kadar; bitmek üzereyken **otomatik yeniden alınır**
+- **Gruplar sütunu** (Sol) simgeler ve kanal sayılarıyla, **yan menü** (Tekrar Sol), **oynatma listesinin adı** diğerine geçirir
+- **Kanal listesi** şu an yayınlananlarla, isteğe bağlı önizleme penceresi, göz atarken otomatik oynatma, "listede kal"
+- Seçenek olarak **video üstünde rehber** (kaplama modu) veya rehberin daha fazla satırı için **küçük video önizleme**
+- **Favoriler** (isterseniz 1'den numaralı, sıranıza, ada veya numaraya göre sıralı), **Genel favoriler** (tüm oynatma listelerinden), **Son** kanallar (sayı ve gecikme ayarlanabilir), **kendi gruplarınız** ve arşivi olan her kanalın bulunduğu **Yayın Tekrarı** grubu (varsayılan kapalı)
+- Kanallar ve şu an yayınlanan programlar üzerinde **arama**, oynayan kanal görünürde
+- **Önceki kanal** tuşu ve seçenek kartı, ardından üç **Son kanal** kartına kadar; bilgi çubuğundan sonraki/önceki kanalın programına **göz atma** (Bilgi, sonra Sol/Sağ)
+- **Son kullanılan grupta** açılır (Favoriler, Son, kendi gruplarınız dahil); başlangıçta **otomatik oynatma yok** — OK oynatır
+
+### 🗂️ Düzenleme
+- Herhangi bir kanalda **OK'a basılı tutun**: gizle, yeniden adlandır / adı geri yükle, **kendi kanal numaranız** (alınmış numara yer değiştirir), favorilere ekle, gruplarınıza ekle, **rehberi elle ata** (şu an yayınlananla veya *Rehber yok*), o kanal için **rehber zamanı**, program açıklamasını gör
+- **Telefonunuzdan düzenleyin**: aynı Wi-Fi'daki bir telefondan grupları ve kanalları gizleyin, yeniden adlandırın ve taşıyın, rehber bağlantısı ekleyin ve tüm kurulumu bir TV'den diğerine kopyalayın
+- **Görünürlüğü yönetin** (*Tersine Çevir* ile), kanalları ve grupları **yeniden sıralayın** (*Sırayı Sıfırla* da var), grupları gizleyin veya yeniden adlandırın; **Yalnızca Favorileri Göster**; birkaç favoriyi art arda kaldırın; Son'dan kanal kaldırın
+- **İsim düzenleyici**: kanal adlarından `UK:` veya `| FHD` gibi ön ve son ekleri kaldırın; **düzenli isimler** ⓋⒾⓅ gibi stilize harfleri düzleştirir ve `##### UK SPORTS #####` gibi ayırıcı satırları gizler (varsayılan kapalı)
+- **Ülkeleri seçin**: izlediğiniz ülkeleri tutun ve diğer ülkelerin gruplarını tek adımda gizleyin
+- **Sıralama**: oynatma listesi sırası, ad, numara, en yeni, en çok izlenen veya kendi sıranız
+- **Seçenek kartları**: hangi oynatıcı seçeneklerinin gösterileceğini ve hangi sırada olacağını seçin
+
+### 📥 Oynatma listeleri ve rehber
+- **M3U / M3U8 bağlantıları**, **Xtream Codes** (hesap durumu, süre sonu ve kalan günler, bağlantılar), **Stalker portalları** (portal adresi ve sağlayıcınızın kaydettiği MAC, ayrıca kontrol eden portallar için seri numarası ve cihaz kimliği), yerleşik dosya tarayıcılı **yerel `.m3u` dosyaları**
+- Birden fazla oynatma listesi; Ayarlar → Oynatma Listeleri'nden (*Bu oynatma listesini kullan*) veya gruplar sütunundan geçiş yapın; bir listeyi kapatın, kendi sıranıza koyun ve geçiş yaptığınızda güncelleyin
+- Dayi Player başladığında, her gün, hafta veya ayda **oynatma listelerini güncelle**; rehberi her 6/12/24 saatte
+- **XMLTV rehberleri**: oynatma listesinden otomatik bulunan, artı kendi bağlantılarınız (düz, `.gz`, `.xz`); yeniden adlandırın, kaldırın, sıralayın ve kaynakları kapatın, **rehber verilerini temizle**, **rehbersiz kanalları** listeleyin, büyük rehberlerde açıklamaları atlayın
+- `tvg-id` ile kanal eşleştirme, sonra adla; **daha gevşek eşleştir** (varsayılan kapalı): `&` *and* olarak, bir harf farkla, rehbersiz kanal diğer kopyasınkini alır; veya **yalnızca kanal kimliğiyle eşleştir** (varsayılan kapalı), listeniz için yapılmış rehber için
+- Hesap başına **neyi yükleyeceğiniz**: Canlı TV, Filmler ve Diziler, böylece yalnızca canlı hesap binlerce filmi atlar
+- **Logolar**: oynatma listesi logosu → rehber simgesi → harf kutucuğu (veya önce rehberinki), kendi **logolar klasörünüzden** resimler; cihazda kaydedilmiş, hatırlanan bağlantılar, önceden yüklenmiş, 4K ekranlarda keskin
+- Oynatma listesi başına ve varsayılan **User-Agent**
+
+### 🎨 Görünüm
+- Modern TV tasarımı: vurgulu parlama odağı, yuvarlatılmış paneller, simgeler, hap anahtarlar, bilgi çipleri
+- **12 vurgu rengi**, 3 arka plan, **yazı boyutu**, panel saydamlığı, logo stili, iki satırlı isimler ve başlıklar
+- **Uygulama simgesini seçin**: sekiz stil (TV, retro TV, oynat düğmeleri, uydu, tek renk ve klasik)
+- Saat boyutu, tarih ve konum, video üstünde saat; *Tüm kanallar*, *Favoriler* ve *Son* göster/gizle
+- Animasyonlar açık/kapalı (düşük bellekli TV kutularında her şey hafif kalır)
+- **41 dil**, TV'nin dilini takip eden veya Ayarlar'dan seçilen
+
+### ⚙️ Sistem
+- TV açıldığında Dayi Player'ı başlat, başlangıçta son kanalı tam ekran aç, çıkışı onayla
+- **Kumanda düğmeleri**: tam ekranda herhangi bir düğmeye basma, çift basma ve basılı tutma için kendi eyleminizi verin (sonraki / önceki oynatma listesi dahil); gelişmiş mod OK'u, okları ve CH±'yı ekler, Back'e 5 saniye basılı tutmak her zaman normal tuşları geri getirir
+- **Döngüsel listeler**: son kanalda Aşağı ilke geri döner; isterseniz **OK bilgi çubuğunu gösterir**; kulaklık, Bluetooth ve araba direksiyon **medya düğmeleri kanal değiştirir** (isteğe bağlı)
+- Ayarlar açıkken kanalı oynamaya devam ettir (bölümlerin yanında küçük resim)
+- Herhangi bir ekranda **Back'e basılı tut** oynatıcıya döner; isteğe bağlı **TV rehberinde Back kanala döner** ve **Dayi Player'dan Çık** her ekran boyutunda oynatıcı seçeneklerinde
+- TV kutularında **hava faresi ve diğer işaretçiler**: TV rehberinde, listelerde, seçenek kartlarında ve metin alanlarında tıklama
+- **Uygulama içi güncelleme**: Dayi Player bu projenin GitHub Sürümlerini günde bir kez kontrol eder (veya *Güncelleme kontrolü* seçtiğinizde), yenilikleri gösterir, APK'yı indirir ve yükleyiciyi açar; *Daha sonra* o sürümü atlar ve kontrol kapatılabilir
+- **Yedekleme ve geri yükleme**: oynatma listeleri (giriş bilgileriyle), favoriler, son kanallar, kendi gruplarınız, gizli / yeniden adlandırılmış / yeniden sıralanmış kanallar, rehber bağlantıları, film ve bölümlerde kaldığınız yer, izlendi işaretleri ve tüm ayarlar tek dosyada `Download/Dayi Player` klasöründe (veya izin vermeyen TV'lerde Dayi Player'ın kendi klasöründe); listeden geri yükleyin, herhangi bir yedek dosyası seçin veya dosya yöneticisinden birini açın, örneğin yeniden yüklemeden sonra
+- **Cihazlar arası senkronizasyon** (Ayarlar → Senkronizasyon): oynatma listeleri, favoriler, gruplar, izleme ilerlemesi ve ayarlar TV'lerinizde ve telefonlarınızda aynı kalır, bizde hesap olmadan: aynı Wi-Fi üzerinden (sunucu yok), kendi Google Drive'ınızdaki gizli bir klasör üzerinden (kendi ücretsiz anahtarınızla, bkz. [API_KEYS.md](docs/API_KEYS.md)), WebDAV klasörü (Nextcloud, NAS) veya başka bir uygulamanın senkronize tuttuğu klasör üzerinden (Syncthing, Dropbox, USB sürücü); bir cihazdaki değişiklik ve diğerindeki farklı değişiklik ikisi de korunur
+- Doğrudan Ayarlar → Hakkında'dan **geliştiriciye rapor gönderin** (yanıt istiyorsanız e-posta veya Reddit/GitHub adı ekleyin) ve **otomatik çökme ve sorun raporları** (varsayılan kapalı); veya dosya olarak **Günlükleri gönder**. Bağlantılar sunucusuna kısaltılır ve giriş bilgileri çıkarılır
+- **Otomatik yayın geri dönüşü**: `.ts` olarak başarısız olan kanal, Dayi Player `.m3u8` bağlantısını dener (veya tersi) ve çalışanı hatırlar
+- **Hızlı başlangıç**: uygulamayla birlikte bir temel profil gelir, ilk açılıştan itibaren hızlı açılır
+- Hesap yok, reklam yok, analitik yok, takip yok — TV'nizden yalnızca kendi sağlayıcınıza yapılan istekler, güncelleme kontrolü ve kendiniz açtıklarınız çıkar (API anahtarlarınız, spor skorları, göndermeyi seçtiğiniz hata raporu: bkz. [PRIVACY.md](PRIVACY.md))
+
+---
+
+## 🎮 Uzaktan Kumanda
+
+Her şey temel bir Fire TV kumandasıyla çalışır.
+
+| Tuş | Tam ekran | Kanal listesi | TV rehberi |
+|---|---|---|---|
+| **OK** | Oynatıcı seçenekleri (Kanallar, TV rehberi, Duraklat, Ses, Altyazılar, Görüntü, Yakınlaştırma, Kalite, Ses senkronizasyonu, İstatistikler, Uyku…), veya *OK kanal listesini açar* açıkken kanal listesi | Kanalı oynat | Önizlemede oynat; tekrar OK → tam ekran |
+| **OK'a basılı tut** | Oynatıcı seçenekleri | Kanal menüsü (gizle, yeniden adlandır, favori, gruplar, rehber) | Kanal ve program menüsü |
+| **Yukarı / CH+** | Sonraki kanal | Taşı | Taşı (CH± sayfa); üst satırda → *TV rehberi · Bu kanal* (Sol/Sağ geçiş) |
+| **Aşağı** | Oynatıcı seçenekleri (veya "Yukarı ve Aşağı: kanal değiştir" seçerseniz önceki kanal) | Taşı | Taşı |
+| **CH−** | Listedeki önceki kanal | — | Sayfa |
+| **Sol** | Gruplu kanal listesi | Gruplar | Önceki program; *şimdi*de → gruplar, tekrar → menü (*Sol yayınlanmış programlara gider* açıkken: arşivi olan kanallarda yayınlanmış programlar, gruplar için Sol'a basılı tutun) |
+| **Sağ / Rehber** | TV rehberi | — | Sonraki program (Rehber: bu kanalın programları, tekrar → izlemeye dön) |
+| **Bilgi** | Bilgi çubuğu; sonra Sol/Sağ diğer kanallara göz atar, OK geçiş yapar | — | — |
+| **Menü** | Oynatıcı seçenekleri | — | Kanal ve program menüsü |
+| **Son kanal** | Önceki kanal | | |
+| **Oynat / Duraklat** | Duraklat / devam et | | |
+| **İleri / Geri** | | | ±2 saat atla |
+| **0–9** | Kanal numarasına git | | |
+| **Geri** | TV rehberi | Kapat | İki kez basarak çık |
+| **Geri'ye basılı tut** | Herhangi bir ekrandan oynatıcıya dön | | |
+
+---
+
+## 🛠️ Kaynaktan Derleme
+
+Gereksinimler: **JDK 17** ve **Android SDK** (compileSdk 36). Android Studio da çalışır.
+
+```bash
+git clone https://github.com/ozdek/dayi-player.git
+cd dayiplayer
+./gradlew :core:test :app:testDebugUnitTest   # birim testleri (JVM)
+./gradlew :app:connectedDebugAndroidTest      # Android TV emülatör veya cihazda UI testleri
+./gradlew :app:assembleDebug                  # hata ayıklama APK'sı
+./gradlew :app:assembleRelease                # imzalı sürüm APK'sı (keystore.properties gerekir)
+```
+
+- **Sürüm imzalama:** `keystore.properties` (git-yoksayılan) `storeFile`, `storePassword`, `keyAlias`, `keyPassword` ile. Her güncelleme aynı anahtarla imzalanmalıdır, yoksa TV'ler eskisinin üzerine yüklemeyi reddeder.
+- **Sürüm derlemesi** R8 ile küçültülür (`app/proguard-rules.pro`); FFmpeg renderer gibi adıyla yüklenen sınıfların tutma kuralları vardır.
+- **Google Play derlemesi (TVphile):** `./gradlew :app:bundleRelease -Pplay` aynı kodu **TVphile** olarak derler, Google Play'deki sürüm: kendi adı, simgesi (`app/src/play/res`) ve paketi, Play üzerinden güncelleme ve bağış bağlantıları yok. `-Pfdroid` F-Droid sürümünü derler (güncelleme F-Droid'e bırakılır).
+- **README ekran görüntüleri:** `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, sonra `adb pull /sdcard/dayiplayer-shots/ docs/screenshots/`.
+- **İsteğe bağlı gerçek sağlayıcı kontrolü:** `local.test.properties` (git-yoksayılan) `xtream.server`, `xtream.username`, `xtream.password` ile `RealProviderSyncTest`'i etkinleştirir. Asla commit etmeyin.
+
+### Sürüm çıkarma
+
+1. `app/build.gradle.kts`'de `versionCode` ve `versionName`'i artırın ve [CHANGELOG.md](CHANGELOG.md)'ye bir bölüm ekleyin.
+2. Birim ve emülatör testlerini çalıştırın, sonra `./gradlew :app:assembleRelease`.
+3. `app/build/outputs/apk/release/app-release.apk`'yı `Dayi Player-<sürüm>.apk` olarak yeniden adlandırın.
+4. `v<sürüm>` etiketli bir GitHub Sürümü oluşturun ve APK'yı iki kez ekleyin: `Dayi Player-<sürüm>.apk` ve `Dayi Player.apk` olarak (`gh release create v<sürüm> "Dayi Player-<sürüm>.apk" "Dayi Player.apk" --notes-file <notlar>`). Sürümsüz kopya Downloader kodu `5556077` (aftv.news) ve adresi (`docs/apk/`) çalışır durumda tutar: ikisi de `releases/latest/download/Dayi Player.apk`'ya yönlendirir.
+
+### Proje yapısı
+
+| Yol | İçerik |
+|---|---|
+| `core/` | Saf Kotlin: akışlı M3U, XMLTV ve Xtream ayrıştırıcıları, rehber eşleştirme, isim düzenleyici, kararlı kanal anahtarları |
+| `app/src/main/java/app/dayiplayer/data/` | Room veritabanı (göçlerle), senkronizasyon (WorkManager), ayarlar (DataStore), depolar |
+| `app/src/main/java/app/dayiplayer/player/` | Media3 motoru, yeniden bağlanmalar, uyku zamanlayıcı, denetleyici |
+| `app/src/main/java/app/dayiplayer/ui/` | TV ekranları için Compose: rehber, oynatıcı, kanal listesi, ayarlar, düzenleme, ilk kurulum |
+| `app/src/main/assets/i18n/` | Çeviriler (dil başına bir JSON dosyası, İngilizce metinle anahtarlanmış) |
+| `docs/` | Tasarım belirtimi, uygulama planları ve ekran görüntüleri |
+
+### Teknoloji yığını
+
+Kotlin · Jetpack Compose & Compose for TV · AndroidX Media3 (ExoPlayer) · Jellyfin FFmpeg decoder · Room ·
+WorkManager · DataStore · Paging · OkHttp · Moshi · Coil · XZ for Java.
+
+---
+
+## 💬 Topluluk
+
+Sorular, kurulum yardımı ve özellik fikirleri: **[GitHub Tartışmaları](https://github.com/ozdek/dayi-player/discussions)**
+kullanın veya Reddit'te **[r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/)**'a katılın.
+Hata mı buldunuz? Bir [GitHub sorunu](https://github.com/ozdek/dayi-player/issues) açın veya r/DayiPlayer'da *Bug*
+etiketi ile paylaşın. Lütfen her iki yerde de oynatma listeleri, bağlantılar veya giriş bilgileri paylaşmayın.
+
+## ☕ Dayi Player'a Destek
+
+Dayi Player, her özelliğiyle ücretsizdir ve öyle kalmaya devam edecektir.
+
+GitHub'da ⭐ vermek ve bir arkadaşınıza söylemek aynı derecede yardımcı olur. Teşekkürler!
+
+## 🤝 Katkıda Bulunma
+
+Hata raporları, fikirler, çeviriler ve pull request'ler memnuniyetle karşılanır — bkz. **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+
+## 👥 Geliştirici ve katkıda bulunanlar
+
+- **[ozdek](https://github.com/ozdek)** (@ozdek): geliştirici
+- **[Amit Kumar](https://github.com/Amitk2108)** (@Amitk2108): orijinal oluşturucu (Tiviate)
+- **[Ricardo Simões](https://github.com/Ricardo-Simoes)** (@Ricardo-Simoes): Avrupa Portekizcesi çevirisi ([#11](https://github.com/ozdek/dayi-player/pull/11))
+- **[yuxi1989](https://github.com/yuxi1989)** (@yuxi1989): son resmi koruyan kanal değiştirme, TextureView seçeneği, basılı tutarak kaydırmalı arama, yayın tekrarı kayıtları, çoklu kaynak listeleri (bir kanalın tekrarları kaynak olarak, tekrarlar için tek numara), kanal menüsü arkasında zaplama yok, düzgün basılı kaydırma, Huawei/ZTE playseek ve yayın tekrarı tahmini ([#23](https://github.com/ozdek/dayi-player/pull/23), [#24](https://github.com/ozdek/dayi-player/pull/24), [#25](https://github.com/ozdek/dayi-player/pull/25), [#26](https://github.com/ozdek/dayi-player/pull/26), [#27](https://github.com/ozdek/dayi-player/pull/27), [#28](https://github.com/ozdek/dayi-player/pull/28), [#34](https://github.com/ozdek/dayi-player/pull/34), [#35](https://github.com/ozdek/dayi-player/pull/35), [#36](https://github.com/ozdek/dayi-player/pull/36), [#39](https://github.com/ozdek/dayi-player/pull/39))
+
+[![Katkıda Bulunanlar](https://contrib.rocks/image?repo=ozdek/dayi-player)](https://github.com/ozdek/dayi-player/graphs/contributors)
+
+## ⚖️ Hukuki
+
+- **Yalnızca oynatıcı.** Dayi Player bir medya oynatıcı yazılımdır. Herhangi bir kanal, oynatma listesi, yayın, abonelik veya başka içerik sağlamaz, satmaz, barındırmaz, depolamaz, dizinlemez veya bağlantı vermez ve kendi sunucusu yoktur.
+- **Kendi aboneliğiniz.** Kendi sağlayıcınızdan kendiniz aldığınız bir oynatma listesi veya giriş bilgisi eklersiniz. Gördüğünüz kanallar, rehber verileri ve logolar doğrudan o sağlayıcıdan gelir. İzlediğiniz içerik üzerinde haklara sahip olma ve yaşadığınız yerin yasalarına uyma sorumluluğu size aittir. Proje yetkisiz yayınlara erişimi desteklemez veya onaylamaz.
+- **Bağımsız çalışma.** Dayi Player bağımsız bir açık kaynak projesidir. TiviMate, AR Mobile Dev veya herhangi bir IPTV sağlayıcısı veya yayıncıyla **bağlantılı, onaylanmış veya ilişkili değildir.** TiviMate veya başka herhangi bir tescilli oynatıcıdan **kod, resim, metin, simge, renk veya başka varlık içermez**; kodu, tasarımı ve metinleri bu proje için yazılmıştır. TV oynatıcılarda ortak olan özellikler (rehber, kanal listesi, favoriler…) genel fikirlerdir, kimsenin mülkü değildir.
+- **Ticari markalar.** TiviMate, Fire TV, Android TV, ESPN ve diğer isimler ilgili sahiplerinin ticari markalarıdır ve burada yalnızca uyumluluk, karşılaştırma veya verilerin nereden geldiğini açıklamak için kullanılmaktadır. Dayi Player ESPN ile bağlantılı veya ESPN tarafından onaylanmış değildir; isteğe bağlı skorları ESPN'nin halka açık web sitesinden gelir.
+- **Gizlilik.** Hesap yok, analitik yok, reklam yok, takip yok. Oynatma listesi giriş bilgileriniz yalnızca cihazınızda saklanır ve tek ağ istekleri girdiğiniz adreslere gider (sağlayıcınız, rehber bağlantıları ve logo sunucuları) ve kapatmadığınız sürece GitHub ile günlük güncelleme kontrolü (`api.github.com`) sizin hakkınızda hiçbir şey göndermez. Yalnızca TMDB, OMDb veya OpenSubtitles için kendi anahtarlarınızı girerseniz (*Ayarlar → API anahtarları*), açtığınız yapımların adları arama için bu servislere gönderilir. Yalnızca *Ayarlar → Sporlar → İnternetten skorlar ve fikstür* açarsanız, Dayi Player ESPN'nin halka açık web sitesinden seçtiğiniz liglerin skorlarını ve takvimlerini ister, Sporlar ekrandayken (telefonlarda Arama ekranı). ESPN o zaman IP adresinizi, Dayi Player ve Android sürümlerini ve baktığınız ligleri ve günleri görür; oynatma listeleriniz veya kanallarınız hakkında hiçbir şey gönderilmez. **Telefonunuzla daha kolay** yalnızca ekranı açıkken ev ağınızda bir sayfa sunar ve TV'de gösterilen kod olmadan hiçbir şey kabul etmez. Yedek dosyaları oynatma listesi giriş bilgilerinizi içerir: gizli tutun.
+- **Garanti yok.** Dayi Player herhangi bir garanti olmaksızın "olduğu gibi" sağlanmaktadır (GPL'nin 15–16. bölümlerine bakın).
+- **Kaldırma veya hak soruları:** lütfen bu depoda bir sorun açın.
+
+## 📄 Lisans
+
+Orijinal olarak **Amit Kumar** ([@Amitk2108](https://github.com/Amitk2108)) tarafından oluşturulmuştur.
+Çatal **ozdek** ([@ozdek](https://github.com/ozdek)) tarafından sürdürülmektedir.
+
+Dayi Player, **GNU Genel Kamu Lisansı v3.0** altında özgür yazılımdır — bkz. [LICENSE](LICENSE). Üçüncü taraf
+bileşenleri ve lisansları [NOTICE](NOTICE)'da listelenmiştir. (Dayi Player, AC3/E-AC3/DTS kanalları için FFmpeg
+ses kod çözücüsü içerdiğinden GPL-3.0'dır.)
+
+---
+---
+
+# 🇬🇧 English
 
 ## 📸 Screenshots
 
@@ -134,7 +473,7 @@ phones and tablets that change when you turn the device.
 2. On the computer:
    ```bash
    adb connect <TV-IP>:5555
-   adb install -r Dayi Player.apk
+   adb install -r "Dayi Player.apk"
    ```
    Accept the "Allow USB debugging?" prompt on the TV the first time.
 
@@ -359,7 +698,7 @@ cd dayiplayer
 2. Run the unit and emulator tests, then `./gradlew :app:assembleRelease`.
 3. Rename `app/build/outputs/apk/release/app-release.apk` to `Dayi Player-<version>.apk`.
 4. Create a GitHub Release tagged `v<version>` and attach the APK twice: as `Dayi Player-<version>.apk` and as
-   `Dayi Player.apk` (`gh release create v<version> Dayi Player-<version>.apk Dayi Player.apk --notes-file <notes>`). The
+   `Dayi Player.apk` (`gh release create v<version> "Dayi Player-<version>.apk" "Dayi Player.apk" --notes-file <notes>`). The
    unversioned copy keeps the Downloader code `5556077` (aftv.news) and address (`docs/apk/`) working: both lead
    to `releases/latest/download/Dayi Player.apk`.
 
