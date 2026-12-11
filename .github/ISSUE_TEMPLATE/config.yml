@@ -3,6 +3,9 @@ contact_links:
   - name: Questions and ideas
     url: https://github.com/ozdek/dayi-player/discussions
     about: Ask a question or suggest a feature in GitHub Discussions. Keep Issues for bugs.
+  - name: Telegram group
+    url: https://t.me/firetvturk
+    about: Chat with other Dayı Player users on Telegram. Please don't share playlists, links or logins.
   - name: Reddit community
-    url: https://www.reddit.com/r/Dayı Player/
-    about: Chat with other Dayı Player users on r/Dayı Player. Please don't share playlists, links or logins.
+    url: https://www.reddit.com/r/DayiPlayer/
+    about: Chat with other Dayı Player users on r/DayiPlayer. Please don't share playlists, links or logins.

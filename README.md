@@ -332,7 +332,7 @@ WorkManager · DataStore · Paging · OkHttp · Moshi · Coil · XZ for Java.
 ## 💬 Topluluk
 
 Sorular, kurulum yardımı ve özellik fikirleri: **[GitHub Tartışmaları](https://github.com/ozdek/dayi-player/discussions)**
-kullanın veya Reddit'te **[r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/)**'a katılın.
+kullanın, **[Telegram grubumuza](https://t.me/firetvturk)** (t.me/firetvturk) yazın veya Reddit'te **[r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/)**'a katılın.
 Hata mı buldunuz? Bir [GitHub sorunu](https://github.com/ozdek/dayi-player/issues) açın veya r/DayiPlayer'da *Bug*
 etiketi ile paylaşın. Lütfen her iki yerde de oynatma listeleri, bağlantılar veya giriş bilgileri paylaşmayın.
 
@@ -729,7 +729,7 @@ WorkManager · DataStore · Paging · OkHttp · Moshi · Coil · XZ for Java.
 ## 💬 Community
 
 Questions, setup help and feature ideas: use **[GitHub Discussions](https://github.com/ozdek/dayi-player/discussions)**
-or join **[r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/)** on Reddit.
+join our **[Telegram group](https://t.me/firetvturk)** (t.me/firetvturk), or join **[r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/)** on Reddit.
 Found a bug? Open a [GitHub issue](https://github.com/ozdek/dayi-player/issues), or post it on r/DayiPlayer with the
 *Bug* flair. Please don't share playlists, links or logins in either place.
 
