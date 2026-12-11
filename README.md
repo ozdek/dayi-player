@@ -133,7 +133,7 @@ telefon ve tabletlerde dokunmatik düzenler ve cihazı çevirdiğinizde değişi
 
 **Downloader uygulaması ile (bilgisayar gerekmez):**
 1. TV'de: *Ayarlar → Fire TV'm → Geliştirici seçenekleri* → **Bilinmeyen kaynaklardan uygulamalar**'ı açın (Downloader için). Geliştirici seçenekleri yoksa: *Ayarlar → Fire TV'm → Hakkında* → cihaz adına 7 kez OK basın.
-2. Amazon Appstore'dan **Downloader**'ı yükleyin, açın ve **`5556077`** kodunu (veya **`ozdek.github.io/dayi-player/apk`** adresini) girin. İkisi de her zaman en yeni Dayı Player'ı indirir.
+2. Amazon Appstore'dan **Downloader**'ı yükleyin, açın ve **`6911659`** kodunu (veya **`ozdek.github.io/dayi-player/apk`** adresini) girin. İkisi de her zaman en yeni Dayı Player'ı indirir.
 3. Yükleyin, sonra uygulamalarınızdan **Dayı Player**'ı açın.
 
 **Bilgisayar ile (adb):**
@@ -306,7 +306,7 @@ cd dayiplayer
 1. `app/build.gradle.kts`'de `versionCode` ve `versionName`'i artırın ve [CHANGELOG.md](CHANGELOG.md)'ye bir bölüm ekleyin.
 2. Birim ve emülatör testlerini çalıştırın, sonra `./gradlew :app:assembleRelease`.
 3. `app/build/outputs/apk/release/app-release.apk`'yı `Dayi-Player-<sürüm>.apk` olarak yeniden adlandırın.
-4. `v<sürüm>` etiketli bir GitHub Sürümü oluşturun ve APK'yı iki kez ekleyin: `Dayi-Player-<sürüm>.apk` ve `Dayi-Player.apk` olarak (`gh release create v<sürüm> "Dayi-Player-<sürüm>.apk" "Dayi-Player.apk" --notes-file <notlar>`). Sürümsüz kopya Downloader kodu `5556077` (aftv.news) ve adresi (`docs/apk/`) çalışır durumda tutar: ikisi de `releases/latest/download/Dayi-Player.apk`'ya yönlendirir.
+4. `v<sürüm>` etiketli bir GitHub Sürümü oluşturun ve APK'yı iki kez ekleyin: `Dayi-Player-<sürüm>.apk` ve `Dayi-Player.apk` olarak (`gh release create v<sürüm> "Dayi-Player-<sürüm>.apk" "Dayi-Player.apk" --notes-file <notlar>`). Sürümsüz kopya Downloader kodu `6911659` (aftv.news) ve adresi (`docs/apk/`) çalışır durumda tutar: ikisi de `releases/latest/download/Dayi-Player.apk`'ya yönlendirir.
 
 
 **Otomatik:** `v<sürüm>` etiketini göndermeniz yeterlidir; GitHub Actions (`.github/workflows/release.yml`) tüm APK'ları derleyip Sürüme ekler. İmzalama için depo gizli anahtarları: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
@@ -467,7 +467,7 @@ phones and tablets that change when you turn the device.
 1. On the TV: *Settings → My Fire TV → Developer options* → turn on **Apps from unknown sources** (for
    Downloader). If Developer options is missing: *Settings → My Fire TV → About* → press OK on the device
    name 7 times.
-2. Install **Downloader** from the Amazon Appstore, open it and enter the code **`5556077`** (or the address
+2. Install **Downloader** from the Amazon Appstore, open it and enter the code **`6911659`** (or the address
    **`ozdek.github.io/dayi-player/apk`**). Both always download the newest Dayı Player.
 3. Install, then open **Dayı Player** from your apps.
 
@@ -702,7 +702,7 @@ cd dayiplayer
 3. Rename `app/build/outputs/apk/release/app-release.apk` to `Dayi-Player-<version>.apk`.
 4. Create a GitHub Release tagged `v<version>` and attach the APK twice: as `Dayi-Player-<version>.apk` and as
    `Dayi-Player.apk` (`gh release create v<version> "Dayi-Player-<version>.apk" "Dayi-Player.apk" --notes-file <notes>`). The
-   unversioned copy keeps the Downloader code `5556077` (aftv.news) and address (`docs/apk/`) working: both lead
+   unversioned copy keeps the Downloader code `6911659` (aftv.news) and address (`docs/apk/`) working: both lead
    to `releases/latest/download/Dayi-Player.apk`.
 
 
