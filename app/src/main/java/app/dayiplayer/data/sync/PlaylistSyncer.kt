@@ -61,7 +61,7 @@ class PlaylistSyncer(
             writer.hideSeparators = plain
             if (skipHiddenGroups()) writer.skipGroups = db.organise().hiddenGroupNames(playlist.id).toHashSet()
             val result = when (playlist.type) {
-                PlaylistType.M3U_URL -> http.getOrThrow(requireNotNull(playlist.url), playlist.userAgent, "Playlist").use {
+                PlaylistType.M3U_URL -> http.getOrThrow(requireNotNull(playlist.url), playlist.userAgent, "Playlist", patient = true).use {
                     syncM3u(it.body.byteStream(), writer, keepOneNumber)
                 }
                 PlaylistType.M3U_FILE -> openLocal(requireNotNull(playlist.url)).use { syncM3u(it, writer, keepOneNumber) }
@@ -161,7 +161,7 @@ class PlaylistSyncer(
         val band = Int.MAX_VALUE.toLong() / (categoryList.size + 2)
 
         val keys = StableKeyAssigner()
-        val count = http.getOrThrow(XtreamUrls.api(creds, "get_live_streams"), p.userAgent, "Channels").use { response ->
+        val count = http.getOrThrow(XtreamUrls.api(creds, "get_live_streams"), p.userAgent, "Channels", patient = true).use { response ->
             XtreamJson.liveStreams(response.body.source()) { s ->
                 val position = writer.count + 1
                 val group = s.categoryId?.let(categories::get)

@@ -39,6 +39,20 @@ interface PlaylistDao {
     @Query("SELECT * FROM playlist ORDER BY sortIndex, id") suspend fun all(): List<PlaylistEntity>
 }
 
+private const val MATCH_PAGE = 5_000
+
+/** Calls [block] with each page of [ChannelDao.matchRows] in id order. */
+suspend fun ChannelDao.forEachMatchPage(playlistId: Long, pageSize: Int = MATCH_PAGE, block: suspend (List<ChannelMatchRow>) -> Unit) {
+    var after = Long.MIN_VALUE
+    while (true) {
+        val page = matchRowsPage(playlistId, after, pageSize)
+        if (page.isEmpty()) return
+        block(page)
+        if (page.size < pageSize) return
+        after = page.last().id
+    }
+}
+
 @Dao
 interface ChannelDao {
     /** Upsert by (playlistId, stableKey); the old row id is replaced. */
@@ -87,6 +101,10 @@ interface ChannelDao {
 
     @Query("SELECT id, tvgId, tvgName, COALESCE(originalName, name) AS name, epgRef, logoFallback, epgOverride FROM channel WHERE playlistId = :playlistId")
     suspend fun matchRows(playlistId: Long): List<ChannelMatchRow>
+
+    /** One page of [matchRows] by id, so a playlist of hundreds of thousands of channels is never held in memory whole. */
+    @Query("SELECT id, tvgId, tvgName, COALESCE(originalName, name) AS name, epgRef, logoFallback, epgOverride FROM channel WHERE playlistId = :playlistId AND id > :afterId ORDER BY id LIMIT :limit")
+    suspend fun matchRowsPage(playlistId: Long, afterId: Long, limit: Int): List<ChannelMatchRow>
 
     @Query("UPDATE channel SET epgRef = :epgRef, logoFallback = :logoFallback WHERE id = :id")
     fun setEpgBlocking(id: Long, epgRef: String?, logoFallback: String?)

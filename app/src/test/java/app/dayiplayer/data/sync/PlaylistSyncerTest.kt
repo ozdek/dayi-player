@@ -3,6 +3,7 @@ package app.dayiplayer.data.sync
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.data.db.forEachMatchPage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -332,5 +333,32 @@ class PlaylistSyncerTest {
         h.db.playlists().update(h.db.playlists().get(id)!!.copy(loadLive = false))
         assertEquals(0, h.playlistSyncer().sync(id).channels)
         assertEquals(emptyList<String>(), h.db.channels().allInPlaylist(id).map { it.name })
+    }
+
+    @Test
+    fun hugePlaylistSyncsAndPagesWithoutLoadingEveryRow() = runBlocking {
+        val n = 300_000
+        val body = buildString(n * 90) {
+            appendLine("#EXTM3U")
+            for (i in 1..n) {
+                appendLine("""#EXTINF:-1 tvg-id="c$i" group-title="G${i % 50}",Channel $i""")
+                appendLine("http://h/live/$i.m3u8")
+            }
+        }
+        h.routes["/list.m3u"] = { text(body) }
+        val id = addM3u()
+        assertEquals(n, h.playlistSyncer().sync(id).channels)
+        var seen = 0
+        var pages = 0
+        var last = Long.MIN_VALUE
+        h.db.channels().forEachMatchPage(id) { page ->
+            pages++
+            assertTrue("a page stays bounded", page.size <= 5_000)
+            for (row in page) { assertTrue("pages are in id order", row.id > last); last = row.id }
+            seen += page.size
+        }
+        assertEquals(n, seen)
+        assertTrue(pages >= n / 5_000)
+        EpgLinker(h.db).relink(id)
     }
 }

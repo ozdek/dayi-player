@@ -49,11 +49,19 @@ class Ipv4FirstDns(private val delegate: Dns = Dns.SYSTEM) : Dns {
 /** A sync failure with a message suitable to show the user. */
 class SyncException(message: String, cause: Throwable? = null) : IOException(message, cause)
 
+/** Read timeout for big list downloads (playlist, Xtream channel list) while the provider prepares them. */
+internal const val PATIENT_READ_TIMEOUT_SEC = 180L
+
+internal fun OkHttpClient.patientClient(): OkHttpClient =
+    if (readTimeoutMillis >= PATIENT_READ_TIMEOUT_SEC * 1000) this
+    else newBuilder().readTimeout(PATIENT_READ_TIMEOUT_SEC, TimeUnit.SECONDS).build()
+
 /** Executes a GET and returns the open response; throws [SyncException] for non-2xx statuses. */
-internal fun OkHttpClient.getOrThrow(url: String, userAgent: String?, what: String): Response {
+internal fun OkHttpClient.getOrThrow(url: String, userAgent: String?, what: String, patient: Boolean = false): Response {
     val request = Request.Builder().url(url).apply { if (!userAgent.isNullOrBlank()) header("User-Agent", userAgent) }.build()
     val response = try {
-        newCall(request).execute()
+        // A provider may take minutes to build a huge list before the first byte: wait longer for those downloads.
+        (if (patient) patientClient() else this).newCall(request).execute()
     } catch (e: IOException) {
         throw SyncException("$what download failed: ${e.message ?: e.javaClass.simpleName}", e)
     }

@@ -7,7 +7,9 @@ import app.dayiplayer.core.xmltv.XmltvChannel
 import app.dayiplayer.core.xmltv.XmltvHandler
 import app.dayiplayer.core.xmltv.XmltvParser
 import app.dayiplayer.core.xmltv.XmltvProgramme
+import app.dayiplayer.data.db.ChannelMatchRow
 import app.dayiplayer.data.db.EpgChannelEntity
+import app.dayiplayer.data.db.forEachMatchPage
 import app.dayiplayer.data.db.EpgOrigin
 import app.dayiplayer.data.db.EpgSourceEntity
 import app.dayiplayer.data.db.PlaylistEntity
@@ -118,8 +120,12 @@ class EpgSyncer(
         return EpgSyncResult(total, ok, failed)
     }
 
-    private suspend fun wantedFor(playlistIds: List<Long>) =
-        WantedChannels.from(playlistIds.flatMap { db.channels().matchRows(it) }.map { Triple(it.tvgId, it.tvgName, it.name) })
+    private suspend fun wantedFor(playlistIds: List<Long>): WantedChannels {
+        val builder = WantedChannels.Builder()
+        // Page by page: a playlist of 300,000 channels must not sit in memory as rows (low-RAM TV boxes).
+        for (id in playlistIds) db.channels().forEachMatchPage(id) { page -> page.forEach { builder.add(it.tvgId, it.tvgName, it.name) } }
+        return builder.build()
+    }
 
     /** Drops a half-written refresh; re-reads the source so a generation swapped meanwhile is never touched. */
     private suspend fun discardNextGeneration(sourceId: Long) {
@@ -255,17 +261,15 @@ class EpgSyncer(
         fun hasTvgId(id: String) = id.lowercase() in tvgIds
         fun matches(c: XmltvChannel) = hasTvgId(c.id) || c.displayNames.any { NameNormalizer.guideKey(it) in names }
 
-        companion object {
-            fun from(rows: List<Triple<String?, String?, String>>): WantedChannels {
-                val ids = HashSet<String>()
-                val names = HashSet<String>()
-                for ((tvgId, tvgName, name) in rows) {
-                    tvgId?.takeIf { it.isNotBlank() }?.let { ids += it.trim().lowercase() }
-                    tvgName?.let { NameNormalizer.guideKey(it).takeIf(String::isNotEmpty)?.let(names::add) }
-                    NameNormalizer.guideKey(name).takeIf(String::isNotEmpty)?.let(names::add)
-                }
-                return WantedChannels(ids, names)
+        class Builder {
+            private val ids = HashSet<String>()
+            private val names = HashSet<String>()
+            fun add(tvgId: String?, tvgName: String?, name: String) {
+                tvgId?.takeIf { it.isNotBlank() }?.let { ids += it.trim().lowercase() }
+                tvgName?.let { NameNormalizer.guideKey(it).takeIf(String::isNotEmpty)?.let(names::add) }
+                NameNormalizer.guideKey(name).takeIf(String::isNotEmpty)?.let(names::add)
             }
+            fun build() = WantedChannels(ids, names)
         }
     }
 
@@ -306,24 +310,32 @@ class EpgLinker(
                 icons["${source.id}:${row.xmltvId}"] = row.iconUrl
             }
         }
-        val rows = db.channels().matchRows(playlistId)
-        val refs = rows.associate { row ->
-            row.id to when (val o = row.epgOverride) {
-                null -> matcher.match(row.tvgId, listOfNotNull(row.tvgName, row.name))?.encode()
-                NO_GUIDE -> null
-                else -> o
+        // Two passes over pages of rows (never the whole playlist at once). Pass 1 finds each channel's guide and,
+        // for "loose", which guide each normalised name found first; pass 2 fills the channels left without one.
+        fun refOf(row: ChannelMatchRow): String? = when (val o = row.epgOverride) {
+            null -> matcher.match(row.tvgId, listOfNotNull(row.tvgName, row.name))?.encode()
+            NO_GUIDE -> null
+            else -> o
+        }
+        val copyRefs = HashMap<String, String?>()
+        val useCopies = loose && !idOnly
+        if (useCopies) {
+            db.channels().forEachMatchPage(playlistId) { page ->
+                for (row in page) refOf(row)?.let { copyRefs.putIfAbsent(NameNormalizer.normalize(row.name), it) }
             }
         }
-        // Loose: a channel left without a guide takes the one its other copy found (same name without country and quality).
-        val copies = if (!loose || idOnly) emptyMap() else rows.filter { refs[it.id] != null }.groupBy { NameNormalizer.normalize(it.name) }.mapValues { refs[it.value.first().id] }
-        val updates = rows.mapNotNull { row ->
-            val ref = refs[row.id] ?: copies[NameNormalizer.normalize(row.name)].takeIf { row.epgOverride == null }
-            val icon = ref?.let(icons::get)
-            if (ref == row.epgRef && icon == row.logoFallback) null else Triple(row.id, ref, icon)
+        db.channels().forEachMatchPage(playlistId) { page ->
+            val updates = page.mapNotNull { row ->
+                val own = refOf(row)
+                val ref = own ?: if (useCopies && row.epgOverride == null) copyRefs[NameNormalizer.normalize(row.name)] else null
+                val icon = ref?.let(icons::get)
+                if (ref == row.epgRef && icon == row.logoFallback) null else Triple(row.id, ref, icon)
+            }
+            if (updates.isNotEmpty()) {
+                // Off the main thread: Settings relinks from it, and this transaction blocks (a crash, GitHub discussion #50).
+                withContext(Dispatchers.IO) { db.runInTransaction { for ((id, ref, icon) in updates) db.channels().setEpgBlocking(id, ref, icon) } }
+            }
         }
-        if (updates.isEmpty()) return
-        // Off the main thread: Settings relinks from it, and this transaction blocks (a crash, GitHub discussion #50).
-        withContext(Dispatchers.IO) { db.runInTransaction { for ((id, ref, icon) in updates) db.channels().setEpgBlocking(id, ref, icon) } }
     }
 
     companion object {
