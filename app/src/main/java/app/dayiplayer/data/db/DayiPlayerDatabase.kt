@@ -29,7 +29,7 @@ abstract class DayiPlayerDatabase : RoomDatabase() {
 
     companion object {
         fun create(context: Context): DayiPlayerDatabase =
-            Room.databaseBuilder(context, DayiPlayerDatabase::class.java, "tiviate.db")
+            Room.databaseBuilder(context, DayiPlayerDatabase::class.java, "dayiplayer.db")
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .addMigrations(*Migrations.ALL)
                 // Only a downgrade (older app over newer data) may start fresh; upgrades always migrate.

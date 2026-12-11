@@ -23,7 +23,7 @@ class SyncStoresTest {
 
     @Test
     fun webDavKeepsTheSetupInOneFileWithTheViewersLogin() = runBlocking {
-        val store = WebDavStore(http, server.url("/dav/Dayi Player").toString(), "amit", "pw")
+        val store = WebDavStore(http, server.url("/dav/DayiPlayer").toString(), "amit", "pw")
         server.enqueue(MockResponse().setResponseCode(404))
         assertNull("nothing there yet", store.read())
         server.enqueue(MockResponse().setResponseCode(201))

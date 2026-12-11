@@ -23,7 +23,7 @@ class ManifestTest {
         val resolved = context.packageManager.queryIntentActivities(intent, 0)
         // One launcher entry (the app icon chosen); by default it keeps the name older versions had, so shortcuts survive.
         assertEquals("app.dayiplayer.MainActivity", resolved.single().activityInfo.name)
-        assertEquals(Dayi PlayerActivity::class.java.name, resolved.single().activityInfo.targetActivity)
+        assertEquals(DayiPlayerActivity::class.java.name, resolved.single().activityInfo.targetActivity)
 
         val appInfo = context.packageManager.getApplicationInfo(context.packageName, PackageManager.GET_META_DATA)
         assertNotEquals("application banner must be set for TV launchers", 0, appInfo.banner)

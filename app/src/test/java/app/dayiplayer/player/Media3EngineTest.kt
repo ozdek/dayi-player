@@ -59,7 +59,7 @@ class Media3EngineTest {
 
     /** Crash report #132 (0.8.3): an rtsp:// channel crashed Dayi Player; a link of a kind it can't play shows the error card. */
     @Test
-    fun aLinkOfAKindDayi PlayerCantPlayShowsTheErrorInsteadOfCrashing() {
+    fun aLinkOfAKindDayiPlayerCantPlayShowsTheErrorInsteadOfCrashing() {
         val engine = Media3Engine(ApplicationProvider.getApplicationContext(), HttpClients.create(), AppSettings())
         engine.play("https://cdn.example/live.ism/Manifest", emptyMap(), "Dayi Player", "ss") // Smooth Streaming: no player part
         assertEquals(PlaybackIssue.UNSUPPORTED_FORMAT, engine.state.value.issue)

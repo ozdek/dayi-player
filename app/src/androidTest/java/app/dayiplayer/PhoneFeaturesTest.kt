@@ -325,7 +325,7 @@ class PhoneFeaturesTest {
         assertTrue("still playing in the background", graph.player.engine.state.value.isPlaying)
         // Back to Dayi Player as a launcher would: the shell may bring an app forward (the app itself may not), reordering the same activity to the front.
         InstrumentationRegistry.getInstrumentation().uiAutomation
-            .executeShellCommand("am start -n ${context.packageName}/app.dayiplayer.Dayi PlayerActivity -f 0x20000").close()
+            .executeShellCommand("am start -n ${context.packageName}/app.dayiplayer.DayiPlayerActivity -f 0x20000").close()
         rule.waitUntil(10_000) { !app.dayiplayer.player.BackgroundPlayback.running }
         assertTrue("the same channel plays on", graph.player.current.value?.name == "Aurora News" && graph.player.engine.state.value.isPlaying)
         // The shell's start leaves ActivityScenario unable to close it; end it here (each test runs in a cleared process).

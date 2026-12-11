@@ -27,7 +27,7 @@ private val typography = Typography(
 /** Applies the Appearance settings: colours and styles through [ThemeState], font size through the text scale. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun Dayi PlayerTheme(settings: AppSettings = AppSettings(), content: @Composable () -> Unit) {
+fun DayiPlayerTheme(settings: AppSettings = AppSettings(), content: @Composable () -> Unit) {
     SideEffect { ThemeState.apply(settings) }
     val context = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.LaunchedEffect(settings.language) { app.dayiplayer.ui.I18n.use(context, settings.language) }
