@@ -20,6 +20,6 @@ jobs:
           java-version: 17
       # The runner image already has the Android SDK; only the licences need accepting.
       - name: Accept Android SDK licences
-        run: yes | sdkmanager --licenses > /dev/null || true
+        run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug --no-daemon
