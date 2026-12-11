@@ -125,7 +125,7 @@ Sporlar ise uydurma bir skor tablosu göstermektedir.
 ## 📥 İndir
 
 En son imzalı APK'yı **[Sürümler sayfasından](https://github.com/ozdek/dayi-player/releases)** indirin
-(`Dayi Player-<sürüm>.apk`). Tek APK; Fire TV (Fire OS 7 ve 8), Android TV / Google TV kutuları ve
+(`Dayi-Player-<sürüm>.apk`). Tek APK; Fire TV (Fire OS 7 ve 8), Android TV / Google TV kutuları ve
 TV'ler, Android telefon ve tabletlerde çalışır. Her biri kendi düzenini alır: TV uygulaması kumandayla,
 telefon ve tabletlerde dokunmatik düzenler ve cihazı çevirdiğinizde değişir.
 
@@ -141,7 +141,7 @@ telefon ve tabletlerde dokunmatik düzenler ve cihazı çevirdiğinizde değişi
 2. Bilgisayarda:
    ```bash
    adb connect <TV-IP>:5555
-   adb install -r "Dayi Player.apk"
+   adb install -r "Dayi-Player.apk"
    ```
    İlk seferde TV'deki "USB hata ayıklamaya izin ver?" istemini kabul edin.
 
@@ -305,8 +305,11 @@ cd dayiplayer
 
 1. `app/build.gradle.kts`'de `versionCode` ve `versionName`'i artırın ve [CHANGELOG.md](CHANGELOG.md)'ye bir bölüm ekleyin.
 2. Birim ve emülatör testlerini çalıştırın, sonra `./gradlew :app:assembleRelease`.
-3. `app/build/outputs/apk/release/app-release.apk`'yı `Dayi Player-<sürüm>.apk` olarak yeniden adlandırın.
-4. `v<sürüm>` etiketli bir GitHub Sürümü oluşturun ve APK'yı iki kez ekleyin: `Dayi Player-<sürüm>.apk` ve `Dayi Player.apk` olarak (`gh release create v<sürüm> "Dayi Player-<sürüm>.apk" "Dayi Player.apk" --notes-file <notlar>`). Sürümsüz kopya Downloader kodu `5556077` (aftv.news) ve adresi (`docs/apk/`) çalışır durumda tutar: ikisi de `releases/latest/download/Dayi Player.apk`'ya yönlendirir.
+3. `app/build/outputs/apk/release/app-release.apk`'yı `Dayi-Player-<sürüm>.apk` olarak yeniden adlandırın.
+4. `v<sürüm>` etiketli bir GitHub Sürümü oluşturun ve APK'yı iki kez ekleyin: `Dayi-Player-<sürüm>.apk` ve `Dayi-Player.apk` olarak (`gh release create v<sürüm> "Dayi-Player-<sürüm>.apk" "Dayi-Player.apk" --notes-file <notlar>`). Sürümsüz kopya Downloader kodu `5556077` (aftv.news) ve adresi (`docs/apk/`) çalışır durumda tutar: ikisi de `releases/latest/download/Dayi-Player.apk`'ya yönlendirir.
+
+
+**Otomatik:** `v<sürüm>` etiketini göndermeniz yeterlidir; GitHub Actions (`.github/workflows/release.yml`) tüm APK'ları derleyip Sürüme ekler. İmzalama için depo gizli anahtarları: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 
 ### Proje yapısı
 
@@ -454,7 +457,7 @@ Sports a made-up scoreboard.
 ## 📥 Download
 
 Get the latest signed APK from the **[Releases page](https://github.com/ozdek/dayi-player/releases)**
-(`Dayi Player-<version>.apk`). One APK runs on Fire TV (Fire OS 7 and 8), Android TV / Google TV boxes and
+(`Dayi-Player-<version>.apk`). One APK runs on Fire TV (Fire OS 7 and 8), Android TV / Google TV boxes and
 TVs, and Android phones and tablets. Each gets its own layout: the TV app with the remote, and touch layouts on
 phones and tablets that change when you turn the device.
 
@@ -473,7 +476,7 @@ phones and tablets that change when you turn the device.
 2. On the computer:
    ```bash
    adb connect <TV-IP>:5555
-   adb install -r "Dayi Player.apk"
+   adb install -r "Dayi-Player.apk"
    ```
    Accept the "Allow USB debugging?" prompt on the TV the first time.
 
@@ -696,11 +699,14 @@ cd dayiplayer
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` and add a section to [CHANGELOG.md](CHANGELOG.md).
 2. Run the unit and emulator tests, then `./gradlew :app:assembleRelease`.
-3. Rename `app/build/outputs/apk/release/app-release.apk` to `Dayi Player-<version>.apk`.
-4. Create a GitHub Release tagged `v<version>` and attach the APK twice: as `Dayi Player-<version>.apk` and as
-   `Dayi Player.apk` (`gh release create v<version> "Dayi Player-<version>.apk" "Dayi Player.apk" --notes-file <notes>`). The
+3. Rename `app/build/outputs/apk/release/app-release.apk` to `Dayi-Player-<version>.apk`.
+4. Create a GitHub Release tagged `v<version>` and attach the APK twice: as `Dayi-Player-<version>.apk` and as
+   `Dayi-Player.apk` (`gh release create v<version> "Dayi-Player-<version>.apk" "Dayi-Player.apk" --notes-file <notes>`). The
    unversioned copy keeps the Downloader code `5556077` (aftv.news) and address (`docs/apk/`) working: both lead
-   to `releases/latest/download/Dayi Player.apk`.
+   to `releases/latest/download/Dayi-Player.apk`.
+
+
+**Automatic:** just push a `v<version>` tag; GitHub Actions (`.github/workflows/release.yml`) builds every APK and attaches them to the Release. For signing, set the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
 
 ### Project layout
 
