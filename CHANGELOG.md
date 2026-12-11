@@ -2,6 +2,16 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.8.14 — 2026-12-11
+
+### Added
+- Settings → Appearance → "Order of the settings menu": change the order of the sections in Settings' left menu
+  (remote: OK picks, Up/Down move; touch: ▲ ▼). The order is kept, and sections added later appear in their default place.
+
+### Fixed
+- The in-app update now installs the regular APK, not the F-Droid one, which had no update check: About lost
+  "Check for updates" after updating. Test builds now look at this project's releases.
+
 ## 0.8.13 — 2026-12-11
 
 ### Fixed
