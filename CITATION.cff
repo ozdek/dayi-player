@@ -1,14 +1,12 @@
 cff-version: 1.2.0
-message: "If you use or mention Tiviate, please cite it as below."
-title: "Tiviate"
+message: "If you use or mention Dayi Player, please cite it as below."
+title: "Dayi Player"
 abstract: "Free, open-source IPTV player for Android TV, Fire TV, phones and tablets."
 type: software
 authors:
-  - given-names: Amit
-    family-names: Kumar
-    alias: Amitk2108
-repository-code: "https://github.com/Amitk2108/tiviate"
-url: "https://amitk2108.github.io/tiviate/"
+  - alias: ozdek
+repository-code: "https://github.com/ozdek/dayi-player"
+url: "https://ozdek.github.io/dayi-player/"
 license: GPL-3.0
 version: 0.5.9
 date-released: 2026-11-26

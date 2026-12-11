@@ -1,13 +1,13 @@
-# Baseline profile: code Android compiles ahead of time for Tiviate (sideloaded installs get it through
+# Baseline profile: code Android compiles ahead of time for Dayi Player (sideloaded installs get it through
 # ProfileInstaller, compiled when the TV next does its background compile).
 #
-# Tiviate's own code, plus the libraries every screen runs through on each key press: Compose and
+# Dayi Player's own code, plus the libraries every screen runs through on each key press: Compose and
 # Compose for TV (UI), Paging and Room (channel lists), Lifecycle, Media3 (player), Coil (logos),
 # OkHttp/Okio (network) and Kotlin coroutines. Measured on a Fire TV (32-bit ARM): with only the app's
 # own code listed, moving through the guide spent ~60% of the CPU in the JIT compiler and frames took
 # ~46 ms; with these libraries compiled, ~10 ms.
-HSPLapp/tiviate/**;->**(**)**
-Lapp/tiviate/**;
+HSPLapp/dayiplayer/**;->**(**)**
+Lapp/dayiplayer/**;
 HSPLandroidx/compose/**;->**(**)**
 Landroidx/compose/**;
 HSPLandroidx/tv/**;->**(**)**

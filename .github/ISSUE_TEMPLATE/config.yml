@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Questions and ideas
-    url: https://github.com/Amitk2108/tiviate/discussions
+    url: https://github.com/ozdek/dayi-player/discussions
     about: Ask a question or suggest a feature in GitHub Discussions. Keep Issues for bugs.
   - name: Reddit community
-    url: https://www.reddit.com/r/Tiviate/
-    about: Chat with other Tiviate users on r/Tiviate. Please don't share playlists, links or logins.
+    url: https://www.reddit.com/r/Dayi Player/
+    about: Chat with other Dayi Player users on r/Dayi Player. Please don't share playlists, links or logins.
