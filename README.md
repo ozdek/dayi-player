@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/img/icon.png" width="140" alt="Dayi Player logo">
+
 # Dayi Player
 
 **Android TV, Fire TV, telefon ve tabletler için hızlı, modern bir canlı TV oynatıcı — kendi IPTV aboneliğiniz için.**
@@ -24,9 +26,9 @@ Binlerce TV ve telefonda kullanılıyor. Dayi Player işinize yarıyorsa **[GitH
 
 Used on thousands of TVs and phones. If Dayi Player is useful to you, **[give it a ⭐ on GitHub](https://github.com/ozdek/dayi-player)**: it helps others find it.
 
-[![Dayi Player'ı 60 saniyede izleyin](docs/video/dayiplayer-launch.jpg)](https://ozdek.github.io/dayi-player/video/dayiplayer-launch.mp4)
+[![Dayi Player](docs/video/dayiplayer-launch.jpg)](https://ozdek.github.io/dayi-player/)
 
-**▶ [Dayi Player'ı 60 saniyede izleyin / Watch Dayi Player in 60 seconds](https://ozdek.github.io/dayi-player/video/dayiplayer-launch.mp4)**
+**[Web sitesi / Website](https://ozdek.github.io/dayi-player/)**
 
 🇹🇷 [Türkçe](#-türkçe) · 🇬🇧 [English](#-english)
 
