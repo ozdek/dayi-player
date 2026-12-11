@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.8.12 — 2026-12-11
+
+### Fixed
+- Radio visual effects no longer sit at 100%: the audio analysis is now properly normalised with an automatic gain,
+  so the bars follow the real loudness of the music, with a faster attack and decay and quicker beat detection.
+
 ## 0.8.11 — 2026-12-11
 
 ### Added
