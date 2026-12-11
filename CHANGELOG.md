@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.8.11 — 2026-12-11
+
+### Added
+- **Radio Browser** (Radio screen, second tab): the radio-browser.info directory by country (Turkey first), with search,
+  most listened first and broken links left out. Stations play like any channel, with the same visual effects.
+
 ## 0.8.10 — 2026-12-11
 
 ### Added

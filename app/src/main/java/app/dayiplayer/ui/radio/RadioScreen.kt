@@ -35,7 +35,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
+import app.dayiplayer.core.radio.RadioBrowser
 import app.dayiplayer.core.radio.RadioDetector
+import app.dayiplayer.core.radio.RadioStation
+import app.dayiplayer.data.radio.RadioBrowserClient
+import androidx.compose.ui.text.input.KeyboardType
+import app.dayiplayer.ui.components.TvTextField
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.player.AudioLevels
@@ -47,6 +52,7 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -60,6 +66,27 @@ fun RadioScreen() {
     var stations by remember { mutableStateOf<List<ChannelEntity>?>(null) }
     val current by graph.player.current.collectAsStateWithLifecycle()
     var effect by remember { mutableIntStateOf(0) }
+    // Second tab: the radio-browser.info directory (country, search words, page by page).
+    var tab by remember { mutableIntStateOf(0) }
+    var country by remember { mutableStateOf("TR") }
+    var query by remember { mutableStateOf("") }
+    var browser by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
+    var loading by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    var more by remember { mutableStateOf(false) }
+    val client = remember { RadioBrowserClient(graph.http) }
+    suspend fun load(reset: Boolean) {
+        loading = true; failed = false
+        val offset = if (reset) 0 else browser.size
+        client.search(country, query, "", offset)
+            .onSuccess { page -> browser = if (reset) page else browser + page.filter { n -> browser.none { it.uuid == n.uuid } }; more = page.size >= RadioBrowser.PAGE }
+            .onFailure { failed = true; if (reset) browser = emptyList(); more = false }
+        loading = false
+    }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    LaunchedEffect(tab, country) {
+        if (tab == 1) { kotlinx.coroutines.delay(100); load(true) }
+    }
 
     LaunchedEffect(Unit) {
         val pid = graph.settings.settings.first().activePlaylistId
@@ -70,32 +97,57 @@ fun RadioScreen() {
     Row(Modifier.fillMaxSize().background(Tokens.Background).padding(32.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
         Column(Modifier.width(380.dp).fillMaxHeight()) {
             Text(t("Radio"), color = Tokens.Text, fontSize = 28.sp)
-            Text(
-                stations?.let { "${it.size} " + t("stations") } ?: t("Looking for radio stations…"),
-                color = Tokens.TextSecondary, fontSize = 14.sp, modifier = Modifier.padding(bottom = 12.dp),
-            )
-            val list = stations.orEmpty()
-            if (stations != null && list.isEmpty()) {
-                Text(t("No radio stations found in this playlist."), color = Tokens.TextSecondary, fontSize = 16.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
+                listOf(t("My playlist"), "Radio Browser").forEachIndexed { i, n ->
+                    FocusSurface(onClick = { tab = i }, container = if (i == tab) Tokens.Selected else Tokens.Surface) {
+                        Text(n, color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+                    }
+                }
             }
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(list, key = { it.id }) { c ->
-                    val playing = c.stableKey == current?.stableKey && c.playlistId == current?.playlistId
-                    FocusSurface(
-                        onClick = { if (!playing) graph.player.tune(c, null) },
-                        modifier = Modifier.fillMaxWidth(),
-                        container = if (playing) Tokens.Selected else Tokens.Surface,
-                    ) {
-                        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            ChannelLogo(c, 44.dp)
-                            Text(c.name, color = Tokens.Text, fontSize = 16.sp, maxLines = 1)
+            if (tab == 0) {
+                Text(
+                    stations?.let { "${it.size} " + t("stations") } ?: t("Looking for radio stations…"),
+                    color = Tokens.TextSecondary, fontSize = 14.sp, modifier = Modifier.padding(bottom = 12.dp),
+                )
+                val list = stations.orEmpty()
+                if (stations != null && list.isEmpty()) {
+                    Text(t("No radio stations found in this playlist."), color = Tokens.TextSecondary, fontSize = 16.sp)
+                }
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(list, key = { it.id }) { c -> StationRow(c, c.stableKey == current?.stableKey && c.playlistId == current?.playlistId) { graph.player.tune(c, null) } }
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 6.dp)) {
+                    listOf("TR", "DE", "US", "GB", "FR", "").forEach { cc ->
+                        FocusSurface(onClick = { country = cc }, container = if (cc == country) Tokens.Selected else Tokens.Surface) {
+                            Text(cc.ifEmpty { t("All") }, color = Tokens.Text, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+                        }
+                    }
+                }
+                TvTextField(
+                    t("Search stations"), query, { query = it }, Modifier.fillMaxWidth(), tag = "radio_search",
+                    keyboardType = KeyboardType.Text, imeAction = androidx.compose.ui.text.input.ImeAction.Search,
+                    onSearch = { scope.launch { load(true) } }, clearable = true,
+                )
+                Text(
+                    when { loading && browser.isEmpty() -> t("Loading…"); failed -> t("Couldn't reach radio-browser.info"); else -> "${browser.size} " + t("stations") },
+                    color = Tokens.TextSecondary, fontSize = 14.sp, modifier = Modifier.padding(vertical = 8.dp),
+                )
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(browser, key = { it.uuid }) { st ->
+                        val c = remember(st.uuid) { RadioBrowserClient.asChannel(st) }
+                        StationRow(c, c.stableKey == current?.stableKey) { graph.player.tune(c, null) }
+                    }
+                    if (more) item(key = "more") {
+                        FocusSurface(onClick = { if (!loading) scope.launch { load(false) } }, modifier = Modifier.fillMaxWidth()) {
+                            Text(if (loading) t("Loading…") else t("Load more"), color = Tokens.Text, fontSize = 15.sp, modifier = Modifier.padding(12.dp))
                         }
                     }
                 }
             }
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) }?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
+            Text(current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) || it.playlistId == -1L }?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
             Box(Modifier.weight(1f).fillMaxWidth()) { RadioVisualizer(effect, Modifier.fillMaxSize()) }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 EFFECT_NAMES.forEachIndexed { i, n ->
@@ -110,6 +162,16 @@ fun RadioScreen() {
 
 
 
+
+@Composable
+private fun StationRow(c: ChannelEntity, playing: Boolean, onPlay: () -> Unit) {
+    FocusSurface(onClick = { if (!playing) onPlay() }, modifier = Modifier.fillMaxWidth(), container = if (playing) Tokens.Selected else Tokens.Surface) {
+        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ChannelLogo(c, 44.dp)
+            Text(c.name, color = Tokens.Text, fontSize = 16.sp, maxLines = 1)
+        }
+    }
+}
 
 private val EFFECT_NAMES = listOf("Bars", "Pulse", "Wave", "Particles", "Aurora")
 
