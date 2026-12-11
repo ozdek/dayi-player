@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.8.16 — 2026-12-11
+
+### Added
+- Movies & Series: when more than one playlist has films or series, a button beside the Movies and Series tabs shows
+  which playlist is shown; pressing it lists the others and switches to the one you pick.
+
 ## 0.8.15 — 2026-12-11
 
 ### Added
