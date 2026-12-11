@@ -37,6 +37,18 @@ class UpdateCheckerTest {
     }
 
     @Test
+    fun theSelfUpdatingApkIsChosenNotTheFdroidOrTvphileOne() {
+        // Alphabetical order puts the F-Droid APK first: installing it removed "Check for updates" from About.
+        val json = """
+            {"tag_name":"v0.8.13","assets":[{"name":"Dayi-Player-0.8.13-fdroid.apk","browser_download_url":"https://x/fdroid.apk","size":1},
+                       {"name":"Dayi-Player-0.8.13.apk","browser_download_url":"https://x/plain.apk","size":2},
+                       {"name":"Dayi-Player.apk","browser_download_url":"https://x/latest.apk","size":2},
+                       {"name":"TVphile-1.2.2.apk","browser_download_url":"https://x/tv.apk","size":3}]}
+        """.trimIndent()
+        assertEquals("https://x/plain.apk", UpdateChecker.parseLatest(json)!!.apkUrl)
+    }
+
+    @Test
     fun releasesWithoutAnApkOrDraftsAreIgnored() {
         assertNull(UpdateChecker.parseLatest("""{"tag_name":"v0.2.0","assets":[]}"""))
         assertNull(UpdateChecker.parseLatest("""{"tag_name":"v0.2.0","draft":true,"assets":[{"name":"a.apk","browser_download_url":"u","size":1}]}"""))

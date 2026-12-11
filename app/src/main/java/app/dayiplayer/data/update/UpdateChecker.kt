@@ -24,7 +24,7 @@ object UpdateChecker {
     const val LATEST_URL = "https://api.github.com/repos/ozdek/dayi-player/releases/latest"
     private const val DAY_MS = 24 * 3_600_000L
 
-    const val RELEASES_URL = "https://api.github.com/repos/Amitk2108/dayiplayer/releases?per_page=10"
+    const val RELEASES_URL = "https://api.github.com/repos/ozdek/dayi-player/releases?per_page=10"
 
     /**
      * True when [remote] is newer than [current]. Releases are x.y.z; test builds x.y.z-test.N (GitHub pre-releases), offered
@@ -73,13 +73,13 @@ object UpdateChecker {
         if (o.optBoolean("draft") || (o.optBoolean("prerelease") && !testBuilds)) return null
         val tag = o.getString("tag_name").removePrefix("v")
         val assets = o.optJSONArray("assets") ?: return null
-        for (i in 0 until assets.length()) {
-            val a = assets.getJSONObject(i)
-            if (a.optString("name").endsWith(".apk", ignoreCase = true)) {
-                return Release(tag, a.getString("browser_download_url"), a.optLong("size"), o.optString("body"))
-            }
-        }
-        return null
+        // The release holds several APKs (F-Droid's, TVphile's, the plain one). Only the plain one updates itself: installing
+        // the F-Droid build over it removed "Check for updates" from About (it has no self-update).
+        val apks = (0 until assets.length()).map { assets.getJSONObject(it) }.filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
+        val a = apks.firstOrNull { val n = it.optString("name").lowercase(); n.startsWith("dayi-player-") && !n.contains("fdroid") }
+            ?: apks.firstOrNull { val n = it.optString("name").lowercase(); !n.contains("fdroid") && !n.startsWith("tvphile") }
+            ?: return null
+        return Release(tag, a.getString("browser_download_url"), a.optLong("size"), o.optString("body"))
     }
 
     suspend fun latest(http: OkHttpClient, testBuilds: Boolean = false): Release? = withContext(Dispatchers.IO) {
