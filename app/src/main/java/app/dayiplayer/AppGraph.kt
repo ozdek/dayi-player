@@ -1,0 +1,102 @@
+package app.dayiplayer
+
+import android.content.Context
+import android.net.Uri
+import android.util.Xml
+import app.dayiplayer.data.ChannelRepository
+import app.dayiplayer.data.PlaylistRepository
+import app.dayiplayer.data.SettingsStore
+import app.dayiplayer.data.db.DayiPlayerDatabase
+import app.dayiplayer.data.sync.EpgSyncer
+import app.dayiplayer.data.sync.HttpClients
+import app.dayiplayer.data.sync.PlaylistSyncer
+import app.dayiplayer.player.PlayerController
+import java.io.File
+import java.io.InputStream
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import okhttp3.OkHttpClient
+
+/** Hand-wired app-wide dependencies. Created once by [DayiPlayerApp]; everything is lazy so startup stays cheap. */
+class AppGraph(context: Context) {
+    private val appContext = context.applicationContext
+
+    val db: DayiPlayerDatabase by lazy { DayiPlayerDatabase.create(appContext) }
+    val http: OkHttpClient by lazy { HttpClients.create() }
+    /** Sync between devices (Settings → Sync). */
+    val deviceSync: app.dayiplayer.data.backup.DeviceSyncManager by lazy { app.dayiplayer.data.backup.DeviceSyncManager(this, appContext) }
+    val settings: SettingsStore by lazy { SettingsStore.create(appContext) }
+    val appScope: CoroutineScope = CoroutineScope(
+        SupervisorJob() + Dispatchers.Main.immediate +
+            // e.g. storage full while saving watch history: log it, keep playing.
+            kotlinx.coroutines.CoroutineExceptionHandler { _, e -> android.util.Log.w("Dayi Player", "Background task failed", e) },
+    )
+    val channels: ChannelRepository by lazy { ChannelRepository(db, sortSetting = settings.settings.map { it.channelSort }, favoritesSort = settings.settings.map { it.favoritesSort }, repeatsAsSources = settings.settings.map { it.repeatsAsSources }, plainNames = settings.settings.map { it.plainChannelNames }) }
+    /** Long press of Back: return to fullscreen from anywhere (TiviMate's "Long Back"). */
+    /** A channel picked on the TV home screen (playlist id, channel key), until the app opens it. */
+    val openChannel = kotlinx.coroutines.flow.MutableStateFlow<Pair<Long, String>?>(null)
+    /** A film or episode picked in the home screen's Watch Next row (playlist id, item key): its page opens. */
+    val openTitle = kotlinx.coroutines.flow.MutableStateFlow<Pair<Long, String>?>(null)
+    /** A programme reminder that is due while the app is on screen. */
+    val reminderDue = kotlinx.coroutines.flow.MutableStateFlow<app.dayiplayer.data.Reminder?>(null)
+    /** A backup file opened from a file manager: Dayi Player asks whether to restore it. */
+    val restoreRequest = kotlinx.coroutines.flow.MutableStateFlow<android.net.Uri?>(null)
+    /** "Who's watching?" is open (Settings → Profiles: at start and from the side menu). */
+    val askProfile = kotlinx.coroutines.flow.MutableStateFlow(false)
+    /** Sports → Watch in multi-view: the game's channel for the tile beside the one on screen (taken once). */
+    val multiViewExtra = kotlinx.coroutines.flow.MutableStateFlow<app.dayiplayer.data.db.ChannelEntity?>(null)
+    val longBack = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    /** Movies & Series (Xtream). */
+    val library: app.dayiplayer.data.LibraryRepository by lazy { app.dayiplayer.data.LibraryRepository(db, http) }
+    val profiles: app.dayiplayer.data.Profiles by lazy { app.dayiplayer.data.Profiles(db, settings) }
+    val meta: app.dayiplayer.data.MetaRepository by lazy {
+        val version = runCatching { appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName }.getOrNull() ?: "1"
+        app.dayiplayer.data.MetaRepository(db, http, settings, "$APP_NAME v$version")
+    }
+
+    /** Scores and fixtures from ESPN, only once the viewer turns them on (Settings → Sports). */
+    val scores: app.dayiplayer.data.SportsScores by lazy { app.dayiplayer.data.SportsScores(db, http, settings, guideVersion = { channels.guideVersion().first() }) }
+
+    /** Stalker portals; their channels' links are made at play time, on the player's loading thread. */
+    val stalker: app.dayiplayer.data.stalker.StalkerPortal by lazy { app.dayiplayer.data.stalker.StalkerPortal(http) }
+
+    val player: PlayerController by lazy {
+        app.dayiplayer.data.stalker.StalkerLinks.resolve = { link ->
+            app.dayiplayer.data.stalker.StalkerLinks.parse(link)?.let { (playlistId, cmd) ->
+                val p = kotlinx.coroutines.runBlocking { db.playlists().get(playlistId) }
+                if (p?.url == null || p.xtreamUser == null) null else stalker.link(p.url, p.xtreamUser, cmd, p.userAgent, p.xtreamPass)
+            }
+        }
+        app.dayiplayer.data.stalker.StalkerLinks.headers = { link ->
+            app.dayiplayer.data.stalker.StalkerLinks.parse(link)?.let { (playlistId, _) ->
+                val p = kotlinx.coroutines.runBlocking { db.playlists().get(playlistId) }
+                if (p?.url == null || p.xtreamUser == null) null else app.dayiplayer.data.stalker.StalkerLinks.boxHeaders(p.url, p.xtreamUser)
+            }.orEmpty()
+        }
+        PlayerController(appContext, http, settings, channels, appScope)
+    }
+
+    val playlists: PlaylistRepository by lazy {
+        PlaylistRepository(
+            db = db,
+            http = http,
+            playlistSyncer = PlaylistSyncer(db, http, openLocal = ::openLocal, skipHiddenGroups = { settings.settings.first().skipHiddenGroups }, oneNumberForRepeats = { settings.settings.first().oneNumberForRepeats }, plainNames = { settings.settings.first().plainChannelNames }, looseGuideMatch = { settings.settings.first().looseGuideMatch }, guideIdOnly = { settings.settings.first().guideIdOnly }, stalker = stalker),
+            epgSyncer = EpgSyncer(db, http, newPullParser = { Xml.newPullParser() }, pastDays = { settings.settings.first().epgPastDays }, descriptions = { settings.settings.first().guideDescriptions }, looseMatch = { settings.settings.first().looseGuideMatch }, idOnlyMatch = { settings.settings.first().guideIdOnly }, channelOffsets = { app.dayiplayer.data.GuideOffsets.decode(settings.settings.first().guideOffsets) }),
+            librarySyncer = app.dayiplayer.data.sync.LibrarySyncer(db, http),
+            scope = appScope,
+            appUpdatedAt = { appContext.packageManager.getPackageInfo(appContext.packageName, 0).lastUpdateTime },
+            plainNames = { settings.settings.first().plainChannelNames },
+        )
+    }
+
+    private fun openLocal(uri: String): InputStream =
+        if (uri.startsWith("content://")) {
+            requireNotNull(appContext.contentResolver.openInputStream(Uri.parse(uri))) { "Cannot open $uri" }
+        } else {
+            File(uri.removePrefix("file://")).inputStream()
+        }
+}

@@ -1,13 +1,13 @@
-# Contributing to Tiviate
+# Contributing to Dayi Player
 
-Thanks for helping make Tiviate better! Bug reports, ideas, translations, docs and code are all welcome.
-Tiviate is created and maintained by **Amit Kumar** ([@Amitk2108](https://github.com/Amitk2108)).
+Thanks for helping make Dayi Player better! Bug reports, ideas, translations, docs and code are all welcome.
+Dayi Player is maintained by **ozdek** ([@ozdek](https://github.com/ozdek)). Originally created by Amit Kumar.
 
 ## Ground rules
 
-- **Player only.** Tiviate never ships, links to or hosts channels, playlists, streams or credentials.
+- **Player only.** Dayi Player never ships, links to or hosts channels, playlists, streams or credentials.
   Please don't add any — not in code, tests, issues or screenshots. Test with the built-in fixture playlist
-  (`app/src/androidTest/java/app/tiviate/FixtureServer.kt`) or your own subscription, kept private.
+  (`app/src/androidTest/java/app/dayiplayer/FixtureServer.kt`) or your own subscription, kept private.
 - **Original work only.** Don't copy code, images, icons, texts, colours or measurements from TiviMate or
   any other proprietary app, and don't decompile one to "see how it does it". Describe the behaviour you
   want in your own words and build it fresh.
@@ -23,8 +23,8 @@ Tiviate is created and maintained by **Amit Kumar** ([@Amitk2108](https://github
 1. Install **JDK 17** and **Android Studio** (or the Android SDK with compileSdk 36).
 2. Fork the repo and clone your fork:
    ```bash
-   git clone https://github.com/<you>/tiviate.git
-   cd tiviate
+   git clone https://github.com/<you>/dayiplayer.git
+   cd dayiplayer
    ```
 3. Create an Android TV emulator (1080p, API 28 or newer) or connect a TV with adb.
 4. Build and run:
@@ -49,7 +49,7 @@ Tiviate is created and maintained by **Amit Kumar** ([@Amitk2108](https://github
 
 ## Testing before a pull request (required)
 
-Tiviate runs on thousands of different TVs, boxes and phones, and since 0.8.0 it sends crash reports. One
+Dayi Player runs on thousands of different TVs, boxes and phones, and since 0.8.0 it sends crash reports. One
 merged change that crashed when a TV guide group was empty produced 95 crash reports in two days, so every
 pull request now needs this before it can be merged:
 
@@ -69,7 +69,7 @@ pull request now needs this before it can be merged:
 4. **Run the checks** and list in the pull request which ones you ran:
    ```bash
    ./gradlew :core:test :app:testDebugUnitTest
-   ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.tiviate.GuideTest
+   ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.GuideTest
    ```
    (the instrumented classes for the screens you changed; phone tests also need
    `-Pandroid.testInstrumentationRunnerArguments.phone=true`).
@@ -87,14 +87,14 @@ On-screen texts go through `t("English text")` / `tf("Text %s", value)`. Transla
 English.
 
 To improve a language: edit its JSON file. Keep `%s` / `%d` placeholders, and keep product names
-(Tiviate, Xtream Codes, User-Agent, M3U, HLS, XMLTV) unchanged.
+(Dayi Player, Xtream Codes, User-Agent, M3U, HLS, XMLTV) unchanged.
 
 ## Reporting bugs
 
-Questions and setup help get quicker answers on [r/Tiviate](https://www.reddit.com/r/Tiviate/).
+Questions and setup help get quicker answers on [r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/).
 
 Open an issue with:
-- your device (for example *Fire TV Stick 4K, Fire OS 8*) and the Tiviate version (*Settings → About*);
+- your device (for example *Fire TV Stick 4K, Fire OS 8*) and the Dayi Player version (*Settings → About*);
 - what you did, what you expected and what happened;
 - a photo or screenshot if it's visual. **Hide channel names, logos, server addresses and logins.**
 

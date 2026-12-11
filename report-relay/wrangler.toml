@@ -1,11 +1,11 @@
-# Tiviate's report relay (see src/index.js and ../PRIVACY.md).
-name = "tiviate-reports"
+# Dayi Player's report relay (see src/index.js and ../PRIVACY.md).
+name = "dayiplayer-reports"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
 # The private repository reports are filed in.
-REPORTS_REPO = "Amitk2108/tiviate-reports"
+REPORTS_REPO = "ozdek/dayi-player-reports"
 
 # At most 5 reports a minute from one address.
 [[ratelimits]]

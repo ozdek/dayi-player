@@ -1,0 +1,252 @@
+package app.dayiplayer.ui.phone
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.List
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.LiveTv
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.flow.map
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Icon
+import androidx.tv.material3.Text
+import app.dayiplayer.data.Category
+import app.dayiplayer.data.db.PlaylistEntity
+import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.components.FocusSurface
+import app.dayiplayer.ui.guide.GroupEntry
+import app.dayiplayer.ui.t
+import app.dayiplayer.ui.tf
+import app.dayiplayer.ui.theme.Tokens
+
+enum class PhoneTab { LIVE, GUIDE, LIBRARY }
+
+/** What the Live screen shows below the video (GitHub issue #5: watching while browsing). */
+enum class PhoneView { CHANNELS, PROGRAMMES, GUIDE }
+
+object PhoneHomeView {
+    var current by mutableStateOf(PhoneView.CHANNELS)
+    /** Whose programmes "This channel" lists (GitHub issue #6); null: the channel playing. */
+    var programmesOf by mutableStateOf<app.dayiplayer.data.db.ChannelEntity?>(null)
+
+    fun showProgrammes(channel: app.dayiplayer.data.db.ChannelEntity?) {
+        programmesOf = channel
+        current = PhoneView.PROGRAMMES
+    }
+}
+
+/** Live, Guide, Search and Settings, at the bottom of the phone screens. [onHome]: on the Live screen, Live and TV guide only switch what is below the video. */
+@Composable
+fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
+    val nav = LocalNavigator.current
+    Row(
+        Modifier.fillMaxWidth().background(Tokens.Surface).padding(horizontal = 8.dp, vertical = 6.dp).testTag("phone_bottom_bar"),
+        horizontalArrangement = Arrangement.SpaceAround,
+    ) {
+        BarItem(Icons.Rounded.LiveTv, t("Live"), selected == PhoneTab.LIVE, "tab_live") {
+            PhoneHomeView.current = PhoneView.CHANNELS
+            if (!onHome) nav.replaceAll(Screen.Player)
+        }
+        // The guide opens below the video, which keeps playing; Settings → General → Show the TV guide off: no tab (discussion #42).
+        val graph = app.dayiplayer.ui.LocalGraph.current
+        val guideOn by graph.settings.screenSettings.map { it.guideScreen }.collectAsState(initial = true)
+        if (guideOn || selected == PhoneTab.GUIDE) {
+            BarItem(Icons.Rounded.CalendarMonth, t("TV guide"), selected == PhoneTab.GUIDE, "tab_guide") {
+                PhoneHomeView.current = PhoneView.GUIDE
+                if (!onHome) nav.replaceAll(Screen.Player)
+            }
+        }
+        // Movies & Series: Xtream accounts that have them.
+        val pid by graph.settings.screenSettings.map { it.activePlaylistId }.collectAsState(initial = null)
+        val library by remember(pid) { pid?.let { graph.library.count(it) } ?: kotlinx.coroutines.flow.flowOf(0) }.collectAsState(initial = 0)
+        if (library > 0 || selected == PhoneTab.LIBRARY) {
+            BarItem(Icons.Rounded.Movie, t("Movies"), selected == PhoneTab.LIBRARY, "tab_library") {
+                if (selected != PhoneTab.LIBRARY) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
+            }
+        }
+        BarItem(Icons.Rounded.Search, t("Search"), false, "tab_search") { nav.push(Screen.Search) }
+        BarItem(Icons.Rounded.Settings, t("Settings"), false, "tab_settings") { nav.push(Screen.Settings) }
+    }
+}
+
+@Composable
+private fun BarItem(icon: ImageVector, label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+    FocusSurface(onClick = onClick, modifier = Modifier.testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(icon, contentDescription = null, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
+            Text(label, maxLines = 1, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+        }
+    }
+}
+
+/**
+ * The groups as a row of chips to swipe through; the selected one is filled. With several playlists the row starts with
+ * the active one's name, a tap lists them all ([onPlaylists], GitHub #70), and the "Playlist: …" chips at the end go.
+ */
+@Composable
+fun GroupChips(
+    all: List<GroupEntry>, selected: Category, onPick: (Category) -> Unit, onSwitch: (PlaylistEntity) -> Unit,
+    playlistName: String? = null, onPlaylists: (() -> Unit)? = null,
+) {
+    val entries = if (onPlaylists != null) all.filter { it !is GroupEntry.SwitchPlaylist } else all
+    val counts = app.dayiplayer.ui.player.groupCountsShown()
+    val state = rememberLazyListState()
+    val selectedIndex = entries.indexOfFirst { it is GroupEntry.Pick && it.category == selected }
+    // Report #156: Compose can throw "entered drag with non-zero pending scroll" here; the row just stays where it is.
+    LaunchedEffect(selectedIndex) { if (selectedIndex > 0) runCatching { state.animateScrollToItem((selectedIndex - 1).coerceAtLeast(0)) } }
+    var listOpen by remember { mutableStateOf(false) }
+    // Beside the row, not in it: the phone's sheet is drawn in the layout, and inside the row it would be squeezed to nothing.
+    if (listOpen) GroupsSheet(entries, selected, counts, { listOpen = false; onPick(it) }, { listOpen = false; onSwitch(it) }) { listOpen = false }
+    Row(Modifier.fillMaxWidth().background(Tokens.Background), verticalAlignment = Alignment.CenterVertically) {
+        // Pinned before the groups: scrolling them to the open group never hides it.
+        if (onPlaylists != null) {
+            val name = playlistName ?: t("Playlists")
+            Pill((if (name.length > 16) name.take(15) + "…" else name) + "  ▾", false, Modifier.padding(start = 12.dp).testTag("phone_playlist_chip"), onPlaylists)
+        }
+        // Report #151, owner 11 Dec: with 200+ groups swiping is a chore; Groups lists them all, with a search.
+        FocusSurface(
+            onClick = { listOpen = true },
+            modifier = Modifier.padding(start = 12.dp).height(48.dp).border(1.dp, Tokens.Raised, Tokens.PillShape).testTag("phone_groups_list"),
+            container = Color.Transparent, shape = Tokens.PillShape, scale = 1f,
+        ) {
+            Row(Modifier.align(Alignment.Center).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(Icons.AutoMirrored.Rounded.List, contentDescription = null, tint = Tokens.Text, modifier = Modifier.size(20.dp))
+                Text(t("Groups"), maxLines = 1, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+            }
+        }
+        LazyRow(
+            state = state,
+            modifier = Modifier.weight(1f).testTag("phone_group_chips"),
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            itemsIndexed(entries) { i, e ->
+                val isSelected = i == selectedIndex
+                val label = when (e) {
+                    is GroupEntry.Pick -> e.label + (e.count?.takeIf { counts }?.let { "  $it" } ?: "")
+                    is GroupEntry.SwitchPlaylist -> tf("Playlist: %s", e.playlist.name)
+                }
+                Pill(label, isSelected) { when (e) { is GroupEntry.Pick -> onPick(e.category); is GroupEntry.SwitchPlaylist -> onSwitch(e.playlist) } }
+            }
+        }
+    }
+}
+
+/** The phone's playlist chooser (GitHub #70): every enabled playlist, the active one ticked. */
+@Composable
+fun PlaylistPicker(playlists: List<PlaylistEntity>, activeId: Long?, onPick: (PlaylistEntity) -> Unit, onDismiss: () -> Unit) {
+    app.dayiplayer.ui.player.ChoiceDialog(
+        t("Playlists"),
+        playlists.filter { it.enabled }.map { p -> app.dayiplayer.ui.player.Choice(p.name, p.id == activeId) { onDismiss(); if (p.id != activeId) onPick(p) } },
+        tag = "playlist_picker", onDismiss = onDismiss,
+    )
+}
+
+/** A chip; the selected one is filled. */
+@Composable
+private fun Pill(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    FocusSurface(
+        onClick = onClick,
+        modifier = modifier.height(48.dp).then(if (selected) Modifier else Modifier.border(1.dp, Tokens.Raised, Tokens.PillShape)), // 48 dp: the touch-target minimum
+        container = if (selected) Tokens.Cyan else Color.Transparent,
+        shape = Tokens.PillShape,
+        scale = 1f,
+    ) {
+        Text(
+            label, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.align(Alignment.Center).padding(horizontal = 16.dp),
+            style = TextStyle(color = if (selected) Tokens.Background else Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold),
+        )
+    }
+}
+
+/** Channels · This channel · TV guide: what the Live screen shows below the video. */
+@Composable
+fun ViewChips(selected: PhoneView, guide: Boolean = true) {
+    Row(Modifier.fillMaxWidth().background(Tokens.Background).padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((view, label, tag) in listOf(
+            Triple(PhoneView.CHANNELS, t("Channels"), "phone_view_channels"),
+            Triple(PhoneView.PROGRAMMES, t("This channel"), "phone_view_programmes"),
+            Triple(PhoneView.GUIDE, t("TV guide"), "phone_view_guide").takeIf { guide || selected == PhoneView.GUIDE },
+        ).filterNotNull()) {
+            Pill(label, view == selected, Modifier.testTag(tag)) { if (view == PhoneView.PROGRAMMES) PhoneHomeView.showProgrammes(null) else PhoneHomeView.current = view }
+        }
+    }
+}
+
+/** Every group one under the other, with a search at the top, in a sheet over most of the screen (report #151). */
+@Composable
+private fun GroupsSheet(
+    entries: List<GroupEntry>, selected: Category, counts: Boolean,
+    onPick: (Category) -> Unit, onSwitch: (PlaylistEntity) -> Unit, onDismiss: () -> Unit,
+) {
+    var query by remember { mutableStateOf("") }
+    fun label(e: GroupEntry) = when (e) {
+        is GroupEntry.Pick -> e.label
+        is GroupEntry.SwitchPlaylist -> tf("Playlist: %s", e.playlist.name)
+    }
+    val shown = remember(entries, query) { entries.filter { query.isBlank() || label(it).contains(query.trim(), ignoreCase = true) } }
+    // Its own window over the whole screen: drawn in the list below the video, it covered only half the screen.
+    androidx.compose.ui.window.Dialog(onDismiss, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    app.dayiplayer.ui.components.BottomSheet(onDismiss, "phone_groups_dialog") {
+        Column(Modifier.fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(t("Groups"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
+            app.dayiplayer.ui.components.TvTextField(
+                t("Search"), query, { query = it }, tag = "phone_groups_search",
+                keyboardType = androidx.compose.ui.text.input.KeyboardType.Text, imeAction = androidx.compose.ui.text.input.ImeAction.Search, clearable = true,
+            )
+            if (shown.isEmpty()) Text(tf("Nothing found for “%s”", query.trim()), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
+            androidx.compose.foundation.lazy.LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                items(shown.size) { i ->
+                    val e = shown[i]
+                    val isSelected = e is GroupEntry.Pick && e.category == selected
+                    val count = (e as? GroupEntry.Pick)?.count?.takeIf { counts }
+                    FocusSurface(
+                        onClick = { when (e) { is GroupEntry.Pick -> onPick(e.category); is GroupEntry.SwitchPlaylist -> onSwitch(e.playlist) } },
+                        modifier = Modifier.fillMaxWidth().testTag("choice_${label(e)}"),
+                        scale = 1f,
+                    ) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(label(e), modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                style = TextStyle(color = if (isSelected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal))
+                            count?.let { Text("$it", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
+                            if (isSelected) Text("  ✓", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.Bold))
+                        }
+                    }
+                }
+            }
+        }
+    }
+    }
+}

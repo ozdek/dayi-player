@@ -1,14 +1,14 @@
 # Changelog
 
-All notable changes to Tiviate. Versions follow `versionName` in `app/build.gradle.kts`.
+All notable changes to Dayi Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
 ## 0.8.8 — 2026-12-11
 
 ### Fixed
-- **Crashes in 0.8.7** (reports): restoring a backup from a file on a Fire TV (it has no file picker; Tiviate now says
+- **Crashes in 0.8.7** (reports): restoring a backup from a file on a Fire TV (it has no file picker; Dayi Player now says
   so), the volume swipe on an Android 17 Samsung, and a list scrolling to the open group on a Huawei phone.
 - **"Back to live" left the remote doing nothing** (#82): the focus now goes to Play/Pause.
-- **HD channels without sound** (TOX3 box): when an HLS playlist names only its video, Tiviate reads the stream itself
+- **HD channels without sound** (TOX3 box): when an HLS playlist names only its video, Dayi Player reads the stream itself
   once and finds the sound.
 - **A playlist file on a USB drive** (report #154): Add playlist → Local file has **Browse folders (USB drives)**, and
   the folder browser reaches the drives.
@@ -27,7 +27,7 @@ All notable changes to Tiviate. Versions follow `versionName` in `app/build.grad
 ### Added
 - **Sync between devices** (Settings → Sync; Reddit): your playlists, favorites, groups, watch progress and settings
   stay the same on your devices, without an account with us. Four ways: **the same Wi-Fi** (no server: pick the other
-  device and type the code it shows), **your own Google Drive** (a hidden folder only Tiviate sees; it needs your own
+  device and type the code it shows), **your own Google Drive** (a hidden folder only Dayi Player sees; it needs your own
   free key, see docs/API_KEYS.md), **WebDAV** (Nextcloud, ownCloud, a NAS) or **a folder** another app keeps the same
   (Syncthing, Dropbox, a USB drive). It syncs by itself when the app opens and when you leave it, or with Sync now.
   What changed on one device goes to the other; a change on each device to different things (a favorite here, a
@@ -62,7 +62,7 @@ All notable changes to Tiviate. Versions follow `versionName` in `app/build.grad
 
 ### Fixed
 - **Picture froze while the sound went on** on Android 14 TVs that switch their refresh rate by themselves (QMS, e.g.
-  Google TV Streamer; Reddit): Tiviate asks the TV for the video's frame rate only with Settings → Playback → Match
+  Google TV Streamer; Reddit): Dayi Player asks the TV for the video's frame rate only with Settings → Playback → Match
   refresh rate on.
 - **An empty group trapped the remote** (Reddit): in an empty group (Catch-up without archives, Favorites before the
   first one), Left and OK lead back to the groups. Catch-up only shows when a channel has an archive, and a saved empty
@@ -94,11 +94,11 @@ All notable changes to Tiviate. Versions follow `versionName` in `app/build.grad
 ## 0.8.4 — 2026-12-08
 
 ### Fixed
-- **A channel with an rtsp:// link closed Tiviate** (crash report): such channels now play. A link of a kind Tiviate
+- **A channel with an rtsp:// link closed Dayi Player** (crash report): such channels now play. A link of a kind Dayi Player
   can't play shows "This device can't play this channel" instead of closing the app.
 - **Search**: Down goes through every channel found, moving on to the next column by itself (Right still jumps a column;
   #52).
-- **"Play the last channel when Tiviate opens"** played the playlist's first channel when the last one was a favourite
+- **"Play the last channel when Dayi Player opens"** played the playlist's first channel when the last one was a favourite
   from another playlist; it plays that channel again (#70).
 - **Multi-view**: Back in a tile's channel list goes up to the playlist's groups (with their channel counts), then to your
   playlists, so a channel from another playlist is quick to find (Reddit).
@@ -133,26 +133,26 @@ All notable changes to Tiviate. Versions follow `versionName` in `app/build.grad
   the guide's programmes follow, it says "Searching…" meanwhile, and the guide is read once instead of three times.
   The archive part of the results now lists a programme's latest airings first.
 - **Back up now failed on some TVs** with "Unknown URL content://media/external/downloads": those TVs don't let apps
-  save in Download, so the backup goes to Tiviate's own folder, says so, and is offered for Restore (Reddit).
+  save in Download, so the backup goes to Dayi Player's own folder, says so, and is offered for Restore (Reddit).
 - **Settings**: Left from a section's settings returns to that section, not the one beside it (Reddit).
 - **Organise from your phone on TVs**: the panel opened below the screen and Down couldn't reach its code; it now
   scrolls into view (Reddit).
 - **Settings with the channel playing** opens in one go: the switches no longer flip as it opens and the picture no
   longer shows through for a moment (Reddit).
 - **An archive the server ignores** (Markíza, #31): when a channel's server answers an archive request with live TV,
-  Tiviate tries the programme's next link, then plays the channel live and says there's no archive for it.
+  Dayi Player tries the programme's next link, then plays the channel live and says there's no archive for it.
 - **Phones: Send a report to the developer** opened a see-through sliver of a sheet; it opens the whole sheet.
 - **Rewind live TV made some channels silent**: a channel that sends its sound as separate audio lists (HD sports
   channels with several languages) was kept without them, so it had no sound and no language to pick. Such a channel
   now plays as usual, with its sound and languages (TOX3 reports). A recording of one is refused with the reason
   instead of being saved without sound.
 - **A channel that stopped for a moment**: when a channel that was playing answers "not found" for a few seconds,
-  Tiviate keeps reconnecting for about 30 seconds instead of 4 before it shows the error (TOX3 report).
+  Dayi Player keeps reconnecting for about 30 seconds instead of 4 before it shows the error (TOX3 report).
 - **Send logs**: the share screen can show the log's preview again.
 
 ### Added
 - **Back in the TV guide returns to the channel** (Settings → General, off by default; #63): Back then goes between
-  the channel and the TV guide, and Exit Tiviate in the options leaves the app.
+  the channel and the TV guide, and Exit Dayi Player in the options leaves the app.
 - **Air mouse and other pointers on TV boxes** (TOX3 report): in the TV guide a click picks a programme and a second
   click plays it, dragging moves through time, and the TV guide / This channel tabs and that list take clicks; a click
   on a text field (playlist address, login, Search) starts typing.
@@ -162,15 +162,15 @@ All notable changes to Tiviate. Versions follow `versionName` in `app/build.grad
 
 ## 0.8.1 — 2026-12-07
 
-Fixes from the first crash reports sent by Tiviate itself (113 reports in two days).
+Fixes from the first crash reports sent by Dayi Player itself (113 reports in two days).
 
 ### Fixed
-- **Holding Up or Down in the TV guide closed Tiviate** when the group had no channels (an empty Favorites, the
+- **Holding Up or Down in the TV guide closed Dayi Player** when the group had no channels (an empty Favorites, the
   Catch-up group with no archive channels) or was still loading. This one crash was 95 of the 106 crash reports.
-- **Rewind live TV closed Tiviate** on channels that send stream tables longer than their packet (Xiaomi MiTV, AZW
+- **Rewind live TV closed Dayi Player** on channels that send stream tables longer than their packet (Xiaomi MiTV, AZW
   GTKing and others); such a table is now skipped.
-- A very long channel list (9,000+ channels) could close Tiviate while the guide updated; the list is now read in one go.
-- A full device no longer closes Tiviate when a setting can't be saved.
+- A very long channel list (9,000+ channels) could close Dayi Player while the guide updated; the list is now read in one go.
+- A full device no longer closes Dayi Player when a setting can't be saved.
 - An empty crash record no longer sends a crash report with nothing in it.
 - **Tunneled playback**: changing the audio or video track no longer breaks playback; the stream restarts where it
   was with the new track (Reddit).
@@ -178,7 +178,7 @@ Fixes from the first crash reports sent by Tiviate itself (113 reports in two da
 - **Search on TVs**: the field filled the whole screen in 0.8.0 and hid the results; it's one line again (#52).
 - **The question after a crash** (and other choice dialogs) keeps the remote on slow TVs, where the guide behind it
   could take the focus and leave nothing highlighted (#67).
-- **Exit Tiviate** is in the options on every screen size: a car box with a small screen counted as a phone and only
+- **Exit Dayi Player** is in the options on every screen size: a car box with a small screen counted as a phone and only
   had Exit fullscreen (discussion #43).
 - Phones: opening on the playing channel scrolls on the screen's own thread (#68, thanks @yuxi1989).
 
@@ -190,9 +190,9 @@ Fixes from the first crash reports sent by Tiviate itself (113 reports in two da
 
 ### Added
 - **Send a report to the developer** (Settings → About): what happened, in your words, goes to the developer with
-  Tiviate's own recent events, so problems can be fixed without attaching logs. After a crash, the same choice is
+  Dayi Player's own recent events, so problems can be fixed without attaching logs. After a crash, the same choice is
   offered. **Send crash and problem reports automatically** (off until you turn it on) sends crashes, and problems
-  Tiviate notices itself (a stream it can't decode, a broken search index; at most one a day), without asking. What a
+  Dayi Player notices itself (a stream it can't decode, a broken search index; at most one a day), without asking. What a
   report holds and where it goes: [PRIVACY.md](PRIVACY.md). The relay that files reports is in `report-relay/`.
 - **Closed captions (CC)** on live channels: captions carried inside the video are offered in **Subtitles** even when
   the stream doesn't announce them. They stay off until chosen (**Turn on for all channels** keeps them on) (Reddit).
@@ -214,7 +214,7 @@ Fixes from the first crash reports sent by Tiviate itself (113 reports in two da
 - **Back in the TV guide opened while watching** (Right, the Guide key or the Archive card) returns to the video
   instead of asking to exit; backing out of the video into the guide still leaves with two Backs (#63).
 - **Subtitles** on a channel without any say so, instead of showing a lone "Off" (Reddit).
-- **Archive**: when the first link for a programme is refused (HTTP 403, a server that can't be reached), Tiviate tries
+- **Archive**: when the first link for a programme is refused (HTTP 403, a server that can't be reached), Dayi Player tries
   the programme's other links before giving up; before, a refusal stopped there (#31).
 - **Catch-up**: the "on now" progress line no longer shows next to the archive's seek bar (#57), and an archive link
   with `playseek=` is no longer swapped to `.ts`, which some servers refuse (#58).
@@ -222,7 +222,7 @@ Fixes from the first crash reports sent by Tiviate itself (113 reports in two da
 ## 0.7.9 — 2026-12-05
 
 ### Fixed
-- **Archive closed Tiviate on Android 7 boxes** (Amlogic TX9S, Formuler Z8 Pro): the archive links and the seek bar
+- **Archive closed Dayi Player on Android 7 boxes** (Amlogic TX9S, Formuler Z8 Pro): the archive links and the seek bar
   used `java.time`, which Android only has from version 8. They use Android 7's own time classes now. The same went
   for **ClearKey** channels (`java.util.Base64`). A test now fails if app code uses either again (#55).
 
@@ -248,7 +248,7 @@ Fixes from the first crash reports sent by Tiviate itself (113 reports in two da
 - **Movies & Series**: Left (also on the Movies tab) opens the menu (Search, TV, Sports, Movies & Series, Recordings,
   Settings) beside the groups, as in the TV guide; Back from Movies & Series returns to that menu, and a remote button
   can open Movies & Series (Settings → Remote buttons). From a viewer's email.
-- **Tiviate keeps its own event log** for bug reports: what played, the archive links it tried and the servers'
+- **Dayi Player keeps its own event log** for bug reports: what played, the archive links it tried and the servers'
   answers, playlist and guide updates, errors (logins and links taken out). **Send logs** includes it: a phone's system
   log kept only minutes of other apps' noise (#31).
 - **Send a report to the developer** (Settings → About) and a question after a crash, with an opt-in **Send crash
@@ -285,9 +285,9 @@ Fixes from the first crash reports sent by Tiviate itself (113 reports in two da
 ## 0.7.5 — 2026-12-04
 
 ### Added
-- **Sort favorites** (Settings → Playlists): My order, Name or Number (r/Tiviate).
+- **Sort favorites** (Settings → Playlists): My order, Name or Number (r/DayiPlayer).
 - **Number favorites 1, 2, 3…** (Settings → Playlists, off by default): in Favorites the list counts from 1 and the
-  remote's number keys pick from it (r/Tiviate).
+  remote's number keys pick from it (r/DayiPlayer).
 
 ### Changed
 - **Moving through the groups** (channel list and TV guide) is smooth: a group's channels load once you stop on it for a
@@ -296,16 +296,16 @@ Fixes from the first crash reports sent by Tiviate itself (113 reports in two da
   Sports opened in the guide it went back to the guide.
 - Phones: **one tap on the video opens the full menu** with the programme on now, Channels, TV guide and a new
   **Exit fullscreen** card, instead of a small row of buttons first (#48).
-- TVs: the options open with **Channels, TV guide and a new Exit Tiviate card** in view (the row no longer starts
+- TVs: the options open with **Channels, TV guide and a new Exit Dayi Player card** in view (the row no longer starts
   scrolled past them); Exit also gives touch screens in the TV layout a way out (#48, discussion #43).
 - **Update guide now** shows how far it is (a percentage, or the programmes read so far) and keeps showing it when you
   leave Settings and come back, instead of offering to start another update (#44).
 
 ### Fixed
-- Turning on **Match guides more loosely** or **Match guides by channel id only** no longer closes Tiviate (#50).
+- Turning on **Match guides more loosely** or **Match guides by channel id only** no longer closes Dayi Player (#50).
 - **Restoring a backup** no longer waits for every guide to download: the channels come back, the screens restart, and
   the guides and Movies & Series load in the background. Back closes the restore question on a TV, a restore cut short
-  loads the playlists at the next start, and reopening Tiviate from Recents no longer asks again (#45).
+  loads the playlists at the next start, and reopening Dayi Player from Recents no longer asks again (#45).
 - **Movies & Series**: a focused poster no longer pushes its row's name under the featured title (#49).
 - Rows of cards (Movies & Series, Sports, Search, film and person pages) no longer cut off the edge of the focused card.
 - Android 9 TVs (Fire TV, Mi Box): a series with very many episodes no longer fails to show where you stopped in them
@@ -317,10 +317,10 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 
 ### Added
 - **Profiles** (Settings → Profiles): each person's own favourites, recent channels, Continue watching, My list and
-  followed teams; *Who's watching?* when Tiviate starts and from the side menu. A **kids profile** shows only the
+  followed teams; *Who's watching?* when Dayi Player starts and from the side menu. A **kids profile** shows only the
   groups you choose, everywhere, and needs the PIN to leave it or to open anything but live TV, the guide, Search
   and Sports.
-- **Rewind live TV** on any channel (Settings → Playback; keep 15, 30, 60 or 120 minutes): Tiviate keeps the stream
+- **Rewind live TV** on any channel (Settings → Playback; keep 15, 30, 60 or 120 minutes): Dayi Player keeps the stream
   on the device while you watch, so you can pause and go back even where the provider has no archive.
 - **Organise from your phone** (Settings → Playlists): hide, rename and move groups and channels, favourite channels
   and add a guide link from a phone on the same Wi-Fi with the TV's code; **copy the setup to another TV** (backup
@@ -350,7 +350,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
   only by its `tvg-id`, never by its name (#19).
 - **Try catch-up even when the playlist says nothing about it** (Settings → Playback, off): many servers keep an archive
   anyway; the guide's ↺, *This channel* and *Archive* follow it (yuxi1989, #39).
-- Phones: **Play the last channel when Tiviate opens** (Settings → General, off) resumes it upright, below the list
+- Phones: **Play the last channel when Dayi Player opens** (Settings → General, off) resumes it upright, below the list
   (#42).
 
 ### Changed
@@ -358,7 +358,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 
 ### Fixed
 - **Match refresh rate** now works on live MPEG-TS channels, which don't state their frame rate (Mi Box S, Reddit):
-  Tiviate measures it from the frames, also on boxes that drop frames.
+  Dayi Player measures it from the frames, also on boxes that drop frames.
 - Going back in a short live rewind window jumped to live instead.
 - CH± and the number keys no longer change the channel behind the channel menu (yuxi1989, #34).
 - **The options menu and the channel list hide after 10 s** without a key by default (Settings → Appearance can keep them
@@ -420,7 +420,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 - On slow TV boxes a menu that slides in (the channel menu) takes the focus reliably (thanks to PR #22).
 
 ### Added
-- **Remote buttons**: Rewind and Fast forward can get their own action, and any button can **Exit Tiviate**.
+- **Remote buttons**: Rewind and Fast forward can get their own action, and any button can **Exit Dayi Player**.
 - **Restore a backup** on the first screen, after a reinstall or on a new TV (GitHub discussion #15).
 - **Extra large** text and **Bigger channel logos** (Settings → Appearance), for reading from the sofa (discussion #20).
 - Sports: Eredivisie, Belgian Pro League, Süper Lig and Saudi Pro League.
@@ -430,9 +430,9 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 ## 0.7.0 — 2026-11-30
 
 ### Added
-- **Keep playing in the background** (phones and tablets; Settings → Playback, off by default): leaving Tiviate or
+- **Keep playing in the background** (phones and tablets; Settings → Playback, off by default): leaving Dayi Player or
   turning the screen off keeps the sound playing, with play/pause and stop in a media notification. Opening
-  Tiviate brings the picture back. Not on TVs.
+  Dayi Player brings the picture back. Not on TVs.
 - **Remote buttons** (Settings → Remote buttons): give the remote's extra keys (colour keys, Menu, Info, Guide, Record,
   Bookmark, Subtitles, Audio and more) your own action in fullscreen; Restore defaults puts them back.
 - **Loading spinner on/off** and **Allow recording on/off** (removes Record from the player options and the guide).
@@ -455,7 +455,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 - **Playback**: prefer the software audio decoder, an audio passthrough switch (on as before; turn it off if a soundbar
   gives no sound), and a UDP proxy (udpxy) for udp:// and rtp:// channels.
 - **Send logs** (Settings → About) for bug reports: links are cut down to their server name and logins are taken out.
-- Opening a Tiviate backup from a file manager offers to restore it (the PIN first when Settings are locked).
+- Opening a Dayi Player backup from a file manager offers to restore it (the PIN first when Settings are locked).
 - Clear picture cache (Settings → Appearance).
 
 ### Changed
@@ -481,7 +481,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 
 ### Fixed
 - **Series stayed empty** with some providers (XUI.one panels, for example), with the message "Expected a name but
-  was STRING at path $[0].release_date". They send a series' year under two names, and Tiviate stopped reading the
+  was STRING at path $[0].release_date". They send a series' year under two names, and Dayi Player stopped reading the
   list at the second one.
 - **Films showed no description, cast or year** with the same providers, which send the plot and the cast under two
   names each. Series pages and episodes had the same problem.
@@ -497,7 +497,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 
 ### Fixed
 - Posters and backdrops loaded slowly with providers whose pictures are only on http: each one waited for a
-  secure (https) attempt first. Tiviate now learns which servers answer over http.
+  secure (https) attempt first. Dayi Player now learns which servers answer over http.
 
 ## 0.6.0 — 2026-11-29
 
@@ -508,7 +508,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
     results for yesterday, today and tomorrow in the leagues you pick, with the channels that show each game
     (*SHOWING IT* when your guide names both teams, *MAYBE* otherwise). Hold OK on a game to follow a team: its games
     come first, under **My teams**.
-- **Play from another playlist**: when a channel can't play, Tiviate plays the same channel from one of your other
+- **Play from another playlist**: when a channel can't play, Dayi Player plays the same channel from one of your other
   playlists and says so ("Playing from …"). The channel list stays where it was. Settings → Playback can turn it off.
 - **Multi-view counts your connections**: a tile no longer opens a stream that your provider account has no room
   for. It plays the channel from another playlist, or says the account is full.
@@ -520,11 +520,11 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 - **Hide Movies & Series groups**: *Manage groups* is first in the groups (Left on the TV), with Hide all and Show
   all. Hidden groups leave the rows, the lists and search; your lists keep their titles.
 - **App icon**: Settings → Appearance → App icon, eight to choose from (Classic, TV, Retro TV, Play, Satellite,
-  Mono, Blue, Dark). The new icon shows once you leave Tiviate.
+  Mono, Blue, Dark). The new icon shows once you leave Dayi Player.
 - **Movies & Series on the TV: Left opens the groups**, as in Live TV; OK opens one.
 - **Hold OK on a group** (the guide's groups, or the categories in the player) for its menu: rename, hide, lock,
   sort, Manage groups (#14).
-- **Support Tiviate**: Settings → About shows PayPal and UPI QR codes on the TV (buttons on phones).
+- **Support Dayi Player**: Settings → About shows PayPal and UPI QR codes on the TV (buttons on phones).
 
 ### Fixed
 - **Holding OK** on a channel opened its menu, and letting go picked the menu's first item (Add to favorites), so
@@ -617,14 +617,14 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
   fit, and the last one got no room for its name. The list now scrolls to whichever section is selected.
 
 ### Also
-- A 60-second video shows Tiviate: on the [website](https://amitk2108.github.io/tiviate/#video) and at the top of the
+- A 60-second video shows Dayi Player: on the [website](https://ozdek.github.io/dayi-player/#video) and at the top of the
   README.
 
 ## 0.5.6 — 2026-11-24
 
 ### Fixed: guide gone after an update (GitHub issue #9)
 - When several guides know a channel, the one with programmes for it now wins over one that only names it. Since
-  0.5.2 Tiviate reads every guide link a playlist lists; a playlist's own guides come first, so one that named the
+  0.5.2 Dayi Player reads every guide link a playlist lists; a playlist's own guides come first, so one that named the
   channel but had no programmes could take it from the guide you added ("No EPG", channel logos gone).
 
 ### Fixed: archives and doubled programmes (GitHub issue #7)
@@ -674,14 +674,14 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 
 ### Fixed: programme archives, part 2 (GitHub issue #4)
 - Channel names in **Cyrillic, Greek and other alphabets** find their programmes in the guide when the playlist has
-  no `tvg-id`. Before, Tiviate only compared Latin letters, so every "… HD" name looked the same ("НТВ HD" showed
+  no `tvg-id`. Before, Dayi Player only compared Latin letters, so every "… HD" name looked the same ("НТВ HD" showed
   another channel's programmes, or none).
 - New setting, off by default: **Settings → Remote control → Left goes back to aired programmes**. In the TV guide,
   on channels with an archive, Left then moves to programmes you can watch again (↺); hold Left for the groups.
   Without it, hold Left or press Rewind to go back in time, as before.
 
 ### Fixed: playlists with several guide links
-- When a playlist's header lists several guide links (`x-tvg-url="a, b, c"`), Tiviate now reads all of them, each
+- When a playlist's header lists several guide links (`x-tvg-url="a, b, c"`), Dayi Player now reads all of them, each
   channel's programmes once. Before, only the first link was read: the Free-TV playlist, for example, got
   programmes for its Albanian channels only. A link that fails no longer stops the others.
 
@@ -689,7 +689,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 
 ### Fixed: programme archives (GitHub issue #4)
 - **Flussonic** archives (`catchup="flussonic"` or `"fs"`) play whatever the channel's link looks like. Servers name
-  their archive links differently, so when one is refused Tiviate tries the next.
+  their archive links differently, so when one is refused Dayi Player tries the next.
 - The guide goes back **as far as the archive does** (`catchup-days`, up to 14 days) instead of one day.
 - Programmes that aired **stay in the guide** after a refresh, also when the provider's guide no longer lists them.
 - **Past half hours without programme information** can be played from the archive too.
@@ -705,8 +705,8 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
     (`kid:key`, several separated by commas, or JSON)
   - `inputstream.adaptive.manifest_type=mpd` for DASH links without ".mpd"; `inputstream.adaptive.drm_legacy` works too
 - **DASH (.mpd)** streams play, with or without DRM.
-- When a channel's licence or keys are refused, Tiviate says so clearly instead of "Playback stopped".
-- Tiviate unlocks channels only the way the playlist says (the provider's licence server or its keys), through
+- When a channel's licence or keys are refused, Dayi Player says so clearly instead of "Playback stopped".
+- Dayi Player unlocks channels only the way the playlist says (the provider's licence server or its keys), through
   Android's own DRM; nothing is bypassed.
 
 ### Good to know
@@ -718,7 +718,7 @@ Everything new is **off until you turn it on** in Settings (or is a new choice i
 - Menus and choices now open as **bottom sheets**: the long-press menu on a channel, the player's choices (audio,
   subtitles, display, sleep timer…), rename and group dialogs, the PIN pad, reminders and the update offer.
   Drag the handle down, tap above the sheet or press Back to close it.
-- **Fixed**: Back on the long-press menu closed Tiviate instead of the menu.
+- **Fixed**: Back on the long-press menu closed Dayi Player instead of the menu.
 - The phone's long-press menu starts with the channel (Search and Settings are in the bottom bar).
 
 TVs are unchanged.
@@ -738,7 +738,7 @@ TVs are unchanged.
 - **Parental control**: a PIN locks the channels and groups you choose (long-press → *Lock*), and Settings if you
   want. Settings → Parental control.
 - **Reminders**: *Remind me* on programmes still to come (guide menu, a phone's programme card, Search); when it
-  starts, Tiviate offers to switch to it.
+  starts, Dayi Player offers to switch to it.
 - **Search** now also finds programmes later this week and ones you can still watch from the archive.
 - **TV guide time offset** for guides in the wrong time zone: Settings → TV guide → a source → −1 h / +1 h.
 
@@ -749,9 +749,9 @@ TVs are unchanged.
 
 ### Added: channels on the Android TV home screen (GitHub issue #2)
 - Your Favorites and Recent channels now appear as rows on the Android TV home screen (Android 8.0 and newer).
-  Pick a channel there and Tiviate opens fullscreen on it.
+  Pick a channel there and Dayi Player opens fullscreen on it.
 - The Favorites row is added by itself. Android TV lets an app add only one row automatically, so turn on the
-  Recent row once: home screen → Customize channels → Tiviate → Recent.
+  Recent row once: home screen → Customize channels → Dayi Player → Recent.
 - The rows follow the active playlist and update as you add favourites and watch channels.
 - Fire TV and phones have no such rows, so nothing changes there.
 
@@ -784,7 +784,7 @@ TVs are unchanged.
 ## 0.3.0 — 2026-11-19
 
 ### Added: phones and tablets (GitHub issue #1)
-- Tiviate now works with touch. Taps, long-presses and scrolling work on every screen, with haptic feedback.
+- Dayi Player now works with touch. Taps, long-presses and scrolling work on every screen, with haptic feedback.
 - The right layout is picked automatically: TV, phone or tablet, and again whenever the device is turned.
 - Phones held upright: the video on top, what's on now, the groups as chips, the channel list, and a bottom
   bar with Live, TV guide, Search and Settings. Turn the phone (or tap Fullscreen) for fullscreen video.
@@ -804,7 +804,7 @@ TVs are unchanged.
 ### Added (requested by viewers)
 - Settings → Remote control → Left / Right change channel: Left and Right switch to the previous and next
   channel while watching. The channel list and groups are then on OK → Channels. Off by default.
-- Settings → General → Show the TV guide: turn it off and Tiviate opens fullscreen, Right and the Guide key
+- Settings → General → Show the TV guide: turn it off and Dayi Player opens fullscreen, Right and the Guide key
   open the channel list, the TV guide card is hidden and Back leaves the app. On by default.
 
 ### Changed
@@ -875,7 +875,7 @@ TVs are unchanged.
 - Updates inside the app from GitHub Releases: daily check (can be turned off), "Check for updates" in About,
   download with progress, install; "Later" skips that version. Fire TV gets a hint for allowing installs.
 - Backup and restore (Settings → Other): playlists with logins, favorites, recent, own groups, channel choices,
-  guide links and settings, saved to `Download/Tiviate`; restore from the list or any file.
+  guide links and settings, saved to `Download/Dayi Player`; restore from the list or any file.
 - Automatic TS ↔ HLS fallback when a channel fails, remembered per channel for the session.
 - Baseline profile: cold start on a Fire TV went from about 0.69 s to about 0.49 s.
 
@@ -884,7 +884,7 @@ TVs are unchanged.
 
 ## 0.1.0 — 2026-10-24
 
-First public release, by Amit Kumar.
+First public release, by Amit Kumar. Fork: Dayi Player by ozdek.
 
 ### Playback
 - Media3 engine with hardware decoding, software fallback, auto-reconnect and clear error messages.

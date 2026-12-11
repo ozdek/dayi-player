@@ -9,20 +9,20 @@ plugins {
 
 android {
     sourceSets["androidTest"].assets.srcDir("$projectDir/schemas")
-    namespace = "app.tiviate"
+    namespace = "app.dayiplayer"
     compileSdk = 36
 
     // Google Play builds (-Pplay) are TVphile: the same code under Play's own name, icon (src/play/res) and package
     // (com.amitdevstudio.couchwave, kept from its first name, Couchwave TV), targeting Android 16 as new Play apps must.
     val play = project.hasProperty("play")
     defaultConfig {
-        applicationId = if (play) "com.amitdevstudio.couchwave" else "app.tiviate"
+        applicationId = if (play) "com.amitdevstudio.couchwave" else "app.dayiplayer"
         minSdk = 24
         targetSdk = if (play) 36 else 35
         versionCode = 47
         versionName = if (play) "1.2.1" else "0.8.8"
-        resValue("string", "app_name", if (play) "TVphile" else "Tiviate")
-        testInstrumentationRunner = "app.tiviate.TiviateTestRunner"
+        resValue("string", "app_name", if (play) "TVphile" else "Dayi Player")
+        testInstrumentationRunner = "app.dayiplayer.DayiPlayerTestRunner"
         // Each instrumented test runs in a fresh process with cleared app data.
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
         // F-Droid builds (-Pfdroid) leave updates to F-Droid: no GitHub check and no install permission.
@@ -33,7 +33,7 @@ android {
     if (project.hasProperty("fdroid")) sourceSets["release"].manifest.srcFile("src/fdroid/AndroidManifest.xml")
     if (play) {
         sourceSets["release"].manifest.srcFile("src/play/AndroidManifest.xml")
-        // Build types' resources win over main's: TVphile's icon and banner replace Tiviate's.
+        // Build types' resources win over main's: TVphile's icon and banner replace Dayi Player's.
         listOf("debug", "release").forEach { sourceSets[it].res.srcDir("src/play/res") }
     }
 

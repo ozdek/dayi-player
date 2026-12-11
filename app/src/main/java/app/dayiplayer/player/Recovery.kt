@@ -1,0 +1,229 @@
+package app.dayiplayer.player
+
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.PlaybackException
+
+/** Exponential backoff for reconnecting a failed stream: 1, 2, 4, 8, 16 s, then give up. */
+class RetryPolicy(private val delaysMs: List<Long> = listOf(1_000, 2_000, 4_000, 8_000, 16_000)) {
+    fun nextDelay(attempt: Int): Long? = delaysMs.getOrNull(attempt)
+
+    companion object {
+        /**
+         * Slower, longer schedule (~83 s) for "account busy" refusals: the stream is fine, another
+         * session holds the account's only connection and usually frees it within a minute.
+         */
+        fun accountBusy() = RetryPolicy(listOf(3_000, 5_000, 8_000, 10_000, 12_000, 15_000, 15_000, 15_000))
+    }
+}
+
+/**
+ * Why a channel isn't playing, in words a viewer understands. Each issue carries its own retry
+ * schedule: an account busy elsewhere is worth waiting for; a channel that's down at the provider is not.
+ */
+enum class PlaybackIssue(val title: String, val body: String, val retry: RetryPolicy, val longRetry: Boolean = false) {
+    CHANNEL_UNAVAILABLE(
+        "This channel isn't available right now",
+        "Your provider couldn't start this channel. It is probably down at the provider's end — other channels should still play.",
+        RetryPolicy(listOf(1_000, 3_000)),
+    ),
+    ACCOUNT_BUSY(
+        "Your account is in use elsewhere",
+        "Your provider allows a limited number of connections and another device is using it. Close the other player, then try again.",
+        RetryPolicy.accountBusy(),
+        longRetry = true,
+    ),
+    ACCESS_DENIED(
+        "Your provider denied access",
+        "Your subscription may have expired, or this channel isn't part of your package.",
+        RetryPolicy(listOf(2_000)),
+    ),
+    NO_CONNECTION(
+        "Can't reach the stream",
+        "Check that this device is connected to the internet. Dayi Player keeps trying automatically.",
+        RetryPolicy(),
+    ),
+    UNSUPPORTED_FORMAT(
+        "This device can't play this channel",
+        "The channel uses a format this TV can't decode. Try opening it in another player.",
+        RetryPolicy(emptyList()),
+    ),
+    DRM_REFUSED(
+        "This channel's protection couldn't be unlocked",
+        "The channel is protected (DRM) and its licence or keys weren't accepted. The keys in your playlist may be out of date, or this device doesn't support this protection.",
+        RetryPolicy(emptyList()),
+    ),
+    UNKNOWN(
+        "Playback stopped",
+        "Something went wrong while playing this channel.",
+        RetryPolicy(),
+    ),
+    ;
+
+    companion object {
+        fun classify(httpStatus: Int?, errorCode: Int): PlaybackIssue = when {
+            errorCode in PlaybackException.ERROR_CODE_DRM_UNSPECIFIED..PlaybackException.ERROR_CODE_DRM_LICENSE_EXPIRED -> DRM_REFUSED
+            httpStatus == 458 || httpStatus == 407 || httpStatus == 429 || httpStatus == 509 -> ACCOUNT_BUSY
+            httpStatus == 401 || httpStatus == 403 -> ACCESS_DENIED
+            httpStatus != null && httpStatus >= 400 -> CHANNEL_UNAVAILABLE
+            errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
+                errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ||
+                errorCode == PlaybackException.ERROR_CODE_TIMEOUT -> NO_CONNECTION
+            errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED ||
+                errorCode == PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED ||
+                errorCode == PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED ||
+                errorCode == PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES ||
+                errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED -> UNSUPPORTED_FORMAT
+            else -> UNKNOWN
+        }
+    }
+}
+
+/**
+ * Detects streams that are stuck: buffering for longer than [bufferingLimitMs], or "playing" while the
+ * position hasn't moved for [frozenLimitMs] (a frozen picture). Fed once per second by the engine.
+ */
+class StallWatchdog(private val bufferingLimitMs: Long = 20_000, private val frozenLimitMs: Long = 10_000) {
+    private var bufferingSince: Long? = null
+    private var lastPosition: Long = Long.MIN_VALUE
+    private var lastAdvanceAt: Long? = null
+
+    /** Returns true when the stream should be re-prepared. */
+    fun onSample(nowMs: Long, isPlaying: Boolean, isBuffering: Boolean, positionMs: Long): Boolean {
+        if (isBuffering) {
+            val since = bufferingSince ?: nowMs.also { bufferingSince = it }
+            if (nowMs - since >= bufferingLimitMs) return trigger()
+        } else {
+            bufferingSince = null
+        }
+
+        if (isPlaying) {
+            if (positionMs != lastPosition || lastAdvanceAt == null) {
+                lastPosition = positionMs
+                lastAdvanceAt = nowMs
+            } else if (nowMs - lastAdvanceAt!! >= frozenLimitMs) {
+                return trigger()
+            }
+        } else if (!isBuffering) {
+            lastAdvanceAt = null // paused: nothing to watch
+        }
+        return false
+    }
+
+    fun reset() {
+        bufferingSince = null
+        lastPosition = Long.MIN_VALUE
+        lastAdvanceAt = null
+    }
+
+    private fun trigger(): Boolean {
+        reset()
+        return true
+    }
+}
+
+object StreamType {
+    /** Picks the media type from the URL path; null lets ExoPlayer detect progressive formats (e.g. MPEG-TS). */
+    fun mimeFromUrl(url: String): String? {
+        val path = url.substringBefore('?').substringBefore('#').lowercase()
+        return when {
+            path.endsWith(".m3u8") || path.endsWith(".m3u") -> MimeTypes.APPLICATION_M3U8
+            path.endsWith(".mpd") -> MimeTypes.APPLICATION_MPD
+            else -> null
+        }
+    }
+
+    /** True when the first bytes of a response are an HLS playlist (used when a URL has no extension). */
+    fun looksLikeHls(firstBytes: ByteArray): Boolean =
+        firstBytes.toString(Charsets.UTF_8).trimStart('﻿', ' ', '\t', '\r', '\n').startsWith("#EXTM3U")
+}
+
+/**
+ * Decides when to reconnect and when to give up, for stream errors and stalls alike. A stream that
+ * stays open but never delivers data raises no error, so stalls spend the same retry budget —
+ * otherwise the spinner would turn forever instead of showing the error card.
+ */
+class Reconnector(
+    private val watchdog: StallWatchdog,
+    private val schedule: (delayMs: Long, issue: PlaybackIssue) -> Unit,
+    private val giveUp: (PlaybackIssue, detail: String?) -> Unit,
+) {
+    /** Reconnects spent on the current channel since it last played. */
+    var attempt = 0
+        private set
+    private var waiting = false
+
+    /** A stand-in link from another playlist: give up at its first failure until it has played once. */
+    var quick = false
+
+    /** A (re)connection was opened. */
+    fun onStarted() {
+        waiting = false
+        watchdog.reset()
+    }
+
+    fun onPlaying() {
+        attempt = 0
+        quick = false
+    }
+
+    /** New channel or "Try again": full budget. */
+    fun reset() {
+        attempt = 0
+        waiting = false
+        quick = false
+        watchdog.reset()
+    }
+
+    fun onSample(nowMs: Long, isPlaying: Boolean, isBuffering: Boolean, positionMs: Long) {
+        if (!waiting && watchdog.onSample(nowMs, isPlaying, isBuffering, positionMs)) onIssue(PlaybackIssue.NO_CONNECTION, STALL_DETAIL)
+    }
+
+    /**
+     * [played]: the link played a moment ago. "Not found" then is a hiccup at the provider, not a dead channel: it gets the
+     * full schedule (TOX3 report #70, playback "freezing" while the server answered 404 for a few seconds).
+     */
+    fun onIssue(issue: PlaybackIssue, detail: String?, played: Boolean = false) {
+        val retry = if (played && issue == PlaybackIssue.CHANNEL_UNAVAILABLE) RetryPolicy() else issue.retry
+        val delay = if (quick) null else retry.nextDelay(attempt)
+        if (delay == null) {
+            waiting = false
+            giveUp(issue, detail)
+            return
+        }
+        attempt++
+        waiting = true
+        schedule(delay, issue)
+    }
+
+    companion object {
+        const val STALL_DETAIL = "No data from the stream"
+    }
+}
+
+/**
+ * Some providers serve a channel in only one format. When a channel fails with a format or "not found"
+ * kind of error, the same link in the other format (.ts <-> .m3u8) is tried once before the error shows.
+ */
+object StreamFallback {
+    fun otherFormat(url: String): String? {
+        val q = url.indexOf('?').let { if (it < 0) url.length else it }
+        val path = url.substring(0, q)
+        val rest = url.substring(q)
+        return when {
+            path.endsWith(".ts", ignoreCase = true) -> path.dropLast(3) + ".m3u8" + rest
+            path.endsWith(".m3u8", ignoreCase = true) -> path.dropLast(5) + ".ts" + rest
+            else -> null
+        }
+    }
+
+    /** Busy accounts, denied access and a lost connection are not format problems: another format won't help. */
+    fun worthTrying(issue: PlaybackIssue, alreadyTried: Boolean): Boolean = !alreadyTried && issue in setOf(
+        PlaybackIssue.CHANNEL_UNAVAILABLE, PlaybackIssue.UNSUPPORTED_FORMAT, PlaybackIssue.UNKNOWN,
+    )
+
+    /**
+     * An archive's next form (another link for the same programme) can be on another server: a "denied" or an
+     * unreachable host from the first says nothing about it (GitHub #31). Only a busy account stays busy.
+     */
+    fun nextFormWorthTrying(issue: PlaybackIssue): Boolean = issue != PlaybackIssue.ACCOUNT_BUSY
+}

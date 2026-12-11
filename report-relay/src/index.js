@@ -1,6 +1,6 @@
-// Tiviate report relay.
+// Dayi Player report relay.
 //
-// When a viewer chooses "Send a report to the developer" in Tiviate (or turned on automatic crash reports), the app
+// When a viewer chooses "Send a report to the developer" in Dayi Player (or turned on automatic crash reports), the app
 // posts the report here, and this files it as an issue in the developer's private reports repository. Nothing else
 // is kept: no database, no analytics. What a report holds is listed in ../PRIVACY.md.
 //
@@ -12,7 +12,7 @@ export const MAX_BYTES = 300_000;
 /** GitHub takes at most 65,536 characters in an issue body; the newest part of the log is kept. */
 export const BODY_LIMIT = 60_000;
 
-// report: sent by a viewer; crash: Tiviate closed; problem: something Tiviate noticed itself (all opt-in for automatic ones).
+// report: sent by a viewer; crash: Dayi Player closed; problem: something Dayi Player noticed itself (all opt-in for automatic ones).
 const KINDS = new Set(["report", "crash", "problem"]);
 
 /** Checks a report's shape; returns an error message, or null when it is fine. */
@@ -37,9 +37,9 @@ const MAX_COMMENTS = 5;
 export function issueFor(report) {
   const note = (report.note || "").trim().slice(0, 2_000);
   const device = `${(report.device || "?").slice(0, 80)} · Android ${(report.android || "?").slice(0, 20)}`;
-  const title = `${{ crash: "Crash", problem: "Problem" }[report.kind] || "Report"} · Tiviate ${report.version} · ${device}`;
+  const title = `${{ crash: "Crash", problem: "Problem" }[report.kind] || "Report"} · Dayi Player ${report.version} · ${device}`;
   const head = [
-    `**Tiviate ${report.version}** · ${device} · ${report.kind}`,
+    `**Dayi Player ${report.version}** · ${device} · ${report.kind}`,
     note ? `\n**What happened:**\n\n${note.replace(/```/g, "'''")}` : "\n_(no note)_",
     report.log.length > BODY_LIMIT - 2_500 ? "\n**Log** (newest part; the earlier part is in the comments below):\n" : "\n**Log:**\n",
   ].join("\n");
@@ -90,7 +90,7 @@ export default {
       authorization: `Bearer ${env.GITHUB_TOKEN}`,
       accept: "application/vnd.github+json",
       "content-type": "application/json",
-      "user-agent": "tiviate-report-relay",
+      "user-agent": "dayiplayer-report-relay",
       "x-github-api-version": "2022-11-28",
     };
     const issue = issueFor(report);

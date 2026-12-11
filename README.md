@@ -1,6 +1,6 @@
 <div align="center">
 
-# Tiviate
+# Dayi Player
 
 **A fast, modern live-TV player for Android TV, Fire TV, phones and tablets — for your own IPTV subscription.**
 
@@ -8,29 +8,29 @@ Free and open-source IPTV player · a TiviMate alternative where every feature i
 
 TV, phone and tablet · remote and touch · M3U links · Xtream Codes · Stalker portals · full TV guide · 41 languages · every feature free
 
-[![GitHub stars](https://img.shields.io/github/stars/Amitk2108/tiviate?style=flat&logo=github&label=stars&color=yellow)](https://github.com/Amitk2108/tiviate/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/Amitk2108/tiviate/total?label=downloads&color=brightgreen)](https://github.com/Amitk2108/tiviate/releases)
-[![Latest release](https://img.shields.io/github/v/release/Amitk2108/tiviate?label=latest&color=blue)](https://github.com/Amitk2108/tiviate/releases/latest)
-[![Forks](https://img.shields.io/github/forks/Amitk2108/tiviate?style=flat&label=forks)](https://github.com/Amitk2108/tiviate/network/members)
+[![GitHub stars](https://img.shields.io/github/stars/ozdek/dayi-player?style=flat&logo=github&label=stars&color=yellow)](https://github.com/ozdek/dayi-player/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/ozdek/dayi-player/total?label=downloads&color=brightgreen)](https://github.com/ozdek/dayi-player/releases)
+[![Latest release](https://img.shields.io/github/v/release/ozdek/dayi-player?label=latest&color=blue)](https://github.com/ozdek/dayi-player/releases/latest)
+[![Forks](https://img.shields.io/github/forks/ozdek/dayi-player?style=flat&label=forks)](https://github.com/ozdek/dayi-player/network/members)
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue.svg)](LICENSE)
 ![Platform: Android TV · Fire TV · Phone · Tablet](https://img.shields.io/badge/platform-Android%20TV%20%C2%B7%20Fire%20TV%20%C2%B7%20Phone%20%C2%B7%20Tablet-3ddc84.svg)
 ![Min Android 7.0](https://img.shields.io/badge/Android-7.0%2B-informational.svg)
-[![Made by Amit Kumar](https://img.shields.io/badge/made%20by-Amit%20Kumar-ff69b4.svg)](https://github.com/Amitk2108)
-[![Follow @Amitk2108 on GitHub](https://img.shields.io/github/followers/Amitk2108?label=follow%20%40Amitk2108&style=social)](https://github.com/Amitk2108)
+[![Made by ozdek](https://img.shields.io/badge/made%20by-ozdek-ff69b4.svg)](https://github.com/ozdek)
+[![Follow @ozdek on GitHub](https://img.shields.io/github/followers/ozdek?label=follow%20%40ozdek&style=social)](https://github.com/ozdek)
 
-Used on thousands of TVs and phones. If Tiviate is useful to you, **[give it a ⭐ on GitHub](https://github.com/Amitk2108/tiviate)**: it helps
+Used on thousands of TVs and phones. If Dayi Player is useful to you, **[give it a ⭐ on GitHub](https://github.com/ozdek/dayi-player)**: it helps
 others find it.
 
-[![Watch Tiviate in 60 seconds](docs/video/tiviate-launch.jpg)](https://amitk2108.github.io/tiviate/video/tiviate-launch.mp4)
+[![Watch Dayi Player in 60 seconds](docs/video/dayiplayer-launch.jpg)](https://ozdek.github.io/dayi-player/video/dayiplayer-launch.mp4)
 
-**▶ [Watch Tiviate in 60 seconds](https://amitk2108.github.io/tiviate/video/tiviate-launch.mp4)**
+**▶ [Watch Dayi Player in 60 seconds](https://ozdek.github.io/dayi-player/video/dayiplayer-launch.mp4)**
 
-[Website](https://amitk2108.github.io/tiviate/) · [Download](#-download) · [Features](#-features) · [Screenshots](#-screenshots) · [Remote control](#-remote-control) · [Build](#-building-from-source) · [Community](#-community) · [Support](#-support-tiviate) · [Contributing](CONTRIBUTING.md) · [Legal](#%EF%B8%8F-legal)
+[Website](https://ozdek.github.io/dayi-player/) · [Download](#-download) · [Features](#-features) · [Screenshots](#-screenshots) · [Remote control](#-remote-control) · [Build](#-building-from-source) · [Community](#-community) · [Support](#-support-dayiplayer) · [Contributing](CONTRIBUTING.md) · [Legal](#%EF%B8%8F-legal)
 
 </div>
 
 > [!IMPORTANT]
-> **Tiviate is a player only.** It does not provide, sell, host or store any channels, playlists, streams or
+> **Dayi Player is a player only.** It does not provide, sell, host or store any channels, playlists, streams or
 > subscriptions, and it never did. You add the subscription you already have from your own provider.
 > Everything you watch — channels, guide data and logos — comes straight from that provider to your TV.
 > See [Legal](#%EF%B8%8F-legal).
@@ -39,7 +39,7 @@ others find it.
 
 ## 📸 Screenshots
 
-All screenshots were taken on an Android TV emulator with Tiviate's **test playlist**: made-up channels
+All screenshots were taken on an Android TV emulator with Dayi Player's **test playlist**: made-up channels
 ("Aurora News", "Beacon Sports"…), the project's own test video and a generated guide. No real broadcaster
 content is shown. Movies & Series shows the Blender Foundation's open films (CC-BY) with drawn posters, and
 Sports a made-up scoreboard.
@@ -114,8 +114,8 @@ Sports a made-up scoreboard.
 
 ## 📥 Download
 
-Get the latest signed APK from the **[Releases page](https://github.com/Amitk2108/tiviate/releases)**
-(`Tiviate-<version>.apk`). One APK runs on Fire TV (Fire OS 7 and 8), Android TV / Google TV boxes and
+Get the latest signed APK from the **[Releases page](https://github.com/ozdek/dayi-player/releases)**
+(`Dayi Player-<version>.apk`). One APK runs on Fire TV (Fire OS 7 and 8), Android TV / Google TV boxes and
 TVs, and Android phones and tablets. Each gets its own layout: the TV app with the remote, and touch layouts on
 phones and tablets that change when you turn the device.
 
@@ -126,22 +126,22 @@ phones and tablets that change when you turn the device.
    Downloader). If Developer options is missing: *Settings → My Fire TV → About* → press OK on the device
    name 7 times.
 2. Install **Downloader** from the Amazon Appstore, open it and enter the code **`5556077`** (or the address
-   **`amitk2108.github.io/tiviate/apk`**). Both always download the newest Tiviate.
-3. Install, then open **Tiviate** from your apps.
+   **`ozdek.github.io/dayi-player/apk`**). Both always download the newest Dayi Player.
+3. Install, then open **Dayi Player** from your apps.
 
 **With a computer (adb):**
 1. On the TV, also turn on **ADB debugging**, and note the IP address (*Settings → My Fire TV → About → Network*).
 2. On the computer:
    ```bash
    adb connect <TV-IP>:5555
-   adb install -r Tiviate.apk
+   adb install -r Dayi Player.apk
    ```
    Accept the "Allow USB debugging?" prompt on the TV the first time.
 
 ### First start
 
 Pick how your provider gave you the playlist — **M3U link**, **Xtream Codes** (server, username,
-password) or a **local `.m3u` file** — and Tiviate loads the channels, groups and TV guide by itself.
+password) or a **local `.m3u` file** — and Dayi Player loads the channels, groups and TV guide by itself.
 Your login is saved on the TV only and can be edited or removed in *Settings → Playlists*.
 
 Typing with the remote is slow: **Easier with your phone** on the same screen shows a QR code. Scan it with your
@@ -178,7 +178,7 @@ Every feature is free. There is no premium version, no account, no activation an
   ratings, cast pages, **Top 10 today**, **Because you watched…** and subtitles from the internet
 - **Recording**: the channel you watch, or programmes from the TV guide, to the device or a **USB drive**, starting
   early and ending late by the minutes you choose
-- **Rewind live TV** on any channel (off by default): Tiviate keeps the last 15 minutes to 2 hours on the device
+- **Rewind live TV** on any channel (off by default): Dayi Player keeps the last 15 minutes to 2 hours on the device
 - **Profiles** (off by default): each person's own favourites, recent channels, Continue watching, My list and teams,
   and a **kids profile** that shows only the groups you choose and needs the PIN to leave
 - **Multi-view**: up to **four channels** at once, as four equal pictures or **one big and three small** (*Make main
@@ -253,7 +253,7 @@ Every feature is free. There is no premium version, no account, no activation an
   them), **local `.m3u` files** with a built-in file browser
 - Several playlists; switch between them in Settings → Playlists (*Use this playlist*) or from the groups column;
   turn a playlist off, put them in your order, and update one when you switch to it
-- **Update playlists** when Tiviate starts, every day, week or month; the guide every 6/12/24 hours
+- **Update playlists** when Dayi Player starts, every day, week or month; the guide every 6/12/24 hours
 - **XMLTV guides**: found automatically from the playlist, plus your own links (plain, `.gz`, `.xz`); rename, remove
   order and turn off sources, **clear guide data**, list the **channels without a guide**, leave out descriptions on big guides
 - Channel matching by `tvg-id`, then by name; **match more loosely** (off by default): `&` as *and*, names one letter
@@ -272,7 +272,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **41 languages**, following the TV's language or chosen in Settings
 
 ### ⚙️ System
-- Start Tiviate when the TV turns on, open the last channel fullscreen on start, confirm exit
+- Start Dayi Player when the TV turns on, open the last channel fullscreen on start, confirm exit
 - **Remote buttons**: give any button your own action in fullscreen for a press, a double press and a hold (next /
   previous playlist included); advanced mode adds OK, the arrows and CH±, and holding Back for 5 seconds always brings
   the normal keys back
@@ -280,13 +280,13 @@ Every feature is free. There is no premium version, no account, no activation an
   Bluetooth and car steering-wheel **media buttons change channel** (optional)
 - Keep the channel playing while Settings is open (a small picture beside the sections)
 - **Hold Back** on any screen to return to the player; optionally **Back in the TV guide returns to the channel**, and
-  **Exit Tiviate** is in the player options on every screen size
+  **Exit Dayi Player** is in the player options on every screen size
 - **Air mouse and other pointers** on TV boxes: click in the TV guide, lists, option cards and text fields
-- **Updates inside the app**: Tiviate checks this project's GitHub Releases once a day (or when you choose
+- **Updates inside the app**: Dayi Player checks this project's GitHub Releases once a day (or when you choose
   *Check for updates*), shows what's new, downloads the APK and opens the installer; *Later* skips that
   version, and the check can be turned off
 - **Backup and restore**: playlists (with their logins), favorites, recent channels, your own groups, hidden /
-  renamed / reordered channels, guide links, where you stopped in films and episodes, watched marks and all settings in one file in `Download/Tiviate` (or Tiviate's own folder on TVs that don't allow it); restore from
+  renamed / reordered channels, guide links, where you stopped in films and episodes, watched marks and all settings in one file in `Download/Dayi Player` (or Dayi Player's own folder on TVs that don't allow it); restore from
   the list, pick any backup file, or open one from a file manager, for example after reinstalling
 - **Sync between devices** (Settings → Sync): playlists, favorites, groups, watch progress and settings stay the same on
   your TVs and phones, with no account with us: over the same Wi-Fi (no server), through a hidden folder in your own
@@ -296,7 +296,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Send a report to the developer** straight from Settings → About (add an email or a Reddit or GitHub name if you
   want an answer), and **automatic crash and problem reports**
   (off by default); or **Send logs** as a file. Links are cut down to their server and logins taken out
-- **Automatic stream fallback**: when a channel fails as `.ts`, Tiviate tries the `.m3u8` link (or the other
+- **Automatic stream fallback**: when a channel fails as `.ts`, Dayi Player tries the `.m3u8` link (or the other
   way round) and remembers the one that worked
 - **Quick start-up**: a baseline profile ships with the app, so it opens fast from the first launch
 - No accounts, no ads, no analytics, no tracking — nothing leaves your TV except the requests to your own
@@ -334,8 +334,8 @@ Everything works with a basic Fire TV remote.
 Requirements: **JDK 17** and the **Android SDK** (compileSdk 36). Android Studio works too.
 
 ```bash
-git clone https://github.com/Amitk2108/tiviate.git
-cd tiviate
+git clone https://github.com/ozdek/dayi-player.git
+cd dayiplayer
 ./gradlew :core:test :app:testDebugUnitTest   # unit tests (JVM)
 ./gradlew :app:connectedDebugAndroidTest      # UI tests on an Android TV emulator or device
 ./gradlew :app:assembleDebug                  # debug APK
@@ -349,7 +349,7 @@ cd tiviate
 - **Google Play build (TVphile):** `./gradlew :app:bundleRelease -Pplay` builds the same code as **TVphile**, the
   version on Google Play: its own name, icon (`app/src/play/res`) and package, updates through Play, and no donation
   links. `-Pfdroid` builds the F-Droid version (updates left to F-Droid).
-- **README screenshots:** `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.tiviate.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, then `adb pull /sdcard/tiviate-shots/ docs/screenshots/`.
+- **README screenshots:** `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, then `adb pull /sdcard/dayiplayer-shots/ docs/screenshots/`.
 - **Optional real-provider check:** `local.test.properties` (git-ignored) with `xtream.server`,
   `xtream.username`, `xtream.password` enables `RealProviderSyncTest`. Never commit it.
 
@@ -357,20 +357,20 @@ cd tiviate
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` and add a section to [CHANGELOG.md](CHANGELOG.md).
 2. Run the unit and emulator tests, then `./gradlew :app:assembleRelease`.
-3. Rename `app/build/outputs/apk/release/app-release.apk` to `Tiviate-<version>.apk`.
-4. Create a GitHub Release tagged `v<version>` and attach the APK twice: as `Tiviate-<version>.apk` and as
-   `Tiviate.apk` (`gh release create v<version> Tiviate-<version>.apk Tiviate.apk --notes-file <notes>`). The
+3. Rename `app/build/outputs/apk/release/app-release.apk` to `Dayi Player-<version>.apk`.
+4. Create a GitHub Release tagged `v<version>` and attach the APK twice: as `Dayi Player-<version>.apk` and as
+   `Dayi Player.apk` (`gh release create v<version> Dayi Player-<version>.apk Dayi Player.apk --notes-file <notes>`). The
    unversioned copy keeps the Downloader code `5556077` (aftv.news) and address (`docs/apk/`) working: both lead
-   to `releases/latest/download/Tiviate.apk`.
+   to `releases/latest/download/Dayi Player.apk`.
 
 ### Project layout
 
 | Path | What's inside |
 |---|---|
 | `core/` | Pure Kotlin: streaming M3U, XMLTV and Xtream parsers, guide matching, names editor, stable channel keys |
-| `app/src/main/java/app/tiviate/data/` | Room database (with migrations), sync (WorkManager), settings (DataStore), repositories |
-| `app/src/main/java/app/tiviate/player/` | Media3 engine, reconnects, sleep timer, controller |
-| `app/src/main/java/app/tiviate/ui/` | Compose for TV screens: guide, player, channel list, settings, organising, onboarding |
+| `app/src/main/java/app/dayiplayer/data/` | Room database (with migrations), sync (WorkManager), settings (DataStore), repositories |
+| `app/src/main/java/app/dayiplayer/player/` | Media3 engine, reconnects, sleep timer, controller |
+| `app/src/main/java/app/dayiplayer/ui/` | Compose for TV screens: guide, player, channel list, settings, organising, onboarding |
 | `app/src/main/assets/i18n/` | Translations (one JSON file per language, keyed by the English text) |
 | `docs/` | Design spec, implementation plans and screenshots |
 
@@ -383,24 +383,16 @@ WorkManager · DataStore · Paging · OkHttp · Moshi · Coil · XZ for Java.
 
 ## 💬 Community
 
-Questions, setup help and feature ideas: use **[GitHub Discussions](https://github.com/Amitk2108/tiviate/discussions)**
-or join **[r/Tiviate](https://www.reddit.com/r/Tiviate/)** on Reddit.
-Found a bug? Open a [GitHub issue](https://github.com/Amitk2108/tiviate/issues), or post it on r/Tiviate with the
+Questions, setup help and feature ideas: use **[GitHub Discussions](https://github.com/ozdek/dayi-player/discussions)**
+or join **[r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/)** on Reddit.
+Found a bug? Open a [GitHub issue](https://github.com/ozdek/dayi-player/issues), or post it on r/DayiPlayer with the
 *Bug* flair. Please don't share playlists, links or logins in either place.
 
-## ☕ Support Tiviate
+## ☕ Support Dayi Player
 
-Tiviate is free, with every feature, and stays that way. If it makes your TV evenings better, you can support
-its development (also in the app: *Settings → About → Support Tiviate*):
-
-- **PayPal**: [paypal.me/amitoo7](https://paypal.me/amitoo7)
-- **UPI** (India): `amitk2108@ptyes`, or scan the code with any UPI app
-
-<img src="docs/img/upi-qr.png" width="160" alt="UPI QR code for amitk2108@ptyes">
+Dayi Player is free, with every feature, and stays that way.
 
 A ⭐ on GitHub and telling a friend help just as much. Thank you!
-
-[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/amitoo7)
 
 ## 🤝 Contributing
 
@@ -408,46 +400,48 @@ Bug reports, ideas, translations and pull requests are welcome — see **[CONTRI
 
 ## 👥 Maintainer and contributors
 
-- **[Amit Kumar](https://github.com/Amitk2108)** (@Amitk2108): creator and maintainer
-- **[Ricardo Simões](https://github.com/Ricardo-Simoes)** (@Ricardo-Simoes): European Portuguese translation ([#11](https://github.com/Amitk2108/tiviate/pull/11))
-- **[yuxi1989](https://github.com/yuxi1989)** (@yuxi1989): channel switching that keeps the last picture, the TextureView option, hold-to-sweep seeking, catch-up recordings, and multi-source lists (a channel's repeats as its sources, one number for repeats), no zapping behind the channel menu, smooth held scrolling, Huawei/ZTE playseek and the catch-up guess ([#23](https://github.com/Amitk2108/tiviate/pull/23), [#24](https://github.com/Amitk2108/tiviate/pull/24), [#25](https://github.com/Amitk2108/tiviate/pull/25), [#26](https://github.com/Amitk2108/tiviate/pull/26), [#27](https://github.com/Amitk2108/tiviate/pull/27), [#28](https://github.com/Amitk2108/tiviate/pull/28), [#34](https://github.com/Amitk2108/tiviate/pull/34), [#35](https://github.com/Amitk2108/tiviate/pull/35), [#36](https://github.com/Amitk2108/tiviate/pull/36), [#39](https://github.com/Amitk2108/tiviate/pull/39))
+- **[ozdek](https://github.com/ozdek)** (@ozdek): maintainer
+- **[Amit Kumar](https://github.com/Amitk2108)** (@Amitk2108): original creator (Tiviate)
+- **[Ricardo Simões](https://github.com/Ricardo-Simoes)** (@Ricardo-Simoes): European Portuguese translation ([#11](https://github.com/ozdek/dayi-player/pull/11))
+- **[yuxi1989](https://github.com/yuxi1989)** (@yuxi1989): channel switching that keeps the last picture, the TextureView option, hold-to-sweep seeking, catch-up recordings, and multi-source lists (a channel's repeats as its sources, one number for repeats), no zapping behind the channel menu, smooth held scrolling, Huawei/ZTE playseek and the catch-up guess ([#23](https://github.com/ozdek/dayi-player/pull/23), [#24](https://github.com/ozdek/dayi-player/pull/24), [#25](https://github.com/ozdek/dayi-player/pull/25), [#26](https://github.com/ozdek/dayi-player/pull/26), [#27](https://github.com/ozdek/dayi-player/pull/27), [#28](https://github.com/ozdek/dayi-player/pull/28), [#34](https://github.com/ozdek/dayi-player/pull/34), [#35](https://github.com/ozdek/dayi-player/pull/35), [#36](https://github.com/ozdek/dayi-player/pull/36), [#39](https://github.com/ozdek/dayi-player/pull/39))
 
-[![Contributors](https://contrib.rocks/image?repo=Amitk2108/tiviate)](https://github.com/Amitk2108/tiviate/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=ozdek/dayi-player)](https://github.com/ozdek/dayi-player/graphs/contributors)
 
 ## ⚖️ Legal
 
-- **Player only.** Tiviate is media-player software. It does not provide, sell, host, store, index or link
+- **Player only.** Dayi Player is media-player software. It does not provide, sell, host, store, index or link
   to any channels, playlists, streams, subscriptions or other content, and has no servers of its own.
 - **Your own subscription.** You add a playlist or login that you obtained yourself from your own provider.
   The channels, guide data and logos you see come directly from that provider. You are responsible for
   having the rights to the content you watch and for following the laws that apply where you live.
   The project does not support or endorse access to unauthorised streams.
-- **Independent work.** Tiviate is an independent open-source project. It is **not affiliated with,
+- **Independent work.** Dayi Player is an independent open-source project. It is **not affiliated with,
   endorsed by or connected to TiviMate, AR Mobile Dev, or any IPTV provider or broadcaster.** It contains
   **no code, images, text, icons, colours or other assets** from TiviMate or any other proprietary player;
   its code, design and texts were written for this project. Features common to TV players (a guide, a
   channel list, favorites…) are general ideas, not anyone's property.
 - **Trademarks.** TiviMate, Fire TV, Android TV, ESPN and other names are trademarks of their respective owners
-  and are used here only to describe compatibility, comparison or where data comes from. Tiviate is not
+  and are used here only to describe compatibility, comparison or where data comes from. Dayi Player is not
   affiliated with or endorsed by ESPN; its optional scores come from ESPN's public website.
 - **Privacy.** No accounts, no analytics, no ads, no tracking. Your playlist logins are stored only on your
   device, and the only network requests go to the addresses you entered (your provider, guide links and
   logo hosts) and, unless you turn it off, a daily update check with GitHub (`api.github.com`) that sends
   nothing about you. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),
   the names of titles you open are sent to those services to look them up. Only if you turn on *Settings → Sports →
-  Scores and fixtures from the internet*, Tiviate asks ESPN's public website for the scores and schedules of the
+  Scores and fixtures from the internet*, Dayi Player asks ESPN's public website for the scores and schedules of the
   leagues you picked, while Sports is on screen (on phones, the Search screen). ESPN then sees your IP address,
-  Tiviate's and Android's versions and which leagues and days you look at; nothing about your playlists or
+  Dayi Player's and Android's versions and which leagues and days you look at; nothing about your playlists or
   channels is sent. **Easier with your phone** serves a
   page on your home network only while its screen is open, and accepts nothing without the code shown on the TV.
   Backup files contain your playlist logins: keep them private.
-- **No warranty.** Tiviate is provided "as is", without warranty of any kind (see sections 15–16 of the GPL).
+- **No warranty.** Dayi Player is provided "as is", without warranty of any kind (see sections 15–16 of the GPL).
 - **Takedown or rights questions:** please open an issue on this repository.
 
 ## 📄 Licence
 
-Copyright © 2026 **Amit Kumar** ([@Amitk2108](https://github.com/Amitk2108)).
+Originally created by **Amit Kumar** ([@Amitk2108](https://github.com/Amitk2108)).
+Fork maintained by **ozdek** ([@ozdek](https://github.com/ozdek)).
 
-Tiviate is free software under the **GNU General Public License v3.0** — see [LICENSE](LICENSE). Third-party
-components and their licences are listed in [NOTICE](NOTICE). (Tiviate is GPL-3.0 because it ships the FFmpeg
+Dayi Player is free software under the **GNU General Public License v3.0** — see [LICENSE](LICENSE). Third-party
+components and their licences are listed in [NOTICE](NOTICE). (Dayi Player is GPL-3.0 because it ships the FFmpeg
 audio decoder for AC3/E-AC3/DTS channels.)

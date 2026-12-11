@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Tiviate"
+rootProject.name = "Dayi Player"
 include(":core", ":app")
