@@ -330,8 +330,8 @@ class SettingsTest {
         rule.onNodeWithTag("section_remote").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_updown") }
         rule.onNodeWithTag("setting_updown").activate()
-        rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().upDownMode == UpDownMode.ZAP } }
-        rule.waitUntil(3_000) { rule.textExists("Up and Down: change channel") }
+        rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().upDownMode == UpDownMode.UP_NEXT_DOWN_OPTIONS } }
+        rule.waitUntil(3_000) { rule.textExists("Up: next channel · Down: options") }
     }
 
     /** Settings → Sports: nothing is asked of ESPN until the viewer turns scores on; then the leagues can be picked. */

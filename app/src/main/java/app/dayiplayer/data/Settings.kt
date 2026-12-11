@@ -146,7 +146,7 @@ data class AppSettings(
     val confirmExit: Boolean = true,
     /** Back in the TV guide goes to the playing channel instead of leaving Dayi Player (GitHub #63, trmdi). */
     val guideBackToVideo: Boolean = false,
-    val upDownMode: UpDownMode = UpDownMode.UP_NEXT_DOWN_OPTIONS,
+    val upDownMode: UpDownMode = UpDownMode.ZAP,
     /** Left/Right in fullscreen switch to the previous/next channel (instead of groups / TV guide). */
     val leftRightZap: Boolean = false,
     /** Up / CH+ go to the previous channel and Down / CH- to the next (as some remotes and players have it). */
@@ -667,7 +667,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         resumeOnPhone = p[RESUME_ON_PHONE] ?: false,
         confirmExit = p[CONFIRM_EXIT] ?: true,
         guideBackToVideo = p[GUIDE_BACK_TO_VIDEO] ?: false,
-        upDownMode = p[UP_DOWN]?.let { runCatching { UpDownMode.valueOf(it) }.getOrNull() } ?: UpDownMode.UP_NEXT_DOWN_OPTIONS,
+        upDownMode = p[UP_DOWN]?.let { runCatching { UpDownMode.valueOf(it) }.getOrNull() } ?: UpDownMode.ZAP,
         leftRightZap = p[LEFT_RIGHT_ZAP] ?: false,
         invertChannelKeys = p[INVERT_CHANNEL_KEYS] ?: false,
         okOpensChannelList = p[OK_OPENS_LIST] ?: false,
