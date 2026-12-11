@@ -160,18 +160,38 @@ internal enum class Section(val tag: String, val english: String, val icon: Imag
 @Composable
 fun SettingsOrderScreen() {
     val graph = LocalGraph.current
-    val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    OrderScreen(
+        t("Order of the settings menu"), "settings_order", Section.ordered(settings.settingsSectionOrder).map { it.tag to it.label },
+        onSave = { order -> graph.settings.update { it.copy(settingsSectionOrder = order) } },
+    )
+}
+
+/** Settings → Appearance → "Order of the home screen menu": TV, Sports, Radio… in the side menu of the main screen. */
+@Composable
+fun RailOrderScreen() {
+    val graph = LocalGraph.current
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    OrderScreen(
+        t("Order of the home screen menu"), "rail_order", app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder).map { it.first to it.second },
+        onSave = { order -> graph.settings.update { it.copy(railOrder = order) } },
+    )
+}
+
+/** A list of (tag, label) to put in order with the remote or by touch; an empty saved order is the default one. */
+@Composable
+private fun OrderScreen(title: String, tag: String, current: List<Pair<String, String>>, onSave: suspend (List<String>) -> Unit) {
+    val scope = rememberCoroutineScope()
     val list = remember { androidx.compose.runtime.mutableStateListOf<Pair<String, String>>() }
     var generation by remember { mutableStateOf(0) }
-    LaunchedEffect(generation) { list.clear(); list.addAll(Section.ordered(settings.settingsSectionOrder).map { it.tag to it.label }) }
+    LaunchedEffect(generation) { list.clear(); list.addAll(current) }
     app.dayiplayer.ui.organise.ManagerFrame(
-        t("Order of the settings menu"),
-        t("OK picks a section; Up/Down move it; Left/Right send it to the start or end; OK again puts it down."),
-        "settings_order",
-        actions = { ActionButton(t("Back to the default order"), { scope.launch { graph.settings.update { it.copy(settingsSectionOrder = emptyList()) }; generation++ } }, tag = "settings_order_reset") },
+        title,
+        t("OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down."),
+        tag,
+        actions = { ActionButton(t("Back to the default order"), { scope.launch { onSave(emptyList()); generation++ } }, tag = "${tag}_reset") },
     ) {
-        app.dayiplayer.ui.organise.ReorderList(list, onDrop = { ordered -> scope.launch { graph.settings.update { it.copy(settingsSectionOrder = ordered.map { p -> p.first }) } } })
+        app.dayiplayer.ui.organise.ReorderList(list, onDrop = { ordered -> scope.launch { onSave(ordered.map { p -> p.first }) } })
     }
 }
 
@@ -1456,6 +1476,7 @@ private fun AppearanceSection() {
         }
         val orderNav = LocalNavigator.current
         ActionButton(t("Order of the settings menu"), { orderNav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
+        ActionButton(t("Order of the home screen menu"), { orderNav.push(Screen.RailOrder) }, tag = "setting_order_rail")
         Heading(t("Groups list"))
         ToggleRow(t("Show \"All channels\""), settings.showAllChannels, { update { it.copy(showAllChannels = !it.showAllChannels) } }, tag = "setting_show_all")
         ToggleRow(t("Show \"Favorites\""), settings.showFavoritesGroup, { update { it.copy(showFavoritesGroup = !it.showFavoritesGroup) } }, tag = "setting_show_favorites")

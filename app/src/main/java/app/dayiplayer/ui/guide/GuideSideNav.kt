@@ -11,6 +11,7 @@ import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.material.icons.Icons
@@ -340,6 +341,18 @@ fun GroupsColumn(
     }
 }
 
+/** The side menu's entries the viewer can put in order (tag, label), in the default order; Playlists, the profile and Settings keep their places. */
+private val RAIL_MOVABLE = listOf(
+    "rail_search" to "Search", "rail_tv" to "TV", "rail_sports" to "Sports", "rail_radar" to "Radar", "rail_radio" to "Radio",
+    "rail_library" to "Movies & Series", "rail_recordings" to "Recordings",
+)
+
+/** The movable entries in the saved order; one added in a later version keeps its default place ([app.dayiplayer.data.mergeCardOrder]). */
+fun orderedRailEntries(saved: List<String>): List<Pair<String, String>> {
+    val names = RAIL_MOVABLE.toMap()
+    return app.dayiplayer.data.mergeCardOrder(saved, RAIL_MOVABLE.map { it.first }).map { it to t(if (it == "rail_tv") "TV" else names.getValue(it)) }
+}
+
 /** The side menu's entries a screen can be on. */
 enum class RailItem { TV, LIBRARY }
 
@@ -365,15 +378,20 @@ fun NavRail(
     /** Right: by default the groups beside it ([onTv]). */
     onRight: () -> Unit = onTv,
 ) {
+    val graph = app.dayiplayer.ui.LocalGraph.current
+    val railOrder by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
+    val movable = buildMap<String, RailEntryRow> {
+        put("rail_search", RailEntryRow(Icons.Rounded.Search, t("Search"), "rail_search", onSearch))
+        put("rail_tv", RailEntryRow(Icons.Rounded.LiveTv, "TV", "rail_tv", onTv, selected = here == RailItem.TV))
+        onSports?.let { put("rail_sports", RailEntryRow(Icons.Rounded.SportsSoccer, t("Sports"), "rail_sports", it)) }
+        onRadar?.let { put("rail_radar", RailEntryRow(Icons.Rounded.Radar, t("Radar"), "rail_radar", it)) }
+        onRadio?.let { put("rail_radio", RailEntryRow(Icons.Rounded.Radio, t("Radio"), "rail_radio", it)) }
+        onLibrary?.let { put("rail_library", RailEntryRow(Icons.Rounded.Movie, t("Movies & Series"), "rail_library", it, selected = here == RailItem.LIBRARY)) }
+        put("rail_recordings", RailEntryRow(Icons.Rounded.FiberManualRecord, t("Recordings"), "rail_recordings", onRecordings))
+    }
     val top = buildList {
         onPlaylists?.let { add(RailEntryRow(Icons.Rounded.PlaylistPlay, playlistName ?: t("Playlists"), "rail_playlists", it)) }
-        add(RailEntryRow(Icons.Rounded.Search, t("Search"), "rail_search", onSearch))
-        add(RailEntryRow(Icons.Rounded.LiveTv, "TV", "rail_tv", onTv, selected = here == RailItem.TV))
-        onSports?.let { add(RailEntryRow(Icons.Rounded.SportsSoccer, t("Sports"), "rail_sports", it)) }
-        onRadar?.let { add(RailEntryRow(Icons.Rounded.Radar, t("Radar"), "rail_radar", it)) }
-        onRadio?.let { add(RailEntryRow(Icons.Rounded.Radio, t("Radio"), "rail_radio", it)) }
-        onLibrary?.let { add(RailEntryRow(Icons.Rounded.Movie, t("Movies & Series"), "rail_library", it, selected = here == RailItem.LIBRARY)) }
-        add(RailEntryRow(Icons.Rounded.FiberManualRecord, t("Recordings"), "rail_recordings", onRecordings))
+        orderedRailEntries(railOrder.railOrder).forEach { (tag, _) -> movable[tag]?.let { add(it) } }
     }
     val bottom = buildList {
         profileName?.let { add(RailEntryRow(Icons.Rounded.Person, it, "rail_profile", onProfile)) }
@@ -410,8 +428,11 @@ fun NavRail(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(t("Dayi Player"), modifier = Modifier.padding(start = 14.dp, bottom = 20.dp), style = TextStyle(brush = Tokens.BrandGradient, fontSize = Tokens.TitleSize, fontWeight = FontWeight.Bold))
-        top.forEach { Entry(it) }
-        Spacer(Modifier.weight(1f))
+        // Scrolls when the entries outgrow a short screen: Settings at the bottom was pushed out of sight (a column without
+        // a scroll clips what does not fit), and only the icons of the entries above it were left.
+        Column(Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            top.forEach { Entry(it) }
+        }
         bottom.forEach { Entry(it) }
     }
 }
