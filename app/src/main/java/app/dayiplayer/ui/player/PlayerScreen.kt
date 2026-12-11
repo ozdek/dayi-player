@@ -346,7 +346,7 @@ fun PlayerScreen() {
                 if (down && native.repeatCount % 3 == 0) vm.zap(forward = !settings.invertChannelKeys)
                 return true
             }
-            // Down opens the options (owner's choice); with "Up/Down change channel" it zaps back instead.
+            // Down zaps back, mirroring Up (the default); the "Up: next channel · Down: options" setting makes it open the options.
             AndroidKeyEvent.KEYCODE_DPAD_DOWN -> {
                 if (settings.upDownMode == UpDownMode.ZAP) {
                     if (down && native.repeatCount % 3 == 0) vm.zap(forward = settings.invertChannelKeys)

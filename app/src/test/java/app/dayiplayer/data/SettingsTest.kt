@@ -112,7 +112,7 @@ class SettingsTest {
 
         val d = store.settings.first()
         assertTrue("exit asks for a second Back", d.confirmExit)
-        assertEquals(UpDownMode.UP_NEXT_DOWN_OPTIONS, d.upDownMode)
+        assertEquals(UpDownMode.ZAP, d.upDownMode)
         assertNull(d.preferredAudioLanguage)
         assertFalse(d.subtitlesForAll)
         assertNull(d.preferredTextLanguage)
@@ -125,14 +125,14 @@ class SettingsTest {
 
         store.update {
             it.copy(
-                confirmExit = false, upDownMode = UpDownMode.ZAP, preferredAudioLanguage = "hi", subtitlesForAll = true,
+                confirmExit = false, upDownMode = UpDownMode.UP_NEXT_DOWN_OPTIONS, preferredAudioLanguage = "hi", subtitlesForAll = true,
                 preferredTextLanguage = "en", displayMode = DisplayMode.RATIO_16_9, zoomPercent = 120, autoStartOnBoot = true,
                 epgPastDays = 3, updateOnStart = false, updateIntervalHours = 24,
             )
         }
         val s = store.settings.first()
         assertFalse(s.confirmExit)
-        assertEquals(UpDownMode.ZAP, s.upDownMode)
+        assertEquals(UpDownMode.UP_NEXT_DOWN_OPTIONS, s.upDownMode)
         assertEquals("hi", s.preferredAudioLanguage)
         assertTrue(s.subtitlesForAll)
         assertEquals("en", s.preferredTextLanguage)
