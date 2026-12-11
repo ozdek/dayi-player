@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/img/icon.png" width="140" alt="Dayi Player logo">
+<img src="docs/img/icon.png" width="140" alt="Dayı Player logo">
 
-# Dayi Player
+# Dayı Player
 
 **Android TV, Fire TV, telefon ve tabletler için hızlı, modern bir canlı TV oynatıcı — kendi IPTV aboneliğiniz için.**
 
@@ -22,11 +22,11 @@ Free and open-source IPTV player · a TiviMate alternative where every feature i
 [![Made by ozdek](https://img.shields.io/badge/made%20by-ozdek-ff69b4.svg)](https://github.com/ozdek)
 [![Follow @ozdek on GitHub](https://img.shields.io/github/followers/ozdek?label=follow%20%40ozdek&style=social)](https://github.com/ozdek)
 
-Binlerce TV ve telefonda kullanılıyor. Dayi Player işinize yarıyorsa **[GitHub'da ⭐ verin](https://github.com/ozdek/dayi-player)**: başkalarının bulmasına yardımcı olur.
+Binlerce TV ve telefonda kullanılıyor. Dayı Player işinize yarıyorsa **[GitHub'da ⭐ verin](https://github.com/ozdek/dayi-player)**: başkalarının bulmasına yardımcı olur.
 
-Used on thousands of TVs and phones. If Dayi Player is useful to you, **[give it a ⭐ on GitHub](https://github.com/ozdek/dayi-player)**: it helps others find it.
+Used on thousands of TVs and phones. If Dayı Player is useful to you, **[give it a ⭐ on GitHub](https://github.com/ozdek/dayi-player)**: it helps others find it.
 
-[![Dayi Player](docs/video/dayiplayer-launch.jpg)](https://ozdek.github.io/dayi-player/)
+[![Dayı Player](docs/video/dayiplayer-launch.jpg)](https://ozdek.github.io/dayi-player/)
 
 **[Web sitesi / Website](https://ozdek.github.io/dayi-player/)**
 
@@ -35,11 +35,11 @@ Used on thousands of TVs and phones. If Dayi Player is useful to you, **[give it
 </div>
 
 > [!IMPORTANT]
-> **Dayi Player yalnızca bir oynatıcıdır.** Herhangi bir kanal, oynatma listesi, yayın veya abonelik sağlamaz,
+> **Dayı Player yalnızca bir oynatıcıdır.** Herhangi bir kanal, oynatma listesi, yayın veya abonelik sağlamaz,
 > satmaz, barındırmaz veya depolamaz. Kendi sağlayıcınızdan aldığınız aboneliği siz eklersiniz.
 > İzlediğiniz her şey — kanallar, rehber verileri ve logolar — doğrudan o sağlayıcıdan TV'nize gelir.
 >
-> **Dayi Player is a player only.** It does not provide, sell, host or store any channels, playlists, streams or
+> **Dayı Player is a player only.** It does not provide, sell, host or store any channels, playlists, streams or
 > subscriptions. You add the subscription you already have from your own provider.
 > Everything you watch — channels, guide data and logos — comes straight from that provider to your TV.
 
@@ -49,7 +49,7 @@ Used on thousands of TVs and phones. If Dayi Player is useful to you, **[give it
 
 ## 📸 Ekran Görüntüleri
 
-Tüm ekran görüntüleri, Dayi Player'ın **test oynatma listesi** ile bir Android TV emülatöründe alınmıştır: uydurma kanallar
+Tüm ekran görüntüleri, Dayı Player'ın **test oynatma listesi** ile bir Android TV emülatöründe alınmıştır: uydurma kanallar
 ("Aurora News", "Beacon Sports"…), projenin kendi test videosu ve oluşturulmuş bir rehber. Gerçek yayıncı
 içeriği gösterilmemektedir. Film ve Diziler, Blender Foundation'ın açık filmlerini (CC-BY) çizilmiş afişlerle,
 Sporlar ise uydurma bir skor tablosu göstermektedir.
@@ -133,8 +133,8 @@ telefon ve tabletlerde dokunmatik düzenler ve cihazı çevirdiğinizde değişi
 
 **Downloader uygulaması ile (bilgisayar gerekmez):**
 1. TV'de: *Ayarlar → Fire TV'm → Geliştirici seçenekleri* → **Bilinmeyen kaynaklardan uygulamalar**'ı açın (Downloader için). Geliştirici seçenekleri yoksa: *Ayarlar → Fire TV'm → Hakkında* → cihaz adına 7 kez OK basın.
-2. Amazon Appstore'dan **Downloader**'ı yükleyin, açın ve **`5556077`** kodunu (veya **`ozdek.github.io/dayi-player/apk`** adresini) girin. İkisi de her zaman en yeni Dayi Player'ı indirir.
-3. Yükleyin, sonra uygulamalarınızdan **Dayi Player**'ı açın.
+2. Amazon Appstore'dan **Downloader**'ı yükleyin, açın ve **`5556077`** kodunu (veya **`ozdek.github.io/dayi-player/apk`** adresini) girin. İkisi de her zaman en yeni Dayı Player'ı indirir.
+3. Yükleyin, sonra uygulamalarınızdan **Dayı Player**'ı açın.
 
 **Bilgisayar ile (adb):**
 1. TV'de **ADB hata ayıklama**'yı da açın ve IP adresini not edin (*Ayarlar → Fire TV'm → Hakkında → Ağ*).
@@ -148,7 +148,7 @@ telefon ve tabletlerde dokunmatik düzenler ve cihazı çevirdiğinizde değişi
 ### İlk açılış
 
 Sağlayıcınızın oynatma listesini nasıl verdiğini seçin — **M3U bağlantısı**, **Xtream Codes** (sunucu, kullanıcı adı,
-şifre) veya **yerel `.m3u` dosyası** — Dayi Player kanalları, grupları ve TV rehberini kendisi yükler.
+şifre) veya **yerel `.m3u` dosyası** — Dayı Player kanalları, grupları ve TV rehberini kendisi yükler.
 Giriş bilgileriniz yalnızca TV'de saklanır ve *Ayarlar → Oynatma Listeleri*'nden düzenlenebilir veya silinebilir.
 
 Kumandayla yazmak yavaştır: **Telefonunuzla daha kolay** aynı ekranda bir QR kodu gösterir. Telefonunuzla tarayın
@@ -168,7 +168,7 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Başka oynatma listesinden oynat**: oynatılamayan kanal, aynı kanalı diğer oynatma listelerinizden oynatır
 - **Kendi ücretsiz anahtarlarınızla isteğe bağlı ekstralar** ([nasıl alınır](docs/API_KEYS.md)): IMDb ve Rotten Tomatoes puanları, oyuncu sayfaları, **Bugünün En İyi 10'u**, **Bunu izlediğiniz için…** ve internetten altyazılar
 - **Kayıt**: izlediğiniz kanal veya TV rehberinden programlar, cihaza veya **USB sürücüye**, seçtiğiniz dakika kadar erken başlayıp geç bitirerek
-- **Canlı TV'yi geri sar** (varsayılan kapalı): Dayi Player son 15 dakika ile 2 saati cihazda tutar
+- **Canlı TV'yi geri sar** (varsayılan kapalı): Dayı Player son 15 dakika ile 2 saati cihazda tutar
 - **Profiller** (varsayılan kapalı): her kişinin kendi favorileri, son kanalları, İzlemeye devam, Listem ve takımları, ve yalnızca seçtiğiniz grupları gösteren ve çıkmak için PIN gerektiren **çocuk profili**
 - **Çoklu görünüm**: aynı anda **dört kanala** kadar, dört eşit resim veya **bir büyük üç küçük** olarak (*Ana resim yap* yer değiştirir); seçili olanın sesi açık; hesabınızın izin verdiğinden fazla yayın olmaz
 - **Ebeveyn kontrolü**: seçili kanallar, gruplar ve Ayarlar için PIN; bir süre açık kal veya her seferinde sor, beş yanlış PIN'den sonra bekleme ve unutulan PIN için **kurtarma kelimesi**
@@ -226,7 +226,7 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 ### 📥 Oynatma listeleri ve rehber
 - **M3U / M3U8 bağlantıları**, **Xtream Codes** (hesap durumu, süre sonu ve kalan günler, bağlantılar), **Stalker portalları** (portal adresi ve sağlayıcınızın kaydettiği MAC, ayrıca kontrol eden portallar için seri numarası ve cihaz kimliği), yerleşik dosya tarayıcılı **yerel `.m3u` dosyaları**
 - Birden fazla oynatma listesi; Ayarlar → Oynatma Listeleri'nden (*Bu oynatma listesini kullan*) veya gruplar sütunundan geçiş yapın; bir listeyi kapatın, kendi sıranıza koyun ve geçiş yaptığınızda güncelleyin
-- Dayi Player başladığında, her gün, hafta veya ayda **oynatma listelerini güncelle**; rehberi her 6/12/24 saatte
+- Dayı Player başladığında, her gün, hafta veya ayda **oynatma listelerini güncelle**; rehberi her 6/12/24 saatte
 - **XMLTV rehberleri**: oynatma listesinden otomatik bulunan, artı kendi bağlantılarınız (düz, `.gz`, `.xz`); yeniden adlandırın, kaldırın, sıralayın ve kaynakları kapatın, **rehber verilerini temizle**, **rehbersiz kanalları** listeleyin, büyük rehberlerde açıklamaları atlayın
 - `tvg-id` ile kanal eşleştirme, sonra adla; **daha gevşek eşleştir** (varsayılan kapalı): `&` *and* olarak, bir harf farkla, rehbersiz kanal diğer kopyasınkini alır; veya **yalnızca kanal kimliğiyle eşleştir** (varsayılan kapalı), listeniz için yapılmış rehber için
 - Hesap başına **neyi yükleyeceğiniz**: Canlı TV, Filmler ve Diziler, böylece yalnızca canlı hesap binlerce filmi atlar
@@ -242,17 +242,17 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **41 dil**, TV'nin dilini takip eden veya Ayarlar'dan seçilen
 
 ### ⚙️ Sistem
-- TV açıldığında Dayi Player'ı başlat, başlangıçta son kanalı tam ekran aç, çıkışı onayla
+- TV açıldığında Dayı Player'ı başlat, başlangıçta son kanalı tam ekran aç, çıkışı onayla
 - **Kumanda düğmeleri**: tam ekranda herhangi bir düğmeye basma, çift basma ve basılı tutma için kendi eyleminizi verin (sonraki / önceki oynatma listesi dahil); gelişmiş mod OK'u, okları ve CH±'yı ekler, Back'e 5 saniye basılı tutmak her zaman normal tuşları geri getirir
 - **Döngüsel listeler**: son kanalda Aşağı ilke geri döner; isterseniz **OK bilgi çubuğunu gösterir**; kulaklık, Bluetooth ve araba direksiyon **medya düğmeleri kanal değiştirir** (isteğe bağlı)
 - Ayarlar açıkken kanalı oynamaya devam ettir (bölümlerin yanında küçük resim)
-- Herhangi bir ekranda **Back'e basılı tut** oynatıcıya döner; isteğe bağlı **TV rehberinde Back kanala döner** ve **Dayi Player'dan Çık** her ekran boyutunda oynatıcı seçeneklerinde
+- Herhangi bir ekranda **Back'e basılı tut** oynatıcıya döner; isteğe bağlı **TV rehberinde Back kanala döner** ve **Dayı Player'dan Çık** her ekran boyutunda oynatıcı seçeneklerinde
 - TV kutularında **hava faresi ve diğer işaretçiler**: TV rehberinde, listelerde, seçenek kartlarında ve metin alanlarında tıklama
-- **Uygulama içi güncelleme**: Dayi Player bu projenin GitHub Sürümlerini günde bir kez kontrol eder (veya *Güncelleme kontrolü* seçtiğinizde), yenilikleri gösterir, APK'yı indirir ve yükleyiciyi açar; *Daha sonra* o sürümü atlar ve kontrol kapatılabilir
-- **Yedekleme ve geri yükleme**: oynatma listeleri (giriş bilgileriyle), favoriler, son kanallar, kendi gruplarınız, gizli / yeniden adlandırılmış / yeniden sıralanmış kanallar, rehber bağlantıları, film ve bölümlerde kaldığınız yer, izlendi işaretleri ve tüm ayarlar tek dosyada `Download/Dayi Player` klasöründe (veya izin vermeyen TV'lerde Dayi Player'ın kendi klasöründe); listeden geri yükleyin, herhangi bir yedek dosyası seçin veya dosya yöneticisinden birini açın, örneğin yeniden yüklemeden sonra
+- **Uygulama içi güncelleme**: Dayı Player bu projenin GitHub Sürümlerini günde bir kez kontrol eder (veya *Güncelleme kontrolü* seçtiğinizde), yenilikleri gösterir, APK'yı indirir ve yükleyiciyi açar; *Daha sonra* o sürümü atlar ve kontrol kapatılabilir
+- **Yedekleme ve geri yükleme**: oynatma listeleri (giriş bilgileriyle), favoriler, son kanallar, kendi gruplarınız, gizli / yeniden adlandırılmış / yeniden sıralanmış kanallar, rehber bağlantıları, film ve bölümlerde kaldığınız yer, izlendi işaretleri ve tüm ayarlar tek dosyada `Download/Dayi Player` klasöründe (veya izin vermeyen TV'lerde Dayı Player'ın kendi klasöründe); listeden geri yükleyin, herhangi bir yedek dosyası seçin veya dosya yöneticisinden birini açın, örneğin yeniden yüklemeden sonra
 - **Cihazlar arası senkronizasyon** (Ayarlar → Senkronizasyon): oynatma listeleri, favoriler, gruplar, izleme ilerlemesi ve ayarlar TV'lerinizde ve telefonlarınızda aynı kalır, bizde hesap olmadan: aynı Wi-Fi üzerinden (sunucu yok), kendi Google Drive'ınızdaki gizli bir klasör üzerinden (kendi ücretsiz anahtarınızla, bkz. [API_KEYS.md](docs/API_KEYS.md)), WebDAV klasörü (Nextcloud, NAS) veya başka bir uygulamanın senkronize tuttuğu klasör üzerinden (Syncthing, Dropbox, USB sürücü); bir cihazdaki değişiklik ve diğerindeki farklı değişiklik ikisi de korunur
 - Doğrudan Ayarlar → Hakkında'dan **geliştiriciye rapor gönderin** (yanıt istiyorsanız e-posta veya Reddit/GitHub adı ekleyin) ve **otomatik çökme ve sorun raporları** (varsayılan kapalı); veya dosya olarak **Günlükleri gönder**. Bağlantılar sunucusuna kısaltılır ve giriş bilgileri çıkarılır
-- **Otomatik yayın geri dönüşü**: `.ts` olarak başarısız olan kanal, Dayi Player `.m3u8` bağlantısını dener (veya tersi) ve çalışanı hatırlar
+- **Otomatik yayın geri dönüşü**: `.ts` olarak başarısız olan kanal, Dayı Player `.m3u8` bağlantısını dener (veya tersi) ve çalışanı hatırlar
 - **Hızlı başlangıç**: uygulamayla birlikte bir temel profil gelir, ilk açılıştan itibaren hızlı açılır
 - Hesap yok, reklam yok, analitik yok, takip yok — TV'nizden yalnızca kendi sağlayıcınıza yapılan istekler, güncelleme kontrolü ve kendiniz açtıklarınız çıkar (API anahtarlarınız, spor skorları, göndermeyi seçtiğiniz hata raporu: bkz. [PRIVACY.md](PRIVACY.md))
 
@@ -333,9 +333,9 @@ kullanın veya Reddit'te **[r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/)*
 Hata mı buldunuz? Bir [GitHub sorunu](https://github.com/ozdek/dayi-player/issues) açın veya r/DayiPlayer'da *Bug*
 etiketi ile paylaşın. Lütfen her iki yerde de oynatma listeleri, bağlantılar veya giriş bilgileri paylaşmayın.
 
-## ☕ Dayi Player'a Destek
+## ☕ Dayı Player'a Destek
 
-Dayi Player, her özelliğiyle ücretsizdir ve öyle kalmaya devam edecektir.
+Dayı Player, her özelliğiyle ücretsizdir ve öyle kalmaya devam edecektir.
 
 GitHub'da ⭐ vermek ve bir arkadaşınıza söylemek aynı derecede yardımcı olur. Teşekkürler!
 
@@ -354,12 +354,12 @@ Hata raporları, fikirler, çeviriler ve pull request'ler memnuniyetle karşıla
 
 ## ⚖️ Hukuki
 
-- **Yalnızca oynatıcı.** Dayi Player bir medya oynatıcı yazılımdır. Herhangi bir kanal, oynatma listesi, yayın, abonelik veya başka içerik sağlamaz, satmaz, barındırmaz, depolamaz, dizinlemez veya bağlantı vermez ve kendi sunucusu yoktur.
+- **Yalnızca oynatıcı.** Dayı Player bir medya oynatıcı yazılımdır. Herhangi bir kanal, oynatma listesi, yayın, abonelik veya başka içerik sağlamaz, satmaz, barındırmaz, depolamaz, dizinlemez veya bağlantı vermez ve kendi sunucusu yoktur.
 - **Kendi aboneliğiniz.** Kendi sağlayıcınızdan kendiniz aldığınız bir oynatma listesi veya giriş bilgisi eklersiniz. Gördüğünüz kanallar, rehber verileri ve logolar doğrudan o sağlayıcıdan gelir. İzlediğiniz içerik üzerinde haklara sahip olma ve yaşadığınız yerin yasalarına uyma sorumluluğu size aittir. Proje yetkisiz yayınlara erişimi desteklemez veya onaylamaz.
-- **Bağımsız çalışma.** Dayi Player bağımsız bir açık kaynak projesidir. TiviMate, AR Mobile Dev veya herhangi bir IPTV sağlayıcısı veya yayıncıyla **bağlantılı, onaylanmış veya ilişkili değildir.** TiviMate veya başka herhangi bir tescilli oynatıcıdan **kod, resim, metin, simge, renk veya başka varlık içermez**; kodu, tasarımı ve metinleri bu proje için yazılmıştır. TV oynatıcılarda ortak olan özellikler (rehber, kanal listesi, favoriler…) genel fikirlerdir, kimsenin mülkü değildir.
-- **Ticari markalar.** TiviMate, Fire TV, Android TV, ESPN ve diğer isimler ilgili sahiplerinin ticari markalarıdır ve burada yalnızca uyumluluk, karşılaştırma veya verilerin nereden geldiğini açıklamak için kullanılmaktadır. Dayi Player ESPN ile bağlantılı veya ESPN tarafından onaylanmış değildir; isteğe bağlı skorları ESPN'nin halka açık web sitesinden gelir.
-- **Gizlilik.** Hesap yok, analitik yok, reklam yok, takip yok. Oynatma listesi giriş bilgileriniz yalnızca cihazınızda saklanır ve tek ağ istekleri girdiğiniz adreslere gider (sağlayıcınız, rehber bağlantıları ve logo sunucuları) ve kapatmadığınız sürece GitHub ile günlük güncelleme kontrolü (`api.github.com`) sizin hakkınızda hiçbir şey göndermez. Yalnızca TMDB, OMDb veya OpenSubtitles için kendi anahtarlarınızı girerseniz (*Ayarlar → API anahtarları*), açtığınız yapımların adları arama için bu servislere gönderilir. Yalnızca *Ayarlar → Sporlar → İnternetten skorlar ve fikstür* açarsanız, Dayi Player ESPN'nin halka açık web sitesinden seçtiğiniz liglerin skorlarını ve takvimlerini ister, Sporlar ekrandayken (telefonlarda Arama ekranı). ESPN o zaman IP adresinizi, Dayi Player ve Android sürümlerini ve baktığınız ligleri ve günleri görür; oynatma listeleriniz veya kanallarınız hakkında hiçbir şey gönderilmez. **Telefonunuzla daha kolay** yalnızca ekranı açıkken ev ağınızda bir sayfa sunar ve TV'de gösterilen kod olmadan hiçbir şey kabul etmez. Yedek dosyaları oynatma listesi giriş bilgilerinizi içerir: gizli tutun.
-- **Garanti yok.** Dayi Player herhangi bir garanti olmaksızın "olduğu gibi" sağlanmaktadır (GPL'nin 15–16. bölümlerine bakın).
+- **Bağımsız çalışma.** Dayı Player bağımsız bir açık kaynak projesidir. TiviMate, AR Mobile Dev veya herhangi bir IPTV sağlayıcısı veya yayıncıyla **bağlantılı, onaylanmış veya ilişkili değildir.** TiviMate veya başka herhangi bir tescilli oynatıcıdan **kod, resim, metin, simge, renk veya başka varlık içermez**; kodu, tasarımı ve metinleri bu proje için yazılmıştır. TV oynatıcılarda ortak olan özellikler (rehber, kanal listesi, favoriler…) genel fikirlerdir, kimsenin mülkü değildir.
+- **Ticari markalar.** TiviMate, Fire TV, Android TV, ESPN ve diğer isimler ilgili sahiplerinin ticari markalarıdır ve burada yalnızca uyumluluk, karşılaştırma veya verilerin nereden geldiğini açıklamak için kullanılmaktadır. Dayı Player ESPN ile bağlantılı veya ESPN tarafından onaylanmış değildir; isteğe bağlı skorları ESPN'nin halka açık web sitesinden gelir.
+- **Gizlilik.** Hesap yok, analitik yok, reklam yok, takip yok. Oynatma listesi giriş bilgileriniz yalnızca cihazınızda saklanır ve tek ağ istekleri girdiğiniz adreslere gider (sağlayıcınız, rehber bağlantıları ve logo sunucuları) ve kapatmadığınız sürece GitHub ile günlük güncelleme kontrolü (`api.github.com`) sizin hakkınızda hiçbir şey göndermez. Yalnızca TMDB, OMDb veya OpenSubtitles için kendi anahtarlarınızı girerseniz (*Ayarlar → API anahtarları*), açtığınız yapımların adları arama için bu servislere gönderilir. Yalnızca *Ayarlar → Sporlar → İnternetten skorlar ve fikstür* açarsanız, Dayı Player ESPN'nin halka açık web sitesinden seçtiğiniz liglerin skorlarını ve takvimlerini ister, Sporlar ekrandayken (telefonlarda Arama ekranı). ESPN o zaman IP adresinizi, Dayı Player ve Android sürümlerini ve baktığınız ligleri ve günleri görür; oynatma listeleriniz veya kanallarınız hakkında hiçbir şey gönderilmez. **Telefonunuzla daha kolay** yalnızca ekranı açıkken ev ağınızda bir sayfa sunar ve TV'de gösterilen kod olmadan hiçbir şey kabul etmez. Yedek dosyaları oynatma listesi giriş bilgilerinizi içerir: gizli tutun.
+- **Garanti yok.** Dayı Player herhangi bir garanti olmaksızın "olduğu gibi" sağlanmaktadır (GPL'nin 15–16. bölümlerine bakın).
 - **Kaldırma veya hak soruları:** lütfen bu depoda bir sorun açın.
 
 ## 📄 Lisans
@@ -367,8 +367,8 @@ Hata raporları, fikirler, çeviriler ve pull request'ler memnuniyetle karşıla
 Orijinal olarak **Amit Kumar** ([@Amitk2108](https://github.com/Amitk2108)) tarafından oluşturulmuştur.
 Çatal **ozdek** ([@ozdek](https://github.com/ozdek)) tarafından sürdürülmektedir.
 
-Dayi Player, **GNU Genel Kamu Lisansı v3.0** altında özgür yazılımdır — bkz. [LICENSE](LICENSE). Üçüncü taraf
-bileşenleri ve lisansları [NOTICE](NOTICE)'da listelenmiştir. (Dayi Player, AC3/E-AC3/DTS kanalları için FFmpeg
+Dayı Player, **GNU Genel Kamu Lisansı v3.0** altında özgür yazılımdır — bkz. [LICENSE](LICENSE). Üçüncü taraf
+bileşenleri ve lisansları [NOTICE](NOTICE)'da listelenmiştir. (Dayı Player, AC3/E-AC3/DTS kanalları için FFmpeg
 ses kod çözücüsü içerdiğinden GPL-3.0'dır.)
 
 ---
@@ -378,7 +378,7 @@ ses kod çözücüsü içerdiğinden GPL-3.0'dır.)
 
 ## 📸 Screenshots
 
-All screenshots were taken on an Android TV emulator with Dayi Player's **test playlist**: made-up channels
+All screenshots were taken on an Android TV emulator with Dayı Player's **test playlist**: made-up channels
 ("Aurora News", "Beacon Sports"…), the project's own test video and a generated guide. No real broadcaster
 content is shown. Movies & Series shows the Blender Foundation's open films (CC-BY) with drawn posters, and
 Sports a made-up scoreboard.
@@ -465,8 +465,8 @@ phones and tablets that change when you turn the device.
    Downloader). If Developer options is missing: *Settings → My Fire TV → About* → press OK on the device
    name 7 times.
 2. Install **Downloader** from the Amazon Appstore, open it and enter the code **`5556077`** (or the address
-   **`ozdek.github.io/dayi-player/apk`**). Both always download the newest Dayi Player.
-3. Install, then open **Dayi Player** from your apps.
+   **`ozdek.github.io/dayi-player/apk`**). Both always download the newest Dayı Player.
+3. Install, then open **Dayı Player** from your apps.
 
 **With a computer (adb):**
 1. On the TV, also turn on **ADB debugging**, and note the IP address (*Settings → My Fire TV → About → Network*).
@@ -480,7 +480,7 @@ phones and tablets that change when you turn the device.
 ### First start
 
 Pick how your provider gave you the playlist — **M3U link**, **Xtream Codes** (server, username,
-password) or a **local `.m3u` file** — and Dayi Player loads the channels, groups and TV guide by itself.
+password) or a **local `.m3u` file** — and Dayı Player loads the channels, groups and TV guide by itself.
 Your login is saved on the TV only and can be edited or removed in *Settings → Playlists*.
 
 Typing with the remote is slow: **Easier with your phone** on the same screen shows a QR code. Scan it with your
@@ -517,7 +517,7 @@ Every feature is free. There is no premium version, no account, no activation an
   ratings, cast pages, **Top 10 today**, **Because you watched…** and subtitles from the internet
 - **Recording**: the channel you watch, or programmes from the TV guide, to the device or a **USB drive**, starting
   early and ending late by the minutes you choose
-- **Rewind live TV** on any channel (off by default): Dayi Player keeps the last 15 minutes to 2 hours on the device
+- **Rewind live TV** on any channel (off by default): Dayı Player keeps the last 15 minutes to 2 hours on the device
 - **Profiles** (off by default): each person's own favourites, recent channels, Continue watching, My list and teams,
   and a **kids profile** that shows only the groups you choose and needs the PIN to leave
 - **Multi-view**: up to **four channels** at once, as four equal pictures or **one big and three small** (*Make main
@@ -592,7 +592,7 @@ Every feature is free. There is no premium version, no account, no activation an
   them), **local `.m3u` files** with a built-in file browser
 - Several playlists; switch between them in Settings → Playlists (*Use this playlist*) or from the groups column;
   turn a playlist off, put them in your order, and update one when you switch to it
-- **Update playlists** when Dayi Player starts, every day, week or month; the guide every 6/12/24 hours
+- **Update playlists** when Dayı Player starts, every day, week or month; the guide every 6/12/24 hours
 - **XMLTV guides**: found automatically from the playlist, plus your own links (plain, `.gz`, `.xz`); rename, remove
   order and turn off sources, **clear guide data**, list the **channels without a guide**, leave out descriptions on big guides
 - Channel matching by `tvg-id`, then by name; **match more loosely** (off by default): `&` as *and*, names one letter
@@ -611,7 +611,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **41 languages**, following the TV's language or chosen in Settings
 
 ### ⚙️ System
-- Start Dayi Player when the TV turns on, open the last channel fullscreen on start, confirm exit
+- Start Dayı Player when the TV turns on, open the last channel fullscreen on start, confirm exit
 - **Remote buttons**: give any button your own action in fullscreen for a press, a double press and a hold (next /
   previous playlist included); advanced mode adds OK, the arrows and CH±, and holding Back for 5 seconds always brings
   the normal keys back
@@ -619,13 +619,13 @@ Every feature is free. There is no premium version, no account, no activation an
   Bluetooth and car steering-wheel **media buttons change channel** (optional)
 - Keep the channel playing while Settings is open (a small picture beside the sections)
 - **Hold Back** on any screen to return to the player; optionally **Back in the TV guide returns to the channel**, and
-  **Exit Dayi Player** is in the player options on every screen size
+  **Exit Dayı Player** is in the player options on every screen size
 - **Air mouse and other pointers** on TV boxes: click in the TV guide, lists, option cards and text fields
-- **Updates inside the app**: Dayi Player checks this project's GitHub Releases once a day (or when you choose
+- **Updates inside the app**: Dayı Player checks this project's GitHub Releases once a day (or when you choose
   *Check for updates*), shows what's new, downloads the APK and opens the installer; *Later* skips that
   version, and the check can be turned off
 - **Backup and restore**: playlists (with their logins), favorites, recent channels, your own groups, hidden /
-  renamed / reordered channels, guide links, where you stopped in films and episodes, watched marks and all settings in one file in `Download/Dayi Player` (or Dayi Player's own folder on TVs that don't allow it); restore from
+  renamed / reordered channels, guide links, where you stopped in films and episodes, watched marks and all settings in one file in `Download/Dayi Player` (or Dayı Player's own folder on TVs that don't allow it); restore from
   the list, pick any backup file, or open one from a file manager, for example after reinstalling
 - **Sync between devices** (Settings → Sync): playlists, favorites, groups, watch progress and settings stay the same on
   your TVs and phones, with no account with us: over the same Wi-Fi (no server), through a hidden folder in your own
@@ -635,7 +635,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Send a report to the developer** straight from Settings → About (add an email or a Reddit or GitHub name if you
   want an answer), and **automatic crash and problem reports**
   (off by default); or **Send logs** as a file. Links are cut down to their server and logins taken out
-- **Automatic stream fallback**: when a channel fails as `.ts`, Dayi Player tries the `.m3u8` link (or the other
+- **Automatic stream fallback**: when a channel fails as `.ts`, Dayı Player tries the `.m3u8` link (or the other
   way round) and remembers the one that worked
 - **Quick start-up**: a baseline profile ships with the app, so it opens fast from the first launch
 - No accounts, no ads, no analytics, no tracking — nothing leaves your TV except the requests to your own
@@ -727,9 +727,9 @@ or join **[r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/)** on Reddit.
 Found a bug? Open a [GitHub issue](https://github.com/ozdek/dayi-player/issues), or post it on r/DayiPlayer with the
 *Bug* flair. Please don't share playlists, links or logins in either place.
 
-## ☕ Support Dayi Player
+## ☕ Support Dayı Player
 
-Dayi Player is free, with every feature, and stays that way.
+Dayı Player is free, with every feature, and stays that way.
 
 A ⭐ on GitHub and telling a friend help just as much. Thank you!
 
@@ -748,32 +748,32 @@ Bug reports, ideas, translations and pull requests are welcome — see **[CONTRI
 
 ## ⚖️ Legal
 
-- **Player only.** Dayi Player is media-player software. It does not provide, sell, host, store, index or link
+- **Player only.** Dayı Player is media-player software. It does not provide, sell, host, store, index or link
   to any channels, playlists, streams, subscriptions or other content, and has no servers of its own.
 - **Your own subscription.** You add a playlist or login that you obtained yourself from your own provider.
   The channels, guide data and logos you see come directly from that provider. You are responsible for
   having the rights to the content you watch and for following the laws that apply where you live.
   The project does not support or endorse access to unauthorised streams.
-- **Independent work.** Dayi Player is an independent open-source project. It is **not affiliated with,
+- **Independent work.** Dayı Player is an independent open-source project. It is **not affiliated with,
   endorsed by or connected to TiviMate, AR Mobile Dev, or any IPTV provider or broadcaster.** It contains
   **no code, images, text, icons, colours or other assets** from TiviMate or any other proprietary player;
   its code, design and texts were written for this project. Features common to TV players (a guide, a
   channel list, favorites…) are general ideas, not anyone's property.
 - **Trademarks.** TiviMate, Fire TV, Android TV, ESPN and other names are trademarks of their respective owners
-  and are used here only to describe compatibility, comparison or where data comes from. Dayi Player is not
+  and are used here only to describe compatibility, comparison or where data comes from. Dayı Player is not
   affiliated with or endorsed by ESPN; its optional scores come from ESPN's public website.
 - **Privacy.** No accounts, no analytics, no ads, no tracking. Your playlist logins are stored only on your
   device, and the only network requests go to the addresses you entered (your provider, guide links and
   logo hosts) and, unless you turn it off, a daily update check with GitHub (`api.github.com`) that sends
   nothing about you. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),
   the names of titles you open are sent to those services to look them up. Only if you turn on *Settings → Sports →
-  Scores and fixtures from the internet*, Dayi Player asks ESPN's public website for the scores and schedules of the
+  Scores and fixtures from the internet*, Dayı Player asks ESPN's public website for the scores and schedules of the
   leagues you picked, while Sports is on screen (on phones, the Search screen). ESPN then sees your IP address,
-  Dayi Player's and Android's versions and which leagues and days you look at; nothing about your playlists or
+  Dayı Player's and Android's versions and which leagues and days you look at; nothing about your playlists or
   channels is sent. **Easier with your phone** serves a
   page on your home network only while its screen is open, and accepts nothing without the code shown on the TV.
   Backup files contain your playlist logins: keep them private.
-- **No warranty.** Dayi Player is provided "as is", without warranty of any kind (see sections 15–16 of the GPL).
+- **No warranty.** Dayı Player is provided "as is", without warranty of any kind (see sections 15–16 of the GPL).
 - **Takedown or rights questions:** please open an issue on this repository.
 
 ## 📄 Licence
@@ -781,6 +781,6 @@ Bug reports, ideas, translations and pull requests are welcome — see **[CONTRI
 Originally created by **Amit Kumar** ([@Amitk2108](https://github.com/Amitk2108)).
 Fork maintained by **ozdek** ([@ozdek](https://github.com/ozdek)).
 
-Dayi Player is free software under the **GNU General Public License v3.0** — see [LICENSE](LICENSE). Third-party
-components and their licences are listed in [NOTICE](NOTICE). (Dayi Player is GPL-3.0 because it ships the FFmpeg
+Dayı Player is free software under the **GNU General Public License v3.0** — see [LICENSE](LICENSE). Third-party
+components and their licences are listed in [NOTICE](NOTICE). (Dayı Player is GPL-3.0 because it ships the FFmpeg
 audio decoder for AC3/E-AC3/DTS channels.)

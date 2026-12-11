@@ -1,11 +1,11 @@
-# Contributing to Dayi Player
+# Contributing to Dayı Player
 
-Thanks for helping make Dayi Player better! Bug reports, ideas, translations, docs and code are all welcome.
-Dayi Player is maintained by **ozdek** ([@ozdek](https://github.com/ozdek)). Originally created by Amit Kumar.
+Thanks for helping make Dayı Player better! Bug reports, ideas, translations, docs and code are all welcome.
+Dayı Player is maintained by **ozdek** ([@ozdek](https://github.com/ozdek)). Originally created by Amit Kumar.
 
 ## Ground rules
 
-- **Player only.** Dayi Player never ships, links to or hosts channels, playlists, streams or credentials.
+- **Player only.** Dayı Player never ships, links to or hosts channels, playlists, streams or credentials.
   Please don't add any — not in code, tests, issues or screenshots. Test with the built-in fixture playlist
   (`app/src/androidTest/java/app/dayiplayer/FixtureServer.kt`) or your own subscription, kept private.
 - **Original work only.** Don't copy code, images, icons, texts, colours or measurements from TiviMate or
@@ -49,7 +49,7 @@ Dayi Player is maintained by **ozdek** ([@ozdek](https://github.com/ozdek)). Ori
 
 ## Testing before a pull request (required)
 
-Dayi Player runs on thousands of different TVs, boxes and phones, and since 0.8.0 it sends crash reports. One
+Dayı Player runs on thousands of different TVs, boxes and phones, and since 0.8.0 it sends crash reports. One
 merged change that crashed when a TV guide group was empty produced 95 crash reports in two days, so every
 pull request now needs this before it can be merged:
 
@@ -87,14 +87,14 @@ On-screen texts go through `t("English text")` / `tf("Text %s", value)`. Transla
 English.
 
 To improve a language: edit its JSON file. Keep `%s` / `%d` placeholders, and keep product names
-(Dayi Player, Xtream Codes, User-Agent, M3U, HLS, XMLTV) unchanged.
+(Dayı Player, Xtream Codes, User-Agent, M3U, HLS, XMLTV) unchanged.
 
 ## Reporting bugs
 
 Questions and setup help get quicker answers on [r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/).
 
 Open an issue with:
-- your device (for example *Fire TV Stick 4K, Fire OS 8*) and the Dayi Player version (*Settings → About*);
+- your device (for example *Fire TV Stick 4K, Fire OS 8*) and the Dayı Player version (*Settings → About*);
 - what you did, what you expected and what happened;
 - a photo or screenshot if it's visual. **Hide channel names, logos, server addresses and logins.**
 

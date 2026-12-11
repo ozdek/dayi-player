@@ -1,6 +1,6 @@
-# Dayi Player report relay
+# Dayı Player report relay
 
-Receives the reports viewers choose to send from Dayi Player (**Settings → About → Send a report to the developer**, or
+Receives the reports viewers choose to send from Dayı Player (**Settings → About → Send a report to the developer**, or
 after a crash) and files each one as an issue in the developer's **private** reports repository. It stores nothing
 itself. What a report holds: [../PRIVACY.md](../PRIVACY.md).
 
