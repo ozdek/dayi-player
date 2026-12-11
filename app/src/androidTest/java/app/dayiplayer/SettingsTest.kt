@@ -98,16 +98,6 @@ class SettingsTest {
     }
 
     /** On a short screen (a TV, a phone turned sideways) the list scrolls to the last section, "About", instead of hiding its name. */
-    /** Settings → About: on the TV, QR codes for the maker's PayPal page and UPI ID (Fire TV has no browser); phones get buttons. */
-    @Test
-    fun aboutOffersPayPalAndUpiAsQrCodesOnTheTv() {
-        launchWith(xtream = false)
-        rule.onNodeWithTag("section_about").activate()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("support_paypal") && rule.onAllNodesWithTagExists("support_upi") }
-        rule.onNodeWithTag("support_paypal").assertContentDescriptionEquals("https://paypal.me/amitoo7")
-        rule.onNodeWithTag("support_upi").assertContentDescriptionEquals("upi://pay?pa=dayiplayer@upi&pn=ozdek&cu=INR")
-    }
-
     /** Owner (4 Dec 2026): Settings → About → Send a report to the developer, with a note; the relay's number is shown. */
     @Test
     fun aReportGoesToTheDeveloperWithTheViewersNote() {

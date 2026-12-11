@@ -1442,8 +1442,8 @@ private fun AboutSection() {
             }
         }
         if (BuildConfig.SELF_UPDATE) UpdateRows()
-        // Google Play builds: no donation links in the app (Play's payments policy), and the privacy policy linked.
-        if (!BuildConfig.PLAY) SupportRows() else PrivacyRow()
+        // The privacy policy, linked.
+        PrivacyRow()
         Text(t("Licence: GNU GPL v3.0"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
         val context = androidx.compose.ui.platform.LocalContext.current
         val scope = rememberCoroutineScope()
@@ -1476,45 +1476,6 @@ private fun AboutSection() {
     // Outside the scrolling column, like the other sections' dialogs: inside it a phone's sheet had no height to fill.
     if (reporting) ReportDialog { reporting = false }
 }
-
-/**
- * Support Dayi Player: QR codes for the maker's PayPal page and UPI ID on TVs (Fire TV has no browser); on phones, buttons
- * that open PayPal and the phone's UPI app.
- */
-@Composable
-private fun SupportRows() {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    fun open(uri: String) = runCatching {
-        context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(uri)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
-    }
-    Heading(t("Support Dayi Player"))
-    Caption(t("Dayi Player is free. If you like it, you can support it with PayPal or UPI."))
-    if (LocalFormFactor.current == FormFactor.TV) {
-        Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
-            for ((label, uri, shown, tag) in listOf(
-                listOf("PayPal", DONATE_URL, DONATE_URL.removePrefix("https://"), "support_paypal"),
-                listOf("UPI", UPI_URI, UPI_ID, "support_upi"),
-            )) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    app.dayiplayer.ui.components.QrImage(uri, 120.dp, Modifier.testTag(tag))
-                    Text(label, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
-                    Text(shown, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
-                }
-            }
-        }
-    } else {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ActionButton(t("Donate with PayPal"), { open(DONATE_URL) }, tag = "support_paypal_open")
-            ActionButton(t("Pay with UPI"), { open(UPI_URI) }, tag = "support_upi_open")
-        }
-        Caption("UPI: $UPI_ID")
-    }
-}
-
-const val DONATE_URL = ""
-const val UPI_ID = ""
-/** A UPI payment link any UPI app opens (or scans as a QR code): the amount is the payer's to choose. */
-const val UPI_URI = ""
 
 /** The maker of Dayi Player, shown in Settings → About (and in the README). */
 const val AUTHOR_NAME = "ozdek"
