@@ -60,7 +60,7 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 
 @Composable
-private fun ManagerFrame(title: String, hint: String, tag: String, actions: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
+internal fun ManagerFrame(title: String, hint: String, tag: String, actions: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
     val nav = LocalNavigator.current
     BackHandler { nav.back() }
     Column(Modifier.fillMaxSize().background(Tokens.Background).padding(Tokens.SafeMargin).testTag(tag), verticalArrangement = Arrangement.spacedBy(12.dp)) {
