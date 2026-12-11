@@ -17,6 +17,8 @@ sealed interface Screen {
     data object Search : Screen
     /** Sport on now and later today in the guide (Search's sports mode). */
     data object Sports : Screen
+    /** Radio stations found in the playlist, with a rhythm-driven visualiser. */
+    data object Radio : Screen
     /** GitHub #77: what just started and what starts soon. */
     data object Radar : Screen
     data object Settings : Screen

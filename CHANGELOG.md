@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.8.10 — 2026-12-11
+
+### Added
+- **Radio** (side menu, next to TV, Sports and Radar): radio stations found in the playlist by group, name and
+  stream link, with five rhythm-driven visual effects (Bars, Pulse, Wave, Particles, Aurora) that follow the music.
+
 ## 0.8.9 — 2026-12-11
 
 ### Added

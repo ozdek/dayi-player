@@ -163,6 +163,8 @@ fun AppRoot() {
                     screen is Screen.VodPlayer || screen == Screen.MultiView -> Unit
                     // "Keep the channel playing in Settings" holds for its own screens too (Remote buttons, Option cards…; Reddit).
                     playInSettings && screen.isPartOfSettings() -> Unit
+                    // Radio: the sound keeps playing under its own screen (the visualiser listens to it).
+                    screen == Screen.Radio -> graph.player.resumeAfterScreen()
                     opaque -> graph.player.pauseForScreen()
                     else -> graph.player.resumeAfterScreen()
                 }
@@ -247,6 +249,7 @@ fun AppRoot() {
                 Screen.Search -> SearchScreen()
                 Screen.Sports -> SearchScreen(sports = true)
                 Screen.Radar -> SearchScreen(radar = true)
+                Screen.Radio -> app.dayiplayer.ui.radio.RadioScreen()
                 is Screen.ManageChannels -> app.dayiplayer.ui.organise.ManageChannelsScreen(screen.playlistId, screen.category, screen.reorder)
                 is Screen.ManageGroups -> app.dayiplayer.ui.organise.ManageGroupsScreen(screen.playlistId)
                 is Screen.ManageLibraryGroups -> app.dayiplayer.ui.organise.ManageLibraryGroupsScreen(screen.playlistId, screen.series)

@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.Radar
+import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.tv.material3.Icon
 import androidx.compose.foundation.layout.Row
@@ -354,6 +355,7 @@ fun NavRail(
     onSearch: () -> Unit, onTv: () -> Unit, onSettings: () -> Unit, onLibrary: (() -> Unit)? = null, onRecordings: () -> Unit = {},
     onSports: (() -> Unit)? = null,
     onRadar: (() -> Unit)? = null,
+    onRadio: (() -> Unit)? = null,
     /** Several playlists: the active one's name, and OK to choose another. */
     playlistName: String? = null, onPlaylists: (() -> Unit)? = null,
     /** Profiles on: who is watching, to switch. */
@@ -369,6 +371,7 @@ fun NavRail(
         add(RailEntryRow(Icons.Rounded.LiveTv, "TV", "rail_tv", onTv, selected = here == RailItem.TV))
         onSports?.let { add(RailEntryRow(Icons.Rounded.SportsSoccer, t("Sports"), "rail_sports", it)) }
         onRadar?.let { add(RailEntryRow(Icons.Rounded.Radar, t("Radar"), "rail_radar", it)) }
+        onRadio?.let { add(RailEntryRow(Icons.Rounded.Radio, t("Radio"), "rail_radio", it)) }
         onLibrary?.let { add(RailEntryRow(Icons.Rounded.Movie, t("Movies & Series"), "rail_library", it, selected = here == RailItem.LIBRARY)) }
         add(RailEntryRow(Icons.Rounded.FiberManualRecord, t("Recordings"), "rail_recordings", onRecordings))
     }
