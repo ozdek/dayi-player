@@ -255,6 +255,7 @@ fun AppRoot() {
                 is Screen.ManageLibraryGroups -> app.dayiplayer.ui.organise.ManageLibraryGroupsScreen(screen.playlistId, screen.series)
                 Screen.OptionCards -> app.dayiplayer.ui.organise.OptionCardsScreen()
                 Screen.SettingsOrder -> app.dayiplayer.ui.settings.SettingsOrderScreen()
+                Screen.RailOrder -> app.dayiplayer.ui.settings.RailOrderScreen()
                 Screen.RemoteButtonSettings -> app.dayiplayer.ui.organise.RemoteButtonsScreen()
                 Screen.Settings -> SettingsScreen(playInSettings)
                 Screen.Library -> app.dayiplayer.ui.library.LibraryScreen()

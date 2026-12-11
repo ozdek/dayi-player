@@ -217,6 +217,8 @@ data class AppSettings(
     val hiddenOptionCards: Set<String> = emptySet(),
     /** Settings' left menu: section tags in the viewer's order; empty = the default order. Sections added later are merged in by [mergeCardOrder]. */
     val settingsSectionOrder: List<String> = emptyList(),
+    /** The home screen's side menu: entry tags in the viewer's order; empty = the default order. */
+    val railOrder: List<String> = emptyList(),
     /** Subtitles on by default when the channel's sound is English (Hindi and other channels stay off). */
     val englishSubtitles: Boolean = true,
     /** Look for a new Dayi Player on GitHub Releases once a day. */
@@ -537,6 +539,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[OPTION_CARDS] = next.optionCards.joinToString(",")
             p[HIDDEN_CARDS] = next.hiddenOptionCards
             p[SETTINGS_SECTION_ORDER] = next.settingsSectionOrder.joinToString(",")
+            p[RAIL_ORDER] = next.railOrder.joinToString(",")
             p[PREFER_SURROUND] = next.preferSurround
             p[ENGLISH_SUBTITLES] = next.englishSubtitles
             p[CHECK_UPDATES] = next.checkUpdates
@@ -719,6 +722,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         } ?: DEFAULT_OPTION_CARDS,
         hiddenOptionCards = p[HIDDEN_CARDS] ?: emptySet(),
         settingsSectionOrder = p[SETTINGS_SECTION_ORDER]?.split(',')?.filter { it.isNotBlank() } ?: emptyList(),
+        railOrder = p[RAIL_ORDER]?.split(',')?.filter { it.isNotBlank() } ?: emptyList(),
         preferSurround = p[PREFER_SURROUND] ?: false,
         englishSubtitles = p[ENGLISH_SUBTITLES] ?: true,
         checkUpdates = p[CHECK_UPDATES] ?: true,
@@ -902,6 +906,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val OPTION_CARDS = stringPreferencesKey("option_cards")
         private val HIDDEN_CARDS = stringSetPreferencesKey("hidden_option_cards")
         private val SETTINGS_SECTION_ORDER = stringPreferencesKey("settings_section_order")
+        private val RAIL_ORDER = stringPreferencesKey("rail_order")
         private val PREFER_SURROUND = booleanPreferencesKey("prefer_surround")
         private val ENGLISH_SUBTITLES = booleanPreferencesKey("english_subtitles")
         private val CHECK_UPDATES = booleanPreferencesKey("check_updates")
