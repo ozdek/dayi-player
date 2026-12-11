@@ -2,6 +2,16 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.8.15 — 2026-12-11
+
+### Added
+- Settings → Appearance → "Order of the home screen menu": put Search, TV, Sports, Radar, Radio, Movies & Series and
+  Recordings in your own order in the main screen's side menu.
+
+### Fixed
+- The home screen's side menu scrolls, so "Settings" at the bottom no longer disappears on a short screen when the menu
+  has many entries.
+
 ## 0.8.14 — 2026-12-11
 
 ### Added
