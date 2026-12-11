@@ -31,6 +31,7 @@ object AudioLevels {
 @UnstableApi
 class AudioLevelProcessor : BaseAudioProcessor() {
     private val n = 1024
+    private companion object { const val RANGE_DB = 42f }
     private val window = FloatArray(n) { (0.5 - 0.5 * cos(2 * PI * it / (n - 1))).toFloat() }
     private val re = FloatArray(n)
     private val im = FloatArray(n)
@@ -40,6 +41,8 @@ class AudioLevelProcessor : BaseAudioProcessor() {
     private var smooth = FloatArray(AudioLevels.BANDS)
     private var avgEnergy = 0f
     private var beatValue = 0f
+    private var ref = -42f
+    private var prevBass = 0f
 
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
         if (inputAudioFormat.encoding != C.ENCODING_PCM_16BIT) return AudioProcessor.AudioFormat.NOT_SET
@@ -56,7 +59,12 @@ class AudioLevelProcessor : BaseAudioProcessor() {
             var sum = 0f
             for (c in 0 until channels) sum += view.short / 32768f
             mono[filled++] = sum / channels
-            if (filled == n) { analyse(); filled = 0 }
+            if (filled == n) {
+                analyse()
+                // 50% overlap: keep the newest half so the display updates twice as often (~86 fps at 44.1 kHz).
+                System.arraycopy(mono, n / 2, mono, 0, n / 2)
+                filled = n / 2
+            }
         }
         // Pass the audio through unchanged.
         val out = replaceOutputBuffer(remaining)
@@ -70,6 +78,8 @@ class AudioLevelProcessor : BaseAudioProcessor() {
         rms = sqrt(rms / n)
         fft()
         val out = FloatArray(AudioLevels.BANDS)
+        val raw = FloatArray(AudioLevels.BANDS)
+        var frameMax = -120f
         // Log-spaced bands from ~40 Hz up to ~12 kHz (bin width = sampleRate / n).
         val rate = if (inputAudioFormat.sampleRate > 0) inputAudioFormat.sampleRate else 44100
         val binHz = rate.toFloat() / n
@@ -83,16 +93,28 @@ class AudioLevelProcessor : BaseAudioProcessor() {
             val i1 = max(i0 + 1, (f1 / binHz).toInt())
             var peak = 0f
             for (i in i0 until min(i1, n / 2)) peak = max(peak, sqrt(re[i] * re[i] + im[i] * im[i]))
-            // dB-ish compression into 0..1.
-            val v = (20f * kotlin.math.log10(peak / 3f + 1e-6f) + 42f) / 38f
-            out[b] = v.coerceIn(0f, 1f)
+            // Amplitude of a full-scale sine is 1.0 after the Hann window (coherent gain 0.5, n/2 bins): peak / (n/4).
+            // Music falls ~3 dB per octave towards the treble, so tilt the highs up to make all bands comparable.
+            val db = 20f * kotlin.math.log10(peak / (n / 4f) + 1e-7f) + b * 0.5f
+            raw[b] = db
+            if (db > frameMax) frameMax = db
+        }
+        // Auto gain: reference follows the recent peak (fast up, slow down) so loud and quiet tracks both use the
+        // full 0..1 range instead of sitting at 100%. The floor stops silence from being boosted into noise.
+        ref = max(max(frameMax, -42f), ref - 0.12f)
+        for (b in 0 until AudioLevels.BANDS) {
+            val x = ((raw[b] - (ref - RANGE_DB)) / RANGE_DB).coerceIn(0f, 1f)
+            out[b] = x * x * (1.6f - 0.6f * x) // gentle expansion: quiet bands stay low, peaks stand out
             if (b < 4) bass += out[b]
         }
-        for (b in out.indices) smooth[b] = if (out[b] > smooth[b]) out[b] else smooth[b] * 0.7f + out[b] * 0.3f
-        avgEnergy = avgEnergy * 0.95f + bass * 0.05f
-        beatValue = if (bass > avgEnergy * 1.22f && bass > 0.45f) 1f else beatValue * 0.8f
+        bass /= 4f
+        // Fast attack, quick decay.
+        for (b in out.indices) smooth[b] = if (out[b] > smooth[b]) smooth[b] + (out[b] - smooth[b]) * 0.85f else smooth[b] * 0.62f + out[b] * 0.38f
+        avgEnergy = avgEnergy * 0.96f + bass * 0.04f
+        beatValue = if (bass > avgEnergy * 1.3f && bass > 0.3f && bass > prevBass) 1f else beatValue * 0.8f
+        prevBass = bass
         AudioLevels.bands = smooth.copyOf()
-        AudioLevels.level = (rms * 6f).coerceIn(0f, 1f)
+        AudioLevels.level = ((20f * kotlin.math.log10(rms + 1e-7f) + 50f) / 40f).coerceIn(0f, 1f)
         AudioLevels.beat = beatValue
         AudioLevels.lastUpdateMs = System.currentTimeMillis()
     }
@@ -128,5 +150,5 @@ class AudioLevelProcessor : BaseAudioProcessor() {
     }
 
     override fun onFlush() { filled = 0 }
-    override fun onReset() { filled = 0; smooth = FloatArray(AudioLevels.BANDS); avgEnergy = 0f; beatValue = 0f }
+    override fun onReset() { filled = 0; smooth = FloatArray(AudioLevels.BANDS); avgEnergy = 0f; beatValue = 0f; ref = -42f; prevBass = 0f }
 }
