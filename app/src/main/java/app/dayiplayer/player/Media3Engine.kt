@@ -293,7 +293,12 @@ class Media3Engine(
             // Audio sync: the picture follows the audio clock, so shifting the reported clock shifts sound against picture.
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink? {
                 val sink = if (s.audioPassthrough) {
-                    super.buildAudioSink(context, enableFloatOutput, enableAudioOutputPlaybackParams) ?: return null
+                    // What the stock factory builds (the device's passthrough abilities), plus the level tap for the radio visualiser.
+                    androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(context)
+                        .setEnableFloatOutput(enableFloatOutput)
+                        .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+                        .setAudioProcessors(arrayOf<androidx.media3.common.audio.AudioProcessor>(AudioLevelProcessor()))
+                        .build()
                 } else {
                     // "Audio passthrough" off: the sink claims plain stereo PCM only, so Dolby/DTS are decoded here (FFmpeg if need be).
                     @Suppress("DEPRECATION")
@@ -301,6 +306,7 @@ class Media3Engine(
                         .setAudioCapabilities(androidx.media3.exoplayer.audio.AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES)
                         .setEnableFloatOutput(enableFloatOutput)
                         .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+                        .setAudioProcessors(arrayOf<androidx.media3.common.audio.AudioProcessor>(AudioLevelProcessor())) // feeds the radio visualiser
                         .build()
                 }
                 return object : ForwardingAudioSink(sink) {
