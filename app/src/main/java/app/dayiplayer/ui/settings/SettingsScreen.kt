@@ -126,7 +126,7 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.data.Parental
 import app.dayiplayer.ui.components.PinDialog
 
-private enum class Section(val tag: String, val english: String, val icon: ImageVector) {
+internal enum class Section(val tag: String, val english: String, val icon: ImageVector) {
     GENERAL("section_general", "General", Icons.Rounded.Tune),
     PLAYLISTS("section_playlists", "Playlists", Icons.Rounded.PlaylistPlay),
     GUIDE("section_guide", "TV guide", Icons.Rounded.CalendarMonth),
@@ -144,6 +144,35 @@ private enum class Section(val tag: String, val english: String, val icon: Image
 
     /** Looked up each time, so a language change shows at once. */
     val label: String get() = t(english)
+
+    companion object {
+        val defaultOrder: List<String> get() = entries.map { it.tag }
+
+        /** The sections in the viewer's saved order; one added by a later version sits where it does by default. */
+        fun ordered(saved: List<String>): List<Section> {
+            val byTag = entries.associateBy { it.tag }
+            return app.dayiplayer.data.mergeCardOrder(saved, defaultOrder).mapNotNull { byTag[it] }
+        }
+    }
+}
+
+/** Settings → Appearance → "Order of the settings menu": pick a section, move it with Up/Down (or ▲ ▼ on touch), OK drops it. */
+@Composable
+fun SettingsOrderScreen() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val list = remember { androidx.compose.runtime.mutableStateListOf<Pair<String, String>>() }
+    var generation by remember { mutableStateOf(0) }
+    LaunchedEffect(generation) { list.clear(); list.addAll(Section.ordered(settings.settingsSectionOrder).map { it.tag to it.label }) }
+    app.dayiplayer.ui.organise.ManagerFrame(
+        t("Order of the settings menu"),
+        t("OK picks a section; Up/Down move it; Left/Right send it to the start or end; OK again puts it down."),
+        "settings_order",
+        actions = { ActionButton(t("Back to the default order"), { scope.launch { graph.settings.update { it.copy(settingsSectionOrder = emptyList()) }; generation++ } }, tag = "settings_order_reset") },
+    ) {
+        app.dayiplayer.ui.organise.ReorderList(list, onDrop = { ordered -> scope.launch { graph.settings.update { it.copy(settingsSectionOrder = ordered.map { p -> p.first }) } } })
+    }
 }
 
 /**
@@ -184,6 +213,7 @@ fun settingsOnApiKeys() {
 
 @Composable
 private fun TwoPaneSettings(video: (@Composable (Modifier) -> Unit)? = null) {
+    val order by LocalGraph.current.settings.settings.collectAsStateWithLifecycle(LocalGraph.current.settings.latest)
     var section by remember { mutableStateOf(SettingsMemory.section) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
@@ -191,7 +221,7 @@ private fun TwoPaneSettings(video: (@Composable (Modifier) -> Unit)? = null) {
     Row(Modifier.fillMaxSize().padding(horizontal = Tokens.SafeMargin, vertical = 20.dp).testTag("settings_screen"), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
         Column(Modifier.width(210.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(t("Settings"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.Bold), modifier = Modifier.padding(start = 12.dp, bottom = 14.dp))
-            SectionList(section, first, Modifier.weight(1f), spacing = 4.dp) { section = it; SettingsMemory.section = it }
+            SectionList(section, first, Modifier.weight(1f), spacing = 4.dp, order = order.settingsSectionOrder) { section = it; SettingsMemory.section = it }
             video?.invoke(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
         }
         Box(Modifier.weight(1f).fillMaxHeight()) { SectionContent(section) }
@@ -203,13 +233,14 @@ private fun TwoPaneSettings(video: (@Composable (Modifier) -> Unit)? = null) {
 private fun PhoneSettings() {
     var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsMemory.section.takeIf { SettingsMemory.jump }) }
     SettingsMemory.jump = false
+    val order by LocalGraph.current.settings.settings.collectAsStateWithLifecycle(LocalGraph.current.settings.latest)
     androidx.activity.compose.BackHandler(enabled = open != null) { open = null }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp).testTag("settings_screen"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val s = open
         if (s == null) {
             Text(t("Settings"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.Bold), modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
             // Remembered for the wide layout too, so turning the phone sideways keeps this section open.
-            SectionList(null, remember { FocusRequester() }, Modifier.weight(1f), spacing = 10.dp) { open = it; SettingsMemory.section = it }
+            SectionList(null, remember { FocusRequester() }, Modifier.weight(1f), spacing = 10.dp, order = order.settingsSectionOrder) { open = it; SettingsMemory.section = it }
         } else {
             FocusSurface(onClick = { open = null }, container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f, modifier = Modifier.testTag("settings_back")) {
                 Row(Modifier.padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -224,7 +255,7 @@ private fun PhoneSettings() {
 
 /** The sections; the list scrolls, so on a short screen (a TV, larger text) the last ones come into view too. */
 @Composable
-private fun SectionList(selectedSection: Section?, first: FocusRequester, modifier: Modifier, spacing: androidx.compose.ui.unit.Dp, onPick: (Section) -> Unit) {
+private fun SectionList(selectedSection: Section?, first: FocusRequester, modifier: Modifier, spacing: androidx.compose.ui.unit.Dp, order: List<String>, onPick: (Section) -> Unit) {
     Column(
         modifier
             // Back from a section's settings, focus returns to that section, not the one beside the row it left (Reddit,
@@ -233,7 +264,7 @@ private fun SectionList(selectedSection: Section?, first: FocusRequester, modifi
             .verticalScroll(androidx.compose.foundation.rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(spacing),
     ) {
-            Section.entries.forEachIndexed { i, s ->
+            Section.ordered(order).forEachIndexed { i, s ->
                 val selected = s == selectedSection
                 FocusSurface(
                     onClick = { onPick(s) },
@@ -1423,6 +1454,8 @@ private fun AppearanceSection() {
             ToggleRow(t("Show the date"), settings.clockShowDate, { update { it.copy(clockShowDate = !it.clockShowDate) } }, tag = "setting_clock_date")
             ValueRow(t("Clock on the video"), settings.clockCorner.label, "setting_clock_corner") { update { it.copy(clockCorner = app.dayiplayer.data.ClockCorner.entries.after(it.clockCorner)) } }
         }
+        val orderNav = LocalNavigator.current
+        ActionButton(t("Order of the settings menu"), { orderNav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
         Heading(t("Groups list"))
         ToggleRow(t("Show \"All channels\""), settings.showAllChannels, { update { it.copy(showAllChannels = !it.showAllChannels) } }, tag = "setting_show_all")
         ToggleRow(t("Show \"Favorites\""), settings.showFavoritesGroup, { update { it.copy(showFavoritesGroup = !it.showFavoritesGroup) } }, tag = "setting_show_favorites")
