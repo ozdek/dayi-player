@@ -174,7 +174,8 @@ fun AppRoot() {
             // "Media buttons change channel" (Settings → Remote control, GitHub #76).
             if (appSettings.mediaButtons) {
                 val playerVm: app.dayiplayer.ui.player.PlayerViewModel = androidx.lifecycle.viewmodel.compose.viewModel(factory = app.dayiplayer.ui.player.PlayerViewModel.factory(graph))
-                app.dayiplayer.ui.player.MediaButtonsSession(onNext = { playerVm.zap(forward = true) }, onPrevious = { playerVm.zap(forward = false) }, onPlayPause = { playerVm.togglePause() })
+                val mediaChannel by graph.player.current.collectAsState()
+                app.dayiplayer.ui.player.MediaButtonsSession(channelName = mediaChannel?.name, onNext = { playerVm.zap(forward = true) }, onPrevious = { playerVm.zap(forward = false) }, onPlayPause = { playerVm.togglePause() })
             }
             val pinRequest by graph.player.pinRequest.collectAsState()
             val unlocked by graph.player.unlocked.collectAsState()
