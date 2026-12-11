@@ -251,11 +251,12 @@ private fun DrawScope.lightning(f: Frame, sim: Sim, dt: Float) {
     sim.boltAge += dt / 1000f
     if ((f.beat > 0.9f || f.mid > 0.8f) && sim.boltAge > 0.12f) {
         sim.boltAge = 0f
-        val start = Offset(sim.rnd.nextFloat() * size.width, 0f)
+        val w = size.width; val h = size.height
+        val start = Offset(sim.rnd.nextFloat() * w, 0f)
         sim.bolt = buildList {
             var p = start
             add(p)
-            while (p.y < size.height) { p = Offset((p.x + (sim.rnd.nextFloat() - 0.5f) * size.width * 0.12f).coerceIn(0f, size.width), p.y + size.height * 0.08f); add(p) }
+            while (p.y < h) { p = Offset((p.x + (sim.rnd.nextFloat() - 0.5f) * w * 0.12f).coerceIn(0f, w), p.y + h * 0.08f); add(p) }
         }
     }
     val a = (1f - sim.boltAge * 3f).coerceIn(0f, 1f)
