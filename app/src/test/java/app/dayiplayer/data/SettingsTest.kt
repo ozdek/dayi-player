@@ -17,7 +17,7 @@ class SettingsTest {
 
     /** Crash report (0.8.0, an H96 box with a full disk): a setting that can't be saved is lost, not the app. */
     @Test
-    fun aSettingThatCantBeSavedDoesNotCloseDayi Player() = runBlocking {
+    fun aSettingThatCantBeSavedDoesNotCloseDayiPlayer() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val notAFolder = File(context.filesDir, "plain-file-${System.nanoTime()}").apply { writeText("x") }
         val store = SettingsStore.forFile(File(notAFolder, "settings.preferences_pb")) // can't be written

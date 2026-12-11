@@ -198,7 +198,7 @@ class FeatureSprintTest {
 
     /** Reddit (Polish viewer): a button that closes Dayi Player. */
     @Test
-    fun aRemoteButtonCanCloseDayi Player() {
+    fun aRemoteButtonCanCloseDayiPlayer() {
         val id = addM3u()
         launch(id) { it.copy(buttonActions = mapOf(KeyEvent.KEYCODE_PROG_BLUE to "exit")) }
         Remote.press(KeyEvent.KEYCODE_PROG_BLUE)

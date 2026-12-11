@@ -33,7 +33,7 @@ class BackupFilesTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
 
     @Test
-    fun aTvThatRefusesTheDownloadFolderKeepsTheBackupInDayi PlayersOwnFolder() {
+    fun aTvThatRefusesTheDownloadFolderKeepsTheBackupInDayiPlayersOwnFolder() {
         Robolectric.setupContentProvider(NoDownloads::class.java, MediaStore.AUTHORITY)
         runBlocking {
             val where = BackupFiles.save(context, """{"version":1}""")

@@ -16,7 +16,7 @@ class BootReceiverTest {
     private val app = ApplicationProvider.getApplicationContext<DayiPlayerApp>()
 
     @Test
-    fun opensDayi PlayerOnBootOnlyWhenTurnedOn() {
+    fun opensDayiPlayerOnBootOnlyWhenTurnedOn() {
         runBlocking { app.graph.settings.update { it.copy(autoStartOnBoot = false) } }
         BootReceiver().onReceive(app, Intent(Intent.ACTION_BOOT_COMPLETED))
         assertNull("off: stays closed", shadowOf(app).nextStartedActivity)

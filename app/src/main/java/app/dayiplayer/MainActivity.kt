@@ -23,12 +23,12 @@ import kotlinx.coroutines.launch
 import app.dayiplayer.data.sync.SyncScheduler
 import app.dayiplayer.ui.AppRoot
 import app.dayiplayer.ui.LocalGraph
-import app.dayiplayer.ui.theme.Dayi PlayerTheme
+import app.dayiplayer.ui.theme.DayiPlayerTheme
 
 /** Older code and the tests know the activity by this name (it is also the default launcher entry, an alias). */
-typealias MainActivity = Dayi PlayerActivity
+typealias MainActivity = DayiPlayerActivity
 
-class Dayi PlayerActivity : ComponentActivity() {
+class DayiPlayerActivity : ComponentActivity() {
 
     private val graph get() = (application as DayiPlayerApp).graph
 
@@ -41,7 +41,7 @@ class Dayi PlayerActivity : ComponentActivity() {
             app.dayiplayer.ui.phone.Rotation.free(this)
             // "Turn with the device, even with auto-rotate off" (discussion #69), applied as soon as it changes.
             lifecycleScope.launch {
-                graph.settings.settings.map { it.followTilt }.distinctUntilChanged().collect { app.dayiplayer.ui.phone.Rotation.setFollowTilt(this@Dayi PlayerActivity, it) }
+                graph.settings.settings.map { it.followTilt }.distinctUntilChanged().collect { app.dayiplayer.ui.phone.Rotation.setFollowTilt(this@DayiPlayerActivity, it) }
             }
             // The theme's fullscreen flag (for TVs) hid the status bar on phones too (GitHub #73): with "Show the status bar"
             // on, only fullscreen video hides it (AppRoot's immersive mode); off, it stays hidden as before.
@@ -62,7 +62,7 @@ class Dayi PlayerActivity : ComponentActivity() {
         }
         setContent {
             val settings by graph.settings.screenSettings.collectAsState(initial = app.dayiplayer.data.AppSettings())
-            Dayi PlayerTheme(settings) {
+            DayiPlayerTheme(settings) {
                 CompositionLocalProvider(LocalGraph provides graph) { AppRoot() }
             }
         }
@@ -83,7 +83,7 @@ class Dayi PlayerActivity : ComponentActivity() {
             }
         }
         lifecycleScope.launch(Dispatchers.IO) {
-            SyncScheduler.schedulePeriodic(this@Dayi PlayerActivity, graph.settings.settings.first().updateIntervalHours)
+            SyncScheduler.schedulePeriodic(this@DayiPlayerActivity, graph.settings.settings.first().updateIntervalHours)
         }
         // Sleep timer fired: playback has stopped; leave the app so the TV can go to sleep.
         lifecycleScope.launch {
@@ -126,7 +126,7 @@ class Dayi PlayerActivity : ComponentActivity() {
     private fun restoreNormalKeys() = lifecycleScope.launch {
         var changed = false
         graph.settings.update { s -> app.dayiplayer.ui.player.RemoteButtons.restoreNormalKeys(s).also { changed = it != s } }
-        if (changed) android.widget.Toast.makeText(this@Dayi PlayerActivity, app.dayiplayer.ui.t("The remote's normal keys are back"), android.widget.Toast.LENGTH_LONG).show()
+        if (changed) android.widget.Toast.makeText(this@DayiPlayerActivity, app.dayiplayer.ui.t("The remote's normal keys are back"), android.widget.Toast.LENGTH_LONG).show()
     }
 
     /** Picture-in-picture (16:9); Android 8+. */
