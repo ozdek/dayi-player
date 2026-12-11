@@ -76,6 +76,9 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -491,7 +494,22 @@ private fun ApiKeysGuide() {
 @Composable
 internal fun SectionColumn(content: @Composable () -> Unit) {
     // Bottom room so the last row is never cut off by the screen edge.
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 48.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { content() }
+    // Up with nowhere left to go (the first row is focused) scrolls to the very top, so the heading and texts above the
+    // first row show: About had its maker card cut off (owner, 11 Dec).
+    val scroll = rememberScrollState()
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val scope = rememberCoroutineScope()
+    Column(
+        Modifier.fillMaxSize()
+            .onKeyEvent { e ->
+                if (e.type == androidx.compose.ui.input.key.KeyEventType.KeyDown && e.key == androidx.compose.ui.input.key.Key.DirectionUp && scroll.value > 0) {
+                    if (!focus.moveFocus(androidx.compose.ui.focus.FocusDirection.Up)) { scope.launch { scroll.animateScrollTo(0) } }
+                    true
+                } else false
+            }
+            .verticalScroll(scroll).padding(bottom = 48.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) { content() }
 }
 
 @Composable

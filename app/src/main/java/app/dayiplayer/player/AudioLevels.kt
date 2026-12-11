@@ -84,15 +84,15 @@ class AudioLevelProcessor : BaseAudioProcessor() {
             var peak = 0f
             for (i in i0 until min(i1, n / 2)) peak = max(peak, sqrt(re[i] * re[i] + im[i] * im[i]))
             // dB-ish compression into 0..1.
-            val v = (20f * kotlin.math.log10(peak / 8f + 1e-6f) + 40f) / 50f
+            val v = (20f * kotlin.math.log10(peak / 3f + 1e-6f) + 42f) / 38f
             out[b] = v.coerceIn(0f, 1f)
             if (b < 4) bass += out[b]
         }
-        for (b in out.indices) smooth[b] = if (out[b] > smooth[b]) out[b] else smooth[b] * 0.82f + out[b] * 0.18f
+        for (b in out.indices) smooth[b] = if (out[b] > smooth[b]) out[b] else smooth[b] * 0.7f + out[b] * 0.3f
         avgEnergy = avgEnergy * 0.95f + bass * 0.05f
-        beatValue = if (bass > avgEnergy * 1.35f && bass > 0.6f) 1f else beatValue * 0.85f
+        beatValue = if (bass > avgEnergy * 1.22f && bass > 0.45f) 1f else beatValue * 0.8f
         AudioLevels.bands = smooth.copyOf()
-        AudioLevels.level = (rms * 4f).coerceIn(0f, 1f)
+        AudioLevels.level = (rms * 6f).coerceIn(0f, 1f)
         AudioLevels.beat = beatValue
         AudioLevels.lastUpdateMs = System.currentTimeMillis()
     }

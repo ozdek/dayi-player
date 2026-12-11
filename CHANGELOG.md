@@ -2,6 +2,17 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.8.11 — 2026-12-11
+
+### Added
+- **Radio Browser** (Radio screen, second tab): the radio-browser.info directory by country (Turkey first), with search,
+  most listened first and broken links left out. Stations play like any channel, with the same visual effects.
+- **Twelve visual effects** for the radio, more flashy and more sensitive to the music: Neon bars, Mirror, Radial, Pulse,
+  Tunnel, Wave, Particles, Starfield, Aurora, Plasma, Lightning, and Auto (changes style on the beat).
+
+### Fixed
+- Settings: Up on the first row scrolls to the very top (About's heading and maker card were cut off).
+
 ## 0.8.10 — 2026-12-11
 
 ### Added
