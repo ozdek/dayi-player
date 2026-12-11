@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.8.13 — 2026-12-11
+
+### Fixed
+- Down now changes channel like Up by default (previous channel), on Android TV and Fire TV. The old
+  "Up: next channel · Down: options" behaviour is still available in Settings → Remote control.
+
 ## 0.8.12 — 2026-12-11
 
 ### Fixed
