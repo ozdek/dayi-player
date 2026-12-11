@@ -1439,6 +1439,7 @@ private fun AboutSection() {
                 Text("github.com/$AUTHOR_GITHUB", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))
                 // Google Play builds update only through Play.
                 Caption(if (BuildConfig.PLAY) tf("Source code: %s", PROJECT_URL) else tf("Source code and updates: %s", PROJECT_URL))
+                Caption("Telegram: t.me/firetvturk")
             }
         }
         if (BuildConfig.SELF_UPDATE) UpdateRows()

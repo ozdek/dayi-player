@@ -91,7 +91,7 @@ To improve a language: edit its JSON file. Keep `%s` / `%d` placeholders, and ke
 
 ## Reporting bugs
 
-Questions and setup help get quicker answers on [r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/).
+Questions and setup help get quicker answers on [Telegram](https://t.me/firetvturk) or [r/DayiPlayer](https://www.reddit.com/r/DayiPlayer/).
 
 Open an issue with:
 - your device (for example *Fire TV Stick 4K, Fire OS 8*) and the Dayı Player version (*Settings → About*);
