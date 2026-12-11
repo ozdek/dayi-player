@@ -45,6 +45,7 @@ private class Sim {
     val peaks = FloatArray(AudioLevels.BANDS)
     var flash = 0f; var lastMs = 0L; var beats = 0; var lastBeat = 0f; var style = 0; var bolt: List<Offset> = emptyList(); var boltAge = 9f
     var angle = 0f; var zoom = 0f
+    var shown = FloatArray(0)
 }
 
 /**
@@ -62,8 +63,12 @@ fun RadioVisualizer(effect: Int, modifier: Modifier = Modifier) {
         val raw = if (live) AudioLevels.bands else FloatArray(AudioLevels.BANDS) { i ->
             (0.4f + 0.3f * sin(ms / 380.0 + i * 0.5).toFloat() + 0.2f * sin(ms / 150.0 + i * 1.3).toFloat()).coerceIn(0f, 1f)
         }
-        // More reach than the raw levels: a gentle curve lifts quiet parts, loud ones fill the screen.
-        val b = FloatArray(raw.size) { (raw[it] * 1.25f).coerceIn(0f, 1f).let { v -> v * v * (3 - 2 * v) * 0.4f + v * 0.6f } }
+        // Levels arrive auto-gained (0..1, peaks near 1, quiet near 0); a light per-frame smoothing keeps bars from flickering.
+        if (sim.shown.size != raw.size) sim.shown = FloatArray(raw.size)
+        val b = FloatArray(raw.size) { i ->
+            val t = raw[i]; val p = sim.shown[i]
+            (if (t > p) p + (t - p) * 0.8f else p + (t - p) * 0.35f).also { sim.shown[i] = it }
+        }
         val n = b.size
         val bass = b.take(n / 6).average().toFloat()
         val mid = b.drop(n / 6).take(n / 2).average().toFloat()
@@ -249,7 +254,7 @@ private fun DrawScope.plasma(f: Frame, sim: Sim) {
 
 private fun DrawScope.lightning(f: Frame, sim: Sim, dt: Float) {
     sim.boltAge += dt / 1000f
-    if ((f.beat > 0.9f || f.mid > 0.8f) && sim.boltAge > 0.12f) {
+    if ((f.beat > 0.9f || f.mid > 0.7f) && sim.boltAge > 0.12f) {
         sim.boltAge = 0f
         val w = size.width; val h = size.height
         val start = Offset(sim.rnd.nextFloat() * w, 0f)
