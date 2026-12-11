@@ -138,6 +138,13 @@ interface VodDao {
     )
     fun libraryPlaylist(activeId: Long): Flow<Long?>
 
+    /** Every enabled playlist that has films or series: the ones the Movies & Series list picker offers. */
+    @Query(
+        """SELECT p.id FROM playlist p WHERE p.enabled = 1 AND (EXISTS (SELECT 1 FROM movie m WHERE m.playlistId = p.id) OR EXISTS (SELECT 1 FROM series s WHERE s.playlistId = p.id))
+           ORDER BY p.sortIndex, p.id""",
+    )
+    fun libraryPlaylists(): Flow<List<Long>>
+
     @Query("SELECT category AS name, COUNT(*) AS count FROM movie WHERE playlistId = :playlistId GROUP BY category HAVING NOT $MOVIE_GROUP_HIDDEN ORDER BY $MOVIE_GROUP_ORDER")
     fun movieCategories(playlistId: Long): Flow<List<LibraryCategory>>
 

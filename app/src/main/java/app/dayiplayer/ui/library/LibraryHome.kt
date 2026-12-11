@@ -119,6 +119,10 @@ fun LibraryScreen() {
     // -1: not looked up yet; null: no playlist has films, so the one in use (its tabs say they're empty, and why).
     val pid = (if (shownPid == -1L) return else shownPid) ?: settings.activePlaylistId ?: return
     var seriesTab by LibraryTab::series
+    // More than one playlist has films: a chip names the one shown and switches to another.
+    val withFilms by remember { graph.db.vod().libraryPlaylists() }.collectAsStateWithLifecycle(emptyList())
+    val allPlaylists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
+    var pickList by remember { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     val search = query.trim()
     var heroImage by remember { mutableStateOf<String?>(null) }
@@ -160,6 +164,10 @@ fun LibraryScreen() {
                     } else Modifier
                     Chip(t("Movies"), !seriesTab, "library_tab_movies", Modifier.focusRequester(first).then(leftOpens)) { seriesTab = false }
                     Chip(t("Series"), seriesTab, "library_tab_series") { seriesTab = true }
+                    if (withFilms.size > 1) {
+                        val shownName = allPlaylists.firstOrNull { it.id == pid }?.name.orEmpty()
+                        Chip(shownName, false, "library_playlist_picker") { pickList = true }
+                    }
                     if (!phone) {
                         Box(Modifier.weight(1f))
                         Box(Modifier.width(320.dp)) { SearchField(query) { query = it } }
@@ -180,6 +188,19 @@ fun LibraryScreen() {
             if (phone) PhoneBottomBar(if (seriesTab) PhoneTab.SERIES else PhoneTab.LIBRARY)
         }
         if (drawer) LibraryDrawer(pid, seriesTab) { drawer = false }
+        if (pickList) {
+            androidx.activity.compose.BackHandler { pickList = false }
+            ChoiceDialog(
+                t("Playlist"),
+                withFilms.mapNotNull { id -> allPlaylists.firstOrNull { it.id == id } }.map { p ->
+                    Choice(p.name, p.id == pid) {
+                        pickList = false
+                        graph.appScope.launch { graph.settings.update { it.copy(activePlaylistId = p.id, lastChannelKey = null, lastGroup = null) } }
+                    }
+                },
+                tag = "library_playlist_dialog", onDismiss = { pickList = false },
+            )
+        }
         holding?.let { ResumeMenu(it, onRemove = { removing = it.progress.itemKey }) { holding = null } }
     }
 }
