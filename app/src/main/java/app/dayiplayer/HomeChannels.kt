@@ -59,7 +59,7 @@ object HomeChannels {
 
     private fun parse(link: String?, host: String): Pair<Long, String>? {
         val uri = runCatching { URI(link ?: return null) }.getOrNull() ?: return null
-        if (uri.scheme != "tiviate" || uri.host != host) return null
+        if (uri.scheme != "dayiplayer" || uri.host != host) return null
         val query = uri.rawQuery?.split('&')?.associate {
             it.substringBefore('=') to runCatching { URLDecoder.decode(it.substringAfter('=', ""), "UTF-8") }.getOrDefault("")
         } ?: return null
