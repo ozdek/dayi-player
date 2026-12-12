@@ -151,7 +151,7 @@ fun RadioScreen() {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE) {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
-                    app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pexelsKey, Modifier.fillMaxSize())
+                    app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, Modifier.fillMaxSize())
                 } else app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize())
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
