@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.4 — 2026-12-12
 
 ### Changed
 - **Radio visualisers restyled**: Spectrum is now a dot-matrix (sage at the bottom turning amber at the top), a new Bars
