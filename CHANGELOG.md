@@ -9,6 +9,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
   other through a 3-second crossfade, at most every 4 seconds (WCAG 2.3.1; no flashes, only a 6 % zoom over the hold time).
   Four small generated pictures (about 20 KB in all, no third-party licence) ship with the app and take over when a link
   is unreachable or offline.
+- **Pexels scenery** (your own free key, Settings → Appearance → Radio scenery): fireplace, rakı, cosy, dinner-table, forest, lake,
+  mountain and sea videos and pictures from Pexels, with "Photos provided by Pexels" and the photographer on screen. Turkish
+  search words (şömine, rakı, keyif, sofra…) are translated; the word list is editable. Answers are kept 12 hours; offline, a
+  bad key or the rate limit fall back to the bundled pictures. The key is only sent to api.pexels.com.
 - **Settings → Appearance → Radio scenery**: add your own https picture or video links; they show before the built-in ones.
 
 ### Changed
