@@ -8,8 +8,8 @@ data class PexelsScene(val url: String, val photographer: String, val video: Boo
 
 /** What the Scenery tab searches Pexels for, and how Pexels' answers are read. */
 object Pexels {
-    /** Out of the box; the viewer can add and remove words in Settings. */
-    val defaultKeywords = listOf("şömine", "rakı", "keyif", "sofra", "orman", "göl", "dağ", "deniz")
+    /** Out of the box only nature; the viewer adds others (fireplace, lake...) in Settings. */
+    val defaultKeywords = listOf("doğa")
 
     /** The English search for [word]: a known Turkish word is translated, anything else is searched as typed. */
     fun query(word: String): String {

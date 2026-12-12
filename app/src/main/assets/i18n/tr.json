@@ -1070,5 +1070,14 @@
 "Add a playlist": "Oynatma listesi ekle",
 "Needs a playlist": "Oynatma listesi gerekir",
 "Listen now, no playlist needed": "Hemen dinle, oynatma listesi gerekmez",
-"Playlists, language and more": "Oynatma listeleri, dil ve daha fazlası"
+"Playlists, language and more": "Oynatma listeleri, dil ve daha fazlası",
+"Previous": "Önceki",
+"Next": "Sonraki",
+"Pin": "Sabitle",
+"Pinned": "Sabitlendi",
+"Full screen": "Tam ekran",
+"Show in Scenery": "Manzarada göster",
+"Photos and videos": "Fotoğraf ve video",
+"Photos only": "Yalnızca fotoğraf",
+"Videos only": "Yalnızca video"
 }
