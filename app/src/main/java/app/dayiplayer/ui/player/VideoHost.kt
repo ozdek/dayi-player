@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.data.DisplayMode
-import app.dayiplayer.data.noFixedSize
 import app.dayiplayer.player.PlaybackEngine
 import app.dayiplayer.ui.LocalGraph
 import kotlin.math.roundToInt
@@ -117,7 +116,7 @@ fun VideoHost(engine: PlaybackEngine) {
                 .size(with(density) { b.width.toDp() }, with(density) { b.height.toDp() }),
             blackOnSwitch = spec.blackOnSwitch,
             textureView = settings.videoTextureView,
-            fixedSize = !settings.noFixedSize,
+            fixedSize = !settings.compatVideo,
         )
     }
 }

@@ -369,10 +369,6 @@ data class AppSettings(
     val videoTextureView: Boolean = false,
     /** "Compatible video mode": plain TS reading, no fixed-size surface, no frame listener (a picture that freezes while the sound goes on). */
     val compatVideo: Boolean = false,
-    /** The three parts of compatible video mode, each on its own (to find which one matters). */
-    val compatPlainTs: Boolean = false,
-    val compatNoFixedSize: Boolean = false,
-    val compatNoFrameListener: Boolean = false,
     /** A channel that can't play first tries the same channel's other streams inside its own playlist (multi-source lists). */
     val failoverWithinPlaylist: Boolean = true,
     /** A channel listed several times (multi-source lists) plays as one row, with its repeats as its sources. */
@@ -643,9 +639,6 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[FOLLOW_TILT] = next.followTilt
             p[VIDEO_TEXTURE] = next.videoTextureView
             p[COMPAT_VIDEO] = next.compatVideo
-            p[COMPAT_TS] = next.compatPlainTs
-            p[COMPAT_SIZE] = next.compatNoFixedSize
-            p[COMPAT_LISTENER] = next.compatNoFrameListener
             p[REPEATS_AS_SOURCES] = next.repeatsAsSources
             p[FAILOVER] = next.failoverToOtherPlaylists
             p[FAILOVER_SIBLINGS] = next.failoverWithinPlaylist
@@ -837,9 +830,6 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         followTilt = p[FOLLOW_TILT] ?: false,
         videoTextureView = p[VIDEO_TEXTURE] ?: false,
         compatVideo = p[COMPAT_VIDEO] ?: false,
-        compatPlainTs = p[COMPAT_TS] ?: false,
-        compatNoFixedSize = p[COMPAT_SIZE] ?: false,
-        compatNoFrameListener = p[COMPAT_LISTENER] ?: false,
         failoverToOtherPlaylists = p[FAILOVER] ?: true,
         failoverWithinPlaylist = p[FAILOVER_SIBLINGS] ?: true,
         repeatsAsSources = p[REPEATS_AS_SOURCES] ?: false,
@@ -1045,9 +1035,6 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val PLAYLIST_SECTIONS = booleanPreferencesKey("playlist_sections")
         private val VIDEO_TEXTURE = booleanPreferencesKey("video_texture_view")
         private val COMPAT_VIDEO = booleanPreferencesKey("compat_video")
-        private val COMPAT_TS = booleanPreferencesKey("compat_plain_ts")
-        private val COMPAT_SIZE = booleanPreferencesKey("compat_no_fixed_size")
-        private val COMPAT_LISTENER = booleanPreferencesKey("compat_no_frame_listener")
         private val FAILOVER = booleanPreferencesKey("failover_to_other_playlists")
         private val FAILOVER_SIBLINGS = booleanPreferencesKey("failover_within_playlist")
         private val REPEATS_AS_SOURCES = booleanPreferencesKey("repeats_as_sources")
@@ -1094,8 +1081,3 @@ fun mergeCardOrder(saved: List<String>, defaults: List<String>): List<String> {
     defaults.forEachIndexed { i, card -> if (card !in out) out.add(i.coerceAtMost(out.size), card) }
     return out
 }
-
-/** Each part of compatible video mode applies when its own switch or the combined one is on. */
-val AppSettings.plainTs: Boolean get() = compatVideo || compatPlainTs
-val AppSettings.noFixedSize: Boolean get() = compatVideo || compatNoFixedSize
-val AppSettings.noFrameListener: Boolean get() = compatVideo || compatNoFrameListener
