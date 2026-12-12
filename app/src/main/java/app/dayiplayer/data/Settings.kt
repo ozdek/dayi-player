@@ -310,6 +310,8 @@ data class AppSettings(
     val searchHistoryOn: Boolean = true,
     /** Newest first, at most [MAX_RECENT_SEARCHES]. */
     val recentSearches: List<String> = emptyList(),
+    /** Radio → Scenery: the viewer's own picture and video-loop links (https), shown with the built-in scenery. */
+    val sceneryUrls: List<String> = emptyList(),
     /** The app's own (FFmpeg) audio decoder first, the device's only as a fallback. */
     val preferSoftwareAudio: Boolean = false,
     /** Off: the guide keeps titles and times only (saves space on small devices). */
@@ -968,6 +970,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SEARCH_FAVORITES_FIRST = booleanPreferencesKey("search_favorites_first")
         private val SEARCH_HISTORY_ON = booleanPreferencesKey("search_history_on")
         private val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
+        private val SCENERY_URLS = stringPreferencesKey("scenery_urls")
         private val PREFER_SOFTWARE_AUDIO = booleanPreferencesKey("prefer_software_audio")
         private val GUIDE_DESCRIPTIONS = booleanPreferencesKey("guide_descriptions")
         private val UPDATE_ON_SWITCH = booleanPreferencesKey("update_on_switch")

@@ -4,6 +4,13 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Radio → Scenery tab**: calm pictures and short muted video loops (fires, nature, landscapes) that dissolve into each
+  other through a 3-second crossfade, at most every 4 seconds (WCAG 2.3.1; no flashes, only a 6 % zoom over the hold time).
+  Four small generated pictures (about 20 KB in all, no third-party licence) ship with the app and take over when a link
+  is unreachable or offline.
+- **Settings → Appearance → Radio scenery**: add your own https picture or video links; they show before the built-in ones.
+
 ### Changed
 - **Radio visualisers replaced by three calm, photosensitive-safe ones** (WCAG 2.3.1): Spectrum (32 soft bars), Oscilloscope
   (a thin, slow sine-like line) and an analog stereo VU meter. Matte anthracite background with sage, amber and sky-blue,

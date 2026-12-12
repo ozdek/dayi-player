@@ -1455,6 +1455,7 @@ private fun AppearanceSection() {
         ToggleRow(t("Playlists as sections in the groups"), settings.playlistSections, { update { it.copy(playlistSections = !it.playlistSections) } }, tag = "setting_playlist_sections")
         ToggleRow(t("Two-line programme titles in the guide"), settings.twoLineTitles, { update { it.copy(twoLineTitles = !it.twoLineTitles) } }, tag = "setting_two_line_titles")
         ToggleRow(t("Show playlist and group name in the info bar"), settings.showPlaylistAndGroup, { update { it.copy(showPlaylistAndGroup = !it.showPlaylistAndGroup) } }, tag = "setting_show_source")
+        SceneryLinks(settings.sceneryUrls) { list -> update { it.copy(sceneryUrls = list) } }
         ToggleRow(t("Animations"), settings.animations, { update { it.copy(animations = !it.animations) } }, tag = "setting_animations")
         ToggleRow(t("Loading spinner"), settings.loadingSpinner, { update { it.copy(loadingSpinner = !it.loadingSpinner) } }, tag = "setting_loading_spinner")
         Caption(t("The spinning wheel while a channel opens or changes."))
@@ -1865,5 +1866,24 @@ private fun BackupRows() {
                 ActionButton(t("Cancel"), { confirm = null }, tag = "backup_cancel")
             }
         }
+    }
+}
+
+
+/** Appearance → Radio scenery: the viewer's own https links to pictures or short video loops for Radio's Scenery tab. */
+@Composable
+private fun SceneryLinks(urls: List<String>, save: (List<String>) -> Unit) {
+    var text by remember { mutableStateOf("") }
+    var invalid by remember { mutableStateOf(false) }
+    Heading(t("Radio scenery"))
+    Caption(t("Your own pictures or short video loops (https links) for the Scenery tab in Radio. They show before the built-in ones. Choose calm videos with no flashing."))
+    TvTextField(t("Picture or video link"), text, { text = it; invalid = false }, tag = "scenery_url", hint = "https://…")
+    if (invalid) Text(t("Use a full https:// link."), modifier = Modifier.testTag("scenery_invalid"), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize))
+    ActionButton(t("Add link"), {
+        val next = app.dayiplayer.ui.radio.scenery.Scenery.add(urls, text)
+        if (next == null) invalid = true else { save(next); text = "" }
+    }, tag = "scenery_add")
+    urls.forEachIndexed { i, u ->
+        ValueRow(if (u.length > 56) u.take(55) + "…" else u, t("Remove"), "scenery_remove_$i") { save(urls.filterIndexed { j, _ -> j != i }) }
     }
 }
