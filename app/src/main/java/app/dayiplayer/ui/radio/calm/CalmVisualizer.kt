@@ -11,11 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.clipRect
 import kotlinx.coroutines.isActive
 
-/** Names of the tabs: the three visualisers (the order of [CalmVisualizer]'s `mode`), then [SCENERY_MODE], which RadioScreen draws itself. */
-internal val CALM_MODES = listOf("Spectrum", "Oscilloscope", "VU Meter", "Scenery")
+/** Names of the tabs: the four visualisers (the order of [CalmVisualizer]'s `mode`), then [SCENERY_MODE], which RadioScreen draws itself. */
+internal val CALM_MODES = listOf("Spectrum", "Bars", "Oscilloscope", "VU Meter", "Scenery")
 
 /** The index of the Scenery tab (fires, nature, landscapes), see SceneryVisualizer. */
-internal const val SCENERY_MODE = 3
+internal const val SCENERY_MODE = 4
 
 /**
  * The radio's visualiser. It needs no tap: it reads the player's own audio (see AudioLevels) and starts moving the
@@ -34,7 +34,8 @@ fun CalmVisualizer(mode: Int, modifier: Modifier = Modifier) {
         clipRect {
             when (mode) {
                 0 -> drawSpectrum(state)
-                1 -> drawOscilloscope(state)
+                1 -> drawBars(state)
+                2 -> drawOscilloscope(state)
                 else -> drawVuMeters(state)
             }
         }

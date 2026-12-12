@@ -12,6 +12,8 @@ import kotlin.math.sin
  */
 internal class CalmState {
     val bands = FloatArray(AudioLevels.BANDS)
+    /** Peak dots: rise with the bands, then sink very slowly (about 0.12 per second). */
+    val peaks = FloatArray(AudioLevels.BANDS)
     /** Five slow wave components for the oscilloscope, 0..1. */
     val wave = FloatArray(WAVE_PARTS)
     val phase = FloatArray(WAVE_PARTS)
@@ -35,6 +37,7 @@ internal class CalmState {
             val idle = 0.10f + 0.07f * (0.5f + 0.5f * sin(2 * PI * t / period + i * 0.3).toFloat()) * (0.6f + 0.4f * breath)
             val target = live * (src.getOrElse(i) { 0f }) + (1f - live) * idle
             bands[i] = CalmMotion.ease(bands[i], target, dt)
+            peaks[i] = maxOf(bands[i], peaks[i] - dt / 1000f * 0.12f)
         }
         for (k in wave.indices) {
             val from = k * 6
