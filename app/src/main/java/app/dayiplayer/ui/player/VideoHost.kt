@@ -116,6 +116,7 @@ fun VideoHost(engine: PlaybackEngine) {
                 .size(with(density) { b.width.toDp() }, with(density) { b.height.toDp() }),
             blackOnSwitch = spec.blackOnSwitch,
             textureView = settings.videoTextureView,
+            fixedSize = !settings.compatVideo,
         )
     }
 }
