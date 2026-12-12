@@ -171,6 +171,10 @@ data class AppSettings(
     val tmdbKey: String? = null,
     val omdbKey: String? = null,
     val openSubtitlesKey: String? = null,
+    /** The viewer's own free Pexels key (Radio → Scenery pulls fireplace and nature pictures and videos with it); null = not used. */
+    val pexelsKey: String? = null,
+    /** Words searched on Pexels (Turkish or English); null = the built-in ones, see Pexels.defaultKeywords. */
+    val sceneryKeywords: List<String>? = null,
     /** TV guide, channels with an archive: Left on what's on now goes back to what aired; a long Left opens the groups. */
     val leftToArchive: Boolean = false,
     /** Off: no TV guide screen; Dayi Player opens fullscreen and Back leaves the app. */
@@ -310,6 +314,8 @@ data class AppSettings(
     val searchHistoryOn: Boolean = true,
     /** Newest first, at most [MAX_RECENT_SEARCHES]. */
     val recentSearches: List<String> = emptyList(),
+    /** Radio → Scenery: the viewer's own picture and video-loop links (https), shown with the built-in scenery. */
+    val sceneryUrls: List<String> = emptyList(),
     /** The app's own (FFmpeg) audio decoder first, the device's only as a fallback. */
     val preferSoftwareAudio: Boolean = false,
     /** Off: the guide keeps titles and times only (saves space on small devices). */
@@ -509,6 +515,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(TMDB_KEY, next.tmdbKey)
             p.setOrRemove(OMDB_KEY, next.omdbKey)
             p.setOrRemove(OPENSUBTITLES_KEY, next.openSubtitlesKey)
+            p.setOrRemove(PEXELS_KEY, next.pexelsKey)
+            p.setOrRemove(SCENERY_WORDS, next.sceneryKeywords?.joinToString("\n"))
             p[LEFT_TO_ARCHIVE] = next.leftToArchive
             p[GUIDE_SCREEN] = next.guideScreen
             p.setOrRemove(AUDIO_LANG, next.preferredAudioLanguage)
@@ -687,6 +695,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         tmdbKey = p[TMDB_KEY],
         omdbKey = p[OMDB_KEY],
         openSubtitlesKey = p[OPENSUBTITLES_KEY],
+        pexelsKey = p[PEXELS_KEY],
+        sceneryKeywords = p[SCENERY_WORDS]?.split('\n')?.filter { it.isNotBlank() },
         leftToArchive = p[LEFT_TO_ARCHIVE] ?: false,
         guideScreen = p[GUIDE_SCREEN] ?: true,
         preferredAudioLanguage = p[AUDIO_LANG],
@@ -876,6 +886,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val TMDB_KEY = stringPreferencesKey("tmdb_key")
         private val OMDB_KEY = stringPreferencesKey("omdb_key")
         private val OPENSUBTITLES_KEY = stringPreferencesKey("opensubtitles_key")
+        private val PEXELS_KEY = stringPreferencesKey("pexels_key")
+        private val SCENERY_WORDS = stringPreferencesKey("scenery_words")
         private val LEFT_TO_ARCHIVE = booleanPreferencesKey("left_to_archive")
         private val GUIDE_SCREEN = booleanPreferencesKey("guide_screen")
         private val AUDIO_LANG = stringPreferencesKey("preferred_audio_language")
@@ -968,6 +980,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SEARCH_FAVORITES_FIRST = booleanPreferencesKey("search_favorites_first")
         private val SEARCH_HISTORY_ON = booleanPreferencesKey("search_history_on")
         private val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
+        private val SCENERY_URLS = stringPreferencesKey("scenery_urls")
         private val PREFER_SOFTWARE_AUDIO = booleanPreferencesKey("prefer_software_audio")
         private val GUIDE_DESCRIPTIONS = booleanPreferencesKey("guide_descriptions")
         private val UPDATE_ON_SWITCH = booleanPreferencesKey("update_on_switch")

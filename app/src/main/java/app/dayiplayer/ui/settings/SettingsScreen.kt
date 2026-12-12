@@ -1455,6 +1455,7 @@ private fun AppearanceSection() {
         ToggleRow(t("Playlists as sections in the groups"), settings.playlistSections, { update { it.copy(playlistSections = !it.playlistSections) } }, tag = "setting_playlist_sections")
         ToggleRow(t("Two-line programme titles in the guide"), settings.twoLineTitles, { update { it.copy(twoLineTitles = !it.twoLineTitles) } }, tag = "setting_two_line_titles")
         ToggleRow(t("Show playlist and group name in the info bar"), settings.showPlaylistAndGroup, { update { it.copy(showPlaylistAndGroup = !it.showPlaylistAndGroup) } }, tag = "setting_show_source")
+        SceneryLinks(settings.sceneryUrls, settings.pexelsKey, settings.sceneryKeywords, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
         ToggleRow(t("Animations"), settings.animations, { update { it.copy(animations = !it.animations) } }, tag = "setting_animations")
         ToggleRow(t("Loading spinner"), settings.loadingSpinner, { update { it.copy(loadingSpinner = !it.loadingSpinner) } }, tag = "setting_loading_spinner")
         Caption(t("The spinning wheel while a channel opens or changes."))
@@ -1865,5 +1866,38 @@ private fun BackupRows() {
                 ActionButton(t("Cancel"), { confirm = null }, tag = "backup_cancel")
             }
         }
+    }
+}
+
+
+/** Appearance → Radio scenery: the viewer's own https links to pictures or short video loops for Radio's Scenery tab. */
+@Composable
+private fun SceneryLinks(urls: List<String>, pexelsKey: String?, keywords: List<String>?, savePexels: (String?) -> Unit, saveWords: (List<String>?) -> Unit, save: (List<String>) -> Unit) {
+    var text by remember { mutableStateOf("") }
+    var invalid by remember { mutableStateOf(false) }
+    Heading(t("Radio scenery"))
+    var key by remember(pexelsKey) { mutableStateOf(pexelsKey.orEmpty()) }
+    TvTextField("Pexels API", key, { key = it }, tag = "scenery_pexels_key", hint = t("Paste or type the key"), password = true)
+    Caption(t("Optional. With your own free key from pexels.com/api, the Scenery tab also shows fireplace and nature videos and photos from Pexels, with credit on screen. Without a key, or offline, the built-in pictures are shown."))
+    ActionButton(t("Save"), { savePexels(key.trim().ifEmpty { null }) }, tag = "scenery_pexels_save")
+    // The words searched on Pexels (Turkish words are translated; others are searched as typed).
+    val words = keywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords
+    var word by remember { mutableStateOf("") }
+    Caption(t("Pexels search words (Turkish or English). Pictures and videos for each are mixed."))
+    TvTextField(t("Search word"), word, { word = it }, tag = "scenery_word", keyboardType = androidx.compose.ui.text.input.KeyboardType.Text)
+    ActionButton(t("Add word"), {
+        app.dayiplayer.core.scenery.Pexels.addKeyword(words, word)?.let { saveWords(it); word = "" }
+    }, tag = "scenery_word_add")
+    words.forEachIndexed { i, w -> ValueRow(w, t("Remove"), "scenery_word_remove_$i") { saveWords(words.filterIndexed { j, _ -> j != i }) } }
+    if (keywords != null) ActionButton(t("Use the built-in words"), { saveWords(null) }, tag = "scenery_words_reset")
+    Caption(t("Your own pictures or short video loops (https links) for the Scenery tab in Radio. They show before the built-in ones. Choose calm videos with no flashing."))
+    TvTextField(t("Picture or video link"), text, { text = it; invalid = false }, tag = "scenery_url", hint = "https://…")
+    if (invalid) Text(t("Use a full https:// link."), modifier = Modifier.testTag("scenery_invalid"), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize))
+    ActionButton(t("Add link"), {
+        val next = app.dayiplayer.ui.radio.scenery.Scenery.add(urls, text)
+        if (next == null) invalid = true else { save(next); text = "" }
+    }, tag = "scenery_add")
+    urls.forEachIndexed { i, u ->
+        ValueRow(if (u.length > 56) u.take(55) + "…" else u, t("Remove"), "scenery_remove_$i") { save(urls.filterIndexed { j, _ -> j != i }) }
     }
 }
