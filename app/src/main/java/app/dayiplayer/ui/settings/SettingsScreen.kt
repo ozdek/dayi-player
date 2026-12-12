@@ -1383,6 +1383,10 @@ private fun PlayerSection() {
             Caption(t("Keeps the last picture on screen while switching (some TVs turn green without it); may cost HDR or overlays on others."))
             ToggleRow(t("Compatible video mode"), settings.compatVideo, { update { it.copy(compatVideo = !it.compatVideo) } }, tag = "setting_compat_video")
             Caption(t("Turn on if the picture freezes or stutters while the sound goes on (seen on Google TV Streamer): reads the stream the plain way and leaves the picture's size to the TV."))
+            ToggleRow(t("Compatible mode: plain stream reading"), settings.compatPlainTs, { update { it.copy(compatPlainTs = !it.compatPlainTs) } }, tag = "setting_compat_ts")
+            ToggleRow(t("Compatible mode: TV sets the picture size"), settings.compatNoFixedSize, { update { it.copy(compatNoFixedSize = !it.compatNoFixedSize) } }, tag = "setting_compat_size")
+            ToggleRow(t("Compatible mode: no frame-rate listener"), settings.compatNoFrameListener, { update { it.copy(compatNoFrameListener = !it.compatNoFrameListener) } }, tag = "setting_compat_listener")
+            Caption(t("The three parts of Compatible video mode, one by one, to find which one a TV needs. The switch above turns all three on."))
             ToggleRow(t("Try catch-up even when the playlist says nothing about it"), settings.catchupGuess, { update { it.copy(catchupGuess = !it.catchupGuess) } }, tag = "setting_catchup_guess")
         }
     }

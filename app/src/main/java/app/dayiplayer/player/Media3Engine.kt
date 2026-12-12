@@ -30,6 +30,8 @@ import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import androidx.media3.ui.PlayerView
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.noFrameListener
+import app.dayiplayer.data.plainTs
 import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -342,7 +344,7 @@ class Media3Engine(
                 videoChangeFrameRateStrategy = frameRateStrategy(s)
                 // shortcut: tunnelled playback reports no frames here, so a TS stream's rate stays unknown with tunnelling on.
                 // Compatible video mode skips it (the picture then reads no rate off a TS stream), unless the refresh rate is matched.
-                if (!s.compatVideo || s.matchRefreshRate) setVideoFrameMetadataListener { presentationTimeUs, _, format, _ ->
+                if (!s.noFrameListener || s.matchRefreshRate) setVideoFrameMetadataListener { presentationTimeUs, _, format, _ ->
                     if (format.frameRate <= 0) frameRateMeter.onFrame(presentationTimeUs)?.let { fps ->
                         if (_state.value.frameRate != fps) _state.update { s -> s.copy(frameRate = fps) }
                     }
@@ -368,7 +370,8 @@ class Media3Engine(
             newSettings.audioPassthrough != settings.audioPassthrough ||
             newSettings.tunneling != settings.tunneling ||
             newSettings.videoTextureView != settings.videoTextureView ||
-            newSettings.compatVideo != settings.compatVideo
+            newSettings.plainTs != settings.plainTs ||
+            newSettings.noFrameListener != settings.noFrameListener
         val prefsChanged = newSettings.preferredAudioLanguage != settings.preferredAudioLanguage ||
             newSettings.subtitlesForAll != settings.subtitlesForAll ||
             newSettings.preferredTextLanguage != settings.preferredTextLanguage ||
@@ -458,7 +461,7 @@ class Media3Engine(
                 }
             }
             .build()
-        val factory = DefaultMediaSourceFactory(dataSource, if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS)
+        val factory = DefaultMediaSourceFactory(dataSource, if (settings.plainTs) EXTRACTORS_COMPAT else EXTRACTORS)
         r.drm?.let { spec -> val manager = DrmSupport.sessionManager(spec, network); factory.setDrmSessionManagerProvider { manager } }
         // A kind of link this build has no player part for (rtsp://, Smooth Streaming): the error card, not a crash (report #132).
         val source = try {
