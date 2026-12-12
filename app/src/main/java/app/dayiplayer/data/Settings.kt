@@ -367,6 +367,8 @@ data class AppSettings(
     val failoverToOtherPlaylists: Boolean = true,
     /** The video renders through a TextureView instead of a SurfaceView: switching keeps the last picture, at the cost of HDR/overlay on some TVs. */
     val videoTextureView: Boolean = false,
+    /** "Compatible video mode": plain TS reading, no fixed-size surface, no frame listener (a picture that freezes while the sound goes on). */
+    val compatVideo: Boolean = false,
     /** A channel that can't play first tries the same channel's other streams inside its own playlist (multi-source lists). */
     val failoverWithinPlaylist: Boolean = true,
     /** A channel listed several times (multi-source lists) plays as one row, with its repeats as its sources. */
@@ -636,6 +638,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[TOUCH_SIDE_GESTURES] = next.touchSideGestures
             p[FOLLOW_TILT] = next.followTilt
             p[VIDEO_TEXTURE] = next.videoTextureView
+            p[COMPAT_VIDEO] = next.compatVideo
             p[REPEATS_AS_SOURCES] = next.repeatsAsSources
             p[FAILOVER] = next.failoverToOtherPlaylists
             p[FAILOVER_SIBLINGS] = next.failoverWithinPlaylist
@@ -826,6 +829,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         touchSideGestures = p[TOUCH_SIDE_GESTURES] ?: true, // on by default since 0.8.5 (reports #137 #139 #143)
         followTilt = p[FOLLOW_TILT] ?: false,
         videoTextureView = p[VIDEO_TEXTURE] ?: false,
+        compatVideo = p[COMPAT_VIDEO] ?: false,
         failoverToOtherPlaylists = p[FAILOVER] ?: true,
         failoverWithinPlaylist = p[FAILOVER_SIBLINGS] ?: true,
         repeatsAsSources = p[REPEATS_AS_SOURCES] ?: false,
@@ -1030,6 +1034,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val GROUP_COUNTS = booleanPreferencesKey("group_counts")
         private val PLAYLIST_SECTIONS = booleanPreferencesKey("playlist_sections")
         private val VIDEO_TEXTURE = booleanPreferencesKey("video_texture_view")
+        private val COMPAT_VIDEO = booleanPreferencesKey("compat_video")
         private val FAILOVER = booleanPreferencesKey("failover_to_other_playlists")
         private val FAILOVER_SIBLINGS = booleanPreferencesKey("failover_within_playlist")
         private val REPEATS_AS_SOURCES = booleanPreferencesKey("repeats_as_sources")

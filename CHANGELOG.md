@@ -2,6 +2,14 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.6 — 2026-12-12 (pre-release, experiment)
+
+### Added
+- **Settings → Playback → Advanced → Compatible video mode**: for a picture that freezes (or stutters) while the sound goes on, seen on
+  Google TV Streamer with 1080p50 H.264 live channels that play fine in other players. It reads MPEG-TS the library's plain way (no
+  non-IDR keyframes or access-unit detection), leaves the surface size to the TV (no fixed-size buffer) and skips the frame-rate
+  listener. Off by default.
+
 ## 0.9.5 — 2026-12-12
 
 ### Added
