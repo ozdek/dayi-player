@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.2 — 2026-12-12
 
 ### Added
 - **Radio → Scenery tab**: calm pictures and short muted video loops (fires, nature, landscapes) that dissolve into each
