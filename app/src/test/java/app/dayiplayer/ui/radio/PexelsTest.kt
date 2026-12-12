@@ -26,7 +26,7 @@ class PexelsTest {
         }
         server.start()
         val dir = Files.createTempDirectory("pexels").toFile()
-        val client = PexelsClient(OkHttpClient(), dir, server.url("/").toString().trimEnd('/'))
+        val client = PexelsClient(OkHttpClient(), dir, app.dayiplayer.data.radio.Translator(OkHttpClient(), dir, "http://127.0.0.1:1"), server.url("/").toString().trimEnd('/'))
         val first = client.scenes("secret-key", listOf("şömine"))
         assertTrue(first.isNotEmpty())
         val req = server.takeRequest()
@@ -38,7 +38,9 @@ class PexelsTest {
         assertEquals(2, sent)
         assertEquals("a second call within 12 h must come from the disk", sent, server.requestCount)
         server.shutdown()
-        val offline = PexelsClient(OkHttpClient(), java.nio.file.Files.createTempDirectory("empty").toFile(), "http://127.0.0.1:1")
+        val offline = java.nio.file.Files.createTempDirectory("empty").toFile().let { d ->
+            PexelsClient(OkHttpClient(), d, app.dayiplayer.data.radio.Translator(OkHttpClient(), d, "http://127.0.0.1:1"), "http://127.0.0.1:1")
+        }
         assertTrue(offline.scenes("k", listOf("x")).isEmpty())
     }
 }

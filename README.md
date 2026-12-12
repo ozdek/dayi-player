@@ -771,7 +771,7 @@ Bug reports, ideas, translations and pull requests are welcome — see **[CONTRI
 - **Privacy.** No accounts, no analytics, no ads, no tracking. Your playlist logins are stored only on your
   device, and the only network requests go to the addresses you entered (your provider, guide links and
   logo hosts) and, unless you turn it off, a daily update check with GitHub (`api.github.com`) that sends
-  nothing about you. Only if you enter your own Pexels key (*Settings → Appearance → Radio scenery*), your search words (such as "fireplace") go to api.pexels.com for the Scenery tab. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),
+  nothing about you. Only if you enter your own Pixabay key (same place), your search words go to pixabay.com, and a Turkish word missing from the built-in dictionary is also sent once to api.mymemory.translated.net to get its English form. Only if you enter your own Pexels key (*Settings → Appearance → Radio scenery*), your search words (such as "fireplace") go to api.pexels.com for the Scenery tab. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),
   the names of titles you open are sent to those services to look them up. Only if you turn on *Settings → Sports →
   Scores and fixtures from the internet*, Dayı Player asks ESPN's public website for the scores and schedules of the
   leagues you picked, while Sports is on screen (on phones, the Search screen). ESPN then sees your IP address,

@@ -1059,7 +1059,8 @@
 "Use a full https:// link.": "Tam bir https:// bağlantısı girin.",
 "Add link": "Bağlantı ekle",
 "Optional. With your own free key from pexels.com/api, the Scenery tab also shows fireplace and nature videos and photos from Pexels, with credit on screen. Without a key, or offline, the built-in pictures are shown.": "İsteğe bağlı. pexels.com/api'den alacağınız ücretsiz kendi anahtarınızla Manzara sekmesi Pexels'ten şömine ve doğa videoları ile fotoğrafları da gösterir, yazar bilgisi ekranda yer alır. Anahtar yoksa veya çevrimdışıysanız yerleşik resimler gösterilir.",
-"Pexels search words (Turkish or English). Pictures and videos for each are mixed.": "Pexels arama kelimeleri (Türkçe veya İngilizce). Her kelimenin resimleri ve videoları karıştırılır.",
+"Search words (Turkish or English); Turkish ones are also searched in English. Pictures and videos for each are mixed.": "Arama kelimeleri (Türkçe veya İngilizce); Türkçe olanlar ayrıca İngilizce de aranır. Her kelimenin resimleri ve videoları karıştırılır.",
+"Optional. With your own free key from pixabay.com/api/docs, the Scenery tab also shows fireplace and nature videos and photos from Pixabay, with credit on screen. Turkish search words are also searched in English. Without a key, or offline, the built-in pictures are shown.": "İsteğe bağlı. pixabay.com/api/docs adresinden alacağınız ücretsiz kendi anahtarınızla Manzara sekmesi Pixabay'dan şömine ve doğa videoları ile fotoğrafları da gösterir, kaynak ekranda yazar. Türkçe arama kelimeleri ayrıca İngilizce de aranır. Anahtar yoksa veya çevrimdışıysanız yerleşik resimler gösterilir.",
 "Search word": "Arama kelimesi",
 "Add word": "Kelime ekle",
 "Use the built-in words": "Yerleşik kelimeleri kullan"

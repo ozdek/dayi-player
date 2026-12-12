@@ -34,6 +34,8 @@ import androidx.tv.material3.Text
 import app.dayiplayer.ui.radio.calm.CalmPalette
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.delay
 
 /**
@@ -43,14 +45,22 @@ import kotlinx.coroutines.delay
  * A picture or video that fails to load is skipped and the bundled pictures take over, so it also works offline.
  */
 @Composable
-fun SceneryVisualizer(userUrls: List<String>, pexelsKey: String?, keywords: List<String>, modifier: Modifier = Modifier) {
+fun SceneryVisualizer(userUrls: List<String>, pixabayKey: String?, pexelsKey: String?, keywords: List<String>, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val graph = app.dayiplayer.ui.LocalGraph.current
-    // With the viewer's Pexels key: fireplace and nature scenes from there; without it, or when it fails, nothing is added.
-    var pexels by remember(pexelsKey, keywords) { mutableStateOf<List<SceneryItem>>(emptyList()) }
-    LaunchedEffect(pexelsKey, keywords) {
-        val key = pexelsKey?.trim().orEmpty()
-        if (key.isNotEmpty()) pexels = app.dayiplayer.data.radio.PexelsClient(graph.http, java.io.File(context.cacheDir, "scenery")).scenes(key, keywords)
+    // With the viewer's own Pixabay and/or Pexels key: fireplace and nature scenes from there, mixed; without a key, or when a
+    // search fails, nothing is added and the bundled pictures stay.
+    var pexels by remember(pixabayKey, pexelsKey, keywords) { mutableStateOf<List<SceneryItem>>(emptyList()) }
+    LaunchedEffect(pixabayKey, pexelsKey, keywords) {
+        val dir = java.io.File(context.cacheDir, "scenery")
+        val translator = app.dayiplayer.data.radio.Translator(graph.http, dir)
+        val lists = kotlinx.coroutines.coroutineScope {
+            listOf(
+                pixabayKey?.trim().orEmpty().takeIf { it.isNotEmpty() }?.let { k -> async { app.dayiplayer.data.radio.PixabayClient(graph.http, dir, translator).scenes(k, keywords) } },
+                pexelsKey?.trim().orEmpty().takeIf { it.isNotEmpty() }?.let { k -> async { app.dayiplayer.data.radio.PexelsClient(graph.http, dir, translator).scenes(k, keywords) } },
+            ).filterNotNull().awaitAll()
+        }
+        pexels = app.dayiplayer.data.radio.interleave(lists)
     }
     val playlist = remember(userUrls, pexels) { SceneryPlaylist(userUrls, Scenery.online + pexels) }
     var scene by remember(playlist) { mutableStateOf(playlist.next()) }
