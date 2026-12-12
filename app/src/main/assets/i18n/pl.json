@@ -1023,5 +1023,12 @@
 "Sync failed: wrong code. Type the code the other device shows.": "Synchronizacja nie powiodła się: błędny kod. Wpisz kod, który pokazuje drugie urządzenie.",
 "Sync failed: the other device didn't answer. Open Settings → Sync on it, on the same Wi-Fi.": "Synchronizacja nie powiodła się: drugie urządzenie nie odpowiedziało. Otwórz na nim Ustawienia → Synchronizacja, w tej samej sieci Wi-Fi.",
 "Sync failed: %s": "Synchronizacja nie powiodła się: %s",
-"Largest": "Największy"
+"Largest": "Największy",
+"Set up later": "Skonfiguruj później",
+"No playlist yet": "Brak playlisty",
+"Add the playlist from your TV provider to watch live TV, movies and series. Radio works without one.": "Dodaj playlistę od dostawcy TV, aby oglądać telewizję na żywo, filmy i seriale. Radio działa bez niej.",
+"Add a playlist": "Dodaj playlistę",
+"Needs a playlist": "Wymaga playlisty",
+"Listen now, no playlist needed": "Słuchaj teraz, bez playlisty",
+"Playlists, language and more": "Playlisty, język i więcej"
 }

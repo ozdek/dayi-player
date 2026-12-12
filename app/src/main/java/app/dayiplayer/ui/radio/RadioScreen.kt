@@ -90,6 +90,7 @@ fun RadioScreen() {
 
     LaunchedEffect(Unit) {
         val pid = graph.settings.settings.first().activePlaylistId
+        if (pid == null) tab = 1 // no playlist ("Set up later"): straight to Radio Browser
         val all = if (pid == null) emptyList() else graph.channels.list(pid, Category.All)
         stations = all.filter { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) }
     }

@@ -305,6 +305,8 @@ data class AppSettings(
     val archiveSkipSec: Int = 10,
     /** A crash is sent to the developer by itself at the next start (Settings → About; off until the viewer turns it on). */
     val autoCrashReports: Boolean = false,
+    /** "Set up later" was chosen on the first-run screen: with no playlist, Dayi Player opens on its home (Radio, Settings) instead of asking again. */
+    val setupSkipped: Boolean = false,
     /** Household profiles (Settings → Profiles, off by default) and the one watching now. */
     val profiles: Boolean = false,
     val activeProfileId: Long? = null,
@@ -597,6 +599,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LIVE_REWIND_MIN] = next.liveRewindMinutes
             p[ARCHIVE_SKIP] = next.archiveSkipSec
             p[AUTO_CRASH_REPORTS] = next.autoCrashReports
+            p[SETUP_SKIPPED] = next.setupSkipped
             p[PROFILES] = next.profiles
             p.setOrRemove(ACTIVE_PROFILE, next.activeProfileId)
             p[REMINDER_LEAD] = next.reminderLeadMinutes
@@ -783,6 +786,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         liveRewindMinutes = p[LIVE_REWIND_MIN] ?: 30,
         archiveSkipSec = p[ARCHIVE_SKIP] ?: 10,
         autoCrashReports = p[AUTO_CRASH_REPORTS] ?: false,
+        setupSkipped = p[SETUP_SKIPPED] ?: false,
         profiles = p[PROFILES] ?: false,
         activeProfileId = p[ACTIVE_PROFILE],
         reminderLeadMinutes = p[REMINDER_LEAD] ?: 1,
@@ -979,6 +983,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIVE_REWIND_MIN = intPreferencesKey("live_rewind_minutes")
         private val ARCHIVE_SKIP = intPreferencesKey("archive_skip_sec")
         private val AUTO_CRASH_REPORTS = booleanPreferencesKey("auto_crash_reports")
+        private val SETUP_SKIPPED = booleanPreferencesKey("setup_skipped")
         private val PROFILES = booleanPreferencesKey("profiles")
         private val ACTIVE_PROFILE = longPreferencesKey("active_profile")
         private val REMINDER_LEAD = intPreferencesKey("reminder_lead_minutes")

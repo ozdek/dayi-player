@@ -1016,5 +1016,12 @@
 "Sync failed: wrong code. Type the code the other device shows.": "Synchroniseren mislukt: verkeerde code. Typ de code die het andere apparaat toont.",
 "Sync failed: the other device didn't answer. Open Settings → Sync on it, on the same Wi-Fi.": "Synchroniseren mislukt: het andere apparaat antwoordde niet. Open daarop Instellingen → Synchroniseren, op hetzelfde wifi.",
 "Sync failed: %s": "Synchroniseren mislukt: %s",
-"Largest": "Grootst"
+"Largest": "Grootst",
+"Set up later": "Later instellen",
+"No playlist yet": "Nog geen playlist",
+"Add the playlist from your TV provider to watch live TV, movies and series. Radio works without one.": "Voeg de playlist van je tv-aanbieder toe om live-tv, films en series te kijken. Radio werkt ook zonder.",
+"Add a playlist": "Playlist toevoegen",
+"Needs a playlist": "Playlist nodig",
+"Listen now, no playlist needed": "Luister nu, geen playlist nodig",
+"Playlists, language and more": "Playlists, taal en meer"
 }

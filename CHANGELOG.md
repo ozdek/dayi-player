@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
+- **"Set up later" on the first-run screen**: Dayi Player can be entered without a playlist. A home screen then offers Radio
+  (opens on Radio Browser), Settings and an Add a playlist button; Live TV, Movies and Series say they need a playlist.
+  The choice is remembered, so the setup screen does not come back at every start.
 - **Scenery: Previous / Next buttons** under the picture, for touch and TV remote. Changes still use the slow crossfade
   (repeat presses within 1.5 s are ignored) and the automatic change timer restarts after each manual one.
 

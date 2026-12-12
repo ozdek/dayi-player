@@ -1022,5 +1022,12 @@
 "Sync failed: wrong code. Type the code the other device shows.": "同步失败：代码错误。请输入另一台设备显示的代码。",
 "Sync failed: the other device didn't answer. Open Settings → Sync on it, on the same Wi-Fi.": "同步失败：另一台设备没有响应。请在它上面打开设置 → 同步，并连接同一 Wi-Fi。",
 "Sync failed: %s": "同步失败：%s",
-"Largest": "最大"
+"Largest": "最大",
+"Set up later": "稍后设置",
+"No playlist yet": "还没有播放列表",
+"Add the playlist from your TV provider to watch live TV, movies and series. Radio works without one.": "添加电视服务商提供的播放列表，即可观看直播电视、电影和剧集。没有播放列表也可以收听电台。",
+"Add a playlist": "添加播放列表",
+"Needs a playlist": "需要播放列表",
+"Listen now, no playlist needed": "立即收听，无需播放列表",
+"Playlists, language and more": "播放列表、语言等"
 }
