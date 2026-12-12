@@ -12,6 +12,8 @@ internal object Scenery {
     const val HOLD_MS = 45_000L
     /** Never change scene faster than this, even when several in a row fail to load. */
     const val MIN_CHANGE_MS = 4_000L
+    /** Previous/Next pressed again sooner than this is ignored: at most ~0.7 changes a second, each one a slow crossfade. */
+    const val MIN_MANUAL_MS = 1_500L
 
     /** Pictures that ship inside the app (generated for it, no licence attached): the offline fallback. */
     val bundled = listOf("dusk_hills", "misty_lake", "forest_dawn", "fireplace_embers")
@@ -69,6 +71,14 @@ internal class SceneryPlaylist(user: List<String>, online: List<SceneryItem> = S
         lastFailed = false
         val list = usable()
         index = (index + 1) % list.size
+        return list[index]
+    }
+
+    /** The scene before the current one (wrapping round); the first call before any [next] gives the last scene. */
+    fun previous(): SceneryItem {
+        lastFailed = false
+        val list = usable()
+        index = ((index - 1) % list.size + list.size) % list.size
         return list[index]
     }
 }

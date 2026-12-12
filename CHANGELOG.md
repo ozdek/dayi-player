@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Added
+- **Scenery: Previous / Next buttons** under the picture, for touch and TV remote. Changes still use the slow crossfade
+  (repeat presses within 1.5 s are ignored) and the automatic change timer restarts after each manual one.
+
 ## 0.9.4 — 2026-12-12
 
 ### Changed
