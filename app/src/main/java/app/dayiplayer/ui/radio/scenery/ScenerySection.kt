@@ -5,7 +5,9 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -31,7 +33,10 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.radio.calm.CalmPalette
+import app.dayiplayer.ui.t
+import app.dayiplayer.ui.theme.Tokens
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import kotlinx.coroutines.async
@@ -66,16 +71,35 @@ fun SceneryVisualizer(userUrls: List<String>, pixabayKey: String?, pexelsKey: St
     var scene by remember(playlist) { mutableStateOf(playlist.next()) }
     // Bumped when the scene on screen failed, so the next one comes without waiting out the hold time.
     var failures by remember(playlist) { androidx.compose.runtime.mutableIntStateOf(0) }
-    LaunchedEffect(playlist, failures) {
+    var manual by remember(playlist) { androidx.compose.runtime.mutableIntStateOf(0) }
+    LaunchedEffect(playlist, failures, manual) {
         delay(if (failures > 0 && playlist.lastFailed) Scenery.MIN_CHANGE_MS else Scenery.HOLD_MS)
         scene = playlist.next()
     }
     val onFail: (String) -> Unit = { url -> playlist.markFailed(url); failures++ }
+    // Manual previous/next: still goes through the slow crossfade, is ignored when pressed again within MIN_MANUAL_MS, and
+    // restarts the hold timer (the auto-advance effect above is keyed on [manual]).
+    var lastManual by remember(playlist) { androidx.compose.runtime.mutableLongStateOf(0L) }
+    val step: (Boolean) -> Unit = { forward ->
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - lastManual >= Scenery.MIN_MANUAL_MS) {
+            lastManual = now
+            scene = if (forward) playlist.next() else playlist.previous()
+            manual++
+        }
+    }
     Box(modifier.background(CalmPalette.Background).clipToBounds()) {
         Crossfade(scene, Modifier.fillMaxSize(), animationSpec = tween(Scenery.FADE_MS, easing = LinearEasing), label = "scenery") { item ->
             Box(Modifier.fillMaxSize()) {
                 if (item.isVideo) VideoLoop(item.url, onFail) else Picture(item.url, onFail)
                 item.credit?.let { Text(it, color = CalmPalette.Label, fontSize = 11.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp)) }
+            }
+        }
+        Row(Modifier.align(Alignment.BottomStart).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(false to "‹  " + t("Previous"), true to t("Next") + "  ›").forEach { (forward, label) ->
+                FocusSurface(onClick = { step(forward) }) {
+                    Text(label, color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                }
             }
         }
     }

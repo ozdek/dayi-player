@@ -48,6 +48,16 @@ class SceneryTest {
     }
 
     @Test
+    fun previousWalksBackAndWraps() {
+        val p = SceneryPlaylist(emptyList(), emptyList(), listOf(SceneryItem("a"), SceneryItem("b"), SceneryItem("c")))
+        assertEquals("a", p.next().url)
+        assertEquals("b", p.next().url)
+        assertEquals("a", p.previous().url)
+        assertEquals("c", p.previous().url)
+        assertEquals("a", p.next().url)
+    }
+
+    @Test
     fun scenesChangeFarSlowerThanThreeTimesASecond() {
         assertTrue(Scenery.MIN_CHANGE_MS >= 1000)
         assertTrue(Scenery.FADE_MS >= 2000)
