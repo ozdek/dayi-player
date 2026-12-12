@@ -169,7 +169,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
     val header = @Composable {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(if (editId != null) t("Edit playlist") else title(type), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
-            Text(help(type), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
+            if (!phoneHelp) Text(help(type), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
         }
     }
     val form = @Composable {
@@ -234,6 +234,8 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                 Column(Modifier.width(300.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     header()
                     if (phoneHelp) PhonePanel(PhoneLink.Form.PLAYLIST, ::fromPhone, Modifier.fillMaxWidth())
+                    // Under the phone panel, so the QR code is never pushed off a short screen by this text.
+                    if (phoneHelp) Text(help(type), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
                 }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) { form() }
             }

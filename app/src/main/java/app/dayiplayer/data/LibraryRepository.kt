@@ -72,6 +72,17 @@ class LibraryRepository(private val db: DayiPlayerDatabase, private val http: Ok
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun shownCount(activeId: Long?): Flow<Int> = libraryPlaylist(activeId).flatMapLatest { it?.let(::count) ?: flowOf(0) }
 
+    /**
+     * Whether the Movies & Series entry shows: there are films or series, or the playlist in use has an Xtream login and
+     * is set to load them. A list that has not loaded (yet) or failed to load keeps its entry, so the viewer reaches the
+     * empty tab, which says why and offers Try again; hiding it left no sign that Movies & Series existed at all.
+     */
+    fun showsEntry(activeId: Long?): Flow<Boolean> = kotlinx.coroutines.flow.combine(shownCount(activeId), db.playlists().observeAll()) { count, all ->
+        count > 0 || all.any { p ->
+            p.id == activeId && p.enabled && (p.loadMovies || p.loadSeries) && runCatching { libraryCreds(p) }.getOrNull() != null
+        }
+    }.distinctUntilChanged()
+
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun shownSeriesCount(activeId: Long?): Flow<Int> = libraryPlaylist(activeId).flatMapLatest { it?.let(::seriesCount) ?: flowOf(0) }
 

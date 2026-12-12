@@ -78,8 +78,8 @@ fun PhonePanel(
             Text(t("Connect this TV to your Wi-Fi or network to send the details from a phone."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             return@Column
         }
-        Step(1, t("Connect your phone to the same Wi-Fi as this TV."))
-        Step(2, t("Scan the code with the phone's camera, or open this address in its browser:"))
+        // The code comes first: on a TV with large text the steps below can run past the bottom of the screen, and this
+        // column does not scroll with the remote (report: no QR code on the Xtream screen).
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
             QrImage("$address/?code=$code", 112.dp, Modifier.testTag("phone_qr"))
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -88,6 +88,8 @@ fun PhonePanel(
                 Text(code, modifier = Modifier.testTag("phone_code"), style = TextStyle(color = Tokens.Cyan, fontSize = 30.sp, fontWeight = FontWeight.Bold, letterSpacing = 4.sp))
             }
         }
+        Step(1, t("Connect your phone to the same Wi-Fi as this TV."))
+        Step(2, t("Scan the code with the phone's camera, or open this address in its browser:"))
         Step(3, t("Enter the code shown here (scanning fills it in)."))
         Step(4, when (form) {
             PhoneLink.Form.PLAYLIST -> t("Send your login, a link or an M3U file. The playlist then loads here.")

@@ -2,6 +2,15 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Fixed
+- **Movies & Series missing for some playlists**: the entry stays in the menu while the playlist in use is an Xtream login set
+  to load them, even when the films have not loaded or failed to load (the empty tab says why and offers Try again);
+  a failed films load is tried once more after 45 seconds.
+- **QR code on the Add playlist screen**: it now sits right under the title; the explanation moved below it, so large
+  text or a short screen no longer pushes it out of sight.
+
 ## 0.9.0 — 2026-12-11
 
 ### Fixed
