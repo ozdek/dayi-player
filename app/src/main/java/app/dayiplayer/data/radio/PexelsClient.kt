@@ -7,7 +7,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
@@ -32,10 +31,16 @@ internal fun interleave(lists: List<List<SceneryItem>>): List<SceneryItem> {
  * limit) its last saved answer is used even if old; with none, that search gives nothing and the bundled pictures remain.
  * The key is only sent to api.pexels.com as the Authorization header and is never logged.
  */
-internal class PexelsClient(private val http: OkHttpClient, private val dir: File, private val base: String = "https://api.pexels.com") {
+internal class PexelsClient(
+    private val http: OkHttpClient,
+    private val dir: File,
+    private val translator: Translator = Translator(http, dir),
+    private val base: String = "https://api.pexels.com",
+) {
     suspend fun scenes(key: String, keywords: List<String>): List<SceneryItem> = coroutineScope {
         val jobs = keywords.take(MAX_KEYWORDS).flatMap { word ->
-            val q = Pexels.query(word)
+            // Pexels reads English: the dictionary, else a cached online translation, else the word as typed.
+            val q = Pexels.query(word).let { if (it == word.trim()) translator.english(word) ?: it else it }
             listOf(true, false).map { video ->
                 async(Dispatchers.IO) {
                     val body = answer(key, q, video) ?: return@async emptyList<SceneryItem>()

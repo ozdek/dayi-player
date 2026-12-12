@@ -1455,7 +1455,7 @@ private fun AppearanceSection() {
         ToggleRow(t("Playlists as sections in the groups"), settings.playlistSections, { update { it.copy(playlistSections = !it.playlistSections) } }, tag = "setting_playlist_sections")
         ToggleRow(t("Two-line programme titles in the guide"), settings.twoLineTitles, { update { it.copy(twoLineTitles = !it.twoLineTitles) } }, tag = "setting_two_line_titles")
         ToggleRow(t("Show playlist and group name in the info bar"), settings.showPlaylistAndGroup, { update { it.copy(showPlaylistAndGroup = !it.showPlaylistAndGroup) } }, tag = "setting_show_source")
-        SceneryLinks(settings.sceneryUrls, settings.pexelsKey, settings.sceneryKeywords, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
+        SceneryLinks(settings.sceneryUrls, settings.pixabayKey, settings.pexelsKey, settings.sceneryKeywords, { k -> update { it.copy(pixabayKey = k) } }, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
         ToggleRow(t("Animations"), settings.animations, { update { it.copy(animations = !it.animations) } }, tag = "setting_animations")
         ToggleRow(t("Loading spinner"), settings.loadingSpinner, { update { it.copy(loadingSpinner = !it.loadingSpinner) } }, tag = "setting_loading_spinner")
         Caption(t("The spinning wheel while a channel opens or changes."))
@@ -1872,18 +1872,22 @@ private fun BackupRows() {
 
 /** Appearance → Radio scenery: the viewer's own https links to pictures or short video loops for Radio's Scenery tab. */
 @Composable
-private fun SceneryLinks(urls: List<String>, pexelsKey: String?, keywords: List<String>?, savePexels: (String?) -> Unit, saveWords: (List<String>?) -> Unit, save: (List<String>) -> Unit) {
+private fun SceneryLinks(urls: List<String>, pixabayKey: String?, pexelsKey: String?, keywords: List<String>?, savePixabay: (String?) -> Unit, savePexels: (String?) -> Unit, saveWords: (List<String>?) -> Unit, save: (List<String>) -> Unit) {
     var text by remember { mutableStateOf("") }
     var invalid by remember { mutableStateOf(false) }
     Heading(t("Radio scenery"))
+    var pixKey by remember(pixabayKey) { mutableStateOf(pixabayKey.orEmpty()) }
+    TvTextField("Pixabay API", pixKey, { pixKey = it }, tag = "scenery_pixabay_key", hint = t("Paste or type the key"), password = true)
+    Caption(t("Optional. With your own free key from pixabay.com/api/docs, the Scenery tab also shows fireplace and nature videos and photos from Pixabay, with credit on screen. Turkish search words are also searched in English. Without a key, or offline, the built-in pictures are shown."))
+    ActionButton(t("Save"), { savePixabay(pixKey.trim().ifEmpty { null }) }, tag = "scenery_pixabay_save")
     var key by remember(pexelsKey) { mutableStateOf(pexelsKey.orEmpty()) }
     TvTextField("Pexels API", key, { key = it }, tag = "scenery_pexels_key", hint = t("Paste or type the key"), password = true)
     Caption(t("Optional. With your own free key from pexels.com/api, the Scenery tab also shows fireplace and nature videos and photos from Pexels, with credit on screen. Without a key, or offline, the built-in pictures are shown."))
     ActionButton(t("Save"), { savePexels(key.trim().ifEmpty { null }) }, tag = "scenery_pexels_save")
-    // The words searched on Pexels (Turkish words are translated; others are searched as typed).
+    // The words searched on Pixabay and Pexels (Turkish words are also searched in English).
     val words = keywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords
     var word by remember { mutableStateOf("") }
-    Caption(t("Pexels search words (Turkish or English). Pictures and videos for each are mixed."))
+    Caption(t("Search words (Turkish or English); Turkish ones are also searched in English. Pictures and videos for each are mixed."))
     TvTextField(t("Search word"), word, { word = it }, tag = "scenery_word", keyboardType = androidx.compose.ui.text.input.KeyboardType.Text)
     ActionButton(t("Add word"), {
         app.dayiplayer.core.scenery.Pexels.addKeyword(words, word)?.let { saveWords(it); word = "" }

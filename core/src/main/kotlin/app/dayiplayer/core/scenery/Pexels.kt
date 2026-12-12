@@ -2,30 +2,18 @@ package app.dayiplayer.core.scenery
 
 import com.squareup.moshi.JsonReader
 import okio.Buffer
-import java.util.Locale
 
 /** One picture or video from a Pexels answer, with the photographer to credit. */
 data class PexelsScene(val url: String, val photographer: String, val video: Boolean)
 
 /** What the Scenery tab searches Pexels for, and how Pexels' answers are read. */
 object Pexels {
-    /** Turkish words the viewer may type, and the English search Pexels understands best (Pexels searches English). */
-    private val turkish = mapOf(
-        "şömine" to "fireplace", "somine" to "fireplace", "ateş" to "fireplace fire", "odun" to "fireplace logs",
-        "rakı" to "raki dinner table", "raki" to "raki dinner table", "meze" to "meze table",
-        "keyif" to "cozy relax", "sofra" to "dining table meal", "çay" to "tea cozy", "kahve" to "coffee cozy",
-        "manzara" to "landscape", "doğa" to "nature calm", "doga" to "nature calm", "orman" to "forest",
-        "göl" to "lake", "gol" to "lake", "dağ" to "mountains", "dag" to "mountains", "deniz" to "sea calm",
-        "yağmur" to "rain window", "yagmur" to "rain window", "kar" to "snow landscape", "gün batımı" to "sunset",
-    )
-
     /** Out of the box; the viewer can add and remove words in Settings. */
     val defaultKeywords = listOf("şömine", "rakı", "keyif", "sofra", "orman", "göl", "dağ", "deniz")
 
     /** The English search for [word]: a known Turkish word is translated, anything else is searched as typed. */
     fun query(word: String): String {
-        val w = word.trim().lowercase(Locale.forLanguageTag("tr"))
-        return turkish[w] ?: word.trim()
+        return SceneryWords.english(word) ?: word.trim()
     }
 
     /** [word] added once to [list] (compared without case); blank or very long words are refused (null). */
