@@ -2,6 +2,15 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Changed
+- **Radio visualisers restyled**: Spectrum is now a dot-matrix (sage at the bottom turning amber at the top), a new Bars
+  tab shows rounded pill bars with a sage-to-amber gradient and slowly sinking peak dots, the Oscilloscope has a dotted
+  grid, a soft blue line and two faint secondary traces, and the VU meters have a muted cream face in a dark housing
+  with a sage scale, an amber end zone, a dark needle and two LED strips under each dial. Same calm rules as before
+  (WCAG 2.3.1): no flashing, no glow, no pure white or black, every motion eased, colours fixed to position.
+
 ## 0.9.2 — 2026-12-12
 
 ### Added
