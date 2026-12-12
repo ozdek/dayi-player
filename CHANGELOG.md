@@ -2,6 +2,16 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.3 — 2026-12-12
+
+### Added
+- **Pixabay scenery** (your own free key, Settings → Appearance → Radio scenery; the main picture source): the same words
+  fetch videos and photos from Pixabay, credited on screen as "Pixabay · Photo/Video: name". Turkish words are searched in
+  Turkish (Pixabay's `lang=tr`) and in English, and the results are merged; English comes from a built-in dictionary of about
+  250 common words (şömine, rakı, keyif, sofra, orman…) or, for other words, one free keyless MyMemory lookup that is cached
+  for good (only the word is sent). Answers are kept 24 hours as Pixabay requires. Nothing is added to the app's size.
+- **Pexels** is now the optional second source next to Pixabay; unknown Turkish words are also translated for it.
+
 ## 0.9.2 — 2026-12-12
 
 ### Added
@@ -9,12 +19,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
   other through a 3-second crossfade, at most every 4 seconds (WCAG 2.3.1; no flashes, only a 6 % zoom over the hold time).
   Four small generated pictures (about 20 KB in all, no third-party licence) ship with the app and take over when a link
   is unreachable or offline.
-- **Pixabay scenery** (your own free key, Settings → Appearance → Radio scenery; the main picture source): the same words
-  fetch videos and photos from Pixabay, credited on screen as "Pixabay · Photo/Video: name". Turkish words are searched in
-  Turkish (Pixabay's `lang=tr`) and in English, and the results are merged; English comes from a built-in dictionary of about
-  250 common words (şömine, rakı, keyif, sofra, orman…) or, for other words, one free keyless MyMemory lookup that is cached
-  for good (only the word is sent). Answers are kept 24 hours as Pixabay requires. Nothing is added to the app's size.
-- **Pexels scenery** (optional second source) (your own free key, Settings → Appearance → Radio scenery): fireplace, rakı, cosy, dinner-table, forest, lake,
+- **Pexels scenery** (your own free key, Settings → Appearance → Radio scenery): fireplace, rakı, cosy, dinner-table, forest, lake,
   mountain and sea videos and pictures from Pexels, with "Photos provided by Pexels" and the photographer on screen. Turkish
   search words (şömine, rakı, keyif, sofra…) are translated; the word list is editable. Answers are kept 12 hours; offline, a
   bad key or the rate limit fall back to the bundled pictures. The key is only sent to api.pexels.com.
