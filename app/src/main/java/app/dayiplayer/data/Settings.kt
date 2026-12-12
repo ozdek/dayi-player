@@ -126,6 +126,10 @@ data class AppSettings(
     val defaultUserAgent: String? = null,
     val showChannelNumbers: Boolean = true,
     val showClock: Boolean = true,
+    /** The info bar's picture badge shows the real size (1920×1080) instead of 720p / 1080p / 4K. */
+    val showPixelResolution: Boolean = false,
+    /** Network use in MB/s while playing (films and series, and the live info bar). */
+    val showNetworkSpeed: Boolean = true,
     val bannerTimeoutMs: Int = 4_000,
     val lastChannelKey: String? = null,
     /** The playlist the last channel came from: a favourite from another playlist resumes too (GitHub #70); null = the active one. */
@@ -496,6 +500,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(USER_AGENT, next.defaultUserAgent)
             p[SHOW_NUMBERS] = next.showChannelNumbers
             p[SHOW_CLOCK] = next.showClock
+            p[SHOW_PIXEL_RES] = next.showPixelResolution
+            p[SHOW_NET_SPEED] = next.showNetworkSpeed
             p[BANNER_TIMEOUT] = next.bannerTimeoutMs
             p.setOrRemove(LAST_CHANNEL, next.lastChannelKey)
             p.setOrRemove(LAST_CHANNEL_PLAYLIST, next.lastChannelPlaylistId)
@@ -679,6 +685,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         defaultUserAgent = p[USER_AGENT],
         showChannelNumbers = p[SHOW_NUMBERS] ?: true,
         showClock = p[SHOW_CLOCK] ?: true,
+        showPixelResolution = p[SHOW_PIXEL_RES] ?: false,
+        showNetworkSpeed = p[SHOW_NET_SPEED] ?: true,
         bannerTimeoutMs = p[BANNER_TIMEOUT] ?: 4_000,
         lastChannelKey = p[LAST_CHANNEL],
         lastChannelPlaylistId = p[LAST_CHANNEL_PLAYLIST],
@@ -873,6 +881,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val USER_AGENT = stringPreferencesKey("default_user_agent")
         private val SHOW_NUMBERS = booleanPreferencesKey("show_channel_numbers")
         private val SHOW_CLOCK = booleanPreferencesKey("show_clock")
+        private val SHOW_PIXEL_RES = booleanPreferencesKey("show_pixel_resolution")
+        private val SHOW_NET_SPEED = booleanPreferencesKey("show_network_speed")
         private val BANNER_TIMEOUT = intPreferencesKey("banner_timeout_ms")
         private val LAST_CHANNEL = stringPreferencesKey("last_channel_key")
         private val LAST_CHANNEL_PLAYLIST = longPreferencesKey("last_channel_playlist")

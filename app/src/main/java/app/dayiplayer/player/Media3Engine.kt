@@ -428,6 +428,7 @@ class Media3Engine(
         val network = OkHttpDataSource.Factory(http.newBuilder().addInterceptor(SealCatchupInterceptor()).build())
             .setUserAgent(r.userAgent)
             .setDefaultRequestProperties(r.headers)
+            .setTransferListener(byteCounter)
         // Links go over the network; recordings (file://) and picked files (content://) are read locally.
         // Stalker portal channels are stored as stalker:// links: each connect (and reconnect) asks the portal for a fresh one.
         val dataSource = androidx.media3.datasource.ResolvingDataSource.Factory(androidx.media3.datasource.DefaultDataSource.Factory(context, network)) { spec ->
@@ -723,6 +724,19 @@ class Media3Engine(
 
     /** True unless the viewer picked a fixed quality for this channel. */
     fun isAutoQuality(): Boolean = player.trackSelectionParameters.overrides.values.none { it.type == C.TRACK_TYPE_VIDEO }
+
+    /** Counts what the network data sources read (not local files), for the MB/s readout. */
+    private val loaded = java.util.concurrent.atomic.AtomicLong()
+    private val byteCounter = object : androidx.media3.datasource.TransferListener {
+        override fun onTransferInitializing(source: androidx.media3.datasource.DataSource, dataSpec: androidx.media3.datasource.DataSpec, isNetwork: Boolean) {}
+        override fun onTransferStart(source: androidx.media3.datasource.DataSource, dataSpec: androidx.media3.datasource.DataSpec, isNetwork: Boolean) {}
+        override fun onBytesTransferred(source: androidx.media3.datasource.DataSource, dataSpec: androidx.media3.datasource.DataSpec, isNetwork: Boolean, bytesTransferred: Int) {
+            if (isNetwork) loaded.addAndGet(bytesTransferred.toLong())
+        }
+        override fun onTransferEnd(source: androidx.media3.datasource.DataSource, dataSpec: androidx.media3.datasource.DataSpec, isNetwork: Boolean) {}
+    }
+
+    override fun networkBytes(): Long = loaded.get()
 
     override fun stats(): PlaybackStats {
         val v = player.videoFormat

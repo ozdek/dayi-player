@@ -47,6 +47,9 @@ fun ZapBanner(
     inCatchup: Boolean = false,
     /** The channel's place in a group that counts from 1 (discussion #56); null shows its own number. */
     number: Int? = null,
+    /** Settings: the real size (1920×1080) in the badge; the network speed text, when shown. */
+    pixels: Boolean = false,
+    speed: String? = null,
     /** The seek bar, drawn right above the channel info inside the fade: above the whole banner it floated over the
      *  fade's empty top, mid-screen on a phone held sideways (owner, 3 Dec). */
     above: @Composable () -> Unit = {},
@@ -62,14 +65,14 @@ fun ZapBanner(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             above()
-            ChannelInfo(channel, info, playback, showNumber, now, source, inCatchup, number)
+            ChannelInfo(channel, info, playback, showNumber, now, source, inCatchup, number, pixels, speed)
         }
     }
 }
 
 /** Logo, number and name, stream badges, programme on now with progress, next programme and the clock. */
 @Composable
-fun ChannelInfo(channel: ChannelEntity, info: NowNext?, playback: PlaybackState, showNumber: Boolean, now: Long, source: String? = null, inCatchup: Boolean = false, number: Int? = null) {
+fun ChannelInfo(channel: ChannelEntity, info: NowNext?, playback: PlaybackState, showNumber: Boolean, now: Long, source: String? = null, inCatchup: Boolean = false, number: Int? = null, pixels: Boolean = false, speed: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         ChannelLogo(channel, 88.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -78,7 +81,7 @@ fun ChannelInfo(channel: ChannelEntity, info: NowNext?, playback: PlaybackState,
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (showNumber) Text("${number ?: channel.number}", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
                 Text(channel.name, style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Badges(playback)
+                Badges(playback, pixels, speed)
             }
             val current = info?.now
             if (current != null) {
@@ -104,11 +107,12 @@ fun ChannelInfo(channel: ChannelEntity, info: NowNext?, playback: PlaybackState,
 }
 
 @Composable
-private fun Badges(p: PlaybackState) {
+private fun Badges(p: PlaybackState, pixels: Boolean, speed: String?) {
     val labels = buildList {
-        if (p.videoHeight > 0) add(resolutionLabel(p.videoHeight))
+        if (p.videoHeight > 0) add(if (pixels && p.videoWidth > 0) "${p.videoWidth}×${p.videoHeight}" else resolutionLabel(p.videoHeight))
         p.frameRate?.let { add("${"%.0f".format(it)} fps") }
         p.audioLabel?.let { add(it) }
+        speed?.let { add(it) }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         labels.forEach {

@@ -584,6 +584,8 @@ fun PlayerScreen() {
                         above = { SeekBar(engine, interactive = false, span = catchup?.let { it.startMs to it.stopMs }) },
                         inCatchup = catchup != null,
                         number = bannerPlace,
+                        pixels = settings.showPixelResolution,
+                        speed = rememberNetSpeed(engine, settings.showNetworkSpeed),
                     )
                 }
             }
