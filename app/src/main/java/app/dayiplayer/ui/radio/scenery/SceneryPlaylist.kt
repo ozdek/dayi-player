@@ -1,8 +1,8 @@
 package app.dayiplayer.ui.radio.scenery
 
 /** One picture or short video loop of the Scenery tab. [credit] is shown in a corner when a licence asks for it. */
-internal data class SceneryItem(val url: String, val credit: String? = null) {
-    val isVideo: Boolean get() = Scenery.isVideo(url)
+internal data class SceneryItem(val url: String, val credit: String? = null, val video: Boolean? = null) {
+    val isVideo: Boolean get() = video ?: Scenery.isVideo(url)
 }
 
 internal object Scenery {

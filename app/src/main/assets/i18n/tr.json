@@ -1057,5 +1057,6 @@
 "Your own pictures or short video loops (https links) for the Scenery tab in Radio. They show before the built-in ones. Choose calm videos with no flashing.": "Radyo'daki Manzara sekmesi için kendi resimleriniz veya kısa video döngüleriniz (https bağlantıları). Yerleşik olanlardan önce gösterilir. Yanıp sönmeyen, sakin videolar seçin.",
 "Picture or video link": "Resim veya video bağlantısı",
 "Use a full https:// link.": "Tam bir https:// bağlantısı girin.",
-"Add link": "Bağlantı ekle"
+"Add link": "Bağlantı ekle",
+"Optional. With your own free key from pexels.com/api, the Scenery tab also shows fireplace and nature videos and photos from Pexels, with credit on screen. Without a key, or offline, the built-in pictures are shown.": "İsteğe bağlı. pexels.com/api'den alacağınız ücretsiz kendi anahtarınızla Manzara sekmesi Pexels'ten şömine ve doğa videoları ile fotoğrafları da gösterir, yazar bilgisi ekranda yer alır. Anahtar yoksa veya çevrimdışıysanız yerleşik resimler gösterilir."
 }

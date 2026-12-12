@@ -43,8 +43,16 @@ import kotlinx.coroutines.delay
  * A picture or video that fails to load is skipped and the bundled pictures take over, so it also works offline.
  */
 @Composable
-fun SceneryVisualizer(userUrls: List<String>, modifier: Modifier = Modifier) {
-    val playlist = remember(userUrls) { SceneryPlaylist(userUrls) }
+fun SceneryVisualizer(userUrls: List<String>, pexelsKey: String?, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val graph = app.dayiplayer.ui.LocalGraph.current
+    // With the viewer's Pexels key: fireplace and nature scenes from there; without it, or when it fails, nothing is added.
+    var pexels by remember(pexelsKey) { mutableStateOf<List<SceneryItem>>(emptyList()) }
+    LaunchedEffect(pexelsKey) {
+        val key = pexelsKey?.trim().orEmpty()
+        if (key.isNotEmpty()) pexels = app.dayiplayer.data.radio.PexelsClient(graph.http, java.io.File(context.cacheDir, "scenery")).scenes(key)
+    }
+    val playlist = remember(userUrls, pexels) { SceneryPlaylist(userUrls, Scenery.online + pexels) }
     var scene by remember(playlist) { mutableStateOf(playlist.next()) }
     // Bumped when the scene on screen failed, so the next one comes without waiting out the hold time.
     var failures by remember(playlist) { androidx.compose.runtime.mutableIntStateOf(0) }

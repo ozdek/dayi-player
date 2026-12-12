@@ -171,6 +171,8 @@ data class AppSettings(
     val tmdbKey: String? = null,
     val omdbKey: String? = null,
     val openSubtitlesKey: String? = null,
+    /** The viewer's own free Pexels key (Radio → Scenery pulls fireplace and nature pictures and videos with it); null = not used. */
+    val pexelsKey: String? = null,
     /** TV guide, channels with an archive: Left on what's on now goes back to what aired; a long Left opens the groups. */
     val leftToArchive: Boolean = false,
     /** Off: no TV guide screen; Dayi Player opens fullscreen and Back leaves the app. */
@@ -511,6 +513,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(TMDB_KEY, next.tmdbKey)
             p.setOrRemove(OMDB_KEY, next.omdbKey)
             p.setOrRemove(OPENSUBTITLES_KEY, next.openSubtitlesKey)
+            p.setOrRemove(PEXELS_KEY, next.pexelsKey)
             p[LEFT_TO_ARCHIVE] = next.leftToArchive
             p[GUIDE_SCREEN] = next.guideScreen
             p.setOrRemove(AUDIO_LANG, next.preferredAudioLanguage)
@@ -689,6 +692,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         tmdbKey = p[TMDB_KEY],
         omdbKey = p[OMDB_KEY],
         openSubtitlesKey = p[OPENSUBTITLES_KEY],
+        pexelsKey = p[PEXELS_KEY],
         leftToArchive = p[LEFT_TO_ARCHIVE] ?: false,
         guideScreen = p[GUIDE_SCREEN] ?: true,
         preferredAudioLanguage = p[AUDIO_LANG],
@@ -878,6 +882,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val TMDB_KEY = stringPreferencesKey("tmdb_key")
         private val OMDB_KEY = stringPreferencesKey("omdb_key")
         private val OPENSUBTITLES_KEY = stringPreferencesKey("opensubtitles_key")
+        private val PEXELS_KEY = stringPreferencesKey("pexels_key")
         private val LEFT_TO_ARCHIVE = booleanPreferencesKey("left_to_archive")
         private val GUIDE_SCREEN = booleanPreferencesKey("guide_screen")
         private val AUDIO_LANG = stringPreferencesKey("preferred_audio_language")
