@@ -5,6 +5,8 @@ import android.content.pm.ActivityInfo
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Color
+import app.dayiplayer.ui.player.rememberNetSpeed
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -231,6 +233,13 @@ fun VodPlayerScreen(item: VodPlay) {
                 ActionButton(t("Try again"), { engine.retryNow() }, tag = "vod_retry")
             }
             playback.isBuffering && !playback.isPaused -> Box(Modifier.align(Alignment.Center)) { Spinner(48.dp) }
+        }
+        rememberNetSpeed(engine, settings.showNetworkSpeed)?.let { speed ->
+            Text(
+                speed,
+                modifier = Modifier.align(Alignment.TopEnd).padding(Tokens.SafeMargin).background(Color.Black.copy(alpha = 0.45f), Tokens.SmallShape).padding(horizontal = 8.dp, vertical = 2.dp).testTag("vod_net_speed"),
+                style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium),
+            )
         }
         if (controls) {
             Column(

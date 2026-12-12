@@ -72,6 +72,8 @@ interface PlaybackEngine {
     /** Null = automatic quality. */
     fun selectVideo(option: TrackOption?)
     fun stats(): PlaybackStats
+    /** Bytes the player has loaded from the network since it started; the speed readout samples this. */
+    fun networkBytes(): Long = 0L
     fun selectAudio(option: TrackOption)
     /** Null turns subtitles off. */
     fun selectText(option: TrackOption?)

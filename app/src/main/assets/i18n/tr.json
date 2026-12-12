@@ -1063,5 +1063,8 @@
 "Optional. With your own free key from pixabay.com/api/docs, the Scenery tab also shows fireplace and nature videos and photos from Pixabay, with credit on screen. Turkish search words are also searched in English. Without a key, or offline, the built-in pictures are shown.": "İsteğe bağlı. pixabay.com/api/docs adresinden alacağınız ücretsiz kendi anahtarınızla Manzara sekmesi Pixabay'dan şömine ve doğa videoları ile fotoğrafları da gösterir, kaynak ekranda yazar. Türkçe arama kelimeleri ayrıca İngilizce de aranır. Anahtar yoksa veya çevrimdışıysanız yerleşik resimler gösterilir.",
 "Search word": "Arama kelimesi",
 "Add word": "Kelime ekle",
-"Use the built-in words": "Yerleşik kelimeleri kullan"
+"Use the built-in words": "Yerleşik kelimeleri kullan",
+"Show the real picture size (1920×1080) in the info bar": "Bilgi çubuğunda gerçek görüntü boyutunu (1920×1080) göster",
+"Show network speed (MB/s) while playing": "Oynatırken ağ hızını (MB/sn) göster",
+"%s MB/s": "%s MB/sn"
 }
