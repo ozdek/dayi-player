@@ -181,6 +181,8 @@ data class AppSettings(
     val pixabayKey: String? = null,
     /** Words searched on Pexels (Turkish or English); null = the built-in ones, see Pexels.defaultKeywords. */
     val sceneryKeywords: List<String>? = null,
+    /** What the Scenery tab shows from Pixabay, Pexels and the viewer's links: "both", "photos" or "videos". */
+    val sceneryMedia: String = "both",
     /** TV guide, channels with an archive: Left on what's on now goes back to what aired; a long Left opens the groups. */
     val leftToArchive: Boolean = false,
     /** Off: no TV guide screen; Dayi Player opens fullscreen and Back leaves the app. */
@@ -309,6 +311,8 @@ data class AppSettings(
     val archiveSkipSec: Int = 10,
     /** A crash is sent to the developer by itself at the next start (Settings → About; off until the viewer turns it on). */
     val autoCrashReports: Boolean = false,
+    /** "Set up later" was chosen on the first-run screen: with no playlist, Dayi Player opens on its home (Radio, Settings) instead of asking again. */
+    val setupSkipped: Boolean = false,
     /** Household profiles (Settings → Profiles, off by default) and the one watching now. */
     val profiles: Boolean = false,
     val activeProfileId: Long? = null,
@@ -526,6 +530,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(PEXELS_KEY, next.pexelsKey)
             p.setOrRemove(PIXABAY_KEY, next.pixabayKey)
             p.setOrRemove(SCENERY_WORDS, next.sceneryKeywords?.joinToString("\n"))
+            p[SCENERY_MEDIA] = next.sceneryMedia
             p[LEFT_TO_ARCHIVE] = next.leftToArchive
             p[GUIDE_SCREEN] = next.guideScreen
             p.setOrRemove(AUDIO_LANG, next.preferredAudioLanguage)
@@ -603,6 +608,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LIVE_REWIND_MIN] = next.liveRewindMinutes
             p[ARCHIVE_SKIP] = next.archiveSkipSec
             p[AUTO_CRASH_REPORTS] = next.autoCrashReports
+            p[SETUP_SKIPPED] = next.setupSkipped
             p[PROFILES] = next.profiles
             p.setOrRemove(ACTIVE_PROFILE, next.activeProfileId)
             p[REMINDER_LEAD] = next.reminderLeadMinutes
@@ -709,6 +715,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         pexelsKey = p[PEXELS_KEY],
         pixabayKey = p[PIXABAY_KEY],
         sceneryKeywords = p[SCENERY_WORDS]?.split('\n')?.filter { it.isNotBlank() },
+        sceneryMedia = p[SCENERY_MEDIA]?.takeIf { it in listOf("both", "photos", "videos") } ?: "both",
         leftToArchive = p[LEFT_TO_ARCHIVE] ?: false,
         guideScreen = p[GUIDE_SCREEN] ?: true,
         preferredAudioLanguage = p[AUDIO_LANG],
@@ -791,6 +798,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         liveRewindMinutes = p[LIVE_REWIND_MIN] ?: 30,
         archiveSkipSec = p[ARCHIVE_SKIP] ?: 10,
         autoCrashReports = p[AUTO_CRASH_REPORTS] ?: false,
+        setupSkipped = p[SETUP_SKIPPED] ?: false,
         profiles = p[PROFILES] ?: false,
         activeProfileId = p[ACTIVE_PROFILE],
         reminderLeadMinutes = p[REMINDER_LEAD] ?: 1,
@@ -903,6 +911,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val PEXELS_KEY = stringPreferencesKey("pexels_key")
         private val PIXABAY_KEY = stringPreferencesKey("pixabay_key")
         private val SCENERY_WORDS = stringPreferencesKey("scenery_words")
+        private val SCENERY_MEDIA = stringPreferencesKey("scenery_media")
         private val LEFT_TO_ARCHIVE = booleanPreferencesKey("left_to_archive")
         private val GUIDE_SCREEN = booleanPreferencesKey("guide_screen")
         private val AUDIO_LANG = stringPreferencesKey("preferred_audio_language")
@@ -989,6 +998,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIVE_REWIND_MIN = intPreferencesKey("live_rewind_minutes")
         private val ARCHIVE_SKIP = intPreferencesKey("archive_skip_sec")
         private val AUTO_CRASH_REPORTS = booleanPreferencesKey("auto_crash_reports")
+        private val SETUP_SKIPPED = booleanPreferencesKey("setup_skipped")
         private val PROFILES = booleanPreferencesKey("profiles")
         private val ACTIVE_PROFILE = longPreferencesKey("active_profile")
         private val REMINDER_LEAD = intPreferencesKey("reminder_lead_minutes")

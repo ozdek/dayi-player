@@ -25,6 +25,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -62,7 +68,15 @@ import kotlin.math.sin
 fun RadioScreen() {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
-    BackHandler { nav.back() }
+    // Full screen: only the visualiser, the radio keeps playing. Any key press or touch brings the list and controls back.
+    var full by remember { mutableStateOf(false) }
+    val fullFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val fullButton = remember { androidx.compose.ui.focus.FocusRequester() }
+    BackHandler { if (full) full = false else nav.back() }
+    var wasFull by remember { mutableStateOf(false) }
+    LaunchedEffect(full) {
+        if (full) { wasFull = true; runCatching { fullFocus.requestFocus() } } else if (wasFull) { kotlinx.coroutines.delay(100); runCatching { fullButton.requestFocus() } }
+    }
     var stations by remember { mutableStateOf<List<ChannelEntity>?>(null) }
     val current by graph.player.current.collectAsStateWithLifecycle()
     var effect by remember { mutableIntStateOf(0) }
@@ -90,12 +104,21 @@ fun RadioScreen() {
 
     LaunchedEffect(Unit) {
         val pid = graph.settings.settings.first().activePlaylistId
+        if (pid == null) tab = 1 // no playlist ("Set up later"): straight to Radio Browser
         val all = if (pid == null) emptyList() else graph.channels.list(pid, Category.All)
         stations = all.filter { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) }
     }
 
-    Row(Modifier.fillMaxSize().background(Tokens.Background).padding(32.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-        Column(Modifier.width(380.dp).fillMaxHeight()) {
+    Row(
+        Modifier.fillMaxSize().background(Tokens.Background).padding(if (full) 0.dp else 32.dp)
+            .then(if (full) Modifier
+                .focusRequester(fullFocus)
+                .onPreviewKeyEvent { if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) { full = false; true } else true }
+                .focusable()
+                .pointerInput(Unit) { detectTapGestures { full = false } } else Modifier),
+        horizontalArrangement = Arrangement.spacedBy(if (full) 0.dp else 28.dp),
+    ) {
+        if (!full) Column(Modifier.width(380.dp).fillMaxHeight()) {
             Text(t("Radio"), color = Tokens.Text, fontSize = 28.sp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
                 listOf(t("My playlist"), "Radio Browser").forEachIndexed { i, n ->
@@ -146,15 +169,18 @@ fun RadioScreen() {
                 }
             }
         }
-        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) || it.playlistId == -1L }?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
+        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(if (full) 0.dp else 14.dp)) {
+            if (!full) Text(current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) || it.playlistId == -1L }?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE) {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
-                    app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, Modifier.fillMaxSize())
+                    app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, saved.sceneryMedia, Modifier.fillMaxSize(), controls = !full)
                 } else app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize())
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
+            if (!full) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
+                FocusSurface(onClick = { full = true }, modifier = Modifier.focusRequester(fullButton)) {
+                    Text("⛶  " + t("Full screen"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                }
                 app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
                     FocusSurface(onClick = { effect = i }, container = if (i == effect) Tokens.Selected else Tokens.Surface) {
                         Text(t(n), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))

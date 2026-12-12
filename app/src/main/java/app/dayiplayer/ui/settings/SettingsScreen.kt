@@ -87,6 +87,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.layout.aspectRatio
 import app.dayiplayer.ui.player.backgroundWithHole
@@ -1455,7 +1456,7 @@ private fun AppearanceSection() {
         ToggleRow(t("Playlists as sections in the groups"), settings.playlistSections, { update { it.copy(playlistSections = !it.playlistSections) } }, tag = "setting_playlist_sections")
         ToggleRow(t("Two-line programme titles in the guide"), settings.twoLineTitles, { update { it.copy(twoLineTitles = !it.twoLineTitles) } }, tag = "setting_two_line_titles")
         ToggleRow(t("Show playlist and group name in the info bar"), settings.showPlaylistAndGroup, { update { it.copy(showPlaylistAndGroup = !it.showPlaylistAndGroup) } }, tag = "setting_show_source")
-        SceneryLinks(settings.sceneryUrls, settings.pixabayKey, settings.pexelsKey, settings.sceneryKeywords, { k -> update { it.copy(pixabayKey = k) } }, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
+        SceneryLinks(settings.sceneryUrls, settings.pixabayKey, settings.pexelsKey, settings.sceneryKeywords, settings.sceneryMedia, { m -> update { it.copy(sceneryMedia = m) } }, { k -> update { it.copy(pixabayKey = k) } }, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
         ToggleRow(t("Animations"), settings.animations, { update { it.copy(animations = !it.animations) } }, tag = "setting_animations")
         ToggleRow(t("Loading spinner"), settings.loadingSpinner, { update { it.copy(loadingSpinner = !it.loadingSpinner) } }, tag = "setting_loading_spinner")
         Caption(t("The spinning wheel while a channel opens or changes."))
@@ -1874,10 +1875,19 @@ private fun BackupRows() {
 
 /** Appearance → Radio scenery: the viewer's own https links to pictures or short video loops for Radio's Scenery tab. */
 @Composable
-private fun SceneryLinks(urls: List<String>, pixabayKey: String?, pexelsKey: String?, keywords: List<String>?, savePixabay: (String?) -> Unit, savePexels: (String?) -> Unit, saveWords: (List<String>?) -> Unit, save: (List<String>) -> Unit) {
+private fun SceneryLinks(urls: List<String>, pixabayKey: String?, pexelsKey: String?, keywords: List<String>?, media: String, saveMedia: (String) -> Unit, savePixabay: (String?) -> Unit, savePexels: (String?) -> Unit, saveWords: (List<String>?) -> Unit, save: (List<String>) -> Unit) {
     var text by remember { mutableStateOf("") }
     var invalid by remember { mutableStateOf(false) }
     Heading(t("Radio scenery"))
+    // What the Scenery tab shows from the keys and links below.
+    Caption(t("Show in Scenery"))
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        listOf("both" to t("Photos and videos"), "photos" to t("Photos only"), "videos" to t("Videos only")).forEach { (v, label) ->
+            app.dayiplayer.ui.components.FocusSurface(onClick = { saveMedia(v) }, container = if (media == v) Tokens.Selected else Tokens.Surface, modifier = Modifier.testTag("scenery_media_$v")) {
+                Text(label, color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+            }
+        }
+    }
     var pixKey by remember(pixabayKey) { mutableStateOf(pixabayKey.orEmpty()) }
     TvTextField("Pixabay API", pixKey, { pixKey = it }, tag = "scenery_pixabay_key", hint = t("Paste or type the key"), password = true)
     Caption(t("Optional. With your own free key from pixabay.com/api/docs, the Scenery tab also shows fireplace and nature videos and photos from Pixabay, with credit on screen. Turkish search words are also searched in English. Without a key, or offline, the built-in pictures are shown."))

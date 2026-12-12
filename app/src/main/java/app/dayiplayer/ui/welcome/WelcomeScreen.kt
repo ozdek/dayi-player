@@ -35,6 +35,7 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.t
+import kotlinx.coroutines.launch
 
 @Composable
 fun WelcomeScreen() {
@@ -88,6 +89,15 @@ fun WelcomeScreen() {
             }, tag = "welcome_restore")
         }
         note?.let { Text(it, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
+        // Radio needs no playlist: the viewer can come in without one and add it later (Settings → Playlists, or the home's button).
+        Spacer(Modifier.height(12.dp))
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        app.dayiplayer.ui.components.ActionButton(t("Set up later"), {
+            scope.launch {
+                graph.settings.update { it.copy(setupSkipped = true) }
+                nav.replaceAll(Screen.NoPlaylist)
+            }
+        }, tag = "welcome_skip")
     }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
 }

@@ -1066,5 +1066,21 @@
 "Use the built-in words": "Yerleşik kelimeleri kullan",
 "Show the real picture size (1920×1080) in the info bar": "Bilgi çubuğunda gerçek görüntü boyutunu (1920×1080) göster",
 "Show network speed (MB/s) while playing": "Oynatırken ağ hızını (MB/sn) göster",
-"%s MB/s": "%s MB/sn"
+"%s MB/s": "%s MB/sn",
+"Set up later": "Sonra kur",
+"No playlist yet": "Henüz oynatma listesi yok",
+"Add the playlist from your TV provider to watch live TV, movies and series. Radio works without one.": "Canlı TV, film ve dizileri izlemek için TV sağlayıcınızın oynatma listesini ekleyin. Radyo, liste olmadan da çalışır.",
+"Add a playlist": "Oynatma listesi ekle",
+"Needs a playlist": "Oynatma listesi gerekir",
+"Listen now, no playlist needed": "Hemen dinle, oynatma listesi gerekmez",
+"Playlists, language and more": "Oynatma listeleri, dil ve daha fazlası",
+"Previous": "Önceki",
+"Next": "Sonraki",
+"Pin": "Sabitle",
+"Pinned": "Sabitlendi",
+"Full screen": "Tam ekran",
+"Show in Scenery": "Manzarada göster",
+"Photos and videos": "Fotoğraf ve video",
+"Photos only": "Yalnızca fotoğraf",
+"Videos only": "Yalnızca video"
 }

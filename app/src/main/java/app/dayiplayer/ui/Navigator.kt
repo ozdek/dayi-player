@@ -8,6 +8,8 @@ import app.dayiplayer.data.db.PlaylistType
 sealed interface Screen {
     data object Loading : Screen
     data object Welcome : Screen
+    /** No playlist yet and "Set up later" chosen: Radio and Settings work, the rest asks for a playlist. */
+    data object NoPlaylist : Screen
     /** Adds a playlist, or edits the one with [editId]. */
     data class AddPlaylist(val type: PlaylistType, val editId: Long? = null) : Screen
     /** [isEdit]: reloading a playlist the viewer edited (it must never be deleted from here). */

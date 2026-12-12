@@ -40,7 +40,8 @@ class PexelsTest {
         assertEquals("raki dinner table", Pexels.query("RAKI"))
         assertEquals("dining table meal", Pexels.query(" sofra "))
         assertEquals("autumn leaves", Pexels.query("autumn leaves"))
-        assertTrue(Pexels.defaultKeywords.containsAll(listOf("şömine", "rakı", "keyif", "sofra")))
+        assertEquals(listOf("doğa"), Pexels.defaultKeywords)
+        assertEquals("nature calm", Pexels.query("doğa"))
     }
 
     @Test
