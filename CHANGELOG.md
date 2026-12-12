@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.5 — 2026-12-12
 
 ### Added
 - **"Set up later" on the first-run screen**: Dayi Player can be entered without a playlist. A home screen then offers Radio
@@ -15,6 +15,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Radio: Full screen** button. The visualiser fills the screen while the radio keeps playing; any remote key or touch brings the list and controls back.
 - **Settings → Appearance → Radio scenery: photos and videos, photos only, or videos only** for the Pixabay, Pexels and own-link scenes (default both).
 - **Scenery search words start with only nature (doğa)**; add others (fireplace, lake, ...) in Settings. Saved word lists are unchanged.
+- **Player: real picture size badge setting and live network speed (MB/s) readout** (see the player settings).
 
 ## 0.9.4 — 2026-12-12
 
