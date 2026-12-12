@@ -148,9 +148,9 @@ fun RadioScreen() {
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) || it.playlistId == -1L }?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
-            Box(Modifier.weight(1f).fillMaxWidth()) { RadioVisualizer(effect, Modifier.fillMaxSize()) }
+            Box(Modifier.weight(1f).fillMaxWidth()) { app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize()) }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
-                EFFECT_NAMES.forEachIndexed { i, n ->
+                app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
                     FocusSurface(onClick = { effect = i }, container = if (i == effect) Tokens.Selected else Tokens.Surface) {
                         Text(t(n), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                     }
