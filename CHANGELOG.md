@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.6 — 2026-12-12 (pre-release, experiment)
 
 ### Added
 - **Settings → Playback → Advanced → Compatible video mode**: for a picture that freezes (or stutters) while the sound goes on, seen on
