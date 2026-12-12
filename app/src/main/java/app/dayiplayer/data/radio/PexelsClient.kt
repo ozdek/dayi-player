@@ -37,11 +37,11 @@ internal class PexelsClient(
     private val translator: Translator = Translator(http, dir),
     private val base: String = "https://api.pexels.com",
 ) {
-    suspend fun scenes(key: String, keywords: List<String>): List<SceneryItem> = coroutineScope {
+    suspend fun scenes(key: String, keywords: List<String>, media: String = "both"): List<SceneryItem> = coroutineScope {
         val jobs = keywords.take(MAX_KEYWORDS).flatMap { word ->
             // Pexels reads English: the dictionary, else a cached online translation, else the word as typed.
             val q = Pexels.query(word).let { if (it == word.trim()) translator.english(word) ?: it else it }
-            listOf(true, false).map { video ->
+            listOf(true, false).filter { media == "both" || (media == "videos") == it }.map { video ->
                 async(Dispatchers.IO) {
                     val body = answer(key, q, video) ?: return@async emptyList<SceneryItem>()
                     runCatching { (if (video) Pexels.parseVideos(body) else Pexels.parsePhotos(body)).map { it.asItem() } }.getOrDefault(emptyList())
