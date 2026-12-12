@@ -1048,5 +1048,8 @@
 "Sync failed: wrong code. Type the code the other device shows.": "Eşitleme başarısız: yanlış kod. Diğer cihazın gösterdiği kodu yazın.",
 "Sync failed: the other device didn't answer. Open Settings → Sync on it, on the same Wi-Fi.": "Eşitleme başarısız: diğer cihaz yanıt vermedi. Onda Ayarlar → Eşitleme açın, aynı Wi-Fi ağında.",
 "Sync failed: %s": "Eşitleme başarısız: %s",
-"Largest": "En büyük"
+"Largest": "En büyük",
+"Spectrum": "Spektrum",
+"Oscilloscope": "Osiloskop",
+"VU Meter": "VU Metre"
 }

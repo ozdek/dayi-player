@@ -2,6 +2,15 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Changed
+- **Radio visualisers replaced by three calm, photosensitive-safe ones** (WCAG 2.3.1): Spectrum (32 soft bars), Oscilloscope
+  (a thin, slow sine-like line) and an analog stereo VU meter. Matte anthracite background with sage, amber and sky-blue,
+  no glow, no flashes, no peak lamp; every value is eased (0.1 per frame, spring needles) so nothing moves faster than
+  about once a second. They start with the radio on their own; with no sound (stopped, buffering) or audio that cannot be
+  read, a very slow breathing wave plays instead. The twelve old effects, their beat flash and the effect "Auto" are gone.
+
 ## 0.9.1 — 2026-12-12
 
 ### Fixed
