@@ -347,6 +347,9 @@ class Media3Engine(
                     }
                 }
                 playWhenReady = true
+                addAnalyticsListener(object : androidx.media3.exoplayer.analytics.AnalyticsListener {
+                    override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) { videoDecoder = decoderName }
+                })
                 addListener(listener)
             }
     }
@@ -738,6 +741,9 @@ class Media3Engine(
 
     override fun networkBytes(): Long = loaded.get()
 
+    /** The video decoder the player opened last (e.g. "c2.qti.avc.decoder", "OMX.google.h264.decoder"). */
+    @Volatile private var videoDecoder: String? = null
+
     override fun stats(): PlaybackStats {
         val v = player.videoFormat
         val a = player.audioFormat
@@ -752,6 +758,7 @@ class Media3Engine(
             sampleRate = a?.sampleRate?.takeIf { it > 0 } ?: 0,
             bufferedMs = player.totalBufferedDuration,
             droppedFrames = player.videoDecoderCounters?.droppedBufferCount ?: 0,
+            decoder = videoDecoder,
             bandwidthKbps = androidx.media3.exoplayer.upstream.DefaultBandwidthMeter.getSingletonInstance(context).bitrateEstimate / 1000,
         )
     }
