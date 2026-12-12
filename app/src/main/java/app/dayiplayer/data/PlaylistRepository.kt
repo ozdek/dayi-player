@@ -195,7 +195,15 @@ class PlaylistRepository(
 
     private fun syncLibraryLater(playlistId: Long) {
         val syncer = librarySyncer ?: return
-        scope?.launch { libraryLock.withLock { runCatching { syncer.sync(playlistId) } } }
+        scope?.launch {
+            // Providers often refuse a list while the channels, the guide or another device are loading from the same account
+            // (0.9.0 loads them side by side): one more try a little later, so films don't stay missing until the next update.
+            for (attempt in 0..1) {
+                if (attempt > 0) kotlinx.coroutines.delay(RETRY_LIBRARY_MS)
+                val loaded = libraryLock.withLock { runCatching { syncer.sync(playlistId) } }
+                if (loaded.isSuccess || db.playlists().get(playlistId) == null) break
+            }
+        }
     }
 
     suspend fun refreshGuide(playlistId: Long) = guideLock.withLock { epgSyncer.syncForPlaylist(playlistId) }
@@ -210,6 +218,8 @@ class PlaylistRepository(
     fun loadGuidesAndLibraries() {
         scope?.launch { for (p in db.playlists().all()) { runCatching { refreshGuide(p.id) }; syncLibraryLater(p.id) } }
     }
+
+    private val RETRY_LIBRARY_MS = 45_000L
 
     @Volatile private var guideLastsUntil = 0L
 

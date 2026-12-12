@@ -93,8 +93,8 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
         }
         // Movies & Series: Xtream accounts that have them.
         val pid by graph.settings.screenSettings.map { it.activePlaylistId }.collectAsState(initial = null)
-        val library by remember(pid) { graph.library.shownCount(pid) }.collectAsState(initial = 0)
-        if (library > 0 || selected == PhoneTab.LIBRARY) {
+        val library by remember(pid) { graph.library.showsEntry(pid) }.collectAsState(initial = false)
+        if (library || selected == PhoneTab.LIBRARY) {
             BarItem(Icons.Rounded.Movie, t("Movies"), selected == PhoneTab.LIBRARY, "tab_library") {
                 app.dayiplayer.ui.library.LibraryTab.series = false
                 if (selected != PhoneTab.LIBRARY) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
