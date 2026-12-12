@@ -48,7 +48,7 @@ class PlaylistRepository(
     /** "Tidier channel names" (Settings, off by default). */
     private val plainNames: suspend () -> Boolean = { false },
     /** How long Delete waits for a playlist update to finish before it deletes anyway (GitHub #90). */
-    private val deleteWaitMs: Long = 10_000,
+    private val deleteWaitMs: Long = 3_000,
 ) {
     val playlists: Flow<List<PlaylistEntity>> = db.playlists().observeAll()
 

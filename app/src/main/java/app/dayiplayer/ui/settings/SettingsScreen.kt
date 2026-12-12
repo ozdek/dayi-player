@@ -833,6 +833,8 @@ private fun PlaylistsSection() {
     val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     var confirm by remember { mutableStateOf<PlaylistEntity?>(null) }
+    // Playlists being deleted: hidden at once, so a delete that waits for a running load doesn't look like it did nothing.
+    var deleting by remember { mutableStateOf(emptySet<Long>()) }
 
     val pending = confirm
     if (pending != null) {
@@ -844,10 +846,19 @@ private fun PlaylistsSection() {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 ActionButton(t("Delete"), {
                     confirm = null
+                    deleting = deleting + pending.id
                     // On the app's scope: leaving Settings right away must not stop a delete halfway.
                     graph.appScope.launch {
-                        graph.player.stop()
-                        graph.playlists.delete(pending.id)
+                        try {
+                            graph.player.stop()
+                            graph.playlists.delete(pending.id)
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            app.dayiplayer.data.EventLog.note("Playlist", "${pending.id} delete failed: ${e.message ?: e.javaClass.simpleName}")
+                        } finally {
+                            deleting = deleting - pending.id
+                        }
                         val remaining = graph.db.playlists().all()
                         if (remaining.isEmpty()) {
                             graph.settings.update { it.copy(activePlaylistId = null, lastChannelKey = null, lastGroup = null) }
@@ -908,7 +919,7 @@ private fun PlaylistsSection() {
         Caption(t("Hidden groups are left out when a playlist loads, guide included: much faster with very big playlists. Showing a group again reloads the playlist."))
         // The same player model the Live screen uses: switching here plays the new playlist there.
         val player: app.dayiplayer.ui.player.PlayerViewModel = androidx.lifecycle.viewmodel.compose.viewModel(factory = app.dayiplayer.ui.player.PlayerViewModel.factory(graph))
-        playlists.forEachIndexed { i, p ->
+        playlists.filter { it.id !in deleting }.forEachIndexed { i, p ->
             // Keyed: after Move up / down the focused button travels with its playlist.
             androidx.compose.runtime.key(p.id) {
                 PlaylistCard(i, p, active = p.id == settings.activePlaylistId, movable = playlists.size > 1, onDelete = { confirm = p }, onUse = { player.switchPlaylist(p.id); nav.replaceAll(Screen.Player) })
