@@ -66,7 +66,8 @@ fun AppRoot() {
         val opening = graph.openChannel.value != null // started from a channel on the TV home screen
         val playlists = graph.db.playlists().all()
         if (playlists.isEmpty()) {
-            nav.replaceAll(Screen.Welcome)
+            // "Set up later" was chosen: no question at every start, the home with Radio and an Add a playlist button.
+            nav.replaceAll(if (graph.settings.settings.first().setupSkipped) Screen.NoPlaylist else Screen.Welcome)
             return@LaunchedEffect
         }
         val settings = graph.settings.settings.first()
@@ -132,7 +133,7 @@ fun AppRoot() {
 
     BackHandler(enabled = nav.canGoBack) { nav.back() }
     LaunchedEffect(Unit) {
-        graph.longBack.collect { if (nav.current != Screen.Player && nav.current !is Screen.Welcome && nav.current !is Screen.AddPlaylist) nav.replaceAll(Screen.Player) }
+        graph.longBack.collect { if (nav.current != Screen.Player && nav.current !is Screen.Welcome && nav.current != Screen.NoPlaylist && nav.current !is Screen.AddPlaylist) nav.replaceAll(Screen.Player) }
     }
 
     val videoLayout = remember { app.dayiplayer.ui.player.VideoLayout() }
@@ -243,6 +244,7 @@ fun AppRoot() {
             when (val screen = nav.current) {
                 Screen.Loading -> Unit
                 Screen.Welcome -> WelcomeScreen()
+                Screen.NoPlaylist -> app.dayiplayer.ui.welcome.NoPlaylistScreen()
                 is Screen.AddPlaylist -> AddPlaylistScreen(screen.type, screen.editId)
                 is Screen.Syncing -> SyncingScreen(screen.playlistId, screen.isEdit)
                 Screen.Player -> if (phoneLayout && portrait) app.dayiplayer.ui.phone.PhoneHome() else PlayerScreen()
