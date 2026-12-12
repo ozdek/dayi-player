@@ -177,6 +177,8 @@ data class AppSettings(
     val pixabayKey: String? = null,
     /** Words searched on Pexels (Turkish or English); null = the built-in ones, see Pexels.defaultKeywords. */
     val sceneryKeywords: List<String>? = null,
+    /** What the Scenery tab shows from Pixabay, Pexels and the viewer's links: "both", "photos" or "videos". */
+    val sceneryMedia: String = "both",
     /** TV guide, channels with an archive: Left on what's on now goes back to what aired; a long Left opens the groups. */
     val leftToArchive: Boolean = false,
     /** Off: no TV guide screen; Dayi Player opens fullscreen and Back leaves the app. */
@@ -520,6 +522,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(PEXELS_KEY, next.pexelsKey)
             p.setOrRemove(PIXABAY_KEY, next.pixabayKey)
             p.setOrRemove(SCENERY_WORDS, next.sceneryKeywords?.joinToString("\n"))
+            p[SCENERY_MEDIA] = next.sceneryMedia
             p[LEFT_TO_ARCHIVE] = next.leftToArchive
             p[GUIDE_SCREEN] = next.guideScreen
             p.setOrRemove(AUDIO_LANG, next.preferredAudioLanguage)
@@ -701,6 +704,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         pexelsKey = p[PEXELS_KEY],
         pixabayKey = p[PIXABAY_KEY],
         sceneryKeywords = p[SCENERY_WORDS]?.split('\n')?.filter { it.isNotBlank() },
+        sceneryMedia = p[SCENERY_MEDIA]?.takeIf { it in listOf("both", "photos", "videos") } ?: "both",
         leftToArchive = p[LEFT_TO_ARCHIVE] ?: false,
         guideScreen = p[GUIDE_SCREEN] ?: true,
         preferredAudioLanguage = p[AUDIO_LANG],
@@ -893,6 +897,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val PEXELS_KEY = stringPreferencesKey("pexels_key")
         private val PIXABAY_KEY = stringPreferencesKey("pixabay_key")
         private val SCENERY_WORDS = stringPreferencesKey("scenery_words")
+        private val SCENERY_MEDIA = stringPreferencesKey("scenery_media")
         private val LEFT_TO_ARCHIVE = booleanPreferencesKey("left_to_archive")
         private val GUIDE_SCREEN = booleanPreferencesKey("guide_screen")
         private val AUDIO_LANG = stringPreferencesKey("preferred_audio_language")

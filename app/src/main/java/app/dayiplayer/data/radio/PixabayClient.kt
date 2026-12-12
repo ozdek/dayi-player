@@ -27,12 +27,12 @@ internal class PixabayClient(
     private val translator: Translator = Translator(http, dir),
     private val base: String = "https://pixabay.com",
 ) {
-    suspend fun scenes(key: String, keywords: List<String>): List<SceneryItem> = coroutineScope {
+    suspend fun scenes(key: String, keywords: List<String>, media: String = "both"): List<SceneryItem> = coroutineScope {
         val jobs = keywords.take(MAX_KEYWORDS).flatMap { word ->
             // A lookup online only for words the built-in dictionary lacks; it is cached for good.
             val searches = SceneryWords.searches(word, translator.english(word))
             searches.flatMap { s ->
-                listOf(true, false).map { video ->
+                listOf(true, false).filter { media == "both" || (media == "videos") == it }.map { video ->
                     async(Dispatchers.IO) {
                         val body = answer(key, s.query, s.lang, video) ?: return@async emptyList<SceneryItem>()
                         runCatching { (if (video) Pixabay.parseVideos(body) else Pixabay.parsePhotos(body)).map { it.asItem() } }.getOrDefault(emptyList())
