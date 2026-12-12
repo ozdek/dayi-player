@@ -341,7 +341,8 @@ class Media3Engine(
             .apply {
                 videoChangeFrameRateStrategy = frameRateStrategy(s)
                 // shortcut: tunnelled playback reports no frames here, so a TS stream's rate stays unknown with tunnelling on.
-                setVideoFrameMetadataListener { presentationTimeUs, _, format, _ ->
+                // Compatible video mode skips it (the picture then reads no rate off a TS stream), unless the refresh rate is matched.
+                if (!s.compatVideo || s.matchRefreshRate) setVideoFrameMetadataListener { presentationTimeUs, _, format, _ ->
                     if (format.frameRate <= 0) frameRateMeter.onFrame(presentationTimeUs)?.let { fps ->
                         if (_state.value.frameRate != fps) _state.update { s -> s.copy(frameRate = fps) }
                     }
@@ -366,7 +367,8 @@ class Media3Engine(
             newSettings.preferSoftwareAudio != settings.preferSoftwareAudio ||
             newSettings.audioPassthrough != settings.audioPassthrough ||
             newSettings.tunneling != settings.tunneling ||
-            newSettings.videoTextureView != settings.videoTextureView
+            newSettings.videoTextureView != settings.videoTextureView ||
+            newSettings.compatVideo != settings.compatVideo
         val prefsChanged = newSettings.preferredAudioLanguage != settings.preferredAudioLanguage ||
             newSettings.subtitlesForAll != settings.subtitlesForAll ||
             newSettings.preferredTextLanguage != settings.preferredTextLanguage ||
@@ -456,7 +458,7 @@ class Media3Engine(
                 }
             }
             .build()
-        val factory = DefaultMediaSourceFactory(dataSource, EXTRACTORS)
+        val factory = DefaultMediaSourceFactory(dataSource, if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS)
         r.drm?.let { spec -> val manager = DrmSupport.sessionManager(spec, network); factory.setDrmSessionManagerProvider { manager } }
         // A kind of link this build has no player part for (rtsp://, Smooth Streaming): the error card, not a crash (report #132).
         val source = try {
@@ -845,6 +847,11 @@ class Media3Engine(
             .setConstantBitrateSeekingEnabled(true)
             // Closed captions ride inside the video, and IPTV streams seldom announce them: offer them anyway, as
             // ExoPlayer once did (Reddit, 5 Dec 2026). A channel without any shows nothing when they are chosen.
+            .setTsSubtitleFormats(listOf(Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_CEA608).build()))
+
+        /** "Compatible video mode": the library's own TS reading (no non-IDR keyframes, no access-unit detection). */
+        private val EXTRACTORS_COMPAT = DefaultExtractorsFactory()
+            .setConstantBitrateSeekingEnabled(true)
             .setTsSubtitleFormats(listOf(Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_CEA608).build()))
 
         private val SOFTWARE_FIRST = MediaCodecSelector { mimeType, secure, tunneling ->

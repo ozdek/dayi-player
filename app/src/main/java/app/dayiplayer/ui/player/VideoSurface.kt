@@ -28,17 +28,17 @@ import app.dayiplayer.player.PlaybackEngine
  */
 @OptIn(UnstableApi::class)
 @Composable
-fun VideoSurface(engine: PlaybackEngine, mode: DisplayMode, zoomPercent: Int, videoWidth: Int, videoHeight: Int, modifier: Modifier = Modifier, blackOnSwitch: Boolean = false, textureView: Boolean = false) {
+fun VideoSurface(engine: PlaybackEngine, mode: DisplayMode, zoomPercent: Int, videoWidth: Int, videoHeight: Int, modifier: Modifier = Modifier, blackOnSwitch: Boolean = false, textureView: Boolean = false, fixedSize: Boolean = true) {
     BoxWithConstraints(modifier.clipToBounds(), contentAlignment = Alignment.Center) {
         val frame = videoFrame(mode, zoomPercent, constraints.maxWidth, constraints.maxHeight, videoWidth, videoHeight)
         val size = with(LocalDensity.current) { DpSize(frame.width.toDp(), frame.height.toDp()) }
-        PlayerSurface(engine, Modifier.requiredSize(size), blackOnSwitch, videoWidth, videoHeight, textureView)
+        PlayerSurface(engine, Modifier.requiredSize(size), blackOnSwitch, videoWidth, videoHeight, textureView, fixedSize)
     }
 }
 
 @OptIn(UnstableApi::class)
 @Composable
-private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwitch: Boolean, videoWidth: Int = 0, videoHeight: Int = 0, textureView: Boolean = false) {
+private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwitch: Boolean, videoWidth: Int = 0, videoHeight: Int = 0, textureView: Boolean = false, fixedSize: Boolean = true) {
     // The view type is part of the factory: toggling the setting rebuilds the one surface (a rare, deliberate change).
     androidx.compose.runtime.key(textureView) {
     AndroidView(
@@ -61,7 +61,7 @@ private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwi
             // hardware, without the decoder having to follow every step. Only when the size really changed:
             // setFixedSize rebuilds the surface buffer, and a rebuilt buffer is a visible hitch when switching channels.
             val holder = (it.videoSurfaceView as? android.view.SurfaceView)?.holder
-            if (holder != null && videoWidth > 0 && videoHeight > 0) {
+            if (fixedSize && holder != null && videoWidth > 0 && videoHeight > 0) {
                 val frame = holder.surfaceFrame
                 if (frame.width() != videoWidth || frame.height() != videoHeight) holder.setFixedSize(videoWidth, videoHeight)
             }
