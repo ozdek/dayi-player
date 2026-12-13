@@ -56,12 +56,13 @@ fun SceneryVisualizer(userUrls: List<String>, pixabayKey: String?, pexelsKey: St
     // With the viewer's own Pixabay and/or Pexels key: fireplace and nature scenes from there, mixed; without a key, or when a
     // search fails, nothing is added and the bundled pictures stay.
     var pexels by remember(pixabayKey, pexelsKey, keywords, media) { mutableStateOf<List<SceneryItem>>(emptyList()) }
-    LaunchedEffect(pixabayKey, pexelsKey, keywords, media) {
+    val uiLang = app.dayiplayer.ui.I18n.current
+    LaunchedEffect(pixabayKey, pexelsKey, keywords, media, uiLang) {
         val dir = java.io.File(context.cacheDir, "scenery")
         val translator = app.dayiplayer.data.radio.Translator(graph.http, dir)
         val lists = kotlinx.coroutines.coroutineScope {
             listOf(
-                pixabayKey?.trim().orEmpty().takeIf { it.isNotEmpty() }?.let { k -> async { app.dayiplayer.data.radio.PixabayClient(graph.http, dir, translator).scenes(k, keywords, media) } },
+                pixabayKey?.trim().orEmpty().takeIf { it.isNotEmpty() }?.let { k -> async { app.dayiplayer.data.radio.PixabayClient(graph.http, dir, translator).scenes(k, keywords, media, uiLang) } },
                 pexelsKey?.trim().orEmpty().takeIf { it.isNotEmpty() }?.let { k -> async { app.dayiplayer.data.radio.PexelsClient(graph.http, dir, translator).scenes(k, keywords, media) } },
             ).filterNotNull().awaitAll()
         }
