@@ -2,6 +2,15 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.7 — 2026-12-13
+
+### Added
+- **Films and series: a Stats button** with the same overlay as live TV (codec, real picture size, frame rate, bitrate, sound, buffer, dropped frames, connection Mbps and MB/s, decoder in use).
+- **Films and series: an info bar above the controls** (picture size, frame rate, sound, network speed), and new buttons: Quality, Display, Zoom, Audio sync, Decoder (hardware or software), Sleep timer, Reload and Other player.
+
+### Changed
+- The network speed (MB/s) is no longer shown at the far right of the film and series player; it is in the info bar and the Stats overlay.
+
 ## 0.9.6 — 2026-12-12 (pre-release, experiment)
 
 ### Added
