@@ -44,6 +44,9 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.ToggleRow
 import app.dayiplayer.ui.components.TvTextField
+import app.dayiplayer.ui.components.UserAgentDialog
+import app.dayiplayer.ui.components.UserAgentField
+import app.dayiplayer.ui.components.rememberUserAgentPicker
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.data.PhoneLink
 import app.dayiplayer.ui.FormFactor
@@ -64,6 +67,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
     var url by remember { mutableStateOf("") }
     var epgUrl by remember { mutableStateOf("") }
     var userAgent by remember { mutableStateOf("") }
+    val uaPicker = rememberUserAgentPicker(userAgent)
     var server by remember { mutableStateOf("") }
     var backups by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
@@ -178,14 +182,14 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                     TvTextField(t("Playlist address"), url, { url = it }, Modifier.focusRequester(firstField), tag = "field_url", hint = "http://…/playlist.m3u")
                     TvTextField(t("Name (optional)"), name, { name = it }, tag = "field_name", keyboardType = KeyboardType.Text)
                     TvTextField(t("TV guide address (optional)"), epgUrl, { epgUrl = it }, tag = "field_epg", hint = t("Detected from the playlist when empty"))
-                    TvTextField(t("User-Agent (optional)"), userAgent, { userAgent = it }, toSave, tag = "field_ua", keyboardType = KeyboardType.Text)
+                    UserAgentField(uaPicker, t("User-Agent (optional)"), userAgent, { userAgent = it }, toSave, tag = "field_ua")
                 }
                 PlaylistType.XTREAM -> {
                     TvTextField(t("Server"), server, { server = it }, Modifier.focusRequester(firstField), tag = "field_server", hint = "http://provider.example:8080")
                     TvTextField(t("Username"), username, { username = it }, tag = "field_username", keyboardType = KeyboardType.Text)
                     TvTextField(t("Password"), password, { password = it }, tag = "field_password", password = true)
                     TvTextField(t("Name (optional)"), name, { name = it }, tag = "field_name", keyboardType = KeyboardType.Text)
-                    TvTextField(t("User-Agent (optional)"), userAgent, { userAgent = it }, tag = "field_ua", keyboardType = KeyboardType.Text)
+                    UserAgentField(uaPicker, t("User-Agent (optional)"), userAgent, { userAgent = it }, tag = "field_ua")
                     // The provider's other addresses, tried when the server doesn't answer.
                     TvTextField(t("Backup server addresses (optional)"), backups, { backups = it }, tag = "field_backups", hint = "http://backup.example:8080, …", keyboardType = KeyboardType.Uri)
                     ToggleRow(t("Prefer HLS (.m3u8) streams"), preferHls, { preferHls = !preferHls }, toSave, tag = "field_hls")
@@ -197,7 +201,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                     TvTextField(t("Serial number (optional)"), serial, { serial = it }, tag = "field_serial", keyboardType = KeyboardType.Text)
                     TvTextField(t("Device ID (optional)"), deviceId, { deviceId = it }, tag = "field_device_id", keyboardType = KeyboardType.Text)
                     TvTextField(t("Name (optional)"), name, { name = it }, tag = "field_name", keyboardType = KeyboardType.Text)
-                    TvTextField(t("User-Agent (optional)"), userAgent, { userAgent = it }, toSave, tag = "field_ua", keyboardType = KeyboardType.Text)
+                    UserAgentField(uaPicker, t("User-Agent (optional)"), userAgent, { userAgent = it }, toSave, tag = "field_ua")
                 }
                 PlaylistType.M3U_FILE -> {
                     ActionButton(
@@ -240,6 +244,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) { form() }
             }
         }
+        if (uaPicker.open) UserAgentDialog(uaPicker, userAgent, { userAgent = it })
     }
     LaunchedEffect(Unit) { runCatching { firstField.requestFocus() } }
 }

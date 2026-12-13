@@ -1054,5 +1054,9 @@
 "Photos only": "Nur Fotos",
 "Videos only": "Nur Videos",
 "Decoder": "Decoder",
-"Hardware (default)": "Hardware (Standard)"
+"Hardware (default)": "Hardware (Standard)",
+"Custom": "Benutzerdefiniert",
+"Custom User-Agent": "Eigener User-Agent",
+"User-Agent": "User-Agent",
+"Chrome (mobile browser)": "Chrome (mobiler Browser)"
 }

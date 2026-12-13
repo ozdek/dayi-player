@@ -1086,5 +1086,9 @@
 "Photos only": "Yalnızca fotoğraf",
 "Videos only": "Yalnızca video",
 "Decoder": "Kod çözücü",
-"Hardware (default)": "Donanım (varsayılan)"
+"Hardware (default)": "Donanım (varsayılan)",
+"Custom": "Özel",
+"Custom User-Agent": "Özel User-Agent",
+"User-Agent": "User-Agent",
+"Chrome (mobile browser)": "Chrome (mobil tarayıcı)"
 }
