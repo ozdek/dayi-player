@@ -42,7 +42,7 @@ fun WelcomeScreen() {
     val nav = LocalNavigator.current
     val first = remember { FocusRequester() }
     Column(
-        Modifier.fillMaxSize().padding(Tokens.SafeMargin).testTag("welcome_screen"),
+        Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(Tokens.SafeMargin).testTag("welcome_screen"),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
