@@ -4,8 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.9 — 2026-12-13
+
 ### Fixed
 - **Switching playlist no longer starts a channel by itself**: the channel that is playing keeps playing and the new playlist only opens its list; nothing of it plays until you pick a channel (phone and TV).
+- **Phones: Radio is back in the bottom bar** (next to TV guide) when a playlist is added; the bar scrolls sideways when its tabs no longer fit. It was only in the TV side menu, so phone and upright-tablet layouts had no way to open it (not shown on kids profiles).
 
 ## 0.9.8 — 2026-12-13
 
