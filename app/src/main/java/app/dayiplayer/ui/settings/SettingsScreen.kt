@@ -117,6 +117,9 @@ import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.ToggleRow
 import app.dayiplayer.ui.components.TvTextField
+import app.dayiplayer.ui.components.UserAgentDialog
+import app.dayiplayer.ui.components.UserAgentField
+import app.dayiplayer.ui.components.rememberUserAgentPicker
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.theme.Tokens
 import java.text.DateFormat
@@ -569,8 +572,8 @@ internal fun Caption(text: String) = Text(text, style = TextStyle(color = Tokens
 
 /** A setting showing its current value; OK moves to the next choice. */
 @Composable
-internal fun ValueRow(label: String, value: String, tag: String, onClick: () -> Unit) {
-    FocusSurface(onClick = onClick, modifier = Modifier.fillMaxWidth().testTag(tag), shape = Tokens.SmallShape, scale = 1.01f) {
+internal fun ValueRow(label: String, value: String, tag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), shape = Tokens.SmallShape, scale = 1.01f) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(label, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
             Text(value, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
@@ -586,6 +589,7 @@ private fun GeneralSection() {
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     var ua by remember(settings.defaultUserAgent) { mutableStateOf(settings.defaultUserAgent.orEmpty()) }
+    val uaPicker = rememberUserAgentPicker(ua)
     var pickLanguage by remember { mutableStateOf(false) }
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     if (pickLanguage) {
@@ -598,6 +602,10 @@ private fun GeneralSection() {
             tag = "language_dialog",
             onDismiss = { pickLanguage = false },
         )
+        return
+    }
+    if (uaPicker.open) {
+        UserAgentDialog(uaPicker, ua, { ua = it })
         return
     }
     SectionColumn {
@@ -628,7 +636,7 @@ private fun GeneralSection() {
             }, tag = "setting_autostart")
             Caption(t("On Android 10 and newer, allow \"Display over other apps\" for Dayi Player when asked — the TV needs it to open Dayi Player at start-up."))
         }
-        TvTextField(t("Default User-Agent (optional)"), ua, { ua = it }, tag = "setting_ua", hint = t("Leave empty to use Dayi Player's"))
+        UserAgentField(uaPicker, t("Default User-Agent (optional)"), ua, { ua = it }, tag = "setting_ua", hint = t("Leave empty to use Dayi Player's"))
         ActionButton(t("Save User-Agent"), { update { it.copy(defaultUserAgent = ua.trim().ifEmpty { null }) } })
         var udpProxy by remember(settings.udpProxy) { mutableStateOf(settings.udpProxy.orEmpty()) }
         TvTextField(t("UDP proxy (optional)"), udpProxy, { udpProxy = it }, tag = "setting_udp_proxy", hint = "192.168.1.1:4022")
