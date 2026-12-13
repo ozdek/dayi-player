@@ -56,7 +56,7 @@ object SyncScheduler {
 
     /** Background refresh every [hours] (setting "Update every"); changing it reschedules the job. */
     fun schedulePeriodic(context: Context, hours: Int = 12) {
-        val h = hours.coerceIn(1, 72).toLong()
+        val h = hours.coerceIn(2, 168).toLong()
         val request = PeriodicWorkRequestBuilder<SyncWorker>(h, TimeUnit.HOURS)
             .setConstraints(network)
             .setInitialDelay(h, TimeUnit.HOURS)

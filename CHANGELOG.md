@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Added
+- **Phones: "Set up later" is reachable** on the first-run screen (it scrolls, so the button is no longer pushed off small screens).
+- **Update the guide every** now offers 2, 4, 8, 16, 24, 48, 72, 96, 120, 144 and 168 hours, and nothing else.
+
 ## 0.9.7 — 2026-12-13
 
 ### Added
