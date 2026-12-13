@@ -4,11 +4,14 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.8 — 2026-12-13
+
 ### Added
 - **Phones: "Set up later" is reachable** on the first-run screen (it scrolls, so the button is no longer pushed off small screens).
 - **Update the guide every** now offers 2, 4, 8, 16, 24, 48, 72, 96, 120, 144 and 168 hours, and nothing else.
 
 ### Changed
+- **Pixabay scenery**: searches are cut to Pixabay's 100-character limit, pause after a rate-limit (429) answer, and words that are not Turkish are also searched in the app's language when Pixabay supports it.
 - **Update playlists** now offers every time Dayı Player starts, or every 2, 4, 8, 16, 24, 48, 72, 96, 120, 144 or 168 hours (was start / day / week / month). A saved day setting becomes 24 hours; week and month become 168 hours.
 
 ## 0.9.7 — 2026-12-13
