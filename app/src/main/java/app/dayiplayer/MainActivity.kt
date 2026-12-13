@@ -83,7 +83,7 @@ class DayiPlayerActivity : ComponentActivity() {
             }
         }
         lifecycleScope.launch(Dispatchers.IO) {
-            SyncScheduler.schedulePeriodic(this@DayiPlayerActivity, graph.settings.settings.first().updateIntervalHours)
+            graph.settings.settings.first().let { SyncScheduler.schedulePeriodic(this@DayiPlayerActivity, it.updateIntervalHours, it.playlistUpdate.hours) }
         }
         // Sleep timer fired: playback has stopped; leave the app so the TV can go to sleep.
         lifecycleScope.launch {

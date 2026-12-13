@@ -49,14 +49,15 @@ object SyncScheduler {
         // Loaded by an older Dayi Player: this version may read more from it (catch-up, DRM, films).
         lastSyncAt < appUpdatedAt -> true
         mode == PlaylistUpdate.ON_START -> atStart && nowMs - lastSyncAt >= 3_600_000L
-        else -> nowMs - lastSyncAt >= mode.days * 24 * 3_600_000L
+        else -> nowMs - lastSyncAt >= mode.hours * 3_600_000L
     }
 
     private val network = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
     /** Background refresh every [hours] (setting "Update every"); changing it reschedules the job. */
-    fun schedulePeriodic(context: Context, hours: Int = 12) {
-        val h = hours.coerceIn(1, 72).toLong()
+    fun schedulePeriodic(context: Context, hours: Int = 12, playlistHours: Int = 0) {
+        // Runs often enough for the playlists' own interval too (the guide updates on every run).
+        val h = (if (playlistHours > 0) minOf(hours, playlistHours) else hours).coerceIn(1, 168).toLong()
         val request = PeriodicWorkRequestBuilder<SyncWorker>(h, TimeUnit.HOURS)
             .setConstraints(network)
             .setInitialDelay(h, TimeUnit.HOURS)

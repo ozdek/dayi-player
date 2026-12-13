@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Changed
+- **Update playlists** now offers every time Dayı Player starts, or every 2, 4, 8, 16, 24, 48, 72, 96, 120, 144 or 168 hours (was start / day / week / month). A saved day setting becomes 24 hours; week and month become 168 hours.
+
 ## 0.9.7 — 2026-12-13
 
 ### Added

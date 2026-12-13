@@ -85,12 +85,28 @@ enum class ScoreSpoilers(override val english: String) : Labelled { OFF("Off"), 
 /** What D-pad Up/Down do while a channel plays fullscreen. */
 enum class UpDownMode { UP_NEXT_DOWN_OPTIONS, ZAP }
 
-/** When playlists (channels and groups) update; "Update now" always works. The guide has its own interval. */
-enum class PlaylistUpdate(override val english: String, val days: Int) : Labelled {
+/**
+ * When playlists (channels and groups) update: every time Dayi Player starts, or every [hours] hours; "Update now"
+ * always works. The guide has its own interval. Values stored by older versions (DAILY, WEEKLY, MONTHLY) move to the
+ * nearest option, see [fromStored].
+ */
+enum class PlaylistUpdate(override val english: String, val hours: Int) : Labelled {
     ON_START("When Dayi Player starts", 0),
-    DAILY("Every day", 1),
-    WEEKLY("Every week", 7),
-    MONTHLY("Every month", 30),
+    H2("%d hours", 2), H4("%d hours", 4), H8("%d hours", 8), H16("%d hours", 16), H24("%d hours", 24),
+    H48("%d hours", 48), H72("%d hours", 72), H96("%d hours", 96), H120("%d hours", 120), H144("%d hours", 144),
+    H168("%d hours", 168);
+
+    override val label: String get() = if (hours == 0) app.dayiplayer.ui.t(english) else app.dayiplayer.ui.tf(english, hours)
+
+    companion object {
+        /** The option for a stored name; older "Every day / week / month" settings move to 24 / 168 / 168 hours. */
+        fun fromStored(name: String?): PlaylistUpdate = when (name) {
+            null -> H24
+            "DAILY" -> H24
+            "WEEKLY", "MONTHLY" -> H168
+            else -> entries.firstOrNull { it.name == name } ?: H24
+        }
+    }
 }
 
 /** How the picture fills the screen; applies to all channels. */
@@ -212,7 +228,7 @@ data class AppSettings(
     val channelDisplayModes: Map<String, DisplayMode> = emptyMap(),
     // --- B2: organising
     val channelSort: ChannelSort = ChannelSort.PLAYLIST,
-    val playlistUpdate: PlaylistUpdate = PlaylistUpdate.DAILY,
+    val playlistUpdate: PlaylistUpdate = PlaylistUpdate.H24,
     val openPlaylistOn: OpenOn = OpenOn.ALL,
     // --- B2: screens
     /** TV guide drawn over the full-screen video (instead of the preview window). */
@@ -742,7 +758,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             entry.substringAfter('=') to mode
         }.toMap(),
         channelSort = enumOr(p[CHANNEL_SORT], ChannelSort.PLAYLIST),
-        playlistUpdate = enumOr(p[PLAYLIST_UPDATE], PlaylistUpdate.DAILY),
+        playlistUpdate = PlaylistUpdate.fromStored(p[PLAYLIST_UPDATE]),
         openPlaylistOn = enumOr(p[OPEN_ON], OpenOn.ALL),
         guideOverlay = p[GUIDE_OVERLAY] ?: false,
         guideSmallPreview = p[GUIDE_SMALL_PREVIEW] ?: false,
