@@ -5,7 +5,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Fixed
-- **Phones: Radio is back in the bottom bar** when a playlist is added. It was only in the TV side menu, so phone and upright-tablet layouts had no way to open it (not shown on kids profiles).
+- **Phones: Radio is back in the bottom bar** (next to TV guide) when a playlist is added; the bar scrolls sideways when its tabs no longer fit. It was only in the TV side menu, so phone and upright-tablet layouts had no way to open it (not shown on kids profiles).
 
 ## 0.9.8 — 2026-12-13
 

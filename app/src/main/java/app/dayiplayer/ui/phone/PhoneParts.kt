@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -71,56 +73,73 @@ object PhoneHomeView {
     }
 }
 
-/** Live, Guide, Search and Settings, at the bottom of the phone screens. [onHome]: on the Live screen, Live and TV guide only switch what is below the video. */
+/** Live, Guide, Radio, Movies, Series, Search and Settings, at the bottom of the phone screens (the bar scrolls sideways when they don't fit). [onHome]: on the Live screen, Live and TV guide only switch what is below the video. */
 @Composable
 fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
     val nav = LocalNavigator.current
-    Row(
-        Modifier.fillMaxWidth().background(Tokens.Surface).padding(horizontal = 8.dp, vertical = 6.dp).testTag("phone_bottom_bar"),
-        horizontalArrangement = Arrangement.SpaceAround,
-    ) {
-        BarItem(Icons.Rounded.LiveTv, t("Live"), selected == PhoneTab.LIVE, "tab_live") {
-            PhoneHomeView.current = PhoneView.CHANNELS
-            if (!onHome) nav.replaceAll(Screen.Player)
+    val graph = app.dayiplayer.ui.LocalGraph.current
+    // The guide opens below the video, which keeps playing; Settings → General → Show the TV guide off: no tab (discussion #42).
+    val guideOn by graph.settings.screenSettings.map { it.guideScreen }.collectAsState(initial = true)
+    // Movies & Series: Xtream accounts that have them.
+    val pid by graph.settings.screenSettings.map { it.activePlaylistId }.collectAsState(initial = null)
+    val library by remember(pid) { graph.library.showsEntry(pid) }.collectAsState(initial = false)
+    // Series beside Movies (report #159, sofiane): the same Movies & Series screen, on its Series tab.
+    val series by remember(pid) { graph.library.shownSeriesCount(pid) }.collectAsState(initial = 0)
+    // Radio was only in the TV side menu, so phones with a playlist had no way in; not for kids profiles.
+    val kids by graph.profiles.kidsOn.collectAsState(initial = false)
+    val showGuide = guideOn || selected == PhoneTab.GUIDE
+    val showLibrary = library || selected == PhoneTab.LIBRARY
+    val showSeries = series > 0 || selected == PhoneTab.SERIES
+    val count = 3 + listOf(showGuide, showLibrary, showSeries, !kids).count { it }
+    // Equal shares when they fit; otherwise at least 72 dp each and the bar scrolls, the selected tab brought into view.
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().background(Tokens.Surface).testTag("phone_bottom_bar")) {
+        val itemWidth = maxOf(72.dp, (maxWidth - 16.dp) / count)
+        val scroll = androidx.compose.foundation.rememberScrollState()
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val selectedIndex = when (selected) {
+            PhoneTab.LIVE -> 0
+            PhoneTab.GUIDE -> 1
+            PhoneTab.LIBRARY -> 1 + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0)
+            PhoneTab.SERIES -> 1 + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0) + (if (showLibrary) 1 else 0)
         }
-        // The guide opens below the video, which keeps playing; Settings → General → Show the TV guide off: no tab (discussion #42).
-        val graph = app.dayiplayer.ui.LocalGraph.current
-        val guideOn by graph.settings.screenSettings.map { it.guideScreen }.collectAsState(initial = true)
-        if (guideOn || selected == PhoneTab.GUIDE) {
-            BarItem(Icons.Rounded.CalendarMonth, t("TV guide"), selected == PhoneTab.GUIDE, "tab_guide") {
-                PhoneHomeView.current = PhoneView.GUIDE
+        LaunchedEffect(selectedIndex, itemWidth) {
+            val px = with(density) { itemWidth.toPx() }
+            scroll.scrollTo(maxOf(0f, (selectedIndex + 1) * px - with(density) { maxWidth.toPx() } + px / 2).toInt())
+        }
+        Row(Modifier.horizontalScroll(scroll).padding(horizontal = 8.dp, vertical = 6.dp)) {
+            BarItem(itemWidth, Icons.Rounded.LiveTv, t("Live"), selected == PhoneTab.LIVE, "tab_live") {
+                PhoneHomeView.current = PhoneView.CHANNELS
                 if (!onHome) nav.replaceAll(Screen.Player)
             }
-        }
-        // Movies & Series: Xtream accounts that have them.
-        val pid by graph.settings.screenSettings.map { it.activePlaylistId }.collectAsState(initial = null)
-        val library by remember(pid) { graph.library.showsEntry(pid) }.collectAsState(initial = false)
-        if (library || selected == PhoneTab.LIBRARY) {
-            BarItem(Icons.Rounded.Movie, t("Movies"), selected == PhoneTab.LIBRARY, "tab_library") {
-                app.dayiplayer.ui.library.LibraryTab.series = false
-                if (selected != PhoneTab.LIBRARY) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
+            if (showGuide) {
+                BarItem(itemWidth, Icons.Rounded.CalendarMonth, t("TV guide"), selected == PhoneTab.GUIDE, "tab_guide") {
+                    PhoneHomeView.current = PhoneView.GUIDE
+                    if (!onHome) nav.replaceAll(Screen.Player)
+                }
             }
-        }
-        // Series beside Movies (report #159, sofiane): the same Movies & Series screen, on its Series tab.
-        val series by remember(pid) { graph.library.shownSeriesCount(pid) }.collectAsState(initial = 0)
-        if (series > 0 || selected == PhoneTab.SERIES) {
-            BarItem(Icons.Rounded.Tv, t("Series"), selected == PhoneTab.SERIES, "tab_series") {
-                app.dayiplayer.ui.library.LibraryTab.series = true
-                if (selected != PhoneTab.SERIES) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
+            if (!kids) BarItem(itemWidth, Icons.Rounded.Radio, t("Radio"), false, "tab_radio") { nav.push(Screen.Radio) }
+            if (showLibrary) {
+                BarItem(itemWidth, Icons.Rounded.Movie, t("Movies"), selected == PhoneTab.LIBRARY, "tab_library") {
+                    app.dayiplayer.ui.library.LibraryTab.series = false
+                    if (selected != PhoneTab.LIBRARY) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
+                }
             }
+            if (showSeries) {
+                BarItem(itemWidth, Icons.Rounded.Tv, t("Series"), selected == PhoneTab.SERIES, "tab_series") {
+                    app.dayiplayer.ui.library.LibraryTab.series = true
+                    if (selected != PhoneTab.SERIES) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
+                }
+            }
+            BarItem(itemWidth, Icons.Rounded.Search, t("Search"), false, "tab_search") { nav.push(Screen.Search) }
+            BarItem(itemWidth, Icons.Rounded.Settings, t("Settings"), false, "tab_settings") { nav.push(Screen.Settings) }
         }
-        // Radio beside the others (it was only in the TV side menu, so phones with a playlist had no way in); not for kids profiles.
-        val kids by graph.profiles.kidsOn.collectAsState(initial = false)
-        if (!kids) BarItem(Icons.Rounded.Radio, t("Radio"), false, "tab_radio") { nav.push(Screen.Radio) }
-        BarItem(Icons.Rounded.Search, t("Search"), false, "tab_search") { nav.push(Screen.Search) }
-        BarItem(Icons.Rounded.Settings, t("Settings"), false, "tab_settings") { nav.push(Screen.Settings) }
     }
 }
 
-// Equal shares of the bar: seven entries (with Series and Radio) still fit a narrow phone; a long label ends in "…".
+// Each entry has the same width (equal shares when they fit, 72 dp minimum otherwise); a long label ends in "…".
 @Composable
-private fun RowScope.BarItem(icon: ImageVector, label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
-    FocusSurface(onClick = onClick, modifier = Modifier.weight(1f).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
+private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+    FocusSurface(onClick = onClick, modifier = Modifier.width(width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(icon, contentDescription = null, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
             Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
