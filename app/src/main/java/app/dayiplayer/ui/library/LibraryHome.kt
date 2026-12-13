@@ -11,6 +11,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.onFocusChanged
@@ -122,6 +124,8 @@ fun LibraryScreen() {
     // More than one playlist has films: a chip names the one shown and switches to another.
     val withFilms by remember { graph.db.vod().libraryPlaylists() }.collectAsStateWithLifecycle(emptyList())
     val allPlaylists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
+    // The picker lists every enabled playlist, also one whose films have not loaded (it is marked (0)), so it does not vanish.
+    val pickable = remember(allPlaylists) { allPlaylists.filter { it.enabled } }
     var pickList by remember { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     val search = query.trim()
@@ -156,7 +160,11 @@ fun LibraryScreen() {
         }
         Column(Modifier.fillMaxSize()) {
             Column(Modifier.weight(1f).padding(horizontal = Tokens.SafeMargin).padding(top = Tokens.SafeMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                // On a phone the row scrolls, so a long playlist name never pushes the picker chip off the screen.
+                Row(
+                    (if (phone) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     if (!phone) Text(t("Movies & Series"), modifier = Modifier.padding(end = 12.dp), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
                     // Left on the first tab led nowhere (a viewer's email): it opens the groups and the menu too.
                     val leftOpens = if (tv) Modifier.onPreviewKeyEvent { e ->
@@ -164,7 +172,7 @@ fun LibraryScreen() {
                     } else Modifier
                     Chip(t("Movies"), !seriesTab, "library_tab_movies", Modifier.focusRequester(first).then(leftOpens)) { seriesTab = false }
                     Chip(t("Series"), seriesTab, "library_tab_series") { seriesTab = true }
-                    if (withFilms.size > 1) {
+                    if (pickable.size > 1) {
                         val shownName = allPlaylists.firstOrNull { it.id == pid }?.name.orEmpty()
                         Chip(shownName, false, "library_playlist_picker") { pickList = true }
                     }
@@ -192,10 +200,11 @@ fun LibraryScreen() {
             androidx.activity.compose.BackHandler { pickList = false }
             ChoiceDialog(
                 t("Playlist"),
-                withFilms.mapNotNull { id -> allPlaylists.firstOrNull { it.id == id } }.map { p ->
-                    Choice(p.name, p.id == pid) {
+                pickable.map { p ->
+                    val has = p.id in withFilms
+                    Choice(if (has) p.name else "${p.name} (0)", p.id == pid) {
                         pickList = false
-                        graph.appScope.launch { graph.settings.update { it.copy(activePlaylistId = p.id, lastChannelKey = null, lastGroup = null) } }
+                        if (has) graph.appScope.launch { graph.settings.update { it.copy(activePlaylistId = p.id, lastChannelKey = null, lastGroup = null) } }
                     }
                 },
                 tag = "library_playlist_dialog", onDismiss = { pickList = false },
