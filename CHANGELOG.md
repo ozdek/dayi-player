@@ -7,6 +7,14 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Fixed
 - **Switching playlist on TV**: playback stops again when you switch (the 0.9.9 change that kept the old channel playing left the guide with a preview but no channel list), nothing of the new list starts by itself, and the player opens the new list's channel list.
 
+## 0.9.10 — 2026-12-13
+
+### Added
+- **User-Agent list**: when adding or editing a playlist (M3U link, Xtream, Stalker) and in Settings → General, the User-Agent is picked from a list (Default, TiviMate, VLC, IPTVSmarters, Lavf, okhttp, Kodi, Chrome mobile) or set to Custom to type your own. A User-Agent you saved earlier shows as Custom and is kept.
+
+### Fixed
+- **A redirect to https that lands on a non-TLS port** now falls back to plain http instead of failing.
+
 ## 0.9.9 — 2026-12-13
 
 ### Fixed
