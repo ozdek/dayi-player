@@ -305,7 +305,7 @@ fun PlayerScreen() {
             RemoteButtons.NEXT_PLAYLIST, RemoteButtons.PREVIOUS_PLAYLIST -> {
                 val enabled = vm.playlists.value.filter { it.enabled }
                 RemoteButtons.stepPlaylist(enabled.map { it.id }, settings.activePlaylistId, forward = action == RemoteButtons.NEXT_PLAYLIST)
-                    ?.let { id -> vm.switchPlaylist(id); enabled.firstOrNull { it.id == id }?.let { vm.showToast(it.name) } }
+                    ?.let { id -> vm.switchPlaylist(id); openPanel(categories = false); enabled.firstOrNull { it.id == id }?.let { vm.showToast(it.name) } }
                     ?: vm.showToast(t("There is no other playlist"))
             }
             "option_guide" -> openGuide() // the channel list when the guide is turned off
@@ -628,7 +628,7 @@ fun PlayerScreen() {
                             RailEntry.Search -> { vm.close(); nav.push(Screen.Search) }
                             RailEntry.Sports -> { vm.close(); nav.push(Screen.Sports) }
                             RailEntry.Settings -> { vm.close(); nav.push(Screen.Settings) }
-                            is RailEntry.SwitchPlaylist -> { vm.close(); vm.switchPlaylist(entry.playlist.id) }
+                            is RailEntry.SwitchPlaylist -> { vm.close(); vm.switchPlaylist(entry.playlist.id); openPanel(categories = false) }
                             is RailEntry.Header -> Unit // the list opens and closes its section itself
                             is RailEntry.Pick -> {
                                 browsing = null

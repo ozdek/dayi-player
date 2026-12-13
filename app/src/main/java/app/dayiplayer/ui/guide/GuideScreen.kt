@@ -141,6 +141,18 @@ fun GuideScreen() {
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
     FollowCustomGroup(category, customGroups) { vm.selectCategory(it) }
     val listState = rememberLazyListState()
+    // Another playlist: the old row, programme list and scroll position mean nothing in it; start over on its first row.
+    var shownPlaylist by remember { mutableStateOf(playlist?.id) }
+    LaunchedEffect(playlist?.id) {
+        if (playlist?.id == shownPlaylist) return@LaunchedEffect
+        shownPlaylist = playlist?.id
+        listView = false
+        listChannel = null
+        initialised = false
+        state.focusRow(0, emptyList())
+        runCatching { listState.scrollToItem(0) }
+        tick++
+    }
     val gridFocus = remember { FocusRequester() }
     var browsing by remember { mutableStateOf<Category?>(null) }
 

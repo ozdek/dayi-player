@@ -158,12 +158,13 @@ class GuideViewModel(private val graph: AppGraph) : ViewModel() {
     fun playCatchup(channel: ChannelEntity, block: FocusBlock): Boolean =
         graph.player.playCatchup(channel, playlistOf(channel), block.programme?.title, block.startMs, block.stopMs)
 
-    /** Shows another playlist; the playing channel keeps playing and nothing of the new list starts by itself. */
+    /** Shows another playlist: playback stops and nothing of the new list starts until the viewer picks a channel. */
     fun switchPlaylist(id: Long) {
         // At once, before anything can save the old playlist's group for the new one.
         _category.value = Category.All
         savedGroup = Category.remember(Category.All)
         viewModelScope.launch {
+            graph.player.stop()
             graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = null) }
             open()
             if (graph.settings.settings.first().let { it.openPlaylistOn == app.dayiplayer.data.OpenOn.FAVORITES || it.favoritesOnly }) selectCategory(Category.Favorites)
