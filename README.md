@@ -151,6 +151,8 @@ Sağlayıcınızın oynatma listesini nasıl verdiğini seçin — **M3U bağlan
 şifre) veya **yerel `.m3u` dosyası** — Dayı Player kanalları, grupları ve TV rehberini kendisi yükler.
 Giriş bilgileriniz yalnızca TV'de saklanır ve *Ayarlar → Oynatma Listeleri*'nden düzenlenebilir veya silinebilir.
 
+Hazır değil misiniz? **Sonra kur**, Dayı Player'a oynatma listesi olmadan girer.
+
 Kumandayla yazmak yavaştır: **Telefonunuzla daha kolay** aynı ekranda bir QR kodu gösterir. Telefonunuzla tarayın
 (aynı Wi-Fi), giriş bilgilerini, bir bağlantıyı veya M3U dosyasını telefondan gönderin; oynatma listesi TV'ye yüklenir.
 
@@ -164,7 +166,9 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Yayın tekrarı (Catch-up)**: yayınlanmış programlar sağlayıcının arşivinden oynar (TV rehberinde ↺, kanal listesinde kanal adından sonra bir saat); Huawei/ZTE `playseek` bağlantıları ve oynatma listesinde duyurulmayan kanallarda yayın tekrarını deneme seçeneği
 - **Sporlar**: TV rehberinizden şu an ve bugün daha sonra olan maçlar, oynamaya bir OK uzakta (veya hatırlatıcı); puanları ve fikstürü açın (**Ayarlar → Sporlar**, varsayılan kapalı) — canlı skorlar, dünden yarına, seçtiğiniz liglerde, her maçı gösteren kanallarla (*GÖSTERİYOR* / *BELKİ*), takımlarınızı takip edin; futbol alt liglere, kupalara ve uluslararası turnuvalara kadar, ragbi, golf, NASCAR ve daha fazlası; **maç detayları** (kadrolar, goller ve kartlar, form, lig tablosu), **spoilersız skorlar**, **önce en iyi kalite** ve seçerken maçın **önizlemesi** (her biri siz açana kadar kapalı); sağlayıcınızın **etkinlik kanalları** (CANLI ETKİNLİKLER, PPV) maçlarıyla adlandırılmış ve **Yalnızca canlı etkinlikler**; spor izlemiyorsanız **Sporları Göster** kapalı menülerden kaldırır
 - **Radar**: son yarım saatte başlayan ve sonraki ikide başlayacak olan, kanallarınız genelinde, türe göre (sporlar, filmler, diziler, haberler, çocuk, belgeseller), kendi TV rehberinizden
-- **Film ve Diziler** (Xtream hesapları ve Xtream panellerinden M3U bağlantıları için): öne çıkan yapımın büyük resmi, satırlar (İzlemeye devam, Yeni eklenen, Listem, Favoriler, grup başına bir), arama, sıralama ve türler; arka plan resmi, fragman, oyuncular, resimli sezonlar ve bölümler içeren sayfalar; kaldığınız yerden devam edin, **İzlemeye devam sonraki bölümü sunar** (kartı kaldırmak için OK'a basılı tutun), sonraki bölüm kendiliğinden oynar (arka arkaya üçten sonra *Hâlâ izliyor musunuz?*), jenerik atlama, "Yeni bölümler" rozetleri, **istemediğiniz grupları gizleyin** veya **kendi sıranıza koyun**, seçtiğiniz ses ve altyazı yapım başına hatırlanır; filmleri ve bölümleri **indirin** ve bir **Hız** düğmesi (0,5×–2×, 1,1×, 1,15× ve 1,2× ile; arşiv programları için de) (her ikisi siz açana kadar kapalı)
+- **Film ve Diziler** (Xtream hesapları ve Xtream panellerinden M3U bağlantıları için): öne çıkan yapımın büyük resmi, satırlar (İzlemeye devam, Yeni eklenen, Listem, Favoriler, grup başına bir), arama, sıralama ve türler; arka plan resmi, fragman, oyuncular, resimli sezonlar ve bölümler içeren sayfalar; kaldığınız yerden devam edin, **İzlemeye devam sonraki bölümü sunar** (kartı kaldırmak için OK'a basılı tutun), sonraki bölüm kendiliğinden oynar (arka arkaya üçten sonra *Hâlâ izliyor musunuz?*), jenerik atlama, "Yeni bölümler" rozetleri, **istemediğiniz grupları gizleyin** veya **kendi sıranıza koyun**, birden fazla listede film varsa **oynatma listesi seçici**, seçtiğiniz ses ve altyazı yapım başına hatırlanır; canlı TV'deki gibi **İstatistik**, bilgi çubuğu ve seçenekler; filmleri ve bölümleri **indirin** ve bir **Hız** düğmesi (0,5×–2×, 1,1×, 1,15× ve 1,2× ile; arşiv programları için de) (her ikisi siz açana kadar kapalı)
+- **Radyo** (yan menü ve telefonlarda alt çubuk): oynatma listenizde bulunan radyo istasyonları, ayrıca **Radio Browser** dizini (radio-browser.info, ülkeye göre, aramalı); sakin, ışığa duyarlılık açısından güvenli **görselleştirmeler** (Spektrum, Çubuklar, Osiloskop ve analog VU metreler) ve **Pixabay** veya **Pexels** (kendi ücretsiz anahtarınız), kendi bağlantılarınız veya çevrimdışıyken dahili resimlerden yavaş resimler ve sessiz video döngüleri (şömine, doğa…) gösteren **Manzara** sekmesi; *Önceki / Sonraki*, sahneyi tutmak için **Sabitle**, **Tam ekran**, ve yalnızca fotoğraf, yalnızca video ya da ikisi (Ayarlar → Görünüm → Radyo manzarası)
+- **Sonra kur**: ilk açılış ekranı atlanabilir; oynatma listesi yokken bir ana ekran Radyo, Ayarlar ve *Oynatma listesi ekle* sunar, seçim hatırlanır
 - **Başka oynatma listesinden oynat**: oynatılamayan kanal, aynı kanalı diğer oynatma listelerinizden oynatır
 - **Kendi ücretsiz anahtarlarınızla isteğe bağlı ekstralar** ([nasıl alınır](docs/API_KEYS.md)): IMDb ve Rotten Tomatoes puanları, oyuncu sayfaları, **Bugünün En İyi 10'u**, **Bunu izlediğiniz için…** ve internetten altyazılar
 - **Kayıt**: izlediğiniz kanal veya TV rehberinden programlar, cihaza veya **USB sürücüye**, seçtiğiniz dakika kadar erken başlayıp geç bitirerek
@@ -179,7 +183,7 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 ### 📱 Telefon ve tabletler
 - **Her yerde dokunmatik**: her ekranda dokunma, uzun basma ve kaydırma, dokunsal geri bildirimle
 - Düzen cihaza uyar: **TV**, **telefon** veya **tablet**, çevirdiğinizde değişir
-- **Telefonlar**: üstte video, şu an yayınlanan, altında **Kanallar · Bu kanal · TV rehberi** (göz atarken video oynamaya devam eder; programları için kanalın logosuna dokunun), alt çubuk (Canlı, TV rehberi, Arama, Ayarlar); **tam ekran** için telefonu çevirin, isterseniz otomatik döndürme kapalıyken bile (Ayarlar → Oynatma)
+- **Telefonlar**: üstte video, şu an yayınlanan, altında **Kanallar · Bu kanal · TV rehberi** (göz atarken video oynamaya devam eder; programları için kanalın logosuna dokunun), alt çubuk (Canlı, TV rehberi, Radyo, Arama, Ayarlar; sığmazsa yana kayar); **tam ekran** için telefonu çevirin, isterseniz otomatik döndürme kapalıyken bile (Ayarlar → Oynatma)
 - **Dokunmatik TV rehberi**: zamanı sürükleyin, detaylar ve *İzle* için programa dokunun
 - Video üzerinde **Seçenekler**, TV'deki gibi tüm oynatıcı seçeneklerini açar
 - **Tabletler**: dik tutunca telefon gibi, yanında sıradaki; yatay tutunca TV uygulaması gibi, dokunmatikle
@@ -198,7 +202,8 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Altyazılar**: kanal başına veya tüm kanallar için, TV'nin altyazı stilini takip et, taşıyan kanallarda **kapalı altyazılar (CC)**; **İngilizce kanallar varsayılan altyazılı**, Hintçe ve diğer kanallar değil (değiştirilebilir)
 - **Ses senkronizasyonu** (−500 ile +500 ms), kanal başına veya tümü için
 - **Görüntü modu** (Sığdır, Uzat, Doldur, 16:9, 4:3) ve **yakınlaştırma**, kanal başına veya tümü için
-- **Video kalitesi** (otomatik veya sabit çözünürlük), **istatistik** katmanı (codec, bit hızı, arabellek, atlanan kareler)
+- **Video kalitesi** (otomatik veya sabit çözünürlük), **istatistik** katmanı (codec, gerçek resim boyutu, kare hızı, bit hızı, arabellek, atlanan kareler, Mbps ve MB/s bağlantı hızı), **gerçek resim boyutu rozeti** ve canlı **ağ hızı** göstergesi (ikisi de isteğe bağlı)
+- Donan yayını kanal değiştirmeden **yeniden yükleyin**; ses devam ederken resmi donan cihazlar için **Uyumlu video modu** (Ayarlar → Oynatma → Gelişmiş, varsayılan kapalı)
 - **Uyku zamanlayıcı**, **resim içinde resim** (seçenek kartı veya Ana Sayfa düğmesinde), her-zaman-başka-oynatıcıda-aç
 - Müzik kanalları için **ekran kapatma**: resim siyaha döner, ses devam eder, herhangi bir düğme geri getirir
 - **Android TV ana ekran satırları**: ana ekranda **Favoriler** ve **Son** kanallarınız; birini seçip izlemeye başlayın; bitirmediğiniz filmler ve bölümler **Sonraki İzle** satırında (varsayılan kapalı)
@@ -226,16 +231,17 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 ### 📥 Oynatma listeleri ve rehber
 - **M3U / M3U8 bağlantıları**, **Xtream Codes** (hesap durumu, süre sonu ve kalan günler, bağlantılar), **Stalker portalları** (portal adresi ve sağlayıcınızın kaydettiği MAC, ayrıca kontrol eden portallar için seri numarası ve cihaz kimliği), yerleşik dosya tarayıcılı **yerel `.m3u` dosyaları**
 - Birden fazla oynatma listesi; Ayarlar → Oynatma Listeleri'nden (*Bu oynatma listesini kullan*) veya gruplar sütunundan geçiş yapın; bir listeyi kapatın, kendi sıranıza koyun ve geçiş yaptığınızda güncelleyin
-- Dayı Player başladığında, her gün, hafta veya ayda **oynatma listelerini güncelle**; rehberi her 6/12/24 saatte
+- **Oynatma listelerini güncelle**: Dayı Player her başladığında veya her 2, 4, 8, 16, 24, 48, 72, 96, 120, 144 ya da 168 saatte; rehberi her 6/12/24 saatte
 - **XMLTV rehberleri**: oynatma listesinden otomatik bulunan, artı kendi bağlantılarınız (düz, `.gz`, `.xz`); yeniden adlandırın, kaldırın, sıralayın ve kaynakları kapatın, **rehber verilerini temizle**, **rehbersiz kanalları** listeleyin, büyük rehberlerde açıklamaları atlayın
 - `tvg-id` ile kanal eşleştirme, sonra adla; **daha gevşek eşleştir** (varsayılan kapalı): `&` *and* olarak, bir harf farkla, rehbersiz kanal diğer kopyasınkini alır; veya **yalnızca kanal kimliğiyle eşleştir** (varsayılan kapalı), listeniz için yapılmış rehber için
 - Hesap başına **neyi yükleyeceğiniz**: Canlı TV, Filmler ve Diziler, böylece yalnızca canlı hesap binlerce filmi atlar
 - **Logolar**: oynatma listesi logosu → rehber simgesi → harf kutucuğu (veya önce rehberinki), kendi **logolar klasörünüzden** resimler; cihazda kaydedilmiş, hatırlanan bağlantılar, önceden yüklenmiş, 4K ekranlarda keskin
-- Oynatma listesi başına ve varsayılan **User-Agent**
+- Oynatma listesi başına ve varsayılan **User-Agent**; listeden seçilir (Varsayılan, TiviMate, VLC, IPTVSmarters, Lavf, okhttp, Kodi, Chrome mobile) veya **Özel**; TLS olmayan bir porta düşen https yönlendirmesi düz http'ye döner
 
 ### 🎨 Görünüm
 - Modern TV tasarımı: vurgulu parlama odağı, yuvarlatılmış paneller, simgeler, hap anahtarlar, bilgi çipleri
-- **12 vurgu rengi**, 3 arka plan, **yazı boyutu**, panel saydamlığı, logo stili, iki satırlı isimler ve başlıklar
+- **12 vurgu rengi**, 3 arka plan, **yazı boyutu** (*En büyük* dahil), panel saydamlığı, logo stili, iki satırlı isimler ve başlıklar
+- Ana ekran menüsü ve Ayarlar'ın sol menüsü için **kendi sıranız** (Ayarlar → Görünüm)
 - **Uygulama simgesini seçin**: sekiz stil (TV, retro TV, oynat düğmeleri, uydu, tek renk ve klasik)
 - Saat boyutu, tarih ve konum, video üstünde saat; *Tüm kanallar*, *Favoriler* ve *Son* göster/gizle
 - Animasyonlar açık/kapalı (düşük bellekli TV kutularında her şey hafif kalır)
@@ -486,6 +492,8 @@ Pick how your provider gave you the playlist — **M3U link**, **Xtream Codes** 
 password) or a **local `.m3u` file** — and Dayı Player loads the channels, groups and TV guide by itself.
 Your login is saved on the TV only and can be edited or removed in *Settings → Playlists*.
 
+Not ready yet? **Set up later** enters Dayı Player without a playlist.
+
 Typing with the remote is slow: **Easier with your phone** on the same screen shows a QR code. Scan it with your
 phone (same Wi-Fi), and send the login, a link or an M3U file from the phone; the playlist then loads on the TV.
 
@@ -512,9 +520,16 @@ Every feature is free. There is no premium version, no account, no activation an
   title, rows (Continue watching, Recently added, My list, Favorites, one per group), search, sorting and genres;
   pages with backdrop, trailer, cast, seasons and episodes with pictures; resume where you stopped, **Continue
   watching offers the next episode** (hold OK to remove a card), the next episode plays by itself (with *Still
-  watching?* after three in a row), skip intro, "New episodes" badges, **hide the groups you don't want** or **put them in your own order**, and the
-  sound and subtitles you chose are kept per title; **download** films and episodes, and a **Speed** button (0.5×–2×, with 1.1×, 1.15× and 1.2×; also for archive programmes)
+  watching?* after three in a row), skip intro, "New episodes" badges, **hide the groups you don't want** or **put them in your own order**, a **playlist picker** when more than one playlist has films, and the
+  sound and subtitles you chose are kept per title; the same **Stats**, info bar and options as live TV; **download** films and episodes, and a **Speed** button (0.5×–2×, with 1.1×, 1.15× and 1.2×; also for archive programmes)
   (both off until you turn them on)
+- **Radio** (side menu, and the bottom bar on phones): radio stations found in your playlist, plus the **Radio Browser**
+  directory (radio-browser.info, by country, with search); calm, photosensitive-safe **visualisers** (Spectrum, Bars,
+  Oscilloscope and analog VU meters) and a **Scenery** tab of slow pictures and muted video loops (fireplace, nature…)
+  from **Pixabay** or **Pexels** (your own free key), your own links, or built-in pictures offline; *Previous / Next*,
+  **Pin** to keep a scene, **Full screen**, and photos only, videos only or both (Settings → Appearance → Radio scenery)
+- **Set up later**: the first-run screen can be skipped; without a playlist a home screen offers Radio, Settings and
+  *Add a playlist*, and the choice is remembered
 - **Play from another playlist**: a channel that can't play plays from the same channel in your other playlists
 - **Optional extras with your own free keys** ([how to get them](docs/API_KEYS.md)): IMDb and Rotten Tomatoes
   ratings, cast pages, **Top 10 today**, **Because you watched…** and subtitles from the internet
@@ -538,8 +553,8 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Touch everywhere**: tap, long-press and scroll on every screen, with haptic feedback
 - The layout follows the device: **TV**, **phone** or **tablet**, and changes when you turn it
 - **Phones**: video on top, what's on now, and below it **Channels · This channel · TV guide** (the video keeps
-  playing while you browse; tap a channel's logo for its programmes), and a bottom bar (Live, TV guide, Search,
-  Settings); turn the phone for **fullscreen**, even with auto-rotate off if you like (Settings → Playback)
+  playing while you browse; tap a channel's logo for its programmes), and a bottom bar (Live, TV guide, Radio, Search,
+  Settings, scrolling sideways when it doesn't fit); turn the phone for **fullscreen**, even with auto-rotate off if you like (Settings → Playback)
 - **Touch TV guide**: drag through time, tap a programme for details and *Watch*
 - **Options** on the video opens every player option, as on TV
 - **Tablets**: upright like a phone with what's next beside each channel; sideways like the TV app, with touch
@@ -559,7 +574,8 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Subtitles**: per channel or for all channels, follow the TV's caption style, **closed captions (CC)** on channels that carry them; **English channels get subtitles by default**, Hindi and other channels don't (switchable)
 - **Audio sync** (−500 to +500 ms), per channel or for all
 - **Display mode** (Fit, Stretch, Fill, 16:9, 4:3) and **zoom**, per channel or for all
-- **Video quality** (automatic or a fixed resolution), **stats** overlay (codec, bitrate, buffer, dropped frames)
+- **Video quality** (automatic or a fixed resolution), **stats** overlay (codec, real picture size, frame rate, bitrate, buffer, dropped frames, connection speed in Mbps and MB/s), a **real picture size badge** and live **network speed** readout (both optional)
+- **Reload** a frozen stream without zapping away; **Compatible video mode** (Settings → Playback → Advanced, off by default) for a picture that freezes while the sound goes on
 - **Sleep timer**, **picture-in-picture** (option card, or on the Home button), always-open-in-another-player
 - **Screen off** for music channels: the picture goes black, the sound goes on, any button brings it back
 - **Android TV home screen rows**: your **Favorites** and **Recent** channels on the home screen; pick one to start watching it;
@@ -603,11 +619,12 @@ Every feature is free. There is no premium version, no account, no activation an
   guide made for your list
 - **What to load** per account: Live TV, Movies and Series, so a live-only account skips thousands of films
 - **Logos**: playlist logo → guide icon → letter tile (or the guide's first), pictures from your own **logos folder**; saved on the device, remembered links, pre-loaded, crisp on 4K screens
-- Per-playlist and default **User-Agent**
+- Per-playlist and default **User-Agent**, picked from a list (Default, TiviMate, VLC, IPTVSmarters, Lavf, okhttp, Kodi, Chrome mobile) or **Custom**; a redirect to https on a non-TLS port falls back to plain http
 
 ### 🎨 Look and feel
 - Modern TV design: accent glow focus, rounded panels, icons, pill switches, info chips
-- **12 accent colours**, 3 backgrounds, **font size**, panel transparency, logo style, two-line names and titles
+- **12 accent colours**, 3 backgrounds, **font size** (up to *Largest*), panel transparency, logo style, two-line names and titles
+- **Your own order** for the home screen menu and for Settings' left menu (Settings → Appearance)
 - **Choose the app icon**: eight styles (TV, retro TV, play buttons, satellite, mono and the classic one)
 - Clock size, date and position, clock over the video; show or hide *All channels*, *Favorites* and *Recent*
 - Animations on/off (everything stays light on low-memory TV boxes)
