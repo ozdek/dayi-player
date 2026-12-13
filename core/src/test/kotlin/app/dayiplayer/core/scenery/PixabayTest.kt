@@ -43,6 +43,9 @@ class PixabayTest {
         assertEquals(listOf(SceneSearch("gölge", "tr")), SceneryWords.searches("gölge", null))
         // Already English: one English search.
         assertEquals(listOf(SceneSearch("autumn leaves", "en")), SceneryWords.searches("autumn leaves", "Autumn Leaves"))
+        assertEquals(listOf(SceneSearch("Feuer", "de"), SceneSearch("Feuer", "en")), SceneryWords.searches("Feuer", null, "de"))
+        assertEquals(listOf(SceneSearch("lareira", "pt"), SceneSearch("lareira", "en")), SceneryWords.searches("lareira", null, "pt-BR"))
+        assertEquals(listOf(SceneSearch("feuer", "en")), SceneryWords.searches("feuer", null, "he"))
         assertTrue(SceneryWords.searches("  ", null).isEmpty())
     }
 
