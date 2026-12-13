@@ -828,6 +828,7 @@ internal fun Heading(text: String) = Text(text, style = TextStyle(color = Tokens
 
 @Composable
 private fun PlaylistsSection() {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
