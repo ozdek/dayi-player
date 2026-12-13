@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Tv
@@ -108,12 +109,15 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
                 if (selected != PhoneTab.SERIES) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
             }
         }
+        // Radio beside the others (it was only in the TV side menu, so phones with a playlist had no way in); not for kids profiles.
+        val kids by graph.profiles.kidsOn.collectAsState(initial = false)
+        if (!kids) BarItem(Icons.Rounded.Radio, t("Radio"), false, "tab_radio") { nav.push(Screen.Radio) }
         BarItem(Icons.Rounded.Search, t("Search"), false, "tab_search") { nav.push(Screen.Search) }
         BarItem(Icons.Rounded.Settings, t("Settings"), false, "tab_settings") { nav.push(Screen.Settings) }
     }
 }
 
-// Equal shares of the bar: six entries (with Series) still fit a narrow phone; a long label ends in "…".
+// Equal shares of the bar: seven entries (with Series and Radio) still fit a narrow phone; a long label ends in "…".
 @Composable
 private fun RowScope.BarItem(icon: ImageVector, label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
     FocusSurface(onClick = onClick, modifier = Modifier.weight(1f).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
