@@ -828,6 +828,7 @@ internal fun Heading(text: String) = Text(text, style = TextStyle(color = Tokens
 
 @Composable
 private fun PlaylistsSection() {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -907,7 +908,9 @@ private fun PlaylistsSection() {
             scope.launch { graph.settings.update { it.copy(openPlaylistOn = OpenOn.entries.after(it.openPlaylistOn)) } }
         }
         ValueRow(t("Update playlists"), settings.playlistUpdate.label, "setting_playlist_update") {
-            scope.launch { graph.settings.update { it.copy(playlistUpdate = app.dayiplayer.data.PlaylistUpdate.entries.after(it.playlistUpdate)) } }
+            val next = app.dayiplayer.data.PlaylistUpdate.entries.after(settings.playlistUpdate)
+            scope.launch { graph.settings.update { it.copy(playlistUpdate = next) } }
+            graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, settings.updateIntervalHours, next.hours) }
         }
         ToggleRow(t("Don't load hidden groups"), settings.skipHiddenGroups, {
             scope.launch {
@@ -1214,7 +1217,7 @@ private fun GuideSection() {
         ValueRow(t("Update the guide every"), tf("%d hours", settings.updateIntervalHours), "setting_update_interval") {
             val next = app.dayiplayer.data.GUIDE_UPDATE_HOURS.let { o -> o.firstOrNull { it > settings.updateIntervalHours } ?: o.first() }
             scope.launch { graph.settings.update { it.copy(updateIntervalHours = next) } }
-            graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, next) }
+            graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, next, settings.playlistUpdate.hours) }
         }
     }
 }

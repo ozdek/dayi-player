@@ -1,6 +1,7 @@
 package app.dayiplayer.data.sync
 
 import app.dayiplayer.data.PlaylistUpdate
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -23,8 +24,8 @@ class SyncSchedulerTest {
     @Test
     fun anAppUpdateReloadsPlaylistsOnce() {
         val updated = now - hour
-        assertTrue("last loaded by the old version", SyncScheduler.playlistDue(PlaylistUpdate.MONTHLY, now - 2 * hour, now, atStart = true, appUpdatedAt = updated))
-        assertFalse("already loaded by this version", SyncScheduler.playlistDue(PlaylistUpdate.MONTHLY, now - hour / 2, now, atStart = true, appUpdatedAt = updated))
+        assertTrue("last loaded by the old version", SyncScheduler.playlistDue(PlaylistUpdate.H168, now - 2 * hour, now, atStart = true, appUpdatedAt = updated))
+        assertFalse("already loaded by this version", SyncScheduler.playlistDue(PlaylistUpdate.H168, now - hour / 2, now, atStart = true, appUpdatedAt = updated))
     }
 
     @Test
@@ -32,17 +33,27 @@ class SyncSchedulerTest {
         val day = 24 * hour
         fun due(mode: PlaylistUpdate, ageMs: Long?, atStart: Boolean) =
             SyncScheduler.playlistDue(mode, ageMs?.let { now - it }, now, atStart, appUpdatedAt = 0)
-        assertTrue("never loaded", due(PlaylistUpdate.MONTHLY, null, atStart = false))
+        assertTrue("never loaded", due(PlaylistUpdate.H168, null, atStart = false))
 
         assertTrue(due(PlaylistUpdate.ON_START, 2 * hour, atStart = true))
         assertFalse("just updated", due(PlaylistUpdate.ON_START, 10 * 60_000L, atStart = true))
         assertFalse("only when Dayi Player starts", due(PlaylistUpdate.ON_START, 3 * day, atStart = false))
 
-        assertFalse(due(PlaylistUpdate.DAILY, 20 * hour, atStart = true))
-        assertTrue(due(PlaylistUpdate.DAILY, day, atStart = false))
-        assertFalse(due(PlaylistUpdate.WEEKLY, 6 * day, atStart = true))
-        assertTrue(due(PlaylistUpdate.WEEKLY, 7 * day, atStart = true))
-        assertFalse(due(PlaylistUpdate.MONTHLY, 29 * day, atStart = false))
-        assertTrue(due(PlaylistUpdate.MONTHLY, 30 * day, atStart = false))
+        assertFalse(due(PlaylistUpdate.H24, 20 * hour, atStart = true))
+        assertTrue(due(PlaylistUpdate.H24, day, atStart = false))
+        assertFalse(due(PlaylistUpdate.H2, hour, atStart = true))
+        assertTrue(due(PlaylistUpdate.H2, 2 * hour, atStart = false))
+        assertFalse(due(PlaylistUpdate.H168, 6 * day, atStart = true))
+        assertTrue(due(PlaylistUpdate.H168, 7 * day, atStart = true))
+    }
+
+    @Test
+    fun playlistUpdateOptionsAreOnStartAndTheChosenHours() {
+        assertEquals(listOf(0, 2, 4, 8, 16, 24, 48, 72, 96, 120, 144, 168), PlaylistUpdate.entries.map { it.hours })
+        assertEquals("older settings move to the nearest option", listOf(PlaylistUpdate.H24, PlaylistUpdate.H168, PlaylistUpdate.H168),
+            listOf("DAILY", "WEEKLY", "MONTHLY").map { PlaylistUpdate.fromStored(it) })
+        assertEquals(PlaylistUpdate.ON_START, PlaylistUpdate.fromStored("ON_START"))
+        assertEquals(PlaylistUpdate.H48, PlaylistUpdate.fromStored("H48"))
+        assertEquals(PlaylistUpdate.H24, PlaylistUpdate.fromStored(null))
     }
 }

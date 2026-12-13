@@ -595,7 +595,7 @@ Every feature is free. There is no premium version, no account, no activation an
   them), **local `.m3u` files** with a built-in file browser
 - Several playlists; switch between them in Settings → Playlists (*Use this playlist*) or from the groups column;
   turn a playlist off, put them in your order, and update one when you switch to it
-- **Update playlists** when Dayı Player starts, every day, week or month; the guide every 6/12/24 hours
+- **Update playlists** every time Dayı Player starts, or every 2, 4, 8, 16, 24, 48, 72, 96, 120, 144 or 168 hours; the guide every 6/12/24 hours
 - **XMLTV guides**: found automatically from the playlist, plus your own links (plain, `.gz`, `.xz`); rename, remove
   order and turn off sources, **clear guide data**, list the **channels without a guide**, leave out descriptions on big guides
 - Channel matching by `tvg-id`, then by name; **match more loosely** (off by default): `&` as *and*, names one letter

@@ -94,12 +94,12 @@ class PlaylistRepositoryTest {
         )
         val repo = repo()
 
-        repo.scheduledUpdate(PlaylistUpdate.WEEKLY, atStart = false, guideOnStart = true)
-        assertEquals("a weekly playlist updated 2 days ago stays", 0, playlistHits.get())
+        repo.scheduledUpdate(PlaylistUpdate.H168, atStart = false, guideOnStart = true)
+        assertEquals("a 168-hour playlist updated 2 days ago stays", 0, playlistHits.get())
         assertEquals("the guide still updates on its own interval", 1, guideHits.get())
         assertEquals(h.now - 2 * day, h.db.playlists().get(id)!!.lastSyncAt)
 
-        repo.scheduledUpdate(PlaylistUpdate.DAILY, atStart = false, guideOnStart = true)
+        repo.scheduledUpdate(PlaylistUpdate.H24, atStart = false, guideOnStart = true)
         assertEquals(1, playlistHits.get())
         assertEquals(1, h.db.channels().count(id))
 
