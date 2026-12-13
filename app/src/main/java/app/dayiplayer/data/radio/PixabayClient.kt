@@ -27,10 +27,10 @@ internal class PixabayClient(
     private val translator: Translator = Translator(http, dir),
     private val base: String = "https://pixabay.com",
 ) {
-    suspend fun scenes(key: String, keywords: List<String>, media: String = "both"): List<SceneryItem> = coroutineScope {
+    suspend fun scenes(key: String, keywords: List<String>, media: String = "both", uiLang: String? = null): List<SceneryItem> = coroutineScope {
         val jobs = keywords.take(MAX_KEYWORDS).flatMap { word ->
             // A lookup online only for words the built-in dictionary lacks; it is cached for good.
-            val searches = SceneryWords.searches(word, translator.english(word))
+            val searches = SceneryWords.searches(word, translator.english(word), uiLang)
             searches.flatMap { s ->
                 listOf(true, false).filter { media == "both" || (media == "videos") == it }.map { video ->
                     async(Dispatchers.IO) {
@@ -48,12 +48,18 @@ internal class PixabayClient(
         fun stale() = if (file.isFile) runCatching { file.readText() }.getOrNull() else null
         if (file.isFile && System.currentTimeMillis() - file.lastModified() < TTL_MS) return stale()
         if (System.currentTimeMillis() - (failedAt[file.name] ?: 0L) < RETRY_MS) return stale()
+        if (System.currentTimeMillis() < limitedUntil) return stale()
         val path = if (video) "/api/videos/" else "/api/"
-        val url = "$base$path?key=${URLEncoder.encode(key, "UTF-8")}&q=${URLEncoder.encode(query, "UTF-8")}&lang=$lang" +
+        val url = "$base$path?key=${URLEncoder.encode(key, "UTF-8")}&q=${URLEncoder.encode(query.take(MAX_QUERY), "UTF-8")}&lang=$lang" +
             "&per_page=${if (video) 5 else 8}&safesearch=true" + if (video) "" else "&image_type=photo&orientation=horizontal"
         val fresh = runCatching {
             http.newCall(Request.Builder().url(url).header("Accept", "application/json").build()).execute().use { resp ->
-                if (!resp.isSuccessful) null else resp.body?.string()
+                if (resp.code == 429) {
+                    // Over the limit (100 a minute per key): stop asking until the window resets (X-RateLimit-Reset, seconds).
+                    val wait = resp.header("X-RateLimit-Reset")?.toLongOrNull()?.coerceIn(1, 120) ?: 60L
+                    limitedUntil = System.currentTimeMillis() + wait * 1000
+                    null
+                } else if (!resp.isSuccessful) null else resp.body?.string()
             }
         }.getOrNull()
         if (fresh != null) { runCatching { dir.mkdirs(); file.writeText(fresh) }; return fresh }
@@ -66,6 +72,9 @@ internal class PixabayClient(
         const val TTL_MS = 24L * 3600 * 1000
         const val RETRY_MS = 10L * 60 * 1000
         const val MAX_KEYWORDS = 12
+        /** Pixabay accepts at most 100 characters in `q`. */
+        const val MAX_QUERY = 100
+        @Volatile private var limitedUntil = 0L
         private val failedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
     }
 }

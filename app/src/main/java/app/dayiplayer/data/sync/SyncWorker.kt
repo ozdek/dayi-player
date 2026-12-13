@@ -57,7 +57,7 @@ object SyncScheduler {
     /** Background refresh every [hours] (setting "Update every"); changing it reschedules the job. */
     fun schedulePeriodic(context: Context, hours: Int = 12, playlistHours: Int = 0) {
         // Runs often enough for the playlists' own interval too (the guide updates on every run).
-        val h = (if (playlistHours > 0) minOf(hours, playlistHours) else hours).coerceIn(1, 168).toLong()
+        val h = (if (playlistHours > 0) minOf(hours, playlistHours) else hours).coerceIn(2, 168).toLong()
         val request = PeriodicWorkRequestBuilder<SyncWorker>(h, TimeUnit.HOURS)
             .setConstraints(network)
             .setInitialDelay(h, TimeUnit.HOURS)

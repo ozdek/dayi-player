@@ -97,7 +97,7 @@ object SceneryWords {
      * its English form. [online] is a translation looked up earlier (null when unavailable); the dictionary comes first.
      * A word that is already English (translation equal to itself, or none) is searched in English instead.
      */
-    fun searches(word: String, online: String?): List<SceneSearch> {
+    fun searches(word: String, online: String?, uiLang: String? = null): List<SceneSearch> {
         val w = word.trim()
         if (w.isEmpty()) return emptyList()
         val dict = english(w)
@@ -106,8 +106,22 @@ object SceneryWords {
         return when {
             en != null -> listOf(SceneSearch(w, "tr"), SceneSearch(en, "en"))
             turkish -> listOf(SceneSearch(w, "tr"))
-            else -> listOf(SceneSearch(w, "en"))
+            else -> {
+                // Not Turkish and not in the dictionary: also try the viewer's own language when Pixabay reads it.
+                val own = pixabayLang(uiLang)
+                if (own == null || own == "en" || own == "tr") listOf(SceneSearch(w, "en")) else listOf(SceneSearch(w, own), SceneSearch(w, "en"))
+            }
         }
+    }
+
+    private val pixabayLangs = setOf(
+        "cs", "da", "de", "en", "es", "fr", "id", "it", "hu", "nl", "no", "pl", "pt", "ro", "sk", "fi", "sv", "tr", "vi", "th", "bg", "ru", "el", "ja", "ko", "zh",
+    )
+
+    /** The `lang` code Pixabay reads for an app language tag ("pt-BR" → "pt", "nb" → "no"), or null when it has none. */
+    fun pixabayLang(tag: String?): String? {
+        val base = when (val b = tag?.substringBefore('-')?.lowercase()) { "nb", "nn" -> "no"; "iw" -> null; "in" -> "id"; else -> b }
+        return base?.takeIf { it in pixabayLangs }
     }
 
     /** Whether a lookup online could help: the word is not in the dictionary. */

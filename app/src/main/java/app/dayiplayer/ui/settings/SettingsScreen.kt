@@ -1215,7 +1215,7 @@ private fun GuideSection() {
         }
         ToggleRow(t("Update the guide when Dayi Player starts"), settings.updateOnStart, { scope.launch { graph.settings.update { it.copy(updateOnStart = !it.updateOnStart) } } }, tag = "setting_update_on_start")
         ValueRow(t("Update the guide every"), tf("%d hours", settings.updateIntervalHours), "setting_update_interval") {
-            val next = listOf(6, 12, 24).after(settings.updateIntervalHours)
+            val next = app.dayiplayer.data.GUIDE_UPDATE_HOURS.let { o -> o.firstOrNull { it > settings.updateIntervalHours } ?: o.first() }
             scope.launch { graph.settings.update { it.copy(updateIntervalHours = next) } }
             graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, next, settings.playlistUpdate.hours) }
         }

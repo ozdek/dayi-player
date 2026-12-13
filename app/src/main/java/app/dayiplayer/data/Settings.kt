@@ -85,6 +85,9 @@ enum class ScoreSpoilers(override val english: String) : Labelled { OFF("Off"), 
 /** What D-pad Up/Down do while a channel plays fullscreen. */
 enum class UpDownMode { UP_NEXT_DOWN_OPTIONS, ZAP }
 
+/** The only choices for "Update the guide every" (hours). */
+val GUIDE_UPDATE_HOURS = listOf(2, 4, 8, 16, 24, 48, 72, 96, 120, 144, 168)
+
 /**
  * When playlists (channels and groups) update: every time Dayi Player starts, or every [hours] hours; "Update now"
  * always works. The guide has its own interval. Values stored by older versions (DAILY, WEEKLY, MONTHLY) move to the
