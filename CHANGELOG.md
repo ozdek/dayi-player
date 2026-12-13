@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Switching playlist on TV**: playback stops again when you switch (the 0.9.9 change that kept the old channel playing left the guide with a preview but no channel list), nothing of the new list starts by itself, and the player opens the new list's channel list.
+
 ## 0.9.9 — 2026-12-13
 
 ### Fixed
