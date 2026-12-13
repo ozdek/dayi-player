@@ -538,7 +538,7 @@ fun PlayerScreen() {
             Modifier.fillMaxSize()
         }
         VideoSlot(settings.displayModeFor(channelKey), settings.zoomPercent, videoModifier, blackOnSwitch = settings.blackOnSwitch, onBounds = { videoRect = it })
-        if (showStats) StatsOverlay(engine)
+        if (showStats) StatsOverlay(engine, rememberNetSpeed(engine, true))
         sideLevel?.let { (zone, level) -> SideLevelIndicator(zone, level, Modifier.align(if (zone < 0) Alignment.CenterStart else Alignment.CenterEnd).padding(horizontal = 48.dp)) }
 
         // Switching: the previous channel's picture is still on screen (TextureView), so the spinner waits.
@@ -936,9 +936,9 @@ private fun MatchRefreshRate(enabled: Boolean, frameRate: Float?) {
     }
 }
 
-private val ZOOM_STEPS = listOf(100, 110, 120, 130, 140, 150)
-private val SLEEP_STEPS = listOf(15, 30, 60, 90, 120)
-private val AUDIO_SYNC_STEPS = listOf(-500, -400, -300, -200, -150, -100, -50, 0, 50, 100, 150, 200, 300, 400, 500)
+internal val ZOOM_STEPS = listOf(100, 110, 120, 130, 140, 150)
+internal val SLEEP_STEPS = listOf(15, 30, 60, 90, 120)
+internal val AUDIO_SYNC_STEPS = listOf(-500, -400, -300, -200, -150, -100, -50, 0, 50, 100, 150, 200, 300, 400, 500)
 
 /** "0 ms", "Sound 100 ms later", "Sound 200 ms earlier". */
 fun audioSyncLabel(ms: Int): String = when {

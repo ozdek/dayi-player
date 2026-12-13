@@ -133,7 +133,7 @@ private fun ChoiceRow(label: String, selected: Boolean, modifier: Modifier, onCl
 
 /** Live numbers about the stream, top left; refreshed once a second while shown. */
 @Composable
-fun StatsOverlay(engine: PlaybackEngine) {
+fun StatsOverlay(engine: PlaybackEngine, speed: String? = null, modifier: Modifier = Modifier.fillMaxSize()) {
     var stats by remember { mutableStateOf(engine.stats()) }
     LaunchedEffect(engine) {
         while (true) {
@@ -141,9 +141,9 @@ fun StatsOverlay(engine: PlaybackEngine) {
             stats = engine.stats()
         }
     }
-    Box(Modifier.fillMaxSize().padding(Tokens.SafeMargin), contentAlignment = Alignment.TopStart) {
+    Box(modifier.padding(Tokens.SafeMargin), contentAlignment = Alignment.TopStart) {
         Column(Modifier.background(Tokens.Scrim, Tokens.Shape).padding(16.dp).testTag("stats_overlay"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            statsLines(stats).forEach { (k, v) ->
+            statsLines(stats, speed).forEach { (k, v) ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(k, modifier = Modifier.width(120.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
                     Text(v, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
@@ -153,7 +153,7 @@ fun StatsOverlay(engine: PlaybackEngine) {
     }
 }
 
-fun statsLines(s: PlaybackStats): List<Pair<String, String>> = buildList {
+fun statsLines(s: PlaybackStats, speed: String? = null): List<Pair<String, String>> = buildList {
     add(t("Video") to listOfNotNull(
         s.videoCodec,
         "${s.width} × ${s.height}".takeIf { s.width > 0 },
@@ -167,5 +167,9 @@ fun statsLines(s: PlaybackStats): List<Pair<String, String>> = buildList {
     ).joinToString(" · ").ifEmpty { "—" })
     add(t("Buffer") to "%.1f s".format(s.bufferedMs / 1000f))
     add(t("Dropped") to "${s.droppedFrames} frames")
-    add(t("Connection") to if (s.bandwidthKbps > 0) "%.1f Mbps".format(s.bandwidthKbps / 1000f) else "—")
+    add(t("Connection") to listOfNotNull(
+        if (s.bandwidthKbps > 0) "%.1f Mbps".format(s.bandwidthKbps / 1000f) else null,
+        speed,
+    ).joinToString(" · ").ifEmpty { "—" })
+    s.decoder?.let { add(t("Decoder") to it) }
 }

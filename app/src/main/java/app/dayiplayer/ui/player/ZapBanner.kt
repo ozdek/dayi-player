@@ -107,7 +107,7 @@ fun ChannelInfo(channel: ChannelEntity, info: NowNext?, playback: PlaybackState,
 }
 
 @Composable
-private fun Badges(p: PlaybackState, pixels: Boolean, speed: String?) {
+internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?) {
     val labels = buildList {
         if (p.videoHeight > 0) add(if (pixels && p.videoWidth > 0) "${p.videoWidth}×${p.videoHeight}" else resolutionLabel(p.videoHeight))
         p.frameRate?.let { add("${"%.0f".format(it)} fps") }

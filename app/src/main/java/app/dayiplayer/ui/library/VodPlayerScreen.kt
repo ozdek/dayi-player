@@ -68,6 +68,16 @@ import app.dayiplayer.ui.components.Spinner
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.player.SeekBar
+import app.dayiplayer.ui.player.Badges
+import app.dayiplayer.ui.player.StatsOverlay
+import app.dayiplayer.ui.player.ZOOM_STEPS
+import app.dayiplayer.ui.player.SLEEP_STEPS
+import app.dayiplayer.ui.player.AUDIO_SYNC_STEPS
+import app.dayiplayer.ui.player.audioSyncLabel
+import app.dayiplayer.data.DisplayMode
+import app.dayiplayer.player.ExternalPlayer
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import app.dayiplayer.ui.player.VideoSlot
 import app.dayiplayer.ui.player.sideSwipes
 import app.dayiplayer.ui.player.focusSoon
@@ -99,6 +109,11 @@ fun VodPlayerScreen(item: VodPlay) {
     var controls by remember { mutableStateOf(true) }
     var touchedAt by remember { mutableLongStateOf(0L) }
     var picker by remember { mutableStateOf<String?>(null) }
+    // The same Stats overlay as live TV (top left), and the compact info bar (picture size, frame rate, sound, MB/s) with the controls.
+    var showStats by remember { mutableStateOf(false) }
+    val netSpeed = rememberNetSpeed(engine, settings.showNetworkSpeed || showStats)
+    val sleepMinutes by graph.player.sleepMinutes.collectAsStateWithLifecycle()
+    fun saveSettings(change: (AppSettings) -> AppSettings) { graph.appScope.launch { graph.settings.update(change) } }
     val root = remember { FocusRequester() }
     val pause = remember { FocusRequester() }
     fun touched() { touchedAt = android.os.SystemClock.uptimeMillis() }
@@ -234,20 +249,15 @@ fun VodPlayerScreen(item: VodPlay) {
             }
             playback.isBuffering && !playback.isPaused -> Box(Modifier.align(Alignment.Center)) { Spinner(48.dp) }
         }
-        rememberNetSpeed(engine, settings.showNetworkSpeed)?.let { speed ->
-            Text(
-                speed,
-                modifier = Modifier.align(Alignment.TopEnd).padding(Tokens.SafeMargin).background(Color.Black.copy(alpha = 0.45f), Tokens.SmallShape).padding(horizontal = 8.dp, vertical = 2.dp).testTag("vod_net_speed"),
-                style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium),
-            )
-        }
+        if (showStats) StatsOverlay(engine, netSpeed, Modifier.fillMaxSize().testTag("vod_stats"))
         if (controls) {
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Tokens.Scrim).padding(horizontal = Tokens.SafeMargin, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Badges(playback, settings.showPixelResolution, netSpeed?.takeIf { settings.showNetworkSpeed })
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     ActionButton(if (playback.isPaused) t("Play") else t("Pause"), { engine.togglePause(); touched() }, Modifier.focusRequester(pause), primary = true, tag = "vod_pause")
                     ActionButton(t("Audio"), { picker = "audio" }, tag = "vod_audio")
                     ActionButton(t("Subtitles"), { picker = "subtitles" }, tag = "vod_subtitles")
@@ -260,6 +270,17 @@ fun VodPlayerScreen(item: VodPlay) {
                             touched()
                         }, tag = "vod_intro_set")
                     }
+                    ActionButton(t("Quality"), { picker = "quality" }, tag = "vod_quality")
+                    ActionButton(t("Display"), { picker = "display" }, tag = "vod_display")
+                    ActionButton(t("Zoom"), { picker = "zoom" }, tag = "vod_zoom")
+                    ActionButton(t("Audio sync"), { picker = "audio_sync" }, tag = "vod_audio_sync")
+                    ActionButton(t("Stats"), { showStats = !showStats; touched() }, tag = "vod_stats_button")
+                    ActionButton(t("Decoder"), { picker = "decoder" }, tag = "vod_decoder")
+                    ActionButton(t("Sleep timer"), { picker = "sleep" }, tag = "vod_sleep")
+                    ActionButton(t("Reload"), { engine.retryNow(); touched() }, tag = "vod_reload")
+                    ActionButton(t("Other player"), {
+                        if (!ExternalPlayer.open(context, item.url, item.title)) android.widget.Toast.makeText(context, t("No other video player is installed"), android.widget.Toast.LENGTH_SHORT).show()
+                    }, tag = "vod_external")
                     if (touch) ActionButton(t("Close"), { nav.back() }, tag = "vod_close")
                 }
                 SeekBar(engine, onUse = ::touched)
@@ -298,6 +319,46 @@ fun VodPlayerScreen(item: VodPlay) {
                     tag = "vod_episodes_picker", onDismiss = { picker = null },
                 )
             }
+            "quality" -> {
+                val tracks = remember(picker, playback.channelKey) { engine.videoTracks() }
+                val auto = remember(picker) { engine.isAutoQuality() }
+                ChoiceDialog(
+                    t("Quality"),
+                    listOf(Choice(t("Automatic"), auto) { engine.selectVideo(null); picker = null; touched() }) +
+                        tracks.map { o -> Choice(o.label, !auto && o.selected) { engine.selectVideo(o); picker = null; touched() } },
+                    tag = "vod_quality_picker", onDismiss = { picker = null },
+                )
+            }
+            "display" -> ChoiceDialog(
+                t("Display"),
+                DisplayMode.entries.map { m -> Choice(m.label, m == settings.displayMode) { saveSettings { it.copy(displayMode = m) }; picker = null; touched() } },
+                tag = "vod_display_picker", onDismiss = { picker = null },
+            )
+            "zoom" -> ChoiceDialog(
+                t("Zoom (all channels)"),
+                ZOOM_STEPS.map { z -> Choice("$z%", z == settings.zoomPercent) { saveSettings { it.copy(zoomPercent = z) }; picker = null; touched() } },
+                tag = "vod_zoom_picker", onDismiss = { picker = null },
+            )
+            "audio_sync" -> ChoiceDialog(
+                t("Audio sync (all channels)"),
+                AUDIO_SYNC_STEPS.map { ms -> Choice(audioSyncLabel(ms), ms == settings.audioOffsetMs) { saveSettings { it.copy(audioOffsetMs = ms) }; picker = null; touched() } },
+                tag = "vod_audio_sync_picker", onDismiss = { picker = null },
+            )
+            // The video decoder: hardware (the device's chip) or software; the player restarts where it was.
+            "decoder" -> ChoiceDialog(
+                t("Decoder"),
+                listOf(
+                    Choice(t("Hardware (default)"), !settings.preferSoftwareDecoder) { saveSettings { it.copy(preferSoftwareDecoder = false) }; picker = null; touched() },
+                    Choice(t("Prefer software video decoder"), settings.preferSoftwareDecoder) { saveSettings { it.copy(preferSoftwareDecoder = true) }; picker = null; touched() },
+                ),
+                tag = "vod_decoder_picker", onDismiss = { picker = null },
+            )
+            "sleep" -> ChoiceDialog(
+                t("Sleep timer"),
+                listOf(Choice(t("Off"), sleepMinutes == null) { graph.player.setSleepTimer(null); picker = null; touched() }) +
+                    SLEEP_STEPS.map { m -> Choice(tf("%d min", m), false) { graph.player.setSleepTimer(m); picker = null; touched() } },
+                tag = "vod_sleep_picker", onDismiss = { picker = null },
+            )
             "speed" -> ChoiceDialog(
                 t("Speed"),
                 SPEEDS.map { v -> Choice(speedLabel(v), v == engine.speed) { engine.setSpeed(v); picker = null; touched() } },

@@ -21,6 +21,8 @@ data class PlaybackStats(
     val bufferedMs: Long = 0,
     val droppedFrames: Int = 0,
     val bandwidthKbps: Long = 0,
+    /** The video decoder in use (its name tells hardware from software). */
+    val decoder: String? = null,
 )
 
 data class PlaybackState(
