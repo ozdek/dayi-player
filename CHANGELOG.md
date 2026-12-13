@@ -4,6 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.11 — 2026-12-13
+
+### Changed
+- **Radio → Scenery**: the Full screen button now sits beside Pin in the Previous / Next / Pin row. In full screen, up shows the next scene and down the previous one; left (or any other key or a tap) leaves full screen and shows the radio menu.
+
 ## 0.9.10 — 2026-12-13
 
 ### Added
