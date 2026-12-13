@@ -6,7 +6,10 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 import java.net.Inet4Address
 import java.net.InetAddress
+import javax.net.ssl.SSLException
 import okhttp3.Dns
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
@@ -49,11 +52,21 @@ class Ipv4FirstDns(private val delegate: Dns = Dns.SYSTEM) : Dns {
 /** A sync failure with a message suitable to show the user. */
 class SyncException(message: String, cause: Throwable? = null) : IOException(message, cause)
 
-/** Executes a GET and returns the open response; throws [SyncException] for non-2xx statuses. */
+/**
+ * Executes a GET and returns the open response; throws [SyncException] for non-2xx statuses.
+ * Some panels answer a plain-http port (e.g. :8080) with a redirect to https on that same port, which
+ * speaks no TLS ("unable to parse tls packet header"). When a TLS handshake fails, the request is
+ * retried by following redirects by hand and keeping those hops on plain http.
+ */
 internal fun OkHttpClient.getOrThrow(url: String, userAgent: String?, what: String): Response {
-    val request = Request.Builder().url(url).apply { if (!userAgent.isNullOrBlank()) header("User-Agent", userAgent) }.build()
+    fun build(u: HttpUrl) = Request.Builder().url(u).apply { if (!userAgent.isNullOrBlank()) header("User-Agent", userAgent) }.build()
     val response = try {
-        newCall(request).execute()
+        try {
+            newCall(build(url.toHttpUrl())).execute()
+        } catch (e: SSLException) {
+            if (!url.startsWith("http://", ignoreCase = true)) throw e
+            executeKeepingHttp(url.toHttpUrl(), ::build)
+        }
     } catch (e: IOException) {
         throw SyncException("$what download failed: ${e.message ?: e.javaClass.simpleName}", e)
     }
@@ -62,4 +75,19 @@ internal fun OkHttpClient.getOrThrow(url: String, userAgent: String?, what: Stri
         throw SyncException("$what download failed: HTTP ${response.code}")
     }
     return response
+}
+
+/** Follows redirects manually, downgrading https hops back to http so a non-TLS port keeps working. */
+internal fun OkHttpClient.executeKeepingHttp(start: HttpUrl, build: (HttpUrl) -> Request): Response {
+    val client = newBuilder().followRedirects(false).followSslRedirects(false).build()
+    var current = start
+    repeat(10) {
+        val response = client.newCall(build(current)).execute()
+        val location = response.header("Location")
+        if (response.code !in 301..308 || response.code == 304 || location == null) return response
+        val next = response.request.url.resolve(location) ?: return response
+        response.close()
+        current = if (next.isHttps) next.newBuilder().scheme("http").build() else next
+    }
+    throw IOException("Too many redirects")
 }
