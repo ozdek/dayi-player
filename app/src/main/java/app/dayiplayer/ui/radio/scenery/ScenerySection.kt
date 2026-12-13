@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.radio.scenery
 
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -50,7 +51,8 @@ import kotlinx.coroutines.delay
  * A picture or video that fails to load is skipped and the bundled pictures take over, so it also works offline.
  */
 @Composable
-fun SceneryVisualizer(userUrls: List<String>, pixabayKey: String?, pexelsKey: String?, keywords: List<String>, media: String, modifier: Modifier = Modifier, controls: Boolean = true) {
+fun SceneryVisualizer(userUrls: List<String>, pixabayKey: String?, pexelsKey: String?, keywords: List<String>, media: String, modifier: Modifier = Modifier, controls: Boolean = true,
+    onFullScreen: (() -> Unit)? = null, fullScreenFocus: androidx.compose.ui.focus.FocusRequester? = null, steps: kotlinx.coroutines.flow.Flow<Boolean>? = null) {
     val context = LocalContext.current
     val graph = app.dayiplayer.ui.LocalGraph.current
     // With the viewer's own Pixabay and/or Pexels key: fireplace and nature scenes from there, mixed; without a key, or when a
@@ -96,6 +98,9 @@ fun SceneryVisualizer(userUrls: List<String>, pixabayKey: String?, pexelsKey: St
             manual++
         }
     }
+    // Remote steps (the full screen's up/down keys), same path as the Previous/Next buttons.
+    val stepNow by androidx.compose.runtime.rememberUpdatedState(step)
+    if (steps != null) LaunchedEffect(steps) { steps.collect { stepNow(it) } }
     val shown = pinned ?: scene
     Box(modifier.background(CalmPalette.Background).clipToBounds()) {
         Crossfade(shown, Modifier.fillMaxSize(), animationSpec = tween(Scenery.FADE_MS, easing = LinearEasing), label = "scenery") { item ->
@@ -117,6 +122,9 @@ fun SceneryVisualizer(userUrls: List<String>, pixabayKey: String?, pexelsKey: St
                 container = if (pinned != null) Tokens.Selected else Tokens.Surface,
             ) {
                 Text((if (pinned != null) "● " else "○ ") + t(if (pinned != null) "Pinned" else "Pin"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+            }
+            if (onFullScreen != null) FocusSurface(onClick = onFullScreen, modifier = if (fullScreenFocus != null) Modifier.focusRequester(fullScreenFocus) else Modifier) {
+                Text("⛶  " + t("Full screen"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
             }
         }
     }

@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.radio
 
+import androidx.compose.ui.input.key.key
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -72,6 +73,8 @@ fun RadioScreen() {
     var full by remember { mutableStateOf(false) }
     val fullFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val fullButton = remember { androidx.compose.ui.focus.FocusRequester() }
+    // Full-screen Scenery: up/down step through the scenes like Next/Previous.
+    val steps = remember { kotlinx.coroutines.flow.MutableSharedFlow<Boolean>(extraBufferCapacity = 1) }
     BackHandler { if (full) full = false else nav.back() }
     var wasFull by remember { mutableStateOf(false) }
     LaunchedEffect(full) {
@@ -113,7 +116,17 @@ fun RadioScreen() {
         Modifier.fillMaxSize().background(Tokens.Background).padding(if (full) 0.dp else 32.dp)
             .then(if (full) Modifier
                 .focusRequester(fullFocus)
-                .onPreviewKeyEvent { if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) { full = false; true } else true }
+                .onPreviewKeyEvent {
+                    if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
+                        val scenery = effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE
+                        when {
+                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionUp -> steps.tryEmit(true)
+                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionDown -> steps.tryEmit(false)
+                            else -> full = false // left (and any other key) brings the radio menu back
+                        }
+                    }
+                    true
+                }
                 .focusable()
                 .pointerInput(Unit) { detectTapGestures { full = false } } else Modifier),
         horizontalArrangement = Arrangement.spacedBy(if (full) 0.dp else 28.dp),
@@ -174,11 +187,13 @@ fun RadioScreen() {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE) {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
-                    app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, saved.sceneryMedia, Modifier.fillMaxSize(), controls = !full)
+                    app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, saved.sceneryMedia, Modifier.fillMaxSize(), controls = !full,
+                        onFullScreen = { full = true }, fullScreenFocus = fullButton, steps = steps)
                 } else app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize())
             }
             if (!full) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
-                FocusSurface(onClick = { full = true }, modifier = Modifier.focusRequester(fullButton)) {
+                // On Scenery the button sits beside Pin, over the picture.
+                if (effect != app.dayiplayer.ui.radio.calm.SCENERY_MODE) FocusSurface(onClick = { full = true }, modifier = Modifier.focusRequester(fullButton)) {
                     Text("⛶  " + t("Full screen"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                 }
                 app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
