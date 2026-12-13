@@ -100,12 +100,7 @@ internal class Translator(private val http: OkHttpClient, private val dir: File,
         val text = runCatching {
             val url = "$base/get?q=${URLEncoder.encode(w, "UTF-8")}&langpair=tr%7Cen"
             http.newCall(Request.Builder().url(url).header("Accept", "application/json").build()).execute().use { resp ->
-                if (resp.code == 429) {
-                    // Over the limit (100 a minute per key): stop asking until the window resets (X-RateLimit-Reset, seconds).
-                    val wait = resp.header("X-RateLimit-Reset")?.toLongOrNull()?.coerceIn(1, 120) ?: 60L
-                    limitedUntil = System.currentTimeMillis() + wait * 1000
-                    null
-                } else if (!resp.isSuccessful) null else resp.body?.string()?.let { SceneryWords.parseTranslation(it) }
+                if (!resp.isSuccessful) null else resp.body?.string()?.let { SceneryWords.parseTranslation(it) }
             }
         }.getOrNull()
         synchronized(lock) {
