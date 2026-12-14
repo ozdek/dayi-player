@@ -25,11 +25,11 @@ import kotlinx.coroutines.delay
 import java.util.Calendar
 
 /**
- * Silent scenery video behind the radio screen, with a translucent scrim so the controls stay readable. The player is
+ * Silent scenery video behind the radio screen, shown as it is (no dimming layer). The player is
  * created only while this is in the composition (the caller shows it while the radio plays, the screen is in front and the
  * app is in the foreground) and is released as soon as it leaves. It takes no audio focus and has volume 0.
  * A video that fails is replaced after a few seconds; after [BackgroundVideos.MAX_FAILURES] failures in a row it stops
- * trying and shows nothing but the scrim, and the radio plays on either way.
+ * trying and shows the plain background, and the radio plays on either way.
  */
 @Composable
 internal fun RadioBackgroundVideo(modifier: Modifier = Modifier) {
@@ -66,6 +66,5 @@ internal fun RadioBackgroundVideo(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)))
     }
 }
