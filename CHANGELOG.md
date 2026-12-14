@@ -4,6 +4,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.17 — 2026-12-14
+
+> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
+
 ### Added
 - **Type any box with your phone (TV)**: when a text box has the focus, a small QR button appears beside it. Scan it, type on the phone's own keyboard and the text fills the box. Password and key boxes stay hidden on the phone too.
 
