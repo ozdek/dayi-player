@@ -10,7 +10,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Changed
 - **Radio background video**: the dark layer in front of the video is gone, so the video shows at its full brightness and colour.
-- **QR / phone entry for more key and secret fields**: the QR code and phone entry now also cover more key and secret fields in Settings (PR #68).
+- **QR / phone entry for more key and secret fields**: Pixabay and Pexels keys, Google Drive client ID and secret, WebDAV login, guide link, UDP proxy and a custom User-Agent can now be sent from a phone, like the TMDB, OMDb and OpenSubtitles keys.
 
 ## 0.9.15 — 2026-12-14
 
