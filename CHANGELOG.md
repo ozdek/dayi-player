@@ -4,6 +4,16 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.20 — 2026-12-14
+
+> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
+
+### Fixed
+- **The playing channel no longer stops when you open another playlist** (left-left / back-left in the guide, or the next/previous playlist key in full screen). The old channel and the preview keep playing until you pick a channel from the new list.
+
+### Changed
+- The Release workflow has a `main_only` option for interim builds: only the main APK is built and attached.
+
 ## 0.9.19 — 2026-12-14
 
 > **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
