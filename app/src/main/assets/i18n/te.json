@@ -1048,5 +1048,13 @@
 "Show in Scenery": "దృశ్యంలో చూపించు",
 "Photos and videos": "ఫోటోలు మరియు వీడియోలు",
 "Photos only": "ఫోటోలు మాత్రమే",
-"Videos only": "వీడియోలు మాత్రమే"
+"Videos only": "వీడియోలు మాత్రమే",
+"Username (optional)": "యూజర్‌నేమ్ (ఐచ్ఛికం)",
+"Password (optional)": "పాస్‌వర్డ్ (ఐచ్ఛికం)",
+"Switch to the channel when it starts": "ప్రారంభమైనప్పుడు ఛానెల్‌కు మారండి",
+"Switching in %s": "%s లో మారుతుంది",
+"TV guide font size": "టీవీ గైడ్: ఫాంట్ పరిమాణం",
+"Same as the app": "యాప్‌లో లాగే",
+"Time shown in the guide": "గైడ్‌లో చూపే సమయం",
+"Two pictures side by side": "పక్కపక్కనే రెండు చిత్రాలు"
 }

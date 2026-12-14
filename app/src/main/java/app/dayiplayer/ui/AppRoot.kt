@@ -241,6 +241,18 @@ fun AppRoot() {
             ) {
             // The restore question takes Back over the screens behind it (GitHub #45): theirs give way while it is up.
             androidx.compose.runtime.CompositionLocalProvider(LocalScreenActive provides (restoreUri == null)) {
+            // Movies & Series come back from a film as they were, sort and place in the grid included (Reddit, dberthia);
+            // opened again later they start fresh.
+            val libraryStates = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+            val keptStates = remember { mutableSetOf<String>() }
+            val openKeys = nav.entries.map { it.toString() }
+            LaunchedEffect(openKeys) { keptStates.filter { it !in openKeys }.forEach { libraryStates.removeState(it); keptStates.remove(it) } }
+            @Composable
+            fun Kept(screen: Screen, content: @Composable () -> Unit) {
+                val key = screen.toString()
+                keptStates += key
+                libraryStates.SaveableStateProvider(key, content)
+            }
             when (val screen = nav.current) {
                 Screen.Loading -> Unit
                 Screen.Welcome -> WelcomeScreen()
@@ -261,9 +273,9 @@ fun AppRoot() {
                 Screen.RailOrder -> app.dayiplayer.ui.settings.RailOrderScreen()
                 Screen.RemoteButtonSettings -> app.dayiplayer.ui.organise.RemoteButtonsScreen()
                 Screen.Settings -> SettingsScreen(playInSettings)
-                Screen.Library -> app.dayiplayer.ui.library.LibraryScreen()
+                Screen.Library -> Kept(screen) { app.dayiplayer.ui.library.LibraryScreen() }
                 is Screen.Person -> app.dayiplayer.ui.library.PersonScreen(screen.playlistId, screen.personId)
-                is Screen.LibraryAll -> app.dayiplayer.ui.library.LibraryAllScreen(screen.series, screen.category, screen.all, screen.newest)
+                is Screen.LibraryAll -> Kept(screen) { app.dayiplayer.ui.library.LibraryAllScreen(screen.series, screen.category, screen.all, screen.newest) }
                 is Screen.MovieDetails -> app.dayiplayer.ui.library.MovieDetailsScreen(screen.playlistId, screen.streamId)
                 is Screen.SeriesDetails -> app.dayiplayer.ui.library.SeriesDetailsScreen(screen.playlistId, screen.seriesId)
                 is Screen.VodPlayer -> app.dayiplayer.ui.library.VodPlayerScreen(screen.item)
@@ -362,7 +374,7 @@ fun AppRoot() {
                     app.dayiplayer.ui.components.ReminderPrompt(r, onWatch = {
                         graph.reminderDue.value = null
                         graph.openChannel.value = r.playlistId to r.stableKey // plays it fullscreen (locked channels ask for the PIN)
-                    }, onDismiss = { graph.reminderDue.value = null })
+                    }, onDismiss = { graph.reminderDue.value = null }, autoSwitch = appSettings.reminderAutoSwitch)
                 }
             }
         }

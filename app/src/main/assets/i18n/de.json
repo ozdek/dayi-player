@@ -1058,5 +1058,13 @@
 "Custom": "Benutzerdefiniert",
 "Custom User-Agent": "Eigener User-Agent",
 "User-Agent": "User-Agent",
-"Chrome (mobile browser)": "Chrome (mobiler Browser)"
+"Chrome (mobile browser)": "Chrome (mobiler Browser)",
+"Username (optional)": "Benutzername (optional)",
+"Password (optional)": "Passwort (optional)",
+"Switch to the channel when it starts": "Zum Sender wechseln, wenn die Sendung beginnt",
+"Switching in %s": "Wechsel in %s",
+"TV guide font size": "TV-Programm: Schriftgröße",
+"Same as the app": "Wie in der App",
+"Time shown in the guide": "Angezeigte Zeit im Programm",
+"Two pictures side by side": "Zwei Bilder nebeneinander"
 }

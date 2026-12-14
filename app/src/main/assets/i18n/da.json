@@ -1044,5 +1044,13 @@
 "Photos only": "Kun billeder",
 "Videos only": "Kun videoer",
 "Decoder": "Dekoder",
-"Hardware (default)": "Hardware (standard)"
+"Hardware (default)": "Hardware (standard)",
+"Username (optional)": "Brugernavn (valgfrit)",
+"Password (optional)": "Adgangskode (valgfrit)",
+"Switch to the channel when it starts": "Skift til kanalen, når det starter",
+"Switching in %s": "Skifter om %s",
+"TV guide font size": "TV-guide: Skriftstørrelse",
+"Same as the app": "Som i appen",
+"Time shown in the guide": "Tid vist i guiden",
+"Two pictures side by side": "To billeder side om side"
 }

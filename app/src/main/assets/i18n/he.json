@@ -1050,5 +1050,13 @@
 "Photos only": "תמונות בלבד",
 "Videos only": "סרטונים בלבד",
 "Decoder": "מפענח",
-"Hardware (default)": "חומרה (ברירת מחדל)"
+"Hardware (default)": "חומרה (ברירת מחדל)",
+"Username (optional)": "שם משתמש (לא חובה)",
+"Password (optional)": "סיסמה (לא חובה)",
+"Switch to the channel when it starts": "מעבר לערוץ כשהתוכנית מתחילה",
+"Switching in %s": "מעבר בעוד %s",
+"TV guide font size": "מדריך שידורים: גודל גופן",
+"Same as the app": "כמו באפליקציה",
+"Time shown in the guide": "הזמן שמוצג במדריך",
+"Two pictures side by side": "שתי תמונות זו לצד זו"
 }

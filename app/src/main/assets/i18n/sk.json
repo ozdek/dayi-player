@@ -1050,5 +1050,13 @@
 "Photos only": "Iba fotky",
 "Videos only": "Iba videá",
 "Decoder": "Dekodér",
-"Hardware (default)": "Hardvérový (predvolené)"
+"Hardware (default)": "Hardvérový (predvolené)",
+"Username (optional)": "Používateľské meno (voliteľné)",
+"Password (optional)": "Heslo (voliteľné)",
+"Switch to the channel when it starts": "Prepnúť na kanál, keď sa začne",
+"Switching in %s": "Prepnutie o %s",
+"TV guide font size": "TV sprievodca: Veľkosť písma",
+"Same as the app": "Ako v aplikácii",
+"Time shown in the guide": "Čas zobrazený v sprievodcovi",
+"Two pictures side by side": "Dva obrazy vedľa seba"
 }

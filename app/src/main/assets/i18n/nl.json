@@ -1050,5 +1050,13 @@
 "Photos only": "Alleen foto's",
 "Videos only": "Alleen video's",
 "Decoder": "Decoder",
-"Hardware (default)": "Hardware (standaard)"
+"Hardware (default)": "Hardware (standaard)",
+"Username (optional)": "Gebruikersnaam (optioneel)",
+"Password (optional)": "Wachtwoord (optioneel)",
+"Switch to the channel when it starts": "Overschakelen naar de zender als het begint",
+"Switching in %s": "Overschakelen over %s",
+"TV guide font size": "Tv-gids: Tekstgrootte",
+"Same as the app": "Zoals de app",
+"Time shown in the guide": "Getoonde tijd in de gids",
+"Two pictures side by side": "Twee beelden naast elkaar"
 }

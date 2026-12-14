@@ -1049,5 +1049,13 @@
 "Photos only": "Samo fotografije",
 "Videos only": "Samo videi",
 "Decoder": "Dekodirnik",
-"Hardware (default)": "Strojni (privzeto)"
+"Hardware (default)": "Strojni (privzeto)",
+"Username (optional)": "Uporabniško ime (neobvezno)",
+"Password (optional)": "Geslo (neobvezno)",
+"Switch to the channel when it starts": "Preklopi na kanal, ko se začne",
+"Switching in %s": "Preklop čez %s",
+"TV guide font size": "TV-vodnik: Velikost pisave",
+"Same as the app": "Kot v aplikaciji",
+"Time shown in the guide": "Čas, prikazan v vodiču",
+"Two pictures side by side": "Dve sliki druga ob drugi"
 }

@@ -1050,5 +1050,13 @@
 "Photos only": "Csak fotók",
 "Videos only": "Csak videók",
 "Decoder": "Dekóder",
-"Hardware (default)": "Hardveres (alapértelmezett)"
+"Hardware (default)": "Hardveres (alapértelmezett)",
+"Username (optional)": "Felhasználónév (nem kötelező)",
+"Password (optional)": "Jelszó (nem kötelező)",
+"Switch to the channel when it starts": "Váltás a csatornára, amikor elkezdődik",
+"Switching in %s": "Váltás %s múlva",
+"TV guide font size": "Műsorújság: Betűméret",
+"Same as the app": "Mint az alkalmazásban",
+"Time shown in the guide": "Az útmutatóban látható idő",
+"Two pictures side by side": "Két kép egymás mellett"
 }

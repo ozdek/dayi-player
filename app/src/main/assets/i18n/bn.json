@@ -1048,5 +1048,13 @@
 "Show in Scenery": "দৃশ্যে যা দেখাবে",
 "Photos and videos": "ছবি ও ভিডিও",
 "Photos only": "শুধু ছবি",
-"Videos only": "শুধু ভিডিও"
+"Videos only": "শুধু ভিডিও",
+"Username (optional)": "ইউজারনেম (ঐচ্ছিক)",
+"Password (optional)": "পাসওয়ার্ড (ঐচ্ছিক)",
+"Switch to the channel when it starts": "শুরু হলে চ্যানেলে চলে যান",
+"Switching in %s": "%s পরে চ্যানেল বদলাবে",
+"TV guide font size": "টিভি গাইড: ফন্টের আকার",
+"Same as the app": "অ্যাপের মতো",
+"Time shown in the guide": "গাইডে দেখানো সময়",
+"Two pictures side by side": "পাশাপাশি দুটি ছবি"
 }

@@ -1057,5 +1057,13 @@
 "Photos only": "Solo fotos",
 "Videos only": "Solo vídeos",
 "Decoder": "Decodificador",
-"Hardware (default)": "Hardware (predeterminado)"
+"Hardware (default)": "Hardware (predeterminado)",
+"Username (optional)": "Usuario (opcional)",
+"Password (optional)": "Contraseña (opcional)",
+"Switch to the channel when it starts": "Cambiar al canal cuando empiece",
+"Switching in %s": "Cambio en %s",
+"TV guide font size": "Guía de TV: Tamaño de letra",
+"Same as the app": "Igual que la app",
+"Time shown in the guide": "Tiempo mostrado en la guía",
+"Two pictures side by side": "Dos imágenes una al lado de la otra"
 }

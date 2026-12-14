@@ -223,6 +223,33 @@ class UiLogicTest {
     }
 
     @Test
+    fun thePhoneGuideShowsTheChosenTimeAndTwiceThatOnWideScreens() {
+        // GitHub #89 (trmdi): fewer minutes on screen make every programme's tile wider.
+        assertEquals(60 * 60_000L, app.dayiplayer.ui.phone.phoneGuideWindowMs(minutes = 60, wide = false))
+        assertEquals("as before by default", 90 * 60_000L, app.dayiplayer.ui.phone.phoneGuideWindowMs(minutes = 90, wide = false))
+        assertEquals("as before by default", 180 * 60_000L, app.dayiplayer.ui.phone.phoneGuideWindowMs(minutes = 90, wide = true))
+        assertEquals(listOf(90, 120, 180, 60), listOf(60, 90, 120, 180).map { app.dayiplayer.ui.phone.nextPhoneGuideMinutes(it) })
+    }
+
+    @Test
+    fun theGuideHasItsOwnFontSizeOrTheApps() {
+        // Reddit (dberthia): the guide's text size apart from the rest of the app.
+        assertEquals(1.6f, app.dayiplayer.ui.guide.guideScale(app.dayiplayer.data.AppSettings(fontSize = app.dayiplayer.data.FontSize.MEDIUM, guideFontSize = app.dayiplayer.data.FontSize.LARGEST)), 0f)
+        assertEquals("unset: the app's", 1.15f, app.dayiplayer.ui.guide.guideScale(app.dayiplayer.data.AppSettings(fontSize = app.dayiplayer.data.FontSize.LARGE)), 0f)
+        val cycle = generateSequence(app.dayiplayer.ui.guide.nextGuideFontSize(null)) { app.dayiplayer.ui.guide.nextGuideFontSize(it) }.take(6).toList()
+        assertEquals(app.dayiplayer.data.FontSize.entries.toList(), cycle)
+        assertEquals("after the largest: the app's again", null, app.dayiplayer.ui.guide.nextGuideFontSize(app.dayiplayer.data.FontSize.LARGEST))
+    }
+
+    @Test
+    fun withAutoSwitchTheReminderWaitsForTheStartThenSwitches() {
+        // GitHub #94: (how long the prompt stays, whether it then switches to the channel)
+        assertEquals(90_000L to true, app.dayiplayer.ui.components.reminderEnd(autoSwitch = true, leftMs = 90_000))
+        assertEquals("already started", 0L to true, app.dayiplayer.ui.components.reminderEnd(autoSwitch = true, leftMs = -5_000))
+        assertEquals("as before: a minute, then it goes", 60_000L to false, app.dayiplayer.ui.components.reminderEnd(autoSwitch = false, leftMs = 90_000))
+    }
+
+    @Test
     fun reminderCountdownShowsMinutesAndSecondsUntilTheStart() {
         assertEquals("5:00", app.dayiplayer.ui.components.reminderCountdown(300_000))
         assertEquals("0:01", app.dayiplayer.ui.components.reminderCountdown(1))
