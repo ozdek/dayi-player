@@ -4,17 +4,17 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-## 0.9.15 — 2026-12-14
-
-### Changed
-- **TVphile 1.2.4**: the Google Play build takes upstream's version label (1.2.4); no other change.
-
-## 0.9.14 — 2026-12-14
+## 0.9.16 — 2026-12-14
 
 > **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
 
 ### Changed
 - **Radio background video**: the dark layer in front of the video is gone, so the video shows at its full brightness and colour.
+
+## 0.9.15 — 2026-12-14
+
+### Changed
+- **TVphile 1.2.4**: the Google Play build takes upstream's version label (1.2.4); no other change.
 
 ## 0.9.14 — 2026-12-14
 
