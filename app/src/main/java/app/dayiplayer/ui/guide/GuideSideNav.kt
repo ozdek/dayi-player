@@ -292,7 +292,13 @@ fun GroupsColumn(
                         // A section's lists sit a little in from its title.
                         .padding(start = if (tree && e is GroupEntry.Pick) 12.dp else 0.dp)
                         .fillMaxWidth()
-                        .onFocusChanged { if (it.isFocused && e is GroupEntry.Pick) browse.focus(e.category) }
+                        .onFocusChanged {
+                            if (it.isFocused) {
+                                // A diary line per step: where the focus is when a report says the other playlist can't be reached.
+                                app.dayiplayer.data.EventLog.note("Guide", "groups focus ${i + 1}/${shown.size} " + when (e) { is GroupEntry.Pick -> "group"; is GroupEntry.SwitchPlaylist -> "playlist"; is GroupEntry.Header -> "header" })
+                                if (e is GroupEntry.Pick) browse.focus(e.category)
+                            }
+                        }
                         .testTag(
                             "group_" + when (e) {
                                 is GroupEntry.Pick -> e.label
