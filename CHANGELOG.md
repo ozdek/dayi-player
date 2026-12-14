@@ -4,6 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.24 — 2026-12-14
+
+### Changed
+- The event diary now records each D-pad press in the guide's groups column (every 10th while held) with the list size and how much of it is on screen, so a report shows whether the keys arrive.
+
 ## 0.9.23 — 2026-12-14
 
 ### Changed
