@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Radio background video froze** when a new video was due (up/right in full screen, a station change, or the end of a video): the video view stayed attached to the previous, released player. A new video now shows right away.
+
 ## 0.9.17 — 2026-12-14
 
 > **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
