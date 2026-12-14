@@ -170,8 +170,8 @@ class ChannelRepository(
     }
 
     /** All channels of [category] in list order (managers and pickers). */
-    suspend fun list(playlistId: Long, category: Category, includeHidden: Boolean = false): List<ChannelEntity> =
-        db.channels().listRaw(ChannelQuery.select(playlistId, category, sortFor(category), includeHidden = includeHidden))
+    suspend fun list(playlistId: Long, category: Category, includeHidden: Boolean = false, limit: Int? = null): List<ChannelEntity> =
+        db.channels().listRaw(ChannelQuery.select(playlistId, category, sortFor(category), includeHidden = includeHidden, limit = limit))
 
     suspend fun first(playlistId: Long, category: Category): ChannelEntity? =
         orderedIds(playlistId, category).firstOrNull()?.let { db.channels().byId(it) }

@@ -59,10 +59,10 @@ object ChannelQuery {
     }
 
     /** [foldRepeats]: a channel listed several times shows once (its first row): the repeats carry the "#k" key suffix [app.dayiplayer.core.match.StableKeyAssigner] gives them. */
-    fun select(playlistId: Long, category: Category, sort: ChannelSort, columns: String = "c.*", includeHidden: Boolean = false, foldRepeats: Boolean = false): SimpleSQLiteQuery {
+    fun select(playlistId: Long, category: Category, sort: ChannelSort, columns: String = "c.*", includeHidden: Boolean = false, foldRepeats: Boolean = false, limit: Int? = null): SimpleSQLiteQuery {
         val p = parts(playlistId, category, sort, includeHidden)
         val where = if (foldRepeats) "${p.where} AND $NOT_A_REPEAT" else p.where
-        return SimpleSQLiteQuery("SELECT $columns FROM ${p.from} WHERE $where ORDER BY ${p.orderBy}", p.args.toTypedArray())
+        return SimpleSQLiteQuery("SELECT $columns FROM ${p.from} WHERE $where ORDER BY ${p.orderBy}${limit?.let { " LIMIT $it" }.orEmpty()}", p.args.toTypedArray())
     }
 
     // shortcut: up to 999 rows of one channel, far beyond any real multi-source list.
