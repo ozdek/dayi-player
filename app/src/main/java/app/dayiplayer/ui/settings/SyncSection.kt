@@ -169,6 +169,11 @@ private fun DriveSync() {
     var code by remember { mutableStateOf<DriveCode?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     Caption(t("Your setup goes to a hidden folder in your own Google Drive that only this app can see. It needs a free key from your own Google account: see \"Sync with Google Drive\" in docs/API_KEYS.md on the project page."))
+    app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.DRIVE_KEY) { f ->
+        f["client_id"]?.let { clientId = it }
+        f["client_secret"]?.let { secret = it }
+        graph.settings.update { it.copy(syncDriveClientId = clientId.ifEmpty { null }, syncDriveClientSecret = secret.ifEmpty { null }) }
+    }
     TvTextField(t("Client ID"), clientId, { clientId = it.trim() }, tag = "sync_drive_client_id")
     TvTextField(t("Client secret"), secret, { secret = it.trim() }, tag = "sync_drive_secret", password = true)
     if (settings.syncDriveRefresh == null) {
@@ -213,6 +218,12 @@ private fun WebDavSync() {
     var user by remember(settings.syncWebdavUser) { mutableStateOf(settings.syncWebdavUser.orEmpty()) }
     var pass by remember(settings.syncWebdavPass) { mutableStateOf(settings.syncWebdavPass.orEmpty()) }
     Caption(t("A WebDAV folder you have: Nextcloud, ownCloud, a NAS or a router."))
+    app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.WEBDAV) { f ->
+        f["url"]?.let { url = it }
+        f["username"]?.let { user = it }
+        f["password"]?.let { pass = it }
+        graph.settings.update { it.copy(syncWebdavUrl = url.ifEmpty { null }, syncWebdavUser = user.ifEmpty { null }, syncWebdavPass = pass.ifEmpty { null }) }
+    }
     TvTextField(t("Folder address"), url, { url = it.trim() }, tag = "sync_webdav_url", hint = "https://cloud.example.com/remote.php/dav/files/you/Dayi Player")
     TvTextField(t("Username"), user, { user = it.trim() }, tag = "sync_webdav_user", keyboardType = androidx.compose.ui.text.input.KeyboardType.Text)
     TvTextField(t("Password"), pass, { pass = it }, tag = "sync_webdav_pass", password = true)

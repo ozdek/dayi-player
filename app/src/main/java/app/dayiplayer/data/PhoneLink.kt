@@ -29,7 +29,7 @@ class PhoneLink(
     private val onReceive: (Map<String, String>) -> Unit,
 ) {
     /** SYNC: another device on the Wi-Fi syncs with this one (Settings → Sync); it has no page of its own. */
-    enum class Form { PLAYLIST, KEYS, ORGANISE, SYNC }
+    enum class Form { PLAYLIST, KEYS, SCENERY_KEYS, DRIVE_KEY, WEBDAV, GUIDE_LINK, UDP_PROXY, USER_AGENT, ORGANISE, SYNC }
 
     private val random = SecureRandom()
     private val _code = MutableStateFlow(newCode())
@@ -149,6 +149,12 @@ class PhoneLink(
                 ${field(t("Name (optional)"), "name")}
             """
             Form.KEYS -> field("TMDB", "tmdb") + field("OMDb", "omdb") + field("OpenSubtitles", "opensubtitles")
+            Form.SCENERY_KEYS -> field("Pixabay API", "pixabay") + field("Pexels API", "pexels")
+            Form.DRIVE_KEY -> field(t("Client ID"), "client_id") + field(t("Client secret"), "client_secret")
+            Form.WEBDAV -> field(t("Folder address"), "url", "url", "https://cloud.example.com/remote.php/dav/files/you/Dayi Player") + field(t("Username"), "username") + field(t("Password"), "password", "password")
+            Form.GUIDE_LINK -> field(t("Add a guide link"), "value", "url", "http://…/guide.xml.gz")
+            Form.UDP_PROXY -> field(t("UDP proxy (optional)"), "value", "text", "192.168.1.1:4022")
+            Form.USER_AGENT -> field(t("Custom User-Agent"), "value")
             Form.ORGANISE, Form.SYNC -> ""
         }
         val intro = if (form == Form.PLAYLIST) t("Send a playlist to your TV: your provider's login, a playlist link or an M3U file.")
