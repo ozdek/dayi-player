@@ -4,20 +4,21 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.16 — 2026-12-14
+
+> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
+
 ### Added
 - **Remote buttons → "Programme details"**: a new action that opens the guide's programme details window (title, time, description, cast) for the programme on air, from fullscreen. Back closes it.
+
+### Changed
+- **Radio background video**: the dark layer in front of the video is gone, so the video shows at its full brightness and colour.
+- **QR / phone entry for more key and secret fields**: Pixabay and Pexels keys, Google Drive client ID and secret, WebDAV login, guide link, UDP proxy and a custom User-Agent can now be sent from a phone, like the TMDB, OMDb and OpenSubtitles keys.
 
 ## 0.9.15 — 2026-12-14
 
 ### Changed
 - **TVphile 1.2.4**: the Google Play build takes upstream's version label (1.2.4); no other change.
-
-## 0.9.14 — 2026-12-14
-
-> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
-
-### Changed
-- **Radio background video**: the dark layer in front of the video is gone, so the video shows at its full brightness and colour.
 
 ## 0.9.14 — 2026-12-14
 
