@@ -230,6 +230,15 @@ fun GroupsColumn(
             .background(Tokens.Surface, RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp))
             .padding(top = 22.dp, start = 12.dp, end = 12.dp)
             .onPreviewKeyEvent { e ->
+                // A diary line per D-pad press (every 10th while held): whether the keys arrive, and how much of the list is on screen.
+                val k = e.key
+                if (e.type == KeyEventType.KeyDown && (k == Key.DirectionDown || k == Key.DirectionUp || k == Key.DirectionLeft || k == Key.DirectionRight)) {
+                    val rep = e.nativeKeyEvent.repeatCount
+                    if (rep == 0 || rep % 10 == 0) app.dayiplayer.data.EventLog.note("Guide", "groups key $k repeat $rep, list ${shown.size} entries, first shown ${listState.firstVisibleItemIndex}, ${listState.layoutInfo.visibleItemsInfo.size} on screen")
+                }
+                false
+            }
+            .onPreviewKeyEvent { e ->
                 if (e.key != Key.DirectionLeft || playlistsAt < 0) return@onPreviewKeyEvent false
                 when (leftPress.onKey(e.nativeKeyEvent)) {
                     app.dayiplayer.ui.components.KeyAction.Short -> onLeft()
