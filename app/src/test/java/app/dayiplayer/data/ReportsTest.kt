@@ -66,4 +66,11 @@ class ReportsTest {
             assertTrue(e.message, e.message!!.contains("too many reports"))
         }
     }
+
+    /** A unit test provoked "No player for https links" and it was filed as a report from a "robolectric" device (14 Dec 2026). */
+    @Test
+    fun unitTestsNeverGetTheRealRelay() {
+        assertFalse(Reports.available)
+        assertEquals("", Reports.relay)
+    }
 }
