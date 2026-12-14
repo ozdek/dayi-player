@@ -730,7 +730,7 @@ private fun FocusDetails(block: FocusBlock?, channelName: String?, now: Long, mo
 }
 
 @Composable
-private fun ProgrammeDetailsDialog(block: FocusBlock, onClose: () -> Unit) {
+fun ProgrammeDetailsDialog(block: FocusBlock, onClose: () -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
     Box(Modifier.fillMaxSize().background(Tokens.Scrim).testTag("programme_details"), contentAlignment = Alignment.Center) {
