@@ -150,7 +150,7 @@ private fun WifiSync(onSync: (SyncStore) -> Unit) {
     }
     picked?.let { p ->
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            TvTextField(tf("The code %s shows", p.name), theirCode, { theirCode = it.filter(Char::isDigit).take(4) }, tag = "sync_peer_code",
+            TvTextField(tf("The code %s shows", p.name), theirCode, { theirCode = it.filter(Char::isDigit).take(4) }, tag = "sync_peer_code", phoneEntry = false,
                 keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)
             ActionButton(t("Sync"), {
                 if (theirCode.length == 4) onSync(LanStore(graph.http, p.address, theirCode, p.name))

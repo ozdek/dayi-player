@@ -438,7 +438,7 @@ class SettingsTest {
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_code") }
         fun text(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text].first().text
         val answer = okhttp3.OkHttpClient().newCall(
-            okhttp3.Request.Builder().url(text("phone_address") + "/api")
+            okhttp3.Request.Builder().url(text("phone_address") + "/api").header(app.dayiplayer.data.PhoneLink.GUARD_HEADER, "1")
                 .post(okhttp3.FormBody.Builder().add("code", text("phone_code")).add("action", "groups").build()).build(),
         ).execute().use { it.body.string() }
         org.junit.Assert.assertTrue(answer, "News & Sports" in answer && "Entertainment" in answer)

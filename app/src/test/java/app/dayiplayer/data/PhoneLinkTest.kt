@@ -21,14 +21,17 @@ class PhoneLinkTest {
 
     private fun base() = "http://127.0.0.1:${link.port}"
 
-    private fun send(vararg fields: Pair<String, String>): Int {
+    private fun send(vararg fields: Pair<String, String>, guard: Boolean = true): Int {
         val body = FormBody.Builder().apply { fields.forEach { (k, v) -> add(k, v) } }.build()
-        return http.newCall(Request.Builder().url(base() + "/send").post(body).build()).execute().use { it.code }
+        val request = Request.Builder().url(base() + "/send").post(body).apply { if (guard) header(PhoneLink.GUARD_HEADER, "1") }.build()
+        return http.newCall(request).execute().use { it.code }
     }
+
+    private fun wrongCode() = if (link.code.value == "AAAAAA") "BBBBBB" else "AAAAAA"
 
     @Test
     fun thePhonePageAsksForTheCodeAndThePlaylist() {
-        assertTrue(link.start())
+        assertTrue(link.start(LOOPBACK))
         assertTrue(link.port in 8765..8775)
         val page = http.newCall(Request.Builder().url(base() + "/?code=1234").build()).execute().use { it.body!!.string() }
         assertTrue(page.contains("name=\"code\""))
@@ -38,7 +41,7 @@ class PhoneLinkTest {
     /** Reddit (ImmediateArm7686): a Stalker portal sent from the phone never reached the TV; the page had no place for it. */
     @Test
     fun thePhonePageTakesAStalkerPortal() {
-        assertTrue(link.start())
+        assertTrue(link.start(LOOPBACK))
         val page = http.newCall(Request.Builder().url(base() + "/?code=1234").build()).execute().use { it.body!!.string() }
         assertTrue("a Stalker choice", page.contains("value=\"stalker\""))
         assertTrue("its portal and MAC fields", page.contains("name=\"portal\"") && page.contains("name=\"mac\""))
@@ -47,8 +50,8 @@ class PhoneLinkTest {
 
     @Test
     fun onlyTheRightCodeIsAccepted() {
-        assertTrue(link.start())
-        assertEquals(403, send("code" to ("0000".takeIf { it != link.code.value } ?: "1111"), "type" to "xtream"))
+        assertTrue(link.start(LOOPBACK))
+        assertEquals(403, send("code" to wrongCode(), "type" to "xtream"))
         assertTrue(received.isEmpty())
         assertEquals(200, send("code" to link.code.value, "type" to "xtream", "server" to "http://p.example:8080", "username" to "u", "password" to "p w&x"))
         val fields = received.poll(5, TimeUnit.SECONDS)!!
@@ -60,9 +63,9 @@ class PhoneLinkTest {
     /** Guessing: after 5 wrong codes the TV shows a new one. */
     @Test
     fun wrongCodesChangeTheCode() {
-        assertTrue(link.start())
+        assertTrue(link.start(LOOPBACK))
         val first = link.code.value
-        repeat(5) { send("code" to (if (first == "9999") "8888" else "9999")) }
+        repeat(5) { send("code" to wrongCode()) }
         assertNotEquals(first, link.code.value)
     }
 
@@ -76,12 +79,12 @@ class PhoneLinkTest {
     fun theOrganiserAnswersOnlyWithTheRightCode() {
         val asked = LinkedBlockingQueue<Map<String, String>>()
         val organiser = PhoneLink(PhoneLink.Form.ORGANISE, onAsk = { f -> asked.add(f); """{"groups":[]}""" }) {}
-        assertTrue(organiser.start())
+        assertTrue(organiser.start(LOOPBACK))
         try {
             fun ask(code: String) = http.newCall(
-                Request.Builder().url("http://127.0.0.1:${organiser.port}/api").post(FormBody.Builder().add("code", code).add("action", "groups").build()).build(),
+                Request.Builder().url("http://127.0.0.1:${organiser.port}/api").header(PhoneLink.GUARD_HEADER, "1").post(FormBody.Builder().add("code", code).add("action", "groups").build()).build(),
             ).execute().use { it.code to it.body.string() }
-            val wrong = if (organiser.code.value == "0000") "1111" else "0000"
+            val wrong = if (organiser.code.value == "AAAAAA") "BBBBBB" else "AAAAAA"
             assertEquals(403, ask(wrong).first)
             assertTrue("nothing asked of the TV", asked.isEmpty())
             assertEquals(200 to """{"groups":[]}""", ask(organiser.code.value))
@@ -91,5 +94,70 @@ class PhoneLinkTest {
         } finally {
             organiser.stop()
         }
+    }
+
+    /** aura-tv style: a 6-character code, letters in either case. */
+    @Test
+    fun theCodeIsSixEasyCharactersInEitherCase() {
+        assertTrue(link.start(LOOPBACK))
+        val code = link.code.value
+        assertTrue(Regex("[A-HJKMNP-Z2-9]{6}").matches(code))
+        assertEquals(200, send("code" to code.lowercase(), "type" to "xtream"))
+    }
+
+    /** A page on another website can post to the TV but can't add the custom header. */
+    @Test
+    fun changesNeedTheHeaderOnlyOurPagesSend() {
+        assertTrue(link.start(LOOPBACK))
+        assertEquals(403, send("code" to link.code.value, "type" to "xtream", guard = false))
+        assertTrue(received.isEmpty())
+    }
+
+    /** The pages we serve send that header themselves. */
+    @Test
+    fun thePageSendsTheHeader() {
+        assertTrue(link.start(LOOPBACK))
+        val page = http.newCall(Request.Builder().url(base() + "/").build()).execute().use { it.body!!.string() }
+        assertTrue(page.contains(PhoneLink.GUARD_HEADER))
+    }
+
+    /** Too many wrong codes over time shut the page for a while, even for the right one. */
+    @Test
+    fun manyWrongCodesLockThePageForAWhile() {
+        assertTrue(link.start(LOOPBACK))
+        repeat(PhoneLink.MAX_TOTAL_WRONG) { send("code" to wrongCode()) }
+        assertEquals(429, send("code" to link.code.value, "type" to "xtream"))
+        assertTrue(received.isEmpty())
+    }
+
+    /** The box on the phone's page for typing one field. */
+    @Test
+    fun theTextPageHasOneNamedBox() {
+        val text = PhoneLink(PhoneLink.Form.TEXT, text = PhoneLink.TextField("Search word", secret = true)) { received.add(it) }
+        assertTrue(text.start(LOOPBACK))
+        try {
+            val page = http.newCall(Request.Builder().url("http://127.0.0.1:${text.port}/").build()).execute().use { it.body!!.string() }
+            assertTrue(page.contains("Search word") && page.contains("name=\"value\"") && page.contains("type=\"password\""))
+        } finally {
+            text.stop()
+        }
+    }
+
+    /** Syncing devices (older versions too) keep the 4-digit code and plain posts. */
+    @Test
+    fun syncKeepsItsOldRules() {
+        val sync = PhoneLink(PhoneLink.Form.SYNC, onAsk = { """{"ok":true}""" }) {}
+        assertTrue(sync.start(LOOPBACK))
+        try {
+            assertTrue(Regex("\\d{4}").matches(sync.code.value))
+            val body = FormBody.Builder().add("code", sync.code.value).add("action", "sync_get").build()
+            http.newCall(Request.Builder().url("http://127.0.0.1:${sync.port}/api").post(body).build()).execute().use { assertEquals(200, it.code) }
+        } finally {
+            sync.stop()
+        }
+    }
+
+    private companion object {
+        const val LOOPBACK = "127.0.0.1"
     }
 }

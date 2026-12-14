@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -49,13 +51,15 @@ fun PhonePanel(
     form: PhoneLink.Form, onReceive: suspend (Map<String, String>) -> Unit, modifier: Modifier = Modifier,
     /** Organise from your phone: the page's questions, answered as JSON (on the page's own thread). */
     onAsk: (suspend (Map<String, String>) -> String)? = null,
+    /** For [PhoneLink.Form.TEXT]: the box's name on the phone's page, and whether it hides what is typed. */
+    text: PhoneLink.TextField = PhoneLink.TextField(),
 ) {
     val scope = rememberCoroutineScope()
     val receive by rememberUpdatedState(onReceive)
     val ask by rememberUpdatedState(onAsk)
     var status by remember { mutableStateOf<String?>(null) }
     val link = remember(form) {
-        PhoneLink(form, onAsk = if (onAsk == null) null else { fields -> kotlinx.coroutines.runBlocking { ask?.invoke(fields) ?: "{}" } }) { fields ->
+        PhoneLink(form, onAsk = if (onAsk == null) null else { fields -> kotlinx.coroutines.runBlocking { ask?.invoke(fields) ?: "{}" } }, text = text) { fields ->
             scope.launch(Dispatchers.Main) {
                 status = t("Received from your phone.")
                 receive(fields)
@@ -95,6 +99,7 @@ fun PhonePanel(
             PhoneLink.Form.PLAYLIST -> t("Send your login, a link or an M3U file. The playlist then loads here.")
             PhoneLink.Form.KEYS -> t("Paste your keys and send them. They're saved and checked here.")
             PhoneLink.Form.SCENERY_KEYS, PhoneLink.Form.DRIVE_KEY, PhoneLink.Form.WEBDAV, PhoneLink.Form.GUIDE_LINK, PhoneLink.Form.UDP_PROXY, PhoneLink.Form.USER_AGENT -> t("Paste the details and send them. They fill the fields on this screen.")
+            PhoneLink.Form.TEXT -> t("Type it on the phone and send it. It fills the box on this screen.")
             PhoneLink.Form.ORGANISE, PhoneLink.Form.SYNC -> t("Hide, rename and move groups and channels on the phone; changes show here at once.")
         })
         status?.let { Text(it, modifier = Modifier.testTag("phone_status"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
@@ -109,6 +114,30 @@ fun PhonePanel(
 fun PhoneKeyEntry(form: PhoneLink.Form, modifier: Modifier = Modifier, onReceive: suspend (Map<String, String>) -> Unit) {
     if (app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV) return
     PhonePanel(form, { f -> onReceive(f.mapValues { it.value.trim() }.filterValues { it.isNotEmpty() }) }, modifier.fillMaxWidth())
+}
+
+/**
+ * Type into one box with the phone: a small QR button beside a focused [TvTextField] opens this. The phone's page has
+ * that one box (named [label], hiding the text when [secret]); what it sends goes to [onValue], and the window closes.
+ */
+@Composable
+fun PhoneTextDialog(label: String, secret: Boolean, hint: String, onValue: (String) -> Unit, onDismiss: () -> Unit) {
+    val first = remember { androidx.compose.ui.focus.FocusRequester() }
+    androidx.compose.runtime.LaunchedEffect(Unit) { app.dayiplayer.ui.player.focusSoon(first) }
+    androidx.compose.ui.window.Dialog(onDismiss, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            Modifier.width(620.dp).background(Tokens.Surface, Tokens.Shape).padding(24.dp).testTag("phone_text_dialog"),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            PhonePanel(
+                PhoneLink.Form.TEXT,
+                { f -> onValue(f["value"].orEmpty().let { if (secret) it else it.trim() }) },
+                Modifier.fillMaxWidth(),
+                text = PhoneLink.TextField(label, secret, hint),
+            )
+            ActionButton(t("Cancel"), onDismiss, Modifier.focusRequester(first), tag = "phone_text_cancel")
+        }
+    }
 }
 
 @Composable

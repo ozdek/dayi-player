@@ -8,6 +8,7 @@ import java.io.BufferedInputStream
 import java.io.InputStream
 import java.io.OutputStream
 import java.net.Inet4Address
+import java.net.InetAddress
 import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
@@ -21,15 +22,26 @@ import kotlin.concurrent.thread
  * "Easier with your phone": while a screen shows it, the TV serves a small page on the home network. The phone
  * opens it (QR code or address), and with the 4-digit code shown on the TV sends a playlist (login, link or M3U
  * file) or API keys, or (ORGANISE) organises the channels through [onAsk], whose answer goes back as JSON.
- * Only the right code is accepted; after [MAX_WRONG] wrong ones the TV shows a new code.
+ * Only the right code is accepted; after [MAX_WRONG] wrong ones the TV shows a new code, and after [MAX_TOTAL_WRONG]
+ * the page stays shut for a while. The server listens only on the TV's own Wi-Fi or Ethernet address, takes a few
+ * connections at a time, and accepts changes only with a header that another website's page cannot send
+ * ([GUARD_HEADER]; the SYNC form is left as it was so that older versions on the network can still sync).
  */
 class PhoneLink(
     private val form: Form,
     private val onAsk: ((Map<String, String>) -> String)? = null,
+    /** For [Form.TEXT]: what the single box on the phone's page is called and whether it hides what is typed. */
+    private val text: TextField = TextField(),
     private val onReceive: (Map<String, String>) -> Unit,
 ) {
     /** SYNC: another device on the Wi-Fi syncs with this one (Settings → Sync); it has no page of its own. */
-    enum class Form { PLAYLIST, KEYS, SCENERY_KEYS, DRIVE_KEY, WEBDAV, GUIDE_LINK, UDP_PROXY, USER_AGENT, ORGANISE, SYNC }
+    enum class Form { PLAYLIST, KEYS, SCENERY_KEYS, DRIVE_KEY, WEBDAV, GUIDE_LINK, UDP_PROXY, USER_AGENT, ORGANISE, SYNC, TEXT }
+
+    /** The one box of a [Form.TEXT] page: [label] above it, [secret] for a password or key, [hint] as its placeholder. */
+    data class TextField(val label: String = "", val secret: Boolean = false, val hint: String = "")
+
+    /** SYNC keeps the 4-digit code and plain posts that older versions of the app send. */
+    private val legacy = form == Form.SYNC
 
     private val random = SecureRandom()
     private val _code = MutableStateFlow(newCode())
@@ -38,17 +50,30 @@ class PhoneLink(
         private set
     @Volatile private var server: ServerSocket? = null
     private val wrong = AtomicInteger()
+    private val totalWrong = AtomicInteger()
+    @Volatile private var lockedUntil = 0L
+    private val busy = AtomicInteger()
 
-    /** Starts listening (first free port of 8765–8775); false when none is free. */
-    fun start(): Boolean {
+    /**
+     * Starts listening (first free port of 8765–8775) on [host], by default the TV's Wi-Fi or Ethernet address, so a VPN
+     * or hotspot side of the TV never answers; on every interface only when the TV has no such address. False when no
+     * port is free.
+     */
+    fun start(host: String? = localAddress()): Boolean {
         if (server != null) return true
-        val ss = (8765..8775).firstNotNullOfOrNull { p -> runCatching { ServerSocket(p) }.getOrNull() } ?: return false
+        val at = host?.let { runCatching { InetAddress.getByName(it) }.getOrNull() }
+        val ss = (8765..8775).firstNotNullOfOrNull { p -> runCatching { ServerSocket(p, 8, at) }.getOrNull() } ?: return false
         server = ss
         port = ss.localPort
         thread(name = "phone-link", isDaemon = true) {
             while (!ss.isClosed) {
                 val socket = runCatching { ss.accept() }.getOrNull() ?: break
-                thread(isDaemon = true) { runCatching { socket.use { handle(it) } } }
+                if (busy.incrementAndGet() > MAX_CONNECTIONS) {
+                    busy.decrementAndGet()
+                    runCatching { socket.close() }
+                    continue
+                }
+                thread(isDaemon = true) { runCatching { socket.use { handle(it) } }; busy.decrementAndGet() }
             }
         }
         return true
@@ -65,7 +90,11 @@ class PhoneLink(
     /** The address with the code, for the QR code (scanning fills the code in). */
     fun link(): String? = address()?.let { "$it/?code=${code.value}" }
 
-    private fun newCode() = "%04d".format(random.nextInt(10_000))
+    private fun newCode() =
+        if (legacy) "%04d".format(random.nextInt(10_000)) else String(CharArray(CODE_LENGTH) { CODE_ALPHABET[random.nextInt(CODE_ALPHABET.length)] })
+
+    private fun sameCode(sent: String) =
+        MessageDigest.isEqual(sent.trim().uppercase().toByteArray(), code.value.uppercase().toByteArray())
 
     private fun handle(socket: Socket) {
         socket.soTimeout = 20_000
@@ -75,15 +104,24 @@ class PhoneLink(
         val method = request.getOrNull(0).orEmpty()
         val path = request.getOrNull(1).orEmpty().substringBefore('?')
         var length = 0
+        var guarded = false
+        var headers = 0
         while (true) {
             val line = readLine(input) ?: return
             if (line.isEmpty()) break
+            if (++headers > MAX_HEADERS) return
             val colon = line.indexOf(':')
-            if (colon > 0 && line.substring(0, colon).trim().equals("Content-Length", ignoreCase = true)) length = line.substring(colon + 1).trim().toIntOrNull() ?: 0
+            if (colon <= 0) continue
+            val name = line.substring(0, colon).trim()
+            if (name.equals("Content-Length", ignoreCase = true)) length = line.substring(colon + 1).trim().toIntOrNull() ?: 0
+            if (name.equals(GUARD_HEADER, ignoreCase = true)) guarded = true
         }
+        if (System.currentTimeMillis() < lockedUntil) return respond(out, 429, "text/plain; charset=utf-8", "Try again later")
         when {
             method == "GET" && path == "/" -> respond(out, 200, "text/html; charset=utf-8", if (form == Form.ORGANISE) organiserPage() else page())
             method == "POST" && (path == "/send" || (path == "/api" && onAsk != null)) -> {
+                // A page on another website can post here from the phone's browser, but cannot add a custom header.
+                if (!legacy && !guarded) return respond(out, 403, JSON, """{"ok":false}""")
                 if (length !in 0..MAX_BODY) return respond(out, 413, JSON, """{"ok":false}""")
                 val body = ByteArray(length)
                 var read = 0
@@ -93,8 +131,9 @@ class PhoneLink(
                     read += n
                 }
                 val fields = parseForm(String(body, 0, read, Charsets.UTF_8))
-                if (!MessageDigest.isEqual(fields["code"].orEmpty().trim().toByteArray(), code.value.toByteArray())) {
+                if (!sameCode(fields["code"].orEmpty())) {
                     if (wrong.incrementAndGet() >= MAX_WRONG) { wrong.set(0); _code.value = newCode() }
+                    if (totalWrong.incrementAndGet() >= MAX_TOTAL_WRONG) { totalWrong.set(0); lockedUntil = System.currentTimeMillis() + LOCK_MS }
                     return respond(out, 403, JSON, """{"ok":false}""")
                 }
                 wrong.set(0)
@@ -122,7 +161,7 @@ class PhoneLink(
 
     private fun respond(out: OutputStream, status: Int, type: String, body: String) {
         val bytes = body.toByteArray(Charsets.UTF_8)
-        val reason = when (status) { 200 -> "OK"; 403 -> "Forbidden"; 404 -> "Not Found"; else -> "Error" }
+        val reason = when (status) { 200 -> "OK"; 403 -> "Forbidden"; 404 -> "Not Found"; 429 -> "Too Many Requests"; else -> "Error" }
         out.write("HTTP/1.1 $status $reason\r\nContent-Type: $type\r\nContent-Length: ${bytes.size}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n".toByteArray())
         out.write(bytes)
         out.flush()
@@ -155,17 +194,21 @@ class PhoneLink(
             Form.GUIDE_LINK -> field(t("Add a guide link"), "value", "url", "http://…/guide.xml.gz")
             Form.UDP_PROXY -> field(t("UDP proxy (optional)"), "value", "text", "192.168.1.1:4022")
             Form.USER_AGENT -> field(t("Custom User-Agent"), "value")
+            Form.TEXT -> field(text.label.ifEmpty { t("Text") }, "value", if (text.secret) "password" else "text", text.hint)
             Form.ORGANISE, Form.SYNC -> ""
         }
-        val intro = if (form == Form.PLAYLIST) t("Send a playlist to your TV: your provider's login, a playlist link or an M3U file.")
-            else t("Send your API keys to your TV. Fields you leave empty stay as they are.")
+        val intro = when (form) {
+            Form.PLAYLIST -> t("Send a playlist to your TV: your provider's login, a playlist link or an M3U file.")
+            Form.TEXT -> t("Type it here with your phone's keyboard and send it to the TV.")
+            else -> t("Send your API keys to your TV. Fields you leave empty stay as they are.")
+        }
         return """<!doctype html><html lang="${h(I18n.current)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${app.dayiplayer.APP_NAME}</title><style>
 :root{color-scheme:dark}body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#0b1220;color:#e8eef7}
 main{max-width:520px;margin:0 auto;padding:28px 16px 48px}h1{font-size:24px;margin:0 0 6px}p{color:#9fb0c6;margin:0 0 18px;line-height:1.5}
 label{display:block;font-size:14px;color:#9fb0c6;margin:16px 0 6px}
 input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #2a3a52;background:#121c2e;color:#e8eef7;font-size:16px}
-input:focus{outline:2px solid #3fd0e0;border-color:transparent}#code{font-size:24px;letter-spacing:6px;max-width:160px}
+input:focus{outline:2px solid #3fd0e0;border-color:transparent}#code{font-size:24px;letter-spacing:6px;max-width:200px;text-transform:uppercase}
 .tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.tabs label{margin:0;padding:10px 14px;border-radius:999px;background:#121c2e;border:1px solid #2a3a52;color:#e8eef7}
 .tabs input{position:absolute;opacity:0;width:1px}.tabs label:has(input:checked){border-color:#3fd0e0;color:#3fd0e0}
 button{margin-top:24px;width:100%;padding:15px;border:0;border-radius:12px;background:#3fd0e0;color:#08131f;font-size:17px;font-weight:600}
@@ -176,7 +219,7 @@ button{margin-top:24px;width:100%;padding:15px;border:0;border-radius:12px;backg
 <script>
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search); if (q.get('code')) $('code').value = q.get('code');
-$('code').setAttribute('inputmode', 'numeric'); $('code').setAttribute('maxlength', '4');
+$('code').setAttribute('maxlength', '$CODE_LENGTH'); $('code').setAttribute('autocapitalize', 'characters');
 document.querySelectorAll('input[name=type]').forEach(r => r.addEventListener('change', () => {
   for (const id of ['xtream', 'm3u', 'file', 'stalker']) $(id).classList.toggle('hide', id !== r.value);
 }));
@@ -191,7 +234,7 @@ $('f').addEventListener('submit', async e => {
   }
   status.textContent = ${js(t("Sending…"))};
   try {
-    const r = await fetch('/send', { method: 'POST', body: data });
+    const r = await fetch('/send', { method: 'POST', headers: { '$GUARD_HEADER': '1' }, body: data });
     status.textContent = r.ok ? ${js(t("Sent. Look at your TV."))} : r.status === 403 ? ${js(t("Wrong code. Check the code on the TV."))} : ${js(t("The TV couldn't take it. Try again."))};
   } catch (x) { status.textContent = ${js(t("Couldn't reach the TV. Is the phone on the same Wi-Fi?"))}; }
 });
@@ -216,7 +259,7 @@ button.main{background:#3fd0e0;color:#08131f;border:0;font-weight:600;padding:12
 .row{display:flex;align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid #1c2940;flex-wrap:wrap}.row .name{flex:1;min-width:140px}
 .off .name{color:#6b7c93;text-decoration:line-through}.count{color:#9fb0c6;font-size:13px}.channels{margin:0 0 6px 14px}.hide{display:none}#status{min-height:22px;color:#3fd0e0}
 </style></head><body><main><h1>${app.dayiplayer.APP_NAME}</h1><p>${h(t("Organise this TV's channels and groups from your phone, or copy its setup to another TV."))}</p>
-<div id="login"><input id="code" inputmode="numeric" maxlength="4" placeholder="${h(t("Code shown on the TV"))}"> <button class="main" id="open">${h(t("Open"))}</button></div>
+<div id="login"><input id="code" maxlength="$CODE_LENGTH" autocapitalize="characters" placeholder="${h(t("Code shown on the TV"))}"> <button class="main" id="open">${h(t("Open"))}</button></div>
 <div id="status" role="status"></div>
 <div id="app" class="hide"><h2>${h(t("Groups"))}</h2><div id="groups"></div>
 <h2>${h(t("TV guide"))}</h2><p>${h(t("Add a guide (XMLTV) link to the TV."))}</p>
@@ -228,7 +271,7 @@ const $ = id => document.getElementById(id);
 let code = new URLSearchParams(location.search).get('code') || '';
 const say = s => $('status').textContent = s;
 async function api(action, extra) {
-  const r = await fetch('/api', { method: 'POST', body: new URLSearchParams(Object.assign({ code, action }, extra || {})) });
+  const r = await fetch('/api', { method: 'POST', headers: { '$GUARD_HEADER': '1' }, body: new URLSearchParams(Object.assign({ code, action }, extra || {})) });
   if (r.status === 403) { $('app').classList.add('hide'); $('login').classList.remove('hide'); say(${js(t("Wrong code. Check the code on the TV."))}); throw 0; }
   return r.json();
 }
@@ -292,6 +335,16 @@ if (code) open();
         /** Big enough for an M3U with tens of thousands of channels. */
         private const val MAX_BODY = 40 * 1024 * 1024
         private const val MAX_WRONG = 5
+        /** Wrong codes in all, over any number of new codes, before the page stays shut for [LOCK_MS]. */
+        const val MAX_TOTAL_WRONG = 30
+        private const val LOCK_MS = 60_000L
+        private const val MAX_CONNECTIONS = 6
+        private const val MAX_HEADERS = 64
+        /** Without 0/O, 1/I/L: a code read off the TV and typed on a phone. */
+        private const val CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+        private const val CODE_LENGTH = 6
+        /** Sent by the pages this TV serves with every change; a page from another website can't (it would need the TV's leave). */
+        const val GUARD_HEADER = "X-Dayi"
 
         fun parseForm(body: String): Map<String, String> = body.split('&').filter { it.isNotEmpty() }.associate { pair ->
             val i = pair.indexOf('=')
