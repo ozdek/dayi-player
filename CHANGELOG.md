@@ -4,6 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.25 — 2026-12-14
+
+### Changed
+- **Switching playlist opens on its first group** instead of "All channels", which is a list of 100,000 channels in some playlists (guide and full-screen player). A playlist without groups still opens on All channels.
+
 ## 0.9.24 — 2026-12-14
 
 ### Changed
