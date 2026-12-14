@@ -639,6 +639,7 @@ private fun GeneralSection() {
         UserAgentField(uaPicker, t("Default User-Agent (optional)"), ua, { ua = it }, tag = "setting_ua", hint = t("Leave empty to use Dayi Player's"))
         ActionButton(t("Save User-Agent"), { update { it.copy(defaultUserAgent = ua.trim().ifEmpty { null }) } })
         var udpProxy by remember(settings.udpProxy) { mutableStateOf(settings.udpProxy.orEmpty()) }
+        app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.UDP_PROXY) { f -> f["value"]?.let { udpProxy = it; update { s -> s.copy(udpProxy = it) } } }
         TvTextField(t("UDP proxy (optional)"), udpProxy, { udpProxy = it }, tag = "setting_udp_proxy", hint = "192.168.1.1:4022")
         Caption(t("For udp:// and rtp:// multicast channels: the address of a udpxy proxy on your network."))
         ActionButton(t("Save proxy"), { update { it.copy(udpProxy = udpProxy.trim().ifEmpty { null }) } }, tag = "setting_udp_proxy_save")
@@ -1168,6 +1169,7 @@ private fun GuideSection() {
                 }
             }
         }
+        app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.GUIDE_LINK) { f -> f["value"]?.let { url = it } }
         TvTextField(t("Add a guide link"), url, { url = it }, tag = "epg_url", hint = "http://…/guide.xml.gz")
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ActionButton(t("Add"), {
@@ -1926,10 +1928,15 @@ private fun SceneryLinks(urls: List<String>, pixabayKey: String?, pexelsKey: Str
         }
     }
     var pixKey by remember(pixabayKey) { mutableStateOf(pixabayKey.orEmpty()) }
+    var key by remember(pexelsKey) { mutableStateOf(pexelsKey.orEmpty()) }
+    // Both keys can be sent from a phone (QR code); they are saved at once.
+    app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.SCENERY_KEYS) { f ->
+        f["pixabay"]?.let { pixKey = it; savePixabay(it) }
+        f["pexels"]?.let { key = it; savePexels(it) }
+    }
     TvTextField("Pixabay API", pixKey, { pixKey = it }, tag = "scenery_pixabay_key", hint = t("Paste or type the key"), password = true)
     Caption(t("Optional. With your own free key from pixabay.com/api/docs, the Scenery tab also shows fireplace and nature videos and photos from Pixabay, with credit on screen. Turkish search words are also searched in English. Without a key, or offline, the built-in pictures are shown."))
     ActionButton(t("Save"), { savePixabay(pixKey.trim().ifEmpty { null }) }, tag = "scenery_pixabay_save")
-    var key by remember(pexelsKey) { mutableStateOf(pexelsKey.orEmpty()) }
     TvTextField("Pexels API", key, { key = it }, tag = "scenery_pexels_key", hint = t("Paste or type the key"), password = true)
     Caption(t("Optional. With your own free key from pexels.com/api, the Scenery tab also shows fireplace and nature videos and photos from Pexels, with credit on screen. Without a key, or offline, the built-in pictures are shown."))
     ActionButton(t("Save"), { savePexels(key.trim().ifEmpty { null }) }, tag = "scenery_pexels_save")
