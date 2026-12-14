@@ -110,6 +110,8 @@ fun PlayerScreen() {
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
     app.dayiplayer.ui.guide.FollowCustomGroup(category, customGroups) { vm.selectCategory(it) }
     var sheet by remember { mutableStateOf<SheetTarget?>(null) }
+    // Remote buttons → "Programme details": the guide's details window for the programme on air.
+    var programmeDetails by remember { mutableStateOf<app.dayiplayer.ui.guide.FocusBlock?>(null) }
     // The channel menu closed over the channel list: focus goes back to the row it was opened on (it was lost).
     var listRefocus by remember { mutableStateOf(0) }
     var sheetWasOpen by remember { mutableStateOf(false) }
@@ -298,6 +300,11 @@ fun PlayerScreen() {
             RemoteButtons.NOTHING -> Unit
             RemoteButtons.OPTIONS -> vm.open(Overlay.Options)
             RemoteButtons.INFO -> vm.showInfo()
+            RemoteButtons.PROGRAMME_DETAILS -> current?.let { c ->
+                val now = vm.nowNext[c.epgRef]?.now
+                vm.close()
+                programmeDetails = app.dayiplayer.ui.guide.FocusBlock(now?.startMs ?: 0L, now?.stopMs ?: 0L, now)
+            }
             RemoteButtons.GROUPS -> openPanel(categories = true)
             RemoteButtons.EXIT -> (context as? Activity)?.finish()
             RemoteButtons.LIBRARY -> if (!kidsProfile) { vm.close(); nav.push(Screen.Library) } // a viewer's email: no key went there
@@ -436,7 +443,7 @@ fun PlayerScreen() {
         val code = native.keyCode
         // A dialog is up (channel sheet, picker): nothing here may zap behind it. The zapping keys stop here; every other
         // key (arrows, OK) goes on to the dialog's rows, as the focus moves only after this handler lets a key go.
-        if (sheet != null || overlay is Overlay.Picker) {
+        if (sheet != null || programmeDetails != null || overlay is Overlay.Picker) {
             return when (code) {
                 AndroidKeyEvent.KEYCODE_CHANNEL_UP, AndroidKeyEvent.KEYCODE_PAGE_UP,
                 AndroidKeyEvent.KEYCODE_CHANNEL_DOWN, AndroidKeyEvent.KEYCODE_PAGE_DOWN,
@@ -480,6 +487,7 @@ fun PlayerScreen() {
     var lastBackAt by remember { mutableLongStateOf(0L) }
     BackHandler(enabled = LocalScreenActive.current) {
         when {
+            programmeDetails != null -> programmeDetails = null
             sheet != null -> sheet = null
             overlay is Overlay.Picker -> vm.open(Overlay.Options)
             !inFullscreen -> vm.close()
@@ -859,6 +867,7 @@ fun PlayerScreen() {
                 onExternal = { current?.let { if (!ExternalPlayer.open(context, it.streamUrl, it.name)) vm.showToast(t("No other video player is installed")) } },
             )
         }
+        programmeDetails?.let { app.dayiplayer.ui.guide.ProgrammeDetailsDialog(it) { programmeDetails = null } }
         sheet?.let { t -> ChannelSheet(t, onClose = { sheet = null }, onMessage = vm::showToast) }
         // "Clock on the video": always visible in fullscreen at the chosen corner.
         if (inFullscreen && settings.clockCorner != app.dayiplayer.data.ClockCorner.OFF && !inPip) {
