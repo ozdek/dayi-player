@@ -89,12 +89,11 @@ fun androidx.compose.ui.test.junit4.ComposeTestRule.textOf(tag: String): String 
 fun androidx.compose.ui.test.junit4.ComposeTestRule.sendFromPhone(vararg fields: Pair<String, String>): Int {
     val address = textOf("phone_address")
     val code = textOf("phone_code")
-    val port = address.substringAfterLast(':')
     val http = okhttp3.OkHttpClient()
-    val page = http.newCall(okhttp3.Request.Builder().url("http://127.0.0.1:$port/?code=$code").build()).execute().use { it.body!!.string() }
+    val page = http.newCall(okhttp3.Request.Builder().url("$address/?code=$code").build()).execute().use { it.body!!.string() }
     check(page.contains("name=\"code\"")) { "the phone page" }
     val body = okhttp3.FormBody.Builder().add("code", code).apply { fields.forEach { (k, v) -> add(k, v) } }.build()
-    return http.newCall(okhttp3.Request.Builder().url("http://127.0.0.1:$port/send").post(body).build()).execute().use { it.code }
+    return http.newCall(okhttp3.Request.Builder().url("$address/send").header(app.dayiplayer.data.PhoneLink.GUARD_HEADER, "1").post(body).build()).execute().use { it.code }
 }
 
 /** In the guide's side menu: Down until Settings (Sports, Movies & Series and Recordings sit above it). */

@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -82,6 +83,8 @@ fun TvTextField(
     onSearch: (() -> Unit)? = null,
     /** Touch devices only: a clear button while the field has text. */
     clearable: Boolean = false,
+    /** TV: a small QR button beside the focused field, to type it with a phone. Off where the text is a code for another device. */
+    phoneEntry: Boolean = true,
 ) {
     val focusManager = LocalFocusManager.current
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
@@ -190,25 +193,44 @@ fun TvTextField(
                 }
             }
         } else {
-            FocusSurface(
-                onClick = { editing = true },
-                modifier = Modifier.fillMaxWidth().then(if (tag != null) Modifier.testTag(tag) else Modifier),
-                shape = Tokens.SmallShape,
-                scale = 1f,
-                // Raised, as on phones: in a dialog (Surface on Surface) an empty field didn't show at all.
-                container = Tokens.Raised,
+            var within by remember { mutableStateOf(false) }
+            var showQr by remember { mutableStateOf(false) }
+            Row(
+                Modifier.fillMaxWidth().onFocusChanged { within = it.hasFocus },
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                // An air mouse clicks the text itself, which takes no focus until editing: the click went nowhere (TOX3
-                // report #70). Seen first and left for the field, it starts editing as OK does.
-                field(
-                    Modifier.fillMaxWidth().pointerInput(Unit) {
-                        awaitEachGesture {
-                            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                            if (waitForUpOrCancellation(PointerEventPass.Initial) != null) editing = true
-                        }
-                    },
-                )
+                FocusSurface(
+                    onClick = { editing = true },
+                    modifier = Modifier.weight(1f).then(if (tag != null) Modifier.testTag(tag) else Modifier),
+                    shape = Tokens.SmallShape,
+                    scale = 1f,
+                    // Raised, as on phones: in a dialog (Surface on Surface) an empty field didn't show at all.
+                    container = Tokens.Raised,
+                ) {
+                    // An air mouse clicks the text itself, which takes no focus until editing: the click went nowhere (TOX3
+                    // report #70). Seen first and left for the field, it starts editing as OK does.
+                    field(
+                        Modifier.fillMaxWidth().pointerInput(Unit) {
+                            awaitEachGesture {
+                                awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                                if (waitForUpOrCancellation(PointerEventPass.Initial) != null) editing = true
+                            }
+                        },
+                    )
+                }
+                // The QR button shows only while this field (or the button) has the focus: nothing extra on a calm screen.
+                if (phoneEntry && within) FocusSurface(
+                    onClick = { showQr = true },
+                    modifier = Modifier.size(44.dp).then(if (tag != null) Modifier.testTag("${tag}_qr") else Modifier),
+                    shape = Tokens.SmallShape,
+                    scale = 1f,
+                    container = Tokens.Raised,
+                ) {
+                    Icon(Icons.Rounded.QrCode2, contentDescription = t("Type with your phone"), tint = Tokens.TextSecondary, modifier = Modifier.size(24.dp).align(Alignment.Center))
+                }
             }
+            if (showQr) PhoneTextDialog(label, password, hint, onValue = { onValueChange(it); showQr = false; editing = false }, onDismiss = { showQr = false })
         }
     }
 }
