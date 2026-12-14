@@ -4,6 +4,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.22 — 2026-12-14
+
+### Changed
+- **Stall diagnostics:** when the app stops answering for 5 seconds, the stacks of the main thread and of busy threads are written to the event diary (and sent as a problem report when automatic reports are on), so a freeze can be traced.
+- Interim main-APK-only builds are published as pre-releases.
+
 ## 0.9.21 — 2026-12-14
 
 ### Fixed
