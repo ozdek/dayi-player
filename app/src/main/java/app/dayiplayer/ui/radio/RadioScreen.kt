@@ -118,8 +118,11 @@ fun RadioScreen() {
     val bgSetting by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-    val bgVideo = bgSetting.radioBackgroundVideo && engineState.isPlaying && current != null &&
-        effect != app.dayiplayer.ui.radio.calm.SCENERY_MODE && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
+    // With the setting on, the visualisers are not offered: the page is the video (-1) or Scenery.
+    val videoMode = bgSetting.radioBackgroundVideo
+    val shownEffect = if (videoMode && effect != app.dayiplayer.ui.radio.calm.SCENERY_MODE) -1 else effect
+    val bgVideo = videoMode && engineState.isPlaying && current != null &&
+        shownEffect != app.dayiplayer.ui.radio.calm.SCENERY_MODE && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
     Box(Modifier.fillMaxSize().background(Tokens.Background)) {
     if (bgVideo) app.dayiplayer.ui.radio.bgvideo.RadioBackgroundVideo()
     Row(
@@ -199,14 +202,19 @@ fun RadioScreen() {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
                     app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, saved.sceneryMedia, Modifier.fillMaxSize(), controls = !full,
                         onFullScreen = { full = true }, fullScreenFocus = fullButton, steps = steps)
-                } else app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize(), transparent = bgVideo)
+                } else if (shownEffect >= 0) app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize(), transparent = bgVideo)
             }
             if (!full) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
                 // On Scenery the button sits beside Pin, over the picture.
                 if (effect != app.dayiplayer.ui.radio.calm.SCENERY_MODE) FocusSurface(onClick = { full = true }, modifier = Modifier.focusRequester(fullButton)) {
                     Text("⛶  " + t("Full screen"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                 }
-                app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
+                if (videoMode) listOf(0 to t("Background video"), app.dayiplayer.ui.radio.calm.SCENERY_MODE to t("Scenery")).forEach { (i, n) ->
+                    val on = if (i == app.dayiplayer.ui.radio.calm.SCENERY_MODE) shownEffect == i else shownEffect == -1
+                    FocusSurface(onClick = { effect = i }, container = if (on) Tokens.Selected else Tokens.Surface) {
+                        Text(n, color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                    }
+                } else app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
                     FocusSurface(onClick = { effect = i }, container = if (i == effect) Tokens.Selected else Tokens.Surface) {
                         Text(t(n), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                     }
