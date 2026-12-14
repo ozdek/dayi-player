@@ -338,7 +338,7 @@ fun ChannelPanel(
                     val isTarget = index == initialIndex
                     ChannelRow(
                         channel = channel,
-                        isPlaying = channel != null && channel.stableKey == current?.stableKey,
+                        isPlaying = channel != null && channel.stableKey == current?.stableKey && channel.playlistId == current?.playlistId,
                         isFavorite = channel != null && channel.stableKey in favorites,
                         info = if (showProgramme) channel?.epgRef?.let(nowNext::get) else null,
                         now = now,

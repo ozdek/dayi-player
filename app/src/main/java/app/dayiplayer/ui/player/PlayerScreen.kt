@@ -625,13 +625,13 @@ fun PlayerScreen() {
                     requestNowNext = vm::loadNowNext,
                     onTune = { ch ->
                         when {
-                            ch.stableKey == current?.stableKey -> vm.close()
+                            ch.stableKey == current?.stableKey && ch.playlistId == current?.playlistId -> vm.close()
                             settings.alwaysExternalPlayer -> { if (!ExternalPlayer.open(context, ch.streamUrl, ch.name)) vm.showToast(t("No other video player is installed")) }
                             else -> { vm.tune(ch); if (!settings.stayOnList) vm.close() }
                         }
                     },
                     autoplayDelaySec = settings.autoplayDelaySec,
-                    onAutoplay = { ch -> if (ch.stableKey != current?.stableKey) vm.tune(ch) },
+                    onAutoplay = { ch -> if (ch.stableKey != current?.stableKey || ch.playlistId != current?.playlistId) vm.tune(ch) },
                     onRail = { entry ->
                         when (entry) {
                             RailEntry.Search -> { vm.close(); nav.push(Screen.Search) }
