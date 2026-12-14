@@ -19,7 +19,3 @@ keystore.properties
 # Agent scratch and planning notes (kept on the maintainer's machine only)
 .superpowers/
 docs/superpowers/
-
-# Apple aerial videos (personal testing only, never committed): list, root certs and network config
-app/src/main/assets/aerials.json
-app/src/main/res/raw/apple_root_ca*.cer

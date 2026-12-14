@@ -4,6 +4,14 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.12 — 2026-12-14
+
+> **Experimental (pre-release).** This build streams Apple's aerial videos for the radio background. Apple owns those videos; use it for personal testing only. Not for the stable channel or any store release.
+
+### Added
+- **Radio background video**: a silent scenery video plays behind the Radio screen while a station plays, with a dark layer so the controls stay readable. Videos are picked at random (day 07-19, night otherwise), never the same twice in a row; if one fails to load the radio keeps playing and another is tried, and after 5 failures in a row the plain background stays. The player is released when the radio stops, you leave the screen or the app goes to the background. Turn it off in Settings → Appearance → Background video.
+- The video list is Apple's aerials list from Aerial for Windows (MIT), taken via cookedzera/aura-tv, plus Apple's three public root certificates, trusted for `sylvan.apple.com` only. The videos themselves are streamed from Apple, never stored.
+
 ## 0.9.11 — 2026-12-13
 
 ### Changed
