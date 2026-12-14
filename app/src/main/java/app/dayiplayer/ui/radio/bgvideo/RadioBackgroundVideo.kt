@@ -72,8 +72,12 @@ internal fun RadioBackgroundVideo(stationKey: String?, skipTick: Int, modifier: 
                 }
             }
             DisposableEffect(player) { onDispose { player.release() } }
+            // The view is built once, so the player must be (re)bound in update: with only the factory the view kept the first,
+            // already released player and froze on its last frame whenever the next video came (skip key, station change, end).
             AndroidView(
-                factory = { c -> PlayerView(c).apply { useController = false; resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM; this.player = player } },
+                factory = { c -> PlayerView(c).apply { useController = false; resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM } },
+                update = { view -> if (view.player !== player) view.player = player },
+                onRelease = { view -> view.player = null },
                 modifier = Modifier.fillMaxSize(),
             )
         }
