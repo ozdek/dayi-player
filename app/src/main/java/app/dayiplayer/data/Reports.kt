@@ -21,8 +21,11 @@ object Reports {
     /** The relay; empty until it runs, and then only Send logs (the share sheet) is offered. */
     const val RELAY = "https://dayiplayer-reports.santiyeci.workers.dev"
 
-    /** The relay in use (tests point it at their own server). */
-    @Volatile var relay: String = RELAY
+    /**
+     * The relay in use (tests point it at their own server). Unit tests under Robolectric (a "robolectric" device) never
+     * get the real one: a problem a test provokes on purpose was filed as a report from CI (14 Dec 2026).
+     */
+    @Volatile var relay: String = if (runCatching { Build.MANUFACTURER }.getOrNull() == "robolectric") "" else RELAY
 
     val available: Boolean get() = relay.isNotEmpty()
 
