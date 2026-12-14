@@ -232,7 +232,7 @@ fun PhoneHome() {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ChannelRow(
                             channel = ch,
-                            isPlaying = ch != null && ch.stableKey == current?.stableKey,
+                            isPlaying = ch != null && ch.stableKey == current?.stableKey && ch.playlistId == current?.playlistId,
                             isFavorite = ch != null && ch.stableKey in favorites,
                             info = info,
                             now = now,
@@ -241,7 +241,7 @@ fun PhoneHome() {
                             onClick = {
                                 ch ?: return@ChannelRow
                                 // Tapping the channel already playing goes fullscreen.
-                                if (ch.stableKey == current?.stableKey && playback.channelKey != null) fullscreen() else vm.tune(ch)
+                                if (ch.stableKey == current?.stableKey && ch.playlistId == current?.playlistId && playback.channelKey != null) fullscreen() else vm.tune(ch)
                             },
                             onLongClick = { ch?.let { sheet = SheetTarget(it.playlistId, it, category) } },
                             onLogoClick = { ch?.let { PhoneHomeView.showProgrammes(it) } },
