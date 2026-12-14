@@ -162,6 +162,13 @@ class ChannelRepository(
     suspend fun restoreGroup(playlistId: Long, saved: String?): Category =
         Category.restore(saved).let { if (it == Category.CatchUp && !db.channels().hasCatchup(playlistId).first()) Category.All else it }
 
+    /**
+     * The first group the viewer sees in [playlistId] (the groups' own order), or null when it has none. A playlist switch
+     * opens on it rather than on "All channels", which can be a list of 100,000 channels.
+     */
+    suspend fun firstGroup(playlistId: Long): String? =
+        db.channels().categories(playlistId).first().firstOrNull { it.name != null }?.name
+
     /** Channels of [category] in list order (ids only), for zapping and positions. */
     // With the setting on, the browsing lists show one row per channel (repeats play as extra sources): zapping skips the repeats too.
     private suspend fun orderedIds(playlistId: Long, category: Category): List<Long> {

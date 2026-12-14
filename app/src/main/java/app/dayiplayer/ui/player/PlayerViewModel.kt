@@ -256,10 +256,12 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
 
     fun switchPlaylist(id: Long) {
         viewModelScope.launch {
-            savedGroup = null
-            graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = null) }
+            // Opens on the new playlist's first group, not on "All channels" (a list of 100,000 channels in some playlists).
+            val first = repo.firstGroup(id)
+            savedGroup = first
+            graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = first) }
             if (graph.settings.settings.first().updateOnSwitch) graph.appScope.launch { graph.playlists.sync(id).collect { } }
-            _category.value = graph.settings.settings.first().let { if (it.openPlaylistOn == app.dayiplayer.data.OpenOn.FAVORITES || it.favoritesOnly) Category.Favorites else Category.All }
+            _category.value = graph.settings.settings.first().let { if (it.openPlaylistOn == app.dayiplayer.data.OpenOn.FAVORITES || it.favoritesOnly) Category.Favorites else Category.restore(first) }
             // The old channel keeps playing and no channel of the new playlist starts until the viewer
             // picks one; the screen then opens the channel list.
             ensurePlaying(autoplay = false)

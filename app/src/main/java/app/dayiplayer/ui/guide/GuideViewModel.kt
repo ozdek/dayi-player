@@ -167,7 +167,10 @@ class GuideViewModel(private val graph: AppGraph) : ViewModel() {
         _category.value = Category.All
         savedGroup = Category.remember(Category.All)
         viewModelScope.launch {
-            graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = null) }
+            // Opens on the new playlist's first group, not on "All channels" (a list of 100,000 channels in some playlists).
+            val first = repo.firstGroup(id)
+            savedGroup = first
+            graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = first) }
             app.dayiplayer.data.EventLog.note("Guide", "playlist $id saved as active")
             open()
             if (graph.settings.settings.first().let { it.openPlaylistOn == app.dayiplayer.data.OpenOn.FAVORITES || it.favoritesOnly }) selectCategory(Category.Favorites)
