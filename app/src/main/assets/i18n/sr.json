@@ -1050,5 +1050,13 @@
 "Photos only": "Само фотографије",
 "Videos only": "Само видео снимци",
 "Decoder": "Dekoder",
-"Hardware (default)": "Hardverski (podrazumevano)"
+"Hardware (default)": "Hardverski (podrazumevano)",
+"Username (optional)": "Корисничко име (необавезно)",
+"Password (optional)": "Лозинка (необавезно)",
+"Switch to the channel when it starts": "Пребаци на канал када почне",
+"Switching in %s": "Пребацивање за %s",
+"TV guide font size": "ТВ водич: Величина фонта",
+"Same as the app": "Као у апликацији",
+"Time shown in the guide": "Време приказано у водичу",
+"Two pictures side by side": "Две слике једна поред друге"
 }

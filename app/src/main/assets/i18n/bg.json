@@ -1050,5 +1050,13 @@
 "Photos only": "Само снимки",
 "Videos only": "Само видеа",
 "Decoder": "Декодер",
-"Hardware (default)": "Хардуерен (по подразбиране)"
+"Hardware (default)": "Хардуерен (по подразбиране)",
+"Username (optional)": "Потребителско име (по избор)",
+"Password (optional)": "Парола (по избор)",
+"Switch to the channel when it starts": "Превключване към канала, когато започне",
+"Switching in %s": "Превключване след %s",
+"TV guide font size": "ТВ програма: Размер на шрифта",
+"Same as the app": "Като в приложението",
+"Time shown in the guide": "Време, показвано в програмата",
+"Two pictures side by side": "Две картини една до друга"
 }

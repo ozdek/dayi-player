@@ -1050,5 +1050,13 @@
 "Photos only": "Μόνο φωτογραφίες",
 "Videos only": "Μόνο βίντεο",
 "Decoder": "Αποκωδικοποιητής",
-"Hardware (default)": "Υλικό (προεπιλογή)"
+"Hardware (default)": "Υλικό (προεπιλογή)",
+"Username (optional)": "Όνομα χρήστη (προαιρετικά)",
+"Password (optional)": "Κωδικός πρόσβασης (προαιρετικά)",
+"Switch to the channel when it starts": "Μετάβαση στο κανάλι όταν ξεκινά",
+"Switching in %s": "Μετάβαση σε %s",
+"TV guide font size": "Οδηγός TV: Μέγεθος γραμματοσειράς",
+"Same as the app": "Όπως στην εφαρμογή",
+"Time shown in the guide": "Χρόνος που εμφανίζεται στον οδηγό",
+"Two pictures side by side": "Δύο εικόνες δίπλα δίπλα"
 }

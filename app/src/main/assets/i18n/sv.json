@@ -1046,5 +1046,13 @@
 "Photos only": "Endast bilder",
 "Videos only": "Endast videor",
 "Decoder": "Avkodare",
-"Hardware (default)": "Hårdvara (standard)"
+"Hardware (default)": "Hårdvara (standard)",
+"Username (optional)": "Användarnamn (valfritt)",
+"Password (optional)": "Lösenord (valfritt)",
+"Switch to the channel when it starts": "Byt till kanalen när det börjar",
+"Switching in %s": "Byter om %s",
+"TV guide font size": "TV-guide: Teckenstorlek",
+"Same as the app": "Som i appen",
+"Time shown in the guide": "Tid som visas i guiden",
+"Two pictures side by side": "Två bilder bredvid varandra"
 }

@@ -1092,5 +1092,13 @@
 "Custom": "Özel",
 "Custom User-Agent": "Özel User-Agent",
 "User-Agent": "User-Agent",
-"Chrome (mobile browser)": "Chrome (mobil tarayıcı)"
+"Chrome (mobile browser)": "Chrome (mobil tarayıcı)",
+"Username (optional)": "Kullanıcı adı (isteğe bağlı)",
+"Password (optional)": "Şifre (isteğe bağlı)",
+"Switch to the channel when it starts": "Başladığında kanala geç",
+"Switching in %s": "%s içinde geçilecek",
+"TV guide font size": "TV rehberi: Yazı boyutu",
+"Same as the app": "Uygulamadaki gibi",
+"Time shown in the guide": "Rehberde gösterilen süre",
+"Two pictures side by side": "Yan yana iki görüntü"
 }

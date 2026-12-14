@@ -1049,5 +1049,13 @@
 "Photos only": "Vain kuvat",
 "Videos only": "Vain videot",
 "Decoder": "Dekooderi",
-"Hardware (default)": "Laitteisto (oletus)"
+"Hardware (default)": "Laitteisto (oletus)",
+"Username (optional)": "Käyttäjänimi (valinnainen)",
+"Password (optional)": "Salasana (valinnainen)",
+"Switch to the channel when it starts": "Vaihda kanavalle, kun ohjelma alkaa",
+"Switching in %s": "Vaihto %s kuluttua",
+"TV guide font size": "TV-opas: Fonttikoko",
+"Same as the app": "Kuten sovelluksessa",
+"Time shown in the guide": "Oppaassa näytettävä aika",
+"Two pictures side by side": "Kaksi kuvaa vierekkäin"
 }

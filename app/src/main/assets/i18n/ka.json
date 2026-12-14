@@ -1050,5 +1050,13 @@
 "Photos only": "მხოლოდ ფოტოები",
 "Videos only": "მხოლოდ ვიდეოები",
 "Decoder": "დეკოდერი",
-"Hardware (default)": "აპარატული (ნაგულისხმევი)"
+"Hardware (default)": "აპარატული (ნაგულისხმევი)",
+"Username (optional)": "მომხმარებლის სახელი (არასავალდებულო)",
+"Password (optional)": "პაროლი (არასავალდებულო)",
+"Switch to the channel when it starts": "არხზე გადართვა, როცა დაიწყება",
+"Switching in %s": "გადართვა %s-ში",
+"TV guide font size": "ტელეგიდი: შრიფტის ზომა",
+"Same as the app": "როგორც აპში",
+"Time shown in the guide": "გიდში ნაჩვენები დრო",
+"Two pictures side by side": "ორი სურათი გვერდიგვერდ"
 }

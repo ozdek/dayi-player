@@ -1048,5 +1048,13 @@
 "Photos only": "Tikai foto",
 "Videos only": "Tikai video",
 "Decoder": "Dekodētājs",
-"Hardware (default)": "Aparatūras (noklusējums)"
+"Hardware (default)": "Aparatūras (noklusējums)",
+"Username (optional)": "Lietotājvārds (nav obligāts)",
+"Password (optional)": "Parole (nav obligāts)",
+"Switch to the channel when it starts": "Pārslēgties uz kanālu, kad tas sākas",
+"Switching in %s": "Pārslēgšana pēc %s",
+"TV guide font size": "TV programma: Fonta lielums",
+"Same as the app": "Kā lietotnē",
+"Time shown in the guide": "Ceļvedī rādītais laiks",
+"Two pictures side by side": "Divi attēli blakus"
 }

@@ -1048,5 +1048,13 @@
 "Show in Scenery": "காட்சியில் காட்டு",
 "Photos and videos": "புகைப்படங்களும் வீடியோக்களும்",
 "Photos only": "புகைப்படங்கள் மட்டும்",
-"Videos only": "வீடியோக்கள் மட்டும்"
+"Videos only": "வீடியோக்கள் மட்டும்",
+"Username (optional)": "பயனர்பெயர் (விருப்பத்தேர்வு)",
+"Password (optional)": "கடவுச்சொல் (விருப்பத்தேர்வு)",
+"Switch to the channel when it starts": "தொடங்கும்போது சேனலுக்கு மாறு",
+"Switching in %s": "%s இல் மாறும்",
+"TV guide font size": "டிவி வழிகாட்டி: எழுத்து அளவு",
+"Same as the app": "ஆப்பில் உள்ளது போல",
+"Time shown in the guide": "வழிகாட்டியில் காட்டப்படும் நேரம்",
+"Two pictures side by side": "அருகருகே இரண்டு படங்கள்"
 }

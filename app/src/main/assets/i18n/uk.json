@@ -1050,5 +1050,13 @@
 "Photos only": "Лише фото",
 "Videos only": "Лише відео",
 "Decoder": "Декодер",
-"Hardware (default)": "Апаратний (за замовчуванням)"
+"Hardware (default)": "Апаратний (за замовчуванням)",
+"Username (optional)": "Ім’я користувача (необов'язково)",
+"Password (optional)": "Пароль (необов'язково)",
+"Switch to the channel when it starts": "Перемикати на канал, коли почнеться передача",
+"Switching in %s": "Перемикання через %s",
+"TV guide font size": "Телегід: Розмір шрифту",
+"Same as the app": "Як у застосунку",
+"Time shown in the guide": "Час, показаний у телегіді",
+"Two pictures side by side": "Дві картинки поруч"
 }

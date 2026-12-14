@@ -1049,5 +1049,13 @@
 "Photos only": "Jen fotky",
 "Videos only": "Jen videa",
 "Decoder": "Dekodér",
-"Hardware (default)": "Hardwarový (výchozí)"
+"Hardware (default)": "Hardwarový (výchozí)",
+"Username (optional)": "Uživatelské jméno (volitelné)",
+"Password (optional)": "Heslo (volitelné)",
+"Switch to the channel when it starts": "Přepnout na kanál, když pořad začne",
+"Switching in %s": "Přepnutí za %s",
+"TV guide font size": "TV průvodce: Velikost písma",
+"Same as the app": "Stejně jako aplikace",
+"Time shown in the guide": "Čas zobrazený v průvodci",
+"Two pictures side by side": "Dva obrazy vedle sebe"
 }

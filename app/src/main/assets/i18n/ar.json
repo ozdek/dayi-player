@@ -1057,5 +1057,13 @@
 "Photos only": "صور فقط",
 "Videos only": "فيديوهات فقط",
 "Decoder": "وحدة فك الترميز",
-"Hardware (default)": "العتاد (افتراضي)"
+"Hardware (default)": "العتاد (افتراضي)",
+"Username (optional)": "اسم المستخدم (اختياري)",
+"Password (optional)": "كلمة المرور (اختياري)",
+"Switch to the channel when it starts": "الانتقال إلى القناة عند بدء البرنامج",
+"Switching in %s": "التبديل خلال %s",
+"TV guide font size": "دليل التلفزيون: حجم الخط",
+"Same as the app": "مثل التطبيق",
+"Time shown in the guide": "المدة المعروضة في الدليل",
+"Two pictures side by side": "صورتان جنبًا إلى جنب"
 }

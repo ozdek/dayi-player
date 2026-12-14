@@ -1044,5 +1044,13 @@
 "Photos only": "Doar fotografii",
 "Videos only": "Doar videoclipuri",
 "Decoder": "Decodor",
-"Hardware (default)": "Hardware (implicit)"
+"Hardware (default)": "Hardware (implicit)",
+"Username (optional)": "Nume de utilizator (opțional)",
+"Password (optional)": "Parolă (opțional)",
+"Switch to the channel when it starts": "Comută pe canal când începe",
+"Switching in %s": "Comutare în %s",
+"TV guide font size": "Ghid TV: Dimensiunea fontului",
+"Same as the app": "Ca în aplicație",
+"Time shown in the guide": "Timp afișat în ghid",
+"Two pictures side by side": "Două imagini una lângă alta"
 }

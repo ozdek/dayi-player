@@ -1050,5 +1050,13 @@
 "Photos only": "Chỉ ảnh",
 "Videos only": "Chỉ video",
 "Decoder": "Bộ giải mã",
-"Hardware (default)": "Phần cứng (mặc định)"
+"Hardware (default)": "Phần cứng (mặc định)",
+"Username (optional)": "Tên người dùng (không bắt buộc)",
+"Password (optional)": "Mật khẩu (không bắt buộc)",
+"Switch to the channel when it starts": "Chuyển sang kênh khi chương trình bắt đầu",
+"Switching in %s": "Chuyển sau %s",
+"TV guide font size": "Lịch phát sóng: Cỡ chữ",
+"Same as the app": "Giống ứng dụng",
+"Time shown in the guide": "Thời gian hiển thị trong lịch",
+"Two pictures side by side": "Hai hình cạnh nhau"
 }

@@ -1049,5 +1049,13 @@
 "Photos only": "Tik nuotraukos",
 "Videos only": "Tik vaizdo įrašai",
 "Decoder": "Dekoderis",
-"Hardware (default)": "Aparatinis (numatytasis)"
+"Hardware (default)": "Aparatinis (numatytasis)",
+"Username (optional)": "Naudotojo vardas (neprivaloma)",
+"Password (optional)": "Slaptažodis (neprivaloma)",
+"Switch to the channel when it starts": "Perjungti į kanalą, kai prasidės",
+"Switching in %s": "Perjungiama po %s",
+"TV guide font size": "TV programa: Šrifto dydis",
+"Same as the app": "Kaip programėlėje",
+"Time shown in the guide": "Gide rodomas laikas",
+"Two pictures side by side": "Du vaizdai šalia vienas kito"
 }
