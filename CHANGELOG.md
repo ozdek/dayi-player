@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **The options screen (OK / Down) shows the real picture size and the Mb/s**, as the banner does when switching channels. The speed is now only measured while the banner or options are on screen.
+
 ## 0.9.26 — 2026-12-14
 
 ### Changed

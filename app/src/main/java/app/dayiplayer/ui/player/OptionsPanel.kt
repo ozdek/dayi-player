@@ -97,6 +97,9 @@ fun OptionsPanel(
     info: NowNext?,
     playback: PlaybackState,
     showNumber: Boolean,
+    /** Settings: the real size (1920×1080) in the badge, and the network speed text; as on the banner. */
+    pixels: Boolean = false,
+    speed: String? = null,
     requestInfo: (String) -> Unit,
     options: List<OptionItem>,
     focusTag: String,
@@ -139,7 +142,7 @@ fun OptionsPanel(
         contentAlignment = Alignment.BottomStart,
     ) {
         Column(Modifier.fillMaxWidth().padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-            channel?.let { ChannelInfo(it, info, playback, showNumber, now, source = source, inCatchup = inCatchup, number = number) }
+            channel?.let { ChannelInfo(it, info, playback, showNumber, now, source = source, inCatchup = inCatchup, number = number, pixels = pixels, speed = speed) }
             top()
             // Tiles are sized so a whole number fits the width: no tile is cut at the screen edge.
             BoxWithConstraints(Modifier.fillMaxWidth()) {
