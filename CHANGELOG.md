@@ -4,6 +4,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Network speed is shown in Mb/s (megabits)** instead of MB/s, converted from the bytes read (x8), not just relabelled.
+- **The info bar opened with an arrow key shows the speed (and picture size) at once**, the same as when switching channels, instead of starting empty for a second.
+
 ## 0.9.25 — 2026-12-14
 
 ### Changed

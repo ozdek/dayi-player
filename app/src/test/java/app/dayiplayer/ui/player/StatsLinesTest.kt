@@ -10,8 +10,8 @@ class StatsLinesTest {
 
     @Test
     fun connectionLineCarriesTheMegabyteSpeed() {
-        val lines = statsLines(stats, "3.1 MB/s").toMap()
-        assertEquals("25.0 Mbps · 3.1 MB/s", lines.getValue("Connection"))
+        val lines = statsLines(stats, "3.1 Mb/s").toMap()
+        assertEquals("25.0 Mbps · 3.1 Mb/s", lines.getValue("Connection"))
     }
 
     @Test
@@ -22,7 +22,7 @@ class StatsLinesTest {
 
     @Test
     fun speedAloneStillFillsAnUnknownBandwidth() {
-        assertEquals("1.0 MB/s", statsLines(PlaybackStats(), "1.0 MB/s").toMap().getValue("Connection"))
+        assertEquals("1.0 Mb/s", statsLines(PlaybackStats(), "1.0 Mb/s").toMap().getValue("Connection"))
         assertEquals("—", statsLines(PlaybackStats()).toMap().getValue("Connection"))
     }
 }

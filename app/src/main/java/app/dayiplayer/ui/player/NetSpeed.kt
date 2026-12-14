@@ -26,8 +26,8 @@ class SpeedSmoother(private val weight: Double = 0.3) {
     }
 }
 
-/** "5.2 MB/s" (megabytes, 1 MB = 1,000,000 bytes). */
-fun speedText(bytesPerSecond: Double): String = tf("%s MB/s", "%.1f".format(bytesPerSecond / 1_000_000.0))
+/** "41.6 Mb/s" (megabits, 1 Mb = 1,000,000 bits, so 8 bits per byte read). */
+fun speedText(bytesPerSecond: Double): String = tf("%s Mb/s", "%.1f".format(bytesPerSecond * 8 / 1_000_000.0))
 
 /** The text for the player's network speed readout, refreshed about once a second; null when switched off. */
 @Composable

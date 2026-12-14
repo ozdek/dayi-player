@@ -147,7 +147,7 @@ data class AppSettings(
     val showClock: Boolean = true,
     /** The info bar's picture badge shows the real size (1920×1080) instead of 720p / 1080p / 4K. */
     val showPixelResolution: Boolean = false,
-    /** Network use in MB/s while playing (films and series, and the live info bar). */
+    /** Network use in Mb/s while playing (films and series, and the live info bar). */
     val showNetworkSpeed: Boolean = true,
     val bannerTimeoutMs: Int = 4_000,
     val lastChannelKey: String? = null,
