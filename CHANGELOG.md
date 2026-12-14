@@ -10,6 +10,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Changed
 - **Radio background video**: the dark layer in front of the video is gone, so the video shows at its full brightness and colour.
+- **QR / phone entry for more key and secret fields**: the QR code and phone entry now also cover more key and secret fields in Settings (PR #68).
 
 ## 0.9.15 — 2026-12-14
 
