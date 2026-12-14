@@ -34,14 +34,16 @@ fun speedText(bytesPerSecond: Double): String = tf("%s Mb/s", "%.1f".format(byte
 fun rememberNetSpeed(engine: PlaybackEngine, enabled: Boolean): String? {
     var text by remember(engine, enabled) { mutableStateOf<String?>(null) }
     if (!enabled) return null
-    LaunchedEffect(engine) {
+    LaunchedEffect(engine, enabled) {
         val smoother = SpeedSmoother()
         var at = System.nanoTime()
+        smoother.add(engine.networkBytes(), 0.0)
+        delay(400) // a first reading soon after the info line opens
         while (true) {
-            delay(1_000)
             val now = System.nanoTime()
             text = speedText(smoother.add(engine.networkBytes(), (now - at) / 1e9))
             at = now
+            delay(1_000)
         }
     }
     return text
