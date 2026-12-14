@@ -4,6 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.23 — 2026-12-14
+
+### Changed
+- The event diary now records each step of switching playlist in the guide and each focus step in the groups column, so a report shows where it gets stuck.
+
 ## 0.9.22 — 2026-12-14
 
 ### Changed
