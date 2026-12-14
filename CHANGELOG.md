@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Radio background video**: a new video starts by itself when you change the station (it no longer waits for a key press). In full screen, up, down and right start a new video; only left brings the radio list back.
+
 ## 0.9.16 — 2026-12-14
 
 > **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
