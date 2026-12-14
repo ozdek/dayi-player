@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Remote buttons → "Programme details"**: a new action that opens the guide's programme details window (title, time, description, cast) for the programme on air, from fullscreen. Back closes it.
+
 ## 0.9.15 — 2026-12-14
 
 ### Changed
