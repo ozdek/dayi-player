@@ -32,16 +32,21 @@ class SettingsTest {
             sportsBestQuality && homeWatchNext && filmSpeed && downloads
         val fresh = SettingsStore.forFile(File(context.filesDir, "settings-on-${System.nanoTime()}.preferences_pb"))
         assertTrue("a new install", fresh.settings.first().allOn())
+        assertTrue("reports are on in a new install", fresh.settings.first().autoCrashReports)
 
         val earlier = SettingsStore.forFile(File(context.filesDir, "settings-old-${System.nanoTime()}.preferences_pb"))
         // An earlier Dayi Player saved every setting, these as off.
         earlier.importRaw(
             listOf("search_favorites_first", "show_catchup_group", "plain_channel_names", "loose_guide_match", "sports_best_quality",
-                "home_watch_next", "film_speed", "downloads").associateWith { false } + mapOf("tunneling" to false),
+                "home_watch_next", "film_speed", "downloads", "auto_crash_reports").associateWith { false } + mapOf("tunneling" to false),
         )
         earlier.turnOnNewDefaults()
         assertTrue("turned on once", earlier.settings.first().allOn())
         assertFalse("other settings stay", earlier.settings.first().tunneling)
+        assertTrue("automatic reports are turned on once", earlier.settings.first().autoCrashReports)
+        earlier.update { it.copy(autoCrashReports = false) } // the viewer turns reports off
+        earlier.turnOnNewDefaults()
+        assertFalse("an off after that stays off", earlier.settings.first().autoCrashReports)
         earlier.update { it.copy(downloads = false) } // the viewer turns one off again
         earlier.turnOnNewDefaults()
         assertFalse("not turned on twice", earlier.settings.first().downloads)

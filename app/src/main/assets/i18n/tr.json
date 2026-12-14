@@ -216,6 +216,7 @@
 "Show playlist and group name in the info bar": "Bilgi çubuğunda oynatma listesi ve grup adını göster",
 "Animations": "Animasyonlar",
 "Background video": "Arka plan videosu",
+"On by default: when Dayi Player closes unexpectedly or notices a problem of its own, a report goes to the developer by itself (what played, errors, the app and device model; logins and links are taken out). Turn it off here at any time.": "Varsayılan olarak açık: Dayı Player beklenmedik şekilde kapanınca ya da kendi kaynaklı bir sorun fark edince geliştiriciye kendiliğinden bir rapor gider (ne oynadı, hatalar, uygulama ve cihaz modeli; girişler ve bağlantılar çıkarılır). İstediğin zaman buradan kapatabilirsin.",
 "A silent scenery video behind the radio while it plays.": "Radyo çalarken arka planda sessiz bir manzara videosu.",
 "Clock": "Saat",
 "Clock size": "Saat boyutu",

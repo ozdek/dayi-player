@@ -8,11 +8,12 @@ services you turn on yourself (film details, subtitles, sports scores).
 ## Reports to the developer
 
 To help fix bugs, you can send a report from **Settings → About → Send a report to the developer**, or after Dayı Player
-closed unexpectedly. Nothing is sent unless you choose to, or you turned on **Send crash and problem reports
-automatically** (off until you turn it on).
+closed unexpectedly. **Send crash and problem reports automatically** is **on by default** (since 0.9.19; installs from
+before that had it turned on once by the update). Turn it off in **Settings → About** at any time and nothing is sent
+unless you choose to send a report yourself.
 
-With that turned on, Dayı Player also sends a report by itself when it notices a problem that is its own to fix, such as a
-stream it can't decode or a broken search index, at most one such report a day. Problems on the provider's side (a
+While it is on, Dayı Player sends a report by itself when it closed unexpectedly, and when it notices a problem that is
+its own to fix, such as a stream it can't decode or a broken search index, at most one such problem report a day. Problems on the provider's side (a
 channel that is down, an account that is busy) are not sent.
 
 A report holds:

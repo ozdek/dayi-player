@@ -331,7 +331,8 @@ data class AppSettings(
     /** How far Left/Right (and the remote's rewind and fast-forward keys) skip in the archive, in seconds (GitHub #53). */
     val archiveSkipSec: Int = 10,
     /** A crash is sent to the developer by itself at the next start (Settings → About; off until the viewer turns it on). */
-    val autoCrashReports: Boolean = false,
+    /** Automatic crash and problem reports: on by default since 0.9.19 (a new install, and earlier ones once, see [turnOnNewDefaults]). */
+    val autoCrashReports: Boolean = true,
     /** "Set up later" was chosen on the first-run screen: with no playlist, Dayi Player opens on its home (Radio, Settings) instead of asking again. */
     val setupSkipped: Boolean = false,
     /** Household profiles (Settings → Profiles, off by default) and the one watching now. */
@@ -507,9 +508,13 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
      */
     suspend fun turnOnNewDefaults() {
         store.edit { p ->
-            if ((p[DEFAULTS_VERSION] ?: 0) >= 1) return@edit
-            for (key in listOf(SEARCH_FAVORITES_FIRST, SHOW_CATCHUP, PLAIN_NAMES, LOOSE_GUIDE, SPORTS_BEST_QUALITY, HOME_WATCH_NEXT, FILM_SPEED, DOWNLOADS)) p[key] = true
-            p[DEFAULTS_VERSION] = 1
+            val version = p[DEFAULTS_VERSION] ?: 0
+            if (version >= 2) return@edit
+            if (version < 1) for (key in listOf(SEARCH_FAVORITES_FIRST, SHOW_CATCHUP, PLAIN_NAMES, LOOSE_GUIDE, SPORTS_BEST_QUALITY, HOME_WATCH_NEXT, FILM_SPEED, DOWNLOADS)) p[key] = true
+            // Version 2 (0.9.19): automatic crash and problem reports on. An earlier install saved it as off with every other
+            // setting, so it can't be told from a deliberate "off"; it is turned on once, and an "off" after this stays off.
+            p[AUTO_CRASH_REPORTS] = true
+            p[DEFAULTS_VERSION] = 2
         }
     }
 
@@ -835,7 +840,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         liveRewind = p[LIVE_REWIND] ?: false,
         liveRewindMinutes = p[LIVE_REWIND_MIN] ?: 30,
         archiveSkipSec = p[ARCHIVE_SKIP] ?: 10,
-        autoCrashReports = p[AUTO_CRASH_REPORTS] ?: false,
+        autoCrashReports = p[AUTO_CRASH_REPORTS] ?: true,
         setupSkipped = p[SETUP_SKIPPED] ?: false,
         profiles = p[PROFILES] ?: false,
         activeProfileId = p[ACTIVE_PROFILE],
