@@ -123,6 +123,8 @@ jobs:
           v="${TAG#v}"
           flags=""
           [ "${{ steps.signing.outputs.throwaway }}" = "true" ] && flags="--prerelease"
+          # An interim main-APK-only build is a pre-release: never "latest", and the in-app updater skips it.
+          [ "${{ github.event.inputs.main_only }}" = "true" ] && flags="--prerelease"
           gh release view "$TAG" >/dev/null 2>&1 \
             && gh release edit "$TAG" --title "Dayı Player $v" --notes-file notes.md $flags \
             || gh release create "$TAG" --title "Dayı Player $v" --notes-file notes.md --verify-tag $flags
