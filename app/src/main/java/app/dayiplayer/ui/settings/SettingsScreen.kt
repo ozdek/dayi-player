@@ -1470,6 +1470,8 @@ private fun AppearanceSection() {
         ToggleRow(t("Two-line programme titles in the guide"), settings.twoLineTitles, { update { it.copy(twoLineTitles = !it.twoLineTitles) } }, tag = "setting_two_line_titles")
         ToggleRow(t("Show playlist and group name in the info bar"), settings.showPlaylistAndGroup, { update { it.copy(showPlaylistAndGroup = !it.showPlaylistAndGroup) } }, tag = "setting_show_source")
         SceneryLinks(settings.sceneryUrls, settings.pixabayKey, settings.pexelsKey, settings.sceneryKeywords, settings.sceneryMedia, { m -> update { it.copy(sceneryMedia = m) } }, { k -> update { it.copy(pixabayKey = k) } }, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
+        ToggleRow(t("Background video"), settings.radioBackgroundVideo, { update { it.copy(radioBackgroundVideo = !it.radioBackgroundVideo) } }, tag = "setting_radio_background_video")
+        Caption(t("A silent scenery video behind the radio while it plays."))
         ToggleRow(t("Animations"), settings.animations, { update { it.copy(animations = !it.animations) } }, tag = "setting_animations")
         ToggleRow(t("Loading spinner"), settings.loadingSpinner, { update { it.copy(loadingSpinner = !it.loadingSpinner) } }, tag = "setting_loading_spinner")
         Caption(t("The spinning wheel while a channel opens or changes."))

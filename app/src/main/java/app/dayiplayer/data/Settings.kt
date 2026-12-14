@@ -444,6 +444,8 @@ data class AppSettings(
     /** Guide time per guide channel (an imd-tv idea): "sourceId:xmltvId␟minutes" (␟ = ). */
     val guideOffsets: Set<String> = emptySet(),
     val animations: Boolean = true,
+    /** Silent scenery video behind the radio while it plays. */
+    val radioBackgroundVideo: Boolean = true,
     /** UI language tag, null = the TV's language. */
     val language: String? = null,
 ) {
@@ -693,6 +695,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[HOME_WATCH_NEXT] = next.homeWatchNext
             p[GUIDE_OFFSETS] = next.guideOffsets
             p[ANIMATIONS] = next.animations
+            p[RADIO_BG_VIDEO] = next.radioBackgroundVideo
             p.setOrRemove(LANGUAGE, next.language)
         }
     }
@@ -884,6 +887,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         homeWatchNext = p[HOME_WATCH_NEXT] ?: true,
         guideOffsets = p[GUIDE_OFFSETS] ?: emptySet(),
         animations = p[ANIMATIONS] ?: true,
+        radioBackgroundVideo = p[RADIO_BG_VIDEO] ?: true,
         language = p[LANGUAGE],
     )
 
@@ -1086,6 +1090,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val HOME_WATCH_NEXT = booleanPreferencesKey("home_watch_next")
         private val GUIDE_OFFSETS = stringSetPreferencesKey("guide_channel_offsets")
         private val ANIMATIONS = booleanPreferencesKey("animations")
+        private val RADIO_BG_VIDEO = booleanPreferencesKey("radio_background_video")
         private val LANGUAGE = stringPreferencesKey("language")
 
         fun create(context: Context): SettingsStore = forFile(context.preferencesDataStoreFile("settings"))
