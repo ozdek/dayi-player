@@ -738,7 +738,7 @@ class Media3Engine(
     /** True unless the viewer picked a fixed quality for this channel. */
     fun isAutoQuality(): Boolean = player.trackSelectionParameters.overrides.values.none { it.type == C.TRACK_TYPE_VIDEO }
 
-    /** Counts what the network data sources read (not local files), for the MB/s readout. */
+    /** Counts what the network data sources read (not local files), for the Mb/s readout. */
     private val loaded = java.util.concurrent.atomic.AtomicLong()
     private val byteCounter = object : androidx.media3.datasource.TransferListener {
         override fun onTransferInitializing(source: androidx.media3.datasource.DataSource, dataSpec: androidx.media3.datasource.DataSpec, isNetwork: Boolean) {}

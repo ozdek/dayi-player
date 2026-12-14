@@ -1577,7 +1577,7 @@ private fun AppearanceSection() {
         ToggleRow(t("Show channel numbers"), settings.showChannelNumbers, { update { it.copy(showChannelNumbers = !it.showChannelNumbers) } })
         ToggleRow(t("Show clock"), settings.showClock, { update { it.copy(showClock = !it.showClock) } })
         ToggleRow(t("Show the real picture size (1920×1080) in the info bar"), settings.showPixelResolution, { update { it.copy(showPixelResolution = !it.showPixelResolution) } }, tag = "setting_pixel_resolution")
-        ToggleRow(t("Show network speed (MB/s) while playing"), settings.showNetworkSpeed, { update { it.copy(showNetworkSpeed = !it.showNetworkSpeed) } }, tag = "setting_network_speed")
+        ToggleRow(t("Show network speed (Mb/s) while playing"), settings.showNetworkSpeed, { update { it.copy(showNetworkSpeed = !it.showNetworkSpeed) } }, tag = "setting_network_speed")
         val seconds = settings.bannerTimeoutMs / 1000
         FocusSurface(onClick = { update { it.copy(bannerTimeoutMs = nextBanner(it.bannerTimeoutMs)) } }, modifier = Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {

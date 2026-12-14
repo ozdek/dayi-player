@@ -28,6 +28,6 @@ class NetSpeedTest {
 
     @Test
     fun speedTextHasOneDecimal() {
-        assertTrue(speedText(5_240_000.0).let { it.startsWith("5") && it.endsWith("MB/s") })
+        assertTrue(speedText(5_240_000.0).let { it.startsWith("41.9") && it.endsWith("Mb/s") })
     }
 }

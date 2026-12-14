@@ -578,6 +578,9 @@ fun PlayerScreen() {
         val bannerPlace by androidx.compose.runtime.produceState<Int?>(null, bannerChannel?.id, category, fromOne) {
             value = bannerChannel?.takeIf { fromOne }?.let { vm.placeOf(category, it) }
         }
+        // Measured all the time, not only while the banner is up: a banner that opens on an arrow key then shows
+        // the speed at once, as it does when zapping, instead of starting from nothing for a second.
+        val bannerSpeed = rememberNetSpeed(engine, settings.showNetworkSpeed)
         when (val o = overlay) {
             Overlay.None -> Unit
             Overlay.Banner -> bannerChannel?.let {
@@ -594,7 +597,7 @@ fun PlayerScreen() {
                         inCatchup = catchup != null,
                         number = bannerPlace,
                         pixels = settings.showPixelResolution,
-                        speed = rememberNetSpeed(engine, settings.showNetworkSpeed),
+                        speed = bannerSpeed,
                     )
                 }
             }

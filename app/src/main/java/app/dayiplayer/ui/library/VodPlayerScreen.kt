@@ -109,7 +109,7 @@ fun VodPlayerScreen(item: VodPlay) {
     var controls by remember { mutableStateOf(true) }
     var touchedAt by remember { mutableLongStateOf(0L) }
     var picker by remember { mutableStateOf<String?>(null) }
-    // The same Stats overlay as live TV (top left), and the compact info bar (picture size, frame rate, sound, MB/s) with the controls.
+    // The same Stats overlay as live TV (top left), and the compact info bar (picture size, frame rate, sound, Mb/s) with the controls.
     var showStats by remember { mutableStateOf(false) }
     val netSpeed = rememberNetSpeed(engine, settings.showNetworkSpeed || showStats)
     val sleepMinutes by graph.player.sleepMinutes.collectAsStateWithLifecycle()
