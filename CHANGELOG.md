@@ -4,6 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.15 — 2026-12-14
+
+### Changed
+- **TVphile 1.2.4**: the Google Play build takes upstream's version label (1.2.4); no other change.
+
 ## 0.9.14 — 2026-12-14
 
 ### Changed
