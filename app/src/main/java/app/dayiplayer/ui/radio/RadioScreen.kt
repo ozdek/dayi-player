@@ -122,10 +122,11 @@ fun RadioScreen() {
     // With the setting on, each visualiser button is a toggle: pressing the one that is on turns it off, leaving the video alone.
     val videoMode = bgSetting.radioBackgroundVideo
     val shownEffect = if (!videoMode && effect < 0) 0 else effect
+    var videoSkip by remember { mutableIntStateOf(0) }
     val bgVideo = videoMode && engineState.isPlaying && current != null &&
         shownEffect != app.dayiplayer.ui.radio.calm.SCENERY_MODE && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
     Box(Modifier.fillMaxSize().background(Tokens.Background)) {
-    if (bgVideo) app.dayiplayer.ui.radio.bgvideo.RadioBackgroundVideo()
+    if (bgVideo) app.dayiplayer.ui.radio.bgvideo.RadioBackgroundVideo(current?.let { "${it.playlistId}:${it.stableKey}" }, videoSkip)
     Row(
         Modifier.fillMaxSize().padding(if (full) 0.dp else 32.dp)
             .then(if (full) Modifier
@@ -133,7 +134,11 @@ fun RadioScreen() {
                 .onPreviewKeyEvent {
                     if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
                         val scenery = effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE
+                        val next = it.key == androidx.compose.ui.input.key.Key.DirectionUp || it.key == androidx.compose.ui.input.key.Key.DirectionDown || it.key == androidx.compose.ui.input.key.Key.DirectionRight
                         when {
+                            // Background video: up, down and right start a new video; only left (or any other key) brings the radio menu back.
+                            bgVideo && next -> videoSkip++
+                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionRight -> steps.tryEmit(true)
                             scenery && it.key == androidx.compose.ui.input.key.Key.DirectionUp -> steps.tryEmit(true)
                             scenery && it.key == androidx.compose.ui.input.key.Key.DirectionDown -> steps.tryEmit(false)
                             else -> full = false // left (and any other key) brings the radio menu back
