@@ -8,6 +8,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Type any box with your phone (TV)**: when a text box has the focus, a small QR button appears beside it. Scan it, type on the phone's own keyboard and the text fills the box. Password and key boxes stay hidden on the phone too.
 
 ### Changed
+- **Radio background video**: a new video starts by itself when you change the station (it no longer waits for a key press). In full screen, up, down and right start a new video; only left brings the radio list back.
 - **Safer "Easier with your phone" link**: the code is now 6 letters and digits (no look-alikes), the TV listens only on its Wi-Fi or Ethernet address, the page takes only a few connections at a time and shuts for a minute after many wrong codes, and changes need a header that other websites' pages cannot send. Syncing between devices keeps its old 4-digit code so older versions still work. Ideas from reading aura-tv's phone link (MIT); no code was copied.
 
 ## 0.9.16 — 2026-12-14

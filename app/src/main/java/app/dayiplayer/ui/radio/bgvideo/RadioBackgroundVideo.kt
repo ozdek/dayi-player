@@ -28,15 +28,26 @@ import java.util.Calendar
  * Silent scenery video behind the radio screen, shown as it is (no dimming layer). The player is
  * created only while this is in the composition (the caller shows it while the radio plays, the screen is in front and the
  * app is in the foreground) and is released as soon as it leaves. It takes no audio focus and has volume 0.
+ * A new video also starts when the station changes or [skipTick] changes.
  * A video that fails is replaced after a few seconds; after [BackgroundVideos.MAX_FAILURES] failures in a row it stops
  * trying and shows the plain background, and the radio plays on either way.
  */
 @Composable
-internal fun RadioBackgroundVideo(modifier: Modifier = Modifier) {
+internal fun RadioBackgroundVideo(stationKey: String?, skipTick: Int, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val picker = remember { BackgroundVideoPicker(BackgroundVideos.source(context).load(), { Calendar.getInstance().get(Calendar.HOUR_OF_DAY) }) }
     var current by remember { mutableStateOf(picker.next()) }
     var failures by remember { mutableIntStateOf(0) }
+    // A new video starts by itself when the station changes (no key press needed) and when [skipTick] is bumped (Next video).
+    var lastStation by remember { mutableStateOf(stationKey) }
+    var lastSkip by remember { mutableIntStateOf(skipTick) }
+    LaunchedEffect(stationKey, skipTick) {
+        if (stationKey != lastStation || skipTick != lastSkip) {
+            lastStation = stationKey; lastSkip = skipTick
+            failures = 0
+            current = picker.next()
+        }
+    }
     // A failed video is replaced after a pause; a finished one right away.
     var retryTick by remember { mutableIntStateOf(0) }
     LaunchedEffect(retryTick) {
