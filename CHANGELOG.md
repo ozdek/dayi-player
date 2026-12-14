@@ -6,8 +6,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## 0.9.20 — 2026-12-14
 
-> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
-
 ### Fixed
 - **The playing channel no longer stops when you open another playlist** (left-left / back-left in the guide, or the next/previous playlist key in full screen). The old channel and the preview keep playing until you pick a channel from the new list.
 
@@ -16,22 +14,16 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## 0.9.19 — 2026-12-14
 
-> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
-
 ### Changed
 - **Report relay address fixed and its rate limit deployed**: reports now go to the deployed relay (the address in the app was wrong).
 - **Automatic crash and problem reports are on by default.** A new install has "Send crash and problem reports automatically" turned on, and an earlier install has it turned on once by this update (it saved the setting as off with every other setting, so a deliberate "off" from before can't be told apart). Turn it off in Settings → About and it stays off. PRIVACY.md and the text under the switch say so.
 
 ## 0.9.18 — 2026-12-14
 
-> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
-
 ### Fixed
 - **Radio background video froze** when a new video was due (up/right in full screen, a station change, or the end of a video): the video view stayed attached to the previous, released player. A new video now shows right away.
 
 ## 0.9.17 — 2026-12-14
-
-> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
 
 ### Added
 - **Type any box with your phone (TV)**: when a text box has the focus, a small QR button appears beside it. Scan it, type on the phone's own keyboard and the text fills the box. Password and key boxes stay hidden on the phone too.
@@ -41,8 +33,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Safer "Easier with your phone" link**: the code is now 6 letters and digits (no look-alikes), the TV listens only on its Wi-Fi or Ethernet address, the page takes only a few connections at a time and shuts for a minute after many wrong codes, and changes need a header that other websites' pages cannot send. Syncing between devices keeps its old 4-digit code so older versions still work. Ideas from reading aura-tv's phone link (MIT); no code was copied.
 
 ## 0.9.16 — 2026-12-14
-
-> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
 
 ### Added
 - **Remote buttons → "Programme details"**: a new action that opens the guide's programme details window (title, time, description, cast) for the programme on air, from fullscreen. Back closes it.
@@ -63,14 +53,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## 0.9.13 — 2026-12-14
 
-> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
-
 ### Changed
 - **Radio with the background video on**: only the video shows at first. Spectrum, Bars, Oscilloscope, VU Meter and Scenery are toggles: press one to show it over the video, press it again to switch it off, so Full screen can show either the video alone or with a visualiser. With the setting off nothing changes.
 
 ## 0.9.12 — 2026-12-14
-
-> **Experimental (pre-release).** This build streams Apple's aerial videos for the radio background. Apple owns those videos; use it for personal testing only. Not for the stable channel or any store release.
 
 ### Added
 - **Radio background video**: a silent scenery video plays behind the Radio screen while a station plays, with a dark layer so the controls stay readable. Videos are picked at random (day 07-19, night otherwise), never the same twice in a row; if one fails to load the radio keeps playing and another is tried, and after 5 failures in a row the plain background stays. The player is released when the radio stops, you leave the screen or the app goes to the background. Turn it off in Settings → Appearance → Background video.
