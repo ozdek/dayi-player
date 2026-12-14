@@ -21,6 +21,7 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
         app.dayiplayer.ui.I18n.current
         app.dayiplayer.data.Logs.keepCrashes(this)
         app.dayiplayer.data.EventLog.init(this)
+        app.dayiplayer.data.MainThreadWatchdog().start()
         graph = AppGraph(this)
         // Owner (0.7.7): useful features on by default, also for earlier installs, once.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { graph.settings.turnOnNewDefaults() }
