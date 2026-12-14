@@ -260,9 +260,8 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
             graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = null) }
             if (graph.settings.settings.first().updateOnSwitch) graph.appScope.launch { graph.playlists.sync(id).collect { } }
             _category.value = graph.settings.settings.first().let { if (it.openPlaylistOn == app.dayiplayer.data.OpenOn.FAVORITES || it.favoritesOnly) Category.Favorites else Category.All }
-            // Playback stops (the old channel is not in this list) and no channel of the new playlist starts
-            // until the viewer picks one; the screen then opens the channel list.
-            controller.stop()
+            // The old channel keeps playing and no channel of the new playlist starts until the viewer
+            // picks one; the screen then opens the channel list.
             ensurePlaying(autoplay = false)
         }
     }
