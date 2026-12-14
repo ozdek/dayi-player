@@ -6,6 +6,13 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## 0.9.14 — 2026-12-14
 
+> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
+
+### Changed
+- **Radio background video**: the dark layer in front of the video is gone, so the video shows at its full brightness and colour.
+
+## 0.9.14 — 2026-12-14
+
 ### Changed
 - **Upstream Tiviate 0.9.1** merged (TV guide fixes for long programmes, same-Wi-Fi sync, ".m3u8" crash, archive links with a token, Live button on the progress bar, reminders that switch channel, Global favorites in your own order, filter in Manage groups, TV guide font size, multi-view with two pictures, Stalker username/password, guide preview quality, Reload in Option cards, and more). See upstream's CHANGELOG for the full list. The database moves to version 10 (favorites gain a `globalPosition` column).
 
