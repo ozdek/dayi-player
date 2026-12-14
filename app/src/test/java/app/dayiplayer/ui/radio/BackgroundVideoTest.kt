@@ -9,8 +9,11 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlin.random.Random
 
+@RunWith(AndroidJUnit4::class) // Robolectric: org.json is a stub in plain JVM unit tests
 class BackgroundVideoTest {
     private val day = BackgroundVideo("https://sylvan.apple.com/d.mov", false)
     private val night = BackgroundVideo("https://sylvan.apple.com/n.mov", true)
