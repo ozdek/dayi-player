@@ -34,13 +34,24 @@ class EventLog(private val dir: File, private val maxBytes: Long = 300_000L) {
 
         fun init(context: Context) { current = EventLog(context.filesDir) }
 
+        /**
+         * Lines are written by one background thread, in order: a line per focus step or key press on the main thread
+         * meant a file write each time, slow on a TV box's storage.
+         */
+        private val writer = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "dayi-diary").apply { isDaemon = true } }
+
         /** Writes down what happened, in the app's diary and the system log. */
         fun note(area: String, message: String) {
             android.util.Log.i("Dayi Player", "$area: $message")
-            current?.add(area, message)
+            val log = current ?: return
+            runCatching { writer.execute { log.add(area, message) } }
         }
 
-        fun text(): String = current?.text().orEmpty()
+        /** The diary, after the lines still waiting to be written (at most a moment). */
+        fun text(): String {
+            runCatching { writer.submit {}.get(2, java.util.concurrent.TimeUnit.SECONDS) }
+            return current?.text().orEmpty()
+        }
 
         /** Where [problem] reports go (set at start: sent when the viewer turned automatic reports on). */
         @Volatile var onProblem: ((String) -> Unit)? = null
