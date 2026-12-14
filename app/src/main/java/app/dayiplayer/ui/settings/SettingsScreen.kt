@@ -1653,6 +1653,7 @@ private fun AboutSection() {
                 t("Send crash and problem reports automatically"), settings.autoCrashReports,
                 { scope.launch { graph.settings.update { it.copy(autoCrashReports = !it.autoCrashReports) } } }, tag = "setting_auto_crash_reports",
             )
+            Caption(t("On by default: when Dayi Player closes unexpectedly or notices a problem of its own, a report goes to the developer by itself (what played, errors, the app and device model; logins and links are taken out). Turn it off here at any time."))
         }
         Heading(t("Legal"))
         Caption(t("Dayi Player is a player only. It does not provide, host or store any channels, playlists or streams."))

@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Automatic crash and problem reports are on by default.** A new install has "Send crash and problem reports automatically" turned on, and an earlier install has it turned on once by this update (it saved the setting as off with every other setting, so a deliberate "off" from before can't be told apart). Turn it off in Settings → About and it stays off. PRIVACY.md and the text under the switch say so.
+
 ## 0.9.18 — 2026-12-14
 
 > **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
