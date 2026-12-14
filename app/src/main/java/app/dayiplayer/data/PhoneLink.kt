@@ -40,6 +40,9 @@ class PhoneLink(
     /** The one box of a [Form.TEXT] page: [label] above it, [secret] for a password or key, [hint] as its placeholder. */
     data class TextField(val label: String = "", val secret: Boolean = false, val hint: String = "")
 
+    /** SYNC keeps the 4-digit code and plain posts that older versions of the app send. */
+    private val legacy = form == Form.SYNC
+
     private val random = SecureRandom()
     private val _code = MutableStateFlow(newCode())
     val code: StateFlow<String> = _code
@@ -50,9 +53,6 @@ class PhoneLink(
     private val totalWrong = AtomicInteger()
     @Volatile private var lockedUntil = 0L
     private val busy = AtomicInteger()
-
-    /** SYNC keeps the 4-digit code and plain posts that older versions of the app send. */
-    private val legacy = form == Form.SYNC
 
     /**
      * Starts listening (first free port of 8765–8775) on [host], by default the TV's Wi-Fi or Ethernet address, so a VPN
