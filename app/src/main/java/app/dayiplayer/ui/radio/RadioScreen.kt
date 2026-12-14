@@ -82,7 +82,8 @@ fun RadioScreen() {
     }
     var stations by remember { mutableStateOf<List<ChannelEntity>?>(null) }
     val current by graph.player.current.collectAsStateWithLifecycle()
-    var effect by remember { mutableIntStateOf(0) }
+    // -1 = none: with the background video on, only the video shows until a visualiser (or Scenery) is switched on.
+    var effect by remember { mutableIntStateOf(-1) }
     // Second tab: the radio-browser.info directory (country, search words, page by page).
     var tab by remember { mutableIntStateOf(0) }
     var country by remember { mutableStateOf("TR") }
@@ -118,9 +119,9 @@ fun RadioScreen() {
     val bgSetting by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-    // With the setting on, the visualisers are not offered: the page is the video (-1) or Scenery.
+    // With the setting on, each visualiser button is a toggle: pressing the one that is on turns it off, leaving the video alone.
     val videoMode = bgSetting.radioBackgroundVideo
-    val shownEffect = if (videoMode && effect != app.dayiplayer.ui.radio.calm.SCENERY_MODE) -1 else effect
+    val shownEffect = if (!videoMode && effect < 0) 0 else effect
     val bgVideo = videoMode && engineState.isPlaying && current != null &&
         shownEffect != app.dayiplayer.ui.radio.calm.SCENERY_MODE && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
     Box(Modifier.fillMaxSize().background(Tokens.Background)) {
@@ -202,20 +203,15 @@ fun RadioScreen() {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
                     app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, saved.sceneryMedia, Modifier.fillMaxSize(), controls = !full,
                         onFullScreen = { full = true }, fullScreenFocus = fullButton, steps = steps)
-                } else if (shownEffect >= 0) app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize(), transparent = bgVideo)
+                } else if (shownEffect >= 0) app.dayiplayer.ui.radio.calm.CalmVisualizer(shownEffect, Modifier.fillMaxSize(), transparent = bgVideo)
             }
             if (!full) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
                 // On Scenery the button sits beside Pin, over the picture.
                 if (effect != app.dayiplayer.ui.radio.calm.SCENERY_MODE) FocusSurface(onClick = { full = true }, modifier = Modifier.focusRequester(fullButton)) {
                     Text("⛶  " + t("Full screen"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                 }
-                if (videoMode) listOf(0 to t("Background video"), app.dayiplayer.ui.radio.calm.SCENERY_MODE to t("Scenery")).forEach { (i, n) ->
-                    val on = if (i == app.dayiplayer.ui.radio.calm.SCENERY_MODE) shownEffect == i else shownEffect == -1
-                    FocusSurface(onClick = { effect = i }, container = if (on) Tokens.Selected else Tokens.Surface) {
-                        Text(n, color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
-                    }
-                } else app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
-                    FocusSurface(onClick = { effect = i }, container = if (i == effect) Tokens.Selected else Tokens.Surface) {
+                app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
+                    FocusSurface(onClick = { effect = if (videoMode && i == shownEffect) -1 else i }, container = if (i == shownEffect) Tokens.Selected else Tokens.Surface) {
                         Text(t(n), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                     }
                 }
