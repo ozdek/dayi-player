@@ -89,6 +89,7 @@ class GuideViewModel(private val graph: AppGraph) : ViewModel() {
             // Guide about to run out (provider publishes day by day): fetch it again in the background.
             graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { graph.playlists.refreshGuideIfRunningOut(pid) }
             _ready.value = true
+            app.dayiplayer.data.EventLog.note("Guide", "playlist $pid open, first row $initialRow")
         }
     }
 
@@ -161,11 +162,13 @@ class GuideViewModel(private val graph: AppGraph) : ViewModel() {
 
     /** Shows another playlist: the old channel keeps playing and nothing of the new list starts until the viewer picks a channel. */
     fun switchPlaylist(id: Long) {
+        app.dayiplayer.data.EventLog.note("Guide", "switching to playlist $id")
         // At once, before anything can save the old playlist's group for the new one.
         _category.value = Category.All
         savedGroup = Category.remember(Category.All)
         viewModelScope.launch {
             graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = null) }
+            app.dayiplayer.data.EventLog.note("Guide", "playlist $id saved as active")
             open()
             if (graph.settings.settings.first().let { it.openPlaylistOn == app.dayiplayer.data.OpenOn.FAVORITES || it.favoritesOnly }) selectCategory(Category.Favorites)
         }
