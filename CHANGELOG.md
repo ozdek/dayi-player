@@ -4,6 +4,13 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.21 — 2026-12-14
+
+### Fixed
+- **App froze after switching playlist** on a large list: the logo prefetch read the whole playlist and held the database for over a minute. It now reads only the first 600 channels.
+- Channels with the same key in two playlists are told apart, so picking one after switching playlist plays it instead of counting as already playing.
+
+
 ## 0.9.20 — 2026-12-14
 
 ### Fixed
