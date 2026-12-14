@@ -30,10 +30,17 @@ class MainThreadWatchdog(
         var reported = 0
         var reportedAt = 0L
         val ping = Runnable { lastAnswer = SystemClock.uptimeMillis() }
+        var lastTurn = SystemClock.uptimeMillis()
         while (true) {
             main.post(ping)
             try { Thread.sleep(1_000L) } catch (_: InterruptedException) { return }
-            val silent = SystemClock.uptimeMillis() - lastAnswer
+            val turn = SystemClock.uptimeMillis()
+            // This thread slept far longer than a second: the whole process was frozen (a cached app, an emulator that was
+            // paused), not stuck. Report 24 showed an 8-minute "stall" that ended as the process was killed. Start counting again.
+            val overslept = turn - lastTurn > OVERSLEEP_MS
+            lastTurn = turn
+            if (overslept) { lastAnswer = turn; reported = 0; continue }
+            val silent = turn - lastAnswer
             if (silent < stallMs) { reported = 0; continue }
             // First dump at [stallMs], then again after 20 s of the same stall, at most three times.
             val now = SystemClock.uptimeMillis()
@@ -47,6 +54,7 @@ class MainThreadWatchdog(
 
     companion object {
         private const val MAX_FRAMES = 30
+        private const val OVERSLEEP_MS = 4_000L
         private const val MAX_CHARS = 8_000
 
         fun dump(): String {
