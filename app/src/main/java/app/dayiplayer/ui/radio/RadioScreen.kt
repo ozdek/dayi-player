@@ -112,8 +112,18 @@ fun RadioScreen() {
         stations = all.filter { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) }
     }
 
+    // Silent background video while a radio station plays: not on Scenery (it is its own picture), only with the screen in
+    // front (the player is released when it isn't), and only if the setting is on.
+    val engineState by graph.player.engine.state.collectAsStateWithLifecycle()
+    val bgSetting by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val bgVideo = bgSetting.radioBackgroundVideo && engineState.isPlaying && current != null &&
+        effect != app.dayiplayer.ui.radio.calm.SCENERY_MODE && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
+    Box(Modifier.fillMaxSize().background(Tokens.Background)) {
+    if (bgVideo) app.dayiplayer.ui.radio.bgvideo.RadioBackgroundVideo()
     Row(
-        Modifier.fillMaxSize().background(Tokens.Background).padding(if (full) 0.dp else 32.dp)
+        Modifier.fillMaxSize().padding(if (full) 0.dp else 32.dp)
             .then(if (full) Modifier
                 .focusRequester(fullFocus)
                 .onPreviewKeyEvent {
@@ -189,7 +199,7 @@ fun RadioScreen() {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
                     app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, saved.sceneryMedia, Modifier.fillMaxSize(), controls = !full,
                         onFullScreen = { full = true }, fullScreenFocus = fullButton, steps = steps)
-                } else app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize())
+                } else app.dayiplayer.ui.radio.calm.CalmVisualizer(effect, Modifier.fillMaxSize(), transparent = bgVideo)
             }
             if (!full) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
                 // On Scenery the button sits beside Pin, over the picture.
@@ -204,10 +214,8 @@ fun RadioScreen() {
             }
         }
     }
+    }
 }
-
-
-
 
 @Composable
 private fun StationRow(c: ChannelEntity, playing: Boolean, onPlay: () -> Unit) {

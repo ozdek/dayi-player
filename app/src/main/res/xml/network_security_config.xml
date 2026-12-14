@@ -6,4 +6,16 @@
             <certificates src="system" />
         </trust-anchors>
     </base-config>
+    <!-- Radio background video (personal testing only): Apple's aerial videos on sylvan.apple.com are signed by Apple's own
+         roots, which Android's system store lacks. Only that host (no subdomains) also trusts these three roots; certificate
+         checking stays on. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">sylvan.apple.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/apple_root_ca" />
+            <certificates src="@raw/apple_root_ca_g2" />
+            <certificates src="@raw/apple_root_ca_g3" />
+        </trust-anchors>
+    </domain-config>
 </network-security-config>

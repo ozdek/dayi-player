@@ -22,7 +22,7 @@ internal const val SCENERY_MODE = 4
  * moment sound plays; with no sound (stopped, buffering) or unreadable audio it breathes slowly instead, never going blank.
  */
 @Composable
-fun CalmVisualizer(mode: Int, modifier: Modifier = Modifier) {
+fun CalmVisualizer(mode: Int, modifier: Modifier = Modifier, transparent: Boolean = false) {
     val state = remember { CalmState() }
     var frame by remember { mutableLongStateOf(0L) }
     LaunchedEffect(Unit) {
@@ -30,7 +30,7 @@ fun CalmVisualizer(mode: Int, modifier: Modifier = Modifier) {
     }
     Canvas(modifier) {
         frame // redraw every frame
-        drawRect(CalmPalette.Background)
+        if (!transparent) drawRect(CalmPalette.Background) // transparent: the radio's background video shows through
         clipRect {
             when (mode) {
                 0 -> drawSpectrum(state)
