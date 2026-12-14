@@ -4,6 +4,13 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.13 — 2026-12-14
+
+> **Experimental (pre-release features).** Still streams Apple's aerial videos; personal testing only.
+
+### Changed
+- **Radio with the background video on**: only the video shows at first. Spectrum, Bars, Oscilloscope, VU Meter and Scenery are toggles: press one to show it over the video, press it again to switch it off, so Full screen can show either the video alone or with a visualiser. With the setting off nothing changes.
+
 ## 0.9.12 — 2026-12-14
 
 > **Experimental (pre-release).** This build streams Apple's aerial videos for the radio background. Apple owns those videos; use it for personal testing only. Not for the stable channel or any store release.
