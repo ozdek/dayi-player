@@ -247,7 +247,7 @@ internal fun Chip(label: String, selected: Boolean, tag: String, modifier: Modif
 /** A poster with its title under it; [newTag] marks a series with new episodes. [width] fixes its size in a row. */
 @Composable
 internal fun PosterCard(
-    title: String, poster: String?, tag: String, onFocus: (Boolean) -> Unit = {}, newTag: String? = null, width: Dp? = null, rank: Int? = null,
+    title: String, poster: String?, tag: String, onFocus: (Boolean) -> Unit = {}, newTag: String? = null, width: Dp? = null, rank: Int? = null, newLabel: String? = null,
     onClick: () -> Unit,
 ) {
     FocusSurface(
@@ -268,7 +268,7 @@ internal fun PosterCard(
                 // A series with episodes added since the viewer last watched or opened it.
                 if (newTag != null) {
                     Text(
-                        t("New episodes"),
+                        newLabel ?: t("New episodes"),
                         Modifier.align(Alignment.TopStart).padding(6.dp).background(Tokens.Cyan, Tokens.PillShape).padding(horizontal = 8.dp, vertical = 3.dp).testTag(newTag),
                         style = TextStyle(color = Tokens.Background, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold),
                     )

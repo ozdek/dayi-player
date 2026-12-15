@@ -337,6 +337,7 @@ private fun HomeRows(
     val resume by remember(pid) { graph.library.continueWatching(pid) }.collectAsStateWithLifecycle(emptyList())
     val recentDays by remember { graph.settings.settings.map { it.seriesRecentDays }.distinctUntilChanged() }.collectAsStateWithLifecycle(graph.settings.latest.seriesRecentDays)
     val recent by remember(pid, series, recentDays) { if (series) vod.recentSeries(pid, 20, if (recentDays > 0) System.currentTimeMillis() - recentDays * 86_400_000L else 0L) else vod.recentMovies(pid, 20) }.collectAsStateWithLifecycle(emptyList())
+    val topRated by remember(pid, series) { if (series) vod.topRatedSeries(pid, 20) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     val myList by remember(pid, series) { if (series) vod.markedSeries(pid, LibraryRepository.MY_LIST) else vod.markedMovies(pid, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(emptyList())
     val favorites by remember(pid, series) { if (series) vod.markedSeries(pid, LibraryRepository.FAVORITE) else vod.markedMovies(pid, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(emptyList())
     val categories by remember(pid, series) { if (series) vod.seriesCategories(pid) else vod.movieCategories(pid) }.collectAsStateWithLifecycle(null)
@@ -471,6 +472,7 @@ private fun HomeRows(
                         TitleRow(pid, t("Recently added"), "recent", recent, card, newEpisodes, highlight) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
                     }
                 }
+                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(pid, t("Top rated"), "toprated", topRated, card, newEpisodes, highlight, showAll = null) } }
                 if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(pid, t("My list"), "mylist", myList, card, newEpisodes, highlight, showAll = null) } }
                 if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(pid, t("Favorites"), "favorites", favorites, card, newEpisodes, highlight, showAll = null) } }
                 if (categories?.isEmpty() == true) item(key = "empty") { EmptyLibrary(pid, series) }
@@ -592,7 +594,9 @@ private fun TitleRow(
                     }
                     is SeriesEntity -> PosterCard(
                         item.name, item.cover, tag, { if (it) onHighlight(item) },
-                        newTag = item.seriesId.takeIf { it in newEpisodes }?.let { "library_new_$it" }, width = card, rank = if (ranked) i + 1 else null,
+                        newTag = item.seriesId.takeIf { it in newEpisodes }?.let { "library_new_$it" }
+                            ?: item.seriesId.takeIf { key == "recent" && (item.lastModified ?: 0L) >= System.currentTimeMillis() - 7 * 86_400_000L }?.let { "library_fresh_$it" },
+                        newLabel = if (item.seriesId in newEpisodes) null else t("New"), width = card, rank = if (ranked) i + 1 else null,
                     ) { nav.push(Screen.SeriesDetails(pid, item.seriesId)) }
                 }
             }
