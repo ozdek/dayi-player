@@ -92,6 +92,7 @@ fun PhonePanel(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(t("Easier with your phone"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+        val address = address
         if (address == null) {
             Text(t("Connect this TV to your Wi-Fi or network to send the details from a phone."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             return@Column
