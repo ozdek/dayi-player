@@ -1678,7 +1678,7 @@ private fun AboutSection() {
         Caption(t("You add your own subscription from your own provider, and you are responsible for having the right to watch it."))
         // Not in the Play build: naming another app there invites a trademark flag, and the lines above already say it.
         if (!BuildConfig.PLAY) Caption(t("Dayi Player is an independent project. It is not affiliated with TiviMate or any IPTV provider, and contains none of their code, images or text."))
-        Caption(t("No accounts, no ads and no tracking of what you watch: your logins stay on this device."))
+        Caption(t("No accounts, no ads and no tracking: your logins stay on this device."))
         Caption(
             t("Open-source components: AndroidX Media3 (ExoPlayer), Jetpack Compose & Compose for TV, Room, WorkManager, ") +
                 t("DataStore, Paging (Apache-2.0); OkHttp & Okio, Moshi (Apache-2.0); Coil (Apache-2.0); XZ for Java (0BSD); Kotlin (Apache-2.0); ") +
