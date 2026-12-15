@@ -40,6 +40,17 @@
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>
+        <!-- External players for "Open in another player" (Android 11+ hides other apps otherwise). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="http" />
+            <data android:mimeType="video/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+            <data android:mimeType="video/*" />
+        </intent>
     </queries>
 
     <!-- enableOnBackInvokedCallback=false: with targetSdk 36 (the Play build) Back would no longer reach
