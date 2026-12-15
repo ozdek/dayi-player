@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **No QR code on a TV box that is online** (report #35, Xiaomi Mi Box 3): the phone-entry address is now read from Android's own network information first (Wi-Fi, Ethernet, any non-VPN network), then from the interfaces, and any private or carrier-grade IPv4 address counts. The panel looks again every few seconds, so the QR code appears once the network is up. Reports now include a short "Network:" section (interfaces and the address found).
+
 ## 0.9.35 — 2026-12-15
 
 ### Fixed

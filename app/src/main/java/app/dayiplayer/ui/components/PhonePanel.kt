@@ -55,29 +55,44 @@ fun PhonePanel(
     text: PhoneLink.TextField = PhoneLink.TextField(),
 ) {
     val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
     val receive by rememberUpdatedState(onReceive)
     val ask by rememberUpdatedState(onAsk)
     var status by remember { mutableStateOf<String?>(null) }
     val link = remember(form) {
-        PhoneLink(form, onAsk = if (onAsk == null) null else { fields -> kotlinx.coroutines.runBlocking { ask?.invoke(fields) ?: "{}" } }, text = text) { fields ->
+        PhoneLink(form, onAsk = if (onAsk == null) null else { fields -> kotlinx.coroutines.runBlocking { ask?.invoke(fields) ?: "{}" } }, text = text, context = context) { fields ->
             scope.launch(Dispatchers.Main) {
                 status = t("Received from your phone.")
                 receive(fields)
             }
         }
     }
-    var running by remember { mutableStateOf(false) }
     DisposableEffect(link) {
-        running = link.start()
+        link.start()
         onDispose { link.stop() }
     }
     val code by link.code.collectAsState()
-    val address = remember(running) { if (running) link.address() else null }
+    // The network can come up after the panel opens (Ethernet or Wi-Fi still connecting): look again every few seconds.
+    var address by remember { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(link) {
+        while (true) {
+            val now = kotlinx.coroutines.withContext(Dispatchers.IO) {
+                if (link.address() != null && link.port != 0) link.address() else {
+                    // Not serving yet (no address when it opened): start again now that there may be one.
+                    link.stop()
+                    if (link.start()) link.address() else null
+                }
+            }
+            if (now != address) address = now
+            kotlinx.coroutines.delay(3_000)
+        }
+    }
     Column(
         modifier.background(Tokens.Surface, Tokens.SmallShape).padding(16.dp).testTag("phone_panel"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(t("Easier with your phone"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+        val address = address
         if (address == null) {
             Text(t("Connect this TV to your Wi-Fi or network to send the details from a phone."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             return@Column
