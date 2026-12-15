@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **The VLC engine no longer freezes the app when a channel is changed** (report #33): libVLC waits for the previous stream to close, which took seconds on a stalled connection and ran on the main thread. Its calls now run on their own thread.
+
 ## 0.9.32 — 2026-12-15
 
 ### Added
