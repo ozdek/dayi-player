@@ -4,6 +4,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.34 — 2026-12-15
+
 ### Added
 - **Series: "Recently added"**: a row on the Series home (also in the groups menu and the Show all chips) with the series the provider updated most recently, like the one for films. Settings → Other → Movies & Series can limit it to series updated in the last 7, 30 or 90 days. Series updated in the last 7 days there carry a **New** tag, and a **Top rated** row lists the series with the best provider rating.
 
