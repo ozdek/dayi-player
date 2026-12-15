@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **More in the event diary about how a picture plays** (for the reports of stuttering raw channels): when it started ("Started in 0.8 s"), a channel that has shown nothing 5 seconds after it was asked for, each time frames were dropped, and a line every 30 seconds and when a channel ends: the speed, frames shown and dropped, the gaps between frame timestamps (uneven or repeated ones), the decoder and the buffer.
+
 ## 0.9.28 — 2026-12-15
 
 ### Changed
