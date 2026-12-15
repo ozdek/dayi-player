@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- The diary line for a channel that shows nothing 5 seconds after it was asked for now also says what its video and sound decoders were given and gave back (in, out, skipped, dropped), to tell a decoder waiting for a keyframe from a stream that never reaches it.
+
 ## 0.9.31 — 2026-12-15
 
 ### Fixed

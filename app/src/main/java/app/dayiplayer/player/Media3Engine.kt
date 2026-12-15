@@ -788,9 +788,20 @@ class Media3Engine(
             val v = player.videoFormat
             app.dayiplayer.data.EventLog.note(
                 "Player", "Not playing ${NOT_STARTED_MS / 1000} s after it was asked for: $state, buffer ${player.totalBufferedDuration / 1000.0} s, " +
-                    "${"%.1f".format(Locale.US, (loaded.get() - startedBytes) * 8 / 1_000_000.0)} Mb read, video ${v?.let { "${codecName(it)} ${it.width}×${it.height}" } ?: "none yet"}, decoder ${videoDecoder ?: "none yet"}",
+                    "${"%.1f".format(Locale.US, (loaded.get() - startedBytes) * 8 / 1_000_000.0)} Mb read, video ${v?.let { "${codecName(it)} ${it.width}×${it.height}" } ?: "none yet"}, decoder ${videoDecoder ?: "none yet"}, " +
+                    "video ${counters(player.videoDecoderCounters)}, audio ${counters(player.audioDecoderCounters)}",
             )
         }
+    }
+
+    /**
+     * What a decoder was given and gave back: "in 480, out 0" says the decoder gets data and shows nothing (it waits for a
+     * keyframe or can't read the stream); "in 0" says no samples reach it (the stream reading); none: no decoder yet.
+     */
+    private fun counters(c: androidx.media3.exoplayer.DecoderCounters?): String {
+        if (c == null) return "no decoder"
+        c.ensureUpdated()
+        return "in ${c.queuedInputBufferCount}, out ${c.renderedOutputBufferCount}, skipped ${c.skippedInputBufferCount + c.skippedOutputBufferCount}, dropped ${c.droppedBufferCount + c.droppedInputBufferCount}, opened ${c.decoderInitCount}"
     }
 
     /** Each stall of a playing channel, one diary line (see [StallNotes]). */
