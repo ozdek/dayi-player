@@ -88,6 +88,17 @@ class StreamRecorder(
     private val clock: () -> Long = System::currentTimeMillis,
     private val pause: suspend (Long) -> Unit = { delay(it) },
 ) {
+    private val calls: MutableSet<okhttp3.Call> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    @Volatile private var aborted = false
+
+    /** Stops at once, even while a read is waiting for data that never comes: open requests are cancelled. */
+    fun abort() {
+        aborted = true
+        calls.toList().forEach { it.cancel() }
+    }
+
+    private fun checkAborted() { if (aborted) throw StoppedByViewer() }
+
     /**
      * Records [url] until [untilMs]. [open] creates the file once the format is known ("ts" or "mp4");
      * [onProgress] gets the bytes written so far. Returns the bytes written.
@@ -178,6 +189,7 @@ class StreamRecorder(
                     } finally {
                         r.close()
                     }
+                    checkAborted()
                     if (ended && (size < 0 || total >= size)) return total
                     if (total - before > RESET_AFTER_BYTES) failures = 0 // it was working: only drops in a row count
                 }
@@ -224,6 +236,7 @@ class StreamRecorder(
                         r.close()
                     }
                 }
+                checkAborted()
                 if (clock() >= untilMs) break
                 failures = if (got > RESET_AFTER_BYTES) 1 else failures + 1
                 if (failures > MAX_FAILURES) throw IOException("The stream kept stopping")
@@ -254,6 +267,7 @@ class StreamRecorder(
         try {
             while (true) {
                 coroutineContext.ensureActive()
+                checkAborted()
                 val media = Hls.media(text, playlistUrl)
                 if (media.encrypted) throw IOException("This stream is encrypted and can't be recorded")
                 val o = out ?: open(media.extension).also { o -> out = o; media.init?.let { total += copy(it, userAgent, headers, o) } }
@@ -261,6 +275,7 @@ class StreamRecorder(
                     if (segment.sequence <= lastSequence) continue
                     if (clock() >= untilMs) return total
                     total += runCatching { copy(segment.uri, userAgent, headers, o) }.getOrElse { 0L }
+                    checkAborted()
                     lastSequence = segment.sequence
                     onProgress(total)
                 }
@@ -285,8 +300,12 @@ class StreamRecorder(
 
     private fun get(url: String, userAgent: String, headers: Map<String, String>): Response {
         val request = Request.Builder().url(url).header("User-Agent", userAgent).apply { headers.forEach { (k, v) -> header(k, v) } }.build()
-        val response = http.newCall(request).execute()
+        checkAborted()
+        val call = http.newCall(request)
+        calls += call
+        val response = try { call.execute() } catch (e: IOException) { calls -= call; checkAborted(); throw e }
         if (!response.isSuccessful) {
+            calls -= call
             response.close()
             throw IOException("HTTP ${response.code}")
         }

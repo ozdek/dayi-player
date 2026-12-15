@@ -39,6 +39,7 @@ interface RecordingDao {
     @Query("SELECT * FROM recording WHERE id = :id") suspend fun get(id: Long): RecordingEntity?
     @Query("SELECT * FROM recording ORDER BY startMs DESC") fun observeAll(): Flow<List<RecordingEntity>>
     @Query("SELECT * FROM recording WHERE status IN ('scheduled', 'recording') ORDER BY startMs") fun observeActive(): Flow<List<RecordingEntity>>
+    @Query("SELECT * FROM recording WHERE status IN ('scheduled', 'recording')") suspend fun listActive(): List<RecordingEntity>
     @Query("UPDATE recording SET status = :status, error = :error WHERE id = :id") suspend fun setStatus(id: Long, status: String, error: String? = null)
     @Query("UPDATE recording SET path = :path, bytes = :bytes WHERE id = :id") suspend fun setFile(id: Long, path: String?, bytes: Long)
     @Query("DELETE FROM recording WHERE id = :id") suspend fun delete(id: Long)

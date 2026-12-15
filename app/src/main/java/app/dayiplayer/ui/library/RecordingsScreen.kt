@@ -49,6 +49,7 @@ fun RecordingsScreen() {
     val recordings by remember { graph.db.recordings().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val first = remember { FocusRequester() }
     LaunchedEffect(recordings.isNotEmpty()) { focusSoon(first) }
+    LaunchedEffect(Unit) { runCatching { Recordings.reconcile(context) } } // entries left "recording" by a killed app
 
     fun play(r: RecordingEntity) {
         val path = r.path ?: return
@@ -80,9 +81,7 @@ fun RecordingsScreen() {
                             RecordingStatus.RECORDING -> ActionButton(if (r.url != null) t("Stop download") else t("Stop recording"), { graph.appScope.launch { Recordings.stop(context, r.id) } }, firstModifier, tag = "recording_stop_$i")
                             RecordingStatus.SCHEDULED -> ActionButton(t("Cancel"), { graph.appScope.launch { Recordings.stop(context, r.id) } }, firstModifier, tag = "recording_cancel_$i")
                         }
-                        if (r.status != RecordingStatus.RECORDING) {
-                            ActionButton(t("Delete"), { graph.appScope.launch { Recordings.delete(context, r.id) } }, if (r.status == RecordingStatus.DONE || r.status == RecordingStatus.SCHEDULED) Modifier else firstModifier, tag = "recording_delete_$i", danger = true)
-                        }
+                        ActionButton(t("Delete"), { graph.appScope.launch { Recordings.delete(context, r.id) } }, if (r.status == RecordingStatus.DONE || r.status == RecordingStatus.SCHEDULED || r.status == RecordingStatus.RECORDING) Modifier else firstModifier, tag = "recording_delete_$i", danger = true)
                     }
                 }
             }
