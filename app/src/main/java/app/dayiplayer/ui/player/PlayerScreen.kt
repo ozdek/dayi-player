@@ -718,6 +718,7 @@ fun PlayerScreen() {
                     top = {
                         SeekBar(
                             engine, onUse = { lastInputAt = SystemClock.uptimeMillis() }, span = catchup?.let { it.startMs to it.stopMs },
+                            archiveSkipSec = settings.archiveSkipSec,
                             onLive = { vm.close(); ch?.let { graph.player.tune(it, playlist?.userAgent) } },
                         )
                     },
