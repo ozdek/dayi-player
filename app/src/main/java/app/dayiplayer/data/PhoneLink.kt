@@ -353,13 +353,22 @@ if (code) open();
             URLDecoder.decode(key, "UTF-8") to URLDecoder.decode(value, "UTF-8")
         }
 
-        /** The TV's address on the home network (Wi-Fi or Ethernet). */
+        /**
+         * The TV's address on the home network: any up, non-loopback IPv4 address (Wi-Fi, Ethernet, a USB or other adapter).
+         * A private (site-local) address on wlan/eth comes first; carrier-grade (100.64/10) or other public-looking ones
+         * still count, so a router with an unusual range doesn't leave the TV without a QR code. Link-local (169.254)
+         * is skipped: it means no DHCP answer.
+         */
         fun localAddress(): String? = runCatching {
             NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
-                .filter { it.isUp && !it.isLoopback && !it.isVirtual }
-                .sortedBy { if (it.name.startsWith("wlan") || it.name.startsWith("eth")) 0 else 1 }
-                .flatMap { it.inetAddresses.toList() }
-                .firstOrNull { it is Inet4Address && it.isSiteLocalAddress }?.hostAddress
+                .filter { runCatching { it.isUp && !it.isLoopback }.getOrDefault(false) }
+                .flatMap { nif -> nif.inetAddresses.toList().map { nif to it } }
+                .filter { (_, a) -> a is Inet4Address && !a.isLoopbackAddress && !a.isLinkLocalAddress && !a.isAnyLocalAddress }
+                .sortedBy { (nif, a) ->
+                    val named = nif.name.startsWith("wlan") || nif.name.startsWith("eth")
+                    (if (a.isSiteLocalAddress) 0 else 2) + (if (named) 0 else 1)
+                }
+                .firstOrNull()?.second?.hostAddress
         }.getOrNull()
     }
 }

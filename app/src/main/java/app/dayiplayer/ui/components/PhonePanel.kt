@@ -66,13 +66,26 @@ fun PhonePanel(
             }
         }
     }
-    var running by remember { mutableStateOf(false) }
     DisposableEffect(link) {
-        running = link.start()
+        link.start()
         onDispose { link.stop() }
     }
     val code by link.code.collectAsState()
-    val address = remember(running) { if (running) link.address() else null }
+    // The network can come up after the panel opens (Ethernet or Wi-Fi still connecting): look again every few seconds.
+    var address by remember { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(link) {
+        while (true) {
+            val now = kotlinx.coroutines.withContext(Dispatchers.IO) {
+                if (link.address() != null && link.port != 0) link.address() else {
+                    // Not serving yet (no address when it opened): start again now that there may be one.
+                    link.stop()
+                    if (link.start()) link.address() else null
+                }
+            }
+            if (now != address) address = now
+            kotlinx.coroutines.delay(3_000)
+        }
+    }
     Column(
         modifier.background(Tokens.Surface, Tokens.SmallShape).padding(16.dp).testTag("phone_panel"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
