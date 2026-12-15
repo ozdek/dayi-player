@@ -97,7 +97,9 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.ThemeState
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** The Movies or the Series tab, kept between visits; the phone's Movies and Series buttons pick it. */
@@ -333,7 +335,8 @@ private fun HomeRows(
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val vod = graph.db.vod()
     val resume by remember(pid) { graph.library.continueWatching(pid) }.collectAsStateWithLifecycle(emptyList())
-    val recent by remember(pid, series) { if (series) vod.recentSeries(pid, 20) else vod.recentMovies(pid, 20) }.collectAsStateWithLifecycle(emptyList())
+    val recentDays by remember { graph.settings.settings.map { it.seriesRecentDays }.distinctUntilChanged() }.collectAsStateWithLifecycle(graph.settings.latest.seriesRecentDays)
+    val recent by remember(pid, series, recentDays) { if (series) vod.recentSeries(pid, 20, if (recentDays > 0) System.currentTimeMillis() - recentDays * 86_400_000L else 0L) else vod.recentMovies(pid, 20) }.collectAsStateWithLifecycle(emptyList())
     val myList by remember(pid, series) { if (series) vod.markedSeries(pid, LibraryRepository.MY_LIST) else vod.markedMovies(pid, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(emptyList())
     val favorites by remember(pid, series) { if (series) vod.markedSeries(pid, LibraryRepository.FAVORITE) else vod.markedMovies(pid, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(emptyList())
     val categories by remember(pid, series) { if (series) vod.seriesCategories(pid) else vod.movieCategories(pid) }.collectAsStateWithLifecycle(null)
