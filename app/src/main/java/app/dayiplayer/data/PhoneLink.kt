@@ -376,6 +376,30 @@ if (code) open();
             }
         }.getOrNull()
 
+        /** For a report: what the TV's network looks like and which address phone entry would use (private addresses only). */
+        fun networkDiagnostics(context: android.content.Context): String = runCatching {
+            val out = StringBuilder("Phone entry address: ${localAddress(context) ?: "none"} (system: ${systemAddress(context) ?: "none"}, interfaces: ${interfaceAddress() ?: "none"})\n")
+            runCatching {
+                NetworkInterface.getNetworkInterfaces()?.toList().orEmpty().forEach { n ->
+                    out.append("  if ${n.name} up=${runCatching { n.isUp }.getOrNull()} loopback=${runCatching { n.isLoopback }.getOrNull()} ")
+                        .append(n.inetAddresses.toList().joinToString(" ") { it.hostAddress.orEmpty().substringBefore('%') }).append('\n')
+                }
+            }.onFailure { out.append("  interfaces failed: ${it.javaClass.simpleName}\n") }
+            runCatching {
+                val cm = context.getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+                cm.allNetworks.forEach { n ->
+                    val caps = cm.getNetworkCapabilities(n)
+                    val kinds = listOf("wifi" to android.net.NetworkCapabilities.TRANSPORT_WIFI, "ethernet" to android.net.NetworkCapabilities.TRANSPORT_ETHERNET,
+                        "cellular" to android.net.NetworkCapabilities.TRANSPORT_CELLULAR, "vpn" to android.net.NetworkCapabilities.TRANSPORT_VPN)
+                        .filter { caps?.hasTransport(it.second) == true }.joinToString("+") { it.first }
+                    val lp = cm.getLinkProperties(n)
+                    out.append("  net ${kinds.ifEmpty { "other" }} active=${n == cm.activeNetwork} ${lp?.interfaceName} ")
+                        .append(lp?.linkAddresses.orEmpty().joinToString(" ") { it.address.hostAddress.orEmpty().substringBefore('%') }).append('\n')
+                }
+            }.onFailure { out.append("  networks failed: ${it.javaClass.simpleName}\n") }
+            out.toString()
+        }.getOrDefault("network info failed\n")
+
         private fun interfaceAddress(): String? = runCatching {
             NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
                 .filter { runCatching { it.isUp && !it.isLoopback }.getOrDefault(false) }
