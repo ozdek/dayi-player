@@ -381,7 +381,7 @@ data class AppSettings(
     val favoritesOnly: Boolean = false,
     /** Search also lists films and series whose name matches. */
     val searchLibrary: Boolean = true,
-    /** Series "Recently added" row: only series the provider updated in the last N days; 0 = all (series without a date stay). */
+    /** Series "Recently added" row: only series the provider updated in the last N days; 0 = all. */
     val seriesRecentDays: Int = 0,
     /** After the PIN: 0 = locked again when Dayi Player leaves the screen, [UNLOCK_EVERY_TIME] = asked each time, else unlocked for this many minutes. */
     val unlockMinutes: Int = 0,
