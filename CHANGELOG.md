@@ -4,6 +4,25 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.37 — 2026-12-16
+
+This is the first stable release since 0.9.19; it brings together everything from the test builds 0.9.20 to 0.9.36.
+
+### Added
+- **Daily user count** (Settings → About, **on by default**, can be turned off): once a day Dayı Player sends an anonymous "in use today" ping, a random number made on the device plus the version, nothing else. It is used only to see how many people use Dayı Player each day. Details: [PRIVACY.md](PRIVACY.md).
+- **Player engine (Settings → Playback)**: ExoPlayer stays the default; choose VLC (libVLC 3.7) or Automatic (ExoPlayer first, VLC when it gives up on a channel). Protected (DRM) channels and Multi-view always use ExoPlayer; VLC has no live rewind or quality list. The APK grows by about 100 MB because libVLC is inside it; devices with x86 chips keep ExoPlayer only.
+- **Series: "Recently added"**: a row on the Series home with the series the provider updated most recently, like the one for films. Settings → Other → Movies & Series can limit it to the last 7, 30 or 90 days. Series updated in the last 7 days carry a **New** tag, and a **Top rated** row lists the series with the best provider rating.
+- **Choose an external player**: the player chooser is shown everywhere when "Always open channels in another player" is on (phone guide, phone home list, search results, the player's programme list).
+- **The seek line in the archive steps by the skip set in Settings** ("Skip with Left/Right in the archive").
+- A **Mb/s** network speed on the info bar and options screen, and a much fuller event diary (stalls, frame drops, decoder, playlist switching) for reports.
+
+### Fixed
+- **The playing channel no longer stops when you open another playlist**, and switching playlist opens on its first group instead of "All channels".
+- **App froze after switching playlist** on a large list (logo prefetch held the database); the VLC engine no longer freezes the app when a channel is changed.
+- **A recording that could neither be stopped nor deleted**: Stop cuts the connection at once, Delete works on a running recording, and entries left "recording" after the app was killed are settled.
+- **No QR code on a TV box that is online** (report #35): the phone-entry address is read from Android's network information first, and any private or carrier-grade IPv4 address counts.
+- The stall watchdog ignores a frozen process, so it no longer reports an hours-long "stall" that was not one.
+
 ## 0.9.36 — 2026-12-15
 
 ### Fixed
