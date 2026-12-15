@@ -11,6 +11,10 @@ To know how many people use Dayı Player, it counts installs once a day. **Count
 (Settings → About) is **on by default**, in every build, and you can turn it off at any time. A short notice shows the
 first time.
 
+The only purpose is to see how many people use Dayı Player each day, so the project can decide whether to go on. It is
+not for following anyone: nothing is collected beyond the random number, the version and the day, and nothing else will
+be added to the ping (no location, device model, channels or content).
+
 While it is on, Dayı Player sends at most one ping a day to the report relay, holding only a random number made on your
 device when you first used it (not your device ID, account or advertising ID) and the Dayı Player version. The relay
 keeps, for three days, only a daily hash of that number, which cannot be traced back to you or your device, and does
