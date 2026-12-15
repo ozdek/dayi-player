@@ -32,6 +32,8 @@ class PhoneLink(
     private val onAsk: ((Map<String, String>) -> String)? = null,
     /** For [Form.TEXT]: what the single box on the phone's page is called and whether it hides what is typed. */
     private val text: TextField = TextField(),
+    /** When given, the system's own idea of the active network is asked first (see [localAddress]). */
+    private val context: android.content.Context? = null,
     private val onReceive: (Map<String, String>) -> Unit,
 ) {
     /** SYNC: another device on the Wi-Fi syncs with this one (Settings → Sync); it has no page of its own. */
@@ -59,7 +61,7 @@ class PhoneLink(
      * or hotspot side of the TV never answers; on every interface only when the TV has no such address. False when no
      * port is free.
      */
-    fun start(host: String? = localAddress()): Boolean {
+    fun start(host: String? = localAddress(context)): Boolean {
         if (server != null) return true
         val at = host?.let { runCatching { InetAddress.getByName(it) }.getOrNull() }
         val ss = (8765..8775).firstNotNullOfOrNull { p -> runCatching { ServerSocket(p, 8, at) }.getOrNull() } ?: return false
@@ -85,7 +87,7 @@ class PhoneLink(
     }
 
     /** "http://192.168.1.9:8765", or null when the TV isn't on a network. */
-    fun address(): String? = localAddress()?.let { "http://$it:$port" }
+    fun address(): String? = localAddress(context)?.let { "http://$it:$port" }
 
     /** The address with the code, for the QR code (scanning fills the code in). */
     fun link(): String? = address()?.let { "$it/?code=${code.value}" }
@@ -359,7 +361,22 @@ if (code) open();
          * still count, so a router with an unusual range doesn't leave the TV without a QR code. Link-local (169.254)
          * is skipped: it means no DHCP answer.
          */
-        fun localAddress(): String? = runCatching {
+        fun localAddress(context: android.content.Context? = null): String? =
+            context?.let { systemAddress(it) } ?: interfaceAddress()
+
+        /** The IPv4 address of the network Android itself uses (Wi-Fi, Ethernet, anything), or null. */
+        private fun systemAddress(context: android.content.Context): String? = runCatching {
+            val cm = context.getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+            val networks = listOfNotNull(cm.activeNetwork) + cm.allNetworks.toList()
+            networks.firstNotNullOfOrNull { n ->
+                val caps = cm.getNetworkCapabilities(n)
+                if (caps?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN) == true) return@firstNotNullOfOrNull null
+                cm.getLinkProperties(n)?.linkAddresses.orEmpty().map { it.address }
+                    .firstOrNull { it is Inet4Address && !it.isLoopbackAddress && !it.isLinkLocalAddress }?.hostAddress
+            }
+        }.getOrNull()
+
+        private fun interfaceAddress(): String? = runCatching {
             NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
                 .filter { runCatching { it.isUp && !it.isLoopback }.getOrDefault(false) }
                 .flatMap { nif -> nif.inetAddresses.toList().map { nif to it } }

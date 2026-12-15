@@ -55,11 +55,12 @@ fun PhonePanel(
     text: PhoneLink.TextField = PhoneLink.TextField(),
 ) {
     val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
     val receive by rememberUpdatedState(onReceive)
     val ask by rememberUpdatedState(onAsk)
     var status by remember { mutableStateOf<String?>(null) }
     val link = remember(form) {
-        PhoneLink(form, onAsk = if (onAsk == null) null else { fields -> kotlinx.coroutines.runBlocking { ask?.invoke(fields) ?: "{}" } }, text = text) { fields ->
+        PhoneLink(form, onAsk = if (onAsk == null) null else { fields -> kotlinx.coroutines.runBlocking { ask?.invoke(fields) ?: "{}" } }, text = text, context = context) { fields ->
             scope.launch(Dispatchers.Main) {
                 status = t("Received from your phone.")
                 receive(fields)
