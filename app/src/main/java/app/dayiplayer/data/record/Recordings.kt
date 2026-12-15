@@ -88,6 +88,9 @@ object Recordings {
     /** Downloads in [DOWNLOAD_QUEUE] stopped by the viewer: each one ends at its next progress, and the queue goes on. */
     internal val stopping: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
+    /** The recorders at work, so Stop can cut a read that is waiting for data that never comes. */
+    internal val active: MutableMap<Long, StreamRecorder> = java.util.concurrent.ConcurrentHashMap()
+
     /** Queued downloads run one after another: providers often allow a single connection at a time. */
     private const val DOWNLOAD_QUEUE = "downloads"
 
@@ -128,23 +131,50 @@ object Recordings {
         return c.timeInMillis
     }
 
+    /** The status a stopped recording ends in: a recording keeps what it has, a download stopped halfway isn't done. */
+    private fun stoppedStatus(r: RecordingEntity) = if (r.status == RecordingStatus.RECORDING && r.bytes > 0 && r.url == null) RecordingStatus.DONE else RecordingStatus.CANCELLED
+
     /** Stops a recording that is running (the file is kept) or calls off one still to come. */
     suspend fun stop(context: Context, id: Long) {
         val graph = (context.applicationContext as DayiPlayerApp).graph
         val r = graph.db.recordings().get(id) ?: return
-        if (r.status == RecordingStatus.SCHEDULED) graph.db.recordings().setStatus(id, RecordingStatus.CANCELLED)
         stopping += id // a queued download ends at its next progress (cancelling its work would cancel the rest of the queue)
+        active[id]?.abort()
         WorkManager.getInstance(context).cancelUniqueWork(workName(id))
+        // Settled here too: a worker that is stuck, or gone (the app was killed), would leave it "recording" for ever.
+        if (r.status == RecordingStatus.SCHEDULED || r.status == RecordingStatus.RECORDING) graph.db.recordings().setStatus(id, stoppedStatus(r))
     }
 
-    /** Removes a recording and its file. */
+    /** Removes a recording and its file (a running one is stopped first). */
     suspend fun delete(context: Context, id: Long) {
         val graph = (context.applicationContext as DayiPlayerApp).graph
         val r = graph.db.recordings().get(id) ?: return
         stopping += id
+        active[id]?.abort()
         WorkManager.getInstance(context).cancelUniqueWork(workName(id))
         r.path?.let { runCatching { File(it).delete() } }
         graph.db.recordings().delete(id)
+    }
+
+    /**
+     * Entries that say "recording" or "scheduled" with no work behind them (the app was killed mid-recording,
+     * or the work was lost) are settled, so they can be deleted: a recording keeps what it has.
+     */
+    suspend fun reconcile(context: Context) {
+        val graph = (context.applicationContext as DayiPlayerApp).graph
+        val dao = graph.db.recordings()
+        val wm = WorkManager.getInstance(context)
+        for (r in dao.listActive()) {
+            if (r.id in active) continue
+            val works = withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { wm.getWorkInfosForUniqueWork(workName(r.id)).get() + wm.getWorkInfosByTag(workName(r.id)).get() }.getOrNull()
+            } ?: continue
+            if (works.any { !it.state.isFinished }) continue
+            dao.get(r.id)?.takeIf { it.status == RecordingStatus.RECORDING || it.status == RecordingStatus.SCHEDULED }?.let { cur ->
+                if (cur.status == RecordingStatus.RECORDING && cur.bytes > 0 && cur.url == null) dao.setStatus(r.id, RecordingStatus.DONE)
+                else dao.setStatus(r.id, RecordingStatus.FAILED, t("Recording failed"))
+            }
+        }
     }
 
     fun workName(id: Long) = "record:$id"
@@ -196,10 +226,13 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
                 val now = System.currentTimeMillis()
                 if (now - lastSaved > 5_000) { lastSaved = now; kotlinx.coroutines.runBlocking { dao.setFile(id, file?.path, total) } }
             }
+            val recorder = StreamRecorder(graph.http)
+            Recordings.active[id] = recorder
+            if (id in Recordings.stopping) throw StoppedByViewer()
             bytes = if (download != null) {
-                StreamRecorder(graph.http).download(download, playlist?.userAgent ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent, emptyMap(), open, onProgress)
+                recorder.download(download, playlist?.userAgent ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent, emptyMap(), open, onProgress)
             } else {
-                StreamRecorder(graph.http).record(
+                recorder.record(
                     url = channel!!.streamUrl,
                     userAgent = channel.userAgent ?: playlist?.userAgent ?: app.dayiplayer.data.stalker.StalkerLinks.userAgent(channel.streamUrl) ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent,
                     headers = buildMap { channel.referrer?.let { put("Referer", it) } },
@@ -225,6 +258,8 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
         } catch (e: Exception) {
             dao.setFile(id, file?.path, bytes)
             dao.setStatus(id, if (bytes > 0 && download == null) RecordingStatus.DONE else RecordingStatus.FAILED, e.message ?: t("Recording failed"))
+        } finally {
+            Recordings.active.remove(id)
         }
         return Result.success()
     }

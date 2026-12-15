@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **A recording that could neither be stopped nor deleted**: Stop now cuts the connection at once (it used to wait for the stream to send data), the entry is settled right away, and Delete is available on a running recording too. Entries left "recording" after the app was killed are settled when Recordings opens, so they can be deleted.
+
 ## 0.9.34 — 2026-12-15
 
 ### Added
