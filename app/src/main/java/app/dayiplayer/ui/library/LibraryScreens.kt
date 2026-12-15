@@ -108,7 +108,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                     }
                 }
                 item(key = "manage") { Chip(t("Manage groups"), false, "library_manage_groups") { nav.push(Screen.ManageLibraryGroups(pid, series)) } }
-                if (!series) item(key = "recent") { Chip(t("Recently added"), everything && sort == VodSort.NEWEST, "library_cat_recent") { everything = true; chosen = null; sort = VodSort.NEWEST } }
+                item(key = "recent") { Chip(t("Recently added"), everything && sort == VodSort.NEWEST, "library_cat_recent") { everything = true; chosen = null; sort = VodSort.NEWEST } }
                 items(categories, key = { "c:" + it.name }) { c ->
                     Chip("${c.name ?: t("Other")}  ${c.count}", !everything && chosen == c.name, "library_cat_${c.name}") { everything = false; chosen = c.name }
                 }

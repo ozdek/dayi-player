@@ -300,13 +300,13 @@ private fun LibraryDrawer(pid: Long, series: Boolean, onClose: () -> Unit) {
                 item(key = "manage") {
                     Entry(t("Manage groups"), null, "library_drawer_manage") { onClose(); nav.push(Screen.ManageLibraryGroups(pid, series)) }
                 }
-                if (!series) item(key = "recent") {
+                item(key = "recent") {
                     Entry(t("Recently added"), null, "library_drawer_recent", Modifier.focusRequester(first)) {
-                        onClose(); nav.push(Screen.LibraryAll(series = false, category = null, all = true, newest = true))
+                        onClose(); nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true))
                     }
                 }
                 itemsIndexed(categories, key = { _, c -> "c:" + c.name }) { i, c ->
-                    Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", if (series && i == 0) Modifier.focusRequester(first) else Modifier) {
+                    Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", Modifier) {
                         onClose(); nav.push(Screen.LibraryAll(series = series, category = c.name, all = false))
                     }
                 }
@@ -333,7 +333,7 @@ private fun HomeRows(
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val vod = graph.db.vod()
     val resume by remember(pid) { graph.library.continueWatching(pid) }.collectAsStateWithLifecycle(emptyList())
-    val recent by remember(pid, series) { if (series) flowOf(emptyList()) else vod.recentMovies(pid, 20) }.collectAsStateWithLifecycle(emptyList())
+    val recent by remember(pid, series) { if (series) vod.recentSeries(pid, 20) else vod.recentMovies(pid, 20) }.collectAsStateWithLifecycle(emptyList())
     val myList by remember(pid, series) { if (series) vod.markedSeries(pid, LibraryRepository.MY_LIST) else vod.markedMovies(pid, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(emptyList())
     val favorites by remember(pid, series) { if (series) vod.markedSeries(pid, LibraryRepository.FAVORITE) else vod.markedMovies(pid, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(emptyList())
     val categories by remember(pid, series) { if (series) vod.seriesCategories(pid) else vod.movieCategories(pid) }.collectAsStateWithLifecycle(null)
@@ -465,7 +465,7 @@ private fun HomeRows(
                 }
                 if (recent.isNotEmpty()) item(key = "recent") {
                     Box(Modifier.homeRow("recent")) {
-                        TitleRow(pid, t("Recently added"), "recent", recent, card, newEpisodes, highlight) { nav.push(Screen.LibraryAll(series = false, category = null, all = true, newest = true)) }
+                        TitleRow(pid, t("Recently added"), "recent", recent, card, newEpisodes, highlight) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
                     }
                 }
                 if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(pid, t("My list"), "mylist", myList, card, newEpisodes, highlight, showAll = null) } }

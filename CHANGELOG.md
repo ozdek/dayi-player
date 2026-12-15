@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Series: "Recently added"**: a row on the Series home (also in the groups menu and the Show all chips) with the series the provider updated most recently, like the one for films.
+
 ## 0.9.33 — 2026-12-15
 
 ### Fixed

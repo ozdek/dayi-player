@@ -35,7 +35,7 @@ sealed interface Screen {
     data object RemoteButtonSettings : Screen
     /** Movies & Series (Xtream accounts). */
     data object Library : Screen
-    /** A Movies & Series row in full: a group ([category]), every title ([all]) or the newest films first ([newest]). */
+    /** A Movies & Series row in full: a group ([category]), every title ([all]) or the newest films or series first ([newest]). */
     /** Someone from a title's cast (TMDB). */
     data class Person(val playlistId: Long, val personId: Long) : Screen
     data class LibraryAll(val series: Boolean, val category: String?, val all: Boolean, val newest: Boolean = false) : Screen
