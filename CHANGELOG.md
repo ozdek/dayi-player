@@ -4,6 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.31 — 2026-12-15
+
+### Fixed
+- **"Always open channels in another player" shows the player chooser everywhere**: the phone guide, the phone home list, search results and the player's programme list used to play the channel inside Dayı Player instead.
+
 ## 0.9.30 — 2026-12-15
 
 ### Fixed

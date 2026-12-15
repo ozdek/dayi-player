@@ -99,6 +99,7 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
     var details by remember { mutableStateOf<Pair<ChannelEntity, FocusBlock>?>(null) }
     fun watch(ch: ChannelEntity) {
         haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        if (app.dayiplayer.player.ExternalPlayer.handOffIfAlways(context, settings.alwaysExternalPlayer, ch.streamUrl, ch.name) { android.widget.Toast.makeText(context, t("No other video player is installed"), android.widget.Toast.LENGTH_SHORT).show() }) return
         vm.tune(ch)
         if (!embedded) nav.replaceAll(Screen.Player) // below the video: it plays right there
     }
