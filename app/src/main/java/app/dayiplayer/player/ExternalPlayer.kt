@@ -20,11 +20,18 @@ object ExternalPlayer {
         return true
     }
 
+    @Suppress("DEPRECATION")
+    private fun hasPlayer(context: Context, intent: Intent): Boolean =
+        context.packageManager.queryIntentActivities(intent, 0).any { it.activityInfo?.packageName != context.packageName }
+
     fun open(context: Context, url: String, title: String): Boolean {
         val intent = Intent(Intent.ACTION_VIEW)
             .setDataAndType(Uri.parse(url), "video/*")
             .putExtra("title", title)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // A chooser never throws ActivityNotFoundException (it shows "no apps" itself, or nothing at all on Android TV),
+        // so ask the system whether any player can take the stream before opening it.
+        if (!hasPlayer(context, intent)) return false
         return try {
             context.startActivity(Intent.createChooser(intent, title).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             handedOff = true

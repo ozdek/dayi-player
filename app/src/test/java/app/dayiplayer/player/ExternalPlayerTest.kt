@@ -22,9 +22,18 @@ class ExternalPlayerTest {
     }
 
     @Test
+    fun noInstalledPlayerWarnsInsteadOfOpeningNothing() {
+        var warned = false
+        assertTrue(ExternalPlayer.handOffIfAlways(app, true, "http://x/1.ts", "One") { warned = true })
+        assertTrue("warned", warned)
+        assertNull(shadowOf(app).nextStartedActivity)
+    }
+
+    @Test
     fun onShowsThePlayerChooser() {
-        val view = Intent(Intent.ACTION_VIEW)
-        shadowOf(app.packageManager).addResolveInfoForIntent(view.setDataAndType(android.net.Uri.parse("http://x/1.ts"), "video/*"), android.content.pm.ResolveInfo())
+        val view = Intent(Intent.ACTION_VIEW).setDataAndType(android.net.Uri.parse("http://x/1.ts"), "video/*")
+        val info = android.content.pm.ResolveInfo().apply { activityInfo = android.content.pm.ActivityInfo().apply { packageName = "org.videolan.vlc"; name = "Player" } }
+        shadowOf(app.packageManager).addResolveInfoForIntent(view, info)
         assertTrue(ExternalPlayer.handOffIfAlways(app, true, "http://x/1.ts", "One") { })
         val started = shadowOf(app).nextStartedActivity
         assertEquals(Intent.ACTION_CHOOSER, started.action)
