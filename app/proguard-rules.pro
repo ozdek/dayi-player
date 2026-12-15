@@ -8,3 +8,7 @@
 -keep class androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer {
     <init>(android.os.Handler, androidx.media3.exoplayer.audio.AudioRendererEventListener, androidx.media3.exoplayer.audio.AudioSink);
 }
+
+# libVLC (the optional VLC player engine): its native code calls back into these classes by name.
+-keep class org.videolan.libvlc.** { *; }
+-dontwarn org.videolan.**
