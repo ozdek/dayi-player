@@ -4,6 +4,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.28 — 2026-12-15
+
 ### Changed
 - **The event diary notes each stall of a playing channel**: how long it waited, how much was buffered when it began, the speed read meanwhile, the frames dropped and the decoder. A report of "the picture stutters" now shows whether it was the network, the buffer or the decoder.
 
