@@ -73,7 +73,7 @@ class VlcEngine(
         private set
 
     private val retryRunnable = Runnable { startCurrent(keepPlace = true) }
-    private val reconnector = Reconnector(
+    private val reconnector: Reconnector = Reconnector(
         watchdog,
         schedule = { delay, issue ->
             _state.update { it.copy(isBuffering = true, retrying = reconnector.attempt, notice = if (issue.longRetry) BUSY_NOTICE else null) }
