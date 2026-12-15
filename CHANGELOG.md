@@ -4,6 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.30 — 2026-12-15
+
+### Fixed
+- **The seek line in the archive steps by the skip set in Settings** ("Skip with Left/Right in the archive") instead of a fixed 10 seconds.
+
 ## 0.9.29 — 2026-12-15
 
 ### Changed
