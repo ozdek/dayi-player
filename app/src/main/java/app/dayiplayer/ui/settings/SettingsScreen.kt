@@ -1614,6 +1614,10 @@ private fun OtherSection() {
         ValueRow(t("Add a channel after watching for"), "${settings.recentDelaySec} s", "setting_recent_delay") {
             scope.launch { graph.settings.update { it.copy(recentDelaySec = listOf(3, 5, 10, 30).after(it.recentDelaySec)) } }
         }
+        Heading(t("Movies & Series"))
+        ValueRow(t("Series: Recently added shows updates from"), if (settings.seriesRecentDays == 0) t("All") else tf("The last %d days", settings.seriesRecentDays), "setting_series_recent_days") {
+            scope.launch { graph.settings.update { it.copy(seriesRecentDays = listOf(0, 7, 30, 90).after(it.seriesRecentDays)) } }
+        }
         ActionButton(if (done) t("History cleared") else t("Clear history"), {
             settings.activePlaylistId?.let { pid -> scope.launch { graph.playlists.clearHistory(pid); done = true } }
         }, tag = "clear_history")

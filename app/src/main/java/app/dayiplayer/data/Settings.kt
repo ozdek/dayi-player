@@ -381,6 +381,8 @@ data class AppSettings(
     val favoritesOnly: Boolean = false,
     /** Search also lists films and series whose name matches. */
     val searchLibrary: Boolean = true,
+    /** Series "Recently added" row: only series the provider updated in the last N days; 0 = all. */
+    val seriesRecentDays: Int = 0,
     /** After the PIN: 0 = locked again when Dayi Player leaves the screen, [UNLOCK_EVERY_TIME] = asked each time, else unlocked for this many minutes. */
     val unlockMinutes: Int = 0,
     /** Five wrong PINs in a row pause the PIN pad for a minute. */
@@ -678,6 +680,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[UPDATE_ON_SWITCH] = next.updateOnSwitch
             p[FAVORITES_ONLY] = next.favoritesOnly
             p[SEARCH_LIBRARY] = next.searchLibrary
+            p[SERIES_RECENT_DAYS] = next.seriesRecentDays
             p[UNLOCK_MINUTES] = next.unlockMinutes
             p[PIN_LOCKOUT] = next.pinLockout
             p.setOrRemove(UDP_PROXY, next.udpProxy)
@@ -875,6 +878,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         updateOnSwitch = p[UPDATE_ON_SWITCH] ?: false,
         favoritesOnly = p[FAVORITES_ONLY] ?: false,
         searchLibrary = p[SEARCH_LIBRARY] ?: true,
+        seriesRecentDays = p[SERIES_RECENT_DAYS] ?: 0,
         unlockMinutes = p[UNLOCK_MINUTES] ?: 0,
         pinLockout = p[PIN_LOCKOUT] ?: true,
         udpProxy = p[UDP_PROXY],
@@ -1083,6 +1087,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val UPDATE_ON_SWITCH = booleanPreferencesKey("update_on_switch")
         private val FAVORITES_ONLY = booleanPreferencesKey("favorites_only")
         private val SEARCH_LIBRARY = booleanPreferencesKey("search_library")
+        private val SERIES_RECENT_DAYS = intPreferencesKey("series_recent_days")
         private val UNLOCK_MINUTES = intPreferencesKey("unlock_minutes")
         private val PIN_LOCKOUT = booleanPreferencesKey("pin_lockout")
         private val UDP_PROXY = stringPreferencesKey("udp_proxy")

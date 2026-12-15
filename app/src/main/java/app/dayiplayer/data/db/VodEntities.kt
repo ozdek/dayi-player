@@ -192,6 +192,12 @@ interface VodDao {
     // --- Movies & Series home rows (each a few titles; a group's row asks only when it comes into view)
     @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND addedAt IS NOT NULL AND NOT $MOVIE_GROUP_HIDDEN ORDER BY addedAt DESC LIMIT :limit")
     fun recentMovies(playlistId: Long, limit: Int): Flow<List<MovieEntity>>
+    /** Series the provider updated most recently (its last-modified time), newest first. */
+    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND lastModified IS NOT NULL AND lastModified > 0 AND lastModified >= :since AND NOT $SERIES_GROUP_HIDDEN ORDER BY lastModified DESC LIMIT :limit")
+    fun recentSeries(playlistId: Long, limit: Int, since: Long = 0): Flow<List<SeriesEntity>>
+    /** Series with the best provider rating (a rating of 0 or none is left out). */
+    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND CAST(IFNULL(rating, 0) AS REAL) > 0 AND NOT $SERIES_GROUP_HIDDEN ORDER BY CAST(rating AS REAL) DESC, sortIndex LIMIT :limit")
+    fun topRatedSeries(playlistId: Long, limit: Int): Flow<List<SeriesEntity>>
     @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND category IS :category ORDER BY sortIndex LIMIT :limit")
     fun moviesIn(playlistId: Long, category: String?, limit: Int): Flow<List<MovieEntity>>
     @Query("SELECT * FROM series WHERE playlistId = :playlistId AND category IS :category ORDER BY sortIndex LIMIT :limit")
