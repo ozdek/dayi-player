@@ -224,6 +224,9 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
             graph.appScope.launch { graph.settings.update { it.copy(recentSearches = app.dayiplayer.data.rememberSearch(it.recentSearches, q)) } }
         }
         if (channel.stableKey == current?.stableKey && channel.playlistId == current?.playlistId) fullscreen()
+        else if (app.dayiplayer.player.ExternalPlayer.handOffIfAlways(context, graph.settings.latest.alwaysExternalPlayer, channel.streamUrl, channel.name) {
+            android.widget.Toast.makeText(context, t("No other video player is installed"), android.widget.Toast.LENGTH_SHORT).show()
+        }) Unit
         else graph.player.tune(channel, if (channel.playlistId == activePid) userAgent else playlistsById[channel.playlistId]?.userAgent)
     }
 

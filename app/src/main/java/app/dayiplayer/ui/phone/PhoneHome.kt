@@ -241,7 +241,8 @@ fun PhoneHome() {
                             onClick = {
                                 ch ?: return@ChannelRow
                                 // Tapping the channel already playing goes fullscreen.
-                                if (ch.stableKey == current?.stableKey && ch.playlistId == current?.playlistId && playback.channelKey != null) fullscreen() else vm.tune(ch)
+                                if (ch.stableKey == current?.stableKey && ch.playlistId == current?.playlistId && playback.channelKey != null) fullscreen()
+                                else if (!app.dayiplayer.player.ExternalPlayer.handOffIfAlways(context, settings.alwaysExternalPlayer, ch.streamUrl, ch.name) { vm.showToast(t("No other video player is installed")) }) vm.tune(ch)
                             },
                             onLongClick = { ch?.let { sheet = SheetTarget(it.playlistId, it, category) } },
                             onLogoClick = { ch?.let { PhoneHomeView.showProgrammes(it) } },
