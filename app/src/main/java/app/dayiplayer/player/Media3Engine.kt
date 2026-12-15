@@ -199,6 +199,8 @@ class Media3Engine(
 
         override fun onPlaybackStateChanged(playbackState: Int) {
             _state.update { it.copy(isBuffering = playbackState == Player.STATE_BUFFERING || handingOver) }
+            if (playbackState == Player.STATE_BUFFERING) stallNotes.onBufferingStart(stallReading())
+            else noteStallEnd()
             // Live TV never "ends": the provider closed the connection (or the HLS list ended), so reconnect
             // instead of leaving a frozen picture with no spinner.
             if (playbackState == Player.STATE_ENDED && request != null && pausedAtMs == null && onEnded?.invoke() != true) {
@@ -208,6 +210,7 @@ class Media3Engine(
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             if (isPlaying) {
+                stallNotes.onPlaying()
                 reconnector.onPlaying()
                 request?.let {
                     if (!it.played) {
@@ -428,6 +431,7 @@ class Media3Engine(
                 ?: 1L.takeIf { archiveSpan != null }
         // (A reconnecting archive stays where it was too: starting over would replay what was seen.)
         startCount++
+        stallNotes.reset()
         main.removeCallbacks(retryRunnable)
         reconnector.onStarted()
         // A player-side client: same pool as the app's, plus the catch-up end tag (see SealCatchupInterceptor).
@@ -750,6 +754,18 @@ class Media3Engine(
     }
 
     override fun networkBytes(): Long = loaded.get()
+
+    /** Each stall of a playing channel, one diary line (see [StallNotes]). */
+    private val stallNotes = StallNotes()
+
+    private fun stallReading() = StallNotes.Reading(
+        SystemClock.elapsedRealtime(), player.totalBufferedDuration, loaded.get(), player.videoDecoderCounters?.droppedBufferCount ?: 0,
+    )
+
+    private fun noteStallEnd() {
+        val v = player.videoFormat
+        stallNotes.onBufferingEnd(stallReading(), videoDecoder, v?.width ?: 0, v?.height ?: 0)?.let { app.dayiplayer.data.EventLog.note("Player", it) }
+    }
 
     /** The video decoder the player opened last (e.g. "c2.qti.avc.decoder", "OMX.google.h264.decoder"). */
     @Volatile private var videoDecoder: String? = null
