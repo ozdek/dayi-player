@@ -189,6 +189,7 @@ class Media3Engine(
             val p = player
             if (request != null && pausedAtMs == null) {
                 reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, p.playbackState == Player.STATE_BUFFERING, p.currentPosition)
+                if (p.isPlaying) noteWatch(force = false)
             }
             main.postDelayed(this, 1_000)
         }
@@ -211,6 +212,7 @@ class Media3Engine(
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             if (isPlaying) {
                 stallNotes.onPlaying()
+                watch.begin(SystemClock.elapsedRealtime(), loaded.get(), player.videoDecoderCounters?.droppedBufferCount ?: 0)
                 reconnector.onPlaying()
                 request?.let {
                     if (!it.played) {
@@ -221,6 +223,7 @@ class Media3Engine(
                             if (settings.matchRefreshRate) "refresh rate match" else null,
                         ).joinToString(", ")
                         app.dayiplayer.data.EventLog.note("Player", "Playing ${app.dayiplayer.data.Logs.archiveForm(it.url)}" + if (how.isEmpty()) "" else " ($how)")
+                        app.dayiplayer.data.EventLog.note("Player", "Started in ${"%.1f".format(Locale.US, (SystemClock.elapsedRealtime() - startedAtMs) / 1000.0)} s")
                         val film = player.isCurrentMediaItemSeekable && !player.isCurrentMediaItemLive && player.duration != C.TIME_UNSET
                         request = it.copy(played = true, film = film)
                     }
@@ -346,12 +349,16 @@ class Media3Engine(
                 // shortcut: tunnelled playback reports no frames here, so a TS stream's rate stays unknown with tunnelling on.
                 // Compatible video mode skips it (the picture then reads no rate off a TS stream), unless the refresh rate is matched.
                 if (!s.compatVideo || s.matchRefreshRate) setVideoFrameMetadataListener { presentationTimeUs, _, format, _ ->
+                    watch.onFrame(presentationTimeUs)
                     if (format.frameRate <= 0) frameRateMeter.onFrame(presentationTimeUs)?.let { fps ->
                         if (_state.value.frameRate != fps) _state.update { s -> s.copy(frameRate = fps) }
                     }
                 }
                 playWhenReady = true
                 addAnalyticsListener(object : androidx.media3.exoplayer.analytics.AnalyticsListener {
+                    override fun onDroppedVideoFrames(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
+                        if (watch.mayNoteDrop()) app.dayiplayer.data.EventLog.note("Player", "Dropped $droppedFrames frames in $elapsedMs ms (buffer ${player.totalBufferedDuration / 1000} s)")
+                    }
                     override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) { videoDecoder = decoderName }
                 })
                 addListener(listener)
@@ -430,8 +437,14 @@ class Media3Engine(
                 // default place is its live end, "now" (GitHub #16, EDEM). 1 ms, not 0: Media3 reads a start of 0 as "no start given".
                 ?: 1L.takeIf { archiveSpan != null }
         // (A reconnecting archive stays where it was too: starting over would replay what was seen.)
+        noteWatch(force = true) // the connection that ends here
         startCount++
         stallNotes.reset()
+        watch.reset()
+        startedAtMs = SystemClock.elapsedRealtime()
+        startedBytes = loaded.get()
+        main.removeCallbacks(notStarted)
+        main.postDelayed(notStarted, NOT_STARTED_MS)
         main.removeCallbacks(retryRunnable)
         reconnector.onStarted()
         // A player-side client: same pool as the app's, plus the catch-up end tag (see SealCatchupInterceptor).
@@ -755,6 +768,31 @@ class Media3Engine(
 
     override fun networkBytes(): Long = loaded.get()
 
+    /** What the picture did while it played (see [WatchStats]). */
+    private val watch = WatchStats()
+    private var startedAtMs = 0L
+    private var startedBytes = 0L
+
+    private fun noteWatch(force: Boolean) {
+        val v = player.videoFormat
+        watch.summary(
+            SystemClock.elapsedRealtime(), loaded.get(), player.videoDecoderCounters?.droppedBufferCount ?: 0,
+            player.totalBufferedDuration, videoDecoder, v?.width ?: 0, v?.height ?: 0, force,
+        )?.let { app.dayiplayer.data.EventLog.note("Player", it) }
+    }
+
+    /** A channel that has not shown a frame a few seconds after it was asked for (a 4K channel that never starts, report 25). */
+    private val notStarted = Runnable {
+        if (request != null && pausedAtMs == null && !player.isPlaying) {
+            val state = when (player.playbackState) { Player.STATE_IDLE -> "idle"; Player.STATE_BUFFERING -> "buffering"; Player.STATE_READY -> "ready"; else -> "ended" }
+            val v = player.videoFormat
+            app.dayiplayer.data.EventLog.note(
+                "Player", "Not playing ${NOT_STARTED_MS / 1000} s after it was asked for: $state, buffer ${player.totalBufferedDuration / 1000.0} s, " +
+                    "${"%.1f".format(Locale.US, (loaded.get() - startedBytes) * 8 / 1_000_000.0)} Mb read, video ${v?.let { "${codecName(it)} ${it.width}×${it.height}" } ?: "none yet"}, decoder ${videoDecoder ?: "none yet"}",
+            )
+        }
+    }
+
     /** Each stall of a playing channel, one diary line (see [StallNotes]). */
     private val stallNotes = StallNotes()
 
@@ -871,6 +909,7 @@ class Media3Engine(
         /** Live channels get a seek bar only when the provider keeps at least this much to rewind. */
         private const val MIN_REWIND_MS = 2 * 60_000L
         private const val LIVE_EDGE_MS = 10_000L
+        private const val NOT_STARTED_MS = 5_000L
         private const val BUSY_NOTICE = "Your account is busy on another device — waiting for it to free up…"
 
         private val EXTRACTORS = DefaultExtractorsFactory()

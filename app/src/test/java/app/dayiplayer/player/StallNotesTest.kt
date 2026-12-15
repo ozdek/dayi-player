@@ -48,3 +48,45 @@ class StallNotesTest {
         assertNull(n.onBufferingEnd(Reading(1_000, 0, 0, 0), null, 0, 0))
     }
 }
+
+class WatchStatsTest {
+
+    @Test
+    fun evenFramesGiveNoUnevenOrRepeated() {
+        val w = WatchStats(everyMs = 30_000)
+        w.begin(0, 0, 0)
+        (0 until 50).forEach { w.onFrame(it * 40_000L) }
+        val line = w.summary(30_000, 15_000_000, 3, 4_000, "c2.dec", 1920, 1080, force = false)!!
+        // 15 MB in 30 s = 4.0 Mb/s
+        assertEquals("Watched 30 s · 1920×1080 · c2.dec · 4.0 Mb/s · 50 frames shown, 3 dropped · frame gap avg 40.0 ms, max 40 ms · 0 uneven, 0 repeated stamps · buffer 4.0 s", line)
+    }
+
+    @Test
+    fun repeatedStampsAndUnevenGapsAreCounted() {
+        val w = WatchStats(everyMs = 1_000)
+        w.begin(0, 0, 0)
+        // 40, 40, then two frames with one stamp (0), then an 80 ms gap
+        listOf(0L, 40_000, 80_000, 80_000, 160_000).forEach { w.onFrame(it) }
+        val line = w.summary(2_000, 0, 0, 0, null, 0, 0, force = false)!!
+        assertEquals("Watched 2 s · 0.0 Mb/s · 5 frames shown, 0 dropped · frame gap avg 53.3 ms, max 80 ms · 1 uneven, 1 repeated stamps · buffer 0.0 s", line)
+    }
+
+    @Test
+    fun noLineBeforeItsTimeOrBeforeTheFirstFrame() {
+        val w = WatchStats(everyMs = 30_000)
+        assertNull(w.summary(40_000, 0, 0, 0, null, 0, 0, force = true)) // nothing began
+        w.begin(0, 0, 0)
+        assertNull(w.summary(10_000, 0, 0, 0, null, 0, 0, force = false))
+        assertNull(w.summary(2_000, 0, 0, 0, null, 0, 0, force = true)) // under 3 s: not worth a line
+        w.reset()
+        assertNull(w.summary(40_000, 0, 0, 0, null, 0, 0, force = true))
+    }
+
+    @Test
+    fun dropLinesAreCapped() {
+        val w = WatchStats(maxDropLines = 2)
+        assertEquals(listOf(true, true, false), List(3) { w.mayNoteDrop() })
+        w.reset()
+        assertEquals(true, w.mayNoteDrop())
+    }
+}
