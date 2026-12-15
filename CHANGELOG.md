@@ -4,6 +4,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.32 — 2026-12-15
+
 ### Added
 - **Player engine (Settings → Playback)**: ExoPlayer stays the default; choose VLC (libVLC 3.7) or Automatic (ExoPlayer first, VLC when it gives up on a channel). Protected (DRM) channels and Multi-view always use ExoPlayer; VLC has no live rewind or quality list. The APK grows by about 100 MB because libVLC is inside it; devices with x86 chips keep ExoPlayer only.
 
