@@ -32,4 +32,13 @@ class SeekBarTest {
         assertEquals("an archived programme", true, behindLive(SeekInfo(5_000, 3_600_000, false), archive = true))
         assertEquals("nothing to seek", false, behindLive(null, archive = false))
     }
+
+    @Test
+    fun archiveSeekLineUsesTheSetSkip() {
+        assertEquals("a press: the set minute", 60_000L, holdStepMs(0, archiveSkipSec = 60))
+        assertEquals(30_000L, holdStepMs(0, archiveSkipSec = 30))
+        assertEquals("never smaller than set", 120_000L, holdStepMs(2_000, archiveSkipSec = 120))
+        assertEquals("not the archive: 10 s", 10_000L, holdStepMs(0, archiveSkipSec = null))
+        assertEquals(30_000L, holdStepMs(2_000, archiveSkipSec = null))
+    }
 }

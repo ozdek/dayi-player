@@ -77,6 +77,7 @@ fun SeekBar(
     onUse: () -> Unit = {},
     span: Pair<Long, Long>? = null,
     onLive: (() -> Unit)? = null,
+    archiveSkipSec: Int? = null,
 ) {
     var info by remember { mutableStateOf(engine.seekInfo()) }
     var dragged by remember { mutableStateOf<Float?>(null) }
@@ -105,16 +106,10 @@ fun SeekBar(
     val scope = rememberCoroutineScope()
     var holding by remember { mutableStateOf<Job?>(null) }
     var heldSince by remember { mutableLongStateOf(0L) }
-    fun holdStep(): Long = when (SystemClock.elapsedRealtime() - heldSince) {
-        in Long.MIN_VALUE..1_500 -> STEP_MS
-        in 1_500..4_000 -> 30_000L
-        in 4_000..9_000 -> 60_000L
-        in 9_000..16_000 -> 3 * 60_000L
-        else -> 10 * 60_000L
-    }
+    fun holdStep(): Long = holdStepMs(SystemClock.elapsedRealtime() - heldSince, if (span != null) archiveSkipSec else null)
     fun startHold(direction: Int) {
-        jump(direction * STEP_MS)
         heldSince = SystemClock.elapsedRealtime()
+        jump(direction * holdStep())
         holding?.cancel()
         holding = scope.launch {
             while (true) {
@@ -205,6 +200,20 @@ fun SeekBar(
         if (interactive && !tv) SeekButton(Icons.Rounded.Forward10, t("Forward 10 seconds"), "seek_forward") { jump(STEP_MS) }
         if (interactive && !tv && span != null && onLive != null) LiveButton(label) { onUse(); onLive() }
     }
+}
+
+/**
+ * How far one Left/Right step on the focused seek line goes, [heldMs] into holding the key. In the archive
+ * ([archiveSkipSec] set) the step is the one chosen in Settings, growing like the player's own Left/Right;
+ * elsewhere 10 s growing to 10 minutes.
+ */
+internal fun holdStepMs(heldMs: Long, archiveSkipSec: Int?): Long = when {
+    archiveSkipSec != null -> archiveStepSec(heldMs, archiveSkipSec) * 1_000L
+    heldMs < 1_500 -> STEP_MS
+    heldMs < 4_000 -> 30_000L
+    heldMs < 9_000 -> 60_000L
+    heldMs < 16_000 -> 3 * 60_000L
+    else -> 10 * 60_000L
 }
 
 /** Behind the live picture: live TV the viewer paused or rewound, or a programme from the archive ([archive]). */
