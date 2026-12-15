@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import relay, { BODY_LIMIT, issueFor, problem } from "../src/index.js";
+import relay, { BODY_LIMIT, countDay, dailyIssue, issueFor, problem, recordPing } from "../src/index.js";
 
 const good = { kind: "report", version: "0.7.7", android: "12", device: "Philips 65OLED935", note: "Archive stays live", log: "12-04 Player: Playing index.m3u8" };
 
@@ -67,4 +67,56 @@ test("anything else is turned away before GitHub is asked", async () => {
   const slow = { ...env, LIMITER: { limit: async () => ({ success: false }) } };
   assert.equal((await relay.fetch(new Request("https://relay.example/report", { method: "POST", body: JSON.stringify(good) }), slow)).status, 429);
   assert.equal(asked, false);
+});
+
+function fakeKv() {
+  const map = new Map();
+  return {
+    map,
+    put: async (k, v) => void map.set(k, v),
+    list: async ({ prefix }) => ({ keys: [...map.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }),
+  };
+}
+
+test("a ping is counted once a day per install, and only a hash of its number is kept", async () => {
+  const env = { STATS: fakeKv() };
+  const now = new Date("2026-12-15T10:00:00Z");
+  const id = "0b9f6a52-6a1e-4c3a-9d55-2d1d0a7a1111";
+  assert.equal(await recordPing(env, { id, version: "0.9.36" }, now), null);
+  assert.equal(await recordPing(env, { id, version: "0.9.36" }, now), null); // again the same day: still one
+  await recordPing(env, { id: "1b9f6a52-6a1e-4c3a-9d55-2d1d0a7a2222", version: "0.9.35" }, now);
+  assert.ok([...env.STATS.map.keys()].every((k) => !k.includes(id)));
+  assert.deepEqual(await countDay(env, "2026-12-15"), { total: 2, versions: { "0.9.36": 1, "0.9.35": 1 } });
+  assert.deepEqual(await countDay(env, "2026-12-14"), { total: 0, versions: {} });
+});
+
+test("a bad ping is refused", async () => {
+  const env = { STATS: fakeKv() };
+  assert.equal(await recordPing(env, { id: "short", version: "0.9.36" }), "no id");
+  assert.equal(await recordPing(env, { id: "x".repeat(20), version: "v" }), "no version");
+  assert.equal(await recordPing(env, null), "not a ping");
+});
+
+test("/ping answers ok, and the daily issue lists the versions", async () => {
+  const env = { STATS: fakeKv(), LIMITER: { limit: async () => ({ success: true }) } };
+  const body = JSON.stringify({ id: "0b9f6a52-6a1e-4c3a-9d55-2d1d0a7a1111", version: "0.9.36" });
+  const response = await relay.fetch(new Request("https://relay.example/ping", { method: "POST", body }), env);
+  assert.equal(response.status, 200);
+  const issue = dailyIssue("2026-12-14", { total: 3, versions: { "0.9.36": 2, "0.9.35": 1 } });
+  assert.equal(issue.title, "Daily users · 2026-12-14 · 3");
+  assert.deepEqual(issue.labels, ["daily"]);
+  assert.ok(issue.body.includes("| 0.9.36 | 2 |"));
+});
+
+test("the cron files yesterday's count as an issue", async () => {
+  const env = { STATS: fakeKv(), REPORTS_REPO: "owner/r", GITHUB_TOKEN: "t" };
+  await recordPing(env, { id: "0b9f6a52-6a1e-4c3a-9d55-2d1d0a7a1111", version: "0.9.36" }, new Date("2026-12-14T12:00:00Z"));
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url, body: JSON.parse(init.body) });
+    return new Response("{}", { status: 201 });
+  };
+  await relay.scheduled({ scheduledTime: Date.parse("2026-12-15T00:10:00Z") }, env);
+  assert.equal(calls[0].url, "https://api.github.com/repos/owner/r/issues");
+  assert.equal(calls[0].body.title, "Daily users · 2026-12-14 · 1");
 });

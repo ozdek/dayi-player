@@ -658,8 +658,8 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Automatic stream fallback**: when a channel fails as `.ts`, Dayı Player tries the `.m3u8` link (or the other
   way round) and remembers the one that worked
 - **Quick start-up**: a baseline profile ships with the app, so it opens fast from the first launch
-- No accounts, no ads, no analytics, no tracking — nothing leaves your TV except the requests to your own
-  provider, the update check and what you turn on yourself (your API keys, sports scores, a bug report you
+- No accounts, no ads, no tracking of what you watch — nothing leaves your TV except the requests to your own
+  provider, the update check, one anonymous "in use today" count a day (on by default, off in *Settings → About*) and what you turn on yourself (your API keys, sports scores, a bug report you
   choose to send: see [PRIVACY.md](PRIVACY.md))
 
 ---
@@ -785,7 +785,7 @@ Bug reports, ideas, translations and pull requests are welcome — see **[CONTRI
 - **Trademarks.** TiviMate, Fire TV, Android TV, ESPN and other names are trademarks of their respective owners
   and are used here only to describe compatibility, comparison or where data comes from. Dayı Player is not
   affiliated with or endorsed by ESPN; its optional scores come from ESPN's public website.
-- **Privacy.** No accounts, no analytics, no ads, no tracking. Your playlist logins are stored only on your
+- **Privacy.** No accounts, no ads, no tracking of what you watch. The only count is one anonymous ping a day (a random number made on the device, plus the version; on by default, off in *Settings → About*, see [PRIVACY.md](PRIVACY.md)). Your playlist logins are stored only on your
   device, and the only network requests go to the addresses you entered (your provider, guide links and
   logo hosts) and, unless you turn it off, a daily update check with GitHub (`api.github.com`) that sends
   nothing about you. Only if you enter your own Pixabay key (same place), your search words go to pixabay.com, and a Turkish word missing from the built-in dictionary is also sent once to api.mymemory.translated.net to get its English form. Only if you enter your own Pexels key (*Settings → Appearance → Radio scenery*), your search words (such as "fireplace") go to api.pexels.com for the Scenery tab. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),

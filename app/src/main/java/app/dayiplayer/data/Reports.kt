@@ -55,6 +55,42 @@ object Reports {
         runCatching { java.io.File(dir, LAST_PROBLEM).writeText(nowMs.toString()) }
     }
 
+    /**
+     * "Count me in the daily user number" (opt-in): at most one ping a day to the relay's /ping with a random install
+     * number (made here, never from the device) and the version. Nothing else; the relay keeps only a daily hash of it.
+     */
+    suspend fun pingDaily(context: Context, http: OkHttpClient) {
+        val now = System.currentTimeMillis()
+        if (!available || !pingDue(context.filesDir, now)) return
+        // The first ping of an install (or of an update that brought this): a short notice, once; it can be turned off in Settings → About.
+        if (!java.io.File(context.filesDir, INSTALL_ID).exists()) withContext(Dispatchers.Main) {
+            runCatching { android.widget.Toast.makeText(context, app.dayiplayer.ui.I18n.t("Dayi Player counts anonymous daily use. Turn it off in Settings → About."), android.widget.Toast.LENGTH_LONG).show() }
+        }
+        pingSent(context.filesDir, now) // before sending: a failing relay isn't asked again and again
+        runCatching { ping(http, relay, installId(context.filesDir), BuildConfig.VERSION_NAME) }
+    }
+
+    internal fun pingDue(dir: java.io.File, nowMs: Long): Boolean =
+        java.io.File(dir, LAST_PING).takeIf { it.exists() }?.readText()?.trim()?.toLongOrNull()?.let { nowMs - it >= DAY } ?: true
+
+    internal fun pingSent(dir: java.io.File, nowMs: Long) {
+        runCatching { java.io.File(dir, LAST_PING).writeText(nowMs.toString()) }
+    }
+
+    /** A random number for this install, made on first use. Not in backups' reach of any account; reinstalling makes a new one. */
+    internal fun installId(dir: java.io.File): String {
+        val file = java.io.File(dir, INSTALL_ID)
+        file.takeIf { it.exists() }?.readText()?.trim()?.takeIf { it.length >= 16 }?.let { return it }
+        return java.util.UUID.randomUUID().toString().also { runCatching { file.writeText(it) } }
+    }
+
+    internal suspend fun ping(http: OkHttpClient, relay: String, id: String, version: String) = withContext(Dispatchers.IO) {
+        val body = JSONObject().put("id", id).put("version", version).toString().toRequestBody("application/json".toMediaType())
+        http.newCall(Request.Builder().url("$relay/ping").post(body).build()).execute().use { it.body.string() }
+    }
+
+    private const val LAST_PING = "last-daily-ping"
+    private const val INSTALL_ID = "install-id"
     private const val LAST_PROBLEM = "last-problem-report"
     private const val DAY = 86_400_000L
 

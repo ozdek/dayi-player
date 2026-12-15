@@ -1667,13 +1667,18 @@ private fun AboutSection() {
                 { scope.launch { graph.settings.update { it.copy(autoCrashReports = !it.autoCrashReports) } } }, tag = "setting_auto_crash_reports",
             )
             Caption(t("On by default: when Dayi Player closes unexpectedly or notices a problem of its own, a report goes to the developer by itself (what played, errors, the app and device model; logins and links are taken out). Turn it off here at any time."))
+            ToggleRow(
+                t("Count me in the daily user number"), settings.dailyCount,
+                { scope.launch { graph.settings.update { it.copy(dailyCount = !it.dailyCount) } } }, tag = "setting_daily_count",
+            )
+            Caption(t("On by default. While on, Dayi Player tells the developer once a day that it is in use: a random number made on this device and the Dayi Player version, nothing else. It is not linked to you or your device, and your address is not kept."))
         }
         Heading(t("Legal"))
         Caption(t("Dayi Player is a player only. It does not provide, host or store any channels, playlists or streams."))
         Caption(t("You add your own subscription from your own provider, and you are responsible for having the right to watch it."))
         // Not in the Play build: naming another app there invites a trademark flag, and the lines above already say it.
         if (!BuildConfig.PLAY) Caption(t("Dayi Player is an independent project. It is not affiliated with TiviMate or any IPTV provider, and contains none of their code, images or text."))
-        Caption(t("No accounts, no ads and no tracking: your logins stay on this device."))
+        Caption(t("No accounts, no ads and no tracking of what you watch: your logins stay on this device."))
         Caption(
             t("Open-source components: AndroidX Media3 (ExoPlayer), Jetpack Compose & Compose for TV, Room, WorkManager, ") +
                 t("DataStore, Paging (Apache-2.0); OkHttp & Okio, Moshi (Apache-2.0); Coil (Apache-2.0); XZ for Java (0BSD); Kotlin (Apache-2.0); ") +
