@@ -691,7 +691,10 @@ fun PlayerScreen() {
                                 val pl = graph.playlists.get(c.playlistId)
                                 kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { if (graph.player.playCatchup(c, pl, p.title, p.startMs, p.stopMs)) vm.close() }
                             }
-                            p.startMs <= at -> { vm.tune(c); vm.close() }
+                            p.startMs <= at -> {
+                                if (!ExternalPlayer.handOffIfAlways(context, settings.alwaysExternalPlayer, c.streamUrl, c.name) { vm.showToast(t("No other video player is installed")) }) vm.tune(c)
+                                vm.close()
+                            }
                             else -> graph.appScope.launch {
                                 val set = app.dayiplayer.data.Reminders.toggle(context, graph.settings, c, p.title, p.startMs)
                                 vm.showToast(if (set) tf("Reminder set for %s", app.dayiplayer.ui.guide.dayLabel(p.startMs, at) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(p.startMs))) else t("Reminder cancelled"))

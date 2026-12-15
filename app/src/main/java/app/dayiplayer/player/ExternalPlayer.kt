@@ -10,6 +10,16 @@ object ExternalPlayer {
     /** A stream was just handed to another player: Dayi Player's own sound must not go on in the background (cleared on return). */
     @Volatile var handedOff = false
 
+    /**
+     * "Always open channels in another player": hands [url] to the player chooser and returns true when [always] is on
+     * (a missing player is [onMissing]); false when it is off and the caller plays the channel itself.
+     */
+    fun handOffIfAlways(context: Context, always: Boolean, url: String, title: String, onMissing: () -> Unit): Boolean {
+        if (!always) return false
+        if (!open(context, url, title)) onMissing()
+        return true
+    }
+
     fun open(context: Context, url: String, title: String): Boolean {
         val intent = Intent(Intent.ACTION_VIEW)
             .setDataAndType(Uri.parse(url), "video/*")
