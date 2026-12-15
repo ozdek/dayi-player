@@ -85,6 +85,8 @@ android {
 
     packaging {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/versions/9/OSGI-INF/MANIFEST.MF")
+        // libVLC is some 20 MB per chip type; the x86 builds (emulators, rare boxes) go without it and keep ExoPlayer.
+        jniLibs.excludes += setOf("lib/x86/libvlc*.so", "lib/x86_64/libvlc*.so")
     }
 }
 
@@ -120,6 +122,8 @@ dependencies {
     implementation(libs.room.paging)
     // AC3/E-AC3/DTS/MP2 audio the TV chip cannot decode (GPL-3.0; see NOTICE).
     implementation(libs.media3.ffmpeg.decoder)
+    // The optional second player (Settings → Playback → Player engine): libVLC 3.x, LGPL-2.1+ (see NOTICE).
+    implementation(libs.libvlc)
     ksp(libs.room.compiler)
     androidTestImplementation(libs.room.testing)
     // room-testing reads schemas with kotlinx-serialization-json 1.8.1; tests resolve against the app's

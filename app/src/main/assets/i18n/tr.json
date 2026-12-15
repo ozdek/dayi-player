@@ -1105,5 +1105,10 @@
 "TV guide font size": "TV rehberi: Yazı boyutu",
 "Same as the app": "Uygulamadaki gibi",
 "Time shown in the guide": "Rehberde gösterilen süre",
-"Two pictures side by side": "Yan yana iki görüntü"
+"Two pictures side by side": "Yan yana iki görüntü",
+"Player engine": "Oynatıcı motoru",
+"ExoPlayer": "ExoPlayer",
+"Automatic (ExoPlayer, then VLC)": "Otomatik (önce ExoPlayer, olmazsa VLC)",
+"VLC": "VLC",
+"ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list. Applies to the next channel.": "ExoPlayer çoğu kanala uygundur. VLC, ExoPlayer'ın açamadığı bazı yayınları oynatır; Otomatik, ExoPlayer vazgeçince VLC'yi dener. Korumalı (DRM) kanallar ve Çoklu görünüm her zaman ExoPlayer kullanır; VLC'de canlı TV'yi geri sarma ve kalite listesi yoktur. Sonraki kanaldan itibaren geçerli olur."
 }

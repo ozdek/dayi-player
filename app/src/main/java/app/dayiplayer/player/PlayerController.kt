@@ -34,7 +34,7 @@ class PlayerController(
     private val channels: ChannelRepository,
     private val scope: CoroutineScope,
 ) {
-    private var engineOrNull: Media3Engine? = null
+    private var engineOrNull: SwitchableEngine? = null
     private var settings = AppSettings()
 
     private val _previous = MutableStateFlow<ChannelEntity?>(null)
@@ -139,13 +139,13 @@ class PlayerController(
      * Created on first use so app start doesn't pay for codec/player setup. ExoPlayer must be
      * created on the main thread, so creation is always marshalled there.
      */
-    val engine: Media3Engine
+    val engine: SwitchableEngine
         get() {
             engineOrNull?.let { return it }
             if (Looper.myLooper() == Looper.getMainLooper()) {
-                return Media3Engine(context, http, settings).also { engineOrNull = it; it.onEnded = ::archiveEnded; it.onGiveUp = ::failover; it.onArchiveIgnored = ::archiveIgnored }
+                return SwitchableEngine(context, http, settings).also { engineOrNull = it; it.onEnded = ::archiveEnded; it.onGiveUp = ::failover; it.onArchiveIgnored = ::archiveIgnored }
             }
-            val created = java.util.concurrent.CompletableFuture<Media3Engine>()
+            val created = java.util.concurrent.CompletableFuture<SwitchableEngine>()
             Handler(Looper.getMainLooper()).post { created.complete(engine) }
             return created.get()
         }

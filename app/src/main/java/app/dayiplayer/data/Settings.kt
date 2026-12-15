@@ -134,6 +134,21 @@ fun rememberSearch(recent: List<String>, query: String): List<String> {
     return (listOf(q) + recent.filterNot { it.equals(q, ignoreCase = true) }).take(MAX_RECENT_SEARCHES)
 }
 
+/** Settings → Playback → Player engine. */
+enum class PlayerEngineChoice {
+    /** ExoPlayer (Media3); the default. */
+    EXOPLAYER,
+    /** ExoPlayer first; libVLC takes over a channel ExoPlayer gave up on. */
+    AUTO,
+    /** libVLC for everything it can play (not DRM channels, not Multi-view). */
+    VLC,
+    ;
+
+    companion object {
+        fun fromStored(name: String?): PlayerEngineChoice = entries.firstOrNull { it.name == name } ?: EXOPLAYER
+    }
+}
+
 data class AppSettings(
     val activePlaylistId: Long? = null,
     val bufferPreset: BufferPreset = BufferPreset.MEDIUM,
@@ -328,6 +343,8 @@ data class AppSettings(
     /** Rewind live TV (off by default): live channels play from Dayi Player's own buffer on the device, this many minutes long. */
     val liveRewind: Boolean = false,
     val liveRewindMinutes: Int = 30,
+    /** Which player plays channels: ExoPlayer (default), libVLC, or ExoPlayer with libVLC as the fallback. DRM channels always use ExoPlayer. */
+    val playerEngine: PlayerEngineChoice = PlayerEngineChoice.EXOPLAYER,
     /** How far Left/Right (and the remote's rewind and fast-forward keys) skip in the archive, in seconds (GitHub #53). */
     val archiveSkipSec: Int = 10,
     /** A crash is sent to the developer by itself at the next start (Settings → About; off until the viewer turns it on). */
@@ -643,6 +660,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[DOWNLOADS] = next.downloads
             p[LIVE_REWIND] = next.liveRewind
             p[LIVE_REWIND_MIN] = next.liveRewindMinutes
+            p[PLAYER_ENGINE] = next.playerEngine.name
             p[ARCHIVE_SKIP] = next.archiveSkipSec
             p[AUTO_CRASH_REPORTS] = next.autoCrashReports
             p[SETUP_SKIPPED] = next.setupSkipped
@@ -839,6 +857,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         downloads = p[DOWNLOADS] ?: true,
         liveRewind = p[LIVE_REWIND] ?: false,
         liveRewindMinutes = p[LIVE_REWIND_MIN] ?: 30,
+        playerEngine = PlayerEngineChoice.fromStored(p[PLAYER_ENGINE]),
         archiveSkipSec = p[ARCHIVE_SKIP] ?: 10,
         autoCrashReports = p[AUTO_CRASH_REPORTS] ?: true,
         setupSkipped = p[SETUP_SKIPPED] ?: false,
@@ -1045,6 +1064,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val DEFAULTS_VERSION = intPreferencesKey("defaults_version")
         private val LIVE_REWIND = booleanPreferencesKey("live_rewind")
         private val LIVE_REWIND_MIN = intPreferencesKey("live_rewind_minutes")
+        private val PLAYER_ENGINE = stringPreferencesKey("player_engine")
         private val ARCHIVE_SKIP = intPreferencesKey("archive_skip_sec")
         private val AUTO_CRASH_REPORTS = booleanPreferencesKey("auto_crash_reports")
         private val SETUP_SKIPPED = booleanPreferencesKey("setup_skipped")

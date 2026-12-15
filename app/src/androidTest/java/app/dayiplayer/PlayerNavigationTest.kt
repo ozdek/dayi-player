@@ -333,7 +333,7 @@ class PlayerNavigationTest {
 private fun androidx.compose.ui.test.SemanticsNodeInteraction.assertExistsCompat() = assertExists()
 
 /** Track lists come from the player, which lives on the main thread. */
-fun app.dayiplayer.player.Media3Engine.audioTracksOnMain(): List<app.dayiplayer.player.TrackOption> {
+fun app.dayiplayer.player.PlaybackEngine.audioTracksOnMain(): List<app.dayiplayer.player.TrackOption> {
     var out: List<app.dayiplayer.player.TrackOption> = emptyList()
     androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().runOnMainSync { out = audioTracks() }
     return out
