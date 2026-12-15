@@ -54,11 +54,27 @@ class VlcEngine(
     private val _state = MutableStateFlow(PlaybackState())
     override val state: StateFlow<PlaybackState> = _state
 
+    /**
+     * libVLC's own calls (set media, play, pause, stop, seek) wait for the previous stream to close, which takes seconds on a
+     * stalled connection: on the main thread that froze the app (report #33). They all run on this thread instead, and the
+     * main thread reads only what the player's events last said.
+     */
+    private val control = android.os.HandlerThread("VlcControl").apply { start() }
+    private val ctl = Handler(control.looper)
+    /** Counts opened streams: a stream asked for while an older one was still opening takes its place. */
+    @Volatile private var openGen = 0
+    @Volatile private var timeMs = 0L
+    @Volatile private var lengthMs = 0L
+    @Volatile private var seekable = false
+    @Volatile private var videoTrack: IMedia.VideoTrack? = null
+    @Volatile private var audioTrack: IMedia.AudioTrack? = null
+    @Volatile private var statsNow: IMedia.Stats? = null
+
     private var request: Request? = null
     private var pausedAtMs: Long? = null
     private var handingOver = false
     private var boundView: PlayerView? = null
-    private var media: Media? = null
+    @Volatile private var media: Media? = null
     private var rate = 1f
 
     var onEnded: (() -> Boolean)? = null
@@ -84,7 +100,8 @@ class VlcEngine(
 
     internal fun gaveUp(issue: PlaybackIssue, detail: String?) {
         handingOver = true
-        runCatching { player.stop() } // a stalled stream still holds the account's connection
+        openGen++
+        ctl.post { runCatching { player.stop() } } // a stalled stream still holds the account's connection
         when {
             onGiveUp?.invoke(issue, detail) != true -> showIssue(issue, detail)
             handingOver -> _state.update { it.copy(isBuffering = true, retrying = 0, notice = null) }
@@ -104,14 +121,18 @@ class VlcEngine(
     private val tick = object : Runnable {
         override fun run() {
             if (request != null && pausedAtMs == null) {
-                reconnector.onSample(SystemClock.elapsedRealtime(), player.isPlaying, _state.value.isBuffering, player.time)
-                pollBytes()
+                reconnector.onSample(SystemClock.elapsedRealtime(), _state.value.isPlaying, _state.value.isBuffering, timeMs)
             }
             main.postDelayed(this, 1_000)
         }
     }
 
-    init { main.postDelayed(tick, 1_000) }
+    init {
+        main.postDelayed(tick, 1_000)
+        ctl.post(object : Runnable {
+            override fun run() { pollBytes(); statsNow = runCatching { media?.stats }.getOrNull(); ctl.postDelayed(this, 1_000) }
+        })
+    }
 
     private fun onEvent(e: MediaPlayer.Event) {
         val r = request ?: return
@@ -131,9 +152,11 @@ class VlcEngine(
                 // Live TV never "ends": the provider closed the connection, so reconnect instead of freezing.
                 if (pausedAtMs == null && onEnded?.invoke() != true) reconnector.onIssue(PlaybackIssue.NO_CONNECTION, "Stream ended")
             }
+            MediaPlayer.Event.TimeChanged -> timeMs = e.timeChanged
+            MediaPlayer.Event.SeekableChanged -> seekable = e.seekable
             MediaPlayer.Event.Vout, MediaPlayer.Event.ESAdded, MediaPlayer.Event.ESSelected, MediaPlayer.Event.LengthChanged -> {
+                if (e.type == MediaPlayer.Event.LengthChanged) { lengthMs = e.lengthChanged; checkArchiveWindow() }
                 describeStreams()
-                if (e.type == MediaPlayer.Event.LengthChanged) checkArchiveWindow()
             }
         }
     }
@@ -142,26 +165,32 @@ class VlcEngine(
         reconnector.onPlaying()
         if (!r.played) {
             app.dayiplayer.data.EventLog.note("Player", "Playing ${app.dayiplayer.data.Logs.archiveForm(r.url)} (libVLC)")
-            val film = player.isSeekable && player.length > 0 && archiveSpan == null
+            val film = seekable && lengthMs > 0 && archiveSpan == null
             request = r.copy(played = true, film = film)
         }
-        if (rate != 1f) player.setRate(rate)
+        if (rate != 1f) ctl.post { player.setRate(rate) }
         _state.update { it.copy(isPlaying = true, isBuffering = false, error = null, issue = null, retrying = 0, notice = null) }
         describeStreams()
         checkArchiveWindow()
     }
 
-    /** Picture size, frame rate and sound label once the streams are known. */
+    /** Picture size, frame rate and sound label once the streams are known (read on the control thread, then shown). */
     private fun describeStreams() {
-        val v = player.currentVideoTrack
-        val a = audioTrackInfo()
-        _state.update {
-            it.copy(
-                videoWidth = v?.width?.takeIf { w -> w > 0 } ?: it.videoWidth,
-                videoHeight = v?.height?.takeIf { h -> h > 0 } ?: it.videoHeight,
-                frameRate = v?.let { t -> fps(t) } ?: it.frameRate,
-                audioLabel = a?.let(::audioBadge) ?: it.audioLabel,
-            )
+        ctl.post {
+            val v = runCatching { player.currentVideoTrack }.getOrNull()
+            val a = runCatching { audioTrackInfo() }.getOrNull()
+            videoTrack = v
+            audioTrack = a
+            main.post {
+                _state.update {
+                    it.copy(
+                        videoWidth = v?.width?.takeIf { w -> w > 0 } ?: it.videoWidth,
+                        videoHeight = v?.height?.takeIf { h -> h > 0 } ?: it.videoHeight,
+                        frameRate = v?.let { t -> fps(t) } ?: it.frameRate,
+                        audioLabel = a?.let(::audioBadge) ?: it.audioLabel,
+                    )
+                }
+            }
         }
     }
 
@@ -174,8 +203,8 @@ class VlcEngine(
         val span = archiveSpan ?: return
         if (r.archiveChecked || !r.played) return
         request = r.copy(archiveChecked = true)
-        val length = player.length
-        val live = !player.isSeekable || length <= 0
+        val length = lengthMs
+        val live = !seekable || length <= 0
         val windowMs = if (live) 0L else length
         // No length at all cannot be told from a short window: only a seekable stream's length is judged.
         if (live || !archiveIgnored(r.url, archiveLive, false, windowMs, span.first, span.second, System.currentTimeMillis())) return
@@ -199,6 +228,7 @@ class VlcEngine(
         reconnector.quick = quick
         pausedAtMs = null
         rate = 1f
+        timeMs = 0; lengthMs = 0; seekable = false; videoTrack = null; audioTrack = null
         _state.value = PlaybackState(channelKey = channelKey, isBuffering = true)
         startCurrent()
     }
@@ -208,7 +238,7 @@ class VlcEngine(
     private fun startCurrent(keepPlace: Boolean = false) {
         val r = request ?: return
         handingOver = false
-        val place = if (keepPlace && isFilm()) player.time.takeIf { it > 0 } else r.startAtMs.takeIf { it > 0 && !r.played }
+        val place = if (keepPlace && isFilm()) timeMs.takeIf { it > 0 } else r.startAtMs.takeIf { it > 0 && !r.played }
         startCount++
         main.removeCallbacks(retryRunnable)
         reconnector.onStarted()
@@ -231,22 +261,30 @@ class VlcEngine(
     }
 
     private fun open(r: Request, url: String, headers: Map<String, String>, place: Long?) {
-        val m = Media(libVlc, Uri.parse(url))
-        m.addOption(":http-user-agent=${r.userAgent}")
-        headers.entries.firstOrNull { it.key.equals("Referer", ignoreCase = true) }?.let { m.addOption(":http-referrer=${it.value}") }
-        m.addOption(":network-caching=${cachingMs()}")
-        m.addOption(":live-caching=${cachingMs()}")
-        if (settings.audioOffsetMs != 0) m.addOption(":audio-desync=${settings.audioOffsetMs}")
-        if (place != null && place > 0) m.addOption(":start-time=${place / 1000.0}")
-        m.setHWDecoderEnabled(!settings.preferSoftwareDecoder, false)
-        r.subtitle?.let { s -> m.addSlave(IMedia.Slave(IMedia.Slave.Type.Subtitle, 4, Uri.fromFile(java.io.File(s.path)).toString())) }
-        val old = media
-        media = m
-        lastRead = 0
-        player.setMedia(m)
-        old?.release()
-        player.play()
-        if (pausedAtMs != null) player.pause()
+        val gen = ++openGen
+        val paused = pausedAtMs != null
+        val caching = cachingMs()
+        val settingsNow = settings
+        ctl.post {
+            if (gen != openGen) return@post // another stream was asked for meanwhile
+            val m = Media(libVlc, Uri.parse(url))
+            m.addOption(":http-user-agent=${r.userAgent}")
+            headers.entries.firstOrNull { it.key.equals("Referer", ignoreCase = true) }?.let { m.addOption(":http-referrer=${it.value}") }
+            m.addOption(":network-caching=$caching")
+            m.addOption(":live-caching=$caching")
+            if (settingsNow.audioOffsetMs != 0) m.addOption(":audio-desync=${settingsNow.audioOffsetMs}")
+            if (place != null && place > 0) m.addOption(":start-time=${place / 1000.0}")
+            m.setHWDecoderEnabled(!settingsNow.preferSoftwareDecoder, false)
+            r.subtitle?.let { s -> m.addSlave(IMedia.Slave(IMedia.Slave.Type.Subtitle, 4, Uri.fromFile(java.io.File(s.path)).toString())) }
+            val old = media
+            media = m
+            lastRead = 0
+            player.setMedia(m) // waits for the old stream to close: here, not on the main thread
+            old?.release()
+            if (gen != openGen) return@post
+            player.play()
+            if (paused) player.pause()
+        }
     }
 
     private fun cachingMs(): Int = settings.bufferPreset.startMs.coerceIn(1_000, 8_000).let { it * 2 }
@@ -255,14 +293,14 @@ class VlcEngine(
         if (request == null) return
         val paused = pausedAtMs
         if (paused == null) {
-            player.pause()
+            ctl.post { player.pause() }
             pausedAtMs = SystemClock.elapsedRealtime()
             _state.update { it.copy(isPaused = true, isPlaying = false) }
         } else {
             pausedAtMs = null
             _state.update { it.copy(isPaused = false) }
             // A long pause on live TV: rejoin the live edge with a fresh connection.
-            if (!isFilm() && SystemClock.elapsedRealtime() - paused > LIVE_REJOIN_MS) startCurrent() else player.play()
+            if (!isFilm() && SystemClock.elapsedRealtime() - paused > LIVE_REJOIN_MS) startCurrent() else ctl.post { player.play() }
         }
     }
 
@@ -290,19 +328,20 @@ class VlcEngine(
         val r = request ?: return null
         archiveSpan?.let { span ->
             val total = (span.second - span.first).coerceAtLeast(1L)
-            return SeekInfo(player.time.coerceIn(0, total), total, live = false)
+            return SeekInfo(timeMs.coerceIn(0, total), total, live = false)
         }
-        if (!r.played || !player.isSeekable) return null
-        val length = player.length
+        if (!r.played || !seekable) return null
+        val length = lengthMs
         if (length <= 0) return null
-        return SeekInfo(player.time.coerceIn(0, length), length, live = false)
+        return SeekInfo(timeMs.coerceIn(0, length), length, live = false)
     }
 
     override fun seekTo(positionMs: Long) {
         val info = seekInfo() ?: return
         val target = positionMs.coerceIn(0, info.durationMs)
         if (archiveSpan != null) app.dayiplayer.data.EventLog.note("Player", "Archive seek ${info.positionMs / 1000}s → ${target / 1000}s of ${info.durationMs / 1000}s (libVLC)")
-        player.setTime(target)
+        timeMs = target
+        ctl.post { player.setTime(target) }
     }
 
     override fun seekBy(deltaMs: Long) {
@@ -311,7 +350,7 @@ class VlcEngine(
 
     override fun setSpeed(speed: Float) {
         rate = speed
-        player.setRate(speed)
+        ctl.post { player.setRate(speed) }
     }
 
     override val speed: Float get() = rate
@@ -322,22 +361,27 @@ class VlcEngine(
         request = null
         pausedAtMs = null
         handingOver = false
-        runCatching { player.stop() }
+        openGen++
+        ctl.post { runCatching { player.stop() } }
         _state.value = PlaybackState()
     }
 
     override fun release() {
         main.removeCallbacksAndMessages(null)
+        openGen++
         scope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
-        runCatching {
-            player.setEventListener(null)
-            unbind()
-            player.stop()
-            player.release()
-            media?.release()
-            libVlc.release()
+        unbind()
+        ctl.post {
+            runCatching {
+                player.setEventListener(null)
+                player.stop()
+                player.release()
+                media?.release()
+                libVlc.release()
+            }
+            media = null
+            control.quitSafely()
         }
-        media = null
     }
 
     fun reconfigure(newSettings: AppSettings) {
@@ -374,33 +418,32 @@ class VlcEngine(
 
     override fun selectAudio(option: TrackOption) {
         app.dayiplayer.data.EventLog.note("Player", "Audio picked: ${option.label} (libVLC)")
-        player.setAudioTrack(option.groupIndex)
+        ctl.post { player.setAudioTrack(option.groupIndex); describeStreams() }
     }
 
     override fun selectText(option: TrackOption?) {
-        player.setSpuTrack(option?.groupIndex ?: -1)
+        ctl.post { player.setSpuTrack(option?.groupIndex ?: -1) }
     }
 
     // -- Stats ------------------------------------------------------------------------------------------------------
 
     private var lastRead = 0
-    private var loaded = 0L
+    @Volatile private var loaded = 0L
 
-    /** libVLC counts bytes in an Int that restarts with each media: the app keeps the running total. */
-    private fun pollBytes(): Long {
-        val s = runCatching { media?.stats }.getOrNull() ?: return loaded
+    /** libVLC counts bytes in an Int that restarts with each media: the app keeps the running total (read on the control thread). */
+    private fun pollBytes() {
+        val s = runCatching { media?.stats }.getOrNull() ?: return
         val now = s.readBytes
         loaded += if (now >= lastRead) now - lastRead else now
         lastRead = now
-        return loaded
     }
 
-    override fun networkBytes(): Long = pollBytes()
+    override fun networkBytes(): Long = loaded
 
     override fun stats(): PlaybackStats {
-        val v = player.currentVideoTrack
-        val a = audioTrackInfo()
-        val s = runCatching { media?.stats }.getOrNull()
+        val v = videoTrack
+        val a = audioTrack
+        val s = statsNow
         return PlaybackStats(
             videoCodec = v?.let { codecName(it) },
             width = v?.width?.takeIf { it > 0 } ?: 0,
