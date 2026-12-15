@@ -65,9 +65,100 @@ function json(value, status = 200) {
   return new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json" } });
 }
 
+/** UTC day as YYYY-MM-DD. */
+export function dayOf(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+async function sha256(text) {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * One anonymous "in use today" ping. Only a daily hash of the install's random number is stored (the key holds the day,
+ * the version and the hash; the value is empty), for 3 days. The address the ping came from is not kept.
+ */
+export async function recordPing(env, ping, now = new Date()) {
+  if (ping === null || typeof ping !== "object") return "not a ping";
+  if (typeof ping.id !== "string" || ping.id.length < 16 || ping.id.length > 64) return "no id";
+  if (typeof ping.version !== "string" || !/^\d+\.\d+(\.\d+)?$/.test(ping.version)) return "no version";
+  const day = dayOf(now);
+  const hash = (await sha256(`${day}:${ping.id}`)).slice(0, 32);
+  await env.STATS.put(`p:${day}:${ping.version}:${hash}`, "1", { expirationTtl: 3 * 86_400 });
+  return null;
+}
+
+/** The count of [day]'s pings, per version: { total, versions: { "0.9.36": 12, … } }. */
+export async function countDay(env, day) {
+  const versions = {};
+  let total = 0;
+  let cursor;
+  do {
+    const page = await env.STATS.list({ prefix: `p:${day}:`, cursor });
+    for (const { name } of page.keys) {
+      const version = name.split(":")[2];
+      versions[version] = (versions[version] || 0) + 1;
+      total++;
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return { total, versions };
+}
+
+/** The issue for a day's count, in the private reports repository. */
+export function dailyIssue(day, { total, versions }) {
+  const rows = Object.entries(versions)
+    .sort((a, b) => b[1] - a[1])
+    .map(([version, n]) => `| ${version} | ${n} |`);
+  return {
+    title: `Daily users · ${day} · ${total}`,
+    body: `**${total}** active installs on ${day} (UTC), counting only those that have the daily count on.\n\n| Version | Installs |\n|---|---|\n${rows.join("\n") || "| – | 0 |"}`,
+    labels: ["daily"],
+  };
+}
+
+function githubHeaders(env) {
+  return {
+    authorization: `Bearer ${env.GITHUB_TOKEN}`,
+    accept: "application/vnd.github+json",
+    "content-type": "application/json",
+    "user-agent": "dayiplayer-report-relay",
+    "x-github-api-version": "2022-11-28",
+  };
+}
+
 export default {
+  /** Cron (daily, just after midnight UTC): yesterday's count as one issue. */
+  async scheduled(event, env) {
+    const yesterday = dayOf(new Date((event?.scheduledTime ?? Date.now()) - 86_400_000));
+    const issue = dailyIssue(yesterday, await countDay(env, yesterday));
+    const response = await fetch(`https://api.github.com/repos/${env.REPORTS_REPO}/issues`, {
+      method: "POST",
+      headers: githubHeaders(env),
+      body: JSON.stringify(issue),
+    });
+    if (!response.ok) throw new Error(`daily count not filed: HTTP ${response.status}`);
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method === "POST" && url.pathname === "/ping") {
+      if (Number(request.headers.get("content-length") || 0) > 1_000) return json({ error: "too big" }, 413);
+      if (env.LIMITER) {
+        const { success } = await env.LIMITER.limit({ key: request.headers.get("cf-connecting-ip") || "unknown" });
+        if (!success) return json({ error: "too many requests" }, 429);
+      }
+      let ping;
+      try {
+        ping = JSON.parse(await request.text());
+      } catch {
+        return json({ error: "not JSON" }, 400);
+      }
+      if (!env.STATS) return json({ error: "not counting" }, 503);
+      const why = await recordPing(env, ping);
+      return why ? json({ error: why }, 400) : json({ ok: true });
+    }
     if (request.method !== "POST" || url.pathname !== "/report") return json({ error: "not found" }, 404);
     if (Number(request.headers.get("content-length") || 0) > MAX_BYTES) return json({ error: "too big" }, 413);
     if (env.LIMITER) {
@@ -86,13 +177,7 @@ export default {
     if (why) return json({ error: why }, 400);
 
     const issues = `https://api.github.com/repos/${env.REPORTS_REPO}/issues`;
-    const headers = {
-      authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      accept: "application/vnd.github+json",
-      "content-type": "application/json",
-      "user-agent": "dayiplayer-report-relay",
-      "x-github-api-version": "2022-11-28",
-    };
+    const headers = githubHeaders(env);
     const issue = issueFor(report);
     const response = await fetch(issues, {
       method: "POST",

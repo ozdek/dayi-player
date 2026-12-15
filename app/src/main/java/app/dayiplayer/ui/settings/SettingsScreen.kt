@@ -1667,6 +1667,11 @@ private fun AboutSection() {
                 { scope.launch { graph.settings.update { it.copy(autoCrashReports = !it.autoCrashReports) } } }, tag = "setting_auto_crash_reports",
             )
             Caption(t("On by default: when Dayi Player closes unexpectedly or notices a problem of its own, a report goes to the developer by itself (what played, errors, the app and device model; logins and links are taken out). Turn it off here at any time."))
+            ToggleRow(
+                t("Count me in the daily user number"), settings.dailyCount,
+                { scope.launch { graph.settings.update { it.copy(dailyCount = !it.dailyCount) } } }, tag = "setting_daily_count",
+            )
+            Caption(t("On by default. While on, Dayi Player tells the developer once a day that it is in use: a random number made on this device and the Dayi Player version, nothing else. It is not linked to you or your device, and your address is not kept."))
         }
         Heading(t("Legal"))
         Caption(t("Dayi Player is a player only. It does not provide, host or store any channels, playlists or streams."))

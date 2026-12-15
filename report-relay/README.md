@@ -5,6 +5,10 @@ after a crash) and files each one as an issue in the developer's **private** rep
 itself. What a report holds: [../PRIVACY.md](../PRIVACY.md).
 
 - `src/index.js`: the whole relay (checks a report, at most 5 a minute from one address, files it on GitHub).
+- The daily count: `POST /ping` stores a daily hash of the install's random number in Workers KV (binding `STATS`,
+  kept 3 days); a cron at 00:10 UTC files yesterday's total and per-version counts as one issue labelled `daily` in the
+  reports repository. Create the label `daily` there too (Issues → Labels). Wrangler 4 creates the KV namespace on the
+  first deploy; if it doesn't, run `npx wrangler kv namespace create STATS` and put the id in `wrangler.toml`.
 - `test/index.test.mjs`: `npm test` (Node 20+, no dependencies).
 
 ## Setting it up (once), with GitHub Actions

@@ -350,6 +350,8 @@ data class AppSettings(
     /** A crash is sent to the developer by itself at the next start (Settings → About; off until the viewer turns it on). */
     /** Automatic crash and problem reports: on by default since 0.9.19 (a new install, and earlier ones once, see [turnOnNewDefaults]). */
     val autoCrashReports: Boolean = true,
+    /** "Count me in the daily user number" (Settings → About): one anonymous ping a day. On by default, in every build; the viewer can turn it off. */
+    val dailyCount: Boolean = true,
     /** "Set up later" was chosen on the first-run screen: with no playlist, Dayi Player opens on its home (Radio, Settings) instead of asking again. */
     val setupSkipped: Boolean = false,
     /** Household profiles (Settings → Profiles, off by default) and the one watching now. */
@@ -665,6 +667,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[PLAYER_ENGINE] = next.playerEngine.name
             p[ARCHIVE_SKIP] = next.archiveSkipSec
             p[AUTO_CRASH_REPORTS] = next.autoCrashReports
+            p[DAILY_COUNT] = next.dailyCount
             p[SETUP_SKIPPED] = next.setupSkipped
             p[PROFILES] = next.profiles
             p.setOrRemove(ACTIVE_PROFILE, next.activeProfileId)
@@ -863,6 +866,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         playerEngine = PlayerEngineChoice.fromStored(p[PLAYER_ENGINE]),
         archiveSkipSec = p[ARCHIVE_SKIP] ?: 10,
         autoCrashReports = p[AUTO_CRASH_REPORTS] ?: true,
+        dailyCount = p[DAILY_COUNT] ?: true,
         setupSkipped = p[SETUP_SKIPPED] ?: false,
         profiles = p[PROFILES] ?: false,
         activeProfileId = p[ACTIVE_PROFILE],
@@ -1071,6 +1075,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val PLAYER_ENGINE = stringPreferencesKey("player_engine")
         private val ARCHIVE_SKIP = intPreferencesKey("archive_skip_sec")
         private val AUTO_CRASH_REPORTS = booleanPreferencesKey("auto_crash_reports")
+        private val DAILY_COUNT = booleanPreferencesKey("daily_count")
         private val SETUP_SKIPPED = booleanPreferencesKey("setup_skipped")
         private val PROFILES = booleanPreferencesKey("profiles")
         private val ACTIVE_PROFILE = longPreferencesKey("active_profile")

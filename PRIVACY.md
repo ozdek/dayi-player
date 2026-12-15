@@ -1,9 +1,26 @@
 # Privacy
 
-Dayı Player has no accounts, no ads and no tracking. Your playlists, logins and settings stay on your device.
+Dayı Player has no accounts and no ads, and does not follow what you watch. Your playlists, logins and settings stay on your device. The one thing it counts is how many installs are in use each day (see below).
 
 Dayı Player only connects to the servers you add (your playlists and TV guides), to GitHub to check for updates, and to the
 services you turn on yourself (film details, subtitles, sports scores).
+
+## Daily user count
+
+To know how many people use Dayı Player, it counts installs once a day. **Count me in the daily user number**
+(Settings → About) is **on by default**, in every build, and you can turn it off at any time. A short notice shows the
+first time.
+
+The only purpose is to see how many people use Dayı Player each day, so the project can decide whether to go on. It is
+not for following anyone: nothing is collected beyond the random number, the version and the day, and nothing else will
+be added to the ping (no location, device model, channels or content).
+
+While it is on, Dayı Player sends at most one ping a day to the report relay, holding only a random number made on your
+device when you first used it (not your device ID, account or advertising ID) and the Dayı Player version. The relay
+keeps, for three days, only a daily hash of that number, which cannot be traced back to you or your device, and does
+not keep the address the ping came from (Cloudflare Workers sees it, like any web server). Once a day the relay files
+the totals (how many installs, and how many per version) as one issue in the developer's private reports repository.
+Nothing about what you watch, your playlists or your device is sent. Reinstalling makes a new random number.
 
 ## Reports to the developer
 

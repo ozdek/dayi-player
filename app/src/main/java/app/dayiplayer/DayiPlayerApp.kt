@@ -31,6 +31,13 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
                 if (graph.settings.settings.first().autoCrashReports) app.dayiplayer.data.Reports.sendProblem(this@DayiPlayerApp, graph.http, note)
             }
         }
+        // "Count me in the daily user number" (off by default): one anonymous ping a day.
+        graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            while (true) { // a TV app can stay running for days, so it asks again every few hours (it pings at most once a day)
+                if (graph.settings.settings.first().dailyCount) app.dayiplayer.data.Reports.pingDaily(this@DayiPlayerApp, graph.http)
+                kotlinx.coroutines.delay(6 * 3_600_000L)
+            }
+        }
         // "Logos folder": its pictures are read at start and whenever another folder is picked.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             graph.settings.settings.map { it.logoFolder }.distinctUntilChanged().collect { app.dayiplayer.ui.components.LocalLogos.index(this@DayiPlayerApp, it) }
