@@ -69,6 +69,32 @@ class PlaylistRepository(
             PlaylistEntity(name = name, type = PlaylistType.M3U_URL, url = url.trim(), epgUrl = epgUrl.blankToNull(), userAgent = userAgent.blankToNull()),
         )
 
+    /**
+     * Adding an M3U link: when it is an Xtream panel's get.php link and the panel's player_api accepts that login, the
+     * playlist is saved as an Xtream one (groups in the provider's order, catch-up, films and series, account details,
+     * backup servers). Any failure, a slow panel or a link with its own guide address or a path in front of get.php
+     * keeps the plain M3U playlist, silently. The name, User-Agent and HLS choice (output=hls) carry over.
+     */
+    suspend fun addM3uUrlOrXtream(name: String, url: String, epgUrl: String?, userAgent: String?): Long {
+        val creds = xtreamCredentialsFromM3uUrl(url).takeIf { epgUrl.blankToNull() == null && it != null && it.server == XtreamUrls.normalizeServer(it.server) }
+        if (creds != null && panelAccepts(creds, userAgent.blankToNull())) {
+            return addXtream(name, creds, preferHls = HLS_OUTPUT.containsMatchIn(url), userAgent = userAgent)
+        }
+        return addM3uUrl(name, url, epgUrl, userAgent)
+    }
+
+    /** True only when the panel answers within [PROBE_MS] and says the login is good; everything else is false. */
+    private suspend fun panelAccepts(creds: XtreamCredentials, userAgent: String?): Boolean = withContext(Dispatchers.IO) {
+        try {
+            val quick = http.newBuilder().callTimeout(PROBE_MS, java.util.concurrent.TimeUnit.MILLISECONDS).build()
+            quick.getOrThrow(XtreamUrls.api(creds), userAgent, "Account").use { XtreamJson.account(it.body.source()) }.authorized
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     suspend fun addM3uFile(name: String, uri: String, epgUrl: String?): Long =
         db.playlists().insert(PlaylistEntity(name = name, type = PlaylistType.M3U_FILE, url = uri, epgUrl = epgUrl.blankToNull()))
 
@@ -392,6 +418,11 @@ class PlaylistRepository(
         val p = db.playlists().get(playlistId) ?: return@withContext null
         val creds = runCatching { LibraryRepository.libraryCreds(p) }.getOrNull() ?: return@withContext null
         runCatching { http.getOrThrow(XtreamUrls.api(creds), p.userAgent, "Account").use { XtreamJson.account(it.body.source()) } }.getOrNull()
+    }
+
+    private companion object {
+        const val PROBE_MS = 6_000L
+        val HLS_OUTPUT = Regex("""[?&]output=(hls|m3u8)(&|$)""", RegexOption.IGNORE_CASE)
     }
 
     private fun String?.blankToNull() = this?.trim()?.takeIf { it.isNotEmpty() }

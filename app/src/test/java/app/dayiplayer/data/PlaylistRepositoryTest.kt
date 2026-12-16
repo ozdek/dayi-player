@@ -235,6 +235,52 @@ class PlaylistRepositoryTest {
         assertEquals(null, h.db.vod().seriesItem(id, 9))
     }
 
+    private val goodLogin = """{"user_info":{"auth":1,"status":"Active"},"server_info":{}}"""
+
+    @Test
+    fun panelLinkTheServerAcceptsIsSavedAsXtream() = runBlocking {
+        h.routes["/player_api.php"] = { text(goodLogin) }
+        val id = repo().addM3uUrlOrXtream("Mine", h.url("/get.php?username=u&password=p&type=m3u_plus&output=hls"), null, "Box/1")
+        val p = h.db.playlists().get(id)!!
+        assertEquals(PlaylistType.XTREAM, p.type)
+        assertEquals("Mine", p.name)
+        assertEquals("u", p.xtreamUser)
+        assertEquals("p", p.xtreamPass)
+        assertEquals("Box/1", p.userAgent)
+        assertTrue(p.preferHls)
+        assertEquals(h.url("/").trimEnd('/'), p.xtreamServer)
+    }
+
+    @Test
+    fun panelLinkTheServerRefusesStaysM3u() = runBlocking {
+        h.routes["/player_api.php"] = { text("""{"user_info":{"auth":0}}""") }
+        val link = h.url("/get.php?username=u&password=p&type=m3u_plus")
+        val p = h.db.playlists().get(repo().addM3uUrlOrXtream("Mine", link, null, null))!!
+        assertEquals(PlaylistType.M3U_URL, p.type)
+        assertEquals(link, p.url)
+    }
+
+    @Test
+    fun panelThatErrorsOrIsNotJsonStaysM3u() = runBlocking {
+        val repo = repo()
+        h.routes["/player_api.php"] = { text("oops", code = 500) }
+        assertEquals(PlaylistType.M3U_URL, h.db.playlists().get(repo.addM3uUrlOrXtream("A", h.url("/get.php?username=u&password=p"), null, null))!!.type)
+        h.routes["/player_api.php"] = { text("<html>not json</html>") }
+        assertEquals(PlaylistType.M3U_URL, h.db.playlists().get(repo.addM3uUrlOrXtream("B", h.url("/get.php?username=u&password=p"), null, null))!!.type)
+    }
+
+    @Test
+    fun linksThatAreNotAPlainPanelLinkAreNeverProbed() = runBlocking {
+        var probes = 0
+        h.routes["/player_api.php"] = { probes++; text(goodLogin) }
+        val repo = repo()
+        val link = h.url("/get.php?username=u&password=p")
+        assertEquals("a link with its own guide address keeps it", PlaylistType.M3U_URL, h.db.playlists().get(repo.addM3uUrlOrXtream("A", link, "http://epg/x.xml", null))!!.type)
+        assertEquals("a path in front of get.php can't be an Xtream server", PlaylistType.M3U_URL, h.db.playlists().get(repo.addM3uUrlOrXtream("B", h.url("/prefix/get.php?username=u&password=p"), null, null))!!.type)
+        assertEquals("an ordinary playlist", PlaylistType.M3U_URL, h.db.playlists().get(repo.addM3uUrlOrXtream("C", h.url("/list.m3u"), null, null))!!.type)
+        assertEquals(0, probes)
+    }
+
     @Test
     fun editingAnXtreamLoginStoresTheNewServerAndPassword() = runBlocking {
         val repo = repo()

@@ -163,7 +163,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                 return@launch
             }
             val id = when (type) {
-                PlaylistType.M3U_URL -> repo.addM3uUrl(name.ifBlank { defaultName(url) }, url, epgUrl, userAgent)
+                PlaylistType.M3U_URL -> repo.addM3uUrlOrXtream(name.ifBlank { defaultName(url) }, url, epgUrl, userAgent)
                 PlaylistType.M3U_FILE -> repo.addM3uFile(name.ifBlank { t("Local playlist") }, fileUri!!, epgUrl)
                 PlaylistType.XTREAM -> repo.addXtream(name.ifBlank { defaultName(server) }, XtreamCredentials(server, username, password), preferHls, userAgent, backups)
                 PlaylistType.STALKER -> repo.addStalker(name.ifBlank { defaultName(url) }, url, StalkerUrls.mac(username)!!, userAgent, StalkerBox.encode(serial, deviceId, stalkerLogin, stalkerPassword))
@@ -187,7 +187,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
             "m3u" -> {
                 val link = f["url"].orEmpty().trim()
                 if (!link.startsWith("http://") && !link.startsWith("https://")) { error = t("Enter an address starting with http:// or https://"); return }
-                repo.addM3uUrl(given.ifBlank { defaultName(link) }, link, null, null)
+                repo.addM3uUrlOrXtream(given.ifBlank { defaultName(link) }, link, null, null)
             }
             "file" -> {
                 val text = f["m3u"].orEmpty()
