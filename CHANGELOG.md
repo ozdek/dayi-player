@@ -11,6 +11,8 @@ Fixes and small additions taken from upstream Tiviate 0.9.2.
 - **Settings → Appearance → Colour shows by genre** (off by default).
 - **Settings, the welcome screen and Add playlist redesigned** (upstream Tiviate 0.9.2): sections with icons, grouped rows with their help line under the name, a calmer Add playlist page where rarely used fields fold under "Optional". Our player engine, menu order, user-agent presets, daily count and "Set up later" are kept.
 
+- **Phones** (upstream Tiviate 0.9.2): on Live the playlist comes first in the row under the video, with a channel search right there (the video keeps playing); a calmer TV guide with one straight line for the time now, short shows joined and an hour on screen by default; a steady Movies carousel; the bottom tabs stay on Search and Settings; Add playlist keeps its button within reach.
+
 ### Fixed
 - **Channels from iptv-org playlists found no guide**: their ids carry the feed ("arte.de@SD") and guides write "ARTE.de"; they now match (upstream #114).
 - **Device sync emptied the guide** on the other device when the playlists differed: the guide now loads again after the channels. A TV waking from sleep also checks for an old guide, as at start.

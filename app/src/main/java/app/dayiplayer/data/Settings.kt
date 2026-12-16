@@ -364,7 +364,7 @@ data class AppSettings(
     /** Reddit (dberthia): the TV guide's own text size; null follows [fontSize]. */
     val guideFontSize: FontSize? = null,
     /** GitHub #89: the minutes across the phone guide (twice that on wide screens); fewer make the tiles wider. */
-    val phoneGuideMinutes: Int = 90,
+    val phoneGuideMinutes: Int = 60,
     /** Search: favourite channels above the others. */
     val searchFavoritesFirst: Boolean = true,
     /** Search: the last searches show under the empty field. */
@@ -879,7 +879,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         reminderLeadMinutes = p[REMINDER_LEAD] ?: 1,
         reminderAutoSwitch = p[REMINDER_AUTO_SWITCH] ?: false,
         guideFontSize = p[GUIDE_FONT_SIZE]?.let { n -> FontSize.entries.firstOrNull { it.name == n } },
-        phoneGuideMinutes = p[PHONE_GUIDE_MINUTES] ?: 90,
+        phoneGuideMinutes = p[PHONE_GUIDE_MINUTES] ?: 60,
         searchFavoritesFirst = p[SEARCH_FAVORITES_FIRST] ?: true,
         searchHistoryOn = p[SEARCH_HISTORY_ON] ?: true,
         recentSearches = p[RECENT_SEARCHES]?.split('')?.filter { it.isNotBlank() }.orEmpty(),
