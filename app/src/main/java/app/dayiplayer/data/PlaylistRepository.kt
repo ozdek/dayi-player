@@ -387,9 +387,10 @@ class PlaylistRepository(
         }
     }
 
+    /** The panel's account details (expiry, connections); Xtream playlists and M3U links that are a panel's get.php. */
     suspend fun xtreamAccount(playlistId: Long): XtreamAccount? = withContext(Dispatchers.IO) {
-        val p = db.playlists().get(playlistId)?.takeIf { it.type == PlaylistType.XTREAM } ?: return@withContext null
-        val creds = XtreamCredentials(p.xtreamServer.orEmpty(), p.xtreamUser.orEmpty(), p.xtreamPass.orEmpty())
+        val p = db.playlists().get(playlistId) ?: return@withContext null
+        val creds = runCatching { LibraryRepository.libraryCreds(p) }.getOrNull() ?: return@withContext null
         runCatching { http.getOrThrow(XtreamUrls.api(creds), p.userAgent, "Account").use { XtreamJson.account(it.body.source()) } }.getOrNull()
     }
 
