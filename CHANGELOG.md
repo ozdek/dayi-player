@@ -2,6 +2,23 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+Taken from upstream Tiviate 0.9.6 (without the stereo-to-5.1 upmix).
+
+### Fixed
+- **Live TV froze while the sound played on** with some boxes' own video decoder: when no new picture comes for six seconds while the sound plays, the player switches to the software video decoder by itself and says so in the report (upstream report #240).
+- **The sound track picked on a channel is remembered for it**, like the subtitles (upstream #134).
+- **The archive of "append" playlists asked a wrong address** when the channel's link had no query (`manifest.mpd&offset=` instead of `?offset=`) (upstream report #232).
+- **Playback stopped with "Detaching surface timed out"** on slower boxes as the picture moved between the guide's preview and fullscreen: the player now waits for the box (upstream report #237).
+- **The phone guide could close the app** when the channel list emptied while it was finding the channel playing (upstream report #231).
+
+### Improved
+- **Movies & Series in the player's options** (after Exit), so it is one press away also with the TV guide turned off.
+- **Settings → Appearance → "Solid black info bar"**: the info bar on solid black instead of a fade over the picture.
+- **Phones, Back at the first screen while the sound plays on in the background** leaves the app as Home does, instead of closing it.
+- **Match TV refresh rate**: the setting's text says what it does.
+
 ## 0.9.41 — 2026-12-16
 
 ### Added

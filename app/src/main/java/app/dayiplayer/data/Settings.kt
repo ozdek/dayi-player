@@ -83,7 +83,7 @@ enum class LogoStyle(override val english: String) : Labelled { ROUNDED("Rounded
 
 /** The fullscreen options cards, in their default order. */
 val DEFAULT_OPTION_CARDS = listOf(
-    "option_channels", "option_guide", "option_exit", "option_archive", "option_playpause", "option_reload", "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom",
+    "option_channels", "option_guide", "option_exit", "option_library", "option_archive", "option_playpause", "option_reload", "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom",
     "option_quality", "option_audio_sync", "option_stats", "option_sleep", "option_screen_off", "option_record", "option_multiview", "option_favorite", "option_channel", "option_pip",
     "option_external", "option_search", "option_settings",
 )
@@ -470,6 +470,8 @@ data class AppSettings(
     val clockBackground: ClockBackground = ClockBackground.DEFAULT,
     /** The resolution, frame rate and sound format beside the channel's name in the info bar (upstream, Reddit Fickle_Orange_1787). */
     val showStreamBadges: Boolean = true,
+    /** The info bar on solid black instead of a fade over the picture (Reddit, Academic-Chance4660). */
+    val solidInfoBar: Boolean = false,
     val clockCorner: ClockCorner = ClockCorner.OFF,
     val logoStyle: LogoStyle = LogoStyle.ROUNDED,
     val twoLineNames: Boolean = false,
@@ -744,6 +746,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[CLOCK_TEXT_COLOR] = next.clockTextColor.name
             p[CLOCK_BG] = next.clockBackground.name
             p[STREAM_BADGES] = next.showStreamBadges
+            p[SOLID_INFO_BAR] = next.solidInfoBar
             p[CLOCK_CORNER] = next.clockCorner.name
             p[LOGO_STYLE] = next.logoStyle.name
             p[TWO_LINE_NAMES] = next.twoLineNames
@@ -948,6 +951,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         clockTextColor = enumOr(p[CLOCK_TEXT_COLOR], ClockTextColor.DEFAULT),
         clockBackground = enumOr(p[CLOCK_BG], ClockBackground.DEFAULT),
         showStreamBadges = p[STREAM_BADGES] ?: true,
+        solidInfoBar = p[SOLID_INFO_BAR] ?: false,
         clockCorner = enumOr(p[CLOCK_CORNER], ClockCorner.OFF),
         logoStyle = enumOr(p[LOGO_STYLE], LogoStyle.ROUNDED),
         twoLineNames = p[TWO_LINE_NAMES] ?: false,
@@ -1163,6 +1167,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val CLOCK_TEXT_COLOR = stringPreferencesKey("clock_text_color")
         private val CLOCK_BG = stringPreferencesKey("clock_background")
         private val STREAM_BADGES = booleanPreferencesKey("show_stream_badges")
+        private val SOLID_INFO_BAR = booleanPreferencesKey("solid_info_bar")
         private val CLOCK_CORNER = stringPreferencesKey("clock_corner")
         private val LOGO_STYLE = stringPreferencesKey("logo_style")
         private val TWO_LINE_NAMES = booleanPreferencesKey("two_line_names")

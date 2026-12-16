@@ -109,6 +109,17 @@ class PlayerExtrasTest {
         rule.waitUntil(5_000) { current() == "Beacon Sports" }
     }
 
+    /** Reddit (Academic-Chance4660): the info bar on solid black instead of a fade over the picture. */
+    @Test
+    fun theInfoBarCanBeSolidBlack() {
+        launch()
+        runBlocking { graph.settings.update { it.copy(solidInfoBar = true) } }
+        rule.waitUntil(3_000) { app.dayiplayer.ui.theme.ThemeState.solidInfoBar }
+        Remote.press(KeyEvent.KEYCODE_INFO)
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("zap_banner") }
+        rule.waitForIdle()
+    }
+
     @Test
     fun peekFromTheInfoBarOnlySwitchesOnOk() {
         launch()
