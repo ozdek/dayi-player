@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.library
 
+import app.dayiplayer.ui.components.ListFocusRoom
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,7 +66,7 @@ fun RecordingsScreen() {
             )
             ActionButton(t("Back"), { nav.back() }, Modifier.focusRequester(first))
         }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = ListFocusRoom) {
             itemsIndexed(recordings, key = { _, r -> r.id }) { i, r ->
                 Column(Modifier.fillMaxWidth().testTag("recording_$i"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(r.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))

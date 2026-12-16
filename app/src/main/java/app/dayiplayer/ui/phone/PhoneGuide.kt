@@ -203,7 +203,8 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
                                     highlight = settings.guideHighlight,
                                     channelWidth = LOGO_COLUMN,
                                     reminders = reminders,
-                                    showTimes = true,
+                                    genreColours = settings.genreColours,
+                                    compact = true,
                                     rowHeight = app.dayiplayer.ui.guide.guideRowHeight(app.dayiplayer.ui.guide.guideScale(settings)),
                                     slide = slide,
                                 )

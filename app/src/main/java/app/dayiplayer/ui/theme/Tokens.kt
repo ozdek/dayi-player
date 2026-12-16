@@ -104,6 +104,8 @@ object Tokens {
     val Radius = 14.dp
     val Shape = RoundedCornerShape(Radius)
     val SmallShape = RoundedCornerShape(10.dp)
+    /** Settings rows and other list rows (Expressive look: rounder than cards' content). */
+    val RowShape = RoundedCornerShape(18.dp)
     val PillShape = RoundedCornerShape(50)
 
     /** Focused rows and cards: a glow of the accent over the raised surface (white text stays readable). */
