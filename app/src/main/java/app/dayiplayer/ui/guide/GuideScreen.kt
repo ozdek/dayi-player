@@ -248,12 +248,12 @@ private fun GuideScreenBody() {
 
     // Another playlist: the focus starts again on its first channel. It kept the last playlist's show, which the header
     // then showed beside the new playlist's channel.
-    val shownPlaylist = playlist?.id
+    val focusPlaylist = playlist?.id
     val lastPlaylist = remember { arrayOfNulls<Long>(1) }
-    LaunchedEffect(shownPlaylist) {
+    LaunchedEffect(focusPlaylist) {
         val before = lastPlaylist[0]
-        lastPlaylist[0] = shownPlaylist
-        if (before == null || shownPlaylist == null || before == shownPlaylist || !initialised) return@LaunchedEffect
+        lastPlaylist[0] = focusPlaylist
+        if (before == null || focusPlaylist == null || before == focusPlaylist || !initialised) return@LaunchedEffect
         state.focusRow(0, emptyList())
         listState.scrollToItem(0)
         tick++

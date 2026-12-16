@@ -718,9 +718,6 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         }
         else -> bodyColumn()
     }
-    // Phones: the tabs stay at the foot of Search (owner, 15 Dec), out of the way while typing.
-    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-    if (phone && !sports && !radar && !androidx.compose.foundation.layout.WindowInsets.isImeVisible) app.dayiplayer.ui.phone.PhoneBottomBar(app.dayiplayer.ui.phone.PhoneTab.SEARCH)
     }
     // Over the screen, so it shows however far down the rows go.
     toast?.let {
