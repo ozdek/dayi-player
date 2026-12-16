@@ -61,24 +61,29 @@ object UpdateChecker {
         isNewer(remote, current, testBuilds) && remote.removePrefix("v") != skipped?.removePrefix("v")
 
     /** The latest release from GitHub's JSON, or null for drafts, pre-releases or a release without an APK. */
-    fun parseLatest(json: String): Release? = runCatching { release(JSONObject(json), testBuilds = false) }.getOrNull()
+    fun parseLatest(json: String, lite: Boolean = !app.dayiplayer.BuildConfig.VLC): Release? =
+        runCatching { release(JSONObject(json), testBuilds = false, lite) }.getOrNull()
 
     /** The newest release in GitHub's list (newest first); with [testBuilds], pre-releases count too. */
-    fun parseNewest(json: String, testBuilds: Boolean): Release? = runCatching {
+    fun parseNewest(json: String, testBuilds: Boolean, lite: Boolean = !app.dayiplayer.BuildConfig.VLC): Release? = runCatching {
         val list = org.json.JSONArray(json)
-        (0 until list.length()).firstNotNullOfOrNull { release(list.getJSONObject(it), testBuilds) }
+        (0 until list.length()).firstNotNullOfOrNull { release(list.getJSONObject(it), testBuilds, lite) }
     }.getOrNull()
 
-    private fun release(o: JSONObject, testBuilds: Boolean): Release? {
+    private fun release(o: JSONObject, testBuilds: Boolean, lite: Boolean): Release? {
         if (o.optBoolean("draft") || (o.optBoolean("prerelease") && !testBuilds)) return null
         val tag = o.getString("tag_name").removePrefix("v")
         val assets = o.optJSONArray("assets") ?: return null
         // The release holds several APKs (F-Droid's, TVphile's, the plain one). Only the plain one updates itself: installing
         // the F-Droid build over it removed "Check for updates" from About (it has no self-update).
         val apks = (0 until assets.length()).map { assets.getJSONObject(it) }.filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
-        val a = apks.firstOrNull { val n = it.optString("name").lowercase(); n.startsWith("dayi-player-") && !n.contains("fdroid") }
-            ?: apks.firstOrNull { val n = it.optString("name").lowercase(); !n.contains("fdroid") && !n.startsWith("tvphile") }
-            ?: return null
+        // The lite build (no libVLC) updates to the lite APK, the full build to the full one; a release with no lite APK
+        // (older ones) still updates a lite build with the full APK rather than leaving it behind.
+        val own = if (lite) apks.filter { it.optString("name").lowercase().contains("lite") } else apks.filterNot { it.optString("name").lowercase().contains("lite") }
+        val a = (own.ifEmpty { apks }).let { pool ->
+            pool.firstOrNull { val n = it.optString("name").lowercase(); n.startsWith("dayi-player-") && !n.contains("fdroid") }
+                ?: pool.firstOrNull { val n = it.optString("name").lowercase(); !n.contains("fdroid") && !n.startsWith("tvphile") }
+        } ?: return null
         return Release(tag, a.getString("browser_download_url"), a.optLong("size"), o.optString("body"))
     }
 

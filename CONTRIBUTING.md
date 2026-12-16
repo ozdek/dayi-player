@@ -39,8 +39,8 @@ Dayı Player is maintained by **ozdek** ([@ozdek](https://github.com/ozdek)). Or
    the emulator live in `app/src/androidTest` and drive the app with remote keys.
 3. Run the checks:
    ```bash
-   ./gradlew :core:test :app:testDebugUnitTest
-   ./gradlew :app:connectedDebugAndroidTest
+   ./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest
+   ./gradlew :app:connectedVlcDebugAndroidTest
    ```
 4. Keep the code style of the file you touch (Kotlin, Compose for TV, short functions, comments that say why).
 5. Commit with a clear message, for example `fix(guide): Left on an empty future slot moves back in time`.
@@ -68,8 +68,8 @@ pull request now needs this before it can be merged:
    `core/src/test`, or an instrumented test in `app/src/androidTest`.
 4. **Run the checks** and list in the pull request which ones you ran:
    ```bash
-   ./gradlew :core:test :app:testDebugUnitTest
-   ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.GuideTest
+   ./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest
+   ./gradlew :app:connectedVlcDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.GuideTest
    ```
    (the instrumented classes for the screens you changed; phone tests also need
    `-Pandroid.testInstrumentationRunnerArguments.phone=true`).

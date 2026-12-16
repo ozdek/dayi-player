@@ -49,6 +49,20 @@ class UpdateCheckerTest {
     }
 
     @Test
+    fun theLiteAndFullBuildsEachUpdateToTheirOwnApk() {
+        val json = """
+            {"tag_name":"v0.9.40","assets":[{"name":"Dayi-Player-0.9.40-lite.apk","browser_download_url":"https://x/lite.apk","size":1},
+                       {"name":"Dayi-Player-0.9.40.apk","browser_download_url":"https://x/full.apk","size":2},
+                       {"name":"Dayi-Player-lite.apk","browser_download_url":"https://x/latest-lite.apk","size":1},
+                       {"name":"Dayi-Player.apk","browser_download_url":"https://x/latest.apk","size":2}]}
+        """.trimIndent()
+        assertEquals("https://x/full.apk", UpdateChecker.parseLatest(json, lite = false)!!.apkUrl)
+        assertEquals("https://x/lite.apk", UpdateChecker.parseLatest(json, lite = true)!!.apkUrl)
+        val old = """{"tag_name":"v0.9.39","assets":[{"name":"Dayi-Player-0.9.39.apk","browser_download_url":"https://x/old.apk","size":2}]}"""
+        assertEquals("a release without a lite APK still updates a lite build", "https://x/old.apk", UpdateChecker.parseLatest(old, lite = true)!!.apkUrl)
+    }
+
+    @Test
     fun releasesWithoutAnApkOrDraftsAreIgnored() {
         assertNull(UpdateChecker.parseLatest("""{"tag_name":"v0.2.0","assets":[]}"""))
         assertNull(UpdateChecker.parseLatest("""{"tag_name":"v0.2.0","draft":true,"assets":[{"name":"a.apk","browser_download_url":"u","size":1}]}"""))
