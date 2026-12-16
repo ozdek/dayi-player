@@ -57,7 +57,7 @@ class StalkerPortalTest {
         rule.onNodeWithTag("save_playlist").activate()
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitUntil(10_000) { rule.textExists(fixtures.channelNames.first()) }
-        return (rule.activity.application as TiviateApp).graph
+        return (rule.activity.application as DayiPlayerApp).graph
     }
 
     /** GitHub #108: a portal's films and series come into Movies & Series; a film and an episode play through the portal's links. */

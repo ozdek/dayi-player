@@ -109,7 +109,7 @@ class StalkerPortal(private val http: OkHttpClient, private val zone: () -> Stri
 
     /**
      * An archive link (GitHub #111): the portal's own guide for the channel [channelId] that day gives the programme's id,
-     * and tv_archive's create_link the link for it. [startSec] is the programme's start in the guide Tiviate shows; the
+     * and tv_archive's create_link the link for it. [startSec] is the programme's start in the guide Dayi Player shows; the
      * portal's may differ by a few minutes.
      */
     fun archiveLink(portal: String, mac: String, channelId: String, startSec: Long, userAgent: String?, box: String? = null): String? {
