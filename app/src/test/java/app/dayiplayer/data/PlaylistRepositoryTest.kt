@@ -341,6 +341,7 @@ class PlaylistRepositoryTest {
         assertEquals("a link without a stream id keeps its key until the next load", otherKey, h.db.channels().allInPlaylist(id).first { it.name == "Elsewhere" }.stableKey)
 
         // The next load is an Xtream load that updates the same rows: the viewer's choices are still on them.
+        h.now += 60_000 // a later load: channels the panel doesn't list any more are cleaned up by their load stamp
         h.playlistSyncer().sync(id)
         val after = h.db.channels().allInPlaylist(id).associateBy { it.stableKey }
         assertEquals(setOf("x:11", "x:22", "x:33"), after.keys)
