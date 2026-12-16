@@ -2,6 +2,13 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.41 — 2026-12-16
+
+### Added
+- **Clock on movies and series**: Settings → Clock → "Also show the clock on movies and series" (off by default). It uses the corner chosen under "Clock on the video", or the top right when that is off.
+- **Clock colours**: "Clock text colour" and "Clock background" now style the on-video clock on live TV and on movies and series. The defaults keep the current look.
+- Includes everything from the 0.9.38–0.9.40 test builds (lite build without VLC, upstream Tiviate 0.9.5, Stalker films and series).
+
 ## 0.9.40 — 2026-12-16
 
 A test build: two APKs from now on, and upstream Tiviate 0.9.5.
