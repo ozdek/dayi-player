@@ -1065,5 +1065,7 @@
 "TV guide font size": "Телегид: Размер шрифта",
 "Same as the app": "Как в приложении",
 "Time shown in the guide": "Время на экране в телегиде",
-"Two pictures side by side": "Две картинки рядом"
+"Two pictures side by side": "Две картинки рядом",
+"Show video and sound details": "Показывать данные изображения и звука",
+"The resolution, frame rate and sound format beside the channel's name.": "Разрешение, частота кадров и формат звука рядом с названием канала."
 }

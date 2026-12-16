@@ -4,6 +4,18 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+Fixes and small additions taken from upstream Tiviate 0.9.2.
+
+### Fixed
+- **Channels from iptv-org playlists found no guide**: their ids carry the feed ("arte.de@SD") and guides write "ARTE.de"; they now match (upstream #114).
+- **Device sync emptied the guide** on the other device when the playlists differed: the guide now loads again after the channels. A TV waking from sleep also checks for an old guide, as at start.
+- **Catch-up showed the programme on air now** in the info bar; it now shows the programme being watched.
+- **Films played with live TV's Display setting**: films and episodes now keep their own Display mode.
+- **"Always open channels in another player"** asks which player only the first time, then goes straight to the one you picked (the "Other player" option still asks).
+
+### Added
+- **Settings → Appearance → Show video and sound details**: hides the resolution and sound badges in the info bar.
+
 ## 0.9.37 — 2026-12-16
 
 This is the first stable release since 0.9.19; it brings together everything from the test builds 0.9.20 to 0.9.36.

@@ -240,7 +240,7 @@ fun VodPlayerScreen(item: VodPlay) {
             .pointerInput(Unit) { detectTapGestures { controls = !controls; touched() } }
             .sideSwipes(settings.touchSideGestures, onLevel = { sideLevel = it; touched() }),
     ) {
-        VideoSlot(settings.displayMode, settings.zoomPercent, Modifier.fillMaxSize())
+        VideoSlot(settings.displayModeFor(VOD_DISPLAY), settings.zoomPercent, Modifier.fillMaxSize())
         sideLevel?.let { (zone, level) -> app.dayiplayer.ui.player.SideLevelIndicator(zone, level, Modifier.align(if (zone < 0) Alignment.CenterStart else Alignment.CenterEnd).padding(horizontal = 48.dp).testTag("vod_side_level")) }
         when {
             playback.issue != null -> Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -331,7 +331,7 @@ fun VodPlayerScreen(item: VodPlay) {
             }
             "display" -> ChoiceDialog(
                 t("Display"),
-                DisplayMode.entries.map { m -> Choice(m.label, m == settings.displayMode) { saveSettings { it.copy(displayMode = m) }; picker = null; touched() } },
+                DisplayMode.entries.map { m -> Choice(m.label, m == settings.displayModeFor(VOD_DISPLAY)) { saveSettings { it.copy(channelDisplayModes = it.channelDisplayModes + (VOD_DISPLAY to m)) }; picker = null; touched() } },
                 tag = "vod_display_picker", onDismiss = { picker = null },
             )
             "zoom" -> ChoiceDialog(
@@ -424,6 +424,9 @@ private fun OnlineSubtitles(item: VodPlay, onDone: () -> Unit, onChosen: (File, 
         onDismiss = onDone,
     )
 }
+
+/** Films and episodes keep their own display mode, apart from live channels' (stored with them, under this key; upstream 0.9.2). */
+private const val VOD_DISPLAY = "vod"
 
 /** The player is used on the main thread only; a database read inside an effect may resume elsewhere (it did in tests). */
 private suspend fun onMain(block: suspend kotlinx.coroutines.CoroutineScope.() -> Unit) =
