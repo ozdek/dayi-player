@@ -1021,7 +1021,7 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable
     var suffixes by remember(p.id, p.nameSuffixes) { mutableStateOf(p.nameSuffixes.orEmpty()) }
     LaunchedEffect(p.id, p.lastSyncAt) {
         channels = graph.playlists.channelCount(p.id)
-        if (p.type == PlaylistType.XTREAM) account = graph.playlists.xtreamAccount(p.id)
+        if (p.type == PlaylistType.XTREAM || p.type == PlaylistType.M3U_URL) account = graph.playlists.xtreamAccount(p.id)
     }
     val typeIcon = when (p.type) {
         PlaylistType.M3U_URL -> Icons.Rounded.Link
@@ -1062,10 +1062,13 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable
             p.lastSyncAt?.let { InfoChip(Icons.Rounded.Sync, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(it))) }
             account?.let { a ->
                 a.status?.let { InfoChip(Icons.Rounded.VerifiedUser, it, if (it.equals("Active", ignoreCase = true)) Tokens.Cyan else Tokens.Danger) }
-                a.expiresAtMs?.let { exp ->
-                    val days = ((exp - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0)
-                    InfoChip(Icons.Rounded.Event, tf("Expires %s", DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(exp))) + "  ·  $days d", if (days < 7) Tokens.Danger else Tokens.TextSecondary)
-                }
+                val exp = a.expiresAtMs
+                if (exp != null) {
+                    val days = (exp - System.currentTimeMillis()).floorDiv(86_400_000L)
+                    val date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(exp))
+                    if (days < 0) InfoChip(Icons.Rounded.Event, tf("Expired %s", date), Tokens.Danger)
+                    else InfoChip(Icons.Rounded.Event, tf("Expires %s", date) + "  ·  " + tf("%d days left", days), if (days < 7) Tokens.Danger else Tokens.TextSecondary)
+                } else if (a.authorized) InfoChip(Icons.Rounded.Event, t("Never expires"), Tokens.TextSecondary)
                 a.maxConnections?.let { InfoChip(Icons.Rounded.Devices, "${a.activeConnections ?: 0}/$it") }
             }
         }
