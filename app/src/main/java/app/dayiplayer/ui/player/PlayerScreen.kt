@@ -677,6 +677,7 @@ fun PlayerScreen() {
                     onArchive = { c -> vm.close(); app.dayiplayer.ui.guide.GuideLaunch.archiveOf = c.stableKey; app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) },
                     // Every box with this list, not just those that say they're a TV (#84: an Amlogic box counted as a tablet).
                     programmes = settings.programmesBesideList && app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.PHONE,
+                    descriptionUnderVideo = settings.listPreview,
                     playable = { c, p ->
                         app.dayiplayer.core.catchup.Catchup.available(
                             app.dayiplayer.core.catchup.Catchup.effectiveType(c.catchupType, c.catchupSource, settings.catchupGuess), c.catchupSource, c.catchupDays,
