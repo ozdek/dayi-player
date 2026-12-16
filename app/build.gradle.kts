@@ -37,6 +37,21 @@ android {
         listOf("debug", "release").forEach { sourceSets[it].res.srcDir("src/play/res") }
     }
 
+    // Two builds of the same code: "vlc" carries libVLC (some 100 MB across chips, the optional second player) and
+    // "lite" leaves it out (ExoPlayer only; the Player engine setting is hidden). Everything else lives in src/main,
+    // so each change lands in both. src/vlc holds the real VlcEngine, src/lite an inert stand-in.
+    flavorDimensions += "engine"
+    productFlavors {
+        create("vlc") {
+            dimension = "engine"
+            buildConfigField("boolean", "VLC", "true")
+        }
+        create("lite") {
+            dimension = "engine"
+            buildConfigField("boolean", "VLC", "false")
+        }
+    }
+
     // No Google-encrypted dependency list in the APK: F-Droid and IzzyOnDroid reject it.
     dependenciesInfo {
         includeInApk = false
@@ -123,7 +138,7 @@ dependencies {
     // AC3/E-AC3/DTS/MP2 audio the TV chip cannot decode (GPL-3.0; see NOTICE).
     implementation(libs.media3.ffmpeg.decoder)
     // The optional second player (Settings → Playback → Player engine): libVLC 3.x, LGPL-2.1+ (see NOTICE).
-    implementation(libs.libvlc)
+    "vlcImplementation"(libs.libvlc)
     ksp(libs.room.compiler)
     androidTestImplementation(libs.room.testing)
     // room-testing reads schemas with kotlinx-serialization-json 1.8.1; tests resolve against the app's

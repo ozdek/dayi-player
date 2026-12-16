@@ -22,12 +22,16 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug --no-daemon
-      # A release build too (R8 on): checks libVLC survives shrinking and reports what the APK weighs.
-      - name: Release build and APK size
+      - run: ./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest :app:assembleVlcDebug :app:assembleLiteDebug --no-daemon
+      # Release builds too (R8 on): checks libVLC survives shrinking in the full build, and reports what each APK weighs.
+      - name: Release builds and APK size
         run: |
-          ./gradlew :app:assembleRelease --no-daemon
-          f=$(ls app/build/outputs/apk/release/*.apk | head -1)
-          echo "### APK size" >> "$GITHUB_STEP_SUMMARY"
-          ls -l "$f" | awk '{printf "release APK: %.1f MB\n", $5/1048576}' | tee -a "$GITHUB_STEP_SUMMARY"
-          unzip -l "$f" | grep -E "lib/.*\.so" | awk '{printf "%8.1f MB  %s\n", $1/1048576, $4}' | sort -k3 | tee -a "$GITHUB_STEP_SUMMARY"
+          ./gradlew :app:assembleVlcRelease :app:assembleLiteRelease --no-daemon
+          for flavor in vlc lite; do
+            f=$(ls app/build/outputs/apk/$flavor/release/*.apk | head -1)
+            echo "### APK size ($flavor)" >> "$GITHUB_STEP_SUMMARY"
+            ls -l "$f" | awk -v n="$flavor" '{printf "%s release APK: %.1f MB\n", n, $5/1048576}' | tee -a "$GITHUB_STEP_SUMMARY"
+            unzip -l "$f" | grep -E "lib/.*\.so" | awk '{printf "%8.1f MB  %s\n", $1/1048576, $4}' | sort -k3 | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          # The lite APK must really be free of libVLC.
+          ! unzip -l app/build/outputs/apk/lite/release/*.apk | grep -qi libvlc

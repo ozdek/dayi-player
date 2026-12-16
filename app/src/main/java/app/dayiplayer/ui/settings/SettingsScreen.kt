@@ -1564,14 +1564,17 @@ private fun PlayerSection() {
         }
         ToggleRow(t("Always highest quality"), settings.highestQuality, { update { it.copy(highestQuality = !it.highestQuality) } }, tag = "setting_highest_quality", caption = t("Off: automatic — the quality follows your connection."))
         ToggleRow(t("Black screen while switching channels"), settings.blackOnSwitch, { update { it.copy(blackOnSwitch = !it.blackOnSwitch) } }, tag = "setting_black")
-        ValueRow(t("Player engine"), when (settings.playerEngine) {
-            PlayerEngineChoice.EXOPLAYER -> t("ExoPlayer")
-            PlayerEngineChoice.AUTO -> t("Automatic (ExoPlayer, then VLC)")
-            PlayerEngineChoice.VLC -> t("VLC")
-        }, "setting_player_engine") {
-            update { it.copy(playerEngine = PlayerEngineChoice.entries.after(it.playerEngine)) }
+        // The lite build has no libVLC: ExoPlayer is the only engine, so there is nothing to choose.
+        if (app.dayiplayer.BuildConfig.VLC) {
+            ValueRow(t("Player engine"), when (settings.playerEngine) {
+                PlayerEngineChoice.EXOPLAYER -> t("ExoPlayer")
+                PlayerEngineChoice.AUTO -> t("Automatic (ExoPlayer, then VLC)")
+                PlayerEngineChoice.VLC -> t("VLC")
+            }, "setting_player_engine") {
+                update { it.copy(playerEngine = PlayerEngineChoice.entries.after(it.playerEngine)) }
+            }
+            Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list. Applies to the next channel."))
         }
-        Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list. Applies to the next channel."))
         Heading(t("Picture and sound"))
         ToggleRow(t("Match TV refresh rate to video"), settings.matchRefreshRate, { update { it.copy(matchRefreshRate = !it.matchRefreshRate) } }, tag = "setting_afr", caption = t("Refresh-rate matching removes judder on 25/50 fps channels; the screen may blink when it switches."))
         ToggleRow(t("Prefer surround sound (5.1/7.1) when a channel has it"), settings.preferSurround, { update { it.copy(preferSurround = !it.preferSurround) } }, tag = "setting_surround")
