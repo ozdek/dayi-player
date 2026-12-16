@@ -275,7 +275,7 @@ private fun GuideScreenBody() {
         // Other programmes play the channel live; a programme's description is in the long-OK menu.
         when {
             channel.stableKey == current?.stableKey && channel.playlistId == current?.playlistId -> nav.back() // already playing: go fullscreen, no reconnect
-            settings.alwaysExternalPlayer -> app.dayiplayer.player.ExternalPlayer.open(activity ?: return false, channel.streamUrl, channel.name)
+            settings.alwaysExternalPlayer -> app.dayiplayer.player.ExternalPlayer.open(activity ?: return false, channel.streamUrl, channel.name, useRemembered = true)
             else -> vm.tune(channel) // preview it here; a second OK goes fullscreen
         }
         return false
