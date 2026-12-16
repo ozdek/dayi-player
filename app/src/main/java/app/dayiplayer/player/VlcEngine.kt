@@ -177,6 +177,7 @@ class VlcEngine(
     /** Picture size, frame rate and sound label once the streams are known (read on the control thread, then shown). */
     private fun describeStreams() {
         ctl.post {
+            keepSubtitlesOff()
             val v = runCatching { player.currentVideoTrack }.getOrNull()
             val a = runCatching { audioTrackInfo() }.getOrNull()
             videoTrack = v
@@ -224,6 +225,7 @@ class VlcEngine(
     ) {
         main.removeCallbacks(retryRunnable)
         request = Request(url, headers, userAgent, channelKey, startAtMs = startAtMs, alternatives = alternatives, subtitle = subtitle)
+        subsChosen = subtitle != null // a film's downloaded subtitle file is shown; everything else starts from the settings
         reconnector.reset()
         reconnector.quick = quick
         pausedAtMs = null
@@ -422,7 +424,20 @@ class VlcEngine(
     }
 
     override fun selectText(option: TrackOption?) {
+        subsChosen = option != null
         ctl.post { player.setSpuTrack(option?.groupIndex ?: -1) }
+    }
+
+    /**
+     * libVLC switches on a subtitle track by itself (a default-flagged one, DVB, closed captions) and again whenever a new one
+     * shows up in the stream, so "subtitles off" never held. Like ExoPlayer: off unless "for all channels" is on or the viewer
+     * picked a track for this stream. Runs on the control thread.
+     */
+    @Volatile private var subsChosen = false
+
+    private fun keepSubtitlesOff() {
+        if (subsChosen || settings.subtitlesForAll) return
+        if (runCatching { player.spuTrack }.getOrNull().let { it != null && it >= 0 }) runCatching { player.setSpuTrack(-1) }
     }
 
     // -- Stats ------------------------------------------------------------------------------------------------------
