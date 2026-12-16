@@ -63,7 +63,7 @@ fun UserAgentField(state: UserAgentPickerState, label: String, value: String, on
         value.isBlank() -> t("Default")
         else -> UserAgentPresets.find(value)?.let { t(it.label) } ?: t("Custom")
     }
-    ValueRow(label, shown, "${tag}_choice", if (state.custom) Modifier else modifier) { state.open = true }
+    ValueRow(label, shown, "${tag}_choice", modifier = if (state.custom) Modifier else modifier) { state.open = true }
     if (state.custom) PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.USER_AGENT) { f -> f["value"]?.let(onChange) }
     if (state.custom) TvTextField(t("Custom User-Agent"), value, onChange, modifier, tag = tag, hint = hint, keyboardType = KeyboardType.Text)
 }

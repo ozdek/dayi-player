@@ -57,7 +57,7 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 
-enum class PhoneTab { LIVE, GUIDE, LIBRARY, SERIES }
+enum class PhoneTab { LIVE, GUIDE, LIBRARY, SERIES, SEARCH, SETTINGS }
 
 /** What the Live screen shows below the video (GitHub issue #5: watching while browsing). */
 enum class PhoneView { CHANNELS, PROGRAMMES, GUIDE }
@@ -101,6 +101,8 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
             PhoneTab.GUIDE -> 1
             PhoneTab.LIBRARY -> 1 + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0)
             PhoneTab.SERIES -> 1 + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0) + (if (showLibrary) 1 else 0)
+            PhoneTab.SEARCH -> count - 2
+            PhoneTab.SETTINGS -> count - 1
         }
         LaunchedEffect(selectedIndex, itemWidth) {
             val px = with(density) { itemWidth.toPx() }
@@ -130,8 +132,13 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
                     if (selected != PhoneTab.SERIES) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
                 }
             }
-            BarItem(itemWidth, Icons.Rounded.Search, t("Search"), false, "tab_search") { nav.push(Screen.Search) }
-            BarItem(itemWidth, Icons.Rounded.Settings, t("Settings"), false, "tab_settings") { nav.push(Screen.Settings) }
+            // Tabs like the others (upstream 0.9.2: the bar stays on Search and Settings): lit there, and Back goes to Live.
+            BarItem(itemWidth, Icons.Rounded.Search, t("Search"), selected == PhoneTab.SEARCH, "tab_search") {
+                if (selected != PhoneTab.SEARCH) { nav.replaceAll(Screen.Player); nav.push(Screen.Search) }
+            }
+            BarItem(itemWidth, Icons.Rounded.Settings, t("Settings"), selected == PhoneTab.SETTINGS, "tab_settings") {
+                if (selected != PhoneTab.SETTINGS) { nav.replaceAll(Screen.Player); nav.push(Screen.Settings) }
+            }
         }
     }
 }
