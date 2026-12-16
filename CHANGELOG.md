@@ -2,6 +2,20 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.39 — 2026-12-16
+
+A test build: more from upstream Tiviate 0.9.3 and 0.9.4, Stalker portals with films and series, and M3U panel links that become Xtream.
+
+### Added
+- **Stalker portals get Movies & Series and the archive** (upstream 0.9.3): a portal's films and series load into Movies & Series, series open on seasons and episodes, and channels with an archive play aired programmes from the TV guide or with Left. Portal films and episodes cannot be downloaded (their links expire).
+- **M3U panel links become Xtream**: a new link that is a panel's `get.php?username=…&password=…` is checked against the panel and saved as Xtream when the login is accepted; otherwise it stays M3U. For a playlist you already have, Edit has a **Convert to Xtream** button; favorites, history, hidden and renamed channels, own order, custom groups, recordings and locks are kept.
+- **Multi-view**: hold OK (or double tap / long press) on a small picture to make it the big one (upstream 0.9.3).
+- **Channel list with preview**: the programme's description sits whole under the video (upstream 0.9.3).
+
+### Fixed
+- **Live channels that reloaded every 20 to 40 seconds** on servers that report a made-up length: live links are now opened with an unknown length, and a stuck stream is written to the event log (upstream 0.9.4).
+- **Phone TV guide**: a sideways drag stays sideways when the finger drifts up or down (upstream 0.9.3).
+
 ## 0.9.38 — 2026-12-16
 
 A test build: fixes and small additions taken from upstream Tiviate 0.9.2, plus a new look on TV, Settings and phones.
