@@ -2,6 +2,14 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.40 — 2026-12-16
+
+A test build: two APKs from now on, and upstream Tiviate 0.9.5.
+
+### Added
+- **Lite build without VLC**: `Dayi-Player-lite.apk` is the same app without libVLC, so it is much smaller (ExoPlayer only; Settings → Playback has no Player engine row). The normal `Dayi-Player.apk` keeps VLC. Both are built from the same code, so every change lands in both, and each updates to its own APK.
+- **Upstream Tiviate 0.9.5** (without stereo upmix): playlist headers and cookies, ClearKey and MPD token fixes, subtitle memory, channel list and search polish. The database moves to version 11.
+
 ## 0.9.39 — 2026-12-16
 
 A test build: more from upstream Tiviate 0.9.3 and 0.9.4, Stalker portals with films and series, and M3U panel links that become Xtream.
