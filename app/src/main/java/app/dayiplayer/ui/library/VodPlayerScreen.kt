@@ -257,10 +257,7 @@ fun VodPlayerScreen(item: VodPlay) {
                 else -> Alignment.TopEnd
             }
             Box(Modifier.fillMaxSize().padding(28.dp).testTag("vod_clock"), contentAlignment = align) {
-                app.dayiplayer.ui.components.Clock(
-                    TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium),
-                    Modifier.background(Tokens.Scrim, Tokens.SmallShape).padding(horizontal = 12.dp, vertical = 6.dp),
-                )
+                app.dayiplayer.ui.components.VideoClock(settings)
             }
         }
         if (showStats) StatsOverlay(engine, netSpeed, Modifier.fillMaxSize().testTag("vod_stats"))
