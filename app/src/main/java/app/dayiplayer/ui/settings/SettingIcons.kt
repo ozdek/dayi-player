@@ -311,6 +311,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_banner_timeout" to Icons.Rounded.Timer,
     "setting_clock_size" to Icons.Rounded.Schedule,
     "setting_clock_date" to Icons.Rounded.Today,
+    "setting_clock_on_vod" to Icons.Rounded.Schedule,
     "setting_clock_corner" to Icons.Rounded.PictureInPictureAlt,
     // Other
     "setting_recent_count" to Icons.Rounded.History,

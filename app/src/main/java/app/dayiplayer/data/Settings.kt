@@ -453,6 +453,7 @@ data class AppSettings(
     val panelTransparency: Int = 0,
     val clockSize: ClockSize = ClockSize.MEDIUM,
     val clockShowDate: Boolean = false,
+    val clockOnVod: Boolean = false,
     /** The resolution, frame rate and sound format beside the channel's name in the info bar (upstream, Reddit Fickle_Orange_1787). */
     val showStreamBadges: Boolean = true,
     val clockCorner: ClockCorner = ClockCorner.OFF,
@@ -725,6 +726,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[TRANSPARENCY] = next.panelTransparency
             p[CLOCK_SIZE] = next.clockSize.name
             p[CLOCK_DATE] = next.clockShowDate
+            p[CLOCK_ON_VOD] = next.clockOnVod
             p[STREAM_BADGES] = next.showStreamBadges
             p[CLOCK_CORNER] = next.clockCorner.name
             p[LOGO_STYLE] = next.logoStyle.name
@@ -926,6 +928,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         panelTransparency = p[TRANSPARENCY] ?: 0,
         clockSize = enumOr(p[CLOCK_SIZE], ClockSize.MEDIUM),
         clockShowDate = p[CLOCK_DATE] ?: false,
+        clockOnVod = p[CLOCK_ON_VOD] ?: false,
         showStreamBadges = p[STREAM_BADGES] ?: true,
         clockCorner = enumOr(p[CLOCK_CORNER], ClockCorner.OFF),
         logoStyle = enumOr(p[LOGO_STYLE], LogoStyle.ROUNDED),
@@ -1138,6 +1141,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val TRANSPARENCY = intPreferencesKey("panel_transparency")
         private val CLOCK_SIZE = stringPreferencesKey("clock_size")
         private val CLOCK_DATE = booleanPreferencesKey("clock_show_date")
+        private val CLOCK_ON_VOD = booleanPreferencesKey("clock_on_vod")
         private val STREAM_BADGES = booleanPreferencesKey("show_stream_badges")
         private val CLOCK_CORNER = stringPreferencesKey("clock_corner")
         private val LOGO_STYLE = stringPreferencesKey("logo_style")

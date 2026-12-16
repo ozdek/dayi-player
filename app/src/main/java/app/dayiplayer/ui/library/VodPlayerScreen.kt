@@ -249,6 +249,20 @@ fun VodPlayerScreen(item: VodPlay) {
             }
             playback.isBuffering && !playback.isPaused -> Box(Modifier.align(Alignment.Center)) { Spinner(48.dp) }
         }
+        if (settings.clockOnVod) {
+            val align = when (settings.clockCorner) {
+                app.dayiplayer.data.ClockCorner.TOP_LEFT -> Alignment.TopStart
+                app.dayiplayer.data.ClockCorner.BOTTOM_LEFT -> Alignment.BottomStart
+                app.dayiplayer.data.ClockCorner.BOTTOM_RIGHT -> Alignment.BottomEnd
+                else -> Alignment.TopEnd
+            }
+            Box(Modifier.fillMaxSize().padding(28.dp).testTag("vod_clock"), contentAlignment = align) {
+                app.dayiplayer.ui.components.Clock(
+                    TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium),
+                    Modifier.background(Tokens.Scrim, Tokens.SmallShape).padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+        }
         if (showStats) StatsOverlay(engine, netSpeed, Modifier.fillMaxSize().testTag("vod_stats"))
         if (controls) {
             Column(

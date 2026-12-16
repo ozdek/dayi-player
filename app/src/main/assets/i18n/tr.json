@@ -258,6 +258,8 @@
 "Clock": "Saat",
 "Clock size": "Saat boyutu",
 "Show the date": "Tarihi göster",
+"Also show the clock on movies and series": "Saati film ve dizilerde de göster",
+"Uses the corner chosen below; the top right when it is off.": "Aşağıda seçilen köşeyi kullanır; kapalıysa sağ üst köşe.",
 "Clock on the video": "Videonun üzerinde saat",
 "Groups list": "Grup listesi",
 "Show \"All channels\"": "\"Tüm kanallar\"ı göster",
