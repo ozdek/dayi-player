@@ -1084,5 +1084,18 @@
 "%d h %d min": "%d ч %d мин",
 "%d h": "%d ч",
 "More like this": "Похожее",
-"Hold OK on a channel and choose Add to Favorites.": "Удерживайте OK на канале и выберите «Добавить в избранное»."
+"Hold OK on a channel and choose Add to Favorites.": "Удерживайте OK на канале и выберите «Добавить в избранное».",
+"Add your playlist": "Добавьте свой плейлист",
+"New device or a reinstall? Your playlists and settings come back.": "Новое устройство или переустановка? Плейлисты и настройки вернутся.",
+"Help and feedback": "Помощь и отзывы",
+"Optional": "Необязательно",
+"TV guide address": "Адрес телегида",
+"User-Agent": "User-Agent",
+"Serial number": "Серийный номер",
+"Device ID": "ID устройства",
+"Backup server addresses": "Резервные адреса сервера",
+"Move to the top": "Переместить в начало",
+"Move to the bottom": "Переместить в конец",
+"Show video and sound details": "Показывать данные изображения и звука",
+"The resolution, frame rate and sound format beside the channel's name.": "Разрешение, частота кадров и формат звука рядом с названием канала."
 }

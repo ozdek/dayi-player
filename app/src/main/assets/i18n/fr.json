@@ -1079,5 +1079,18 @@
 "%d h %d min": "%d h %d min",
 "%d h": "%d h",
 "More like this": "Titres similaires",
-"Hold OK on a channel and choose Add to Favorites.": "Maintenez OK sur une chaîne et choisissez « Ajouter aux favoris »."
+"Hold OK on a channel and choose Add to Favorites.": "Maintenez OK sur une chaîne et choisissez « Ajouter aux favoris ».",
+"Add your playlist": "Ajoutez votre playlist",
+"New device or a reinstall? Your playlists and settings come back.": "Nouvel appareil ou réinstallation ? Vos playlists et réglages reviennent.",
+"Help and feedback": "Aide et commentaires",
+"Optional": "Facultatif",
+"TV guide address": "Adresse du guide TV",
+"User-Agent": "User-Agent",
+"Serial number": "Numéro de série",
+"Device ID": "Identifiant de l'appareil",
+"Backup server addresses": "Adresses de serveur de secours",
+"Move to the top": "Placer en haut",
+"Move to the bottom": "Placer en bas",
+"Show video and sound details": "Afficher les détails image et son",
+"The resolution, frame rate and sound format beside the channel's name.": "La résolution, la fréquence d'images et le format du son à côté du nom de la chaîne."
 }

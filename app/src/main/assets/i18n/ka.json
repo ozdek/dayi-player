@@ -1077,5 +1077,18 @@
 "%d h %d min": "%d სთ %d წთ",
 "%d h": "%d სთ",
 "More like this": "მსგავსი",
-"Hold OK on a channel and choose Add to Favorites.": "არხზე ხანგრძლივად დააჭირეთ OK-ს და აირჩიეთ „რჩეულებში დამატება“."
+"Hold OK on a channel and choose Add to Favorites.": "არხზე ხანგრძლივად დააჭირეთ OK-ს და აირჩიეთ „რჩეულებში დამატება“.",
+"Add your playlist": "დაამატეთ თქვენი პლეილისტი",
+"New device or a reinstall? Your playlists and settings come back.": "ახალი მოწყობილობა ან ხელახალი ინსტალაცია? პლეილისტები და პარამეტრები დაბრუნდება.",
+"Help and feedback": "დახმარება და გამოხმაურება",
+"Optional": "არასავალდებულო",
+"TV guide address": "ტელეგიდის მისამართი",
+"User-Agent": "User-Agent",
+"Serial number": "სერიული ნომერი",
+"Device ID": "მოწყობილობის ID",
+"Backup server addresses": "სარეზერვო სერვერის მისამართები",
+"Move to the top": "ზემოთ გადატანა",
+"Move to the bottom": "ბოლოში გადატანა",
+"Show video and sound details": "ვიდეოსა და ხმის დეტალების ჩვენება",
+"The resolution, frame rate and sound format beside the channel's name.": "გარჩევადობა, კადრების სიხშირე და ხმის ფორმატი არხის სახელთან."
 }

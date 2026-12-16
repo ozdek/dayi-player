@@ -1071,5 +1071,18 @@
 "%d h %d min": "%d h %d min",
 "%d h": "%d h",
 "More like this": "Mai multe asemănătoare",
-"Hold OK on a channel and choose Add to Favorites.": "Țineți apăsat OK pe un canal și alegeți „Adăugați la Favorite”."
+"Hold OK on a channel and choose Add to Favorites.": "Țineți apăsat OK pe un canal și alegeți „Adăugați la Favorite”.",
+"Add your playlist": "Adăugați lista dvs. de redare",
+"New device or a reinstall? Your playlists and settings come back.": "Dispozitiv nou sau reinstalare? Listele de redare și setările revin.",
+"Help and feedback": "Ajutor și feedback",
+"Optional": "Opțional",
+"TV guide address": "Adresa ghidului TV",
+"User-Agent": "User-Agent",
+"Serial number": "Număr de serie",
+"Device ID": "ID dispozitiv",
+"Backup server addresses": "Adrese de server de rezervă",
+"Move to the top": "Mută sus de tot",
+"Move to the bottom": "Mută jos de tot",
+"Show video and sound details": "Arată detaliile de imagine și sunet",
+"The resolution, frame rate and sound format beside the channel's name.": "Rezoluția, cadrele pe secundă și formatul sunetului lângă numele canalului."
 }

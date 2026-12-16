@@ -1076,5 +1076,18 @@
 "%d h %d min": "%d h %d min",
 "%d h": "%d h",
 "More like this": "Lisää samanlaisia",
-"Hold OK on a channel and choose Add to Favorites.": "Pidä OK painettuna kanavan kohdalla ja valitse ”Lisää suosikkeihin”."
+"Hold OK on a channel and choose Add to Favorites.": "Pidä OK painettuna kanavan kohdalla ja valitse ”Lisää suosikkeihin”.",
+"Add your playlist": "Lisää soittolistasi",
+"New device or a reinstall? Your playlists and settings come back.": "Uusi laite tai uudelleenasennus? Soittolistasi ja asetuksesi palaavat.",
+"Help and feedback": "Ohjeet ja palaute",
+"Optional": "Valinnainen",
+"TV guide address": "TV-oppaan osoite",
+"User-Agent": "User-Agent",
+"Serial number": "Sarjanumero",
+"Device ID": "Laitetunnus",
+"Backup server addresses": "Varapalvelinten osoitteet",
+"Move to the top": "Siirrä ylimmäksi",
+"Move to the bottom": "Siirrä alimmaksi",
+"Show video and sound details": "Näytä kuvan ja äänen tiedot",
+"The resolution, frame rate and sound format beside the channel's name.": "Tarkkuus, kuvataajuus ja äänimuoto kanavan nimen vieressä."
 }

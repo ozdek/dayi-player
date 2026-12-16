@@ -1077,5 +1077,18 @@
 "%d h %d min": "%d giờ %d phút",
 "%d h": "%d giờ",
 "More like this": "Nội dung tương tự",
-"Hold OK on a channel and choose Add to Favorites.": "Giữ OK trên một kênh rồi chọn \"Thêm vào Yêu thích\"."
+"Hold OK on a channel and choose Add to Favorites.": "Giữ OK trên một kênh rồi chọn \"Thêm vào Yêu thích\".",
+"Add your playlist": "Thêm danh sách phát của bạn",
+"New device or a reinstall? Your playlists and settings come back.": "Thiết bị mới hoặc cài đặt lại? Danh sách phát và cài đặt của bạn sẽ quay lại.",
+"Help and feedback": "Trợ giúp và phản hồi",
+"Optional": "Tùy chọn",
+"TV guide address": "Địa chỉ lịch phát sóng",
+"User-Agent": "User-Agent",
+"Serial number": "Số sê-ri",
+"Device ID": "ID thiết bị",
+"Backup server addresses": "Địa chỉ máy chủ dự phòng",
+"Move to the top": "Chuyển lên đầu",
+"Move to the bottom": "Chuyển xuống cuối",
+"Show video and sound details": "Hiện thông tin hình và âm thanh",
+"The resolution, frame rate and sound format beside the channel's name.": "Độ phân giải, số khung hình và định dạng âm thanh cạnh tên kênh."
 }

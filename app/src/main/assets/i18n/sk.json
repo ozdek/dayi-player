@@ -1077,5 +1077,18 @@
 "%d h %d min": "%d h %d min",
 "%d h": "%d h",
 "More like this": "Podobné tituly",
-"Hold OK on a channel and choose Add to Favorites.": "Podržte OK na kanáli a zvoľte „Pridať do obľúbených“."
+"Hold OK on a channel and choose Add to Favorites.": "Podržte OK na kanáli a zvoľte „Pridať do obľúbených“.",
+"Add your playlist": "Pridajte svoj playlist",
+"New device or a reinstall? Your playlists and settings come back.": "Nové zariadenie alebo preinštalovanie? Vaše playlisty a nastavenia sa vrátia.",
+"Help and feedback": "Pomoc a spätná väzba",
+"Optional": "Voliteľné",
+"TV guide address": "Adresa TV sprievodcu",
+"User-Agent": "User-Agent",
+"Serial number": "Sériové číslo",
+"Device ID": "ID zariadenia",
+"Backup server addresses": "Záložné adresy servera",
+"Move to the top": "Presunúť úplne hore",
+"Move to the bottom": "Presunúť úplne dole",
+"Show video and sound details": "Zobraziť údaje o obraze a zvuku",
+"The resolution, frame rate and sound format beside the channel's name.": "Rozlíšenie, snímková frekvencia a formát zvuku vedľa názvu kanála."
 }

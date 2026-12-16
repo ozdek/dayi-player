@@ -1077,5 +1077,18 @@
 "%d h %d min": "%d ч %d мин",
 "%d h": "%d ч",
 "More like this": "Још сличног",
-"Hold OK on a channel and choose Add to Favorites.": "Држите OK на каналу и изаберите „Додај у омиљене“."
+"Hold OK on a channel and choose Add to Favorites.": "Држите OK на каналу и изаберите „Додај у омиљене“.",
+"Add your playlist": "Додајте своју плејлисту",
+"New device or a reinstall? Your playlists and settings come back.": "Нови уређај или поновна инсталација? Ваше плејлисте и подешавања се враћају.",
+"Help and feedback": "Помоћ и повратне информације",
+"Optional": "Опционо",
+"TV guide address": "Адреса ТВ водича",
+"User-Agent": "User-Agent",
+"Serial number": "Серијски број",
+"Device ID": "ID уређаја",
+"Backup server addresses": "Резервне адресе сервера",
+"Move to the top": "Премести на врх",
+"Move to the bottom": "Премести на дно",
+"Show video and sound details": "Прикажи податке о слици и звуку",
+"The resolution, frame rate and sound format beside the channel's name.": "Резолуција, број слика у секунди и формат звука поред назива канала."
 }

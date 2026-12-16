@@ -1075,5 +1075,18 @@
 "%d h %d min": "%d h %d min",
 "%d h": "%d h",
 "More like this": "Vairāk līdzīgu",
-"Hold OK on a channel and choose Add to Favorites.": "Turiet nospiestu OK uz kanāla un izvēlieties “Pievienot izlasei”."
+"Hold OK on a channel and choose Add to Favorites.": "Turiet nospiestu OK uz kanāla un izvēlieties “Pievienot izlasei”.",
+"Add your playlist": "Pievienojiet savu atskaņošanas sarakstu",
+"New device or a reinstall? Your playlists and settings come back.": "Jauna ierīce vai atkārtota instalēšana? Jūsu atskaņošanas saraksti un iestatījumi atgriezīsies.",
+"Help and feedback": "Palīdzība un atsauksmes",
+"Optional": "Neobligāti",
+"TV guide address": "TV programmas adrese",
+"User-Agent": "User-Agent",
+"Serial number": "Sērijas numurs",
+"Device ID": "Ierīces ID",
+"Backup server addresses": "Rezerves servera adreses",
+"Move to the top": "Pārvietot uz augšu",
+"Move to the bottom": "Pārvietot uz leju",
+"Show video and sound details": "Rādīt attēla un skaņas datus",
+"The resolution, frame rate and sound format beside the channel's name.": "Izšķirtspēja, kadru nomaiņas ātrums un skaņas formāts blakus kanāla nosaukumam."
 }

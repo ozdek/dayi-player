@@ -1071,5 +1071,18 @@
 "%d h %d min": "%d t. %d min.",
 "%d h": "%d t.",
 "More like this": "Mere som dette",
-"Hold OK on a channel and choose Add to Favorites.": "Hold OK nede på en kanal, og vælg \"Føj til Favoritter\"."
+"Hold OK on a channel and choose Add to Favorites.": "Hold OK nede på en kanal, og vælg \"Føj til Favoritter\".",
+"Add your playlist": "Tilføj din playliste",
+"New device or a reinstall? Your playlists and settings come back.": "Ny enhed eller geninstallation? Dine playlister og indstillinger kommer tilbage.",
+"Help and feedback": "Hjælp og feedback",
+"Optional": "Valgfrit",
+"TV guide address": "TV-guideadresse",
+"User-Agent": "User-Agent",
+"Serial number": "Serienummer",
+"Device ID": "Enheds-ID",
+"Backup server addresses": "Reserveadresser til serveren",
+"Move to the top": "Flyt øverst",
+"Move to the bottom": "Flyt nederst",
+"Show video and sound details": "Vis oplysninger om billede og lyd",
+"The resolution, frame rate and sound format beside the channel's name.": "Opløsning, billedfrekvens og lydformat ved siden af kanalens navn."
 }

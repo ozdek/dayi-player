@@ -1135,5 +1135,17 @@
 "%d h %d min": "%d sa %d dk",
 "%d h": "%d sa",
 "More like this": "Benzerleri",
-"Hold OK on a channel and choose Add to Favorites.": "Bir kanalda OK tuşunu basılı tutun ve \"Favorilere ekle\"yi seçin."
+"Hold OK on a channel and choose Add to Favorites.": "Bir kanalda OK tuşunu basılı tutun ve \"Favorilere ekle\"yi seçin.",
+"Add your playlist": "Oynatma listenizi ekleyin",
+"New device or a reinstall? Your playlists and settings come back.": "Yeni cihaz mı, yeniden kurulum mu? Oynatma listeleriniz ve ayarlarınız geri gelir.",
+"Help and feedback": "Yardım ve geri bildirim",
+"Optional": "İsteğe bağlı",
+"TV guide address": "TV rehberi adresi",
+"Serial number": "Seri numarası",
+"Device ID": "Cihaz kimliği",
+"Backup server addresses": "Yedek sunucu adresleri",
+"Move to the top": "En üste taşı",
+"Move to the bottom": "En alta taşı",
+"Show video and sound details": "Görüntü ve ses ayrıntılarını göster",
+"The resolution, frame rate and sound format beside the channel's name.": "Kanal adının yanında çözünürlük, kare hızı ve ses biçimi."
 }

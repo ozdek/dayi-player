@@ -1077,5 +1077,18 @@
 "%d h %d min": "%d óra %d perc",
 "%d h": "%d óra",
 "More like this": "Hasonlók",
-"Hold OK on a channel and choose Add to Favorites.": "Tartsa lenyomva az OK gombot egy csatornán, és válassza a „Hozzáadás a Kedvencekhez” lehetőséget."
+"Hold OK on a channel and choose Add to Favorites.": "Tartsa lenyomva az OK gombot egy csatornán, és válassza a „Hozzáadás a Kedvencekhez” lehetőséget.",
+"Add your playlist": "Adja hozzá a lejátszási listáját",
+"New device or a reinstall? Your playlists and settings come back.": "Új eszköz vagy újratelepítés? A lejátszási listák és a beállítások visszakerülnek.",
+"Help and feedback": "Súgó és visszajelzés",
+"Optional": "Nem kötelező",
+"TV guide address": "Műsorújság címe",
+"User-Agent": "User-Agent",
+"Serial number": "Sorozatszám",
+"Device ID": "Eszközazonosító",
+"Backup server addresses": "Tartalék szervercímek",
+"Move to the top": "Áthelyezés a tetejére",
+"Move to the bottom": "Áthelyezés az aljára",
+"Show video and sound details": "Kép- és hangadatok megjelenítése",
+"The resolution, frame rate and sound format beside the channel's name.": "A felbontás, a képkockasebesség és a hangformátum a csatorna neve mellett."
 }

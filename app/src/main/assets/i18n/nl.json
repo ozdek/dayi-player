@@ -1077,5 +1077,18 @@
 "%d h %d min": "%d u %d min",
 "%d h": "%d u",
 "More like this": "Meer zoals dit",
-"Hold OK on a channel and choose Add to Favorites.": "Houd OK ingedrukt op een zender en kies \"Toevoegen aan Favorieten\"."
+"Hold OK on a channel and choose Add to Favorites.": "Houd OK ingedrukt op een zender en kies \"Toevoegen aan Favorieten\".",
+"Add your playlist": "Voeg je afspeellijst toe",
+"New device or a reinstall? Your playlists and settings come back.": "Nieuw apparaat of opnieuw geïnstalleerd? Je afspeellijsten en instellingen komen terug.",
+"Help and feedback": "Hulp en feedback",
+"Optional": "Optioneel",
+"TV guide address": "Adres van de tv-gids",
+"User-Agent": "User-Agent",
+"Serial number": "Serienummer",
+"Device ID": "Apparaat-ID",
+"Backup server addresses": "Back-upadressen van de server",
+"Move to the top": "Naar boven",
+"Move to the bottom": "Naar onder",
+"Show video and sound details": "Beeld- en geluidsgegevens tonen",
+"The resolution, frame rate and sound format beside the channel's name.": "De resolutie, beeldsnelheid en het geluidsformaat naast de naam van de zender."
 }

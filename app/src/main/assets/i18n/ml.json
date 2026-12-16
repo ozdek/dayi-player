@@ -1075,5 +1075,18 @@
 "%d h %d min": "%d മണിക്കൂർ %d മിനിറ്റ്",
 "%d h": "%d മണിക്കൂർ",
 "More like this": "ഇതുപോലെ കൂടുതൽ",
-"Hold OK on a channel and choose Add to Favorites.": "ഒരു ചാനലിൽ OK അമർത്തിപ്പിടിച്ച് «പ്രിയപ്പെട്ടവയിലേക്ക് ചേർക്കുക» തിരഞ്ഞെടുക്കുക."
+"Hold OK on a channel and choose Add to Favorites.": "ഒരു ചാനലിൽ OK അമർത്തിപ്പിടിച്ച് «പ്രിയപ്പെട്ടവയിലേക്ക് ചേർക്കുക» തിരഞ്ഞെടുക്കുക.",
+"Add your playlist": "നിങ്ങളുടെ പ്ലേലിസ്റ്റ് ചേർക്കുക",
+"New device or a reinstall? Your playlists and settings come back.": "പുതിയ ഉപകരണമോ വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്തതോ? നിങ്ങളുടെ പ്ലേലിസ്റ്റുകളും ക്രമീകരണങ്ങളും തിരികെ വരും.",
+"Help and feedback": "സഹായവും അഭിപ്രായവും",
+"Optional": "ഓപ്ഷണൽ",
+"TV guide address": "ടിവി ഗൈഡ് വിലാസം",
+"User-Agent": "User-Agent",
+"Serial number": "സീരിയൽ നമ്പർ",
+"Device ID": "ഉപകരണ ID",
+"Backup server addresses": "ബാക്കപ്പ് സെർവർ വിലാസങ്ങൾ",
+"Move to the top": "ഏറ്റവും മുകളിലേക്ക് നീക്കുക",
+"Move to the bottom": "ഏറ്റവും താഴേക്ക് നീക്കുക",
+"Show video and sound details": "വീഡിയോയുടെയും ശബ്ദത്തിന്റെയും വിവരങ്ങൾ കാണിക്കുക",
+"The resolution, frame rate and sound format beside the channel's name.": "ചാനലിന്റെ പേരിനടുത്ത് റെസല്യൂഷൻ, ഫ്രെയിം റേറ്റ്, ശബ്ദ ഫോർമാറ്റ്."
 }

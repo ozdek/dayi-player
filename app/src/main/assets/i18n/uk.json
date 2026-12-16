@@ -1077,5 +1077,18 @@
 "%d h %d min": "%d год %d хв",
 "%d h": "%d год",
 "More like this": "Схоже",
-"Hold OK on a channel and choose Add to Favorites.": "Утримуйте OK на каналі й виберіть «Додати до вибраного»."
+"Hold OK on a channel and choose Add to Favorites.": "Утримуйте OK на каналі й виберіть «Додати до вибраного».",
+"Add your playlist": "Додайте свій плейлист",
+"New device or a reinstall? Your playlists and settings come back.": "Новий пристрій чи перевстановлення? Плейлисти й налаштування повернуться.",
+"Help and feedback": "Довідка та відгуки",
+"Optional": "Необов'язково",
+"TV guide address": "Адреса телегіду",
+"User-Agent": "User-Agent",
+"Serial number": "Серійний номер",
+"Device ID": "ID пристрою",
+"Backup server addresses": "Резервні адреси сервера",
+"Move to the top": "Перемістити на початок",
+"Move to the bottom": "Перемістити в кінець",
+"Show video and sound details": "Показувати дані зображення і звуку",
+"The resolution, frame rate and sound format beside the channel's name.": "Роздільність, частота кадрів і формат звуку поруч із назвою каналу."
 }

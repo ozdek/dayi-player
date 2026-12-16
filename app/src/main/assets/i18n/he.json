@@ -1077,5 +1077,18 @@
 "%d h %d min": "%d שע' %d דק'",
 "%d h": "%d שע'",
 "More like this": "עוד בסגנון הזה",
-"Hold OK on a channel and choose Add to Favorites.": "החזיקו את OK על ערוץ ובחרו \"הוספה למועדפים\"."
+"Hold OK on a channel and choose Add to Favorites.": "החזיקו את OK על ערוץ ובחרו \"הוספה למועדפים\".",
+"Add your playlist": "הוספת רשימת ההשמעה שלך",
+"New device or a reinstall? Your playlists and settings come back.": "מכשיר חדש או התקנה מחדש? רשימות ההשמעה וההגדרות חוזרות.",
+"Help and feedback": "עזרה ומשוב",
+"Optional": "אופציונלי",
+"TV guide address": "כתובת מדריך השידורים",
+"User-Agent": "User-Agent",
+"Serial number": "מספר סידורי",
+"Device ID": "מזהה מכשיר",
+"Backup server addresses": "כתובות שרת גיבוי",
+"Move to the top": "העבר לראש הרשימה",
+"Move to the bottom": "העבר לסוף הרשימה",
+"Show video and sound details": "הצגת פרטי תמונה וקול",
+"The resolution, frame rate and sound format beside the channel's name.": "הרזולוציה, קצב הפריימים ותבנית הקול ליד שם הערוץ."
 }

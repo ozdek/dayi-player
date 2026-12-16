@@ -1075,5 +1075,18 @@
 "%d h %d min": "%d గం %d నిమి.",
 "%d h": "%d గంటలు",
 "More like this": "ఇలాంటివి మరిన్ని",
-"Hold OK on a channel and choose Add to Favorites.": "ఛానెల్‌పై OK నొక్కి పట్టి «ఇష్టమైనవాటికి జోడించు» ఎంచుకోండి."
+"Hold OK on a channel and choose Add to Favorites.": "ఛానెల్‌పై OK నొక్కి పట్టి «ఇష్టమైనవాటికి జోడించు» ఎంచుకోండి.",
+"Add your playlist": "మీ ప్లేలిస్ట్‌ను జోడించండి",
+"New device or a reinstall? Your playlists and settings come back.": "కొత్త పరికరమా లేదా మళ్లీ ఇన్‌స్టాల్ చేశారా? మీ ప్లేలిస్ట్‌లు, సెట్టింగ్‌లు తిరిగి వస్తాయి.",
+"Help and feedback": "సహాయం మరియు అభిప్రాయం",
+"Optional": "ఐచ్ఛికం",
+"TV guide address": "టీవీ గైడ్ చిరునామా",
+"User-Agent": "User-Agent",
+"Serial number": "సీరియల్ నంబర్",
+"Device ID": "పరికర ID",
+"Backup server addresses": "బ్యాకప్ సర్వర్ చిరునామాలు",
+"Move to the top": "పైకి తరలించు",
+"Move to the bottom": "కిందికి తరలించు",
+"Show video and sound details": "వీడియో, ధ్వని వివరాలు చూపించు",
+"The resolution, frame rate and sound format beside the channel's name.": "ఛానెల్ పేరు పక్కన రిజల్యూషన్, ఫ్రేమ్ రేట్, ధ్వని ఫార్మాట్."
 }
