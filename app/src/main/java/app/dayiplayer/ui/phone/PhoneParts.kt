@@ -101,6 +101,8 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
             PhoneTab.GUIDE -> 1
             PhoneTab.LIBRARY -> 1 + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0)
             PhoneTab.SERIES -> 1 + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0) + (if (showLibrary) 1 else 0)
+            PhoneTab.SEARCH -> count - 2
+            PhoneTab.SETTINGS -> count - 1
         }
         LaunchedEffect(selectedIndex, itemWidth) {
             val px = with(density) { itemWidth.toPx() }
