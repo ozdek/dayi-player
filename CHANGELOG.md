@@ -7,6 +7,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - **A new look on TV, from upstream Tiviate 0.9.2**: the TV guide (time left, a "Now" bubble, moving bars on the channel playing, short shows joined, OK on a show to come offers Remind me / Record / Watch now), Search, Sports, Radar (kinds with counts and a timeline), film and series pages (poster, facts, "Resume from 12:40 · S1 E3", seasons as tabs, "More like this"), and the player's channel list with group icons and counts. Settings, Welcome, Add playlist and the phone layout are unchanged for now.
 - **Settings → Appearance → Colour shows by genre** (off by default).
+- **Settings, the welcome screen and Add playlist redesigned** (upstream Tiviate 0.9.2): sections with icons, grouped rows with their help line under the name, a calmer Add playlist page where rarely used fields fold under "Optional". Our player engine, menu order, user-agent presets, daily count and "Set up later" are kept.
 
 ### Fixed
 - **Back from a channel played in Search or Sports** reopens the guide on that channel's own group; Back from a search result returns to that result.
