@@ -2,9 +2,9 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.38 — 2026-12-16
 
-Fixes and small additions taken from upstream Tiviate 0.9.2.
+A test build: fixes and small additions taken from upstream Tiviate 0.9.2, plus a new look on TV, Settings and phones.
 
 ### Changed
 - **A new look on TV, from upstream Tiviate 0.9.2**: the TV guide (time left, a "Now" bubble, moving bars on the channel playing, short shows joined, OK on a show to come offers Remind me / Record / Watch now), Search, Sports, Radar (kinds with counts and a timeline), film and series pages (poster, facts, "Resume from 12:40 · S1 E3", seasons as tabs, "More like this"), and the player's channel list with group icons and counts. Settings, Welcome, Add playlist and the phone layout are unchanged for now.
@@ -14,6 +14,7 @@ Fixes and small additions taken from upstream Tiviate 0.9.2.
 - **Phones** (upstream Tiviate 0.9.2): on Live the playlist comes first in the row under the video, with a channel search right there (the video keeps playing); a calmer TV guide with one straight line for the time now, short shows joined and an hour on screen by default; a steady Movies carousel; the bottom tabs stay on Search and Settings; Add playlist keeps its button within reach.
 
 ### Fixed
+- **Subtitles stay off in the VLC engine** unless you pick one.
 - **Channels from iptv-org playlists found no guide**: their ids carry the feed ("arte.de@SD") and guides write "ARTE.de"; they now match (upstream #114).
 - **Device sync emptied the guide** on the other device when the playlists differed: the guide now loads again after the channels. A TV waking from sleep also checks for an old guide, as at start.
 - **Catch-up showed the programme on air now** in the info bar; it now shows the programme being watched.
