@@ -211,7 +211,7 @@ class DayiPlayerActivity : ComponentActivity() {
         }
     }
 
-    /** Tiviate left the screen at least once since it started (see [onStart]). */
+    /** The app left the screen at least once since it started (see [onStart]). */
     private var wasHidden = false
 
     override fun onStop() {
