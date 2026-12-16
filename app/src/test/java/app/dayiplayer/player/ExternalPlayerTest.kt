@@ -60,12 +60,12 @@ class ExternalPlayerTest {
         assertEquals("nothing remembered: the chooser", Intent.ACTION_CHOOSER, shadowOf(app).nextStartedActivity.action)
 
         picked("org.videolan.vlc")
-        assertTrue(ExternalPlayer.open(app, "http://x/2.ts", "Two", useRemembered = true))
+        assertTrue(ExternalPlayer.open(app, "http://x/1.ts", "Two", useRemembered = true))
         val direct = shadowOf(app).nextStartedActivity
         assertEquals(Intent.ACTION_VIEW, direct.action)
         assertEquals("org.videolan.vlc", direct.`package`)
 
-        assertTrue(ExternalPlayer.open(app, "http://x/3.ts", "Three"))
+        assertTrue(ExternalPlayer.open(app, "http://x/1.ts", "Three"))
         assertEquals("the Other player option still asks", Intent.ACTION_CHOOSER, shadowOf(app).nextStartedActivity.action)
         ExternalPlayer.forget(app)
         ExternalPlayer.handedOff = false
