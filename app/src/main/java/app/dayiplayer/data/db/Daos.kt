@@ -39,10 +39,28 @@ interface PlaylistDao {
     @Query("SELECT * FROM playlist ORDER BY sortIndex, id") suspend fun all(): List<PlaylistEntity>
 }
 
+data class KeyLink(val stableKey: String, val streamUrl: String)
+
 @Dao
 interface ChannelDao {
     /** Upsert by (playlistId, stableKey); the old row id is replaced. */
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertAll(rows: List<ChannelEntity>)
+
+    /** A playlist's channel keys and links: what converting an M3U panel link to Xtream needs to carry the viewer's choices over. */
+    @Query("SELECT stableKey, streamUrl FROM channel WHERE playlistId = :playlistId")
+    suspend fun keyLinks(playlistId: Long): List<KeyLink>
+
+    // Moving a channel to another key (M3U → Xtream): everything the viewer attached to the old key follows.
+    @Query("UPDATE channel SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
+    suspend fun rekeyChannel(playlistId: Long, from: String, to: String)
+    @Query("UPDATE favorite SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
+    suspend fun rekeyFavorite(playlistId: Long, from: String, to: String)
+    @Query("UPDATE history SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
+    suspend fun rekeyHistory(playlistId: Long, from: String, to: String)
+    @Query("UPDATE recording SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
+    suspend fun rekeyRecording(playlistId: Long, from: String, to: String)
+    @Query("UPDATE custom_group_member SET stableKey = :to WHERE stableKey = :from AND groupId IN (SELECT id FROM custom_group WHERE playlistId = :playlistId)")
+    suspend fun rekeyGroupMember(playlistId: Long, from: String, to: String)
 
     @Query(
         """SELECT id, stableKey, epgRef, logoFallback, name, hidden, customSort, addedAt, epgOverride, renamed, ownNumber

@@ -7,6 +7,7 @@ import app.dayiplayer.core.xtream.XtreamCredentials
 import app.dayiplayer.core.xtream.XtreamJson
 import app.dayiplayer.core.xtream.XtreamUrls
 import app.dayiplayer.core.xtream.xtreamCredentialsFromM3uUrl
+import app.dayiplayer.core.xtream.xtreamLiveStreamId
 import app.dayiplayer.data.db.EpgOrigin
 import app.dayiplayer.data.db.EpgSourceEntity
 import app.dayiplayer.data.db.PlaylistEntity
@@ -49,6 +50,8 @@ class PlaylistRepository(
     private val plainNames: suspend () -> Boolean = { false },
     /** How long Delete waits for a playlist update to finish before it deletes anyway (GitHub #90). */
     private val deleteWaitMs: Long = 3_000,
+    /** After a playlist's channels got new keys (M3U → Xtream): lets the settings that name channels by key follow. */
+    private val onRekeyed: suspend (playlistId: Long, keys: Map<String, String>) -> Unit = { _, _ -> },
 ) {
     val playlists: Flow<List<PlaylistEntity>> = db.playlists().observeAll()
 
@@ -68,6 +71,81 @@ class PlaylistRepository(
         db.playlists().insert(
             PlaylistEntity(name = name, type = PlaylistType.M3U_URL, url = url.trim(), epgUrl = epgUrl.blankToNull(), userAgent = userAgent.blankToNull()),
         )
+
+    /**
+     * Adding an M3U link: when it is an Xtream panel's get.php link and the panel's player_api accepts that login, the
+     * playlist is saved as an Xtream one (groups in the provider's order, catch-up, films and series, account details,
+     * backup servers). Any failure, a slow panel or a link with its own guide address or a path in front of get.php
+     * keeps the plain M3U playlist, silently. The name, User-Agent and HLS choice (output=hls) carry over.
+     */
+    suspend fun addM3uUrlOrXtream(name: String, url: String, epgUrl: String?, userAgent: String?): Long {
+        val creds = xtreamCredentialsFromM3uUrl(url).takeIf { epgUrl.blankToNull() == null && it != null && it.server == XtreamUrls.normalizeServer(it.server) }
+        if (creds != null && panelAccepts(creds, userAgent.blankToNull(), PROBE_MS)) {
+            return addXtream(name, creds, preferHls = HLS_OUTPUT.containsMatchIn(url), userAgent = userAgent)
+        }
+        return addM3uUrl(name, url, epgUrl, userAgent)
+    }
+
+    enum class ConvertResult { DONE, NOT_A_PANEL_LINK, PANEL_REFUSED }
+
+    /**
+     * Edit → "Convert to Xtream": an M3U playlist whose link is a panel's get.php becomes an Xtream playlist with the
+     * same login. The panel is asked first (nothing changes when it doesn't accept the login). Channels keep their rows
+     * and everything attached to them (favorites, history, hidden, renamed, own order, custom groups, recordings, locks)
+     * by moving to the Xtream key (`x:<stream id>`, read from each channel's link); the next load then updates those
+     * very rows. A channel whose link has no stream id simply comes back as a new one.
+     * The edit form's [name], [url], [epgUrl] and [userAgent] are saved with it.
+     */
+    suspend fun convertToXtream(id: Long, name: String, url: String, epgUrl: String?, userAgent: String?): ConvertResult {
+        val p = db.playlists().get(id)
+        val creds = xtreamCredentialsFromM3uUrl(url)
+        if (p == null || p.type != PlaylistType.M3U_URL || creds == null || creds.server != XtreamUrls.normalizeServer(creds.server)) return ConvertResult.NOT_A_PANEL_LINK
+        if (!panelAccepts(creds, userAgent.blankToNull(), CONVERT_PROBE_MS)) return ConvertResult.PANEL_REFUSED
+        val moves = LinkedHashMap<String, String>()
+        val taken = HashSet<String>()
+        for (row in db.channels().keyLinks(id)) {
+            val streamId = xtreamLiveStreamId(row.streamUrl, creds) ?: continue
+            val key = "x:$streamId"
+            if (taken.add(key)) moves[row.stableKey] = key // a stream listed twice: the first keeps the viewer's choices
+        }
+        db.withTransaction {
+            for ((from, to) in moves) {
+                db.channels().rekeyChannel(id, from, to)
+                db.channels().rekeyFavorite(id, from, to)
+                db.channels().rekeyHistory(id, from, to)
+                db.channels().rekeyRecording(id, from, to)
+                db.channels().rekeyGroupMember(id, from, to)
+            }
+            edit(id) {
+                it.copy(
+                    name = name.trim().ifEmpty { it.name },
+                    type = PlaylistType.XTREAM,
+                    url = null,
+                    epgUrl = epgUrl.blankToNull(),
+                    userAgent = userAgent.blankToNull(),
+                    xtreamServer = XtreamUrls.normalizeServer(creds.server),
+                    xtreamUser = creds.username,
+                    xtreamPass = creds.password,
+                    preferHls = HLS_OUTPUT.containsMatchIn(url),
+                    xtreamBackupServers = null,
+                )
+            }
+        }
+        onRekeyed(id, moves)
+        return ConvertResult.DONE
+    }
+
+    /** True only when the panel answers within [capMs] and says the login is good; everything else is false. */
+    private suspend fun panelAccepts(creds: XtreamCredentials, userAgent: String?, capMs: Long): Boolean = withContext(Dispatchers.IO) {
+        try {
+            val quick = http.newBuilder().callTimeout(capMs, java.util.concurrent.TimeUnit.MILLISECONDS).build()
+            quick.getOrThrow(XtreamUrls.api(creds), userAgent, "Account").use { XtreamJson.account(it.body.source()) }.authorized
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            false
+        }
+    }
 
     suspend fun addM3uFile(name: String, uri: String, epgUrl: String?): Long =
         db.playlists().insert(PlaylistEntity(name = name, type = PlaylistType.M3U_FILE, url = uri, epgUrl = epgUrl.blankToNull()))
@@ -394,5 +472,19 @@ class PlaylistRepository(
         runCatching { http.getOrThrow(XtreamUrls.api(creds), p.userAgent, "Account").use { XtreamJson.account(it.body.source()) } }.getOrNull()
     }
 
+    private companion object {
+        const val PROBE_MS = 6_000L
+        const val CONVERT_PROBE_MS = 15_000L
+        val HLS_OUTPUT = Regex("""[?&]output=(hls|m3u8)(&|$)""", RegexOption.IGNORE_CASE)
+    }
+
     private fun String?.blankToNull() = this?.trim()?.takeIf { it.isNotEmpty() }
+}
+
+/** A "playlistId:stableKey" setting entry (locked channel, display mode) after the playlist's channels moved to [keys]. */
+fun rekeyedEntry(entry: String, playlistId: Long, keys: Map<String, String>): String {
+    val prefix = "$playlistId:"
+    if (!entry.startsWith(prefix)) return entry
+    val moved = keys[entry.removePrefix(prefix)] ?: return entry
+    return prefix + moved
 }
