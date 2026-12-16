@@ -594,7 +594,7 @@ fun PlayerScreen() {
                         }
                             ?: if (settings.showPlaylistAndGroup) listOfNotNull(playlist?.name, it.groupName).joinToString("  ·  ") else null,
                         above = { SeekBar(engine, interactive = false, span = catchup?.let { it.startMs to it.stopMs }) },
-                        inCatchup = catchup != null,
+                        catchup = catchup,
                         number = bannerPlace,
                         pixels = settings.showPixelResolution,
                         speed = bannerSpeed,
@@ -629,7 +629,7 @@ fun PlayerScreen() {
                     onTune = { ch ->
                         when {
                             ch.stableKey == current?.stableKey && ch.playlistId == current?.playlistId -> vm.close()
-                            settings.alwaysExternalPlayer -> { if (!ExternalPlayer.open(context, ch.streamUrl, ch.name)) vm.showToast(t("No other video player is installed")) }
+                            settings.alwaysExternalPlayer -> { if (!ExternalPlayer.open(context, ch.streamUrl, ch.name, useRemembered = true)) vm.showToast(t("No other video player is installed")) }
                             else -> { vm.tune(ch); if (!settings.stayOnList) vm.close() }
                         }
                     },
@@ -725,7 +725,7 @@ fun PlayerScreen() {
                             onLive = { vm.close(); ch?.let { graph.player.tune(it, playlist?.userAgent) } },
                         )
                     },
-                    inCatchup = catchup != null,
+                    catchup = catchup,
                     number = bannerPlace.takeIf { ch?.id == bannerChannel?.id },
                     options = optionItems(subtitle).filter { (if (it.tag.startsWith("option_recent_")) "option_previous" else it.tag) !in settings.hiddenOptionCards }
                         .sortedBy { optionOrder(settings.optionCards, it.tag) },
