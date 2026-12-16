@@ -59,4 +59,16 @@ class XtreamM3uLinkTest {
             xtreamCredentialsFromM3uUrl("http://h/get.php?type=m3u_plus&password=p&output=ts&username=u#top"),
         )
     }
+
+    @Test
+    fun liveStreamIdsAreReadFromPanelStreamLinks() {
+        val login = XtreamCredentials("http://host", "us er", "p@ss")
+        assertEquals(12L, xtreamLiveStreamId("http://other:80/us%20er/p%40ss/12", login))
+        assertEquals(12L, xtreamLiveStreamId("http://host/us+er/p%40ss/12.ts", login))
+        assertEquals(7L, xtreamLiveStreamId("https://host/live/us%20er/p%40ss/7.m3u8?x=1", login))
+        assertEquals("another login", null, xtreamLiveStreamId("http://host/live/u/p/7.ts", login))
+        assertEquals("a film", null, xtreamLiveStreamId("http://host/movie/us%20er/p%40ss/7.mkv", login))
+        assertEquals("not numeric", null, xtreamLiveStreamId("http://host/us%20er/p%40ss/abc.ts", login))
+        assertEquals("no login in the link", null, xtreamLiveStreamId("http://host/stream/12.ts", login))
+    }
 }

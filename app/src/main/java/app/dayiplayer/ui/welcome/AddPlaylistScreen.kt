@@ -63,6 +63,8 @@ import androidx.tv.material3.Text
 import app.dayiplayer.core.stalker.StalkerUrls
 import app.dayiplayer.data.stalker.StalkerBox
 import app.dayiplayer.core.xtream.XtreamCredentials
+import app.dayiplayer.core.xtream.xtreamCredentialsFromM3uUrl
+import app.dayiplayer.data.PlaylistRepository
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
@@ -108,6 +110,9 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
     var preferHls by remember { mutableStateOf(false) }
     var showBrowser by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var converting by remember { mutableStateOf(false) }
+    // Editing an M3U link that is a panel's get.php: it can become an Xtream playlist (same login).
+    val canConvert = editId != null && type == PlaylistType.M3U_URL && xtreamCredentialsFromM3uUrl(url) != null
     // Phones: the fields most people leave empty fold away under "Advanced" (open when editing one that uses them).
     var advancedOpen by remember { mutableStateOf(false) }
     val firstField = remember { FocusRequester() }
@@ -169,6 +174,34 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                 PlaylistType.STALKER -> repo.addStalker(name.ifBlank { defaultName(url) }, url, StalkerUrls.mac(username)!!, userAgent, StalkerBox.encode(serial, deviceId, stalkerLogin, stalkerPassword))
             }
             nav.push(Screen.Syncing(id))
+        }
+    }
+
+    fun convert() {
+        if (converting || editId == null) return
+        error = validate(type, url, server, username, password, fileUri)
+        if (error != null) return
+        converting = true
+        scope.launch {
+            val result = graph.playlists.convertToXtream(editId, name, url, epgUrl, userAgent)
+            converting = false
+            when (result) {
+                PlaylistRepository.ConvertResult.DONE -> nav.push(Screen.Syncing(editId, isEdit = true)) // loads it again as Xtream
+                PlaylistRepository.ConvertResult.PANEL_REFUSED -> error = t("The provider didn't accept this login as an Xtream account, so the playlist stays as it is.")
+                PlaylistRepository.ConvertResult.NOT_A_PANEL_LINK -> error = t("This link can't be turned into an Xtream login.")
+            }
+        }
+    }
+    val convertPanel = @Composable {
+        FormPanel(t("Xtream")) {
+            Text(
+                t("Uses the login in this link. Channels, favorites, history and locks are kept."),
+                style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, lineHeight = 18.sp),
+            )
+            ActionButton(
+                if (converting) t("Checking with the provider…") else t("Convert to Xtream"),
+                onClick = ::convert, modifier = Modifier.then(toSave), tag = "convert_to_xtream",
+            )
         }
     }
 
@@ -257,6 +290,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                     TvTextField(t("TV guide address"), epgUrl, { epgUrl = it }, tag = "field_epg", hint = t("Detected from the playlist when empty"))
                     UserAgentField(uaPicker, t("User-Agent"), userAgent, { userAgent = it }, tag = "field_ua")
                 }
+                if (canConvert) convertPanel()
             }
             PlaylistType.XTREAM -> {
                 FormPanel {
@@ -304,8 +338,9 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                     FormPanel(t("Optional")) {
                         TvTextField(t("Name"), name, { name = it }, tag = "field_name", keyboardType = KeyboardType.Text)
                         TvTextField(t("TV guide address"), epgUrl, { epgUrl = it }, tag = "field_epg", hint = t("Detected from the playlist when empty"))
-                        UserAgentField(uaPicker, t("User-Agent"), userAgent, { userAgent = it }, toSave, tag = "field_ua")
+                        UserAgentField(uaPicker, t("User-Agent"), userAgent, { userAgent = it }, if (canConvert) Modifier else toSave, tag = "field_ua")
                     }
+                    if (canConvert) convertPanel()
                 }
                 PlaylistType.XTREAM -> {
                     FormPanel {

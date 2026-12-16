@@ -1,4 +1,9 @@
 {
+"Convert to Xtream": "Xtream'e çevir",
+"Checking with the provider…": "Sağlayıcıyla denetleniyor…",
+"Uses the login in this link. Channels, favorites, history and locks are kept.": "Bu linkteki girişi kullanır. Kanallar, favoriler, geçmiş ve kilitler korunur.",
+"The provider didn't accept this login as an Xtream account, so the playlist stays as it is.": "Sağlayıcı bu girişi Xtream hesabı olarak kabul etmedi; liste olduğu gibi kalıyor.",
+"This link can't be turned into an Xtream login.": "Bu link Xtream girişine çevrilemiyor.",
 "Add your playlist": "Oynatma listenizi ekleyin",
 "New device or a reinstall? Your playlists and settings come back.": "Yeni cihaz mı, yeniden kurulum mu? Oynatma listeleriniz ve ayarlarınız geri gelir.",
 "Help and feedback": "Yardım ve geri bildirim",

@@ -90,6 +90,14 @@ class AppGraph(context: Context) {
             scope = appScope,
             appUpdatedAt = { appContext.packageManager.getPackageInfo(appContext.packageName, 0).lastUpdateTime },
             plainNames = { settings.settings.first().plainChannelNames },
+            onRekeyed = { id, keys ->
+                settings.update { st ->
+                    st.copy(
+                        lockedChannels = st.lockedChannels.mapTo(HashSet()) { app.dayiplayer.data.rekeyedEntry(it, id, keys) },
+                        channelDisplayModes = st.channelDisplayModes.mapKeys { (k, _) -> app.dayiplayer.data.rekeyedEntry(k, id, keys) },
+                    )
+                }
+            },
         )
     }
 

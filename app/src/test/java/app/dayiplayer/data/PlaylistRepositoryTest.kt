@@ -281,6 +281,107 @@ class PlaylistRepositoryTest {
         assertEquals(0, probes)
     }
 
+    private fun panelRoutes(auth: Int = 1) {
+        h.routes["/player_api.php?username=u&password=p&action=get_live_categories"] = { text("""[{"category_id":"1","category_name":"News"}]""") }
+        h.routes["/player_api.php?username=u&password=p&action=get_live_streams"] = {
+            text("""[{"num":1,"name":"One","stream_id":11,"category_id":"1"},{"num":2,"name":"Two","stream_id":22,"category_id":"1"},{"num":3,"name":"Three","stream_id":33,"category_id":"1"}]""")
+        }
+        h.routes["/player_api.php?username=u&password=p"] = { text("""{"user_info":{"auth":$auth,"allowed_output_formats":["ts"]}}""") }
+    }
+
+    private suspend fun panelM3uPlaylist(): Long {
+        val host = h.url("/").trimEnd('/')
+        h.routes["/get.php"] = {
+            text(
+                """#EXTM3U
+                |#EXTINF:-1 tvg-id="one" group-title="News",One
+                |$host/live/u/p/11.ts
+                |#EXTINF:-1 group-title="News",Two
+                |$host/u/p/22
+                |#EXTINF:-1 group-title="News",Elsewhere
+                |http://cdn.example/stream/99.ts
+                |""".trimMargin(),
+            )
+        }
+        val id = repo().addM3uUrl("Panel", h.url("/get.php?username=u&password=p&type=m3u_plus&output=hls"), null, "Box/1")
+        h.playlistSyncer().sync(id)
+        return id
+    }
+
+    @Test
+    fun convertingAPanelPlaylistKeepsWhatTheViewerChose() = runBlocking {
+        panelRoutes()
+        val id = panelM3uPlaylist()
+        val before = h.db.channels().allInPlaylist(id).associateBy { it.name }
+        val oneKey = before.getValue("One").stableKey
+        val twoKey = before.getValue("Two").stableKey
+        val otherKey = before.getValue("Elsewhere").stableKey
+        h.db.favorites().insert(app.dayiplayer.data.db.FavoriteEntity(id, oneKey, 1L))
+        h.db.history().put(app.dayiplayer.data.db.HistoryEntity(id, twoKey, 5L, 60))
+        h.db.openHelper.writableDatabase.execSQL("UPDATE channel SET hidden = 1, customSort = 7 WHERE id = ${before.getValue("One").id}")
+        val group = h.db.organise().insertCustomGroup(app.dayiplayer.data.db.CustomGroupEntity(playlistId = id, name = "Mine"))
+        h.db.organise().addMembers(listOf(app.dayiplayer.data.db.CustomGroupMemberEntity(group, twoKey)))
+        val moved = HashMap<String, String>()
+        val repo = PlaylistRepository(h.db, h.http, h.playlistSyncer(), h.epgSyncer(), clock = { h.now }, onRekeyed = { _, keys -> moved.putAll(keys) })
+
+        val result = repo.convertToXtream(id, "Home", h.url("/get.php?username=u&password=p&type=m3u_plus&output=hls"), null, "Box/2")
+
+        assertEquals(PlaylistRepository.ConvertResult.DONE, result)
+        val p = h.db.playlists().get(id)!!
+        assertEquals(PlaylistType.XTREAM, p.type)
+        assertEquals("Home", p.name)
+        assertEquals("Box/2", p.userAgent)
+        assertEquals(h.url("/").trimEnd('/'), p.xtreamServer)
+        assertEquals(null, p.url)
+        assertTrue(p.preferHls)
+        assertEquals(mapOf(oneKey to "x:11", twoKey to "x:22"), moved)
+        assertTrue(h.db.favorites().isFavorite(id, "x:11"))
+        assertTrue(h.db.history().entry(id, "x:22") != null)
+        assertEquals(listOf("x:22"), h.db.openHelper.readableDatabase.query("SELECT stableKey FROM custom_group_member").use { c -> generateSequence { if (c.moveToNext()) c.getString(0) else null }.toList() })
+        assertEquals("a link without a stream id keeps its key until the next load", otherKey, h.db.channels().allInPlaylist(id).first { it.name == "Elsewhere" }.stableKey)
+
+        // The next load is an Xtream load that updates the same rows: the viewer's choices are still on them.
+        h.playlistSyncer().sync(id)
+        val after = h.db.channels().allInPlaylist(id).associateBy { it.stableKey }
+        assertEquals(setOf("x:11", "x:22", "x:33"), after.keys)
+        assertTrue("hidden survives", after.getValue("x:11").hidden)
+        assertEquals("own order survives", 7, after.getValue("x:11").customSort)
+        assertTrue(h.db.favorites().isFavorite(id, "x:11"))
+    }
+
+    @Test
+    fun convertingWhenThePanelRefusesChangesNothing() = runBlocking {
+        panelRoutes()
+        val id = panelM3uPlaylist()
+        panelRoutes(auth = 0)
+        val link = h.url("/get.php?username=u&password=p&type=m3u_plus&output=hls")
+        assertEquals(PlaylistRepository.ConvertResult.PANEL_REFUSED, repo().convertToXtream(id, "X", link, null, null))
+        val p = h.db.playlists().get(id)!!
+        assertEquals(PlaylistType.M3U_URL, p.type)
+        assertEquals("Panel", p.name)
+        assertTrue(h.db.channels().allInPlaylist(id).none { it.stableKey.startsWith("x:") })
+    }
+
+    @Test
+    fun convertingALinkThatIsNotAPanelLoginIsRefusedWithoutAsking() = runBlocking {
+        var probes = 0
+        h.routes["/player_api.php"] = { probes++; text(goodLogin) }
+        val repo = repo()
+        val id = repo.addM3uUrl("List", h.url("/list.m3u"), null, null)
+        assertEquals(PlaylistRepository.ConvertResult.NOT_A_PANEL_LINK, repo.convertToXtream(id, "List", h.url("/list.m3u"), null, null))
+        assertEquals(PlaylistRepository.ConvertResult.NOT_A_PANEL_LINK, repo.convertToXtream(id, "List", h.url("/prefix/get.php?username=u&password=p"), null, null))
+        assertEquals(0, probes)
+        assertEquals(PlaylistType.M3U_URL, h.db.playlists().get(id)!!.type)
+    }
+
+    @Test
+    fun settingsEntriesFollowTheirChannelsToTheNewKeys() {
+        val keys = mapOf("t:one|one" to "x:11")
+        assertEquals("5:x:11", rekeyedEntry("5:t:one|one", 5, keys))
+        assertEquals("another playlist's entry stays", "6:t:one|one", rekeyedEntry("6:t:one|one", 5, keys))
+        assertEquals("a channel that didn't move stays", "5:n:other|", rekeyedEntry("5:n:other|", 5, keys))
+    }
+
     @Test
     fun editingAnXtreamLoginStoresTheNewServerAndPassword() = runBlocking {
         val repo = repo()
