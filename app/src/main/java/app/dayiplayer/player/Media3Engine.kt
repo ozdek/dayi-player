@@ -9,6 +9,7 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
@@ -222,7 +223,7 @@ class Media3Engine(
                     if (!it.played) {
                         // The settings that change what is heard, for a report on a silent channel (TOX3 reports).
                         val how = listOfNotNull(
-                            if (settings.liveRewind) "rewind" else null, if (settings.tunneling) "tunneling" else null,
+                            if (settings.liveRewind) "rewind" else null, if ((settings.tunneling && !settings.videoTextureView)) "tunneling" else null,
                             if (settings.audioPassthrough) null else "passthrough off", if (settings.preferSoftwareAudio) "software audio" else null,
                             if (settings.matchRefreshRate) "refresh rate match" else null,
                         ).joinToString(", ")
@@ -250,7 +251,7 @@ class Media3Engine(
 
         override fun onTracksChanged(tracks: Tracks) {
             if (settings.preferSurround && !surroundChecked) preferSurround(tracks)
-            if (!subtitlesChecked) englishChannelSubtitles(tracks)
+            if (!subtitlesChecked && !restoreSubtitles()) englishChannelSubtitles(tracks)
             if (!tracks.isEmpty) describeTracks(tracks).takeIf { it != tracksNoted }?.let { tracksNoted = it; app.dayiplayer.data.EventLog.note("Player", "Tracks: $it") }
             // Raima (TOX3, reports #152 #153): HD channels played without sound, no audio track at all. Their HLS playlist names only
             // the video codec, and Media3's quick start believes it. Once per link: start again, reading the stream itself.
@@ -337,7 +338,7 @@ class Media3Engine(
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()
         val trackSelector = DefaultTrackSelector(context).apply {
-            setParameters(buildUponParameters().setTunnelingEnabled(s.tunneling && !s.videoTextureView)) // tunnelling needs a SurfaceView
+            setParameters(buildUponParameters().setTunnelingEnabled((s.tunneling && !s.videoTextureView))) // tunnelling needs a SurfaceView
         }
         return ExoPlayer.Builder(context, renderers)
             .setLoadControl(loadControl)
@@ -452,7 +453,7 @@ class Media3Engine(
         main.removeCallbacks(retryRunnable)
         reconnector.onStarted()
         // A player-side client: same pool as the app's, plus the catch-up end tag (see SealCatchupInterceptor).
-        val network = OkHttpDataSource.Factory(http.newBuilder().addInterceptor(SealCatchupInterceptor()).build())
+        val network = OkHttpDataSource.Factory(http.newBuilder().addInterceptor(SealCatchupInterceptor()).addInterceptor(ManifestTokenInterceptor()).build())
             .setUserAgent(r.userAgent)
             .setDefaultRequestProperties(r.headers)
             .setTransferListener(byteCounter)
@@ -850,10 +851,33 @@ class Media3Engine(
      * (Reddit). The stream restarts where it was, keeping the track just chosen (a channel change is what clears it).
      */
     private fun restartIfTunneled() {
-        if (settings.tunneling && !settings.videoTextureView && request != null) main.post { startCurrent(keepPlace = true) }
+        if ((settings.tunneling && !settings.videoTextureView) && request != null) main.post { startCurrent(keepPlace = true) }
     }
 
     override fun selectText(option: TrackOption?) {
+        request?.channelKey?.let { textPicks[it] = option?.let { o -> TextPick(o.language, o.label) } }
+        applyText(option)
+    }
+
+    /** GitHub #126 (zlxyc): the subtitles picked on each channel (null = off), put back when it plays again, while Dayi Player runs. */
+    private val textPicks = HashMap<String, TextPick?>()
+
+    private data class TextPick(val language: String?, val label: String)
+
+    /** The channel's own subtitle choice, if it has one; false lets the defaults decide. */
+    private fun restoreSubtitles(): Boolean {
+        val key = request?.channelKey ?: return false
+        if (!textPicks.containsKey(key)) return false
+        val pick = textPicks[key]
+        val options = options(C.TRACK_TYPE_TEXT)
+        if (pick != null && options.isEmpty()) return true // its tracks aren't listed yet: again when they are
+        subtitlesChecked = true
+        if (pick == null) applyText(null)
+        else (options.firstOrNull { it.language == pick.language && it.label == pick.label } ?: options.firstOrNull { it.language == pick.language })?.let(::applyText)
+        return true
+    }
+
+    private fun applyText(option: TrackOption?) {
         val builder = player.trackSelectionParameters.buildUpon()
         if (option == null) {
             builder.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)

@@ -235,7 +235,7 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
                 recorder.record(
                     url = channel!!.streamUrl,
                     userAgent = channel.userAgent ?: playlist?.userAgent ?: app.dayiplayer.data.stalker.StalkerLinks.userAgent(channel.streamUrl) ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent,
-                    headers = buildMap { channel.referrer?.let { put("Referer", it) } },
+                    headers = channel.requestHeaders(),
                     untilMs = r.stopMs,
                     open = open,
                     onProgress = onProgress,
