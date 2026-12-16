@@ -459,6 +459,8 @@ data class AppSettings(
     val logoStyle: LogoStyle = LogoStyle.ROUNDED,
     val twoLineNames: Boolean = false,
     val twoLineTitles: Boolean = false,
+    /** TV guide: a coloured edge on each show by genre (movies, sport, news…). */
+    val genreColours: Boolean = false,
     val showPlaylistAndGroup: Boolean = false,
     val showAllChannels: Boolean = true,
     val showFavoritesGroup: Boolean = true,
@@ -728,6 +730,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LOGO_STYLE] = next.logoStyle.name
             p[TWO_LINE_NAMES] = next.twoLineNames
             p[TWO_LINE_TITLES] = next.twoLineTitles
+            p[GENRE_COLOURS] = next.genreColours
             p[SHOW_PLAYLIST_GROUP] = next.showPlaylistAndGroup
             p[SHOW_ALL] = next.showAllChannels
             p[SHOW_FAVORITES] = next.showFavoritesGroup
@@ -928,6 +931,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         logoStyle = enumOr(p[LOGO_STYLE], LogoStyle.ROUNDED),
         twoLineNames = p[TWO_LINE_NAMES] ?: false,
         twoLineTitles = p[TWO_LINE_TITLES] ?: false,
+        genreColours = p[GENRE_COLOURS] ?: false,
         showPlaylistAndGroup = p[SHOW_PLAYLIST_GROUP] ?: false,
         showAllChannels = p[SHOW_ALL] ?: true,
         showFavoritesGroup = p[SHOW_FAVORITES] ?: true,
@@ -1139,6 +1143,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LOGO_STYLE = stringPreferencesKey("logo_style")
         private val TWO_LINE_NAMES = booleanPreferencesKey("two_line_names")
         private val TWO_LINE_TITLES = booleanPreferencesKey("two_line_titles")
+        private val GENRE_COLOURS = booleanPreferencesKey("genre_colours")
         private val SHOW_PLAYLIST_GROUP = booleanPreferencesKey("show_playlist_and_group")
         private val SHOW_ALL = booleanPreferencesKey("show_all_channels")
         private val SHOW_FAVORITES = booleanPreferencesKey("show_favorites_group")
