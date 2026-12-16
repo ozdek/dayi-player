@@ -62,6 +62,18 @@ enum class BackgroundTheme(override val english: String) : Labelled { DARK("Dark
 
 enum class FontSize(override val english: String, val scale: Float) : Labelled { SMALL("Small", 0.9f), MEDIUM("Medium", 1.0f), LARGE("Large", 1.15f), XLARGE("Extra large", 1.3f), LARGEST("Largest", 1.6f) }
 
+/** Colour of the clock's digits over the video; [argb] 0 = the theme's text colour. */
+enum class ClockTextColor(override val english: String, val argb: Long) : Labelled {
+    DEFAULT("Default", 0), WHITE("White", 0xFFFFFFFF), YELLOW("Yellow", 0xFFFFE066), GREEN("Green", 0xFF45D483),
+    CYAN("Cyan", 0xFF2EC5E8), ORANGE("Orange", 0xFFFF9A3C), RED("Red", 0xFFFF5A5A),
+}
+
+/** Plate behind the clock over the video; [argb] 0 = the theme's panel scrim, [NONE] draws nothing. */
+enum class ClockBackground(override val english: String, val argb: Long) : Labelled {
+    DEFAULT("Default", 0), NONE("None", 0x00000000), BLACK("Black", 0xFF000000), GREY("Dark grey", 0xCC2B2F36),
+    BLUE("Blue", 0xCC1E3A6E), RED("Red", 0xCC7A1F1F), GREEN("Green", 0xCC1E5A3A),
+}
+
 enum class ClockSize(override val english: String) : Labelled { SMALL("Small"), MEDIUM("Medium"), LARGE("Large") }
 
 /** A clock shown over the video in fullscreen. */
@@ -453,6 +465,9 @@ data class AppSettings(
     val panelTransparency: Int = 0,
     val clockSize: ClockSize = ClockSize.MEDIUM,
     val clockShowDate: Boolean = false,
+    val clockOnVod: Boolean = false,
+    val clockTextColor: ClockTextColor = ClockTextColor.DEFAULT,
+    val clockBackground: ClockBackground = ClockBackground.DEFAULT,
     /** The resolution, frame rate and sound format beside the channel's name in the info bar (upstream, Reddit Fickle_Orange_1787). */
     val showStreamBadges: Boolean = true,
     val clockCorner: ClockCorner = ClockCorner.OFF,
@@ -725,6 +740,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[TRANSPARENCY] = next.panelTransparency
             p[CLOCK_SIZE] = next.clockSize.name
             p[CLOCK_DATE] = next.clockShowDate
+            p[CLOCK_ON_VOD] = next.clockOnVod
+            p[CLOCK_TEXT_COLOR] = next.clockTextColor.name
+            p[CLOCK_BG] = next.clockBackground.name
             p[STREAM_BADGES] = next.showStreamBadges
             p[CLOCK_CORNER] = next.clockCorner.name
             p[LOGO_STYLE] = next.logoStyle.name
@@ -926,6 +944,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         panelTransparency = p[TRANSPARENCY] ?: 0,
         clockSize = enumOr(p[CLOCK_SIZE], ClockSize.MEDIUM),
         clockShowDate = p[CLOCK_DATE] ?: false,
+        clockOnVod = p[CLOCK_ON_VOD] ?: false,
+        clockTextColor = enumOr(p[CLOCK_TEXT_COLOR], ClockTextColor.DEFAULT),
+        clockBackground = enumOr(p[CLOCK_BG], ClockBackground.DEFAULT),
         showStreamBadges = p[STREAM_BADGES] ?: true,
         clockCorner = enumOr(p[CLOCK_CORNER], ClockCorner.OFF),
         logoStyle = enumOr(p[LOGO_STYLE], LogoStyle.ROUNDED),
@@ -1138,6 +1159,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val TRANSPARENCY = intPreferencesKey("panel_transparency")
         private val CLOCK_SIZE = stringPreferencesKey("clock_size")
         private val CLOCK_DATE = booleanPreferencesKey("clock_show_date")
+        private val CLOCK_ON_VOD = booleanPreferencesKey("clock_on_vod")
+        private val CLOCK_TEXT_COLOR = stringPreferencesKey("clock_text_color")
+        private val CLOCK_BG = stringPreferencesKey("clock_background")
         private val STREAM_BADGES = booleanPreferencesKey("show_stream_badges")
         private val CLOCK_CORNER = stringPreferencesKey("clock_corner")
         private val LOGO_STYLE = stringPreferencesKey("logo_style")

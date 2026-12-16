@@ -1814,6 +1814,9 @@ private fun AppearanceSection() {
         Folded(t("Clock"), "setting_clock_group") {
             ValueRow(t("Clock size"), settings.clockSize.label, "setting_clock_size") { update { it.copy(clockSize = app.dayiplayer.data.ClockSize.entries.after(it.clockSize)) } }
             ToggleRow(t("Show the date"), settings.clockShowDate, { update { it.copy(clockShowDate = !it.clockShowDate) } }, tag = "setting_clock_date")
+            ToggleRow(t("Also show the clock on movies and series"), settings.clockOnVod, { update { it.copy(clockOnVod = !it.clockOnVod) } }, tag = "setting_clock_on_vod", caption = t("Uses the corner chosen below; the top right when it is off."))
+            ValueRow(t("Clock text colour"), settings.clockTextColor.label, "setting_clock_text_color") { update { it.copy(clockTextColor = app.dayiplayer.data.ClockTextColor.entries.after(it.clockTextColor)) } }
+            ValueRow(t("Clock background"), settings.clockBackground.label, "setting_clock_background") { update { it.copy(clockBackground = app.dayiplayer.data.ClockBackground.entries.after(it.clockBackground)) } }
             ValueRow(t("Clock on the video"), settings.clockCorner.label, "setting_clock_corner") { update { it.copy(clockCorner = app.dayiplayer.data.ClockCorner.entries.after(it.clockCorner)) } }
         }
         val orderNav = LocalNavigator.current

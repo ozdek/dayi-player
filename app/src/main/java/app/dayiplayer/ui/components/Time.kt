@@ -74,6 +74,17 @@ fun Clock(style: TextStyle, modifier: Modifier = Modifier) {
     Text(text, style = style.copy(fontSize = style.fontSize * scale), modifier = modifier)
 }
 
+/** The clock drawn over the video (live TV and movies/series) in the viewer's chosen text colour and background. */
+@Composable
+fun VideoClock(settings: app.dayiplayer.data.AppSettings, modifier: Modifier = Modifier) {
+    val color = settings.clockTextColor.argb.takeIf { it != 0L }?.let { androidx.compose.ui.graphics.Color(it) } ?: Tokens.Text
+    val bg = settings.clockBackground.let { if (it == app.dayiplayer.data.ClockBackground.DEFAULT) Tokens.Scrim else androidx.compose.ui.graphics.Color(it.argb) }
+    Clock(
+        TextStyle(color = color, fontSize = Tokens.HeadingSize, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
+        modifier.background(bg, Tokens.SmallShape).padding(horizontal = 12.dp, vertical = 6.dp),
+    )
+}
+
 /** Whole minutes until [stopMs], rounded up ("34 min left"). */
 fun minutesLeft(stopMs: Long, nowMs: Long): Int = ((stopMs - nowMs + 59_999) / 60_000).coerceAtLeast(0).toInt()
 

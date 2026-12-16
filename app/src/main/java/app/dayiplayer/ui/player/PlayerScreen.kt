@@ -889,10 +889,7 @@ fun PlayerScreen() {
                 else -> Alignment.BottomEnd
             }
             Box(Modifier.fillMaxSize().padding(28.dp), contentAlignment = align) {
-                app.dayiplayer.ui.components.Clock(
-                    androidx.compose.ui.text.TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium),
-                    Modifier.background(Tokens.Scrim, Tokens.SmallShape).padding(horizontal = 12.dp, vertical = 6.dp),
-                )
+                app.dayiplayer.ui.components.VideoClock(settings)
             }
         }
         if (numberText.isNotEmpty()) NumberBadge(numberText)
