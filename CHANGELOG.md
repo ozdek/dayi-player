@@ -9,6 +9,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Settings → Appearance → Colour shows by genre** (off by default).
 - **Settings, the welcome screen and Add playlist redesigned** (upstream Tiviate 0.9.2): sections with icons, grouped rows with their help line under the name, a calmer Add playlist page where rarely used fields fold under "Optional". Our player engine, menu order, user-agent presets, daily count and "Set up later" are kept.
 
+- **Phones** (upstream Tiviate 0.9.2): on Live the playlist comes first in the row under the video, with a channel search right there (the video keeps playing); a calmer TV guide with one straight line for the time now, short shows joined and an hour on screen by default; a steady Movies carousel; the bottom tabs stay on Search and Settings; Add playlist keeps its button within reach.
+
 ### Fixed
 - **Back from a channel played in Search or Sports** reopens the guide on that channel's own group; Back from a search result returns to that result.
 - **A car screen's system bar** covered the video and the menu; the app now keeps clear of bars that can't hide.
