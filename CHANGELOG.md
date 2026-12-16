@@ -2,9 +2,9 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.42 — 2026-12-16
 
-Taken from upstream Tiviate 0.9.6 (without the stereo-to-5.1 upmix).
+A test build: fixes and small additions taken from upstream Tiviate 0.9.6 (without the stereo-to-5.1 upmix).
 
 ### Fixed
 - **Live TV froze while the sound played on** with some boxes' own video decoder: when no new picture comes for six seconds while the sound plays, the player switches to the software video decoder by itself and says so in the report (upstream report #240).
