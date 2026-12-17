@@ -2,6 +2,13 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.43 — 2026-12-17
+
+A test build.
+
+### Improved
+- **Settings → About shows which APK is installed**: the version is followed by "VLC" (the full APK) or "Lite", so it is clear which one you have.
+
 ## 0.9.42 — 2026-12-16
 
 A test build: fixes and small additions taken from upstream Tiviate 0.9.6 (without the stereo-to-5.1 upmix).
