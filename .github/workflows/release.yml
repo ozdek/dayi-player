@@ -17,6 +17,10 @@ on:
         description: 'Interim release: build and attach only the main APKs, full and lite (skips the F-Droid and Play builds)'
         type: boolean
         default: false
+      prerelease:
+        description: 'Publish as a pre-release (never "latest", skipped by the in-app updater); promote it by hand when it is good'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -129,6 +133,8 @@ jobs:
           [ "${{ steps.signing.outputs.throwaway }}" = "true" ] && flags="--prerelease"
           # An interim main-APK-only build is a pre-release: never "latest", and the in-app updater skips it.
           [ "${{ github.event.inputs.main_only }}" = "true" ] && flags="--prerelease"
+          # A hand-picked pre-release (any APK set): promoted to a normal release by hand later.
+          [ "${{ github.event.inputs.prerelease }}" = "true" ] && flags="--prerelease"
           gh release view "$TAG" >/dev/null 2>&1 \
             && gh release edit "$TAG" --title "Dayı Player $v" --notes-file notes.md $flags \
             || gh release create "$TAG" --title "Dayı Player $v" --notes-file notes.md --verify-tag $flags
