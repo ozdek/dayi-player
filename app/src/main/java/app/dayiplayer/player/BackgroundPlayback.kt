@@ -63,9 +63,10 @@ class BackgroundPlayback : Service() {
         scope.launch {
             combine(player.engine.state, player.current) { state, channel -> state to channel?.name }.collect { (state, title) ->
                 val song = songOf(state.song, title)
+                if (song != artSong) { artSong = song; art = null; fetchArt(song) }
                 // Playback ended (Stop, the sleep timer, an error it gave up on): nothing left to keep going.
                 if (state.channelKey == null && !state.isBuffering) { stopSelf(); return@collect }
-                session?.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, song ?: title ?: app.dayiplayer.APP_NAME).apply { if (song != null) putString(MediaMetadata.METADATA_KEY_ARTIST, title) }.build())
+                session?.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, song ?: title ?: app.dayiplayer.APP_NAME).apply { if (song != null) putString(MediaMetadata.METADATA_KEY_ARTIST, title) }.apply { art?.let { putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, it) } }.build())
                 session?.setPlaybackState(
                     SessionState.Builder()
                         .setActions(SessionState.ACTION_PLAY or SessionState.ACTION_PAUSE or SessionState.ACTION_PLAY_PAUSE or SessionState.ACTION_STOP)
@@ -74,6 +75,35 @@ class BackgroundPlayback : Service() {
                 )
                 getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(state.isPaused, title, song))
             }
+        }
+    }
+
+    /** The cover of the song now playing (shown on the lock screen and in the notification) and the song it belongs to. */
+    private var art: android.graphics.Bitmap? = null
+    private var artSong: String? = null
+    private var artJob: kotlinx.coroutines.Job? = null
+
+    /** Looks the cover up and, if this is still the song on the air, shows it: the notification and the session are made again. */
+    private fun fetchArt(song: String?) {
+        artJob?.cancel()
+        if (song == null) return
+        val graph = (application as DayiPlayerApp).graph
+        artJob = scope.launch {
+            if (!graph.settings.latest.radioCovers) return@launch
+            val bitmap = kotlinx.coroutines.withContext(Dispatchers.IO) {
+                val url = graph.covers.find(song) ?: return@withContext null
+                runCatching {
+                    graph.http.newCall(okhttp3.Request.Builder().url(url).build()).execute().use { r ->
+                        if (r.isSuccessful) r.body?.bytes()?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) } else null
+                    }
+                }.getOrNull()
+            } ?: return@launch
+            if (artSong != song) return@launch
+            art = bitmap
+            val state = player.engine.state.value
+            val title = player.current.value?.name
+            session?.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, song).putString(MediaMetadata.METADATA_KEY_ARTIST, title).putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, bitmap).build())
+            getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(state.isPaused, title, song))
         }
     }
 
@@ -99,6 +129,7 @@ class BackgroundPlayback : Service() {
             .setContentTitle(title ?: app.dayiplayer.APP_NAME)
             .setContentText(song ?: t("Playing in the background"))
             .setContentIntent(open)
+            .apply { art?.let { setLargeIcon(it) } }
             .setOngoing(true)
             .setShowWhen(false)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
