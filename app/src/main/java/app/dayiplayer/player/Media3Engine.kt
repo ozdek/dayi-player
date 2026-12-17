@@ -262,6 +262,20 @@ class Media3Engine(
             _state.update { if (it.song == song) it else it.copy(song = song) }
         }
 
+        /** Whether the station offers song titles at all (its ICY header with a metadata interval), for the line the Radio screen shows when no song comes. */
+        private fun noteIcy(tracks: Tracks) {
+            var info: String? = null
+            for (g in tracks.groups) for (i in 0 until g.length) {
+                val md = g.getTrackFormat(i).metadata ?: continue
+                for (k in 0 until md.length()) (md[k] as? androidx.media3.extractor.metadata.icy.IcyHeaders)?.let {
+                    info = if (it.metadataInterval > 0) "ICY metaint=${it.metadataInterval}" else "ICY without song titles"
+                }
+            }
+            val found = info ?: if (tracks.isEmpty) return else "no ICY header"
+            app.dayiplayer.data.EventLog.note("Player", "Stream song info: $found")
+            _state.update { if (it.songInfo == found) it else it.copy(songInfo = found) }
+        }
+
         /** The stream's own song entries, read straight from the stream (as in Dayı Radyo, where this is the path that works): ICY title, or ID3 artist and title. */
         override fun onMetadata(metadata: androidx.media3.common.Metadata) {
             var title: String? = null
@@ -285,6 +299,7 @@ class Media3Engine(
         }
 
         override fun onTracksChanged(tracks: Tracks) {
+            noteIcy(tracks)
             if (!audioChecked && restoreAudio()) Unit else if (settings.preferSurround && !surroundChecked) preferSurround(tracks)
             if (!subtitlesChecked && !restoreSubtitles()) englishChannelSubtitles(tracks)
             if (!tracks.isEmpty) describeTracks(tracks).takeIf { it != tracksNoted }?.let { tracksNoted = it; app.dayiplayer.data.EventLog.note("Player", "Tracks: $it") }

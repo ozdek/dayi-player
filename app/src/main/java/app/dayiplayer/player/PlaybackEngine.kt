@@ -43,6 +43,8 @@ data class PlaybackState(
     val notice: String? = null,
     /** The song a radio stream names (its ICY title); null where the stream names none. */
     val song: String? = null,
+    /** What the stream says about song titles ("ICY metaint=16000", "no ICY header"), null while unknown: it tells why no song shows. */
+    val songInfo: String? = null,
 )
 
 /** The song to show for a stream's title: null when it is empty or only the station's own name (no song information). */
