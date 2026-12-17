@@ -1748,6 +1748,8 @@ private fun AppearanceSection() {
         SceneryLinks(settings.sceneryUrls, settings.pixabayKey, settings.pexelsKey, settings.sceneryKeywords, settings.sceneryMedia, { m -> update { it.copy(sceneryMedia = m) } }, { k -> update { it.copy(pixabayKey = k) } }, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
         ToggleRow(t("Background video"), settings.radioBackgroundVideo, { update { it.copy(radioBackgroundVideo = !it.radioBackgroundVideo) } }, tag = "setting_radio_background_video")
         Caption(t("A silent scenery video behind the radio while it plays."))
+        ToggleRow(t("Album covers"), settings.radioCovers, { update { it.copy(radioCovers = !it.radioCovers) } }, tag = "setting_radio_covers")
+        Caption(t("Shows the cover of the song a radio plays. Only the song text is sent to Apple's iTunes Search."))
         val imageContext = androidx.compose.ui.platform.LocalContext.current
         var cacheCleared by remember { mutableStateOf(false) }
         NavRow(if (cacheCleared) t("Picture cache cleared") else t("Clear picture cache"), {

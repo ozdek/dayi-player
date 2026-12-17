@@ -497,6 +497,8 @@ data class AppSettings(
     val animations: Boolean = true,
     /** Silent scenery video behind the radio while it plays. */
     val radioBackgroundVideo: Boolean = true,
+    /** Album covers of the radio songs (looked up on iTunes by the song text). */
+    val radioCovers: Boolean = true,
     /** UI language tag, null = the TV's language. */
     val language: String? = null,
 ) {
@@ -764,6 +766,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[GUIDE_OFFSETS] = next.guideOffsets
             p[ANIMATIONS] = next.animations
             p[RADIO_BG_VIDEO] = next.radioBackgroundVideo
+            p[RADIO_COVERS] = next.radioCovers
             p.setOrRemove(LANGUAGE, next.language)
         }
     }
@@ -969,6 +972,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         guideOffsets = p[GUIDE_OFFSETS] ?: emptySet(),
         animations = p[ANIMATIONS] ?: true,
         radioBackgroundVideo = p[RADIO_BG_VIDEO] ?: true,
+        radioCovers = p[RADIO_COVERS] ?: true,
         language = p[LANGUAGE],
     )
 
@@ -1185,6 +1189,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val GUIDE_OFFSETS = stringSetPreferencesKey("guide_channel_offsets")
         private val ANIMATIONS = booleanPreferencesKey("animations")
         private val RADIO_BG_VIDEO = booleanPreferencesKey("radio_background_video")
+        private val RADIO_COVERS = booleanPreferencesKey("radio_covers")
         private val LANGUAGE = stringPreferencesKey("language")
 
         fun create(context: Context): SettingsStore = forFile(context.preferencesDataStoreFile("settings"))
