@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.44 — 2026-12-17
 
 ### Fixed
 - **Radio shows the song that is playing**: the song a station sends (its stream title) now appears under the station's name on the Radio screen and in the background-playback notification. A station that sends only its own name counts as sending no song.
