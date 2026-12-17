@@ -449,6 +449,7 @@ private fun GuideScreenBody() {
     }
 
     // Back closes what is open; on the bare guide it leaves the app (after a second press unless turned off).
+    val touchDevice = app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV
     var lastBackAt by remember { mutableStateOf(0L) }
     var toast by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(toast) { if (toast != null) { kotlinx.coroutines.delay(2_000); toast = null } }
@@ -458,7 +459,7 @@ private fun GuideScreenBody() {
             sheet != null -> sheet = null
             pickingPlaylist -> pickingPlaylist = false
             details != null -> details = null
-            side == SideNav.RAIL -> side = SideNav.GROUPS
+            side == SideNav.RAIL && !touchDevice -> side = SideNav.GROUPS
             side == SideNav.GROUPS -> { commitBrowse(); side = SideNav.GRID }
             listView || tabsFocused -> { listView = false; tabsFocused = false; tick++ }
             // Moved back (or ahead) in time: Back returns to what is on now first.
@@ -466,6 +467,8 @@ private fun GuideScreenBody() {
             backToVideo -> nav.back()
             // "Back in the TV guide returns to the channel" (Settings, GitHub #63): Back goes between the video and the guide.
             settings.guideBackToVideo && current != null -> nav.replaceAll(app.dayiplayer.ui.Screen.Player)
+            // Tablets and phones have no Left key to reach the side menu: Back on the bare guide opens it (a second Back exits).
+            touchDevice && side == SideNav.GRID -> side = SideNav.RAIL
             !settings.confirmExit || System.currentTimeMillis() - lastBackAt < 2_000 -> activity?.finish()
             else -> {
                 lastBackAt = System.currentTimeMillis()
