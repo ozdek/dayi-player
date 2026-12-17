@@ -257,7 +257,26 @@ class Media3Engine(
 
         /** The stream's own title (a radio's ICY song, "Artist - Title"); the item carries no title of its own, so it comes through. */
         override fun onMediaMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) {
-            val song = mediaMetadata.title?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+            // A change that names no title keeps the song already known (Dayı Radyo reads it the same way); play() clears it.
+            val song = mediaMetadata.title?.toString()?.trim()?.takeIf { it.isNotEmpty() } ?: return
+            _state.update { if (it.song == song) it else it.copy(song = song) }
+        }
+
+        /** The stream's own song entries, read straight from the stream (as in Dayı Radyo, where this is the path that works): ICY title, or ID3 artist and title. */
+        override fun onMetadata(metadata: androidx.media3.common.Metadata) {
+            var title: String? = null
+            var artist: String? = null
+            for (i in 0 until metadata.length()) when (val e = metadata[i]) {
+                is androidx.media3.extractor.metadata.icy.IcyInfo -> title = e.title
+                is androidx.media3.extractor.metadata.id3.TextInformationFrame -> when (e.id) {
+                    "TIT2" -> title = e.values.firstOrNull()
+                    "TPE1" -> artist = e.values.firstOrNull()
+                }
+            }
+            val t = title?.trim()?.takeIf { it.isNotEmpty() } ?: return
+            val a = artist?.trim()?.takeIf { it.isNotEmpty() && !t.contains(it, ignoreCase = true) }
+            val song = if (a != null) "$a - $t" else t
+            app.dayiplayer.data.EventLog.note("Player", "Stream song: $song")
             _state.update { if (it.song == song) it else it.copy(song = song) }
         }
 

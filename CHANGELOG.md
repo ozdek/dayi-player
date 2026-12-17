@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Fixed
+- **Radio song and cover**: the song is now also read straight from the stream's own metadata (ICY title, or ID3 artist and title), and a metadata change without a title no longer clears it. The Events log notes each "Stream song".
+
 ## 0.9.46 — 2026-12-17
 
 ### Fixed
