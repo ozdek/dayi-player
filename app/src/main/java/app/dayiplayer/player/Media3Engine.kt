@@ -255,6 +255,12 @@ class Media3Engine(
             }
         }
 
+        /** The stream's own title (a radio's ICY song, "Artist - Title"); the item carries no title of its own, so it comes through. */
+        override fun onMediaMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) {
+            val song = mediaMetadata.title?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+            _state.update { if (it.song == song) it else it.copy(song = song) }
+        }
+
         override fun onVideoSizeChanged(videoSize: VideoSize) {
             _state.update { it.copy(videoWidth = videoSize.width, videoHeight = videoSize.height) }
         }

@@ -62,16 +62,17 @@ class BackgroundPlayback : Service() {
         running = true
         scope.launch {
             combine(player.engine.state, player.current) { state, channel -> state to channel?.name }.collect { (state, title) ->
+                val song = songOf(state.song, title)
                 // Playback ended (Stop, the sleep timer, an error it gave up on): nothing left to keep going.
                 if (state.channelKey == null && !state.isBuffering) { stopSelf(); return@collect }
-                session?.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title ?: app.dayiplayer.APP_NAME).build())
+                session?.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, song ?: title ?: app.dayiplayer.APP_NAME).apply { if (song != null) putString(MediaMetadata.METADATA_KEY_ARTIST, title) }.build())
                 session?.setPlaybackState(
                     SessionState.Builder()
                         .setActions(SessionState.ACTION_PLAY or SessionState.ACTION_PAUSE or SessionState.ACTION_PLAY_PAUSE or SessionState.ACTION_STOP)
                         .setState(if (state.isPaused) SessionState.STATE_PAUSED else SessionState.STATE_PLAYING, SessionState.PLAYBACK_POSITION_UNKNOWN, if (state.isPaused) 0f else 1f)
                         .build(),
                 )
-                getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(state.isPaused, title))
+                getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(state.isPaused, title, song))
             }
         }
     }
@@ -82,7 +83,7 @@ class BackgroundPlayback : Service() {
         stopSelf()
     }
 
-    private fun notification(paused: Boolean, title: String?): Notification {
+    private fun notification(paused: Boolean, title: String?, song: String? = null): Notification {
         val manager = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 26) manager?.createNotificationChannel(NotificationChannel(CHANNEL, t("Background playback"), NotificationManager.IMPORTANCE_LOW))
         fun action(name: String, code: Int) = PendingIntent.getService(
@@ -96,7 +97,7 @@ class BackgroundPlayback : Service() {
         return builder
             .setSmallIcon(R.mipmap.ic_launcher_foreground)
             .setContentTitle(title ?: app.dayiplayer.APP_NAME)
-            .setContentText(t("Playing in the background"))
+            .setContentText(song ?: t("Playing in the background"))
             .setContentIntent(open)
             .setOngoing(true)
             .setShowWhen(false)
