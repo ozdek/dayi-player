@@ -107,9 +107,6 @@ jobs:
           if [ "${{ github.event.inputs.main_only }}" != "true" ]; then
             ./gradlew :app:assembleVlcRelease -Pfdroid --no-daemon
             cp app/build/outputs/apk/vlc/release/app-vlc-release.apk "dist/Dayi-Player-$v-fdroid.apk"
-            ./gradlew :app:assembleVlcRelease -Pplay --no-daemon
-            play_v=$(sed -n 's/.*if (play) "\([0-9][0-9.]*\)".*/\1/p' app/build.gradle.kts | head -1)
-            cp app/build/outputs/apk/vlc/release/app-vlc-release.apk "dist/TVphile-$play_v.apk"
           fi
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
           ls -l dist
@@ -138,7 +135,7 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 \
             && gh release edit "$TAG" --title "Dayı Player $v" --notes-file notes.md $flags \
             || gh release create "$TAG" --title "Dayı Player $v" --notes-file notes.md --verify-tag $flags
-          for f in "dist/Dayi-Player-$v.apk" "dist/Dayi-Player.apk" "dist/Dayi-Player-$v-lite.apk" dist/Dayi-Player-lite.apk dist/*-fdroid.apk dist/TVphile-*.apk dist/SHA256SUMS.txt; do
+          for f in "dist/Dayi-Player-$v.apk" "dist/Dayi-Player.apk" "dist/Dayi-Player-$v-lite.apk" dist/Dayi-Player-lite.apk dist/*-fdroid.apk dist/SHA256SUMS.txt; do
             [ -e "$f" ] || continue
             gh release upload "$TAG" "$f" --clobber
           done
