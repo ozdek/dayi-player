@@ -278,6 +278,13 @@ class VlcEngine(
             if (place != null && place > 0) m.addOption(":start-time=${place / 1000.0}")
             m.setHWDecoderEnabled(!settingsNow.preferSoftwareDecoder, false)
             r.subtitle?.let { s -> m.addSlave(IMedia.Slave(IMedia.Slave.Type.Subtitle, 4, Uri.fromFile(java.io.File(s.path)).toString())) }
+            // A radio's song: libVLC reports it as the media's "now playing" (the stream's ICY title).
+            m.setEventListener { ev ->
+                if (ev.type == IMedia.Event.MetaChanged && media === m) {
+                    val song = (m.getMeta(IMedia.Meta.NowPlaying) ?: m.getMeta(IMedia.Meta.Title))?.trim()?.takeIf { it.isNotEmpty() }
+                    _state.update { if (it.song == song) it else it.copy(song = song) }
+                }
+            }
             val old = media
             media = m
             lastRead = 0

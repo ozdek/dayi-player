@@ -41,7 +41,15 @@ data class PlaybackState(
     val retrying: Int = 0,
     /** Short status shown under the spinner while recovering (e.g. provider busy). */
     val notice: String? = null,
+    /** The song a radio stream names (its ICY title); null where the stream names none. */
+    val song: String? = null,
 )
+
+/** The song to show for a stream's title: null when it is empty or only the station's own name (no song information). */
+fun songOf(raw: CharSequence?, stationName: String?): String? {
+    val s = raw?.toString()?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    return if (s.equals(stationName?.trim(), ignoreCase = true)) null else s
+}
 
 /** Where playback is in a stream that can be moved through (films, or live with a rewind window). */
 /** [rewound]: live TV the viewer paused or moved back in (a live stream also plays a little behind its end by itself). */

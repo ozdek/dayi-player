@@ -202,7 +202,11 @@ fun RadioScreen() {
             }
         }
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(if (full) 0.dp else 14.dp)) {
-            if (!full) Text(current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) || it.playlistId == -1L }?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
+            val station = current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) || it.playlistId == -1L }
+            if (!full) Text(station?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
+            // The song the station names (its ICY title); nothing when it sends none or only its own name.
+            val song = if (station != null) app.dayiplayer.player.songOf(engineState.song, station.name) else null
+            if (!full && song != null) Text(song, color = Tokens.TextSecondary, fontSize = 16.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier)
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE) {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
