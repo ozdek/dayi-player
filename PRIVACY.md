@@ -22,6 +22,10 @@ not keep the address the ping came from (Cloudflare Workers sees it, like any we
 the totals (how many installs, and how many per version) as one issue in the developer's private reports repository.
 Nothing about what you watch, your playlists or your device is sent. Reinstalling makes a new random number.
 
+## Radio album covers
+
+When a radio station sends the song it plays, only that "Artist - Song" text is sent to Apple's iTunes Search service to find the cover; Apple can see your IP address. The station and your identity are not sent. **Settings → Album covers** turns it off.
+
 ## Reports to the developer
 
 To help fix bugs, you can send a report from **Settings → About → Send a report to the developer**, or after Dayı Player

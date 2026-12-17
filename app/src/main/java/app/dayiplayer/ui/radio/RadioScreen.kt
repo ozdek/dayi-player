@@ -13,7 +13,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -206,13 +210,22 @@ fun RadioScreen() {
             if (!full) Text(station?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
             // The song the station names (its ICY title); nothing when it sends none or only its own name.
             val song = if (station != null) app.dayiplayer.player.songOf(engineState.song, station.name) else null
-            if (!full && song != null) Text(song, color = Tokens.TextSecondary, fontSize = 16.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier)
+            // The cover of that song (iTunes), when the setting is on.
+            val coverClient = remember { app.dayiplayer.data.radio.CoverArtClient(graph.http) }
+            var cover by remember { mutableStateOf<String?>(null) }
+            LaunchedEffect(song, bgSetting.radioCovers) {
+                cover = null
+                if (song != null && bgSetting.radioCovers) cover = coverClient.find(song)
+            }
+            if (!full && song != null && cover == null) Text(song, color = Tokens.TextSecondary, fontSize = 16.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier)
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 if (effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE) {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
                     app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, saved.sceneryMedia, Modifier.fillMaxSize(), controls = !full,
                         onFullScreen = { full = true }, fullScreenFocus = fullButton, steps = steps)
                 } else if (shownEffect >= 0) app.dayiplayer.ui.radio.calm.CalmVisualizer(shownEffect, Modifier.fillMaxSize(), transparent = bgVideo)
+                // A small card in the corner (also full screen): the cover, the song and the station, never the whole picture.
+                if (song != null && (cover != null || full)) NowPlayingCard(song, station?.name, cover, Modifier.align(Alignment.BottomStart).padding(16.dp))
             }
             if (!full) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
                 // On Scenery the button sits beside Pin, over the picture.
@@ -236,6 +249,21 @@ private fun StationRow(c: ChannelEntity, playing: Boolean, onPlay: () -> Unit) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ChannelLogo(c, 44.dp)
             Text(c.name, color = Tokens.Text, fontSize = 16.sp, maxLines = 1)
+        }
+    }
+}
+
+/** The song, its station and (when found) its cover on a small translucent card; it covers only a corner of the screen. */
+@Composable
+private fun NowPlayingCard(song: String, station: String?, cover: String?, modifier: Modifier) {
+    Row(
+        modifier.widthIn(max = 360.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xB3000000)).padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (cover != null) coil3.compose.AsyncImage(cover, null, Modifier.size(72.dp).clip(RoundedCornerShape(8.dp)), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+        Column {
+            Text(song, color = Tokens.Text, fontSize = 16.sp, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            if (station != null) Text(station, color = Tokens.TextSecondary, fontSize = 13.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
 }

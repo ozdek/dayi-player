@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Added
+- **Radio shows the album cover**: the cover of the playing song (found by its "Artist - Song" text on iTunes) shows with the song and station on a small card, also over the full-screen scenery video, where it covers only a corner. Settings → Album covers turns it off.
+
 ## 0.9.44 — 2026-12-17
 
 ### Fixed
