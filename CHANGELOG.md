@@ -2,6 +2,14 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Fixed
+- **Radio visualiser switch**: with the background video off, pressing the visualiser that is on now switches it off (it only worked with the video on).
+
+### Improved
+- **Radio says why no song shows**: under the station name, "No song information · ICY metaint=…" or "no ICY header" (the station sends no titles), and the Events log notes it.
+
 ## 0.9.47 — 2026-12-17
 
 ### Improved

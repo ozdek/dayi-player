@@ -127,7 +127,9 @@ fun RadioScreen() {
     val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     // With the setting on, each visualiser button is a toggle: pressing the one that is on turns it off, leaving the video alone.
     val videoMode = bgSetting.radioBackgroundVideo
-    val shownEffect = if (!videoMode && effect < 0) 0 else effect
+    // Without the background video one visualiser shows from the start; pressing the one that is on switches it off (visOff), as with the video.
+    var visOff by remember { mutableStateOf(false) }
+    val shownEffect = if (!videoMode && effect < 0 && !visOff) 0 else effect
     var videoSkip by remember { mutableIntStateOf(0) }
     val bgVideo = videoMode && engineState.isPlaying && current != null &&
         shownEffect != app.dayiplayer.ui.radio.calm.SCENERY_MODE && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
@@ -219,6 +221,9 @@ fun RadioScreen() {
                 cover = null
                 if (song != null && bgSetting.radioCovers) cover = coverClient.find(song)
             }
+            // No song: say why (the station sends none, or the stream has no ICY header), so it is clear whether the app or the station is at fault.
+            if (!full && station != null && song == null && engineState.isPlaying && engineState.songInfo != null)
+                Text(t("No song information") + " · " + engineState.songInfo, color = Tokens.TextSecondary, fontSize = 13.sp, maxLines = 1)
             if (!full && song != null) Text(song, color = Tokens.TextSecondary, fontSize = 16.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier)
             val scenery = effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE
             // Plain visualiser screen: the big cover (the station's logo when the song has none) over a blurred copy of itself, as in Dayı Radyo.
@@ -247,7 +252,7 @@ fun RadioScreen() {
                     Text("⛶  " + t("Full screen"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                 }
                 app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
-                    FocusSurface(onClick = { effect = if (videoMode && i == shownEffect) -1 else i }, container = if (i == shownEffect) Tokens.Selected else Tokens.Surface) {
+                    FocusSurface(onClick = { if (i == shownEffect) { effect = -1; visOff = true } else { effect = i; visOff = false } }, container = if (i == shownEffect) Tokens.Selected else Tokens.Surface) {
                         Text(t(n), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                     }
                 }
