@@ -432,7 +432,7 @@ private fun sectionSummary(s: Section, settings: AppSettings): String? = when (s
     Section.PROFILES -> if (settings.profiles) t("On") else t("Off")
     Section.SYNC -> t("Sync between devices")
     Section.OTHER -> t("Recent channels")
-    Section.ABOUT -> BuildConfig.VERSION_NAME
+    Section.ABOUT -> aboutVersionLabel()
     else -> null
 }
 
@@ -1933,6 +1933,10 @@ private fun Modifier.reachableByRemote(): Modifier {
 @Composable
 private fun LegalText(text: String) = Text(text, style = TextStyle(color = Tokens.TextSecondary, fontSize = 13.sp, lineHeight = 19.sp))
 
+/** Version plus which APK is installed (the full build bundles libVLC, the lite one doesn't); the names are not translated. */
+private fun aboutVersionLabel(): String =
+    BuildConfig.VERSION_NAME + (if (BuildConfig.VLC) " · VLC" else " · Lite")
+
 /** About's header (design A): the app with its version and what it is, then who made it. */
 @Composable
 private fun AboutHero() {
@@ -1944,7 +1948,7 @@ private fun AboutHero() {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(app.dayiplayer.APP_NAME, style = TextStyle(color = Tokens.Text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp))
                     Text(
-                        BuildConfig.VERSION_NAME,
+                        aboutVersionLabel(),
                         Modifier.background(Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Surface), Tokens.PillShape).padding(horizontal = 12.dp, vertical = 4.dp),
                         style = TextStyle(color = Tokens.Cyan, fontSize = 14.sp, fontWeight = FontWeight.Bold),
                     )
