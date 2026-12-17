@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.48 — 2026-12-17
 
 ### Fixed
 - **Radio on a phone showed no song, cover or visualiser**: the list took the whole width (380 dp) and left the player no room. On a narrow screen the player is now above the list.
