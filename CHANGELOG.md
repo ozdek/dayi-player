@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.46 — 2026-12-17
 
 ### Fixed
 - **Radio song and cover were missing** (Media3 player): the player did not ask stations for the song, so most never sent it. It does now.
