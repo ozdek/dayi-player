@@ -476,7 +476,8 @@ class Media3Engine(
         // A player-side client: same pool as the app's, plus the catch-up end tag (see SealCatchupInterceptor).
         val network = OkHttpDataSource.Factory(http.newBuilder().addInterceptor(SealCatchupInterceptor()).addInterceptor(ManifestTokenInterceptor()).build())
             .setUserAgent(r.userAgent)
-            .setDefaultRequestProperties(r.headers)
+            // Radios send the song only to a client that asks for it: DefaultHttpDataSource does, OkHttpDataSource does not.
+            .setDefaultRequestProperties(if (r.headers.keys.any { it.equals("Icy-MetaData", ignoreCase = true) }) r.headers else r.headers + ("Icy-MetaData" to "1"))
             .setTransferListener(byteCounter)
         // Links go over the network; recordings (file://) and picked files (content://) are read locally.
         // Stalker portal channels are stored as stalker:// links: each connect (and reconnect) asks the portal for a fresh one.
