@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -211,21 +213,33 @@ fun RadioScreen() {
             // The song the station names (its ICY title); nothing when it sends none or only its own name.
             val song = if (station != null) app.dayiplayer.player.songOf(engineState.song, station.name) else null
             // The cover of that song (iTunes), when the setting is on.
-            val coverClient = remember { app.dayiplayer.data.radio.CoverArtClient(graph.http) }
+            val coverClient = graph.covers
             var cover by remember { mutableStateOf<String?>(null) }
             LaunchedEffect(song, bgSetting.radioCovers) {
                 cover = null
                 if (song != null && bgSetting.radioCovers) cover = coverClient.find(song)
             }
-            if (!full && song != null && cover == null) Text(song, color = Tokens.TextSecondary, fontSize = 16.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier)
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            if (!full && song != null) Text(song, color = Tokens.TextSecondary, fontSize = 16.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier)
+            val scenery = effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE
+            // Plain visualiser screen: the big cover (the station's logo when the song has none) over a blurred copy of itself, as in Dayı Radyo.
+            val art = cover ?: station?.logoUrl
+            val panel = !full && !scenery && !bgVideo && station != null && art != null
+            Box(Modifier.weight(1f).fillMaxWidth().then(if (panel) Modifier.clip(RoundedCornerShape(16.dp)) else Modifier)) {
+                if (panel) {
+                    app.dayiplayer.ui.components.RemoteImage(art, Modifier.fillMaxSize().blur(48.dp).alpha(0.7f))
+                    Box(Modifier.fillMaxSize().background(Color(0x99000000)))
+                }
                 if (effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE) {
                     val saved by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
                     app.dayiplayer.ui.radio.scenery.SceneryVisualizer(saved.sceneryUrls, saved.pixabayKey, saved.pexelsKey, saved.sceneryKeywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords, saved.sceneryMedia, Modifier.fillMaxSize(), controls = !full,
                         onFullScreen = { full = true }, fullScreenFocus = fullButton, steps = steps)
-                } else if (shownEffect >= 0) app.dayiplayer.ui.radio.calm.CalmVisualizer(shownEffect, Modifier.fillMaxSize(), transparent = bgVideo)
+                } else if (shownEffect >= 0) app.dayiplayer.ui.radio.calm.CalmVisualizer(shownEffect, Modifier.fillMaxSize(), transparent = bgVideo || panel)
+                if (panel) androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
+                    val side = minOf(maxWidth, maxHeight)
+                    app.dayiplayer.ui.components.RemoteImage(art, Modifier.size(side).clip(RoundedCornerShape(12.dp)).background(Color(0x33FFFFFF)))
+                }
                 // A small card in the corner (also full screen): the cover, the song and the station, never the whole picture.
-                if (song != null && (cover != null || full)) NowPlayingCard(song, station?.name, cover, Modifier.align(Alignment.BottomStart).padding(16.dp))
+                if (!panel && song != null && (cover != null || full)) NowPlayingCard(song, station?.name, cover, Modifier.align(Alignment.BottomStart).padding(16.dp))
             }
             if (!full) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
                 // On Scenery the button sits beside Pin, over the picture.

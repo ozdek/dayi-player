@@ -26,6 +26,8 @@ class AppGraph(context: Context) {
 
     val db: DayiPlayerDatabase by lazy { DayiPlayerDatabase.create(appContext) }
     val http: OkHttpClient by lazy { HttpClients.create() }
+    /** Album cover lookup (iTunes) shared by the Radio screen and the background notification, so a song is asked for once. */
+    val covers: app.dayiplayer.data.radio.CoverArtClient by lazy { app.dayiplayer.data.radio.CoverArtClient(http) }
     /** Sync between devices (Settings → Sync). */
     val deviceSync: app.dayiplayer.data.backup.DeviceSyncManager by lazy { app.dayiplayer.data.backup.DeviceSyncManager(this, appContext) }
     val settings: SettingsStore by lazy { SettingsStore.create(appContext) }

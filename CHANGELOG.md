@@ -2,7 +2,10 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.47 — 2026-12-17
+
+### Improved
+- **Radio looks like Dayı Radyo**: the big cover (the station's logo when the song has none) over a blurred copy of itself on the Radio screen; over the scenery or background video it stays a small corner card. The cover also shows in the background-playback notification and on the lock screen.
 
 ### Fixed
 - **Radio song and cover**: the song is now also read straight from the stream's own metadata (ICY title, or ID3 artist and title), and a metadata change without a title no longer clears it. The Events log notes each "Stream song".
