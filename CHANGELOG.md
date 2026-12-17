@@ -5,6 +5,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Fixed
+- **Radio on a phone showed no song, cover or visualiser**: the list took the whole width (380 dp) and left the player no room. On a narrow screen the player is now above the list.
 - **Radio visualiser switch**: with the background video off, pressing the visualiser that is on now switches it off (it only worked with the video on).
 
 ### Improved

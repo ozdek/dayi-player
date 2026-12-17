@@ -133,32 +133,12 @@ fun RadioScreen() {
     var videoSkip by remember { mutableIntStateOf(0) }
     val bgVideo = videoMode && engineState.isPlaying && current != null &&
         shownEffect != app.dayiplayer.ui.radio.calm.SCENERY_MODE && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
-    Box(Modifier.fillMaxSize().background(Tokens.Background)) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(Tokens.Background)) {
     if (bgVideo) app.dayiplayer.ui.radio.bgvideo.RadioBackgroundVideo(current?.let { "${it.playlistId}:${it.stableKey}" }, videoSkip)
-    Row(
-        Modifier.fillMaxSize().padding(if (full) 0.dp else 32.dp)
-            .then(if (full) Modifier
-                .focusRequester(fullFocus)
-                .onPreviewKeyEvent {
-                    if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
-                        val scenery = effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE
-                        val next = it.key == androidx.compose.ui.input.key.Key.DirectionUp || it.key == androidx.compose.ui.input.key.Key.DirectionDown || it.key == androidx.compose.ui.input.key.Key.DirectionRight
-                        when {
-                            // Background video: up, down and right start a new video; only left (or any other key) brings the radio menu back.
-                            bgVideo && next -> videoSkip++
-                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionRight -> steps.tryEmit(true)
-                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionUp -> steps.tryEmit(true)
-                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionDown -> steps.tryEmit(false)
-                            else -> full = false // left (and any other key) brings the radio menu back
-                        }
-                    }
-                    true
-                }
-                .focusable()
-                .pointerInput(Unit) { detectTapGestures { full = false } } else Modifier),
-        horizontalArrangement = Arrangement.spacedBy(if (full) 0.dp else 28.dp),
-    ) {
-        if (!full) Column(Modifier.width(380.dp).fillMaxHeight()) {
+    // A narrow screen (a phone upright) has no room for the list beside the player: the player goes above the list.
+    val compact = !full && maxWidth < 700.dp
+    val listPane: @Composable (Modifier) -> Unit = { m ->
+        Column(m) {
             Text(t("Radio"), color = Tokens.Text, fontSize = 28.sp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
                 listOf(t("My playlist"), "Radio Browser").forEachIndexed { i, n ->
@@ -209,7 +189,9 @@ fun RadioScreen() {
                 }
             }
         }
-        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(if (full) 0.dp else 14.dp)) {
+    }
+    val nowPane: @Composable (Modifier) -> Unit = { m ->
+        Column(m, verticalArrangement = Arrangement.spacedBy(if (full) 0.dp else 14.dp)) {
             val station = current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) || it.playlistId == -1L }
             if (!full) Text(station?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
             // The song the station names (its ICY title); nothing when it sends none or only its own name.
@@ -258,6 +240,33 @@ fun RadioScreen() {
                 }
             }
         }
+    }
+    val rootMod = Modifier.fillMaxSize().padding(if (full) 0.dp else if (maxWidth < 700.dp) 16.dp else 32.dp)
+            .then(if (full) Modifier
+                .focusRequester(fullFocus)
+                .onPreviewKeyEvent {
+                    if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
+                        val scenery = effect == app.dayiplayer.ui.radio.calm.SCENERY_MODE
+                        val next = it.key == androidx.compose.ui.input.key.Key.DirectionUp || it.key == androidx.compose.ui.input.key.Key.DirectionDown || it.key == androidx.compose.ui.input.key.Key.DirectionRight
+                        when {
+                            // Background video: up, down and right start a new video; only left (or any other key) brings the radio menu back.
+                            bgVideo && next -> videoSkip++
+                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionRight -> steps.tryEmit(true)
+                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionUp -> steps.tryEmit(true)
+                            scenery && it.key == androidx.compose.ui.input.key.Key.DirectionDown -> steps.tryEmit(false)
+                            else -> full = false // left (and any other key) brings the radio menu back
+                        }
+                    }
+                    true
+                }
+                .focusable()
+                .pointerInput(Unit) { detectTapGestures { full = false } } else Modifier)
+    if (compact) Column(rootMod, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        nowPane(Modifier.weight(0.5f).fillMaxWidth())
+        listPane(Modifier.weight(0.5f).fillMaxWidth())
+    } else Row(rootMod, horizontalArrangement = Arrangement.spacedBy(if (full) 0.dp else 28.dp)) {
+        if (!full) listPane(Modifier.width(380.dp).fillMaxHeight())
+        nowPane(Modifier.weight(1f).fillMaxHeight())
     }
     }
 }
