@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### Fixed
+- **Radio showed no song though Dayı Radyo does for the same stations**: the wrapper that opens live links with an unknown length hid the response headers from the player, so it never saw the stream's ICY metadata interval and read no song titles. It now passes them on.
+
 ## 0.9.48 — 2026-12-17
 
 ### Fixed
