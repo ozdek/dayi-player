@@ -1154,9 +1154,16 @@ private object HlsIgnoringPlaylistCodecs : androidx.media3.exoplayer.hls.HlsExtr
  * through that until the watchdog starts over, every 20 s, with no error. VLC never asks for the end.
  */
 @OptIn(UnstableApi::class)
-private class LengthUnknown(private val upstream: androidx.media3.datasource.DataSource) : androidx.media3.datasource.DataSource by upstream {
+internal class LengthUnknown(private val upstream: androidx.media3.datasource.DataSource) : androidx.media3.datasource.DataSource by upstream {
     override fun open(dataSpec: androidx.media3.datasource.DataSpec): Long {
         upstream.open(dataSpec)
         return C.LENGTH_UNSET.toLong()
     }
+
+    /**
+     * Passed on by hand: it is a Java default method (an empty map), which Kotlin's `by` does not forward. Without it the player never
+     * sees the response's ICY headers (icy-metaint), so a radio's song titles were never read: no song, no cover. Dayı Radyo has no
+     * such wrapper, which is why the same stations show their songs there.
+     */
+    override fun getResponseHeaders(): Map<String, List<String>> = upstream.responseHeaders
 }
