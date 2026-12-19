@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.50 — 2026-12-19
+
+### Fixed
+- **Left and Back in the live player lose the focus or jump to the next list**: Left on the group list now opens the home screen (the guide's side menu) instead of jumping to the first playlist row (a long Left still does that). Back walks the same way: channel list, groups, home, and the TV guide goes grid, groups, home. "Press Back again to exit" is asked only on the home screen.
+
 ## 0.9.49 — 2026-12-18
 
 ### Fixed
