@@ -2,6 +2,14 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.57 — 2026-12-19
+
+### Fixed
+- **A series opens on the season you watched last**: the page chose its season before your watch history had loaded, so it always showed season 1.
+
+### Changed
+- **The episode menu opens beside the episode** on phones and tablets (a small popup) instead of a sheet at the bottom of the screen. TVs still show it in the middle (hold OK on an episode).
+
 ## 0.9.56 — 2026-12-19
 
 ### Added
