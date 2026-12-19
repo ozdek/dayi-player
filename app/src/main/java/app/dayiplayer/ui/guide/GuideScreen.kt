@@ -119,9 +119,9 @@ private fun GuideScreenBody() {
     val backToVideo = remember { GuideLaunch.fromVideo }
     LaunchedEffect(Unit) { GuideLaunch.fromVideo = false }
     // Back from Movies & Series (opened from the menu) comes back to the menu, on Movies & Series (a viewer's email).
-    var side by remember { mutableStateOf(if (GuideLaunch.menuOnLibrary) SideNav.RAIL else SideNav.GRID) }
+    var side by remember { mutableStateOf(if (GuideLaunch.menuOnLibrary || GuideLaunch.menuFromVideo) SideNav.RAIL else SideNav.GRID) }
     var railStart by remember { mutableStateOf(if (GuideLaunch.menuOnLibrary) RailItem.LIBRARY else RailItem.TV) }
-    LaunchedEffect(Unit) { GuideLaunch.menuOnLibrary = false }
+    LaunchedEffect(Unit) { GuideLaunch.menuOnLibrary = false; GuideLaunch.menuFromVideo = false }
     LaunchedEffect(side) { if (side == SideNav.GRID) railStart = RailItem.TV }
     val playlists by vm.playlists.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
@@ -449,7 +449,6 @@ private fun GuideScreenBody() {
     }
 
     // Back closes what is open; on the bare guide it leaves the app (after a second press unless turned off).
-    val touchDevice = app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV
     var lastBackAt by remember { mutableStateOf(0L) }
     var toast by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(toast) { if (toast != null) { kotlinx.coroutines.delay(2_000); toast = null } }
@@ -459,21 +458,18 @@ private fun GuideScreenBody() {
             sheet != null -> sheet = null
             pickingPlaylist -> pickingPlaylist = false
             details != null -> details = null
-            side == SideNav.RAIL && !touchDevice -> side = SideNav.GROUPS
-            side == SideNav.GROUPS -> { commitBrowse(); side = SideNav.GRID }
+            // The side menu is the home screen: Back there is the only place that asks to exit (a second Back leaves).
+            side == SideNav.RAIL -> if (!settings.confirmExit || System.currentTimeMillis() - lastBackAt < 2_000) activity?.finish() else { lastBackAt = System.currentTimeMillis(); toast = t("Press Back again to exit") }
+            // Back walks the way Left does: guide → groups → side menu (home).
+            side == SideNav.GROUPS -> { commitBrowse(); side = SideNav.RAIL }
             listView || tabsFocused -> { listView = false; tabsFocused = false; tick++ }
             // Moved back (or ahead) in time: Back returns to what is on now first.
             !state.followsNow -> { state.backToNow(System.currentTimeMillis(), rowProgrammes(state.row)); tick++ }
             backToVideo -> nav.back()
             // "Back in the TV guide returns to the channel" (Settings, GitHub #63): Back goes between the video and the guide.
             settings.guideBackToVideo && current != null -> nav.replaceAll(app.dayiplayer.ui.Screen.Player)
-            // Tablets and phones have no Left key to reach the side menu: Back on the bare guide opens it (a second Back exits).
-            touchDevice && side == SideNav.GRID -> side = SideNav.RAIL
-            !settings.confirmExit || System.currentTimeMillis() - lastBackAt < 2_000 -> activity?.finish()
-            else -> {
-                lastBackAt = System.currentTimeMillis()
-                toast = t("Press Back again to exit")
-            }
+            // Back on the bare guide opens the groups, then the side menu (home); exiting is asked only there.
+            else -> side = SideNav.GROUPS
         }
     }
     LaunchedEffect(details, side, sheet, upcoming) { if (details == null && sheet == null && upcoming == null && side == SideNav.GRID && initialised) focusSoon(gridFocus) }
@@ -904,4 +900,7 @@ object GuideLaunch {
 
     /** Movies & Series was opened from the side menu: coming back opens the menu on it. */
     var menuOnLibrary = false
+
+    /** Left/Back from the player's group list: the guide opens straight on its side menu (the home screen). */
+    var menuFromVideo = false
 }

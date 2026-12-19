@@ -490,20 +490,18 @@ fun PlayerScreen() {
     // Back: close the top overlay, otherwise show the TV guide (the channel keeps playing in its preview).
     // Without the guide, Back leaves the app (after a second press, unless that is turned off).
     var lastBackAt by remember { mutableLongStateOf(0L) }
+    // The home screen is the guide's side menu: Left and Back walk video → channels → groups → home without ever asking to exit.
+    fun goHome() { vm.close(); app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = true; nav.push(Screen.Guide) }
     BackHandler(enabled = LocalScreenActive.current) {
         when {
             programmeDetails != null -> programmeDetails = null
             sheet != null -> sheet = null
             overlay is Overlay.Picker -> vm.open(Overlay.Options)
+            overlay is Overlay.Panel && !phoneFullscreen -> if ((overlay as Overlay.Panel).categoriesFocused) goHome() else vm.open(Overlay.Panel(categoriesFocused = true))
             !inFullscreen -> vm.close()
             overlay == Overlay.Banner -> vm.close()
             phoneFullscreen -> leaveFullscreen()
-            settings.guideScreen -> nav.push(Screen.Guide)
-            !settings.confirmExit || SystemClock.uptimeMillis() - lastBackAt < 2_000 -> (context as? Activity)?.finish()
-            else -> {
-                lastBackAt = SystemClock.uptimeMillis()
-                vm.showToast(t("Press Back again to exit"))
-            }
+            else -> { app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = false; nav.push(Screen.Guide) }
         }
     }
 
@@ -661,6 +659,7 @@ fun PlayerScreen() {
                         }
                     },
                     onOpenRail = { vm.open(Overlay.Panel(categoriesFocused = true)) },
+                    onHome = { if (phoneFullscreen) vm.close() else goHome() },
                     onCloseRail = {
                         // Right straight after moving to a group: show that group (the debounce hadn't fired yet).
                         val c = browsing

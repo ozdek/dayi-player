@@ -183,6 +183,8 @@ fun ChannelPanel(
     onRail: (RailEntry) -> Unit,
     onOpenRail: () -> Unit,
     onCloseRail: () -> Unit,
+    /** Left on the groups: the home screen (the guide's side menu). */
+    onHome: () -> Unit = {},
     onBrowse: (Category) -> Unit = {},
     /** Raised by one when the channel menu closes: the row highlighted last (the one held) gets the focus back. */
     refocus: Int = 0,
@@ -274,7 +276,7 @@ fun ChannelPanel(
 
     val screenWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
     Row(Modifier.fillMaxSize()) {
-        if (categoriesFocused) CategoriesRail(railEntries, category, onRail, onCloseRail, onBrowse, onGroupMenu)
+        if (categoriesFocused) CategoriesRail(railEntries, category, onRail, onCloseRail, onHome, onBrowse, onGroupMenu)
         Column(
             Modifier
                 .width(if (descriptionUnderVideo) screenWidth * PreviewLayout.CHANNELS else 400.dp)
@@ -692,7 +694,7 @@ internal fun rememberSettledBrowse(onBrowse: (Category) -> Unit): SettledBrowse 
 
 @Composable
 private fun CategoriesRail(
-    entries: List<RailEntry>, selected: Category, onRail: (RailEntry) -> Unit, onClose: () -> Unit, onBrowse: (Category) -> Unit,
+    entries: List<RailEntry>, selected: Category, onRail: (RailEntry) -> Unit, onClose: () -> Unit, onHome: () -> Unit, onBrowse: (Category) -> Unit,
     onHold: (Category) -> Unit,
 ) {
     val counts = groupCountsShown()
@@ -711,6 +713,7 @@ private fun CategoriesRail(
     val playlistFocus = remember { FocusRequester() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val browse = rememberSettledBrowse(onBrowse)
+    val leftPress = remember { app.dayiplayer.ui.components.LongPressDetector() }
     LaunchedEffect(Unit) {
         repeat(10) {
             if (runCatching { first.requestFocus() }.isSuccess) return@LaunchedEffect
@@ -728,13 +731,18 @@ private fun CategoriesRail(
             .testTag("categories_rail")
             .onPreviewKeyEvent { e ->
                 when {
-                    e.type != KeyEventType.KeyDown -> false
-                    e.key == Key.DirectionRight -> { browse.flush(); onClose(); true }
-                    // A fresh press only: the held Left that opened the rail mustn't run on into the playlists.
-                    e.key == Key.DirectionLeft && playlistsAt >= 0 && e.nativeKeyEvent.repeatCount == 0 -> {
-                        scope.launch { state.scrollToItem(playlistsAt); focusSoon(playlistFocus) }
+                    // Short Left: home (the guide's side menu). A long Left jumps to the other playlists at the end of the rail,
+                    // as in the guide. The held Left that opened the rail did neither (its press began on the channel list).
+                    e.key == Key.DirectionLeft -> {
+                        when (leftPress.onKey(e.nativeKeyEvent)) {
+                            app.dayiplayer.ui.components.KeyAction.Short -> { browse.flush(); onHome() }
+                            app.dayiplayer.ui.components.KeyAction.Long -> if (playlistsAt >= 0) scope.launch { state.scrollToItem(playlistsAt); focusSoon(playlistFocus) }
+                            app.dayiplayer.ui.components.KeyAction.None -> Unit
+                        }
                         true
                     }
+                    e.type != KeyEventType.KeyDown -> false
+                    e.key == Key.DirectionRight -> { browse.flush(); onClose(); true }
                     else -> false
                 }
             },
