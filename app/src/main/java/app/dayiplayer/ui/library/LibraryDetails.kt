@@ -408,11 +408,24 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
     var downloadAsk by remember { mutableStateOf(false) }
     fun play(e: XtreamEpisode, at: Long) = nav.push(Screen.VodPlayer(graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, at)))
     // Hold OK (a long press on phones) downloads one, when Settings → Recording allows downloads.
-    fun downloadOf(e: XtreamEpisode): (() -> Unit)? = if (downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER) { { startDownload(context, graph, graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, 0)) } } else null
+    val canDownload = downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER
+    // Hold OK (a long press on phones) opens a menu: watched / not watched, the season or series, download. It no longer downloads at once.
+    var menuFor by remember { mutableStateOf<XtreamEpisode?>(null) }
+    fun downloadOf(e: XtreamEpisode): (() -> Unit)? = { menuFor = e }
     // The whole season watched at once, or downloaded (now, or tonight at 2:00), one episode after another.
     val allWatched = inSeason.isNotEmpty() && inSeason.all { byKey[LibraryRepository.episodeKey(it.id)]?.finished == true }
+    val allSeriesWatched = episodes.isNotEmpty() && episodes.all { byKey[LibraryRepository.episodeKey(it.id)]?.finished == true }
     val seasonActions = @Composable {
-        if (!allWatched && inSeason.isNotEmpty()) ActionButton(t("Mark season watched"), { scope.launch { graph.library.markWatched(p, s, inSeason) } }, tag = "series_season_watched", icon = Icons.Rounded.CheckCircle)
+        if (inSeason.isNotEmpty()) ActionButton(
+            if (allWatched) t("Mark season unwatched") else t("Mark season watched"),
+            { scope.launch { if (allWatched) graph.library.markUnwatched(p, inSeason) else graph.library.markWatched(p, s, inSeason) } },
+            tag = "series_season_watched", icon = Icons.Rounded.CheckCircle,
+        )
+        if (seasons.size > 1) ActionButton(
+            if (allSeriesWatched) t("Mark series unwatched") else t("Mark series watched"),
+            { scope.launch { if (allSeriesWatched) graph.library.markUnwatched(p, episodes) else graph.library.markWatched(p, s, episodes) } },
+            tag = "series_watched", icon = Icons.Rounded.CheckCircle,
+        )
         if (downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER && inSeason.isNotEmpty()) ActionButton(t("Download season"), { downloadAsk = true }, tag = "series_season_download", icon = Icons.Rounded.Download)
         if (inSeason.size > 30) ActionButton(t("Go to episode"), { asking = true }, tag = "series_goto", icon = Icons.Rounded.Search)
     }
@@ -452,6 +465,28 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
                 EpisodeRow(e, prog, at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
             }
         }
+    }
+    menuFor?.let { e ->
+        val done = byKey[LibraryRepository.episodeKey(e.id)]?.finished == true
+        app.dayiplayer.ui.player.ChoiceDialog(
+            "${e.episode}. ${e.title}",
+            buildList {
+                add(app.dayiplayer.ui.player.Choice(if (done) t("Mark unwatched") else t("Mark watched"), false) {
+                    menuFor = null
+                    scope.launch { if (done) graph.library.markUnwatched(p, listOf(e)) else graph.library.markWatched(p, s, listOf(e)) }
+                })
+                add(app.dayiplayer.ui.player.Choice(if (allWatched) t("Mark season unwatched") else t("Mark season watched"), false) {
+                    menuFor = null
+                    scope.launch { if (allWatched) graph.library.markUnwatched(p, inSeason) else graph.library.markWatched(p, s, inSeason) }
+                })
+                if (canDownload) add(app.dayiplayer.ui.player.Choice(t("Download"), false) {
+                    menuFor = null
+                    startDownload(context, graph, graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, 0))
+                })
+            },
+            tag = "series_episode_menu", onDismiss = { menuFor = null },
+        )
+        androidx.activity.compose.BackHandler { menuFor = null }
     }
     if (downloadAsk) {
         fun queue(at: Long?) {

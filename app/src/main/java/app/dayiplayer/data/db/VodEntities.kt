@@ -243,6 +243,7 @@ interface VodDao {
     )
     fun continueWatching(playlistId: Long, finishedSince: Long): Flow<List<WatchProgressEntity>>
 
+    @Query("DELETE FROM watch_progress WHERE playlistId = :playlistId AND itemKey IN (:keys)") suspend fun deleteProgress(playlistId: Long, keys: List<String>)
     @Query("DELETE FROM watch_progress WHERE playlistId = :playlistId") suspend fun clearProgress(playlistId: Long)
     @Query("SELECT * FROM watch_progress WHERE playlistId = :playlistId AND seriesId = :seriesId ORDER BY updatedAt DESC LIMIT 1")
     suspend fun lastProgressOfSeries(playlistId: Long, seriesId: Long): WatchProgressEntity?
