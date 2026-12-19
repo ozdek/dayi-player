@@ -216,6 +216,7 @@ class DayiPlayerActivity : ComponentActivity() {
         // Before super.onStart(): the screens' start effects run in it and may tune the channel left playing (#86).
         graph.player.foreground = true
         super.onStart()
+        graph.player.resumeVodAfterHidden() // a film stopped by the screen saver comes back paused where it was
         // Settings → Sync: the other devices' changes come in when the app opens.
         graph.deviceSync.auto()
         // Back from the TV's sleep or home screen: an old guide updates as it does when the app starts (upstream, Reddit n8th8n:

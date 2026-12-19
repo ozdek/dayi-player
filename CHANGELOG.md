@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.53 — 2026-12-19
+
+### Fixed
+- **A film or episode paused on a TV carries on after the screen saver**: the screen saver closed the player, so Play did nothing when you came back. The film is now prepared again where it was, paused, and Play continues it.
+
 ## 0.9.52 — 2026-12-19
 
 ### Changed
