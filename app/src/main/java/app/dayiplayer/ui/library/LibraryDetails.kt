@@ -387,10 +387,11 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
     val context = LocalContext.current
     val downloads by remember { graph.settings.screenSettings.map { it.downloads } }.collectAsStateWithLifecycle(false)
     val byKey = progress.associateBy { it.itemKey }
-    var season by remember(seasons) {
-        // Open on the season of the episode watched last, otherwise the first.
-        mutableIntStateOf(progress.maxByOrNull { it.updatedAt }?.let { last -> episodes.firstOrNull { LibraryRepository.episodeKey(it.id) == last.itemKey }?.season } ?: seasons.firstOrNull() ?: 1)
-    }
+    // The season of the episode watched last. Where it is known only once the progress has loaded (it comes after the page's first frame).
+    val lastSeason = progress.maxByOrNull { it.updatedAt }?.let { last -> episodes.firstOrNull { LibraryRepository.episodeKey(it.id) == last.itemKey }?.season }
+    var season by remember(seasons) { mutableIntStateOf(lastSeason ?: seasons.firstOrNull() ?: 1) }
+    // Open on it, otherwise the first: once, when the progress arrives, so a later mark or a season the viewer chose isn't overridden.
+    LaunchedEffect(lastSeason != null, seasons) { if (lastSeason != null) season = lastSeason }
     val inSeason = remember(episodes, season) { episodes.filter { it.season == season } }
     val requesters = remember(inSeason) { List(inSeason.size) { FocusRequester() } }
     val row = rememberLazyListState()
