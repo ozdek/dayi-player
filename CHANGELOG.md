@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.55 — 2026-12-19
+
+### Fixed
+- **Tapping outside a picker or dialog closes it** on tablets (sideways) and TVs with a touch screen, as it already did on phones: audio, subtitles and the other pickers, rename / add-to-group / report dialogs, the update dialog, the channel menu and programme details. Playback carries on where it was.
+
 ## 0.9.54 — 2026-12-19
 
 ### Changed
