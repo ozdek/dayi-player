@@ -293,17 +293,18 @@ fun VodPlayerScreen(item: VodPlay) {
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                     .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.82f))))
-                    .padding(horizontal = Tokens.SafeMargin).padding(top = 28.dp, bottom = 12.dp),
+                    .padding(horizontal = Tokens.SafeMargin).padding(top = 28.dp, bottom = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 SeekBar(engine, onUse = ::touched, stepButtons = false)
                 Text(hint, modifier = Modifier.fillMaxWidth().height(18.dp).testTag("vod_hint"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center))
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                // Box instead of SpaceBetween: the transport row stays at the exact horizontal centre whatever the side groups' widths.
+                Box(Modifier.fillMaxWidth()) {
+                    Row(Modifier.align(Alignment.CenterStart), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconControl(Icons.Outlined.VolumeUp, t("Audio"), { picker = "audio" }, tag = "vod_audio", onHint = { hint = it })
                         IconControl(Icons.Outlined.Subtitles, t("Subtitles"), { picker = "subtitles" }, tag = "vod_subtitles", onHint = { hint = it })
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconControl(Icons.Outlined.Replay10, t("Back 10 seconds"), { engine.seekBy(-STEP_MS); touched() }, tag = "vod_back10", onHint = { hint = it })
                         IconControl(
                             if (playback.isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause, if (playback.isPaused) t("Play") else t("Pause"),
@@ -311,7 +312,7 @@ fun VodPlayerScreen(item: VodPlay) {
                         )
                         IconControl(Icons.Outlined.Forward10, t("Forward 10 seconds"), { engine.seekBy(STEP_MS); touched() }, tag = "vod_forward10", onHint = { hint = it })
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (settings.filmSpeed) IconControl(Icons.Outlined.Speed, tf("Speed %s", speedLabel(engine.speed)), { picker = "speed" }, tag = "vod_speed", onHint = { hint = it })
                         // Any episode of the series, without leaving the player.
                         if (item.seriesId != null) IconControl(Icons.Outlined.VideoLibrary, t("Episodes"), { picker = "episodes" }, tag = "vod_episodes", onHint = { hint = it })
@@ -329,7 +330,7 @@ fun VodPlayerScreen(item: VodPlay) {
         if (inIntro) {
             ActionButton(
                 t("Skip intro"), { introEnd?.let { engine.seekTo(it) }; inIntro = false },
-                Modifier.align(Alignment.BottomEnd).padding(end = Tokens.SafeMargin, bottom = if (controls) 170.dp else Tokens.SafeMargin).focusRequester(skip),
+                Modifier.align(Alignment.BottomEnd).padding(end = Tokens.SafeMargin, bottom = if (controls) 198.dp else Tokens.SafeMargin).focusRequester(skip),
                 primary = true, tag = "vod_skip_intro",
             )
         }

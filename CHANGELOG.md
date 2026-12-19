@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.54 — 2026-12-19
+
+### Changed
+- **Film and series player controls are centred and sit higher**: back 10 s, play/pause and forward 10 s are now exactly in the horizontal centre of the screen, and the whole control block (and the "Skip intro" button) is a little higher so it clears the Home button.
+
 ## 0.9.53 — 2026-12-19
 
 ### Fixed
