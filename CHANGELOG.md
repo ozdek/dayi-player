@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.52 — 2026-12-19
+
+### Changed
+- **New icon controls in the film and series player**: the row of 15 text buttons is now thin-line icons: audio and subtitles on the left, back 10 s, a large play/pause and forward 10 s in the middle, speed, episodes and a "⋯ More" menu on the right. The title moves to the top, and a soft gradient replaces the solid band. The name of the focused icon shows above the row (long-press on a touch screen). Quality, display, zoom, audio sync, stats, decoder, sleep timer, reload and other player are in "More".
+
 ## 0.9.51 — 2026-12-19
 
 ### Changed
