@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.51 — 2026-12-19
 
 ### Changed
 - **A held Left on the groups goes to the top of the list**: in the live player's group list and the TV guide's groups, holding Left now jumps to the first row of the list you are in, not to the other playlists at the end.
