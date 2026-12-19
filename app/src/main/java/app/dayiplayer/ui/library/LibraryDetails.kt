@@ -463,30 +463,36 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
             inSeason.forEachIndexed { i, e ->
                 val prog = byKey[LibraryRepository.episodeKey(e.id)]
                 val at = prog?.takeIf { !it.finished && it.positionMs > 0 }?.positionMs ?: 0
-                EpisodeRow(e, prog, at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
+                Box {
+                    EpisodeRow(e, prog, at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
+                    androidx.compose.material3.DropdownMenu(expanded = menuFor == e, onDismissRequest = { menuFor = null }, modifier = Modifier.testTag("series_episode_menu")) {
+                        menuChoices(e).forEach { c -> androidx.compose.material3.DropdownMenuItem(text = { Text(c.label) }, onClick = c.onClick, modifier = Modifier.testTag("choice_${c.label}")) }
+                    }
+                }
             }
         }
     }
-    menuFor?.let { e ->
+    // The menu's rows for [e].
+    fun menuChoices(e: XtreamEpisode): List<app.dayiplayer.ui.player.Choice> {
         val done = byKey[LibraryRepository.episodeKey(e.id)]?.finished == true
-        app.dayiplayer.ui.player.ChoiceDialog(
-            "${e.episode}. ${e.title}",
-            buildList {
-                add(app.dayiplayer.ui.player.Choice(if (done) t("Mark unwatched") else t("Mark watched"), false) {
-                    menuFor = null
-                    scope.launch { if (done) graph.library.markUnwatched(p, listOf(e)) else graph.library.markWatched(p, s, listOf(e)) }
-                })
-                add(app.dayiplayer.ui.player.Choice(if (allWatched) t("Mark season unwatched") else t("Mark season watched"), false) {
-                    menuFor = null
-                    scope.launch { if (allWatched) graph.library.markUnwatched(p, inSeason) else graph.library.markWatched(p, s, inSeason) }
-                })
-                if (canDownload) add(app.dayiplayer.ui.player.Choice(t("Download"), false) {
-                    menuFor = null
-                    startDownload(context, graph, graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, 0))
-                })
-            },
-            tag = "series_episode_menu", onDismiss = { menuFor = null },
-        )
+        return buildList {
+            add(app.dayiplayer.ui.player.Choice(if (done) t("Mark unwatched") else t("Mark watched"), false) {
+                menuFor = null
+                scope.launch { if (done) graph.library.markUnwatched(p, listOf(e)) else graph.library.markWatched(p, s, listOf(e)) }
+            })
+            add(app.dayiplayer.ui.player.Choice(if (allWatched) t("Mark season unwatched") else t("Mark season watched"), false) {
+                menuFor = null
+                scope.launch { if (allWatched) graph.library.markUnwatched(p, inSeason) else graph.library.markWatched(p, s, inSeason) }
+            })
+            if (canDownload) add(app.dayiplayer.ui.player.Choice(t("Download"), false) {
+                menuFor = null
+                startDownload(context, graph, graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, 0))
+            })
+        }
+    }
+    // On a TV: a dialog in the middle. Phones and tablets: a small menu beside the episode (below).
+    if (tv) menuFor?.let { e ->
+        app.dayiplayer.ui.player.ChoiceDialog("${e.episode}. ${e.title}", menuChoices(e), tag = "series_episode_menu", onDismiss = { menuFor = null })
         androidx.activity.compose.BackHandler { menuFor = null }
     }
     if (downloadAsk) {
