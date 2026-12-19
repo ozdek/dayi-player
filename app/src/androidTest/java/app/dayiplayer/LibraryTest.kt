@@ -325,7 +325,9 @@ class LibraryTest {
         rule.onNodeWithTag("series_season_watched").activate()
         rule.waitUntil(5_000) { rule.onAllNodes(androidx.compose.ui.test.hasText("Watched")).fetchSemanticsNodes().size >= 2 }
         androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/dayiplayer-tv-season-watched.png").close(); Thread.sleep(800)
-        org.junit.Assert.assertTrue("the button goes once all are watched", !rule.onAllNodesWithTagExists("series_season_watched"))
+        rule.waitUntil(5_000) { rule.textExists("Mark season unwatched") }
+        rule.onNodeWithTag("series_season_watched").activate()
+        rule.waitUntil(5_000) { rule.onAllNodes(androidx.compose.ui.test.hasText("Watched")).fetchSemanticsNodes().isEmpty() }
     }
 
     /** Episodes in the player jumps to another episode without leaving it. */

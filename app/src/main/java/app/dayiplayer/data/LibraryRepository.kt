@@ -179,6 +179,12 @@ class LibraryRepository(
         }
     }
 
+    /** "Mark unwatched": takes [episodes] off the watched list (and forgets where the viewer stopped in them). */
+    suspend fun markUnwatched(p: PlaylistEntity, episodes: List<XtreamEpisode>) {
+        // In parts: Android 9's SQLite takes at most 999 values in one query.
+        episodes.map { episodeKey(it.id) }.chunked(900).forEach { db.vod().deleteProgress(p.id, it) }
+    }
+
     /** What "Watch now" plays for a series: where the viewer stopped, the episode after a finished one, or the first. */
     suspend fun seriesPlay(p: PlaylistEntity, s: app.dayiplayer.data.db.SeriesEntity): VodPlay? {
         val episodes = seriesInfo(p, s.seriesId).episodes.sortedWith(compareBy({ it.season }, { it.episode }))

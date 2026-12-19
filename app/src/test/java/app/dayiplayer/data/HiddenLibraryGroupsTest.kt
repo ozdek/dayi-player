@@ -60,6 +60,19 @@ class HiddenLibraryGroupsTest {
         assertEquals("the last episode is the one watched last", LibraryRepository.episodeKey(103), vod.lastProgressOfSeries(pid, 7)!!.itemKey)
     }
 
+    /** "Mark unwatched" takes the episodes off the watched list again, the others stay. */
+    @Test
+    fun anEpisodeMarkedUnwatchedIsForgotten() = runBlocking {
+        val pid = seed()
+        val p = db.playlists().get(pid)!!
+        val s = vod.seriesItem(pid, 7)!!
+        fun ep(id: Long, n: Int) = app.dayiplayer.core.xtream.XtreamEpisode(id, 1, n, "E$n", "mp4", null, null, 1500)
+        repo.markWatched(p, s, listOf(ep(101, 1), ep(102, 2)), now = 1_000)
+        repo.markUnwatched(p, listOf(ep(101, 1)))
+        assertEquals(null, vod.progress(pid, LibraryRepository.episodeKey(101)))
+        assertTrue(vod.progress(pid, LibraryRepository.episodeKey(102))!!.finished)
+    }
+
     private suspend fun seed(): Long {
         val pid = db.playlists().insert(PlaylistEntity(name = "P", type = PlaylistType.XTREAM, xtreamServer = "http://h", xtreamUser = "u", xtreamPass = "p"))
         vod.upsertMoviesBlocking(
