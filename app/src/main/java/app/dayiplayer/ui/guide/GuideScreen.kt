@@ -81,6 +81,8 @@ import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.player.VideoSurface
 import app.dayiplayer.ui.player.categoryLabel
 import app.dayiplayer.ui.player.focusSoon
+import app.dayiplayer.ui.components.panelNoDismiss
+import app.dayiplayer.ui.components.scrimDismiss
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.components.RemoteImage
 import kotlinx.coroutines.launch
@@ -876,8 +878,8 @@ fun ProgrammeDetailsDialog(block: FocusBlock, onClose: () -> Unit) = ProgrammeDe
 internal fun ProgrammeDetailsDialog(p: app.dayiplayer.data.db.ProgrammeEntity?, startMs: Long, stopMs: Long, onClose: () -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
-    Box(Modifier.fillMaxSize().background(Tokens.Scrim).testTag("programme_details"), contentAlignment = Alignment.Center) {
-        Column(Modifier.width(620.dp).background(Tokens.Surface, Tokens.Shape).padding(28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Box(Modifier.fillMaxSize().background(Tokens.Scrim).testTag("programme_details").scrimDismiss(onClose), contentAlignment = Alignment.Center) {
+        Column(Modifier.width(620.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             p?.iconUrl?.let { RemoteImage(it, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().height(240.dp).background(Tokens.Raised, Tokens.SmallShape)) }
             Text(p?.title ?: t("No programme information"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {

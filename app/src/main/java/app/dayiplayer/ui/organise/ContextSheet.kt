@@ -82,6 +82,8 @@ import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.components.minutesLeft
 import app.dayiplayer.ui.player.categoryLabel
 import app.dayiplayer.ui.player.focusSoon
+import app.dayiplayer.ui.components.panelNoDismiss
+import app.dayiplayer.ui.components.scrimDismiss
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.launch
 import app.dayiplayer.ui.t
@@ -404,8 +406,8 @@ fun ChannelSheet(
     if (app.dayiplayer.ui.components.usesBottomSheets()) {
         app.dayiplayer.ui.components.BottomSheet(onClose, "channel_sheet") { list(Modifier.fillMaxWidth().weight(1f, fill = false)) }
     } else {
-        Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag("channel_sheet"), contentAlignment = Alignment.CenterEnd) {
-            list(Modifier.width(440.dp).fillMaxHeight().background(Tokens.Surface))
+        Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag("channel_sheet").scrimDismiss(onClose), contentAlignment = Alignment.CenterEnd) {
+            list(Modifier.width(440.dp).fillMaxHeight().background(Tokens.Surface).panelNoDismiss())
         }
     }
 }
