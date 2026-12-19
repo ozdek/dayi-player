@@ -17,6 +17,26 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.Forward10
+import androidx.compose.material.icons.outlined.MoreHoriz
+import androidx.compose.material.icons.outlined.Pause
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Replay10
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.Subtitles
+import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material.icons.outlined.VolumeUp
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
+import androidx.tv.material3.Icon
+import app.dayiplayer.ui.components.FocusSurface
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -76,8 +96,6 @@ import app.dayiplayer.ui.player.AUDIO_SYNC_STEPS
 import app.dayiplayer.ui.player.audioSyncLabel
 import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.player.ExternalPlayer
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import app.dayiplayer.ui.player.VideoSlot
 import app.dayiplayer.ui.player.sideSwipes
 import app.dayiplayer.ui.player.focusSoon
@@ -109,6 +127,8 @@ fun VodPlayerScreen(item: VodPlay) {
     var controls by remember { mutableStateOf(true) }
     var touchedAt by remember { mutableLongStateOf(0L) }
     var picker by remember { mutableStateOf<String?>(null) }
+    // The name of the icon that has the focus (or was long-pressed): icons carry no text.
+    var hint by remember { mutableStateOf("") }
     // The same Stats overlay as live TV (top left), and the compact info bar (picture size, frame rate, sound, Mb/s) with the controls.
     var showStats by remember { mutableStateOf(false) }
     val netSpeed = rememberNetSpeed(engine, settings.showNetworkSpeed || showStats)
@@ -262,50 +282,77 @@ fun VodPlayerScreen(item: VodPlay) {
         }
         if (showStats) StatsOverlay(engine, netSpeed, Modifier.fillMaxSize().testTag("vod_stats"))
         if (controls) {
-            Column(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Tokens.Scrim).padding(horizontal = Tokens.SafeMargin, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
-                Badges(playback, settings.showPixelResolution, netSpeed?.takeIf { settings.showNetworkSpeed })
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    ActionButton(if (playback.isPaused) t("Play") else t("Pause"), { engine.togglePause(); touched() }, Modifier.focusRequester(pause), primary = true, tag = "vod_pause")
-                    ActionButton(t("Audio"), { picker = "audio" }, tag = "vod_audio")
-                    ActionButton(t("Subtitles"), { picker = "subtitles" }, tag = "vod_subtitles")
-                    if (settings.filmSpeed) ActionButton(tf("Speed %s", speedLabel(engine.speed)), { picker = "speed" }, tag = "vod_speed")
-                    // Any episode of the series, without leaving the player.
-                    if (item.seriesId != null) ActionButton(t("Episodes"), { picker = "episodes" }, tag = "vod_episodes")
-                    if (item.seriesId != null) {
-                        ActionButton(t("Intro ends here"), {
-                            engine.seekInfo()?.positionMs?.let { at -> introEnd = at; rememberChoice { it.copy(introEndMs = at) } }
-                            touched()
-                        }, tag = "vod_intro_set")
-                    }
-                    ActionButton(t("Quality"), { picker = "quality" }, tag = "vod_quality")
-                    ActionButton(t("Display"), { picker = "display" }, tag = "vod_display")
-                    ActionButton(t("Zoom"), { picker = "zoom" }, tag = "vod_zoom")
-                    ActionButton(t("Audio sync"), { picker = "audio_sync" }, tag = "vod_audio_sync")
-                    ActionButton(t("Stats"), { showStats = !showStats; touched() }, tag = "vod_stats_button")
-                    ActionButton(t("Decoder"), { picker = "decoder" }, tag = "vod_decoder")
-                    ActionButton(t("Sleep timer"), { picker = "sleep" }, tag = "vod_sleep")
-                    ActionButton(t("Reload"), { engine.retryNow(); touched() }, tag = "vod_reload")
-                    ActionButton(t("Other player"), {
-                        if (!ExternalPlayer.open(context, item.url, item.title)) android.widget.Toast.makeText(context, t("No other video player is installed"), android.widget.Toast.LENGTH_SHORT).show()
-                    }, tag = "vod_external")
-                    if (touch) ActionButton(t("Close"), { nav.back() }, tag = "vod_close")
+            // Modern icon controls: a soft gradient instead of a solid band; the name of the focused (or long-pressed) icon shows above the row.
+            Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
+                    Badges(playback, settings.showPixelResolution, netSpeed?.takeIf { settings.showNetworkSpeed })
+                    if (touch) IconControl(Icons.Outlined.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
                 }
-                SeekBar(engine, onUse = ::touched)
+            }
+            Column(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.82f))))
+                    .padding(horizontal = Tokens.SafeMargin).padding(top = 28.dp, bottom = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                SeekBar(engine, onUse = ::touched, stepButtons = false)
+                Text(hint, modifier = Modifier.fillMaxWidth().height(18.dp).testTag("vod_hint"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        IconControl(Icons.Outlined.VolumeUp, t("Audio"), { picker = "audio" }, tag = "vod_audio", onHint = { hint = it })
+                        IconControl(Icons.Outlined.Subtitles, t("Subtitles"), { picker = "subtitles" }, tag = "vod_subtitles", onHint = { hint = it })
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        IconControl(Icons.Outlined.Replay10, t("Back 10 seconds"), { engine.seekBy(-STEP_MS); touched() }, tag = "vod_back10", onHint = { hint = it })
+                        IconControl(
+                            if (playback.isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause, if (playback.isPaused) t("Play") else t("Pause"),
+                            { engine.togglePause(); touched() }, Modifier.focusRequester(pause), big = true, tag = "vod_pause", onHint = { hint = it },
+                        )
+                        IconControl(Icons.Outlined.Forward10, t("Forward 10 seconds"), { engine.seekBy(STEP_MS); touched() }, tag = "vod_forward10", onHint = { hint = it })
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (settings.filmSpeed) IconControl(Icons.Outlined.Speed, tf("Speed %s", speedLabel(engine.speed)), { picker = "speed" }, tag = "vod_speed", onHint = { hint = it })
+                        // Any episode of the series, without leaving the player.
+                        if (item.seriesId != null) IconControl(Icons.Outlined.VideoLibrary, t("Episodes"), { picker = "episodes" }, tag = "vod_episodes", onHint = { hint = it })
+                        if (item.seriesId != null) {
+                            IconControl(Icons.Outlined.Flag, t("Intro ends here"), {
+                                engine.seekInfo()?.positionMs?.let { at -> introEnd = at; rememberChoice { it.copy(introEndMs = at) } }
+                                touched()
+                            }, tag = "vod_intro_set", onHint = { hint = it })
+                        }
+                        IconControl(Icons.Outlined.MoreHoriz, t("More"), { picker = "more" }, tag = "vod_more", onHint = { hint = it })
+                    }
+                }
             }
         }
         if (inIntro) {
             ActionButton(
                 t("Skip intro"), { introEnd?.let { engine.seekTo(it) }; inIntro = false },
-                Modifier.align(Alignment.BottomEnd).padding(end = Tokens.SafeMargin, bottom = if (controls) 150.dp else Tokens.SafeMargin).focusRequester(skip),
+                Modifier.align(Alignment.BottomEnd).padding(end = Tokens.SafeMargin, bottom = if (controls) 170.dp else Tokens.SafeMargin).focusRequester(skip),
                 primary = true, tag = "vod_skip_intro",
             )
         }
         stillWatching?.let { next -> StillWatchingDialog(onNext = { nav.back(); nav.push(Screen.VodPlayer(next.copy(autoPlays = 0))) }, onClose = { nav.back() }) }
         when (picker) {
+            "more" -> ChoiceDialog(
+                t("More"),
+                listOf(
+                    Choice(t("Quality"), false) { picker = "quality" },
+                    Choice(t("Display"), false) { picker = "display" },
+                    Choice(t("Zoom"), false) { picker = "zoom" },
+                    Choice(t("Audio sync"), false) { picker = "audio_sync" },
+                    Choice(t("Stats"), showStats) { showStats = !showStats; picker = null; touched() },
+                    Choice(t("Decoder"), false) { picker = "decoder" },
+                    Choice(t("Sleep timer"), sleepMinutes != null) { picker = "sleep" },
+                    Choice(t("Reload"), false) { engine.retryNow(); picker = null; touched() },
+                    Choice(t("Other player"), false) {
+                        picker = null
+                        if (!ExternalPlayer.open(context, item.url, item.title)) android.widget.Toast.makeText(context, t("No other video player is installed"), android.widget.Toast.LENGTH_SHORT).show()
+                    },
+                ),
+                tag = "vod_more_picker", onDismiss = { picker = null },
+            )
             "online" -> OnlineSubtitles(item, onDone = { picker = null }) { file, hit ->
                 rememberChoice { it.copy(subtitlePath = file.path) }
                 val at = engine.seekInfo()?.positionMs ?: 0
@@ -390,6 +437,30 @@ fun VodPlayerScreen(item: VodPlay) {
             )
         }
         if (picker != null) BackHandler { picker = null }
+    }
+}
+
+/**
+ * One round icon of the film controls (thin outline icons; [big] is the filled Play/Pause). Its name goes to [onHint] while it has
+ * the focus (remote) or is long-pressed (touch), and is its accessibility description.
+ */
+@Composable
+private fun IconControl(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, big: Boolean = false, tag: String, onHint: (String) -> Unit) {
+    val currentHint by androidx.compose.runtime.rememberUpdatedState(onHint)
+    FocusSurface(
+        onClick = onClick,
+        onLongClick = { currentHint(label) },
+        modifier = modifier.testTag(tag).onFocusChanged { if (it.isFocused) currentHint(label) },
+        shape = CircleShape,
+        container = if (big) Tokens.Cyan else Color.White.copy(alpha = 0.12f),
+        focusedContainer = if (big) Tokens.Text else Tokens.Focused,
+        scale = 1.08f,
+    ) {
+        Icon(
+            icon, contentDescription = label,
+            tint = if (big) Tokens.Background else Tokens.Text,
+            modifier = Modifier.padding(if (big) 14.dp else 10.dp).size(if (big) 30.dp else 24.dp),
+        )
     }
 }
 
