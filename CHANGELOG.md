@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.56 — 2026-12-19
+
+### Added
+- **Watched / unwatched for each episode, season and series**: holding an episode (hold OK on a TV) now opens a menu (mark the episode or the season watched / unwatched, Download when downloads are on) instead of downloading at once. "Mark season watched" turns into "Mark season unwatched" when every episode is seen, and series with several seasons get "Mark series watched / unwatched".
+
 ## 0.9.55 — 2026-12-19
 
 ### Fixed
