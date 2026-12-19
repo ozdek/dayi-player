@@ -2,6 +2,8 @@ package app.dayiplayer.ui.player
 
 import app.dayiplayer.ui.components.ListFocusRoom
 import androidx.compose.foundation.focusGroup
+import app.dayiplayer.ui.components.scrimDismiss
+import app.dayiplayer.ui.components.panelNoDismiss
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.background
@@ -102,9 +104,9 @@ fun ChoiceDialog(
             if (!holdsFocus && (choices.isNotEmpty() || toggle != null)) runCatching { first.requestFocus() }
         }
     }
-    Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag(tag), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag(tag).scrimDismiss(onDismiss), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.width(560.dp).background(Tokens.Surface, Tokens.Shape).padding(24.dp)
+            Modifier.width(560.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(24.dp)
                 .onFocusChanged { holdsFocus = it.hasFocus }
                 // The arrows stay in the list (Reddit: Left took the focus out, onto the screen behind); OK and Back close it.
                 .focusProperties {

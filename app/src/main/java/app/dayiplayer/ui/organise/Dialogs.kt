@@ -38,6 +38,8 @@ import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.TvTextField
+import app.dayiplayer.ui.components.scrimDismiss
+import app.dayiplayer.ui.components.panelNoDismiss
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
@@ -56,8 +58,8 @@ fun DialogFrame(title: String, tag: String, width: Int = 620, onDismiss: (() -> 
         }
         return
     }
-    Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag(tag), contentAlignment = Alignment.Center) {
-        Column(Modifier.width(width.dp).background(Tokens.Surface, Tokens.Shape).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag(tag).scrimDismiss(onDismiss), contentAlignment = Alignment.Center) {
+        Column(Modifier.width(width.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(title, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             content()
         }

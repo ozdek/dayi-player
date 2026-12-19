@@ -91,3 +91,10 @@ fun BottomSheet(onDismiss: (() -> Unit)?, tag: String, content: @Composable Colu
         }
     }
 }
+
+/** A scrim that closes its dialog when tapped (touch screens: tablets sideways, TVs with a pointer); no-op without [onDismiss]. */
+fun Modifier.scrimDismiss(onDismiss: (() -> Unit)?): Modifier =
+    if (onDismiss == null) this else pointerInput(onDismiss) { detectTapGestures { onDismiss() } }
+
+/** The panel over a [scrimDismiss] scrim: a tap on its own empty space doesn't reach the scrim. */
+fun Modifier.panelNoDismiss(): Modifier = pointerInput(Unit) { detectTapGestures { } }
