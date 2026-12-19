@@ -97,7 +97,28 @@ class PlayerController(
         _playingFrom.value = null
         vodActive = true
         vodEnded.value = false
+        lastVod = VodStart(url, key, userAgent, subtitle)
         engine.play(url, emptyMap(), userAgent ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent, "$VOD_KEY$key", startAtMs, subtitle = subtitle)
+    }
+
+    private class VodStart(val url: String, val key: String, val userAgent: String?, val subtitle: ExternalSubtitle?)
+    private var lastVod: VodStart? = null
+    /** The film left when the app went off screen (TV screen saver, standby), with its position. */
+    private var hiddenVod: Pair<VodStart, Long>? = null
+
+    /** Back on screen: the film [onAppHidden] stopped is prepared again where it was, paused, so Play carries on. */
+    fun resumeVodAfterHidden() {
+        val (v, pos) = hiddenVod ?: return
+        hiddenVod = null
+        if (!vodActive) return
+        vodEnded.value = false
+        engine.play(v.url, emptyMap(), v.userAgent ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent, "$VOD_KEY${v.key}", pos, subtitle = v.subtitle)
+        scope.launch {
+            kotlinx.coroutines.withTimeoutOrNull(20_000) { engine.state.first { it.isPlaying } }
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
+                if (vodActive && !engine.state.value.isPaused) engine.togglePause()
+            }
+        }
     }
 
     /** Leaves a film or episode: the player stops, so the live screens start the channel again. */
@@ -403,6 +424,7 @@ class PlayerController(
     /** [resumeLater]: false when the viewer stopped it (Stop in the background-playback notification). */
     fun onAppHidden(resumeLater: Boolean = true) {
         foreground = false
+        hiddenVod = if (resumeLater && vodActive) lastVod?.let { v -> v to (engineOrNull?.seekInfo()?.positionMs ?: 0L) } else null
         if (System.currentTimeMillis() >= unlockedUntil) unlocked.value = false // locked channels ask again next time (unless "Stay unlocked" still runs)
         pinRequest.value = null
         setSleepTimer(null)

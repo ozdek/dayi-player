@@ -245,4 +245,15 @@ class PlayerControllerTest {
         controller.onAppHidden()
         org.junit.Assert.assertTrue(controller.unlocked.value)
     }
+
+    @Test
+    fun aFilmStoppedByTheScreenSaverIsPreparedAgainOnReturn() {
+        controller.playVod("http://127.0.0.1:9/film", "f", 5_000, null)
+        assertEquals("http://127.0.0.1:9/film", controller.engine.currentUrl)
+        controller.onAppHidden()
+        assertNull("the screen saver stopped the film", controller.engine.currentUrl)
+        controller.foreground = true
+        controller.resumeVodAfterHidden()
+        assertEquals("http://127.0.0.1:9/film", controller.engine.currentUrl)
+    }
 }
