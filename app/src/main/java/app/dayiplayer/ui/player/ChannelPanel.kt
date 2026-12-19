@@ -709,8 +709,9 @@ private fun CategoriesRail(
     // Opens a few rows above its group; near the top it starts at the top (the "All playlists" title showed half cut off).
     val state = rememberLazyListState(initialFirstVisibleItemIndex = (selectedIndex - 3).let { if (it <= 3) 0 else it })
     // Left keeps going (Reddit, Tokyotree): channel list, groups, then the other playlists at the end of the rail.
-    val playlistsAt = shown.indexOfFirst { it is RailEntry.SwitchPlaylist }
-    val playlistFocus = remember { FocusRequester() }
+    // A long Left goes to the very top of the list (its first row you can focus; the "All playlists" title is only text).
+    val topAt = shown.indexOfFirst { !(it is RailEntry.Header && it.playlist == null) }
+    val topFocus = remember { FocusRequester() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val browse = rememberSettledBrowse(onBrowse)
     val leftPress = remember { app.dayiplayer.ui.components.LongPressDetector() }
@@ -731,12 +732,12 @@ private fun CategoriesRail(
             .testTag("categories_rail")
             .onPreviewKeyEvent { e ->
                 when {
-                    // Short Left: home (the guide's side menu). A long Left jumps to the other playlists at the end of the rail,
+                    // Short Left: home (the guide's side menu). A long Left jumps to the top of the rail,
                     // as in the guide. The held Left that opened the rail did neither (its press began on the channel list).
                     e.key == Key.DirectionLeft -> {
                         when (leftPress.onKey(e.nativeKeyEvent)) {
                             app.dayiplayer.ui.components.KeyAction.Short -> { browse.flush(); onHome() }
-                            app.dayiplayer.ui.components.KeyAction.Long -> if (playlistsAt >= 0) scope.launch { state.scrollToItem(playlistsAt); focusSoon(playlistFocus) }
+                            app.dayiplayer.ui.components.KeyAction.Long -> if (topAt >= 0) scope.launch { state.scrollToItem(0); focusSoon(topFocus) }
                             app.dayiplayer.ui.components.KeyAction.None -> Unit
                         }
                         true
@@ -788,7 +789,7 @@ private fun CategoriesRail(
                 onClick = { browse.flush(); if (entry is RailEntry.Header) open = !open else onRail(entry) },
                 onLongClick = (entry as? RailEntry.Pick)?.let { p -> { onHold(p.category) } },
                 modifier = (if (i == selectedIndex) Modifier.focusRequester(first) else Modifier)
-                    .then(if (i == playlistsAt) Modifier.focusRequester(playlistFocus) else Modifier)
+                    .then(if (i == topAt) Modifier.focusRequester(topFocus) else Modifier)
                     .then(if (entry is RailEntry.SwitchPlaylist) Modifier.testTag("rail_playlist_${entry.playlist.id}") else Modifier)
                     .then(if (entry is RailEntry.Header) Modifier.testTag("rail_header_${entry.playlist?.id}") else Modifier)
                     // A section's lists sit a little in from its title.

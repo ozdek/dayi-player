@@ -222,9 +222,9 @@ fun GroupsColumn(
     // Not keyed on the selection (it trails the focus while browsing, and would pull the focus back).
     // Coming back from the side menu, the focus returns to the group being shown, not the first one.
     LaunchedEffect(openedIndex, active) { if (active) focusSoon(first) }
-    // Reddit (pawdog): a long Left jumps to the other playlists at the end of a long list; a short Left still opens the side menu.
-    val playlistsAt = shown.indexOfFirst { it is GroupEntry.SwitchPlaylist }
-    val playlistFocus = remember { FocusRequester() }
+    // Reddit (pawdog): a long Left jumps to the top of the list; a short Left still opens the side menu.
+    val topAt = shown.indexOfFirst { !(it is GroupEntry.Header && it.playlist == null) }
+    val topFocus = remember { FocusRequester() }
     val leftPress = remember { app.dayiplayer.ui.components.LongPressDetector() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val browse = app.dayiplayer.ui.player.rememberSettledBrowse(onBrowse)
@@ -245,10 +245,10 @@ fun GroupsColumn(
                 false
             }
             .onPreviewKeyEvent { e ->
-                if (e.key != Key.DirectionLeft || playlistsAt < 0) return@onPreviewKeyEvent false
+                if (e.key != Key.DirectionLeft || topAt < 0) return@onPreviewKeyEvent false
                 when (leftPress.onKey(e.nativeKeyEvent)) {
                     app.dayiplayer.ui.components.KeyAction.Short -> onLeft()
-                    app.dayiplayer.ui.components.KeyAction.Long -> scope.launch { listState.scrollToItem(playlistsAt); focusSoon(playlistFocus) }
+                    app.dayiplayer.ui.components.KeyAction.Long -> scope.launch { listState.scrollToItem(0); focusSoon(topFocus) }
                     app.dayiplayer.ui.components.KeyAction.None -> Unit
                 }
                 true
@@ -305,7 +305,7 @@ fun GroupsColumn(
                     },
                     onLongClick = (e as? GroupEntry.Pick)?.let { p -> { onHold(p.category) } },
                     modifier = (if (i == selectedIndex) Modifier.focusRequester(first) else Modifier)
-                        .then(if (i == playlistsAt) Modifier.focusRequester(playlistFocus) else Modifier)
+                        .then(if (i == topAt) Modifier.focusRequester(topFocus) else Modifier)
                         // A section's lists sit a little in from its title.
                         .padding(start = if (tree && e is GroupEntry.Pick) 12.dp else 0.dp)
                         .fillMaxWidth()
