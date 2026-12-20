@@ -358,7 +358,7 @@ class Media3Engine(
                     // What the stock factory builds (the device's passthrough abilities), plus the level tap for the radio visualiser.
                     androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(context)
                         .setEnableFloatOutput(enableFloatOutput)
-                        .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+                        .enablePlaybackParams(enableAudioOutputPlaybackParams)
                         .setAudioProcessors(arrayOf<androidx.media3.common.audio.AudioProcessor>(AudioLevelProcessor()))
                         .build()
                 } else {
@@ -367,7 +367,7 @@ class Media3Engine(
                     androidx.media3.exoplayer.audio.DefaultAudioSink.Builder()
                         .setAudioCapabilities(androidx.media3.exoplayer.audio.AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES)
                         .setEnableFloatOutput(enableFloatOutput)
-                        .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+                        .enablePlaybackParams(enableAudioOutputPlaybackParams)
                         .setAudioProcessors(arrayOf<androidx.media3.common.audio.AudioProcessor>(AudioLevelProcessor())) // feeds the radio visualiser
                         .build()
                 }

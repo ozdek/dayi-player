@@ -61,25 +61,29 @@ object UpdateChecker {
         isNewer(remote, current, testBuilds) && remote.removePrefix("v") != skipped?.removePrefix("v")
 
     /** The latest release from GitHub's JSON, or null for drafts, pre-releases or a release without an APK. */
-    fun parseLatest(json: String, lite: Boolean = !app.dayiplayer.BuildConfig.VLC): Release? =
-        runCatching { release(JSONObject(json), testBuilds = false, lite) }.getOrNull()
+    fun parseLatest(json: String, lite: Boolean = !app.dayiplayer.BuildConfig.VLC, legacy: Boolean = app.dayiplayer.BuildConfig.LEGACY): Release? =
+        runCatching { release(JSONObject(json), testBuilds = false, lite, legacy) }.getOrNull()
 
     /** The newest release in GitHub's list (newest first); with [testBuilds], pre-releases count too. */
-    fun parseNewest(json: String, testBuilds: Boolean, lite: Boolean = !app.dayiplayer.BuildConfig.VLC): Release? = runCatching {
+    fun parseNewest(json: String, testBuilds: Boolean, lite: Boolean = !app.dayiplayer.BuildConfig.VLC, legacy: Boolean = app.dayiplayer.BuildConfig.LEGACY): Release? = runCatching {
         val list = org.json.JSONArray(json)
-        (0 until list.length()).firstNotNullOfOrNull { release(list.getJSONObject(it), testBuilds, lite) }
+        (0 until list.length()).firstNotNullOfOrNull { release(list.getJSONObject(it), testBuilds, lite, legacy) }
     }.getOrNull()
 
-    private fun release(o: JSONObject, testBuilds: Boolean, lite: Boolean): Release? {
+    private fun release(o: JSONObject, testBuilds: Boolean, lite: Boolean, legacy: Boolean): Release? {
         if (o.optBoolean("draft") || (o.optBoolean("prerelease") && !testBuilds)) return null
         val tag = o.getString("tag_name").removePrefix("v")
         val assets = o.optJSONArray("assets") ?: return null
         // The release holds several APKs (F-Droid's, TVphile's, the plain one). Only the plain one updates itself: installing
         // the F-Droid build over it removed "Check for updates" from About (it has no self-update).
-        val apks = (0 until assets.length()).map { assets.getJSONObject(it) }.filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
+        val all = (0 until assets.length()).map { assets.getJSONObject(it) }.filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
+        // The legacy build (Android 5.1, Fire OS 5) updates only to the legacy APK: the others need Android 7. No legacy APK, no offer.
+        val isLegacy = { a: JSONObject -> a.optString("name").lowercase().contains("legacy") }
+        if (legacy && all.none(isLegacy)) return null
+        val apks = if (legacy) all.filter(isLegacy) else all.filterNot(isLegacy)
         // The lite build (no libVLC) updates to the lite APK, the full build to the full one; a release with no lite APK
         // (older ones) still updates a lite build with the full APK rather than leaving it behind.
-        val own = if (lite) apks.filter { it.optString("name").lowercase().contains("lite") } else apks.filterNot { it.optString("name").lowercase().contains("lite") }
+        val own = if (lite && !legacy) apks.filter { it.optString("name").lowercase().contains("lite") } else apks.filterNot { it.optString("name").lowercase().contains("lite") }
         val a = (own.ifEmpty { apks }).let { pool ->
             pool.firstOrNull { val n = it.optString("name").lowercase(); n.startsWith("dayi-player-") && !n.contains("fdroid") }
                 ?: pool.firstOrNull { val n = it.optString("name").lowercase(); !n.contains("fdroid") && !n.startsWith("tvphile") }

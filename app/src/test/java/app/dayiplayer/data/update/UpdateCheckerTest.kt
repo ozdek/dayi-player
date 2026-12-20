@@ -63,6 +63,21 @@ class UpdateCheckerTest {
     }
 
     @Test
+    fun theLegacyBuildUpdatesOnlyToTheLegacyApk() {
+        val json = """
+            {"tag_name":"v0.9.59","assets":[{"name":"Dayi-Player-0.9.59.apk","browser_download_url":"https://x/full.apk","size":2},
+                       {"name":"Dayi-Player-0.9.59-lite.apk","browser_download_url":"https://x/lite.apk","size":1},
+                       {"name":"Dayi-Player-0.9.59-legacy.apk","browser_download_url":"https://x/legacy.apk","size":1},
+                       {"name":"Dayi-Player-legacy.apk","browser_download_url":"https://x/latest-legacy.apk","size":1}]}
+        """.trimIndent()
+        assertEquals("https://x/legacy.apk", UpdateChecker.parseLatest(json, lite = true, legacy = true)!!.apkUrl)
+        assertEquals("https://x/full.apk", UpdateChecker.parseLatest(json, lite = false, legacy = false)!!.apkUrl)
+        assertEquals("https://x/lite.apk", UpdateChecker.parseLatest(json, lite = true, legacy = false)!!.apkUrl)
+        val noLegacy = """{"tag_name":"v0.9.58","assets":[{"name":"Dayi-Player-0.9.58.apk","browser_download_url":"https://x/old.apk","size":2}]}"""
+        assertNull("a release without a legacy APK is not offered to a legacy build", UpdateChecker.parseLatest(noLegacy, lite = true, legacy = true))
+    }
+
+    @Test
     fun releasesWithoutAnApkOrDraftsAreIgnored() {
         assertNull(UpdateChecker.parseLatest("""{"tag_name":"v0.2.0","assets":[]}"""))
         assertNull(UpdateChecker.parseLatest("""{"tag_name":"v0.2.0","draft":true,"assets":[{"name":"a.apk","browser_download_url":"u","size":1}]}"""))

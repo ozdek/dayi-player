@@ -7,6 +7,10 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Legacy builds (-Plegacy) are the lite build for Android 5.1 / Fire OS 5 (API 22): same code, minSdk 22 and the
+// newest AndroidX/media3 that still support API 21 (the current ones need API 23-24). Normal builds are unchanged.
+val legacy = project.hasProperty("legacy")
+
 android {
     sourceSets["androidTest"].assets.srcDir("$projectDir/schemas")
     namespace = "app.dayiplayer"
@@ -17,7 +21,7 @@ android {
     val play = project.hasProperty("play")
     defaultConfig {
         applicationId = if (play) "com.amitdevstudio.couchwave" else "app.dayiplayer"
-        minSdk = 24
+        minSdk = if (legacy) 22 else 24
         targetSdk = if (play) 36 else 35
         versionCode = 114
         versionName = if (play) "1.2.4" else "0.9.58"
@@ -29,7 +33,10 @@ android {
         // Google Play builds leave them to Play, and also go without donation links and starting with the TV.
         buildConfigField("boolean", "SELF_UPDATE", (!project.hasProperty("fdroid") && !play).toString())
         buildConfigField("boolean", "PLAY", play.toString())
+        buildConfigField("boolean", "LEGACY", legacy.toString())
     }
+    // The few spots where media3 1.8 (legacy) and 1.9 differ live in src/modern and src/legacy.
+    sourceSets["main"].java.srcDir(if (legacy) "src/legacy/java" else "src/modern/java")
     if (project.hasProperty("fdroid")) sourceSets["release"].manifest.srcFile("src/fdroid/AndroidManifest.xml")
     if (play) {
         sourceSets["release"].manifest.srcFile("src/play/AndroidManifest.xml")
@@ -107,6 +114,29 @@ android {
 
 kotlin { jvmToolchain(17) }
 
+if (legacy) {
+    // No libVLC in the legacy build: too big for these boxes, and not tested on API 22.
+    androidComponents.beforeVariants { v -> if (v.productFlavors.any { it.second == "vlc" }) v.enable = false }
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            val v = when {
+                requested.group == "androidx.media3" -> "1.8.0"
+                requested.group == "org.jellyfin.media3" -> "1.8.0+1"
+                requested.group == "androidx.room" -> "2.7.2"
+                requested.group == "androidx.work" -> "2.10.0"
+                requested.group == "androidx.activity" -> "1.11.0"
+                requested.group == "androidx.lifecycle" -> "2.9.4"
+                requested.group == "androidx.paging" -> "3.3.6"
+                requested.group == "androidx.datastore" -> "1.1.7"
+                requested.group == "androidx.tv" -> "1.0.1"
+                requested.group == "io.coil-kt.coil3" -> "3.4.0"
+                else -> null
+            }
+            if (v != null) useVersion(v)
+        }
+    }
+}
+
 ksp {
     arg("room.generateKotlin", "true")
     // Exported schemas let migrations be checked, so an update never wipes the viewer's data.
@@ -121,7 +151,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.process)
-    implementation(platform(libs.compose.bom))
+    implementation(platform(if (legacy) "androidx.compose:compose-bom:2025.09.00" else libs.compose.bom.get().toString()))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     // Menu and option icons (Apache-2.0); R8 keeps only the ones used.

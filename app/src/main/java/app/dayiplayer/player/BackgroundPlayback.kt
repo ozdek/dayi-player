@@ -73,7 +73,7 @@ class BackgroundPlayback : Service() {
                         .setState(if (state.isPaused) SessionState.STATE_PAUSED else SessionState.STATE_PLAYING, SessionState.PLAYBACK_POSITION_UNKNOWN, if (state.isPaused) 0f else 1f)
                         .build(),
                 )
-                getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(state.isPaused, title, song))
+                androidx.core.content.ContextCompat.getSystemService(this@BackgroundPlayback, NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(state.isPaused, title, song))
             }
         }
     }
@@ -103,7 +103,7 @@ class BackgroundPlayback : Service() {
             val state = player.engine.state.value
             val title = player.current.value?.name
             session?.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, song).putString(MediaMetadata.METADATA_KEY_ARTIST, title).putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, bitmap).build())
-            getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(state.isPaused, title, song))
+            androidx.core.content.ContextCompat.getSystemService(this@BackgroundPlayback, NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification(state.isPaused, title, song))
         }
     }
 
@@ -113,8 +113,14 @@ class BackgroundPlayback : Service() {
         stopSelf()
     }
 
+    // Icon-based actions need Android 6; Android 5.x (Fire OS 5, the legacy build) takes the resource id.
+    @Suppress("DEPRECATION")
+    private fun button(icon: Int, label: String, intent: PendingIntent): Notification.Action =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) Notification.Action.Builder(Icon.createWithResource(this, icon), label, intent).build()
+        else Notification.Action.Builder(icon, label, intent).build()
+
     private fun notification(paused: Boolean, title: String?, song: String? = null): Notification {
-        val manager = getSystemService(NotificationManager::class.java)
+        val manager = androidx.core.content.ContextCompat.getSystemService(this, NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 26) manager?.createNotificationChannel(NotificationChannel(CHANNEL, t("Background playback"), NotificationManager.IMPORTANCE_LOW))
         fun action(name: String, code: Int) = PendingIntent.getService(
             this, code, Intent(this, BackgroundPlayback::class.java).setAction(name), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
@@ -133,13 +139,8 @@ class BackgroundPlayback : Service() {
             .setOngoing(true)
             .setShowWhen(false)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
-            .addAction(
-                Notification.Action.Builder(
-                    Icon.createWithResource(this, if (paused) android.R.drawable.ic_media_play else android.R.drawable.ic_media_pause),
-                    if (paused) t("Play") else t("Pause"), action(ACTION_TOGGLE, 1),
-                ).build(),
-            )
-            .addAction(Notification.Action.Builder(Icon.createWithResource(this, android.R.drawable.ic_menu_close_clear_cancel), t("Stop"), action(ACTION_STOP, 2)).build())
+            .addAction(button(if (paused) android.R.drawable.ic_media_play else android.R.drawable.ic_media_pause, if (paused) t("Play") else t("Pause"), action(ACTION_TOGGLE, 1)))
+            .addAction(button(android.R.drawable.ic_menu_close_clear_cancel, t("Stop"), action(ACTION_STOP, 2)))
             .setStyle(Notification.MediaStyle().setShowActionsInCompactView(0, 1).also { s -> session?.let { s.setMediaSession(it.sessionToken) } })
             .build()
     }

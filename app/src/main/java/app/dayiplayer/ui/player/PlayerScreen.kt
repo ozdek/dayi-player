@@ -1004,7 +1004,7 @@ internal fun Modifier.sideSwipes(sides: Boolean, onLevel: (Pair<Int, Float>) -> 
     val middle by rememberUpdatedState(onMiddle)
     return pointerInput(sides) {
         val activity = context as? Activity
-        val audio = activity?.getSystemService(android.media.AudioManager::class.java)
+        val audio = activity?.let { androidx.core.content.ContextCompat.getSystemService(it, android.media.AudioManager::class.java) }
         val metrics = context.resources.displayMetrics
         var total = 0f
         var zone = 0 // 0 = the middle, -1 = brightness, 1 = volume
