@@ -2,6 +2,14 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.63 — 2026-12-20
+
+### Fixed
+- **"Audio passthrough" no longer asks the device about its sound formats for every channel**: only for streams that can really be passed through (Dolby, DTS, TrueHD). Ordinary AAC and MP2 channels play as plain PCM, exactly as with passthrough off. A box with a patched audio system (a Magisk lossless-audio module) restarted after changing channels with passthrough on (report #50); this is the likely cause, not yet proven. Films with Dolby/DTS sound are passed through as before.
+
+### Changed
+- Reports now note how the sound output was set up (one line per change), for reports about restarts and silent channels.
+
 ## 0.9.62 — 2026-12-20
 
 ### Fixed

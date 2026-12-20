@@ -356,7 +356,9 @@ class Media3Engine(
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink? {
                 val sink = if (s.audioPassthrough) {
                     // What the stock factory builds (the device's passthrough abilities), plus the level tap for the radio visualiser.
+                    // The device is asked about its sound formats only for streams that can be passed through (SelectiveAudioOutputProvider).
                     androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(context)
+                        .setAudioOutputProvider(SelectiveAudioOutputProvider(context))
                         .setEnableFloatOutput(enableFloatOutput)
                         .enablePlaybackParams(enableAudioOutputPlaybackParams)
                         .setAudioProcessors(arrayOf<androidx.media3.common.audio.AudioProcessor>(AudioLevelProcessor()))
