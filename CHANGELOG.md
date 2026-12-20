@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.60 — 2026-12-20
+
+### Changed
+- **Reports say more about video and about how the last run ended** (for reports of choppy video and of boxes that restart): the video line of a report now shows the stream's profile, level and frame rate, and the first line after a start says how the run before it ended (crash, killed for memory, closed by you, and so on). Nothing changes in playback.
+
 ## 0.9.59 — 2026-12-20
 
 ### Added

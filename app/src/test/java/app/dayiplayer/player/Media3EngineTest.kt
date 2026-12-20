@@ -35,6 +35,17 @@ class Media3EngineTest {
         assertEquals("a silent channel says so", "video HEVC 1920×1080 *; audio none", describeTracks(androidx.media3.common.Tracks(listOf(video))))
     }
 
+    /** Report #47 (choppy 720p50 channels): the tracks note carries profile, level and frame rate when the stream gives them. */
+    @Test
+    fun theTracksNoteCarriesProfileLevelAndFrameRate() {
+        val f = androidx.media3.common.Format.Builder().setSampleMimeType(androidx.media3.common.MimeTypes.VIDEO_H264)
+            .setCodecs("avc1.640028").setWidth(1280).setHeight(720).setFrameRate(50f).build()
+        val group = androidx.media3.common.Tracks.Group(
+            androidx.media3.common.TrackGroup(f), false, intArrayOf(androidx.media3.common.C.FORMAT_HANDLED), booleanArrayOf(true),
+        )
+        assertEquals("video AVC 1280×720 avc1.640028 50 fps *; audio none", describeTracks(androidx.media3.common.Tracks(listOf(group))))
+    }
+
     @Test
     fun englishChannelsGetSubtitlesHindiChannelsDoNot() {
         assertTrue(autoSubtitles(audioLanguage = "en", enabled = true, forAll = false))
