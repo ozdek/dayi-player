@@ -22,6 +22,7 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
         app.dayiplayer.data.Logs.keepCrashes(this)
         app.dayiplayer.data.EventLog.init(this)
         app.dayiplayer.data.MainThreadWatchdog().start()
+        noteLastExit()
         graph = AppGraph(this)
         // Owner (0.7.7): useful features on by default, also for earlier installs, once.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { graph.settings.turnOnNewDefaults() }
@@ -42,6 +43,48 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             graph.settings.settings.map { it.logoFolder }.distinctUntilChanged().collect { app.dayiplayer.ui.components.LocalLogos.index(this@DayiPlayerApp, it) }
         }
+    }
+
+    /**
+     * Why the run before this one ended (Android 11+): a crash, the system freeing memory, the viewer closing it, and so on.
+     * A report about a restarting box can then say whether Dayi Player was running and how it ended (report #48). Once per run.
+     */
+    private fun noteLastExit() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) return
+        runCatching {
+            val am = getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+            val last = am.getHistoricalProcessExitReasons(packageName, 0, 1).firstOrNull() ?: return
+            val prefs = getSharedPreferences("exit_info", MODE_PRIVATE)
+            if (prefs.getLong("seen", 0L) == last.timestamp) return
+            prefs.edit().putLong("seen", last.timestamp).apply()
+            val reason = when (last.reason) {
+                android.app.ApplicationExitInfo.REASON_ANR -> "not responding (ANR)"
+                android.app.ApplicationExitInfo.REASON_CRASH -> "crash"
+                android.app.ApplicationExitInfo.REASON_CRASH_NATIVE -> "native crash"
+                android.app.ApplicationExitInfo.REASON_EXIT_SELF -> "closed by itself"
+                android.app.ApplicationExitInfo.REASON_LOW_MEMORY -> "killed for memory"
+                android.app.ApplicationExitInfo.REASON_USER_REQUESTED -> "closed by the viewer"
+                android.app.ApplicationExitInfo.REASON_USER_STOPPED -> "stopped by the viewer"
+                android.app.ApplicationExitInfo.REASON_SIGNALED -> "killed (signal ${last.status})"
+                android.app.ApplicationExitInfo.REASON_DEPENDENCY_DIED -> "a service it needs died"
+                android.app.ApplicationExitInfo.REASON_PERMISSION_CHANGE -> "permission change"
+                android.app.ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "too many resources"
+                android.app.ApplicationExitInfo.REASON_INITIALIZATION_FAILURE -> "failed to start"
+                android.app.ApplicationExitInfo.REASON_OTHER -> "other"
+                else -> "unknown (${last.reason})"
+            }
+            val whenText = java.text.SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.US).format(java.util.Date(last.timestamp))
+            val note = "Last run ended $whenText: $reason, was ${importance(last.importance)}" +
+                (last.description?.takeIf { it.isNotBlank() }?.let { " ($it)" } ?: "")
+            app.dayiplayer.data.EventLog.note("App", note)
+        }
+    }
+
+    private fun importance(i: Int) = when {
+        i <= android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND -> "in the foreground"
+        i <= android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE -> "visible"
+        i <= android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_SERVICE -> "running a service"
+        else -> "in the background"
     }
 
     override fun newImageLoader(context: PlatformContext): ImageLoader {

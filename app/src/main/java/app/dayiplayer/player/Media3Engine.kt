@@ -1124,7 +1124,12 @@ internal fun describeTracks(tracks: Tracks): String {
             val f = g.getTrackFormat(i)
             val mime = f.sampleMimeType?.substringAfter('/')?.uppercase(Locale.ROOT) ?: "?"
             val about = when (type) {
-                C.TRACK_TYPE_VIDEO -> listOfNotNull(mime, "${f.width}×${f.height}".takeIf { f.width > 0 && f.height > 0 })
+                C.TRACK_TYPE_VIDEO -> listOfNotNull(
+                    mime, "${f.width}×${f.height}".takeIf { f.width > 0 && f.height > 0 },
+                    // Profile and level (e.g. avc1.640028) and the frame rate, for reports about choppy video (report #47).
+                    f.codecs?.takeIf { it.isNotBlank() && it != f.sampleMimeType },
+                    "${f.frameRate.let { if (it % 1f == 0f) it.toInt().toString() else "%.2f".format(Locale.US, it) }} fps".takeIf { f.frameRate > 0f },
+                )
                 C.TRACK_TYPE_AUDIO -> listOfNotNull(Media3Engine.audioCodec(f) ?: mime, Media3Engine.audioChannels(f), f.language)
                 else -> listOf(f.language ?: mime)
             }
