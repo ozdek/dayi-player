@@ -192,7 +192,7 @@ fun TvTextField(
                     Modifier.size(48.dp)
                         .focusProperties { canFocus = false }
                         .clickable(onClickLabel = t("Paste")) {
-                            val clip = context.getSystemService(android.content.ClipboardManager::class.java)
+                            val clip = androidx.core.content.ContextCompat.getSystemService(context, android.content.ClipboardManager::class.java)
                                 ?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
                             if (!clip.isNullOrEmpty()) {
                                 haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.VirtualKey)

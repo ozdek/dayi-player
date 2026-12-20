@@ -265,7 +265,7 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
     }
 
     private fun foregroundInfo(r: RecordingEntity): ForegroundInfo {
-        val manager = applicationContext.getSystemService(NotificationManager::class.java)
+        val manager = androidx.core.content.ContextCompat.getSystemService(applicationContext, NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 26) manager?.createNotificationChannel(NotificationChannel(CHANNEL, t("Recordings"), NotificationManager.IMPORTANCE_LOW))
         val note = NotificationCompat.Builder(applicationContext, CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher_foreground)

@@ -89,7 +89,7 @@ object Reminders {
             graph.reminderDue.value = r
             return
         }
-        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        val manager = androidx.core.content.ContextCompat.getSystemService(context, NotificationManager::class.java) ?: return
         if (Build.VERSION.SDK_INT >= 26) {
             manager.createNotificationChannel(NotificationChannel(CHANNEL_ID, t("Reminders"), NotificationManager.IMPORTANCE_HIGH))
         }

@@ -245,6 +245,6 @@ class DayiPlayerActivity : ComponentActivity() {
     }
 
     private fun dayiPlayerOnTop(): Boolean = runCatching {
-        getSystemService(android.app.ActivityManager::class.java).appTasks.firstOrNull()?.taskInfo?.topActivity?.packageName == packageName
+        androidx.core.content.ContextCompat.getSystemService(this, android.app.ActivityManager::class.java)?.appTasks?.firstOrNull()?.taskInfo?.topActivity?.packageName == packageName
     }.getOrDefault(false)
 }
