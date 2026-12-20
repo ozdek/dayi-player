@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.58 — 2026-12-20
 
 ### Fixed
 - **A channel whose sound no decoder can open plays without sound** instead of stopping with an error (report #40: AAC-LATM in TS that neither the phone's decoder nor FFmpeg takes). Other channels are not affected.
