@@ -105,9 +105,10 @@ jobs:
           cp app/build/outputs/apk/lite/release/app-lite-release.apk "dist/Dayi-Player-$v-lite.apk"
           cp app/build/outputs/apk/lite/release/app-lite-release.apk "dist/Dayi-Player-lite.apk"
           # Legacy: Android 5.1 / Fire OS 5 (minSdk 22, older libraries, no libVLC). Its own name, so no other build updates to it.
+          # Not "Dayi-Player-...": builds before 0.9.59 take the first such .apk by name and would have picked this one.
           ./gradlew :app:assembleLiteRelease -Plegacy --no-daemon
-          cp app/build/outputs/apk/lite/release/app-lite-release.apk "dist/Dayi-Player-$v-legacy.apk"
-          cp app/build/outputs/apk/lite/release/app-lite-release.apk "dist/Dayi-Player-legacy.apk"
+          cp app/build/outputs/apk/lite/release/app-lite-release.apk "dist/Dayi-Legacy-$v.apk"
+          cp app/build/outputs/apk/lite/release/app-lite-release.apk "dist/Dayi-Legacy.apk"
           if [ "${{ github.event.inputs.main_only }}" != "true" ]; then
             ./gradlew :app:assembleVlcRelease -Pfdroid --no-daemon
             cp app/build/outputs/apk/vlc/release/app-vlc-release.apk "dist/Dayi-Player-$v-fdroid.apk"
@@ -139,7 +140,7 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 \
             && gh release edit "$TAG" --title "Dayı Player $v" --notes-file notes.md $flags \
             || gh release create "$TAG" --title "Dayı Player $v" --notes-file notes.md --verify-tag $flags
-          for f in "dist/Dayi-Player-$v.apk" "dist/Dayi-Player.apk" "dist/Dayi-Player-$v-lite.apk" dist/Dayi-Player-lite.apk "dist/Dayi-Player-$v-legacy.apk" dist/Dayi-Player-legacy.apk dist/*-fdroid.apk dist/SHA256SUMS.txt; do
+          for f in "dist/Dayi-Player-$v.apk" "dist/Dayi-Player.apk" "dist/Dayi-Player-$v-lite.apk" dist/Dayi-Player-lite.apk "dist/Dayi-Legacy-$v.apk" dist/Dayi-Legacy.apk dist/*-fdroid.apk dist/SHA256SUMS.txt; do
             [ -e "$f" ] || continue
             gh release upload "$TAG" "$f" --clobber
           done
