@@ -723,13 +723,18 @@ private fun DetailsLayout(
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.3f to Tokens.Background.copy(alpha = 0f), 0.75f to Tokens.Background.copy(alpha = 0.92f), 1f to Tokens.Background)))
         }
         val side = (maxWidth * 0.2f).coerceIn(150.dp, 230.dp)
+        val listState = rememberLazyListState()
+        val scope = rememberCoroutineScope()
         LazyColumn(
             Modifier.fillMaxSize(),
+            state = listState,
             contentPadding = PaddingValues(horizontal = 40.dp, vertical = 36.dp),
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             item(key = "head") {
-                Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
+                // Up from the cast or the rows below reached Play with the title and the story still above the screen's top:
+                // the focus on anything in here shows the top of the page again.
+                Row(Modifier.onFocusChanged { if (it.hasFocus) scope.launch { kotlinx.coroutines.delay(60); listState.animateScrollToItem(0) } }, horizontalArrangement = Arrangement.spacedBy(32.dp)) {
                     PosterArt(poster, title, side)
                     Column(Modifier.weight(1f).widthIn(max = 680.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { text() }
                 }

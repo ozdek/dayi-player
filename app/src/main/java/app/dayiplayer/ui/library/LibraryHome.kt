@@ -139,7 +139,12 @@ fun LibraryScreen() {
     val search = query.trim()
     var heroImage by remember { mutableStateOf<String?>(null) }
     val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusSoon(first) }
+    // The title opened from a row ("<row>\u001F<title>"): coming back from its page, the focus returns to that row and card.
+    var backTo by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        if (backTo == null) focusSoon(first)
+        else { kotlinx.coroutines.delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the card is gone: the tabs
+    }
     // TV: Left from the rows or the Movies tab opens the groups beside the menu (like Live TV); closing it goes back there.
     var drawer by remember { mutableStateOf(false) }
     var drawerUsed by remember { mutableStateOf(false) }
@@ -207,6 +212,7 @@ fun LibraryScreen() {
                         onLeft = if (tv) ({ openDrawer(fromTabs = false) }) else null,
                         onResumeHold = { holding = it; held = true },
                         removing = removing, onRemoved = { removing = null },
+                        backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
                     )
                 }
             }
@@ -344,6 +350,8 @@ private fun HomeRows(
     /** The Continue watching card being taken off; [onRemoved] once it has gone from the row. */
     removing: String? = null,
     onRemoved: () -> Unit = {},
+    /** The row and card opened last, while its page is open; [onOpen] says which is opened, [onRestored] that the focus is back. */
+    backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
 ) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
@@ -425,6 +433,23 @@ private fun HomeRows(
     fun Modifier.homeRow(key: Any) = onFocusChanged { if (it.hasFocus) focusedRow = key }
         .focusGroup()
 
+    // The rows in the order of the list below, to bring the row of the title opened last into view when coming back.
+    val rowKeys = buildList {
+        if (phone && shown != null) add("hero")
+        if (resumeHere.isNotEmpty()) add("resume")
+        if (top10.isNotEmpty()) add("top10")
+        if (because != null) add("because")
+        if (recent.isNotEmpty()) add("recent")
+        if (topRated.isNotEmpty()) add("toprated")
+        if (myList.isNotEmpty()) add("mylist")
+        if (favorites.isNotEmpty()) add("favorites")
+        if (categories?.isEmpty() == true) add("empty")
+        categories.orEmpty().forEach { add("c:" + it.name) }
+    }
+    LaunchedEffect(backTo, rowKeys) {
+        val at = rowKeys.indexOf(backTo?.substringBefore(BACK_SEP) ?: return@LaunchedEffect)
+        if (at >= 0 && listState.layoutInfo.visibleItemsInfo.none { it.index == at }) listState.scrollToItem(at)
+    }
     BoxWithConstraints(modifier) {
         // Rows stay one poster row high at least; the hero takes what is left (and drops its description first).
         val card: Dp = if (phone) 104.dp else if (maxHeight < 380.dp) 84.dp else 100.dp
@@ -478,18 +503,18 @@ private fun HomeRows(
                 verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)) {
                 if (phone && shown != null) item(key = "hero") { Hero(pid, shown, filmDetails, Modifier.fillMaxWidth(), full = true) }
                 if (resumeHere.isNotEmpty()) item(key = "resume") { Box(Modifier.homeRow("resume")) { ResumeRow(pid, resumeHere, if (phone) 200.dp else card * 2.2f, onResumeHold) } }
-                if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(pid, t("Top 10 today"), "top10", top10, card, newEpisodes, highlight, ranked = true, showAll = null) } }
+                if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(pid, t("Top 10 today"), "top10", top10, card, newEpisodes, highlight, ranked = true, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
                 because?.let { (name, titles) ->
-                    item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(pid, tf("Because you watched %s", name), "because", titles, card, newEpisodes, highlight, showAll = null) } }
+                    item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(pid, tf("Because you watched %s", name), "because", titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
                 }
                 if (recent.isNotEmpty()) item(key = "recent") {
                     Box(Modifier.homeRow("recent")) {
-                        TitleRow(pid, t("Recently added"), "recent", recent, card, newEpisodes, highlight) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
+                        TitleRow(pid, t("Recently added"), "recent", recent, card, newEpisodes, highlight, backTo = backTo, onOpen = onOpen, onRestored = onRestored) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
                     }
                 }
-                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(pid, t("Top rated"), "toprated", topRated, card, newEpisodes, highlight, showAll = null) } }
-                if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(pid, t("My list"), "mylist", myList, card, newEpisodes, highlight, showAll = null) } }
-                if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(pid, t("Favorites"), "favorites", favorites, card, newEpisodes, highlight, showAll = null) } }
+                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(pid, t("Top rated"), "toprated", topRated, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
+                if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(pid, t("My list"), "mylist", myList, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
+                if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(pid, t("Favorites"), "favorites", favorites, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
                 if (categories?.isEmpty() == true) item(key = "empty") { EmptyLibrary(pid, series) }
                 items(categories.orEmpty(), key = { "c:" + it.name }) { c ->
                     // Each group's row asks for its own first posters only when it comes into view.
@@ -498,7 +523,7 @@ private fun HomeRows(
                     Box(Modifier.homeRow("c:" + c.name)) {
                         when {
                             titles == null -> Box(Modifier.fillMaxWidth().height(card * 1.5f + 100.dp)) // loading: the row's room
-                            titles!!.isNotEmpty() -> TitleRow(pid, c.name ?: t("Other"), c.name ?: "other", titles!!, card, newEpisodes, highlight) {
+                            titles!!.isNotEmpty() -> TitleRow(pid, c.name ?: t("Other"), c.name ?: "other", titles!!, card, newEpisodes, highlight, id = "c:" + c.name, backTo = backTo, onOpen = onOpen, onRestored = onRestored) {
                                 nav.push(Screen.LibraryAll(series = series, category = c.name, all = false))
                             }
                         }
@@ -635,36 +660,54 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
 @Composable
 private fun TitleRow(
     pid: Long, name: String, key: String, titles: List<Any>, card: Dp, newEpisodes: List<Long>, onHighlight: (Any) -> Unit, ranked: Boolean = false,
+    /** What the focus returns to when coming back: [id] is this row in the list, [backTo] the row and card opened last. */
+    id: String = key, backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
     showAll: (() -> Unit)?,
 ) {
     val nav = LocalNavigator.current
+    val rowState = rememberLazyListState()
+    val back = remember { FocusRequester() }
+    val want = backTo?.takeIf { it.substringBefore(BACK_SEP) == id }?.substringAfter(BACK_SEP)
+    val wantAt = when {
+        want == null -> -1
+        want == "all" -> titles.size
+        else -> titles.indexOfFirst { titleId(it) == want }
+    }
+    LaunchedEffect(wantAt) {
+        if (wantAt < 0) return@LaunchedEffect
+        if (wantAt < titles.size || titles.size >= 20) rowState.scrollToItem(wantAt)
+        focusSoon(back)
+        onRestored()
+    }
+    fun opened(what: String) = onOpen(id + BACK_SEP + what)
     // Phones: "Show all ›" at the end of the row's name, as phone apps have it; a pill under every short row left the page
     // full of gaps and repeated buttons (TV keeps the pill: Up and Down go through it).
     val phone = LocalFormFactor.current == FormFactor.PHONE
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
-            if (phone && showAll != null) FocusSurface(onClick = showAll, modifier = Modifier.testTag("library_all_$key"), container = Color.Transparent, shape = Tokens.PillShape, scale = 1f) {
+            if (phone && showAll != null) FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.testTag("library_all_$key").then(if (wantAt == titles.size) Modifier.focusRequester(back) else Modifier), container = Color.Transparent, shape = Tokens.PillShape, scale = 1f) {
                 Text(t("Show all") + "  ›", Modifier.padding(horizontal = 10.dp, vertical = 8.dp), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
             }
         }
-        LazyRow(Modifier.roomForFocus().testTag("library_row_$key"), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyRow(Modifier.roomForFocus().testTag("library_row_$key"), state = rowState, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             itemsIndexed(titles, key = { _, it -> if (it is MovieEntity) "m${it.streamId}" else "s${(it as SeriesEntity).seriesId}" }) { i, item ->
                 val tag = "library_row_${key}_item_$i"
                 when (item) {
-                    is MovieEntity -> PosterCard(item.name, item.poster, tag, { if (it) onHighlight(item) }, width = card, rank = if (ranked) i + 1 else null) {
-                        nav.push(Screen.MovieDetails(pid, item.streamId))
+                    is MovieEntity -> PosterCard(item.name, item.poster, tag, { if (it) onHighlight(item) }, width = card, rank = if (ranked) i + 1 else null, focusRequester = back.takeIf { i == wantAt }) {
+                        opened(titleId(item)); nav.push(Screen.MovieDetails(pid, item.streamId))
                     }
                     is SeriesEntity -> PosterCard(
                         item.name, item.cover, tag, { if (it) onHighlight(item) },
                         newTag = item.seriesId.takeIf { it in newEpisodes }?.let { "library_new_$it" }
                             ?: item.seriesId.takeIf { key == "recent" && (item.lastModified ?: 0L) >= System.currentTimeMillis() - 7 * 86_400_000L }?.let { "library_fresh_$it" },
                         newLabel = if (item.seriesId in newEpisodes) null else t("New"), width = card, rank = if (ranked) i + 1 else null,
-                    ) { nav.push(Screen.SeriesDetails(pid, item.seriesId)) }
+                        focusRequester = back.takeIf { i == wantAt },
+                    ) { opened(titleId(item)); nav.push(Screen.SeriesDetails(pid, item.seriesId)) }
                 }
             }
             if (!phone && showAll != null && titles.size >= 20) item(key = "all") {
-                FocusSurface(onClick = showAll, modifier = Modifier.width(card).aspectRatio(2f / 3f).testTag("library_all_$key"), shape = Tokens.SmallShape, scale = 1.05f) {
+                FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.width(card).aspectRatio(2f / 3f).testTag("library_all_$key").then(if (wantAt == titles.size) Modifier.focusRequester(back) else Modifier), shape = Tokens.SmallShape, scale = 1.05f) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(t("Show all"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
                     }
@@ -673,7 +716,7 @@ private fun TitleRow(
         }
         if (!phone && showAll != null && titles.size < 20) {
             // Few titles: the row shows them all, so "Show all" is only the group's grid (with its chips).
-            FocusSurface(onClick = showAll, modifier = Modifier.testTag("library_all_$key"), shape = Tokens.PillShape, scale = 1.04f) {
+            FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.testTag("library_all_$key").then(if (wantAt == titles.size) Modifier.focusRequester(back) else Modifier), shape = Tokens.PillShape, scale = 1.04f) {
                 Text(t("Show all"), Modifier.padding(horizontal = 14.dp, vertical = 6.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             }
         }
@@ -726,3 +769,8 @@ private fun ResumeRow(pid: Long, resume: List<Resume>, cardWidth: Dp, onHold: (R
         }
     }
 }
+
+/** Between a row's id and the card in it, in where the focus goes back to. */
+private const val BACK_SEP = '\u001F'
+
+private fun titleId(item: Any) = if (item is MovieEntity) "m${item.streamId}" else "s${(item as SeriesEntity).seriesId}"
