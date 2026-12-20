@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.59 — 2026-12-20
+
+### Added
+- **A separate APK for Android 5.1 and Fire OS 5** (`Dayi-Player-legacy.apk`): the same app without VLC (ExoPlayer only), for old boxes such as the first Fire TV Stick. It updates only to the legacy APK. Untested on real Fire OS 5 devices so far: reports welcome.
+
 ## 0.9.58 — 2026-12-20
 
 ### Fixed
