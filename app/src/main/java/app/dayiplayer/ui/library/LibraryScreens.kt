@@ -98,7 +98,12 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     }
     val sortNames = listOf(t("As listed"), t("Newest"), t("A–Z"), t("Rating"))
     val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusSoon(first) }
+    // The poster opened from here: coming back from its page, the focus returns to it (not to the first chip).
+    var backTo by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        if (backTo == null) focusSoon(first)
+        else { delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the poster is gone: the start
+    }
     Column(Modifier.fillMaxSize().testTag("library_all_screen")) {
         Column(Modifier.weight(1f).padding(horizontal = Tokens.SafeMargin).padding(top = Tokens.SafeMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -133,7 +138,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                     items(genres, key = { "g:$it" }) { g -> Chip(g, genre == g, "library_genre_$g") { genre = if (genre == g) null else g } }
                 }
             }
-            LibraryGrid(pid, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f))
+            LibraryGrid(pid, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null })
         }
         if (phone) PhoneBottomBar(if (series) PhoneTab.SERIES else PhoneTab.LIBRARY)
     }
@@ -143,6 +148,8 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
 @Composable
 internal fun LibraryGrid(
     pid: Long, series: Boolean, all: Boolean, category: String?, search: String, sort: Int, genre: String? = null, modifier: Modifier = Modifier,
+    /** The poster ("m<id>" / "s<id>") opened last: [backTo] is it while its page is open, and the focus goes back to it ([onRestored] once it has). */
+    backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
 ) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
@@ -162,6 +169,18 @@ internal fun LibraryGrid(
         val playlist = graph.playlists.get(pid) ?: return@LaunchedEffect
         filmDetails[id] = graph.library.movieDetails(playlist, id)
     }
+    val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
+    val back = remember { FocusRequester() }
+    val loaded = if (series) shows.itemSnapshotList.items.size else movies.itemSnapshotList.items.size
+    LaunchedEffect(backTo, if (series) shows.itemCount else movies.itemCount, loaded) {
+        val want = backTo ?: return@LaunchedEffect
+        val at = if (series) shows.itemSnapshotList.indexOfFirst { it != null && "s${it.seriesId}" == want }
+        else movies.itemSnapshotList.indexOfFirst { it != null && "m${it.streamId}" == want }
+        if (at < 0) return@LaunchedEffect // not loaded (yet)
+        if (gridState.layoutInfo.visibleItemsInfo.none { it.index == at }) gridState.scrollToItem(at)
+        focusSoon(back)
+        onRestored()
+    }
     fun focusOn(item: Any?) = { focused: Boolean -> if (focused) highlighted = item else if (highlighted == item) highlighted = null }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if ((if (series) shows.itemCount else movies.itemCount) == 0) {
@@ -172,6 +191,7 @@ internal fun LibraryGrid(
             LazyVerticalGrid(
                 // Posters stay shorter than the grid, so a highlighted one never needs to scroll itself into view.
                 columns = GridCells.Adaptive(if (phone) 104.dp else 130.dp),
+                state = gridState,
                 modifier = Modifier.weight(1f).testTag("library_grid"),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -180,14 +200,17 @@ internal fun LibraryGrid(
                 if (series) {
                     items(shows.itemCount, key = shows.itemKey { "s${it.seriesId}" }) { i ->
                         val s = shows[i]
-                        PosterCard(s?.name.orEmpty(), s?.cover, "library_item_$i", focusOn(s), newTag = s?.seriesId?.takeIf { it in newEpisodes }?.let { "library_new_$it" }) {
-                            s?.let { nav.push(Screen.SeriesDetails(pid, it.seriesId)) }
+                        PosterCard(s?.name.orEmpty(), s?.cover, "library_item_$i", focusOn(s), newTag = s?.seriesId?.takeIf { it in newEpisodes }?.let { "library_new_$it" },
+                            focusRequester = back.takeIf { s != null && backTo == "s${s.seriesId}" }) {
+                            s?.let { onOpen("s${it.seriesId}"); nav.push(Screen.SeriesDetails(pid, it.seriesId)) }
                         }
                     }
                 } else {
                     items(movies.itemCount, key = movies.itemKey { "m${it.streamId}" }) { i ->
                         val m = movies[i]
-                        PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m)) { m?.let { nav.push(Screen.MovieDetails(pid, it.streamId)) } }
+                        PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m), focusRequester = back.takeIf { m != null && backTo == "m${m.streamId}" }) {
+                            m?.let { onOpen("m${it.streamId}"); nav.push(Screen.MovieDetails(pid, it.streamId)) }
+                        }
                     }
                 }
             }
@@ -271,10 +294,11 @@ internal fun Chip(label: String, selected: Boolean, tag: String, modifier: Modif
 @Composable
 internal fun PosterCard(
     title: String, poster: String?, tag: String, onFocus: (Boolean) -> Unit = {}, newTag: String? = null, width: Dp? = null, rank: Int? = null, newLabel: String? = null,
+    focusRequester: FocusRequester? = null,
     onClick: () -> Unit,
 ) {
     FocusSurface(
-        onClick = onClick, modifier = (if (width != null) Modifier.width(width) else Modifier).testTag(tag).onFocusChanged { onFocus(it.hasFocus) },
+        onClick = onClick, modifier = (if (width != null) Modifier.width(width) else Modifier).testTag(tag).then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier).onFocusChanged { onFocus(it.hasFocus) },
         shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp), scale = 1.05f,
     ) {
         Column {
