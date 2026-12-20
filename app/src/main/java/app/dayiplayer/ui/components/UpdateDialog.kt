@@ -61,7 +61,7 @@ fun TelegramInviteDialog(onClose: () -> Unit) {
         ) {
             QrImage(TELEGRAM_URL, 200.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(t("Dayi Player was updated"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
+                Text(t("Join our Telegram channel"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
                 Text(t("For technical support, we are waiting for you on our Telegram channel. Scan the code with your phone."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
                 Text("t.me/firetvturk", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))
                 ActionButton(t("Close"), onClose, modifier = Modifier.focusRequester(ok), primary = true, tag = "telegram_close")
