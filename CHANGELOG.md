@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.62 — 2026-12-20
+
+### Fixed
+- **Older versions no longer jump to the Legacy build when updating**: the Legacy APK is now named `Dayi-Legacy-…` so versions before 0.9.59, which take the first `Dayi-Player-…` file, cannot pick it. If a box was moved to Legacy by mistake, install `Dayi-Player.apk` over it; settings stay.
+- **The Telegram invite also shows after updating from an older version** (it was counted as a new install).
+
 ## 0.9.61 — 2026-12-20
 
 ### Added
