@@ -67,8 +67,8 @@ class UpdateCheckerTest {
         val json = """
             {"tag_name":"v0.9.59","assets":[{"name":"Dayi-Player-0.9.59.apk","browser_download_url":"https://x/full.apk","size":2},
                        {"name":"Dayi-Player-0.9.59-lite.apk","browser_download_url":"https://x/lite.apk","size":1},
-                       {"name":"Dayi-Player-0.9.59-legacy.apk","browser_download_url":"https://x/legacy.apk","size":1},
-                       {"name":"Dayi-Player-legacy.apk","browser_download_url":"https://x/latest-legacy.apk","size":1}]}
+                       {"name":"Dayi-Legacy-0.9.59.apk","browser_download_url":"https://x/legacy.apk","size":1},
+                       {"name":"Dayi-Legacy.apk","browser_download_url":"https://x/latest-legacy.apk","size":1}]}
         """.trimIndent()
         assertEquals("https://x/legacy.apk", UpdateChecker.parseLatest(json, lite = true, legacy = true)!!.apkUrl)
         assertEquals("https://x/full.apk", UpdateChecker.parseLatest(json, lite = false, legacy = false)!!.apkUrl)

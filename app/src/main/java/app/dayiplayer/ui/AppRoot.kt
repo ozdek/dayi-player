@@ -99,7 +99,9 @@ fun AppRoot() {
         val seen = graph.settings.settings.first().seenVersion
         if (seen != version) {
             graph.settings.update { it.copy(seenVersion = version) }
-            if (seen != null && formFactor == FormFactor.TV) app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = true
+            // A build from before this setting existed has no seen_version, but it has playlists (or "set up later"): that is an update too.
+            val used = seen != null || graph.db.playlists().all().isNotEmpty() || graph.settings.settings.first().setupSkipped
+            if (used && formFactor == FormFactor.TV) app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = true
         }
     }
 
