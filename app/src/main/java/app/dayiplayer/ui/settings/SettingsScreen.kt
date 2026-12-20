@@ -1972,8 +1972,12 @@ private fun AboutHero() {
                     if (BuildConfig.PLAY) tf("Source code: %s", PROJECT_URL) else tf("Source code and updates: %s", PROJECT_URL),
                     style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
                 )
-                Caption("Telegram: t.me/firetvturk")
+                if (LocalFormFactor.current != FormFactor.TV) Caption("Telegram: t.me/firetvturk")
             }
+        }
+        // TV: OK on the line shows the channel's QR code (Fire TV has no browser).
+        if (LocalFormFactor.current == FormFactor.TV) {
+            NavRow("Telegram", { app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = true }, tag = "about_telegram", caption = "t.me/firetvturk")
         }
     }
 }
