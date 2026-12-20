@@ -93,6 +93,16 @@ fun AppRoot() {
         }
     }
 
+    // TV: after an update (not a first install), invite the viewer to the Telegram channel once.
+    LaunchedEffect(Unit) {
+        val version = app.dayiplayer.BuildConfig.VERSION_NAME
+        val seen = graph.settings.settings.first().seenVersion
+        if (seen != version) {
+            graph.settings.update { it.copy(seenVersion = version) }
+            if (seen != null && formFactor == FormFactor.TV) app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = true
+        }
+    }
+
     // Once a day: is there a newer Dayi Player on GitHub Releases?
     LaunchedEffect(Unit) {
         val s = graph.settings.settings.first()
@@ -220,7 +230,7 @@ fun AppRoot() {
                     graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { app.dayiplayer.data.Reports.send(appContext, graph.http, "crash", "") } }
                 }
             }
-            val dialogOpen = app.dayiplayer.ui.components.UpdatePrompt.release != null || pinRequest != null || settingsLocked || reminderDue != null || askProfile || crashOffer || restoreUri != null
+            val dialogOpen = app.dayiplayer.ui.components.UpdatePrompt.release != null || app.dayiplayer.ui.components.UpdatePrompt.telegramInvite || pinRequest != null || settingsLocked || reminderDue != null || askProfile || crashOffer || restoreUri != null
             // The dialog kept the focus away from the screen; when it closes, hand the focus back
             // (otherwise nothing is focused and the first key press is lost).
             val screensFocus = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -337,6 +347,9 @@ fun AppRoot() {
             }
             LaunchedEffect(goal) { if (goal != null) { kotlinx.coroutines.delay(8_000); goal = null } }
             goal?.let { app.dayiplayer.ui.player.Toast(it) }
+            if (app.dayiplayer.ui.components.UpdatePrompt.telegramInvite && app.dayiplayer.ui.components.UpdatePrompt.release == null) {
+                app.dayiplayer.ui.components.TelegramInviteDialog { app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = false }
+            }
             app.dayiplayer.ui.components.UpdatePrompt.release?.let { r -> app.dayiplayer.ui.components.UpdateDialog(r) { app.dayiplayer.ui.components.UpdatePrompt.release = null } }
             fun unlock(pin: String): Boolean {
                 if (!app.dayiplayer.data.Parental.matches(appSettings, pin)) return false

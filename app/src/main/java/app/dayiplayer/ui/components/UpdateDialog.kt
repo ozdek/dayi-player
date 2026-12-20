@@ -42,6 +42,32 @@ import kotlinx.coroutines.launch
 /** The update being offered, drawn by the app root over whatever screen is open. */
 object UpdatePrompt {
     var release by mutableStateOf<Release?>(null)
+    /** TV, after an update: the Telegram channel invitation with its QR code. */
+    var telegramInvite by mutableStateOf(false)
+}
+
+const val TELEGRAM_URL = "https://t.me/firetvturk"
+
+/** "Join our channel for technical support": a QR code to scan with a phone, shown once after each update. */
+@Composable
+fun TelegramInviteDialog(onClose: () -> Unit) {
+    androidx.activity.compose.BackHandler { onClose() }
+    val ok = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focusSoon(ok) }
+    Box(Modifier.fillMaxSize().background(Tokens.Scrim).testTag("telegram_invite").scrimDismiss(onClose), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier.width(720.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(28.dp),
+            horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            QrImage(TELEGRAM_URL, 200.dp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text(t("Dayi Player was updated"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
+                Text(t("For technical support, we are waiting for you on our Telegram channel. Scan the code with your phone."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
+                Text("t.me/firetvturk", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))
+                ActionButton(t("Close"), onClose, modifier = Modifier.focusRequester(ok), primary = true, tag = "telegram_close")
+            }
+        }
+    }
 }
 
 /** "Version X is available": Install downloads the APK and opens the installer; Later skips this version. */

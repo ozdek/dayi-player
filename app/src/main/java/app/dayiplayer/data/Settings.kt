@@ -323,6 +323,8 @@ data class AppSettings(
     val syncLastResult: String? = null,
     /** The version the viewer said "Later" to (not offered again; a newer one is). */
     val skippedUpdate: String? = null,
+    /** The app version that last ran here; a different one at start means the app was updated. */
+    val seenVersion: String? = null,
     val preferSurround: Boolean = false,
     /** Audio delay against the picture, ms (+ = sound later). */
     val audioOffsetMs: Int = 0,
@@ -670,6 +672,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SYNC_LAST_AT] = next.syncLastAt
             p.setOrRemove(SYNC_LAST_RESULT, next.syncLastResult)
             p.setOrRemove(SKIPPED_UPDATE, next.skippedUpdate)
+            p.setOrRemove(SEEN_VERSION, next.seenVersion)
             p[AUDIO_OFFSET] = next.audioOffsetMs
             p[PIP_ON_HOME] = next.pipOnHome
             p[BACKGROUND_PLAYBACK] = next.backgroundPlayback
@@ -876,6 +879,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         syncLastAt = p[SYNC_LAST_AT] ?: 0L,
         syncLastResult = p[SYNC_LAST_RESULT],
         skippedUpdate = p[SKIPPED_UPDATE],
+        seenVersion = p[SEEN_VERSION],
         audioOffsetMs = p[AUDIO_OFFSET] ?: 0,
         pipOnHome = p[PIP_ON_HOME] ?: false,
         backgroundPlayback = p[BACKGROUND_PLAYBACK] ?: false,
@@ -1083,7 +1087,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SYNC_LAST_AT = longPreferencesKey("sync_last_at")
         private val SYNC_LAST_RESULT = stringPreferencesKey("sync_last_result")
         /** Settings this device keeps to itself: never in a backup or a synced setup. */
-        fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check"
+        fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version"
         /** Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade step. */
         fun syncLocal(key: String) = deviceOnly(key) || key in SYNC_LOCAL
         private val SYNC_LOCAL = setOf(
@@ -1091,6 +1095,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             "defaults_version", "skipped_update",
         )
         private val SKIPPED_UPDATE = stringPreferencesKey("skipped_update")
+        private val SEEN_VERSION = stringPreferencesKey("seen_version")
         private val AUDIO_OFFSET = intPreferencesKey("audio_offset_ms")
         private val PIP_ON_HOME = booleanPreferencesKey("pip_on_home")
         private val BACKGROUND_PLAYBACK = booleanPreferencesKey("background_playback")
