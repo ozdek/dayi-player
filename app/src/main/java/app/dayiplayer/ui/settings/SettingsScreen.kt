@@ -1937,7 +1937,7 @@ private fun LegalText(text: String) = Text(text, style = TextStyle(color = Token
 
 /** Version plus which APK is installed (the full build bundles libVLC, the lite one doesn't); the names are not translated. */
 private fun aboutVersionLabel(): String =
-    BuildConfig.VERSION_NAME + (if (BuildConfig.VLC) " · VLC" else " · Lite")
+    BuildConfig.VERSION_NAME + (if (BuildConfig.VLC) " · VLC" else if (BuildConfig.LEGACY) " · Legacy" else " · Lite")
 
 /** About's header (design A): the app with its version and what it is, then who made it. */
 @Composable

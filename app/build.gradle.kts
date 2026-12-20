@@ -33,6 +33,7 @@ android {
         // Google Play builds leave them to Play, and also go without donation links and starting with the TV.
         buildConfigField("boolean", "SELF_UPDATE", (!project.hasProperty("fdroid") && !play).toString())
         buildConfigField("boolean", "PLAY", play.toString())
+        buildConfigField("boolean", "LEGACY", legacy.toString())
     }
     // The few spots where media3 1.8 (legacy) and 1.9 differ live in src/modern and src/legacy.
     sourceSets["main"].java.srcDir(if (legacy) "src/legacy/java" else "src/modern/java")
