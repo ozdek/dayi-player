@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.61 — 2026-12-20
+
+### Added
+- **Telegram invite on TV**: after each update the first start shows a QR code for our Telegram channel (t.me/firetvturk) for technical support. Settings → About has a Telegram line that shows the same code.
+
 ## 0.9.60 — 2026-12-20
 
 ### Changed
