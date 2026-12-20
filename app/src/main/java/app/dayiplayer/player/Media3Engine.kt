@@ -342,6 +342,7 @@ class Media3Engine(
             .clearOverrides()
             .setPreferredAudioLanguages(*listOfNotNull(s.preferredAudioLanguage).toTypedArray())
             .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !s.subtitlesForAll)
+            .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, silentAudio)
             .setPreferredTextLanguages(*listOfNotNull(s.preferredTextLanguage.takeIf { s.subtitlesForAll }).toTypedArray())
             .setSelectUndeterminedTextLanguage(s.subtitlesForAll)
             // Highest quality by default; "automatic" lets the stream drop to a lower one on a slow connection.
@@ -464,6 +465,7 @@ class Media3Engine(
         alternatives: List<String>, subtitle: ExternalSubtitle?, quick: Boolean,
     ) {
         main.removeCallbacks(retryRunnable)
+        silentAudio = false
         request = Request(
             workingUrl[channelKey]?.takeIf { StreamFallback.otherFormat(it) == url } ?: url, headers, userAgent, channelKey,
             originalUrl = url, startAtMs = startAtMs, drm = drm, manifestMime = manifestMime, alternatives = alternatives, subtitle = subtitle,
@@ -581,6 +583,12 @@ class Media3Engine(
     /** The box's own sound decoder failed: FFmpeg's from now on, for this run of the app (GitHub #88). */
     private var softwareAudio = false
 
+    /**
+     * Neither the box's sound decoder nor FFmpeg can open this stream's sound (report #40: LATM AAC in TS that no decoder
+     * takes): this channel plays its picture without sound instead of stopping. Cleared when another channel starts.
+     */
+    private var silentAudio = false
+
     /** The box's own video decoder froze the picture: the software one from now on, for this run of the app (report #240). */
     private var softwareVideo = false
     private val frozenPicture = FrozenPictureWatch()
@@ -603,6 +611,13 @@ class Media3Engine(
                 // channel again with the software decoder, as "Prefer software audio decoder" would.
                 softwareAudio = true
                 app.dayiplayer.data.EventLog.note("Player", "Sound decoder failed (${(error as androidx.media3.exoplayer.ExoPlaybackException).rendererFormat?.sampleMimeType}): software audio from now on")
+                rebuildAndResume()
+                return
+            }
+            audioDecoderFailed(error) && (softwareAudio || settings.preferSoftwareAudio) && !silentAudio -> {
+                // The software decoder could not open the sound either: a picture without sound beats no picture.
+                silentAudio = true
+                app.dayiplayer.data.EventLog.note("Player", "No decoder can play this sound (${(error as androidx.media3.exoplayer.ExoPlaybackException).rendererFormat?.sampleMimeType}): playing without sound")
                 rebuildAndResume()
                 return
             }
