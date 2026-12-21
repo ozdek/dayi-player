@@ -90,6 +90,8 @@ object Recordings {
 
     /** The recorders at work, so Stop can cut a read that is waiting for data that never comes. */
     internal val active: MutableMap<Long, StreamRecorder> = java.util.concurrent.ConcurrentHashMap()
+    /** Recordings whose worker is running in this process now. A "recording" row not in it was cut short. */
+    internal val running: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /** Queued downloads run one after another: providers often allow a single connection at a time. */
     private const val DOWNLOAD_QUEUE = "downloads"
@@ -131,19 +133,41 @@ object Recordings {
         return c.timeInMillis
     }
 
-    /** The status a stopped recording ends in: a recording keeps what it has, a download stopped halfway isn't done. */
-    private fun stoppedStatus(r: RecordingEntity) = if (r.status == RecordingStatus.RECORDING && r.bytes > 0 && r.url == null) RecordingStatus.DONE else RecordingStatus.CANCELLED
-
     /** Stops a recording that is running (the file is kept) or calls off one still to come. */
     suspend fun stop(context: Context, id: Long) {
         val graph = (context.applicationContext as DayiPlayerApp).graph
         val r = graph.db.recordings().get(id) ?: return
-        stopping += id // a queued download ends at its next progress (cancelling its work would cancel the rest of the queue)
+        if (r.status == RecordingStatus.SCHEDULED) graph.db.recordings().setStatus(id, RecordingStatus.CANCELLED)
+        // A run cut short (the app was closed) has no worker to end the row: without this it would say Recording for ever.
+        val cutShort = r.status == RecordingStatus.RECORDING && id !in running
+        if (!cutShort) stopping += id // a queued download ends at its next progress (cancelling its work would cancel the rest of the queue)
         active[id]?.abort()
         WorkManager.getInstance(context).cancelUniqueWork(workName(id))
-        // Settled here too: a worker that is stuck, or gone (the app was killed), would leave it "recording" for ever.
-        if (r.status == RecordingStatus.SCHEDULED || r.status == RecordingStatus.RECORDING) graph.db.recordings().setStatus(id, stoppedStatus(r))
+        if (cutShort) endCutShort(graph.db.recordings(), r, r.path?.let(::File), RecordingStatus.CANCELLED)
     }
+
+    /**
+     * Ends a recording whose run was cut short (the system closed the app, an update, a restart): it keeps what
+     * [file] holds; with nothing saved (or a download only partly saved) it ends as [empty], failed for [why].
+     */
+    internal suspend fun endCutShort(dao: app.dayiplayer.data.db.RecordingDao, r: RecordingEntity, file: File?, empty: String, why: String? = null) {
+        val bytes = file?.takeIf { it.isFile }?.length() ?: 0L
+        dao.setFile(r.id, file?.takeIf { it.isFile }?.path ?: r.path, bytes)
+        if (bytes > 0 && r.url == null) dao.setStatus(r.id, RecordingStatus.DONE)
+        else dao.setStatus(r.id, empty, if (empty == RecordingStatus.FAILED) why ?: t("Recording failed") else null)
+    }
+
+    /**
+     * Readies the MPEG-TS file of a recording cut short to go on: the last write may have stopped inside a 188-byte
+     * packet, so the file is cut back to a multiple of 188 bytes, which drops that partial packet. Returns the bytes it keeps.
+     */
+    internal fun trimToPackets(file: File): Long {
+        val keep = file.length() / TS_PACKET * TS_PACKET
+        java.io.RandomAccessFile(file, "rw").use { it.setLength(keep) }
+        return keep
+    }
+
+    private const val TS_PACKET = 188L
 
     /** Removes a recording and its file (a running one is stopped first). */
     suspend fun delete(context: Context, id: Long) {
@@ -152,7 +176,11 @@ object Recordings {
         stopping += id
         active[id]?.abort()
         WorkManager.getInstance(context).cancelUniqueWork(workName(id))
-        r.path?.let { runCatching { File(it).delete() } }
+        r.path?.let { path ->
+            // A recording kept as a folder is listed by its master list: the folder goes with it.
+            val file = File(path)
+            runCatching { if (file.name == StreamRecorder.LIST) file.parentFile?.deleteRecursively() else file.delete() }
+        }
         graph.db.recordings().delete(id)
     }
 
@@ -179,10 +207,34 @@ object Recordings {
 
     fun workName(id: Long) = "record:$id"
 
-    /** "News at Ten 2026-11-20 21-00" → a file name that every file system accepts. */
+    /**
+     * "News - News at Ten - 2026-11-20 21-00 (42)" → a file name that every file system accepts. The row's id makes it
+     * the recording's own (two recordings in one minute, or a season's episodes all starting at once, would share one
+     * file); a long channel and title are cut, by UTF-8 bytes as file systems count them, to leave the date and id whole.
+     * The channel (a series' name for an episode) is cut first, so the title or episode still shows.
+     */
     internal fun fileName(r: RecordingEntity): String {
         val date = SimpleDateFormat("yyyy-MM-dd HH-mm", Locale.ROOT).format(Date(r.startMs))
-        return "${r.channelName} - ${r.title} - $date".replace(Regex("""[\\/:*?"<>|\u0000-\u001F]"""), "_").take(120).trim()
+        val end = " - $date (${r.id})"
+        val head = "${cutToBytes(r.channelName, CHANNEL_BYTES).trim()} - ${r.title}".replace(Regex("""[\\/:*?"<>|\u0000-\u001F]"""), "_")
+        return cutToBytes(head, NAME_BYTES - end.toByteArray(Charsets.UTF_8).size).trim() + end
+    }
+
+    /** The longest name, leaving room for the extension within the 255 bytes file systems allow. */
+    private const val NAME_BYTES = 240
+    private const val CHANNEL_BYTES = 80
+
+    /** The start of [text] that fits in [max] UTF-8 bytes, never cutting a character (or a surrogate pair) in two. */
+    private fun cutToBytes(text: String, max: Int): String {
+        var bytes = 0
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            bytes += when { cp < 0x80 -> 1; cp < 0x800 -> 2; cp < 0x10000 -> 3; else -> 4 }
+            if (bytes > max) break
+            i += Character.charCount(cp)
+        }
+        return text.substring(0, i)
     }
 }
 
@@ -193,19 +245,46 @@ internal class StoppedByViewer : Exception()
 class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
+        val id = inputData.getLong(KEY_ID, -1)
+        // Its worker is still running here (stopped by the system but not yet out of a blocking read): it is left to it.
+        if (!Recordings.running.add(id)) return Result.success()
+        try {
+            return record(id)
+        } finally {
+            Recordings.running -= id
+        }
+    }
+
+    private suspend fun record(id: Long): Result {
         val graph = (applicationContext as DayiPlayerApp).graph
         val dao = graph.db.recordings()
-        val id = inputData.getLong(KEY_ID, -1)
         val r = dao.get(id) ?: return Result.success()
-        if (r.status != RecordingStatus.SCHEDULED) return Result.success()
+        // Still "recording": the run was cut short (the system closed the app, an update, a restart) and WorkManager runs it again.
+        // A recording goes on in the same file; a download starts over (a partly saved film is of no use).
+        val resuming = r.status == RecordingStatus.RECORDING && r.url == null
+        if (r.status != RecordingStatus.SCHEDULED && r.status != RecordingStatus.RECORDING) return Result.success()
+        val earlier = if (resuming) earlierFile(r, graph.settings.settings.first().recordingFolder) else null
+        // Over by now, or an .mp4 (fMP4 can't simply be added to): it ends with what was saved.
+        if (resuming && (System.currentTimeMillis() >= r.stopMs || (earlier != null && earlier.extension != "ts"))) {
+            Recordings.endCutShort(dao, r, earlier, RecordingStatus.FAILED)
+            return Result.success()
+        }
+        // What the run cut short saved stays; the rest is added after it. A file that can't be written to now
+        // (a read-only or remounted drive) ends the recording with what was saved.
+        val before = if (earlier == null) 0L else runCatching { Recordings.trimToPackets(earlier) }.getOrElse {
+            Recordings.endCutShort(dao, r, earlier, RecordingStatus.FAILED)
+            return Result.success()
+        }
         // A download (a film's or an episode's own link) has no channel and no end time.
         val download = r.url
+        // It can't go on: a recording cut short still keeps what it saved.
+        val fail: suspend (String) -> Unit = { why -> if (resuming) Recordings.endCutShort(dao, r, earlier, RecordingStatus.FAILED, why) else dao.setStatus(id, RecordingStatus.FAILED, why) }
         val channel = if (download != null) null else {
-            if (System.currentTimeMillis() >= r.stopMs) { dao.setStatus(id, RecordingStatus.FAILED, t("The programme was over before the recording could start")); return Result.success() }
+            if (System.currentTimeMillis() >= r.stopMs) { fail(t("The programme was over before the recording could start")); return Result.success() }
             val c = graph.db.channels().byKey(r.playlistId, r.stableKey)
-                ?: run { dao.setStatus(id, RecordingStatus.FAILED, t("The channel is no longer in the playlist")); return Result.success() }
+                ?: run { fail(t("The channel is no longer in the playlist")); return Result.success() }
             if (app.dayiplayer.player.DrmSupport.unrecordable(c)) {
-                dao.setStatus(id, RecordingStatus.FAILED, t("Protected (DRM) and DASH channels can't be recorded"))
+                fail(t("Protected (DRM) and DASH channels can't be recorded"))
                 return Result.success()
             }
             c
@@ -215,22 +294,38 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
         runCatching { setForeground(foregroundInfo(r)) } // without it the system may stop long recordings
         dao.setStatus(id, RecordingStatus.RECORDING)
         val dir = Recordings.folder(applicationContext, settings.recordingFolder)
-        var file: File? = null
-        var bytes = 0L
+        var file: File? = earlier
+        var bytes = before
         var lastSaved = 0L
         try {
-            val open = { ext: String -> File(dir, "${Recordings.fileName(r)}.$ext").also { file = it }.outputStream().buffered(256 * 1024) }
+            val open = { ext: String ->
+                if (earlier != null) {
+                    if (ext != "ts") throw java.io.IOException(t("Recording failed")) // the channel changed format: what was saved stays
+                    java.io.FileOutputStream(earlier, true).buffered(256 * 1024)
+                } else {
+                    File(dir, "${Recordings.fileName(r)}.$ext").also { file = it }.outputStream().buffered(256 * 1024)
+                }
+            }
+            // A new folder (never one already there: it is deleted whole with the recording).
+            val openMaster = {
+                // Going on in a .ts file cut short: picture and sound in a folder can't be added to it, so what was saved stays.
+                if (earlier != null) throw java.io.IOException(t("Recording failed"))
+                val name = Recordings.fileName(r)
+                val folder = generateSequence(1) { it + 1 }.map { File(dir, if (it == 1) name else "$name ($it)") }.first { !it.exists() }
+                if (!folder.mkdirs()) throw java.io.IOException("Can't create ${folder.path}")
+                File(folder, StreamRecorder.LIST).also { file = it }
+            }
             val onProgress = { total: Long ->
+                bytes = before + total // first: what was just written counts when the viewer stops it
                 if (id in Recordings.stopping) throw StoppedByViewer()
-                bytes = total
                 val now = System.currentTimeMillis()
-                if (now - lastSaved > 5_000) { lastSaved = now; kotlinx.coroutines.runBlocking { dao.setFile(id, file?.path, total) } }
+                if (now - lastSaved > 5_000) { lastSaved = now; kotlinx.coroutines.runBlocking { dao.setFile(id, file?.path, bytes) } }
             }
             val recorder = StreamRecorder(graph.http)
             Recordings.active[id] = recorder
             if (id in Recordings.stopping) throw StoppedByViewer()
-            bytes = if (download != null) {
-                recorder.download(download, playlist?.userAgent ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent, emptyMap(), open, onProgress)
+            bytes = before + if (download != null) {
+                recorder.download(download, playlist?.userAgent ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent, emptyMap(), open, openMaster, onProgress)
             } else {
                 recorder.record(
                     url = channel!!.streamUrl,
@@ -238,6 +333,7 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
                     headers = channel.requestHeaders(),
                     untilMs = r.stopMs,
                     open = open,
+                    openMaster = openMaster,
                     onProgress = onProgress,
                 )
             }
@@ -262,6 +358,13 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
             Recordings.active.remove(id)
         }
         return Result.success()
+    }
+
+    /** The file a recording cut short was saving to: its stored path, or (cut short before that was saved) its usual name. */
+    private fun earlierFile(r: RecordingEntity, folder: String?): File? {
+        r.path?.let { return File(it).takeIf { f -> f.isFile } }
+        val dir = Recordings.folder(applicationContext, folder)
+        return listOf("ts", "mp4").map { File(dir, "${Recordings.fileName(r)}.$it") }.firstOrNull { it.isFile }
     }
 
     private fun foregroundInfo(r: RecordingEntity): ForegroundInfo {

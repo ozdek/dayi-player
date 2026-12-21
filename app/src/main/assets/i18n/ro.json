@@ -1086,5 +1086,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "Rezoluția, cadrele pe secundă și formatul sunetului lângă numele canalului.",
 "Episode %d": "Episodul %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Trece televizorul pe frecvența fiecărui canal (50 Hz pentru 25 sau 50 fps, 60 Hz pentru 30 sau 60 fps), ceea ce elimină sacadarea; ecranul poate clipi la comutare.",
-"Solid black info bar": "Bară de informații complet neagră"
+"Solid black info bar": "Bară de informații complet neagră",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "Prea multe coduri greșite. Așteptați %d s, apoi introduceți codul nou afișat pe televizor.",
+"Surround": "Surround",
+"Full stereo": "Stereo complet",
+"Rear speakers (%d%% of front level)": "Difuzoare spate (%d%% din nivelul celor din față)",
+"Show Radar": "Afișează Radar",
+"Restart a channel stuck loading after": "Repornește un canal blocat la încărcare după"
 }

@@ -31,6 +31,7 @@ import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import androidx.media3.ui.PlayerView
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.StereoUpmixMode
 import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -89,6 +90,7 @@ class Media3Engine(
 
     /** Sound against picture, µs (+ = sound later); read by the audio sink on the playback thread. */
     @Volatile private var audioOffsetUs: Long = settings.audioOffsetMs * 1_000L
+    @Volatile private var rearSpeakerPercent = settings.rearSpeakerPercent
     private var surroundChecked = false
     private var subtitlesChecked = false
     /** The channel's tracks as last written to the log: each change once (a report shows what played). */
@@ -98,12 +100,15 @@ class Media3Engine(
     private var bufferedLink: String? = null
     private var bufferedLocal: String? = null
     private var unbufferable: String? = null
+    /** The rewind buffer is taking a channel in (it holds a connection to the provider). */
+    internal val rewindBufferAlive: Boolean get() = liveBuffer?.alive == true
     /** An HLS link that listed no sound: started again reading the stream itself instead of trusting its playlist. */
     private var hlsReadStream: String? = null
     private val bufferScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
 
     /** Reddit (Mi Box S): MPEG-TS streams don't state their frame rate, so "Match refresh rate" measures it. */
     private val frameRateMeter = FrameRateMeter()
+    private val tunnelledRate = FrameCountRate()
 
     /** "Select surround audio track by default": once per channel, switch to a 5.1/7.1 track if there is one. */
     private fun preferSurround(tracks: Tracks) {
@@ -171,6 +176,7 @@ class Media3Engine(
     internal fun gaveUp(issue: PlaybackIssue, detail: String?) {
         handingOver = true // set before stop(): its idle event must not hide the spinner
         player.stop() // a stalled stream still holds the account's connection
+        dropBuffer() // and so does the rewind buffer; "Try again" takes the channel in afresh
         when {
             onGiveUp?.invoke(issue, detail) != true -> showIssue(issue, detail)
             handingOver -> _state.update { it.copy(isBuffering = true, retrying = 0, notice = null) } // not answered at once: still looking
@@ -194,9 +200,9 @@ class Media3Engine(
                 if (reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, buffering, p.currentPosition)) {
                     app.dayiplayer.data.EventLog.note("Player", if (buffering) "Stuck loading for 20 s (retry ${reconnector.attempt})" else "Picture stuck for 10 s (retry ${reconnector.attempt})")
                 }
-                // Tunnelled video keeps no frame counts; a software decoder already in use has nothing to fall back to.
+                // Tunnelled video shows frames the app can't check for a frozen picture; a software decoder in use has nothing to fall back to.
                 val video = p.videoFormat
-                if (video != null && !softwareVideo && !settings.preferSoftwareDecoder && !(settings.tunneling && !settings.videoTextureView)) {
+                if (video != null && !softwareVideo && !settings.preferSoftwareDecoder && !settings.useTunneling) {
                     val shown = p.videoDecoderCounters?.let { it.ensureUpdated(); it.renderedOutputBufferCount.toLong() }
                     if (shown != null && frozenPicture.onSample(SystemClock.elapsedRealtime(), p.isPlaying, shown, p.currentPosition)) {
                         softwareVideo = true
@@ -205,6 +211,11 @@ class Media3Engine(
                     }
                 }
                 if (p.isPlaying) noteWatch(force = false)
+                // Tunnelled frames never reach frameRateMeter: count them instead, for "Match refresh rate".
+                if (video != null && settings.useTunneling && settings.matchRefreshRate && video.frameRate <= 0 && _state.value.frameRate == null) {
+                    val shown = p.videoDecoderCounters?.let { it.ensureUpdated(); it.renderedOutputBufferCount.toLong() }
+                    if (shown != null) tunnelledRate.onSample(SystemClock.elapsedRealtime(), p.isPlaying, shown)?.let { fps -> _state.update { it.copy(frameRate = fps) } }
+                }
             }
             main.postDelayed(this, 1_000)
         }
@@ -233,7 +244,7 @@ class Media3Engine(
                     if (!it.played) {
                         // The settings that change what is heard, for a report on a silent channel (TOX3 reports).
                         val how = listOfNotNull(
-                            if (settings.liveRewind) "rewind" else null, if ((settings.tunneling && !settings.videoTextureView)) "tunneling" else null,
+                            if (settings.liveRewind) "rewind" else null, if (settings.useTunneling) "tunneling" else null,
                             if (settings.audioPassthrough) null else "passthrough off", if (settings.preferSoftwareAudio) "software audio" else null,
                             if (settings.matchRefreshRate) "refresh rate match" else null,
                         ).joinToString(", ")
@@ -329,6 +340,7 @@ class Media3Engine(
         private set
 
     init {
+        watchdog.bufferingLimitMs = settings.stuckRestartSec * 1_000L
         applyPreferences(settings)
         main.post(tick)
     }
@@ -337,9 +349,9 @@ class Media3Engine(
      * "For all channels" choices: the preferred audio language, and subtitles on (with a language)
      * or off. Per-channel picks are overrides that a channel change clears again.
      */
-    private fun applyPreferences(s: AppSettings) {
+    private fun applyPreferences(s: AppSettings, keepOverrides: Boolean = false) {
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
-            .clearOverrides()
+            .apply { if (!keepOverrides) clearOverrides() }
             .setPreferredAudioLanguages(*listOfNotNull(s.preferredAudioLanguage).toTypedArray())
             .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !s.subtitlesForAll)
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, silentAudio)
@@ -350,29 +362,33 @@ class Media3Engine(
             .build()
     }
 
+    // Hardware tunneling bypasses PCM processing, so it is off while the stereo upmix is on (the setting itself is kept).
+    private val AppSettings.useTunneling get() = tunneling && !videoTextureView && !stereoUpmix
+
     private fun buildPlayer(s: AppSettings): ExoPlayer {
         val renderers = object : DefaultRenderersFactory(context) {
             // Audio sync: the picture follows the audio clock, so shifting the reported clock shifts sound against picture.
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink? {
-                val sink = if (s.audioPassthrough) {
-                    // What the stock factory builds (the device's passthrough abilities), plus the level tap for the radio visualiser.
-                    // The device is asked about its sound formats only for streams that can be passed through (SelectiveAudioOutputProvider).
-                    androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(context)
-                        .selectiveOutput(context)
-                        .setEnableFloatOutput(enableFloatOutput)
-                        .enablePlaybackParams(enableAudioOutputPlaybackParams)
-                        .setAudioProcessors(arrayOf<androidx.media3.common.audio.AudioProcessor>(AudioLevelProcessor()))
-                        .build()
+                // The device's passthrough abilities (without a Context the sink claims PCM only, forcing Dolby/DTS decoding).
+                // It is asked about its sound formats only for streams that can be passed through (SelectiveAudioOutputProvider).
+                @Suppress("DEPRECATION")
+                val builder = if (s.audioPassthrough) {
+                    DefaultAudioSink.Builder(context).selectiveOutput(context)
                 } else {
                     // "Audio passthrough" off: the sink claims plain stereo PCM only, so Dolby/DTS are decoded here (FFmpeg if need be).
-                    @Suppress("DEPRECATION")
-                    androidx.media3.exoplayer.audio.DefaultAudioSink.Builder()
+                    DefaultAudioSink.Builder()
                         .setAudioCapabilities(androidx.media3.exoplayer.audio.AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES)
-                        .setEnableFloatOutput(enableFloatOutput)
-                        .enablePlaybackParams(enableAudioOutputPlaybackParams)
-                        .setAudioProcessors(arrayOf<androidx.media3.common.audio.AudioProcessor>(AudioLevelProcessor())) // feeds the radio visualiser
-                        .build()
                 }
+                val processors = ArrayList<androidx.media3.common.audio.AudioProcessor>()
+                if (s.stereoUpmix) {
+                    val fullStereo = s.stereoUpmixMode == StereoUpmixMode.FULL_STEREO
+                    processors += StereoUpmix(fullStereo, { rearSpeakerPercent }) { rate -> supportsPcm51(context, rate) }
+                }
+                processors += AudioLevelProcessor() // feeds the radio visualiser
+                val sink = builder.setEnableFloatOutput(enableFloatOutput)
+                    .enablePlaybackParams(enableAudioOutputPlaybackParams)
+                    .setAudioProcessors(processors.toTypedArray())
+                    .build()
                 return object : ForwardingAudioSink(sink) {
                     override fun getCurrentPositionUs(sourceEnded: Boolean): Long {
                         return shiftAudioClock(super.getCurrentPositionUs(sourceEnded), audioOffsetUs)
@@ -388,10 +404,14 @@ class Media3Engine(
         val preset = s.bufferPreset
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(preset.minMs, preset.maxMs, preset.startMs, preset.restartMs)
-            .setPrioritizeTimeOverSizeThresholds(true)
+            // At most a quarter of the heap, and that limit wins over time: a film downloads faster than it plays, and the
+            // time-first buffer (~144 MB) filled a Fire TV's 384 MB heap while a film played (reports 280, 291). Playback
+            // starts once the limit is reached, so nothing waits for time that no longer fits.
+            .setTargetBufferBytes(bufferLimitBytes(Runtime.getRuntime().maxMemory()))
+            .setPrioritizeTimeOverSizeThresholds(false)
             .build()
         val trackSelector = DefaultTrackSelector(context).apply {
-            setParameters(buildUponParameters().setTunnelingEnabled((s.tunneling && !s.videoTextureView))) // tunnelling needs a SurfaceView
+            setParameters(buildUponParameters().setTunnelingEnabled(s.useTunneling)) // tunnelling needs a SurfaceView
         }
         return ExoPlayer.Builder(context, renderers)
             .setLoadControl(loadControl)
@@ -444,6 +464,7 @@ class Media3Engine(
             newSettings.preferSoftwareDecoder != settings.preferSoftwareDecoder ||
             newSettings.preferSoftwareAudio != settings.preferSoftwareAudio ||
             newSettings.audioPassthrough != settings.audioPassthrough ||
+            newSettings.stereoUpmixMode != settings.stereoUpmixMode ||
             newSettings.tunneling != settings.tunneling ||
             newSettings.videoTextureView != settings.videoTextureView ||
             newSettings.compatVideo != settings.compatVideo
@@ -452,10 +473,13 @@ class Media3Engine(
             newSettings.preferredTextLanguage != settings.preferredTextLanguage ||
             newSettings.highestQuality != settings.highestQuality
         audioOffsetUs = newSettings.audioOffsetMs * 1_000L
+        watchdog.bufferingLimitMs = newSettings.stuckRestartSec * 1_000L
+        rearSpeakerPercent = newSettings.rearSpeakerPercent
         settings = newSettings
         player.videoChangeFrameRateStrategy = frameRateStrategy(newSettings)
         if (!needsRebuild) {
-            if (prefsChanged) applyPreferences(newSettings)
+            // Keeps this channel's own picks: a subtitle chosen "for all channels" reset its sound track to the first (GitHub #137).
+            if (prefsChanged) applyPreferences(newSettings, keepOverrides = true)
             return
         }
         player.removeListener(listener)
@@ -486,6 +510,7 @@ class Media3Engine(
         subtitlesChecked = false
         tracksNoted = null
         frameRateMeter.reset()
+        tunnelledRate.reset()
         if (player.playbackParameters.speed != 1f) player.setPlaybackSpeed(1f) // a film's speed never carries over
         _state.value = PlaybackState(channelKey = channelKey, isBuffering = true)
         dropBurst.reset()
@@ -537,6 +562,8 @@ class Media3Engine(
         }
         // Rewind live TV: an ordinary live link plays from the buffer once it has a few seconds (else as usual).
         val local = if (bufferable(r)) bufferedLocal?.takeIf { bufferedLink == r.url && liveBuffer?.alive == true } ?: run { startBuffer(r); return } else null
+        // What plays now isn't buffered (an archive, a film, DRM): the buffer of the channel before it lets go of its connection.
+        if (local == null) dropBuffer()
         val item = MediaItem.Builder()
             .setUri(local ?: r.url)
             .setMimeType(if (local != null) androidx.media3.common.MimeTypes.APPLICATION_M3U8 else r.forcedMime ?: r.manifestMime ?: StreamType.mimeFromUrl(r.url))
@@ -577,6 +604,14 @@ class Media3Engine(
     private fun bufferable(r: Request): Boolean = settings.liveRewind && !isFilm() && r.drm == null && unbufferable != r.url &&
         r.manifestMime != androidx.media3.common.MimeTypes.APPLICATION_MPD && (r.url.startsWith("http://") || r.url.startsWith("https://")) &&
         !r.url.substringBefore('?').endsWith(".mpd") && UdpProxy.rewrite(r.url, settings.udpProxy) == r.url
+
+    /** The rewind buffer stops downloading and forgets what it kept: one-connection accounts need the connection back. */
+    private fun dropBuffer() {
+        if (bufferedLink == null && liveBuffer?.alive != true) return
+        liveBuffer?.clear()
+        bufferedLink = null
+        bufferedLocal = null
+    }
 
     private fun startBuffer(r: Request) {
         val window = settings.liveRewindMinutes * 60_000L
@@ -701,7 +736,9 @@ class Media3Engine(
             request = r.copy(url = r.originalUrl, forcedMime = null)
         }
         // The deepest cause says where it failed ("Failed to connect to host:port"): a report alone showed no more than the code.
-        val cause = generateSequence(error.cause) { it.cause }.lastOrNull()?.let { " — " + app.dayiplayer.data.Logs.clean(it.message ?: it.javaClass.simpleName) }.orEmpty()
+        // No message: the full class name and where it was thrown, which a shrunk build's mapping can look up ("l" alone, in
+        // reports 239–289, and a bare IllegalArgumentException starting films, report 280, couldn't be).
+        val cause = generateSequence(error.cause) { it.cause }.lastOrNull()?.let { " — " + app.dayiplayer.data.Logs.clean(it.message ?: "${it.javaClass.name} at ${it.stackTrace.firstOrNull()}") }.orEmpty()
         val what = "${app.dayiplayer.data.Logs.archiveForm(r.url)}: ${status?.let { "HTTP $it" } ?: error.errorCodeName} (${issue.name}), played=${r.played}$cause"
         // A stream Dayi Player can't decode is Dayi Player's to fix; dead channels and busy accounts are the provider's.
         if (issue == PlaybackIssue.UNSUPPORTED_FORMAT) app.dayiplayer.data.EventLog.problem("Player", what) else app.dayiplayer.data.EventLog.note("Player", what)
@@ -815,7 +852,9 @@ class Media3Engine(
     override fun seekTo(positionMs: Long) {
         val info = seekInfo() ?: return
         val target = positionMs.coerceIn(0, info.durationMs)
-        if (archiveSpan != null) app.dayiplayer.data.EventLog.note("Player", "Archive seek ${info.positionMs / 1000}s → ${target / 1000}s of ${info.durationMs / 1000}s")
+        // GitHub #105 (RWKomov): something sends an archive back to its start seconds after a jump; the report names the caller.
+        val caller = if (target < 1_000 && info.positionMs > 10_000) " from " + Throwable().stackTrace.drop(1).take(4).joinToString(" < ") { "${it.className}.${it.methodName}:${it.lineNumber}" } else ""
+        if (archiveSpan != null) app.dayiplayer.data.EventLog.note("Player", "Archive seek ${info.positionMs / 1000}s → ${target / 1000}s of ${info.durationMs / 1000}s$caller")
         // Forward into the live end of a rewind window: back to the live edge (going back always goes back, even in a short window).
         val toEdge = info.live && target >= info.durationMs - LIVE_EDGE_MS && target > info.positionMs
         if (info.live) rewound = !toEdge
@@ -861,8 +900,8 @@ class Media3Engine(
         if (option == null) {
             builder.clearOverridesOfType(C.TRACK_TYPE_VIDEO)
         } else {
-            val group = player.currentTracks.groups.getOrNull(option.groupIndex) ?: return
-            builder.setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, option.trackIndex.takeIf { it < group.length } ?: return))
+            val (group, index) = findTrack(option, C.TRACK_TYPE_VIDEO) ?: return
+            builder.setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, index))
         }
         player.trackSelectionParameters = builder.build()
         restartIfTunneled()
@@ -968,10 +1007,10 @@ class Media3Engine(
     }
 
     private fun applyAudio(option: TrackOption) {
-        val group = player.currentTracks.groups.getOrNull(option.groupIndex) ?: return
+        val (group, index) = findTrack(option, C.TRACK_TYPE_AUDIO) ?: return
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, false)
-            .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, option.trackIndex.takeIf { it < group.length } ?: return))
+            .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, index))
             .build()
         restartIfTunneled()
     }
@@ -981,7 +1020,7 @@ class Media3Engine(
      * (Reddit). The stream restarts where it was, keeping the track just chosen (a channel change is what clears it).
      */
     private fun restartIfTunneled() {
-        if ((settings.tunneling && !settings.videoTextureView) && request != null) main.post { startCurrent(keepPlace = true) }
+        if (settings.useTunneling && request != null) main.post { startCurrent(keepPlace = true) }
     }
 
     override fun selectText(option: TrackOption?) {
@@ -1012,9 +1051,9 @@ class Media3Engine(
         if (option == null) {
             builder.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
         } else {
-            val group = player.currentTracks.groups.getOrNull(option.groupIndex) ?: return
+            val (group, index) = findTrack(option, C.TRACK_TYPE_TEXT) ?: return
             builder.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-                .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, option.trackIndex.takeIf { it < group.length } ?: return))
+                .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, index))
         }
         player.trackSelectionParameters = builder.build()
     }
@@ -1040,10 +1079,37 @@ class Media3Engine(
                     ).joinToString(" · ").ifBlank { "Track ${out.size + 1}" }
                     else -> name
                 }
-                out += TrackOption(gi, ti, label, group.isTrackSelected(ti), f.language)
+                out += TrackOption(gi, ti, label, group.isTrackSelected(ti), f.language, trackKey(f))
             }
         }
         return out
+    }
+
+    /** Identity of a track format, used to re-find it after the track list changed. */
+    private fun trackKey(f: Format): String =
+        listOf(f.sampleMimeType, f.codecs, f.language, f.label).joinToString("|") { it ?: "" }
+
+    /**
+     * Resolve a picker entry against the *current* tracks. The entry may be old
+     * (the list was read when the dialog opened, and tracks come and go as a
+     * live stream is parsed), so the positional index is only trusted when it
+     * still points at the same format; otherwise the format is searched for.
+     */
+    private fun findTrack(option: TrackOption, type: Int): Pair<Tracks.Group, Int>? {
+        val groups = player.currentTracks.groups
+        val direct = groups.getOrNull(option.groupIndex)
+        if (direct != null && direct.type == type && option.trackIndex < direct.length &&
+            trackKey(direct.getTrackFormat(option.trackIndex)) == option.formatKey
+        ) {
+            return direct to option.trackIndex
+        }
+        for (group in groups) {
+            if (group.type != type) continue
+            for (index in 0 until group.length) {
+                if (trackKey(group.getTrackFormat(index)) == option.formatKey) return group to index
+            }
+        }
+        return null
     }
 
     private fun Tracks.selectedFormat(type: Int): Format? {
@@ -1054,14 +1120,6 @@ class Media3Engine(
         return null
     }
 
-    private fun httpStatus(error: PlaybackException): Int? {
-        var t: Throwable? = error
-        while (t != null) {
-            if (t is androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) return t.responseCode
-            t = t.cause
-        }
-        return null
-    }
 
     companion object {
         private const val LIVE_REJOIN_MS = 30_000L
@@ -1144,6 +1202,22 @@ internal fun archiveIgnored(
     return sealed && windowMs < (programmeEndMs - programmeStartMs) / 4
 }
 
+/** The player's buffer limit for a heap of [heapMax] bytes: a quarter of it, between 16 MB and Media3's own ~144 MB. */
+internal fun bufferLimitBytes(heapMax: Long): Int = (heapMax / 4).coerceIn(16L shl 20, 144L shl 20).toInt()
+
+/** The HTTP status behind a playback error, if the server gave one. */
+internal fun httpStatus(error: Throwable): Int? {
+    var t: Throwable? = error
+    while (t != null) {
+        if (t is androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) return t.responseCode
+        // OkHttp turns a panel's 407 (its connection limit) into an error before there's a response: it read as "Can't
+        // reach the stream" in 11 reports. As the code it is, it's "account in use elsewhere", with its longer retries.
+        if (t is java.net.ProtocolException && t.message?.contains("HTTP_PROXY_AUTH (407)") == true) return 407
+        t = t.cause
+    }
+    return null
+}
+
 /**
  * One log line on a channel's tracks: "*" on the ones playing, "(can't play)" on those this device can't decode. A report
  * then shows why a channel is silent or keeps one language (TOX3 reports, 5-6 Dec 2026).
@@ -1163,7 +1237,10 @@ internal fun describeTracks(tracks: Tracks): String {
                 C.TRACK_TYPE_AUDIO -> listOfNotNull(Media3Engine.audioCodec(f) ?: mime, Media3Engine.audioChannels(f), f.language)
                 else -> listOf(f.language ?: mime)
             }
-            (about + listOfNotNull("*".takeIf { g.isTrackSelected(i) }, "(can't play)".takeIf { !g.isTrackSupported(i) })).joinToString(" ")
+            // "Beyond specs": past what the decoder declares (level, size), yet it usually plays; Fire TV's HEVC said "can't play"
+            // in every report while it played (reports 255–295).
+            val support = when { g.isTrackSupported(i) -> null; g.isTrackSupported(i, true) -> "(beyond specs)"; else -> "(can't play)" }
+            (about + listOfNotNull("*".takeIf { g.isTrackSelected(i) }, support)).joinToString(" ")
         }
     }
     val subtitles = of(C.TRACK_TYPE_TEXT)

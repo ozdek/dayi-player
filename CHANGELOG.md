@@ -2,6 +2,31 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+Taken over from upstream Tiviate 0.9.7 and 0.9.8.
+
+### Fixed
+- **Out of memory on Fire TV sticks**: the player's buffer stays within a quarter of the app's memory, the live TV rewind buffer no longer runs out of memory on channels that stop marking keyframes and lets go of the channel when it is left, and a playlist whose server is gone or a guide link that always fails no longer makes every start download all the guides again.
+- **Pressing "Up one folder" quickly in the file browser closed the app.**
+- **On TVs, "Restore a backup" works with the remote**: the app's own folder list opens in the folder backups are saved to.
+- **Updates opened a file manager on some TVs (Haier)**: the system installer is now asked by name.
+- **"Match TV refresh rate"** picked 25 or 30 Hz on TVs that offer them: 25 fps now gets 50 Hz and 30 fps 60 Hz; with tunneling on, streams that don't state their frame rate are counted.
+- **Audio, subtitle and quality picks** find their track by what it is, not its place in a list that may have changed; picking subtitles no longer resets the sound track.
+- **Search** finds Chinese, Japanese and Korean words anywhere in a channel name.
+- **Xtream**: a channel shows in every group the provider lists it in, so a new group appears after Update now; big M3U panels whose `get.php` times out load through the panel's API; guide downloads no longer stall at about 76 % over HTTP/2.
+- **Recordings**: a recording cut short by Android goes on in the same file or ends with what it saved, every recording gets a file of its own, series recordings are booked by the background update too.
+- **Back from another player** (VLC, MX) with "Always open channels in another player" no longer starts the channel again in the app's own player.
+- **Phones**: the status bar stays hidden when turned off, held sideways the info bar stays at the bottom and the option tiles keep their labels, the "New" mark no longer breaks into one letter per line.
+- A provider's 407 now says the account is in use elsewhere.
+
+### New
+- **Full stereo upmix** to 5.1 with an adjustable rear speaker level (Settings → Playback).
+- **Recording channels whose sound comes separately** (a folder with the picture and every sound track).
+- **Settings → Playback → "Restart a channel stuck loading after"**, 5 to 30 seconds; **Settings → TV guide → "Show Radar"**.
+- **Phones**: tinted playing row and a › for programmes in the channel list, programme descriptions under what's on and in This channel.
+- Programmes booked to record have a red dot in the TV guide, "Record after the end" offers 45 and 90 minutes, Recordings is one of the player's option cards, brighter times and descriptions, home screen rows on Fire TV launchers.
+
 ## 0.9.64 — 2026-12-21
 
 ### Fixed

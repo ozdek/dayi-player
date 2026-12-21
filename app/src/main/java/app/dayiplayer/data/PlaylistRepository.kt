@@ -23,6 +23,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -53,7 +55,15 @@ class PlaylistRepository(
     /** After a playlist's channels got new keys (M3U → Xtream): lets the settings that name channels by key follow. */
     private val onRekeyed: suspend (playlistId: Long, keys: Map<String, String>) -> Unit = { _, _ -> },
 ) {
-    val playlists: Flow<List<PlaylistEntity>> = db.playlists().observeAll()
+    /**
+     * Playlists being deleted leave the list at once: a 174,000-channel playlist took long enough to delete that Delete
+     * seemed to do nothing, and tapping it again started a second delete (GitHub #164).
+     */
+    private val deleting = kotlinx.coroutines.flow.MutableStateFlow<Set<Long>>(emptySet())
+
+    val playlists: Flow<List<PlaylistEntity>> = kotlinx.coroutines.flow.combine(db.playlists().observeAll(), deleting) { all, gone ->
+        if (gone.isEmpty()) all else all.filter { it.id !in gone }
+    }
 
     /**
      * One writer at a time per kind: overlapping playlist loads would delete each other's freshly written channels
@@ -400,11 +410,13 @@ class PlaylistRepository(
         val enabled = db.playlists().all().filter { it.enabled }
         val now = clock()
         val due = enabled.filter { SyncScheduler.playlistDue(mode, it.lastSyncAt, now, atStart, appUpdatedAt()) }
-        syncLock.withLock { for (p in due) runCatching { playlistSyncer.sync(p.id) } }
-        if (!atStart || due.isNotEmpty() || SyncScheduler.shouldSyncOnStart(guideOnStart, oldestGuideUpdate(enabled), now)) {
+        // Only playlists that did reload bring the guide along: one whose server is gone stays due, and its failed reload
+        // made every start and every return from the home screen download all the guides again (Fire TV reports 280–295).
+        val reloaded = syncLock.withLock { due.filter { p -> runCatching { playlistSyncer.sync(p.id) }.isSuccess } }
+        if (!atStart || reloaded.isNotEmpty() || SyncScheduler.shouldSyncOnStart(guideOnStart, oldestGuideUpdate(enabled), now)) {
             guideLock.withLock { runCatching { epgSyncer.syncPlaylists(enabled.map { it.id }) } } // shared guide links download once
         }
-        libraryLock.withLock { for (p in due) runCatching { librarySyncer?.sync(p.id) } }
+        libraryLock.withLock { for (p in reloaded) runCatching { librarySyncer?.sync(p.id) } }
     }
 
     /** Is there anything for the start-up update to do? */
@@ -419,7 +431,9 @@ class PlaylistRepository(
     private suspend fun oldestGuideUpdate(playlists: List<PlaylistEntity>): Long? {
         val sources = playlists.flatMap { db.epg().sourcesFor(it.id) }.filter { it.enabled }
         if (sources.isEmpty()) return playlists.minOfOrNull { it.lastSyncAt ?: return null }
-        return sources.minOf { it.lastSyncAt ?: return null }
+        // A source that keeps failing (HTTP 512 on a Fire TV, reports 283–295) never gets a newer time: it isn't counted while
+        // others work, or every start and wake downloaded all the other guides again. The scheduled update still tries it.
+        return sources.filter { it.lastError == null }.ifEmpty { sources }.minOf { it.lastSyncAt ?: return null }
     }
 
     /**
@@ -428,6 +442,12 @@ class PlaylistRepository(
      * A load that ends after the delete leaves nothing behind (the syncers check that their playlist still exists).
      */
     suspend fun delete(playlistId: Long) {
+        // A second tap while it runs starts no second delete.
+        if (playlistId in deleting.getAndUpdate { it + playlistId }) return
+        try { deleteOnce(playlistId) } finally { deleting.update { it - playlistId } }
+    }
+
+    private suspend fun deleteOnce(playlistId: Long) {
         // tryLock, not lock() inside a timeout: a timeout landing just after lock() succeeded would keep the lock.
         val started = System.nanoTime()
         var locked = syncLock.tryLock()

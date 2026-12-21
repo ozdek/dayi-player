@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Environment
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,7 +39,14 @@ import app.dayiplayer.ui.t
  * Lists folders and .m3u/.m3u8 files on shared storage.
  */
 @Composable
-fun FileBrowser(onPicked: (String) -> Unit, onCancel: () -> Unit) {
+fun FileBrowser(
+    onPicked: (String) -> Unit,
+    onCancel: () -> Unit,
+    title: String? = null,
+    extensions: Set<String> = setOf("m3u", "m3u8"),
+    systemPicker: (() -> Unit)? = null,
+    start: File? = null,
+) {
     val context = LocalContext.current
     var granted by remember {
         mutableStateOf(
@@ -51,23 +59,23 @@ fun FileBrowser(onPicked: (String) -> Unit, onCancel: () -> Unit) {
     // Up to /storage, where USB drives and SD cards are (report #154), when the device lets Dayi Player list it. Looked
     // at again once storage access is allowed: before that /storage looks empty (report #162, Android 9).
     val root = remember(granted) { File("/storage").takeIf { it.listFiles()?.isNotEmpty() == true } ?: Environment.getExternalStorageDirectory() }
-    var dir by remember { mutableStateOf(File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).takeIf { it.isDirectory } ?: Environment.getExternalStorageDirectory()) }
+    var dir by remember { mutableStateOf(start?.takeIf { it.isDirectory } ?: File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS).takeIf { it.isDirectory } ?: Environment.getExternalStorageDirectory()) }
     // USB drives and cards, wherever the box mounts them, one press away from any folder.
     val drives = remember(granted) { storageRoots(listOf(File("/storage"), File("/mnt/usb"), File("/mnt/media_rw"))) }
 
     val entries = remember(dir, granted) {
         dir.listFiles().orEmpty()
-            .filter { it.isDirectory || it.extension.lowercase() in setOf("m3u", "m3u8") }
+            .filter { it.isDirectory || it.extension.lowercase() in extensions }
             .sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() }))
     }
 
     Column(Modifier.fillMaxSize().padding(Tokens.SafeMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(t("Choose a playlist file"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
+        Text(title ?: t("Choose a playlist file"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
         Text(dir.absolutePath, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
         if (!granted) Text(t("Allow storage access to browse files."), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.BodySize))
         LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp), contentPadding = ListFocusRoom) {
             if (dir != root && dir.parentFile != null) {
-                item(key = "..") { Entry("⬆  Up one folder") { dir = dir.parentFile!! } }
+                item(key = "..") { Entry("⬆  Up one folder") { dir.parentFile?.let { dir = it } } } // two quick presses reached the top (crash report #261)
             }
             items(drives.filter { it != dir }, key = { "drive:" + it.absolutePath }) { d -> Entry("💾  ${d.name}") { dir = d } }
             items(entries, key = { it.absolutePath }) { f ->
@@ -76,7 +84,25 @@ fun FileBrowser(onPicked: (String) -> Unit, onCancel: () -> Unit) {
                 }
             }
         }
-        ActionButton(t("Cancel"), onClick = onCancel)
+        androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ActionButton(t("Cancel"), onClick = onCancel)
+            systemPicker?.let { ActionButton(t("Choose a file…"), onClick = it, tag = "browser_system_picker") }
+        }
+    }
+}
+
+/**
+ * A backup to restore, picked with the remote: Fire TV's own file picker shows the file but can't select it (Reddit,
+ * Sir-3842). [systemPicker] stays one press away for TVs that don't let apps list Download (Android 13+).
+ */
+@Composable
+fun BackupBrowserDialog(onPicked: (android.net.Uri) -> Unit, onCancel: () -> Unit, systemPicker: () -> Unit) {
+    androidx.compose.ui.window.Dialog(onCancel, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(Tokens.Background)) {
+            // Opens where "Back up now" saves: Download/Dayi Player, or Documents/Dayi Player where Download isn't allowed.
+            val saved = remember { listOf(Environment.DIRECTORY_DOWNLOADS, Environment.DIRECTORY_DOCUMENTS).map { File(Environment.getExternalStoragePublicDirectory(it), app.dayiplayer.APP_NAME) }.firstOrNull { it.isDirectory } }
+            FileBrowser({ onPicked(android.net.Uri.fromFile(File(it))) }, onCancel, t("Restore a backup"), setOf("json"), systemPicker, saved)
+        }
     }
 }
 

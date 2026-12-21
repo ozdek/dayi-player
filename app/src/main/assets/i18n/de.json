@@ -1099,5 +1099,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "Auflösung, Bildrate und Tonformat neben dem Sendernamen.",
 "Episode %d": "Folge %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Schaltet den Fernseher auf die Bildrate jedes Senders um (50 Hz bei 25 oder 50 fps, 60 Hz bei 30 oder 60 fps) und beseitigt so Ruckeln; das Bild kann beim Umschalten kurz flackern.",
-"Solid black info bar": "Infoleiste ganz schwarz"
+"Solid black info bar": "Infoleiste ganz schwarz",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "Zu viele falsche Codes. Warte %d s und gib dann den neuen Code vom Fernseher ein.",
+"Surround": "Surround",
+"Full stereo": "Volles Stereo",
+"Rear speakers (%d%% of front level)": "Hintere Lautsprecher (%d %% der vorderen Lautstärke)",
+"Show Radar": "Radar anzeigen",
+"Restart a channel stuck loading after": "Hängenden Sender neu starten nach"
 }

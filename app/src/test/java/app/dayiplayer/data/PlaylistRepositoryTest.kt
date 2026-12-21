@@ -106,6 +106,33 @@ class PlaylistRepositoryTest {
         assertFalse("updated just now: nothing to do at start", repo.needsStartSync(PlaylistUpdate.ON_START, guideOnStart = true))
     }
 
+    /**
+     * Fire TV reports 280–295: a playlist whose server is gone and a guide link that always fails (HTTP 512) made every start,
+     * and every return from the home screen, download all the guides again, 170,000 programmes each time.
+     */
+    @Test
+    fun aDeadPlaylistOrAFailingGuideDoesNotReloadTheGoodGuideAtEachStart() = runBlocking {
+        val goodGuide = AtomicInteger()
+        h.routes["/list.m3u"] = { text("#EXTM3U\n#EXTINF:-1 tvg-id=\"a\",A\nhttp://h/a.m3u8\n") }
+        h.routes["/good.xml"] = { goodGuide.incrementAndGet(); text("<tv><channel id=\"a\"><display-name>A</display-name></channel></tv>") }
+        h.routes["/bad.xml"] = { text("", code = 512) }
+        h.routes["/gone.m3u"] = { text("", code = 500) }
+        val repo = repo()
+        val good = h.db.playlists().insert(PlaylistEntity(name = "Good", type = PlaylistType.M3U_URL, url = h.url("/list.m3u"), epgUrl = h.url("/good.xml")))
+        repo.sync(good).collect {}
+        repo.addEpgSource(h.url("/bad.xml"))
+        repo.refreshGuide(good)
+        h.db.playlists().insert(PlaylistEntity(name = "Gone", type = PlaylistType.M3U_URL, url = h.url("/gone.m3u")))
+        val before = goodGuide.get()
+
+        h.now += 2 * 3_600_000L // the app starts again two hours later
+        repo.scheduledUpdate(PlaylistUpdate.H24, atStart = true, guideOnStart = false)
+        assertEquals("no guide download at start with \"Update the guide when Dayi Player starts\" off", before, goodGuide.get())
+
+        repo.scheduledUpdate(PlaylistUpdate.H24, atStart = true, guideOnStart = true)
+        assertEquals("with it on, a guide over an hour old still updates", before + 1, goodGuide.get())
+    }
+
     @Test
     fun guideThatIsAboutToRunOutIsFetchedAgain() = runBlocking {
         val guideHits = AtomicInteger()
@@ -466,5 +493,27 @@ class PlaylistRepositoryTest {
         assertEquals(listOf(one, three, one + 1), order())
         repo.moveEpgSource(one, up = true) // already first
         assertEquals(listOf(one, three, one + 1), order())
+    }
+
+    /** GitHub #164: Delete hides the playlist at once, even while it waits for a load; a second tap starts no second delete. */
+    @Test
+    fun aDeletedPlaylistLeavesTheListAtOnce() = runBlocking {
+        val gate = java.util.concurrent.CountDownLatch(1)
+        h.routes["/stuck.m3u"] = held(gate) { text(oneChannel) }
+        val repo = repo(deleteWaitMs = 1_500)
+        val id = repo.addM3uUrl("Big", h.url("/stuck.m3u"), null, null)
+        val sync = launch(Dispatchers.IO) { runCatching { repo.syncChannels(id) } }
+        kotlinx.coroutines.delay(200)
+        val deleting = launch(Dispatchers.IO) { repo.delete(id) }
+        kotlinx.coroutines.delay(200) // waiting for the load now
+        try {
+            assertTrue("hidden while its delete runs", repo.playlists.first().none { it.id == id })
+            kotlinx.coroutines.withTimeout(1_000) { repo.delete(id) } // the second tap returns at once
+            deleting.join()
+            assertEquals(null, h.db.playlists().get(id))
+        } finally {
+            gate.countDown()
+            sync.join()
+        }
     }
 }

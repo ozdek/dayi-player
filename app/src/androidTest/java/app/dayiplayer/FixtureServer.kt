@@ -29,6 +29,12 @@ class FixtureServer {
     /** When true the Xtream account's status (max_connections) takes 3 s to answer. */
     @Volatile var slowAccount = false
 
+    /**
+     * When true the Xtream panel has a third live group, "Late Additions", whose only channel (Cobalt Movies) is in
+     * Entertainment too: its category_ids lists both, the way newer panels put one stream in several groups.
+     */
+    @Volatile var extraLiveGroup = false
+
     /** Reports posted to the stand-in relay (/report), as sent. */
     val reports = java.util.concurrent.CopyOnWriteArrayList<String>()
 
@@ -44,7 +50,8 @@ class FixtureServer {
                     // The report relay (report-relay/): it files the report and answers with its number.
                     path == "/report" && request.method == "POST" -> { reports += request.body.readUtf8(); MockResponse().setBody("""{"number":7}""") }
                     path == "/player_api.php" && query == "get_live_categories" ->
-                        MockResponse().setBody("""[{"category_id":"1","category_name":"News & Sports"},{"category_id":"2","category_name":"Entertainment"}]""")
+                        MockResponse().setBody("""[{"category_id":"1","category_name":"News & Sports"},{"category_id":"2","category_name":"Entertainment"}""" +
+                            (if (extraLiveGroup) """,{"category_id":"3","category_name":"Late Additions"}]""" else "]"))
                     path == "/player_api.php" && query == "get_live_streams" -> MockResponse().setBody(xtreamStreams())
                     // Movies & Series, all on the bundled test stream: "Test Film" and "Test Show" first, then open films by the
                     // Blender Foundation (CC-BY) as a realistic library: backdrops, trailers, episode pictures, a very long series.
@@ -101,7 +108,7 @@ class FixtureServer {
                         okio.Buffer().apply { write(assets.open("fixture/live/two-audio.ts").use { s -> s.readBytes() }) }, 64 * 1024,
                     )
                     // Chunked, with no length, as a live channel arrives (a known length would make it a seekable file).
-                    path == "/live/plain/1.ts" -> MockResponse().setHeader("Content-Type", "video/mp2t").setChunkedBody(
+                    path.startsWith("/live/plain/") && path.endsWith(".ts") -> MockResponse().setHeader("Content-Type", "video/mp2t").setChunkedBody(
                         okio.Buffer().apply { (0..2).forEach { write(assets.open("fixture/hls/video/seg0$it.ts").use { s -> s.readBytes() }) } }, 64 * 1024,
                     )
                     path == "/repeats.m3u" -> MockResponse().setBody(
@@ -200,6 +207,10 @@ class FixtureServer {
                     path == "/drm/manifest" -> asset("fixture/drm/manifest.mpd")
                     path.startsWith("/drm/") -> asset("fixture" + path)
                     path == "/big.m3u" -> MockResponse().setBody(bigPlaylist())
+                    path == "/bigguide.m3u" -> MockResponse().setBody(bigPlaylist(guide = true))
+                    // As the Fire TV reports' channels: live MPEG-TS links (2923.ts), not HLS.
+                    path == "/bigts.m3u" -> MockResponse().setBody(bigPlaylist(guide = true, ts = true))
+                    path == "/bigguide.xml" -> MockResponse().setBody(guide((1..BIG_COUNT).map { "b$it" to "Big $it" }, programmes = BIG_GUIDE_PROGRAMMES))
                     path == "/epg.xml" -> if (failGuide) MockResponse().setResponseCode(404) else MockResponse().setBody(guide())
                     path.startsWith("/hls/") -> if (failStreams) MockResponse().setResponseCode(404) else asset("fixture" + path)
                     // A Stalker stream server that only serves MAG boxes (Reddit, r/Dayi Player: "channels load but won't play").
@@ -256,6 +267,8 @@ class FixtureServer {
         21L -> """{"info":{"plot":"A secret agent on missions across Europe."},"episodes":{""" +
             """"1":[${episode(2101, 1, 1, "The Barbershop", "A hidden lab under a barbershop.", "2017-05-15")},""" +
             """${episode(2102, 1, 2, "Operation Lisbon", "A chase through Lisbon's old town.", "2017-06-01")},""" +
+            """${episode(2103, 1, 3, "Double Agent", "Nobody is who they seem.", "2017-06-15")},""" +
+            // Listed twice, as some providers do (report #251): shown once.
             """${episode(2103, 1, 3, "Double Agent", "Nobody is who they seem.", "2017-06-15")}],""" +
             """"2":[${episode(2201, 2, 1, "Return of Boris", "An old enemy comes back.", "2018-05-01")},""" +
             """${episode(2202, 2, 2, "Final Mission", "Everything ends in Venice.", "2018-05-15")}]}}"""
@@ -504,19 +517,21 @@ class FixtureServer {
         appendLine(url("/drm/manifest") + "?wrong=1")
     }
 
-    private fun bigPlaylist() = buildString {
-        appendLine("#EXTM3U")
+    /** [guide]: with tvg-ids and a guide of [BIG_GUIDE_PROGRAMMES] programmes a channel, the size of the Fire TV reports' (100,000). */
+    private fun bigPlaylist(guide: Boolean = false, ts: Boolean = false) = buildString {
+        appendLine(if (guide) """#EXTM3U url-tvg="${url("/bigguide.xml")}"""" else "#EXTM3U")
         for (i in 1..BIG_COUNT) {
-            appendLine("""#EXTINF:-1 tvg-chno="$i",Big $i""")
-            appendLine(url("/hls/master.m3u8") + "?big=$i")
+            appendLine(if (guide) """#EXTINF:-1 tvg-id="b$i" tvg-chno="$i",Big $i""" else """#EXTINF:-1 tvg-chno="$i",Big $i""")
+            appendLine(if (ts) url("/live/plain/$i.ts") else url("/hls/master.m3u8") + "?big=$i")
         }
     }
 
     private fun xtreamStreams() = channelNames.mapIndexed { i, name ->
-        """{"num":${i + 1},"name":"$name","stream_id":${i + 1},"stream_icon":"","epg_channel_id":"ch$i","category_id":"${if (i < 2) 1 else 2}","tv_archive":0}"""
+        val groups = if (extraLiveGroup && i == 2) ""","category_ids":[2,3]""" else ""
+        """{"num":${i + 1},"name":"$name","stream_id":${i + 1},"stream_icon":"","epg_channel_id":"ch$i","category_id":"${if (i < 2) 1 else 2}"$groups,"tv_archive":0}"""
     }.joinToString(",", "[", "]")
 
-    private fun guide(channels: List<Pair<String, String>> = channelNames.mapIndexed { i, name -> "ch$i" to name }): String {
+    private fun guide(channels: List<Pair<String, String>> = channelNames.mapIndexed { i, name -> "ch$i" to name }, programmes: Int = 16): String {
         val now = System.currentTimeMillis()
         val slot = 30 * 60_000L
         val start = now - now % slot - 2 * slot
@@ -528,7 +543,7 @@ class FixtureServer {
             channels.forEach { (id, name) ->
                 // Beacon Sports' shows are sport (Sports on now lists them); the titles stay the same for the other tests.
                 val category = if (name == "Beacon Sports") "<category>Sports</category>" else ""
-                for (k in 0 until 16) {
+                for (k in 0 until programmes) {
                     val s = start + k * slot
                     // The scores tests' live game: on Beacon Sports now and for at least the next hour.
                     val sub = if (name == "Beacon Sports" && k in 1..4) "<sub-title>Arsenal v Chelsea</sub-title>" else ""
@@ -560,6 +575,7 @@ class FixtureServer {
 
     companion object {
         const val BIG_COUNT = 400
+        const val BIG_GUIDE_PROGRAMMES = 250
         /** Films and series in the fixture's Movies & Series (5 + 3). */
         const val LIBRARY_COUNT = 8
         /** When "Agent 327" last got episodes (seconds, as Xtream sends it). */

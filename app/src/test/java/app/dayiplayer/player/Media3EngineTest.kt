@@ -33,6 +33,33 @@ class Media3EngineTest {
             describeTracks(androidx.media3.common.Tracks(listOf(video, lithuanian, english))),
         )
         assertEquals("a silent channel says so", "video HEVC 1920×1080 *; audio none", describeTracks(androidx.media3.common.Tracks(listOf(video))))
+        // Reports 255–295: past the decoder's declared limits, played anyway; not "can't play".
+        val beyond = androidx.media3.common.Tracks.Group(
+            androidx.media3.common.TrackGroup(format(androidx.media3.common.MimeTypes.VIDEO_H265).setWidth(1920).setHeight(1080).build()), false,
+            intArrayOf(androidx.media3.common.C.FORMAT_EXCEEDS_CAPABILITIES), booleanArrayOf(true),
+        )
+        assertEquals("video HEVC 1920×1080 * (beyond specs); audio none", describeTracks(androidx.media3.common.Tracks(listOf(beyond))))
+    }
+
+    /** Fire TV reports 280, 291 (384 MB heap, out of memory while a film played): the buffer stays within a quarter of it. */
+    @Test
+    fun theBufferFitsTheHeap() {
+        val mb = 1L shl 20
+        assertEquals(96 * mb, bufferLimitBytes(384 * mb).toLong())
+        assertEquals("a big heap keeps Media3's own size", 144 * mb, bufferLimitBytes(1024 * mb).toLong())
+        assertEquals("a tiny heap still buffers", 16 * mb, bufferLimitBytes(32 * mb).toLong())
+    }
+
+    /** 11 reports: a panel's 407 reached Tiviate as an error with no response and read as "Can't reach the stream". */
+    @Test
+    fun a407WithoutAResponseMeansTheAccountIsBusy() {
+        val error = java.io.IOException(java.net.ProtocolException("Received HTTP_PROXY_AUTH (407) code while not using proxy"))
+        assertEquals(407, httpStatus(error))
+        assertEquals(
+            PlaybackIssue.ACCOUNT_BUSY,
+            PlaybackIssue.classify(httpStatus(error), androidx.media3.common.PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED),
+        )
+        assertEquals(null, httpStatus(java.io.IOException("Connection reset")))
     }
 
     /** Report #47 (choppy 720p50 channels): the tracks note carries profile, level and frame rate when the stream gives them. */
@@ -187,5 +214,57 @@ class Media3EngineTest {
         assertFalse("its own archive path", ignored("http://h/ch/timeshift_abs-0.m3u8", isLive = true, windowMs = 60_000))
         assertFalse("just started: can't tell yet", ignored("$live&utc=0", isLive = true, windowMs = 60_000, from = now - 5 * 60_000, to = now + 25 * 60_000))
         assertFalse("the live link itself", ignored(live, isLive = true, windowMs = 60_000))
+    }
+
+    /** A live channel on a local server, taken into the rewind buffer; returns once the player has been handed the local list. */
+    private fun rewinding(server: okhttp3.mockwebserver.MockWebServer): Media3Engine {
+        val video = (0..2).map { java.io.File("src/androidTest/assets/fixture/hls/video/seg0$it.ts").readBytes() }.reduce(ByteArray::plus)
+        server.dispatcher = object : okhttp3.mockwebserver.Dispatcher() {
+            override fun dispatch(request: okhttp3.mockwebserver.RecordedRequest) =
+                if (request.path!!.startsWith("/live/")) okhttp3.mockwebserver.MockResponse().setBody(okio.Buffer().write(video)).setHeader("Content-Type", "video/mp2t")
+                else okhttp3.mockwebserver.MockResponse().setResponseCode(404)
+        }
+        server.start()
+        val engine = Media3Engine(ApplicationProvider.getApplicationContext(), okhttp3.OkHttpClient(), AppSettings(liveRewind = true))
+        engine.play(server.url("/live/1.ts").toString(), emptyMap(), "ua", "live1")
+        val until = System.currentTimeMillis() + 15_000
+        while (engine.player.currentMediaItem?.localConfiguration?.uri?.scheme != "file") {
+            assertTrue("waited for the rewind buffer to start", System.currentTimeMillis() < until)
+            Thread.sleep(50)
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        }
+        assertTrue(engine.rewindBufferAlive)
+        return engine
+    }
+
+    /**
+     * Rewind live TV keeps its own connection to the channel. Leaving the channel for a past programme (an archive is not
+     * buffered) left that connection downloading the live channel next to the archive: two connections on an account that
+     * may allow one, for as long as the archive played.
+     */
+    @Test
+    fun leavingALiveChannelForAnArchiveStopsItsRewindBuffer() {
+        val server = okhttp3.mockwebserver.MockWebServer()
+        val engine = rewinding(server)
+        engine.archiveSpan = 0L to 60 * 60_000L
+        engine.play(server.url("/archive/1.ts").toString(), emptyMap(), "ua", "live1@0")
+        assertFalse("the live channel is no longer taken in", engine.rewindBufferAlive)
+        engine.release()
+        server.shutdown()
+    }
+
+    /** The error card: the player lets go of the stream ("a stalled stream still holds the account's connection"), and so must the buffer. */
+    @Test
+    fun givingUpOnAChannelStopsItsRewindBuffer() {
+        val server = okhttp3.mockwebserver.MockWebServer()
+        val engine = rewinding(server)
+        engine.gaveUp(PlaybackIssue.NO_CONNECTION, null)
+        assertEquals(PlaybackIssue.NO_CONNECTION, engine.state.value.issue)
+        assertFalse("nothing is downloaded behind the error card", engine.rewindBufferAlive)
+        // "Try again" takes the channel in afresh.
+        engine.retryNow()
+        assertTrue(engine.rewindBufferAlive)
+        engine.release()
+        server.shutdown()
     }
 }

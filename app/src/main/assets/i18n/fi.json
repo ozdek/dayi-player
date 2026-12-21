@@ -1091,5 +1091,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "Tarkkuus, kuvataajuus ja äänimuoto kanavan nimen vieressä.",
 "Episode %d": "Jakso %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Vaihtaa television kunkin kanavan kuvataajuuteen (50 Hz 25 tai 50 fps:lle, 60 Hz 30 tai 60 fps:lle), mikä poistaa nykimisen; kuva voi välähtää vaihdon aikana.",
-"Solid black info bar": "Täysin musta tietopalkki"
+"Solid black info bar": "Täysin musta tietopalkki",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "Liian monta väärää koodia. Odota %d s ja kirjoita sitten TV:ssä näkyvä uusi koodi.",
+"Surround": "Tilaääni",
+"Full stereo": "Täysi stereo",
+"Rear speakers (%d%% of front level)": "Takakaiuttimet (%d %% etukaiuttimien tasosta)",
+"Show Radar": "Näytä Tutka",
+"Restart a channel stuck loading after": "Käynnistä latautumaan jumittunut kanava uudelleen"
 }
