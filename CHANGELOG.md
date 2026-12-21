@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.65 — 2026-12-21
 
 Taken over from upstream Tiviate 0.9.7 and 0.9.8.
 
