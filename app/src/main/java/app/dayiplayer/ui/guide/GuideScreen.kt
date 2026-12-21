@@ -542,7 +542,7 @@ private fun GuideScreenBody() {
                         tick++
                     }
                 },
-                onSwitch = { p -> browsing = null; side = SideNav.GRID; vm.switchPlaylist(p.id) },
+                onSwitch = { p -> browsing = null; side = SideNav.GROUPS; vm.switchPlaylist(p.id) },
                 onLeft = { side = SideNav.RAIL },
                 onRight = { commitBrowse(); side = SideNav.GRID },
                 onBrowse = { browsing = it },
@@ -710,7 +710,7 @@ private fun GuideScreenBody() {
             playlists.filter { it.enabled }.map { p ->
                 app.dayiplayer.ui.player.Choice(p.name, p.id == playlist?.id) {
                     pickingPlaylist = false
-                    side = SideNav.GRID
+                    side = if (p.id != playlist?.id) SideNav.GROUPS else SideNav.GRID
                     if (p.id != playlist?.id) { browsing = null; vm.switchPlaylist(p.id) }
                 }
             },
