@@ -2,6 +2,16 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.70 — 2026-12-21
+
+### Fixed
+- **VLC engine: no picture after coming back to the app**: libVLC let go of the screen when the app left it and never took it back by itself. It now does, before the channel starts again.
+- **VLC engine: resolution, frame rate and sound format show again**: they were read before the stream was decoded, and libVLC kept that first, incomplete answer.
+
+### Changed
+- **VLC engine starts channels sooner**: it now gathers as much before the first picture as ExoPlayer does (1.5 s instead of 3 s with the Medium buffer). If channels pause to load under VLC, pick a larger buffer in Settings → Playback.
+- **A new player engine applies to the live channel at once** when it keeps playing in Settings. Films keep the engine they started with.
+
 ## 0.9.69 — 2026-12-21
 
 ### Fixed

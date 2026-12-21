@@ -5,8 +5,11 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.TextureView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.media3.ui.PlayerView
 import app.dayiplayer.data.AppSettings
 import java.util.Locale
@@ -118,8 +121,20 @@ class VlcEngine(
     private val libVlc: LibVLC = LibVLC(context, vlcOptions(settings))
     private val player: MediaPlayer = MediaPlayer(libVlc).also { it.setEventListener { e -> onEvent(e) } }
 
+    /** Size or sound format still unknown: they are only there once decoded, and libVLC sends no event for that. */
+    private fun describeUntilKnown() {
+        if (describesLeft <= 0 || request?.played != true || pausedAtMs != null) return
+        val a = audioTrack
+        if ((videoTrack?.width ?: 0) > 0 && a != null && a.channels > 0) { describesLeft = 0; return }
+        describesLeft--
+        describeStreams()
+    }
+    private var describesLeft = 0
+
     private val tick = object : Runnable {
         override fun run() {
+            describeUntilKnown()
+            if (request != null) attachIfOnScreen() // sound that played on in the background gets its picture back
             if (request != null && pausedAtMs == null) {
                 reconnector.onSample(SystemClock.elapsedRealtime(), _state.value.isPlaying, _state.value.isBuffering, timeMs)
             }
@@ -163,6 +178,7 @@ class VlcEngine(
 
     private fun onPlaying(r: Request) {
         reconnector.onPlaying()
+        describesLeft = DESCRIBE_TRIES
         if (!r.played) {
             app.dayiplayer.data.EventLog.note("Player", "Playing ${app.dayiplayer.data.Logs.archiveForm(r.url)} (libVLC)")
             val film = seekable && lengthMs > 0 && archiveSpan == null
@@ -176,9 +192,11 @@ class VlcEngine(
 
     /** Picture size, frame rate and sound label once the streams are known (read on the control thread, then shown). */
     private fun describeStreams() {
+        val decoding = request?.played == true
         ctl.post {
             keepSubtitlesOff()
-            val v = runCatching { player.currentVideoTrack }.getOrNull()
+            if (!decoding) return@post // nothing is decoded yet: sizes and channels would read as 0
+            val v = runCatching { mediaTracks().filterIsInstance<IMedia.VideoTrack>().firstOrNull() }.getOrNull()
             val a = runCatching { audioTrackInfo() }.getOrNull()
             videoTrack = v
             audioTrack = a
@@ -242,6 +260,7 @@ class VlcEngine(
         handingOver = false
         val place = if (keepPlace && isFilm()) timeMs.takeIf { it > 0 } else r.startAtMs.takeIf { it > 0 && !r.played }
         startCount++
+        attachIfOnScreen()
         main.removeCallbacks(retryRunnable)
         reconnector.onStarted()
         val stalker = r.url.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://")
@@ -296,7 +315,8 @@ class VlcEngine(
         }
     }
 
-    private fun cachingMs(): Int = settings.bufferPreset.startMs.coerceIn(1_000, 8_000).let { it * 2 }
+    /** What VLC gathers before it shows a picture: as long as ExoPlayer waits, and no less than VLC's own default of 1 s. */
+    private fun cachingMs(): Int = settings.bufferPreset.startMs.coerceAtLeast(1_000)
 
     override fun togglePause() {
         if (request == null) return
@@ -401,6 +421,7 @@ class VlcEngine(
 
     private fun mediaTracks(): List<IMedia.Track> {
         val m = media ?: return emptyList()
+        VlcTrackCache.clear(m)
         return (0 until m.trackCount).mapNotNull { runCatching { m.getTrack(it) }.getOrNull() }
     }
 
@@ -489,6 +510,33 @@ class VlcEngine(
         if (boundView === view && player.vlcVout.areViewsAttached()) return
         unbind()
         boundView = view
+        (view.videoSurfaceView as? SurfaceView)?.holder?.addCallback(surfaceBack)
+        attach(view)
+    }
+
+    /**
+     * libVLC lets go of the surface when the app leaves the screen, and never takes it back by itself: the sound came back
+     * without a picture. ExoPlayer's view follows its surface; this does the same for libVLC.
+     */
+    private val surfaceBack = object : SurfaceHolder.Callback {
+        override fun surfaceCreated(holder: SurfaceHolder) {
+            boundView?.let { if (!player.vlcVout.areViewsAttached()) attach(it) }
+        }
+        override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {}
+        override fun surfaceDestroyed(holder: SurfaceHolder) {}
+    }
+
+    /**
+     * Before a stream opens, and back on screen: with the view attached libVLC waits for its surface, and opens the picture
+     * on it. Only while the app is on screen: playing on in the background there is no surface to wait for.
+     */
+    private fun attachIfOnScreen() {
+        val view = boundView ?: return
+        if (player.vlcVout.areViewsAttached() || !view.isAttachedToWindow) return
+        if (view.findViewTreeLifecycleOwner()?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.STARTED) == true) attach(view)
+    }
+
+    private fun attach(view: PlayerView) {
         view.player = null
         // The PlayerView's shutter would cover a picture it knows nothing about.
         view.findViewById<android.view.View>(androidx.media3.ui.R.id.exo_shutter)?.visibility = android.view.View.GONE
@@ -505,6 +553,7 @@ class VlcEngine(
     /** Lets go of the screen's surface (when ExoPlayer takes the picture back, or at the end). */
     fun unbind() {
         runCatching { if (player.vlcVout.areViewsAttached()) player.vlcVout.detachViews() }
+        (boundView?.videoSurfaceView as? SurfaceView)?.holder?.removeCallback(surfaceBack)
         boundView = null
     }
 
@@ -523,6 +572,8 @@ class VlcEngine(
 
     companion object {
         private const val LIVE_REJOIN_MS = 30_000L
+        /** Seconds the size and sound format are asked for after a start; a radio never gets a size. */
+        private const val DESCRIBE_TRIES = 15
         private const val BUSY_NOTICE = "Your account is busy on another device — waiting for it to free up…"
 
         private fun vlcOptions(@Suppress("UNUSED_PARAMETER") s: AppSettings): ArrayList<String> = arrayListOf(
@@ -540,5 +591,20 @@ object VlcSupport {
         checked ?: runCatching {
             VLCUtil.hasCompatibleCPU(context) && android.os.Build.SUPPORTED_ABIS.any { it == "arm64-v8a" || it == "armeabi-v7a" } && run { LibVLC.loadLibraries(); true }
         }.getOrDefault(false).also { checked = it }
+    }
+}
+
+/**
+ * libVLC's [Media] keeps the first track list it read for good, and it is first read while the stream opens: tracks found
+ * later (mostly the sound) and the picture's size, known only once decoded, never showed. Forgetting the kept list makes
+ * the next read ask libVLC itself. The field is private: `VlcTrackCacheTest` fails if an update of the library renames it.
+ */
+internal object VlcTrackCache {
+    private val kept = runCatching { Media::class.java.getDeclaredField("mNativeTracks").apply { isAccessible = true } }
+        .onFailure { app.dayiplayer.data.EventLog.problem("Player", "libVLC's track list can't be refreshed: ${it.message}") }
+        .getOrNull()
+
+    fun clear(media: Media) {
+        runCatching { synchronized(media) { kept?.set(media, null) } }
     }
 }
