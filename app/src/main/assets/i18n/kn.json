@@ -1096,5 +1096,6 @@
 "Full stereo": "ಪೂರ್ಣ ಸ್ಟೀರಿಯೋ",
 "Rear speakers (%d%% of front level)": "ಹಿಂದಿನ ಸ್ಪೀಕರ್‌ಗಳು (ಮುಂದಿನ ಮಟ್ಟದ %d%%)",
 "Show Radar": "ರೇಡಾರ್ ತೋರಿಸಿ",
-"Restart a channel stuck loading after": "ಲೋಡ್ ಆಗುವಲ್ಲಿ ಸಿಲುಕಿದ ಚಾನೆಲ್ ಅನ್ನು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ"
+"Restart a channel stuck loading after": "ಲೋಡ್ ಆಗುವಲ್ಲಿ ಸಿಲುಕಿದ ಚಾನೆಲ್ ಅನ್ನು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "ಈ ವೀಡಿಯೊ HDR ಆಗಿದೆ, ಆದರೆ ನಿಮ್ಮ ಟಿವಿ HDR ಅನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ: ಬಣ್ಣಗಳು ತಪ್ಪಾಗಿ ಕಾಣಿಸಬಹುದು. ಚಾನಲ್‌ನ HD ಆವೃತ್ತಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ."
 }

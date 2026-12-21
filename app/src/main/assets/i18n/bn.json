@@ -1096,5 +1096,6 @@
 "Full stereo": "পূর্ণ স্টেরিও",
 "Rear speakers (%d%% of front level)": "পেছনের স্পিকার (সামনের মাত্রার %d%%)",
 "Show Radar": "রাডার দেখান",
-"Restart a channel stuck loading after": "লোড হতে আটকে থাকা চ্যানেল আবার চালু করুন"
+"Restart a channel stuck loading after": "লোড হতে আটকে থাকা চ্যানেল আবার চালু করুন",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "এই ভিডিওটি HDR, কিন্তু আপনার টিভি HDR সমর্থন করে না: রঙ ভুল দেখাতে পারে। চ্যানেলটির HD সংস্করণ চেষ্টা করুন।"
 }

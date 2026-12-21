@@ -1098,5 +1098,6 @@
 "Rear speakers (%d%% of front level)": "Achterspeakers (%d%% van het niveau vooraan)",
 "Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "Te veel onjuiste codes. Wacht %d s en typ dan de nieuwe code op de tv.",
 "Show Radar": "Radar tonen",
-"Restart a channel stuck loading after": "Een zender die blijft laden herstarten na"
+"Restart a channel stuck loading after": "Een zender die blijft laden herstarten na",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Deze video is in HDR, maar uw tv ondersteunt geen HDR: de kleuren kunnen er verkeerd uitzien. Probeer de HD-versie van de zender."
 }

@@ -1098,5 +1098,6 @@
 "Full stereo": "Puni stereo",
 "Rear speakers (%d%% of front level)": "Zadnji zvučnici (%d%% nivoa prednjih)",
 "Show Radar": "Прикажи Радар",
-"Restart a channel stuck loading after": "Поново покрени канал који се заглави при учитавању након"
+"Restart a channel stuck loading after": "Поново покрени канал који се заглави при учитавању након",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Овај видео је HDR, али ваш телевизор не подржава HDR: боје могу изгледати погрешно. Пробајте HD верзију канала."
 }

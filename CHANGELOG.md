@@ -4,6 +4,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## 0.9.68 — 2026-12-21
 
+### New
+- **A notice on TVs without HDR**: when an HDR channel or film starts on a TV that doesn't support HDR, a message says the colours may look wrong and suggests the channel's HD version (once per channel while the app is open; report #58, a picture that looked blue). ExoPlayer only.
+- Reports now note an HDR picture and whether the screen takes HDR.
+
 ### Changed
 - **Switching to another playlist over the full-screen video opens its groups** beside the first group's channels, as in the TV guide. The next / previous playlist remote buttons do the same.
 

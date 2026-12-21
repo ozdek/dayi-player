@@ -1092,5 +1092,6 @@
 "Full stereo": "Stereo complet",
 "Rear speakers (%d%% of front level)": "Difuzoare spate (%d%% din nivelul celor din față)",
 "Show Radar": "Afișează Radar",
-"Restart a channel stuck loading after": "Repornește un canal blocat la încărcare după"
+"Restart a channel stuck loading after": "Repornește un canal blocat la încărcare după",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Acest videoclip este HDR, dar televizorul dvs. nu acceptă HDR: culorile pot arăta greșit. Încercați versiunea HD a canalului."
 }

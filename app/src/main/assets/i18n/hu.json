@@ -1098,5 +1098,6 @@
 "Full stereo": "Teljes sztereó",
 "Rear speakers (%d%% of front level)": "Hátsó hangszórók (az elsők szintjének %d%%-a)",
 "Show Radar": "Radar megjelenítése",
-"Restart a channel stuck loading after": "Betöltésnél elakadt csatorna újraindítása ennyi után"
+"Restart a channel stuck loading after": "Betöltésnél elakadt csatorna újraindítása ennyi után",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Ez a videó HDR, de a tévéje nem támogatja a HDR-t: a színek hibásnak tűnhetnek. Próbálja a csatorna HD változatát."
 }

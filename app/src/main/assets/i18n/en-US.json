@@ -33,5 +33,6 @@
 "No archive for this programme: the channel's server sent live TV": "No archive for this program: the channel's server sent live TV",
 "Sends your playlists, favourites, channel changes, film progress and settings straight to %s. Recordings stay here.": "Sends your playlists, favorites, channel changes, film progress and settings straight to %s. Recordings stay here.",
 "Decoder": "Decoder",
-"Hardware (default)": "Hardware (default)"
+"Hardware (default)": "Hardware (default)",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "This video is HDR, but your TV doesn't support HDR: the colors may look wrong. Try the HD version of the channel."
 }

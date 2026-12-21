@@ -1097,5 +1097,6 @@
 "Full stereo": "Plné stereo",
 "Rear speakers (%d%% of front level)": "Zadní reproduktory (%d %% úrovně předních)",
 "Show Radar": "Zobrazit Radar",
-"Restart a channel stuck loading after": "Restartovat kanál, který se nenačítá, po"
+"Restart a channel stuck loading after": "Restartovat kanál, který se nenačítá, po",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Toto video je v HDR, ale váš televizor HDR nepodporuje: barvy mohou vypadat špatně. Zkuste HD verzi kanálu."
 }

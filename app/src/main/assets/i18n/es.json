@@ -1105,5 +1105,6 @@
 "Full stereo": "Estéreo completo",
 "Rear speakers (%d%% of front level)": "Altavoces traseros (%d %% del nivel frontal)",
 "Show Radar": "Mostrar Radar",
-"Restart a channel stuck loading after": "Reiniciar un canal atascado cargando tras"
+"Restart a channel stuck loading after": "Reiniciar un canal atascado cargando tras",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Este vídeo es HDR, pero tu televisor no admite HDR: los colores pueden verse mal. Prueba la versión HD del canal."
 }

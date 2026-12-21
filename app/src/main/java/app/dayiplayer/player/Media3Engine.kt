@@ -95,6 +95,7 @@ class Media3Engine(
     private var subtitlesChecked = false
     /** The channel's tracks as last written to the log: each change once (a report shows what played). */
     private var tracksNoted: String? = null
+    private var hdrNoted: String? = null
     /** Rewind live TV (Settings → Playback): the buffer on the device, and which link it holds (or couldn't). */
     private var liveBuffer: LiveBuffer? = null
     private var bufferedLink: String? = null
@@ -445,6 +446,7 @@ class Media3Engine(
                         }
                     }
                     override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) { videoDecoder = decoderName }
+                    override fun onVideoInputFormatChanged(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, format: Format, decoderReuseEvaluation: androidx.media3.exoplayer.DecoderReuseEvaluation?) = noteHdr(format)
                 })
                 addListener(listener)
             }
@@ -509,6 +511,7 @@ class Media3Engine(
         audioChecked = false
         subtitlesChecked = false
         tracksNoted = null
+        hdrNoted = null
         frameRateMeter.reset()
         tunnelledRate.reset()
         if (player.playbackParameters.speed != 1f) player.setPlaybackSpeed(1f) // a film's speed never carries over
@@ -962,6 +965,18 @@ class Media3Engine(
 
     /** The video decoder the player opened last (e.g. "c2.qti.avc.decoder", "OMX.google.h264.decoder"). */
     @Volatile private var videoDecoder: String? = null
+
+    /** The picture's HDR against what the screen takes: written to the log once per start, and shown to the viewer when they don't match. */
+    private fun noteHdr(format: Format) {
+        val kind = HdrSupport.kindOf(format)
+        val screen = if (kind == null) null else HdrSupport.screenTypes(context)
+        val mismatch = HdrSupport.mismatch(kind, screen)
+        if (kind != null && kind != hdrNoted) {
+            app.dayiplayer.data.EventLog.note("Player", "Picture: $kind; HDR on this screen: ${screen?.let { if (it.isEmpty()) "none" else "types $it" } ?: "unknown"}")
+        }
+        hdrNoted = kind
+        _state.update { if (it.hdrOnPlainScreen == mismatch) it else it.copy(hdrOnPlainScreen = mismatch) }
+    }
 
     override fun stats(): PlaybackStats {
         val v = player.videoFormat

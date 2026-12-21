@@ -334,6 +334,7 @@ fun AppRoot() {
             }
             LaunchedEffect(toast) { if (toast != null) { kotlinx.coroutines.delay(3_000); toast = null } }
             toast?.let { app.dayiplayer.ui.player.Toast(it) }
+            HdrNotice(playing)
             // Record series: what the next two days bring is booked when Dayi Player opens and every hour while it is open
             // (and by each background update, SyncWorker, while it is closed).
             androidx.lifecycle.compose.LifecycleStartEffect(Unit) {
@@ -435,5 +436,22 @@ internal suspend fun fadeInScreen(fade: androidx.compose.animation.core.Animatab
     } else {
         // A fade cut short by the previous screen change must not leave everything dimmed.
         fade.snapTo(1f)
+    }
+}
+
+/** An HDR channel or film on a TV without HDR (report #58): said once per channel while Dayi Player is open, when it starts playing. */
+@Composable
+private fun HdrNotice(playing: app.dayiplayer.player.PlaybackState) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val tv = remember { isTvDevice(context) }
+    val told = remember { HashSet<String>() }
+    var shown by remember { mutableStateOf<String?>(null) }
+    val key = playing.channelKey
+    val due = tv && playing.hdrOnPlainScreen && playing.isPlaying
+    LaunchedEffect(key, due) { if (due && key != null && told.add(key)) shown = key }
+    // Another channel takes the message away at once.
+    if (shown != null && shown == key) {
+        app.dayiplayer.ui.player.Toast(t("This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel."))
+        LaunchedEffect(shown) { kotlinx.coroutines.delay(8_000); shown = null }
     }
 }

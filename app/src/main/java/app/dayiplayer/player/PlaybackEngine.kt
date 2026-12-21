@@ -50,6 +50,8 @@ data class PlaybackState(
     val song: String? = null,
     /** What the stream says about song titles ("ICY metaint=16000", "no ICY header"), null while unknown: it tells why no song shows. */
     val songInfo: String? = null,
+    /** The picture is HDR and the screen takes no HDR: its colours may look wrong. */
+    val hdrOnPlainScreen: Boolean = false,
 )
 
 /** The song to show for a stream's title: null when it is empty or only the station's own name (no song information). */
