@@ -2,6 +2,16 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.70 — 2026-12-21
+
+### Fixed
+- **VLC engine: no picture after coming back to the app**: libVLC let go of the screen when the app left it and never took it back by itself. It now does, before the channel starts again.
+- **VLC engine: resolution, frame rate and sound format show again**: they were read before the stream was decoded, and libVLC kept that first, incomplete answer.
+
+### Changed
+- **VLC engine starts channels sooner**: it now gathers as much before the first picture as ExoPlayer does (1.5 s instead of 3 s with the Medium buffer). If channels pause to load under VLC, pick a larger buffer in Settings → Playback.
+- **A new player engine applies to the live channel at once** when it keeps playing in Settings. Films keep the engine they started with.
+
 ## 0.9.69 — 2026-12-21
 
 ### Fixed
@@ -9,12 +19,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Fewer decoder failures and restarts on those boxes, we expect**: every channel change now opens a new hardware decoder instead of handing the running one the next channel. All ten failures in the reports so far came where the running decoder was kept, and so did most of the restarts (reports #54, #60). The fault is in the box's own driver, so this may not end every restart.
 - **A picture that freezes while the sound plays** (any device) now moves only that channel to the software decoder, not all of them; after three such channels it is used for all, as before.
 - A film carries on from its place when the player has to change its decoder.
-- **VLC engine: no picture after coming back to the app**: libVLC let go of the screen when the app left it and never took it back by itself. It now does, before the channel starts again.
-- **VLC engine: resolution, frame rate and sound format show again**: they were read before the stream was decoded, and libVLC kept that first, incomplete answer.
-
-### Changed
-- **VLC engine starts channels sooner**: it now gathers as much before the first picture as ExoPlayer does (1.5 s instead of 3 s with the Medium buffer). If channels pause to load under VLC, pick a larger buffer in Settings → Playback.
-- **A new player engine applies to the live channel at once** when it keeps playing in Settings. Films keep the engine they started with.
 
 ## 0.9.68 — 2026-12-21
 
