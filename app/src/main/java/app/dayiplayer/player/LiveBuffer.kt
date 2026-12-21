@@ -40,6 +40,9 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
     @Volatile var alive = false
         private set
 
+    /** The take-in [alive] speaks for: one that was stopped can end after the next has started, and must not mark that one stopped. */
+    private var current: Any? = null
+
     /** Starts taking [url] in; the local list once [READY] segments are there, or null when it can't (the channel then plays as usual). */
     suspend fun start(url: String, userAgent: String, headers: Map<String, String>): String? {
         stop()
@@ -53,14 +56,14 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
         dir.deleteRecursively()
         if (!dir.mkdirs() || dir.usableSpace < MIN_FREE) return null
         val ready = CompletableDeferred<Boolean>()
-        alive = true
+        synchronized(lock) { current = ready; alive = true }
         job = scope.launch {
             try {
                 fill(url, userAgent, headers) { if (synchronized(lock) { segments.size } >= READY) ready.complete(true) }
             } catch (e: IOException) {
                 // Can't be reached, or stopped for good.
             } finally {
-                alive = false
+                synchronized(lock) { if (current === ready) alive = false }
                 ready.complete(false)
             }
         }
@@ -75,7 +78,7 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
     fun stop() {
         job?.cancel()
         job = null
-        alive = false
+        synchronized(lock) { current = null; alive = false }
     }
 
     fun clear() {
