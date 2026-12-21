@@ -191,6 +191,19 @@ fun PlayerScreen() {
         }
     }
 
+    /** Another playlist: its groups open beside the first one's channels, so the other groups are in view too (as in the guide). */
+    fun switchPlaylist(id: Long) {
+        browsing = null
+        vm.close()
+        vm.switchPlaylist(id) {
+            // Something else was opened meanwhile: leave it up.
+            if (vm.overlay.value == Overlay.None || vm.overlay.value == Overlay.Banner) {
+                panelIndex = current?.let { vm.positionOf(vm.category.value, it) } ?: 0
+                vm.open(Overlay.Panel(categoriesFocused = true))
+            }
+        }
+    }
+
     // The TV guide, or the channel list when the viewer turned the guide off.
     // Opened from the video (Right, the Guide key, a card or button): Back in the guide comes back here (GitHub #63).
     fun showGuide() { app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) }
@@ -321,7 +334,7 @@ fun PlayerScreen() {
             RemoteButtons.NEXT_PLAYLIST, RemoteButtons.PREVIOUS_PLAYLIST -> {
                 val enabled = vm.playlists.value.filter { it.enabled }
                 RemoteButtons.stepPlaylist(enabled.map { it.id }, settings.activePlaylistId, forward = action == RemoteButtons.NEXT_PLAYLIST)
-                    ?.let { id -> vm.switchPlaylist(id); openPanel(categories = false); enabled.firstOrNull { it.id == id }?.let { vm.showToast(it.name) } }
+                    ?.let { id -> switchPlaylist(id); enabled.firstOrNull { it.id == id }?.let { vm.showToast(it.name) } }
                     ?: vm.showToast(t("There is no other playlist"))
             }
             "option_guide" -> openGuide() // the channel list when the guide is turned off
@@ -647,7 +660,7 @@ fun PlayerScreen() {
                             RailEntry.Search -> { vm.close(); nav.push(Screen.Search) }
                             RailEntry.Sports -> { vm.close(); nav.push(Screen.Sports) }
                             RailEntry.Settings -> { vm.close(); nav.push(Screen.Settings) }
-                            is RailEntry.SwitchPlaylist -> { vm.close(); vm.switchPlaylist(entry.playlist.id); openPanel(categories = false) }
+                            is RailEntry.SwitchPlaylist -> switchPlaylist(entry.playlist.id)
                             is RailEntry.Header -> Unit // the list opens and closes its section itself
                             is RailEntry.Pick -> {
                                 browsing = null

@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.68 — 2026-12-21
+
+### Changed
+- **Switching to another playlist over the full-screen video opens its groups** beside the first group's channels, as in the TV guide. The next / previous playlist remote buttons do the same.
+
 ## 0.9.67 — 2026-12-21
 
 ### Changed
