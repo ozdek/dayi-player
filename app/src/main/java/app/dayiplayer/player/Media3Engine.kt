@@ -380,7 +380,7 @@ class Media3Engine(
                         .setAudioCapabilities(androidx.media3.exoplayer.audio.AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES)
                 }
                 val processors = ArrayList<androidx.media3.common.audio.AudioProcessor>()
-                if (s.stereoUpmix) {
+                if (s.stereoUpmix && !app.dayiplayer.BuildConfig.LEGACY) { // Fire OS 5 (API 22) has no 5.1 probing
                     val fullStereo = s.stereoUpmixMode == StereoUpmixMode.FULL_STEREO
                     processors += StereoUpmix(fullStereo, { rearSpeakerPercent }) { rate -> supportsPcm51(context, rate) }
                 }
