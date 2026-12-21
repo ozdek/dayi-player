@@ -126,10 +126,10 @@ class PlaylistRepositoryTest {
         val before = goodGuide.get()
 
         h.now += 2 * 3_600_000L // the app starts again two hours later
-        repo.scheduledUpdate(PlaylistUpdate.DAILY, atStart = true, guideOnStart = false)
-        assertEquals("no guide download at start with \"Update the guide when Tiviate starts\" off", before, goodGuide.get())
+        repo.scheduledUpdate(PlaylistUpdate.H24, atStart = true, guideOnStart = false)
+        assertEquals("no guide download at start with \"Update the guide when Dayi Player starts\" off", before, goodGuide.get())
 
-        repo.scheduledUpdate(PlaylistUpdate.DAILY, atStart = true, guideOnStart = true)
+        repo.scheduledUpdate(PlaylistUpdate.H24, atStart = true, guideOnStart = true)
         assertEquals("with it on, a guide over an hour old still updates", before + 1, goodGuide.get())
     }
 
