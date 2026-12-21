@@ -23,6 +23,7 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
         app.dayiplayer.data.EventLog.init(this)
         app.dayiplayer.data.MainThreadWatchdog().start()
         noteLastExit()
+        noteBoot()
         graph = AppGraph(this)
         // Owner (0.7.7): useful features on by default, also for earlier installs, once.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { graph.settings.turnOnNewDefaults() }
@@ -78,6 +79,23 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
                 (last.description?.takeIf { it.isNotBlank() }?.let { " ($it)" } ?: "")
             app.dayiplayer.data.EventLog.note("App", note)
         }
+    }
+
+    /**
+     * How long the box has been up and why it last started (Android's own boot reason, e.g. "kernel_panic"), once per run: a
+     * restarting box (reports #48, #50, #53) otherwise left nothing to tell a panic from a power cut. Read off the main thread.
+     */
+    private fun noteBoot() {
+        val upMin = android.os.SystemClock.elapsedRealtime() / 60_000
+        Thread {
+            val reason = runCatching {
+                listOf("sys.boot.reason", "ro.boot.bootreason").firstNotNullOfOrNull { key ->
+                    val p = ProcessBuilder("getprop", key).redirectErrorStream(true).start()
+                    p.inputStream.bufferedReader().use { it.readText() }.trim().takeIf { it.isNotEmpty() }
+                }
+            }.getOrNull()
+            app.dayiplayer.data.EventLog.note("App", "Device up $upMin min" + (reason?.let { ", boot reason: $it" } ?: ""))
+        }.apply { isDaemon = true }.start()
     }
 
     private fun importance(i: Int) = when {

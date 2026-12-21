@@ -419,6 +419,10 @@ class Media3Engine(
                 addAnalyticsListener(object : androidx.media3.exoplayer.analytics.AnalyticsListener {
                     override fun onDroppedVideoFrames(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
                         if (watch.mayNoteDrop()) app.dayiplayer.data.EventLog.note("Player", "Dropped $droppedFrames frames in $elapsedMs ms (buffer ${player.totalBufferedDuration / 1000} s)")
+                        // Amlogic boxes (reports #50, #53, #54): a decoder that drops hundreds of frames at once is about to take the box down.
+                        if (dropBurst.onDropped(SystemClock.elapsedRealtime(), droppedFrames) && amlogicToSoftware("It dropped $droppedFrames frames at once")) {
+                            main.post { rebuildAndResume() }
+                        }
                     }
                     override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) { videoDecoder = decoderName }
                 })
@@ -484,7 +488,12 @@ class Media3Engine(
         frameRateMeter.reset()
         if (player.playbackParameters.speed != 1f) player.setPlaybackSpeed(1f) // a film's speed never carries over
         _state.value = PlaybackState(channelKey = channelKey, isBuffering = true)
-        startCurrent()
+        dropBurst.reset()
+        // Amlogic boxes (reports #50, #53, #54): a decoder rebuilt again within a second or so of the last start has panicked the box.
+        main.removeCallbacks(zapRunnable)
+        val wait = if (isAmlogicDecoder(videoDecoder)) zapWaitMs(lastZapStartMs, SystemClock.elapsedRealtime()) else 0L
+        lastZapStartMs = SystemClock.elapsedRealtime() + wait
+        if (wait > 0) main.postDelayed(zapRunnable, wait) else startCurrent()
     }
 
     /** A film keeps its place when reconnecting or resuming after a long pause. */
@@ -594,6 +603,20 @@ class Media3Engine(
     /** The box's own video decoder froze the picture: the software one from now on, for this run of the app (report #240). */
     private var softwareVideo = false
     private val frozenPicture = FrozenPictureWatch()
+    private val dropBurst = DropBurstWatch()
+    private var lastZapStartMs: Long? = null
+    private val zapRunnable = Runnable { startCurrent() }
+
+    /**
+     * The box's Amlogic hardware decoder is failing (reports #50, #53, #54: it then panicked the whole box): the software
+     * one from now on, for this run of the app. False when it does not apply (another decoder, or software already in use).
+     */
+    private fun amlogicToSoftware(why: String): Boolean {
+        if (softwareVideo || settings.preferSoftwareDecoder || !isAmlogicDecoder(videoDecoder)) return false
+        softwareVideo = true
+        app.dayiplayer.data.EventLog.note("Player", "$why on $videoDecoder: software video decoder from now on")
+        return true
+    }
 
     /** A new player with the decoders chosen now, carrying on where the stream was. */
     private fun rebuildAndResume() {
@@ -620,6 +643,10 @@ class Media3Engine(
                 // The software decoder could not open the sound either: a picture without sound beats no picture.
                 silentAudio = true
                 app.dayiplayer.data.EventLog.note("Player", "No decoder can play this sound (${(error as androidx.media3.exoplayer.ExoPlaybackException).rendererFormat?.sampleMimeType}): playing without sound")
+                rebuildAndResume()
+                return
+            }
+            videoDecoderFailed(error) && amlogicToSoftware("The picture decoder failed (${error.errorCodeName})") -> {
                 rebuildAndResume()
                 return
             }
@@ -807,6 +834,7 @@ class Media3Engine(
         // Callers may arrive from a background coroutine (e.g. after a playlist sync): the player only runs on its own thread.
         if (Looper.myLooper() != player.applicationLooper) { main.post { stop() }; return }
         main.removeCallbacks(retryRunnable)
+        main.removeCallbacks(zapRunnable)
         request = null
         pausedAtMs = null
         handingOver = false
