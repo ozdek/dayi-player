@@ -2,6 +2,14 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.64 — 2026-12-21
+
+### Fixed
+- **Boxes with an Amlogic video decoder (onn 4K Pro and similar) no longer take the decoder into a state that restarts the box.** Three reports (#50, #53, #54) ended in a kernel panic inside the box's own H.264 hardware decoder driver while channels were changed quickly, shortly after the decoder had started failing or dropping frames. Dayı Player now (1) switches to the software video decoder for the rest of the run as soon as that decoder fails or drops hundreds of frames at once, and (2) waits until about 1.5 s have passed since the last channel start before it starts the next one, so a quick run of channel changes doesn't rebuild the decoder over and over. Other boxes are not affected. This lowers the chance of the restart; the driver bug itself is the box's.
+
+### Changed
+- Reports now note how long the box has been up and why it last started (for example "kernel_panic"), so a restart can be told from a power cut.
+
 ## 0.9.63 — 2026-12-20
 
 ### Fixed
