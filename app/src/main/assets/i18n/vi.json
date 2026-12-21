@@ -1098,5 +1098,6 @@
 "Full stereo": "Stereo đầy đủ",
 "Rear speakers (%d%% of front level)": "Loa sau (%d%% mức loa trước)",
 "Show Radar": "Hiện Radar",
-"Restart a channel stuck loading after": "Khởi động lại kênh bị kẹt khi tải sau"
+"Restart a channel stuck loading after": "Khởi động lại kênh bị kẹt khi tải sau",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Video này là HDR nhưng TV của bạn không hỗ trợ HDR: màu sắc có thể hiển thị sai. Hãy thử phiên bản HD của kênh."
 }

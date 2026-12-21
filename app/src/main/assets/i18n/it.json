@@ -1099,5 +1099,6 @@
 "Full stereo": "Stereo completo",
 "Rear speakers (%d%% of front level)": "Altoparlanti posteriori (%d%% del livello anteriore)",
 "Show Radar": "Mostra Radar",
-"Restart a channel stuck loading after": "Riavvia un canale bloccato in caricamento dopo"
+"Restart a channel stuck loading after": "Riavvia un canale bloccato in caricamento dopo",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Questo video è in HDR, ma il tuo TV non supporta l'HDR: i colori possono apparire sbagliati. Prova la versione HD del canale."
 }

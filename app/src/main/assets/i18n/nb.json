@@ -1093,5 +1093,6 @@
 "Full stereo": "Full stereo",
 "Rear speakers (%d%% of front level)": "Bakre høyttalere (%d %% av nivået foran)",
 "Show Radar": "Vis Radar",
-"Restart a channel stuck loading after": "Start en kanal som henger i lasting på nytt etter"
+"Restart a channel stuck loading after": "Start en kanal som henger i lasting på nytt etter",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Denne videoen er i HDR, men TV-en din støtter ikke HDR: fargene kan se feil ut. Prøv HD-versjonen av kanalen."
 }

@@ -1096,5 +1096,6 @@
 "Full stereo": "Pilns stereo",
 "Rear speakers (%d%% of front level)": "Aizmugurējie skaļruņi (%d %% no priekšējo līmeņa)",
 "Show Radar": "Rādīt Radaru",
-"Restart a channel stuck loading after": "Restartēt ielādē iestrēgušu kanālu pēc"
+"Restart a channel stuck loading after": "Restartēt ielādē iestrēgušu kanālu pēc",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Šis video ir HDR, bet jūsu televizors neatbalsta HDR: krāsas var izskatīties nepareizi. Izmēģiniet kanāla HD versiju."
 }

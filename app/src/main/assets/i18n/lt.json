@@ -1097,5 +1097,6 @@
 "Full stereo": "Visas stereo",
 "Rear speakers (%d%% of front level)": "Galiniai garsiakalbiai (%d %% priekinių lygio)",
 "Show Radar": "Rodyti Radarą",
-"Restart a channel stuck loading after": "Iš naujo paleisti įkeliant įstrigusį kanalą po"
+"Restart a channel stuck loading after": "Iš naujo paleisti įkeliant įstrigusį kanalą po",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Šis vaizdo įrašas yra HDR, bet jūsų televizorius HDR nepalaiko: spalvos gali atrodyti netinkamai. Išbandykite kanalo HD versiją."
 }

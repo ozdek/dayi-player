@@ -1097,5 +1097,6 @@
 "Full stereo": "Polni stereo",
 "Rear speakers (%d%% of front level)": "Zadnji zvočniki (%d %% ravni sprednjih)",
 "Show Radar": "Prikaži Radar",
-"Restart a channel stuck loading after": "Znova zaženi kanal, ki obtiči pri nalaganju, po"
+"Restart a channel stuck loading after": "Znova zaženi kanal, ki obtiči pri nalaganju, po",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Ta videoposnetek je v HDR, vendar vaš televizor ne podpira HDR: barve so lahko videti napačne. Poskusite različico HD kanala."
 }

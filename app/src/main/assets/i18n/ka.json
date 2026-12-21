@@ -1098,5 +1098,6 @@
 "Full stereo": "სრული სტერეო",
 "Rear speakers (%d%% of front level)": "უკანა დინამიკები (წინა დონის %d%%)",
 "Show Radar": "რადარის ჩვენება",
-"Restart a channel stuck loading after": "ჩატვირთვაზე გაჭედილი არხის თავიდან დაწყება"
+"Restart a channel stuck loading after": "ჩატვირთვაზე გაჭედილი არხის თავიდან დაწყება",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "ეს ვიდეო HDR-ია, მაგრამ თქვენს ტელევიზორს HDR-ის მხარდაჭერა არ აქვს: ფერები შეიძლება არასწორად გამოჩნდეს. სცადეთ არხის HD ვერსია."
 }

@@ -1105,5 +1105,6 @@
 "Full stereo": "Полное стерео",
 "Rear speakers (%d%% of front level)": "Тыловые колонки (%d%% от уровня фронтальных)",
 "Show Radar": "Показывать Радар",
-"Restart a channel stuck loading after": "Перезапускать канал, зависший на загрузке, через"
+"Restart a channel stuck loading after": "Перезапускать канал, зависший на загрузке, через",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Это видео в HDR, но ваш телевизор не поддерживает HDR: цвета могут выглядеть неправильно. Попробуйте HD-версию канала."
 }

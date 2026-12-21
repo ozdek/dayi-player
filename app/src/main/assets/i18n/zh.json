@@ -1101,5 +1101,6 @@
 "Full stereo": "完整立体声",
 "Rear speakers (%d%% of front level)": "后置扬声器（前置音量的 %d%%）",
 "Show Radar": "显示雷达",
-"Restart a channel stuck loading after": "频道加载卡住多久后重新开始"
+"Restart a channel stuck loading after": "频道加载卡住多久后重新开始",
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "此视频为 HDR，但您的电视不支持 HDR：颜色可能显示不正确。请尝试该频道的高清版本。"
 }
