@@ -259,7 +259,8 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
         viewModelScope.launch { graph.settings.update { it.copy(lastGroup = g) } }
     }
 
-    fun switchPlaylist(id: Long) {
+    /** [onReady] runs once the new playlist, its group and its list of groups are in place (or after two seconds, on a slow box). */
+    fun switchPlaylist(id: Long, onReady: suspend () -> Unit = {}) {
         viewModelScope.launch {
             // Opens on the new playlist's first group, not on "All channels" (a list of 100,000 channels in some playlists).
             val first = repo.firstGroup(id)
@@ -270,6 +271,12 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
             // The old channel keeps playing and no channel of the new playlist starts until the viewer
             // picks one; the screen then opens the channel list.
             ensurePlaying(autoplay = false)
+            kotlinx.coroutines.withTimeoutOrNull(2_000) {
+                _playlist.first { it?.id == id }
+                val expected = repo.groups(id).first()
+                groups.first { it == expected }
+            }
+            onReady()
         }
     }
 

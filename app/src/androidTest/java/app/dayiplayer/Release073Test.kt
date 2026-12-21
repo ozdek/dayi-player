@@ -193,6 +193,19 @@ class Release073Test {
         rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("rail_playlist_$second").assertIsFocused() }.isSuccess }
     }
 
+    /** Picking another playlist in fullscreen leaves the groups open, on the new playlist's group. */
+    @Test
+    fun switchingPlaylistInFullscreenKeepsTheGroupsOpen() {
+        val first = addM3u("/list.m3u")
+        val second = addM3u("/repeats.m3u", name = "Second")
+        launch(first)
+        rule.openCategories()
+        rule.onNodeWithTag("rail_playlist_$second").activate()
+        rule.waitUntil(5_000) { runBlocking { graph.settings.settings.first().activePlaylistId } == second }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("categories_rail") && rule.onAllNodesWithTagExists("rail_playlist_$first") }
+        rule.waitUntil(3_000) { rule.onAllNodes(isFocused() and hasAnyAncestor(hasTestTag("categories_rail")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+    }
+
     /** Reddit (pawdog): in the TV guide's groups, a long Left jumps to the other playlists at the end of the list. */
     @Test
     fun aLongLeftInTheGuidesGroupsJumpsToThePlaylists() {
