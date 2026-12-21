@@ -518,37 +518,42 @@ private fun GuideScreenBody() {
                     focusFirst = railStart,
                 )
             }
-            GroupsColumn(
-                playlistName = playlist?.name,
-                playlistKind = when (playlist?.type) {
-                    app.dayiplayer.data.db.PlaylistType.M3U_URL -> t("M3U link")
-                    app.dayiplayer.data.db.PlaylistType.M3U_FILE -> t("Local file")
-                    app.dayiplayer.data.db.PlaylistType.XTREAM -> t("Xtream Codes")
-                    app.dayiplayer.data.db.PlaylistType.STALKER -> t("Stalker portal")
-                    null -> null
-                },
-                entries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.playlistSections) {
-                    groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup)
-                        .let { if (settings.playlistSections) groupTree(it, playlists, playlist?.id) else it }
-                },
-                selected = category,
-                onPick = { picked ->
-                    browsing = null
-                    side = SideNav.GRID
-                    if (picked != category) {
-                        vm.selectCategory(picked)
-                        state.focusRow(0, emptyList())
-                        scope.launch { listState.scrollToItem(0) }
-                        tick++
-                    }
-                },
-                onSwitch = { p -> browsing = null; side = SideNav.GROUPS; vm.switchPlaylist(p.id) },
-                onLeft = { side = SideNav.RAIL },
-                onRight = { commitBrowse(); side = SideNav.GRID },
-                onBrowse = { browsing = it },
-                onHold = { c -> playlist?.id?.let { sheet = SheetTarget(it, null, c) } },
-                active = side == SideNav.GROUPS,
-            )
+            val entries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.playlistSections) {
+                groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup)
+                    .let { if (settings.playlistSections) groupTree(it, playlists, playlist?.id) else it }
+            }
+            // Switching playlists keeps this column open: it starts over once the new one is loaded, with the focus on its group.
+            androidx.compose.runtime.key(playlist?.id, ready) {
+                GroupsColumn(
+                    playlistName = playlist?.name,
+                    playlistKind = when (playlist?.type) {
+                        app.dayiplayer.data.db.PlaylistType.M3U_URL -> t("M3U link")
+                        app.dayiplayer.data.db.PlaylistType.M3U_FILE -> t("Local file")
+                        app.dayiplayer.data.db.PlaylistType.XTREAM -> t("Xtream Codes")
+                        app.dayiplayer.data.db.PlaylistType.STALKER -> t("Stalker portal")
+                        null -> null
+                    },
+                    entries = entries,
+                    selected = category,
+                    onPick = { picked ->
+                        browsing = null
+                        side = SideNav.GRID
+                        if (picked != category) {
+                            vm.selectCategory(picked)
+                            state.focusRow(0, emptyList())
+                            scope.launch { listState.scrollToItem(0) }
+                            tick++
+                        }
+                    },
+                    onSwitch = { p -> browsing = null; side = SideNav.GROUPS; vm.switchPlaylist(p.id) },
+                    onLeft = { side = SideNav.RAIL },
+                    onRight = { commitBrowse(); side = SideNav.GRID },
+                    // Not while a playlist is loading, and not a group of the playlist just left.
+                    onBrowse = { c -> if (ready && entries.any { it is GroupEntry.Pick && it.category == c }) browsing = c },
+                    onHold = { c -> playlist?.id?.let { sheet = SheetTarget(it, null, c) } },
+                    active = side == SideNav.GROUPS,
+                )
+            }
         }
     }
     Column(

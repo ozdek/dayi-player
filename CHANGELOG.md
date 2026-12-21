@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.67 — 2026-12-21
+
+### Changed
+- **Switching to another playlist in the TV guide keeps the group list open**, so the new playlist's other groups are in view right away instead of only its first group's channels.
+
 ## 0.9.66 — 2026-12-21
 
 ### Fixed
