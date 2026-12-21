@@ -14,7 +14,7 @@ import java.util.function.IntSupplier;
  * Surround delays the rear channels. Full stereo mirrors the fronts at the selected level.
  */
 @UnstableApi
-final class StereoUpmix extends BaseAudioProcessor {
+abstract class StereoUpmixBase extends BaseAudioProcessor {
     // The delay keeps centred sounds such as commentary anchored at the front (precedence effect).
     private static final int REAR_DELAY_MS = 15;
     private static final float REAR_GAIN = 0.5f;
@@ -27,7 +27,7 @@ final class StereoUpmix extends BaseAudioProcessor {
     private int cursor;
     private float alpha, bass1, bass2;
 
-    StereoUpmix(boolean fullStereo, IntSupplier rearPercent, IntPredicate supports51) {
+    StereoUpmixBase(boolean fullStereo, IntSupplier rearPercent, IntPredicate supports51) {
         this.fullStereo = fullStereo;
         this.rearPercent = rearPercent;
         this.supports51 = supports51;
@@ -41,7 +41,8 @@ final class StereoUpmix extends BaseAudioProcessor {
         return new AudioFormat(in.sampleRate, 6, C.ENCODING_PCM_16BIT);
     }
 
-    @Override protected void onFlush(StreamMetadata metadata) {
+    /** Called from the engine-specific onFlush (media3 1.8 and 1.9 declare it differently, see src/modern and src/legacy). */
+    final void flushState() {
         // configure() can run while the old stream is still draining. Change state only on flush.
         partial.clear();
         cursor = 0;
