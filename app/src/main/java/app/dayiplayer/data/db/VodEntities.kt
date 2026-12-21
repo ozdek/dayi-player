@@ -157,17 +157,17 @@ interface VodDao {
     @Query("SELECT category AS name, COUNT(*) AS count, $SERIES_GROUP_HIDDEN AS hidden FROM series WHERE playlistId = :playlistId GROUP BY category ORDER BY $SERIES_GROUP_ORDER")
     fun seriesGroups(playlistId: Long): Flow<List<LibraryGroup>>
 
-    /** Search (the main one): films outside hidden groups whose name has [query]. */
-    @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND NOT $MOVIE_GROUP_HIDDEN AND name LIKE '%' || :query || '%' ORDER BY sortIndex LIMIT :limit")
+    /** Search (the main one): films outside hidden groups whose name matches the GLOB [query] (SearchText.glob). */
+    @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND NOT $MOVIE_GROUP_HIDDEN AND name GLOB :query ORDER BY sortIndex LIMIT :limit")
     suspend fun findMovies(playlistId: Long, query: String, limit: Int = 20): List<MovieEntity>
 
-    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND NOT $SERIES_GROUP_HIDDEN AND name LIKE '%' || :query || '%' ORDER BY sortIndex LIMIT :limit")
+    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND NOT $SERIES_GROUP_HIDDEN AND name GLOB :query ORDER BY sortIndex LIMIT :limit")
     suspend fun findSeries(playlistId: Long, query: String, limit: Int = 20): List<SeriesEntity>
 
     /** [all] = every film outside hidden groups, else [category]'s; [query] "" = no filter; [sort] one of [VodSort] (the provider's order otherwise). */
     @Query(
         """SELECT * FROM movie WHERE playlistId = :playlistId AND (:all OR category IS :category) AND (NOT :all OR NOT $MOVIE_GROUP_HIDDEN)
-           AND (:query = '' OR name LIKE '%' || :query || '%')
+           AND (:query = '' OR name GLOB :query)
            ORDER BY CASE WHEN :sort = 1 THEN -IFNULL(addedAt, 0) ELSE 0 END,
                     CASE WHEN :sort = 2 THEN name END COLLATE NOCASE,
                     CASE WHEN :sort = 3 THEN -CAST(IFNULL(rating, 0) AS REAL) ELSE 0 END,
@@ -178,7 +178,7 @@ interface VodDao {
     /** Like [movies]; [genre] null = every genre; "newest" = the most recently updated. */
     @Query(
         """SELECT * FROM series WHERE playlistId = :playlistId AND (:all OR category IS :category) AND (NOT :all OR NOT $SERIES_GROUP_HIDDEN)
-           AND (:query = '' OR name LIKE '%' || :query || '%') AND (:genre IS NULL OR genre LIKE '%' || :genre || '%')
+           AND (:query = '' OR name GLOB :query) AND (:genre IS NULL OR genre LIKE '%' || :genre || '%')
            ORDER BY CASE WHEN :sort = 1 THEN -IFNULL(lastModified, 0) ELSE 0 END,
                     CASE WHEN :sort = 2 THEN name END COLLATE NOCASE,
                     CASE WHEN :sort = 3 THEN -CAST(IFNULL(rating, 0) AS REAL) ELSE 0 END,
@@ -216,9 +216,9 @@ interface VodDao {
     @Query("SELECT * FROM series WHERE playlistId = :playlistId AND backdrop IS NOT NULL AND NOT $SERIES_GROUP_HIDDEN ORDER BY IFNULL(lastModified, 0) DESC, sortIndex LIMIT :limit")
     fun heroSeries(playlistId: Long, limit: Int): Flow<List<SeriesEntity>>
 
-    @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND name LIKE '%' || :name || '%' AND NOT $MOVIE_GROUP_HIDDEN LIMIT 20")
+    @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND name GLOB :name AND NOT $MOVIE_GROUP_HIDDEN LIMIT 20")
     suspend fun moviesNamedLike(playlistId: Long, name: String): List<MovieEntity>
-    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND name LIKE '%' || :name || '%' AND NOT $SERIES_GROUP_HIDDEN LIMIT 20")
+    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND name GLOB :name AND NOT $SERIES_GROUP_HIDDEN LIMIT 20")
     suspend fun seriesNamedLike(playlistId: Long, name: String): List<SeriesEntity>
 
     @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND streamId = :streamId") suspend fun movie(playlistId: Long, streamId: Long): MovieEntity?

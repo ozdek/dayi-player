@@ -486,10 +486,10 @@ interface EpgDao {
     )
     suspend fun programmesFor(refs: List<String>, fromMs: Long, toMs: Long): List<ProgrammeEntity>
 
-    /** Titles with [text] between [fromMs] and [toMs], the nearest to [nowMs] first: one pass over the guide (GitHub #52). */
+    /** Titles matching the GLOB [text] (SearchText.glob) between [fromMs] and [toMs], the nearest to [nowMs] first: one pass over the guide (GitHub #52). */
     @Query(
         """SELECT p.* FROM programme p JOIN epg_source s ON s.id = p.sourceId AND p.generation = s.activeGeneration
-           WHERE p.title LIKE '%' || :text || '%' AND p.stopMs > :fromMs AND p.startMs < :toMs ORDER BY ABS(p.startMs - :nowMs) LIMIT :limit""",
+           WHERE p.title GLOB :text AND p.stopMs > :fromMs AND p.startMs < :toMs ORDER BY ABS(p.startMs - :nowMs) LIMIT :limit""",
     )
     suspend fun searchProgrammes(text: String, fromMs: Long, toMs: Long, nowMs: Long, limit: Int): List<ProgrammeEntity>
 

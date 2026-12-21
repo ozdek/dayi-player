@@ -48,6 +48,7 @@ import androidx.paging.compose.itemKey
 import androidx.compose.material.icons.rounded.VerticalAlignBottom
 import androidx.compose.material.icons.rounded.VerticalAlignTop
 import androidx.tv.material3.Text
+import app.dayiplayer.data.SearchText
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.ChannelSort
 import app.dayiplayer.data.db.GroupRow
@@ -198,7 +199,7 @@ private fun FavoriteRemoval(playlistId: Long, rows: List<Pair<String, String>>) 
 
 /** Reddit (dberthia): the groups whose [name] has [query] in it, any case; all of them for an empty query. */
 internal fun <T> matching(items: List<T>, query: String, name: (T) -> String): List<T> =
-    query.trim().let { q -> if (q.isEmpty()) items else items.filter { name(it).contains(q, ignoreCase = true) } }
+    query.trim().let { q -> if (q.isEmpty()) items else items.filter { SearchText.contains(name(it), q) } }
 
 /** The filter box above a group list; Hide all, Show all and Invert then act on the groups it lets through. */
 @Composable
