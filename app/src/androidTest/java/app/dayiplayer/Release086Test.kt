@@ -89,7 +89,7 @@ class Release086Test {
         rule.waitUntil(5_000) { runBlocking { graph.settings.settings.first().activePlaylistId } == second }
         // The guide shows the other playlist (on a TV nothing starts by itself there: OK plays a channel).
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("playlist_picker") }
-        Remote.left()
+        // Its groups are open, so the other groups are in view.
         rule.waitUntil(5_000) { shows("guide_groups", "Second list") }
     }
 
