@@ -133,9 +133,6 @@ object Recordings {
         return c.timeInMillis
     }
 
-    /** The status a stopped recording ends in: a recording keeps what it has, a download stopped halfway isn't done. */
-    private fun stoppedStatus(r: RecordingEntity) = if (r.status == RecordingStatus.RECORDING && r.bytes > 0 && r.url == null) RecordingStatus.DONE else RecordingStatus.CANCELLED
-
     /** Stops a recording that is running (the file is kept) or calls off one still to come. */
     suspend fun stop(context: Context, id: Long) {
         val graph = (context.applicationContext as DayiPlayerApp).graph
@@ -147,8 +144,6 @@ object Recordings {
         active[id]?.abort()
         WorkManager.getInstance(context).cancelUniqueWork(workName(id))
         if (cutShort) endCutShort(graph.db.recordings(), r, r.path?.let(::File), RecordingStatus.CANCELLED)
-        // Settled here too: a worker that is stuck would leave it "recording" for ever.
-        else if (r.status == RecordingStatus.RECORDING) graph.db.recordings().setStatus(id, stoppedStatus(r))
     }
 
     /**
