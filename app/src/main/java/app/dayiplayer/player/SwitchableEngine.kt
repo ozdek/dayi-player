@@ -161,13 +161,32 @@ class SwitchableEngine(private val context: Context, http: OkHttpClient, private
     internal fun gaveUp(issue: PlaybackIssue, detail: String?) { (active.value as? VlcEngine)?.gaveUp(issue, detail) ?: media3.gaveUp(issue, detail) }
 
     fun reconfigure(newSettings: AppSettings) {
+        val engineChanged = newSettings.playerEngine != settings.playerEngine
         settings = newSettings
         media3.reconfigure(newSettings)
         vlcOrNull?.reconfigure(newSettings)
+        if (engineChanged) moveToChosenEngine()
+    }
+
+    /** The engine was changed while a channel plays (Settings with the channel in view): live TV moves over at once. */
+    private fun moveToChosenEngine() {
+        val a = asked ?: return
+        val now = state.value
+        if (now.channelKey == null || now.isPaused || archiveSpan != null || !movesOnEngineChange(settings.playerEngine, active.value === media3, a.drm != null)) return
+        if (seekInfo()?.live == false) return // a film or an archived programme keeps its engine, and its place
+        val url = currentUrl ?: a.url
+        play(url, a.headers, a.userAgent, a.channelKey, 0, a.drm, a.manifestMime, a.alternatives, a.subtitle, a.quick)
     }
 
     private companion object {
         /** What another engine may fix: not a busy account, a refusal, a dead link or a protected channel. */
         val FALLBACK_ISSUES = setOf(PlaybackIssue.UNSUPPORTED_FORMAT, PlaybackIssue.UNKNOWN, PlaybackIssue.NO_CONNECTION)
     }
+}
+
+/** Whether a playing live channel has to change engine after the setting did: Automatic keeps whichever is playing it. */
+internal fun movesOnEngineChange(choice: PlayerEngineChoice, onMedia3: Boolean, drm: Boolean): Boolean = when (choice) {
+    PlayerEngineChoice.VLC -> onMedia3 && !drm
+    PlayerEngineChoice.EXOPLAYER -> !onMedia3
+    PlayerEngineChoice.AUTO -> false
 }

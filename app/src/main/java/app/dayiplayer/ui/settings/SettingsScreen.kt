@@ -1622,7 +1622,7 @@ private fun PlayerSection() {
             }, "setting_player_engine") {
                 update { it.copy(playerEngine = PlayerEngineChoice.entries.after(it.playerEngine)) }
             }
-            Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list. Applies to the next channel."))
+            Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list."))
         }
         // Reddit (azione1992): another player restarts a stream stuck loading after 5–30 s, the viewer's choice.
         ValueRow(t("Restart a channel stuck loading after"), tf("%d s", settings.stuckRestartSec), "setting_stuck_restart") {
