@@ -38,3 +38,40 @@ class DropBurstWatch(private val frames: Int = 300, private val windowMs: Long =
 /** How long a new channel must still wait so that the decoder is not rebuilt more often than every [minGapMs]. */
 internal fun zapWaitMs(lastStartMs: Long?, nowMs: Long, minGapMs: Long = 1_500): Long =
     if (lastStartMs == null) 0L else (minGapMs - (nowMs - lastStartMs)).coerceIn(0L, minGapMs)
+
+/**
+ * Which channels use the software picture decoder. It used to be every channel until the app restarted, after one failure
+ * of the hardware one: on an onn 4K Pro the software one then dropped nine of ten frames of every 1080p channel (report #59).
+ */
+internal class PictureDecoderChoice(private val retryGapMs: Long = 60_000) {
+    enum class Next { HARDWARE_AGAIN, SOFTWARE, NOTHING }
+
+    private val software = mutableSetOf<String>()
+    private val frozen = mutableSetOf<String>()
+    private var retriedAtMs: Long? = null
+
+    fun softwareFor(channel: String): Boolean = channel in software || frozen.size >= FROZEN_CHANNELS
+
+    fun onChannelStart() { retriedAtMs = null }
+
+    /** The Amlogic hardware decoder failed: a new one first, then software for this channel if the box can keep up with it. */
+    fun onHardwareFailed(channel: String, width: Int, height: Int, nowMs: Long): Next {
+        val retried = retriedAtMs
+        if (retried == null || nowMs - retried > retryGapMs) {
+            retriedAtMs = nowMs
+            return Next.HARDWARE_AGAIN
+        }
+        // 720p at 50 fps played in software without a dropped frame on that box, 1080p did not even at 25 fps.
+        if (width <= 0 || height <= 0 || width.toLong() * height > 1280L * 720) return Next.NOTHING
+        software += channel
+        return Next.SOFTWARE
+    }
+
+    /** The picture froze while the sound played (report #240): software for this channel, and for all once it is not just one channel. */
+    fun onFrozenPicture(channel: String, amlogic: Boolean) {
+        software += channel
+        if (!amlogic) frozen += channel
+    }
+
+    private companion object { const val FROZEN_CHANNELS = 3 }
+}
