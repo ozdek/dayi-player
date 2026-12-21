@@ -50,6 +50,7 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import androidx.tv.material3.Text
 import app.dayiplayer.core.xtream.XtreamDetails
+import app.dayiplayer.data.SearchText
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.SeriesEntity
@@ -155,8 +156,8 @@ internal fun LibraryGrid(
     val nav = LocalNavigator.current
     val tv = LocalFormFactor.current == FormFactor.TV
     val phone = LocalFormFactor.current == FormFactor.PHONE
-    val movies = remember(pid, all, category, search, sort) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().movies(pid, all, category, search, sort) }.flow }.collectAsLazyPagingItems()
-    val shows = remember(pid, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().series(pid, all, category, search, sort, genre) }.flow }.collectAsLazyPagingItems()
+    val movies = remember(pid, all, category, search, sort) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().movies(pid, all, category, SearchText.glob(search), sort) }.flow }.collectAsLazyPagingItems()
+    val shows = remember(pid, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().series(pid, all, category, SearchText.glob(search), sort, genre) }.flow }.collectAsLazyPagingItems()
     val newEpisodes by remember(pid) { graph.db.vod().seriesWithNewEpisodes(pid) }.collectAsStateWithLifecycle(emptyList())
     // The highlighted poster (a film or a series) and the films' details, fetched once each.
     var highlighted by remember { mutableStateOf<Any?>(null) }

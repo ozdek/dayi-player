@@ -476,7 +476,7 @@ class ChannelRepository(
         val day = 86_400_000L
         // One pass over the guide, nearest to now first: three passes took 15 s on a TV with big guides (GitHub #52), and
         // the past part took the week's oldest airings, so the latest could be left out.
-        val found = db.epg().searchProgrammes(q, now - 7 * day, now + 7 * day, now, limit = 400)
+        val found = db.epg().searchProgrammes(SearchText.glob(q), now - 7 * day, now + 7 * day, now, limit = 400)
         val programmes = found.filter { it.stopMs > now && it.startMs < soon }.sortedBy { it.startMs }.take(60)
         val later = found.filter { it.startMs >= soon }.sortedBy { it.startMs }.take(60)
         val past = found.filter { it.stopMs <= now }

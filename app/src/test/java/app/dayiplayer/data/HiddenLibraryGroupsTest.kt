@@ -101,8 +101,8 @@ class HiddenLibraryGroupsTest {
         assertEquals(listOf("Drama", null), vod.movieCategories(pid).first().map { it.name })
         assertEquals(listOf("Delta", "Omega"), names(vod.movies(pid, true, null, "", 0)) { it.name })
         assertEquals(listOf("Delta", "Omega"), vod.recentMovies(pid, 20).first().map { it.name })
-        assertEquals(listOf("Delta", "Omega"), vod.moviesNamedLike(pid, "a").map { it.name })
-        assertEquals(listOf("Delta", "Omega"), names(vod.movies(pid, true, null, "a", 0)) { it.name })
+        assertEquals(listOf("Delta", "Omega"), vod.moviesNamedLike(pid, "*a*").map { it.name })
+        assertEquals(listOf("Delta", "Omega"), names(vod.movies(pid, true, null, SearchText.glob("a"), 0)) { it.name })
         // What the viewer picked keeps it.
         assertEquals(listOf("Alpha"), vod.markedMovies(pid, LibraryRepository.MY_LIST).first().map { it.name })
         assertEquals(listOf("movie:1"), repo.continueWatching(pid).first().map { it.progress.itemKey })
@@ -124,7 +124,7 @@ class HiddenLibraryGroupsTest {
         assertEquals(listOf("Comedy"), vod.seriesCategories(pid).first().map { it.name })
         assertEquals(listOf("Comedy Show"), names(vod.series(pid, true, null, "")) { it.name })
         assertEquals(listOf("Comedy Show"), vod.heroSeries(pid, 6).first().map { it.name })
-        assertEquals(listOf("Comedy Show"), vod.seriesNamedLike(pid, "Show").map { it.name })
+        assertEquals(listOf("Comedy Show"), vod.seriesNamedLike(pid, "*Show*").map { it.name })
         assertEquals(listOf("Comedy"), vod.seriesGenreValues(pid).first())
         assertEquals("a series group named like a film group hides no films", listOf("Action", "Drama", null), vod.movieCategories(pid).first().map { it.name })
     }
@@ -151,11 +151,23 @@ class HiddenLibraryGroupsTest {
     @Test
     fun theMainSearchFindsFilmsAndSeriesOutsideHiddenGroups() = runBlocking {
         val pid = seed()
-        assertEquals(listOf("Alpha", "Delta", "Omega"), vod.findMovies(pid, "a").map { it.name })
-        assertEquals(listOf("Crime Show", "Comedy Show"), vod.findSeries(pid, "show").map { it.name })
+        assertEquals(listOf("Alpha", "Delta", "Omega"), vod.findMovies(pid, SearchText.glob("a")).map { it.name })
+        assertEquals(listOf("Crime Show", "Comedy Show"), vod.findSeries(pid, SearchText.glob("show")).map { it.name })
         repo.setGroupsHidden(pid, series = false, names = listOf("Action"), hidden = true)
         repo.setGroupsHidden(pid, series = true, names = listOf("Comedy"), hidden = true)
-        assertEquals(listOf("Delta", "Omega"), vod.findMovies(pid, "a").map { it.name })
-        assertEquals(listOf("Crime Show"), vod.findSeries(pid, "show").map { it.name })
+        assertEquals(listOf("Delta", "Omega"), vod.findMovies(pid, SearchText.glob("a")).map { it.name })
+        assertEquals(listOf("Crime Show"), vod.findSeries(pid, SearchText.glob("show")).map { it.name })
+    }
+
+    /** English letters find Turkish titles and back: "teskilat" finds "Teşkilat", "KIRMIZI" finds "Kırmızı". */
+    @Test
+    fun searchIgnoresTurkishAccentsAndCase() = runBlocking {
+        val pid = db.playlists().insert(PlaylistEntity(name = "X", type = PlaylistType.M3U_URL, url = "u"))
+        vod.upsertMoviesBlocking(listOf("Teşkilat", "Kırmızı Oda", "Çukur", "Other").mapIndexed { i, n -> MovieEntity(pid, i + 1L, n, null, null, null, "mp4", addedAt = null, sortIndex = i + 1, syncStamp = 1) })
+        assertEquals(listOf("Teşkilat"), vod.findMovies(pid, SearchText.glob("teskilat")).map { it.name })
+        assertEquals(listOf("Kırmızı Oda"), vod.findMovies(pid, SearchText.glob("KIRMIZI")).map { it.name })
+        assertEquals(listOf("Çukur"), vod.findMovies(pid, SearchText.glob("cukur")).map { it.name })
+        assertEquals(listOf("Çukur"), vod.findMovies(pid, SearchText.glob("ÇUKUR")).map { it.name })
+        assertEquals(listOf("Other"), vod.findMovies(pid, SearchText.glob("oth")).map { it.name })
     }
 }

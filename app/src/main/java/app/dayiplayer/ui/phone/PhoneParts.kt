@@ -58,6 +58,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import app.dayiplayer.data.SearchText
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.ui.LocalNavigator
@@ -346,7 +347,7 @@ private fun GroupsSheet(
     // A search looks through every group, without the section titles.
     val shown = remember(entries, query, open) {
         if (query.isBlank()) (if (open) entries else app.dayiplayer.ui.guide.closeSection(entries))
-        else entries.filter { it !is GroupEntry.Header && label(it).contains(query.trim(), ignoreCase = true) }
+        else entries.filter { it !is GroupEntry.Header && SearchText.contains(label(it), query) }
     }
     // Its own window over the whole screen: drawn in the list below the video, it covered only half the screen.
     androidx.compose.ui.window.Dialog(onDismiss, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {

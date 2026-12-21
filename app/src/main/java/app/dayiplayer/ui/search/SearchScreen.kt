@@ -63,6 +63,7 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRestorer
 import app.dayiplayer.core.sports.GameState
+import app.dayiplayer.data.SearchText
 import app.dayiplayer.data.BoardGame
 import app.dayiplayer.data.ProgrammeHit
 import app.dayiplayer.data.SearchResult
@@ -240,8 +241,8 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         titles = if (q.length < 2 || !searchSettings.searchLibrary || kids) emptyList() else (listOf(pid) + others).flatMap { id ->
             // Another playlist's titles say whose they are.
             val from = playlistsById[id]?.name?.takeIf { id != pid }?.let { "  ·  $it" }.orEmpty()
-            graph.db.vod().findMovies(id, q).map { Triple(it.name, t("Movies") + from, Screen.MovieDetails(id, it.streamId) as Screen) } +
-                graph.db.vod().findSeries(id, q).map { Triple(it.name, t("Series") + from, Screen.SeriesDetails(id, it.seriesId)) }
+            graph.db.vod().findMovies(id, SearchText.glob(q)).map { Triple(it.name, t("Movies") + from, Screen.MovieDetails(id, it.streamId) as Screen) } +
+                graph.db.vod().findSeries(id, SearchText.glob(q)).map { Triple(it.name, t("Series") + from, Screen.SeriesDetails(id, it.seriesId)) }
         }
         if (text.isNotBlank()) result = graph.channels.search(pid, text, searchSettings.searchFavoritesFirst, result.channels, others)
         searching = false
