@@ -1090,5 +1090,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "चॅनलच्या नावाशेजारी रिझोल्यूशन, फ्रेम रेट आणि आवाजाचा फॉरमॅट.",
 "Episode %d": "भाग %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "प्रत्येक चॅनलच्या फ्रेम रेटनुसार टीव्ही बदलतो (25 किंवा 50 fps साठी 50 Hz, 30 किंवा 60 fps साठी 60 Hz), त्यामुळे झटके दूर होतात; बदलताना स्क्रीन लुकलुकू शकते.",
-"Solid black info bar": "पूर्ण काळी माहिती पट्टी"
+"Solid black info bar": "पूर्ण काळी माहिती पट्टी",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "खूप चुकीचे कोड. %d सेकंद थांबा, मग टीव्हीवर दाखवलेला नवीन कोड टाइप करा.",
+"Surround": "सराउंड",
+"Full stereo": "पूर्ण स्टीरिओ",
+"Rear speakers (%d%% of front level)": "मागील स्पीकर (पुढील पातळीच्या %d%%)",
+"Show Radar": "रडार दाखवा",
+"Restart a channel stuck loading after": "लोड होताना अडकलेले चॅनेल पुन्हा सुरू करा, इतक्या वेळाने"
 }

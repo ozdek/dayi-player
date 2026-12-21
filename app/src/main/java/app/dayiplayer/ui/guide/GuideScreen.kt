@@ -109,6 +109,7 @@ private fun GuideScreenBody() {
     val current by graph.player.current.collectAsStateWithLifecycle()
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
     val reminders = remember(settings.reminders) { app.dayiplayer.data.Reminders.keys(settings) }
+    val recordings by remember { graph.db.recordings().observeActive() }.collectAsStateWithLifecycle(emptyList())
     val items = vm.channels.collectAsLazyPagingItems()
 
     val now = rememberNow(30_000)
@@ -508,7 +509,7 @@ private fun GuideScreenBody() {
                     onLibrary = if (libraryShown && !kids) ({ side = SideNav.GRID; GuideLaunch.menuOnLibrary = true; nav.push(Screen.Library) }) else null,
                     onRecordings = { side = SideNav.GRID; nav.push(Screen.Recordings) },
                     onSports = if (settings.showSports && (hasGuide || settings.sportsScores)) ({ side = SideNav.GRID; nav.push(Screen.Sports) }) else null,
-                    onRadar = if (hasGuide && !kids) ({ side = SideNav.GRID; nav.push(Screen.Radar) }) else null,
+                    onRadar = if (settings.showRadar && hasGuide && !kids) ({ side = SideNav.GRID; nav.push(Screen.Radar) }) else null,
                     onRadio = if (!kids) ({ side = SideNav.GRID; nav.push(Screen.Radio) }) else null,
                     playlistName = playlist?.name,
                     onPlaylists = if (playlists.count { it.enabled } > 1) ({ pickingPlaylist = true }) else null,
@@ -679,6 +680,7 @@ private fun GuideScreenBody() {
                                 focused = if (isFocusedRow) focusedBlock else null,
                                 highlight = settings.guideHighlight,
                                 reminders = reminders,
+                                recordings = recordings,
                                 guessCatchup = settings.catchupGuess,
                                 number = if (app.dayiplayer.data.numbersFromOne(category, settings.numberEachGroup, settings.numberFavorites)) i + 1 else null,
                                 rowHeight = rowHeight,

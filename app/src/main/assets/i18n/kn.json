@@ -1090,5 +1090,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "ಚಾನಲ್ ಹೆಸರಿನ ಪಕ್ಕ ರೆಸಲ್ಯೂಶನ್, ಫ್ರೇಮ್ ದರ ಮತ್ತು ಧ್ವನಿ ಫಾರ್ಮ್ಯಾಟ್.",
 "Episode %d": "ಸಂಚಿಕೆ %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "ಪ್ರತಿ ಚಾನೆಲ್‌ನ ಫ್ರೇಮ್ ದರಕ್ಕೆ ಟಿವಿಯನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ (25 ಅಥವಾ 50 fps ಗೆ 50 Hz, 30 ಅಥವಾ 60 fps ಗೆ 60 Hz), ಇದರಿಂದ ಜರ್ಕ್ ತೆಗೆಯಲಾಗುತ್ತದೆ; ಬದಲಾಯಿಸುವಾಗ ಪರದೆ ಮಿನುಗಬಹುದು.",
-"Solid black info bar": "ಸಂಪೂರ್ಣ ಕಪ್ಪು ಮಾಹಿತಿ ಪಟ್ಟಿ"
+"Solid black info bar": "ಸಂಪೂರ್ಣ ಕಪ್ಪು ಮಾಹಿತಿ ಪಟ್ಟಿ",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "ತುಂಬಾ ತಪ್ಪು ಕೋಡ್‌ಗಳು. %d ಸೆಕೆಂಡ್ ಕಾಯಿರಿ, ನಂತರ ಟಿವಿಯಲ್ಲಿ ತೋರಿಸಿರುವ ಹೊಸ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ.",
+"Surround": "ಸರೌಂಡ್",
+"Full stereo": "ಪೂರ್ಣ ಸ್ಟೀರಿಯೋ",
+"Rear speakers (%d%% of front level)": "ಹಿಂದಿನ ಸ್ಪೀಕರ್‌ಗಳು (ಮುಂದಿನ ಮಟ್ಟದ %d%%)",
+"Show Radar": "ರೇಡಾರ್ ತೋರಿಸಿ",
+"Restart a channel stuck loading after": "ಲೋಡ್ ಆಗುವಲ್ಲಿ ಸಿಲುಕಿದ ಚಾನೆಲ್ ಅನ್ನು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ"
 }

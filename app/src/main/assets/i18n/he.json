@@ -1092,5 +1092,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "הרזולוציה, קצב הפריימים ותבנית הקול ליד שם הערוץ.",
 "Episode %d": "פרק %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "מעביר את הטלוויזיה לקצב הפריימים של כל ערוץ (50 הרץ ל-25 או 50 fps, ‏60 הרץ ל-30 או 60 fps), וכך מעלים קפיצות; המסך עשוי להבהב בעת המעבר.",
-"Solid black info bar": "פס מידע שחור אטום"
+"Solid black info bar": "פס מידע שחור אטום",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "יותר מדי קודים שגויים. יש להמתין %d שנ׳ ואז להקליד את הקוד החדש שמוצג בטלוויזיה.",
+"Surround": "סראונד",
+"Full stereo": "סטריאו מלא",
+"Rear speakers (%d%% of front level)": "רמקולים אחוריים (%d%% מעוצמת הקדמיים)",
+"Show Radar": "הצגת רדאר",
+"Restart a channel stuck loading after": "הפעלה מחדש של ערוץ שנתקע בטעינה אחרי"
 }

@@ -1092,5 +1092,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "Резолюцията, кадрите в секунда и форматът на звука до името на канала.",
 "Episode %d": "Епизод %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Превключва телевизора към кадровата честота на всеки канал (50 Hz за 25 или 50 fps, 60 Hz за 30 или 60 fps), което премахва накъсването; екранът може да премигне при превключване.",
-"Solid black info bar": "Плътна черна информационна лента"
+"Solid black info bar": "Плътна черна информационна лента",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "Твърде много грешни кодове. Изчакайте %d с, след това въведете новия код от телевизора.",
+"Surround": "Съраунд",
+"Full stereo": "Пълно стерео",
+"Rear speakers (%d%% of front level)": "Задни говорители (%d%% от нивото на предните)",
+"Show Radar": "Показване на Радар",
+"Restart a channel stuck loading after": "Рестартиране на канал, заседнал в зареждане, след"
 }

@@ -1090,5 +1090,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "ఛానెల్ పేరు పక్కన రిజల్యూషన్, ఫ్రేమ్ రేట్, ధ్వని ఫార్మాట్.",
 "Episode %d": "ఎపిసోడ్ %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "ప్రతి ఛానల్ ఫ్రేమ్ రేట్‌కు టీవీని మారుస్తుంది (25 లేదా 50 fps కి 50 Hz, 30 లేదా 60 fps కి 60 Hz), దీనివల్ల కుదుపులు పోతాయి; మారేటప్పుడు స్క్రీన్ మెరవవచ్చు.",
-"Solid black info bar": "పూర్తి నలుపు సమాచార పట్టీ"
+"Solid black info bar": "పూర్తి నలుపు సమాచార పట్టీ",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "చాలా తప్పు కోడ్‌లు. %d సెకన్లు ఆగి, ఆపై టీవీలో చూపిన కొత్త కోడ్‌ను టైప్ చేయండి.",
+"Surround": "సరౌండ్",
+"Full stereo": "పూర్తి స్టీరియో",
+"Rear speakers (%d%% of front level)": "వెనుక స్పీకర్లు (ముందు స్థాయిలో %d%%)",
+"Show Radar": "రాడార్ చూపించు",
+"Restart a channel stuck loading after": "లోడ్ అవుతూ ఆగిపోయిన ఛానెల్‌ను మళ్లీ ప్రారంభించు, ఇంత సమయం తర్వాత"
 }

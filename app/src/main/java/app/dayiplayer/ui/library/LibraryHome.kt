@@ -294,7 +294,7 @@ private fun LibraryDrawer(pid: Long, series: Boolean, onClose: () -> Unit) {
             onLibrary = onClose,
             onRecordings = { go(Screen.Recordings) },
             onSports = if (settings.showSports && (hasGuide || settings.sportsScores)) ({ go(Screen.Sports) }) else null,
-            onRadar = if (hasGuide) ({ go(Screen.Radar) }) else null,
+            onRadar = if (settings.showRadar && hasGuide) ({ go(Screen.Radar) }) else null,
             onRadio = ({ go(Screen.Radio) }),
             profileName = if (settings.profiles) profiles.firstOrNull { it.id == settings.activeProfileId }?.name ?: t("Profiles") else null,
             onProfile = { graph.askProfile.value = true },

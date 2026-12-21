@@ -1091,5 +1091,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "Rozlišení, snímková frekvence a formát zvuku vedle názvu kanálu.",
 "Episode %d": "Díl %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Přepne televizor na snímkovou frekvenci každého kanálu (50 Hz pro 25 nebo 50 fps, 60 Hz pro 30 nebo 60 fps), což odstraní trhání; obrazovka může při přepnutí bliknout.",
-"Solid black info bar": "Plná černá informační lišta"
+"Solid black info bar": "Plná černá informační lišta",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "Příliš mnoho chybných kódů. Počkejte %d s a pak zadejte nový kód z televize.",
+"Surround": "Prostorový",
+"Full stereo": "Plné stereo",
+"Rear speakers (%d%% of front level)": "Zadní reproduktory (%d %% úrovně předních)",
+"Show Radar": "Zobrazit Radar",
+"Restart a channel stuck loading after": "Restartovat kanál, který se nenačítá, po"
 }

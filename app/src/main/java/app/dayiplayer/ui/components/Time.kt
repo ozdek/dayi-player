@@ -92,9 +92,9 @@ fun progressOf(startMs: Long, stopMs: Long, nowMs: Long): Float =
     if (stopMs <= startMs) 0f else ((nowMs - startMs).toFloat() / (stopMs - startMs)).coerceIn(0f, 1f)
 
 @Composable
-fun ProgressLine(progress: Float, modifier: Modifier = Modifier, height: Dp = 3.dp) {
+fun ProgressLine(progress: Float, modifier: Modifier = Modifier, height: Dp = 3.dp, color: androidx.compose.ui.graphics.Color = Tokens.Cyan) {
     Box(modifier.fillMaxWidth().height(height).clip(Tokens.SmallShape).background(Tokens.Outline)) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(Tokens.Cyan))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(color))
     }
 }
 
@@ -123,6 +123,8 @@ fun Spinner(size: Dp = 44.dp, modifier: Modifier = Modifier) {
 fun NewBadge(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
     androidx.tv.material3.Text(
         app.dayiplayer.ui.t("New"),
+        // In a tight row it wrapped one letter per line (GitHub #97, Skates1616).
+        maxLines = 1, softWrap = false,
         modifier = modifier.border(1.dp, app.dayiplayer.ui.theme.Tokens.Cyan, app.dayiplayer.ui.theme.Tokens.PillShape)
             .padding(horizontal = 8.dp, vertical = 1.dp).testTag("programme_new"),
         style = androidx.compose.ui.text.TextStyle(color = app.dayiplayer.ui.theme.Tokens.Cyan, fontSize = app.dayiplayer.ui.theme.Tokens.CaptionSize, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),

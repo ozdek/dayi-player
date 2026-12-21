@@ -1092,5 +1092,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "A felbontás, a képkockasebesség és a hangformátum a csatorna neve mellett.",
 "Episode %d": "%d. epizód",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "A tévét minden csatorna képfrissítéséhez igazítja (25 vagy 50 fps-hez 50 Hz, 30 vagy 60 fps-hez 60 Hz), így megszűnik az akadozás; váltáskor a kép felvillanhat.",
-"Solid black info bar": "Teljesen fekete információs sáv"
+"Solid black info bar": "Teljesen fekete információs sáv",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "Túl sok hibás kód. Várjon %d mp-et, majd írja be a TV-n látható új kódot.",
+"Surround": "Térhatású",
+"Full stereo": "Teljes sztereó",
+"Rear speakers (%d%% of front level)": "Hátsó hangszórók (az elsők szintjének %d%%-a)",
+"Show Radar": "Radar megjelenítése",
+"Restart a channel stuck loading after": "Betöltésnél elakadt csatorna újraindítása ennyi után"
 }

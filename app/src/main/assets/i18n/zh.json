@@ -1095,5 +1095,11 @@
 "The resolution, frame rate and sound format beside the channel's name.": "频道名称旁显示分辨率、帧率和声音格式。",
 "Episode %d": "第 %d 集",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "将电视切换到每个频道的帧率（25 或 50 fps 用 50 Hz，30 或 60 fps 用 60 Hz），消除卡顿；切换时屏幕可能闪一下。",
-"Solid black info bar": "纯黑信息栏"
+"Solid black info bar": "纯黑信息栏",
+"Too many wrong codes. Wait %d s, then type the new code shown on the TV.": "验证码错误次数过多。请等待 %d 秒，然后输入电视上显示的新验证码。",
+"Surround": "环绕声",
+"Full stereo": "完整立体声",
+"Rear speakers (%d%% of front level)": "后置扬声器（前置音量的 %d%%）",
+"Show Radar": "显示雷达",
+"Restart a channel stuck loading after": "频道加载卡住多久后重新开始"
 }

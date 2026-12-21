@@ -159,7 +159,8 @@ class PhoneFeaturesTest {
     /** GitHub #89 (trmdi): showing less time in the phone guide makes each programme's tile wider. */
     @Test
     fun lessTimeInThePhoneGuideMakesTheTilesWider() {
-        start(xtream = false)
+        // From 2 hours down to 1 (1 hour became the default, so starting there changed nothing).
+        start(xtream = false) { it.copy(phoneGuideMinutes = 120) }
         playFirstChannel()
         rule.onNodeWithTag("tab_guide").performClick()
         val titles = hasText("Aurora News Show", substring = true) and hasAnyAncestor(hasTestTag("phone_guide_row_0"))
@@ -345,6 +346,62 @@ class PhoneFeaturesTest {
         }
     }
 
+    /**
+     * Sofiane (email) and GitHub #73: with "Show the status bar when the phone is upright" off, the video starts at the very
+     * top of the Live screen, and the bar stays hidden after fullscreen video (it came back before).
+     */
+    @Test
+    fun theStatusBarStaysHiddenUprightWhenTurnedOff() {
+        start(xtream = false) { it.copy(statusBarUpright = false) }
+        try {
+            fun statusBarShown(): Boolean {
+                var shown = true
+                scenario!!.onActivity { a ->
+                    shown = androidx.core.view.ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(androidx.core.view.WindowInsetsCompat.Type.statusBars()) ?: true
+                }
+                return shown
+            }
+            playFirstChannel()
+            rule.waitUntil(5_000) { !statusBarShown() }
+            rule.waitUntil(3_000) { rule.onNodeWithTag("phone_video").fetchSemanticsNode().boundsInWindow.top == 0f }
+            scenario!!.onActivity { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
+            rule.waitUntil(10_000) { !rule.onAllNodesWithTagExists("phone_home") }
+            scenario!!.onActivity { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = false) }
+            rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_home") }
+            Thread.sleep(1_000)
+            assertTrue("still hidden after fullscreen", !statusBarShown())
+            InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/tiviate-no-status-bar.png").close()
+            Thread.sleep(800)
+        } finally {
+            runBlocking { graph.settings.update { it.copy(statusBarUpright = true) } }
+        }
+    }
+
+    /** GitHub #150 (Galaxy J5, 720×1280 at 320 dpi): held sideways, the info bar spread over the whole screen and the tiles came out empty. */
+    @Test
+    fun onASmallPhoneHeldSidewaysTheInfoBarStaysLow() {
+        val shell = InstrumentationRegistry.getInstrumentation().uiAutomation
+        shell.executeShellCommand("wm size 720x1280").close()
+        shell.executeShellCommand("wm density 320").close()
+        Thread.sleep(2_000)
+        try {
+            start(xtream = false, awaitHome = false) { it.copy(startFullscreen = true) }
+            rule.waitUntil(15_000) { graph.player.current.value != null && graph.player.engine.state.value.isPlaying }
+            rule.waitUntil(8_000) { rule.onAllNodesWithTagExists("zap_banner") }
+            rule.waitForIdle()
+            val banner = rule.onNodeWithTag("zap_banner", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            var height = 0
+            scenario!!.onActivity { height = it.window.decorView.height }
+            shell.executeShellCommand("screencap -p /sdcard/tiviate-phone-small-banner.png").close()
+            Thread.sleep(800)
+            assertTrue("the bar keeps to the lower part: $banner on a screen $height px high", banner.height < height * 0.6f)
+        } finally {
+            shell.executeShellCommand("wm size reset").close()
+            shell.executeShellCommand("wm density reset").close()
+            Thread.sleep(2_000)
+        }
+    }
+
     /** Reddit report: with "Show the TV guide" off, the Live screen starts on the channels, not on the guide it showed last time. */
     @Test
     fun withTheGuideOffTheLiveScreenStartsOnTheChannels() {
@@ -404,8 +461,11 @@ class PhoneFeaturesTest {
         rule.onNodeWithTag("sheet_reorder").performScrollTo().performClick()
         rule.waitUntil(5_000) { rule.onAllNodes(hasTestTag("reorder_0") and hasText("Aurora News", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithTag("reorder_0").performClick() // pick it
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("reorder_down") }
         rule.onNodeWithTag("reorder_down").performClick()
-        rule.onNodeWithTag("reorder_1").performClick() // put it down
+        rule.waitUntil(3_000) { rule.onAllNodes(hasTestTag("reorder_1") and hasText("Aurora News", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        // Put it down with a tap on its name: the row's centre is the picked row's "Move to the top" button on a phone.
+        rule.onNode(hasText("Aurora News", substring = true) and hasAnyAncestor(hasTestTag("reorder_1")), useUnmergedTree = true).performClick()
         rule.waitUntil(5_000) {
             runBlocking { graph.channels.list(a, app.dayiplayer.data.Category.AllFavorites).map { it.name } } == listOf("Beacon Sports", "Aurora News")
         }
@@ -484,6 +544,31 @@ class PhoneFeaturesTest {
         assertEquals("still watching", "Aurora News", graph.player.current.value?.name)
         rule.onNode(hasText("Beacon Sports Show 3")).performClick()
         rule.waitUntil(15_000) { graph.player.current.value?.name == "Beacon Sports" }
+    }
+
+    /** GitHub #146 (trmdi): phones showed a description only in a programme's details; now under what's on and in This channel. */
+    @Test
+    fun descriptionsShowUnderWhatIsOnAndInThisChannel() {
+        start(xtream = false) { it.copy(guideDescriptions = true) }
+        playFirstChannel()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_now_description") && rule.textExists("Episode 3 of Aurora News") }
+        rule.onNodeWithTag("phone_view_programmes").performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("programme_description") }
+        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/tiviate-phone-descriptions.png").close()
+        Thread.sleep(800)
+    }
+
+    /** GitHub #145 (trmdi): a › at the end of each row opens the channel's programmes too, easier to find than the logo. */
+    @Test
+    fun theArrowAtTheEndOfARowShowsItsProgrammes() {
+        start(xtream = false)
+        playFirstChannel()
+        rule.waitForIdle()
+        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/tiviate-phone-arrow.png").close()
+        Thread.sleep(800)
+        rule.onNode(hasTestTag("phone_channel_programmes") and hasAnyAncestor(hasTestTag("phone_channel_1")), useUnmergedTree = true).performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("guide_channel_programmes") && rule.textExists("Beacon Sports Show 2") }
+        assertEquals("still watching", "Aurora News", graph.player.current.value?.name)
     }
 
     /** GitHub issue #6: the long-press menu opens a channel's programmes too. */

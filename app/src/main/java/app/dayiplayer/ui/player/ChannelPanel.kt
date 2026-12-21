@@ -1,6 +1,7 @@
 package app.dayiplayer.ui.player
 
 import androidx.compose.material.icons.rounded.PlaylistPlay
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.Search
@@ -475,7 +476,11 @@ private fun ProgrammeColumn(
         val back = if (archive) (channel.catchupDays?.takeIf { it > 0 } ?: app.dayiplayer.core.catchup.Catchup.DEFAULT_DAYS).coerceAtMost(7) * 86_400_000L else 0L
         list = graph.db.epg().programmesFor(listOf(ref), now - back, now + 24 * 3_600_000L)
     }
-    val nowIndex = list.indexOfFirst { it.stopMs > now }.coerceAtLeast(0)
+    // GitHub #153: while an archived programme of this channel plays, the list starts on it, not on what's live.
+    val playing by graph.player.current.collectAsState()
+    val catchup by graph.player.catchup.collectAsState()
+    val from = catchup?.startMs?.takeIf { playing?.playlistId == channel.playlistId && playing?.stableKey == channel.stableKey } ?: now
+    val nowIndex = list.indexOfFirst { it.stopMs > from }.coerceAtLeast(0)
     val state = rememberLazyListState()
     // Brought to what's on now once per channel, not at every reload (the viewer may have scrolled).
     LaunchedEffect(channel.epgRef, list.isNotEmpty()) { if (list.isNotEmpty()) state.scrollToItem((nowIndex - 2).coerceAtLeast(0)) }
@@ -580,10 +585,13 @@ internal fun ChannelRow(
     /** Touch screens: a tap on the logo (instead of the row) shows the channel's programmes. */
     onLogoClick: (() -> Unit)? = null,
 ) {
+    // Phones and tablets (GitHub #145, trmdi): the playing row is tinted instead of outlined, other rows' progress is grey,
+    // and a › at the end opens the programmes as the logo does.
+    val touch = onLogoClick != null
     FocusSurface(
         onClick = onClick, onLongClick = onLongClick,
-        modifier = modifier.fillMaxWidth().height(64.dp).then(if (isPlaying) Modifier.border(1.5.dp, Tokens.LiveSoft, RoundedCornerShape(14.dp)) else Modifier),
-        container = androidx.compose.ui.graphics.Color.Transparent, shape = RoundedCornerShape(14.dp), scale = 1.02f,
+        modifier = modifier.fillMaxWidth().height(64.dp).then(if (isPlaying && !touch) Modifier.border(1.5.dp, Tokens.LiveSoft, RoundedCornerShape(14.dp)) else Modifier),
+        container = if (isPlaying && touch) Tokens.Selected else androidx.compose.ui.graphics.Color.Transparent, shape = RoundedCornerShape(14.dp), scale = 1.02f,
     ) {
         if (channel == null) return@FocusSurface
         Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -613,7 +621,19 @@ internal fun ChannelRow(
                 val p = info?.now
                 if (p != null) {
                     Text(p.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
-                    ProgressLine(progressOf(p.startMs, p.stopMs, now), height = 2.dp)
+                    ProgressLine(progressOf(p.startMs, p.stopMs, now), height = 2.dp, color = if (touch && !isPlaying) Tokens.TextSecondary.copy(alpha = 0.55f) else Tokens.Cyan)
+                }
+            }
+            if (onLogoClick != null) {
+                androidx.compose.foundation.layout.Box(
+                    Modifier.size(48.dp).clickable(onClickLabel = t("Programmes"), role = androidx.compose.ui.semantics.Role.Button, onClick = onLogoClick)
+                        .testTag("phone_channel_programmes"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    androidx.tv.material3.Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = t("Programmes"),
+                        tint = Tokens.TextSecondary, modifier = Modifier.size(24.dp),
+                    )
                 }
             }
         }

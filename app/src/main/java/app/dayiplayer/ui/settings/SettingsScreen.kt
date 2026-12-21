@@ -125,6 +125,8 @@ import app.dayiplayer.data.BufferPreset
 import app.dayiplayer.data.ChannelSort
 import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.data.OpenOn
+import app.dayiplayer.data.REAR_PERCENT_RANGE
+import app.dayiplayer.data.StereoUpmixMode
 import app.dayiplayer.data.GuideHighlight
 import app.dayiplayer.AutoStart
 import app.dayiplayer.data.UpDownMode
@@ -543,25 +545,65 @@ private fun ProfilesSection() {
     choosing?.let { p -> KidsGroupsDialog(p, onDone = { choosing = null }) }
 }
 
-/** Choose countries: the groups of the countries left out are hidden (and shown again when picked); groups with no country stay. */
+/** One country's groups: live TV's, and those of Movies and Series (films came back from every country). */
+private data class CountryGroups(
+    val live: List<String> = emptyList(), val liveShown: Boolean = false,
+    val movies: List<String?> = emptyList(), val moviesShown: Boolean = false,
+    val series: List<String?> = emptyList(), val seriesShown: Boolean = false,
+) {
+    val size get() = live.size + movies.size + series.size
+    val shown get() = liveShown || moviesShown || seriesShown
+}
+
+private suspend fun countryGroups(graph: app.dayiplayer.AppGraph, playlistId: Long): Map<String, CountryGroups> {
+    val out = HashMap<String, CountryGroups>()
+    fun country(name: String?) = name?.let(app.dayiplayer.core.match.GroupCountry::of)
+    for (g in graph.channels.allGroups(playlistId).first()) {
+        val c = country(g.name) ?: continue
+        val e = out[c] ?: CountryGroups()
+        out[c] = e.copy(live = e.live + g.name, liveShown = e.liveShown || !g.hidden)
+    }
+    for (g in graph.library.groups(playlistId, series = false).first()) {
+        val c = country(g.name) ?: continue
+        val e = out[c] ?: CountryGroups()
+        out[c] = e.copy(movies = e.movies + g.name, moviesShown = e.moviesShown || !g.hidden)
+    }
+    for (g in graph.library.groups(playlistId, series = true).first()) {
+        val c = country(g.name) ?: continue
+        val e = out[c] ?: CountryGroups()
+        out[c] = e.copy(series = e.series + g.name, seriesShown = e.seriesShown || !g.hidden)
+    }
+    return out
+}
+
+/**
+ * Choose countries: the groups of the countries left out are hidden (and shown again when picked), in live TV, Movies
+ * and Series; groups with no country stay. Closing the list (Back, a tap above it) keeps the choice as Done does.
+ */
 @Composable
-private fun CountriesDialog(playlistId: Long, countries: Map<String, List<String>>, onDone: () -> Unit) {
+private fun CountriesDialog(playlistId: Long, countries: Map<String, CountryGroups>, onDone: () -> Unit) {
     val graph = LocalGraph.current
-    val scope = rememberCoroutineScope()
-    val groups by produceState(emptyList<app.dayiplayer.data.db.GroupRow>(), playlistId) { value = graph.channels.allGroups(playlistId).first() }
-    var picked by remember(groups) { mutableStateOf(countries.filterValues { names -> groups.any { it.name in names && !it.hidden } }.keys) }
+    val initial = remember(countries) { countries.filterValues { it.shown }.keys }
+    var picked by remember(countries) { mutableStateOf(initial) }
+    fun finish() {
+        val choice = picked
+        if (choice != initial) graph.appScope.launch {
+            countries.forEach { (country, g) ->
+                val hidden = country !in choice
+                graph.channels.setGroupsHidden(playlistId, g.live, hidden)
+                if (g.movies.isNotEmpty()) graph.library.setGroupsHidden(playlistId, false, g.movies, hidden)
+                if (g.series.isNotEmpty()) graph.library.setGroupsHidden(playlistId, true, g.series, hidden)
+            }
+        }
+        onDone()
+    }
     app.dayiplayer.ui.player.ChoiceDialog(
         t("Choose countries"),
-        listOf(app.dayiplayer.ui.player.Choice(tf("Done (%d chosen)", picked.size), false) {
-            scope.launch {
-                countries.forEach { (country, names) -> graph.channels.setGroupsHidden(playlistId, names, hidden = country !in picked) }
-                onDone()
-            }
-        }) + countries.keys.sorted().map { c ->
+        listOf(app.dayiplayer.ui.player.Choice(tf("Done (%d chosen)", picked.size), false) { finish() }) + countries.keys.sorted().map { c ->
             app.dayiplayer.ui.player.Choice(tf("%s · %d groups", c, countries.getValue(c).size), c in picked) { picked = if (c in picked) picked - c else picked + c }
         },
         message = t("The groups of the countries you leave out are hidden. Groups without a country stay as they are."),
-        tag = "countries_dialog", onDismiss = onDone,
+        tag = "countries_dialog", onDismiss = ::finish,
     )
 }
 
@@ -1003,7 +1045,7 @@ private fun RecordingSection() {
             scope.launch { graph.settings.update { it.copy(recordEarlyMin = listOf(0, 1, 2, 5, 10, 15).after(it.recordEarlyMin)) } }
         }
         ValueRow(t("End recordings late"), tf("%d min", settings.recordLateMin), "setting_record_late") {
-            scope.launch { graph.settings.update { it.copy(recordLateMin = listOf(0, 2, 5, 10, 15, 30, 60).after(it.recordLateMin)) } }
+            scope.launch { graph.settings.update { it.copy(recordLateMin = listOf(0, 2, 5, 10, 15, 30, 45, 60, 90).after(it.recordLateMin)) } }
         }
         Caption(t("Guides are often a few minutes off: a programme recorded from the TV guide starts this much earlier and ends this much later."))
         ToggleRow(t("Download films and episodes"), settings.downloads, { scope.launch { graph.settings.update { it.copy(downloads = !it.downloads) } } }, tag = "setting_downloads", caption = t("A Download button on films, and hold OK on an episode. Downloads are kept, played and deleted with the recordings; while one downloads it uses one of your provider's connections."))
@@ -1264,11 +1306,16 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable
     var namesEditor by remember(p.id) { mutableStateOf(false) }
     // Choose countries (an imd-tv idea, 0.7.4): offered when the groups name two countries or more.
     var choosingCountries by remember { mutableStateOf(false) }
-    val countries by produceState(emptyMap<String, List<String>>(), p.id, p.lastSyncAt) {
-        value = graph.channels.allGroups(p.id).first().mapNotNull { g -> app.dayiplayer.core.match.GroupCountry.of(g.name)?.let { it to g.name } }
-            .groupBy({ it.first }, { it.second })
+    // Read again each time the list opens: films and series load after the channels, and the choice changes what is hidden.
+    val countries by produceState(emptyMap<String, CountryGroups>(), p.id, p.lastSyncAt, choosingCountries) {
+        value = countryGroups(graph, p.id)
     }
-    if (choosingCountries) CountriesDialog(p.id, countries) { choosingCountries = false }
+    // Its own window over the whole screen: drawn here, inside the scrolling list of settings, the sheet showed only its
+    // title and none of the countries.
+    if (choosingCountries) androidx.compose.ui.window.Dialog(
+        { choosingCountries = false },
+        androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) { CountriesDialog(p.id, countries) { choosingCountries = false } }
     // What to load (an imd-tv idea, 0.7.4): only accounts with films and series offer it.
     var loadChoices by remember { mutableStateOf(false) }
     val hasLibrary = remember(p) { p.type == app.dayiplayer.data.db.PlaylistType.STALKER || runCatching { app.dayiplayer.data.LibraryRepository.libraryCreds(p) }.getOrNull() != null }
@@ -1480,6 +1527,8 @@ private fun GuideSection() {
         }
         // GitHub #94: a reminder nobody answers switches to its channel when the programme starts.
         ToggleRow(t("Switch to the channel when it starts"), settings.reminderAutoSwitch, { scope.launch { graph.settings.update { it.copy(reminderAutoSwitch = !it.reminderAutoSwitch) } } }, tag = "setting_reminder_auto_switch")
+        // Reddit (WillingObscurity): Radar out of the side menus; Search keeps its button.
+        ToggleRow(t("Show Radar"), settings.showRadar, { scope.launch { graph.settings.update { it.copy(showRadar = !it.showRadar) } } }, tag = "setting_show_radar")
         // My reminders: the ones still to come; OK cancels one.
         val upcoming = app.dayiplayer.data.Reminders.all(settings).filter { it.startMs > System.currentTimeMillis() }
         if (upcoming.isNotEmpty()) {
@@ -1575,10 +1624,28 @@ private fun PlayerSection() {
             }
             Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list. Applies to the next channel."))
         }
+        // Reddit (azione1992): another player restarts a stream stuck loading after 5–30 s, the viewer's choice.
+        ValueRow(t("Restart a channel stuck loading after"), tf("%d s", settings.stuckRestartSec), "setting_stuck_restart") {
+            update { it.copy(stuckRestartSec = listOf(5, 10, 15, 20, 30).after(it.stuckRestartSec)) }
+        }
         Heading(t("Picture and sound"))
         ToggleRow(t("Match TV refresh rate to video"), settings.matchRefreshRate, { update { it.copy(matchRefreshRate = !it.matchRefreshRate) } }, tag = "setting_afr", caption = t("Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches."))
         ToggleRow(t("Prefer surround sound (5.1/7.1) when a channel has it"), settings.preferSurround, { update { it.copy(preferSurround = !it.preferSurround) } }, tag = "setting_surround")
-        ToggleRow(t("Audio passthrough (Dolby, DTS)"), settings.audioPassthrough, { update { it.copy(audioPassthrough = !it.audioPassthrough) } }, tag = "setting_passthrough", caption = t("Surround sound goes to the TV, soundbar or receiver as it is, when it can take it. Turn off if one gives no sound: Dayi Player then decodes it."))
+        ValueRow(t("Upmix stereo to 5.1"), settings.stereoUpmixMode.label, "setting_stereo_upmix",
+            caption = t("Requires 5.1 PCM output. Passthrough skips the effect. Tunneling is suspended while upmix is on.")) {
+            update { it.copy(stereoUpmixMode = StereoUpmixMode.entries.after(it.stereoUpmixMode)) }
+        }
+        if (settings.stereoUpmixMode == StereoUpmixMode.FULL_STEREO) {
+            fun adjustRear(delta: Int) = update {
+                it.copy(rearSpeakerPercent = (it.rearSpeakerPercent + delta).coerceIn(REAR_PERCENT_RANGE))
+            }
+            StepperRow(
+                tf("Rear speakers (%d%% of front level)", settings.rearSpeakerPercent), "setting_rear_level",
+                "−1%", "setting_rear_minus", { adjustRear(-1) },
+                "+1%", "setting_rear_plus", { adjustRear(1) },
+            )
+        }
+        ToggleRow(t("Audio passthrough (Dolby, DTS)"), settings.audioPassthrough, { update { it.copy(audioPassthrough = !it.audioPassthrough) } }, tag = "setting_passthrough", caption = t("Surround sound goes to the TV, soundbar or receiver as it is, when it can take it. Turn off if one gives no sound: Tiviate then decodes it."))
         ValueRow(t("Audio sync"), app.dayiplayer.ui.player.audioSyncLabel(settings.audioOffsetMs), "setting_audio_sync") {
             update { it.copy(audioOffsetMs = listOf(0, 50, 100, 150, 200, 300, 400, 500, -500, -400, -300, -200, -150, -100, -50).after(it.audioOffsetMs)) }
         }
@@ -2176,10 +2243,15 @@ private fun BackupRows() {
                 backups = app.dayiplayer.data.backup.BackupFiles.list(context)
             }
         }, tag = "backup_now")
-    NavRow(t("Restore a backup"), {
+    val openPicker: () -> Unit = {
         // Report #158: Fire TV has no file picker.
         runCatching { pick.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }.onFailure { status = t("This device can't pick a file.") }
-    }, tag = "backup_pick", caption = t("Choose a file…"))
+    }
+    var browsing by remember { mutableStateOf(false) }
+    val onTv = LocalFormFactor.current == FormFactor.TV
+    // TVs: Tiviate's own folders, which the remote can use (Reddit, Sir-3842: Fire TV's picker showed the file but couldn't select it).
+    NavRow(t("Restore a backup"), { if (onTv) browsing = true else openPicker() }, tag = "backup_pick", caption = t("Choose a file…"))
+    if (browsing) app.dayiplayer.ui.welcome.BackupBrowserDialog({ browsing = false; confirm = it }, { browsing = false }) { browsing = false; openPicker() }
     backups.take(5).forEach { f ->
         NavRow(t("Restore") + ": " + f.name.substringAfter("-backup-").removeSuffix(".json"), { confirm = f.uri }, tag = "backup_restore_${f.name}")
     }
