@@ -57,4 +57,57 @@ class AmlogicGuardTest {
         assertEquals(0L, zapWaitMs(10_000, 11_600))
         assertEquals(1_500L, zapWaitMs(10_000, 10_000))
     }
+
+    /** Report #59: one failure put every later channel on the software decoder, which dropped nine of ten 1080p frames. */
+    @Test
+    fun oneFailureStaysOnTheHardwareDecoder() {
+        val choice = PictureDecoderChoice()
+        choice.onChannelStart()
+        assertEquals(PictureDecoderChoice.Next.HARDWARE_AGAIN, choice.onHardwareFailed("a", 1280, 720, 1_000))
+        assertFalse(choice.softwareFor("a"))
+        assertFalse(choice.softwareFor("b"))
+    }
+
+    @Test
+    fun aSecondFailureGoesToSoftwareForThatChannelOnly() {
+        val choice = PictureDecoderChoice()
+        choice.onHardwareFailed("a", 1280, 720, 1_000)
+        assertEquals(PictureDecoderChoice.Next.SOFTWARE, choice.onHardwareFailed("a", 1280, 720, 5_000))
+        assertTrue(choice.softwareFor("a"))
+        assertFalse(choice.softwareFor("b"))
+    }
+
+    @Test
+    fun aPictureTooLargeOrOfUnknownSizeNeverGoesToSoftware() {
+        for ((w, h) in listOf(1920 to 1080, 3840 to 2160, Format.NO_VALUE to Format.NO_VALUE)) {
+            val choice = PictureDecoderChoice()
+            choice.onHardwareFailed("a", w, h, 1_000)
+            assertEquals(PictureDecoderChoice.Next.NOTHING, choice.onHardwareFailed("a", w, h, 5_000))
+            assertFalse(choice.softwareFor("a"))
+        }
+    }
+
+    @Test
+    fun aFailureLongAfterTheLastOneIsTriedOnHardwareAgain() {
+        val choice = PictureDecoderChoice()
+        choice.onHardwareFailed("a", 1280, 720, 1_000)
+        assertEquals(PictureDecoderChoice.Next.HARDWARE_AGAIN, choice.onHardwareFailed("a", 1280, 720, 3_600_000))
+        choice.onChannelStart()
+        assertEquals("a new channel starts afresh", PictureDecoderChoice.Next.HARDWARE_AGAIN, choice.onHardwareFailed("b", 1280, 720, 3_601_000))
+    }
+
+    @Test
+    fun aFrozenPictureIsOneChannelsUntilItHappensOnThree() {
+        val choice = PictureDecoderChoice()
+        choice.onFrozenPicture("a", amlogic = false)
+        choice.onFrozenPicture("b", amlogic = false)
+        assertTrue(choice.softwareFor("a"))
+        assertFalse(choice.softwareFor("d"))
+        choice.onFrozenPicture("c", amlogic = false)
+        assertTrue(choice.softwareFor("d"))
+
+        val onAmlogic = PictureDecoderChoice()
+        listOf("a", "b", "c").forEach { onAmlogic.onFrozenPicture(it, amlogic = true) }
+        assertFalse(onAmlogic.softwareFor("d"))
+    }
 }

@@ -2,6 +2,14 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.69 — 2026-12-21
+
+### Fixed
+- **Skipped frames on boxes with an Amlogic video decoder (onn 4K Pro and similar)**: since 0.9.64, one failure of the box's hardware decoder moved every channel to the software decoder until the app was closed, and that one dropped about nine of ten frames of 1080p channels (report #59). The hardware decoder is now opened afresh instead. Only a channel up to 720p on which it fails again is played in software, and the next channel is back on hardware.
+- **Fewer decoder failures and restarts on those boxes, we expect**: every channel change now opens a new hardware decoder instead of handing the running one the next channel. All ten failures in the reports so far came where the running decoder was kept, and so did most of the restarts (reports #54, #60). The fault is in the box's own driver, so this may not end every restart.
+- **A picture that freezes while the sound plays** (any device) now moves only that channel to the software decoder, not all of them; after three such channels it is used for all, as before.
+- A film carries on from its place when the player has to change its decoder.
+
 ## 0.9.68 — 2026-12-21
 
 ### New

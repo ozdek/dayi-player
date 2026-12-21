@@ -88,6 +88,10 @@ class Media3Engine(
 
     private var request: Request? = null
 
+    // Before [player], whose first build reads both.
+    private val decoderChoice = PictureDecoderChoice()
+    private val amlogicBox by lazy { runCatching { MediaCodecUtil.getDecoderInfo(MimeTypes.VIDEO_H264, false, false)?.name }.getOrNull().let(::isAmlogicDecoder) }
+
     /** Sound against picture, µs (+ = sound later); read by the audio sink on the playback thread. */
     @Volatile private var audioOffsetUs: Long = settings.audioOffsetMs * 1_000L
     @Volatile private var rearSpeakerPercent = settings.rearSpeakerPercent
@@ -206,9 +210,12 @@ class Media3Engine(
                 if (video != null && !softwareVideo && !settings.preferSoftwareDecoder && !settings.useTunneling) {
                     val shown = p.videoDecoderCounters?.let { it.ensureUpdated(); it.renderedOutputBufferCount.toLong() }
                     if (shown != null && frozenPicture.onSample(SystemClock.elapsedRealtime(), p.isPlaying, shown, p.currentPosition)) {
-                        softwareVideo = true
-                        app.dayiplayer.data.EventLog.note("Player", "The picture stopped while the sound played (${video.sampleMimeType} ${video.width}×${video.height}): software video decoder from now on")
-                        rebuildAndResume()
+                        val what = "The picture stopped while the sound played (${video.sampleMimeType} ${video.width}×${video.height})"
+                        if (!amlogicFailed(what, video)) {
+                            request?.let { decoderChoice.onFrozenPicture(it.channelKey, isAmlogicDecoder(videoDecoder)) }
+                            app.dayiplayer.data.EventLog.note("Player", "$what: software video decoder for this channel")
+                            rebuildAndResume()
+                        }
                     }
                 }
                 if (p.isPlaying) noteWatch(force = false)
@@ -226,7 +233,7 @@ class Media3Engine(
         override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) = checkArchiveWindow(timeline)
 
         override fun onPlaybackStateChanged(playbackState: Int) {
-            _state.update { it.copy(isBuffering = playbackState == Player.STATE_BUFFERING || handingOver) }
+            _state.update { it.copy(isBuffering = playbackState == Player.STATE_BUFFERING || handingOver || decoderRetryPending) }
             if (playbackState == Player.STATE_BUFFERING) stallNotes.onBufferingStart(stallReading())
             else noteStallEnd()
             // Live TV never "ends": the provider closed the connection (or the HLS list ended), so reconnect
@@ -367,7 +374,22 @@ class Media3Engine(
     private val AppSettings.useTunneling get() = tunneling && !videoTextureView && !stereoUpmix
 
     private fun buildPlayer(s: AppSettings): ExoPlayer {
+        softwareVideo = request?.let { decoderChoice.softwareFor(it.channelKey) } == true
         val renderers = object : DefaultRenderersFactory(context) {
+            // Amlogic boxes only: a new decoder for every channel (see FreshDecoderRenderer).
+            override fun buildVideoRenderers(
+                context: Context, extensionRendererMode: Int, mediaCodecSelector: MediaCodecSelector, enableDecoderFallback: Boolean,
+                eventHandler: Handler, eventListener: androidx.media3.exoplayer.video.VideoRendererEventListener, allowedVideoJoiningTimeMs: Long,
+                out: ArrayList<androidx.media3.exoplayer.Renderer>,
+            ) {
+                super.buildVideoRenderers(context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs, out)
+                if (!amlogicBox) return
+                val at = out.indexOfFirst { it is androidx.media3.exoplayer.video.MediaCodecVideoRenderer }
+                if (at < 0) return
+                freshDecoderRenderer(context, getCodecAdapterFactory(), mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs)
+                    ?.let { out[at] = it }
+            }
+
             // Audio sync: the picture follows the audio clock, so shifting the reported clock shifts sound against picture.
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink? {
                 // The device's passthrough abilities (without a Context the sink claims PCM only, forcing Dolby/DTS decoding).
@@ -441,8 +463,9 @@ class Media3Engine(
                     override fun onDroppedVideoFrames(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
                         if (watch.mayNoteDrop()) app.dayiplayer.data.EventLog.note("Player", "Dropped $droppedFrames frames in $elapsedMs ms (buffer ${player.totalBufferedDuration / 1000} s)")
                         // Amlogic boxes (reports #50, #53, #54): a decoder that drops hundreds of frames at once is about to take the box down.
-                        if (dropBurst.onDropped(SystemClock.elapsedRealtime(), droppedFrames) && amlogicToSoftware("It dropped $droppedFrames frames at once")) {
-                            main.post { rebuildAndResume() }
+                        if (dropBurst.onDropped(SystemClock.elapsedRealtime(), droppedFrames)) {
+                            dropBurst.reset()
+                            amlogicFailed("The picture decoder dropped $droppedFrames frames at once", player.videoFormat)
                         }
                     }
                     override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) { videoDecoder = decoderName }
@@ -502,6 +525,15 @@ class Media3Engine(
             workingUrl[channelKey]?.takeIf { StreamFallback.otherFormat(it) == url } ?: url, headers, userAgent, channelKey,
             originalUrl = url, startAtMs = startAtMs, drm = drm, manifestMime = manifestMime, alternatives = alternatives, subtitle = subtitle,
         )
+        cancelDecoderRetry()
+        tooLargeNoted = false
+        decoderChoice.onChannelStart()
+        // The software picture decoder is a channel's own: the next one goes back to the box's hardware decoder.
+        if (softwareVideo != decoderChoice.softwareFor(channelKey)) {
+            noteWatch(force = true) // the last channel's line, while its player is still there
+            watch.reset()
+            rebuildPlayer()
+        }
         reconnector.reset()
         reconnector.quick = quick
         pausedAtMs = null
@@ -638,31 +670,67 @@ class Media3Engine(
      */
     private var silentAudio = false
 
-    /** The box's own video decoder froze the picture: the software one from now on, for this run of the app (report #240). */
+    /** Set by [buildPlayer]: this channel's picture is decoded in software, because the box's own decoder failed on it (see [PictureDecoderChoice]). */
     private var softwareVideo = false
     private val frozenPicture = FrozenPictureWatch()
     private val dropBurst = DropBurstWatch()
     private var lastZapStartMs: Long? = null
     private val zapRunnable = Runnable { startCurrent() }
+    private var decoderRetryPending = false
+    private var tooLargeNoted = false
+    private val decoderRetry = Runnable {
+        decoderRetryPending = false
+        dropBurst.reset()
+        if (request != null) rebuildAndResume()
+    }
+
+    private fun cancelDecoderRetry() {
+        main.removeCallbacks(decoderRetry)
+        decoderRetryPending = false
+    }
 
     /**
-     * The box's Amlogic hardware decoder is failing (reports #50, #53, #54: it then panicked the whole box): the software
-     * one from now on, for this run of the app. False when it does not apply (another decoder, or software already in use).
+     * The box's Amlogic hardware decoder is failing (reports #50, #53, #54: it then panicked the whole box). A new player,
+     * and so a new decoder, no sooner after the last start than a channel change would. False when it does not apply
+     * (another decoder, software already in use, or a picture too large for software after a second failure).
      */
-    private fun amlogicToSoftware(why: String): Boolean {
+    private fun amlogicFailed(why: String, video: Format?): Boolean {
+        val r = request ?: return false
         if (softwareVideo || settings.preferSoftwareDecoder || !isAmlogicDecoder(videoDecoder)) return false
-        softwareVideo = true
-        app.dayiplayer.data.EventLog.note("Player", "$why on $videoDecoder: software video decoder from now on")
+        if (decoderRetryPending) return true // the same failure, already being dealt with
+        val now = SystemClock.elapsedRealtime()
+        val next = decoderChoice.onHardwareFailed(r.channelKey, video?.width ?: 0, video?.height ?: 0, now)
+        val what = when (next) {
+            PictureDecoderChoice.Next.HARDWARE_AGAIN -> "trying it afresh"
+            PictureDecoderChoice.Next.SOFTWARE -> "software video decoder for this channel"
+            PictureDecoderChoice.Next.NOTHING -> "again, and the picture is too large for the software one"
+        }
+        if (next != PictureDecoderChoice.Next.NOTHING || !tooLargeNoted) app.dayiplayer.data.EventLog.note("Player", "$why on $videoDecoder: $what")
+        if (next == PictureDecoderChoice.Next.NOTHING) {
+            tooLargeNoted = true
+            return false
+        }
+        val wait = zapWaitMs(lastZapStartMs, now)
+        lastZapStartMs = now + wait
+        decoderRetryPending = true
+        main.postDelayed(decoderRetry, wait)
         return true
     }
 
-    /** A new player with the decoders chosen now, carrying on where the stream was. */
-    private fun rebuildAndResume() {
+    /** A new player with the decoders chosen now; it plays nothing yet. */
+    private fun rebuildPlayer() {
         player.removeListener(listener)
         player.release()
         player = buildPlayer(settings)
         applyPreferences(settings)
         boundView?.player = player
+    }
+
+    /** A new player with the decoders chosen now, carrying on where the stream was. */
+    private fun rebuildAndResume() {
+        val place = player.currentPosition.takeIf { isFilm() && player.playbackState != Player.STATE_ENDED }
+        rebuildPlayer()
+        if (place != null) player.seekTo(place) // startCurrent reads a film's place from the player, and the new one knows none
         startCurrent(keepPlace = true)
     }
 
@@ -684,8 +752,8 @@ class Media3Engine(
                 rebuildAndResume()
                 return
             }
-            videoDecoderFailed(error) && amlogicToSoftware("The picture decoder failed (${error.errorCodeName})") -> {
-                rebuildAndResume()
+            videoDecoderFailed(error) && amlogicFailed("The picture decoder failed (${error.errorCodeName})", (error as androidx.media3.exoplayer.ExoPlaybackException).rendererFormat) -> {
+                _state.update { it.copy(isBuffering = true) }
                 return
             }
             error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW -> {
@@ -877,6 +945,7 @@ class Media3Engine(
         if (Looper.myLooper() != player.applicationLooper) { main.post { stop() }; return }
         main.removeCallbacks(retryRunnable)
         main.removeCallbacks(zapRunnable)
+        cancelDecoderRetry()
         request = null
         pausedAtMs = null
         handingOver = false
