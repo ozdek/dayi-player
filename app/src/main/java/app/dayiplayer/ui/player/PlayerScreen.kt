@@ -998,6 +998,7 @@ private fun MatchRefreshRate(enabled: Boolean, frameRate: Float?) {
     }
     DisposableEffect(activity) {
         onDispose {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return@onDispose // the field isn't there on Android 5.1
             val attrs = activity.window.attributes
             if (attrs.preferredDisplayModeId != 0) {
                 attrs.preferredDisplayModeId = 0
