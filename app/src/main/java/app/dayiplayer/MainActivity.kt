@@ -40,7 +40,7 @@ class DayiPlayerActivity : ComponentActivity() {
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val player = graph.player
-                if (app.dayiplayer.player.BackgroundPlayback.wanted(onTv, player.backgroundPlayback, player.engine.state.value.isPlaying, isInPictureInPictureMode)) {
+                if (app.dayiplayer.player.BackgroundPlayback.wanted(onTv, player.backgroundPlayback, player.engine.state.value.isPlaying, inPip)) {
                     moveTaskToBack(true)
                 } else {
                     isEnabled = false
@@ -185,12 +185,15 @@ class DayiPlayerActivity : ComponentActivity() {
 
     private val onTv get() = app.dayiplayer.ui.forcedFormFactor == app.dayiplayer.ui.FormFactor.TV || app.dayiplayer.ui.isTvDevice(this)
 
+    /** Picture-in-picture came with Android 7; the legacy build runs on 5.1. */
+    private val inPip get() = android.os.Build.VERSION.SDK_INT >= 24 && isInPictureInPictureMode
+
     // Started here, while still on screen: Android doesn't let a hidden app start a foreground service.
     override fun onPause() {
         super.onPause()
         val player = graph.player
         if (!isChangingConfigurations && !app.dayiplayer.player.ExternalPlayer.handedOff &&
-            app.dayiplayer.player.BackgroundPlayback.wanted(onTv, player.backgroundPlayback, player.engine.state.value.isPlaying, isInPictureInPictureMode)
+            app.dayiplayer.player.BackgroundPlayback.wanted(onTv, player.backgroundPlayback, player.engine.state.value.isPlaying, inPip)
         ) {
             playingInBackground = runCatching { app.dayiplayer.player.BackgroundPlayback.start(this) }.isSuccess
         }
@@ -240,6 +243,7 @@ class DayiPlayerActivity : ComponentActivity() {
     }
 
     private fun dayiPlayerOnTop(): Boolean = runCatching {
-        androidx.core.content.ContextCompat.getSystemService(this, android.app.ActivityManager::class.java)?.appTasks?.firstOrNull()?.taskInfo?.topActivity?.packageName == packageName
+        androidx.core.content.ContextCompat.getSystemService(this, android.app.ActivityManager::class.java)?.appTasks?.firstOrNull()?.taskInfo
+            ?.let { if (android.os.Build.VERSION.SDK_INT >= 23) it.topActivity else it.baseIntent.component }?.packageName == packageName
     }.getOrDefault(false)
 }

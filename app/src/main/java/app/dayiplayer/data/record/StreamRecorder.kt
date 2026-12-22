@@ -139,7 +139,7 @@ class StreamRecorder(
     /** The size of each part of a plain stream kept as a folder ([record]'s folder); tests use small ones. */
     private val partBytes: Long = PART_BYTES,
 ) {
-    private val calls: MutableSet<okhttp3.Call> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    private val calls: MutableSet<okhttp3.Call> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
     @Volatile private var aborted = false
 
     /** Stops at once, even while a read is waiting for data that never comes: open requests are cancelled. */

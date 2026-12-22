@@ -206,16 +206,16 @@ class PlaylistSyncer(
         val categories = categoryList.associate { it.id to it.name }
         // A stream's id written another way finds its category by the one spelling, but only when no category has
         // the id exactly as written: "07" and "7" can be two different categories, and then each keeps its own.
-        val byForm = HashMap<String, String>().apply { categoryList.forEach { putIfAbsent(categoryKey(it.id), it.id) } }
+        val byForm = HashMap<String, String>().apply { categoryList.forEach { getOrPut(categoryKey(it.id)) { it.id } } }
         fun categoryOf(id: String) = if (id in categories) id else byForm[categoryKey(id)]
         // Groups show in the provider's category order (not where their first channel happens to be):
         // each category gets a band of sort positions, and channels keep the provider's order inside it.
-        val rank = HashMap<String, Int>().apply { categoryList.forEach { putIfAbsent(it.id, size) } }
+        val rank = HashMap<String, Int>().apply { categoryList.forEach { getOrPut(it.id) { size } } }
         val band = Int.MAX_VALUE.toLong() / (categoryList.size + 2)
 
         val keys = StableKeyAssigner()
         // Where each stream already shows, as one number per stream and group (lists run to 100,000 streams).
-        val groupNumber = HashMap<String, Long>().apply { categories.values.forEach { putIfAbsent(it, size.toLong()) } }
+        val groupNumber = HashMap<String, Long>().apply { categories.values.forEach { getOrPut(it) { size.toLong() } } }
         fun place(streamId: Long, group: String) = streamId * 1_048_576 + groupNumber.getValue(group)
         val placed = HashSet<Long>()
         val placedByIds = HashSet<Long>()

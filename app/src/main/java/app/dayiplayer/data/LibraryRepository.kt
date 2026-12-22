@@ -343,10 +343,10 @@ class LibraryRepository(
             when (t.kind) {
                 Kind.MOVIE -> db.vod().moviesNamedLike(playlistId, SearchText.glob(t.title))
                     .firstOrNull { TitleCleaner.same(it.name, t.title) && yearFits(TitleCleaner.year(it.name), t.year) }
-                    ?.let { found.putIfAbsent("m${it.streamId}", it) }
+                    ?.let { found.getOrPut("m${it.streamId}") { it } }
                 Kind.TV -> db.vod().seriesNamedLike(playlistId, SearchText.glob(t.title))
                     .firstOrNull { TitleCleaner.same(it.name, t.title) && yearFits(it.year?.toIntOrNull() ?: TitleCleaner.year(it.name), t.year) }
-                    ?.let { found.putIfAbsent("s${it.seriesId}", it) }
+                    ?.let { found.getOrPut("s${it.seriesId}") { it } }
             }
         }
         return found.values.toList()
