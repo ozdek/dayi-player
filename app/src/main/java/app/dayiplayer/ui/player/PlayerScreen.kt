@@ -319,6 +319,7 @@ fun PlayerScreen() {
             },
             ch?.let { OptionItem("option_channel", t("Channel options"), null) { vm.lastOptionTag = "option_channel"; vm.close(); sheet = SheetTarget(it.playlistId, it, category, vm.nowNext[it.epgRef]?.now?.title) } },
             OptionItem("option_search", t("Search"), null) { vm.close(); nav.push(Screen.Search) },
+            if (!kidsOn && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) OptionItem("option_assistant", t("Ask Dayi Player"), null) { vm.close(); nav.push(Screen.Assistant) } else null,
             OptionItem("option_settings", t("Settings"), null) { vm.close(); nav.push(Screen.Settings) },
         )
     }

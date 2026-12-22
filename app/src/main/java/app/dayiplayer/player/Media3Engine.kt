@@ -258,7 +258,20 @@ class Media3Engine(
         }
     }
 
+    /** The text subtitle lines as they change (null: none), for AI subtitles; set only while those are on. */
+    @Volatile var onCueText: ((String?) -> Unit)? = null
+
+    /** The subtitles showing now are pictures (DVB): they have no words to translate, so AI subtitles leave them on screen. */
+    val pictureCues = MutableStateFlow(false)
+
     private val listener = object : Player.Listener {
+        override fun onCues(cueGroup: androidx.media3.common.text.CueGroup) {
+            if (cueGroup.cues.isNotEmpty()) pictureCues.value = cueGroup.cues.all { it.bitmap != null }
+            val send = onCueText ?: return
+            // Text only: subtitles sent as pictures (DVB) have no words to translate.
+            send(cueGroup.cues.mapNotNull { it.text?.toString()?.trim()?.ifEmpty { null } }.joinToString("\n").ifEmpty { null })
+        }
+
         override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) {
             noteArchiveSeekable(timeline)
             checkArchiveWindow(timeline)
@@ -455,6 +468,8 @@ class Media3Engine(
                         .setAudioCapabilities(androidx.media3.exoplayer.audio.AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES)
                 }
                 val processors = ArrayList<androidx.media3.common.audio.AudioProcessor>()
+                // Live subtitles (a test, off by default): a copy of the channel's sound for the speech-to-text, before anything changes it.
+                if (s.aiLiveSubtitles && s.aiService != app.dayiplayer.data.ai.AiService.OFF) processors += androidx.media3.exoplayer.audio.TeeAudioProcessor(app.dayiplayer.data.ai.LiveCaptions)
                 if (s.stereoUpmix && !app.dayiplayer.BuildConfig.LEGACY) { // Fire OS 5 (API 22) has no 5.1 probing
                     val fullStereo = s.stereoUpmixMode == StereoUpmixMode.FULL_STEREO
                     processors += StereoUpmix(fullStereo, { rearSpeakerPercent }) { rate -> supportsPcm51(context, rate) }
@@ -555,6 +570,8 @@ class Media3Engine(
             newSettings.tunneling != settings.tunneling ||
             newSettings.videoTextureView != settings.videoTextureView ||
             newSettings.syncDvbSubtitles != settings.syncDvbSubtitles || // chosen when the stream is opened
+            (newSettings.aiLiveSubtitles && newSettings.aiService != app.dayiplayer.data.ai.AiService.OFF) !=
+            (settings.aiLiveSubtitles && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) ||
             newSettings.compatVideo != settings.compatVideo
         val prefsChanged = newSettings.preferredAudioLanguage != settings.preferredAudioLanguage ||
             newSettings.subtitlesForAll != settings.subtitlesForAll ||

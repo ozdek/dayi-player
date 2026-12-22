@@ -35,6 +35,9 @@ class FixtureServer {
      */
     @Volatile var extraLiveGroup = false
 
+    /** What the made-up AI service was sent (the assistant's requests), newest last. */
+    val aiRequests = java.util.concurrent.CopyOnWriteArrayList<org.json.JSONObject>()
+
     /** Reports posted to the stand-in relay (/report), as sent. */
     val reports = java.util.concurrent.CopyOnWriteArrayList<String>()
 
@@ -65,6 +68,7 @@ class FixtureServer {
                     path == "/player_api.php" && query == "get_series_info" -> MockResponse().setBody(seriesInfo(seriesId ?: 0))
                     path.startsWith("/tmdb/3/") || path.startsWith("/omdb/") || path.startsWith("/os/api/v1/") -> online(request, path)
                     path.startsWith("/espn/") -> espn(path)
+                    path.startsWith("/ai/v1/") -> ai(request, path)
                     path.startsWith("/img/") -> MockResponse().setHeader("Content-Type", "image/png").setBody(Buffer().write(image(path)))
                     path == "/player_api.php" -> MockResponse().setBody(
                         """{"user_info":{"auth":1,"status":"Active","exp_date":"1924992000","max_connections":"2","active_cons":"0","allowed_output_formats":["m3u8"]}}""",
@@ -555,6 +559,48 @@ class FixtureServer {
                 }
             }
             appendLine("</tv>")
+        }
+    }
+
+    /**
+     * A made-up AI service in OpenAI's chat format, for the assistant's tests: "subtitles" changes the subtitle size,
+     * "radar" explains the Radar setting, anything else gets a plain answer; after a tool it says what happened.
+     */
+    private fun ai(request: RecordedRequest, path: String): MockResponse {
+        if (path.endsWith("/models")) return MockResponse().setBody("""{"data":[{"id":"fixture-small"},{"id":"fixture-large"}]}""")
+        val body = org.json.JSONObject(request.body.readUtf8())
+        aiRequests += body
+        val messages = body.getJSONArray("messages")
+        val last = messages.getJSONObject(messages.length() - 1)
+        fun reply(message: org.json.JSONObject, finish: String) = MockResponse().setBody(
+            org.json.JSONObject().put("choices", org.json.JSONArray().put(org.json.JSONObject().put("finish_reason", finish).put("message", message.put("role", "assistant")))).toString(),
+        )
+        fun answer(text: String) = reply(org.json.JSONObject().put("content", text), "stop")
+        fun call(name: String, args: org.json.JSONObject) = reply(
+            org.json.JSONObject().put("content", org.json.JSONObject.NULL).put(
+                "tool_calls",
+                org.json.JSONArray().put(org.json.JSONObject().put("id", "call_${messages.length()}").put("type", "function").put("function", org.json.JSONObject().put("name", name).put("arguments", args.toString()))),
+            ),
+            "tool_calls",
+        )
+        if (last.getString("role") == "tool") {
+            val result = last.getString("content")
+            return answer(
+                when {
+                    result.startsWith("Changed") -> "Subtitles are Large now."
+                    result.contains("recent_log") -> "The server stopped sending the picture. If it keeps happening, send a report."
+                    else -> "Radar is in Settings, under TV guide."
+                },
+            )
+        }
+        val q = last.getString("content").lowercase()
+        // AI subtitles: a translation is the line, marked.
+        if (messages.getJSONObject(0).optString("content").startsWith("You translate TV subtitles")) return answer("[translated] " + last.getString("content")).setBodyDelay(1_500, java.util.concurrent.TimeUnit.MILLISECONDS)
+        return when {
+            "subtitle" in q -> call("change_setting", org.json.JSONObject().put("id", "setting_subtitle_size").put("value", "LARGE"))
+            "radar" in q -> call("setting_details", org.json.JSONObject().put("id", "setting_show_radar"))
+            "stopping" in q -> call("playback_check", org.json.JSONObject())
+            else -> answer("Hello from the test AI.")
         }
     }
 

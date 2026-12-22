@@ -96,6 +96,30 @@ class PhoneLinkTest {
         }
     }
 
+    /** "Ask Dayi Player" from a phone: a question reaches the assistant only with the right code and from our own page. */
+    @Test
+    fun theAssistantPageAsksOnlyWithTheCodeAndTheHeader() {
+        val asked = LinkedBlockingQueue<Map<String, String>>()
+        val phone = PhoneLink(PhoneLink.Form.ASK, onAsk = { f -> asked.add(f); """{"answer":"Playing"}""" }) {}
+        assertTrue(phone.start(LOOPBACK))
+        try {
+            fun ask(code: String, guard: Boolean = true) = http.newCall(
+                Request.Builder().url("http://127.0.0.1:${phone.port}/api").apply { if (guard) header(PhoneLink.GUARD_HEADER, "1") }
+                    .post(FormBody.Builder().add("code", code).add("action", "ask").add("q", "play the news").build()).build(),
+            ).execute().use { it.code to it.body.string() }
+            val wrong = if (phone.code.value == "AAAAAA") "BBBBBB" else "AAAAAA"
+            assertEquals(403, ask(wrong).first)
+            assertEquals(403, ask(phone.code.value, guard = false).first)
+            assertTrue("nothing asked of the assistant", asked.isEmpty())
+            assertEquals(200 to """{"answer":"Playing"}""", ask(phone.code.value))
+            assertEquals(mapOf("action" to "ask", "q" to "play the news"), asked.poll(2, TimeUnit.SECONDS))
+            val page = http.newCall(Request.Builder().url("http://127.0.0.1:${phone.port}/").build()).execute().use { it.body.string() }
+            assertTrue("its own page, with the header", "id=\"q\"" in page && PhoneLink.GUARD_HEADER in page)
+        } finally {
+            phone.stop()
+        }
+    }
+
     /** aura-tv style: a 6-character code, letters in either case. */
     @Test
     fun theCodeIsSixEasyCharactersInEitherCase() {

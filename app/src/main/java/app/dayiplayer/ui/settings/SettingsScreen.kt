@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.first
 import app.dayiplayer.data.SyncProgress
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Router
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.SystemUpdate
@@ -168,6 +169,7 @@ internal enum class Section(val tag: String, val english: String, val icon: Imag
     RECORDING("section_recording", "Recording", Icons.Rounded.FiberManualRecord),
     PARENTAL("section_parental", "Parental control", Icons.Rounded.Lock),
     PROFILES("section_profiles", "Profiles", Icons.Rounded.People),
+    AI("section_ai", "AI assistant", Icons.Rounded.AutoAwesome),
     API_KEYS("section_api_keys", "API keys", Icons.Rounded.Key),
     SYNC("section_sync", "Sync", Icons.Rounded.Sync),
     OTHER("section_other", "Other", Icons.Rounded.MoreHoriz),
@@ -265,6 +267,14 @@ private object SettingsMemory {
 fun settingsOnApiKeys() {
     SettingsMemory.section = Section.API_KEYS
     SettingsMemory.jump = true
+}
+
+/** Settings opens on the section named [english] (as the section list says it): the assistant's "Open it". */
+fun settingsOpenSection(english: String) {
+    Section.entries.firstOrNull { it.english == english }?.let {
+        SettingsMemory.section = it
+        SettingsMemory.jump = true
+    }
 }
 
 /** The open section's place in the TV settings' list, for Left from its rows (see LocalRowLeft). */
@@ -438,6 +448,7 @@ private fun sectionSummary(s: Section, settings: AppSettings): String? = when (s
     Section.APPEARANCE -> settings.accent.label
     Section.PLAYER -> settings.bufferPreset.label
     Section.PROFILES -> if (settings.profiles) t("On") else t("Off")
+    Section.AI -> if (settings.aiService == app.dayiplayer.data.ai.AiService.OFF) t("Off") else settings.aiService.label
     Section.SYNC -> t("Sync between devices")
     Section.OTHER -> t("Recent channels")
     Section.ABOUT -> aboutVersionLabel()
@@ -457,6 +468,7 @@ private fun SectionContent(section: Section) {
                 Section.RECORDING -> RecordingSection()
                 Section.PARENTAL -> ParentalSection()
                 Section.PROFILES -> ProfilesSection()
+                Section.AI -> AiSection()
                 Section.API_KEYS -> ApiKeysSection()
                 Section.SYNC -> SyncSection()
                 Section.OTHER -> OtherSection()
@@ -637,6 +649,181 @@ private fun KidsGroupsDialog(profile: app.dayiplayer.data.db.ProfileEntity, onDo
 }
 
 /**
+ * The AI assistant (owner, 21 Dec 2026): which service, the viewer's own key, the model, and whether it may change
+ * settings. The key stays on this device (not in backups or sync); it costs the viewer money if it leaks.
+ */
+@Composable
+private fun AiSection() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val nav = LocalNavigator.current
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val service = settings.aiService
+    var key by remember(settings.aiKey) { mutableStateOf(settings.aiKey.orEmpty()) }
+    var address by remember(service, settings.aiAddress) { mutableStateOf(settings.aiAddress ?: service.address.orEmpty()) }
+    var pickingService by remember { mutableStateOf(false) }
+    var models by remember(service) { mutableStateOf<List<String>?>(null) }
+    var pickingModel by remember { mutableStateOf(false) }
+    var pickingLanguage by remember { mutableStateOf(false) }
+    var status by remember(service) { mutableStateOf<Pair<String, Boolean>?>(null) }
+    var checking by remember { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = pickingService || pickingModel || pickingLanguage) { pickingService = false; pickingModel = false; pickingLanguage = false }
+
+    suspend fun save() = graph.settings.update { s ->
+        s.copy(aiKey = key.trim().ifEmpty { null }, aiAddress = address.trim().takeIf { it.isNotEmpty() && it != service.address })
+    }
+    // The key and address saved, then the service's model list: it proves the key works and gives the choices.
+    suspend fun check(): List<String>? {
+        checking = true
+        save()
+        val s = graph.settings.settings.first()
+        val where = s.aiAddress ?: service.address.orEmpty()
+        val found = try {
+            if (service.isClaude) app.dayiplayer.data.ai.ClaudeChat.models(graph.http, s.aiKey.orEmpty(), where)
+            else app.dayiplayer.data.ai.OpenAiChat.models(graph.http, s.aiKey, where)
+        } catch (e: app.dayiplayer.data.ai.AiException) {
+            status = aiProblem(e) to false
+            null
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            checking = false
+            throw e
+        } catch (e: Exception) {
+            // Never a crash from what the viewer typed or what a service answered (reports 307, 308, 313).
+            status = aiProblem(app.dayiplayer.data.ai.AiException(app.dayiplayer.data.ai.AiException.Kind.OTHER, e.message ?: e.javaClass.simpleName)) to false
+            null
+        }
+        if (found != null) status = tf("The key works: %d models.", found.size) to true
+        checking = false
+        return found
+    }
+
+    SectionColumn {
+        Caption(t("Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account."))
+        ValueRow(t("AI service"), service.label, "setting_ai_service") { pickingService = true }
+        if (service != app.dayiplayer.data.ai.AiService.OFF) {
+            TvTextField(
+                t("Key"), key, { key = it },
+                Modifier.fillMaxWidth(), tag = "ai_key", password = true, keyboardType = androidx.compose.ui.text.input.KeyboardType.Password,
+            )
+            service.keyPage?.let { Caption(tf("Get a key at %s", it)) }
+            // Long keys are easier to paste on a phone.
+            if (LocalFormFactor.current == FormFactor.TV) {
+                app.dayiplayer.ui.components.PhonePanel(app.dayiplayer.data.PhoneLink.Form.KEYS, { f ->
+                    f["ai"]?.trim()?.ifEmpty { null }?.let { v -> key = v; graph.settings.update { it.copy(aiKey = v) }; check() }
+                }, Modifier.fillMaxWidth())
+            }
+            if (!service.isClaude || settings.aiAddress != null) {
+                TvTextField(t("Service address"), address, { address = it }, Modifier.fillMaxWidth(), tag = "ai_address", hint = service.address ?: "http://…/v1")
+            }
+            ValueRow(t("Model"), settings.aiModel ?: service.defaultModel ?: t("Choose one"), "setting_ai_model") {
+                scope.launch {
+                    val list = models ?: if (service.isClaude && settings.aiKey.isNullOrBlank()) app.dayiplayer.data.ai.AiService.CLAUDE_MODELS else check()
+                    models = list
+                    if (list != null) pickingModel = true
+                }
+            }
+            ActionButton(if (checking) t("Checking…") else t("Save and check"), { if (!checking) scope.launch { models = check() } }, primary = true, tag = "ai_check")
+            status?.let { (text, ok) -> InfoRow(text, color = if (ok) Tokens.Cyan else Tokens.Danger) }
+            ToggleRow(
+                t("Let the assistant change settings"), settings.aiChangesSettings,
+                { scope.launch { graph.settings.update { it.copy(aiChangesSettings = !it.aiChangesSettings) } } },
+                tag = "setting_ai_changes", caption = t("Each change shows Undo. Off: it only says where a setting is."),
+            )
+            NavRow(t("Talk to Dayi Player now"), { scope.launch { save(); nav.push(Screen.Assistant) } }, tag = "setting_ai_open")
+            // AI subtitles: their own switch, off until turned on (owner: "give option to on off ai subtitle").
+            ToggleRow(
+                t("Translate subtitles with AI"), settings.aiSubtitles,
+                { scope.launch { graph.settings.update { it.copy(aiSubtitles = !it.aiSubtitles) } } },
+                tag = "setting_ai_subtitles",
+                caption = t("Subtitles that are on are translated as they appear. Each new line is one short question to the AI service, so a quick, cheap model is best. Subtitles sent as pictures stay as they are."),
+            )
+            if (settings.aiSubtitles) ToggleRow(
+                t("Show the original above the translation"), settings.aiSubtitlesBilingual,
+                { scope.launch { graph.settings.update { it.copy(aiSubtitlesBilingual = !it.aiSubtitlesBilingual) } } },
+                tag = "setting_ai_subtitles_bilingual",
+            )
+            ToggleRow(
+                t("Live subtitles from the sound (test)"), settings.aiLiveSubtitles,
+                { scope.launch { graph.settings.update { it.copy(aiLiveSubtitles = !it.aiLiveSubtitles) } } },
+                tag = "setting_ai_live_subtitles",
+                caption = t("Turns what's said into subtitles, a few seconds behind the speech. While it's on, the channel's sound goes to the AI service's speech-to-text (OpenAI, Groq, or another that offers it; Claude has none)."),
+            )
+            if (settings.aiLiveSubtitles) {
+                if (service.isClaude) InfoRow(t("Claude has no speech-to-text: choose OpenAI, Groq or another service for live subtitles."), color = Tokens.Danger)
+                else {
+                    var speech by remember(settings.aiSpeechModel) { mutableStateOf(settings.aiSpeechModel.orEmpty()) }
+                    TvTextField(
+                        t("Speech model"), speech, { v -> speech = v; scope.launch { graph.settings.update { it.copy(aiSpeechModel = v.trim().ifEmpty { null }) } } },
+                        Modifier.fillMaxWidth(), tag = "ai_speech_model", hint = app.dayiplayer.data.ai.speechModelFor(settings.copy(aiSpeechModel = null)) ?: "whisper-1",
+                    )
+                }
+            }
+            if (settings.aiSubtitles) {
+                ValueRow(
+                    t("Translate into"),
+                    app.dayiplayer.ui.I18n.LANGUAGES.firstOrNull { it.first == (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current) }?.second ?: (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current),
+                    "setting_ai_subtitle_language",
+                ) { pickingLanguage = true }
+            }
+            Caption(t("What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups."))
+        }
+    }
+    if (pickingService) {
+        app.dayiplayer.ui.player.ChoiceDialog(
+            t("AI service"),
+            app.dayiplayer.data.ai.AiService.entries.map { s ->
+                app.dayiplayer.ui.player.Choice(s.label, s == service) {
+                    pickingService = false
+                    // A new service starts with its own address and default model.
+                    scope.launch { graph.settings.update { it.copy(aiService = s, aiModel = null, aiAddress = null) } }
+                }
+            },
+            tag = "ai_service_dialog", onDismiss = { pickingService = false },
+        )
+    }
+    if (pickingLanguage) {
+        app.dayiplayer.ui.player.ChoiceDialog(
+            t("Translate into"),
+            app.dayiplayer.ui.I18n.LANGUAGES.map { (tag, name) ->
+                app.dayiplayer.ui.player.Choice(name, tag == (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current)) {
+                    pickingLanguage = false
+                    scope.launch { graph.settings.update { it.copy(aiSubtitleLanguage = tag) } }
+                }
+            },
+            tag = "ai_language_dialog", onDismiss = { pickingLanguage = false },
+        )
+    }
+    if (pickingModel) {
+        app.dayiplayer.ui.player.ChoiceDialog(
+            t("Model"),
+            models.orEmpty().map { m ->
+                app.dayiplayer.ui.player.Choice(m, m == (settings.aiModel ?: service.defaultModel)) {
+                    pickingModel = false
+                    scope.launch { graph.settings.update { it.copy(aiModel = m) } }
+                }
+            },
+            empty = t("No models found"), tag = "ai_model_dialog", onDismiss = { pickingModel = false },
+        )
+    }
+}
+
+/** An assistant problem in plain words (also on its screen). */
+internal fun aiProblem(e: app.dayiplayer.data.ai.AiException): String = when (e.kind) {
+    app.dayiplayer.data.ai.AiException.Kind.KEY -> t("The AI service didn't accept the key. Check it in Settings → AI assistant.")
+    // Report 320: OpenRouter's paid models need credits on the account; its ":free" ones don't.
+    app.dayiplayer.data.ai.AiException.Kind.CREDIT -> if ("openrouter" in e.detail.lowercase() && "credit" in e.detail.lowercase()) {
+        t("OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → AI assistant → Model.")
+    } else {
+        t("The AI service says there's no credit left or too many questions at once. Try again later, or check your account there.")
+    }
+    app.dayiplayer.data.ai.AiException.Kind.BUSY -> t("The AI service is busy. Try again in a moment.")
+    app.dayiplayer.data.ai.AiException.Kind.MODEL -> t("That model isn't available. Choose another in Settings → AI assistant.")
+    app.dayiplayer.data.ai.AiException.Kind.NETWORK -> t("Couldn't reach the AI service. Check the internet connection and the service address.")
+    app.dayiplayer.data.ai.AiException.Kind.REFUSED -> t("The AI declined to answer that one.")
+    app.dayiplayer.data.ai.AiException.Kind.OTHER -> tf("Something went wrong: %s", e.detail.take(160))
+}
+
+/**
  * The viewer's own free keys for Movies & Series extras: TMDB, OMDb, OpenSubtitles. Saved as typed, shown as dots,
  * checked with a request that costs nothing; a guide says how to get each one.
  */
@@ -659,7 +846,7 @@ private fun ApiKeysSection() {
         if (LocalFormFactor.current == FormFactor.TV) {
             app.dayiplayer.ui.components.PhonePanel(app.dayiplayer.data.PhoneLink.Form.KEYS, { f ->
                 fun given(name: String) = f[name]?.trim()?.ifEmpty { null }
-                graph.settings.update { it.copy(tmdbKey = given("tmdb") ?: it.tmdbKey, omdbKey = given("omdb") ?: it.omdbKey, openSubtitlesKey = given("opensubtitles") ?: it.openSubtitlesKey) }
+                graph.settings.update { it.copy(tmdbKey = given("tmdb") ?: it.tmdbKey, omdbKey = given("omdb") ?: it.omdbKey, openSubtitlesKey = given("opensubtitles") ?: it.openSubtitlesKey, aiKey = given("ai") ?: it.aiKey) }
                 checking = true
                 results = app.dayiplayer.data.MetaRepository.Service.entries.associateWith { graph.meta.check(it) }
                 checking = false

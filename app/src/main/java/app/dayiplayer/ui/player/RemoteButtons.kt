@@ -70,7 +70,7 @@ object RemoteButtons {
         listOf(
             "option_channels", "option_guide", "option_archive", "option_previous", "option_playpause", "option_audio", "option_subtitles", "option_audio_sync",
             "option_display", "option_zoom", "option_quality", "option_stats", "option_sleep", "option_screen_off", "option_multiview", "option_record",
-            "option_favorite", "option_pip", "option_external", "option_channel", "option_search", "option_settings", "option_reload",
+            "option_favorite", "option_pip", "option_external", "option_channel", "option_search", "option_assistant", "option_settings", "option_reload",
         ).map { it to (OPTION_CARD_TITLES[it] ?: it) }
 
     /** The English label of [action] (the caller translates it). */

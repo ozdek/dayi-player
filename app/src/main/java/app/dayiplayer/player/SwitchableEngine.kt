@@ -23,6 +23,8 @@ class SwitchableEngine(private val context: Context, http: OkHttpClient, private
     val media3 = Media3Engine(context, http, settings)
     private var vlcOrNull: VlcEngine? = null
     private val active = MutableStateFlow<PlaybackEngine>(media3)
+    /** The engine playing now: AI subtitles draw over ExoPlayer's picture only (libVLC draws its own subtitles into it). */
+    val inUse: StateFlow<PlaybackEngine> get() = active
     private var boundView: PlayerView? = null
 
     /** What the current stream was asked with, to play it again on the other engine. */

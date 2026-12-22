@@ -14,6 +14,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.LiveTv
@@ -227,6 +228,8 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     var titles by remember { mutableStateOf<List<Triple<String, String, Screen>>>(emptyList()) }
     // A kids profile (Settings → Profiles): channels of its groups only, no films or series.
     val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
+    // "Ask Dayi Player" beside the search, once an AI service is chosen in Settings (not in a kids profile).
+    val assistant = !kids && searchSettings.aiService != app.dayiplayer.data.ai.AiService.OFF
     LaunchedEffect(text, searchSettings.searchFavoritesFirst, searchSettings.searchLibrary, searchSettings.searchDetails, kids) {
         searching = text.isNotBlank()
         delay(300) // debounce typing
@@ -496,19 +499,32 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
                     "", text, { text = it }, Modifier.fillMaxWidth().focusRequester(field),
                     tag = "search_field", hint = t("Channel or programme"), keyboardType = KeyboardType.Text,
                     onSearch = { }, clearable = true, pill = true, leadingIcon = androidx.compose.material.icons.Icons.Rounded.Search,
-                    endRoom = if (canSpeak) 56.dp else 0.dp,
+                    endRoom = (if (canSpeak) 56.dp else 0.dp) + (if (assistant) 52.dp else 0.dp),
                     // The guide's programmes can take seconds after the channels: the field shows the search still runs.
                     busy = searching,
                 )
-                // Voice search, where the device has a speech recognizer (many Fire TVs don't: the button stays away there).
-                if (canSpeak) {
-                    val voice = t("Voice search")
-                    FocusSurface(
-                        onClick = { runCatching { listen.launch(speech) } },
-                        modifier = Modifier.padding(end = 7.dp).size(44.dp).testTag("search_voice").semantics { contentDescription = voice },
-                        shape = androidx.compose.foundation.shape.CircleShape, container = Tokens.Raised, scale = 1.08f,
-                    ) {
-                        androidx.tv.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Mic, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.align(Alignment.Center).size(22.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // "Ask Dayi Player": what's typed goes to the AI assistant (not in a kids profile).
+                    if (assistant) {
+                        val ask = t("Ask Dayi Player")
+                        FocusSurface(
+                            onClick = { app.dayiplayer.ui.assistant.AssistantDraft.set(text); nav.push(Screen.Assistant) },
+                            modifier = Modifier.padding(end = if (canSpeak) 8.dp else 7.dp).size(44.dp).testTag("search_assistant").semantics { contentDescription = ask },
+                            shape = androidx.compose.foundation.shape.CircleShape, container = Tokens.Raised, scale = 1.08f,
+                        ) {
+                            androidx.tv.material3.Icon(androidx.compose.material.icons.Icons.Rounded.AutoAwesome, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.align(Alignment.Center).size(22.dp))
+                        }
+                    }
+                    // Voice search, where the device has a speech recognizer (many Fire TVs don't: the button stays away there).
+                    if (canSpeak) {
+                        val voice = t("Voice search")
+                        FocusSurface(
+                            onClick = { runCatching { listen.launch(speech) } },
+                            modifier = Modifier.padding(end = 7.dp).size(44.dp).testTag("search_voice").semantics { contentDescription = voice },
+                            shape = androidx.compose.foundation.shape.CircleShape, container = Tokens.Raised, scale = 1.08f,
+                        ) {
+                            androidx.tv.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Mic, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.align(Alignment.Center).size(22.dp))
+                        }
                     }
                 }
             }
@@ -619,6 +635,12 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
 
         if (text.isNotBlank() && result.channels.isEmpty() && result.programmes.isEmpty() && result.later.isEmpty() && result.archive.isEmpty() && titles.isEmpty()) {
             Text(if (searching) t("Searching…") else tf("Nothing found for “%s”", text), modifier = Modifier.testTag("search_status"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
+            // Nothing by name: the assistant can still understand it ("the football tonight", "something like Friends").
+            if (!searching && assistant) app.dayiplayer.ui.components.ActionButton(
+                tf("Ask Dayi Player about “%s”", text.trim()),
+                { app.dayiplayer.ui.assistant.AssistantDraft.set(text); nav.push(Screen.Assistant) },
+                icon = androidx.compose.material.icons.Icons.Rounded.AutoAwesome, tag = "search_ask_assistant",
+            )
         }
         // GitHub #124 (trmdi): what is on now on each channel found.
         val channelsNow by androidx.compose.runtime.produceState(emptyMap<String, app.dayiplayer.data.NowNext>(), result.channels) {

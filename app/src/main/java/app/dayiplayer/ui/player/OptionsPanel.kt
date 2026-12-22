@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.player
 
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.History
@@ -242,6 +243,7 @@ fun optionIcon(tag: String): ImageVector = when (tag) {
     "option_external" -> Icons.Rounded.OpenInNew
     "option_channel" -> Icons.Rounded.Tune
     "option_search" -> Icons.Rounded.Search
+    "option_assistant" -> Icons.Rounded.AutoAwesome
     "option_settings" -> Icons.Rounded.Settings
     else -> Icons.Rounded.MoreHoriz
 }
