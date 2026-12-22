@@ -1113,5 +1113,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Tos, ko piegādātājs atzīmē pieaugušajiem, un tos, kuru nosaukumā vai grupā ir XXX, 18+ vai Adult, visās grupās. Piegādātāji nesūta vecuma ierobežojumus, tāpēc daži vēl var parādīties.",
 "Show \"Catch-up\" in the corner while the archive plays": "Rādīt „Arhīvs” stūrī, kamēr atskaņo arhīvu",
 "The channel's details beside the list": "Kanāla informācija blakus sarakstam",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Kas rāda tagad un pēc tam, blakus sarakstam, kad raidījumi netiek rādīti. Ja abi izslēgti, atveras tikai kanālu saraksts."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Kas rāda tagad un pēc tam, blakus sarakstam, kad raidījumi netiek rādīti. Ja abi izslēgti, atveras tikai kanālu saraksts.",
+"All channels in all playlists": "Visi kanāli no visiem sarakstiem",
+"Also search descriptions, cast and directors": "Meklēt arī aprakstos, aktieros un režisoros",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Raidījumu apraksti un seriālu aktieri, režisors un sižets. Filmas atrod pēc nosaukuma: piegādātāji nenorāda to aktierus. Lēnāk ar ļoti lieliem ceļvežiem.",
+"Show \"All channels in all playlists\"": "Rādīt „Visi kanāli no visiem sarakstiem“"
 }

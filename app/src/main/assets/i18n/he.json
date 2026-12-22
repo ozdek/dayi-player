@@ -1115,5 +1115,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "אלה שהספק מסמן למבוגרים, ואלה שבשם או בקבוצה שלהם כתוב XXX, 18+ או Adult, בכל קבוצה. הספקים לא שולחים דירוגי גיל, כך שחלק עדיין עשויים להופיע.",
 "Show \"Catch-up\" in the corner while the archive plays": "הצגת \"צפייה חוזרת\" בפינה בזמן שהארכיון מתנגן",
 "The channel's details beside the list": "פרטי הערוץ לצד הרשימה",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "מה משודר עכשיו ואחר כך לצד הרשימה, כשהתוכניות לא מוצגות. כששתיהן כבויות, נפתחת רק רשימת הערוצים."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "מה משודר עכשיו ואחר כך לצד הרשימה, כשהתוכניות לא מוצגות. כששתיהן כבויות, נפתחת רק רשימת הערוצים.",
+"All channels in all playlists": "כל הערוצים מכל רשימות ההשמעה",
+"Also search descriptions, cast and directors": "לחפש גם בתיאורים, בשחקנים ובבמאים",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "תיאורי תוכניות, ושחקנים, במאי ועלילה של סדרות. סרטים נמצאים לפי השם: הספקים לא מפרטים את השחקנים שלהם. איטי יותר במדריכים גדולים מאוד.",
+"Show \"All channels in all playlists\"": "הצגת \"כל הערוצים מכל רשימות ההשמעה\""
 }

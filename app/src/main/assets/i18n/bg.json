@@ -1115,5 +1115,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Тези, които доставчикът отбелязва за възрастни, и тези, чието име или група съдържа XXX, 18+ или Adult, във всяка група. Доставчиците не изпращат възрастови оценки, така че някои може още да се виждат.",
 "Show \"Catch-up\" in the corner while the archive plays": "Показване на „Архив“ в ъгъла, докато върви архивът",
 "The channel's details beside the list": "Подробностите за канала до списъка",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Какво върви сега и след това до списъка, когато предаванията не се показват. Когато и двете са изключени, се отваря само списъкът с канали."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Какво върви сега и след това до списъка, когато предаванията не се показват. Когато и двете са изключени, се отваря само списъкът с канали.",
+"All channels in all playlists": "Всички канали от всички плейлисти",
+"Also search descriptions, cast and directors": "Търсене и в описания, актьори и режисьори",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Описания на предаванията и актьорите, режисьорът и сюжетът на сериалите. Филмите се намират по име: доставчиците не дават актьорите им. По-бавно при много големи програми.",
+"Show \"All channels in all playlists\"": "Показване на „Всички канали от всички плейлисти“"
 }

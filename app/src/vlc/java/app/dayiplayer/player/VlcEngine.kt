@@ -214,6 +214,7 @@ class VlcEngine(
             if (!decoding) return@post // nothing is decoded yet: sizes and channels would read as 0
             val v = runCatching { mediaTracks().filterIsInstance<IMedia.VideoTrack>().firstOrNull() }.getOrNull()
             val a = runCatching { audioTrackInfo() }.getOrNull()
+            val tracks = runCatching { mediaTracks() }.getOrDefault(emptyList())
             videoTrack = v
             audioTrack = a
             main.post {
@@ -223,6 +224,8 @@ class VlcEngine(
                         videoHeight = v?.height?.takeIf { h -> h > 0 } ?: it.videoHeight,
                         frameRate = v?.let { t -> fps(t) } ?: it.frameRate,
                         audioLabel = a?.let(::audioBadge) ?: it.audioLabel,
+                        audioLanguages = tracks.filterIsInstance<IMedia.AudioTrack>().map { t -> t.language },
+                        subtitleLanguages = tracks.filter { t -> t.type == IMedia.Track.Type.Text }.map { t -> t.language },
                     )
                 }
             }

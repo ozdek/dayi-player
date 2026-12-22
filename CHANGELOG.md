@@ -14,6 +14,12 @@ Fixes and new features from upstream Tiviate 0.9.9 to 0.9.17, fitted to Dayi Pla
 - **Sources** names each link with its channel name and playlist, and its resolution once it has played.
 - **The programme's description** in the TV guide's header also beside the smaller video preview, as far as it fits.
 - **Sports and Radar open at once**: they load in the background, from the TV guide on the device.
+- **Subtitles in recordings**: a channel that sends its subtitles as lists of their own (HLS) keeps them in the recording, each language. A list that doesn't load is left out; picture and sound record as before.
+- **The languages of the sound tracks and subtitles** beside the channel's other details, when it has several sound tracks or any subtitles.
+- **My list has a tab of its own** in Movies & Series (TV and tablets), once it has titles: its films, its series and Continue watching. Film details are kept on the device for a week, and those of films and series on My list for as long as they are on it, so their pages open at once.
+- **All channels of all playlists in one group** (Settings → Appearance → Groups list), off by default, for two playlists or more.
+- **Search in descriptions, cast and directors** (Settings → Appearance → Search), off by default: programme descriptions, and series' cast, director, genre and story. Films are still found by name, as providers don't list their cast.
+- **Sync DVB subtitles to the picture**, a beta (Settings → Playback → Advanced), off by default: for channels whose picture subtitles come too early, in bursts. With ExoPlayer.
 - **Search shows a spinner** while it is still looking, also in Movies & Series.
 
 ### Fixed

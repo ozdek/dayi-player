@@ -1122,5 +1122,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "ما يحدده المزود للبالغين، وما يحمل اسمه أو مجموعته XXX أو 18+ أو Adult، في كل مجموعة. المزودون لا يرسلون تصنيفات عمرية، لذا قد يظهر بعضها.",
 "Show \"Catch-up\" in the corner while the archive plays": "إظهار \"إعادة المشاهدة\" في الزاوية أثناء تشغيل الأرشيف",
 "The channel's details beside the list": "تفاصيل القناة بجانب القائمة",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "المعروض الآن والتالي بجانب القائمة حين لا تظهر برامجها. عند إيقاف الاثنين تُفتح قائمة القنوات وحدها."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "المعروض الآن والتالي بجانب القائمة حين لا تظهر برامجها. عند إيقاف الاثنين تُفتح قائمة القنوات وحدها.",
+"All channels in all playlists": "كل القنوات في كل قوائم التشغيل",
+"Also search descriptions, cast and directors": "ابحث أيضًا في الأوصاف والممثلين والمخرجين",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "أوصاف البرامج، وممثلو المسلسلات ومخرجوها وقصتها. الأفلام يُعثر عليها بالاسم: المزودون لا يذكرون ممثليها. أبطأ مع الأدلة الكبيرة جدًا.",
+"Show \"All channels in all playlists\"": "إظهار \"كل القنوات في كل قوائم التشغيل\""
 }

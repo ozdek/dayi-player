@@ -310,6 +310,26 @@ class ChannelRepositoryTest {
         assertEquals(emptyList<String>(), repoAt.search(pid, "cricket").later.map { it.programme.title })
     }
 
+    /** Discussion #176: with "Also search descriptions" on, a word in a programme's description finds it too, after title matches. */
+    @Test
+    fun searchCanLookInDescriptions() = runBlocking {
+        val now = 10 * 86_400_000L
+        val repoAt = ChannelRepository(db, clock = { now })
+        val pid = seed()
+        val src = db.epg().insertSource(EpgSourceEntity(url = "e", name = "E", origin = EpgOrigin.MANUAL))
+        val c = db.channels().byKey(pid, "C")!!
+        db.channels().updateAllBlocking(listOf(c.copy(epgRef = "$src:C")))
+        fun hour(start: Long, title: String, description: String?) =
+            ProgrammeEntity(sourceId = src, epgRef = "$src:C", startMs = start, stopMs = start + 3_600_000, title = title, description = description, generation = 0)
+        db.epg().insertProgrammes(
+            listOf(hour(now + 3_600_000, "Evening Film", "With Tom Hanks as a pilot"), hour(now + 7_200_000, "Hanks Special", null)),
+        )
+        // Both start within three hours: the "on now and soon" part, in time order.
+        assertEquals("titles only by default", listOf("Hanks Special"), repoAt.search(pid, "hanks").programmes.map { it.programme.title })
+        assertEquals(listOf("Evening Film", "Hanks Special"), repoAt.search(pid, "hanks", details = true).programmes.map { it.programme.title })
+        assertEquals("two letters: titles only", emptyList<String>(), repoAt.search(pid, "pi", details = true).programmes.map { it.programme.title })
+    }
+
     @Test
     fun aGuideTimeOffsetMovesItsProgrammesAtOnce() = runBlocking {
         val src = db.epg().insertSource(EpgSourceEntity(url = "e", name = "E", origin = EpgOrigin.MANUAL))
@@ -382,6 +402,30 @@ class ChannelRepositoryTest {
         val found = sports.sports(pid)
         assertEquals(listOf("Sky Sports Premier League", "Sky Sports Main Event"), found.onNow.single().channels.map { it.name })
         assertEquals(emptyList<SportsGame>(), found.later)
+    }
+
+    /** A user: Sports and Radar "always load". Loaded in the background, they show at once and keep up with the clock. */
+    @Test
+    fun sportsAndRadarLoadedInTheBackgroundShowAtOnce() = runBlocking {
+        val (pid, src) = sportsPlaylist()
+        db.channels().insertAll(
+            listOf(sportsChannel(pid, "Film One", "$src:a", group = "Films", sort = 1), sportsChannel(pid, "News 24", "$src:b", group = "News", sort = 2)),
+        )
+        db.epg().insertProgrammes(
+            listOf(game("$src:a", "The Heist", start = at - 10 * 60_000L, category = "Movie"), game("$src:b", "Evening News", start = at + 2 * 60_000L, category = "News")),
+        )
+        var now = at
+        val repo = ChannelRepository(db, clock = { now })
+        org.junit.Assert.assertNull("nothing before the first load", repo.radarPeek(pid))
+        repo.warmSportsAndRadar(pid, sports = true, radar = true)
+        assertEquals(listOf("Evening News"), repo.radarPeek(pid)!!.soon.map { it.programme.title })
+        org.junit.Assert.assertNotNull(repo.sportsPeek(pid))
+        now += 3 * 60_000L // the news has started meanwhile: what was kept is sorted again, without the database
+        assertEquals(listOf("Evening News", "The Heist"), repo.radarPeek(pid)!!.started.map { it.programme.title })
+        assertEquals(listOf("Evening News", "The Heist"), repo.radar(pid).started.map { it.programme.title })
+        now += 11 * 60_000L
+        org.junit.Assert.assertNull("too old to show", repo.radarPeek(pid))
+        org.junit.Assert.assertNull(repo.sportsPeek(pid))
     }
 
     /** GitHub #77 Radar: what started in the last half hour and what starts in the next two, of one kind or all. */
@@ -670,6 +714,30 @@ class ChannelRepositoryTest {
         assertEquals(listOf("Movies", "Goal"), repo.list(home, Category.AllFavorites).map { it.name })
         assertEquals("the same from any playlist", listOf("Movies", "Goal"), repo.list(sport, Category.AllFavorites).map { it.name })
         assertEquals("zapping crosses playlists", "Goal", repo.neighbor(home, Category.AllFavorites, db.channels().byKey(home, "Movies")!!, forward = true)?.name)
+    }
+
+    /** GitHub #139 (zlxyc): every channel of every enabled playlist in one group, playlist by playlist; hidden ones stay out. */
+    @Test
+    fun allChannelsInAllPlaylistsListsEveryEnabledPlaylist() = runBlocking {
+        fun channels(pid: Long, vararg names: String) = names.mapIndexed { i, n ->
+            ChannelEntity(
+                playlistId = pid, stableKey = n, number = i + 1, name = n, groupName = "G", logoUrl = null, streamUrl = "s$pid-$i",
+                tvgId = null, tvgName = null, userAgent = null, referrer = null, epgRef = null, logoFallback = null,
+                catchupDays = null, sortIndex = i + 1, syncStamp = 1,
+            )
+        }
+        val home = db.playlists().insert(PlaylistEntity(name = "Home", type = PlaylistType.M3U_URL, url = "u1", sortIndex = 0))
+        val sport = db.playlists().insert(PlaylistEntity(name = "Sport", type = PlaylistType.M3U_URL, url = "u2", sortIndex = 1))
+        val off = db.playlists().insert(PlaylistEntity(name = "Off", type = PlaylistType.M3U_URL, url = "u3", sortIndex = 2, enabled = false))
+        db.channels().insertAll(channels(sport, "Arena", "Goal") + channels(home, "News", "Movies", "Kids") + channels(off, "Old"))
+        db.channels().setHidden(home, listOf("Kids"), true)
+        assertEquals(listOf("News", "Movies", "Arena", "Goal"), repo.list(home, Category.AllChannels).map { it.name })
+        assertEquals("the same from any playlist", listOf("News", "Movies", "Arena", "Goal"), repo.list(sport, Category.AllChannels).map { it.name })
+        assertEquals("zapping crosses playlists", "Arena", repo.neighbor(home, Category.AllChannels, db.channels().byKey(home, "Movies")!!, forward = true)?.name)
+        db.channels().insertAll(channels(sport, "Goal#2").map { it.copy(name = "Goal", sortIndex = 3) })
+        val folded = ChannelRepository(db, repeatsAsSources = kotlinx.coroutines.flow.MutableStateFlow(true))
+        assertEquals("a repeated channel is passed once", "News", folded.neighbor(home, Category.AllChannels, db.channels().byKey(sport, "Goal")!!, forward = true)?.name)
+        assertEquals("remembered as the last group", Category.AllChannels, Category.restore(Category.remember(Category.AllChannels)))
     }
 
     /** Juan Carlos (email): Global favorites in his own order, mixing playlists; ones he hasn't placed follow, as before. */

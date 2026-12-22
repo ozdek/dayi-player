@@ -1109,5 +1109,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Cele pe care furnizorul le marchează pentru adulți și cele al căror nume sau grup spune XXX, 18+ sau Adult, în fiecare grup. Furnizorii nu trimit clasificări de vârstă, așa că unele pot apărea în continuare.",
 "Show \"Catch-up\" in the corner while the archive plays": "Afișați „Arhivă” în colț cât rulează arhiva",
 "The channel's details beside the list": "Detaliile canalului lângă listă",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Ce rulează acum și după, lângă listă, când emisiunile nu sunt afișate. Cu ambele oprite, se deschide doar lista de canale."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Ce rulează acum și după, lângă listă, când emisiunile nu sunt afișate. Cu ambele oprite, se deschide doar lista de canale.",
+"All channels in all playlists": "Toate canalele din toate listele",
+"Also search descriptions, cast and directors": "Caută și în descrieri, distribuție și regizori",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Descrierile emisiunilor și distribuția, regizorul și povestea serialelor. Filmele se găsesc după nume: furnizorii nu le dau distribuția. Mai lent la ghiduri foarte mari.",
+"Show \"All channels in all playlists\"": "Afișați „Toate canalele din toate listele”"
 }

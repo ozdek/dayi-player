@@ -1115,5 +1115,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "जिन्हें प्रदाता वयस्कों के लिए चिह्नित करता है, और जिनके नाम या ग्रुप में XXX, 18+ या Adult लिखा है, हर ग्रुप में। प्रदाता उम्र की रेटिंग नहीं भेजते, इसलिए कुछ अब भी दिख सकती हैं।",
 "Show \"Catch-up\" in the corner while the archive plays": "आर्काइव चलते समय कोने में \"कैच-अप\" दिखाएँ",
 "The channel's details beside the list": "सूची के पास चैनल की जानकारी",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "कार्यक्रम न दिखें तो सूची के पास अभी और आगे क्या है। दोनों बंद हों तो सिर्फ़ चैनल सूची खुलती है।"
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "कार्यक्रम न दिखें तो सूची के पास अभी और आगे क्या है। दोनों बंद हों तो सिर्फ़ चैनल सूची खुलती है।",
+"All channels in all playlists": "सभी प्लेलिस्ट के सभी चैनल",
+"Also search descriptions, cast and directors": "विवरण, कलाकारों और निर्देशकों में भी खोजें",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "कार्यक्रमों के विवरण और सीरीज़ के कलाकार, निर्देशक और कहानी। फ़िल्में नाम से मिलती हैं: प्रदाता उनके कलाकार नहीं बताते। बहुत बड़ी गाइड पर धीमा।",
+"Show \"All channels in all playlists\"": "\"सभी प्लेलिस्ट के सभी चैनल\" दिखाएँ"
 }

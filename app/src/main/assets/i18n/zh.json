@@ -1118,5 +1118,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "提供商标为成人的，以及名称或分组含有 XXX、18+ 或 Adult 的，在所有分组中。提供商不发送年龄分级，因此可能仍会显示一些。",
 "Show \"Catch-up\" in the corner while the archive plays": "回放时在角落显示“回看”",
 "The channel's details beside the list": "列表旁显示频道详情",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "不显示节目时，在列表旁显示正在播出和接下来的节目。两项都关闭时，只打开频道列表。"
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "不显示节目时，在列表旁显示正在播出和接下来的节目。两项都关闭时，只打开频道列表。",
+"All channels in all playlists": "所有播放列表的全部频道",
+"Also search descriptions, cast and directors": "同时搜索简介、演员和导演",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "节目简介，以及剧集的演员、导演和剧情。电影按名称查找：提供商不提供其演员。节目指南很大时会较慢。",
+"Show \"All channels in all playlists\"": "显示“所有播放列表的全部频道”"
 }

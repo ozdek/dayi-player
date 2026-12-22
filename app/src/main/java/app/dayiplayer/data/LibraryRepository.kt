@@ -91,18 +91,59 @@ class LibraryRepository(
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun shownSeriesCount(activeId: Long?): Flow<Int> = libraryPlaylist(activeId).flatMapLatest { it?.let(::seriesCount) ?: flowOf(0) }
 
-    suspend fun movieDetails(p: PlaylistEntity, streamId: Long): XtreamDetails = withContext(Dispatchers.IO) {
+    /** With [offline], only what was kept before (nothing: empty details), the provider isn't asked. */
+    suspend fun movieDetails(p: PlaylistEntity, streamId: Long, offline: Boolean = false): XtreamDetails = withContext(Dispatchers.IO) {
         // shortcut: a portal's film list has no separate details call here; the page shows what the list gave.
         if (p.type == PlaylistType.STALKER) return@withContext XtreamDetails()
+        // Kept a week (a film on My list: for good): the home's large picture and the film's page show at once.
+        val key = "${p.id}|$streamId"
+        val now = System.currentTimeMillis()
+        val saved = db.vod().isMarked(p.id, movieKey(streamId), MY_LIST).first()
+        runCatching { db.vod().cached(VOD_INFO, key) }.getOrNull()?.takeIf { saved || offline || now - it.fetchedAt < VOD_INFO_MS }
+            ?.let { runCatching { XtreamVodJson.movieDetails(okio.Buffer().writeUtf8(it.json)) }.getOrNull() }
+            ?.let { return@withContext it }
+        if (offline) return@withContext XtreamDetails()
         runCatching {
-            http.getOrThrow(XtreamUrls.api(creds(p), "get_vod_info") + "&vod_id=$streamId", p.userAgent, "Film").use { XtreamVodJson.movieDetails(it.body.source()) }
+            val body = http.getOrThrow(XtreamUrls.api(creds(p), "get_vod_info") + "&vod_id=$streamId", p.userAgent, "Film").use { it.body.string() }
+            XtreamVodJson.movieDetails(okio.Buffer().writeUtf8(body)).also {
+                // An answer with nothing in it isn't kept: the provider may just have hiccuped.
+                if (it != XtreamDetails() && body.length < SERIES_INFO_MAX) db.withTransaction {
+                    db.vod().cache(app.dayiplayer.data.db.MetaCacheEntity(VOD_INFO, key, body, now))
+                    db.vod().dropOldFilmDetails(now - VOD_INFO_MS) // every film looked at leaves one: those of a week ago go
+                }
+            }
         }.getOrDefault(XtreamDetails())
     }
 
-    /** Throws when the provider can't be reached (the page then offers to try again). */
+    /**
+     * Throws when the provider can't be reached (the page then offers to try again). A series on My list keeps its
+     * episodes in the database until the provider adds new ones, so it is asked once per change.
+     */
     suspend fun seriesInfo(p: PlaylistEntity, seriesId: Long, client: OkHttpClient = http): XtreamSeriesInfo = withContext(Dispatchers.IO) {
-        val info = if (p.type == PlaylistType.STALKER) portalSeriesInfo(p, seriesId)
-        else client.getOrThrow(XtreamUrls.api(creds(p), "get_series_info") + "&series_id=$seriesId", p.userAgent, "Series").use { XtreamVodJson.seriesInfo(it.body.source()) }
+        val saved = p.type != PlaylistType.STALKER && db.vod().isMarked(p.id, seriesKey(seriesId), MY_LIST).first()
+        val prefix = "${p.id}|$seriesId|"
+        val lastModified = db.vod().seriesItem(p.id, seriesId)?.lastModified
+        val key = prefix + lastModified
+        val now = System.currentTimeMillis()
+        // A provider that doesn't say when it adds episodes: the kept list is asked again after a day.
+        val stored = if (!saved) null else runCatching { db.vod().cached(SERIES_INFO, key) }.onFailure { db.vod().uncache(SERIES_INFO, prefix) }.getOrNull()
+            ?.takeIf { lastModified != null || now - it.fetchedAt < SERIES_INFO_UNDATED_MS }
+            ?.let { runCatching { XtreamVodJson.seriesInfo(okio.Buffer().writeUtf8(it.json)) }.getOrNull() }
+        val info = stored ?: if (p.type == PlaylistType.STALKER) portalSeriesInfo(p, seriesId)
+        else client.getOrThrow(XtreamUrls.api(creds(p), "get_series_info") + "&series_id=$seriesId", p.userAgent, "Series").use { r ->
+            // Too big to keep: read as it comes, as for any series (not held in memory whole, as a kept one is).
+            if (!saved || r.body.contentLength() >= SERIES_INFO_MAX) return@use XtreamVodJson.seriesInfo(r.body.source())
+            val body = okio.Buffer().also { it.writeAll(r.body.source()) }
+            val bytes = body.size
+            val json = body.readUtf8()
+            XtreamVodJson.seriesInfo(okio.Buffer().writeUtf8(json)).also {
+                // shortcut: lists over 1 MB are not kept (a database row is read in one 2 MB window); split them if a series needs it.
+                if (it.episodes.isNotEmpty() && bytes < SERIES_INFO_MAX) db.withTransaction {
+                    db.vod().uncache(SERIES_INFO, prefix)
+                    db.vod().cache(app.dayiplayer.data.db.MetaCacheEntity(SERIES_INFO, key, json, now))
+                }
+            }
+        }
         // Some providers list an episode twice in a season: the season's list closed Tiviate (report #251) and "next" replayed it.
         info.copy(episodes = info.episodes.distinctBy { it.season to it.id })
     }
@@ -315,8 +356,19 @@ class LibraryRepository(
     fun isMarked(playlistId: Long, itemKey: String, kind: Int) = db.vod().isMarked(playlistId, itemKey, kind)
     fun marks(playlistId: Long, kind: Int) = db.vod().marks(playlistId, kind)
     suspend fun toggleMark(playlistId: Long, itemKey: String, kind: Int) {
-        if (db.vod().isMarked(playlistId, itemKey, kind).first()) db.vod().removeMark(playlistId, itemKey, kind)
+        val on = !db.vod().isMarked(playlistId, itemKey, kind).first()
+        if (!on) db.vod().removeMark(playlistId, itemKey, kind)
         else db.vod().addMark(VodMarkEntity(playlistId, itemKey, kind, System.currentTimeMillis()))
+        if (kind != MY_LIST) return
+        // My list keeps a series' episodes and a film's details in the database (the My list tab asks no provider).
+        val seriesId = itemKey.removePrefix("series:").takeIf { it != itemKey }?.toLongOrNull()
+        val streamId = itemKey.removePrefix("movie:").takeIf { it != itemKey }?.toLongOrNull()
+        if (!on) { seriesId?.let { db.vod().uncache(SERIES_INFO, "$playlistId|$it|") }; return }
+        val p = db.playlists().get(playlistId) ?: return
+        if (p.type == PlaylistType.STALKER) return // a portal's aren't kept
+        if (seriesId != null) runCatching { seriesInfo(p, seriesId) }
+        // Kept for when the provider is away; a provider that doesn't answer now mustn't undo the mark or close Dayi Player.
+        if (streamId != null) runCatching { movieDetails(p, streamId) }
     }
 
     // --- Groups the viewer hid: gone from the rows, the grid and search; My list, Favorites and Continue watching keep their titles
@@ -392,6 +444,12 @@ class LibraryRepository(
         }
 
         private const val ADULT_PAGE = 5_000
+
+        const val SERIES_INFO = "xtream_series_info"
+        private const val SERIES_INFO_UNDATED_MS = 24 * 3_600_000L
+        private const val SERIES_INFO_MAX = 1_000_000
+        const val VOD_INFO = "xtream_vod_info"
+        private const val VOD_INFO_MS = 7 * 24 * 3_600_000L
 
         /** A title or group for adults (see [VodMarkEntity]); also the "hide them" switch, on playlist 0. */
         const val ADULT = 5

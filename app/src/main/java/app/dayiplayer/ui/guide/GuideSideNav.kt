@@ -115,11 +115,13 @@ fun groupEntries(
     showRecent: Boolean = true,
     favoritesOnly: Boolean = false,
     showCatchup: Boolean = false,
+    allPlaylistsChannels: Boolean = false,
 ): List<GroupEntry> = buildList {
     if (showFavorites || favoritesOnly) add(GroupEntry.Pick(Category.Favorites, t("Favorites"), null))
     if ((showFavorites || favoritesOnly) && playlists.count { it.enabled } > 1) add(GroupEntry.Pick(Category.AllFavorites, t("Global favorites"), null))
     if (!favoritesOnly) {
         if (showAll) add(GroupEntry.Pick(Category.All, t("All channels"), groups.sumOf { it.count }.takeIf { it > 0 }))
+        if (allPlaylistsChannels && playlists.count { it.enabled } > 1) add(GroupEntry.Pick(Category.AllChannels, t("All channels in all playlists"), null))
         if (showRecent) add(GroupEntry.Pick(Category.Recent, t("Recent"), null))
         if (showRecent && playlists.count { it.enabled } > 1) add(GroupEntry.Pick(Category.AllRecent, t("Recent from all playlists"), null))
         if (showCatchup) add(GroupEntry.Pick(Category.CatchUp, t("Catch-up"), null))
@@ -130,7 +132,7 @@ fun groupEntries(
 }
 
 /** The lists every enabled playlist shares, at the top of [groupTree] under "All playlists". */
-internal fun isAllPlaylists(c: Category) = c == Category.AllFavorites || c == Category.AllRecent
+internal fun isAllPlaylists(c: Category) = c == Category.AllFavorites || c == Category.AllRecent || c == Category.AllChannels
 
 /**
  * Several playlists (Reddit, LAUNCHdano; owner 11 Dec): "All playlists" with their favourites and recents, then each
@@ -337,7 +339,7 @@ fun GroupsColumn(
 /** A group's icon (the guide's groups, the player's list). */
 internal fun groupIcon(c: Category): ImageVector = when (c) {
     Category.Favorites, Category.AllFavorites -> Icons.Rounded.Star
-    Category.All -> Icons.Rounded.LiveTv
+    Category.All, Category.AllChannels -> Icons.Rounded.LiveTv
     Category.Recent, Category.AllRecent -> Icons.Rounded.History
     Category.CatchUp -> Icons.Rounded.Replay
     is Category.Custom -> Icons.Rounded.Bookmark

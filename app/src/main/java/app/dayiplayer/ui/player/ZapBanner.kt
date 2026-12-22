@@ -121,6 +121,9 @@ internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?) {
         p.frameRate?.let { add("${"%.0f".format(it)} fps") }
         p.audioLabel?.let { add(it) }
         speed?.let { add(it) }
+        // Which sound tracks and subtitles the channel has.
+        if (p.audioLanguages.size >= 2) add("${t("Audio")}: ${languagesBadge(p.audioLanguages)}")
+        if (p.subtitleLanguages.isNotEmpty()) add("${t("Subtitles")}: ${languagesBadge(p.subtitleLanguages)}")
     }
     Row(Modifier.testTag("stream_badges"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         labels.forEach {
@@ -132,6 +135,11 @@ internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?) {
         }
     }
 }
+
+/** "DE · EN" for tracks' languages, each once; how many tracks there are when none says its language. */
+internal fun languagesBadge(languages: List<String?>): String =
+    languages.mapNotNull { l -> l?.let { java.util.Locale.forLanguageTag(it).language.uppercase().takeIf { s -> s.length in 2..3 && s != "UND" && s != "MUL" } } }
+        .distinct().joinToString(" · ").ifEmpty { languages.size.toString() }
 
 fun resolutionLabel(height: Int) = when {
     height >= 2000 -> "4K"

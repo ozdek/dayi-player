@@ -1755,6 +1755,10 @@ private fun PlayerSection() {
             ToggleRow(t("Tunneled playback"), settings.tunneling, { update { it.copy(tunneling = !it.tunneling) } }, tag = "setting_tunneling")
             ToggleRow(t("Use TextureView for the video"), settings.videoTextureView, { update { it.copy(videoTextureView = !it.videoTextureView) } }, tag = "setting_texture_view", caption = t("Keeps the last picture on screen while switching (some TVs turn green without it); may cost HDR or overlays on others."))
             ToggleRow(t("Compatible video mode"), settings.compatVideo, { update { it.copy(compatVideo = !it.compatVideo) } }, tag = "setting_compat_video", caption = t("Turn on if the picture freezes or stutters while the sound goes on (seen on Google TV Streamer): reads the stream the plain way and leaves the picture's size to the TV."))
+            ToggleRow(
+                t("Sync DVB subtitles to the picture (beta)"), settings.syncDvbSubtitles, { update { it.copy(syncDvbSubtitles = !it.syncDvbSubtitles) } }, tag = "setting_sync_dvb_subs",
+                caption = t("On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before."),
+            )
             ToggleRow(t("Try catch-up even when the playlist says nothing about it"), settings.catchupGuess, { update { it.copy(catchupGuess = !it.catchupGuess) } }, tag = "setting_catchup_guess")
         }
     }
@@ -1857,6 +1861,8 @@ private fun AppearanceSection() {
         }, tag = "setting_clear_images")
         Heading(t("Groups list"))
         ToggleRow(t("Show \"All channels\""), settings.showAllChannels, { update { it.copy(showAllChannels = !it.showAllChannels) } }, tag = "setting_show_all")
+        // Every enabled playlist's channels in one group (with two playlists or more).
+        ToggleRow(t("Show \"All channels in all playlists\""), settings.allPlaylistsChannels, { update { it.copy(allPlaylistsChannels = !it.allPlaylistsChannels) } }, tag = "setting_all_playlists_channels")
         ToggleRow(t("Show \"Favorites\""), settings.showFavoritesGroup, { update { it.copy(showFavoritesGroup = !it.showFavoritesGroup) } }, tag = "setting_show_favorites")
         ToggleRow(t("Show \"Recent\""), settings.showRecentGroup, { update { it.copy(showRecentGroup = !it.showRecentGroup) } }, tag = "setting_show_recent")
         ToggleRow(t("Show \"Catch-up\": every channel with an archive"), settings.showCatchupGroup, { update { it.copy(showCatchupGroup = !it.showCatchupGroup) } }, tag = "setting_show_catchup")
@@ -1904,6 +1910,10 @@ private fun AppearanceSection() {
             update { it.copy(searchHistoryOn = !it.searchHistoryOn, recentSearches = if (it.searchHistoryOn) emptyList() else it.recentSearches) }
         }, tag = "setting_search_history")
         ToggleRow(t("Movies and series in search"), settings.searchLibrary, { update { it.copy(searchLibrary = !it.searchLibrary) } }, tag = "setting_search_library")
+        ToggleRow(
+            t("Also search descriptions, cast and directors"), settings.searchDetails, { update { it.copy(searchDetails = !it.searchDetails) } }, tag = "setting_search_details",
+            caption = t("Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides."),
+        )
         ToggleRow(t("Remember watched programmes"), settings.programmeHistoryOn, {
             update { it.copy(programmeHistoryOn = !it.programmeHistoryOn, programmeHistory = if (it.programmeHistoryOn) emptyList() else it.programmeHistory) }
         }, tag = "setting_programme_history", caption = t("Search shows the programmes you watched lately; OK plays one again from catch-up when the channel has it."))

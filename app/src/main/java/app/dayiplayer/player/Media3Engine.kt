@@ -371,7 +371,12 @@ class Media3Engine(
             val video = tracks.selectedFormat(C.TRACK_TYPE_VIDEO)
             val audio = tracks.selectedFormat(C.TRACK_TYPE_AUDIO)
             _state.update {
-                it.copy(frameRate = video?.frameRate?.takeIf { f -> f > 0 } ?: it.frameRate, audioLabel = audio?.let(::audioBadge))
+                it.copy(
+                    frameRate = video?.frameRate?.takeIf { f -> f > 0 } ?: it.frameRate, audioLabel = audio?.let(::audioBadge),
+                    audioLanguages = tracks.formats(C.TRACK_TYPE_AUDIO).map { f -> f.language },
+                    // Not the closed captions Dayi Player offers on every MPEG-TS channel: those may well be empty.
+                    subtitleLanguages = tracks.formats(C.TRACK_TYPE_TEXT).filterNot { f -> isClosedCaptions(f) && f.language == null }.map { f -> f.language },
+                )
             }
         }
 
@@ -549,6 +554,7 @@ class Media3Engine(
             newSettings.stereoUpmixMode != settings.stereoUpmixMode ||
             newSettings.tunneling != settings.tunneling ||
             newSettings.videoTextureView != settings.videoTextureView ||
+            newSettings.syncDvbSubtitles != settings.syncDvbSubtitles || // chosen when the stream is opened
             newSettings.compatVideo != settings.compatVideo
         val prefsChanged = newSettings.preferredAudioLanguage != settings.preferredAudioLanguage ||
             newSettings.subtitlesForAll != settings.subtitlesForAll ||
@@ -688,13 +694,22 @@ class Media3Engine(
             }
             .build()
         val live = archiveSpan == null && !r.channelKey.startsWith(VOD_KEY) && StreamType.lengthIsMadeUp(r.url)
-        val factory = DefaultMediaSourceFactory(if (live) androidx.media3.datasource.DataSource.Factory { LengthUnknown(dataSource.createDataSource()) } else dataSource, FlvFixingExtractors(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS))
+        val factory = DefaultMediaSourceFactory(if (live) androidx.media3.datasource.DataSource.Factory { LengthUnknown(dataSource.createDataSource()) } else dataSource, when {
+            // A beta setting: off keeps the extractors exactly as they are; on puts DVB subtitles on the stream's clock (SubtitleClock.kt).
+            settings.syncDvbSubtitles -> SubtitleClockExtractorsFactory(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS, if (settings.compatVideo) 0 else TS_FLAGS, TS_SUBTITLES)
+            else -> FlvFixingExtractors(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS)
+        })
         r.drm?.let { spec -> val manager = DrmSupport.sessionManager(spec, network); factory.setDrmSessionManagerProvider { manager } }
         // A kind of link this build has no player part for (rtsp://, Smooth Streaming): the error card, not a crash (report #132).
         val source = try {
-            if (hlsReadStream == r.url && r.drm == null && item.localConfiguration?.mimeType == androidx.media3.common.MimeTypes.APPLICATION_M3U8) {
+            val plainHls = r.drm == null && item.localConfiguration?.mimeType == androidx.media3.common.MimeTypes.APPLICATION_M3U8
+            if (hlsReadStream == r.url && plainHls) {
                 androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setAllowChunklessPreparation(false)
-                    .setExtractorFactory(HlsIgnoringPlaylistCodecs).createMediaSource(item)
+                    .setExtractorFactory(if (settings.syncDvbSubtitles) SubtitleClockHlsExtractorFactory(ignorePlaylistCodecs = true) else HlsIgnoringPlaylistCodecs)
+                    .createMediaSource(item)
+            } else if (settings.syncDvbSubtitles && plainHls && item.localConfiguration?.subtitleConfigurations.isNullOrEmpty()) {
+                // A subtitle file of the viewer's own is only added by the factory below: that one keeps the plain extractors.
+                androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setExtractorFactory(SubtitleClockHlsExtractorFactory()).createMediaSource(item)
             } else factory.createMediaSource(item)
         } catch (e: IllegalStateException) {
             val kind = android.net.Uri.parse(r.url).scheme ?: "?"
@@ -1470,17 +1485,20 @@ class Media3Engine(
         private const val NOT_STARTED_MS = 5_000L
         private const val BUSY_NOTICE = "Your account is busy on another device — waiting for it to free up…"
 
+        private const val TS_FLAGS = DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES or DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS
+        // Closed captions ride inside the video, and IPTV streams seldom announce them: offer them anyway, as
+        // ExoPlayer once did (Reddit, 5 Dec 2026). A channel without any shows nothing when they are chosen.
+        private val TS_SUBTITLES = listOf(Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_CEA608).build())
+
         private val EXTRACTORS = DefaultExtractorsFactory()
-            .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES or DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS)
+            .setTsExtractorFlags(TS_FLAGS)
             .setConstantBitrateSeekingEnabled(true)
-            // Closed captions ride inside the video, and IPTV streams seldom announce them: offer them anyway, as
-            // ExoPlayer once did (Reddit, 5 Dec 2026). A channel without any shows nothing when they are chosen.
-            .setTsSubtitleFormats(listOf(Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_CEA608).build()))
+            .setTsSubtitleFormats(TS_SUBTITLES)
 
         /** "Compatible video mode": the library's own TS reading (no non-IDR keyframes, no access-unit detection). */
         private val EXTRACTORS_COMPAT = DefaultExtractorsFactory()
             .setConstantBitrateSeekingEnabled(true)
-            .setTsSubtitleFormats(listOf(Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_CEA608).build()))
+            .setTsSubtitleFormats(TS_SUBTITLES)
 
         private val SOFTWARE_FIRST = MediaCodecSelector { mimeType, secure, tunneling ->
             MediaCodecUtil.getDecoderInfos(mimeType, secure, tunneling).sortedBy { it.hardwareAccelerated }
@@ -1659,6 +1677,9 @@ internal fun describeTracks(tracks: Tracks): String {
 
 internal fun autoSubtitles(audioLanguage: String?, enabled: Boolean, forAll: Boolean): Boolean =
     enabled && !forAll && isEnglish(audioLanguage)
+
+internal fun androidx.media3.common.Tracks.formats(type: Int): List<Format> =
+    groups.filter { it.type == type }.flatMap { g -> (0 until g.length).filter(g::isTrackSupported).map(g::getTrackFormat) }
 
 internal fun isClosedCaptions(f: Format): Boolean =
     listOf(f.sampleMimeType, f.codecs).any { it == MimeTypes.APPLICATION_CEA608 || it == MimeTypes.APPLICATION_CEA708 }

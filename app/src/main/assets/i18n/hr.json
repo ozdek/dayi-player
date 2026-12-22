@@ -1114,5 +1114,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "One koje pružatelj označi za odrasle i one čiji naziv ili grupa kaže XXX, 18+ ili Adult, u svakoj grupi. Pružatelji ne šalju dobne oznake, pa se neke mogu i dalje prikazivati.",
 "Show \"Catch-up\" in the corner while the archive plays": "Prikaži „Propušteno” u kutu dok se reproducira arhiva",
 "The channel's details beside the list": "Pojedinosti kanala pokraj popisa",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Što je sada i poslije, pokraj popisa, kad se emisije ne prikazuju. Kad su oba isključena, otvara se samo popis kanala."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Što je sada i poslije, pokraj popisa, kad se emisije ne prikazuju. Kad su oba isključena, otvara se samo popis kanala.",
+"All channels in all playlists": "Svi kanali sa svih popisa",
+"Also search descriptions, cast and directors": "Traži i u opisima, glumcima i redateljima",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Opisi emisija te glumci, redatelj i radnja serija. Filmovi se pronalaze po nazivu: pružatelji ne navode njihove glumce. Sporije s vrlo velikim vodičima.",
+"Show \"All channels in all playlists\"": "Prikaži „Svi kanali sa svih popisa”"
 }

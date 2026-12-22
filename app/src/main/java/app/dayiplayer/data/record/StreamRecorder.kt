@@ -52,9 +52,9 @@ internal object Hls {
         return best
     }
 
-    /** The sound lists of the audio [group] a variant names (each language, description…), each list once. */
-    fun audio(text: String, base: String, group: String): List<Rendition> = text.lineSequence().map { it.trim() }
-        .filter { it.startsWith("#EXT-X-MEDIA:") && attribute(it, "TYPE") == "AUDIO" && attribute(it, "GROUP-ID") == group }
+    /** The lists of the [type] (AUDIO, SUBTITLES) [group] a variant names (each language, description…), each list once. */
+    fun renditions(text: String, base: String, type: String, group: String): List<Rendition> = text.lineSequence().map { it.trim() }
+        .filter { it.startsWith("#EXT-X-MEDIA:") && attribute(it, "TYPE") == type && attribute(it, "GROUP-ID") == group }
         .mapNotNull { tag -> attribute(tag, "URI")?.let { Rendition(resolve(base, it), tag) } }
         .distinctBy { it.uri }
         .toList()
@@ -69,21 +69,27 @@ internal object Hls {
         Regex("""([:,])$name=("[^"]*"|[^,]*),?""").replace(tag) { if (it.value.endsWith(',') || it.groupValues[1] == ":") it.groupValues[1] else "" }
 
     /**
-     * The master list of a recording kept as a folder: [video] at [videoList], with its sound in [audio] at [audioList]
-     * (same order). Subtitle lists aren't kept; closed captions (inside the video) are.
+     * The master list of a recording kept as a folder: [video] at [videoList], with its sound in [audio] and its
+     * subtitles in [subtitles] (each rendition with its local list). Closed captions (inside the video) are kept too.
      */
-    fun localMaster(master: String, video: Rendition, videoList: String, audio: List<Rendition>, audioList: (Int) -> String): String = buildString {
+    fun localMaster(
+        master: String, video: Rendition, videoList: String, audio: List<Pair<Rendition, String>>, subtitles: List<Pair<Rendition, String>>,
+    ): String = buildString {
         append("#EXTM3U\n")
         master.lineSequence().map { it.trim() }
             .filter { it.startsWith("#EXT-X-MEDIA:") && attribute(it, "TYPE") == "CLOSED-CAPTIONS" }
             .forEach { append(it).append('\n') }
-        audio.forEachIndexed { i, a -> append(withAttribute(withAttribute(a.tag, "GROUP-ID", AUDIO_GROUP), "URI", audioList(i))).append('\n') }
-        val tag = withoutAttribute(video.tag, "SUBTITLES")
-        append(if (audio.isEmpty()) withoutAttribute(tag, "AUDIO") else withAttribute(tag, "AUDIO", AUDIO_GROUP)).append('\n')
+        audio.forEach { (a, list) -> append(withAttribute(withAttribute(a.tag, "GROUP-ID", AUDIO_GROUP), "URI", list)).append('\n') }
+        subtitles.forEach { (s, list) -> append(withAttribute(withAttribute(s.tag, "GROUP-ID", SUBTITLES_GROUP), "URI", list)).append('\n') }
+        var tag = video.tag
+        tag = if (audio.isEmpty()) withoutAttribute(tag, "AUDIO") else withAttribute(tag, "AUDIO", AUDIO_GROUP)
+        tag = if (subtitles.isEmpty()) withoutAttribute(tag, "SUBTITLES") else withAttribute(tag, "SUBTITLES", SUBTITLES_GROUP)
+        append(tag).append('\n')
         append(videoList).append('\n')
     }
 
     private const val AUDIO_GROUP = "audio"
+    private const val SUBTITLES_GROUP = "subtitles"
 
     fun media(text: String, base: String): Media {
         var sequence = 0L
@@ -368,14 +374,17 @@ class StreamRecorder(
         // Discussion #180: on a FAT32 drive a media list (no variants) is kept as a folder too, under a master list of one.
         if (folder && !Hls.isMaster(text)) {
             val tag = "#EXT-X-STREAM-INF:BANDWIDTH=1"
-            return recordHlsFolder("#EXTM3U\n$tag\n$url\n", Hls.Rendition(url, tag), emptyList(), userAgent, headers, untilMs, openMaster, onProgress)
+            return recordHlsFolder("#EXTM3U\n$tag\n$url\n", Hls.Rendition(url, tag), emptyList(), emptyList(), userAgent, headers, untilMs, openMaster, onProgress)
         }
         if (Hls.isMaster(text)) {
             val variant = Hls.best(text, url) ?: throw IOException("The stream has no playable variant")
             // TOX3 reports (Go3 Sport HD): taken from the video variant alone, the recording had no sound. Its sound
-            // lists are kept next to it in a folder, with a master list of their own.
-            val audio = Hls.attribute(variant.tag, "AUDIO")?.let { Hls.audio(text, url, it) }.orEmpty()
-            if (folder || audio.isNotEmpty()) return recordHlsFolder(text, variant, audio, userAgent, headers, untilMs, openMaster, onProgress)
+            // lists (and subtitle lists) are kept next to it in a folder, with a master list of their own.
+            val audio = Hls.attribute(variant.tag, "AUDIO")?.let { Hls.renditions(text, url, "AUDIO", it) }.orEmpty()
+            val subtitles = Hls.attribute(variant.tag, "SUBTITLES")?.let { Hls.renditions(text, url, "SUBTITLES", it) }.orEmpty()
+            if (folder || audio.isNotEmpty() || subtitles.isNotEmpty()) {
+                return recordHlsFolder(text, variant, audio, subtitles, userAgent, headers, untilMs, openMaster, onProgress)
+            }
             playlistUrl = variant.uri
             text = getText(playlistUrl, userAgent, headers)
         }
@@ -415,8 +424,8 @@ class StreamRecorder(
     private fun copy(url: String, userAgent: String, headers: Map<String, String>, out: OutputStream): Long =
         get(url, userAgent, headers).use { r -> r.body.byteStream().copyTo(out) }
 
-    /** One list of a recording kept as a folder (the picture, or one language's sound), saved into [dir]. */
-    private class Track(val url: String, val dir: File) {
+    /** One list of a recording kept as a folder (the picture, or one language's sound or subtitles), saved into [dir]. */
+    private class Track(val url: String, val dir: File, val subtitles: Boolean = false) {
         var text = ""
         var last = -1L
         var count = 0
@@ -427,26 +436,34 @@ class StreamRecorder(
     }
 
     /**
-     * Picture and sound from lists of their own: each list's segments go to a folder of its own with a local list,
-     * all under a master list the player reads like the provider's. The lists end (EXT-X-ENDLIST) once it stops.
+     * Picture, sound and subtitles from lists of their own: each list's segments go to a folder of its own with a
+     * local list, all under a master list the player reads like the provider's. The lists end (EXT-X-ENDLIST) once it stops.
      */
     private suspend fun recordHlsFolder(
-        master: String, variant: Hls.Rendition, audio: List<Hls.Rendition>, userAgent: String, headers: Map<String, String>,
-        untilMs: Long, openMaster: () -> File, onProgress: (Long) -> Unit,
+        master: String, variant: Hls.Rendition, audio: List<Hls.Rendition>, subtitles: List<Hls.Rendition>,
+        userAgent: String, headers: Map<String, String>, untilMs: Long, openMaster: () -> File, onProgress: (Long) -> Unit,
     ): Long {
         val masterFile = openMaster()
         val root = masterFile.parentFile ?: throw IOException("No folder for the recording")
-        val tracks = listOf(Track(variant.uri, File(root, "video"))) + audio.mapIndexed { i, a -> Track(a.uri, File(root, "audio$i")) }
-        tracks.forEach { it.text = getText(it.url, userAgent, headers) }
+        val audioDirs = audio.indices.map { "audio$it" }
+        // Subtitles are extra: a list that doesn't load is left out, and picture and sound record as before (review of #178).
+        val subtitleLists = subtitles.mapNotNull { s -> try { s to getText(s.uri, userAgent, headers) } catch (e: IOException) { null } }
+        val subtitleDirs = subtitleLists.indices.map { "subtitles$it" }
+        val tracks = listOf(Track(variant.uri, File(root, "video"))) +
+            audio.zip(audioDirs) { a, dir -> Track(a.uri, File(root, dir)) } +
+            subtitleLists.zip(subtitleDirs) { (s, text), dir -> Track(s.uri, File(root, dir), subtitles = true).also { it.text = text } }
+        tracks.forEach { if (!it.subtitles) it.text = getText(it.url, userAgent, headers) }
 
         // Live windows of different lengths: each list starts as far back as the shortest one reaches, so the sound
-        // starts with the picture.
+        // starts with the picture. Subtitle lists don't shorten it (they may reach less far): they follow it.
         val medias = tracks.map { Hls.media(it.text, it.url) }
-        val reach = medias.filterNot { it.ended }.minOfOrNull { m -> m.segments.sumOf { it.durationMs } }
+        val reach = tracks.zip(medias).filterNot { (t, m) -> t.subtitles || m.ended }.minOfOrNull { (_, m) -> m.segments.sumOf { it.durationMs } }
         if (reach != null) tracks.zip(medias).forEach { (t, m) -> if (!m.ended) t.last = startOf(m, reach) - 1 }
 
         tracks.forEach { it.dir.mkdirs() }
-        masterFile.writeText(Hls.localMaster(master, variant, "video/$LIST", audio) { i -> "audio$i/$LIST" })
+        masterFile.writeText(
+            Hls.localMaster(master, variant, "video/$LIST", audio.zip(audioDirs) { a, dir -> a to "$dir/$LIST" }, subtitleLists.zip(subtitleDirs) { (s, _), dir -> s to "$dir/$LIST" }),
+        )
 
         var total = 0L
         try {
@@ -470,7 +487,7 @@ class StreamRecorder(
                     for (segment in media.segments) {
                         if (segment.sequence <= t.last) continue
                         if (clock() >= untilMs) return total
-                        val name = "${t.count}.${segmentType(segment.uri, media.init != null)}"
+                        val name = "${t.count}.${segmentType(segment.uri, media.init != null, t.subtitles)}"
                         val file = File(t.dir, name)
                         val bytes = runCatching { save(segment.uri, file, userAgent, headers) }.getOrElse { file.delete(); 0L }
                         t.last = segment.sequence
@@ -492,7 +509,8 @@ class StreamRecorder(
                     t.text = try {
                         getText(t.url, userAgent, headers).also { t.failures = 0 }
                     } catch (e: IOException) {
-                        if (++t.failures > MAX_FAILURES) throw e
+                        // A subtitle list gone for good ends there; the recording goes on without it.
+                        if (++t.failures > MAX_FAILURES) { if (t.subtitles) t.ended = true else throw e }
                         t.text
                     }
                 }
@@ -512,9 +530,13 @@ class StreamRecorder(
         return media.segments.firstOrNull()?.sequence ?: 0
     }
 
-    private fun segmentType(uri: String, fmp4: Boolean): String =
+    private fun segmentType(uri: String, fmp4: Boolean, subtitles: Boolean): String =
         uri.substringBefore('?').substringAfterLast('/').substringAfterLast('.', "").lowercase().takeIf { it in SEGMENT_TYPES }
-            ?: if (fmp4) "m4s" else "ts"
+            ?: when {
+                fmp4 -> "m4s"
+                subtitles -> "vtt"
+                else -> "ts"
+            }
 
     private fun save(url: String, file: File, userAgent: String, headers: Map<String, String>): Long =
         file.outputStream().use { copy(url, userAgent, headers, it) }
@@ -541,7 +563,7 @@ class StreamRecorder(
         /** A film's own file type, kept for the saved file; anything else is saved as .mp4. */
         private val FILE_TYPES = setOf("mp4", "mkv", "avi", "ts", "mov", "m4v", "webm", "flv", "wmv", "mpg", "mpeg")
         /** A segment's own type, kept for its file in a recording kept as a folder (the player tells the format by it). */
-        private val SEGMENT_TYPES = setOf("ts", "aac", "ac3", "ec3", "mp3", "m4s", "mp4", "m4a", "m4v", "cmfv", "cmfa")
+        private val SEGMENT_TYPES = setOf("ts", "aac", "ac3", "ec3", "mp3", "m4s", "mp4", "m4a", "m4v", "cmfv", "cmfa", "vtt", "webvtt", "cmft")
         private const val MAX_FAILURES = 8
         /** Parts of a plain stream kept as a folder: well under FAT32's 4 GB, and small enough to seek in quickly. */
         const val PART_BYTES = 256L * 1024 * 1024

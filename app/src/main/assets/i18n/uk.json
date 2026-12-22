@@ -1115,5 +1115,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Ті, що провайдер позначає для дорослих, і ті, у назві чи групі яких є XXX, 18+ або Adult, у всіх групах. Провайдери не надсилають вікових рейтингів, тож деякі ще можуть показуватися.",
 "Show \"Catch-up\" in the corner while the archive plays": "Показувати «Архів» у куті під час перегляду архіву",
 "The channel's details beside the list": "Відомості про канал поруч зі списком",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Що йде зараз і потім, поруч зі списком, коли передачі не показано. Якщо вимкнути обидва, відкриється лише список каналів."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Що йде зараз і потім, поруч зі списком, коли передачі не показано. Якщо вимкнути обидва, відкриється лише список каналів.",
+"All channels in all playlists": "Усі канали з усіх плейлистів",
+"Also search descriptions, cast and directors": "Шукати також в описах, акторах і режисерах",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Описи передач, а також актори, режисер і сюжет серіалів. Фільми шукаються за назвою: провайдери не вказують їхніх акторів. Повільніше на дуже великих телегідах.",
+"Show \"All channels in all playlists\"": "Показувати «Усі канали з усіх плейлистів»"
 }

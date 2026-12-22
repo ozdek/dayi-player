@@ -1114,5 +1114,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Tuos, kuriuos teikėjas pažymi suaugusiems, ir tuos, kurių pavadinime ar grupėje yra XXX, 18+ ar Adult, visose grupėse. Teikėjai nesiunčia amžiaus cenzų, tad kai kurie dar gali matytis.",
 "Show \"Catch-up\" in the corner while the archive plays": "Rodyti „Archyvas“ kampe, kol groja archyvas",
 "The channel's details beside the list": "Kanalo informacija šalia sąrašo",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Kas rodoma dabar ir vėliau, šalia sąrašo, kai laidos nerodomos. Kai abu išjungti, atsidaro tik kanalų sąrašas."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Kas rodoma dabar ir vėliau, šalia sąrašo, kai laidos nerodomos. Kai abu išjungti, atsidaro tik kanalų sąrašas.",
+"All channels in all playlists": "Visi kanalai iš visų grojaraščių",
+"Also search descriptions, cast and directors": "Ieškoti ir aprašymuose, aktoriuose bei režisieriuose",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Laidų aprašymai ir serialų aktoriai, režisierius bei siužetas. Filmai randami pagal pavadinimą: teikėjai nenurodo jų aktorių. Lėčiau su labai dideliais gidais.",
+"Show \"All channels in all playlists\"": "Rodyti „Visi kanalai iš visų grojaraščių“"
 }

@@ -1115,5 +1115,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Όσες ο πάροχος σημειώνει για ενηλίκους και όσες το όνομα ή η ομάδα τους λέει XXX, 18+ ή Adult, σε κάθε ομάδα. Οι πάροχοι δεν στέλνουν ηλικιακές διαβαθμίσεις, οπότε κάποιες μπορεί να εμφανίζονται ακόμα.",
 "Show \"Catch-up\" in the corner while the archive plays": "Εμφάνιση «Catch-up» στη γωνία όσο παίζει το αρχείο",
 "The channel's details beside the list": "Οι λεπτομέρειες του καναλιού δίπλα στη λίστα",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Τι παίζει τώρα και μετά δίπλα στη λίστα, όταν δεν φαίνονται τα προγράμματα. Με τα δύο κλειστά, ανοίγει μόνο η λίστα καναλιών."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Τι παίζει τώρα και μετά δίπλα στη λίστα, όταν δεν φαίνονται τα προγράμματα. Με τα δύο κλειστά, ανοίγει μόνο η λίστα καναλιών.",
+"All channels in all playlists": "Όλα τα κανάλια από όλες τις λίστες",
+"Also search descriptions, cast and directors": "Αναζήτηση και σε περιγραφές, ηθοποιούς και σκηνοθέτες",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Περιγραφές εκπομπών και ηθοποιοί, σκηνοθέτης και υπόθεση σειρών. Οι ταινίες βρίσκονται με το όνομα: οι πάροχοι δεν δίνουν τους ηθοποιούς τους. Πιο αργό σε πολύ μεγάλους οδηγούς.",
+"Show \"All channels in all playlists\"": "Εμφάνιση «Όλα τα κανάλια από όλες τις λίστες»"
 }

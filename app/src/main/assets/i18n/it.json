@@ -1116,5 +1116,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Quelli che il provider segna per adulti e quelli il cui nome o gruppo dice XXX, 18+ o Adult, in ogni gruppo. I provider non inviano classificazioni per età, quindi alcuni potrebbero ancora comparire.",
 "Show \"Catch-up\" in the corner while the archive plays": "Mostra \"Replay\" nell'angolo mentre l'archivio è in riproduzione",
 "The channel's details beside the list": "I dettagli del canale accanto all'elenco",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Cosa va in onda ora e dopo, accanto all'elenco, quando i programmi non sono mostrati. Con entrambi spenti si apre solo l'elenco dei canali."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Cosa va in onda ora e dopo, accanto all'elenco, quando i programmi non sono mostrati. Con entrambi spenti si apre solo l'elenco dei canali.",
+"All channels in all playlists": "Tutti i canali da tutte le playlist",
+"Also search descriptions, cast and directors": "Cerca anche in descrizioni, cast e registi",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Descrizioni dei programmi e cast, regista e trama delle serie. I film si trovano per nome: i provider non ne indicano il cast. Più lento con guide molto grandi.",
+"Show \"All channels in all playlists\"": "Mostra \"Tutti i canali da tutte le playlist\""
 }

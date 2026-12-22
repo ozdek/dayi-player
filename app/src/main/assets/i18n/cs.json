@@ -1114,5 +1114,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Ty, které poskytovatel označí pro dospělé, a ty, jejichž název nebo skupina obsahuje XXX, 18+ nebo Adult, v každé skupině. Poskytovatelé neposílají věková hodnocení, takže některé se mohou dál zobrazovat.",
 "Show \"Catch-up\" in the corner while the archive plays": "Zobrazit „Archiv“ v rohu, když hraje archiv",
 "The channel's details beside the list": "Podrobnosti kanálu vedle seznamu",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Co běží teď a potom, vedle seznamu, když se pořady nezobrazují. S oběma vypnutými se otevře jen seznam kanálů."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Co běží teď a potom, vedle seznamu, když se pořady nezobrazují. S oběma vypnutými se otevře jen seznam kanálů.",
+"All channels in all playlists": "Všechny kanály ze všech playlistů",
+"Also search descriptions, cast and directors": "Hledat i v popisech, hercích a režisérech",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Popisy pořadů a herci, režisér a děj seriálů. Filmy se hledají podle názvu: poskytovatelé neuvádějí jejich herce. Pomalejší u velmi velkých průvodců.",
+"Show \"All channels in all playlists\"": "Zobrazit „Všechny kanály ze všech playlistů“"
 }

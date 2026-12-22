@@ -428,6 +428,8 @@ data class AppSettings(
     val favoritesOnly: Boolean = false,
     /** Search also lists films and series whose name matches. */
     val searchLibrary: Boolean = true,
+    /** Search also looks in programme descriptions and in series' cast, director, genre and plot (slower on big guides). */
+    val searchDetails: Boolean = false,
     /** Series "Recently added" row: only series the provider updated in the last N days; 0 = all. */
     val seriesRecentDays: Int = 0,
     /** After the PIN: 0 = locked again when Dayi Player leaves the screen, [UNLOCK_EVERY_TIME] = asked each time, else unlocked for this many minutes. */
@@ -463,6 +465,8 @@ data class AppSettings(
     val videoTextureView: Boolean = false,
     /** "Compatible video mode": plain TS reading, no fixed-size surface, no frame listener (a picture that freezes while the sound goes on). */
     val compatVideo: Boolean = false,
+    /** Beta: DVB subtitle pages go on the stream's own clock (see SubtitleClock.kt). Off keeps the extractors as they are. */
+    val syncDvbSubtitles: Boolean = false,
     /** A channel that can't play first tries the same channel's other streams inside its own playlist (multi-source lists). */
     val failoverWithinPlaylist: Boolean = true,
     /** A channel listed several times (multi-source lists) plays as one row, with its repeats as its sources. */
@@ -517,6 +521,8 @@ data class AppSettings(
     val genreColours: Boolean = false,
     val showPlaylistAndGroup: Boolean = false,
     val showAllChannels: Boolean = true,
+    /** One group with every enabled playlist's channels; off by default, as big playlists make it very long. */
+    val allPlaylistsChannels: Boolean = false,
     val showFavoritesGroup: Boolean = true,
     val showRecentGroup: Boolean = true,
     /** A Catch-up group with every channel that has an archive (an imd-tv idea). */
@@ -754,6 +760,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[UPDATE_ON_SWITCH] = next.updateOnSwitch
             p[FAVORITES_ONLY] = next.favoritesOnly
             p[SEARCH_LIBRARY] = next.searchLibrary
+            p[SEARCH_DETAILS] = next.searchDetails
             p[SERIES_RECENT_DAYS] = next.seriesRecentDays
             p[UNLOCK_MINUTES] = next.unlockMinutes
             p[PIN_LOCKOUT] = next.pinLockout
@@ -775,6 +782,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[FOLLOW_TILT] = next.followTilt
             p[VIDEO_TEXTURE] = next.videoTextureView
             p[COMPAT_VIDEO] = next.compatVideo
+            p[SYNC_DVB_SUBS] = next.syncDvbSubtitles
             p[REPEATS_AS_SOURCES] = next.repeatsAsSources
             p[FAILOVER] = next.failoverToOtherPlaylists
             p[FAILOVER_SIBLINGS] = next.failoverWithinPlaylist
@@ -809,6 +817,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[GENRE_COLOURS] = next.genreColours
             p[SHOW_PLAYLIST_GROUP] = next.showPlaylistAndGroup
             p[SHOW_ALL] = next.showAllChannels
+            p[ALL_PLAYLISTS_CHANNELS] = next.allPlaylistsChannels
             p[SHOW_FAVORITES] = next.showFavoritesGroup
             p[SHOW_RECENT] = next.showRecentGroup
             p[SHOW_CATCHUP] = next.showCatchupGroup
@@ -972,6 +981,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         updateOnSwitch = p[UPDATE_ON_SWITCH] ?: false,
         favoritesOnly = p[FAVORITES_ONLY] ?: false,
         searchLibrary = p[SEARCH_LIBRARY] ?: true,
+        searchDetails = p[SEARCH_DETAILS] ?: false,
         seriesRecentDays = p[SERIES_RECENT_DAYS] ?: 0,
         unlockMinutes = p[UNLOCK_MINUTES] ?: 0,
         pinLockout = p[PIN_LOCKOUT] ?: true,
@@ -993,6 +1003,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         followTilt = p[FOLLOW_TILT] ?: false,
         videoTextureView = p[VIDEO_TEXTURE] ?: false,
         compatVideo = p[COMPAT_VIDEO] ?: false,
+        syncDvbSubtitles = p[SYNC_DVB_SUBS] ?: false,
         failoverToOtherPlaylists = p[FAILOVER] ?: true,
         failoverWithinPlaylist = p[FAILOVER_SIBLINGS] ?: true,
         repeatsAsSources = p[REPEATS_AS_SOURCES] ?: false,
@@ -1027,6 +1038,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         genreColours = p[GENRE_COLOURS] ?: false,
         showPlaylistAndGroup = p[SHOW_PLAYLIST_GROUP] ?: false,
         showAllChannels = p[SHOW_ALL] ?: true,
+        allPlaylistsChannels = p[ALL_PLAYLISTS_CHANNELS] ?: false,
         showFavoritesGroup = p[SHOW_FAVORITES] ?: true,
         showRecentGroup = p[SHOW_RECENT] ?: true,
         showCatchupGroup = p[SHOW_CATCHUP] ?: true,
@@ -1201,6 +1213,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val UPDATE_ON_SWITCH = booleanPreferencesKey("update_on_switch")
         private val FAVORITES_ONLY = booleanPreferencesKey("favorites_only")
         private val SEARCH_LIBRARY = booleanPreferencesKey("search_library")
+        private val SEARCH_DETAILS = booleanPreferencesKey("search_details")
         private val SERIES_RECENT_DAYS = intPreferencesKey("series_recent_days")
         private val UNLOCK_MINUTES = intPreferencesKey("unlock_minutes")
         private val PIN_LOCKOUT = booleanPreferencesKey("pin_lockout")
@@ -1227,6 +1240,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val PLAYLIST_SECTIONS = booleanPreferencesKey("playlist_sections")
         private val VIDEO_TEXTURE = booleanPreferencesKey("video_texture_view")
         private val COMPAT_VIDEO = booleanPreferencesKey("compat_video")
+        private val SYNC_DVB_SUBS = booleanPreferencesKey("sync_dvb_subtitles")
         private val FAILOVER = booleanPreferencesKey("failover_to_other_playlists")
         private val FAILOVER_SIBLINGS = booleanPreferencesKey("failover_within_playlist")
         private val REPEATS_AS_SOURCES = booleanPreferencesKey("repeats_as_sources")
@@ -1256,6 +1270,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val GENRE_COLOURS = booleanPreferencesKey("genre_colours")
         private val SHOW_PLAYLIST_GROUP = booleanPreferencesKey("show_playlist_and_group")
         private val SHOW_ALL = booleanPreferencesKey("show_all_channels")
+        private val ALL_PLAYLISTS_CHANNELS = booleanPreferencesKey("all_playlists_channels")
         private val SHOW_FAVORITES = booleanPreferencesKey("show_favorites_group")
         private val SHOW_RECENT = booleanPreferencesKey("show_recent_group")
         private val SHOW_CATCHUP = booleanPreferencesKey("show_catchup_group")

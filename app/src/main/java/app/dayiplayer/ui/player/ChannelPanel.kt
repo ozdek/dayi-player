@@ -110,10 +110,12 @@ fun railEntries(
     sports: Boolean = false,
     favoritesOnly: Boolean = false,
     showCatchup: Boolean = false,
+    allPlaylistsChannels: Boolean = false,
 ): List<RailEntry> = buildList {
     add(RailEntry.Search)
     if (sports) add(RailEntry.Sports)
     if (showAll && !favoritesOnly) add(RailEntry.Pick(Category.All, t("All channels"), groups.sumOf { it.count }.takeIf { it > 0 }))
+    if (allPlaylistsChannels && !favoritesOnly && playlists.count { it.enabled } > 1) add(RailEntry.Pick(Category.AllChannels, t("All channels in all playlists"), null))
     if (showFavorites || favoritesOnly) add(RailEntry.Pick(Category.Favorites, t("Favorites"), null))
     if ((showFavorites || favoritesOnly) && playlists.count { it.enabled } > 1) add(RailEntry.Pick(Category.AllFavorites, t("Global favorites"), null))
     if (!favoritesOnly) {
@@ -147,6 +149,7 @@ fun categoryLabel(c: Category) = when (c) {
     Category.All -> t("All channels")
     Category.Favorites -> t("Favorites")
     Category.AllFavorites -> t("Global favorites")
+    Category.AllChannels -> t("All channels in all playlists")
     Category.AllRecent -> t("Recent from all playlists")
     Category.Recent -> t("Recent")
     Category.CatchUp -> t("Catch-up")

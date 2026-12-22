@@ -1115,5 +1115,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Amelyeket a szolgáltató felnőtteknek jelöl, és amelyek neve vagy csoportja XXX, 18+ vagy Adult, minden csoportban. A szolgáltatók nem küldenek korhatár-besorolást, így néhány még megjelenhet.",
 "Show \"Catch-up\" in the corner while the archive plays": "„Visszanézés” mutatása a sarokban az archív lejátszása közben",
 "The channel's details beside the list": "A csatorna adatai a lista mellett",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Mi megy most és utána, a lista mellett, amikor a műsorok nem látszanak. Ha mindkettő ki van kapcsolva, csak a csatornalista nyílik meg."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Mi megy most és utána, a lista mellett, amikor a műsorok nem látszanak. Ha mindkettő ki van kapcsolva, csak a csatornalista nyílik meg.",
+"All channels in all playlists": "Összes csatorna az összes listából",
+"Also search descriptions, cast and directors": "Keresés a leírásokban, szereplőkben és rendezőkben is",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Műsorleírások, valamint a sorozatok szereplői, rendezője és története. A filmeket a nevük alapján találja meg: a szolgáltatók nem adják meg a szereplőiket. Nagyon nagy műsorújságnál lassabb.",
+"Show \"All channels in all playlists\"": "„Összes csatorna az összes listából” megjelenítése"
 }

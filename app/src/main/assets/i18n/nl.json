@@ -1115,5 +1115,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Die de aanbieder voor volwassenen markeert en die waarvan de naam of groep XXX, 18+ of Adult zegt, in elke groep. Aanbieders sturen geen leeftijdsclassificaties, dus sommige kunnen nog zichtbaar zijn.",
 "Show \"Catch-up\" in the corner while the archive plays": "\"Terugkijken\" in de hoek tonen terwijl het archief speelt",
 "The channel's details beside the list": "De gegevens van de zender naast de lijst",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Wat er nu en daarna is, naast de lijst, als de programma's niet getoond worden. Met beide uit opent alleen de zenderlijst."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Wat er nu en daarna is, naast de lijst, als de programma's niet getoond worden. Met beide uit opent alleen de zenderlijst.",
+"All channels in all playlists": "Alle zenders uit alle playlists",
+"Also search descriptions, cast and directors": "Ook zoeken in beschrijvingen, acteurs en regisseurs",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Programmabeschrijvingen en de acteurs, regisseur en het verhaal van series. Films vind je op naam: aanbieders geven hun acteurs niet. Trager bij zeer grote gidsen.",
+"Show \"All channels in all playlists\"": "\"Alle zenders uit alle playlists\" tonen"
 }

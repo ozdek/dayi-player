@@ -177,6 +177,14 @@ interface VodDao {
     @Query("SELECT * FROM series WHERE playlistId = :playlistId AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT AND name GLOB :query ORDER BY sortIndex LIMIT :limit")
     suspend fun findSeries(playlistId: Long, query: String, limit: Int = 20): List<SeriesEntity>
 
+    /** Series whose name, cast, director, genre or plot matches the GLOB [query]; name matches first. */
+    @Query(
+        """SELECT * FROM series WHERE playlistId = :playlistId AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT
+           AND (name GLOB :query OR castNames GLOB :query OR director GLOB :query OR genre GLOB :query OR plot GLOB :query)
+           ORDER BY (name GLOB :query) DESC, sortIndex LIMIT :limit""",
+    )
+    suspend fun findSeriesInDetails(playlistId: Long, query: String, limit: Int = 20): List<SeriesEntity>
+
     /** [all] = every film outside hidden groups, else [category]'s; [query] "" = no filter; [sort] one of [VodSort] (the provider's order otherwise). */
     @Query(
         """SELECT * FROM movie WHERE playlistId = :playlistId AND (:all OR category IS :category) AND (NOT :all OR NOT $MOVIE_GROUP_HIDDEN) AND NOT $MOVIE_ADULT
@@ -307,4 +315,10 @@ interface VodDao {
     @Query("DELETE FROM meta_cache WHERE kind = :kind AND query LIKE :prefix || '%'") suspend fun uncache(kind: String, prefix: String)
     @Query("DELETE FROM meta_cache WHERE kind = :kind AND query NOT IN (SELECT query FROM meta_cache WHERE kind = :kind ORDER BY fetchedAt DESC LIMIT :keep)")
     suspend fun keepNewest(kind: String, keep: Int)
+    /** Film details kept before [before], but not those of films on My list (vod_mark kind 0), which stay. */
+    @Query(
+        """DELETE FROM meta_cache WHERE kind = 'xtream_vod_info' AND fetchedAt < :before AND NOT EXISTS
+           (SELECT 1 FROM vod_mark k WHERE k.kind = 0 AND k.playlistId || '|' || substr(k.itemKey, 7) = meta_cache.query AND k.itemKey LIKE 'movie:%')""",
+    )
+    suspend fun dropOldFilmDetails(before: Long)
 }

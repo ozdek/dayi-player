@@ -1111,5 +1111,9 @@
 "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "De som leverantören märker för vuxna och de vars namn eller grupp säger XXX, 18+ eller Adult, i alla grupper. Leverantörer skickar inga åldersgränser, så en del kan fortfarande visas.",
 "Show \"Catch-up\" in the corner while the archive plays": "Visa ”Se igen” i hörnet medan arkivet spelas",
 "The channel's details beside the list": "Kanalens detaljer bredvid listan",
-"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Vad som visas nu och sedan bredvid listan, när programmen inte visas. Med båda av öppnas bara kanallistan."
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Vad som visas nu och sedan bredvid listan, när programmen inte visas. Med båda av öppnas bara kanallistan.",
+"All channels in all playlists": "Alla kanaler från alla spellistor",
+"Also search descriptions, cast and directors": "Sök även i beskrivningar, skådespelare och regissörer",
+"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Programbeskrivningar och seriers skådespelare, regissör och handling. Filmer hittas på namnet: leverantörer anger inte deras skådespelare. Långsammare med mycket stora guider.",
+"Show \"All channels in all playlists\"": "Visa ”Alla kanaler från alla spellistor”"
 }

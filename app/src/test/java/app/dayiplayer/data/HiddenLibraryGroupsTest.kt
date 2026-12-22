@@ -190,6 +190,29 @@ class HiddenLibraryGroupsTest {
         assertEquals(listOf("Crime Show", "Comedy Show"), names(vod.series(pid, true, null, "")) { it.name })
     }
 
+    /** "Also search descriptions, cast and directors": a series is found by them too, name matches first, never a hidden one. */
+    @Test
+    fun seriesAreFoundByCastDirectorAndPlot() = runBlocking {
+        val pid = db.playlists().insert(PlaylistEntity(name = "D", type = PlaylistType.XTREAM))
+        fun show(id: Long, name: String, group: String, plot: String? = null, cast: String? = null, director: String? = null) =
+            SeriesEntity(pid, id, name, group, null, plot, null, null, null, id.toInt(), 1, castNames = cast, director = director)
+        vod.upsertSeriesBlocking(
+            listOf(
+                show(1, "Kurak Günler", "Dizi", plot = "Bir savcı kasabaya gelir"), show(2, "Savcı", "Dizi"), show(3, "Gece", "Dizi", cast = "Haluk Bilginer"),
+                show(4, "Gündüz", "Dizi", director = "Çağan Irmak"), show(5, "Saklı", "Gizli", cast = "Haluk Bilginer"), show(6, "Ateş 18+", "Dizi", cast = "Haluk Bilginer"),
+            ),
+        )
+        suspend fun find(text: String) = vod.findSeriesInDetails(pid, SearchText.glob(text)).map { it.name }
+        assertEquals("name first, then the plot; Turkish letters or plain ones", listOf("Savcı", "Kurak Günler"), find("savci"))
+        assertEquals(listOf("Gündüz"), find("cagan"))
+        assertEquals(listOf("Gece", "Saklı", "Ateş 18+"), find("bilginer"))
+        repo.setGroupsHidden(pid, series = true, listOf("Gizli"), hidden = true)
+        LibraryRepository.markAdult(db, pid, flaggedMovies = emptySet(), flaggedSeries = emptySet(), stamp = 1)
+        repo.hideAdult(true)
+        assertEquals(listOf("Gece"), find("bilginer"))
+        assertEquals("by name only otherwise", emptyList<String>(), vod.findSeries(pid, SearchText.glob("bilginer")).map { it.name })
+    }
+
     @Test
     fun seriesGroupsAreTheirOwn() = runBlocking {
         val pid = seed()
