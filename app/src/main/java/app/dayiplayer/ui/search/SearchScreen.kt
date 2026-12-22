@@ -120,10 +120,13 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var toast by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(toast) { if (toast != null) { delay(2_500); toast = null } }
-    var games by remember { mutableStateOf<SportsNow?>(null) }
+    // Loaded in the background already (ChannelRepository.warmSportsAndRadar): shown at once, brought up to date below.
+    // Not with profiles on: what a grown-up's channels showed must not flash up in a kids profile.
+    val foundFor = graph.settings.latest.let { s -> s.activePlaylistId.takeUnless { s.profiles } }
+    var games by remember { mutableStateOf(foundFor?.let { graph.channels.sportsPeek(it) }) }
     // Radar (GitHub #77): what just started and what starts soon, every kind; the screen shows one (null: all).
     var radarKind by remember { mutableStateOf<app.dayiplayer.core.match.ProgrammeKind?>(null) }
-    var radarNow by remember { mutableStateOf<app.dayiplayer.data.RadarNow?>(null) }
+    var radarNow by remember { mutableStateOf(if (radar) foundFor?.let { graph.channels.radarPeek(it) } else null) }
     val radarShown = remember(radarNow, radarKind) { radarNow?.of(radarKind) }
     val radarFirst = remember { FocusRequester() }
     val radarRow = remember { FocusRequester() } // the newest show that started: the list opens there
@@ -224,7 +227,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     var titles by remember { mutableStateOf<List<Triple<String, String, Screen>>>(emptyList()) }
     // A kids profile (Settings → Profiles): channels of its groups only, no films or series.
     val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
-    LaunchedEffect(text, searchSettings.searchFavoritesFirst, searchSettings.searchLibrary, kids) {
+    LaunchedEffect(text, searchSettings.searchFavoritesFirst, searchSettings.searchLibrary, searchSettings.searchDetails, kids) {
         searching = text.isNotBlank()
         delay(300) // debounce typing
         val pid = graph.settings.settings.first().activePlaylistId ?: run { searching = false; return@LaunchedEffect }
@@ -242,9 +245,10 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
             // Another playlist's titles say whose they are.
             val from = playlistsById[id]?.name?.takeIf { id != pid }?.let { "  ·  $it" }.orEmpty()
             graph.db.vod().findMovies(id, SearchText.glob(q)).map { Triple(it.name, t("Movies") + from, Screen.MovieDetails(id, it.streamId) as Screen) } +
-                graph.db.vod().findSeries(id, SearchText.glob(q)).map { Triple(it.name, t("Series") + from, Screen.SeriesDetails(id, it.seriesId)) }
+                (if (searchSettings.searchDetails && q.length >= 3) graph.db.vod().findSeriesInDetails(id, SearchText.glob(q)) else graph.db.vod().findSeries(id, SearchText.glob(q)))
+                    .map { Triple(it.name, t("Series") + from, Screen.SeriesDetails(id, it.seriesId)) }
         }
-        if (text.isNotBlank()) result = graph.channels.search(pid, text, searchSettings.searchFavoritesFirst, result.channels, others)
+        if (text.isNotBlank()) result = graph.channels.search(pid, text, searchSettings.searchFavoritesFirst, result.channels, others, details = searchSettings.searchDetails)
         searching = false
     }
 
@@ -493,6 +497,8 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
                     tag = "search_field", hint = t("Channel or programme"), keyboardType = KeyboardType.Text,
                     onSearch = { }, clearable = true, pill = true, leadingIcon = androidx.compose.material.icons.Icons.Rounded.Search,
                     endRoom = if (canSpeak) 56.dp else 0.dp,
+                    // The guide's programmes can take seconds after the channels: the field shows the search still runs.
+                    busy = searching,
                 )
                 // Voice search, where the device has a speech recognizer (many Fire TVs don't: the button stays away there).
                 if (canSpeak) {

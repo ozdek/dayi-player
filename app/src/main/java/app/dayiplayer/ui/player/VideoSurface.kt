@@ -19,6 +19,13 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
+import androidx.media3.ui.CaptionStyleCompat
+import androidx.media3.ui.SubtitleView
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.data.SubtitleBackground
+import app.dayiplayer.data.SubtitlePosition
+import app.dayiplayer.data.SubtitleSize
 import app.dayiplayer.player.PlaybackEngine
 
 /**
@@ -39,6 +46,8 @@ fun VideoSurface(engine: PlaybackEngine, mode: DisplayMode, zoomPercent: Int, vi
 @OptIn(UnstableApi::class)
 @Composable
 private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwitch: Boolean, videoWidth: Int = 0, videoHeight: Int = 0, textureView: Boolean = false, fixedSize: Boolean = true) {
+    val store = app.dayiplayer.ui.LocalGraph.current.settings
+    val settings by store.screenSettings.collectAsStateWithLifecycle(store.latest)
     // The view type is part of the factory: toggling the setting rebuilds the one surface (a rare, deliberate change).
     androidx.compose.runtime.key(textureView) {
     AndroidView(
@@ -67,9 +76,8 @@ private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwi
             }
             // Keep the last picture while the next channel loads, unless "black screen while switching" is on.
             it.setKeepContentOnPlayerReset(!blackOnSwitch)
-            // Subtitles follow the TV's caption style (Settings → Accessibility → Captions).
-            it.subtitleView?.setUserDefaultStyle()
-            it.subtitleView?.setUserDefaultTextSize()
+            // Subtitles follow the TV's caption style (Settings → Accessibility → Captions) unless a look is chosen in Settings.
+            it.subtitleView?.applyLook(settings.subtitleSize, settings.subtitlePosition, settings.subtitleBackground)
         },
         // Detach from the shared player when this view goes away (guide ⇄ fullscreen hand-over).
         onRelease = { it.player = null },
@@ -88,4 +96,35 @@ fun KeepScreenOn(on: Boolean) {
         if (on) activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         onDispose { activity?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
     }
+}
+
+/**
+ * Upstream #165: the app's own subtitle size, height and box, each over the TV's caption setting. A chosen size or box also
+ * overrides the channel's own (its fixed box, its sizes); left on "TV setting", subtitles look as the channel sends them.
+ */
+@OptIn(UnstableApi::class)
+internal fun SubtitleView.applyLook(size: SubtitleSize, position: SubtitlePosition, background: SubtitleBackground) {
+    captionStyle(background)?.let { setStyle(it) } ?: setUserDefaultStyle()
+    size.fraction?.let { setFractionalTextSize(it) } ?: setUserDefaultTextSize()
+    // Lifted as a whole: subtitles that place their own lines (WebVTT, closed captions, the #165 channels) ignore the
+    // bottom padding, so "Higher" moved nothing on them. The lift follows the view's size (guide preview ⇄ fullscreen).
+    setBottomPaddingFraction(SubtitlePosition.BOTTOM.bottomFraction)
+    val lift = position.bottomFraction - SubtitlePosition.BOTTOM.bottomFraction
+    setTag(app.dayiplayer.R.id.subtitle_lift, lift)
+    if (getTag(app.dayiplayer.R.id.subtitle_lift_listener) == null) {
+        setTag(app.dayiplayer.R.id.subtitle_lift_listener, true)
+        addOnLayoutChangeListener { v, _, top, _, bottom, _, _, _, _ -> v.translationY = -((v.getTag(app.dayiplayer.R.id.subtitle_lift) as? Float) ?: 0f) * (bottom - top) }
+    }
+    translationY = -lift * height
+    setApplyEmbeddedStyles(background == SubtitleBackground.TV)
+    setApplyEmbeddedFontSizes(size == SubtitleSize.TV)
+}
+
+/** The caption style for a chosen box; null = the TV's own caption setting. */
+@OptIn(UnstableApi::class)
+internal fun captionStyle(background: SubtitleBackground): CaptionStyleCompat? = when (background) {
+    SubtitleBackground.TV -> null
+    SubtitleBackground.NONE -> CaptionStyleCompat(Color.WHITE, Color.TRANSPARENT, Color.TRANSPARENT, CaptionStyleCompat.EDGE_TYPE_OUTLINE, Color.BLACK, null)
+    SubtitleBackground.BLACK -> CaptionStyleCompat(Color.WHITE, Color.BLACK, Color.TRANSPARENT, CaptionStyleCompat.EDGE_TYPE_NONE, Color.TRANSPARENT, null)
+    SubtitleBackground.SEE_THROUGH -> CaptionStyleCompat(Color.WHITE, 0x99000000.toInt(), Color.TRANSPARENT, CaptionStyleCompat.EDGE_TYPE_NONE, Color.TRANSPARENT, null)
 }

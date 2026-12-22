@@ -40,6 +40,15 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
                 kotlinx.coroutines.delay(6 * 3_600_000L)
             }
         }
+        // Parental control's "Hide adult films and series": the film and series lists read it from the database. A restored
+        // backup empties that, so it's put back whenever the two differ.
+        graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            kotlinx.coroutines.flow.combine(graph.settings.settings.map { it.hideAdult }, graph.db.vod().adultHidden()) { want, has -> want to has }
+                .distinctUntilChanged()
+                .collect { (want, has) ->
+                    if (want != has) runCatching { graph.library.hideAdult(want) }.onFailure { app.dayiplayer.data.EventLog.note("Library", "adult titles not marked: ${it.message}") }
+                }
+        }
         // "Logos folder": its pictures are read at start and whenever another folder is picked.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             graph.settings.settings.map { it.logoFolder }.distinctUntilChanged().collect { app.dayiplayer.ui.components.LocalLogos.index(this@DayiPlayerApp, it) }

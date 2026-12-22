@@ -184,6 +184,23 @@ class UiLogicTest {
         assertEquals(listOf("Two"), rail.filterIsInstance<app.dayiplayer.ui.player.RailEntry.SwitchPlaylist>().map { it.playlist.name })
     }
 
+    /** GitHub #139: "All channels in all playlists" is offered when turned on and two playlists or more are on. */
+    @Test
+    fun allChannelsInAllPlaylistsIsOfferedWhenTurnedOn() {
+        val groups = listOf(app.dayiplayer.data.db.CategoryRow("News", 3))
+        val one = app.dayiplayer.data.db.PlaylistEntity(id = 1, name = "One", type = app.dayiplayer.data.db.PlaylistType.M3U_URL)
+        val two = app.dayiplayer.data.db.PlaylistEntity(id = 2, name = "Two", type = app.dayiplayer.data.db.PlaylistType.M3U_URL)
+        fun offered(entries: List<Any>) = entries.any {
+            (it is app.dayiplayer.ui.guide.GroupEntry.Pick && it.category == app.dayiplayer.data.Category.AllChannels) ||
+                (it is app.dayiplayer.ui.player.RailEntry.Pick && it.category == app.dayiplayer.data.Category.AllChannels)
+        }
+        assertFalse("off by default", offered(app.dayiplayer.ui.guide.groupEntries(groups, listOf(one, two), activeId = 1)))
+        assertTrue(offered(app.dayiplayer.ui.guide.groupEntries(groups, listOf(one, two), activeId = 1, allPlaylistsChannels = true)))
+        assertTrue(offered(app.dayiplayer.ui.player.railEntries(groups, listOf(one, two), activeId = 1, allPlaylistsChannels = true)))
+        assertFalse("one playlist: nothing to join", offered(app.dayiplayer.ui.guide.groupEntries(groups, listOf(one), activeId = 1, allPlaylistsChannels = true)))
+        assertTrue("under All playlists in sections", app.dayiplayer.ui.guide.isAllPlaylists(app.dayiplayer.data.Category.AllChannels))
+    }
+
     /** Owner 11 Dec (LAUNCHdano, Reddit): "All playlists" first, then each playlist as a section, only the one in use open. */
     @Test
     fun severalPlaylistsShowAsSectionsWithOnlyTheActiveOneOpen() {

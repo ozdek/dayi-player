@@ -498,6 +498,9 @@ private fun GuideScreenBody() {
         }
     }
     // The side menu and groups sit beside the guide and push it right, so the channels stay in view.
+    LaunchedEffect(side == SideNav.RAIL || side == SideNav.GROUPS) {
+        if (side != SideNav.GRID) playlist?.id?.let { pid -> graph.channels.warmSportsAndRadar(pid, settings.showSports && hasGuide, settings.showRadar && hasGuide && !kids) }
+    }
     Row(Modifier.fillMaxSize()) {
     if (side != SideNav.GRID) {
         Row(Modifier.fillMaxHeight().background(Tokens.Background)) {
@@ -518,8 +521,8 @@ private fun GuideScreenBody() {
                     focusFirst = railStart,
                 )
             }
-            val entries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.playlistSections) {
-                groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup)
+            val entries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels, settings.playlistSections) {
+                groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
                     .let { if (settings.playlistSections) groupTree(it, playlists, playlist?.id) else it }
             }
             // Switching playlists keeps this column open: it starts over once the new one is loaded, with the focus on its group.
@@ -595,7 +598,7 @@ private fun GuideScreenBody() {
             val focusedChannel = withTick(tick) { if (listView) listChannel else channelAt(state.row) }
             withTick(tick) {
                 val listed = listProgrammes.getOrNull(listIndex)?.takeIf { listView }
-                FocusDetails(listed?.let { FocusBlock(it.startMs, it.stopMs, it) } ?: state.focused.takeIf { !listView }, focusedChannel, now, Modifier.weight(1f), description = !settings.guideSmallPreview)
+                FocusDetails(listed?.let { FocusBlock(it.startMs, it.stopMs, it) } ?: state.focused.takeIf { !listView }, focusedChannel, now, Modifier.weight(1f))
             }
             Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium))
         }
@@ -767,7 +770,7 @@ internal fun UpcomingChoices(
                 }
             }
         })
-        add(app.dayiplayer.ui.player.Choice(t("Watch now"), false, onWatch))
+        add(app.dayiplayer.ui.player.Choice(t("Watch now"), false, onClick = onWatch))
     }
     app.dayiplayer.ui.player.ChoiceDialog(
         p.title, choices, tag = "upcoming_choices", onDismiss = onClose,
@@ -787,8 +790,8 @@ internal fun dayLabel(ms: Long, now: Long): String = when {
 }
 
 @Composable
-/** [description]: off beside the smaller preview, where not even one line of it fits. */
-private fun FocusDetails(block: FocusBlock?, channel: app.dayiplayer.data.db.ChannelEntity?, now: Long, modifier: Modifier, description: Boolean = true) {
+/** The description fills what room is left under the times, beside either preview size (discussion #171). */
+private fun FocusDetails(block: FocusBlock?, channel: app.dayiplayer.data.db.ChannelEntity?, now: Long, modifier: Modifier) {
     val p = block?.programme
     val live = block != null && block.startMs <= now && now < block.stopMs
     // The card only where the details keep room beside it: with the side menu and groups open the guide is narrow,
@@ -813,7 +816,7 @@ private fun FocusDetails(block: FocusBlock?, channel: app.dayiplayer.data.db.Cha
                 }
             }
             // Discussion #132 (dav-hofmann): as much of it as the space below holds, not four lines with room left under them.
-            p?.description?.takeIf { description }?.let { Text(it, modifier = Modifier.weight(1f, fill = false).testTag("guide_description"), overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize)) }
+            p?.description?.let { Text(it, modifier = Modifier.weight(1f, fill = false).testTag("guide_description"), overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize)) }
         }
         // Design 4: the time left as a ring on a card, over the programme's picture or the channel's logo.
         if (card) {

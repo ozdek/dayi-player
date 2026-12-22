@@ -24,6 +24,20 @@ interface Labelled {
     val label: String get() = app.dayiplayer.ui.t(english)
 }
 
+/** GitHub #165: subtitle size as a share of the picture's height; null = the TV's caption setting. */
+enum class SubtitleSize(override val english: String, val fraction: Float?) : Labelled {
+    TV("TV setting", null), SMALL("Small", 0.042f), MEDIUM("Medium", 0.0533f), LARGE("Large", 0.068f), EXTRA_LARGE("Extra large", 0.085f),
+}
+
+/** GitHub #165: the share of the picture kept free below subtitles (Media3's own is 0.08): higher clears the info bar. */
+enum class SubtitlePosition(override val english: String, val bottomFraction: Float) : Labelled {
+    // #169: "A little higher" was too high on some channels: a step half as high before it.
+    BOTTOM("At the bottom", 0.08f), SLIGHTLY_HIGHER("Just above the bottom", 0.12f), A_LITTLE_HIGHER("A little higher", 0.16f), HIGHER("Higher", 0.26f),
+}
+
+/** GitHub #165: the box behind subtitles; TV = the TV's caption setting (and the channel's own box, when it sends one). */
+enum class SubtitleBackground(override val english: String) : Labelled { TV("TV setting"), NONE("None"), BLACK("Black"), SEE_THROUGH("See-through") }
+
 /** Buffer size: minimum/maximum buffer and how much must be buffered to start / restart after a stall. */
 enum class BufferPreset(override val english: String, val minMs: Int, val maxMs: Int, val startMs: Int, val restartMs: Int) : Labelled {
     SMALL("Small (fastest start)", 5_000, 20_000, 750, 2_000),
@@ -366,6 +380,16 @@ data class AppSettings(
     val liveRewindMinutes: Int = 30,
     /** Which player plays channels: ExoPlayer (default), libVLC, or ExoPlayer with libVLC as the fallback. DRM channels always use ExoPlayer. */
     val playerEngine: PlayerEngineChoice = PlayerEngineChoice.EXOPLAYER,
+    /** TV: the channel's details card beside the channel list; off with [programmesBesideList] off = the list alone. */
+    val detailsBesideList: Boolean = true,
+    /** The "Catch-up" badge in the corner while the archive plays. */
+    val catchupBadge: Boolean = true,
+    /** Subtitle look (upstream #165): each over the TV's caption setting, which stays the default. ExoPlayer only. */
+    val subtitleSize: SubtitleSize = SubtitleSize.TV,
+    val subtitlePosition: SubtitlePosition = SubtitlePosition.BOTTOM,
+    val subtitleBackground: SubtitleBackground = SubtitleBackground.TV,
+    /** Parental control: films and series marked for adults stay out of every list. */
+    val hideAdult: Boolean = false,
     /** How far Left/Right (and the remote's rewind and fast-forward keys) skip in the archive, in seconds (GitHub #53). */
     val archiveSkipSec: Int = 10,
     /** A crash is sent to the developer by itself at the next start (Settings → About; off until the viewer turns it on). */
@@ -404,6 +428,8 @@ data class AppSettings(
     val favoritesOnly: Boolean = false,
     /** Search also lists films and series whose name matches. */
     val searchLibrary: Boolean = true,
+    /** Search also looks in programme descriptions and in series' cast, director, genre and plot (slower on big guides). */
+    val searchDetails: Boolean = false,
     /** Series "Recently added" row: only series the provider updated in the last N days; 0 = all. */
     val seriesRecentDays: Int = 0,
     /** After the PIN: 0 = locked again when Dayi Player leaves the screen, [UNLOCK_EVERY_TIME] = asked each time, else unlocked for this many minutes. */
@@ -439,6 +465,8 @@ data class AppSettings(
     val videoTextureView: Boolean = false,
     /** "Compatible video mode": plain TS reading, no fixed-size surface, no frame listener (a picture that freezes while the sound goes on). */
     val compatVideo: Boolean = false,
+    /** Beta: DVB subtitle pages go on the stream's own clock (see SubtitleClock.kt). Off keeps the extractors as they are. */
+    val syncDvbSubtitles: Boolean = false,
     /** A channel that can't play first tries the same channel's other streams inside its own playlist (multi-source lists). */
     val failoverWithinPlaylist: Boolean = true,
     /** A channel listed several times (multi-source lists) plays as one row, with its repeats as its sources. */
@@ -493,6 +521,8 @@ data class AppSettings(
     val genreColours: Boolean = false,
     val showPlaylistAndGroup: Boolean = false,
     val showAllChannels: Boolean = true,
+    /** One group with every enabled playlist's channels; off by default, as big playlists make it very long. */
+    val allPlaylistsChannels: Boolean = false,
     val showFavoritesGroup: Boolean = true,
     val showRecentGroup: Boolean = true,
     /** A Catch-up group with every channel that has an archive (an imd-tv idea). */
@@ -706,6 +736,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LIVE_REWIND] = next.liveRewind
             p[LIVE_REWIND_MIN] = next.liveRewindMinutes
             p[PLAYER_ENGINE] = next.playerEngine.name
+            p[DETAILS_BESIDE_LIST] = next.detailsBesideList
+            p[CATCHUP_BADGE] = next.catchupBadge
+            p[SUBTITLE_SIZE] = next.subtitleSize.name
+            p[SUBTITLE_POSITION] = next.subtitlePosition.name
+            p[SUBTITLE_BACKGROUND] = next.subtitleBackground.name
+            p[HIDE_ADULT] = next.hideAdult
             p[ARCHIVE_SKIP] = next.archiveSkipSec
             p[AUTO_CRASH_REPORTS] = next.autoCrashReports
             p[DAILY_COUNT] = next.dailyCount
@@ -724,6 +760,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[UPDATE_ON_SWITCH] = next.updateOnSwitch
             p[FAVORITES_ONLY] = next.favoritesOnly
             p[SEARCH_LIBRARY] = next.searchLibrary
+            p[SEARCH_DETAILS] = next.searchDetails
             p[SERIES_RECENT_DAYS] = next.seriesRecentDays
             p[UNLOCK_MINUTES] = next.unlockMinutes
             p[PIN_LOCKOUT] = next.pinLockout
@@ -745,6 +782,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[FOLLOW_TILT] = next.followTilt
             p[VIDEO_TEXTURE] = next.videoTextureView
             p[COMPAT_VIDEO] = next.compatVideo
+            p[SYNC_DVB_SUBS] = next.syncDvbSubtitles
             p[REPEATS_AS_SOURCES] = next.repeatsAsSources
             p[FAILOVER] = next.failoverToOtherPlaylists
             p[FAILOVER_SIBLINGS] = next.failoverWithinPlaylist
@@ -779,6 +817,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[GENRE_COLOURS] = next.genreColours
             p[SHOW_PLAYLIST_GROUP] = next.showPlaylistAndGroup
             p[SHOW_ALL] = next.showAllChannels
+            p[ALL_PLAYLISTS_CHANNELS] = next.allPlaylistsChannels
             p[SHOW_FAVORITES] = next.showFavoritesGroup
             p[SHOW_RECENT] = next.showRecentGroup
             p[SHOW_CATCHUP] = next.showCatchupGroup
@@ -918,6 +957,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         liveRewind = p[LIVE_REWIND] ?: false,
         liveRewindMinutes = p[LIVE_REWIND_MIN] ?: 30,
         playerEngine = PlayerEngineChoice.fromStored(p[PLAYER_ENGINE]),
+        detailsBesideList = p[DETAILS_BESIDE_LIST] ?: true,
+        catchupBadge = p[CATCHUP_BADGE] ?: true,
+        subtitleSize = p[SUBTITLE_SIZE]?.let { runCatching { SubtitleSize.valueOf(it) }.getOrNull() } ?: SubtitleSize.TV,
+        subtitlePosition = p[SUBTITLE_POSITION]?.let { runCatching { SubtitlePosition.valueOf(it) }.getOrNull() } ?: SubtitlePosition.BOTTOM,
+        subtitleBackground = p[SUBTITLE_BACKGROUND]?.let { runCatching { SubtitleBackground.valueOf(it) }.getOrNull() } ?: SubtitleBackground.TV,
+        hideAdult = p[HIDE_ADULT] ?: false,
         archiveSkipSec = p[ARCHIVE_SKIP] ?: 10,
         autoCrashReports = p[AUTO_CRASH_REPORTS] ?: true,
         dailyCount = p[DAILY_COUNT] ?: true,
@@ -936,6 +981,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         updateOnSwitch = p[UPDATE_ON_SWITCH] ?: false,
         favoritesOnly = p[FAVORITES_ONLY] ?: false,
         searchLibrary = p[SEARCH_LIBRARY] ?: true,
+        searchDetails = p[SEARCH_DETAILS] ?: false,
         seriesRecentDays = p[SERIES_RECENT_DAYS] ?: 0,
         unlockMinutes = p[UNLOCK_MINUTES] ?: 0,
         pinLockout = p[PIN_LOCKOUT] ?: true,
@@ -957,6 +1003,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         followTilt = p[FOLLOW_TILT] ?: false,
         videoTextureView = p[VIDEO_TEXTURE] ?: false,
         compatVideo = p[COMPAT_VIDEO] ?: false,
+        syncDvbSubtitles = p[SYNC_DVB_SUBS] ?: false,
         failoverToOtherPlaylists = p[FAILOVER] ?: true,
         failoverWithinPlaylist = p[FAILOVER_SIBLINGS] ?: true,
         repeatsAsSources = p[REPEATS_AS_SOURCES] ?: false,
@@ -991,6 +1038,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         genreColours = p[GENRE_COLOURS] ?: false,
         showPlaylistAndGroup = p[SHOW_PLAYLIST_GROUP] ?: false,
         showAllChannels = p[SHOW_ALL] ?: true,
+        allPlaylistsChannels = p[ALL_PLAYLISTS_CHANNELS] ?: false,
         showFavoritesGroup = p[SHOW_FAVORITES] ?: true,
         showRecentGroup = p[SHOW_RECENT] ?: true,
         showCatchupGroup = p[SHOW_CATCHUP] ?: true,
@@ -1140,6 +1188,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIVE_REWIND = booleanPreferencesKey("live_rewind")
         private val LIVE_REWIND_MIN = intPreferencesKey("live_rewind_minutes")
         private val PLAYER_ENGINE = stringPreferencesKey("player_engine")
+        private val DETAILS_BESIDE_LIST = booleanPreferencesKey("details_beside_list")
+        private val CATCHUP_BADGE = booleanPreferencesKey("catchup_badge")
+        private val SUBTITLE_SIZE = stringPreferencesKey("subtitle_size")
+        private val SUBTITLE_POSITION = stringPreferencesKey("subtitle_position")
+        private val SUBTITLE_BACKGROUND = stringPreferencesKey("subtitle_background")
+        private val HIDE_ADULT = booleanPreferencesKey("hide_adult")
         private val ARCHIVE_SKIP = intPreferencesKey("archive_skip_sec")
         private val AUTO_CRASH_REPORTS = booleanPreferencesKey("auto_crash_reports")
         private val DAILY_COUNT = booleanPreferencesKey("daily_count")
@@ -1159,6 +1213,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val UPDATE_ON_SWITCH = booleanPreferencesKey("update_on_switch")
         private val FAVORITES_ONLY = booleanPreferencesKey("favorites_only")
         private val SEARCH_LIBRARY = booleanPreferencesKey("search_library")
+        private val SEARCH_DETAILS = booleanPreferencesKey("search_details")
         private val SERIES_RECENT_DAYS = intPreferencesKey("series_recent_days")
         private val UNLOCK_MINUTES = intPreferencesKey("unlock_minutes")
         private val PIN_LOCKOUT = booleanPreferencesKey("pin_lockout")
@@ -1185,6 +1240,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val PLAYLIST_SECTIONS = booleanPreferencesKey("playlist_sections")
         private val VIDEO_TEXTURE = booleanPreferencesKey("video_texture_view")
         private val COMPAT_VIDEO = booleanPreferencesKey("compat_video")
+        private val SYNC_DVB_SUBS = booleanPreferencesKey("sync_dvb_subtitles")
         private val FAILOVER = booleanPreferencesKey("failover_to_other_playlists")
         private val FAILOVER_SIBLINGS = booleanPreferencesKey("failover_within_playlist")
         private val REPEATS_AS_SOURCES = booleanPreferencesKey("repeats_as_sources")
@@ -1214,6 +1270,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val GENRE_COLOURS = booleanPreferencesKey("genre_colours")
         private val SHOW_PLAYLIST_GROUP = booleanPreferencesKey("show_playlist_and_group")
         private val SHOW_ALL = booleanPreferencesKey("show_all_channels")
+        private val ALL_PLAYLISTS_CHANNELS = booleanPreferencesKey("all_playlists_channels")
         private val SHOW_FAVORITES = booleanPreferencesKey("show_favorites_group")
         private val SHOW_RECENT = booleanPreferencesKey("show_recent_group")
         private val SHOW_CATCHUP = booleanPreferencesKey("show_catchup_group")

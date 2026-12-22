@@ -161,6 +161,8 @@ class StreamRecorderTest {
         routes["/s/orf1-audio_206101_de=206000.m3u8"] = { body("#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\nde1.aac\n#EXTINF:4,\nde2.aac\n#EXT-X-ENDLIST\n") }
         routes["/s/orf1-audio_206104_mul=206000.m3u8"] = { body("#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:8,\nmul.aac\n#EXT-X-ENDLIST\n") }
         listOf("de1", "de2", "mul").forEach { n -> routes["/s/$n.aac"] = { body("<$n>") } }
+        routes["/s/orf1-textstream_1270351735_deu=8000.m3u8"] = { body("#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\nt1.webvtt\n#EXTINF:4,\nt2.webvtt\n#EXT-X-ENDLIST\n") }
+        listOf("t1", "t2").forEach { n -> routes["/s/$n.webvtt"] = { body("WEBVTT <$n>") } }
 
         val master = recordFolder("/s/master.m3u8", untilMs = 60_000)
         val root = master.parentFile!!
@@ -170,7 +172,8 @@ class StreamRecorderTest {
                 "#EXTM3U",
                 "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",LANGUAGE=\"de\",NAME=\"Deutsch\",DEFAULT=YES,AUTOSELECT=YES,CHANNELS=\"2\",URI=\"audio0/index.m3u8\"",
                 "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"audio\",LANGUAGE=\"mul\",NAME=\"Multiple languages\",AUTOSELECT=YES,CHANNELS=\"2\",URI=\"audio1/index.m3u8\"",
-                "#EXT-X-STREAM-INF:BANDWIDTH=6415000,CODECS=\"mp4a.40.2,avc1.640020\",RESOLUTION=1280x720,FRAME-RATE=50,AUDIO=\"audio\",CLOSED-CAPTIONS=NONE",
+                "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subtitles\",LANGUAGE=\"de\",NAME=\"Deutsch\",AUTOSELECT=YES,URI=\"subtitles0/index.m3u8\"",
+                "#EXT-X-STREAM-INF:BANDWIDTH=6415000,CODECS=\"mp4a.40.2,avc1.640020\",RESOLUTION=1280x720,FRAME-RATE=50,AUDIO=\"audio\",SUBTITLES=\"subtitles\",CLOSED-CAPTIONS=NONE",
                 "video/index.m3u8",
             ),
             master.readLines(),
@@ -182,6 +185,69 @@ class StreamRecorderTest {
         assertEquals("<de2>", File(root, "audio0/1.aac").readText())
         assertEquals("<mul>", File(root, "audio1/0.aac").readText())
         assertTrue(File(root, "audio1/index.m3u8").readText().endsWith("#EXTINF:8.000,\n0.aac\n#EXT-X-ENDLIST\n"))
+        assertEquals("WEBVTT <t2>", File(root, "subtitles0/1.webvtt").readText())
+        assertTrue(File(root, "subtitles0/index.m3u8").readText().endsWith("0.webvtt\n#EXTINF:4.000,\n1.webvtt\n#EXT-X-ENDLIST\n"))
+    }
+
+    /** Review of #178: subtitles are extra. A subtitle list that doesn't load is left out; picture and sound record as before. */
+    @Test
+    fun aSubtitleListThatDoesntLoadIsLeftOut() {
+        routes["/u/master.m3u8"] = {
+            body(
+                "#EXTM3U\n" +
+                    "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",LANGUAGE=\"de\",NAME=\"Deutsch\",URI=\"de.m3u8\"\n" +
+                    "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"de\",NAME=\"Deutsch\",URI=\"gone.m3u8\"\n" +
+                    "#EXT-X-STREAM-INF:BANDWIDTH=900000,AUDIO=\"a\",SUBTITLES=\"s\"\nvideo.m3u8\n",
+            )
+        }
+        routes["/u/video.m3u8"] = { body("#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\nv.ts\n#EXT-X-ENDLIST\n") }
+        routes["/u/v.ts"] = { body("[v]") }
+        routes["/u/de.m3u8"] = { body("#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\na.aac\n#EXT-X-ENDLIST\n") }
+        routes["/u/a.aac"] = { body("[a]") }
+        // gone.m3u8 has no route: the server answers 404.
+
+        val master = recordFolder("/u/master.m3u8", untilMs = 60_000)
+        val root = master.parentFile!!
+
+        assertEquals("[v]", File(root, "video/0.ts").readText())
+        assertEquals("[a]", File(root, "audio0/0.aac").readText())
+        assertTrue("no subtitles in the master list", master.readLines().none { "SUBTITLES" in it })
+        assertTrue(master.readLines().any { it.startsWith("#EXT-X-STREAM-INF") && "AUDIO=\"audio\"" in it })
+    }
+
+    @Test
+    fun subtitleListsAloneKeepTheRecordingAsAFolderWithNumberedSubtitles() {
+        routes["/t/master.m3u8"] = {
+            body(
+                "#EXTM3U\n" +
+                    "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"de\",NAME=\"Deutsch\",URI=\"de.m3u8\"\n" +
+                    "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"s\",LANGUAGE=\"en\",NAME=\"English\",URI=\"en.m3u8\"\n" +
+                    "#EXT-X-STREAM-INF:BANDWIDTH=900000,SUBTITLES=\"s\"\nvideo.m3u8\n",
+            )
+        }
+        routes["/t/video.m3u8"] = { body("#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\nv.ts\n#EXT-X-ENDLIST\n") }
+        routes["/t/v.ts"] = { body("[v]") }
+        listOf("de", "en").forEach { l ->
+            routes["/t/$l.m3u8"] = { body("#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4,\n$l-seg?n=1\n#EXT-X-ENDLIST\n") }
+            routes["/t/$l-seg"] = { body("WEBVTT $l") }
+        }
+
+        val master = recordFolder("/t/master.m3u8", untilMs = 60_000)
+        val root = master.parentFile!!
+
+        assertEquals(
+            listOf(
+                "#EXTM3U",
+                "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subtitles\",LANGUAGE=\"de\",NAME=\"Deutsch\",URI=\"subtitles0/index.m3u8\"",
+                "#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subtitles\",LANGUAGE=\"en\",NAME=\"English\",URI=\"subtitles1/index.m3u8\"",
+                "#EXT-X-STREAM-INF:BANDWIDTH=900000,SUBTITLES=\"subtitles\"",
+                "video/index.m3u8",
+            ),
+            master.readLines(),
+        )
+        assertEquals("[v]", File(root, "video/0.ts").readText())
+        assertEquals("WEBVTT de", File(root, "subtitles0/0.vtt").readText())
+        assertEquals("WEBVTT en", File(root, "subtitles1/0.vtt").readText())
     }
 
     @Test

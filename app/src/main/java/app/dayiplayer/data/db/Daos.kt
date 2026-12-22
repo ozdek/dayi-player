@@ -270,6 +270,10 @@ interface ChannelDao {
     @Query("UPDATE channel SET epgRef = :epgRef, logoFallback = :logoFallback WHERE id = :id")
     suspend fun setEpg(id: Long, epgRef: String?, logoFallback: String?)
 
+    /** Another number once other channels are visible, or on other guide channels (see ChannelRepository.foundVersion). */
+    @Query("SELECT COUNT(*) * 1000003 + IFNULL(SUM(c.id * (1 + LENGTH(c.epgRef))), 0) FROM channel c WHERE c.playlistId = :playlistId AND c.epgRef IS NOT NULL AND ${ChannelQuery.VISIBLE}")
+    suspend fun visibleStamp(playlistId: Long): Long
+
     /** The visible channels ([ChannelQuery.VISIBLE]) on these guide channels. */
     @Query("SELECT c.* FROM channel c WHERE c.playlistId = :playlistId AND c.epgRef IN (:refs) AND ${ChannelQuery.VISIBLE} ORDER BY c.sortIndex")
     suspend fun byEpgRefs(playlistId: Long, refs: List<String>): List<ChannelEntity>
@@ -486,12 +490,17 @@ interface EpgDao {
     )
     suspend fun programmesFor(refs: List<String>, fromMs: Long, toMs: Long): List<ProgrammeEntity>
 
-    /** Titles matching the GLOB [text] (SearchText.glob) between [fromMs] and [toMs], the nearest to [nowMs] first: one pass over the guide (GitHub #52). */
+    /**
+     * Titles matching the GLOB [text] (SearchText.glob) between [fromMs] and [toMs], the nearest to [nowMs] first: one pass over the guide
+     * (GitHub #52). With [details], descriptions and episode titles too, after the title matches.
+     */
     @Query(
         """SELECT p.* FROM programme p JOIN epg_source s ON s.id = p.sourceId AND p.generation = s.activeGeneration
-           WHERE p.title GLOB :text AND p.stopMs > :fromMs AND p.startMs < :toMs ORDER BY ABS(p.startMs - :nowMs) LIMIT :limit""",
+           WHERE (p.title GLOB :text OR (:details AND (p.description GLOB :text OR p.subtitle GLOB :text)))
+             AND p.stopMs > :fromMs AND p.startMs < :toMs
+           ORDER BY (p.title GLOB :text) DESC, ABS(p.startMs - :nowMs) LIMIT :limit""",
     )
-    suspend fun searchProgrammes(text: String, fromMs: Long, toMs: Long, nowMs: Long, limit: Int): List<ProgrammeEntity>
+    suspend fun searchProgrammes(text: String, fromMs: Long, toMs: Long, nowMs: Long, limit: Int, details: Boolean = false): List<ProgrammeEntity>
 
     /** Sports, step 1: the categories of what starts in [fromMs, toMs) on the playlist's visible channels and runs past [nowMs]. */
     @Query(

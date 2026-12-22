@@ -72,6 +72,23 @@ class ProfilesTest {
         assertEquals(sam, store.settings.first().activeProfileId)
     }
 
+    /** "Hide adult films and series" holds for everyone: switching profiles takes the marks along, not My list. */
+    @Test
+    fun adultMarksStayWhenProfilesSwitch() = runBlocking {
+        val pid = seed()
+        db.vod().addMark(app.dayiplayer.data.db.VodMarkEntity(pid, "movie:1", LibraryRepository.MY_LIST, 1))
+        db.vod().addMark(app.dayiplayer.data.db.VodMarkEntity(pid, "movie:2", LibraryRepository.ADULT, 1))
+        db.vod().addMark(app.dayiplayer.data.db.VodMarkEntity(0, LibraryRepository.ADULT_HIDDEN_KEY, LibraryRepository.ADULT, 0))
+        val me = profiles.enable("Me")
+        val kid = profiles.add("Kid", kids = true, allowed = emptySet())
+        for ((who, list) in listOf(kid to 0, me to 1)) {
+            profiles.switchTo(who)
+            assertEquals(true, db.vod().adultHidden().first())
+            assertEquals(1, db.vod().marks(pid, LibraryRepository.ADULT).first().size)
+            assertEquals(list, db.vod().marks(pid, LibraryRepository.MY_LIST).first().size)
+        }
+    }
+
     @Test
     fun aKidsProfileShowsOnlyItsGroups() = runBlocking {
         val pid = seed()

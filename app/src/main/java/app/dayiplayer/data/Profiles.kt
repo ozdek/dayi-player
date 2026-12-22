@@ -67,10 +67,10 @@ class Profiles(private val db: DayiPlayerDatabase, private val settings: Setting
         db.withTransaction {
             s.activeProfileId?.let { from ->
                 val own = JSONObject()
-                for (table in OWN) own.put(table, Backup.rows(sql.query("SELECT * FROM `$table`")))
+                for (table in OWN) own.put(table, Backup.rows(sql.query("SELECT * FROM `$table`" + own(table))))
                 sql.execSQL("UPDATE profile SET data = ?, teams = ? WHERE id = ?", arrayOf<Any>(own.toString(), s.sportsTeams.joinToString(RS), from))
             }
-            for (table in OWN) sql.execSQL("DELETE FROM `$table`")
+            for (table in OWN) sql.execSQL("DELETE FROM `$table`" + own(table))
             val theirs = target.data?.let(::JSONObject) ?: JSONObject()
             for (table in OWN) Backup.insertAll(sql, table, theirs.optJSONArray(table))
             sql.execSQL("UPDATE profile SET data = NULL WHERE id = ?", arrayOf<Any>(id))
@@ -94,6 +94,10 @@ class Profiles(private val db: DayiPlayerDatabase, private val settings: Setting
     companion object {
         /** The tables that belong to whoever watches. */
         private val OWN = listOf("favorite", "history", "watch_progress", "vod_mark")
+
+        /** Which films are for adults, and whether they're hidden, is the same for everyone (vod_mark kind 5). */
+        private fun own(table: String) = if (table == "vod_mark") " WHERE kind != ${LibraryRepository.ADULT}" else ""
+
         private const val US = "\u001F"
         private const val RS = "\u001E"
 

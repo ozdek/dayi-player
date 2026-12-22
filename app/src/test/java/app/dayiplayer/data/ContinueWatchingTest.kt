@@ -147,6 +147,23 @@ class ContinueWatchingTest {
     }
 
     @Test
+    fun aSeriesOnMyListKeepsItsEpisodes() = runBlocking {
+        val pid = account()
+        series(pid, 9, 3)
+        val p = h.db.playlists().get(pid)!!
+        repo.toggleMark(pid, "series:9", LibraryRepository.MY_LIST)
+        assertEquals(1, h.server.requestCount)
+        assertEquals(3, LibraryRepository(h.db, h.http).seriesInfo(p, 9).episodes.size)
+        assertEquals("kept, not asked again", 1, h.server.requestCount)
+        series(pid, 9, 4, lastModified = 6) // the provider added an episode
+        assertEquals(4, repo.seriesInfo(p, 9).episodes.size)
+        assertEquals(2, h.server.requestCount)
+        repo.toggleMark(pid, "series:9", LibraryRepository.MY_LIST)
+        repo.seriesInfo(p, 9)
+        assertEquals("off My list: asked each time", 3, h.server.requestCount)
+    }
+
+    @Test
     fun theNextEpisodeIsRememberedOverARestart() = runBlocking {
         val pid = account()
         series(pid, 9, 3)

@@ -1,5 +1,6 @@
 package app.dayiplayer.data
 
+import kotlinx.coroutines.asCoroutineDispatcher
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
@@ -41,6 +42,8 @@ sealed interface Category {
     data object Favorites : Category
     /** The favourites of every enabled playlist, playlist by playlist (Reddit: a Mi Box user's idea). */
     data object AllFavorites : Category
+    /** Every channel of every enabled playlist, playlist by playlist (GitHub #139; off by default, it gets long). */
+    data object AllChannels : Category
     /** What was watched last in every enabled playlist ("All playlists" in the groups, owner 11 Dec). */
     data object AllRecent : Category
     /** Every channel with an archive (an imd-tv idea, 0.7.4). */
@@ -58,6 +61,7 @@ sealed interface Category {
             All -> null
             Favorites -> "${TAG}favorites"
             AllFavorites -> "${TAG}allfavorites"
+            AllChannels -> "${TAG}allchannels"
             AllRecent -> "${TAG}allrecent"
             CatchUp -> "${TAG}catchup"
             Recent -> "${TAG}recent"
@@ -69,6 +73,7 @@ sealed interface Category {
             saved == null -> All
             saved == "${TAG}favorites" -> Favorites
             saved == "${TAG}allfavorites" -> AllFavorites
+            saved == "${TAG}allchannels" -> AllChannels
             saved == "${TAG}allrecent" -> AllRecent
             saved == "${TAG}catchup" -> CatchUp
             saved == "${TAG}recent" -> Recent
@@ -119,6 +124,9 @@ class ChannelRepository(
     private suspend fun sort() = sortSetting.first()
 
     /** Favorites follow their own sort; every other list the channels' sort. */
+    /** The plain channel lists: these show a repeated channel once, and don't depend on what was watched. */
+    private fun foldsRepeats(category: Category) = category == Category.All || category == Category.AllChannels || category is Category.Group
+
     private fun isFavorites(category: Category) = category == Category.Favorites || category == Category.AllFavorites
     private suspend fun sortFor(category: Category) = if (isFavorites(category)) favoritesSort.first() else sort()
 
@@ -149,9 +157,9 @@ class ChannelRepository(
             .distinctUntilChanged().flatMapLatest { (sort, fold) ->
             // With the setting on the viewer browses one row per channel: repeats of the same channel (multi-source
             // lists) stay out of the list and play as its extra sources. Favorites, recents and managers keep their rows.
-            val folded = fold && !includeHidden && (category == Category.All || category is Category.Group)
+            val folded = fold && !includeHidden && foldsRepeats(category)
             val query = ChannelQuery.select(playlistId, category, sort, includeHidden = includeHidden, foldRepeats = folded)
-            val channelsOnly = (category == Category.All || category is Category.Group) && sort != ChannelSort.MOST_WATCHED
+            val channelsOnly = foldsRepeats(category) && sort != ChannelSort.MOST_WATCHED
             Pager(PagingConfig(pageSize = 60, prefetchDistance = 40, enablePlaceholders = true, maxSize = 600, jumpThreshold = 180)) {
                 // A history write every minute used to reload every open list (a stutter 5 s after each tune).
                 if (channelsOnly) db.channels().pageChannelsRaw(query) else db.channels().pageRaw(query)
@@ -172,7 +180,7 @@ class ChannelRepository(
     /** Channels of [category] in list order (ids only), for zapping and positions. */
     // With the setting on, the browsing lists show one row per channel (repeats play as extra sources): zapping skips the repeats too.
     private suspend fun orderedIds(playlistId: Long, category: Category): List<Long> {
-        val fold = repeatsAsSources.first() && (category == Category.All || category is Category.Group)
+        val fold = repeatsAsSources.first() && foldsRepeats(category)
         return db.channels().idsRaw(ChannelQuery.select(playlistId, category, sortFor(category), columns = "c.id", foldRepeats = fold))
     }
 
@@ -282,7 +290,7 @@ class ChannelRepository(
         when (category) {
             Category.Favorites -> orderedKeys.forEachIndexed { i, k -> db.favorites().setPosition(playlistId, k, i) }
             is Category.Custom -> orderedKeys.forEachIndexed { i, k -> db.organise().setMemberPosition(category.id, k, i) }
-            Category.Recent, Category.AllFavorites, Category.AllRecent, Category.CatchUp -> Unit
+            Category.Recent, Category.AllFavorites, Category.AllChannels, Category.AllRecent, Category.CatchUp -> Unit
             Category.All, is Category.Group -> {
                 // Reuse the list's current sort keys so channels outside this list keep their places.
                 val current = db.channels().listRaw(ChannelQuery.select(playlistId, category, ChannelSort.MANUAL, includeHidden = true))
@@ -414,12 +422,43 @@ class ChannelRepository(
         .map { sources -> sources.map { Triple(it.id, it.activeGeneration, it.timeOffsetMin) }.hashCode().toLong() }
         .distinctUntilChanged()
 
-    private val sportsFinder = SportsFinder(db, clock) { guideVersion().first() }
+    /** What Sports and Radar found holds for this guide and these visible channels: hiding a group or a kids profile starts over. */
+    private suspend fun foundVersion(playlistId: Long): Long = guideVersion().first() * 31 + db.channels().visibleStamp(playlistId)
+
+    private val sportsFinder = SportsFinder(db, clock, ::foundVersion)
 
     /** Sport on now and in the next 12 hours on the playlist's visible channels, from its guide. */
     suspend fun sports(playlistId: Long): SportsNow = sportsFinder.find(playlistId)
 
-    private val radarFinder = RadarFinder(db, clock)
+    /** Sports and Radar as last found, at once (null: not loaded yet); their screens then bring them up to date. */
+    fun sportsPeek(playlistId: Long): SportsNow? = sportsFinder.peek(playlistId)
+    fun radarPeek(playlistId: Long): RadarNow? = radarFinder.peek(playlistId)
+
+    /**
+     * Sports and Radar loaded in the background, from the guide on the device (no network), so their screens open at
+     * once (a user: "they always load when I open them"). Each keeps what it found for a few minutes.
+     */
+    suspend fun warmSportsAndRadar(playlistId: Long, sports: Boolean, radar: Boolean) {
+        // The owner: this must never make Dayi Player lag. One at a time (a second ask while one runs is dropped), on one
+        // thread of background priority (the picture, the remote and scrolling come first), and a no-op while the last
+        // result is fresh.
+        if (!warming.tryLock()) return
+        try {
+            runCatching { if (sports) sportsFinder.find(playlistId, warmThread) }
+            runCatching { if (radar) radarFinder.find(playlistId, warmThread) }
+        } finally {
+            warming.unlock()
+        }
+    }
+
+    private val warming = kotlinx.coroutines.sync.Mutex()
+    private val warmThread by lazy {
+        java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+            Thread({ runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) }; r.run() }, "sports-radar-warm").apply { isDaemon = true }
+        }.asCoroutineDispatcher()
+    }
+
+    private val radarFinder = RadarFinder(db, clock, ::foundVersion)
 
     /** Radar (GitHub #77): what just started and what starts soon on the playlist's visible channels, of one [kind] or all. */
     suspend fun radar(playlistId: Long, kind: app.dayiplayer.core.match.ProgrammeKind?): RadarNow = radarFinder.find(playlistId, kind)
@@ -443,10 +482,14 @@ class ChannelRepository(
      * channel part already found with [searchChannels] (the screen shows those first).
      */
     /** [others]: the other enabled playlists, searched after [playlistId] (Reddit, n8th8n: live TV in one, films in another). */
-    suspend fun search(playlistId: Long, text: String, favoritesFirst: Boolean = false, channels: List<ChannelEntity>? = null, others: List<Long> = emptyList()): SearchResult {
+    /** [details] (discussion #176): the guide's descriptions too, for searches of 3 letters or more. */
+    suspend fun search(
+        playlistId: Long, text: String, favoritesFirst: Boolean = false, channels: List<ChannelEntity>? = null, others: List<Long> = emptyList(),
+        details: Boolean = false,
+    ): SearchResult {
         if (ftsQuery(text) == null) return SearchResult(emptyList(), emptyList())
         val found = channels ?: (listOf(playlistId) + others).flatMap { searchChannels(it, text, favoritesFirst) }
-        return SearchResult(found, emptyList()).withProgrammes(listOf(playlistId) + others, text)
+        return SearchResult(found, emptyList()).withProgrammes(listOf(playlistId) + others, text, details)
     }
 
     /** The channel part of [search]: an index lookup, quick on any list; the search screen shows it before the guide's part (GitHub #52). */
@@ -469,14 +512,14 @@ class ChannelRepository(
     }
 
     /** The guide's part of [search]: programmes on now, later this week, and in the archive. */
-    private suspend fun SearchResult.withProgrammes(playlistIds: List<Long>, text: String): SearchResult {
+    private suspend fun SearchResult.withProgrammes(playlistIds: List<Long>, text: String, details: Boolean = false): SearchResult {
         val now = clock()
         val q = text.trim()
         val soon = now + 3 * 3_600_000L
         val day = 86_400_000L
         // One pass over the guide, nearest to now first: three passes took 15 s on a TV with big guides (GitHub #52), and
         // the past part took the week's oldest airings, so the latest could be left out.
-        val found = db.epg().searchProgrammes(SearchText.glob(q), now - 7 * day, now + 7 * day, now, limit = 400)
+        val found = db.epg().searchProgrammes(SearchText.glob(q), now - 7 * day, now + 7 * day, now, limit = 400, details = details && q.length >= 3)
         val programmes = found.filter { it.stopMs > now && it.startMs < soon }.sortedBy { it.startMs }.take(60)
         val later = found.filter { it.startMs >= soon }.sortedBy { it.startMs }.take(60)
         val past = found.filter { it.stopMs <= now }
