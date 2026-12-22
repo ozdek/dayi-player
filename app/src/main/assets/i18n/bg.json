@@ -1099,5 +1099,6 @@
 "Rear speakers (%d%% of front level)": "Задни говорители (%d%% от нивото на предните)",
 "Show Radar": "Показване на Радар",
 "Restart a channel stuck loading after": "Рестартиране на канал, заседнал в зареждане, след",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Това видео е HDR, но телевизорът ви не поддържа HDR: цветовете може да изглеждат грешни. Опитайте HD версията на канала."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Това видео е HDR, но телевизорът ви не поддържа HDR: цветовете може да изглеждат грешни. Опитайте HD версията на канала.",
+"This channel's sound can't be played on this device: playing without it": "Звукът на този канал не може да се възпроизведе на това устройство: пуска се без него"
 }

@@ -1099,5 +1099,6 @@
 "Rear speakers (%d%% of front level)": "Hátsó hangszórók (az elsők szintjének %d%%-a)",
 "Show Radar": "Radar megjelenítése",
 "Restart a channel stuck loading after": "Betöltésnél elakadt csatorna újraindítása ennyi után",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Ez a videó HDR, de a tévéje nem támogatja a HDR-t: a színek hibásnak tűnhetnek. Próbálja a csatorna HD változatát."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Ez a videó HDR, de a tévéje nem támogatja a HDR-t: a színek hibásnak tűnhetnek. Próbálja a csatorna HD változatát.",
+"This channel's sound can't be played on this device: playing without it": "A csatorna hangja ezen az eszközön nem játszható le: hang nélkül megy"
 }

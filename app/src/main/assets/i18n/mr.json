@@ -1097,5 +1097,6 @@
 "Rear speakers (%d%% of front level)": "मागील स्पीकर (पुढील पातळीच्या %d%%)",
 "Show Radar": "रडार दाखवा",
 "Restart a channel stuck loading after": "लोड होताना अडकलेले चॅनेल पुन्हा सुरू करा, इतक्या वेळाने",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "हा व्हिडिओ HDR आहे, पण तुमचा टीव्ही HDR ला सपोर्ट करत नाही: रंग चुकीचे दिसू शकतात. चॅनेलची HD आवृत्ती वापरून पहा."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "हा व्हिडिओ HDR आहे, पण तुमचा टीव्ही HDR ला सपोर्ट करत नाही: रंग चुकीचे दिसू शकतात. चॅनेलची HD आवृत्ती वापरून पहा.",
+"This channel's sound can't be played on this device: playing without it": "या चॅनेलचा आवाज या डिव्हाइसवर वाजू शकत नाही: आवाजाशिवाय चालू आहे"
 }

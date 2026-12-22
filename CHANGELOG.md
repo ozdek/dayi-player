@@ -2,6 +2,30 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+Fixes from upstream Tiviate 0.9.9 to 0.9.17, fitted to Dayi Player.
+
+### Fixed
+- **Archive (catch-up) going back to the start after a jump or a reconnect**: an Xtream or Flussonic archive that arrives as one .ts stream can't seek. It is now opened again from the new place, and the bar keeps the right time. Archives sent as a short list that grows while it plays no longer get stuck after a jump. With ExoPlayer; libVLC seeks by its own means.
+- **Archives that never played**: links that answer like live TV but start at the programme are recognised as the archive, a link that loads its list and then never plays gives way to the next kind, and more kinds of links are tried (Xtream as `.m3u8` and `timeshift.php`, `/TVOD/` on Huawei/ZTE servers).
+- **Record is no longer offered while an archive plays** (it recorded the live channel). The Archive tile shows in fullscreen on phones too.
+- **Stalker portals where channels didn't play**: each channel now plays its own link unless the portal asks for a new one; if the first choice fails the other is tried, and the portal is remembered while the app runs. The portal is told every 2 minutes that the box is still there, which some portals need to keep a stream going. With both engines.
+- **Stalker portals' own TV guide**: a portal playlist without a guide link fills the TV guide from the portal.
+- **"Another player" did nothing on Stalker channels**: the portal's real link is now handed over.
+- **DVB subtitles showed nothing**: subtitles sent as pictures now show. The subtitle list follows the channel's tracks as they change, and a subtitle picked on a channel stays when another setting changes.
+- **Live FLV channels without sound** whose header leaves the sound out now play with it.
+- **Pluto TV channels stalling after a few minutes**: each channel starts a session of its own.
+- **Rewind live TV used too much memory** and could close the app on small boxes.
+- **Recordings on FAT32 drives stopped at 4 GB**: there a recording is now kept as a folder of parts that plays as one. On other drives recordings stay one file.
+- **Continue watching dropped series** when the provider was slow to name the next episode; the card now stays and opens the series, and the next episode is remembered after a restart.
+- **Numbers after the programme times in the TV guide** (the provider's own ids) are gone; real episode numbers still show.
+- **The names editor** finds prefixes and suffixes whatever the spaces around their signs, also with "Tidier channel names" on.
+- **M3U links with the provider's login in them**: the account's expiry date shows in Settings → Playlists, and the provider's own guide is used when the playlist names none.
+- **Car screens**: Back opens the TV guide on screens that never turn upright, and a shaky tap opens a player tile instead of scrolling the row.
+- **Left in Settings → TV guide** goes back to the sections. **Panel transparency** reaches the TV guide shown over the video.
+- A channel whose sound no decoder can play now says so. Reports name a stuck live list in words and say how far each decoder got.
+
 ## 0.9.70 — 2026-12-21
 
 ### Fixed

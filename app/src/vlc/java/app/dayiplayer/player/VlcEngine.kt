@@ -131,12 +131,23 @@ class VlcEngine(
     }
     private var describesLeft = 0
 
+    /** When the portal was last told that the box is still here. */
+    private var stillHereAtMs = 0L
+
+    private fun isPortal(url: String) = url.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://")
+
     private val tick = object : Runnable {
         override fun run() {
             describeUntilKnown()
             if (request != null) attachIfOnScreen() // sound that played on in the background gets its picture back
             if (request != null && pausedAtMs == null) {
                 reconnector.onSample(SystemClock.elapsedRealtime(), _state.value.isPlaying, _state.value.isBuffering, timeMs)
+                // A portal channel: the box's "still here" every 2 minutes while it plays (the same as for ExoPlayer).
+                val playing = request?.url
+                if (playing != null && isPortal(playing) && _state.value.isPlaying && SystemClock.elapsedRealtime() - stillHereAtMs >= 120_000) {
+                    stillHereAtMs = SystemClock.elapsedRealtime()
+                    scope.launch(Dispatchers.IO) { runCatching { app.dayiplayer.data.stalker.StalkerLinks.stillHere(playing) } }
+                }
             }
             main.postDelayed(this, 1_000)
         }
@@ -161,7 +172,11 @@ class VlcEngine(
             MediaPlayer.Event.Paused -> _state.update { it.copy(isPlaying = false) }
             MediaPlayer.Event.EncounteredError -> {
                 app.dayiplayer.data.EventLog.note("Player", "libVLC error on ${app.dayiplayer.data.Logs.archiveForm(r.url)}")
-                if (pausedAtMs == null) reconnector.onIssue(if (r.played) PlaybackIssue.NO_CONNECTION else PlaybackIssue.UNKNOWN, "libVLC error", played = r.played)
+                // A portal's link that never played: its other kind of link, once (libVLC gives no HTTP code to go by).
+                if (!r.played && pausedAtMs == null && isPortal(r.url) && app.dayiplayer.data.stalker.StalkerLinks.failed(r.url)) {
+                    app.dayiplayer.data.EventLog.note("Stalker", "the link failed (libVLC): trying the other one")
+                    startCurrent()
+                } else if (pausedAtMs == null) reconnector.onIssue(if (r.played) PlaybackIssue.NO_CONNECTION else PlaybackIssue.UNKNOWN, "libVLC error", played = r.played)
             }
             MediaPlayer.Event.EndReached -> {
                 // Live TV never "ends": the provider closed the connection, so reconnect instead of freezing.
@@ -183,6 +198,7 @@ class VlcEngine(
             app.dayiplayer.data.EventLog.note("Player", "Playing ${app.dayiplayer.data.Logs.archiveForm(r.url)} (libVLC)")
             val film = seekable && lengthMs > 0 && archiveSpan == null
             request = r.copy(played = true, film = film)
+            if (isPortal(r.url)) app.dayiplayer.data.stalker.StalkerLinks.played(r.url)
         }
         if (rate != 1f) ctl.post { player.setRate(rate) }
         _state.update { it.copy(isPlaying = true, isBuffering = false, error = null, issue = null, retrying = 0, notice = null) }
@@ -226,7 +242,7 @@ class VlcEngine(
         val live = !seekable || length <= 0
         val windowMs = if (live) 0L else length
         // No length at all cannot be told from a short window: only a seekable stream's length is judged.
-        if (live || !archiveIgnored(r.url, archiveLive, false, windowMs, span.first, span.second, System.currentTimeMillis())) return
+        if (live || !archiveIgnored(r.url, archiveLive, false, windowMs, androidx.media3.common.C.TIME_UNSET, span.first, span.second, System.currentTimeMillis())) return
         val next = r.alternatives.firstOrNull()
         app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(r.url)}: the server sent live TV, not the archive (libVLC)")
         if (next != null) {
@@ -263,7 +279,7 @@ class VlcEngine(
         attachIfOnScreen()
         main.removeCallbacks(retryRunnable)
         reconnector.onStarted()
-        val stalker = r.url.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://")
+        val stalker = isPortal(r.url)
         if (stalker) {
             // A portal channel's link is asked for at every (re)connect, off the main thread.
             val started = startCount

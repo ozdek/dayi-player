@@ -167,7 +167,7 @@ class PlayerController(
         get() {
             engineOrNull?.let { return it }
             if (Looper.myLooper() == Looper.getMainLooper()) {
-                return SwitchableEngine(context, http, settings).also { engineOrNull = it; it.onEnded = ::archiveEnded; it.onGiveUp = ::failover; it.onArchiveIgnored = ::archiveIgnored }
+                return SwitchableEngine(context, http, settings).also { engineOrNull = it; it.onEnded = ::archiveEnded; it.onGiveUp = ::failover; it.onArchiveIgnored = ::archiveIgnored; it.onNotice = { text -> notices.tryEmit(text) } }
             }
             val created = java.util.concurrent.CompletableFuture<SwitchableEngine>()
             Handler(Looper.getMainLooper()).post { created.complete(engine) }
@@ -348,6 +348,9 @@ class PlayerController(
         // The bar measures the programme the guide announced, not the window the provider served.
         engine.archiveSpan = startMs to stopMs
         engine.archiveLive = channel.streamUrl
+        engine.archiveFrom = { from ->
+            Catchup.urls(type, channel.catchupSource, channel.streamUrl, from, stopMs, System.currentTimeMillis(), serverZone ?: Catchup.UTC, local = serverZone ?: java.util.TimeZone.getDefault())
+        }
         _playingFrom.value = null
         vodActive = false
         catchupUserAgent = playlist?.userAgent

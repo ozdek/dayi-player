@@ -1097,5 +1097,6 @@
 "Rear speakers (%d%% of front level)": "Aizmugurējie skaļruņi (%d %% no priekšējo līmeņa)",
 "Show Radar": "Rādīt Radaru",
 "Restart a channel stuck loading after": "Restartēt ielādē iestrēgušu kanālu pēc",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Šis video ir HDR, bet jūsu televizors neatbalsta HDR: krāsas var izskatīties nepareizi. Izmēģiniet kanāla HD versiju."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Šis video ir HDR, bet jūsu televizors neatbalsta HDR: krāsas var izskatīties nepareizi. Izmēģiniet kanāla HD versiju.",
+"This channel's sound can't be played on this device: playing without it": "Šī kanāla skaņu šajā ierīcē nevar atskaņot: rāda bez skaņas"
 }

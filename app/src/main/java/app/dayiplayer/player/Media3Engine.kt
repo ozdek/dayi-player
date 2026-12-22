@@ -100,6 +100,10 @@ class Media3Engine(
     /** The channel's tracks as last written to the log: each change once (a report shows what played). */
     private var tracksNoted: String? = null
     private var hdrNoted: String? = null
+    /** When the portal was last told that the box is still here (see StalkerLinks.stillHere). */
+    private var stillHereAtMs = 0L
+    /** A Pluto TV session of this playback's own (see [withOwnPlutoSession]). */
+    @Volatile private var plutoSid = java.util.UUID.randomUUID().toString()
     /** Rewind live TV (Settings → Playback): the buffer on the device, and which link it holds (or couldn't). */
     private var liveBuffer: LiveBuffer? = null
     private var bufferedLink: String? = null
@@ -138,11 +142,13 @@ class Media3Engine(
     /** English channels: once per channel, show an English (or unlabelled) subtitle track if the stream has one. */
     private fun englishChannelSubtitles(tracks: Tracks) {
         val audio = tracks.selectedFormat(C.TRACK_TYPE_AUDIO) ?: return
-        subtitlesChecked = true
-        if (!autoSubtitles(audio.language, settings.englishSubtitles, settings.subtitlesForAll)) return
-        // Closed captions only when chosen: they would otherwise cover every US channel that carries them.
+        // Closed captions are injected into every TS stream (see EXTRACTORS) and only shown when chosen:
+        // while they are the only text tracks, the stream's own subtitles may still be on their way, so decide again.
         val texts = tracks.groups.filter { it.type == C.TRACK_TYPE_TEXT }
             .flatMap { g -> (0 until g.length).filter { g.isTrackSupported(it) && !isClosedCaptions(g.getTrackFormat(it)) }.map { g to it } }
+        if (texts.isEmpty() && tracks.groups.any { it.type == C.TRACK_TYPE_TEXT }) return
+        subtitlesChecked = true
+        if (!autoSubtitles(audio.language, settings.englishSubtitles, settings.subtitlesForAll)) return
         val pick = pickSubtitle(texts.map { (g, i) -> g.getTrackFormat(i).language }) ?: return
         val (group, index) = texts[pick]
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
@@ -203,7 +209,30 @@ class Media3Engine(
                 val buffering = p.playbackState == Player.STATE_BUFFERING
                 // Logged: these restarts were silent, and a loop of them (report #234) left nothing to go on.
                 if (reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, buffering, p.currentPosition)) {
-                    app.dayiplayer.data.EventLog.note("Player", if (buffering) "Stuck loading for 20 s (retry ${reconnector.attempt})" else "Picture stuck for 10 s (retry ${reconnector.attempt})")
+                    val r = request
+                    if (r != null && archiveSpan != null && !r.played && r.alternatives.isNotEmpty()) {
+                        // GitHub #105 (iLook): archive-…m3u8 answered with a list that then never loaded, and only that link was
+                        // tried again; timeshift_rel-… worked. An archive link that never started gives way to the next form.
+                        main.removeCallbacks(retryRunnable)
+                        reconnector.reset()
+                        val next = r.alternatives.first()
+                        app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(r.url)} never started; next: ${app.dayiplayer.data.Logs.archiveForm(next)}")
+                        _state.update { it.copy(retrying = 0, notice = null) }
+                        request = r.copy(url = next, originalUrl = next, forcedMime = null, alternatives = r.alternatives.drop(1))
+                        forgetArchiveForm()
+                        startCurrent()
+                    } else {
+                        app.dayiplayer.data.EventLog.note("Player", (if (buffering) "Stuck loading for ${settings.stuckRestartSec} s (retry ${reconnector.attempt}, ${p.totalBufferedDuration} ms buffered)" else "Picture stuck for 10 s (retry ${reconnector.attempt})") + "; " + decoderCounts(p))
+                    }
+                }
+                // A portal channel: the box's "still here" every 2 minutes while it plays, as a MAG box does; some portals end
+                // the stream after a few minutes without it.
+                val playing = request?.url
+                if (playing != null && p.isPlaying && playing.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://") &&
+                    SystemClock.elapsedRealtime() - stillHereAtMs >= 120_000
+                ) {
+                    stillHereAtMs = SystemClock.elapsedRealtime()
+                    Thread { runCatching { app.dayiplayer.data.stalker.StalkerLinks.stillHere(playing) } }.start()
                 }
                 // Tunnelled video shows frames the app can't check for a frozen picture; a software decoder in use has nothing to fall back to.
                 val video = p.videoFormat
@@ -230,7 +259,10 @@ class Media3Engine(
     }
 
     private val listener = object : Player.Listener {
-        override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) = checkArchiveWindow(timeline)
+        override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) {
+            noteArchiveSeekable(timeline)
+            checkArchiveWindow(timeline)
+        }
 
         override fun onPlaybackStateChanged(playbackState: Int) {
             _state.update { it.copy(isBuffering = playbackState == Player.STATE_BUFFERING || handingOver || decoderRetryPending) }
@@ -260,6 +292,7 @@ class Media3Engine(
                         app.dayiplayer.data.EventLog.note("Player", "Started in ${"%.1f".format(Locale.US, (SystemClock.elapsedRealtime() - startedAtMs) / 1000.0)} s")
                         val film = player.isCurrentMediaItemSeekable && !player.isCurrentMediaItemLive && player.duration != C.TIME_UNSET
                         request = it.copy(played = true, film = film)
+                        if (it.url.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://")) app.dayiplayer.data.stalker.StalkerLinks.played(it.url)
                     }
                 }
             }
@@ -319,6 +352,8 @@ class Media3Engine(
 
         override fun onTracksChanged(tracks: Tracks) {
             noteIcy(tracks)
+            // A track switch is asynchronous: the pickers redraw when the list they chose from finally changed.
+            _state.update { it.copy(tracksVersion = it.tracksVersion + 1) }
             if (!audioChecked && restoreAudio()) Unit else if (settings.preferSurround && !surroundChecked) preferSurround(tracks)
             if (!subtitlesChecked && !restoreSubtitles()) englishChannelSubtitles(tracks)
             if (!tracks.isEmpty) describeTracks(tracks).takeIf { it != tracksNoted }?.let { tracksNoted = it; app.dayiplayer.data.EventLog.note("Player", "Tracks: $it") }
@@ -356,18 +391,30 @@ class Media3Engine(
     /**
      * "For all channels" choices: the preferred audio language, and subtitles on (with a language)
      * or off. Per-channel picks are overrides that a channel change clears again.
+     * [textDefaultChanged]: this call follows a change of the "for all channels" subtitle choice, which may overrule a channel's own pick.
      */
-    private fun applyPreferences(s: AppSettings, keepOverrides: Boolean = false) {
-        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+    private fun applyPreferences(s: AppSettings, keepOverrides: Boolean = false, textDefaultChanged: Boolean = false) {
+        val builder = player.trackSelectionParameters.buildUpon()
             .apply { if (!keepOverrides) clearOverrides() }
             .setPreferredAudioLanguages(*listOfNotNull(s.preferredAudioLanguage).toTypedArray())
-            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !s.subtitlesForAll)
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, silentAudio)
             .setPreferredTextLanguages(*listOfNotNull(s.preferredTextLanguage.takeIf { s.subtitlesForAll }).toTypedArray())
             .setSelectUndeterminedTextLanguage(s.subtitlesForAll)
             // Highest quality by default; "automatic" lets the stream drop to a lower one on a slow connection.
             .setForceHighestSupportedBitrate(s.highestQuality)
-            .build()
+        // A channel's own subtitle choice (on or off) is in force while it plays: changing an unrelated
+        // preference (audio language, quality) must not turn it back off or on.
+        val ownPick = keepOverrides && !textDefaultChanged && request?.channelKey?.let { textPicks.containsKey(it) } == true
+        if (!ownPick) {
+            builder.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !s.subtitlesForAll)
+            // The new default overrules the old pick; a stale override or remembered pick would win it back.
+            if (textDefaultChanged) {
+                builder.clearOverridesOfType(C.TRACK_TYPE_TEXT)
+                // The "all channels" choice overrules every channel's remembered pick, not just the one playing.
+                textPicks.clear()
+            }
+        }
+        player.trackSelectionParameters = builder.build()
     }
 
     // Hardware tunneling bypasses PCM processing, so it is off while the stereo upmix is on (the setting itself is kept).
@@ -417,6 +464,16 @@ class Media3Engine(
                         return shiftAudioClock(super.getCurrentPositionUs(sourceEnded), audioOffsetUs)
                     }
                 }
+            }
+
+            // GitHub #172: DVB subtitles (pictures, in MPEG-TS) reach the text renderer undecoded, and nothing was drawn.
+            // Legacy decoding hands them to Media3's own DVB decoder; other subtitles take the same path as before.
+            // Found by rodvieirasilva (PR #136).
+            override fun buildTextRenderers(
+                context: Context, output: androidx.media3.exoplayer.text.TextOutput, outputLooper: android.os.Looper,
+                extensionRendererMode: Int, out: java.util.ArrayList<androidx.media3.exoplayer.Renderer>,
+            ) {
+                out.add(androidx.media3.exoplayer.text.TextRenderer(output, outputLooper).apply { experimentalSetLegacyDecodingEnabled(true) })
             }
         }
             .setEnableDecoderFallback(true)
@@ -497,6 +554,7 @@ class Media3Engine(
             newSettings.subtitlesForAll != settings.subtitlesForAll ||
             newSettings.preferredTextLanguage != settings.preferredTextLanguage ||
             newSettings.highestQuality != settings.highestQuality
+        val subtitlesForAllChanged = newSettings.subtitlesForAll != settings.subtitlesForAll
         audioOffsetUs = newSettings.audioOffsetMs * 1_000L
         watchdog.bufferingLimitMs = newSettings.stuckRestartSec * 1_000L
         rearSpeakerPercent = newSettings.rearSpeakerPercent
@@ -504,7 +562,7 @@ class Media3Engine(
         player.videoChangeFrameRateStrategy = frameRateStrategy(newSettings)
         if (!needsRebuild) {
             // Keeps this channel's own picks: a subtitle chosen "for all channels" reset its sound track to the first (GitHub #137).
-            if (prefsChanged) applyPreferences(newSettings, keepOverrides = true)
+            if (prefsChanged) applyPreferences(newSettings, keepOverrides = true, textDefaultChanged = subtitlesForAllChanged)
             return
         }
         player.removeListener(listener)
@@ -512,6 +570,11 @@ class Media3Engine(
         player = buildPlayer(newSettings)
         applyPreferences(newSettings)
         boundView?.player = player
+        // A new player starts with no tracks listed: put the channel's own audio/subtitle picks back as they arrive.
+        audioChecked = false
+        surroundChecked = false
+        subtitlesChecked = false
+        tracksNoted = null
         if (request != null) startCurrent(keepPlace = true)
     }
 
@@ -521,6 +584,7 @@ class Media3Engine(
     ) {
         main.removeCallbacks(retryRunnable)
         silentAudio = false
+        plutoSid = java.util.UUID.randomUUID().toString()
         request = Request(
             workingUrl[channelKey]?.takeIf { StreamFallback.otherFormat(it) == url } ?: url, headers, userAgent, channelKey,
             originalUrl = url, startAtMs = startAtMs, drm = drm, manifestMime = manifestMime, alternatives = alternatives, subtitle = subtitle,
@@ -538,6 +602,7 @@ class Media3Engine(
         reconnector.quick = quick
         pausedAtMs = null
         rewound = false
+        forgetArchiveForm()
         applyPreferences(settings) // a new channel starts from the "for all channels" choices
         surroundChecked = false
         audioChecked = false
@@ -561,6 +626,10 @@ class Media3Engine(
 
     private fun startCurrent(keepPlace: Boolean = false) {
         val r = request ?: return
+        // An archive that can't seek would start over (Media3 plays such a stream from its start): it reopens at its place.
+        if (keepPlace && archiveUnseekable && player.playbackState != Player.STATE_ENDED) {
+            archiveLinkAt(r, archiveOffsetMs + player.currentPosition)?.let { request = it; return startCurrent() }
+        }
         handingOver = false
         // A film reconnecting mid-way carries on where it was (at its end it starts again, as before).
         val place = if (keepPlace && isFilm() && player.playbackState != Player.STATE_ENDED) player.currentPosition
@@ -591,7 +660,10 @@ class Media3Engine(
         val dataSource = androidx.media3.datasource.ResolvingDataSource.Factory(androidx.media3.datasource.DefaultDataSource.Factory(context, network)) { spec ->
             val proxied = UdpProxy.rewrite(spec.uri.toString(), settings.udpProxy)
             if (proxied != spec.uri.toString()) spec.withUri(android.net.Uri.parse(proxied))
-            else if (spec.uri.scheme != app.dayiplayer.data.stalker.StalkerLinks.SCHEME) spec
+            else if (spec.uri.scheme != app.dayiplayer.data.stalker.StalkerLinks.SCHEME) {
+                val own = withOwnPlutoSession(spec.uri.toString(), plutoSid)
+                if (own == spec.uri.toString()) spec else spec.withUri(android.net.Uri.parse(own))
+            }
             else spec.withUri(android.net.Uri.parse(app.dayiplayer.data.stalker.StalkerLinks.resolve(spec.uri.toString()) ?: throw java.io.IOException("The portal gave no link for this channel")))
                 .withAdditionalHeaders(app.dayiplayer.data.stalker.StalkerLinks.headers(spec.uri.toString()))
         }
@@ -616,7 +688,7 @@ class Media3Engine(
             }
             .build()
         val live = archiveSpan == null && !r.channelKey.startsWith(VOD_KEY) && StreamType.lengthIsMadeUp(r.url)
-        val factory = DefaultMediaSourceFactory(if (live) androidx.media3.datasource.DataSource.Factory { LengthUnknown(dataSource.createDataSource()) } else dataSource, if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS)
+        val factory = DefaultMediaSourceFactory(if (live) androidx.media3.datasource.DataSource.Factory { LengthUnknown(dataSource.createDataSource()) } else dataSource, FlvFixingExtractors(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS))
         r.drm?.let { spec -> val manager = DrmSupport.sessionManager(spec, network); factory.setDrmSessionManagerProvider { manager } }
         // A kind of link this build has no player part for (rtsp://, Smooth Streaming): the error card, not a crash (report #132).
         val source = try {
@@ -726,16 +798,38 @@ class Media3Engine(
         boundView?.player = player
     }
 
+    /** For the log: how much each decoder took in and gave out, which shows which one a stall is in (upstream report 318). */
+    private fun decoderCounts(p: ExoPlayer): String {
+        fun of(name: String, c: androidx.media3.exoplayer.DecoderCounters?) =
+            c?.let { it.ensureUpdated(); "$name ${it.queuedInputBufferCount} in, ${it.renderedOutputBufferCount} out" } ?: "$name no decoder"
+        return of("picture", p.videoDecoderCounters) + ", " + of("sound", p.audioDecoderCounters)
+    }
+
     /** A new player with the decoders chosen now, carrying on where the stream was. */
     private fun rebuildAndResume() {
         val place = player.currentPosition.takeIf { isFilm() && player.playbackState != Player.STATE_ENDED }
         rebuildPlayer()
+        // The new player lists no tracks yet: the channel's own sound and subtitle picks go back as they arrive.
+        audioChecked = false
+        surroundChecked = false
+        subtitlesChecked = false
+        tracksNoted = null
         if (place != null) player.seekTo(place) // startCurrent reads a film's place from the player, and the new one knows none
         startCurrent(keepPlace = true)
     }
 
     private fun handleError(error: PlaybackException) {
         val r = request ?: return
+        // A portal's link refused before it played (report 305: create_link's answered 404 every time): the channel's own
+        // link, or back to create_link's, once each.
+        val refused = httpStatus(error)
+        if (!r.played && refused != null && refused in 400..599 && r.url.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://") &&
+            app.dayiplayer.data.stalker.StalkerLinks.failed(r.url)
+        ) {
+            app.dayiplayer.data.EventLog.note("Stalker", "the link failed (HTTP $refused): trying the other one")
+            startCurrent(keepPlace = true)
+            return
+        }
         when {
             audioDecoderFailed(error) && !softwareAudio && !settings.preferSoftwareAudio -> {
                 // GitHub #88 (Fire TV Stick 4K Max): MPEG Layer 2 sound that the box's decoder can't take. The same
@@ -749,6 +843,7 @@ class Media3Engine(
                 // The software decoder could not open the sound either: a picture without sound beats no picture.
                 silentAudio = true
                 app.dayiplayer.data.EventLog.note("Player", "No decoder can play this sound (${(error as androidx.media3.exoplayer.ExoPlaybackException).rendererFormat?.sampleMimeType}): playing without sound")
+                onNotice?.invoke("This channel's sound can't be played on this device: playing without it")
                 rebuildAndResume()
                 return
             }
@@ -785,6 +880,7 @@ class Media3Engine(
         if (next != null && !r.played && StreamFallback.nextFormWorthTrying(issue)) {
             app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(r.url)} failed (${status?.let { "HTTP $it" } ?: error.errorCodeName}); next: ${app.dayiplayer.data.Logs.archiveForm(next)}")
             request = r.copy(url = next, originalUrl = next, forcedMime = null, alternatives = r.alternatives.drop(1))
+            forgetArchiveForm()
             startCurrent()
             return
         }
@@ -797,6 +893,7 @@ class Media3Engine(
             // Logged here too: a report showed only the other form's failure, never why the channel's own link failed.
             app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(r.url)} failed (${status?.let { "HTTP $it" } ?: error.errorCodeName}); trying ${app.dayiplayer.data.Logs.archiveForm(other)}")
             request = r.copy(url = other, forcedMime = null, triedOtherFormat = true)
+            forgetArchiveForm()
             workingUrl[r.channelKey] = other // kept only if it plays (cleared below on a second failure)
             startCurrent()
             return
@@ -809,7 +906,14 @@ class Media3Engine(
         // The deepest cause says where it failed ("Failed to connect to host:port"): a report alone showed no more than the code.
         // No message: the full class name and where it was thrown, which a shrunk build's mapping can look up ("l" alone, in
         // reports 239–289, and a bare IllegalArgumentException starting films, report 280, couldn't be).
-        val cause = generateSequence(error.cause) { it.cause }.lastOrNull()?.let { " — " + app.dayiplayer.data.Logs.clean(it.message ?: "${it.javaClass.name} at ${it.stackTrace.firstOrNull()}") }.orEmpty()
+        // Report 324: shrinking gave Media3's "stuck list" the name of an unrelated class; these say what happened in words.
+        val cause = generateSequence(error.cause) { it.cause }.lastOrNull()?.let {
+            " — " + when (it) {
+                is androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker.PlaylistStuckException -> "the live list stopped updating"
+                is androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker.PlaylistResetException -> "the live list started over"
+                else -> app.dayiplayer.data.Logs.clean(it.message ?: "${it.javaClass.name} at ${it.stackTrace.firstOrNull()}")
+            }
+        }.orEmpty()
         val what = "${app.dayiplayer.data.Logs.archiveForm(r.url)}: ${status?.let { "HTTP $it" } ?: error.errorCodeName} (${issue.name}), played=${r.played}$cause"
         // A stream Dayi Player can't decode is Dayi Player's to fix; dead channels and busy accounts are the provider's.
         if (issue == PlaybackIssue.UNSUPPORTED_FORMAT) app.dayiplayer.data.EventLog.problem("Player", what) else app.dayiplayer.data.EventLog.note("Player", what)
@@ -874,8 +978,99 @@ class Media3Engine(
     /** The channel's live link while an archive plays: an archive form that is this link plus a query can be ignored. */
     @Volatile var archiveLive: String? = null
 
+    /**
+     * The same archive from a later start (epoch ms), as the caller's list of forms: a stream that can't seek (an Xtream or
+     * Flussonic .ts archive) reopens at the place instead, since Media3 sends a seek in it back to its start (GitHub #105).
+     */
+    @Volatile var archiveFrom: ((startMs: Long) -> List<String>)? = null
+
+    /** How far into the programme the archive link playing starts (it was reopened there). */
+    private var archiveOffsetMs = 0L
+
+    /** The archive playing can't seek (its timeline says so): jumps and reconnects reopen it at the place. */
+    private var archiveUnseekable = false
+
+    /**
+     * Report 325: the archive comes as a live-style list that holds only what has played so far of a timeshift from the
+     * programme (?utc=, EDEM-style servers): a jump past its end reopens the link there, as for a stream that can't seek.
+     */
+    private var archiveGrowing = false
+
+    /** Another archive link (or another channel) starts: what was found about the last one doesn't hold for it. */
+    private fun forgetArchiveForm() {
+        archiveOffsetMs = 0
+        archiveUnseekable = false
+        archiveGrowing = false
+        main.removeCallbacks(reopenRunnable)
+        reopenAt = null
+    }
+
+    /** The archive link in use starts part way into the programme: another engine has to start from the caller's own link. */
+    internal val archiveReopened: Boolean get() = archiveSpan != null && archiveOffsetMs > 0
+
+    private fun noteArchiveSeekable(timeline: androidx.media3.common.Timeline) {
+        if (archiveSpan == null || archiveUnseekable || timeline.isEmpty) return
+        val w = timeline.getWindow(player.currentMediaItemIndex.coerceIn(0, timeline.windowCount - 1), androidx.media3.common.Timeline.Window())
+        if (w.isPlaceholder) return
+        if (w.isLive && w.isSeekable) {
+            if (!archiveGrowing) app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(request?.url.orEmpty())} is a growing list: a jump past its end reopens the archive there")
+            archiveGrowing = true
+            return
+        }
+        if (w.isSeekable) return
+        archiveUnseekable = true
+        app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(request?.url.orEmpty())} can't seek: a jump reopens the archive at that place")
+    }
+
+    /**
+     * The archive link of the form playing now, from [targetMs] into the programme; null when there's no list to make it from.
+     * [forwardFromMs]: a jump forward from there, which must not land back before it.
+     */
+    private fun archiveLinkAt(r: Request, targetMs: Long, forwardFromMs: Long? = null): Request? {
+        val span = archiveSpan ?: return null
+        val from = archiveFrom ?: return null
+        fun form(startMs: Long) = runCatching { from(startMs) }.getOrNull()?.let { sameArchiveForm(it, r.alternatives.size) }
+        var start = archiveReopenStart(span.first, span.second, targetMs, minutes = false, forwardFromMs)
+        var link = form(start) ?: return null
+        if (MINUTE_ARCHIVE.containsMatchIn(link)) {
+            start = archiveReopenStart(span.first, span.second, targetMs, minutes = true, forwardFromMs)
+            link = form(start) ?: return null
+        }
+        val url = if (r.url != r.originalUrl) StreamFallback.otherFormat(link) ?: link else link
+        archiveOffsetMs = start - span.first
+        app.dayiplayer.data.EventLog.note("Player", "Archive reopened ${archiveOffsetMs / 1000}s in: ${app.dayiplayer.data.Logs.archiveForm(url)}")
+        return r.copy(url = url, originalUrl = link, archiveChecked = true)
+    }
+
+    /**
+     * How far the archive link playing has got from where it starts: a live-style list that slides on (a timeshift) counts
+     * from its first piece, not from where its window starts now; any other link is its own position.
+     */
+    private fun archiveLinkPositionMs(p: Player): Long {
+        val t = p.currentTimeline
+        if (t.isEmpty) return p.currentPosition
+        val w = t.getWindow(p.currentMediaItemIndex.coerceIn(0, t.windowCount - 1), androidx.media3.common.Timeline.Window())
+        return (if (w.isPlaceholder) 0 else w.positionInFirstPeriodMs.coerceAtLeast(0)) + p.currentPosition
+    }
+
+    /** A jump waiting to reopen the archive (held arrows send several): where it lands, and where the first one began. */
+    private var reopenAt: Pair<Long, Long>? = null
+
+    private val reopenRunnable = Runnable {
+        val (target, began) = reopenAt ?: return@Runnable
+        reopenAt = null
+        val moved = request?.let { archiveLinkAt(it, target, began.takeIf { target > it }) } ?: return@Runnable
+        request = moved
+        reconnector.reset()
+        _state.update { it.copy(isBuffering = true, error = null, issue = null, issueDetail = null) }
+        startCurrent()
+    }
+
     /** The server answered every archive link with live TV (GitHub #31): the caller plays the channel live and says so. */
     var onArchiveIgnored: (() -> Unit)? = null
+
+    /** A short message for the viewer (the caller shows it), such as a channel playing without its sound. */
+    var onNotice: ((String) -> Unit)? = null
 
     /**
      * Once an archive link's window is known (its timeline arrived): did the server ignore the archive query? Then the
@@ -888,11 +1083,43 @@ class Media3Engine(
         val window = timeline.getWindow(player.currentMediaItemIndex.coerceIn(0, timeline.windowCount - 1), androidx.media3.common.Timeline.Window())
         if (window.durationMs == C.TIME_UNSET || window.durationMs <= 0) return // not known yet: the next update
         request = r.copy(archiveChecked = true)
-        if (!archiveIgnored(r.url, archiveLive, window.isLive, window.durationMs, span.first, span.second, System.currentTimeMillis())) return
+        val now = System.currentTimeMillis()
+        val form = app.dayiplayer.data.Logs.archiveForm(r.url)
+        val list = archiveListNote(window.isLive, window.durationMs, window.windowStartTimeMs, span.first, now)
+        if (!archiveIgnored(r.url, archiveLive, window.isLive, window.durationMs, window.windowStartTimeMs, span.first, span.second, now)) {
+            app.dayiplayer.data.EventLog.note("Player", "$form: playing as the archive ($list)")
+            return
+        }
+        // No clock in the list: a timeshift server (?utc=, ?offset=&utcstart=) answers with a live-style list that starts at
+        // the programme, and one that ignored the query with its live list (#31): the live list itself tells them apart.
+        val live = archiveLive
+        val hls = player.currentManifest as? androidx.media3.exoplayer.hls.HlsManifest
+        if (window.windowStartTimeMs == C.TIME_UNSET && hls != null && live != null) {
+            val names = segmentNames(hls.mediaPlaylist.segments.map { it.url })
+            val headers = r.headers + ("User-Agent" to r.userAgent)
+            Thread {
+                val liveNames = runCatching { liveSegmentNames(http, live, headers) }.getOrNull()
+                main.post {
+                    if (request?.url != r.url) return@post
+                    when {
+                        liveNames == null -> archiveIsLive(r, "$list; the live list didn't load to compare")
+                        liveNames.none { it in names } -> app.dayiplayer.data.EventLog.note("Player", "$form: playing as the archive ($list, other segments than live TV: a timeshift from the programme)")
+                        else -> archiveIsLive(r, "$list, the same segments as live TV")
+                    }
+                }
+            }.start()
+            return
+        }
+        archiveIsLive(r, list)
+    }
+
+    /** The server ignored the archive link: the next form, or the caller plays the channel live. */
+    private fun archiveIsLive(r: Request, why: String) {
         val next = r.alternatives.firstOrNull()
-        app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(r.url)}: the server sent live TV, not the archive" + (next?.let { "; next: ${app.dayiplayer.data.Logs.archiveForm(it)}" } ?: ""))
+        app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(r.url)}: the server sent live TV, not the archive ($why)" + (next?.let { "; next: ${app.dayiplayer.data.Logs.archiveForm(it)}" } ?: ""))
         if (next != null) {
             request = r.copy(url = next, originalUrl = next, forcedMime = null, alternatives = r.alternatives.drop(1))
+            forgetArchiveForm()
             startCurrent()
         } else {
             onArchiveIgnored?.invoke()
@@ -905,7 +1132,8 @@ class Media3Engine(
         // first moment of the stretch, so it does not blink away between one stretch and the next.
         archiveSpan?.let { span ->
             val total = (span.second - span.first).coerceAtLeast(1L)
-            return SeekInfo(p.currentPosition.coerceIn(0, total), total, live = false)
+            val at = reopenAt?.first ?: (archiveOffsetMs + archiveLinkPositionMs(p))
+            return SeekInfo(at.coerceIn(0, total), total, live = false)
         }
         if (request == null || !p.isCurrentMediaItemSeekable) return null
         val duration = p.duration
@@ -926,6 +1154,20 @@ class Media3Engine(
         // GitHub #105 (RWKomov): something sends an archive back to its start seconds after a jump; the report names the caller.
         val caller = if (target < 1_000 && info.positionMs > 10_000) " from " + Throwable().stackTrace.drop(1).take(4).joinToString(" < ") { "${it.className}.${it.methodName}:${it.lineNumber}" } else ""
         if (archiveSpan != null) app.dayiplayer.data.EventLog.note("Player", "Archive seek ${info.positionMs / 1000}s → ${target / 1000}s of ${info.durationMs / 1000}s$caller")
+        if (archiveSpan != null && (archiveUnseekable || archiveGrowing) && archiveFrom != null && request != null) {
+            // A growing list: within what it holds, an ordinary seek (its window counts from where it now starts).
+            val w = player.currentTimeline.takeUnless { it.isEmpty }?.getWindow(player.currentMediaItemIndex, androidx.media3.common.Timeline.Window())
+            val held = w?.takeIf { !it.isPlaceholder && it.durationMs != C.TIME_UNSET }?.let { it.positionInFirstPeriodMs.coerceAtLeast(0) to it.durationMs }
+            val local = target - archiveOffsetMs
+            if (!archiveUnseekable && reopenAt == null && held != null && local in held.first..(held.first + held.second - 3_000)) {
+                player.seekTo(local - held.first)
+                return
+            }
+            reopenAt = target to (reopenAt?.second ?: info.positionMs)
+            main.removeCallbacks(reopenRunnable)
+            main.postDelayed(reopenRunnable, REOPEN_WAIT_MS)
+            return
+        }
         // Forward into the live end of a rewind window: back to the live edge (going back always goes back, even in a short window).
         val toEdge = info.live && target >= info.durationMs - LIVE_EDGE_MS && target > info.positionMs
         if (info.live) rewound = !toEdge
@@ -946,6 +1188,8 @@ class Media3Engine(
         main.removeCallbacks(retryRunnable)
         main.removeCallbacks(zapRunnable)
         cancelDecoderRetry()
+        main.removeCallbacks(reopenRunnable)
+        reopenAt = null
         request = null
         pausedAtMs = null
         handingOver = false
@@ -1070,7 +1314,7 @@ class Media3Engine(
         (f.codecs?.substringBefore('.')?.takeIf { it.isNotBlank() } ?: f.sampleMimeType?.substringAfter('/') ?: "?").uppercase(Locale.ROOT)
 
     override fun selectAudio(option: TrackOption) {
-        request?.channelKey?.let { audioPicks[it] = TextPick(option.language, option.label) }
+        request?.channelKey?.let { audioPicks[it] = TextPick(option.language, option.label, option.formatKey) }
         app.dayiplayer.data.EventLog.note("Player", "Audio picked: ${option.label}")
         applyAudio(option)
     }
@@ -1085,7 +1329,9 @@ class Media3Engine(
         val options = options(C.TRACK_TYPE_AUDIO)
         if (options.isEmpty()) return true // its tracks aren't listed yet: again when they are
         audioChecked = true
-        val match = options.firstOrNull { it.language == pick.language && it.label == pick.label } ?: options.firstOrNull { it.language == pick.language }
+        val match = options.firstOrNull { pick.formatKey.isNotEmpty() && it.formatKey == pick.formatKey }
+            ?: options.firstOrNull { it.language == pick.language && it.label == pick.label }
+            ?: options.firstOrNull { it.language == pick.language }
         if (match != null && !match.selected) applyAudio(match)
         return true
     }
@@ -1108,32 +1354,47 @@ class Media3Engine(
     }
 
     override fun selectText(option: TrackOption?) {
-        request?.channelKey?.let { textPicks[it] = option?.let { o -> TextPick(o.language, o.label) } }
+        request?.channelKey?.let { textPicks[it] = option?.let { o -> TextPick(o.language, o.label, o.formatKey) } }
+        // A manual pick wins: the automatic choice must not replace it as more tracks arrive.
+        subtitlesChecked = true
         applyText(option)
     }
 
     /** GitHub #126 (zlxyc): the subtitles picked on each channel (null = off), put back when it plays again, while Dayi Player runs. */
     private val textPicks = HashMap<String, TextPick?>()
 
-    private data class TextPick(val language: String?, val label: String)
+    private data class TextPick(val language: String?, val label: String, val formatKey: String = "")
 
     /** The channel's own subtitle choice, if it has one; false lets the defaults decide. */
     private fun restoreSubtitles(): Boolean {
         val key = request?.channelKey ?: return false
         if (!textPicks.containsKey(key)) return false
         val pick = textPicks[key]
+        if (pick == null) {
+            subtitlesChecked = true
+            applyText(null)
+            return true
+        }
+        // Its tracks may be listed a moment after the video's (a TS stream starts with a synthetic CC
+        // track): wait for the picked one instead of giving up on the first list that has any text.
         val options = options(C.TRACK_TYPE_TEXT)
-        if (pick != null && options.isEmpty()) return true // its tracks aren't listed yet: again when they are
+        val match = options.firstOrNull { pick.formatKey.isNotEmpty() && it.formatKey == pick.formatKey }
+            ?: options.firstOrNull { it.language == pick.language && it.label == pick.label }
+            // A language-less pick (closed captions) must wait for its own track, not grab another
+            // undetermined track that happened to be listed first.
+            ?: options.firstOrNull { pick.language != null && it.language == pick.language }
+            ?: return true
         subtitlesChecked = true
-        if (pick == null) applyText(null)
-        else (options.firstOrNull { it.language == pick.language && it.label == pick.label } ?: options.firstOrNull { it.language == pick.language })?.let(::applyText)
+        applyText(match)
         return true
     }
 
     private fun applyText(option: TrackOption?) {
         val builder = player.trackSelectionParameters.buildUpon()
         if (option == null) {
+            // Off is Off: a leftover override would come back the next time text is turned on.
             builder.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+                .clearOverridesOfType(C.TRACK_TYPE_TEXT)
         } else {
             val (group, index) = findTrack(option, C.TRACK_TYPE_TEXT) ?: return
             builder.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
@@ -1168,10 +1429,6 @@ class Media3Engine(
         }
         return out
     }
-
-    /** Identity of a track format, used to re-find it after the track list changed. */
-    private fun trackKey(f: Format): String =
-        listOf(f.sampleMimeType, f.codecs, f.language, f.label).joinToString("|") { it ?: "" }
 
     /**
      * Resolve a picker entry against the *current* tracks. The entry may be old
@@ -1266,6 +1523,30 @@ internal fun shiftAudioClock(positionUs: Long, offsetUs: Long): Long =
 
 private fun isEnglish(language: String?) = language?.lowercase()?.let { it == "en" || it == "eng" || it.startsWith("en-") } == true
 
+/** Of an archive's forms for a new start, the one in the place of the form playing now ([remaining] forms are still to try after it). */
+internal fun sameArchiveForm(links: List<String>, remaining: Int): String? = links.getOrNull(links.size - 1 - remaining)
+
+/** Xtream's archive links (/timeshift/…/Y-m-d:H-M/…, timeshift.php) start on whole minutes. */
+private val MINUTE_ARCHIVE = Regex("""/timeshift/[^/?]+/[^/?]+/\d+/\d{4}-\d{2}-\d{2}:\d{2}-\d{2}/|/timeshift\.php\?""")
+
+/** How long a jump in an archive that can't seek waits for the next one (a held arrow) before the archive reopens. */
+private const val REOPEN_WAIT_MS = 700L
+
+/**
+ * Where a reopened archive starts (epoch ms), [targetMs] into the programme from [spanStart] to [spanEnd]: inside it, and on
+ * a whole minute for links that name no seconds ([minutes]). A jump forward from [forwardFromMs] that a whole minute would
+ * send back to or before that place goes on to the next minute.
+ */
+internal fun archiveReopenStart(spanStart: Long, spanEnd: Long, targetMs: Long, minutes: Boolean, forwardFromMs: Long?): Long {
+    val last = maxOf(spanStart, spanEnd - 60_000)
+    var start = (spanStart + targetMs.coerceAtLeast(0)).coerceIn(spanStart, last)
+    if (minutes) {
+        start = start / 60_000 * 60_000
+        if (forwardFromMs != null && start <= spanStart + forwardFromMs) start += 60_000
+    }
+    return start.coerceIn(spanStart, last)
+}
+
 /** Subtitles on by default? Only for English sound, when the setting is on and "for all channels" is not deciding. */
 /**
  * A server that ignores an archive's query (?utc=, playseek=) answers with its live window, so what plays is "now", not the
@@ -1274,17 +1555,58 @@ private fun isEnglish(language: String?) = language?.lowercase()?.let { it == "e
  * sealed playseek answer comes as a "recording", then a fraction of the programme's length gives it away.
  */
 internal fun archiveIgnored(
-    formUrl: String, liveUrl: String?, isLive: Boolean, windowMs: Long, programmeStartMs: Long, programmeEndMs: Long, nowMs: Long,
+    formUrl: String, liveUrl: String?, isLive: Boolean, windowMs: Long, windowStartMs: Long, programmeStartMs: Long, programmeEndMs: Long, nowMs: Long,
 ): Boolean {
     if (liveUrl == null || formUrl == liveUrl || formUrl.substringBefore('?') != liveUrl.substringBefore('?')) return false
     val age = nowMs - programmeStartMs
     if (age < 10 * 60_000 || windowMs <= 0) return false
+    // A list with a clock (EXT-X-PROGRAM-DATE-TIME, DASH): live TV when it starts nearer now than the programme. A
+    // timeshift (Flussonic ?utc=) or a growing list (EDEM) starts at the programme, however short or live-style it is.
+    if (isLive && windowStartMs != C.TIME_UNSET) return windowStartMs > programmeStartMs + age / 2
     if (isLive) return windowMs < age / 2
     // A recording much shorter than the programme: live TV only when Dayi Player sealed the list (a playseek link,
     // SealCatchupInterceptor); any other short recording is a short archive and plays.
     val sealed = formUrl.substringBefore('?').endsWith(".m3u8", ignoreCase = true) && Regex("""[?&]playseek=""").containsMatchIn(formUrl)
     return sealed && windowMs < (programmeEndMs - programmeStartMs) / 4
 }
+
+/** For the log (D#99): what the archive link answered, "live-style list, 1 min, starts 4 min ago (the programme 277 min ago)". */
+internal fun archiveListNote(isLive: Boolean, windowMs: Long, windowStartMs: Long, programmeStartMs: Long, nowMs: Long): String {
+    fun min(ms: Long) = if (ms < 120_000) "${ms / 1000} s" else "${ms / 60_000} min"
+    val kind = if (isLive) "live-style list" else "recording"
+    val start = if (windowStartMs == C.TIME_UNSET) "no clock" else "starts ${min(nowMs - windowStartMs)} ago"
+    return "$kind, ${min(windowMs)}, $start; the programme began ${min(nowMs - programmeStartMs)} ago"
+}
+
+/** A segment list's file names, without their queries (tokens change from one list to the next). */
+internal fun segmentNames(urls: List<String>): Set<String> = urls.map { it.substringBefore('?').substringAfterLast('/') }.filter { it.isNotEmpty() }.toSet()
+
+/** The segment names of the channel's live HLS list (its first variant when [url] is a master list); null when it isn't HLS. */
+internal fun liveSegmentNames(http: OkHttpClient, url: String, headers: Map<String, String>): Set<String>? {
+    val client = http.newBuilder().callTimeout(8, java.util.concurrent.TimeUnit.SECONDS).build()
+    fun get(u: String): String = client.newCall(okhttp3.Request.Builder().url(u).apply { headers.forEach { (k, v) -> header(k, v) } }.build()).execute().use { it.body?.string().orEmpty() }
+    fun lines(text: String) = text.lineSequence().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.toList()
+    var text = get(url)
+    if (!text.trimStart().startsWith("#EXTM3U")) return null
+    if ("#EXT-X-STREAM-INF" in text) {
+        val variant = lines(text).firstOrNull() ?: return null
+        text = get(java.net.URI(url).resolve(variant).toString())
+    }
+    return segmentNames(lines(text))
+}
+
+/**
+ * Report 319 (Pluto TV from a public list, stalling after a minute): such lists carry a fixed sid and deviceId that
+ * everyone using the list shares, and Pluto builds each session's stream (with its adverts) by them. Each playback gets
+ * its own sid, and this app run its own deviceId. Other hosts' links are left as they are.
+ */
+internal fun withOwnPlutoSession(url: String, sid: String, deviceId: String = PLUTO_DEVICE): String {
+    val host = url.substringAfter("://", "").substringBefore('/').substringBefore(':').lowercase()
+    if (!(host == "pluto.tv" || host.endsWith(".pluto.tv")) || '?' !in url) return url
+    return url.replace(Regex("([?&]sid=)[^&#]*"), "\$1$sid").replace(Regex("([?&]deviceId=)[^&#]*"), "\$1$deviceId")
+}
+
+private val PLUTO_DEVICE = java.util.UUID.randomUUID().toString()
 
 /** The player's buffer limit for a heap of [heapMax] bytes: a quarter of it, between 16 MB and Media3's own ~144 MB. */
 internal fun bufferLimitBytes(heapMax: Long): Int = (heapMax / 4).coerceIn(16L shl 20, 144L shl 20).toInt()
@@ -1340,6 +1662,13 @@ internal fun autoSubtitles(audioLanguage: String?, enabled: Boolean, forAll: Boo
 
 internal fun isClosedCaptions(f: Format): Boolean =
     listOf(f.sampleMimeType, f.codecs).any { it == MimeTypes.APPLICATION_CEA608 || it == MimeTypes.APPLICATION_CEA708 }
+
+/**
+ * Identity of a track format, used to re-find it after the track list changed. id (the TS PID for DVB)
+ * and roleFlags tell apart two tracks of the same language (e.g. normal + hearing-impaired).
+ */
+internal fun trackKey(f: Format): String =
+    listOf(f.sampleMimeType, f.codecs, f.language, f.label, f.id, f.roleFlags.toString()).joinToString("|") { it ?: "" }
 
 /** Which subtitle track: English first, then one without a language; none otherwise. */
 internal fun pickSubtitle(languages: List<String?>): Int? =

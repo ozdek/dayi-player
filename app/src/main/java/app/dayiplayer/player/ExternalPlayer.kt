@@ -39,15 +39,34 @@ object ExternalPlayer {
      * (From upstream Tiviate 0.9.2.)
      */
     fun open(context: Context, url: String, title: String, useRemembered: Boolean = false): Boolean {
+        // Report 318: a portal channel's link ("stalker://…") means nothing to VLC. The portal's real link is asked for
+        // first (a network call: off the main thread), then handed over.
+        if (url.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://")) {
+            Thread {
+                val real = runCatching { app.dayiplayer.data.stalker.StalkerLinks.resolve(url) }.getOrNull()
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    if (real == null) app.dayiplayer.data.EventLog.note("Player", "Another player: the portal gave no link for $title")
+                    else hand(context, real, title, useRemembered, app.dayiplayer.data.stalker.StalkerLinks.headers(url) + ("User-Agent" to app.dayiplayer.data.stalker.StalkerPortal.MAG_AGENT))
+                }
+            }.start()
+            return true
+        }
+        return hand(context, url, title, useRemembered, emptyMap())
+    }
+
+    private fun hand(context: Context, url: String, title: String, useRemembered: Boolean, headers: Map<String, String>): Boolean {
         val intent = Intent(Intent.ACTION_VIEW)
             .setDataAndType(Uri.parse(url), "video/*")
             .putExtra("title", title)
+            // MX Player and Just Player read headers from here; a portal's stream server may refuse a request without them.
+            .apply { if (headers.isNotEmpty()) putExtra("headers", headers.flatMap { listOf(it.key, it.value) }.toTypedArray()) }
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val saved = remembered(context)
         if (useRemembered && saved != null) {
             try {
                 context.startActivity(Intent(intent).setPackage(saved))
                 handedOff = true
+                app.dayiplayer.data.EventLog.note("Player", "Another player ($saved): ${app.dayiplayer.data.Logs.archiveForm(url)}")
                 return true
             } catch (e: ActivityNotFoundException) {
                 forget(context) // uninstalled: ask again
@@ -64,8 +83,10 @@ object ExternalPlayer {
         return try {
             context.startActivity(Intent.createChooser(intent, title, chosen.intentSender).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             handedOff = true
+            app.dayiplayer.data.EventLog.note("Player", "Another player (picker): ${app.dayiplayer.data.Logs.archiveForm(url)}")
             true
         } catch (e: ActivityNotFoundException) {
+            app.dayiplayer.data.EventLog.note("Player", "Another player: none installed")
             false
         }
     }

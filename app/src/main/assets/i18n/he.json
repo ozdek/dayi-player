@@ -1099,5 +1099,6 @@
 "Rear speakers (%d%% of front level)": "רמקולים אחוריים (%d%% מעוצמת הקדמיים)",
 "Show Radar": "הצגת רדאר",
 "Restart a channel stuck loading after": "הפעלה מחדש של ערוץ שנתקע בטעינה אחרי",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "הסרטון הזה הוא HDR, אבל הטלוויזיה שלך לא תומכת ב-HDR: הצבעים עלולים להיראות שגויים. נסו את גרסת ה-HD של הערוץ."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "הסרטון הזה הוא HDR, אבל הטלוויזיה שלך לא תומכת ב-HDR: הצבעים עלולים להיראות שגויים. נסו את גרסת ה-HD של הערוץ.",
+"This channel's sound can't be played on this device: playing without it": "אי אפשר לנגן את הצליל של הערוץ במכשיר הזה: מנגן בלעדיו"
 }

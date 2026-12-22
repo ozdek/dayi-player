@@ -1106,5 +1106,6 @@
 "Rear speakers (%d%% of front level)": "السماعات الخلفية (%d%% من مستوى الأمامية)",
 "Show Radar": "إظهار الرادار",
 "Restart a channel stuck loading after": "إعادة تشغيل قناة عالقة في التحميل بعد",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "هذا الفيديو بتقنية HDR، لكن تلفازك لا يدعم HDR: قد تبدو الألوان غير صحيحة. جرّب نسخة HD من القناة."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "هذا الفيديو بتقنية HDR، لكن تلفازك لا يدعم HDR: قد تبدو الألوان غير صحيحة. جرّب نسخة HD من القناة.",
+"This channel's sound can't be played on this device: playing without it": "لا يمكن تشغيل صوت هذه القناة على هذا الجهاز: التشغيل بدونه"
 }

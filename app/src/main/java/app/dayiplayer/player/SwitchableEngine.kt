@@ -89,11 +89,14 @@ class SwitchableEngine(private val context: Context, http: OkHttpClient, private
         val v = vlc() ?: return false
         fellBack = true
         app.dayiplayer.data.EventLog.note("Player", "ExoPlayer gave up (${issue.name}${detail?.let { ": $it" } ?: ""}): trying libVLC")
-        val url = media3.currentUrl ?: a.url
+        val url = linkFor(a)
         switchTo(v)
         v.play(url, a.headers, a.userAgent, a.channelKey, a.startAtMs, null, a.manifestMime, a.alternatives, a.subtitle, quick = false)
         return true
     }
+
+    /** The link that got furthest on ExoPlayer; an archive it reopened part way starts again from its own link, so the bar stays right. */
+    private fun linkFor(a: Asked): String = media3.currentUrl?.takeUnless { media3.archiveReopened } ?: a.url
 
     private fun switchTo(target: PlaybackEngine) {
         val from = active.value
@@ -119,7 +122,7 @@ class SwitchableEngine(private val context: Context, http: OkHttpClient, private
             if (wanted !== active.value) {
                 fellBack = false
                 switchTo(wanted)
-                wanted.play(media3.currentUrl ?: a.url, a.headers, a.userAgent, a.channelKey, a.startAtMs, a.drm, a.manifestMime, a.alternatives, a.subtitle, a.quick)
+                wanted.play(linkFor(a), a.headers, a.userAgent, a.channelKey, a.startAtMs, a.drm, a.manifestMime, a.alternatives, a.subtitle, a.quick)
                 return
             }
         }
@@ -149,6 +152,13 @@ class SwitchableEngine(private val context: Context, http: OkHttpClient, private
     var archiveSpan: Pair<Long, Long>?
         get() = media3.archiveSpan
         set(value) { media3.archiveSpan = value; vlcOrNull?.archiveSpan = value }
+    /** The archive's links from a later start: ExoPlayer reopens there when the archive can't seek (libVLC seeks by itself). */
+    var archiveFrom: ((startMs: Long) -> List<String>)?
+        get() = media3.archiveFrom
+        set(value) { media3.archiveFrom = value }
+    var onNotice: ((String) -> Unit)?
+        get() = media3.onNotice
+        set(value) { media3.onNotice = value }
     var archiveLive: String?
         get() = media3.archiveLive
         set(value) { media3.archiveLive = value; vlcOrNull?.archiveLive = value }

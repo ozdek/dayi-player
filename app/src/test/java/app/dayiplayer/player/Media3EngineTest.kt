@@ -7,6 +7,7 @@ import app.dayiplayer.data.BufferPreset
 import app.dayiplayer.data.sync.HttpClients
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -162,6 +163,36 @@ class Media3EngineTest {
         engine.release()
     }
 
+    /**
+     * A channel's own subtitle pick stays on when an unrelated preference changes (audio language, quality):
+     * only a change of the "for all channels" choice itself may overrule it.
+     */
+    @Test
+    fun aChannelSubtitlePickSurvivesAnUnrelatedPreferenceChange() {
+        val engine = Media3Engine(ApplicationProvider.getApplicationContext(), HttpClients.create(), AppSettings())
+        engine.play("rtsp://camera.example/live", emptyMap(), "Dayi Player", "cam")
+        // What a successful pick leaves behind: text on for this channel.
+        engine.player.trackSelectionParameters = engine.player.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(androidx.media3.common.C.TRACK_TYPE_TEXT, false).build()
+        engine.selectText(TrackOption(0, 0, "English", selected = true, language = "en"))
+        engine.reconfigure(AppSettings(preferredAudioLanguage = "hi"))
+        assertFalse("the pick stays on", androidx.media3.common.C.TRACK_TYPE_TEXT in engine.player.trackSelectionParameters.disabledTrackTypes)
+        engine.reconfigure(AppSettings(preferredAudioLanguage = "hi", subtitlesForAll = true))
+        engine.reconfigure(AppSettings(preferredAudioLanguage = "hi", subtitlesForAll = false))
+        assertTrue("the \"for all channels\" choice still decides", androidx.media3.common.C.TRACK_TYPE_TEXT in engine.player.trackSelectionParameters.disabledTrackTypes)
+        engine.release()
+    }
+
+    /** Two DVB tracks of the same language (normal + hearing-impaired) must not share a key: a pick couldn't tell them apart. */
+    @Test
+    fun sameLanguageTracksAreToldApart() {
+        fun dvb(id: String, roleFlags: Int = 0) = androidx.media3.common.Format.Builder()
+            .setSampleMimeType(androidx.media3.common.MimeTypes.APPLICATION_DVBSUBS).setLanguage("en").setId(id).setRoleFlags(roleFlags).build()
+        assertNotEquals(trackKey(dvb("101")), trackKey(dvb("102")))
+        assertNotEquals(trackKey(dvb("101")), trackKey(dvb("101", androidx.media3.common.C.ROLE_FLAG_CAPTION)))
+        assertEquals(trackKey(dvb("101")), trackKey(dvb("101")))
+    }
+
     @Test
     fun aGiveUpTheCallerTakesOverKeepsTheSpinnerWithoutTheErrorCard() {
         val engine = Media3Engine(ApplicationProvider.getApplicationContext(), HttpClients.create(), AppSettings())
@@ -203,8 +234,8 @@ class Media3EngineTest {
         val start = 0L
         val end = 30 * 60_000L // a 30-minute programme
         val now = 2 * 60 * 60_000L // that started two hours ago
-        fun ignored(form: String, isLive: Boolean, windowMs: Long, from: Long = start, to: Long = end) =
-            archiveIgnored(form, live, isLive, windowMs, from, to, now)
+        fun ignored(form: String, isLive: Boolean, windowMs: Long, from: Long = start, to: Long = end, windowStart: Long = androidx.media3.common.C.TIME_UNSET) =
+            archiveIgnored(form, live, isLive, windowMs, windowStart, from, to, now)
         assertTrue("live window of a minute", ignored("$live&utc=0&lutc=7200", isLive = true, windowMs = 60_000))
         assertTrue("the live window, sealed as a recording (playseek)", ignored("$live&playseek=0-1800", isLive = false, windowMs = 12_000))
         assertFalse("a growing list from the start (EDEM)", ignored("$live&utc=0&lutc=7200", isLive = true, windowMs = 7_000_000))
@@ -214,6 +245,30 @@ class Media3EngineTest {
         assertFalse("its own archive path", ignored("http://h/ch/timeshift_abs-0.m3u8", isLive = true, windowMs = 60_000))
         assertFalse("just started: can't tell yet", ignored("$live&utc=0", isLive = true, windowMs = 60_000, from = now - 5 * 60_000, to = now + 25 * 60_000))
         assertFalse("the live link itself", ignored(live, isLive = true, windowMs = 60_000))
+        // D#99, reports 299 315 244: with a clock in the list, where it starts decides, not how long it is.
+        assertFalse("a timeshift from the programme (Flussonic ?utc=)", ignored("$live&utc=0&lutc=7200", isLive = true, windowMs = 60_000, windowStart = start + 60_000))
+        assertTrue("the live window, with a clock", ignored("$live&utc=0&lutc=7200", isLive = true, windowMs = 60_000, windowStart = now - 60_000))
+        assertFalse("a growing list from the start (EDEM), with a clock", ignored("$live&utc=0", isLive = true, windowMs = 7_000_000, windowStart = start))
+    }
+
+    /** D#99: without a clock, the archive's segments against the live list's tell a timeshift from live TV. */
+    @Test
+    fun theLiveListsSegmentsAreReadForTheComparison() {
+        assertEquals(setOf("a.ts", "b.ts"), segmentNames(listOf("http://h/x/a.ts?token=1", "b.ts", "")))
+        val server = okhttp3.mockwebserver.MockWebServer()
+        server.dispatcher = object : okhttp3.mockwebserver.Dispatcher() {
+            override fun dispatch(request: okhttp3.mockwebserver.RecordedRequest) = when (request.path) {
+                "/ch/index.m3u8" -> okhttp3.mockwebserver.MockResponse().setBody("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nvariant/low.m3u8?t=1\n")
+                "/ch/variant/low.m3u8?t=1" -> okhttp3.mockwebserver.MockResponse().setBody("#EXTM3U\n#EXTINF:6,\nseg-100.ts?t=9\n#EXTINF:6,\nseg-101.ts\n")
+                else -> okhttp3.mockwebserver.MockResponse().setResponseCode(404)
+            }
+        }
+        server.start()
+        try {
+            assertEquals(setOf("seg-100.ts", "seg-101.ts"), liveSegmentNames(okhttp3.OkHttpClient(), server.url("/ch/index.m3u8").toString(), emptyMap()))
+        } finally {
+            server.shutdown()
+        }
     }
 
     /** A live channel on a local server, taken into the rewind buffer; returns once the player has been handed the local list. */
@@ -263,8 +318,50 @@ class Media3EngineTest {
         assertFalse("nothing is downloaded behind the error card", engine.rewindBufferAlive)
         // "Try again" takes the channel in afresh.
         engine.retryNow()
+        // The buffer starts in the background, as it did the first time: waited for the same way.
+        val until = System.currentTimeMillis() + 15_000
+        while (!engine.rewindBufferAlive && System.currentTimeMillis() < until) {
+            Thread.sleep(50)
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        }
         assertTrue(engine.rewindBufferAlive)
         engine.release()
         server.shutdown()
+    }
+
+    /** Report 319: a Pluto TV link from a public list gets a session of its own; other links stay as they are. */
+    @Test
+    fun aPlutoLinkGetsItsOwnSession() {
+        val shared = "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/abc/master.m3u8?appName=web&deviceId=1111&sid=2222&serverSideAds=false"
+        assertEquals(
+            "https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/abc/master.m3u8?appName=web&deviceId=dev&sid=mine&serverSideAds=false",
+            withOwnPlutoSession(shared, "mine", "dev"),
+        )
+        val other = "https://example.com/live/master.m3u8?sid=2222&deviceId=1111"
+        assertEquals(other, withOwnPlutoSession(other, "mine", "dev"))
+        assertEquals("https://notpluto.tv/x?sid=1", withOwnPlutoSession("https://notpluto.tv/x?sid=1", "mine", "dev"))
+    }
+
+    /** GitHub #105: an archive that can't seek reopens from the new place with the same form of link that played. */
+    @Test
+    fun aReopenedArchiveKeepsTheFormThatPlayed() {
+        val links = listOf("a.ts", "a.m3u8", "timeshift.php")
+        assertEquals("a.ts", sameArchiveForm(links, remaining = 2))
+        assertEquals("a.m3u8", sameArchiveForm(links, remaining = 1))
+        assertEquals("timeshift.php", sameArchiveForm(links, remaining = 0))
+        assertNull(sameArchiveForm(links, remaining = 3))
+    }
+
+    /** GitHub #105: where a reopened archive starts. Xtream's links name whole minutes, and a jump forward must still go forward. */
+    @Test
+    fun aReopenedArchiveStartsInsideTheProgrammeOnTheRightStep() {
+        val s = 1_800_000_000_000L // on a whole minute
+        val e = s + 30 * 60_000
+        assertEquals("links with seconds: exactly there", s + 754_000, archiveReopenStart(s, e, 754_000, minutes = false, forwardFromMs = null))
+        assertEquals("Xtream: the whole minute", s + 720_000, archiveReopenStart(s, e, 754_000, minutes = true, forwardFromMs = null))
+        assertEquals("+10 s from 12:30 doesn't land back at 12:00", s + 780_000, archiveReopenStart(s, e, 760_000, minutes = true, forwardFromMs = 750_000))
+        assertEquals("a jump back stays back", s + 660_000, archiveReopenStart(s, e, 700_000, minutes = true, forwardFromMs = null))
+        assertEquals("never past the last minute", e - 60_000, archiveReopenStart(s, e, 40 * 60_000, minutes = true, forwardFromMs = 29 * 60_000))
+        assertEquals("never before the start", s, archiveReopenStart(s, e, -5_000, minutes = false, forwardFromMs = null))
     }
 }

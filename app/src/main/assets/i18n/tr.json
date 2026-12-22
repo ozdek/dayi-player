@@ -1180,5 +1180,6 @@
 "Rear speakers (%d%% of front level)": "Arka hoparlörler (ön seviyenin %%%d'i)",
 "Show Radar": "Radarı göster",
 "Restart a channel stuck loading after": "Yüklemede takılan kanalı şu süre sonra yeniden başlat",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Bu yayın HDR, ama TV'niz HDR desteklemiyor: renkler yanlış görünebilir. Kanalın HD sürümünü deneyin."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Bu yayın HDR, ama TV'niz HDR desteklemiyor: renkler yanlış görünebilir. Kanalın HD sürümünü deneyin.",
+"This channel's sound can't be played on this device: playing without it": "Bu kanalın sesi bu cihazda çalınamıyor: sessiz oynatılıyor"
 }

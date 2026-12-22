@@ -92,6 +92,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import app.dayiplayer.ui.components.GroupedRow
+import app.dayiplayer.ui.components.leftTo
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
@@ -266,6 +267,9 @@ fun settingsOnApiKeys() {
     SettingsMemory.jump = true
 }
 
+/** The open section's place in the TV settings' list, for Left from its rows (see LocalRowLeft). */
+private val LocalSectionsFocus = androidx.compose.runtime.compositionLocalOf<FocusRequester?> { null }
+
 @Composable
 private fun TwoPaneSettings(video: (@Composable (Modifier) -> Unit)? = null) {
     val order by LocalGraph.current.settings.settings.collectAsStateWithLifecycle(LocalGraph.current.settings.latest)
@@ -282,7 +286,9 @@ private fun TwoPaneSettings(video: (@Composable (Modifier) -> Unit)? = null) {
         }
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Text(section.label, style = BigTitle, modifier = Modifier.padding(start = 4.dp, top = 20.dp, bottom = 12.dp))
-            Box(Modifier.weight(1f).fillMaxWidth()) { SectionContent(section) }
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                androidx.compose.runtime.CompositionLocalProvider(LocalSectionsFocus provides first) { SectionContent(section) }
+            }
         }
     }
 }
@@ -737,7 +743,10 @@ internal fun SectionColumn(content: @Composable () -> Unit) {
     val panel = Tokens.Surface
     val line = Tokens.Background
     val top = LocalSectionTop.current
-    androidx.compose.runtime.CompositionLocalProvider(app.dayiplayer.ui.components.LocalRowIcon provides ::settingIcon) { Layout(
+    androidx.compose.runtime.CompositionLocalProvider(
+        app.dayiplayer.ui.components.LocalRowIcon provides ::settingIcon,
+        app.dayiplayer.ui.components.LocalRowLeft provides LocalSectionsFocus.current,
+    ) { Layout(
         { top?.invoke(); content() },
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 48.dp).drawBehind {
             val corner = CornerRadius(24.dp.toPx())
@@ -798,7 +807,7 @@ internal fun Caption(text: String) = Text(text, Modifier.padding(horizontal = 16
 @Composable
 internal fun ValueRow(label: String, value: String, tag: String, caption: String? = null, swatch: androidx.compose.ui.graphics.Color? = null, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val badge = app.dayiplayer.ui.components.LocalRowIcon.current(tag)
-    FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).testTag(tag), shape = Tokens.RowShape, scale = 1.01f) {
+    FocusSurface(onClick = onClick, modifier = modifier.leftTo(app.dayiplayer.ui.components.LocalRowLeft.current).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).testTag(tag), shape = Tokens.RowShape, scale = 1.01f) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             badge?.let { app.dayiplayer.ui.components.RowIcon(it) }
             SideOrUnder(Modifier.weight(1f), { app.dayiplayer.ui.components.RowText(label, caption) }) {
@@ -845,7 +854,7 @@ private fun SideOrUnder(modifier: Modifier, text: @Composable () -> Unit, minTex
 internal fun NavRow(label: String, onClick: () -> Unit, tag: String? = null, caption: String? = null, danger: Boolean = false, icon: ImageVector? = null) {
     FocusSurface(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).then(if (tag != null) Modifier.testTag(tag) else Modifier),
+        modifier = Modifier.leftTo(app.dayiplayer.ui.components.LocalRowLeft.current).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).then(if (tag != null) Modifier.testTag(tag) else Modifier),
         shape = Tokens.RowShape,
         scale = 1.01f,
     ) {
@@ -867,7 +876,7 @@ private fun StepperRow(label: String, labelTag: String, minus: String, minusTag:
     ) {
         SideOrUnder(Modifier.weight(1f), { Text(label, Modifier.testTag(labelTag), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium)) }) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ActionButton(minus, onMinus, tag = minusTag)
+                ActionButton(minus, onMinus, Modifier.leftTo(app.dayiplayer.ui.components.LocalRowLeft.current), tag = minusTag)
                 ActionButton(plus, onPlus, tag = plusTag)
             }
         }
@@ -1315,7 +1324,9 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable
     if (choosingCountries) androidx.compose.ui.window.Dialog(
         { choosingCountries = false },
         androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-    ) { CountriesDialog(p.id, countries) { choosingCountries = false } }
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(app.dayiplayer.ui.components.LocalRowLeft provides null) { CountriesDialog(p.id, countries) { choosingCountries = false } }
+    }
     // What to load (an imd-tv idea, 0.7.4): only accounts with films and series offer it.
     var loadChoices by remember { mutableStateOf(false) }
     val hasLibrary = remember(p) { p.type == app.dayiplayer.data.db.PlaylistType.STALKER || runCatching { app.dayiplayer.data.LibraryRepository.libraryCreds(p) }.getOrNull() != null }
@@ -1327,7 +1338,7 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable
     var suffixes by remember(p.id, p.nameSuffixes) { mutableStateOf(p.nameSuffixes.orEmpty()) }
     LaunchedEffect(p.id, p.lastSyncAt) {
         channels = graph.playlists.channelCount(p.id)
-        if (p.type == PlaylistType.XTREAM) account = graph.playlists.xtreamAccount(p.id)
+        if (p.type == PlaylistType.XTREAM || p.type == PlaylistType.M3U_URL) account = graph.playlists.xtreamAccount(p.id)
     }
     val typeIcon = when (p.type) {
         PlaylistType.M3U_URL -> Icons.Rounded.Link
@@ -1449,7 +1460,8 @@ private fun GuideSection() {
                 { scope.launch { graph.playlists.setEpgSourceEnabled(s.id, !s.enabled, settings.looseGuideMatch, settings.guideIdOnly) } },
                 tag = "epg_enabled_${s.id}",
                 // A playlist's guide can be a list of many links: the first, and how many more (all of them filled a phone's screen).
-                caption = s.url.split(',').map { it.trim() }.filter { it.isNotEmpty() }.let { links ->
+                caption = if (s.url.startsWith(app.dayiplayer.data.sync.EpgSyncer.PORTAL_GUIDE)) t("Stalker portal") + "\n" + updated
+                else s.url.split(',').map { it.trim() }.filter { it.isNotEmpty() }.let { links ->
                     XtreamUrls.redact(links.firstOrNull() ?: s.url) + if (links.size > 1) "  +${links.size - 1}" else ""
                 } + "\n" + updated,
             )

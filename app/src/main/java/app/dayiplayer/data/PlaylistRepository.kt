@@ -475,6 +475,7 @@ class PlaylistRepository(
             db.vod().deleteSeries(playlistId)
             db.vod().clearProgress(playlistId)
             db.vod().clearMarks(playlistId)
+            db.vod().uncache(LibraryRepository.NEXT_UP, "$playlistId:")
             db.vod().clearPrefs(playlistId)
             db.organise().clearMembersOfPlaylist(playlistId)
             db.organise().clearCustomGroups(playlistId)
