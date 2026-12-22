@@ -308,6 +308,7 @@ fun AppRoot() {
                 Screen.Player -> if (phoneLayout && portrait) app.dayiplayer.ui.phone.PhoneHome() else PlayerScreen()
                 Screen.Guide -> if (phoneLayout) app.dayiplayer.ui.phone.PhoneGuide() else GuideScreen()
                 Screen.Search -> SearchScreen()
+                Screen.Assistant -> app.dayiplayer.ui.assistant.AssistantScreen()
                 Screen.Sports -> SearchScreen(sports = true)
                 Screen.Radar -> SearchScreen(radar = true)
                 Screen.Radio -> app.dayiplayer.ui.radio.RadioScreen()

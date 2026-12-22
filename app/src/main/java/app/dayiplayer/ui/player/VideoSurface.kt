@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import app.dayiplayer.data.DisplayMode
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -21,7 +22,11 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.media3.ui.CaptionStyleCompat
 import androidx.media3.ui.SubtitleView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.data.SubtitleBackground
 import app.dayiplayer.data.SubtitlePosition
@@ -46,12 +51,32 @@ fun VideoSurface(engine: PlaybackEngine, mode: DisplayMode, zoomPercent: Int, vi
 @OptIn(UnstableApi::class)
 @Composable
 private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwitch: Boolean, videoWidth: Int = 0, videoHeight: Int = 0, textureView: Boolean = false, fixedSize: Boolean = true) {
-    val store = app.dayiplayer.ui.LocalGraph.current.settings
-    val settings by store.screenSettings.collectAsStateWithLifecycle(store.latest)
+    val graph = app.dayiplayer.ui.LocalGraph.current
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
+    val inUse = remember(engine) { (engine as? app.dayiplayer.player.SwitchableEngine)?.inUse ?: kotlinx.coroutines.flow.MutableStateFlow(engine) }
+    val playing by inUse.collectAsStateWithLifecycle()
+    val media3 = playing as? app.dayiplayer.player.Media3Engine
+    // AI subtitles (Settings → AI assistant, off by default): the player's own lines hide and the translated ones show.
+    val ai = settings.aiService != app.dayiplayer.data.ai.AiService.OFF && media3 != null
+    val live = ai && settings.aiLiveSubtitles
+    val translating = ai && settings.aiSubtitles
+    // With live subtitles on, the words come from the sound (and are translated there when that's on too), not the channel's lines.
+    if (media3 != null && translating && !live) {
+        androidx.compose.runtime.DisposableEffect(media3) {
+            val hook: (String?) -> Unit = graph.subtitleTranslator::onCues
+            media3.onCueText = hook
+            onDispose { if (media3.onCueText === hook) { media3.onCueText = null; graph.subtitleTranslator.clear() } }
+        }
+    }
+    val pictures by remember(media3) { media3?.pictureCues ?: kotlinx.coroutines.flow.MutableStateFlow(false) }.collectAsStateWithLifecycle()
+    val translated by graph.subtitleTranslator.text.collectAsStateWithLifecycle()
+    val original by graph.subtitleTranslator.original.collectAsStateWithLifecycle()
+    val heard by app.dayiplayer.data.ai.LiveCaptions.text.collectAsStateWithLifecycle()
+    androidx.compose.foundation.layout.Box(modifier) {
     // The view type is part of the factory: toggling the setting rebuilds the one surface (a rare, deliberate change).
     androidx.compose.runtime.key(textureView) {
     AndroidView(
-        modifier = modifier,
+        modifier = Modifier.matchParentSize(),
         factory = { context ->
             (if (textureView) android.view.LayoutInflater.from(context)
                 .inflate(app.dayiplayer.R.layout.player_view_texture, null) as PlayerView
@@ -78,10 +103,56 @@ private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwi
             it.setKeepContentOnPlayerReset(!blackOnSwitch)
             // Subtitles follow the TV's caption style (Settings → Accessibility → Captions) unless a look is chosen in Settings.
             it.subtitleView?.applyLook(settings.subtitleSize, settings.subtitlePosition, settings.subtitleBackground)
+            it.subtitleView?.visibility = if (live || (translating && !pictures)) android.view.View.INVISIBLE else android.view.View.VISIBLE
         },
         // Detach from the shared player when this view goes away (guide ⇄ fullscreen hand-over).
         onRelease = { it.player = null },
     )
+    }
+    val line = when {
+        live && translating -> translated
+        live -> heard
+        translating -> translated
+        else -> null
+    }
+    // Discussion #175: with "Show the original above the translation" the original keeps its small line on top from the
+    // moment it shows, and the translation comes under it (it took the original's place, then moved it up).
+    val source = if (settings.aiSubtitlesBilingual && translating) (if (live) heard else original) else null
+    val main = if (source != null) line?.takeIf { it != source } else line
+    if (main != null || source != null) TranslatedSubtitle(main, source, settings.subtitleSize, settings.subtitlePosition, settings.subtitleBackground)
+    }
+}
+
+/** An AI-translated subtitle line, drawn where the player's own would be, in Dayi Player's subtitle look. */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.TranslatedSubtitle(line: String?, original: String?, size: SubtitleSize, position: SubtitlePosition, background: SubtitleBackground) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.matchParentSize()) {
+        val heightPx = constraints.maxHeight
+        val density = LocalDensity.current
+        val textSp = with(density) { (heightPx * (size.fraction ?: 0.0533f)).toSp() }
+        val bottom = with(density) { (heightPx * position.bottomFraction).toDp() }
+        val box = when (background) {
+            SubtitleBackground.NONE -> androidx.compose.ui.graphics.Color.Transparent
+            SubtitleBackground.SEE_THROUGH -> androidx.compose.ui.graphics.Color(0x99000000)
+            else -> androidx.compose.ui.graphics.Color.Black
+        }
+        val style = androidx.compose.ui.text.TextStyle(
+            color = androidx.compose.ui.graphics.Color.White, fontSize = textSp, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            shadow = androidx.compose.ui.graphics.Shadow(androidx.compose.ui.graphics.Color.Black, blurRadius = 4f),
+        )
+        androidx.compose.foundation.layout.Column(
+            Modifier.align(Alignment.BottomCenter).padding(bottom = bottom, start = 24.dp, end = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            // The original a little smaller and greyer, so the translation stays the line that's read.
+            original?.let {
+                androidx.tv.material3.Text(
+                    it, modifier = Modifier.background(box).padding(horizontal = 8.dp, vertical = 2.dp).testTag("ai_subtitle_original"),
+                    style = style.copy(color = androidx.compose.ui.graphics.Color(0xFFD0D0D0), fontSize = textSp * 0.85f),
+                )
+            }
+            line?.let { androidx.tv.material3.Text(it, modifier = Modifier.background(box).padding(horizontal = 8.dp, vertical = 2.dp).testTag("ai_subtitle"), style = style) }
+        }
     }
 }
 

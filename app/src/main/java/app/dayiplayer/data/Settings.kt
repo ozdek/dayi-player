@@ -106,7 +106,7 @@ enum class LogoStyle(override val english: String) : Labelled { ROUNDED("Rounded
 val DEFAULT_OPTION_CARDS = listOf(
     "option_channels", "option_guide", "option_exit", "option_library", "option_recordings", "option_archive", "option_playpause", "option_reload", "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom",
     "option_quality", "option_audio_sync", "option_stats", "option_sleep", "option_screen_off", "option_record", "option_multiview", "option_favorite", "option_channel", "option_pip",
-    "option_external", "option_search", "option_settings",
+    "option_external", "option_search", "option_assistant", "option_settings",
 )
 
 /** How the TV guide marks programmes on air. */
@@ -467,6 +467,25 @@ data class AppSettings(
     val compatVideo: Boolean = false,
     /** Beta: DVB subtitle pages go on the stream's own clock (see SubtitleClock.kt). Off keeps the extractors as they are. */
     val syncDvbSubtitles: Boolean = false,
+    /** The AI assistant (owner, 21 Dec 2026): the viewer's own AI service and key; off until the viewer picks one. */
+    val aiService: app.dayiplayer.data.ai.AiService = app.dayiplayer.data.ai.AiService.OFF,
+    val aiKey: String? = null,
+    /** null: the service's default ([app.dayiplayer.data.ai.AiService.defaultModel]); else the one picked from its list. */
+    val aiModel: String? = null,
+    /** null: the service's own address; set for Ollama, another service, or a service that moved. */
+    val aiAddress: String? = null,
+    /** The assistant may change settings (each change shows Undo); off: it only says where they are. */
+    val aiChangesSettings: Boolean = true,
+    /** AI subtitles (owner, 21 Dec): text subtitles translated by the AI service as they appear; off until turned on. */
+    val aiSubtitles: Boolean = false,
+    /** The language they're translated into; null = the app's language. */
+    val aiSubtitleLanguage: String? = null,
+    /** The original line above the translation (discussion #175); off: the translation only. */
+    val aiSubtitlesBilingual: Boolean = false,
+    /** Live subtitles from the sound (a test, off by default): the channel's sound goes to the service's speech-to-text. */
+    val aiLiveSubtitles: Boolean = false,
+    /** Its speech-to-text model; null = the service's well-known one (OpenAI, Groq). */
+    val aiSpeechModel: String? = null,
     /** A channel that can't play first tries the same channel's other streams inside its own playlist (multi-source lists). */
     val failoverWithinPlaylist: Boolean = true,
     /** A channel listed several times (multi-source lists) plays as one row, with its repeats as its sources. */
@@ -783,6 +802,16 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[VIDEO_TEXTURE] = next.videoTextureView
             p[COMPAT_VIDEO] = next.compatVideo
             p[SYNC_DVB_SUBS] = next.syncDvbSubtitles
+            p[AI_SERVICE] = next.aiService.name
+            p.setOrRemove(AI_KEY, next.aiKey)
+            p.setOrRemove(AI_MODEL, next.aiModel)
+            p.setOrRemove(AI_ADDRESS, next.aiAddress)
+            p[AI_CHANGES] = next.aiChangesSettings
+            p[AI_SUBTITLES] = next.aiSubtitles
+            p.setOrRemove(AI_SUBTITLE_LANGUAGE, next.aiSubtitleLanguage)
+            p[AI_SUBTITLES_BILINGUAL] = next.aiSubtitlesBilingual
+            p[AI_LIVE_SUBTITLES] = next.aiLiveSubtitles
+            p.setOrRemove(AI_SPEECH_MODEL, next.aiSpeechModel)
             p[REPEATS_AS_SOURCES] = next.repeatsAsSources
             p[FAILOVER] = next.failoverToOtherPlaylists
             p[FAILOVER_SIBLINGS] = next.failoverWithinPlaylist
@@ -1004,6 +1033,16 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         videoTextureView = p[VIDEO_TEXTURE] ?: false,
         compatVideo = p[COMPAT_VIDEO] ?: false,
         syncDvbSubtitles = p[SYNC_DVB_SUBS] ?: false,
+        aiService = enumOr(p[AI_SERVICE], app.dayiplayer.data.ai.AiService.OFF),
+        aiKey = p[AI_KEY],
+        aiModel = p[AI_MODEL],
+        aiAddress = p[AI_ADDRESS],
+        aiChangesSettings = p[AI_CHANGES] ?: true,
+        aiSubtitles = p[AI_SUBTITLES] ?: false,
+        aiSubtitleLanguage = p[AI_SUBTITLE_LANGUAGE],
+        aiSubtitlesBilingual = p[AI_SUBTITLES_BILINGUAL] ?: false,
+        aiLiveSubtitles = p[AI_LIVE_SUBTITLES] ?: false,
+        aiSpeechModel = p[AI_SPEECH_MODEL],
         failoverToOtherPlaylists = p[FAILOVER] ?: true,
         failoverWithinPlaylist = p[FAILOVER_SIBLINGS] ?: true,
         repeatsAsSources = p[REPEATS_AS_SOURCES] ?: false,
@@ -1160,7 +1199,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SYNC_LAST_AT = longPreferencesKey("sync_last_at")
         private val SYNC_LAST_RESULT = stringPreferencesKey("sync_last_result")
         /** Settings this device keeps to itself: never in a backup or a synced setup. */
-        fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version"
+        fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version" || key == "ai_key" // the AI key costs money if it leaks
         /** Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade step. */
         fun syncLocal(key: String) = deviceOnly(key) || key in SYNC_LOCAL
         private val SYNC_LOCAL = setOf(
@@ -1241,6 +1280,16 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val VIDEO_TEXTURE = booleanPreferencesKey("video_texture_view")
         private val COMPAT_VIDEO = booleanPreferencesKey("compat_video")
         private val SYNC_DVB_SUBS = booleanPreferencesKey("sync_dvb_subtitles")
+        private val AI_SERVICE = stringPreferencesKey("ai_service")
+        private val AI_KEY = stringPreferencesKey("ai_key")
+        private val AI_MODEL = stringPreferencesKey("ai_model")
+        private val AI_ADDRESS = stringPreferencesKey("ai_address")
+        private val AI_CHANGES = booleanPreferencesKey("ai_changes_settings")
+        private val AI_SUBTITLES = booleanPreferencesKey("ai_subtitles")
+        private val AI_SUBTITLE_LANGUAGE = stringPreferencesKey("ai_subtitle_language")
+        private val AI_SUBTITLES_BILINGUAL = booleanPreferencesKey("ai_subtitles_bilingual")
+        private val AI_LIVE_SUBTITLES = booleanPreferencesKey("ai_live_subtitles")
+        private val AI_SPEECH_MODEL = stringPreferencesKey("ai_speech_model")
         private val FAILOVER = booleanPreferencesKey("failover_to_other_playlists")
         private val FAILOVER_SIBLINGS = booleanPreferencesKey("failover_within_playlist")
         private val REPEATS_AS_SOURCES = booleanPreferencesKey("repeats_as_sources")

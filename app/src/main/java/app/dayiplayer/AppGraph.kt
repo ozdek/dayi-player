@@ -50,7 +50,19 @@ class AppGraph(context: Context) {
     val askProfile = kotlinx.coroutines.flow.MutableStateFlow(false)
     /** Sports → Watch in multi-view: the game's channel for the tile beside the one on screen (taken once). */
     val multiViewExtra = kotlinx.coroutines.flow.MutableStateFlow<app.dayiplayer.data.db.ChannelEntity?>(null)
+    /** Ask Dayi Player → "show these together": the channels for multi-view's tiles, in order (taken once). */
+    val multiViewChannels = kotlinx.coroutines.flow.MutableStateFlow<List<app.dayiplayer.data.db.ChannelEntity>>(emptyList())
     val longBack = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    /** "Ask Dayi Player": the AI assistant with the viewer's own key (Settings → AI assistant). */
+    val assistant: app.dayiplayer.data.ai.Assistant by lazy { app.dayiplayer.data.ai.Assistant(this, appContext) }
+    /** AI subtitles: text subtitles translated by the viewer's AI service (Settings → AI assistant, off by default). */
+    val subtitleTranslator: app.dayiplayer.data.ai.SubtitleTranslator by lazy { app.dayiplayer.data.ai.SubtitleTranslator(this) }
+
+    init { hookLiveCaptions() }
+
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    private fun hookLiveCaptions() { app.dayiplayer.data.ai.LiveCaptions.graph = this }
 
     /** Movies & Series (Xtream). */
     val library: app.dayiplayer.data.LibraryRepository by lazy { app.dayiplayer.data.LibraryRepository(db, http, stalker) }

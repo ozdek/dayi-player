@@ -47,6 +47,22 @@ class BackupTest {
         )
     }
 
+    /** The AI key costs its owner money: it stays on the device, and restoring a backup leaves the one that is there. */
+    @Test
+    fun theAiKeyIsNotInABackup() = runBlocking {
+        val settings = newSettings()
+        settings.update { it.copy(aiService = app.dayiplayer.data.ai.AiService.CLAUDE, aiKey = "sk-secret-1") }
+        val json = Backup(source, settings, "0.1.0").toJson(nowMs = 42)
+        assertTrue("sk-secret-1" !in json)
+        assertTrue("nor in sync", SettingsStore.syncLocal("ai_key"))
+        val other = newSettings()
+        other.update { it.copy(aiKey = "sk-own-2") }
+        Backup(target, other, "0.1.0").restore(json) {}
+        val now = other.settings.first()
+        assertEquals("sk-own-2", now.aiKey)
+        assertEquals(app.dayiplayer.data.ai.AiService.CLAUDE, now.aiService)
+    }
+
     @Test
     fun everythingTheViewerSetUpComesBackOnAnEmptyTv() = runBlocking {
         // A TV with a playlist (and its login), favourites, an own group, a hidden and a renamed channel,

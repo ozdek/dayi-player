@@ -17,6 +17,8 @@ sealed interface Screen {
     data object Player : Screen
     data object Guide : Screen
     data object Search : Screen
+    /** "Ask Dayi Player": the AI assistant. */
+    data object Assistant : Screen
     /** Sport on now and later today in the guide (Search's sports mode). */
     data object Sports : Screen
     /** Radio stations found in the playlist, with a rhythm-driven visualiser. */

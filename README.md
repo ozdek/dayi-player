@@ -256,11 +256,12 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - TV kutularında **hava faresi ve diğer işaretçiler**: TV rehberinde, listelerde, seçenek kartlarında ve metin alanlarında tıklama
 - **Uygulama içi güncelleme**: Dayı Player bu projenin GitHub Sürümlerini günde bir kez kontrol eder (veya *Güncelleme kontrolü* seçtiğinizde), yenilikleri gösterir, APK'yı indirir ve yükleyiciyi açar; *Daha sonra* o sürümü atlar ve kontrol kapatılabilir
 - **Yedekleme ve geri yükleme**: oynatma listeleri (giriş bilgileriyle), favoriler, son kanallar, kendi gruplarınız, gizli / yeniden adlandırılmış / yeniden sıralanmış kanallar, rehber bağlantıları, film ve bölümlerde kaldığınız yer, izlendi işaretleri ve tüm ayarlar tek dosyada `Download/Dayi Player` klasöründe (veya izin vermeyen TV'lerde Dayı Player'ın kendi klasöründe); listeden geri yükleyin, herhangi bir yedek dosyası seçin veya dosya yöneticisinden birini açın, örneğin yeniden yüklemeden sonra
+- **Dayi Player'e sor, yapay zekâ asistanı** (**Ayarlar → Yapay zekâ asistanı**, bir hizmet seçene kadar kapalı), **kendi anahtarınızla**: Claude, ChatGPT, Gemini, Grok, DeepSeek, Qwen, Kimi, GLM, MiniMax, Mistral, Groq, OpenRouter, bilgisayarınızdaki Ollama veya OpenAI uyumlu başka bir hizmet. Yazarak veya konuşarak, TV'den ya da telefonunuzdan: kanal, film veya arşivden program açar, ne olduğunu bulur, kaydeder, hatırlatır, ayarları değiştirir (her biri *Geri al* ile) ve bir kanalın neden oynamadığını açıklar. Giriş bilgilerinizi, liste bağlantılarınızı ve PIN'inizi asla görmez; çocuk profilinde yoktur. **Altyazıları çevirme** ve deneme olarak **sesten canlı altyazı** da buradadır (ikisi de siz açana kadar kapalı, ExoPlayer ile). Ne gönderildiği: [PRIVACY.md](PRIVACY.md)
 - **Cihazlar arası senkronizasyon** (Ayarlar → Senkronizasyon): oynatma listeleri, favoriler, gruplar, izleme ilerlemesi ve ayarlar TV'lerinizde ve telefonlarınızda aynı kalır, bizde hesap olmadan: aynı Wi-Fi üzerinden (sunucu yok), kendi Google Drive'ınızdaki gizli bir klasör üzerinden (kendi ücretsiz anahtarınızla, bkz. [API_KEYS.md](docs/API_KEYS.md)), WebDAV klasörü (Nextcloud, NAS) veya başka bir uygulamanın senkronize tuttuğu klasör üzerinden (Syncthing, Dropbox, USB sürücü); bir cihazdaki değişiklik ve diğerindeki farklı değişiklik ikisi de korunur
 - Doğrudan Ayarlar → Hakkında'dan **geliştiriciye rapor gönderin** (yanıt istiyorsanız e-posta veya Reddit/GitHub adı ekleyin) ve **otomatik çökme ve sorun raporları** (varsayılan kapalı); veya dosya olarak **Günlükleri gönder**. Bağlantılar sunucusuna kısaltılır ve giriş bilgileri çıkarılır
 - **Otomatik yayın geri dönüşü**: `.ts` olarak başarısız olan kanal, Dayı Player `.m3u8` bağlantısını dener (veya tersi) ve çalışanı hatırlar
 - **Hızlı başlangıç**: uygulamayla birlikte bir temel profil gelir, ilk açılıştan itibaren hızlı açılır
-- Hesap yok, reklam yok, analitik yok, takip yok — TV'nizden yalnızca kendi sağlayıcınıza yapılan istekler, güncelleme kontrolü ve kendiniz açtıklarınız çıkar (API anahtarlarınız, spor skorları, göndermeyi seçtiğiniz hata raporu: bkz. [PRIVACY.md](PRIVACY.md))
+- Hesap yok, reklam yok, analitik yok, takip yok — TV'nizden yalnızca kendi sağlayıcınıza yapılan istekler, güncelleme kontrolü ve kendiniz açtıklarınız çıkar (API anahtarlarınız, spor skorları, yapay zekâ asistanı, göndermeyi seçtiğiniz hata raporu: bkz. [PRIVACY.md](PRIVACY.md))
 
 ---
 
@@ -647,6 +648,13 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Backup and restore**: playlists (with their logins), favorites, recent channels, your own groups, hidden /
   renamed / reordered channels, guide links, where you stopped in films and episodes, watched marks and all settings in one file in `Download/Dayi Player` (or Dayı Player's own folder on TVs that don't allow it); restore from
   the list, pick any backup file, or open one from a file manager, for example after reinstalling
+- **Ask Dayi Player, an AI assistant** (**Settings → AI assistant**, off until you choose a service), with **your own
+  key**: Claude, ChatGPT, Gemini, Grok, DeepSeek, Qwen, Kimi, GLM, MiniMax, Mistral, Groq, OpenRouter, Ollama on your
+  computer, or any other OpenAI-compatible service. Type or speak, on the TV or from your phone: it plays a channel, a
+  film or a programme from the archive, finds what's on, records, reminds, changes settings (each with *Undo*) and tells
+  you why a channel won't play. It never sees your logins, playlist links or PIN, and isn't there in a kids profile.
+  **Translated subtitles** and, as a test, **live subtitles from the sound** are here too (each off until you turn it
+  on, with ExoPlayer). What is sent: [PRIVACY.md](PRIVACY.md)
 - **Sync between devices** (Settings → Sync): playlists, favorites, groups, watch progress and settings stay the same on
   your TVs and phones, with no account with us: over the same Wi-Fi (no server), through a hidden folder in your own
   Google Drive (with your own free key, see [API_KEYS.md](docs/API_KEYS.md)), a WebDAV folder (Nextcloud, a NAS) or a
@@ -659,7 +667,7 @@ Every feature is free. There is no premium version, no account, no activation an
   way round) and remembers the one that worked
 - **Quick start-up**: a baseline profile ships with the app, so it opens fast from the first launch
 - No accounts, no ads, no tracking of what you watch — nothing leaves your TV except the requests to your own
-  provider, the update check, one anonymous "in use today" count a day (on by default, off in *Settings → About*) and what you turn on yourself (your API keys, sports scores, a bug report you
+  provider, the update check, one anonymous "in use today" count a day (on by default, off in *Settings → About*) and what you turn on yourself (your API keys, sports scores, the AI assistant, a bug report you
   choose to send: see [PRIVACY.md](PRIVACY.md))
 
 ---

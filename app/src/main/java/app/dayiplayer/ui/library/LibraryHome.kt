@@ -306,6 +306,7 @@ private fun LibraryDrawer(pid: Long, series: Boolean, onClose: () -> Unit) {
             onSports = if (settings.showSports && (hasGuide || settings.sportsScores)) ({ go(Screen.Sports) }) else null,
             onRadar = if (settings.showRadar && hasGuide) ({ go(Screen.Radar) }) else null,
             onRadio = ({ go(Screen.Radio) }),
+            onAssistant = if (settings.aiService != app.dayiplayer.data.ai.AiService.OFF) ({ go(Screen.Assistant) }) else null,
             profileName = if (settings.profiles) profiles.firstOrNull { it.id == settings.activeProfileId }?.name ?: t("Profiles") else null,
             onProfile = { graph.askProfile.value = true },
             here = app.dayiplayer.ui.guide.RailItem.LIBRARY, focusFirst = null,

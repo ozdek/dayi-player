@@ -2,6 +2,7 @@ package app.dayiplayer.ui.guide
 
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Bookmark
@@ -385,7 +386,7 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
 
 /** The side menu's entries the viewer can put in order (tag, label), in the default order; Playlists, the profile and Settings keep their places. */
 private val RAIL_MOVABLE = listOf(
-    "rail_search" to "Search", "rail_tv" to "TV", "rail_sports" to "Sports", "rail_radar" to "Radar", "rail_radio" to "Radio",
+    "rail_search" to "Search", "rail_assistant" to "Ask Dayi Player", "rail_tv" to "TV", "rail_sports" to "Sports", "rail_radar" to "Radar", "rail_radio" to "Radio",
     "rail_library" to "Movies & Series", "rail_recordings" to "Recordings",
 )
 
@@ -411,6 +412,8 @@ fun NavRail(
     onSports: (() -> Unit)? = null,
     onRadar: (() -> Unit)? = null,
     onRadio: (() -> Unit)? = null,
+    /** "Ask Dayi Player", the AI assistant (once a service is chosen in Settings, not in a kids profile). */
+    onAssistant: (() -> Unit)? = null,
     /** Several playlists: the active one's name, and OK to choose another. */
     playlistName: String? = null, onPlaylists: (() -> Unit)? = null,
     /** Profiles on: who is watching, to switch. */
@@ -424,6 +427,7 @@ fun NavRail(
     val railOrder by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
     val movable = buildMap<String, RailEntryRow> {
         put("rail_search", RailEntryRow(Icons.Rounded.Search, t("Search"), "rail_search", onSearch))
+        onAssistant?.let { put("rail_assistant", RailEntryRow(Icons.Rounded.AutoAwesome, t("Ask Dayi Player"), "rail_assistant", it)) }
         put("rail_tv", RailEntryRow(Icons.Rounded.LiveTv, "TV", "rail_tv", onTv, selected = here == RailItem.TV))
         onSports?.let { put("rail_sports", RailEntryRow(Icons.Rounded.SportsSoccer, t("Sports"), "rail_sports", it)) }
         onRadar?.let { put("rail_radar", RailEntryRow(Icons.Rounded.Radar, t("Radar"), "rail_radar", it)) }
