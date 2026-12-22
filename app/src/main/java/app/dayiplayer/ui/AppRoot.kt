@@ -159,6 +159,12 @@ fun AppRoot() {
     }
 
     BackHandler(enabled = nav.canGoBack) { nav.back() }
+    // Sports and Radar loaded in the background once the channel has started, so they open at once (a user's request).
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(20_000)
+        val s = graph.settings.settings.first()
+        s.activePlaylistId?.let { graph.channels.warmSportsAndRadar(it, s.showSports, s.showRadar) }
+    }
     LaunchedEffect(Unit) {
         graph.longBack.collect { if (nav.current != Screen.Player && nav.current !is Screen.Welcome && nav.current != Screen.NoPlaylist && nav.current !is Screen.AddPlaylist) nav.replaceAll(Screen.Player) }
     }

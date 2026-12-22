@@ -97,6 +97,8 @@ fun PlayerScreen() {
     LaunchedEffect(sideLevel) { if (sideLevel != null) { kotlinx.coroutines.delay(900); sideLevel = null } }
 
     val playback by engine.state.collectAsStateWithLifecycle()
+    // Discussion #167: the size each source played at, for the Sources list (keyed as the player names it).
+    LaunchedEffect(playback.channelKey, playback.videoHeight, playback.isPlaying) { playback.channelKey?.takeIf { playback.isPlaying && playback.videoHeight > 0 }?.let { vm.seenHeights[it] = playback.videoHeight } }
     val overlay by vm.overlay.collectAsStateWithLifecycle()
     val current by vm.current.collectAsStateWithLifecycle()
     val pending by vm.pending.collectAsStateWithLifecycle()
@@ -590,7 +592,7 @@ fun PlayerScreen() {
         }
         // Watching a catch-up: with no overlay up, a catch-up looks exactly like live. A badge in the
         // corner opposite the REC one says which one it is.
-        if (catchup != null && inFullscreen) {
+        if (catchup != null && inFullscreen && settings.catchupBadge) { // GitHub #105 (Denio-7): it can be turned off
             androidx.tv.material3.Text(
                 // On a dark backing: grey text alone vanished on bright pictures (checked on screen).
                 t("Catch-up"), modifier = Modifier.align(Alignment.TopEnd).padding(28.dp)
@@ -705,6 +707,7 @@ fun PlayerScreen() {
                     onArchive = { c -> vm.close(); app.dayiplayer.ui.guide.GuideLaunch.archiveOf = c.stableKey; app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) },
                     // Every box with this list, not just those that say they're a TV (#84: an Amlogic box counted as a tablet).
                     programmes = settings.programmesBesideList && app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.PHONE,
+                    details = settings.detailsBesideList,
                     descriptionUnderVideo = settings.listPreview,
                     playable = { c, p ->
                         app.dayiplayer.core.catchup.Catchup.available(
@@ -875,10 +878,14 @@ fun PlayerScreen() {
                         sources.value?.let { list ->
                             ChoiceDialog(
                                 title = t("Sources"),
+                                // Discussion #167 (puxxi2003): "Link 1…4" alone said nothing; each source shows its name, playlist and the
+                                // size it played at (once played this session), as "Other versions" does.
                                 choices = list.mapIndexed { i, src ->
+                                    val height = vm.seenHeights[src.channel.stableKey] ?: vm.seenHeights["${src.channel.playlistId}:${src.channel.stableKey}"]
                                     Choice(
-                                        tf("Link %d", i + 1),
+                                        src.channel.name.ifBlank { tf("Link %d", i + 1) },
                                         playback.channelKey == src.channel.stableKey || playback.channelKey == "${src.channel.playlistId}:${src.channel.stableKey}",
+                                        detail = listOfNotNull(tf("Link %d", i + 1), src.playlist.name, height?.let(::resolutionLabel)).joinToString("  ·  "),
                                     ) { vm.playSource(src); done() }
                                 },
                                 empty = t("This channel has only one link."),

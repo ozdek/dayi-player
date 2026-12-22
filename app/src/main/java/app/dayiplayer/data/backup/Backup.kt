@@ -32,7 +32,7 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
             .put("version", appVersion)
             .put("createdAt", nowMs)
         val t = JSONObject()
-        for (table in tables) t.put(table, rows(sql.query("SELECT * FROM `$table`")))
+        for (table in tables) t.put(table, rows(sql.query("SELECT * FROM `$table`" + own(table))))
         // Only the guide links the viewer added: the playlists' own guides come back with the playlists.
         t.put("epg_source", rows(sql.query("SELECT * FROM epg_source WHERE origin = 'MANUAL'")))
         out.put("tables", t)
@@ -82,7 +82,7 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
             val sql = db.openHelper.writableDatabase
             sql.beginTransaction()
             try {
-                for (table in CLEAR_ORDER) if (table in tables && table != "playlist") sql.execSQL("DELETE FROM `$table`")
+                for (table in CLEAR_ORDER) if (table in tables && table != "playlist") sql.execSQL("DELETE FROM `$table`" + own(table))
                 for (table in tables) if (table != "playlist") insertAll(sql, table, t.optJSONArray(table))
                 // Choices undone on the other device are undone here too (shortcut: own numbers and guide links stay as they were).
                 sql.execSQL("UPDATE channel SET hidden = 0, customSort = NULL")
@@ -221,6 +221,9 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
         }
 
         const val FORMAT = 1
+
+        /** The marks for adults (vod_mark kind 5) are found again from the films and series themselves, on each device. */
+        private fun own(table: String) = if (table == "vod_mark") " WHERE kind != ${app.dayiplayer.data.LibraryRepository.ADULT}" else ""
 
         /** Every table, children before parents, cleared before a restore. */
         private val CLEAR_ORDER = listOf(

@@ -1095,5 +1095,20 @@
 "Show Radar": "Vis Radar",
 "Restart a channel stuck loading after": "Start en kanal som henger i lasting på nytt etter",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Denne videoen er i HDR, men TV-en din støtter ikke HDR: fargene kan se feil ut. Prøv HD-versjonen av kanalen.",
-"This channel's sound can't be played on this device: playing without it": "Lyden på denne kanalen kan ikke spilles av på denne enheten: spiller uten lyd"
+"This channel's sound can't be played on this device: playing without it": "Lyden på denne kanalen kan ikke spilles av på denne enheten: spiller uten lyd",
+"Subtitle size": "Tekststørrelse",
+"Subtitle position": "Tekstplassering",
+"Subtitle background": "Bakgrunn bak teksting",
+"TV setting": "TV-ens innstilling",
+"At the bottom": "Helt nederst",
+"Just above the bottom": "Rett over bunnen",
+"A little higher": "Litt høyere",
+"Higher": "Høyere",
+"See-through": "Gjennomsiktig",
+"Subtitles sent as pictures keep their own look.": "Teksting sendt som bilder beholder sitt eget utseende.",
+"Hide adult films and series": "Skjul filmer og serier for voksne",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "De leverandøren merker for voksne, og de der navnet eller gruppen sier XXX, 18+ eller Adult, i alle grupper. Leverandører sender ingen aldersgrenser, så noen kan fortsatt vises.",
+"Show \"Catch-up\" in the corner while the archive plays": "Vis «Se igjen» i hjørnet mens arkivet spilles",
+"The channel's details beside the list": "Kanalens detaljer ved siden av listen",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Hva som går nå og etterpå ved siden av listen, når programmene ikke vises. Med begge av åpnes bare kanallisten."
 }

@@ -1107,5 +1107,20 @@
 "Show Radar": "Показывать Радар",
 "Restart a channel stuck loading after": "Перезапускать канал, зависший на загрузке, через",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Это видео в HDR, но ваш телевизор не поддерживает HDR: цвета могут выглядеть неправильно. Попробуйте HD-версию канала.",
-"This channel's sound can't be played on this device: playing without it": "Звук этого канала не воспроизводится на этом устройстве: показываем без звука"
+"This channel's sound can't be played on this device: playing without it": "Звук этого канала не воспроизводится на этом устройстве: показываем без звука",
+"Subtitle size": "Размер субтитров",
+"Subtitle position": "Положение субтитров",
+"Subtitle background": "Фон субтитров",
+"TV setting": "Настройка телевизора",
+"At the bottom": "В самом низу",
+"Just above the bottom": "Сразу над нижним краем",
+"A little higher": "Чуть выше",
+"Higher": "Выше",
+"See-through": "Полупрозрачный",
+"Subtitles sent as pictures keep their own look.": "Субтитры, переданные картинками, сохраняют свой вид.",
+"Hide adult films and series": "Скрывать фильмы и сериалы для взрослых",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Те, что провайдер отмечает для взрослых, и те, в названии или группе которых есть XXX, 18+ или Adult, во всех группах. Провайдеры не присылают возрастных рейтингов, поэтому некоторые ещё могут показываться.",
+"Show \"Catch-up\" in the corner while the archive plays": "Показывать «Архив» в углу при просмотре архива",
+"The channel's details beside the list": "Сведения о канале рядом со списком",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Что идёт сейчас и потом, рядом со списком, когда передачи не показаны. Если выключить оба, откроется только список каналов."
 }

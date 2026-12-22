@@ -1100,5 +1100,20 @@
 "Show Radar": "Hiện Radar",
 "Restart a channel stuck loading after": "Khởi động lại kênh bị kẹt khi tải sau",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Video này là HDR nhưng TV của bạn không hỗ trợ HDR: màu sắc có thể hiển thị sai. Hãy thử phiên bản HD của kênh.",
-"This channel's sound can't be played on this device: playing without it": "Không phát được âm thanh của kênh này trên thiết bị: đang phát không có tiếng"
+"This channel's sound can't be played on this device: playing without it": "Không phát được âm thanh của kênh này trên thiết bị: đang phát không có tiếng",
+"Subtitle size": "Cỡ phụ đề",
+"Subtitle position": "Vị trí phụ đề",
+"Subtitle background": "Nền phụ đề",
+"TV setting": "Cài đặt của TV",
+"At the bottom": "Dưới cùng",
+"Just above the bottom": "Ngay trên mép dưới",
+"A little higher": "Cao hơn một chút",
+"Higher": "Cao hơn",
+"See-through": "Trong suốt một phần",
+"Subtitles sent as pictures keep their own look.": "Phụ đề gửi dưới dạng hình ảnh giữ nguyên giao diện của chúng.",
+"Hide adult films and series": "Ẩn phim lẻ và phim bộ người lớn",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Những phim nhà cung cấp đánh dấu dành cho người lớn và những phim có tên hoặc nhóm ghi XXX, 18+ hoặc Adult, trong mọi nhóm. Nhà cung cấp không gửi phân loại độ tuổi nên một số vẫn có thể hiện.",
+"Show \"Catch-up\" in the corner while the archive plays": "Hiện \"Xem lại\" ở góc khi đang phát lưu trữ",
+"The channel's details beside the list": "Thông tin kênh bên cạnh danh sách",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Đang chiếu và sắp chiếu bên cạnh danh sách khi chương trình không được hiển thị. Tắt cả hai thì chỉ mở danh sách kênh."
 }

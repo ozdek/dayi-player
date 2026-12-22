@@ -1098,5 +1098,20 @@
 "Show Radar": "ரேடாரைக் காட்டு",
 "Restart a channel stuck loading after": "ஏற்றுவதில் சிக்கிய சேனலை மீண்டும் தொடங்கு, இவ்வளவு நேரத்துக்குப் பிறகு",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "இந்த வீடியோ HDR, ஆனால் உங்கள் டிவி HDR-ஐ ஆதரிக்கவில்லை: நிறங்கள் தவறாகத் தெரியலாம். சேனலின் HD பதிப்பை முயற்சிக்கவும்.",
-"This channel's sound can't be played on this device: playing without it": "இந்தச் சேனலின் ஒலியை இந்தச் சாதனத்தில் இயக்க முடியாது: ஒலி இல்லாமல் இயங்குகிறது"
+"This channel's sound can't be played on this device: playing without it": "இந்தச் சேனலின் ஒலியை இந்தச் சாதனத்தில் இயக்க முடியாது: ஒலி இல்லாமல் இயங்குகிறது",
+"Subtitle size": "வசன அளவு",
+"Subtitle position": "வசன இடம்",
+"Subtitle background": "வசனப் பின்னணி",
+"TV setting": "டிவியின் அமைப்பு",
+"At the bottom": "கீழேயே",
+"Just above the bottom": "அடிப்பகுதிக்குச் சற்றே மேலே",
+"A little higher": "சற்று மேலே",
+"Higher": "மேலும் மேலே",
+"See-through": "ஒளிபுகும்",
+"Subtitles sent as pictures keep their own look.": "படங்களாக அனுப்பப்படும் வசனங்கள் தங்கள் தோற்றத்தையே வைத்திருக்கும்.",
+"Hide adult films and series": "பெரியவர்களுக்கான திரைப்படங்களையும் தொடர்களையும் மறை",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "வழங்குநர் பெரியவர்களுக்கு எனக் குறிப்பவையும், பெயரிலோ குழுவிலோ XXX, 18+ அல்லது Adult உள்ளவையும், எல்லாக் குழுக்களிலும். வழங்குநர்கள் வயது மதிப்பீடுகளை அனுப்புவதில்லை, எனவே சில இன்னும் தெரியலாம்.",
+"Show \"Catch-up\" in the corner while the archive plays": "காப்பகம் ஓடும்போது மூலையில் \"மீண்டும் பார்\" காட்டு",
+"The channel's details beside the list": "பட்டியலின் அருகே சேனலின் விவரங்கள்",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "நிகழ்ச்சிகள் காட்டப்படாதபோது பட்டியலின் அருகே இப்போதும் அடுத்தும் என்ன. இரண்டும் அணைந்திருந்தால் சேனல் பட்டியல் மட்டும் திறக்கும்."
 }

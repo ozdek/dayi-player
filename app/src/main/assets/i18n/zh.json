@@ -1103,5 +1103,20 @@
 "Show Radar": "显示雷达",
 "Restart a channel stuck loading after": "频道加载卡住多久后重新开始",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "此视频为 HDR，但您的电视不支持 HDR：颜色可能显示不正确。请尝试该频道的高清版本。",
-"This channel's sound can't be played on this device: playing without it": "此频道的声音无法在本设备上播放：无声播放"
+"This channel's sound can't be played on this device: playing without it": "此频道的声音无法在本设备上播放：无声播放",
+"Subtitle size": "字幕大小",
+"Subtitle position": "字幕位置",
+"Subtitle background": "字幕背景",
+"TV setting": "电视设置",
+"At the bottom": "最底部",
+"Just above the bottom": "略高于底部",
+"A little higher": "稍高一些",
+"Higher": "更高",
+"See-through": "半透明",
+"Subtitles sent as pictures keep their own look.": "以图片形式发送的字幕保持原样。",
+"Hide adult films and series": "隐藏成人电影和剧集",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "提供商标为成人的，以及名称或分组含有 XXX、18+ 或 Adult 的，在所有分组中。提供商不发送年龄分级，因此可能仍会显示一些。",
+"Show \"Catch-up\" in the corner while the archive plays": "回放时在角落显示“回看”",
+"The channel's details beside the list": "列表旁显示频道详情",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "不显示节目时，在列表旁显示正在播出和接下来的节目。两项都关闭时，只打开频道列表。"
 }

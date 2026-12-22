@@ -1094,5 +1094,20 @@
 "Show Radar": "Afișează Radar",
 "Restart a channel stuck loading after": "Repornește un canal blocat la încărcare după",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Acest videoclip este HDR, dar televizorul dvs. nu acceptă HDR: culorile pot arăta greșit. Încercați versiunea HD a canalului.",
-"This channel's sound can't be played on this device: playing without it": "Sunetul acestui canal nu poate fi redat pe acest dispozitiv: se redă fără sunet"
+"This channel's sound can't be played on this device: playing without it": "Sunetul acestui canal nu poate fi redat pe acest dispozitiv: se redă fără sunet",
+"Subtitle size": "Mărimea subtitrărilor",
+"Subtitle position": "Poziția subtitrărilor",
+"Subtitle background": "Fundalul subtitrărilor",
+"TV setting": "Setarea televizorului",
+"At the bottom": "Jos de tot",
+"Just above the bottom": "Chiar deasupra marginii de jos",
+"A little higher": "Puțin mai sus",
+"Higher": "Mai sus",
+"See-through": "Semitransparent",
+"Subtitles sent as pictures keep their own look.": "Subtitrările trimise ca imagini își păstrează aspectul.",
+"Hide adult films and series": "Ascunde filmele și serialele pentru adulți",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Cele pe care furnizorul le marchează pentru adulți și cele al căror nume sau grup spune XXX, 18+ sau Adult, în fiecare grup. Furnizorii nu trimit clasificări de vârstă, așa că unele pot apărea în continuare.",
+"Show \"Catch-up\" in the corner while the archive plays": "Afișați „Arhivă” în colț cât rulează arhiva",
+"The channel's details beside the list": "Detaliile canalului lângă listă",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Ce rulează acum și după, lângă listă, când emisiunile nu sunt afișate. Cu ambele oprite, se deschide doar lista de canale."
 }

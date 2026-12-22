@@ -25,23 +25,39 @@ data class SportsNow(val onNow: List<SportsGame>, val later: List<SportsGame>, v
  * Sports from the viewer's own guide (no account, key or online service), on the playlist's visible channels.
  * Kept for five minutes, or until a guide refresh swaps in new programmes.
  */
-internal class SportsFinder(private val db: DayiPlayerDatabase, private val clock: () -> Long, private val guideVersion: suspend () -> Long) {
+internal class SportsFinder(private val db: DayiPlayerDatabase, private val clock: () -> Long, private val version: suspend (playlistId: Long) -> Long) {
 
     private class Found(val playlistId: Long, val version: Long, val atMs: Long, val games: List<SportsGame>)
 
     @Volatile private var cache: Found? = null
+    @Volatile private var lastEvents: Pair<Long, List<ChannelEntity>>? = null
+
+    /**
+     * What [find] found last for [playlistId], as of now, without reading the database: Sports shows it the moment it
+     * opens (it was loaded in the background, [ChannelRepository.warmSportsAndRadar]), then [find] brings it up to date.
+     */
+    fun peek(playlistId: Long): SportsNow? {
+        val c = cache?.takeIf { it.playlistId == playlistId && clock() - it.atMs < KEEP_MS } ?: return null
+        val now = clock()
+        return SportsNow(
+            onNow = c.games.filter { it.programme.startMs <= now && it.programme.stopMs > now },
+            later = c.games.filter { it.programme.startMs > now && it.programme.startMs < now + WINDOW_MS },
+            events = lastEvents?.takeIf { it.first == playlistId }?.second.orEmpty(),
+        )
+    }
 
     // Callers are screens: the reading and sorting below would hold up the main thread on big lists.
-    suspend fun find(playlistId: Long): SportsNow = withContext(Dispatchers.Default) {
+    suspend fun find(playlistId: Long, on: kotlinx.coroutines.CoroutineDispatcher = Dispatchers.Default): SportsNow = withContext(on) {
         val now = clock()
-        val version = guideVersion()
+        val version = version(playlistId)
         val games = cache?.takeIf { it.playlistId == playlistId && it.version == version && now - it.atMs < KEEP_MS }?.games
             ?: load(playlistId, now).also { cache = Found(playlistId, version, now, it) }
         SportsNow(
             onNow = games.filter { it.programme.startMs <= now && it.programme.stopMs > now },
             later = games.filter { it.programme.startMs > now && it.programme.startMs < now + WINDOW_MS },
             events = db.channels().eventCandidates(playlistId)
-                .filter { EventChannels.isEventGroup(it.groupName) && EventChannels.isEvent(it.name) }.take(EVENTS),
+                .filter { EventChannels.isEventGroup(it.groupName) && EventChannels.isEvent(it.name) }.take(EVENTS)
+                .also { lastEvents = playlistId to it },
         )
     }
 

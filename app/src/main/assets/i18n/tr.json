@@ -1181,5 +1181,20 @@
 "Show Radar": "Radarı göster",
 "Restart a channel stuck loading after": "Yüklemede takılan kanalı şu süre sonra yeniden başlat",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Bu yayın HDR, ama TV'niz HDR desteklemiyor: renkler yanlış görünebilir. Kanalın HD sürümünü deneyin.",
-"This channel's sound can't be played on this device: playing without it": "Bu kanalın sesi bu cihazda çalınamıyor: sessiz oynatılıyor"
+"This channel's sound can't be played on this device: playing without it": "Bu kanalın sesi bu cihazda çalınamıyor: sessiz oynatılıyor",
+"Subtitle size": "Altyazı boyutu",
+"Subtitle position": "Altyazı konumu",
+"Subtitle background": "Altyazı arka planı",
+"TV setting": "TV ayarı",
+"At the bottom": "En altta",
+"Just above the bottom": "Alt kenarın hemen üstünde",
+"A little higher": "Biraz daha yukarıda",
+"Higher": "Daha yukarıda",
+"See-through": "Yarı saydam",
+"Subtitles sent as pictures keep their own look.": "Resim olarak gönderilen altyazılar kendi görünümlerini korur.",
+"Hide adult films and series": "Yetişkin film ve dizilerini gizle",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Sağlayıcının yetişkinlere yönelik diye işaretledikleri ve adında ya da grubunda XXX, 18+ veya Adult geçenler, her grupta. Sağlayıcılar yaş sınırı göndermez, bu yüzden bazıları hâlâ görünebilir.",
+"Show \"Catch-up\" in the corner while the archive plays": "Arşiv oynarken köşede \"Arşiv\" göster",
+"The channel's details beside the list": "Kanalın ayrıntıları listenin yanında",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Programlar gösterilmediğinde listenin yanında şimdi ve sonra ne olduğu. İkisi de kapalıyken yalnızca kanal listesi açılır."
 }

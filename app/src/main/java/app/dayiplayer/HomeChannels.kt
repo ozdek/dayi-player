@@ -88,7 +88,7 @@ object HomeChannels {
         // Continue watching on the home screen (Settings, off by default): films and episodes not finished.
         graph.appScope.launch(Dispatchers.IO) {
             graph.settings.settings.map { it.homeWatchNext to it.activePlaylistId }.distinctUntilChanged()
-                .flatMapLatest { (on, pid) -> if (!on || pid == null) flowOf(emptyList()) else graph.db.vod().continueWatching(pid, finishedSince = 0) }
+                .flatMapLatest { (on, pid) -> if (!on || pid == null) flowOf(emptyList()) else graph.library.watched(pid, finishedSince = 0) }
                 .map { list -> list.filter { !it.finished }.take(WATCH_NEXT) }
                 .distinctUntilChanged()
                 .debounce(1_500)

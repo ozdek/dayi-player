@@ -1,5 +1,6 @@
 package app.dayiplayer.data
 
+import kotlinx.coroutines.asCoroutineDispatcher
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
@@ -414,12 +415,43 @@ class ChannelRepository(
         .map { sources -> sources.map { Triple(it.id, it.activeGeneration, it.timeOffsetMin) }.hashCode().toLong() }
         .distinctUntilChanged()
 
-    private val sportsFinder = SportsFinder(db, clock) { guideVersion().first() }
+    /** What Sports and Radar found holds for this guide and these visible channels: hiding a group or a kids profile starts over. */
+    private suspend fun foundVersion(playlistId: Long): Long = guideVersion().first() * 31 + db.channels().visibleStamp(playlistId)
+
+    private val sportsFinder = SportsFinder(db, clock, ::foundVersion)
 
     /** Sport on now and in the next 12 hours on the playlist's visible channels, from its guide. */
     suspend fun sports(playlistId: Long): SportsNow = sportsFinder.find(playlistId)
 
-    private val radarFinder = RadarFinder(db, clock)
+    /** Sports and Radar as last found, at once (null: not loaded yet); their screens then bring them up to date. */
+    fun sportsPeek(playlistId: Long): SportsNow? = sportsFinder.peek(playlistId)
+    fun radarPeek(playlistId: Long): RadarNow? = radarFinder.peek(playlistId)
+
+    /**
+     * Sports and Radar loaded in the background, from the guide on the device (no network), so their screens open at
+     * once (a user: "they always load when I open them"). Each keeps what it found for a few minutes.
+     */
+    suspend fun warmSportsAndRadar(playlistId: Long, sports: Boolean, radar: Boolean) {
+        // The owner: this must never make Dayi Player lag. One at a time (a second ask while one runs is dropped), on one
+        // thread of background priority (the picture, the remote and scrolling come first), and a no-op while the last
+        // result is fresh.
+        if (!warming.tryLock()) return
+        try {
+            runCatching { if (sports) sportsFinder.find(playlistId, warmThread) }
+            runCatching { if (radar) radarFinder.find(playlistId, warmThread) }
+        } finally {
+            warming.unlock()
+        }
+    }
+
+    private val warming = kotlinx.coroutines.sync.Mutex()
+    private val warmThread by lazy {
+        java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+            Thread({ runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) }; r.run() }, "sports-radar-warm").apply { isDaemon = true }
+        }.asCoroutineDispatcher()
+    }
+
+    private val radarFinder = RadarFinder(db, clock, ::foundVersion)
 
     /** Radar (GitHub #77): what just started and what starts soon on the playlist's visible channels, of one [kind] or all. */
     suspend fun radar(playlistId: Long, kind: app.dayiplayer.core.match.ProgrammeKind?): RadarNow = radarFinder.find(playlistId, kind)

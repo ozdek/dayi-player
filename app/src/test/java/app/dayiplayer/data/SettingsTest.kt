@@ -248,6 +248,22 @@ class SettingsTest {
     }
 
     @Test
+    fun subtitleLookAndTheNewSwitchesPersist() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val store = SettingsStore.forFile(File(context.filesDir, "settings-look-${System.nanoTime()}.preferences_pb"))
+        val defaults = store.settings.first()
+        assertFalse(defaults.hideAdult)
+        assertTrue(defaults.catchupBadge && defaults.detailsBesideList)
+        store.update { it.copy(subtitleSize = SubtitleSize.LARGE, subtitlePosition = SubtitlePosition.HIGHER, subtitleBackground = SubtitleBackground.BLACK, hideAdult = true, catchupBadge = false, detailsBesideList = false) }
+        val saved = store.settings.first()
+        assertEquals(SubtitleSize.LARGE, saved.subtitleSize)
+        assertEquals(SubtitlePosition.HIGHER, saved.subtitlePosition)
+        assertEquals(SubtitleBackground.BLACK, saved.subtitleBackground)
+        assertTrue(saved.hideAdult)
+        assertFalse(saved.catchupBadge || saved.detailsBesideList)
+    }
+
+    @Test
     fun searchSettingsPersist() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val store = SettingsStore.forFile(File(context.filesDir, "settings-search-${System.nanoTime()}.preferences_pb"))

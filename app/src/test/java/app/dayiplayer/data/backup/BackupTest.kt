@@ -219,8 +219,10 @@ class BackupTest {
             execSQL("INSERT INTO vod_mark (playlistId, itemKey, kind, addedAt) VALUES ($pid, 'movie:7', 1, 2)")
             execSQL("INSERT INTO title_pref (playlistId, titleKey, audioLang, textLang) VALUES ($pid, 'movie:7', 'tr', 'en')")
         }
+        source.openHelper.writableDatabase.execSQL("INSERT INTO vod_mark (playlistId, itemKey, kind, addedAt) VALUES ($pid, 'movie:8', 5, 2)")
         val json = Backup(source, newSettings(), "0.8.4").toJson(nowMs = 42)
         Backup(target, newSettings(), "0.8.4").restore(json) {}
+        assertEquals("what is for adults is found again on each device", false, "movie:8" in json)
 
         fun count(sql: String) = target.openHelper.readableDatabase.query(sql).use { it.moveToFirst(); it.getInt(0) }
         assertEquals("where the film was stopped", 1, count("SELECT COUNT(*) FROM watch_progress WHERE itemKey = 'movie:7' AND positionMs = 600000"))

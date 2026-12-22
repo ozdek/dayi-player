@@ -120,10 +120,13 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var toast by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(toast) { if (toast != null) { delay(2_500); toast = null } }
-    var games by remember { mutableStateOf<SportsNow?>(null) }
+    // Loaded in the background already (ChannelRepository.warmSportsAndRadar): shown at once, brought up to date below.
+    // Not with profiles on: what a grown-up's channels showed must not flash up in a kids profile.
+    val foundFor = graph.settings.latest.let { s -> s.activePlaylistId.takeUnless { s.profiles } }
+    var games by remember { mutableStateOf(foundFor?.let { graph.channels.sportsPeek(it) }) }
     // Radar (GitHub #77): what just started and what starts soon, every kind; the screen shows one (null: all).
     var radarKind by remember { mutableStateOf<app.dayiplayer.core.match.ProgrammeKind?>(null) }
-    var radarNow by remember { mutableStateOf<app.dayiplayer.data.RadarNow?>(null) }
+    var radarNow by remember { mutableStateOf(if (radar) foundFor?.let { graph.channels.radarPeek(it) } else null) }
     val radarShown = remember(radarNow, radarKind) { radarNow?.of(radarKind) }
     val radarFirst = remember { FocusRequester() }
     val radarRow = remember { FocusRequester() } // the newest show that started: the list opens there
@@ -493,6 +496,8 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
                     tag = "search_field", hint = t("Channel or programme"), keyboardType = KeyboardType.Text,
                     onSearch = { }, clearable = true, pill = true, leadingIcon = androidx.compose.material.icons.Icons.Rounded.Search,
                     endRoom = if (canSpeak) 56.dp else 0.dp,
+                    // The guide's programmes can take seconds after the channels: the field shows the search still runs.
+                    busy = searching,
                 )
                 // Voice search, where the device has a speech recognizer (many Fire TVs don't: the button stays away there).
                 if (canSpeak) {

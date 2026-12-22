@@ -135,6 +135,7 @@ fun LibraryScreen() {
     // The picker lists every enabled playlist, also one whose films have not loaded (it is marked (0)), so it does not vanish.
     val pickable = remember(allPlaylists) { allPlaylists.filter { it.enabled } }
     var pickList by remember { mutableStateOf(false) }
+    var searchBusy by remember { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     val search = query.trim()
     var heroImage by remember { mutableStateOf<String?>(null) }
@@ -200,12 +201,12 @@ fun LibraryScreen() {
                     }
                     if (!phone) {
                         Box(Modifier.weight(1f))
-                        Box(Modifier.width(340.dp)) { SearchField(query) { query = it } }
+                        Box(Modifier.width(340.dp)) { SearchField(query, searchBusy && search.isNotEmpty()) { query = it } }
                     }
                 }
-                if (phone) SearchField(query) { query = it }
+                if (phone) SearchField(query, searchBusy && search.isNotEmpty()) { query = it }
                 if (search.isNotEmpty()) {
-                    LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f))
+                    LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it })
                 } else {
                     HomeRows(
                         pid, seriesTab, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,

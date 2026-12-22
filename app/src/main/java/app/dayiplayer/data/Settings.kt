@@ -24,6 +24,20 @@ interface Labelled {
     val label: String get() = app.dayiplayer.ui.t(english)
 }
 
+/** GitHub #165: subtitle size as a share of the picture's height; null = the TV's caption setting. */
+enum class SubtitleSize(override val english: String, val fraction: Float?) : Labelled {
+    TV("TV setting", null), SMALL("Small", 0.042f), MEDIUM("Medium", 0.0533f), LARGE("Large", 0.068f), EXTRA_LARGE("Extra large", 0.085f),
+}
+
+/** GitHub #165: the share of the picture kept free below subtitles (Media3's own is 0.08): higher clears the info bar. */
+enum class SubtitlePosition(override val english: String, val bottomFraction: Float) : Labelled {
+    // #169: "A little higher" was too high on some channels: a step half as high before it.
+    BOTTOM("At the bottom", 0.08f), SLIGHTLY_HIGHER("Just above the bottom", 0.12f), A_LITTLE_HIGHER("A little higher", 0.16f), HIGHER("Higher", 0.26f),
+}
+
+/** GitHub #165: the box behind subtitles; TV = the TV's caption setting (and the channel's own box, when it sends one). */
+enum class SubtitleBackground(override val english: String) : Labelled { TV("TV setting"), NONE("None"), BLACK("Black"), SEE_THROUGH("See-through") }
+
 /** Buffer size: minimum/maximum buffer and how much must be buffered to start / restart after a stall. */
 enum class BufferPreset(override val english: String, val minMs: Int, val maxMs: Int, val startMs: Int, val restartMs: Int) : Labelled {
     SMALL("Small (fastest start)", 5_000, 20_000, 750, 2_000),
@@ -366,6 +380,16 @@ data class AppSettings(
     val liveRewindMinutes: Int = 30,
     /** Which player plays channels: ExoPlayer (default), libVLC, or ExoPlayer with libVLC as the fallback. DRM channels always use ExoPlayer. */
     val playerEngine: PlayerEngineChoice = PlayerEngineChoice.EXOPLAYER,
+    /** TV: the channel's details card beside the channel list; off with [programmesBesideList] off = the list alone. */
+    val detailsBesideList: Boolean = true,
+    /** The "Catch-up" badge in the corner while the archive plays. */
+    val catchupBadge: Boolean = true,
+    /** Subtitle look (upstream #165): each over the TV's caption setting, which stays the default. ExoPlayer only. */
+    val subtitleSize: SubtitleSize = SubtitleSize.TV,
+    val subtitlePosition: SubtitlePosition = SubtitlePosition.BOTTOM,
+    val subtitleBackground: SubtitleBackground = SubtitleBackground.TV,
+    /** Parental control: films and series marked for adults stay out of every list. */
+    val hideAdult: Boolean = false,
     /** How far Left/Right (and the remote's rewind and fast-forward keys) skip in the archive, in seconds (GitHub #53). */
     val archiveSkipSec: Int = 10,
     /** A crash is sent to the developer by itself at the next start (Settings → About; off until the viewer turns it on). */
@@ -706,6 +730,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LIVE_REWIND] = next.liveRewind
             p[LIVE_REWIND_MIN] = next.liveRewindMinutes
             p[PLAYER_ENGINE] = next.playerEngine.name
+            p[DETAILS_BESIDE_LIST] = next.detailsBesideList
+            p[CATCHUP_BADGE] = next.catchupBadge
+            p[SUBTITLE_SIZE] = next.subtitleSize.name
+            p[SUBTITLE_POSITION] = next.subtitlePosition.name
+            p[SUBTITLE_BACKGROUND] = next.subtitleBackground.name
+            p[HIDE_ADULT] = next.hideAdult
             p[ARCHIVE_SKIP] = next.archiveSkipSec
             p[AUTO_CRASH_REPORTS] = next.autoCrashReports
             p[DAILY_COUNT] = next.dailyCount
@@ -918,6 +948,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         liveRewind = p[LIVE_REWIND] ?: false,
         liveRewindMinutes = p[LIVE_REWIND_MIN] ?: 30,
         playerEngine = PlayerEngineChoice.fromStored(p[PLAYER_ENGINE]),
+        detailsBesideList = p[DETAILS_BESIDE_LIST] ?: true,
+        catchupBadge = p[CATCHUP_BADGE] ?: true,
+        subtitleSize = p[SUBTITLE_SIZE]?.let { runCatching { SubtitleSize.valueOf(it) }.getOrNull() } ?: SubtitleSize.TV,
+        subtitlePosition = p[SUBTITLE_POSITION]?.let { runCatching { SubtitlePosition.valueOf(it) }.getOrNull() } ?: SubtitlePosition.BOTTOM,
+        subtitleBackground = p[SUBTITLE_BACKGROUND]?.let { runCatching { SubtitleBackground.valueOf(it) }.getOrNull() } ?: SubtitleBackground.TV,
+        hideAdult = p[HIDE_ADULT] ?: false,
         archiveSkipSec = p[ARCHIVE_SKIP] ?: 10,
         autoCrashReports = p[AUTO_CRASH_REPORTS] ?: true,
         dailyCount = p[DAILY_COUNT] ?: true,
@@ -1140,6 +1176,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIVE_REWIND = booleanPreferencesKey("live_rewind")
         private val LIVE_REWIND_MIN = intPreferencesKey("live_rewind_minutes")
         private val PLAYER_ENGINE = stringPreferencesKey("player_engine")
+        private val DETAILS_BESIDE_LIST = booleanPreferencesKey("details_beside_list")
+        private val CATCHUP_BADGE = booleanPreferencesKey("catchup_badge")
+        private val SUBTITLE_SIZE = stringPreferencesKey("subtitle_size")
+        private val SUBTITLE_POSITION = stringPreferencesKey("subtitle_position")
+        private val SUBTITLE_BACKGROUND = stringPreferencesKey("subtitle_background")
+        private val HIDE_ADULT = booleanPreferencesKey("hide_adult")
         private val ARCHIVE_SKIP = intPreferencesKey("archive_skip_sec")
         private val AUTO_CRASH_REPORTS = booleanPreferencesKey("auto_crash_reports")
         private val DAILY_COUNT = booleanPreferencesKey("daily_count")

@@ -1107,5 +1107,20 @@
 "Show Radar": "Pokaż Radar",
 "Restart a channel stuck loading after": "Uruchom ponownie kanał, który utknął na ładowaniu, po",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Ten film jest w HDR, ale Twój telewizor nie obsługuje HDR: kolory mogą wyglądać nieprawidłowo. Wypróbuj wersję HD kanału.",
-"This channel's sound can't be played on this device: playing without it": "Dźwięku tego kanału nie da się odtworzyć na tym urządzeniu: odtwarzanie bez dźwięku"
+"This channel's sound can't be played on this device: playing without it": "Dźwięku tego kanału nie da się odtworzyć na tym urządzeniu: odtwarzanie bez dźwięku",
+"Subtitle size": "Rozmiar napisów",
+"Subtitle position": "Położenie napisów",
+"Subtitle background": "Tło napisów",
+"TV setting": "Ustawienie telewizora",
+"At the bottom": "Na samym dole",
+"Just above the bottom": "Tuż nad dołem",
+"A little higher": "Trochę wyżej",
+"Higher": "Wyżej",
+"See-through": "Półprzezroczyste",
+"Subtitles sent as pictures keep their own look.": "Napisy wysyłane jako obrazy zachowują swój wygląd.",
+"Hide adult films and series": "Ukryj filmy i seriale dla dorosłych",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Te, które dostawca oznacza dla dorosłych, i te, których nazwa lub grupa mówi XXX, 18+ albo Adult, w każdej grupie. Dostawcy nie wysyłają kategorii wiekowych, więc niektóre mogą nadal się pojawiać.",
+"Show \"Catch-up\" in the corner while the archive plays": "Pokazuj „Archiwum” w rogu podczas odtwarzania archiwum",
+"The channel's details beside the list": "Szczegóły kanału obok listy",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Co jest teraz i potem, obok listy, gdy programy nie są pokazywane. Gdy oba są wyłączone, otwiera się sama lista kanałów."
 }

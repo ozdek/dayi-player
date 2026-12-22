@@ -1105,5 +1105,20 @@
 "Show Radar": "Mostrar Radar",
 "Restart a channel stuck loading after": "Reiniciar um canal travado carregando após",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Este vídeo é HDR, mas sua TV não oferece suporte a HDR: as cores podem parecer erradas. Tente a versão HD do canal.",
-"This channel's sound can't be played on this device: playing without it": "O som deste canal não pode ser reproduzido neste aparelho: reproduzindo sem ele"
+"This channel's sound can't be played on this device: playing without it": "O som deste canal não pode ser reproduzido neste aparelho: reproduzindo sem ele",
+"Subtitle size": "Tamanho das legendas",
+"Subtitle position": "Posição das legendas",
+"Subtitle background": "Fundo das legendas",
+"TV setting": "Ajuste da TV",
+"At the bottom": "Bem embaixo",
+"Just above the bottom": "Logo acima da parte de baixo",
+"A little higher": "Um pouco mais alto",
+"Higher": "Mais alto",
+"See-through": "Semitransparente",
+"Subtitles sent as pictures keep their own look.": "Legendas enviadas como imagens mantêm a própria aparência.",
+"Hide adult films and series": "Ocultar filmes e séries adultos",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Os que o provedor marca como adultos e os que têm XXX, 18+ ou Adult no nome ou no grupo, em todos os grupos. Os provedores não enviam classificação etária, então alguns ainda podem aparecer.",
+"Show \"Catch-up\" in the corner while the archive plays": "Mostrar \"Replay\" no canto enquanto o arquivo toca",
+"The channel's details beside the list": "Os detalhes do canal ao lado da lista",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "O que passa agora e depois, ao lado da lista, quando os programas não aparecem. Com os dois desligados, abre só a lista de canais."
 }

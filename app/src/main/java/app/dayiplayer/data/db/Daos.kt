@@ -270,6 +270,10 @@ interface ChannelDao {
     @Query("UPDATE channel SET epgRef = :epgRef, logoFallback = :logoFallback WHERE id = :id")
     suspend fun setEpg(id: Long, epgRef: String?, logoFallback: String?)
 
+    /** Another number once other channels are visible, or on other guide channels (see ChannelRepository.foundVersion). */
+    @Query("SELECT COUNT(*) * 1000003 + IFNULL(SUM(c.id * (1 + LENGTH(c.epgRef))), 0) FROM channel c WHERE c.playlistId = :playlistId AND c.epgRef IS NOT NULL AND ${ChannelQuery.VISIBLE}")
+    suspend fun visibleStamp(playlistId: Long): Long
+
     /** The visible channels ([ChannelQuery.VISIBLE]) on these guide channels. */
     @Query("SELECT c.* FROM channel c WHERE c.playlistId = :playlistId AND c.epgRef IN (:refs) AND ${ChannelQuery.VISIBLE} ORDER BY c.sortIndex")
     suspend fun byEpgRefs(playlistId: Long, refs: List<String>): List<ChannelEntity>

@@ -1099,5 +1099,20 @@
 "Show Radar": "Näytä Tutka",
 "Restart a channel stuck loading after": "Käynnistä latautumaan jumittunut kanava uudelleen",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Tämä video on HDR-muodossa, mutta televisiosi ei tue HDR:ää: värit voivat näyttää vääriltä. Kokeile kanavan HD-versiota.",
-"This channel's sound can't be played on this device: playing without it": "Kanavan ääntä ei voi toistaa tällä laitteella: toistetaan ilman ääntä"
+"This channel's sound can't be played on this device: playing without it": "Kanavan ääntä ei voi toistaa tällä laitteella: toistetaan ilman ääntä",
+"Subtitle size": "Tekstityksen koko",
+"Subtitle position": "Tekstityksen paikka",
+"Subtitle background": "Tekstityksen tausta",
+"TV setting": "Television asetus",
+"At the bottom": "Aivan alhaalla",
+"Just above the bottom": "Juuri alareunan yläpuolella",
+"A little higher": "Vähän ylempänä",
+"Higher": "Ylempänä",
+"See-through": "Läpikuultava",
+"Subtitles sent as pictures keep their own look.": "Kuvina lähetetyt tekstitykset säilyttävät oman ulkoasunsa.",
+"Hide adult films and series": "Piilota aikuisten elokuvat ja sarjat",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Ne, jotka palveluntarjoaja merkitsee aikuisille, ja ne, joiden nimessä tai ryhmässä lukee XXX, 18+ tai Adult, kaikissa ryhmissä. Palveluntarjoajat eivät lähetä ikärajoja, joten osa voi vielä näkyä.",
+"Show \"Catch-up\" in the corner while the archive plays": "Näytä ”Arkisto” kulmassa arkiston toiston aikana",
+"The channel's details beside the list": "Kanavan tiedot listan vieressä",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Mitä tulee nyt ja seuraavaksi listan vieressä, kun ohjelmia ei näytetä. Kun molemmat ovat pois, aukeaa vain kanavalista."
 }

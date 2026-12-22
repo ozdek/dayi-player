@@ -1099,5 +1099,20 @@
 "Show Radar": "Prikaži Radar",
 "Restart a channel stuck loading after": "Ponovno pokreni kanal koji zapne pri učitavanju nakon",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Ovaj je videozapis u HDR-u, ali vaš televizor ne podržava HDR: boje mogu izgledati pogrešno. Isprobajte HD verziju kanala.",
-"This channel's sound can't be played on this device: playing without it": "Zvuk ovog kanala ne može se reproducirati na ovom uređaju: reproducira se bez zvuka"
+"This channel's sound can't be played on this device: playing without it": "Zvuk ovog kanala ne može se reproducirati na ovom uređaju: reproducira se bez zvuka",
+"Subtitle size": "Veličina titlova",
+"Subtitle position": "Položaj titlova",
+"Subtitle background": "Pozadina titlova",
+"TV setting": "Postavka televizora",
+"At the bottom": "Skroz dolje",
+"Just above the bottom": "Tik iznad dna",
+"A little higher": "Malo više",
+"Higher": "Više",
+"See-through": "Prozirna",
+"Subtitles sent as pictures keep their own look.": "Titlovi poslani kao slike zadržavaju svoj izgled.",
+"Hide adult films and series": "Sakrij filmove i serije za odrasle",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "One koje pružatelj označi za odrasle i one čiji naziv ili grupa kaže XXX, 18+ ili Adult, u svakoj grupi. Pružatelji ne šalju dobne oznake, pa se neke mogu i dalje prikazivati.",
+"Show \"Catch-up\" in the corner while the archive plays": "Prikaži „Propušteno” u kutu dok se reproducira arhiva",
+"The channel's details beside the list": "Pojedinosti kanala pokraj popisa",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Što je sada i poslije, pokraj popisa, kad se emisije ne prikazuju. Kad su oba isključena, otvara se samo popis kanala."
 }

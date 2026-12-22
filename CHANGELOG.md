@@ -4,7 +4,17 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-Fixes from upstream Tiviate 0.9.9 to 0.9.17, fitted to Dayi Player.
+Fixes and new features from upstream Tiviate 0.9.9 to 0.9.17, fitted to Dayi Player.
+
+### New
+- **Subtitle size, position and background** (Settings → Playback): each over the TV's own caption setting, which stays the default. With ExoPlayer; VLC draws its own subtitles, and so do channels that send them as pictures (these move, but keep their size and look).
+- **Hide adult films and series** (Settings → Parental control), off by default: what the provider marks for adults, and what has XXX, 18+, Adult, Yetişkin and the like in its name or group, leaves every list: groups, search, My list, Continue watching and the home screen. Providers send no age ratings, so some may still show. To keep it on, lock Settings with the PIN.
+- **The channel list alone** (Settings → Appearance → Screens → "The channel's details beside the list"): with the programmes beside the list off too, only the list opens.
+- **"Catch-up" in the corner while the archive plays** can be turned off (Settings → Playback).
+- **Sources** names each link with its channel name and playlist, and its resolution once it has played.
+- **The programme's description** in the TV guide's header also beside the smaller video preview, as far as it fits.
+- **Sports and Radar open at once**: they load in the background, from the TV guide on the device.
+- **Search shows a spinner** while it is still looking, also in Movies & Series.
 
 ### Fixed
 - **Archive (catch-up) going back to the start after a jump or a reconnect**: an Xtream or Flussonic archive that arrives as one .ts stream can't seek. It is now opened again from the new place, and the bar keeps the right time. Archives sent as a short list that grows while it plays no longer get stuck after a jump. With ExoPlayer; libVLC seeks by its own means.

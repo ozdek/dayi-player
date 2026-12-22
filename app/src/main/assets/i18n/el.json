@@ -1100,5 +1100,20 @@
 "Show Radar": "Εμφάνιση Ραντάρ",
 "Restart a channel stuck loading after": "Επανεκκίνηση καναλιού που κόλλησε στη φόρτωση μετά από",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Αυτό το βίντεο είναι HDR, αλλά η τηλεόρασή σας δεν υποστηρίζει HDR: τα χρώματα μπορεί να φαίνονται λάθος. Δοκιμάστε την έκδοση HD του καναλιού.",
-"This channel's sound can't be played on this device: playing without it": "Ο ήχος αυτού του καναλιού δεν παίζει σε αυτή τη συσκευή: αναπαραγωγή χωρίς ήχο"
+"This channel's sound can't be played on this device: playing without it": "Ο ήχος αυτού του καναλιού δεν παίζει σε αυτή τη συσκευή: αναπαραγωγή χωρίς ήχο",
+"Subtitle size": "Μέγεθος υποτίτλων",
+"Subtitle position": "Θέση υποτίτλων",
+"Subtitle background": "Φόντο υποτίτλων",
+"TV setting": "Ρύθμιση τηλεόρασης",
+"At the bottom": "Τελείως κάτω",
+"Just above the bottom": "Λίγο πάνω από το κάτω μέρος",
+"A little higher": "Λίγο πιο ψηλά",
+"Higher": "Πιο ψηλά",
+"See-through": "Ημιδιαφανές",
+"Subtitles sent as pictures keep their own look.": "Οι υπότιτλοι που στέλνονται ως εικόνες κρατούν τη δική τους εμφάνιση.",
+"Hide adult films and series": "Απόκρυψη ταινιών και σειρών για ενηλίκους",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Όσες ο πάροχος σημειώνει για ενηλίκους και όσες το όνομα ή η ομάδα τους λέει XXX, 18+ ή Adult, σε κάθε ομάδα. Οι πάροχοι δεν στέλνουν ηλικιακές διαβαθμίσεις, οπότε κάποιες μπορεί να εμφανίζονται ακόμα.",
+"Show \"Catch-up\" in the corner while the archive plays": "Εμφάνιση «Catch-up» στη γωνία όσο παίζει το αρχείο",
+"The channel's details beside the list": "Οι λεπτομέρειες του καναλιού δίπλα στη λίστα",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Τι παίζει τώρα και μετά δίπλα στη λίστα, όταν δεν φαίνονται τα προγράμματα. Με τα δύο κλειστά, ανοίγει μόνο η λίστα καναλιών."
 }

@@ -1098,5 +1098,20 @@
 "Show Radar": "Rādīt Radaru",
 "Restart a channel stuck loading after": "Restartēt ielādē iestrēgušu kanālu pēc",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Šis video ir HDR, bet jūsu televizors neatbalsta HDR: krāsas var izskatīties nepareizi. Izmēģiniet kanāla HD versiju.",
-"This channel's sound can't be played on this device: playing without it": "Šī kanāla skaņu šajā ierīcē nevar atskaņot: rāda bez skaņas"
+"This channel's sound can't be played on this device: playing without it": "Šī kanāla skaņu šajā ierīcē nevar atskaņot: rāda bez skaņas",
+"Subtitle size": "Subtitru lielums",
+"Subtitle position": "Subtitru novietojums",
+"Subtitle background": "Subtitru fons",
+"TV setting": "Televizora iestatījums",
+"At the bottom": "Pašā apakšā",
+"Just above the bottom": "Tieši virs apakšas",
+"A little higher": "Mazliet augstāk",
+"Higher": "Augstāk",
+"See-through": "Caurspīdīgs",
+"Subtitles sent as pictures keep their own look.": "Attēlu veidā sūtīti subtitri saglabā savu izskatu.",
+"Hide adult films and series": "Slēpt filmas un seriālus pieaugušajiem",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Tos, ko piegādātājs atzīmē pieaugušajiem, un tos, kuru nosaukumā vai grupā ir XXX, 18+ vai Adult, visās grupās. Piegādātāji nesūta vecuma ierobežojumus, tāpēc daži vēl var parādīties.",
+"Show \"Catch-up\" in the corner while the archive plays": "Rādīt „Arhīvs” stūrī, kamēr atskaņo arhīvu",
+"The channel's details beside the list": "Kanāla informācija blakus sarakstam",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Kas rāda tagad un pēc tam, blakus sarakstam, kad raidījumi netiek rādīti. Ja abi izslēgti, atveras tikai kanālu saraksts."
 }

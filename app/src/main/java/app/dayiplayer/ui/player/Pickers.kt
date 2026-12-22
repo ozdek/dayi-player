@@ -40,7 +40,8 @@ import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
 import app.dayiplayer.ui.t
 
-data class Choice(val label: String, val selected: Boolean, val onClick: () -> Unit)
+/** [detail]: a second, smaller line (Sources: the link, its playlist and the size it played at, discussion #167). */
+data class Choice(val label: String, val selected: Boolean, val detail: String? = null, val onClick: () -> Unit)
 
 /** An on/off row under the choices, e.g. "Use this language for all channels". */
 data class ToggleChoice(val label: String, val checked: Boolean, val onToggle: (Boolean) -> Unit)
@@ -71,7 +72,7 @@ fun ChoiceDialog(
             if (choices.isEmpty() && empty != null) Text(empty, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
             LazyColumn(listModifier, state = listState, verticalArrangement = Arrangement.spacedBy(6.dp), contentPadding = ListFocusRoom) {
                 itemsIndexed(choices, key = { i, c -> "$i-${c.label}" }) { i, c ->
-                    ChoiceRow(c.label, c.selected, (if (i == start) Modifier.focusRequester(first) else Modifier).testTag("choice_${c.label}"), c.onClick)
+                    ChoiceRow(c.label, c.selected, (if (i == start) Modifier.focusRequester(first) else Modifier).testTag("choice_${c.label}"), c.onClick, c.detail)
                 }
             }
             toggle?.let { t ->
@@ -125,10 +126,13 @@ fun ChoiceDialog(
 }
 
 @Composable
-private fun ChoiceRow(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun ChoiceRow(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit, detail: String? = null) {
     FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth(), scale = 1.02f) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(label, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                Text(label, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
+                detail?.let { Text(it, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
+            }
             if (selected) Text("✓", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
         }
     }

@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import app.dayiplayer.core.meta.Kind
 import app.dayiplayer.core.meta.TitleCleaner
@@ -204,6 +205,13 @@ class LibraryRepository(
         return episodePlay(p, s.seriesId, s.name, episode, s.cover, at)
     }
 
+    /** The rows Continue watching is made from (here and on the home screen), without films and series for adults while those are hidden. */
+    fun watched(playlistId: Long, finishedSince: Long): Flow<List<WatchProgressEntity>> =
+        db.vod().continueWatching(playlistId, finishedSince).map { rows ->
+            val hidden = db.vod().hiddenAdultWatched(playlistId).toHashSet()
+            if (hidden.isEmpty()) rows else rows.filterNot { it.itemKey in hidden }
+        }
+
     /**
      * Continue watching; a series whose latest episode was finished offers the next one (none: no card; the provider
      * not answering: a card that opens the series). With [early], what is known at once (titles in progress, next
@@ -211,7 +219,7 @@ class LibraryRepository(
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun continueWatching(playlistId: Long, now: Long = System.currentTimeMillis(), early: Boolean = true): Flow<List<Resume>> =
-        db.vod().continueWatching(playlistId, now - NEXT_UP_MS).transformLatest { rows ->
+        watched(playlistId, now - NEXT_UP_MS).transformLatest { rows ->
             val next = HashMap<String, VodPlay?>() // itemKey → the episode after it, once known
             val unknown = HashSet<String>() // the provider didn't answer: the card opens the series
             fun cards() = rows.mapNotNull { p ->
@@ -344,7 +352,50 @@ class LibraryRepository(
         )
     }
 
+    /**
+     * Parental control's "Hide adult films and series", as the film and series lists read it: a row of its own.
+     * Turned on, what the names show is marked at once; the provider's own marks come with each library update.
+     */
+    suspend fun hideAdult(on: Boolean) {
+        if (!on) return db.vod().removeMark(0, ADULT_HIDDEN_KEY, ADULT)
+        withContext(Dispatchers.IO) { db.playlists().all().forEach { markAdult(db, it.id, null, null, System.currentTimeMillis()) } }
+        db.vod().addMark(VodMarkEntity(0, ADULT_HIDDEN_KEY, ADULT, 0))
+    }
+
     companion object {
+        /**
+         * Marks the films, series and groups for adults of [playlistId]: the ones the provider marks ([flaggedMovies],
+         * [flaggedSeries]; null, when that list didn't load, keeps the marks there are) and the ones whose names say so
+         * ([app.dayiplayer.core.match.Adult]). Written at each library update whatever the setting, so turning it on hides them at once.
+         */
+        fun markAdult(db: DayiPlayerDatabase, playlistId: Long, flaggedMovies: Set<Long>?, flaggedSeries: Set<Long>?, stamp: Long) {
+            fun scan(title: String, group: String, flagged: Set<Long>?, page: (Long, Int) -> List<app.dayiplayer.data.db.TitleName>) {
+                val marks = ArrayList<VodMarkEntity>()
+                val groups = HashSet<String>()
+                var after = Long.MIN_VALUE
+                while (true) {
+                    val rows = page(after, ADULT_PAGE)
+                    for (r in rows) {
+                        r.category?.let { if (groups.add(it) && app.dayiplayer.core.match.Adult.group(it)) marks += VodMarkEntity(playlistId, group + it, ADULT, stamp) }
+                        if ((flagged != null && r.id in flagged) || app.dayiplayer.core.match.Adult.title(r.name)) marks += VodMarkEntity(playlistId, title + r.id, ADULT, stamp)
+                    }
+                    if (rows.size < ADULT_PAGE) break
+                    after = rows.last().id
+                }
+                db.runInTransaction {
+                    if (flagged != null) db.vod().clearAdultBlocking(playlistId, title, group)
+                    if (marks.isNotEmpty()) db.vod().addMarksBlocking(marks)
+                }
+            }
+            scan("movie:", "mcat:", flaggedMovies) { after, n -> db.vod().movieNamesBlocking(playlistId, after, n) }
+            scan("series:", "scat:", flaggedSeries) { after, n -> db.vod().seriesNamesBlocking(playlistId, after, n) }
+        }
+
+        private const val ADULT_PAGE = 5_000
+
+        /** A title or group for adults (see [VodMarkEntity]); also the "hide them" switch, on playlist 0. */
+        const val ADULT = 5
+        const val ADULT_HIDDEN_KEY = "adult:hidden"
         private const val FINISHED_MARGIN_MS = 3 * 60_000L
         /** shortcut: a finished series offers its next episode for 60 days, however often the viewer watches; make it a setting if asked. */
         private const val NEXT_UP_MS = 60 * 24 * 3_600_000L

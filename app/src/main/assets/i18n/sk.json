@@ -1100,5 +1100,20 @@
 "Show Radar": "Zobraziť Radar",
 "Restart a channel stuck loading after": "Reštartovať kanál, ktorý sa nenačíta, po",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Toto video je v HDR, ale váš televízor HDR nepodporuje: farby môžu vyzerať nesprávne. Skúste HD verziu kanála.",
-"This channel's sound can't be played on this device: playing without it": "Zvuk tohto kanála sa na tomto zariadení nedá prehrať: hrá bez neho"
+"This channel's sound can't be played on this device: playing without it": "Zvuk tohto kanála sa na tomto zariadení nedá prehrať: hrá bez neho",
+"Subtitle size": "Veľkosť titulkov",
+"Subtitle position": "Poloha titulkov",
+"Subtitle background": "Pozadie titulkov",
+"TV setting": "Nastavenie televízora",
+"At the bottom": "Úplne dole",
+"Just above the bottom": "Tesne nad spodkom",
+"A little higher": "O kúsok vyššie",
+"Higher": "Vyššie",
+"See-through": "Priesvitné",
+"Subtitles sent as pictures keep their own look.": "Titulky poslané ako obrázky si ponechajú svoj vzhľad.",
+"Hide adult films and series": "Skryť filmy a seriály pre dospelých",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Tie, ktoré poskytovateľ označí pre dospelých, a tie, ktorých názov alebo skupina obsahuje XXX, 18+ alebo Adult, v každej skupine. Poskytovatelia neposielajú vekové hodnotenia, takže niektoré sa môžu ešte zobrazovať.",
+"Show \"Catch-up\" in the corner while the archive plays": "Zobraziť „Archív“ v rohu, kým hrá archív",
+"The channel's details beside the list": "Podrobnosti kanála vedľa zoznamu",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Čo beží teraz a potom, vedľa zoznamu, keď sa relácie nezobrazujú. S oboma vypnutými sa otvorí len zoznam kanálov."
 }

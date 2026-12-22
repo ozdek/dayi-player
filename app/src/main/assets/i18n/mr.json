@@ -1098,5 +1098,20 @@
 "Show Radar": "रडार दाखवा",
 "Restart a channel stuck loading after": "लोड होताना अडकलेले चॅनेल पुन्हा सुरू करा, इतक्या वेळाने",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "हा व्हिडिओ HDR आहे, पण तुमचा टीव्ही HDR ला सपोर्ट करत नाही: रंग चुकीचे दिसू शकतात. चॅनेलची HD आवृत्ती वापरून पहा.",
-"This channel's sound can't be played on this device: playing without it": "या चॅनेलचा आवाज या डिव्हाइसवर वाजू शकत नाही: आवाजाशिवाय चालू आहे"
+"This channel's sound can't be played on this device: playing without it": "या चॅनेलचा आवाज या डिव्हाइसवर वाजू शकत नाही: आवाजाशिवाय चालू आहे",
+"Subtitle size": "सबटायटलचा आकार",
+"Subtitle position": "सबटायटलचे स्थान",
+"Subtitle background": "सबटायटलची पार्श्वभूमी",
+"TV setting": "टीव्हीचे सेटिंग",
+"At the bottom": "अगदी खाली",
+"Just above the bottom": "तळाच्या जरा वर",
+"A little higher": "थोडे वर",
+"Higher": "आणखी वर",
+"See-through": "पारदर्शक",
+"Subtitles sent as pictures keep their own look.": "चित्रांच्या स्वरूपात पाठवलेली सबटायटल स्वतःचे रूप ठेवतात.",
+"Hide adult films and series": "प्रौढांचे चित्रपट आणि मालिका लपवा",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "पुरवठादार प्रौढांसाठी म्हणून चिन्हांकित करतो ते, आणि ज्यांच्या नावात किंवा गटात XXX, 18+ किंवा Adult आहे ते, प्रत्येक गटात. पुरवठादार वयाचे रेटिंग पाठवत नाहीत, त्यामुळे काही अजून दिसू शकतात.",
+"Show \"Catch-up\" in the corner while the archive plays": "आर्काइव्ह चालू असताना कोपऱ्यात \"कॅच-अप\" दाखवा",
+"The channel's details beside the list": "यादीशेजारी चॅनेलचे तपशील",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "कार्यक्रम दिसत नसताना यादीशेजारी आता आणि नंतर काय आहे. दोन्ही बंद असल्यास फक्त चॅनेल यादी उघडते."
 }

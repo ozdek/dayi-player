@@ -1107,5 +1107,20 @@
 "Show Radar": "Radar anzeigen",
 "Restart a channel stuck loading after": "Hängenden Sender neu starten nach",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Dieses Video ist in HDR, aber Ihr Fernseher unterstützt kein HDR: Die Farben können falsch aussehen. Versuchen Sie die HD-Version des Senders.",
-"This channel's sound can't be played on this device: playing without it": "Der Ton dieses Senders lässt sich auf diesem Gerät nicht abspielen: Wiedergabe ohne Ton"
+"This channel's sound can't be played on this device: playing without it": "Der Ton dieses Senders lässt sich auf diesem Gerät nicht abspielen: Wiedergabe ohne Ton",
+"Subtitle size": "Untertitelgröße",
+"Subtitle position": "Untertitelposition",
+"Subtitle background": "Untertitelhintergrund",
+"TV setting": "Einstellung des Fernsehers",
+"At the bottom": "Ganz unten",
+"Just above the bottom": "Knapp über dem unteren Rand",
+"A little higher": "Etwas höher",
+"Higher": "Höher",
+"See-through": "Durchscheinend",
+"Subtitles sent as pictures keep their own look.": "Untertitel, die als Bilder gesendet werden, behalten ihr Aussehen.",
+"Hide adult films and series": "Filme und Serien für Erwachsene ausblenden",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Die der Anbieter für Erwachsene kennzeichnet und die, deren Name oder Gruppe XXX, 18+ oder Adult sagt, in jeder Gruppe. Anbieter senden keine Altersfreigaben, daher können einige noch erscheinen.",
+"Show \"Catch-up\" in the corner while the archive plays": "„Archiv“ in der Ecke zeigen, während das Archiv läuft",
+"The channel's details beside the list": "Die Details des Senders neben der Liste",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Was jetzt und danach läuft, neben der Liste, wenn die Sendungen nicht gezeigt werden. Mit beidem aus öffnet sich nur die Senderliste."
 }

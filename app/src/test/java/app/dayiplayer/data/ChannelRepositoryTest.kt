@@ -416,6 +416,11 @@ class ChannelRepositoryTest {
         assertEquals(2, all.count(null))
         assertEquals(1, all.count(app.dayiplayer.core.match.ProgrammeKind.NEWS))
         assertEquals(0, all.count(app.dayiplayer.core.match.ProgrammeKind.SPORTS))
+        // Kept for a while, to open at once; hiding a channel (or a kids profile) starts over.
+        assertEquals(titles(all), titles(sports.radarPeek(pid)!!))
+        assertEquals("another playlist", null, sports.radarPeek(pid + 1))
+        db.openHelper.writableDatabase.execSQL("UPDATE channel SET hidden = 1 WHERE name = 'Film One'")
+        assertEquals(emptyList<String>() to listOf("Evening News"), titles(sports.radar(pid)))
     }
 
     /** Reddit (flchamp89): the provider's event channels, carrying a game in their name and no guide, are in Sports too. */

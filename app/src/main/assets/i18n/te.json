@@ -1098,5 +1098,20 @@
 "Show Radar": "రాడార్ చూపించు",
 "Restart a channel stuck loading after": "లోడ్ అవుతూ ఆగిపోయిన ఛానెల్‌ను మళ్లీ ప్రారంభించు, ఇంత సమయం తర్వాత",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "ఈ వీడియో HDR, కానీ మీ టీవీ HDRకు మద్దతు ఇవ్వదు: రంగులు తప్పుగా కనిపించవచ్చు. ఛానెల్ HD వెర్షన్‌ను ప్రయత్నించండి.",
-"This channel's sound can't be played on this device: playing without it": "ఈ ఛానెల్ శబ్దం ఈ పరికరంలో ప్లే కాదు: శబ్దం లేకుండా ప్లే అవుతోంది"
+"This channel's sound can't be played on this device: playing without it": "ఈ ఛానెల్ శబ్దం ఈ పరికరంలో ప్లే కాదు: శబ్దం లేకుండా ప్లే అవుతోంది",
+"Subtitle size": "సబ్‌టైటిల్ పరిమాణం",
+"Subtitle position": "సబ్‌టైటిల్ స్థానం",
+"Subtitle background": "సబ్‌టైటిల్ నేపథ్యం",
+"TV setting": "టీవీ సెట్టింగ్",
+"At the bottom": "పూర్తిగా కింద",
+"Just above the bottom": "అడుగుకు కొద్దిగా పైన",
+"A little higher": "కొంచెం పైకి",
+"Higher": "ఇంకా పైకి",
+"See-through": "పారదర్శకం",
+"Subtitles sent as pictures keep their own look.": "చిత్రాలుగా పంపిన సబ్‌టైటిల్స్ తమ రూపాన్నే ఉంచుకుంటాయి.",
+"Hide adult films and series": "పెద్దల సినిమాలు, సిరీస్‌లను దాచు",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "ప్రొవైడర్ పెద్దలకు అని గుర్తించినవి, పేరు లేదా గ్రూప్‌లో XXX, 18+ లేదా Adult ఉన్నవి, ప్రతి గ్రూప్‌లోనూ. ప్రొవైడర్లు వయసు రేటింగ్‌లు పంపరు, కాబట్టి కొన్ని ఇంకా కనిపించవచ్చు.",
+"Show \"Catch-up\" in the corner while the archive plays": "ఆర్కైవ్ ప్లే అవుతున్నప్పుడు మూలలో \"మళ్లీ చూడండి\" చూపు",
+"The channel's details beside the list": "జాబితా పక్కన ఛానెల్ వివరాలు",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "కార్యక్రమాలు కనిపించనప్పుడు జాబితా పక్కన ఇప్పుడు, తర్వాత ఏమిటి. రెండూ ఆపివేస్తే ఛానెల్ జాబితా మాత్రమే తెరుచుకుంటుంది."
 }

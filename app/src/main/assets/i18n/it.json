@@ -1101,5 +1101,20 @@
 "Show Radar": "Mostra Radar",
 "Restart a channel stuck loading after": "Riavvia un canale bloccato in caricamento dopo",
 "This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Questo video è in HDR, ma il tuo TV non supporta l'HDR: i colori possono apparire sbagliati. Prova la versione HD del canale.",
-"This channel's sound can't be played on this device: playing without it": "L'audio di questo canale non si può riprodurre su questo dispositivo: riproduzione senza audio"
+"This channel's sound can't be played on this device: playing without it": "L'audio di questo canale non si può riprodurre su questo dispositivo: riproduzione senza audio",
+"Subtitle size": "Dimensione sottotitoli",
+"Subtitle position": "Posizione sottotitoli",
+"Subtitle background": "Sfondo sottotitoli",
+"TV setting": "Impostazione del TV",
+"At the bottom": "In fondo",
+"Just above the bottom": "Appena sopra il fondo",
+"A little higher": "Un po' più in alto",
+"Higher": "Più in alto",
+"See-through": "Semitrasparente",
+"Subtitles sent as pictures keep their own look.": "I sottotitoli inviati come immagini mantengono il loro aspetto.",
+"Hide adult films and series": "Nascondi film e serie per adulti",
+"The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show.": "Quelli che il provider segna per adulti e quelli il cui nome o gruppo dice XXX, 18+ o Adult, in ogni gruppo. I provider non inviano classificazioni per età, quindi alcuni potrebbero ancora comparire.",
+"Show \"Catch-up\" in the corner while the archive plays": "Mostra \"Replay\" nell'angolo mentre l'archivio è in riproduzione",
+"The channel's details beside the list": "I dettagli del canale accanto all'elenco",
+"What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Cosa va in onda ora e dopo, accanto all'elenco, quando i programmi non sono mostrati. Con entrambi spenti si apre solo l'elenco dei canali."
 }
