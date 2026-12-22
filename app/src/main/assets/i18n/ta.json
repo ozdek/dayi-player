@@ -1097,5 +1097,6 @@
 "Rear speakers (%d%% of front level)": "பின் ஸ்பீக்கர்கள் (முன் அளவின் %d%%)",
 "Show Radar": "ரேடாரைக் காட்டு",
 "Restart a channel stuck loading after": "ஏற்றுவதில் சிக்கிய சேனலை மீண்டும் தொடங்கு, இவ்வளவு நேரத்துக்குப் பிறகு",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "இந்த வீடியோ HDR, ஆனால் உங்கள் டிவி HDR-ஐ ஆதரிக்கவில்லை: நிறங்கள் தவறாகத் தெரியலாம். சேனலின் HD பதிப்பை முயற்சிக்கவும்."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "இந்த வீடியோ HDR, ஆனால் உங்கள் டிவி HDR-ஐ ஆதரிக்கவில்லை: நிறங்கள் தவறாகத் தெரியலாம். சேனலின் HD பதிப்பை முயற்சிக்கவும்.",
+"This channel's sound can't be played on this device: playing without it": "இந்தச் சேனலின் ஒலியை இந்தச் சாதனத்தில் இயக்க முடியாது: ஒலி இல்லாமல் இயங்குகிறது"
 }

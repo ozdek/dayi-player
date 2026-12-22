@@ -35,13 +35,19 @@ class StalkerPortal(private val http: OkHttpClient, private val zone: () -> Stri
     }
 
     /** A playable link for the portal command [cmd]: create_link's, else the command's own (when it isn't a placeholder). */
-    fun link(portal: String, mac: String, cmd: String, userAgent: String?, box: String? = null): String? {
+    fun link(portal: String, mac: String, cmd: String, userAgent: String?, box: String? = null, preferOwn: Boolean = false): String? {
+        val own = StalkerLinks.ownLink(cmd)
+        // As a MAG box does: the channel's own link unless the portal asks for create_link's (use_http_tmp_link).
+        // Report 305: create_link's link answered 404 where the own one is real.
+        if (preferOwn && own != null) {
+            app.dayiplayer.data.EventLog.note("Stalker", "the channel's own link on ${server(own)}: ${StalkerUrls.shape(own)}")
+            return own
+        }
         val made = runCatching {
             call(portal, mac, userAgent, box, "type=itv&action=create_link&cmd=${enc(cmd)}&series=&forced_storage=undefined&disable_ad=0&download=0") {
                 StalkerJson.link(it)
             }
         }.getOrNull()
-        val own = StalkerUrls.streamUrl(cmd)?.takeUnless { "//localhost" in it }
         // Report #120 (a portal's streams wouldn't connect): the report says where the link came from and which server it names.
         app.dayiplayer.data.EventLog.note(
             "Stalker",
@@ -54,7 +60,22 @@ class StalkerPortal(private val http: OkHttpClient, private val zone: () -> Stri
         return made ?: own
     }
 
+    /**
+     * The box is still here (a MAG box says so every 2 minutes while it plays): some portals end a box's streams after a
+     * few minutes without it. False when the portal didn't answer.
+     */
+    fun stillHere(portal: String, mac: String, userAgent: String?, box: String? = null): Boolean = runCatching {
+        call(portal, mac, userAgent, box, "type=watchdog&action=get_events&event_active_id=0&init=0&cur_play_type=1") { true }
+    }.getOrNull() == true
+
     /** Film or series groups (id → name) of [type] "vod" or "series"; empty when the portal has none. */
+    /**
+     * The portal's own TV guide for all its channels, [hours] ahead (GitHub #142), read whole before it is used (a second
+     * try with a new session must not add programmes twice); null when the portal has none.
+     */
+    fun guide(portal: String, mac: String, userAgent: String?, box: String?, hours: Int): List<Pair<String, app.dayiplayer.core.stalker.StalkerGuideEntry>>? =
+        call(portal, mac, userAgent, box, "type=itv&action=get_epg_info&period=$hours") { StalkerJson.guide(it)?.takeIf { g -> g.isNotEmpty() } }
+
     fun categories(portal: String, mac: String, userAgent: String?, box: String?, type: String): Map<String, String> =
         runCatching { call(portal, mac, userAgent, box, "type=$type&action=get_categories") { StalkerJson.genres(it).ifEmpty { null } } }.getOrNull().orEmpty()
 
@@ -245,9 +266,10 @@ object StalkerLinks {
      * "stalker://12/live.m3u8?cmd=…&ch=…": the name tells the player it's HLS when the command shows it (else it finds out);
      * [channelId] (the portal's) is what its archive needs.
      */
-    fun of(playlistId: Long, cmd: String, channelId: String? = null): String =
+    fun of(playlistId: Long, cmd: String, channelId: String? = null, tempLink: Boolean? = null): String =
         "$SCHEME://$playlistId/${if (hls(cmd)) "live.m3u8" else "live"}?cmd=" + URLEncoder.encode(cmd, "UTF-8") +
-            (channelId?.let { "&ch=" + URLEncoder.encode(it, "UTF-8") } ?: "")
+            (channelId?.let { "&ch=" + URLEncoder.encode(it, "UTF-8") } ?: "") +
+            (tempLink?.let { "&tmp=" + if (it) "1" else "0" } ?: "")
 
     /** A film's link, or an episode's ([episode]: its number in the season the command names). GitHub #108. */
     fun vod(playlistId: Long, cmd: String, episode: Int? = null): String =
@@ -256,7 +278,7 @@ object StalkerLinks {
     private fun hls(cmd: String) = StalkerUrls.streamUrl(cmd)?.substringBefore('?')?.endsWith(".m3u8") == true || "extension=m3u8" in cmd
 
     /** A stored link: its playlist, what it is ("live", "vod", "archive"), the command and what goes with it. */
-    data class Link(val playlistId: Long, val kind: String, val cmd: String, val channelId: String?, val episode: Int?, val startSec: Long?)
+    data class Link(val playlistId: Long, val kind: String, val cmd: String, val channelId: String?, val episode: Int?, val startSec: Long?, val tempLink: Boolean? = null)
 
     fun link(link: String): Link? {
         if (!link.startsWith("$SCHEME://")) return null
@@ -267,13 +289,59 @@ object StalkerLinks {
             p.split('=', limit = 2).takeIf { it.size == 2 }?.let { it[0] to java.net.URLDecoder.decode(it[1], "UTF-8") }
         }.toMap()
         val cmd = q["cmd"]?.ifEmpty { null } ?: return null
-        return Link(id, kind, cmd, q["ch"], q["series"]?.toIntOrNull(), q["start"]?.toLongOrNull())
+        return Link(id, kind, cmd, q["ch"], q["series"]?.toIntOrNull(), q["start"]?.toLongOrNull(), q["tmp"]?.let { it == "1" })
     }
 
     /** The playlist id and the command of a stored link; null for any other link. */
     fun parse(link: String): Pair<Long, String>? = link(link)?.let { it.playlistId to it.cmd }
 
     @Volatile var resolve: (String) -> String? = { null }
+
+    /** Tells the portal the box is still playing [link] (set by AppGraph); called off the main thread every 2 minutes. */
+    @Volatile var stillHere: (String) -> Unit = { }
+
+    /** The channel's own playable link in its command, or null when it's a placeholder ("ffrt http://localhost/ch/12_"). */
+    fun ownLink(cmd: String): String? = StalkerUrls.streamUrl(cmd)?.takeUnless { url ->
+        url.substringAfter("://").substringBefore('/').substringBefore(':').let { it.equals("localhost", true) || it == "127.0.0.1" }
+    }
+
+    // "Some Stalker portals work, some don't" (Reddit; report 305). A MAG box plays a channel's own link unless the portal
+    // asks for create_link's (use_http_tmp_link / use_load_balancing); a portal that gives no answer gets create_link's,
+    // as before. Whichever was first and failed before playing, the other is tried once for that channel; when it plays,
+    // the whole portal starts with it. shortcut: learnt in memory for this run of the app; persist per playlist if reports show it.
+    // newSetFromMap: ConcurrentHashMap.newKeySet needs Android 7, and the legacy build runs on 5.1.
+    private val swapped: MutableSet<String> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
+    private val swapTried: MutableSet<String> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
+    private val swappedPlaylists: MutableSet<Long> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
+
+    /** Whether [l]'s live channel plays its own link (rather than create_link's) this time. */
+    fun prefersOwn(l: Link): Boolean {
+        if (l.kind != "live" || ownLink(l.cmd) == null) return false
+        val boxWould = l.tempLink == false
+        return boxWould != (l.cmd in swapped || l.playlistId in swappedPlaylists)
+    }
+
+    /** A live portal link failed before playing: true when the other kind of link is to be tried, once per channel. */
+    fun failed(link: String): Boolean {
+        val l = link(link)?.takeIf { it.kind == "live" && ownLink(it.cmd) != null } ?: return false
+        if (l.cmd in swapped || l.playlistId in swappedPlaylists) {
+            // The other one failed too: back to the first, and the portal no longer starts with the other.
+            swappedPlaylists.remove(l.playlistId)
+            swapped.remove(l.cmd)
+            return false
+        }
+        if (!swapTried.add(l.cmd)) return false
+        swapped += l.cmd
+        return true
+    }
+
+    /** A live portal link played: when it was the other kind after the first failed, the whole portal starts with it. */
+    fun played(link: String) {
+        val l = link(link) ?: return
+        if (l.cmd in swapped && swappedPlaylists.add(l.playlistId)) {
+            app.dayiplayer.data.EventLog.note("Stalker", "the ${if (prefersOwn(l)) "channel's own" else "create_link"} link played where the other failed: this portal starts with it")
+        }
+    }
 
     /**
      * Headers a portal channel's stream goes out with, as a MAG box sends them: its model, the MAC cookie and the portal

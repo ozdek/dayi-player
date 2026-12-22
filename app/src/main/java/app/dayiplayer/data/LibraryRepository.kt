@@ -151,16 +151,19 @@ class LibraryRepository(
         val seriesId = item.seriesId ?: return null
         val p = db.playlists().get(item.playlistId) ?: return null
         val series = db.vod().seriesItem(p.id, seriesId) ?: return null
-        return nextEpisode(p, series, item.itemKey, http)
+        return episodeAfter(p, seriesId, item.itemKey, http)?.let { playFrom(p, series, it) }
     }
 
-    private suspend fun nextEpisode(p: PlaylistEntity, series: SeriesEntity, itemKey: String, client: OkHttpClient): VodPlay? {
-        val episodes = seriesInfo(p, series.seriesId, client).episodes.sortedWith(compareBy({ it.season }, { it.episode }))
+    private suspend fun episodeAfter(p: PlaylistEntity, seriesId: Long, itemKey: String, client: OkHttpClient): XtreamEpisode? {
+        val episodes = seriesInfo(p, seriesId, client).episodes.sortedWith(compareBy({ it.season }, { it.episode }))
         val i = episodes.indexOfFirst { episodeKey(it.id) == itemKey }
-        if (i < 0) return null
-        val next = episodes.getOrNull(i + 1) ?: return null
-        val at = db.vod().progress(p.id, episodeKey(next.id))?.takeIf { !it.finished }?.positionMs ?: 0
-        return episodePlay(p, series.seriesId, series.name, next, series.cover, at)
+        return if (i < 0) null else episodes.getOrNull(i + 1)
+    }
+
+    /** [e], from where the viewer stopped in it. */
+    private suspend fun playFrom(p: PlaylistEntity, series: SeriesEntity, e: XtreamEpisode): VodPlay {
+        val at = db.vod().progress(p.id, episodeKey(e.id))?.takeIf { !it.finished }?.positionMs ?: 0
+        return episodePlay(p, series.seriesId, series.name, e, series.cover, at)
     }
 
     /** Every episode of [item]'s series (by season, then number), each from where the viewer stopped: the player's Episodes list. */
@@ -202,28 +205,43 @@ class LibraryRepository(
     }
 
     /**
-     * Continue watching; a series whose latest episode was finished offers the next one (none: no card). With [early],
-     * what is known at once (titles in progress, next episodes found before) shows first, the rest once looked up.
+     * Continue watching; a series whose latest episode was finished offers the next one (none: no card; the provider
+     * not answering: a card that opens the series). With [early], what is known at once (titles in progress, next
+     * episodes found before, also before a restart) shows first, the rest once looked up.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun continueWatching(playlistId: Long, now: Long = System.currentTimeMillis(), early: Boolean = true): Flow<List<Resume>> =
         db.vod().continueWatching(playlistId, now - NEXT_UP_MS).transformLatest { rows ->
             val next = HashMap<String, VodPlay?>() // itemKey → the episode after it, once known
-            fun cards() = rows.mapNotNull { p -> if (!p.finished) Resume(p) else next[p.itemKey]?.let { Resume(p, it) } }.take(RESUME_CARDS)
+            val unknown = HashSet<String>() // the provider didn't answer: the card opens the series
+            fun cards() = rows.mapNotNull { p ->
+                when {
+                    !p.finished || p.itemKey in unknown -> Resume(p)
+                    else -> next[p.itemKey]?.let { Resume(p, it) }
+                }
+            }.take(RESUME_CARDS)
             val asks = rows.filter { it.finished }.take(NEXT_UP_LOOKUPS).mapNotNull { nextUpAsk(it) }
-            nextUpLock.withLock { for (a in asks) if (a.key in nextUpFound) next[a.itemKey] = nextUpFound[a.key] }
+            for (a in asks) savedNextUp(a)?.let { next[a.itemKey] = it.episode?.let { e -> playFrom(a.playlist, a.series, e) } }
             val left = asks.filter { it.itemKey !in next }
             if (early && left.isNotEmpty()) emit(cards())
-            for (a in left) next[a.itemKey] = nextUp(a)
+            for (a in left) {
+                val found = nextUp(a)
+                if (found == null) unknown += a.itemKey else next[a.itemKey] = found.episode?.let { playFrom(a.playlist, a.series, it) }
+            }
             emit(cards())
         }
 
     // Xtream panels ban addresses that flood them: one series at a time, cut short, asked again only once the series changes.
     private val nextUpLock = Mutex()
-    private val nextUpFound = HashMap<String, VodPlay?>() // used under nextUpLock only
     private val quick = http.newBuilder().callTimeout(5, TimeUnit.SECONDS).build()
 
-    private class NextUpAsk(val playlist: PlaylistEntity, val series: SeriesEntity, val itemKey: String, val key: String)
+    /** The episode after a finished one; null [episode]: it was the last. */
+    private class NextUp(val episode: XtreamEpisode?)
+
+    private class NextUpAsk(val playlist: PlaylistEntity, val series: SeriesEntity, val itemKey: String, val key: String, val watchedAt: Long)
+
+    /** This run's answers; the database keeps those of the [NEXT_UP_KEPT] series watched last. */
+    private val nextUpFound = java.util.concurrent.ConcurrentHashMap<String, NextUp>()
 
     /** What looking up the episode after the finished [p] needs; null when its series is gone. */
     private suspend fun nextUpAsk(p: WatchProgressEntity): NextUpAsk? {
@@ -231,13 +249,37 @@ class LibraryRepository(
         val series = db.vod().seriesItem(p.playlistId, p.seriesId ?: return null) ?: return null
         // A new login or user agent changes the links: asked again.
         val key = "${p.playlistId}:${series.seriesId}:${p.itemKey}:${series.lastModified}:${libraryCreds(playlist).hashCode()}:${playlist.userAgent}"
-        return NextUpAsk(playlist, series, p.itemKey, key)
+        return NextUpAsk(playlist, series, p.itemKey, key, p.updatedAt)
     }
 
-    /** The episode after [a]'s; null after the last one, or when the provider can't be reached (asked again later). */
-    private suspend fun nextUp(a: NextUpAsk): VodPlay? = nextUpLock.withLock {
-        if (a.key in nextUpFound) return nextUpFound[a.key]
-        runCatching { nextEpisode(a.playlist, a.series, a.itemKey, quick) }.onSuccess { nextUpFound[a.key] = it }.getOrNull()
+    /** The episode after [a]'s, remembered; null when the provider can't be reached (asked again later). */
+    private suspend fun nextUp(a: NextUpAsk): NextUp? = nextUpLock.withLock {
+        savedNextUp(a)?.let { return it }
+        val e = runCatching { episodeAfter(a.playlist, a.series.seriesId, a.itemKey, quick) }.getOrElse { return null }
+        val json = e?.let {
+            org.json.JSONObject().put("id", it.id).put("season", it.season).put("episode", it.episode).put("title", it.title)
+                .put("ext", it.extension).put("image", it.image).toString()
+        }.orEmpty()
+        nextUpFound[a.key] = NextUp(e)
+        // "The last one" from a provider that doesn't say when it adds episodes: asked again in the next run.
+        if (e == null && a.series.lastModified == null) return NextUp(null)
+        // fetchedAt holds when the episode was watched: the series watched last stay.
+        db.withTransaction {
+            db.vod().cache(app.dayiplayer.data.db.MetaCacheEntity(NEXT_UP, a.key, json, a.watchedAt))
+            db.vod().keepNewest(NEXT_UP, NEXT_UP_KEPT)
+        }
+        NextUp(e)
+    }
+
+    /** What [nextUp] found for [a] before; null: not asked yet. */
+    private suspend fun savedNextUp(a: NextUpAsk): NextUp? {
+        nextUpFound[a.key]?.let { return it }
+        val json = db.vod().cached(NEXT_UP, a.key)?.json ?: return null
+        if (json.isEmpty()) return NextUp(null)
+        return runCatching {
+            val o = org.json.JSONObject(json)
+            NextUp(XtreamEpisode(o.getLong("id"), o.getInt("season"), o.getInt("episode"), o.getString("title"), o.getString("ext"), null, o.optString("image").ifEmpty { null }, null))
+        }.getOrNull()
     }
 
     /** Takes a card off Continue watching (a series: all its episodes) until the viewer watches it again. */
@@ -308,6 +350,8 @@ class LibraryRepository(
         private const val NEXT_UP_MS = 60 * 24 * 3_600_000L
         private const val NEXT_UP_LOOKUPS = 10
         private const val RESUME_CARDS = 30 // the query reads 40: finished series without a next episode leave room
+        const val NEXT_UP = "next_up"
+        private const val NEXT_UP_KEPT = 5
         fun movieKey(streamId: Long) = "movie:$streamId"
         fun episodeKey(episodeId: Long) = "episode:$episodeId"
         fun seriesKey(seriesId: Long) = "series:$seriesId"

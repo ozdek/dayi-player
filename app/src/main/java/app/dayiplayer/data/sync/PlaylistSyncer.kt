@@ -114,7 +114,8 @@ class PlaylistSyncer(
             throw e
         } catch (e: Exception) {
             if (panel == null) throw e
-            app.dayiplayer.data.EventLog.problem("Sync", "${p.name}: the M3U link failed (${e.message}); loading through the panel's API")
+            // A note, not a problem report: the provider's link failed and Dayi Player carried on (report 312 was noise).
+            app.dayiplayer.data.EventLog.note("Sync", "${p.name}: the M3U link failed (${e.message}); loading through the panel's API")
             try {
                 // Keys as the M3U gives them, so favourites, numbers and hidden channels stay on their channels.
                 syncXtream(p, writer.restart(), panel, m3uKeys = true)
@@ -189,7 +190,7 @@ class PlaylistSyncer(
             val (alt, found) = backups.firstNotNullOfOrNull { b -> runCatching { b to account(creds.copy(server = b)) }.getOrNull() } ?: throw e
             creds = creds.copy(server = alt)
             db.playlists().moveServerBlocking(p.id, alt, (listOf(main) + backups.filter { it != alt }).joinToString(", "))
-            app.dayiplayer.data.EventLog.problem("Sync", "${p.name}: the server didn't answer (${e.message}); ${java.net.URI(alt).host} did, and is the server now")
+            app.dayiplayer.data.EventLog.note("Sync", "${p.name}: the server didn't answer (${e.message}); ${java.net.URI(alt).host} did, and is the server now")
             found
         }
         if (!account.authorized) throw SyncException("Xtream login failed — check the server, username and password")
@@ -294,7 +295,7 @@ class PlaylistSyncer(
                     groupName = c.genreId?.let(lineup.groups::get),
                     // Some portals give their logos as paths on the portal itself.
                     logoUrl = c.logo?.let { if (it.startsWith("/")) root + it else it },
-                    streamUrl = app.dayiplayer.data.stalker.StalkerLinks.of(p.id, c.cmd, c.id),
+                    streamUrl = app.dayiplayer.data.stalker.StalkerLinks.of(p.id, c.cmd, c.id, c.tempLink),
                     tvgId = c.xmltvId,
                     tvgName = null,
                     userAgent = null,
@@ -309,7 +310,7 @@ class PlaylistSyncer(
                 ),
             )
         }
-        // shortcut: no guide from the portal itself (its get_epg_info); channels match an XMLTV link by their xmltv_id. Read the portal's guide if viewers ask.
+        // The portal's own guide comes with the guide update (EpgSyncer.PORTAL_GUIDE), unless the playlist names an XMLTV link.
         return PlaylistSyncResult(writer.count, 0, null)
     }
 

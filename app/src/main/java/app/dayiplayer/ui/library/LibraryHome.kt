@@ -755,11 +755,13 @@ private fun ResumeRow(pid: Long, resume: List<Resume>, cardWidth: Dp, onHold: (R
                 ) {
                     Column {
                         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Tokens.Raised)) { RemoteImage(next?.poster ?: p.poster, Modifier.fillMaxSize()) }
-                        if (next == null) ProgressLine((p.positionMs.toFloat() / p.durationMs.coerceAtLeast(1)).coerceIn(0f, 1f))
+                        // Finished, next episode not known (provider didn't answer): the card opens the series.
+                        if (next == null && !p.finished) ProgressLine((p.positionMs.toFloat() / p.durationMs.coerceAtLeast(1)).coerceIn(0f, 1f))
                         Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(next?.title ?: p.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
+                            // Next episode not known: the series' name (the card opens it), not the episode already watched.
+                            Text(next?.title ?: if (p.finished) p.title.substringBefore(" · ") else p.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
                             Text(
-                                if (next != null) t("Next episode") else tf("%s left", clock(p.durationMs - p.positionMs)),
+                                if (next != null || p.finished) t("Next episode") else tf("%s left", clock(p.durationMs - p.positionMs)),
                                 style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
                             )
                         }

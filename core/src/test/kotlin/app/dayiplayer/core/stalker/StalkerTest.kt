@@ -8,6 +8,16 @@ import org.junit.Test
 /** A Stalker (Ministra) portal, read the way MAG set-top boxes do: addresses, MAC, and the portal's answers. */
 class StalkerTest {
 
+    /** GitHub #142: the portal's guide for every channel (get_epg_info); programmes without a title or a length are left out. */
+    @Test
+    fun thePortalsGuideIsReadForEveryChannel() {
+        val json = """{"js":{"data":{"100":[{"id":"1","name":"News","descr":"","start_timestamp":"1000","stop_timestamp":2000},""" +
+            """{"name":"No length","start_timestamp":"5","stop_timestamp":"5"},{"name":"","start_timestamp":"1","stop_timestamp":"9"}],"101":[]}}}"""
+        assertEquals(listOf("100" to StalkerGuideEntry("News", null, 1000, 2000)), StalkerJson.guide(Buffer().writeUtf8(json)))
+        assertEquals("a portal without a guide", emptyList<Pair<String, StalkerGuideEntry>>(), StalkerJson.guide(Buffer().writeUtf8("""{"js":{"data":[]}}""")))
+        assertNull(StalkerJson.guide(Buffer().writeUtf8("""<html>""")))
+    }
+
     private fun src(json: String) = Buffer().writeUtf8(json)
 
     /** Report #150: what a stream link looks like, for reports, with no login, MAC, id or token in it. */
@@ -108,5 +118,15 @@ class StalkerTest {
     fun brokenAnswersGiveNothing() {
         assertEquals(emptyList<StalkerChannel>(), StalkerJson.channels(src("""{"js":"Authorization failed."}""")))
         assertEquals(emptyMap<String, String>(), StalkerJson.genres(src("garbage")))
+    }
+
+    @Test
+    fun theTempLinkFlagAndCreateLinksPlainAnswerAreRead() {
+        val page = StalkerJson.channels(okio.Buffer().writeUtf8("""{"js":{"total_items":2,"max_page_items":2,"data":[
+            {"id":"1","name":"A","number":"1","cmd":"ffmpeg http://h/u/p/1","use_http_tmp_link":"0","use_load_balancing":0},
+            {"id":"2","name":"B","number":"2","cmd":"ffrt http://localhost/ch/2_","use_http_tmp_link":"1"}]}}"""))
+        assertEquals(listOf(false, true), page.map { it.tempLink })
+        assertEquals("http://h/x.ts", StalkerJson.link(okio.Buffer().writeUtf8("""{"js":"ffmpeg http://h/x.ts"}""")))
+        assertEquals("http://h/y.ts", StalkerJson.link(okio.Buffer().writeUtf8("""{"js":{"cmd":"auto http://h/y.ts"}}""")))
     }
 }

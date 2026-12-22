@@ -83,8 +83,9 @@ fun PlayerScreen() {
     // On a phone this screen is the sideways fullscreen view; Back and "Exit fullscreen" turn it upright.
     // (Tablets held sideways work like a TV, unless Dayi Player's fullscreen button turned the screen.)
     val formFactor = app.dayiplayer.ui.LocalFormFactor.current
-    val phoneFullscreen = formFactor == app.dayiplayer.ui.FormFactor.PHONE ||
-        (formFactor == app.dayiplayer.ui.FormFactor.TABLET && app.dayiplayer.ui.phone.Rotation.buttonFullscreen)
+    val phoneFullscreen = (formFactor == app.dayiplayer.ui.FormFactor.PHONE ||
+        (formFactor == app.dayiplayer.ui.FormFactor.TABLET && app.dayiplayer.ui.phone.Rotation.buttonFullscreen)) &&
+        app.dayiplayer.ui.phone.Rotation.canTurnUpright(context) // a car screen (GitHub #155) gets the TV's fullscreen
     fun leaveFullscreen() { (context as? Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = false) } }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     // "Screen off" (Reddit, for music channels): black over everything, the sound goes on; the next key or tap undoes it,
@@ -237,8 +238,13 @@ fun PlayerScreen() {
             // On every layout: a car box with a small screen counts as a phone and has no Back key (discussion #43).
             OptionItem("option_exit", t("Exit Dayi Player"), null) { (context as? Activity)?.finish() },
             // The channel's archive in one step (GitHub #16): the guide's "This channel" list, on what aired last.
-            ch?.takeIf { settings.guideScreen && !phoneFullscreen && app.dayiplayer.core.catchup.Catchup.supported(app.dayiplayer.core.catchup.Catchup.effectiveType(it.catchupType, it.catchupSource, settings.catchupGuess), it.catchupSource) }?.let { c ->
-                OptionItem("option_archive", t("Archive"), null) { vm.close(); app.dayiplayer.ui.guide.GuideLaunch.archiveOf = c.stableKey; app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) }
+            // Phones (GitHub #105, Denio-7: the card never showed though it was on): upright, the channel's own programme list.
+            ch?.takeIf { settings.guideScreen && app.dayiplayer.core.catchup.Catchup.supported(app.dayiplayer.core.catchup.Catchup.effectiveType(it.catchupType, it.catchupSource, settings.catchupGuess), it.catchupSource) }?.let { c ->
+                OptionItem("option_archive", t("Archive"), null) {
+                    vm.close()
+                    if (phoneFullscreen) { app.dayiplayer.ui.phone.PhoneHomeView.showProgrammes(c); leaveFullscreen() }
+                    else { app.dayiplayer.ui.guide.GuideLaunch.archiveOf = c.stableKey; app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) }
+                }
             },
             OptionItem("option_playpause", if (playback.isPaused) t("Play") else t("Pause"), if (playback.isPaused) t("Paused") else if (catchup != null) t("Catch-up") else t("Live")) {
                 vm.lastOptionTag = "option_playpause"
@@ -280,7 +286,8 @@ fun PlayerScreen() {
             OptionItem("option_sleep", t("Sleep timer"), sleepMinutes?.let { tf("%d min left", it) } ?: t("Off")) { pick("option_sleep", PickerKind.SLEEP) },
             OptionItem("option_screen_off", t("Screen off"), null) { vm.close(); screenOff = true },
             OptionItem("option_multiview", t("Multi-view"), null) { vm.lastOptionTag = "option_multiview"; vm.close(); nav.push(Screen.MultiView) },
-            ch?.takeIf { settings.recordingAllowed }?.let { c ->
+            // Not while an archive plays: Record takes the channel live, not the programme on screen (GitHub #105, Denio-7).
+            ch?.takeIf { settings.recordingAllowed && (catchup == null || recordingNow != null) }?.let { c ->
                 OptionItem("option_record", if (recordingNow != null) t("Stop recording") else t("Record"), if (recordingNow != null) "REC" else null) {
                     vm.lastOptionTag = "option_record"
                     val running = recordingNow
@@ -727,7 +734,7 @@ fun PlayerScreen() {
             }
             Overlay.Options -> {
                 val ch = current
-                val subtitle = remember(playback.channelKey, overlay) { engine.textTracks().firstOrNull { it.selected }?.label ?: t("Off") }
+                val subtitle = remember(playback.channelKey, overlay, playback.tracksVersion) { engine.textTracks().firstOrNull { it.selected }?.label ?: t("Off") }
                 OptionsPanel(
                     channel = ch,
                     info = ch?.epgRef?.let(vm.nowNext::get),
@@ -784,7 +791,7 @@ fun PlayerScreen() {
                         )
                     }
                     PickerKind.SUBTITLES -> {
-                        val tracks = remember(o, playback.channelKey) { engine.textTracks() }
+                        val tracks = remember(o, playback.channelKey, playback.tracksVersion) { engine.textTracks() }
                         ChoiceDialog(
                             title = t("Subtitles"),
                             // No tracks: say so, rather than a lone "Off" that can't be changed (Reddit, 5 Dec 2026).
@@ -802,8 +809,14 @@ fun PlayerScreen() {
                                 }
                             },
                             toggle = ToggleChoice(t("Turn on for all channels"), settings.subtitlesForAll) { on ->
-                                val lang = tracks.firstOrNull { it.selected }?.language
-                                save { it.copy(subtitlesForAll = on, preferredTextLanguage = if (on) lang ?: it.preferredTextLanguage else it.preferredTextLanguage) }
+                                // No track chosen yet and no language saved: use the first track with a language (or the
+                                // first undetermined track, which selectUndeterminedTextLanguage picks), so switching on
+                                // actually selects a subtitle track instead of only enabling the track type.
+                                val selected = tracks.firstOrNull { it.selected }
+                                val lang = if (selected != null) selected.language
+                                    else settings.preferredTextLanguage
+                                        ?: tracks.firstOrNull { it.language != null }?.language
+                                save { it.copy(subtitlesForAll = on, preferredTextLanguage = if (on) lang else it.preferredTextLanguage) }
                             },
                             empty = t("This channel sends no subtitles."),
                             tag = "track_dialog", onDismiss = { done() },

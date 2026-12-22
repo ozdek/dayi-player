@@ -54,6 +54,8 @@ fun AppRoot() {
     val formFactor = forcedFormFactor ?: remember(config.smallestScreenWidthDp) { formFactorOf(isTvDevice(context), config.smallestScreenWidthDp) }
     val portrait = config.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
     val phoneLayout = usesPhoneLayout(formFactor, portrait)
+    // Seen upright once: this device can leave fullscreen by turning (a car's screen never does, GitHub #155).
+    LaunchedEffect(portrait) { if (portrait) app.dayiplayer.ui.phone.Rotation.markUpright(context) }
     // Fullscreen video on a phone or tablet (the Live screen held sideways): no system bars.
     val immersive = formFactor != FormFactor.TV &&
         ((nav.current == Screen.Player && !(phoneLayout && portrait)) || nav.current is Screen.VodPlayer || nav.current == Screen.MultiView)

@@ -1099,5 +1099,6 @@
 "Rear speakers (%d%% of front level)": "Πίσω ηχεία (%d%% της στάθμης των μπροστινών)",
 "Show Radar": "Εμφάνιση Ραντάρ",
 "Restart a channel stuck loading after": "Επανεκκίνηση καναλιού που κόλλησε στη φόρτωση μετά από",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Αυτό το βίντεο είναι HDR, αλλά η τηλεόρασή σας δεν υποστηρίζει HDR: τα χρώματα μπορεί να φαίνονται λάθος. Δοκιμάστε την έκδοση HD του καναλιού."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Αυτό το βίντεο είναι HDR, αλλά η τηλεόρασή σας δεν υποστηρίζει HDR: τα χρώματα μπορεί να φαίνονται λάθος. Δοκιμάστε την έκδοση HD του καναλιού.",
+"This channel's sound can't be played on this device: playing without it": "Ο ήχος αυτού του καναλιού δεν παίζει σε αυτή τη συσκευή: αναπαραγωγή χωρίς ήχο"
 }

@@ -1106,5 +1106,6 @@
 "Rear speakers (%d%% of front level)": "Hintere Lautsprecher (%d %% der vorderen Lautstärke)",
 "Show Radar": "Radar anzeigen",
 "Restart a channel stuck loading after": "Hängenden Sender neu starten nach",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Dieses Video ist in HDR, aber Ihr Fernseher unterstützt kein HDR: Die Farben können falsch aussehen. Versuchen Sie die HD-Version des Senders."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Dieses Video ist in HDR, aber Ihr Fernseher unterstützt kein HDR: Die Farben können falsch aussehen. Versuchen Sie die HD-Version des Senders.",
+"This channel's sound can't be played on this device: playing without it": "Der Ton dieses Senders lässt sich auf diesem Gerät nicht abspielen: Wiedergabe ohne Ton"
 }

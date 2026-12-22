@@ -1099,5 +1099,6 @@
 "Rear speakers (%d%% of front level)": "Zadné reproduktory (%d %% úrovne predných)",
 "Show Radar": "Zobraziť Radar",
 "Restart a channel stuck loading after": "Reštartovať kanál, ktorý sa nenačíta, po",
-"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Toto video je v HDR, ale váš televízor HDR nepodporuje: farby môžu vyzerať nesprávne. Skúste HD verziu kanála."
+"This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel.": "Toto video je v HDR, ale váš televízor HDR nepodporuje: farby môžu vyzerať nesprávne. Skúste HD verziu kanála.",
+"This channel's sound can't be played on this device: playing without it": "Zvuk tohto kanála sa na tomto zariadení nedá prehrať: hrá bez neho"
 }

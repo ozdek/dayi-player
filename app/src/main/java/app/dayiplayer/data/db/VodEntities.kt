@@ -271,4 +271,7 @@ interface VodDao {
     @Query("DELETE FROM title_pref WHERE playlistId = :playlistId") suspend fun clearPrefs(playlistId: Long)
     @Query("SELECT * FROM meta_cache WHERE kind = :kind AND query = :query") suspend fun cached(kind: String, query: String): MetaCacheEntity?
     @Upsert suspend fun cache(e: MetaCacheEntity)
+    @Query("DELETE FROM meta_cache WHERE kind = :kind AND query LIKE :prefix || '%'") suspend fun uncache(kind: String, prefix: String)
+    @Query("DELETE FROM meta_cache WHERE kind = :kind AND query NOT IN (SELECT query FROM meta_cache WHERE kind = :kind ORDER BY fetchedAt DESC LIMIT :keep)")
+    suspend fun keepNewest(kind: String, keep: Int)
 }
