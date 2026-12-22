@@ -412,10 +412,14 @@ if (code) open();
         fun localAddress(context: android.content.Context? = null): String? =
             context?.let { systemAddress(it) } ?: interfaceAddress()
 
+        /** Null on Android 5.1 (the legacy build), which can't say; its networks are then taken in their own order. */
+        private fun activeNetwork(cm: android.net.ConnectivityManager): android.net.Network? =
+            if (android.os.Build.VERSION.SDK_INT >= 23) cm.activeNetwork else null
+
         /** The IPv4 address of the network Android itself uses (Wi-Fi, Ethernet, anything), or null. */
         private fun systemAddress(context: android.content.Context): String? = runCatching {
             val cm = context.getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
-            val networks = listOfNotNull(cm.activeNetwork) + cm.allNetworks.toList()
+            val networks = listOfNotNull(activeNetwork(cm)) + cm.allNetworks.toList()
             networks.firstNotNullOfOrNull { n ->
                 val caps = cm.getNetworkCapabilities(n)
                 if (caps?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN) == true) return@firstNotNullOfOrNull null
@@ -441,7 +445,7 @@ if (code) open();
                         "cellular" to android.net.NetworkCapabilities.TRANSPORT_CELLULAR, "vpn" to android.net.NetworkCapabilities.TRANSPORT_VPN)
                         .filter { caps?.hasTransport(it.second) == true }.joinToString("+") { it.first }
                     val lp = cm.getLinkProperties(n)
-                    out.append("  net ${kinds.ifEmpty { "other" }} active=${n == cm.activeNetwork} ${lp?.interfaceName} ")
+                    out.append("  net ${kinds.ifEmpty { "other" }} active=${n == activeNetwork(cm)} ${lp?.interfaceName} ")
                         .append(lp?.linkAddresses.orEmpty().joinToString(" ") { it.address.hostAddress.orEmpty().substringBefore('%') }).append('\n')
                 }
             }.onFailure { out.append("  networks failed: ${it.javaClass.simpleName}\n") }

@@ -102,12 +102,12 @@ object Recordings {
     }
 
     /** Downloads in [DOWNLOAD_QUEUE] stopped by the viewer: each one ends at its next progress, and the queue goes on. */
-    internal val stopping: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    internal val stopping: MutableSet<Long> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
 
     /** The recorders at work, so Stop can cut a read that is waiting for data that never comes. */
     internal val active: MutableMap<Long, StreamRecorder> = java.util.concurrent.ConcurrentHashMap()
     /** Recordings whose worker is running in this process now. A "recording" row not in it was cut short. */
-    internal val running: MutableSet<Long> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    internal val running: MutableSet<Long> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
 
     /** Queued downloads run one after another: providers often allow a single connection at a time. */
     private const val DOWNLOAD_QUEUE = "downloads"

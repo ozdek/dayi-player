@@ -28,7 +28,9 @@ class EventLog(private val dir: File, private val maxBytes: Long = 300_000L) {
 
     companion object {
         private const val FILE = "events.log"
-        private val STAMP = ThreadLocal.withInitial { SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US) }
+        private val STAMP = object : ThreadLocal<SimpleDateFormat>() {
+            override fun initialValue() = SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US)
+        }
 
         @Volatile private var current: EventLog? = null
 

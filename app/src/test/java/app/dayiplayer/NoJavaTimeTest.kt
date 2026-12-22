@@ -11,18 +11,28 @@ import org.junit.Test
 class NoJavaTimeTest {
 
     @Test
-    fun noCodeUsesJavaTime() {
+    fun noCodeUsesJavaTime() = assertEquals(emptyList<String>(), filesWith(JAVA_TIME))
+
+    /**
+     * The legacy build runs on Android 5.1 (Fire OS 5), where these Java 8 calls don't exist: one of them, in the app's
+     * diary, closed it at every start. Lint finds the rest: ./gradlew :app:lintLiteRelease -Plegacy.
+     */
+    @Test
+    fun noCodeUsesJavaCallsAndroid5DoesNotHave() = assertEquals(emptyList<String>(), filesWith(ANDROID_7_JAVA))
+
+    private fun filesWith(pattern: Regex): List<String> {
         val roots = listOf(File("src/main/java"), File("../core/src/main/kotlin"))
-        val uses = roots.filter { it.isDirectory }.flatMap { root ->
+        return roots.filter { it.isDirectory }.flatMap { root ->
             root.walkTopDown().filter { it.isFile && (it.extension == "kt" || it.extension == "java") }
-                .filter { f -> f.readLines().any { line -> JAVA_TIME.containsMatchIn(line) && !line.trimStart().startsWith("*") && !line.trimStart().startsWith("//") } }
+                .filter { f -> f.readLines().any { line -> pattern.containsMatchIn(line) && !line.trimStart().startsWith("*") && !line.trimStart().startsWith("//") } }
                 .map { it.relativeTo(root).path.replace('\\', '/') }
-        }
-        assertEquals(emptyList<String>(), uses.sorted())
+        }.sorted()
     }
 
     private companion object {
         // java.time and java.util.Base64 came with Android 8 (API 26); Base64 would crash ClearKey channels there too.
         val JAVA_TIME = Regex("""\bjava\.time\.\w|\bjava\.util\.Base64\b""")
+
+        val ANDROID_7_JAVA = Regex("""\bnewKeySet\b|ThreadLocal\.withInitial|concurrent\.CompletableFuture\b|\bputIfAbsent\(|Character\.UnicodeScript\.|\.codePoints\(\)""")
     }
 }

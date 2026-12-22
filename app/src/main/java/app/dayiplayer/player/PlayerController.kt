@@ -169,8 +169,8 @@ class PlayerController(
             if (Looper.myLooper() == Looper.getMainLooper()) {
                 return SwitchableEngine(context, http, settings).also { engineOrNull = it; it.onEnded = ::archiveEnded; it.onGiveUp = ::failover; it.onArchiveIgnored = ::archiveIgnored; it.onNotice = { text -> notices.tryEmit(text) } }
             }
-            val created = java.util.concurrent.CompletableFuture<SwitchableEngine>()
-            Handler(Looper.getMainLooper()).post { created.complete(engine) }
+            val created = java.util.concurrent.FutureTask { engine } // not a CompletableFuture: that needs Android 7
+            Handler(Looper.getMainLooper()).post(created)
             return created.get()
         }
 

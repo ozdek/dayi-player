@@ -355,11 +355,15 @@ class ChannelRepository(
 
         private val NON_WORD = Regex("""[^\p{L}\p{N}]+""")
         private val MARKS = Regex("""\p{Mn}+""")
-        private val NO_SPACES = setOf(Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA, Character.UnicodeScript.HANGUL)
+        /** Chinese, Japanese and Korean letters, by their ranges: Character.UnicodeScript needs Android 7. */
+        private val NO_SPACES = Regex(
+            "[\\u1100-\\u11FF\\u2E80-\\u2FDF\\u3005-\\u3007\\u3021-\\u3029\\u3038-\\u303B\\u3041-\\u30FA\\u30FD-\\u30FF\\u3131-\\u318E\\u31F0-\\u31FF" +
+                "\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uA960-\\uA97F\\uAC00-\\uD7FF\\uF900-\\uFAFF\\uFF66-\\uFF6F\\uFF71-\\uFF9D\\uFFA0-\\uFFDC\\x{20000}-\\x{3FFFF}]",
+        )
 
         /** "ABC 新闻" → "%abc%新闻%" when it has Chinese, Japanese or Korean letters: their names run words together (discussion #141). */
         internal fun containsPattern(text: String): String? =
-            text.takeIf { t -> t.codePoints().anyMatch { Character.UnicodeScript.of(it) in NO_SPACES } }
+            text.takeIf { NO_SPACES.containsMatchIn(it) }
                 ?.lowercase()?.split(NON_WORD)?.filter { it.isNotEmpty() }?.joinToString("%", "%", "%")
 
         /** As the search index matches: every word typed starts a word of [name], whatever its case or accents. */

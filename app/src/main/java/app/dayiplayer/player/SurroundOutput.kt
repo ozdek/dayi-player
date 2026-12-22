@@ -10,6 +10,7 @@ import android.os.Build
 
 /** Probe on stream configuration only, never on the per-buffer path. */
 internal fun supportsPcm51(context: Context, rate: Int): Boolean {
+    if (Build.VERSION.SDK_INT < 23) return false // can't name its outputs
     val audio = context.getSystemService(AudioManager::class.java) ?: return false
     return try {
         val targets = if (Build.VERSION.SDK_INT >= 33) {

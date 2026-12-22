@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.71 — 2026-12-22
 
 Fixes and new features from upstream Tiviate 0.9.9 to 0.9.17, fitted to Dayi Player.
 
@@ -26,6 +26,7 @@ Fixes and new features from upstream Tiviate 0.9.9 to 0.9.17, fitted to Dayi Pla
 - **Live subtitles from the sound**, a test (Settings → AI assistant), off by default: for channels without subtitles, with a service that has speech-to-text (OpenAI, Groq). With ExoPlayer.
 
 ### Fixed
+- **The Legacy build (Fire OS 5, Android 5.1) closed as soon as it was opened**: it used functions that only came with later Android versions, in the app's diary, channel logos, playlist loading, search, recording, and when leaving the app. They are replaced. Tried on an Android 5.1 emulator, not yet on a Fire TV.
 - **Archive (catch-up) going back to the start after a jump or a reconnect**: an Xtream or Flussonic archive that arrives as one .ts stream can't seek. It is now opened again from the new place, and the bar keeps the right time. Archives sent as a short list that grows while it plays no longer get stuck after a jump. With ExoPlayer; libVLC seeks by its own means.
 - **Archives that never played**: links that answer like live TV but start at the programme are recognised as the archive, a link that loads its list and then never plays gives way to the next kind, and more kinds of links are tried (Xtream as `.m3u8` and `timeshift.php`, `/TVOD/` on Huawei/ZTE servers).
 - **Record is no longer offered while an archive plays** (it recorded the live channel). The Archive tile shows in fullscreen on phones too.

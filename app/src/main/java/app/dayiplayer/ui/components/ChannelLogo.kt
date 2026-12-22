@@ -50,8 +50,8 @@ fun logoCandidates(
  * the ones that failed are skipped, so scrolling back never waits on a dead https/http attempt again.
  */
 object LogoUrls {
-    private val good = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
-    private val bad = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+    private val good: MutableSet<String> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
+    private val bad: MutableSet<String> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
 
     private var prefs: android.content.SharedPreferences? = null
 
@@ -90,9 +90,9 @@ object LogoUrls {
  * after a failed https one counts: a missing image (404) never turns a server to http.
  */
 class ImageHosts {
-    private val httpFirst = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
-    private val httpsWorks = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
-    private val httpsFailed = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+    private val httpFirst: MutableSet<String> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
+    private val httpsWorks: MutableSet<String> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
+    private val httpsFailed: MutableSet<String> = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap())
     private var prefs: android.content.SharedPreferences? = null
 
     /** The servers learnt on earlier runs. */
