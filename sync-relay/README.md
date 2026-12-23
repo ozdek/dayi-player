@@ -15,17 +15,44 @@ long: [../PRIVACY.md](../PRIVACY.md).
 
 ## Running your own
 
-You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and Node 20 or newer. From this folder:
+It is free, and you need a [Cloudflare](https://dash.cloudflare.com/sign-up) account whose email address is confirmed.
+There are three ways; each ends with an address like `https://my-dayiplayer-sync.<your-subdomain>.workers.dev`.
+
+**From the app.** **Settings → Sync → Encrypted, with a code → Set up your own server**. Scan the QR code, sign in to
+Cloudflare, create the API token (it is filled in: *Workers Scripts: Edit* and *Account Settings: Read*) and paste it in
+the app; on a TV, with the phone button beside the field. The app sends it only to Cloudflare and doesn't keep it. Delete
+it in Cloudflare afterwards. Doing this again later updates the server and keeps what is on it. From the phone's page to
+the TV the token goes over your own Wi-Fi unencrypted, so do it at home.
+
+**With a button.** You also need a GitHub or GitLab account, as Cloudflare puts a copy of these files there.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ozdek/dayi-player/tree/main/sync-relay)
+
+**From a terminal**, with Node 20 or newer, in this folder:
 
 ```sh
 npx wrangler@4 login
 npx wrangler@4 deploy
 ```
 
-The last command prints the address, `https://dayiplayer-sync.<your-subdomain>.workers.dev`. In the app, open
-**Settings → Sync**, choose **Encrypted, with a code**, enter the address under **Your own server** and press **Make a
-code**. On the other devices enter the same address and the code; the QR code holds both.
-Anyone who knows the address can keep a setup there. `npx wrangler@4 delete` removes the server and everything on it.
+Then, in **Settings → Sync → Encrypted, with a code**, enter the address under **Your own server** (the first way does it
+for you) and press **Make a code**. On the other devices enter the same address and the code; the QR code holds both.
+Anyone who knows the address can keep a setup there. To remove the server and everything on it, delete it in Cloudflare
+under **Workers & Pages**.
+
+### Türkçe: kendi sunucunuzu kurmak
+
+Ücretsizdir. E-posta adresi onaylanmış bir [Cloudflare](https://dash.cloudflare.com/sign-up) hesabı gerekir.
+
+**Uygulamadan:**
+
+1. **Ayarlar → Eşitleme → Şifreli, kodla → Kendi sunucunuzu kurun** satırını açın.
+2. QR kodu telefonla tarayın ve Cloudflare'e girin. İzinler dolu gelir; anahtarı (API token) oluşturup kopyalayın.
+3. Anahtarı uygulamaya yapıştırın. TV'de alanın yanındaki telefon düğmesiyle telefondan gönderebilirsiniz.
+4. Sunucunuz kurulunca **Kod oluştur**'a basın, sonra anahtarı Cloudflare'den silin. Uygulama anahtarı saklamaz.
+
+**Düğmeyle:** Yukarıdaki **Deploy to Cloudflare** düğmesine basın. Bunun için bir GitHub ya da GitLab hesabı da gerekir.
+Kurulum bitince verilen adresi uygulamada **Kendi sunucunuz** alanına yazın ve **Kod oluştur**'a basın.
 
 `GET /status` answers 503 when it is half full, or turned setups away since yesterday; point any uptime checker at it.
 

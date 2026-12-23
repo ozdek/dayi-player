@@ -4,6 +4,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## 0.9.76 — unreleased
 
+### New
+- **Set up your own sync server from the app** (Settings → Sync → Encrypted, with a code): paste a Cloudflare API token and the app puts a free server in your account. The token isn't kept. There is also a "Deploy to Cloudflare" button in the [guide](sync-relay/README.md), now in Turkish too.
+
 ### Fixed
 - **"Your own server" in Settings → Sync no longer shows our server's address** as its example.
 

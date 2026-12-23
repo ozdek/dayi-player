@@ -115,6 +115,23 @@ android {
 
 kotlin { jvmToolchain(17) }
 
+/** The sync server's files, which the app can put in the viewer's own Cloudflare account (SyncServerSetup). */
+abstract class SyncServerAssets : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.NAME_ONLY) abstract val modules: ConfigurableFileCollection
+    @get:OutputDirectory abstract val into: DirectoryProperty
+    @TaskAction fun copy() {
+        val dir = into.get().dir("sync-server").asFile.apply { deleteRecursively(); mkdirs() }
+        modules.forEach { it.copyTo(File(dir, it.name)) }
+    }
+}
+androidComponents.onVariants { variant ->
+    val task = tasks.register<SyncServerAssets>("${variant.name}SyncServerAssets") {
+        // main.js only adds our own server's numbers for the report relay.
+        modules.from(rootProject.fileTree("sync-relay/src") { include("*.js"); exclude("main.js") })
+    }
+    variant.sources.assets?.addGeneratedSourceDirectory(task, SyncServerAssets::into)
+}
+
 if (legacy) {
     // No libVLC in the legacy build: too big for these boxes, and not tested on API 22.
     androidComponents.beforeVariants { v -> if (v.productFlavors.any { it.second == "vlc" }) v.enable = false }

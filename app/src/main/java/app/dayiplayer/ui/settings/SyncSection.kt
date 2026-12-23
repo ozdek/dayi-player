@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.backup.CloudStore
+import app.dayiplayer.data.backup.CloudflareKeyRefused
 import app.dayiplayer.data.backup.DriveAuth
 import app.dayiplayer.data.backup.DriveCode
 import app.dayiplayer.data.backup.LanStore
@@ -29,6 +30,7 @@ import app.dayiplayer.data.backup.SyncCode
 import app.dayiplayer.data.backup.SyncDirection
 import app.dayiplayer.data.backup.SyncProblem
 import app.dayiplayer.data.backup.SyncResult
+import app.dayiplayer.data.backup.SyncServerSetup
 import app.dayiplayer.data.backup.SyncStore
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.components.ActionButton
@@ -173,6 +175,7 @@ private fun CloudSync(onDone: suspend (SyncResult?) -> Unit) {
         }, tag = "sync_cloud_join", primary = asked != null)
         TvTextField(t("Your own server (optional)"), server, { server = it.trim(); badServer = false }, tag = "sync_cloud_server", hint = "https://sync.example.com")
         if (badServer) Caption(t("Enter an address starting with http:// or https://"))
+        OwnServer { server = it; badServer = false }
     } else {
         InfoRow(t("Code for your other devices"), caption = t("Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.")) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -186,6 +189,45 @@ private fun CloudSync(onDone: suspend (SyncResult?) -> Unit) {
         NavRow(t("Delete from the server"), { if (!sure) sure = true else work { failed = !graph.deviceSync.leaveCloud(delete = true) } }, tag = "sync_cloud_delete", danger = true,
             caption = when { failed -> t("Sync failed: check the connection and the login"); sure -> t("Press OK again to delete it. Your devices keep what they have."); else -> null })
     }
+}
+
+/** Puts a sync server in the viewer's own Cloudflare account; [onReady] gets its address. The key is forgotten once it is used. */
+@Composable
+private fun OwnServer(onReady: (String) -> Unit) {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var open by remember { mutableStateOf(false) }
+    var key by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var note by remember { mutableStateOf<String?>(null) }
+    NavRow(t("Set up your own server"), { open = !open; key = ""; note = null }, tag = "sync_own_server")
+    if (!open) return
+    Caption(t("The app puts a free sync server in your own Cloudflare account. Scan the code with your phone (or open the link), sign in and create the key, then paste it below. The app doesn't keep it."))
+    if (app.dayiplayer.ui.LocalFormFactor.current == app.dayiplayer.ui.FormFactor.TV) app.dayiplayer.ui.components.QrImage(SyncServerSetup.KEY_PAGE, 160.dp)
+    else ActionButton("dash.cloudflare.com", {
+        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(SyncServerSetup.KEY_PAGE)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }, tag = "sync_own_server_page")
+    TvTextField("Cloudflare API", key, { key = it.trim() }, tag = "sync_own_server_key", password = true)
+    ActionButton(if (busy) t("Sending…") else t("Set up your own server"), {
+        if (!busy && key.isNotEmpty()) scope.launch {
+            busy = true
+            note = null
+            try {
+                val ready = SyncServerSetup(graph.http, SyncServerSetup.modules(context)).install(key)
+                key = ""
+                onReady(ready.address)
+                note = if (ready.answers) t("Your server is ready. Make a code now, and delete the key at Cloudflare.") else t("Your server is set up but doesn't answer yet. Make a code in a few minutes.")
+            } catch (e: CloudflareKeyRefused) {
+                note = t("Cloudflare refused the key. Create a new one for a single account and paste all of it.")
+            } catch (e: java.io.IOException) {
+                note = tf("Sync failed: %s", e.message ?: e.javaClass.simpleName)
+            } finally {
+                busy = false
+            }
+        }
+    }, tag = "sync_own_server_go")
+    note?.let { Text(it, modifier = Modifier.testTag("sync_own_server_note"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
 }
 
 /** This device's code for the others, and the devices on the Wi-Fi to sync with (each needs the code it shows). */
