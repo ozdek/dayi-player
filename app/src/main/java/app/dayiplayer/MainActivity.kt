@@ -87,7 +87,7 @@ class DayiPlayerActivity : ComponentActivity() {
         // Not again after a restore restarts the screen, nor when Dayi Player is reopened from Recents (Android replays the
         // intent that opened the file there; GitHub #45).
         if (savedInstanceState == null && intent.flags and android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
-            backupFileIn(intent)?.let { graph.restoreRequest.value = it }
+            backupIn(intent)?.let { graph.restoreRequest.value = it }
             app.dayiplayer.data.backup.SyncCode.parse(intent.dataString)?.let { graph.pairRequest.value = it }
         }
         lifecycleScope.launch { lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { graph.deviceSync.watch() } }
@@ -176,9 +176,11 @@ class DayiPlayerActivity : ComponentActivity() {
         super.onDestroy()
     }
 
-    /** A file opened with Dayi Player (a backup from a file manager), not a dayiplayer:// channel link. */
-    private fun backupFileIn(intent: android.content.Intent?): android.net.Uri? =
-        intent?.takeIf { it.action == android.content.Intent.ACTION_VIEW }?.data?.takeIf { it.scheme == "content" || it.scheme == "file" }
+    /** A backup opened with Dayi Player: a file from a file manager, or the page behind a cloud backup's QR code. */
+    private fun backupIn(intent: android.content.Intent?): android.net.Uri? =
+        intent?.takeIf { it.action == android.content.Intent.ACTION_VIEW }?.data?.takeIf {
+            it.scheme == "content" || it.scheme == "file" || app.dayiplayer.data.backup.CloudBackup.codeIn(it) != null
+        }
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
@@ -186,7 +188,7 @@ class DayiPlayerActivity : ComponentActivity() {
         HomeChannels.parse(intent.dataString)?.let { graph.openChannel.value = it }
         HomeChannels.parseTitle(intent.dataString)?.let { graph.openTitle.value = it }
         app.dayiplayer.data.backup.SyncCode.parse(intent.dataString)?.let { graph.pairRequest.value = it }
-        backupFileIn(intent)?.let { graph.restoreRequest.value = it }
+        backupIn(intent)?.let { graph.restoreRequest.value = it }
     }
 
     /** "Keep playing in the background" took over when Dayi Player left the screen (see [onPause]). */

@@ -1,4 +1,4 @@
-// One group of devices' encrypted setup, in its own small database (see index.js).
+// One group of devices' encrypted setup, or one encrypted backup, in its own small database (see index.js).
 
 import { UNIT, meter } from "./meter.js";
 
@@ -8,9 +8,13 @@ export const MAX_BYTES = 4_000_000;
 const CHUNK = 1_000_000;
 /** A box none of its devices opened for this long is deleted. Every sync reads it first, so any sync starts this anew. */
 export const KEEP_MS = 180 * 86_400_000;
+/** A backup is deleted this long after it was made, opened or not. The app says so too: CloudBackup.KEEP_MS. */
+export const BACKUP_MS = 6 * 3_600_000;
 const DAY_MS = 86_400_000;
 
 export const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+/** When a box goes: a backup at its fixed time, a setup once it isn't used any more. */
+const end = (box) => box.until ?? box.seen + KEEP_MS;
 const tag = (version) => `"${version}"`;
 
 async function sha256(text) {
@@ -48,10 +52,11 @@ export class Box {
   }
 
   async fetch(request) {
+    const backup = new URL(request.url).pathname.startsWith("/v1/backup/");
     const secret = await sha256(request.headers.get("authorization") || "");
     const body = request.method === "PUT" ? await read(request) : null;
     if (request.method === "PUT" && !body) return json({ error: "too big" }, 413);
-    const box = await this.storage.get("box"); // { version, secret, chunks, units, seen }
+    const box = await this.storage.get("box"); // { version, secret, chunks, units, seen, until (a backup's) }
     if (box && box.secret !== secret) return json({ error: "wrong code" }, 403);
 
     if (request.method === "DELETE") {
@@ -60,8 +65,9 @@ export class Box {
       return json({ ok: true });
     }
     if (request.method === "GET") {
-      if (!box) return json({ error: "nothing here" }, 404);
-      if (Date.now() - box.seen > DAY_MS) await this.keep({ ...box, seen: Date.now() });
+      // A backup whose time is up is gone, even if its alarm is late.
+      if (!box || box.until <= Date.now()) return json({ error: "nothing here" }, 404);
+      if (!box.until && Date.now() - box.seen > DAY_MS) await this.keep({ ...box, seen: Date.now() });
       const headers = { etag: tag(box.version), "cache-control": "no-store", "content-type": "application/octet-stream" };
       if (request.headers.get("if-none-match") === tag(box.version)) return new Response(null, { status: 304, headers });
       const parts = await this.storage.get(names(box.chunks));
@@ -69,6 +75,8 @@ export class Box {
     }
 
     const expected = request.headers.get("if-match");
+    // A backup is written once.
+    if (backup && box) return json({ error: "there already" }, 412);
     if (box ? expected !== tag(box.version) : request.headers.get("if-none-match") !== "*") return json({ error: "changed meanwhile" }, 412);
     if (body.length === 0) return json({ error: "empty" }, 400);
     const chunks = Math.ceil(body.length / CHUNK);
@@ -79,7 +87,7 @@ export class Box {
       const { refused } = await meter(this.env, { op: "take", added: !box, units: more, address });
       if (refused) return json({ error: refused }, refused === "full" ? 507 : 503);
     }
-    const next = { version: crypto.randomUUID(), secret, chunks, units, seen: Date.now() };
+    const next = { version: crypto.randomUUID(), secret, chunks, units, seen: Date.now(), ...(backup && { until: Date.now() + BACKUP_MS }) };
     let late = false;
     try {
       late = await this.replace(box, next, body);
@@ -92,7 +100,7 @@ export class Box {
       return json({ error: "changed meanwhile" }, 412);
     }
     if (box && more < 0) await this.free(false, -more);
-    await this.storage.setAlarm(next.seen + KEEP_MS);
+    await this.storage.setAlarm(end(next));
     return new Response(null, { status: 204, headers: { etag: tag(next.version) } });
   }
 
@@ -124,17 +132,17 @@ export class Box {
   async keep(box) {
     try {
       await this.storage.put("box", box);
-      await this.storage.setAlarm(box.seen + KEEP_MS);
+      await this.storage.setAlarm(end(box));
     } catch (e) {
       console.error(e);
     }
   }
 
-  /** Not opened for KEEP_MS. */
+  /** Not opened for KEEP_MS, or a backup's time is up. */
   async alarm() {
     const box = await this.storage.get("box");
     // Opened since the alarm was set: it goes on from then.
-    if (box && box.seen + KEEP_MS > Date.now()) await this.storage.setAlarm(box.seen + KEEP_MS);
+    if (box && end(box) > Date.now()) await this.storage.setAlarm(end(box));
     else await this.clear(box);
   }
 }
