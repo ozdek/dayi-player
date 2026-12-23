@@ -12,7 +12,7 @@ import org.json.JSONObject
  * `assets/i18n/<language>.json`; anything without a translation shows in English.
  */
 object I18n {
-    /** Languages offered in Settings → General → Language (tag → own name). */
+    /** Languages offered in Settings → Language and start-up → Language (tag → own name). */
     val LANGUAGES: List<Pair<String, String>> = listOf(
         "ar" to "العربية", "bg" to "Български", "bn" to "বাংলা", "cs" to "Čeština", "da" to "Dansk", "de" to "Deutsch",
         "el" to "Ελληνικά", "en" to "English", "en-US" to "English (US)", "es" to "Español", "fi" to "Suomi", "fr" to "Français", "gu" to "ગુજરાતી",

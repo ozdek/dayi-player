@@ -19,7 +19,7 @@ import okhttp3.Request
 import okhttp3.Response
 
 /**
- * Rewind live TV (Settings → Playback, off by default; a Tevium idea): Dayi Player itself takes the live stream into
+ * Rewind live TV (Settings → Rewind, films and series, off by default; a Tevium idea): Dayi Player itself takes the live stream into
  * short segments on the device and the player plays them as a live HLS list, so the seek bar reaches back
  * [windowMs] on any channel. A plain MPEG-TS stream is cut at its keyframes ([TsSegmenter]); an HLS one has its
  * segments copied as they come. It is the one connection to the provider, as before. Encrypted HLS isn't buffered.

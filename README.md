@@ -166,7 +166,7 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Yayın tekrarı (Catch-up)**: yayınlanmış programlar sağlayıcının arşivinden oynar (TV rehberinde ↺, kanal listesinde kanal adından sonra bir saat); Huawei/ZTE `playseek` bağlantıları ve oynatma listesinde duyurulmayan kanallarda yayın tekrarını deneme seçeneği
 - **Sporlar**: TV rehberinizden şu an ve bugün daha sonra olan maçlar, oynamaya bir OK uzakta (veya hatırlatıcı); puanları ve fikstürü açın (**Ayarlar → Sporlar**, varsayılan kapalı) — canlı skorlar, dünden yarına, seçtiğiniz liglerde, her maçı gösteren kanallarla (*GÖSTERİYOR* / *BELKİ*), takımlarınızı takip edin; futbol alt liglere, kupalara ve uluslararası turnuvalara kadar, ragbi, golf, NASCAR ve daha fazlası; **maç detayları** (kadrolar, goller ve kartlar, form, lig tablosu), **spoilersız skorlar**, **önce en iyi kalite** ve seçerken maçın **önizlemesi** (her biri siz açana kadar kapalı); sağlayıcınızın **etkinlik kanalları** (CANLI ETKİNLİKLER, PPV) maçlarıyla adlandırılmış ve **Yalnızca canlı etkinlikler**; spor izlemiyorsanız **Sporları Göster** kapalı menülerden kaldırır
 - **Radar**: son yarım saatte başlayan ve sonraki ikide başlayacak olan, kanallarınız genelinde, türe göre (sporlar, filmler, diziler, haberler, çocuk, belgeseller), kendi TV rehberinizden
-- **Ana sayfa** (yan menüde TV'nin üstünde, telefonlarda bir sekme): favorileriniz ve son izledikleriniz şu an ne oynattıklarıyla, canlı sporlar, birazdan ve bu akşam başlayacaklar; uygulama isterseniz bu sayfayla açılır (**Ayarlar → Genel**)
+- **Ana sayfa** (yan menüde TV'nin üstünde, telefonlarda bir sekme): favorileriniz ve son izledikleriniz şu an ne oynattıklarıyla, canlı sporlar, birazdan ve bu akşam başlayacaklar; uygulama isterseniz bu sayfayla açılır (**Ayarlar → Dil ve açılış**)
 - **Film ve Diziler** (Xtream hesapları ve Xtream panellerinden M3U bağlantıları için): öne çıkan yapımın büyük resmi, satırlar (İzlemeye devam, Yeni eklenen, Listem, Favoriler, grup başına bir), arama, sıralama ve türler; arka plan resmi, fragman, oyuncular, resimli sezonlar ve bölümler içeren sayfalar; kaldığınız yerden devam edin, **İzlemeye devam sonraki bölümü sunar** (kartı kaldırmak için OK'a basılı tutun), sonraki bölüm kendiliğinden oynar (arka arkaya üçten sonra *Hâlâ izliyor musunuz?*), jenerik atlama, "Yeni bölümler" rozetleri, **istemediğiniz grupları gizleyin** veya **kendi sıranıza koyun**, birden fazla listede film varsa **oynatma listesi seçici**, seçtiğiniz ses ve altyazı yapım başına hatırlanır; canlı TV'deki gibi **İstatistik**, bilgi çubuğu ve seçenekler; filmleri ve bölümleri **indirin** ve bir **Hız** düğmesi (0,5×–2×, 1,1×, 1,15× ve 1,2× ile; arşiv programları için de) (her ikisi siz açana kadar kapalı)
 - **Radyo** (yan menü ve telefonlarda alt çubuk): oynatma listenizde bulunan radyo istasyonları, ayrıca **Radio Browser** dizini (radio-browser.info, ülkeye göre, aramalı); sakin, ışığa duyarlılık açısından güvenli **görselleştirmeler** (Spektrum, Çubuklar, Osiloskop ve analog VU metreler) ve **Pixabay** veya **Pexels** (kendi ücretsiz anahtarınız), kendi bağlantılarınız veya çevrimdışıyken dahili resimlerden yavaş resimler ve sessiz video döngüleri (şömine, doğa…) gösteren **Manzara** sekmesi; *Önceki / Sonraki*, sahneyi tutmak için **Sabitle**, **Tam ekran**, ve yalnızca fotoğraf, yalnızca video ya da ikisi (Ayarlar → Görünüm → Radyo manzarası)
 - **Sonra kur**: ilk açılış ekranı atlanabilir; oynatma listesi yokken bir ana ekran Radyo, Ayarlar ve *Oynatma listesi ekle* sunar, seçim hatırlanır
@@ -521,7 +521,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Radar**: what started in the last half hour and what starts in the next two, across your channels, by kind
   (sports, movies, series, news, kids, documentaries), from your own TV guide
 - **Home** (above TV in the side menu, a tab on phones): your favourites and the channels you watched last with
-  what is on now, live sports, and what starts soon and tonight; the app can open on it (Settings → General)
+  what is on now, live sports, and what starts soon and tonight; the app can open on it (Settings → Language and start-up)
 - **Movies & Series** for Xtream accounts and M3U links from Xtream panels: a large picture of the highlighted
   title, rows (Continue watching, Recently added, My list, Favorites, one per group), search, sorting and genres;
   pages with backdrop, trailer, cast, seasons and episodes with pictures; resume where you stopped, **Continue
@@ -533,7 +533,7 @@ Every feature is free. There is no premium version, no account, no activation an
   directory (radio-browser.info, by country, with search); calm, photosensitive-safe **visualisers** (Spectrum, Bars,
   Oscilloscope and analog VU meters) and a **Scenery** tab of slow pictures and muted video loops (fireplace, nature…)
   from **Pixabay** or **Pexels** (your own free key), your own links, or built-in pictures offline; *Previous / Next*,
-  **Pin** to keep a scene, **Full screen**, and photos only, videos only or both (Settings → Appearance → Radio scenery)
+  **Pin** to keep a scene, **Full screen**, and photos only, videos only or both (Settings → Radio)
 - **Set up later**: the first-run screen can be skipped; without a playlist a home screen offers Radio, Settings and
   *Add a playlist*, and the choice is remembered
 - **Play from another playlist**: a channel that can't play plays from the same channel in your other playlists
@@ -562,7 +562,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - The layout follows the device: **TV**, **phone** or **tablet**, and changes when you turn it
 - **Phones**: video on top, what's on now, and below it **Channels · This channel · TV guide** (the video keeps
   playing while you browse; tap a channel's logo for its programmes), and a bottom bar (Live, TV guide, Radio, Search,
-  Settings, scrolling sideways when it doesn't fit); turn the phone for **fullscreen**, even with auto-rotate off if you like (Settings → Playback)
+  Settings, scrolling sideways when it doesn't fit); turn the phone for **fullscreen**, even with auto-rotate off if you like (Settings → Phone)
 - **Touch TV guide**: drag through time, tap a programme for details and *Watch*
 - **Options** on the video opens every player option, as on TV
 - **Tablets**: upright like a phone with what's next beside each channel; sideways like the TV app, with touch
@@ -583,7 +583,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Audio sync** (−500 to +500 ms), per channel or for all
 - **Display mode** (Fit, Stretch, Fill, 16:9, 4:3) and **zoom**, per channel or for all
 - **Video quality** (automatic or a fixed resolution), **stats** overlay (codec, real picture size, frame rate, bitrate, buffer, dropped frames, connection speed in Mbps and MB/s), a **real picture size badge** and live **network speed** readout (both optional)
-- **Reload** a frozen stream without zapping away; **Compatible video mode** (Settings → Playback → Advanced, off by default) for a picture that freezes while the sound goes on
+- **Reload** a frozen stream without zapping away; **Compatible video mode** (Settings → Advanced, off by default) for a picture that freezes while the sound goes on
 - **Sleep timer**, **picture-in-picture** (option card, or on the Home button), always-open-in-another-player
 - **Screen off** for music channels: the picture goes black, the sound goes on, any button brings it back
 - **Android TV home screen rows**: your **Favorites** and **Recent** channels on the home screen; pick one to start watching it;
@@ -632,7 +632,7 @@ Every feature is free. There is no premium version, no account, no activation an
 ### 🎨 Look and feel
 - Modern TV design: accent glow focus, rounded panels, icons, pill switches, info chips
 - **12 accent colours**, 3 backgrounds, **font size** (up to *Largest*), panel transparency, logo style, two-line names and titles
-- **Your own order** for the home screen menu and for Settings' left menu (Settings → Appearance)
+- **Your own order** for the home screen menu and for Settings' cards (Settings → Menus and groups)
 - **Choose the app icon**: eight styles (TV, retro TV, play buttons, satellite, mono and the classic one)
 - Clock size, date and position, clock over the video; show or hide *All channels*, *Favorites* and *Recent*
 - Animations on/off (everything stays light on low-memory TV boxes)
@@ -806,7 +806,7 @@ Bug reports, ideas, translations and pull requests are welcome — see **[CONTRI
 - **Privacy.** No accounts, no ads, no tracking of what you watch. The only count is one anonymous ping a day (a random number made on the device, plus the version; on by default, off in *Settings → About*, see [PRIVACY.md](PRIVACY.md)). Your playlist logins are stored only on your
   device, and the only network requests go to the addresses you entered (your provider, guide links and
   logo hosts) and, unless you turn it off, a daily update check with GitHub (`api.github.com`) that sends
-  nothing about you. Only if you enter your own Pixabay key (same place), your search words go to pixabay.com, and a Turkish word missing from the built-in dictionary is also sent once to api.mymemory.translated.net to get its English form. Only if you enter your own Pexels key (*Settings → Appearance → Radio scenery*), your search words (such as "fireplace") go to api.pexels.com for the Scenery tab. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),
+  nothing about you. Only if you enter your own Pixabay key (same place), your search words go to pixabay.com, and a Turkish word missing from the built-in dictionary is also sent once to api.mymemory.translated.net to get its English form. Only if you enter your own Pexels key (*Settings → Radio*), your search words (such as "fireplace") go to api.pexels.com for the Scenery tab. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),
   the names of titles you open are sent to those services to look them up. Only if you turn on *Settings → Sports →
   Scores and fixtures from the internet*, Dayı Player asks ESPN's public website for the scores and schedules of the
   leagues you picked, while Sports is on screen (on phones, the Search screen). ESPN then sees your IP address,

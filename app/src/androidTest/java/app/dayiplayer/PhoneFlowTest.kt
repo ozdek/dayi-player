@@ -180,15 +180,12 @@ class PhoneFlowTest {
         rule.onNodeWithTag("tab_settings").performClick()
         rule.waitForIdle()
         shot("06-settings")
-        // Phones: a section opens full width; Back returns to the list, then to Live.
-        rule.onNodeWithTag("section_remote").performClick()
+        // A page opens full width; Back returns to the categories, then to Live.
+        rule.openSettingsPage("section_remote")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_left_right_zap") }
         shot("06b-settings-remote")
-        // Tablets keep the two-column settings: Back leaves at once. Phones go back to the list first.
-        if (rule.onAllNodesWithTagExists("settings_back")) {
-            Remote.back()
-            rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_general") }
-        }
+        Remote.back()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_playlists") }
         Remote.back()
         rule.onNodeWithTag("tab_search").performClick()
         rule.waitForIdle()

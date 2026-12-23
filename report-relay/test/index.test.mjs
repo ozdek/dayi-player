@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import relay, { BODY_LIMIT, countDay, dailyIssue, issueFor, problem, recordPing } from "../src/index.js";
+import relay, { BODY_LIMIT, countDay, dailyIssue, issueFor, problem, recordPing, syncIssue } from "../src/index.js";
 
 const good = { kind: "report", version: "0.7.7", android: "12", device: "Philips 65OLED935", note: "Archive stays live", log: "12-04 Player: Playing index.m3u8" };
 
@@ -119,4 +119,23 @@ test("the cron files yesterday's count as an issue", async () => {
   await relay.scheduled({ scheduledTime: Date.parse("2026-12-15T00:10:00Z") }, env);
   assert.equal(calls[0].url, "https://api.github.com/repos/owner/r/issues");
   assert.equal(calls[0].body.title, "Daily users · 2026-12-14 · 1");
+});
+
+test("the daily issue says how full the sync server is, and a second one is filed when it needs a look", async () => {
+  const well = { boxes: 120, bytes: 90e6, limit: 4500e6, added: 3, refused: 0, attention: false };
+  const issue = dailyIssue("2026-12-14", { total: 3, versions: {} }, well);
+  assert.ok(issue.body.includes("2% full (90 of 4500 MB), 120 groups of devices, 3 new"), issue.body);
+  assert.equal(syncIssue("2026-12-14", well), null);
+  const busy = { ...well, bytes: 2700e6, refused: 7, attention: true };
+  assert.equal(syncIssue("2026-12-14", busy).title, "Sync server · 2026-12-14 · 60% full · 7 refused");
+
+  const filed = async (SYNC) => {
+    const titles = [];
+    globalThis.fetch = async (url, init) => (titles.push(JSON.parse(init.body).title), new Response("{}", { status: 201 }));
+    await relay.scheduled({ scheduledTime: Date.parse("2026-12-15T00:10:00Z") }, { STATS: fakeKv(), REPORTS_REPO: "owner/r", GITHUB_TOKEN: "t", SYNC });
+    return titles.length;
+  };
+  assert.equal(await filed({ get: async () => well }), 1);
+  assert.equal(await filed({ get: async (day) => (assert.equal(day, "2026-12-14"), busy) }), 2);
+  assert.equal(await filed({ get: async () => { throw new Error("down"); } }), 1);
 });

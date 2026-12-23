@@ -120,7 +120,7 @@ internal fun multiViewMove(selected: Int, move: TileMove, layout: MultiLayout): 
 }
 
 /**
- * Up to four channels at once (2 × 2, or one big and three small: Settings → Playback). The selected tile has the sound and a yellow frame. Remote: the
+ * Up to four channels at once (2 × 2, or one big and three small: Settings → Player). The selected tile has the sound and a yellow frame. Remote: the
  * D-pad picks a tile, OK chooses its channel, Back shows the selected one fullscreen. Touch: tap a tile to
  * select it, tap it again to choose its channel. Each tile is a small player of its own (at most 720p, so
  * low-end TVs keep up); each one uses one of the provider's connections.

@@ -15,14 +15,21 @@ SETTINGS = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/data/Settings.kt
 OUT = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/data/ai/SettingsCatalogue.kt")
 
 SECTIONS = {
-    "GeneralSection": "General", "PlaylistsSection": "Playlists", "GuideSection": "TV guide", "SportsSection": "Sports",
-    "AppearanceSection": "Appearance", "PlayerSection": "Playback", "RemoteSection": "Remote control",
-    "RecordingSection": "Recording", "ParentalSection": "Parental control", "ProfilesSection": "Profiles",
-    "ApiKeysSection": "API keys", "SyncSection": "Sync", "OtherSection": "Other", "AboutSection": "About",
-    "AiSection": "AI assistant",
+    "ThemePage": "Theme and colours", "ChannelListPage": "Channel list", "LogosPage": "Logos and names",
+    "InfoBarPage": "Info bar and clock", "MenusPage": "Menus and groups",
+    "PlayerPage": "Player", "AudioPage": "Audio", "SubtitlesPage": "Subtitles", "ArchivePage": "Rewind, films and series",
+    "AdvancedPage": "Advanced",
+    "PlaylistsSection": "Playlists", "ChannelsPage": "Channels and favorites", "GuideSection": "TV guide",
+    "RecordingSection": "Recording and downloads", "SportsSection": "Sports", "RadioPage": "Radio",
+    "ProfilesSection": "Profiles", "ParentalSection": "Parental control", "SyncSection": "Sync between devices",
+    "AiSection": "AI assistant", "ApiKeysSection": "API keys",
+    "GeneralSection": "Language and start-up", "RemoteSection": "Remote control", "SearchPage": "Search and history",
+    "BackupPage": "Backup", "AboutSection": "About and help", "PhonePage": "Phone",
 }
 # The assistant explains these and opens them, but never changes them (PIN, profiles, keys, its own settings).
-PROTECTED = {"Parental control", "Profiles", "API keys", "Sync", "AI assistant"}
+PROTECTED = {"Parental control", "Profiles", "API keys", "Sync between devices", "AI assistant"}
+# Its own settings on other pages (AI subtitles are the viewer's own switch), by the start of their tag.
+PROTECTED_ROWS = ("setting_ai_",)
 
 
 # Rows that open a picker instead of changing on OK: how the assistant changes them.
@@ -173,9 +180,10 @@ def main():
         seen.add(tag)
         caption = named(args, "caption")
         caption = literal(caption) if caption else None
-        change = PICKERS.get(tag) or setter(body) if body and kind != "NavRow" and section not in PROTECTED else None
+        locked = section in PROTECTED or tag.startswith(PROTECTED_ROWS)
+        change = PICKERS.get(tag) or setter(body) if body and kind != "NavRow" and not locked else None
         entries.append((tag, label, section, heading(m.start()), caption, kind, change))
-        if "--missed" in sys.argv and change is None and kind != "NavRow" and section not in PROTECTED:
+        if "--missed" in sys.argv and change is None and kind != "NavRow" and not locked:
             print("MISSED", tag, "::", " ".join((body or "").split())[:170])
 
     enums = set(re.findall(r"enum class (\w+)", settings_src))

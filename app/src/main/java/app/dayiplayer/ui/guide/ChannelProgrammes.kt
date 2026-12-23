@@ -74,7 +74,7 @@ fun ChannelProgrammes(
     selected: Int?,
     state: LazyListState,
     modifier: Modifier = Modifier,
-    /** Settings → Playback → Try catch-up even when the playlist says nothing about it (PR #39). */
+    /** Settings → Rewind, films and series → Try catch-up even when the playlist says nothing about it (PR #39). */
     guessCatchup: Boolean = false,
     /** Phones (GitHub #146, trmdi): two lines of each programme's description under its title. */
     descriptions: Boolean = false,

@@ -192,6 +192,7 @@ class PlayerNavigationTest {
     /** Sam: live TV went on playing behind Settings; it stops there and plays again on the way back. */
     @Test
     fun liveTvStopsBehindSettingsAndPlaysAgainOnTheWayBack() {
+        settingsFromTheStart()
         assertEquals("Aurora News", current())
         rule.openCategories()
         rule.downUntilFocused("Settings") // the last entry

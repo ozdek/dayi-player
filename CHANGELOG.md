@@ -2,14 +2,21 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## 0.9.75 — unreleased
+## 0.9.76 — unreleased
 
 ### New
-- **Sync all your devices with one code** (Settings → Sync → Encrypted, with a code). Make a code on the first device and enter it on the others, or scan its QR code with a phone; a new device can do it from the first screen. Changes go out about 20 seconds after you make them, when the app opens and when you leave it. Everything is encrypted on your device first, so the server can't read it ([PRIVACY.md](PRIVACY.md)).
-- **Your own sync server**: enter its address when you make or enter the code ([how to run one](sync-relay/README.md), free on Cloudflare).
-- **A home page for live TV** (Home, above TV in the side menu; a tab on phones): your favourites and the channels you watched last with what is on now, live sports, what starts soon and tonight on those channels, and films to go on with. OK plays the channel, or offers a reminder or a recording for what hasn't started. Settings → General: open the app on it (off by default), or take it out of the menus. An idea from imd-tv.
+- **A home page for live TV** (Home, above TV in the side menu; a tab on phones): your favourites and the channels you watched last with what is on now, live sports, what starts soon and tonight on those channels, and films to go on with. OK plays the channel, or offers a reminder or a recording for what hasn't started. Settings → Language and start-up: open the app on it (off by default), or take it out of the menus. An idea from imd-tv.
 - **Record by keyword** (Recordings → Record by keyword): type a team, a show or a name, see what it finds in the next two days, and every programme with those words in its title is recorded, on any channel in your TV guide. The same programme on several channels is recorded once, and never more at a time than your provider's connections allow. An idea from imd-tv.
-- **A channel's HD, FHD and 4K copies as one channel** (Settings → Playlists → Channels), off by default: one row per channel within its group, which plays the best copy; the others stay one step away under Sources, and take over when the best one doesn't play. An idea from imd-tv.
+- **A channel's HD, FHD and 4K copies as one channel** (Settings → Channels and favorites), off by default: one row per channel within its group, which plays the best copy; the others stay one step away under Sources, and take over when the best one doesn't play. An idea from imd-tv.
+
+## 0.9.75 — 2026-12-23
+
+### New
+- **Settings by category**: five columns of cards (Appearance, Viewing, Content, Personal, System) on the first screen, each card with a few words on what is inside. A card opens a short page of its own instead of one long list; the pages beside it are one press away at the top, and what the focused row does shows beside the list. Phones show the cards as tiles, two a row. Every setting is still there, some under a new name: "Playback" is now Player, Audio, Subtitles, "Rewind, films and series" and Advanced.
+- **Search in Settings**: type a few letters of a setting's name to see it with its value, and open it with OK.
+- **Sync all your devices with one code** (Settings → Sync → Encrypted, with a code). Make a code on the first device and enter it on the others, or scan its QR code with a phone; a new device can do it from the first screen. Changes go out about 20 seconds after you make them, when the app opens and when you leave it. Everything is encrypted on your device first, so the server can't read it ([PRIVACY.md](PRIVACY.md)).
+- **The sync server is protected from being filled up on purpose**: new setups have a daily limit, and when it is full, devices that already sync go on. The app then says that the server is full or busy and tries again later.
+- **Your own sync server**: enter its address when you make or enter the code ([how to run one](sync-relay/README.md), free on Cloudflare).
 
 ## 0.9.74 — 2026-12-23
 

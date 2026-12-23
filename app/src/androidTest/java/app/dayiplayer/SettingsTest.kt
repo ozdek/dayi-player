@@ -59,6 +59,7 @@ class SettingsTest {
         rule.waitUntil(15_000) { graph.player.engine.state.value.isPlaying }
         rule.waitForIdle()
         // Left opens the rail on "All channels"; Settings is the last entry (after 2 groups).
+        settingsFromTheStart()
         rule.openCategories()
         rule.downUntilFocused("Settings")
         Remote.ok()
@@ -73,7 +74,7 @@ class SettingsTest {
         app.dayiplayer.data.MetaEndpoints.omdb = fixtures.url("/omdb").trimEnd('/')
         app.dayiplayer.data.MetaEndpoints.openSubtitles = fixtures.url("/os/api/v1").trimEnd('/')
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_api_keys").activate()
+        rule.openSettingsPage("section_api_keys")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("apikeys_tmdb_input") }
         rule.onNodeWithTag("apikeys_tmdb_input").performTextInput("good-key")
         rule.onNodeWithTag("apikeys_omdb_input").performTextInput("wrong-key")
@@ -91,7 +92,7 @@ class SettingsTest {
         app.dayiplayer.data.MetaEndpoints.omdb = fixtures.url("/omdb").trimEnd('/')
         app.dayiplayer.data.MetaEndpoints.openSubtitles = fixtures.url("/os/api/v1").trimEnd('/')
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_api_keys").activate()
+        rule.openSettingsPage("section_api_keys")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_code") }
         org.junit.Assert.assertTrue(rule.sendFromPhone("tmdb" to "good-key", "omdb" to "", "opensubtitles" to "") == 200)
         rule.waitUntil(10_000) { runBlocking { graph.settings.settings.first() }.tmdbKey == "good-key" && rule.textExists("Key works") }
@@ -104,7 +105,7 @@ class SettingsTest {
         val context = ApplicationProvider.getApplicationContext<DayiPlayerApp>()
         val before = runBlocking { app.dayiplayer.data.backup.BackupFiles.list(context) }.map { it.uri }.toSet()
         try {
-            rule.onNodeWithTag("section_other").activate()
+            rule.openSettingsPage("section_backup")
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("backup_now") }
             rule.onNodeWithTag("backup_now").activate()
             rule.waitUntil(10_000) { rule.textExists("Saved to") }
@@ -131,7 +132,7 @@ class SettingsTest {
         app.dayiplayer.data.Reports.relay = fixtures.url("/").trimEnd('/')
         try {
             launchWith(xtream = false)
-            rule.onNodeWithTag("section_about").activate()
+            rule.openSettingsPage("section_about")
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("about_send_report") }
             rule.onNodeWithTag("about_send_report").activate()
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("report_dialog") }
@@ -154,7 +155,7 @@ class SettingsTest {
         app.dayiplayer.data.Reports.relay = fixtures.url("/").trimEnd('/')
         try {
             launchWith(xtream = false)
-            rule.onNodeWithTag("section_about").activate()
+            rule.openSettingsPage("section_about")
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("about_send_report") }
             rule.onNodeWithTag("about_send_report").activate()
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("report_contact") }
@@ -170,18 +171,34 @@ class SettingsTest {
         }
     }
 
-    /** Reddit (Cool_Preference4053, 7 Dec 2026): Left from a section's settings landed on the section beside them, not the one open. */
+    /** Reddit (Cool_Preference4053, 7 Dec 2026): Left from a page's settings goes to the page that is open, not to another one. */
     @Test
-    fun leftFromASectionsSettingsReturnsToThatSection() {
+    fun leftFromAPagesSettingsGoesToItsPillAndBackToItsCard() {
         launchWith(xtream = false)
-        rule.downUntilFocused("Playback")
-        Remote.ok()
-        rule.waitForIdle()
+        fun focused(tag: String) = rule.waitUntil(5_000) { runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isSuccess }
+        focused("section_theme")
         Remote.right()
-        Remote.down(8) // well down the Playback settings, level with a section further down the list
+        focused("section_player")
+        Remote.ok()
+        focused("setting_highest_quality")
+        Remote.down(6)
         rule.waitForIdle()
         Remote.left()
-        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("section_player").assertIsFocused() }.isSuccess }
+        focused("section_player")
+        Remote.back()
+        focused("section_player")
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("section_about") } // the first screen again
+    }
+
+    /** Typing in the search lists settings by name; one opens its page with the remote on it. */
+    @Test
+    fun aSettingIsFoundByTyping() {
+        launchWith(xtream = false)
+        rule.onNodeWithTag("settings_search").activate()
+        rule.onNodeWithTag("settings_search_input").performTextInput("subtitle size")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("result_setting_subtitle_size") }
+        rule.onNodeWithTag("result_setting_subtitle_size").activate()
+        rule.waitUntil(5_000) { runCatching { rule.onNodeWithTag("setting_subtitle_size").assertIsFocused() }.isSuccess }
     }
 
     /** Reddit (Tokyotree, 5 Dec 2026): on a TV "Organise from your phone" opened below the screen, and Down didn't reach its code. */
@@ -190,10 +207,9 @@ class SettingsTest {
         // A few playlists, as viewers have: their cards put the button near the bottom of the screen.
         runBlocking { repeat(2) { n -> graph.playlists.addM3uUrl("Other $n", fixtures.url("/list.m3u"), null, null) } }
         launchWith(xtream = false)
-        rule.downUntilFocused("Playlists")
-        Remote.ok()
+        rule.openSettingsPage("section_playlists")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("playlist_use_1") }
         rule.waitForIdle()
-        Remote.right()
         rule.downUntilFocused("Organise from your phone", tries = 25)
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_code") }
@@ -211,7 +227,8 @@ class SettingsTest {
         try {
             launchWith(xtream = false)
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_general") }
-            repeat(12) { Remote.down(); rule.waitForIdle() } // to the last section
+            repeat(12) { Remote.right(); rule.waitForIdle() } // to the last category
+            repeat(12) { Remote.down(); rule.waitForIdle() } // and its last page
             val about = rule.onNodeWithTag("section_about").fetchSemanticsNode()
             val screen = rule.onRoot().fetchSemanticsNode().size.height
             // Squeezed by the sections above, it was 0 px tall: a blank row that still opened "About".
@@ -229,7 +246,7 @@ class SettingsTest {
     @Test
     fun manageGroupsOpensFromSettings() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_menus")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_manage_groups") }
         rule.onNodeWithTag("setting_manage_groups").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("manage_groups") }
@@ -247,7 +264,7 @@ class SettingsTest {
         launchWith(xtream = false)
         val pid = runBlocking { graph.settings.settings.first().activePlaylistId!! }
         runBlocking { graph.channels.setGroupHidden(pid, "Entertainment", true) }
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_skip_hidden") }
         rule.onNodeWithTag("setting_skip_hidden").activate()
         try {
@@ -260,7 +277,7 @@ class SettingsTest {
     @Test
     fun changeBufferPresetPersists() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_player").activate()
+        rule.openSettingsPage("section_player")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_buffer") }
         rule.onNodeWithTag("setting_buffer").activate() // Normal → Stable
         rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().bufferPreset == BufferPreset.LARGE } }
@@ -269,7 +286,7 @@ class SettingsTest {
     @Test
     fun addManualEpgSourceAndRefresh() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_guide").activate()
+        rule.openSettingsPage("section_guide")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("epg_url") }
         rule.onNodeWithTag("epg_url").activate()
         rule.onNodeWithTag("epg_url_input").performTextInput(fixtures.url("/epg.xml?manual=1"))
@@ -284,7 +301,7 @@ class SettingsTest {
     @Test
     fun aTypedGuideLinkIsAddedByUpdateGuideNow() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_guide").activate()
+        rule.openSettingsPage("section_guide")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("epg_url") }
         rule.onNodeWithTag("epg_url").activate()
         rule.onNodeWithTag("epg_url_input").performTextInput(" " + fixtures.url("/epg.xml?manual=1") + " ")
@@ -297,7 +314,7 @@ class SettingsTest {
     @Test
     fun anAppIconCanBePicked() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_theme")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_app_icon_group") }
         rule.onNodeWithTag("setting_app_icon_group").activate() // folded away (discussion #83)
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("app_icon_retro") }
@@ -325,7 +342,7 @@ class SettingsTest {
                 graph.playlists.sync(id).first { it is SyncProgress.Done || it is SyncProgress.Failed }
             }
         }
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("playlist_use_0") || rule.onAllNodesWithTagExists("playlist_use_1") }
         val use = if (rule.onAllNodesWithTagExists("playlist_use_0")) "playlist_use_0" else "playlist_use_1"
         rule.onNodeWithTag(use).activate()
@@ -337,7 +354,7 @@ class SettingsTest {
     @Test
     fun deletePlaylistReturnsToWelcomeWhenNoneLeft() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("playlist_delete_0") }
         rule.onNodeWithTag("playlist_delete_0").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("confirm_delete") }
@@ -349,7 +366,7 @@ class SettingsTest {
     @Test
     fun editPlaylistSavesNewDetailsAndReloads() {
         launchWith(xtream = true)
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("playlist_edit_0") }
         rule.onNodeWithTag("playlist_edit_0").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("add_playlist_screen") }
@@ -367,7 +384,7 @@ class SettingsTest {
     @Test
     fun remoteControlModeSwitchesUpDown() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_remote").activate()
+        rule.openSettingsPage("section_remote")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_updown") }
         rule.onNodeWithTag("setting_updown").activate()
         rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().upDownMode == UpDownMode.UP_NEXT_DOWN_OPTIONS } }
@@ -378,7 +395,7 @@ class SettingsTest {
     @Test
     fun sportsScoresAreOffUntilTurnedOnAndThenListTheLeagues() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_sports").activate()
+        rule.openSettingsPage("section_sports")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_sports_scores") }
         org.junit.Assert.assertFalse(rule.onAllNodesWithTagExists("setting_league_soccer/eng.1"))
         rule.onNodeWithTag("setting_sports_scores").activate()
@@ -392,7 +409,7 @@ class SettingsTest {
     @Test
     fun showSportsOffFoldsAwayTheOtherSportsSettings() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_sports").activate()
+        rule.openSettingsPage("section_sports")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_show_sports") && rule.onAllNodesWithTagExists("setting_sports_scores") }
         rule.onNodeWithTag("setting_show_sports").activate()
         rule.waitUntil(3_000) { runBlocking { !graph.settings.settings.first().showSports } }
@@ -404,7 +421,7 @@ class SettingsTest {
     @Test
     fun confirmExitCanBeTurnedOff() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_general").activate()
+        rule.openSettingsPage("section_general")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_confirm_exit") }
         rule.onNodeWithTag("setting_confirm_exit").activate()
         rule.waitUntil(3_000) { runBlocking { !graph.settings.settings.first().confirmExit } }
@@ -413,7 +430,7 @@ class SettingsTest {
     @Test
     fun guideKeepsTheChosenNumberOfPastDays() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_guide").activate()
+        rule.openSettingsPage("section_guide")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_epg_past_days") }
         rule.onNodeWithTag("setting_epg_past_days").activate() // 1 → 2 days
         rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().epgPastDays == 2 } }
@@ -422,22 +439,24 @@ class SettingsTest {
     @Test
     fun xtreamAccountStatusShown() {
         launchWith(xtream = true)
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         rule.waitUntil(8_000) { rule.textExists("Active") && rule.textExists("Expires") }
     }
 
     @Test
     fun appearanceAndRecentChoicesPersist() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_channel_list")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_panel_timeout") }
         rule.onNodeWithTag("setting_panel_timeout").activate() // 10 s → 20 s
-        rule.onNodeWithTag("setting_guide_highlight").activate() // On-air → Progress only
         rule.onNodeWithTag("setting_list_programme").activate()
+        rule.openSettingsPage("section_guide")
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_guide_highlight") }
+        rule.onNodeWithTag("setting_guide_highlight").activate() // On-air → Progress only
         rule.waitUntil(3_000) {
             runBlocking { graph.settings.settings.first().let { it.panelTimeoutSec == 20 && it.guideHighlight == app.dayiplayer.data.GuideHighlight.PROGRESS && !it.listShowProgramme } }
         }
-        rule.onNodeWithTag("section_other").activate()
+        rule.openSettingsPage("section_search")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_recent_count") }
         rule.onNodeWithTag("setting_recent_count").activate() // 50 → 100
         rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().recentCount == 100 } }
@@ -447,7 +466,7 @@ class SettingsTest {
     @Test
     fun recordingPaddingIsChosenInSettings() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_recording").activate()
+        rule.openSettingsPage("section_recording")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_record_early") }
         rule.onNodeWithTag("setting_record_early").activate()
         rule.onNodeWithTag("setting_record_late").activate()
@@ -459,7 +478,7 @@ class SettingsTest {
     @Test
     fun organiseFromYourPhoneAnswersWithTheCode() {
         launchWith(xtream = false)
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_organise_phone") }
         rule.onNodeWithTag("setting_organise_phone").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_code") }

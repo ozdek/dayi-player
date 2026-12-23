@@ -1,0 +1,28 @@
+name: Sync server status
+
+# Fails, so that GitHub notifies whoever set this up, when the sync server is half full or turned setups away. How full it
+# is and what to do: the "Sync server" issue in the private reports repository (see report-relay/README.md).
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Fail on purpose, to see whether the notification arrives
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Does the sync server need attention?
+        env:
+          TEST: ${{ inputs.test }}
+        run: |
+          if [ "$TEST" = true ]; then echo "::error::A test: nothing is wrong with the sync server."; exit 1; fi
+          curl -sS --fail-with-body --retry 3 --retry-delay 20 https://dayiplayer-sync.santiyeci.workers.dev/status ||
+            { echo "::error::The sync server is filling up, turned setups away, or doesn't answer. See the reports repository."; exit 1; }

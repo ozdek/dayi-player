@@ -9,6 +9,8 @@ itself. What a report holds: [../PRIVACY.md](../PRIVACY.md).
   kept 3 days); a cron at 00:10 UTC files yesterday's total and per-version counts as one issue labelled `daily` in the
   reports repository. Create the label `daily` there too (Issues → Labels). Wrangler 4 creates the KV namespace on the
   first deploy; if it doesn't, run `npx wrangler kv namespace create STATS` and put the id in `wrangler.toml`.
+- The sync server: the daily issue also says how full [../sync-relay](../sync-relay/README.md) is, and an issue labelled
+  `problem` is filed when it needs a look. Deploy the sync server first, or remove `[[services]]` from `wrangler.toml`.
 - `test/index.test.mjs`: `npm test` (Node 20+, no dependencies).
 
 ## Setting it up (once), with GitHub Actions

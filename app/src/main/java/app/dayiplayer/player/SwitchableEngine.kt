@@ -14,7 +14,7 @@ import okhttp3.OkHttpClient
 
 /**
  * The one player the screens see. It holds ExoPlayer ([Media3Engine]) and, when the viewer chose it and the device can run it,
- * libVLC ([VlcEngine]), and sends each new stream to the right one (Settings → Playback → Player engine). Protected (DRM)
+ * libVLC ([VlcEngine]), and sends each new stream to the right one (Settings → Player → Player engine). Protected (DRM)
  * channels always go to ExoPlayer. Must be used from the main thread.
  */
 @OptIn(ExperimentalCoroutinesApi::class)

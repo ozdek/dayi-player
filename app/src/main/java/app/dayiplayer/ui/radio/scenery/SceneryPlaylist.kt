@@ -21,7 +21,7 @@ internal object Scenery {
 
     /**
      * Online scenery built into the app. Empty until verified, openly licensed links (with their credit text) are added
-     * here; until then the viewer's own links (Settings → Appearance) and the bundled pictures are used.
+     * here; until then the viewer's own links (Settings → Radio) and the bundled pictures are used.
      */
     val online: List<SceneryItem> = emptyList()
 

@@ -82,7 +82,7 @@ class FeatureSprintTest {
         val second = addM3u("Second")
         launch(first)
         openSettings()
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("playlist_enabled_1") }
         rule.onNodeWithTag("playlist_enabled_1").activate()
         rule.waitUntil(5_000) { runBlocking { graph.db.playlists().get(second)!!.enabled } == false }
@@ -109,7 +109,7 @@ class FeatureSprintTest {
         val id = addM3u()
         launch(id)
         openSettings()
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_menus")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_manage_groups") }
         rule.onNodeWithTag("setting_manage_groups").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("groups_invert") }
@@ -125,7 +125,7 @@ class FeatureSprintTest {
         val id = addM3u()
         launch(id)
         openSettings()
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_menus")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_manage_groups") }
         rule.onNodeWithTag("setting_manage_groups").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("groups_filter") }
@@ -186,6 +186,7 @@ class FeatureSprintTest {
     fun askEveryTimeLocksSettingsAgainAfterLeavingThem() {
         val id = addM3u()
         launch(id) { it.copy(pinHash = Parental.hash("1234"), lockSettings = true, unlockMinutes = app.dayiplayer.data.UNLOCK_EVERY_TIME) }
+        settingsFromTheStart()
         openSettings()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("pin_dialog") }
         "1234".forEach { rule.onNodeWithTag("pin_$it").activate() }
@@ -239,7 +240,7 @@ class FeatureSprintTest {
         val id = addM3u()
         launch(id)
         openSettings()
-        rule.onNodeWithTag("section_guide").activate()
+        rule.openSettingsPage("section_guide")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("epg_unguided") }
         rule.onNodeWithTag("epg_unguided").activate()
         rule.waitUntil(5_000) { rule.textExists("Every channel has a guide.") || rule.textExists("have no guide") }

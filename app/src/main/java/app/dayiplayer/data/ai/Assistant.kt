@@ -384,7 +384,7 @@ class Assistant internal constructor(
     }
 
     private suspend fun record(channelId: Long, startMs: Long?, s: AppSettings, everyEpisode: Boolean = false): String {
-        if (!s.recordingAllowed) return "Recording is turned off (Settings › Recording › Allow recording)."
+        if (!s.recordingAllowed) return "Recording is turned off (Settings › Content › Recording and downloads › Allow recording)."
         val c = graph.db.channels().byId(channelId) ?: return "No channel $channelId."
         val now = clock()
         val p = if (startMs != null) programmeAt(c, startMs) else c.epgRef?.let { graph.db.epg().programmesFor(listOf(it), now, now + 1).firstOrNull() }
@@ -843,7 +843,7 @@ class Assistant internal constructor(
                 if (c.hidden == hide) return if (hide) "${c.name} is already hidden." else "${c.name} isn't hidden."
                 graph.channels.setHidden(c.playlistId, listOf(c.stableKey), hide)
                 effects += undoable(if (hide) "Hidden: ${c.name}" else "Shown: ${c.name}") { graph.channels.setHidden(c.playlistId, listOf(c.stableKey), !hide) }
-                if (hide) "Hid ${c.name}. It's back with Undo, or in Settings › Appearance › Manage visibility." else "${c.name} shows again."
+                if (hide) "Hid ${c.name}. It's back with Undo, or in Manage visibility: hold OK on its group." else "${c.name} shows again."
             }
             "rename_channel" -> {
                 val c = graph.db.channels().byId(channelId) ?: return "No channel $channelId."
@@ -897,7 +897,7 @@ class Assistant internal constructor(
 
     /** A report to the developer (Settings → About sends the same): the viewer's words, Dayi Player's log, versions and device. */
     private suspend fun sendReport(whatHappened: String, effects: MutableList<Effect>): String {
-        if (!app.dayiplayer.data.Reports.available) return "Reports can't be sent from this version: the viewer can use Settings › About › Send logs."
+        if (!app.dayiplayer.data.Reports.available) return "Reports can't be sent from this version: the viewer can use Settings › About and help › Send logs."
         val n = app.dayiplayer.data.Reports.send(context, graph.http, "report", "[Ask Dayi Player] " + whatHappened.trim().take(1_000))
         effects += Effect.ReportSent(n)
         return "Sent as report number $n. Tell the viewer the number, so they can mention it when they write about the problem."
@@ -906,7 +906,7 @@ class Assistant internal constructor(
     // ---- Settings helpers --------------------------------------------------------------------------------------
 
     /** Where a setting is, as the viewer's screen says it (their language). */
-    private fun where(info: SettingInfo) = listOfNotNull("Settings", info.section, info.heading, info.label).joinToString(" › ") { app.dayiplayer.ui.t(it) }
+    private fun where(info: SettingInfo) = listOfNotNull("Settings", app.dayiplayer.ui.settings.settingsCategory(info.section), info.section, info.heading, info.label).joinToString(" › ") { app.dayiplayer.ui.t(it) }
 
     private fun current(info: SettingInfo, s: AppSettings): String = when (val c = info.change) {
         is Change.Switch -> if (c.get(s)) "on" else "off"
@@ -1049,9 +1049,9 @@ class Assistant internal constructor(
                 - TV remote, watching fullscreen: OK (or Menu, or a long OK) opens the option cards: Channels, TV guide, Movies & Series, Recordings, Archive, Back to live, Reload, Audio, Subtitles, Speed, Last channel, Audio sync, Picture-in-picture, Display, Zoom, Sources, Stats, Sleep timer, Multi-view, Favorite, Other player, Channel options, Search, Settings. Up/Down change channel, Left opens the channel list and then the groups, Back opens the TV guide, number keys tune a channel.
                 - TV guide: Left opens the groups, Left again the side menu (Search, Ask Dayi Player, TV, Sports, Radar, Radio, Movies & Series, Recordings, Settings). OK on a channel previews it, OK again goes fullscreen; ↺ marks programmes that can be watched again from the archive; holding OK on a channel or programme opens its menu (favourite, hide, rename, move, guide, reminder, record, record every episode).
                 - Phones: tabs at the bottom (Live, Guide, Radio, Movies, Series, Search, Settings); a long press does what holding OK does on a TV.
-                - Playlists are added in Settings › Playlists (M3U link, Xtream Codes, Stalker portal, a file, or from a phone by its QR code); TV guides (XMLTV links) in Settings › TV guide; groups and channels are hidden, renamed and ordered by holding OK on them, in Settings › Appearance › Manage groups, or from a phone (Settings › Playlists › Organise from your phone).
+                - Playlists are added in Settings › Playlists (M3U link, Xtream Codes, Stalker portal, a file, or from a phone by its QR code); TV guides (XMLTV links) in Settings › TV guide; groups and channels are hidden, renamed and ordered by holding OK on them, in Settings › Menus and groups › Manage groups, or from a phone (Settings › Playlists › Organise from your phone).
                 - Films and series come from Xtream accounts and M3U links of Xtream panels; free TMDB/OMDb/OpenSubtitles keys (Settings › API keys) add details, ratings and subtitles.
-                - Parental PIN, locked channels and groups: Settings › Parental control. Profiles: Settings › Profiles. Backups and moving to another TV: Settings › Other. Sync between devices: Settings › Sync. Updates and reports: Settings › About.
+                - Parental PIN, locked channels and groups: Settings › Parental control. Profiles: Settings › Profiles. Backups and moving to another TV: Settings › Backup. Sync between devices: Settings › Sync between devices. Updates and reports: Settings › About and help. Settings opens on five columns of cards (Appearance, Viewing, Content, Personal, System) with a search field above them that finds any setting by name.
                 - Films and episodes: play_title plays them (a film from where the viewer stopped); open_title opens the page to choose.
                 - A channel showing no or the wrong guide: channels_without_guide and find_guide_channels, then link_guide (ask first when you aren't sure which guide channel it is).
                 - "What was I watching?", "carry on", "where was I": Continue watching (library continue_watching) for films and series, previous_channel for live TV; a game or match: sports first.
