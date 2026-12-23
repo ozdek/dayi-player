@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## 0.9.75 — unreleased
+## 0.9.75 — 2026-12-23
 
 ### New
 - **Settings by category**: five columns of cards (Appearance, Viewing, Content, Personal, System) on the first screen, each card with a few words on what is inside. A card opens a short page of its own instead of one long list; the pages beside it are one press away at the top, and what the focused row does shows beside the list. Phones show the cards as tiles, two a row. Every setting is still there, some under a new name: "Playback" is now Player, Audio, Subtitles, "Rewind, films and series" and Advanced.
