@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
+import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.Category
@@ -635,7 +636,7 @@ private fun GuideScreenBody() {
                     }
                     return@Column
                 }
-                GuideHeader(viewStart, state.windowMs, state.slotMs, stripWidth, dayLabel(viewStart, now) + if (textPage) "" else "  ·  " + categoryLabel(category), nowMs = now)
+                GuideHeader(viewStart, state.windowMs, state.slotMs, stripWidth, dayLabel(viewStart, now) + if (textPage) "" else "  ·  " + categoryLabel(category), nowMs = now, scrollLabel = side == SideNav.GRID)
                 // Touch screens (a tablet held sideways) and pointers (an air mouse on a TV box, TOX3 report #70; TVs once
                 // ignored them): drag sideways through time, up and down through channels; a click picks, a second plays.
                 val stripPx = with(androidx.compose.ui.platform.LocalDensity.current) { stripWidth.toPx() }
@@ -810,7 +811,7 @@ private fun FocusDetails(block: FocusBlock?, channel: app.dayiplayer.data.db.Cha
     val card = (block != null || channel != null) && maxWidth - maxHeight * 0.87f - 20.dp >= 240.dp
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            channel?.name?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
+            channel?.name?.let { NameText(it, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
             Text(p?.title ?: t("No programme information"), maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             if (block != null) {
                 // Beside the open groups the header is narrow: the badge shows whole or not at all.

@@ -248,6 +248,8 @@
 "Panel transparency": "Panel saydamlığı",
 "Logo style": "Logo stili",
 "Two-line channel names": "İki satırlı kanal adları",
+"Two-line group names": "İki satırlı grup adları",
+"When off, a name that doesn't fit scrolls while its row is selected.": "Kapalıyken sığmayan ad, satırı seçiliyken kayar.",
 "Two-line programme titles in the guide": "Rehberde iki satırlı program başlıkları",
 "Show playlist and group name in the info bar": "Bilgi çubuğunda oynatma listesi ve grup adını göster",
 "Animations": "Animasyonlar",

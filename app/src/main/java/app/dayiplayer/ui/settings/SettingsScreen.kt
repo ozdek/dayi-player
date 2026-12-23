@@ -1967,7 +1967,8 @@ private fun LogosPage() {
     SectionColumn {
         ToggleRow(t("Bigger channel logos"), settings.bigLogos, { update { it.copy(bigLogos = !it.bigLogos) } }, tag = "setting_big_logos")
         ValueRow(t("Logo style"), settings.logoStyle.label, "setting_logo_style") { update { it.copy(logoStyle = app.dayiplayer.data.LogoStyle.entries.after(it.logoStyle)) } }
-        ToggleRow(t("Two-line channel names"), settings.twoLineNames, { update { it.copy(twoLineNames = !it.twoLineNames) } }, tag = "setting_two_line_names")
+        ToggleRow(t("Two-line channel names"), settings.twoLineNames, { update { it.copy(twoLineNames = !it.twoLineNames) } }, tag = "setting_two_line_names", caption = t("When off, a name that doesn't fit scrolls while its row is selected."))
+        ToggleRow(t("Two-line group names"), settings.twoLineGroups, { update { it.copy(twoLineGroups = !it.twoLineGroups) } }, tag = "setting_two_line_groups", caption = t("When off, a name that doesn't fit scrolls while its row is selected."))
         ToggleRow(t("Show channel numbers"), settings.showChannelNumbers, { update { it.copy(showChannelNumbers = !it.showChannelNumbers) } }, tag = "setting_show_numbers")
         ToggleRow(t("Prefer the guide's channel logos"), settings.guideLogosFirst, { update { it.copy(guideLogosFirst = !it.guideLogosFirst) } }, tag = "setting_guide_logos_first", caption = t("Off: the playlist's logo comes first and the guide's icon fills in where it has none."))
         val logoContext = androidx.compose.ui.platform.LocalContext.current

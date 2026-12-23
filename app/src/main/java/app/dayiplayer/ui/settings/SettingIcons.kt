@@ -294,6 +294,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_big_logos" to Icons.Rounded.ZoomOutMap,
     "setting_logo_style" to Icons.Rounded.CropSquare,
     "setting_two_line_names" to Icons.Rounded.TextFields,
+    "setting_two_line_groups" to Icons.Rounded.TextFields,
     "setting_guide_logos_first" to Icons.Rounded.Image,
     "setting_logo_folder" to Icons.Rounded.FolderOpen,
     "setting_logo_folder_off" to Icons.Rounded.FolderOff,

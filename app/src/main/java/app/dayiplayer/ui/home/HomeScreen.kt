@@ -61,6 +61,7 @@ import app.dayiplayer.ui.components.Clock
 import app.dayiplayer.ui.components.FocusRoom
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.ProgressLine
+import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.components.progressOf
@@ -230,7 +231,7 @@ private fun ShowCard(c: Cell, now: Long, reminded: Boolean, modifier: Modifier, 
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ChannelLogo(c.channel, 40.dp)
-                Text(c.channel.name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+                NameText(c.channel.name, twoLines = false, scroll = app.dayiplayer.ui.components.LocalSurfaceFocused.current.value, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
                 if (reminded) Icon(Icons.Rounded.Notifications, contentDescription = t("Reminder set"), tint = Tokens.Cyan, modifier = Modifier.size(18.dp))
             }
             // Two lines always, so the cards of a row are as high as each other.

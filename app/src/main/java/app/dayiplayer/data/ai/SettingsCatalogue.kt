@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 203 rows, 136 of them it can change. */
+/** Every Settings row the assistant knows: 204 rows, 137 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayi Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -157,7 +157,8 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_panel_timeout", "Close the channel list and options after", "Channel list", null, null, Change.Choice(listOf("0", "10", "20", "30").map { it to it }, { it.panelTimeoutSec.toString() }, { s, v -> s.copy(panelTimeoutSec = v.toInt()) })),
     SettingInfo("setting_big_logos", "Bigger channel logos", "Logos and names", null, null, Change.Switch({ it.bigLogos }, { s, v -> s.copy(bigLogos = v) })),
     SettingInfo("setting_logo_style", "Logo style", "Logos and names", null, null, Change.Choice(choices(LogoStyle.entries), { it.logoStyle.name }, { s, v -> s.copy(logoStyle = LogoStyle.valueOf(v)) })),
-    SettingInfo("setting_two_line_names", "Two-line channel names", "Logos and names", null, null, Change.Switch({ it.twoLineNames }, { s, v -> s.copy(twoLineNames = v) })),
+    SettingInfo("setting_two_line_names", "Two-line channel names", "Logos and names", null, "When off, a name that doesn't fit scrolls while its row is selected.", Change.Switch({ it.twoLineNames }, { s, v -> s.copy(twoLineNames = v) })),
+    SettingInfo("setting_two_line_groups", "Two-line group names", "Logos and names", null, "When off, a name that doesn't fit scrolls while its row is selected.", Change.Switch({ it.twoLineGroups }, { s, v -> s.copy(twoLineGroups = v) })),
     SettingInfo("setting_show_numbers", "Show channel numbers", "Logos and names", null, null, Change.Switch({ it.showChannelNumbers }, { s, v -> s.copy(showChannelNumbers = v) })),
     SettingInfo("setting_guide_logos_first", "Prefer the guide's channel logos", "Logos and names", null, "Off: the playlist's logo comes first and the guide's icon fills in where it has none.", Change.Switch({ it.guideLogosFirst }, { s, v -> s.copy(guideLogosFirst = v) })),
     SettingInfo("setting_logo_folder_off", "Stop using the folder", "Logos and names", null, null),

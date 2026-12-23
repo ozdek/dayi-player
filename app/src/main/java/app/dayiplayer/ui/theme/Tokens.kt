@@ -34,6 +34,7 @@ object ThemeState {
     var animations by mutableStateOf(true)
     var logoStyle by mutableStateOf(LogoStyle.ROUNDED)
     var twoLineNames by mutableStateOf(false)
+    var twoLineGroups by mutableStateOf(false)
     var twoLineTitles by mutableStateOf(false)
     var clockSize by mutableStateOf(ClockSize.MEDIUM)
     var clockShowDate by mutableStateOf(false)
@@ -53,6 +54,7 @@ object ThemeState {
         animations = s.animations
         logoStyle = s.logoStyle
         twoLineNames = s.twoLineNames
+        twoLineGroups = s.twoLineGroups
         twoLineTitles = s.twoLineTitles
         clockSize = s.clockSize
         clockShowDate = s.clockShowDate

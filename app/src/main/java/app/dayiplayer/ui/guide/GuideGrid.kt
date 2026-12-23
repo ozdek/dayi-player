@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.match.ProgrammeKind
 import app.dayiplayer.core.match.ProgrammeKinds
@@ -96,7 +97,7 @@ fun GuideTextSize(s: app.dayiplayer.data.AppSettings, content: @Composable () ->
 
 /** Time ruler over the programme columns: one label per slot. */
 @Composable
-fun GuideHeader(viewStartMs: Long, windowMs: Long, slotMs: Long, stripWidth: Dp, dayLabel: String, channelWidth: Dp = GUIDE_CHANNEL_WIDTH, slide: (() -> Float)? = null, nowMs: Long? = null) {
+fun GuideHeader(viewStartMs: Long, windowMs: Long, slotMs: Long, stripWidth: Dp, dayLabel: String, channelWidth: Dp = GUIDE_CHANNEL_WIDTH, slide: (() -> Float)? = null, nowMs: Long? = null, scrollLabel: Boolean = false) {
     // The time now in a bubble over the now line.
     val nowX = nowMs?.takeIf { it >= viewStartMs && it < viewStartMs + windowMs }?.let { stripWidth * ((it - viewStartMs).toFloat() / windowMs) }
     // A dragged guide stops anywhere (20:02: the phone, or a TV with a touch screen or air mouse): the labels stay on the
@@ -104,7 +105,7 @@ fun GuideHeader(viewStartMs: Long, windowMs: Long, slotMs: Long, stripWidth: Dp,
     val first = viewStartMs + Math.floorMod(-(viewStartMs + java.util.TimeZone.getDefault().getOffset(viewStartMs)), slotMs)
     val slots = generateSequence(first) { it + slotMs }.takeWhile { it < viewStartMs + windowMs }.toList()
     Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(dayLabel, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(channelWidth).padding(start = if (channelWidth < 120.dp) 6.dp else 16.dp), style = TextStyle(color = if (Tokens.FilledSelection) Tokens.Time else Tokens.Cyan, fontSize = if (channelWidth < 120.dp) Tokens.CaptionSize else Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+        NameText(dayLabel, twoLines = false, scroll = scrollLabel, modifier = Modifier.width(channelWidth).padding(start = if (channelWidth < 120.dp) 6.dp else 16.dp), style = TextStyle(color = if (Tokens.FilledSelection) Tokens.Time else Tokens.Cyan, fontSize = if (channelWidth < 120.dp) Tokens.CaptionSize else Tokens.BodySize, fontWeight = FontWeight.SemiBold))
         Layout(
             content = {
                 for (t in slots) Text(formatTime(t), maxLines = 1, style = TextStyle(color = Tokens.Time, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
@@ -383,9 +384,9 @@ private fun ChannelCell(channel: ChannelEntity?, isPlaying: Boolean, showNumber:
         }
         if (showNumber) Text("${number ?: channel.number}", modifier = Modifier.width(34.dp), style = TextStyle(color = if (isPlaying) Tokens.Live else Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
         ChannelLogo(channel, 40.dp)
-        Text(
+        NameText(
             // "Two-line channel names" in the guide too, where long names were cut (Reddit, Habsforthewin).
-            channel.name, modifier = Modifier.weight(1f), maxLines = if (app.dayiplayer.ui.theme.ThemeState.twoLineNames) 2 else 1, overflow = TextOverflow.Ellipsis,
+            channel.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = rowFocused, modifier = Modifier.weight(1f),
             style = TextStyle(
                 color = if (rowFocused) Tokens.Selector else Tokens.Text,
                 fontSize = Tokens.CaptionSize,
