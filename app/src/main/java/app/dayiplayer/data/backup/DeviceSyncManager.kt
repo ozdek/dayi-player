@@ -13,7 +13,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -33,6 +39,7 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
 
     /** Playlists a sync brought whose channels are on their way: their choices aren't in place yet. */
     private val loading = MutableStateFlow(emptySet<Long>())
+    val loadingPlaylists: StateFlow<Set<Long>> = loading
 
     val side = object : SyncSide {
         private fun backup() = Backup(graph.db, graph.settings, BuildConfig.VERSION_NAME)
@@ -76,6 +83,7 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
                 s.copy(syncBases = old.takeIf { it.length() > 0 }?.toString())
             }
         }
+        fun forget(storeId: String) { file(storeId).delete() }
         override suspend fun legacy(storeId: String): Pair<String?, String?> =
             graph.settings.settings.first().syncBases?.let { runCatching { JSONObject(it) }.getOrNull() }?.optJSONArray(storeId)
                 ?.let { it.optString(0).ifEmpty { null } to it.optString(1).ifEmpty { null } } ?: (null to null)
@@ -83,11 +91,52 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
 
     /** The store the settings name; null for Wi-Fi (a device is picked each time) or when it isn't set up yet. */
     fun store(s: AppSettings): SyncStore? = when (s.syncMode) {
+        "cloud" -> s.syncCloudCode?.let { cloud(s.syncCloudServer, it) }
         "webdav" -> s.syncWebdavUrl?.takeIf { it.isNotBlank() }?.let { WebDavStore(graph.http, it, s.syncWebdavUser, s.syncWebdavPass) }
         "drive" -> if (s.syncDriveClientId.isNullOrBlank() || s.syncDriveClientSecret.isNullOrBlank() || s.syncDriveRefresh.isNullOrBlank()) null
             else DriveStore(graph.http, DriveAuth(graph.http, s.syncDriveClientId, s.syncDriveClientSecret), s.syncDriveRefresh)
         "folder" -> s.syncFolder?.let { FolderStore(context, Uri.parse(it)) }
         else -> null
+    }
+
+    /** The same one while nothing changes: it knows the version it read last, and the server then needn't send it again. */
+    private var cloud: Pair<Pair<String?, String>, CloudStore>? = null
+
+    @Synchronized
+    private fun cloud(server: String?, code: String): CloudStore = cloud?.takeIf { it.first == server to code }?.second
+        ?: CloudStore(graph.http, server ?: CloudStore.SERVER, code, known = { bases.get(it) != null }).also { cloud = (server to code) to it }
+
+    /** The first device: a new code, and its setup goes to the server. */
+    suspend fun startCloud(server: String?): SyncResult {
+        val code = SyncCode.new()
+        val result = syncNow(store = cloud(server, code))
+        if (result != SyncResult.FAILED) graph.settings.update { it.copy(syncMode = "cloud", syncCloudCode = code, syncCloudServer = server) }
+        return result
+    }
+
+    /** Another device's [code]: null when there is no setup for it (a mistyped code must not start one of its own). */
+    suspend fun joinCloud(server: String?, code: String): SyncResult? {
+        val store = cloud(server, code)
+        val found = runCatching { store.read() }.getOrElse { e ->
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            _lastProblem.value = syncProblem(e) to (e.message ?: e.javaClass.simpleName)
+            return SyncResult.FAILED
+        }
+        if (found == null) return null
+        graph.settings.update { it.copy(syncMode = "cloud", syncCloudCode = code, syncCloudServer = server) }
+        return syncNow(store = store)
+    }
+
+    /** This device stops syncing with the code; [delete]: the setup goes from the server too, for every device. False when that failed. */
+    suspend fun leaveCloud(delete: Boolean): Boolean = lock.withLock {
+        val s = graph.settings.settings.first()
+        val store = s.syncCloudCode?.let { cloud(s.syncCloudServer, it) } ?: return true
+        if (delete) runCatching { store.delete() }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; return false }
+        bases.forget(store.id)
+        cloud = null
+        _lastProblem.value = null
+        graph.settings.update { it.copy(syncCloudCode = null, syncLastResult = null, syncLastAt = 0) }
+        true
     }
 
     suspend fun syncNow(direction: SyncDirection = SyncDirection.AUTO, store: SyncStore? = null): SyncResult = lock.withLock {
@@ -116,6 +165,28 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
         graph.appScope.launch {
             val s = graph.settings.settings.first()
             if (s.syncAuto && store(s) != null) syncNow()
+        }
+    }
+
+    /**
+     * While the app is on screen: what the viewer changes goes to the other devices shortly after. Watching alone
+     * doesn't count (progress is saved all the time); that goes when the app is left.
+     */
+    @OptIn(kotlinx.coroutines.FlowPreview::class, kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    suspend fun watch() {
+        graph.settings.settings.map { it.syncAuto && store(it) != null }.distinctUntilChanged().collectLatest { on ->
+            if (!on) return@collectLatest
+            val rows = callbackFlow {
+                val observer = object : androidx.room.InvalidationTracker.Observer(WATCHED) {
+                    override fun onInvalidated(tables: Set<String>) { trySend(Unit) }
+                }
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { graph.db.invalidationTracker.addObserver(observer) }
+                awaitClose { graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { graph.db.invalidationTracker.removeObserver(observer) } }
+            }
+            val choices = graph.settings.settings
+                .map { graph.settings.exportRaw().filterKeys { k -> !app.dayiplayer.data.SettingsStore.syncLocal(k) && k != SyncSetup.PROGRAMMES } }
+                .distinctUntilChanged().drop(1).map { }
+            merge(rows, choices).debounce(AFTER_CHANGE_MS).collect { syncNow() }
         }
     }
 
@@ -209,6 +280,8 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
         }
 
         const val SERVICE_TYPE = "_dayiplayer-sync._tcp"
+        private const val AFTER_CHANGE_MS = 20_000L
+        private val WATCHED = arrayOf("playlist", "epg_source", "channel", "favorite", "group_pref", "custom_group", "custom_group_member", "profile", "vod_mark")
         private const val AUTO_EVERY_MS = 5 * 60_000L
     }
 }

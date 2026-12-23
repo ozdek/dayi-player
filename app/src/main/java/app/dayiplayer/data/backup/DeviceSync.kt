@@ -5,7 +5,7 @@ import org.json.JSONObject
 import java.security.MessageDigest
 import java.util.TreeMap
 
-/** Where a synced setup is kept: a folder, WebDAV, the user's own Google Drive, or another device on the Wi-Fi. */
+/** Where a synced setup is kept: the sync server (encrypted), a folder, WebDAV, the user's own Google Drive, or another device on the Wi-Fi. */
 interface SyncStore {
     /** Tells stores apart in [SyncBases]: which setup was last seen there. */
     val id: String
@@ -38,9 +38,13 @@ interface SyncBases {
 enum class SyncResult { IN_SYNC, SENT, RECEIVED, MERGED, CHOOSE, FAILED }
 
 /** Why a sync failed, in words a viewer can act on (GitHub #92: "check the connection and the login" said nothing). */
-enum class SyncProblem { WRONG_CODE, UNREACHABLE, OTHER }
+enum class SyncProblem { WRONG_CODE, UNREACHABLE, GONE, OTHER }
+
+/** The setup these devices shared was deleted from the sync server: sending this one's would bring it back. */
+class SyncGone : java.io.IOException("The synced setup was deleted")
 
 fun syncProblem(e: Throwable): SyncProblem = when {
+    e is SyncGone -> SyncProblem.GONE
     e.message?.contains("HTTP 403") == true || e.message?.contains("HTTP 401") == true -> SyncProblem.WRONG_CODE
     e is java.net.ConnectException || e is java.net.SocketTimeoutException || e is java.net.NoRouteToHostException ||
         e is java.net.UnknownHostException -> SyncProblem.UNREACHABLE

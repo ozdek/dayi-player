@@ -89,7 +89,9 @@ class DayiPlayerActivity : ComponentActivity() {
         // intent that opened the file there; GitHub #45).
         if (savedInstanceState == null && intent.flags and android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
             backupFileIn(intent)?.let { graph.restoreRequest.value = it }
+            app.dayiplayer.data.backup.SyncCode.parse(intent.dataString)?.let { graph.pairRequest.value = it }
         }
+        lifecycleScope.launch { lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { graph.deviceSync.watch() } }
         HomeChannels.start(this, graph)
         if (Build.VERSION.SDK_INT >= 33) {
             lifecycleScope.launch {
@@ -184,6 +186,7 @@ class DayiPlayerActivity : ComponentActivity() {
         setIntent(intent)
         HomeChannels.parse(intent.dataString)?.let { graph.openChannel.value = it }
         HomeChannels.parseTitle(intent.dataString)?.let { graph.openTitle.value = it }
+        app.dayiplayer.data.backup.SyncCode.parse(intent.dataString)?.let { graph.pairRequest.value = it }
         backupFileIn(intent)?.let { graph.restoreRequest.value = it }
     }
 
