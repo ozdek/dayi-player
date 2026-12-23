@@ -41,6 +41,9 @@ none of its devices has synced for 180 days is deleted by itself; the devices ke
 **Settings → Sync → Delete from the server** deletes it at once. The server's code is public in this repository
 ([sync-relay/](sync-relay/src/index.js)).
 
+**Set up your own server** sends the Cloudflare API token you paste to Cloudflare only, uses it to put the server in your
+account, and doesn't keep it.
+
 ## Radio album covers
 
 When a radio station sends the song it plays, only that "Artist - Song" text is sent to Apple's iTunes Search service to find the cover; Apple can see your IP address. The station and your identity are not sent. **Settings → Album covers** turns it off.

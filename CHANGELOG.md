@@ -8,6 +8,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **A home page for live TV** (Home, above TV in the side menu; a tab on phones): your favourites and the channels you watched last with what is on now, live sports, what starts soon and tonight on those channels, and films to go on with. OK plays the channel, or offers a reminder or a recording for what hasn't started. Settings → Language and start-up: open the app on it (off by default), or take it out of the menus. An idea from imd-tv.
 - **Record by keyword** (Recordings → Record by keyword): type a team, a show or a name, see what it finds in the next two days, and every programme with those words in its title is recorded, on any channel in your TV guide. The same programme on several channels is recorded once, and never more at a time than your provider's connections allow. An idea from imd-tv.
 - **A channel's HD, FHD and 4K copies as one channel** (Settings → Channels and favorites), off by default: one row per channel within its group, which plays the best copy; the others stay one step away under Sources, and take over when the best one doesn't play. An idea from imd-tv.
+- **Set up your own sync server from the app** (Settings → Sync → Encrypted, with a code): paste a Cloudflare API token and the app puts a free server in your account. The token isn't kept. There is also a "Deploy to Cloudflare" button in the [guide](sync-relay/README.md), now in Turkish too.
+
+### Fixed
+- **"Your own server" in Settings → Sync no longer shows our server's address** as its example.
 
 ## 0.9.75 — 2026-12-23
 

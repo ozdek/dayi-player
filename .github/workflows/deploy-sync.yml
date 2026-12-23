@@ -31,4 +31,4 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: sync-relay
           wranglerVersion: "4"
-          command: deploy
+          command: deploy --name dayiplayer-sync
