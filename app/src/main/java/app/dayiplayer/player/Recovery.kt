@@ -60,7 +60,11 @@ enum class PlaybackIssue(val title: String, val body: String, val retry: RetryPo
     ;
 
     companion object {
-        fun classify(httpStatus: Int?, errorCode: Int): PlaybackIssue = when {
+        /**
+         * [played]: the link played a moment ago. A reconnect answered with something that isn't video then says nothing about
+         * the format: the provider dropped the channel (reports #38, #49, #68), so it is tried again like any hiccup of theirs.
+         */
+        fun classify(httpStatus: Int?, errorCode: Int, played: Boolean = false): PlaybackIssue = when {
             errorCode in PlaybackException.ERROR_CODE_DRM_UNSPECIFIED..PlaybackException.ERROR_CODE_DRM_LICENSE_EXPIRED -> DRM_REFUSED
             httpStatus == 458 || httpStatus == 407 || httpStatus == 429 || httpStatus == 509 -> ACCOUNT_BUSY
             httpStatus == 401 || httpStatus == 403 -> ACCESS_DENIED
@@ -68,6 +72,7 @@ enum class PlaybackIssue(val title: String, val body: String, val retry: RetryPo
             errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
                 errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ||
                 errorCode == PlaybackException.ERROR_CODE_TIMEOUT -> NO_CONNECTION
+            played && errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED -> CHANNEL_UNAVAILABLE
             errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED ||
                 errorCode == PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED ||
                 errorCode == PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED ||

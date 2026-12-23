@@ -2,6 +2,7 @@ package app.dayiplayer.player
 
 import android.content.Context
 import android.os.Handler
+import android.view.Surface
 import androidx.annotation.OptIn
 import androidx.media3.common.Format
 import androidx.media3.common.util.UnstableApi
@@ -20,9 +21,29 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener
  * Media3 keeps the decoder, and the box restarted right after a kept decoder was given another 1080p channel (#54, #60).
  * That the kept decoder is the cause is the likely reading, not a proven one: the fault is in the box's driver.
  * A picture size that changes within a channel (automatic quality) still keeps the decoder.
+ *
+ * It also takes a decoder that refuses to move its picture to another surface. Android 9 boxes (reports #41, #55, #56, #57,
+ * #62, #65) refuse it when the video leaves the screen. Media3 then never tells the app's main thread, which waits for the
+ * whole detach timeout (8 s): the app froze and playback ended with "Detaching surface timed out". Such a decoder is now
+ * closed and, once there is a screen again, opened anew; from then on it is not asked to move again.
  */
 @OptIn(UnstableApi::class)
 private class FreshDecoderRenderer(builder: Builder) : MediaCodecVideoRenderer(builder) {
+    override fun codecNeedsSetOutputSurfaceWorkaround(name: String): Boolean =
+        name in REFUSED_SURFACE || super.codecNeedsSetOutputSurfaceWorkaround(name)
+
+    override fun setOutputSurfaceV23(codec: MediaCodecAdapter, surface: Surface) {
+        try {
+            super.setOutputSurfaceV23(codec, surface)
+        } catch (e: IllegalArgumentException) {
+            val name = codecInfo?.name ?: throw e
+            REFUSED_SURFACE += name
+            app.dayiplayer.data.EventLog.note("Player", "$name can't move to another surface: opening it anew instead")
+            releaseCodec()
+            maybeInitCodecOrBypass() // does nothing while there is no screen: this decoder gets no placeholder any more
+        }
+    }
+
     override fun canReuseCodec(codecInfo: MediaCodecInfo, oldFormat: Format, newFormat: Format, isAdaptiveFormatChange: Boolean): DecoderReuseEvaluation {
         if (!isAdaptiveFormatChange && isAmlogicDecoder(codecInfo.name)) {
             return DecoderReuseEvaluation(
@@ -31,6 +52,11 @@ private class FreshDecoderRenderer(builder: Builder) : MediaCodecVideoRenderer(b
             )
         }
         return super.canReuseCodec(codecInfo, oldFormat, newFormat, isAdaptiveFormatChange)
+    }
+
+    private companion object {
+        /** Decoders that refused another surface, for as long as the app runs: a new player doesn't have to find out again. */
+        val REFUSED_SURFACE: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     }
 }
 

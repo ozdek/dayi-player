@@ -906,7 +906,7 @@ class Media3Engine(
             }
         }
         val status = httpStatus(error)
-        val issue = PlaybackIssue.classify(status, error.errorCode)
+        val issue = PlaybackIssue.classify(status, error.errorCode, r.played)
         // The server doesn't know this link: the next form of it.
         val next = r.alternatives.firstOrNull()
         if (next != null && !r.played && StreamFallback.nextFormWorthTrying(issue)) {
