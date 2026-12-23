@@ -3,6 +3,7 @@ package app.dayiplayer.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -24,6 +25,9 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import app.dayiplayer.ui.theme.Tokens
 
+/** Whether the [FocusSurface] around has the focus of a remote (never while the screen is touched). Reading it redraws only its reader. */
+val LocalSurfaceFocused = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.runtime.State<Boolean>> { androidx.compose.runtime.mutableStateOf(false) }
+
 /**
  * The one focusable building block: a tv-material Surface with Dayi Player's focus look
  * (cyan border, slight scale). tv-material animates these on the render thread.
@@ -42,17 +46,20 @@ fun FocusSurface(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val touch = LocalInputModeManager.current.inputMode == InputMode.Touch
+    val touchNow = rememberUpdatedState(touch)
     val click by rememberUpdatedState(onClick)
     val longClick by rememberUpdatedState(onLongClick)
     val haptics = LocalHapticFeedback.current
     val ok = remember { OkPress() }
+    val hasFocus = remember { androidx.compose.runtime.mutableStateOf(false) }
+    val focused = remember { androidx.compose.runtime.derivedStateOf { hasFocus.value && !touchNow.value } }
     val edge = app.dayiplayer.ui.theme.ThemeState.palette.edge.takeIf { container == Tokens.Cell }
     Surface(
         onClick = { if (ok.swallowClick) ok.swallowClick = false else click() },
         // The remote's long press is handled by [OkPress], which never lets the TV Surface see a held OK; passing it
         // here keeps the long-click action for TalkBack and Switch Access.
         onLongClick = onLongClick,
-        modifier = modifier.onPreviewKeyEvent { ok.consume(it.nativeKeyEvent, longClick) }.pointerInput(Unit) {
+        modifier = modifier.onFocusChanged { hasFocus.value = it.isFocused }.onPreviewKeyEvent { ok.consume(it.nativeKeyEvent, longClick) }.pointerInput(Unit) {
             detectTapGestures(
                 onTap = { haptics.performHapticFeedback(HapticFeedbackType.VirtualKey); click() },
                 onLongPress = {
@@ -77,8 +84,9 @@ fun FocusSurface(
         ),
         // No glow: it is drawn as a shadow, which is expensive on low-end TV GPUs. Border + scale read clearly.
         glow = ClickableSurfaceDefaults.glow(glow = Glow.None, focusedGlow = Glow.None, pressedGlow = Glow.None),
-        content = content,
-    )
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalSurfaceFocused provides focused) { content() }
+    }
 }
 
 /**

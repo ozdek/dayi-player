@@ -585,7 +585,9 @@ data class AppSettings(
     val solidInfoBar: Boolean = false,
     val clockCorner: ClockCorner = ClockCorner.OFF,
     val logoStyle: LogoStyle = LogoStyle.ROUNDED,
+    /** Long channel names: on a second line; when off, the selected one scrolls. The same for groups below. */
     val twoLineNames: Boolean = false,
+    val twoLineGroups: Boolean = false,
     val twoLineTitles: Boolean = false,
     /** TV guide: a coloured edge on each show by genre (movies, sport, news…). */
     val genreColours: Boolean = false,
@@ -923,6 +925,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[CLOCK_CORNER] = next.clockCorner.name
             p[LOGO_STYLE] = next.logoStyle.name
             p[TWO_LINE_NAMES] = next.twoLineNames
+            p[TWO_LINE_GROUPS] = next.twoLineGroups
             p[TWO_LINE_TITLES] = next.twoLineTitles
             p[GENRE_COLOURS] = next.genreColours
             p[SHOW_PLAYLIST_GROUP] = next.showPlaylistAndGroup
@@ -1171,6 +1174,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         clockCorner = enumOr(p[CLOCK_CORNER], ClockCorner.OFF),
         logoStyle = enumOr(p[LOGO_STYLE], LogoStyle.ROUNDED),
         twoLineNames = p[TWO_LINE_NAMES] ?: false,
+        twoLineGroups = p[TWO_LINE_GROUPS] ?: false,
         twoLineTitles = p[TWO_LINE_TITLES] ?: false,
         genreColours = p[GENRE_COLOURS] ?: false,
         showPlaylistAndGroup = p[SHOW_PLAYLIST_GROUP] ?: false,
@@ -1439,6 +1443,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val CLOCK_CORNER = stringPreferencesKey("clock_corner")
         private val LOGO_STYLE = stringPreferencesKey("logo_style")
         private val TWO_LINE_NAMES = booleanPreferencesKey("two_line_names")
+        private val TWO_LINE_GROUPS = booleanPreferencesKey("two_line_groups")
         private val TWO_LINE_TITLES = booleanPreferencesKey("two_line_titles")
         private val GENRE_COLOURS = booleanPreferencesKey("genre_colours")
         private val SHOW_PLAYLIST_GROUP = booleanPreferencesKey("show_playlist_and_group")

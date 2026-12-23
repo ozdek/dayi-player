@@ -53,6 +53,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import androidx.tv.material3.Icon
+import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.ui.LocalGraph
@@ -325,7 +326,7 @@ private fun ThisChannel(
         if (channel != null) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 app.dayiplayer.ui.components.ChannelLogo(channel, 32.dp)
-                Text(channel.name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+                NameText(channel.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
                 if (other) app.dayiplayer.ui.components.ActionButton(t("Watch"), { vm.tune(channel) }, tag = "phone_programmes_watch")
             }
         }
@@ -364,7 +365,7 @@ private fun NowStrip(vm: PlayerViewModel, now: Long, source: String? = null, des
         val p = ch.epgRef?.let { vm.nowNext[it] }?.now
         // GitHub #229: from the archive, the programme being watched, not the one on air now.
         val archived by LocalGraph.current.player.catchup.collectAsStateWithLifecycle()
-        Text(ch.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+        NameText(ch.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
         source?.let { listOfNotNull(it, ch.groupName).joinToString("  ·  ") }?.let {
             Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("phone_now_source"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
         }

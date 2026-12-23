@@ -66,6 +66,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
+import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.NowNext
@@ -304,8 +305,8 @@ fun ChannelPanel(
                 Box(Modifier.size(38.dp).background(Tokens.Cyan.copy(alpha = 0.16f), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
                     androidx.tv.material3.Icon(app.dayiplayer.ui.guide.groupIcon(category), contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(20.dp))
                 }
-                Text(
-                    categoryLabel(category), modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                NameText(
+                    categoryLabel(category), twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineGroups, scroll = true, modifier = Modifier.weight(1f, fill = false),
                     style = TextStyle(color = Tokens.Text, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp),
                 )
                 if (channels.itemCount > 0 && groupCountsShown()) Text(
@@ -511,7 +512,7 @@ private fun ProgrammeColumn(
     ) {
         Row(Modifier.padding(start = 4.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             app.dayiplayer.ui.components.ChannelLogo(channel, 38.dp)
-            Text(channel.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold))
+            NameText(channel.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, style = TextStyle(color = Tokens.Text, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold))
         }
         if (list.isEmpty()) Text(t("No programme information"), modifier = Modifier.padding(start = 8.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
         LazyColumn(
@@ -613,11 +614,12 @@ internal fun ChannelRow(
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(
+                    NameText(
                         (if (isFavorite) "★ " else "") + channel.name,
+                        twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames,
+                        // A touched list has no focus: there the playing channel's name moves.
+                        scroll = app.dayiplayer.ui.components.LocalSurfaceFocused.current.value || (touch && isPlaying),
                         modifier = Modifier.weight(1f, fill = false),
-                        maxLines = if (app.dayiplayer.ui.theme.ThemeState.twoLineNames) 2 else 1,
-                        overflow = TextOverflow.Ellipsis,
                         style = TextStyle(color = if (isPlaying) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold),
                     )
                     ArchiveMark(channel)
