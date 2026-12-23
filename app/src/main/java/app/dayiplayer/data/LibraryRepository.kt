@@ -57,6 +57,9 @@ data class VodPlay(
 /** A Continue watching card: where the viewer stopped, or ([next]) the episode after the one they finished. */
 data class Resume(val progress: WatchProgressEntity, val next: VodPlay? = null)
 
+/** Which of Movies and Series have an entry of their own ([LibraryRepository.shownKinds]). */
+data class LibraryKinds(val movies: Boolean = true, val series: Boolean = true)
+
 /** Movies & Series of Xtream accounts: details and episodes on demand, and where the viewer stopped. */
 class LibraryRepository(
     private val db: DayiPlayerDatabase,
@@ -90,6 +93,18 @@ class LibraryRepository(
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun shownSeriesCount(activeId: Long?): Flow<Int> = libraryPlaylist(activeId).flatMapLatest { it?.let(::seriesCount) ?: flowOf(0) }
+
+    /**
+     * Movies and Series as entries of their own: which of the two show. One with nothing in it is left out, unless neither
+     * has anything (loading, or it failed: the empty page says why) or [failed] says its list could not be loaded.
+     */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    fun shownKinds(activeId: Long?, failed: Flow<Set<Long>> = flowOf(emptySet())): Flow<LibraryKinds> = libraryPlaylist(activeId).flatMapLatest { id ->
+        if (id == null) flowOf(LibraryKinds())
+        else kotlinx.coroutines.flow.combine(count(id), seriesCount(id), failed) { all, series, broken ->
+            LibraryKinds(movies = all > series || series == 0 || id in broken, series = series > 0 || all == 0 || id in broken)
+        }
+    }.distinctUntilChanged()
 
     /** With [offline], only what was kept before (nothing: empty details), the provider isn't asked. */
     suspend fun movieDetails(p: PlaylistEntity, streamId: Long, offline: Boolean = false): XtreamDetails = withContext(Dispatchers.IO) {

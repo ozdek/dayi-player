@@ -1257,5 +1257,7 @@
 "How the guide looks": "Изглед водича",
 "When a channel can't play": "Када канал не ради",
 "Match channels with their guide": "Повезивање канала са водичем",
-"Choose an AI service first, in Settings → AI assistant.": "Прво изаберите AI услугу у Подешавања → AI помоћник."
+"Choose an AI service first, in Settings → AI assistant.": "Прво изаберите AI услугу у Подешавања → AI помоћник.",
+"Movies and series in one entry": "Филмови и серије у једној ставци",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Једна ставка у менију са картицом за свако. Кад је искључено, Филмови и Серије имају засебне ставке."
 }

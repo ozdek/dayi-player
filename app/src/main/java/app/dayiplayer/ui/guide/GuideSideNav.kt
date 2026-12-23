@@ -1,5 +1,8 @@
 package app.dayiplayer.ui.guide
 
+import kotlinx.coroutines.flow.map
+import app.dayiplayer.ui.library.LibraryTab
+import androidx.compose.material.icons.rounded.Tv
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -389,13 +392,13 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
 /** The side menu's entries the viewer can put in order (tag, label), in the default order; Playlists, the profile and Settings keep their places. */
 private val RAIL_MOVABLE = listOf(
     "rail_search" to "Search", "rail_assistant" to "Ask Dayi Player", "rail_home" to "Home", "rail_tv" to "TV", "rail_sports" to "Sports", "rail_radar" to "Radar", "rail_radio" to "Radio",
-    "rail_library" to "Movies & Series", "rail_recordings" to "Recordings",
+    "rail_library" to "Movies", "rail_series" to "Series", "rail_recordings" to "Recordings",
 )
 
 /** The movable entries in the saved order; one added in a later version keeps its default place ([app.dayiplayer.data.mergeCardOrder]). */
-fun orderedRailEntries(saved: List<String>): List<Pair<String, String>> {
-    val names = RAIL_MOVABLE.toMap()
-    return app.dayiplayer.data.mergeCardOrder(saved, RAIL_MOVABLE.map { it.first }).map { it to t(if (it == "rail_tv") "TV" else names.getValue(it)) }
+fun orderedRailEntries(saved: List<String>, libraryTogether: Boolean = false): List<Pair<String, String>> {
+    val names = if (libraryTogether) RAIL_MOVABLE.toMap() - "rail_series" + ("rail_library" to "Movies & Series") else RAIL_MOVABLE.toMap()
+    return app.dayiplayer.data.mergeCardOrder(saved, RAIL_MOVABLE.map { it.first }).filter { it in names }.map { it to t(if (it == "rail_tv") "TV" else names.getValue(it)) }
 }
 
 /** The side menu's entries a screen can be on. */
@@ -406,7 +409,7 @@ private class RailEntryRow(val icon: ImageVector, val label: String, val tag: St
 
 /**
  * The side menu: the playlist (several of them: OK picks another, GitHub #70), Search, TV (this screen), Sports (with a
- * guide or scores), Radar (with a guide, GitHub #77), Movies & Series, Recordings, and the profile and Settings at the bottom.
+ * guide or scores), Radar (with a guide, GitHub #77), Movies and Series (one entry when Settings says so), Recordings, and the profile and Settings at the bottom.
  */
 @Composable
 fun NavRail(
@@ -428,6 +431,8 @@ fun NavRail(
 ) {
     val graph = app.dayiplayer.ui.LocalGraph.current
     val railOrder by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
+    val kinds by remember(railOrder.activePlaylistId) { graph.library.shownKinds(railOrder.activePlaylistId, graph.playlists.libraryProblems.map { it.keys }) }
+        .collectAsStateWithLifecycle(app.dayiplayer.data.LibraryKinds())
     val movable = buildMap<String, RailEntryRow> {
         put("rail_search", RailEntryRow(Icons.Rounded.Search, t("Search"), "rail_search", onSearch))
         onAssistant?.let { put("rail_assistant", RailEntryRow(Icons.Rounded.AutoAwesome, t("Ask Dayi Player"), "rail_assistant", it)) }
@@ -436,12 +441,19 @@ fun NavRail(
         onSports?.let { put("rail_sports", RailEntryRow(Icons.Rounded.SportsSoccer, t("Sports"), "rail_sports", it)) }
         onRadar?.let { put("rail_radar", RailEntryRow(Icons.Rounded.Radar, t("Radar"), "rail_radar", it)) }
         onRadio?.let { put("rail_radio", RailEntryRow(Icons.Rounded.Radio, t("Radio"), "rail_radio", it)) }
-        onLibrary?.let { put("rail_library", RailEntryRow(Icons.Rounded.Movie, t("Movies & Series"), "rail_library", it, selected = here == RailItem.LIBRARY)) }
+        onLibrary?.let { open ->
+            val inLibrary = here == RailItem.LIBRARY
+            if (railOrder.libraryTogether) put("rail_library", RailEntryRow(Icons.Rounded.Movie, t("Movies & Series"), "rail_library", { LibraryTab.pick(null); open() }, selected = inLibrary))
+            else {
+                if (kinds.movies) put("rail_library", RailEntryRow(Icons.Rounded.Movie, t("Movies"), "rail_library", { LibraryTab.pick(false); open() }, selected = inLibrary && !LibraryTab.series))
+                if (kinds.series) put("rail_series", RailEntryRow(Icons.Rounded.Tv, t("Series"), "rail_series", { LibraryTab.pick(true); open() }, selected = inLibrary && LibraryTab.series))
+            }
+        }
         put("rail_recordings", RailEntryRow(Icons.Rounded.FiberManualRecord, t("Recordings"), "rail_recordings", onRecordings))
     }
     val top = buildList {
         onPlaylists?.let { add(RailEntryRow(Icons.Rounded.PlaylistPlay, playlistName ?: t("Playlists"), "rail_playlists", it)) }
-        orderedRailEntries(railOrder.railOrder).forEach { (tag, _) -> movable[tag]?.let { add(it) } }
+        orderedRailEntries(railOrder.railOrder, railOrder.libraryTogether).forEach { (tag, _) -> movable[tag]?.let { add(it) } }
     }
     val bottom = buildList {
         profileName?.let { add(RailEntryRow(Icons.Rounded.Person, it, "rail_profile", onProfile)) }
@@ -452,9 +464,11 @@ fun NavRail(
     // (Movies & Series shows once its titles are counted), so each one's neighbours are worked out here.
     val focus = remember(all.map { it.tag }) { all.associate { it.tag to FocusRequester() } }
     val tv = focus.getValue("rail_tv")
-    LaunchedEffect(Unit) { if (focusFirst != null) focusSoon(if (focusFirst == RailItem.LIBRARY) focus["rail_library"] ?: tv else tv) }
+    // Back from Series, the focus is on its own entry (when it has one).
+    val library = focus["rail_series"]?.takeIf { LibraryTab.series } ?: focus["rail_library"]
+    LaunchedEffect(Unit) { if (focusFirst != null) focusSoon(if (focusFirst == RailItem.LIBRARY) library ?: tv else tv) }
     // Movies & Series shows once its titles are counted: the focus moves there when it does.
-    LaunchedEffect(onLibrary != null) { if (focusFirst == RailItem.LIBRARY) focus["rail_library"]?.let { focusSoon(it) } }
+    LaunchedEffect(onLibrary != null) { if (focusFirst == RailItem.LIBRARY) library?.let { focusSoon(it) } }
     @Composable
     fun Entry(e: RailEntryRow) {
         val i = all.indexOf(e)

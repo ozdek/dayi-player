@@ -1261,5 +1261,7 @@
 "How the guide looks": "节目指南外观",
 "When a channel can't play": "频道无法播放时",
 "Match channels with their guide": "频道与指南匹配",
-"Choose an AI service first, in Settings → AI assistant.": "请先在“设置 → AI 助手”中选择 AI 服务。"
+"Choose an AI service first, in Settings → AI assistant.": "请先在“设置 → AI 助手”中选择 AI 服务。",
+"Movies and series in one entry": "电影和剧集合并为一项",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "菜单中只有一项，两者各有一个标签页。关闭时，电影和剧集各为一项。"
 }

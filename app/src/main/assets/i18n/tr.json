@@ -1339,5 +1339,7 @@
 "How the guide looks": "Rehberin görünümü",
 "When a channel can't play": "Kanal açılmazsa",
 "Match channels with their guide": "Kanalları rehberle eşleştirme",
-"Choose an AI service first, in Settings → AI assistant.": "Önce Ayarlar → Yapay zekâ asistanı bölümünden bir yapay zekâ hizmeti seçin."
+"Choose an AI service first, in Settings → AI assistant.": "Önce Ayarlar → Yapay zekâ asistanı bölümünden bir yapay zekâ hizmeti seçin.",
+"Movies and series in one entry": "Filmler ve diziler tek satırda",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Menüde tek satır, içinde her biri için bir sekme. Kapalıyken Filmler ve Diziler menüde ayrı ayrı durur."
 }

@@ -1257,5 +1257,7 @@
 "How the guide looks": "מראה המדריך",
 "When a channel can't play": "כשערוץ לא מתנגן",
 "Match channels with their guide": "התאמת ערוצים למדריך שלהם",
-"Choose an AI service first, in Settings → AI assistant.": "בחרו קודם שירות AI בהגדרות ← עוזר AI."
+"Choose an AI service first, in Settings → AI assistant.": "בחרו קודם שירות AI בהגדרות ← עוזר AI.",
+"Movies and series in one entry": "סרטים וסדרות בפריט אחד",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "פריט אחד בתפריט עם לשונית לכל אחד. כשכבוי, לסרטים ולסדרות יש פריטים נפרדים."
 }

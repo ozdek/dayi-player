@@ -1251,5 +1251,7 @@
 "How the guide looks": "Sådan ser guiden ud",
 "When a channel can't play": "Når en kanal ikke kan afspilles",
 "Match channels with their guide": "Match kanaler med deres guide",
-"Choose an AI service first, in Settings → AI assistant.": "Vælg først en AI-tjeneste i Indstillinger → AI-assistent."
+"Choose an AI service first, in Settings → AI assistant.": "Vælg først en AI-tjeneste i Indstillinger → AI-assistent.",
+"Movies and series in one entry": "Film og serier i ét punkt",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Ét punkt i menuen med en fane til hver. Når det er slået fra, har Film og Serier hver sit punkt."
 }

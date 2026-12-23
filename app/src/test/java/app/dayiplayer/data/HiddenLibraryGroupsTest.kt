@@ -47,6 +47,30 @@ class HiddenLibraryGroupsTest {
         assertEquals("the one in use, when it has some", films, repo.libraryPlaylist(films).first())
     }
 
+    /** Movies and Series as menu entries of their own: an empty one is left out, unless nothing loaded or its list failed. */
+    @Test
+    fun moviesAndSeriesHaveAnEntryEachWhenThereIsSomething() = runBlocking {
+        val pid = seed()
+        assertEquals(LibraryKinds(movies = true, series = true), repo.shownKinds(pid).first())
+        vod.deleteSeries(pid)
+        assertEquals("films only", LibraryKinds(movies = true, series = false), repo.shownKinds(pid).first())
+        assertEquals("the series failed to load", LibraryKinds(movies = true, series = true), repo.shownKinds(pid, kotlinx.coroutines.flow.flowOf(setOf(pid))).first())
+        val other = db.playlists().insert(PlaylistEntity(name = "Series only", type = PlaylistType.XTREAM, xtreamServer = "http://s", xtreamUser = "u", xtreamPass = "p", sortIndex = 2))
+        assertEquals("nothing of its own: the films beside it", LibraryKinds(movies = true, series = false), repo.shownKinds(other).first())
+        assertEquals("no playlist in use", LibraryKinds(), repo.shownKinds(null).first())
+    }
+
+    /** The menu's order: Series comes in after Movies in an order saved before it had its own entry. */
+    @Test
+    fun theMenuOrderKnowsBothWays() {
+        val saved = listOf("rail_recordings", "rail_tv", "rail_library", "rail_radio")
+        val apart = app.dayiplayer.ui.guide.orderedRailEntries(saved)
+        assertEquals(listOf("Movies", "Series"), apart.filter { it.first in setOf("rail_library", "rail_series") }.map { it.second })
+        assertEquals("rail_series", apart[apart.indexOfFirst { it.first == "rail_library" } + 1].first)
+        val together = app.dayiplayer.ui.guide.orderedRailEntries(saved, libraryTogether = true)
+        assertEquals(listOf("Movies & Series"), together.filter { it.first in setOf("rail_library", "rail_series") }.map { it.second })
+    }
+
     /** "Mark season watched" counts each episode as watched, the season's last one last (the next comes after it). */
     @Test
     fun aSeasonMarkedWatchedCountsEveryEpisodeAsWatched() = runBlocking {

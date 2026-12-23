@@ -202,6 +202,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "add_stalker" to Icons.Rounded.Router,
     "setting_organise_phone" to Icons.Rounded.PhoneAndroid,
     "setting_show_home" to Icons.Rounded.Home,
+    "setting_library_together" to Icons.Rounded.Movie,
     "setting_start_home" to Icons.Rounded.Home,
     "setting_plain_names" to Icons.Rounded.TextFields,
     "setting_merge_qualities" to Icons.Rounded.Layers,

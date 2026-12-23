@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.player
 
+import app.dayiplayer.ui.library.LibraryTab
 import android.app.Activity
 import android.os.Build
 import android.view.KeyEvent as AndroidKeyEvent
@@ -219,6 +220,7 @@ fun PlayerScreen() {
     }
 
     val libraryCount by remember(playlist?.id) { graph.library.shownCount(playlist?.id) }.collectAsStateWithLifecycle(0)
+    val libraryKinds by remember(playlist?.id) { graph.library.shownKinds(playlist?.id) }.collectAsStateWithLifecycle(app.dayiplayer.data.LibraryKinds())
     val hasRecordings by remember { graph.db.recordings().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val kidsOn by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
 
@@ -231,7 +233,11 @@ fun PlayerScreen() {
             // and Back from it returns to the channel (Reddit, Vincenz-G).
             if (settings.guideScreen || hasGuide) OptionItem("option_guide", t("TV guide"), null) { vm.close(); showGuide() } else null,
             // Discussion #15 (MagedShahen-0o0): with the guide turned off, Movies & Series was hard to reach on a TV.
-            if (libraryCount > 0 && !kidsOn) OptionItem("option_library", t("Movies & Series"), null) { vm.close(); nav.push(Screen.Library) } else null,
+            // One card, or one for each kind (Settings → Menus and groups).
+            if (libraryCount > 0 && !kidsOn && (settings.libraryTogether || libraryKinds.movies)) OptionItem("option_library", if (settings.libraryTogether) t("Movies & Series") else t("Movies"), null) {
+                vm.close(); LibraryTab.pick(if (settings.libraryTogether) null else false); nav.push(Screen.Library)
+            } else null,
+            if (libraryCount > 0 && !kidsOn && !settings.libraryTogether && libraryKinds.series) OptionItem("option_series", t("Series"), null) { vm.close(); LibraryTab.pick(true); nav.push(Screen.Library) } else null,
             // Reddit (polfrey1, Realistic-Balance310): recordings were only in the guide's side menu, and people didn't find them.
             if (hasRecordings.isNotEmpty() && !kidsOn) OptionItem("option_recordings", t("Recordings"), null) { vm.close(); nav.push(Screen.Recordings) } else null,
             // Phones: a tap opens this menu straight away (GitHub #48), so leaving fullscreen is one of its first cards.

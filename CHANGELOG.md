@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## 0.9.76 — unreleased
+## 0.9.76 — 2026-12-23
 
 ### New
 - **A home page for live TV** (Home, above TV in the side menu; a tab on phones): your favourites and the channels you watched last with what is on now, live sports, what starts soon and tonight on those channels, and films to go on with. OK plays the channel, or offers a reminder or a recording for what hasn't started. Settings → Language and start-up: open the app on it (off by default), or take it out of the menus. An idea from imd-tv.
@@ -12,6 +12,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Fixed
 - **"Your own server" in Settings → Sync no longer shows our server's address** as its example.
+
+### Changed
+- **Movies and Series each have their own entry in the side menu**, their own page and their own card in the player's options, on TVs and tablets (phones already had it). Settings → Menus and groups → **Movies and series in one entry** puts them back together, with a tab for each. One with nothing in it is left out of the menu.
 
 ## 0.9.75 — 2026-12-23
 

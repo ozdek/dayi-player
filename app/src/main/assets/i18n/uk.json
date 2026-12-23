@@ -1257,5 +1257,7 @@
 "How the guide looks": "Вигляд телепрограми",
 "When a channel can't play": "Коли канал не відтворюється",
 "Match channels with their guide": "Зіставлення каналів із телепрограмою",
-"Choose an AI service first, in Settings → AI assistant.": "Спершу виберіть службу ШІ в розділі «Налаштування → ШІ-помічник»."
+"Choose an AI service first, in Settings → AI assistant.": "Спершу виберіть службу ШІ в розділі «Налаштування → ШІ-помічник».",
+"Movies and series in one entry": "Фільми та серіали в одному пункті",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Один пункт у меню з вкладкою для кожного. Якщо вимкнено, Фільми й Серіали мають окремі пункти."
 }
