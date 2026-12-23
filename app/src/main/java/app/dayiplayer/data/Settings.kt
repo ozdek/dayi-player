@@ -91,6 +91,18 @@ enum class AppTheme(override val english: String) : Labelled {
     FROSTED_GLASS("Frosted glass"), TELETEXT("Teletext"), LIQUID_GLASS("Liquid glass"),
 }
 
+/** What stands behind the pages, in any theme: the theme's own, one colour, a picture that comes with the app ([asset]) or the viewer's photo. */
+enum class BackgroundKind(override val english: String, val asset: String? = null) : Labelled {
+    THEME("The theme's own"), COLOUR("Colour"), PHOTO("Your photo"),
+    HILLS("Dusk hills", "dusk_hills"), LAKE("Misty lake", "misty_lake"), FOREST("Forest at dawn", "forest_dawn"), EMBERS("Embers", "fireplace_embers"),
+}
+
+/** How a background colour is painted. */
+enum class BackgroundStyle(override val english: String) : Labelled { PLAIN("One colour"), GRADIENT("Colour gradient"), LIGHTS("Coloured lights") }
+
+/** Which part of a photo shows when it has another shape than the screen. */
+enum class BackgroundPlacement(override val english: String) : Labelled { CENTRE("Fill, middle"), TOP("Fill, top part"), BOTTOM("Fill, bottom part"), WHOLE("Whole photo") }
+
 enum class FontSize(override val english: String, val scale: Float) : Labelled { SMALL("Small", 0.9f), MEDIUM("Medium", 1.0f), LARGE("Large", 1.15f), XLARGE("Extra large", 1.3f), LARGEST("Largest", 1.6f) }
 
 /** Colour of the clock's digits over the video; [argb] 0 = the theme's text colour. */
@@ -546,6 +558,19 @@ data class AppSettings(
     val fontSize: FontSize = FontSize.MEDIUM,
     /** Panel transparency, 0 (solid) to 60 %. */
     val panelTransparency: Int = 0,
+    /** The viewer's own background, in any theme (see ui/theme/CustomBackground.kt). */
+    val backgroundKind: BackgroundKind = BackgroundKind.THEME,
+    val backgroundColour: Int = 0xFF10275C.toInt(),
+    val backgroundStyle: BackgroundStyle = BackgroundStyle.GRADIENT,
+    /** When this device's photo was saved (see [BackgroundPhoto]), 0 = there is none. */
+    val backgroundPhoto: Long = 0,
+    val backgroundPlacement: BackgroundPlacement = BackgroundPlacement.CENTRE,
+    /** How much black lies over a picture, in %; -1 = as much as the texts need. */
+    val backgroundDarkness: Int = -1,
+    /** 0 (none) to 3 (strong). */
+    val backgroundBlur: Int = 0,
+    /** How see-through cards and rows on a page are, in %; -1 = as the theme has them. */
+    val cardTransparency: Int = -1,
     val clockSize: ClockSize = ClockSize.MEDIUM,
     val clockShowDate: Boolean = false,
     val clockOnVod: Boolean = false,
@@ -875,6 +900,14 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[THEME] = next.theme.name
             p[FONT_SIZE] = next.fontSize.name
             p[TRANSPARENCY] = next.panelTransparency
+            p[BACKGROUND_KIND] = next.backgroundKind.name
+            p[BACKGROUND_COLOUR] = next.backgroundColour
+            p[BACKGROUND_STYLE] = next.backgroundStyle.name
+            p[BACKGROUND_PHOTO] = next.backgroundPhoto
+            p[BACKGROUND_PLACEMENT] = next.backgroundPlacement.name
+            p[BACKGROUND_DARKNESS] = next.backgroundDarkness
+            p[BACKGROUND_BLUR] = next.backgroundBlur
+            p[CARD_TRANSPARENCY] = next.cardTransparency
             p[CLOCK_SIZE] = next.clockSize.name
             p[CLOCK_DATE] = next.clockShowDate
             p[CLOCK_ON_VOD] = next.clockOnVod
@@ -1113,6 +1146,14 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         theme = enumOr(p[THEME], AppTheme.LIQUID_GLASS),
         fontSize = enumOr(p[FONT_SIZE], FontSize.MEDIUM),
         panelTransparency = p[TRANSPARENCY] ?: 0,
+        backgroundKind = enumOr(p[BACKGROUND_KIND], BackgroundKind.THEME),
+        backgroundColour = p[BACKGROUND_COLOUR] ?: AppSettings().backgroundColour,
+        backgroundStyle = enumOr(p[BACKGROUND_STYLE], BackgroundStyle.GRADIENT),
+        backgroundPhoto = p[BACKGROUND_PHOTO] ?: 0L,
+        backgroundPlacement = enumOr(p[BACKGROUND_PLACEMENT], BackgroundPlacement.CENTRE),
+        backgroundDarkness = p[BACKGROUND_DARKNESS] ?: -1,
+        backgroundBlur = p[BACKGROUND_BLUR] ?: 0,
+        cardTransparency = p[CARD_TRANSPARENCY] ?: -1,
         clockSize = enumOr(p[CLOCK_SIZE], ClockSize.MEDIUM),
         clockShowDate = p[CLOCK_DATE] ?: false,
         clockOnVod = p[CLOCK_ON_VOD] ?: false,
@@ -1252,7 +1293,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SYNC_LAST_AT = longPreferencesKey("sync_last_at")
         private val SYNC_LAST_RESULT = stringPreferencesKey("sync_last_result")
         /** Settings this device keeps to itself: never in a backup or a synced setup. */
-        fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version" || key == "ai_key" // the AI key costs money if it leaks
+        fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version" ||
+            key == "background_photo" || // names a file of this device
+            key == "ai_key" // the AI key costs money if it leaks
         /**
          * Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade
          * step, and what suits its hardware and screen (a TV box's decoder is no use to a phone).
@@ -1365,6 +1408,14 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SPORTS_LIVE_ONLY = booleanPreferencesKey("sports_live_only")
         private val GOAL_ALERTS = booleanPreferencesKey("goal_alerts")
         private val ACCENT = stringPreferencesKey("accent")
+        private val BACKGROUND_KIND = stringPreferencesKey("background_kind")
+        private val BACKGROUND_COLOUR = intPreferencesKey("background_colour")
+        private val BACKGROUND_STYLE = stringPreferencesKey("background_style")
+        private val BACKGROUND_PHOTO = longPreferencesKey("background_photo")
+        private val BACKGROUND_PLACEMENT = stringPreferencesKey("background_placement")
+        private val BACKGROUND_DARKNESS = intPreferencesKey("background_darkness")
+        private val BACKGROUND_BLUR = intPreferencesKey("background_blur")
+        private val CARD_TRANSPARENCY = intPreferencesKey("card_transparency")
         private val THEME = stringPreferencesKey("background_theme") // the key it had as "Background"
         private val FONT_SIZE = stringPreferencesKey("font_size")
         private val TRANSPARENCY = intPreferencesKey("panel_transparency")

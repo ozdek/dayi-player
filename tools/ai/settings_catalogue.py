@@ -15,7 +15,7 @@ SETTINGS = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/data/Settings.kt
 OUT = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/data/ai/SettingsCatalogue.kt")
 
 SECTIONS = {
-    "ThemePage": "Theme and colours", "ChannelListPage": "Channel list", "LogosPage": "Logos and names",
+    "ThemePage": "Theme and colours", "BackgroundPage": "Background and transparency", "ChannelListPage": "Channel list", "LogosPage": "Logos and names",
     "InfoBarPage": "Info bar and clock", "MenusPage": "Menus and groups",
     "PlayerPage": "Player", "AudioPage": "Audio", "SubtitlesPage": "Subtitles", "ArchivePage": "Rewind, films and series",
     "AdvancedPage": "Advanced",
@@ -35,6 +35,7 @@ PROTECTED_ROWS = ("setting_ai_",)
 # Rows that open a picker instead of changing on OK: how the assistant changes them.
 PICKERS = {
     "setting_theme": "Change.Choice(choices(AppTheme.entries), { it.theme.name }, { s, v -> s.withTheme(AppTheme.valueOf(v)) })",
+    "setting_background": "Change.Choice(choices(BackgroundKind.entries), { it.backgroundKind.name }, { s, v -> s.copy(backgroundKind = BackgroundKind.valueOf(v)) })",
 }
 
 

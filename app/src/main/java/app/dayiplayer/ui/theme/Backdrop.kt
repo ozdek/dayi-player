@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
@@ -40,6 +41,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import app.dayiplayer.data.BackgroundPlacement
+import kotlin.math.roundToInt
 
 /**
  * A light behind the panels: its centre and radius as shares of the screen's width and height. A [disc] has a clear edge,
@@ -48,10 +51,18 @@ import androidx.compose.ui.unit.dp
 data class Glow(val color: Color, val x: Float, val y: Float, val radius: Float, val disc: Boolean = false)
 
 /** What stands behind a theme's pages: colours that run from the top left to the bottom right, and lights on them. */
-data class Backdrop(val wash: List<Color>, val glows: List<Glow>)
+data class Backdrop(
+    val wash: List<Color>, val glows: List<Glow>,
+    /** The viewer's own picture instead (see [Palette.on]), with [shade] (0 to 1) of black over it. */
+    val picture: BackgroundPicture? = null, val placement: BackgroundPlacement = BackgroundPlacement.CENTRE, val shade: Float = 0f,
+) {
+    /** Darkens the picture while it is drawn, so that no second layer covers the screen. */
+    internal val filter: ColorFilter? by lazy { if (shade <= 0f) null else ColorFilter.tint(Color.White.darker(shade), BlendMode.Modulate) }
+}
 
 /** The backdrop without its screen: also the small picture in the theme picker. [frosted]: as seen through a pane of glass. */
 fun DrawScope.drawBackdrop(backdrop: Backdrop, frosted: Boolean = false) {
+    if (backdrop.picture != null) return drawPhoto(backdrop, backdrop.picture, Offset.Zero, size, frosted)
     drawRect(Brush.linearGradient(backdrop.wash, Offset.Zero, Offset(size.width, size.height)))
     backdrop.glows.forEach { g ->
         val center = Offset(g.x * size.width, g.y * size.height)
@@ -65,6 +76,23 @@ fun DrawScope.drawBackdrop(backdrop: Backdrop, frosted: Boolean = false) {
         // Fades to nothing well before its edge, so there is nothing sharp to blur under a see-through panel.
         drawCircle(Brush.radialGradient(0f to g.color, 0.5f to g.color.copy(alpha = 0.45f), 1f to g.color.copy(alpha = 0f), center = center, radius = radius), radius, center)
     }
+}
+
+/** The viewer's picture over [screen] points from [at]; a pane of glass shows its blurred copy. */
+private fun DrawScope.drawPhoto(backdrop: Backdrop, picture: BackgroundPicture, at: Offset, screen: Size, frosted: Boolean) {
+    fun draw(image: ImageBitmap, from: Rect, to: Rect) = drawImage(
+        image, IntOffset(from.left.roundToInt(), from.top.roundToInt()), IntSize(from.width.roundToInt().coerceAtLeast(1), from.height.roundToInt().coerceAtLeast(1)),
+        IntOffset((at.x + to.left).roundToInt(), (at.y + to.top).roundToInt()), IntSize(to.width.roundToInt().coerceAtLeast(1), to.height.roundToInt().coerceAtLeast(1)),
+        colorFilter = backdrop.filter,
+    )
+    fun ImageBitmap.size() = Size(width.toFloat(), height.toFloat())
+    val all = Rect(Offset.Zero, screen)
+    val image = if (frosted) picture.frosted else picture.sharp
+    if (backdrop.placement != BackgroundPlacement.WHOLE) return draw(image, BackgroundPicture.cover(image.size(), screen, backdrop.placement), all)
+    // The bars beside a photo of another shape show it blurred.
+    val place = BackgroundPicture.whole(image.size(), screen)
+    if (place.width < screen.width - 1 || place.height < screen.height - 1) draw(picture.frosted, BackgroundPicture.cover(picture.frosted.size(), screen, BackgroundPlacement.CENTRE), all)
+    draw(image, Rect(Offset.Zero, image.size()), place)
 }
 
 /**
@@ -115,6 +143,7 @@ fun Modifier.pageBackground(hole: (() -> Rect?)? = null, holeRadius: Dp = 0.dp):
 
 private fun DrawScope.drawPicture(backdrop: Backdrop, view: View, at: Offset, frosted: Boolean) {
     val screen = IntSize(view.width.coerceAtLeast(1), view.height.coerceAtLeast(1))
+    if (backdrop.picture != null) return drawPhoto(backdrop, backdrop.picture, -at, Size(screen.width.toFloat(), screen.height.toFloat()), frosted)
     val picture = BackdropPicture.of(backdrop, upright = screen.height > screen.width, frosted = frosted)
     drawImage(picture, dstOffset = IntOffset(-at.x.toInt(), -at.y.toInt()), dstSize = screen)
 }

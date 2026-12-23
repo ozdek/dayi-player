@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VideoLabel
+import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.dayiplayer.ui.t
 
@@ -49,6 +50,7 @@ internal enum class Category(val english: String) {
  */
 internal enum class Section(val category: Category, val tag: String, val english: String, val icon: ImageVector, vararg val hints: String) {
     THEME(Category.APPEARANCE, "section_theme", "Theme and colours", Icons.Rounded.Palette, "Theme", "Accent colour", "Font size"),
+    BACKGROUND(Category.APPEARANCE, "section_background", "Background and transparency", Icons.Rounded.Wallpaper, "Colour", "Photo", "Transparency"),
     CHANNEL_LIST(Category.APPEARANCE, "section_channel_list", "Channel list", Icons.AutoMirrored.Rounded.ViewList, "Programmes", "Programme descriptions"),
     LOGOS(Category.APPEARANCE, "section_logos", "Logos and names", Icons.Rounded.Image, "Logo style", "Show channel numbers"),
     INFO_BAR(Category.APPEARANCE, "section_info_bar", "Info bar and clock", Icons.Rounded.VideoLabel, "Quality", "Clock", "Show the date"),

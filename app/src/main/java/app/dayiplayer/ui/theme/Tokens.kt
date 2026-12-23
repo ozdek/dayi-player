@@ -43,11 +43,11 @@ object ThemeState {
     var guideLogosFirst by mutableStateOf(false)
     var bigLogos by mutableStateOf(false)
 
-    fun apply(s: AppSettings) {
+    fun apply(s: AppSettings, picture: BackgroundPicture? = null) {
         loadingSpinner = s.loadingSpinner
         guideLogosFirst = s.guideLogosFirst
         bigLogos = s.bigLogos
-        palette = paletteOf(s.theme)
+        palette = paletteOf(s.theme).on(s, picture)
         accent = accentOf(s.accent, s.theme)
         transparency = s.panelTransparency.coerceIn(0, 60)
         animations = s.animations
