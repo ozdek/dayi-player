@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 192 rows, 130 of them it can change. */
+/** Every Settings row the assistant knows: 194 rows, 130 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayi Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -197,4 +197,6 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("backup_now", "Back up now", "Backup", "Backup", null),
     SettingInfo("backup_pick", "Restore a backup", "Backup", "Backup", "Choose a file…"),
     SettingInfo("backup_move", "Move everything to %s", "Backup", "Backup", "Sends your playlists, favourites, channel changes, film progress and settings straight to %s. Recordings stay here."),
+    SettingInfo("backup_cloud", "Back up to the cloud", "Backup", "Cloud backup", "Encrypted on this device and kept on our server for 6 hours. You get a code and a QR code to restore it on other devices."),
+    SettingInfo("backup_code", "Restore with a code", "Backup", "Cloud backup", null),
 )

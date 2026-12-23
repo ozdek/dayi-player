@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.ClosedCaption
+import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material.icons.rounded.CropSquare
 import androidx.compose.material.icons.rounded.CurrencyRupee
 import androidx.compose.material.icons.rounded.Dashboard
@@ -92,6 +93,7 @@ import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.ReportProblem
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Router
+import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Scoreboard
@@ -324,8 +326,11 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_recent_count" to Icons.Rounded.History,
     "setting_recent_delay" to Icons.Rounded.Timer,
     "clear_history" to Icons.Rounded.DeleteSweep,
-    "backup_now" to Icons.Rounded.Backup,
+    "backup_now" to Icons.Rounded.Save,
     "backup_pick" to Icons.Rounded.Restore,
+    "backup_cloud" to Icons.Rounded.CloudUpload,
+    "backup_code" to Icons.Rounded.Restore,
+    "backup_cloud_delete" to Icons.Rounded.Delete,
     "backup_move" to Icons.Rounded.Devices,
     // About
     "about_check_updates" to Icons.Rounded.SystemUpdate,

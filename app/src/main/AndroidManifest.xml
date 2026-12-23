@@ -92,6 +92,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="dayiplayer" android:host="sync" />
             </intent-filter>
+            <!-- The page behind a cloud backup's QR code (Settings → Backup): Dayi Player asks before it restores it. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dayiplayer" android:host="backup" />
+            </intent-filter>
             <!-- A Dayi Player backup opened from a file manager: Dayi Player offers to restore it. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

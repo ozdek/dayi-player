@@ -76,7 +76,7 @@ internal enum class Section(val category: Category, val tag: String, val english
     GENERAL(Category.SYSTEM, "section_general", "Language and start-up", Icons.Rounded.Tune, "Language", "When Dayi Player starts"),
     REMOTE(Category.SYSTEM, "section_remote", "Remote control", Icons.Rounded.SettingsRemote, "Remote buttons", "Option cards"),
     SEARCH(Category.SYSTEM, "section_search", "Search and history", Icons.Rounded.Search, "Recent searches", "Clear history"),
-    BACKUP(Category.SYSTEM, "section_backup", "Backup", Icons.Rounded.Backup, "Back up now", "Restore a backup"),
+    BACKUP(Category.SYSTEM, "section_backup", "Backup", Icons.Rounded.Backup, "Back up now", "Cloud backup", "Restore a backup"),
     ABOUT(Category.SYSTEM, "section_about", "About and help", Icons.Rounded.Info, "Check for updates", "Send a report"),
     PHONE(Category.SYSTEM, "section_phone", "Phone", Icons.Rounded.PhoneAndroid, "Brightness and volume gestures");
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Box, KEEP_MS, MAX_BYTES } from "../src/box.js";
+import { BACKUP_MS, Box, KEEP_MS, MAX_BYTES } from "../src/box.js";
 import relay from "../src/index.js";
 import { FULL, GROWTH_PER_DAY, home, Meter, NEW_PER_ADDRESS, NEW_PER_DAY, UNIT } from "../src/meter.js";
 
@@ -25,8 +25,8 @@ function server(limit = true) {
     LIMITER: limiter, NEW_LIMITER: limiter,
     BOXES: { idFromName: (n) => n, get: (n) => boxes.get(n) ?? boxes.set(n, new Box({ storage: new Storage() }, env)).get(n) },
   };
-  const ask = (method, { id = "a".repeat(64), secret = "b".repeat(64), body, ...headers } = {}) =>
-    relay.fetch(new Request(`https://s.example/v1/box/${id}`, { method, body, headers: { authorization: `Bearer ${secret}`, ...headers } }), env);
+  const ask = (method, { kind = "box", id = "a".repeat(64), secret = "b".repeat(64), body, ...headers } = {}) =>
+    relay.fetch(new Request(`https://s.example/v1/${kind}/${id}`, { method, body, headers: { authorization: `Bearer ${secret}`, ...headers } }), env);
   return { ask, env, boxes, counter };
 }
 
@@ -104,10 +104,48 @@ test("anything else is turned away before a box is opened", async () => {
   assert.equal((await server(false).ask("GET")).status, 429);
 });
 
-test("the pairing page is there and gets no code from the address", async () => {
-  const page = await relay.fetch(new Request("https://s.example/pair"), server().env);
-  assert.equal(page.status, 200);
-  assert.match(await page.text(), /dayiplayer:\/\/sync/);
+test("the pages behind the QR codes are there and get no code from the address", async () => {
+  for (const [path, link] of [["pair", "dayiplayer://sync?server="], ["restore", "dayiplayer://backup?code="]]) {
+    const page = await relay.fetch(new Request(`https://s.example/${path}`), server().env);
+    assert.equal(page.status, 200);
+    const text = await page.text();
+    assert.ok(text.includes(link));
+    assert.doesNotThrow(() => new Function(/<script>([^]*)<\/script>/.exec(text)[1]), "its script is valid");
+  }
+});
+
+test("a backup is written once, read with its secret as often as needed, and gone after 6 hours", async () => {
+  const { ask, boxes, counter } = server();
+  const backup = { kind: "backup" };
+  assert.equal((await ask("PUT", { ...backup, body: "saved", "if-none-match": "*" })).status, 204);
+  assert.equal((await ask("GET")).status, 404, "a setup with the same id is another box");
+  const box = [...boxes].find(([name]) => name.startsWith("backup:"))[1];
+  assert.ok(Math.abs(box.storage.alarm - Date.now() - BACKUP_MS) < 5_000);
+  const { etag } = Object.fromEntries((await ask("GET", backup)).headers);
+  assert.equal((await ask("PUT", { ...backup, body: "other", "if-match": etag })).status, 412);
+  assert.equal((await ask("PUT", { ...backup, body: "other", "if-none-match": "*" })).status, 412);
+  assert.equal((await ask("GET", { ...backup, secret: "c".repeat(64) })).status, 403);
+
+  // Five hours on, reading it doesn't keep it any longer.
+  const until = Date.now() + 3_600_000;
+  box.storage.map.set("box", { ...box.storage.map.get("box"), seen: until - BACKUP_MS, until });
+  box.storage.alarm = until;
+  assert.equal(await (await ask("GET", backup)).text(), "saved");
+  assert.equal(box.storage.alarm, until);
+
+  // Its time is up: not handed out even before the alarm, and nothing is left after it.
+  box.storage.map.set("box", { ...box.storage.map.get("box"), until: Date.now() - 1 });
+  assert.equal((await ask("GET", backup)).status, 404);
+  await box.alarm();
+  assert.equal(box.storage.map.size, 0);
+  assert.deepEqual(counter.storage.map.get("all"), { boxes: 0, units: 0 });
+});
+
+test("a backup can be deleted before its time", async () => {
+  const { ask } = server();
+  await ask("PUT", { kind: "backup", body: "saved", "if-none-match": "*" });
+  assert.equal((await ask("DELETE", { kind: "backup" })).status, 200);
+  assert.equal((await ask("GET", { kind: "backup" })).status, 404);
 });
 
 const id = (n) => String(n).padStart(64, "0");
