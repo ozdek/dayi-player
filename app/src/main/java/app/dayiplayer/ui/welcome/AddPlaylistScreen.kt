@@ -59,7 +59,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.stalker.StalkerUrls
 import app.dayiplayer.data.stalker.StalkerBox
 import app.dayiplayer.core.xtream.XtreamCredentials
@@ -399,7 +399,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
                 FocusSurface(
                     onClick = { nav.back() },
                     modifier = Modifier.padding(top = 12.dp).size(44.dp).testTag("add_playlist_back").semantics { contentDescription = back },
-                    shape = CircleShape, container = Tokens.Surface, scale = 1.05f,
+                    shape = CircleShape, container = Tokens.Cell, scale = 1.05f,
                 ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = Tokens.Text, modifier = Modifier.align(Alignment.Center).size(22.dp)) }
                 Column(
                     Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 16.dp, bottom = 16.dp),
@@ -448,7 +448,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
 /** A rounded panel of fields, as Settings groups its rows; [title] over the ones that can stay empty. */
 @Composable
 private fun FormPanel(title: String? = null, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().background(Tokens.Surface, RoundedCornerShape(24.dp)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         title?.let { Text(it, modifier = Modifier.padding(start = 2.dp), style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold)) }
         content()
     }
@@ -460,7 +460,7 @@ private fun FormPanel(title: String? = null, content: @Composable () -> Unit) {
  */
 @Composable
 private fun AdvancedPanel(fields: List<String>, open: Boolean, onToggle: () -> Unit, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().background(Tokens.Surface, RoundedCornerShape(24.dp)).padding(horizontal = 16.dp, vertical = 6.dp)) {
+    Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(horizontal = 16.dp, vertical = 6.dp)) {
         FocusSurface(
             onClick = onToggle, modifier = Modifier.fillMaxWidth().testTag("form_advanced"),
             container = androidx.compose.ui.graphics.Color.Transparent, shape = RoundedCornerShape(16.dp), scale = 1f,
@@ -480,7 +480,7 @@ private fun AdvancedPanel(fields: List<String>, open: Boolean, onToggle: () -> U
 /** A big tile, as on the welcome screen: an icon over its words; [chosen] (a file picked) fills the badge with a tick. */
 @Composable
 private fun ChoiceTile(icon: ImageVector, text: String, modifier: Modifier = Modifier, chosen: Boolean = false, tag: String, onClick: () -> Unit) {
-    FocusSurface(onClick = onClick, modifier = modifier.heightIn(min = 124.dp).testTag(tag), shape = RoundedCornerShape(22.dp), container = Tokens.Surface, scale = 1.03f) {
+    FocusSurface(onClick = onClick, modifier = modifier.heightIn(min = 124.dp).testTag(tag), shape = RoundedCornerShape(22.dp), container = Tokens.Cell, scale = 1.03f) {
         Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Box(Modifier.size(44.dp).background(if (chosen) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f), RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
                 Icon(if (chosen) Icons.Rounded.Check else icon, contentDescription = null, tint = if (chosen) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(24.dp))

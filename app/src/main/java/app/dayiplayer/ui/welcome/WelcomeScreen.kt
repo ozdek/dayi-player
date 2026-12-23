@@ -57,7 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.APP_NAME
 import app.dayiplayer.R
 import app.dayiplayer.data.db.PlaylistType
@@ -200,7 +200,7 @@ private fun SourceCard(icon: ImageVector, title: String, subtitle: String, modif
         onClick = onClick,
         modifier = modifier.heightIn(min = height).fillMaxHeight().onFocusChanged { focused = it.isFocused },
         shape = RoundedCornerShape(if (phone) 20.dp else 22.dp),
-        container = if (lit) Tokens.Focused else Tokens.Surface,
+        container = if (lit) Tokens.Focused else Tokens.Cell,
         scale = if (Tokens.FocusScale > 1f) 1.04f else 1f,
     ) {
         Column(Modifier.fillMaxHeight().fillMaxWidth().padding(if (phone) 16.dp else 20.dp), verticalArrangement = Arrangement.SpaceBetween) {

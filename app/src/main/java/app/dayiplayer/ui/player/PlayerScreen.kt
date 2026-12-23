@@ -586,7 +586,7 @@ fun PlayerScreen() {
         if (playback.isBuffering && !playback.isPaused && playback.error == null && !holdingLastFrame) BufferingIndicator(playback.retrying, playback.notice)
         if (playback.isPaused) PausedBadge()
         if (recordingNow != null && inFullscreen) {
-            androidx.tv.material3.Text(
+            app.dayiplayer.ui.components.Text(
                 "● REC", modifier = Modifier.align(Alignment.TopStart).padding(28.dp).testTag("rec_badge"),
                 style = androidx.compose.ui.text.TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
             )
@@ -594,7 +594,7 @@ fun PlayerScreen() {
         // Watching a catch-up: with no overlay up, a catch-up looks exactly like live. A badge in the
         // corner opposite the REC one says which one it is.
         if (catchup != null && inFullscreen && settings.catchupBadge) { // GitHub #105 (Denio-7): it can be turned off
-            androidx.tv.material3.Text(
+            app.dayiplayer.ui.components.Text(
                 // On a dark backing: grey text alone vanished on bright pictures (checked on screen).
                 t("Catch-up"), modifier = Modifier.align(Alignment.TopEnd).padding(28.dp)
                     .background(Color.Black.copy(alpha = 0.6f), Tokens.SmallShape).padding(horizontal = 10.dp, vertical = 4.dp).testTag("catchup_badge"),
@@ -944,7 +944,7 @@ fun PlayerScreen() {
                     .pointerInput(Unit) { detectTapGestures { screenOff = false } },
                 contentAlignment = Alignment.Center,
             ) {
-                if (hint) androidx.tv.material3.Text(
+                if (hint) app.dayiplayer.ui.components.Text(
                     t("Screen off. Press any button to bring the picture back."),
                     style = androidx.compose.ui.text.TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
                 )
@@ -970,7 +970,7 @@ internal fun SideLevelIndicator(zone: Int, level: Float, modifier: Modifier) {
         Box(Modifier.width(6.dp).height(140.dp).background(Tokens.Raised, Tokens.PillShape), contentAlignment = Alignment.BottomCenter) {
             Box(Modifier.fillMaxWidth().fillMaxHeight(level.coerceIn(0f, 1f)).background(Tokens.Cyan, Tokens.PillShape))
         }
-        androidx.tv.material3.Text("${(level * 100).roundToInt()}%", style = androidx.compose.ui.text.TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize))
+        app.dayiplayer.ui.components.Text("${(level * 100).roundToInt()}%", style = androidx.compose.ui.text.TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize))
     }
 }
 

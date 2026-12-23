@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.match.ProgrammeKind
 import app.dayiplayer.data.ProgrammeHit
 import app.dayiplayer.data.RadarNow
@@ -226,7 +226,7 @@ private fun Progress(startMs: Long, stopMs: Long, now: Long, modifier: Modifier)
 @Composable
 internal fun RadarDetails(hit: ProgrammeHit?, now: Long, playing: Boolean, reminded: Boolean, canRecord: Boolean, modifier: Modifier) {
     Column(
-        modifier.background(Tokens.Surface, RoundedCornerShape(22.dp)).padding(18.dp).testTag("radar_details"),
+        modifier.background(Tokens.Cell, Tokens.corners(RoundedCornerShape(22.dp))).padding(18.dp).testTag("radar_details"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (hit == null) {

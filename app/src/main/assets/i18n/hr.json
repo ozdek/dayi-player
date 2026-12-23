@@ -1182,5 +1182,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Pitajte Dayi Player svojim riječima: pustite kanal, pogledajte što ide, snimite, promijenite postavku ili pitajte kako nešto radi i zašto kanal ne radi. Koristi vaš vlastiti AI ključ, pa svako pitanje malo košta na tom AI računu.",
 "Talk to Dayi Player in your own words": "Razgovarajte s Dayi Playerom svojim riječima",
 "Talk to Dayi Player now": "Razgovaraj s Dayi Playerom sada",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Što ide AI usluzi: vaša pitanja i nazivi kanala, emisija, filmova i postavki koje Dayi Player traži da bi odgovorio. Nikad vaši podaci za prijavu, poveznice na popise ni PIN. Ključ ostaje na ovom uređaju i nije u sigurnosnim kopijama."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Što ide AI usluzi: vaša pitanja i nazivi kanala, emisija, filmova i postavki koje Dayi Player traži da bi odgovorio. Nikad vaši podaci za prijavu, poveznice na popise ni PIN. Ključ ostaje na ovom uređaju i nije u sigurnosnim kopijama.",
+"Theme": "Tema",
+"Theme's colour": "Boja teme",
+"Night blue": "Noćno plava",
+"Forest": "Šuma",
+"Burgundy": "Bordo",
+"Graphite": "Grafit",
+"Frosted glass": "Mutno staklo",
+"Teletext": "Teletekst"
 }

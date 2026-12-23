@@ -34,6 +34,7 @@ import app.dayiplayer.ui.player.PlayerScreen
 import app.dayiplayer.ui.search.SearchScreen
 import app.dayiplayer.ui.settings.SettingsScreen
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import app.dayiplayer.ui.welcome.AddPlaylistScreen
 import app.dayiplayer.ui.welcome.SyncingScreen
 import app.dayiplayer.ui.welcome.WelcomeScreen
@@ -180,7 +181,7 @@ fun AppRoot() {
         fadeInScreen(fade, app.dayiplayer.ui.theme.ThemeState.animations && !(shown == Screen.Settings && graph.settings.latest.playInSettings))
     }
     CompositionLocalProvider(LocalNavigator provides nav, app.dayiplayer.ui.player.LocalVideoLayout provides videoLayout, LocalFormFactor provides formFactor) {
-        Box(Modifier.fillMaxSize().background(Tokens.Background)) {
+        Box(Modifier.fillMaxSize().pageBackground()) {
             app.dayiplayer.ui.player.VideoHost(graph.player.engine)
             val playing by graph.player.engine.state.collectAsState()
             app.dayiplayer.ui.player.KeepScreenOn((playing.channelKey != null && !playing.isPaused) || nav.current == Screen.MultiView)
@@ -263,7 +264,7 @@ fun AppRoot() {
                 wasOpen = dialogOpen
             }
             Box(
-                Modifier.fillMaxSize().then(if (opaque) Modifier.background(Tokens.Background) else Modifier).graphicsLayer { alpha = fade.value }
+                Modifier.fillMaxSize().then(if (opaque) Modifier.pageBackground() else Modifier).graphicsLayer { alpha = fade.value }
                     // While the update dialog is open the screen behind it gets no focus and no keys.
                     .onPreviewKeyEvent { dialogOpen }
                     .focusProperties { onEnter = { if (dialogOpen) cancelFocusChange() } }

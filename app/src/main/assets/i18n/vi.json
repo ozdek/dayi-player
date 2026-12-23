@@ -1183,5 +1183,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Hỏi Dayi Player bằng lời của bạn: phát một kênh, xem đang chiếu gì, ghi hình, đổi một cài đặt, hoặc hỏi cách một thứ hoạt động và vì sao một kênh không phát. Nó dùng khóa AI của chính bạn, nên mỗi câu hỏi tốn một chút trên tài khoản AI đó.",
 "Talk to Dayi Player in your own words": "Nói chuyện với Dayi Player bằng lời của bạn",
 "Talk to Dayi Player now": "Nói chuyện với Dayi Player ngay",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Những gì gửi tới dịch vụ AI: câu hỏi của bạn, và tên các kênh, chương trình, phim và cài đặt mà Dayi Player tra cứu để trả lời. Không bao giờ có thông tin đăng nhập, liên kết danh sách phát hay mã PIN của bạn. Khóa ở lại trên thiết bị này và không nằm trong bản sao lưu."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Những gì gửi tới dịch vụ AI: câu hỏi của bạn, và tên các kênh, chương trình, phim và cài đặt mà Dayi Player tra cứu để trả lời. Không bao giờ có thông tin đăng nhập, liên kết danh sách phát hay mã PIN của bạn. Khóa ở lại trên thiết bị này và không nằm trong bản sao lưu.",
+"Theme": "Chủ đề",
+"Theme's colour": "Màu của chủ đề",
+"Night blue": "Xanh đêm",
+"Forest": "Rừng",
+"Burgundy": "Đỏ rượu vang",
+"Graphite": "Than chì",
+"Frosted glass": "Kính mờ",
+"Teletext": "Teletext"
 }

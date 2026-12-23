@@ -5,7 +5,7 @@ import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -15,7 +15,8 @@ import androidx.tv.material3.Typography
 import androidx.tv.material3.darkColorScheme
 import app.dayiplayer.data.AppSettings
 
-private val typography = Typography(
+/** Read again when the theme changes: the styles carry its text colours. */
+private fun typography() = Typography(
     headlineSmall = TextStyle(fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold, color = Tokens.Text),
     titleMedium = TextStyle(fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold, color = Tokens.Text),
     bodyLarge = TextStyle(fontSize = Tokens.BodySize, color = Tokens.Text),
@@ -28,7 +29,8 @@ private val typography = Typography(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DayiPlayerTheme(settings: AppSettings = AppSettings(), content: @Composable () -> Unit) {
-    SideEffect { ThemeState.apply(settings) }
+    // While composing, not after: applied afterwards, the first picture was drawn in the colours before the change.
+    remember(settings) { settings.also(ThemeState::apply) }
     val context = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.LaunchedEffect(settings.language) { app.dayiplayer.ui.I18n.use(context, settings.language) }
     val colors = darkColorScheme(
@@ -49,7 +51,7 @@ fun DayiPlayerTheme(settings: AppSettings = AppSettings(), content: @Composable 
         LocalDensity provides Density(density.density, density.fontScale * settings.fontSize.scale),
         LocalBringIntoViewSpec provides ComfortableScroll,
     ) {
-        MaterialTheme(colorScheme = colors, typography = typography, content = content)
+        MaterialTheme(colorScheme = colors, typography = typography(), content = content)
     }
 }
 

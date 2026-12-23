@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.player.VideoSlot
-import app.dayiplayer.ui.player.backgroundWithHole
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.focus.onFocusChanged
@@ -57,7 +56,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -84,6 +83,7 @@ import app.dayiplayer.ui.components.TvTextField
 import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.heightIn
@@ -439,7 +439,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
             when {
                 // Reddit (flchamp89): a programme from the guide's rows has its details here.
                 hit != null -> Column(
-                    Modifier.weight(1f).fillMaxHeight().background(Tokens.Surface, androidx.compose.foundation.shape.RoundedCornerShape(22.dp)).padding(horizontal = 20.dp, vertical = 14.dp).testTag("sports_details"),
+                    Modifier.weight(1f).fillMaxHeight().background(Tokens.Cell, Tokens.corners(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))).padding(horizontal = 20.dp, vertical = 14.dp).testTag("sports_details"),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Text(hit.channel.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
@@ -449,7 +449,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
                 }
                 big != null -> BigGame(big, hidden(big), Modifier.weight(1f).fillMaxHeight())
                 // Still loading (or nothing at all): a panel in its place, not a gap beside the preview.
-                else -> Box(Modifier.weight(1f).fillMaxHeight().background(Tokens.Surface, androidx.compose.foundation.shape.RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) {
+                else -> Box(Modifier.weight(1f).fillMaxHeight().background(Tokens.Cell, Tokens.corners(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))), contentAlignment = Alignment.Center) {
                     // A big game's skeleton: two round badges with the score between, a line for where it's on.
                     if (b == null || games == null) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(28.dp)) {
@@ -467,7 +467,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
 
     Box(Modifier.fillMaxSize()) {
     Column(
-        Modifier.fillMaxSize().backgroundWithHole(Tokens.Background, { videoRect.takeIf { current != null } }).imePadding().testTag(if (sports) "sports_screen" else if (radar) "radar_screen" else "search_screen")
+        Modifier.fillMaxSize().pageBackground({ videoRect.takeIf { current != null } }).imePadding().testTag(if (sports) "sports_screen" else if (radar) "radar_screen" else "search_screen")
             .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) moved = true; false }
             // While a dialog is open, the cards behind it can't take the focus.
             .focusProperties { onEnter = { if (choosing != null || menu != null || upcoming != null) cancelFocusChange() } }.focusGroup(),

@@ -1183,5 +1183,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Запитайте Dayi Player своїми словами: увімкнути канал, дізнатися, що йде, записати, змінити налаштування або спитати, як щось працює і чому канал не відтворюється. Використовується ваш власний ключ ШІ, тож кожне запитання трохи коштує на цьому акаунті ШІ.",
 "Talk to Dayi Player in your own words": "Говоріть із Dayi Player своїми словами",
 "Talk to Dayi Player now": "Поговорити з Dayi Player",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Що надходить до сервісу ШІ: ваші запитання та назви каналів, передач, фільмів і налаштувань, які Dayi Player шукає для відповіді. Ніколи — ваші логіни, посилання на плейлисти чи PIN. Ключ лишається на цьому пристрої й не потрапляє до резервних копій."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Що надходить до сервісу ШІ: ваші запитання та назви каналів, передач, фільмів і налаштувань, які Dayi Player шукає для відповіді. Ніколи — ваші логіни, посилання на плейлисти чи PIN. Ключ лишається на цьому пристрої й не потрапляє до резервних копій.",
+"Theme": "Тема",
+"Theme's colour": "Колір теми",
+"Night blue": "Нічний синій",
+"Forest": "Ліс",
+"Burgundy": "Бордовий",
+"Graphite": "Графіт",
+"Frosted glass": "Матове скло",
+"Teletext": "Телетекст"
 }

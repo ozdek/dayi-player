@@ -1181,5 +1181,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Jautājiet Dayi Player saviem vārdiem: ieslēdziet kanālu, uzziniet, kas tiek rādīts, ierakstiet, mainiet iestatījumu vai pajautājiet, kā kaut kas darbojas un kāpēc kanāls nedarbojas. Tas izmanto jūsu pašu MI atslēgu, tāpēc katrs jautājums tajā MI kontā maksā nedaudz.",
 "Talk to Dayi Player in your own words": "Runājiet ar Dayi Player saviem vārdiem",
 "Talk to Dayi Player now": "Runāt ar Dayi Player tagad",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Kas tiek nosūtīts MI pakalpojumam: jūsu jautājumi un kanālu, raidījumu, filmu un iestatījumu nosaukumi, ko Dayi Player meklē, lai atbildētu. Nekad jūsu pieteikšanās dati, atskaņošanas sarakstu saites vai PIN. Atslēga paliek šajā ierīcē un nav rezerves kopijās."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Kas tiek nosūtīts MI pakalpojumam: jūsu jautājumi un kanālu, raidījumu, filmu un iestatījumu nosaukumi, ko Dayi Player meklē, lai atbildētu. Nekad jūsu pieteikšanās dati, atskaņošanas sarakstu saites vai PIN. Atslēga paliek šajā ierīcē un nav rezerves kopijās.",
+"Theme": "Motīvs",
+"Theme's colour": "Motīva krāsa",
+"Night blue": "Nakts zila",
+"Forest": "Mežs",
+"Burgundy": "Bordo",
+"Graphite": "Grafīts",
+"Frosted glass": "Matēts stikls",
+"Teletext": "Teleteksts"
 }

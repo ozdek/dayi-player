@@ -25,7 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Mic
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,6 +59,7 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import kotlinx.coroutines.launch
 
 /**
@@ -125,7 +126,7 @@ fun AssistantScreen() {
     }
 
     Column(
-        Modifier.fillMaxSize().background(Tokens.Background).padding(horizontal = if (tv) Tokens.SafeMargin * 2 else 16.dp).testTag("assistant_screen"),
+        Modifier.fillMaxSize().pageBackground().padding(horizontal = if (tv) Tokens.SafeMargin * 2 else 16.dp).testTag("assistant_screen"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(Modifier.fillMaxWidth().padding(top = if (tv) 28.dp else 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -225,7 +226,7 @@ fun AssistantScreen() {
             if (canSpeak) {
                 FocusSurface(
                     onClick = { runCatching { listen.launch(speech) } },
-                    modifier = Modifier.size(52.dp).testTag("assistant_mic"), shape = CircleShape, container = Tokens.Surface,
+                    modifier = Modifier.size(52.dp).testTag("assistant_mic"), shape = CircleShape, container = Tokens.Cell,
                 ) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Icon(Icons.Rounded.Mic, contentDescription = t("Voice search"), tint = Tokens.Text) }
                 }
@@ -245,7 +246,7 @@ object AssistantDraft {
 @Composable
 private fun SetUp(onSetUp: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().background(Tokens.Surface, RoundedCornerShape(24.dp)).padding(20.dp),
+        Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(t("Talk to Dayi Player in your own words"), style = TextStyle(color = Tokens.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold))

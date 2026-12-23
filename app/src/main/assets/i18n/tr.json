@@ -1266,5 +1266,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Dayi Player'e kendi sözlerinle sor: bir kanal aç, ne var bak, kaydet, bir ayarı değiştir ya da bir şeyin nasıl çalıştığını ve bir kanalın neden oynamadığını sor. Kendi yapay zekâ anahtarını kullanır, bu yüzden her soru o hesapta biraz ücret tutar.",
 "Talk to Dayi Player in your own words": "Dayi Player ile kendi sözlerinle konuş",
 "Talk to Dayi Player now": "Şimdi Dayi Player ile konuş",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Yapay zekâ hizmetine giden: soruların ve Dayi Player'in yanıt için baktığı kanal, program, film ve ayar adları. Asla giriş bilgilerin, oynatma listesi bağlantıların veya PIN'in değil. Anahtar bu cihazda kalır, yedeklere girmez."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Yapay zekâ hizmetine giden: soruların ve Dayi Player'in yanıt için baktığı kanal, program, film ve ayar adları. Asla giriş bilgilerin, oynatma listesi bağlantıların veya PIN'in değil. Anahtar bu cihazda kalır, yedeklere girmez.",
+"Theme": "Tema",
+"Theme's colour": "Temanın rengi",
+"Night blue": "Gece mavisi",
+"Forest": "Orman",
+"Burgundy": "Bordo",
+"Graphite": "Grafit",
+"Frosted glass": "Buzlu cam",
+"Teletext": "Teletekst"
 }

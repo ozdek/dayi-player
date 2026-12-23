@@ -33,7 +33,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.radio.calm.CalmPalette
 import app.dayiplayer.ui.t
@@ -119,7 +119,7 @@ fun SceneryVisualizer(userUrls: List<String>, pixabayKey: String?, pexelsKey: St
             // A toggle: highlighted and "Pinned" while on, "Pin" while off. Unpinning keeps the picture and restarts the cycle from it.
             FocusSurface(
                 onClick = { if (pinned != null) { scene = pinned!!; pinned = null } else pinned = scene },
-                container = if (pinned != null) Tokens.Selected else Tokens.Surface,
+                container = if (pinned != null) Tokens.Selected else Tokens.Cell,
             ) {
                 Text((if (pinned != null) "● " else "○ ") + t(if (pinned != null) "Pinned" else "Pin"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
             }
