@@ -57,7 +57,7 @@ class Release091Test {
     @Test
     fun radarLeavesTheSideMenuWhenTurnedOff() {
         start()
-        runBlocking { graph.settings.update { it.copy(showRadar = false) } }
+        runBlocking { graph.settings.update { it.copy(menu = it.menu.copy(radar = false)) } }
         try {
             Remote.right()
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
@@ -70,7 +70,7 @@ class Release091Test {
             org.junit.Assert.assertFalse("no Radar", rule.onAllNodesWithTagExists("rail_radar"))
             org.junit.Assert.assertTrue("Settings is still there", rule.onAllNodesWithTagExists("rail_settings"))
         } finally {
-            runBlocking { graph.settings.update { it.copy(showRadar = true) } }
+            runBlocking { graph.settings.update { it.copy(menu = it.menu.copy(radar = true)) } }
         }
     }
 

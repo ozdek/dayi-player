@@ -1298,5 +1298,10 @@
 "Couldn't download the update": "განახლების ჩამოტვირთვა ვერ მოხერხდა",
 "Couldn't open the installer": "ინსტალატორის გახსნა ვერ მოხერხდა",
 "There isn't enough free space on this device.": "ამ მოწყობილობაზე საკმარისი თავისუფალი ადგილი არ არის.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ეს მოწყობილობა არ ენდობა ჩამოტვირთვის სერვერის სერტიფიკატს. შეამოწმეთ მოწყობილობის თარიღი და დრო. თუ სწორია, ჩამოტვირთეთ ახალი ვერსია ბრაუზერით: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ეს მოწყობილობა არ ენდობა ჩამოტვირთვის სერვერის სერტიფიკატს. შეამოწმეთ მოწყობილობის თარიღი და დრო. თუ სწორია, ჩამოტვირთეთ ახალი ვერსია ბრაუზერით: github.com/ozdek/dayi-player",
+"Sections in the menu": "მენიუს განყოფილებები",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "გამორთეთ, რასაც არ იყენებთ, და ის მენიუებიდან გაქრება. არაფერი იშლება და აქვე შეგიძლიათ ისევ ჩართოთ.",
+"Show Recordings": "ჩანაწერების ჩვენება",
+"Show Radio": "რადიოს ჩვენება",
+"Show Movies & Series": "ფილმებისა და სერიალების ჩვენება"
 }

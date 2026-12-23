@@ -97,10 +97,10 @@ fun AppRoot() {
         // it remembered), and "Open last channel fullscreen on start" really turns to fullscreen.
         if (!opening && phoneLayout) {
             if (!settings.guideScreen) app.dayiplayer.ui.phone.PhoneHomeView.current = app.dayiplayer.ui.phone.PhoneView.CHANNELS
-            if (settings.startFullscreen && !settings.startOnHome) (context as? android.app.Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
+            if (settings.startFullscreen && !(settings.startOnHome && settings.showHome)) (context as? android.app.Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
         }
         // Over the guide or the player: Back goes there.
-        if (!opening && settings.startOnHome) nav.push(Screen.Home)
+        if (!opening && settings.startOnHome && settings.showHome) nav.push(Screen.Home)
         if (graph.playlists.needsStartSync(settings.playlistUpdate, settings.updateOnStart)) {
             // A playlist that never loaded goes now; a routine refresh waits until the viewer has settled in.
             SyncScheduler.syncNow(context, atStart = true, delaySec = if (playlists.any { it.lastSyncAt == null }) 0 else 45)

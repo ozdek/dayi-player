@@ -106,6 +106,10 @@ def setter(body):
     body = body.strip()
     if body.startswith("{") and body.endswith("}"):
         body = body[1:-1].strip()
+    # A switch inside a group of settings: it.copy(group = it.group.copy(field = !it.group.field)).
+    nested = re.fullmatch(r"update\s*\{\s*it\.copy\((\w+) = it\.\1\.copy\((\w+) = !it\.\1\.\2\)\)\s*\}", body)
+    if nested:
+        return "%s.%s" % nested.groups(), ("nested", nested.groups())
     m = re.fullmatch(UPDATE, body, re.S)
     if not m:
         return None
@@ -204,7 +208,10 @@ def main():
             lines.append("    SettingInfo(%s, %s)," % (base, change))
             continue
         field, values = change
-        if values is None:
+        if values is not None and values[0] == "nested":
+            group, name = values[1]
+            how = "Change.Switch({ it.%s }, { s, v -> s.copy(%s = s.%s.copy(%s = v)) })" % (field, group, group, name)
+        elif values is None:
             how = "Change.Switch({ it.%s }, { s, v -> s.copy(%s = v) })" % (field, field)
         elif values[0] == "enum":
             name = values[1]

@@ -1302,5 +1302,10 @@
 "Couldn't download the update": "无法下载更新",
 "Couldn't open the installer": "无法打开安装程序",
 "There isn't enough free space on this device.": "此设备的可用空间不足。",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "此设备不信任下载服务器的证书。请检查设备的日期和时间。如果正确，请用浏览器下载新版本：github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "此设备不信任下载服务器的证书。请检查设备的日期和时间。如果正确，请用浏览器下载新版本：github.com/ozdek/dayi-player",
+"Sections in the menu": "菜单中的版块",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "关闭不用的内容，它就会从菜单中消失。不会删除任何东西，您可以在这里重新开启。",
+"Show Recordings": "显示录像",
+"Show Radio": "显示广播",
+"Show Movies & Series": "显示电影和剧集"
 }

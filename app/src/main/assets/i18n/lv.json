@@ -1296,5 +1296,10 @@
 "Couldn't download the update": "Neizdevās lejupielādēt atjauninājumu",
 "Couldn't open the installer": "Neizdevās atvērt instalētāju",
 "There isn't enough free space on this device.": "Šajā ierīcē nepietiek brīvas vietas.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Šī ierīce neuzticas lejupielādes servera sertifikātam. Pārbaudiet ierīces datumu un laiku. Ja tie ir pareizi, lejupielādējiet jauno versiju ar pārlūku: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Šī ierīce neuzticas lejupielādes servera sertifikātam. Pārbaudiet ierīces datumu un laiku. Ja tie ir pareizi, lejupielādējiet jauno versiju ar pārlūku: github.com/ozdek/dayi-player",
+"Sections in the menu": "Izvēlnes sadaļas",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Izslēdziet to, ko nelietojat, un tas pazudīs no izvēlnēm. Nekas netiek dzēsts, un šeit to var atkal ieslēgt.",
+"Show Recordings": "Rādīt Ierakstus",
+"Show Radio": "Rādīt Radio",
+"Show Movies & Series": "Rādīt Filmas un seriālus"
 }
