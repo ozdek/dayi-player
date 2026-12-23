@@ -2,7 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## 0.9.74 — unreleased
+## 0.9.74 — 2026-12-23
+
+### New
+- **Liquid glass theme**: clear glass panels over bright coloured discs, which blur where a panel covers them. The blurred picture is drawn once, so no filter runs while you move.
+- **Teletext looks like a text page**: bright blue blocks, a filled yellow selection with black words, yellow times, green descriptions, the page number and title on top, and what the keys do in the four colours below. The guide shows one row fewer for it.
+- **Frosted glass is more like glass**: blue light behind the page, a bright edge around every card, and a white selection.
 
 ### Fixed
 - **Sync between devices lost changes when two devices had changed the same list** (Settings → Sync). Every playlist, favourite, watched channel, hidden or renamed channel and setting is now compared on its own: what one device adds, hides or removes reaches the others, and what two devices changed meanwhile is kept from both. A film goes on where it was watched last.
@@ -11,6 +16,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **What you did just before leaving the app is synced**: leaving within five minutes of opening it sent nothing.
 - **Decoder, player engine, buffer, sound output, refresh rate and text size stay each device's own.**
 - Two devices already set up can now **combine both setups** at their first sync, instead of having to drop one.
+- **Update every device you sync**: one left on an older version still overwrites the others' lists.
 
 ### Changed
 - **The VLC player engine is gone, and there is one APK for everyone**, about 14 MB instead of 120 MB. Few used VLC, and in the reports that did, switching to it froze the app (reports #32, #33, #70). ExoPlayer plays every channel now; if you had chosen VLC or Automatic, nothing needs changing. Settings, playlists and favourites stay.

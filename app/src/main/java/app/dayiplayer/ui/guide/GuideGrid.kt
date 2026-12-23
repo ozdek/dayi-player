@@ -56,7 +56,7 @@ import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.ui.components.ChannelLogo
 import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.theme.Tokens
-import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.theme.glassEdge
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.components.minutesLeft
@@ -104,10 +104,10 @@ fun GuideHeader(viewStartMs: Long, windowMs: Long, slotMs: Long, stripWidth: Dp,
     val first = viewStartMs + Math.floorMod(-(viewStartMs + java.util.TimeZone.getDefault().getOffset(viewStartMs)), slotMs)
     val slots = generateSequence(first) { it + slotMs }.takeWhile { it < viewStartMs + windowMs }.toList()
     Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(dayLabel, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(channelWidth).padding(start = if (channelWidth < 120.dp) 6.dp else 16.dp), style = TextStyle(color = Tokens.Cyan, fontSize = if (channelWidth < 120.dp) Tokens.CaptionSize else Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+        Text(dayLabel, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(channelWidth).padding(start = if (channelWidth < 120.dp) 6.dp else 16.dp), style = TextStyle(color = if (Tokens.FilledSelection) Tokens.Time else Tokens.Cyan, fontSize = if (channelWidth < 120.dp) Tokens.CaptionSize else Tokens.BodySize, fontWeight = FontWeight.SemiBold))
         Layout(
             content = {
-                for (t in slots) Text(formatTime(t), maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
+                for (t in slots) Text(formatTime(t), maxLines = 1, style = TextStyle(color = Tokens.Time, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
                 if (nowX != null && nowMs != null) {
                     Text(
                         formatTime(nowMs), maxLines = 1,
@@ -183,8 +183,9 @@ fun GuideRow(
 ) {
     Row(
         Modifier.fillMaxWidth().height(rowHeight).padding(vertical = 2.dp)
-            // The selected row: one big yellow frame around the channel and its programmes (drawn over them).
-            .then(if (focused != null) Modifier.border(3.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_selected_row") else Modifier),
+            // The selected row: one big yellow frame around the channel and its programmes (drawn over them). A text
+            // page and glass frame the channel and the programme each, not the row.
+            .then(if (focused == null) Modifier else if (!Tokens.RowFrame) Modifier.testTag("guide_selected_row") else Modifier.border(3.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_selected_row")),
     ) {
         ChannelCell(channel, isPlaying, showNumber, rowFocused = focused != null, width = channelWidth, number = number)
         Box(Modifier.width(stripWidth).fillMaxHeight().clipToBounds().slide(slide)) {
@@ -260,19 +261,19 @@ private fun NoGuideRow(focused: Boolean, hint: Boolean) {
             .padding(end = 3.dp)
             .clip(Tokens.SmallShape)
             .then(
-                if (focused) Modifier.background(FOCUSED.compositeOver(Tokens.Background)).border(1.5.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_focused")
+                if (focused) Modifier.background(selectionFill()).border(1.5.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_focused")
                 else Modifier.background(Tokens.Gap).drawBehind { dashedOutline(outline) },
             )
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(if (hint) t("No guide") + " · " + t("OK plays the channel") else t("No guide"), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (focused) Tokens.Text else Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = if (focused) FontWeight.SemiBold else FontWeight.Normal))
+        Text(if (hint) t("No guide") + " · " + t("OK plays the channel") else t("No guide"), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (focused) onSelection(Tokens.Text) else Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = if (focused) FontWeight.SemiBold else FontWeight.Normal))
     }
 }
 
 /** [first], then [extra] only when all of it fits after it: a line never ends in a cut-off "· S0…". */
 @Composable
-private fun WholeOrNothingAfter(first: @Composable () -> Unit, extra: @Composable () -> Unit) {
+internal fun WholeOrNothingAfter(first: @Composable () -> Unit, extra: @Composable () -> Unit) {
     Layout({ first(); extra() }) { items, c ->
         val a = items[0].measure(c.copy(minWidth = 0))
         val b = items.getOrNull(1)?.measure(Constraints())
@@ -365,6 +366,7 @@ private fun ChannelCell(channel: ChannelEntity?, isPlaying: Boolean, showNumber:
             .padding(end = 4.dp)
             .clip(Tokens.SmallShape)
             .background(if (rowFocused) Tokens.CellRaised else Tokens.Cell)
+            .then(if (rowFocused && !Tokens.RowFrame) Modifier.border(2.dp, Tokens.Selector, Tokens.SmallShape) else Modifier.glassEdge(Tokens.SmallShape))
             // The playing channel: a green edge on the left.
             .then(if (isPlaying) Modifier.drawBehind { drawRect(Tokens.Live, size = size.copy(width = 3.dp.toPx())) } else Modifier)
             .padding(horizontal = if (logoOnly) 6.dp else 10.dp),
@@ -444,7 +446,7 @@ private fun ProgrammeBlock(
     val past = stopMs <= nowMs
     val live = startMs <= nowMs && nowMs < stopMs
     val bg = when {
-        focused -> FOCUSED.compositeOver(Tokens.Background)
+        focused -> selectionFill()
         empty -> Tokens.Gap // a gap in the guide: a quiet dashed outline
         live && highlight == GuideHighlight.ON_AIR -> Tokens.OnAir
         else -> Tokens.Cell
@@ -457,6 +459,8 @@ private fun ProgrammeBlock(
     val shown = stripWidth * place.visible
     val accent = Tokens.Cyan
     val outline = Tokens.Outline
+    val filled = focused && Tokens.FilledSelection
+    fun ink(usual: Color) = if (focused) onSelection(usual) else usual
     // GitHub #89 (trmdi: "the first column of tiles always shakes"): where the strip's left edge falls in this tile, with the
     // slide in between steps. The title, the bar and the genre edge stick to it every frame; worked out once a step they
     // moved with the tile and jumped back at each step.
@@ -474,12 +478,12 @@ private fun ProgrammeBlock(
             .drawBehind {
                 val edge = edgePx()
                 if (elapsed > 0f) drawRect(Tokens.Elapsed, size = size.copy(width = size.width * elapsed))
-                if (progress > 0f) progressBar(progress, from = edge, to = minOf(size.width, edge + stripWidth.toPx()), track = outline, fill = accent)
+                if (progress > 0f) progressBar(progress, from = edge, to = minOf(size.width, edge + stripWidth.toPx()), track = if (filled) Color.Black.copy(alpha = 0.3f) else outline, fill = if (filled) Color.Black else accent)
                 if (empty && !focused) dashedOutline(outline)
                 // Not on a sliver with no title (a show that just ended): a lone coloured bar says nothing.
                 if (showsTitle(shown.value)) genre?.let { drawRect(it, topLeft = androidx.compose.ui.geometry.Offset(edge, 0f), size = size.copy(width = 3.dp.toPx())) }
             }
-            .then(if (focused) Modifier.border(1.5.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_focused") else Modifier)
+            .then(if (focused) Modifier.border(1.5.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_focused") else if (empty) Modifier else Modifier.glassEdge(Tokens.SmallShape))
             // With a progress bar, the words are centred in the part above it: on the lowest rows they never touch it.
             .padding(start = 10.dp, end = 10.dp, bottom = if (progress > 0f) 7.dp else 0.dp),
         contentAlignment = Alignment.CenterStart,
@@ -490,21 +494,21 @@ private fun ProgrammeBlock(
         if (recorded && !empty) {
             androidx.tv.material3.Icon(
                 androidx.compose.material.icons.Icons.Rounded.FiberManualRecord, contentDescription = t("Recording scheduled"),
-                tint = Tokens.Danger, modifier = Modifier.padding(end = 6.dp).size(12.dp).testTag("programme_recording"),
+                tint = ink(Tokens.Danger), modifier = Modifier.padding(end = 6.dp).size(12.dp).testTag("programme_recording"),
             )
         }
         if (replay || reminded) {
             androidx.tv.material3.Icon(
                 if (replay) androidx.compose.material.icons.Icons.Rounded.History else androidx.compose.material.icons.Icons.Rounded.Notifications,
                 contentDescription = if (replay) t("Catch-up") else t("Reminder set"),
-                tint = Tokens.Cyan, modifier = Modifier.padding(end = 6.dp).size(14.dp),
+                tint = ink(Tokens.Cyan), modifier = Modifier.padding(end = 6.dp).size(14.dp),
             )
         }
         if (isNew && !empty) {
             Text(
                 t("New"), maxLines = 1,
-                modifier = Modifier.padding(end = 6.dp).background(Tokens.Cyan.copy(alpha = 0.2f), Tokens.PillShape).padding(horizontal = 6.dp),
-                style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize * 0.85f, fontWeight = FontWeight.Bold),
+                modifier = Modifier.padding(end = 6.dp).background(ink(Tokens.Cyan).copy(alpha = 0.2f), Tokens.PillShape).padding(horizontal = 6.dp),
+                style = TextStyle(color = ink(Tokens.Cyan), fontSize = Tokens.CaptionSize * 0.85f, fontWeight = FontWeight.Bold),
             )
         }
         Text(
@@ -512,11 +516,13 @@ private fun ProgrammeBlock(
             maxLines = if (app.dayiplayer.ui.theme.ThemeState.twoLineTitles) 2 else 1,
             overflow = TextOverflow.Ellipsis,
             style = TextStyle(
-                color = when {
-                    empty -> Tokens.TextSecondary
-                    past && !focused -> Tokens.TextSecondary
-                    else -> Tokens.Text
-                },
+                color = ink(
+                    when {
+                        empty -> Tokens.TextSecondary
+                        past && !focused -> Tokens.TextSecondary
+                        else -> Tokens.Text
+                    },
+                ),
                 fontSize = if (empty) Tokens.CaptionSize else TITLE_SIZE,
                 fontWeight = if (focused || live) FontWeight.SemiBold else FontWeight.Normal,
             ),
@@ -535,7 +541,7 @@ private fun ProgrammeBlock(
                 soon -> tf("Starts in %s", tf("%d min", minutesLeft(startMs, nowMs))) + " · " + tf("ends %s", formatTime(stopMs))
                 else -> formatTime(startMs) + " – " + formatTime(stopMs)
             }
-            val style = TextStyle(color = when { cluster != null -> Tokens.TextSecondary; live -> Tokens.Cyan; soon -> Tokens.Text; else -> Tokens.TextSecondary }, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium)
+            val style = TextStyle(color = ink(when { cluster != null -> Tokens.TextSecondary; live -> Tokens.Cyan; soon -> Tokens.Text; else -> Tokens.TextSecondary }), fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium)
             WholeOrNothingAfter(
                 { Text(times, maxLines = 1, overflow = TextOverflow.Ellipsis, style = style) },
                 { episode?.takeIf { it.isNotBlank() && !compact }?.let { Text(" · $it", maxLines = 1, softWrap = false, style = style) } },
@@ -558,8 +564,13 @@ fun NowLine(viewStartMs: Long, windowMs: Long, nowMs: Long, stripWidth: Dp, chan
     }
 }
 
-/** The selected programme: a yellow tint under the yellow frame. */
-private val FOCUSED get() = Tokens.Selector.copy(alpha = 0.14f)
+/** The selected programme: a yellow tint under the yellow frame, all yellow with black words ([onSelection]), or brighter glass. */
+private fun selectionFill(): Color = when {
+    Tokens.FilledSelection -> Tokens.Selector
+    app.dayiplayer.ui.theme.ThemeState.palette.backdrop != null -> Tokens.Selector.copy(alpha = 0.2f)
+    else -> Tokens.Selector.copy(alpha = 0.14f).compositeOver(Tokens.Background)
+}
+private fun onSelection(usual: Color): Color = if (Tokens.FilledSelection) Color.Black else usual
 
 /** The phone guide moves its rows in steps this long; drags in between only slide them ([GuideState.drag]). */
 internal const val SLIDE_STEP_MS = 2 * 60_000L

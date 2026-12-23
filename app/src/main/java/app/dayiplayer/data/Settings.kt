@@ -88,7 +88,7 @@ enum class AccentColor(override val english: String, val argb: Long) : Labelled 
 enum class AppTheme(override val english: String) : Labelled {
     DARK("Dark"), BLACK("Black"), BLUE_GREY("Blue grey"),
     NIGHT_BLUE("Night blue"), FOREST("Forest"), BURGUNDY("Burgundy"), PURPLE("Purple"), GRAPHITE("Graphite"),
-    FROSTED_GLASS("Frosted glass"), TELETEXT("Teletext"),
+    FROSTED_GLASS("Frosted glass"), TELETEXT("Teletext"), LIQUID_GLASS("Liquid glass"),
 }
 
 enum class FontSize(override val english: String, val scale: Float) : Labelled { SMALL("Small", 0.9f), MEDIUM("Medium", 1.0f), LARGE("Large", 1.15f), XLARGE("Extra large", 1.3f), LARGEST("Largest", 1.6f) }

@@ -33,7 +33,7 @@ data class Palette(
     /** The channel the viewer is moving through in the guide. */
     val selector: Color = Color(0xFFFFD23F),
     /** Lights behind the pages; null = the plain [background]. */
-    val backdrop: List<Glow>? = null,
+    val backdrop: Backdrop? = null,
     /** Cards and rows that stand on a page: see-through over a backdrop. Dialogs and menus keep the solid [surface]. */
     val cell: Color = surface,
     val cellRaised: Color = raised,
@@ -43,6 +43,13 @@ data class Palette(
     val square: Boolean = false,
     /** null = the device's own font. */
     val font: FontFamily? = null,
+    /** The guide's clock times and descriptions. */
+    val time: Color = textSecondary,
+    val description: Color = text,
+    /** The TV guide as a text page: page number and title above, coloured keys below, a filled selection with black words. */
+    val textPage: Boolean = false,
+    /** The guide's header and grid each stand on a pane of glass. */
+    val panes: Boolean = false,
 )
 
 private val DayiDark = Palette(
@@ -99,29 +106,48 @@ private val Graphite = Palette(
     onAir = Color(0xFF22262E), elapsed = Color(0xFF323742), focusTint = 0.24f,
 )
 
-/** Soft lights in the dark with see-through cards over them. The lights stay dim enough for small text on a card. */
+/** Blue light through frosted glass: see-through cards with a bright edge. No brighter than white words on a card can bear. */
 private val FrostedGlass = Palette(
-    background = Color(0xFF0E1026), surface = Color(0xFF1C1E3C), raised = Color(0xFF2B2D52), outline = Color(0xFF4A4C78),
-    text = Color(0xFFF5F6FF), textSecondary = Color(0xFFCFD3EC),
-    accent = Color(0xFF7FE3E0), brand = Color(0xFF7A4CE0),
-    onAir = Color(0x26FFFFFF), elapsed = Color(0x14FFFFFF), focusTint = 0.24f,
-    backdrop = listOf(
-        Glow(Color(0xFF0A404A), 0.08f, 0.05f, 0.55f),
-        Glow(Color(0xFF5C2044), 0.92f, 0.1f, 0.42f),
-        Glow(Color(0xFF3A2378), 0.85f, 0.95f, 0.6f),
-        Glow(Color(0xFF163470), 0.25f, 0.95f, 0.45f),
+    background = Color(0xFF101F66), surface = Color(0xFF1A2C78), raised = Color(0xFF263C90), outline = Color(0xFF5B73C8),
+    text = Color(0xFFFFFFFF), textSecondary = Color(0xFFE2E9FF),
+    accent = Color(0xFFB4ECFF), brand = Color(0xFF3F63E0),
+    onAir = Color(0x24FFFFFF), elapsed = Color(0x1FFFFFFF), focusTint = 0.2f,
+    selector = Color(0xFFFFFFFF),
+    backdrop = Backdrop(
+        wash = listOf(Color(0xFF0A1450), Color(0xFF17308C), Color(0xFF2545A6)),
+        glows = listOf(Glow(Color(0xFF2747A8), 0.62f, 0.3f, 0.4f), Glow(Color(0xFF0B1658), 0.05f, 0.6f, 0.35f)),
     ),
-    cell = Color(0x17FFFFFF), cellRaised = Color(0x2BFFFFFF), edge = Color(0x2EFFFFFF),
+    cell = Color(0x12FFFFFF), cellRaised = Color(0x24FFFFFF), edge = Color(0x3DFFFFFF),
+)
+
+/** Clear glass over bright discs, blurred where a pane covers them. Colours as deep as white words on them need. */
+private val LiquidGlass = Palette(
+    background = Color(0xFF123A74), surface = Color(0xFF1D3F80), raised = Color(0xFF264789), outline = Color(0xFF6F92D6),
+    text = Color(0xFFFFFFFF), textSecondary = Color(0xFFEEF2FF),
+    accent = Color(0xFFA6FFEC), brand = Color(0xFF7A3FE0),
+    onAir = Color(0x24FFFFFF), elapsed = Color(0x1FFFFFFF), focusTint = 0.2f,
+    selector = Color(0xFFFFFFFF),
+    backdrop = Backdrop(
+        wash = listOf(Color(0xFF065C66), Color(0xFF1D4C9E), Color(0xFF5229A6)),
+        glows = listOf(
+            Glow(Color(0xFFA4225C), 0.83f, 0.14f, 0.2f, disc = true),
+            Glow(Color(0xFF84430B), 0.1f, 0.86f, 0.15f, disc = true),
+            Glow(Color(0xFF1A55A4), 0.55f, 0.98f, 0.17f, disc = true),
+            Glow(Color(0xFF0F604A), 0.41f, 0.1f, 0.1f, disc = true),
+        ),
+    ),
+    cell = Color(0x17FFFFFF), cellRaised = Color(0x24FFFFFF), edge = Color(0x52FFFFFF), panes = true,
 )
 
 /** Black, blue bands, a yellow selection and the blocky letters of the text pages TVs had. */
 private val Teletext = Palette(
-    background = Color(0xFF000000), surface = Color(0xFF00005A), raised = Color(0xFF0000AA), outline = Color(0xFF3C3CD8),
+    background = Color(0xFF000000), surface = Color(0xFF0000AA), raised = Color(0xFF0000C8), outline = Color(0xFF5A5AE6),
     text = Color(0xFFFFFFFF), textSecondary = Color(0xFFA8F0F0),
     accent = Color(0xFF00FFFF), brand = Color(0xFF0000FF),
-    onAir = Color(0xFF000082), elapsed = Color(0xFF0000AA), focusTint = 0.26f,
+    onAir = Color(0xFF0000AA), elapsed = Color(0xFF0000DC), focusTint = 0.34f,
     live = Color(0xFF00FF00), liveSoft = Color(0xFF9BFF9B), selector = Color(0xFFFFFF00),
     square = true, font = FontFamily(Font(R.font.teletext)),
+    time = Color(0xFFFFFF00), description = Color(0xFF00FF00), textPage = true,
 )
 
 fun paletteOf(theme: AppTheme): Palette = when (theme) {
@@ -135,4 +161,5 @@ fun paletteOf(theme: AppTheme): Palette = when (theme) {
     AppTheme.GRAPHITE -> Graphite
     AppTheme.FROSTED_GLASS -> FrostedGlass
     AppTheme.TELETEXT -> Teletext
+    AppTheme.LIQUID_GLASS -> LiquidGlass
 }
