@@ -15,6 +15,7 @@ import kotlin.math.sqrt
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -89,15 +90,42 @@ class PalettesTest {
         assertEquals(AppTheme.BLUE_GREY, store.settings.first().theme)
         assertEquals(AccentColor.PINK, store.settings.first().accent)
         store.importRaw(mapOf("background_theme" to "FROM_THE_FUTURE"))
-        assertEquals(AppTheme.DARK, store.settings.first().theme)
+        assertEquals(AppTheme.LIQUID_GLASS, store.settings.first().theme)
         store.update { it.withTheme(AppTheme.FOREST) }
         assertEquals("FOREST", store.exportRaw()["background_theme"])
         assertEquals(AppTheme.FOREST, store.settings.first().theme)
     }
 
+    /** Owner (0.9.76): Liquid glass is the default for everyone, also on earlier installs, once; a theme someone picked stays. */
+    @Test
+    fun liquidGlassIsTheDefaultAlsoForEarlierInstallsOnce() = runBlocking {
+        fun store() = SettingsStore.forFile(File(context.filesDir, "theme-default-${System.nanoTime()}.preferences_pb"))
+        suspend fun SettingsStore.look() = settings.first().let { it.theme to it.accent }
+        val fresh = store()
+        assertEquals("a new install", AppTheme.LIQUID_GLASS to AccentColor.THEME, fresh.look())
+        fresh.turnOnNewDefaults()
+        assertEquals(AppTheme.LIQUID_GLASS to AccentColor.THEME, fresh.look())
+
+        suspend fun updated(theme: String, accent: String) = store().apply {
+            importRaw(mapOf("background_theme" to theme, "accent" to accent, "defaults_version" to 2, "auto_crash_reports" to false))
+            turnOnNewDefaults()
+            assertFalse("reports stay off", settings.first().autoCrashReports)
+        }
+        val untouched = updated("DARK", "CYAN")
+        assertEquals("the old default moves", AppTheme.LIQUID_GLASS to AccentColor.THEME, untouched.look())
+        assertEquals("a picked accent stays", AppTheme.LIQUID_GLASS to AccentColor.PINK, updated("DARK", "PINK").look())
+        assertEquals("Dark picked under Theme stays", AppTheme.DARK to AccentColor.THEME, updated("DARK", "THEME").look())
+        assertEquals("another theme stays", AppTheme.BLACK to AccentColor.CYAN, updated("BLACK", "CYAN").look())
+        assertEquals("another theme stays", AppTheme.TELETEXT to AccentColor.THEME, updated("TELETEXT", "THEME").look())
+
+        untouched.update { it.withTheme(AppTheme.DARK) } // the viewer goes back
+        untouched.turnOnNewDefaults()
+        assertEquals("not moved twice", AppTheme.DARK, untouched.settings.first().theme)
+    }
+
     @Test
     fun aThemeBringsItsAccentUnlessTheViewerPickedOne() {
-        val start = AppSettings()
+        val start = AppSettings(theme = AppTheme.DARK, accent = AccentColor.CYAN) // as an install before 0.9.76
         val forest = start.withTheme(AppTheme.FOREST)
         assertEquals(paletteOf(AppTheme.FOREST).accent, accentOf(forest.accent, forest.theme))
         val back = forest.withTheme(AppTheme.DARK)
@@ -107,11 +135,11 @@ class PalettesTest {
 
     @Test
     fun theLastThemeIsThereBeforeTheSettingsAre() {
-        assertEquals(AppTheme.DARK, ThemeMemory.settings(context).theme)
+        assertEquals(AppTheme.LIQUID_GLASS, ThemeMemory.settings(context).theme)
         ThemeMemory.save(context, AppTheme.PURPLE, AccentColor.LIME)
         assertEquals(AppTheme.PURPLE, ThemeMemory.settings(context).theme)
         assertEquals(AccentColor.LIME, ThemeMemory.settings(context).accent)
         context.getSharedPreferences("theme", Context.MODE_PRIVATE).edit().putString("theme", "GONE").commit()
-        assertEquals(AppTheme.DARK, ThemeMemory.settings(context).theme)
+        assertEquals(AppTheme.LIQUID_GLASS, ThemeMemory.settings(context).theme)
     }
 }

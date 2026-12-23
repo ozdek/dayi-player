@@ -543,8 +543,9 @@ data class AppSettings(
     /** A goal of a followed team (football, hockey) pops up over any screen while Dayi Player is open. */
     val goalAlerts: Boolean = true,
     // --- B2: appearance
-    val accent: AccentColor = AccentColor.CYAN,
-    val theme: AppTheme = AppTheme.DARK,
+    val accent: AccentColor = AccentColor.THEME,
+    /** Liquid glass since 0.9.76, before that Dark in cyan (see [SettingsStore.turnOnNewDefaults]). */
+    val theme: AppTheme = AppTheme.LIQUID_GLASS,
     val fontSize: FontSize = FontSize.MEDIUM,
     /** Panel transparency, 0 (solid) to 60 %. */
     val panelTransparency: Int = 0,
@@ -593,7 +594,7 @@ data class AppSettings(
 ) {
     val stereoUpmix: Boolean get() = stereoUpmixMode != StereoUpmixMode.OFF
 
-    /** Another theme brings its own accent, unless the viewer picked one: cyan is what every install starts with. */
+    /** Another theme brings its own accent, unless the viewer picked one: cyan is what every install before 0.9.76 started with. */
     fun withTheme(next: AppTheme): AppSettings = copy(theme = next, accent = if (accent == AccentColor.CYAN) AccentColor.THEME else accent)
 
     fun displayModeFor(channelKey: String?): DisplayMode = channelKey?.let { channelDisplayModes[it] } ?: displayMode
@@ -650,12 +651,19 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
     suspend fun turnOnNewDefaults() {
         store.edit { p ->
             val version = p[DEFAULTS_VERSION] ?: 0
-            if (version >= 2) return@edit
+            if (version >= 3) return@edit
             if (version < 1) for (key in listOf(SEARCH_FAVORITES_FIRST, SHOW_CATCHUP, PLAIN_NAMES, LOOSE_GUIDE, SPORTS_BEST_QUALITY, HOME_WATCH_NEXT, FILM_SPEED, DOWNLOADS)) p[key] = true
             // Version 2 (0.9.19): automatic crash and problem reports on. An earlier install saved it as off with every other
             // setting, so it can't be told from a deliberate "off"; it is turned on once, and an "off" after this stays off.
-            p[AUTO_CRASH_REPORTS] = true
-            p[DEFAULTS_VERSION] = 2
+            if (version < 2) p[AUTO_CRASH_REPORTS] = true
+            // Version 3 (0.9.76), owner: Liquid glass is everyone's theme. An earlier install saved the old default, Dark, with
+            // every other setting. Dark picked under "Theme" (0.9.73 on) brought the theme's own accent, so that one stays; Dark
+            // with any other accent can't be told from the default and moves once, with an accent the viewer picked kept.
+            if (p[THEME] == AppTheme.DARK.name && p[ACCENT] != AccentColor.THEME.name) {
+                p[THEME] = AppTheme.LIQUID_GLASS.name
+                if (p[ACCENT] == AccentColor.CYAN.name) p[ACCENT] = AccentColor.THEME.name
+            }
+            p[DEFAULTS_VERSION] = 3
         }
     }
 
@@ -1108,8 +1116,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsPreview = p[SPORTS_PREVIEW] ?: false,
         sportsLiveOnly = p[SPORTS_LIVE_ONLY] ?: false,
         goalAlerts = p[GOAL_ALERTS] ?: true,
-        accent = enumOr(p[ACCENT], AccentColor.CYAN),
-        theme = enumOr(p[THEME], AppTheme.DARK),
+        accent = enumOr(p[ACCENT], AccentColor.THEME),
+        theme = enumOr(p[THEME], AppTheme.LIQUID_GLASS),
         fontSize = enumOr(p[FONT_SIZE], FontSize.MEDIUM),
         panelTransparency = p[TRANSPARENCY] ?: 0,
         clockSize = enumOr(p[CLOCK_SIZE], ClockSize.MEDIUM),

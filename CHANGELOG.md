@@ -16,6 +16,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **On a TV's first screen, "Sync from another device" and "Set up later" were cut off**: the buttons now wrap onto more lines.
 
 ### Changed
+- **Liquid glass is now the default theme**, for new installs and, once, for everyone still on the old default (Dark). A theme you picked stays, and so does an accent colour. Dark picked before 0.9.73 looks the same as the old default, so it changes too: Settings → Appearance → Theme brings it back, and it then stays.
 - **Movies and Series each have their own entry in the side menu**, their own page and their own card in the player's options, on TVs and tablets (phones already had it). Settings → Menus and groups → **Movies and series in one entry** puts them back together, with a tab for each. One with nothing in it is left out of the menu.
 
 ## 0.9.75 — 2026-12-23
