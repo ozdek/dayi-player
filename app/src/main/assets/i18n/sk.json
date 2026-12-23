@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Zadajte ho na nich v Nastavenia → Synchronizácia, alebo naskenujte QR kód telefónom. Ak stratíte všetky zariadenia aj kód, údaje sa nedajú obnoviť.",
 "Disconnect this device": "Odpojiť toto zariadenie",
 "Delete from the server": "Vymazať zo servera",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Synchronizačný server je plný alebo zaneprázdnený. Údaje sú v tomto zariadení v bezpečí a skúsi sa to znova neskôr.",
 "The synced setup was deleted. Make a new code.": "Synchronizované údaje boli vymazané. Vytvorte nový kód.",
 "Your own server (optional)": "Vlastný server (nepovinné)",
 "Sync from another device": "Synchronizovať z iného zariadenia",

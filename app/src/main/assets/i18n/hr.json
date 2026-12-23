@@ -991,6 +991,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Unesite ga na njima u Postavke → Sinkronizacija ili skenirajte QR kod telefonom. Izgubite li sve uređaje i kod, podaci se ne mogu vratiti.",
 "Disconnect this device": "Odspoji ovaj uređaj",
 "Delete from the server": "Izbriši s poslužitelja",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Poslužitelj za sinkronizaciju je pun ili zauzet. Podaci su sigurni na ovom uređaju, a pokušat će se ponovno kasnije.",
 "The synced setup was deleted. Make a new code.": "Sinkronizirani podaci su izbrisani. Napravite novi kod.",
 "Your own server (optional)": "Vlastiti poslužitelj (neobavezno)",
 "Sync from another device": "Sinkroniziraj s drugog uređaja",

@@ -986,6 +986,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Indtast den på dem i Indstillinger → Synkronisering, eller scan QR-koden med telefonen. Mister du alle enheder og koden, kan opsætningen ikke gendannes.",
 "Disconnect this device": "Afbryd denne enhed",
 "Delete from the server": "Slet fra serveren",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Synkroniseringsserveren er fuld eller optaget. Dine data er sikre på denne enhed, og der prøves igen senere.",
 "The synced setup was deleted. Make a new code.": "Den synkroniserede opsætning er slettet. Lav en ny kode.",
 "Your own server (optional)": "Din egen server (valgfrit)",
 "Sync from another device": "Synkronisér fra en anden enhed",

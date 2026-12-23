@@ -327,6 +327,8 @@ class SyncEngineTest {
         assertEquals(SyncProblem.WRONG_CODE, syncProblem(why!!))
         assertEquals(SyncProblem.UNREACHABLE, syncProblem(java.net.ConnectException("failed to connect to /192.168.1.5 (port 8723)")))
         assertEquals(SyncProblem.UNREACHABLE, syncProblem(java.net.SocketTimeoutException("timeout")))
+        for (code in listOf(429, 503, 507)) assertEquals(SyncProblem.BUSY, syncProblem(java.io.IOException("HTTP $code")))
+        assertEquals(SyncProblem.OTHER, syncProblem(java.io.IOException("HTTP 413")))
         assertEquals(SyncProblem.OTHER, syncProblem(org.json.JSONException("bad")))
     }
 

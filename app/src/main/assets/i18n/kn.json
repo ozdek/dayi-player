@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "ಅವುಗಳಲ್ಲಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಿಂಕ್‌ನಲ್ಲಿ ನಮೂದಿಸಿ, ಅಥವಾ ಫೋನ್‌ನಿಂದ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಎಲ್ಲಾ ಸಾಧನಗಳು ಮತ್ತು ಕೋಡ್ ಕಳೆದುಹೋದರೆ ಸೆಟಪ್ ಮರಳಿ ಸಿಗುವುದಿಲ್ಲ.",
 "Disconnect this device": "ಈ ಸಾಧನವನ್ನು ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ",
 "Delete from the server": "ಸರ್ವರ್‌ನಿಂದ ಅಳಿಸಿ",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "ಸಿಂಕ್ ಸರ್ವರ್ ತುಂಬಿದೆ ಅಥವಾ ಕಾರ್ಯನಿರತವಾಗಿದೆ. ನಿಮ್ಮ ಡೇಟಾ ಈ ಸಾಧನದಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿದೆ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ.",
 "The synced setup was deleted. Make a new code.": "ಸಿಂಕ್ ಆದ ಸೆಟಪ್ ಅಳಿಸಲಾಗಿದೆ. ಹೊಸ ಕೋಡ್ ರಚಿಸಿ.",
 "Your own server (optional)": "ನಿಮ್ಮದೇ ಸರ್ವರ್ (ಐಚ್ಛಿಕ)",
 "Sync from another device": "ಇನ್ನೊಂದು ಸಾಧನದಿಂದ ಸಿಂಕ್ ಮಾಡಿ",

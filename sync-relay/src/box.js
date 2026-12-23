@@ -1,5 +1,7 @@
 // One group of devices' encrypted setup, in its own small database (see index.js).
 
+import { UNIT, meter } from "./meter.js";
+
 /** Largest setup, encrypted, in bytes. Compressed ones are usually far below 1 MB. */
 export const MAX_BYTES = 4_000_000;
 /** A stored value may not pass 2 MB. */
@@ -35,22 +37,26 @@ async function read(request) {
   return all;
 }
 
-/** One group of devices. Requests to a Durable Object with nothing awaited but its own storage run one after another. */
+/**
+ * One group of devices. Requests to a Durable Object with nothing awaited but its own storage run one after another;
+ * asking the meter lets another in, so what was read before it is checked again.
+ */
 export class Box {
-  constructor(ctx) {
+  constructor(ctx, env) {
     this.storage = ctx.storage;
+    this.env = env;
   }
 
   async fetch(request) {
     const secret = await sha256(request.headers.get("authorization") || "");
     const body = request.method === "PUT" ? await read(request) : null;
     if (request.method === "PUT" && !body) return json({ error: "too big" }, 413);
-    const box = await this.storage.get("box"); // { version, secret, chunks, seen }
+    const box = await this.storage.get("box"); // { version, secret, chunks, units, seen }
     if (box && box.secret !== secret) return json({ error: "wrong code" }, 403);
 
     if (request.method === "DELETE") {
       await this.storage.deleteAlarm();
-      await this.storage.deleteAll();
+      await this.clear(box);
       return json({ ok: true });
     }
     if (request.method === "GET") {
@@ -66,14 +72,52 @@ export class Box {
     if (box ? expected !== tag(box.version) : request.headers.get("if-none-match") !== "*") return json({ error: "changed meanwhile" }, 412);
     if (body.length === 0) return json({ error: "empty" }, 400);
     const chunks = Math.ceil(body.length / CHUNK);
-    const next = { version: crypto.randomUUID(), secret, chunks, seen: Date.now() };
+    const units = Math.ceil(body.length / UNIT);
+    const more = units - (box?.units ?? 0);
+    if (!box || more > 0) {
+      const address = request.headers.get("cf-connecting-ip") || "unknown";
+      const { refused } = await meter(this.env, { op: "take", added: !box, units: more, address });
+      if (refused) return json({ error: refused }, refused === "full" ? 507 : 503);
+    }
+    const next = { version: crypto.randomUUID(), secret, chunks, units, seen: Date.now() };
+    let late = false;
+    try {
+      late = await this.replace(box, next, body);
+    } catch (e) {
+      if (!box || more > 0) await this.free(!box, more);
+      throw e;
+    }
+    if (late) {
+      if (!box || more > 0) await this.free(!box, more);
+      return json({ error: "changed meanwhile" }, 412);
+    }
+    if (box && more < 0) await this.free(false, -more);
+    await this.storage.setAlarm(next.seen + KEEP_MS);
+    return new Response(null, { status: 204, headers: { etag: tag(next.version) } });
+  }
+
+  /** Puts [next] in [box]'s place; true when another device was faster. */
+  async replace(box, next, body) {
+    const { chunks } = next;
+    let late = false;
     await this.storage.transaction(async (t) => {
+      late = (await t.get("box"))?.version !== box?.version;
+      if (late) return;
       await t.put(Object.fromEntries(names(chunks).map((n, i) => [n, body.slice(i * CHUNK, (i + 1) * CHUNK)])));
       if (box && box.chunks > chunks) await t.delete(names(box.chunks).slice(chunks));
       await t.put("box", next);
     });
-    await this.storage.setAlarm(next.seen + KEEP_MS);
-    return new Response(null, { status: 204, headers: { etag: tag(next.version) } });
+    return late;
+  }
+
+  /** Room given back. One that can't be only counts as used a while longer. */
+  async free(removed, units) {
+    await meter(this.env, { op: "free", removed, units }).catch(() => null);
+  }
+
+  async clear(box) {
+    await this.storage.deleteAll();
+    if (box) await this.free(true, box.units ?? 0);
   }
 
   async keep(box) {
@@ -83,7 +127,7 @@ export class Box {
 
   /** Not opened for KEEP_MS. */
   async alarm() {
-    await this.storage.deleteAll();
+    await this.clear(await this.storage.get("box"));
   }
 }
 

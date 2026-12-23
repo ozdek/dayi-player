@@ -58,6 +58,7 @@ private fun problemLabel(p: Pair<SyncProblem, String>, mode: String) = when (p.f
     SyncProblem.GONE -> t("The synced setup was deleted. Make a new code.")
     SyncProblem.WRONG_CODE -> t("Sync failed: wrong code. Type the code the other device shows.")
     SyncProblem.UNREACHABLE -> if (mode != "wifi") resultLabel(SyncResult.FAILED.name).orEmpty() else t("Sync failed: the other device didn't answer. Open Settings → Sync on it, on the same Wi-Fi.")
+    SyncProblem.BUSY -> t("The sync server is full or busy. Your data is safe on this device, and sync is tried again later.")
     SyncProblem.OTHER -> tf("Sync failed: %s", p.second)
 }
 

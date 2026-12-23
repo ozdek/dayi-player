@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "أدخله عليها في الإعدادات ← المزامنة، أو امسح رمز QR بهاتفك. إذا فقدت كل أجهزتك والرمز فلا يمكن استعادة البيانات.",
 "Disconnect this device": "فصل هذا الجهاز",
 "Delete from the server": "حذف من الخادم",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "خادم المزامنة ممتلئ أو مشغول. بياناتك آمنة على هذا الجهاز، وستُعاد المحاولة لاحقًا.",
 "The synced setup was deleted. Make a new code.": "حُذفت البيانات المتزامنة. أنشئ رمزًا جديدًا.",
 "Your own server (optional)": "خادمك الخاص (اختياري)",
 "Sync from another device": "المزامنة من جهاز آخر",

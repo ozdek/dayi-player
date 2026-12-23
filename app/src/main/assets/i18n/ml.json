@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "അവയിൽ ക്രമീകരണങ്ങൾ → സിങ്ക് എന്നതിൽ നൽകുക, അല്ലെങ്കിൽ ഫോൺ കൊണ്ട് QR കോഡ് സ്കാൻ ചെയ്യുക. എല്ലാ ഉപകരണങ്ങളും കോഡും നഷ്ടപ്പെട്ടാൽ സജ്ജീകരണം വീണ്ടെടുക്കാനാവില്ല.",
 "Disconnect this device": "ഈ ഉപകരണം വിച്ഛേദിക്കുക",
 "Delete from the server": "സെർവറിൽ നിന്ന് ഇല്ലാതാക്കുക",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "സിങ്ക് സെർവർ നിറഞ്ഞിരിക്കുന്നു അല്ലെങ്കിൽ തിരക്കിലാണ്. നിങ്ങളുടെ ഡാറ്റ ഈ ഉപകരണത്തിൽ സുരക്ഷിതമാണ്, പിന്നീട് വീണ്ടും ശ്രമിക്കും.",
 "The synced setup was deleted. Make a new code.": "സമന്വയിപ്പിച്ച സജ്ജീകരണം ഇല്ലാതാക്കി. പുതിയ കോഡ് ഉണ്ടാക്കുക.",
 "Your own server (optional)": "നിങ്ങളുടെ സ്വന്തം സെർവർ (ഐച്ഛികം)",
 "Sync from another device": "മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് സമന്വയിപ്പിക്കുക",

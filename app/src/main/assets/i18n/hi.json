@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "उन पर इसे सेटिंग्स → सिंक में डालें, या फ़ोन से QR कोड स्कैन करें। सारे डिवाइस और कोड खो जाने पर सेटअप वापस नहीं मिल सकता।",
 "Disconnect this device": "इस डिवाइस को डिस्कनेक्ट करें",
 "Delete from the server": "सर्वर से हटाएँ",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "सिंक सर्वर भरा हुआ या व्यस्त है। आपका डेटा इस डिवाइस पर सुरक्षित है, बाद में फिर कोशिश होगी।",
 "The synced setup was deleted. Make a new code.": "सिंक किया गया सेटअप हटा दिया गया है। नया कोड बनाएँ।",
 "Your own server (optional)": "आपका अपना सर्वर (वैकल्पिक)",
 "Sync from another device": "दूसरे डिवाइस से सिंक करें",

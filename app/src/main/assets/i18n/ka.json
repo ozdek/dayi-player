@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "შეიყვანეთ მათზე: პარამეტრები → სინქრონიზაცია, ან დაასკანერეთ QR კოდი ტელეფონით. თუ ყველა მოწყობილობას და კოდს დაკარგავთ, მონაცემები ვერ აღდგება.",
 "Disconnect this device": "ამ მოწყობილობის გათიშვა",
 "Delete from the server": "სერვერიდან წაშლა",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "სინქრონიზაციის სერვერი სავსეა ან დაკავებულია. მონაცემები ამ მოწყობილობაზე უსაფრთხოდაა, მოგვიანებით კვლავ ვცდით.",
 "The synced setup was deleted. Make a new code.": "სინქრონიზებული მონაცემები წაიშალა. შექმენით ახალი კოდი.",
 "Your own server (optional)": "საკუთარი სერვერი (არასავალდებულო)",
 "Sync from another device": "სხვა მოწყობილობიდან სინქრონიზაცია",

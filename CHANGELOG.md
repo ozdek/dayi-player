@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### New
 - **Sync all your devices with one code** (Settings → Sync → Encrypted, with a code). Make a code on the first device and enter it on the others, or scan its QR code with a phone; a new device can do it from the first screen. Changes go out about 20 seconds after you make them, when the app opens and when you leave it. Everything is encrypted on your device first, so the server can't read it ([PRIVACY.md](PRIVACY.md)).
+- **The sync server is protected from being filled up on purpose**: new setups have a daily limit, and when it is full, devices that already sync go on. The app then says that the server is full or busy and tries again later.
 - **Your own sync server**: enter its address when you make or enter the code ([how to run one](sync-relay/README.md), free on Cloudflare).
 
 ## 0.9.74 — 2026-12-23

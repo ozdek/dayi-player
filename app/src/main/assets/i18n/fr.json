@@ -987,6 +987,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Saisissez-le sur ceux-ci dans Paramètres → Synchronisation, ou scannez le QR code avec votre téléphone. Si vous perdez tous vos appareils et le code, la configuration est irrécupérable.",
 "Disconnect this device": "Déconnecter cet appareil",
 "Delete from the server": "Supprimer du serveur",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Le serveur de synchronisation est plein ou occupé. Vos données sont en sécurité sur cet appareil et un nouvel essai aura lieu plus tard.",
 "The synced setup was deleted. Make a new code.": "La configuration synchronisée a été supprimée. Créez un nouveau code.",
 "Your own server (optional)": "Votre propre serveur (facultatif)",
 "Sync from another device": "Synchroniser depuis un autre appareil",

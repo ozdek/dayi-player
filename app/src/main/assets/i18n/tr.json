@@ -1048,6 +1048,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Onlarda Ayarlar → Eşitleme bölümüne yazın veya QR kodu telefonunuzla tarayın. Bütün cihazlarınızı ve kodu kaybederseniz veriler geri getirilemez.",
 "Disconnect this device": "Bu cihazın bağlantısını kes",
 "Delete from the server": "Sunucudan sil",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Eşitleme sunucusu dolu veya meşgul. Verileriniz bu cihazda güvende, eşitleme daha sonra tekrar denenecek.",
 "The synced setup was deleted. Make a new code.": "Eşitlenen veriler silinmiş. Yeni bir kod oluşturun.",
 "Your own server (optional)": "Kendi sunucunuz (isteğe bağlı)",
 "Sync from another device": "Başka bir cihazdan eşitle",

@@ -7,13 +7,17 @@
 //   GET    /v1/box/<id>   the ciphertext, its version as ETag; 304 when If-None-Match has it, 404 when there is none
 //   PUT    /v1/box/<id>   replaces version If-Match (or makes the box: If-None-Match: *); 412 when it isn't that any more
 //   DELETE /v1/box/<id>   forgets everything
+//   503 is "later" (a daily limit, see meter.js, or Cloudflare's own), 507 "full"; the app tries again by itself.
+//
+//   GET    /status        200 when all is well, 503 when it fills up or turned setups away since yesterday; no numbers
 //   GET    /pair          the page behind the QR code; the code is after the #, which browsers don't send
 //
-// Bindings (wrangler.toml): BOXES (Durable Object), LIMITER and NEW_LIMITER (rate limits, optional).
+// Bindings (wrangler.toml): BOXES and METER (Durable Objects), LIMITER and NEW_LIMITER (rate limits, optional).
 
 import { Box, json } from "./box.js";
+import { Meter, meter } from "./meter.js";
 
-export { Box };
+export { Box, Meter };
 
 const PAGE = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,6 +47,13 @@ export default {
         },
       });
     }
+    if (request.method === "GET" && url.pathname === "/status") {
+      if (env.LIMITER && !(await env.LIMITER.limit({ key: request.headers.get("cf-connecting-ip") || "unknown" })).success) return json({ error: "too many requests" }, 429);
+      const days = [0, 1].map((ago) => new Date(Date.now() - ago * 86_400_000).toISOString().slice(0, 10));
+      const usage = await Promise.all(days.map((day) => meter(env, { op: "usage", day }))).catch(() => [{ attention: true }]);
+      const ok = !usage.some((u) => u.attention);
+      return json({ ok }, ok ? 200 : 503);
+    }
     const id = /^\/v1\/box\/([0-9a-f]{64})$/.exec(url.pathname)?.[1];
     if (!id || !["GET", "PUT", "DELETE"].includes(request.method)) return json({ error: "not found" }, 404);
     if (!/^Bearer [0-9a-f]{64}$/.test(request.headers.get("authorization") || "")) return json({ error: "no code" }, 401);
@@ -50,6 +61,12 @@ export default {
     // New boxes are few; a stranger filling the storage with them is stopped sooner.
     const limiter = request.method === "PUT" && !request.headers.get("if-match") ? env.NEW_LIMITER : env.LIMITER;
     if (limiter && !(await limiter.limit({ key })).success) return json({ error: "too many requests" }, 429);
-    return env.BOXES.get(env.BOXES.idFromName(id)).fetch(request);
+    try {
+      return await env.BOXES.get(env.BOXES.idFromName(id)).fetch(request);
+    } catch (e) {
+      // Cloudflare's daily limit or its storage is used up: the setup is still there.
+      console.error(e);
+      return json({ error: "later" }, 503);
+    }
   },
 };

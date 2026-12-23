@@ -991,6 +991,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Įveskite jį juose: Nustatymai → Sinchronizavimas, arba nuskaitykite QR kodą telefonu. Praradus visus įrenginius ir kodą, duomenų atkurti nepavyks.",
 "Disconnect this device": "Atjungti šį įrenginį",
 "Delete from the server": "Ištrinti iš serverio",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Sinchronizavimo serveris pilnas arba užimtas. Duomenys šiame įrenginyje saugūs, vėliau bus bandoma dar kartą.",
 "The synced setup was deleted. Make a new code.": "Sinchronizuoti duomenys ištrinti. Sukurkite naują kodą.",
 "Your own server (optional)": "Savas serveris (nebūtina)",
 "Sync from another device": "Sinchronizuoti iš kito įrenginio",

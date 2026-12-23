@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Box, KEEP_MS, MAX_BYTES } from "../src/box.js";
 import relay from "../src/index.js";
+import { FULL, GROWTH_PER_DAY, home, Meter, NEW_PER_ADDRESS, NEW_PER_DAY, UNIT } from "../src/meter.js";
 
 class Storage {
   map = new Map();
@@ -18,13 +19,15 @@ class Storage {
 function server(limit = true) {
   const boxes = new Map();
   const limiter = { limit: async () => ({ success: limit }) };
+  const counter = new Meter({ storage: new Storage() });
   const env = {
+    METER: { idFromName: (n) => n, get: () => ({ fetch: (url, init) => counter.fetch(new Request(url, init)) }) },
     LIMITER: limiter, NEW_LIMITER: limiter,
-    BOXES: { idFromName: (n) => n, get: (n) => boxes.get(n) ?? boxes.set(n, new Box({ storage: new Storage() })).get(n) },
+    BOXES: { idFromName: (n) => n, get: (n) => boxes.get(n) ?? boxes.set(n, new Box({ storage: new Storage() }, env)).get(n) },
   };
   const ask = (method, { id = "a".repeat(64), secret = "b".repeat(64), body, ...headers } = {}) =>
     relay.fetch(new Request(`https://s.example/v1/box/${id}`, { method, body, headers: { authorization: `Bearer ${secret}`, ...headers } }), env);
-  return { ask, env, boxes };
+  return { ask, env, boxes, counter };
 }
 
 test("a setup is kept, read back and replaced by version", async () => {
@@ -101,4 +104,76 @@ test("the pairing page is there and gets no code from the address", async () => 
   const page = await relay.fetch(new Request("https://s.example/pair"), server().env);
   assert.equal(page.status, 200);
   assert.match(await page.text(), /dayiplayer:\/\/sync/);
+});
+
+const id = (n) => String(n).padStart(64, "0");
+const create = (ask, n, address = `10.0.${n >> 8}.${n & 255}`, body = "x") => ask("PUT", { id: id(n), body, "if-none-match": "*", "cf-connecting-ip": address });
+const held = (counter) => counter.storage.map.get("all");
+
+test("the space used is counted as setups come, grow, shrink and go", async () => {
+  const { ask, counter } = server();
+  const small = (await create(ask, 1)).headers.get("etag");
+  assert.deepEqual(held(counter), { boxes: 1, units: 1 });
+  const big = (await ask("PUT", { id: id(1), body: new Uint8Array(4 * UNIT), "if-match": small })).headers.get("etag");
+  assert.deepEqual(held(counter), { boxes: 1, units: 4 });
+  await ask("PUT", { id: id(1), body: "x", "if-match": big });
+  assert.deepEqual(held(counter), { boxes: 1, units: 1 });
+  await ask("DELETE", { id: id(1) });
+  await ask("DELETE", { id: id(1) });
+  assert.deepEqual(held(counter), { boxes: 0, units: 0 });
+});
+
+test("one address can only start so many setups in a day, deleting them or not", async () => {
+  const { ask, counter } = server();
+  for (let i = 0; i < NEW_PER_ADDRESS; i++) assert.equal((await create(ask, i, "1.2.3.4")).status, 204);
+  await ask("DELETE", { id: id(0) });
+  assert.equal((await create(ask, 99, "1.2.3.4")).status, 503);
+  assert.equal((await create(ask, 99, "1.2.3.5")).status, 204);
+  assert.ok(!JSON.stringify([...counter.storage.map]).includes("1.2.3"), "the address isn't kept");
+  // The next day it may again, and the address counts are gone.
+  counter.storage.map.set("day", { ...counter.storage.map.get("day"), day: "2020-01-01" });
+  await counter.usage("2020-01-01");
+  assert.deepEqual(counter.storage.map.get("day").by, {});
+  assert.equal((await create(ask, 100, "1.2.3.4")).status, 204);
+  assert.deepEqual(Object.keys(counter.storage.map.get("last")), ["day", "added", "grown", "refused"]);
+});
+
+test("an IPv6 home is one address", () => {
+  assert.equal(home("2a02:ff0:1:2:aaaa::1"), home("2a02:ff0:1:2:bbbb:1:2:3"));
+  assert.notEqual(home("2a02:ff0:1:2::1"), home("2a02:ff0:1:3::1"));
+  assert.equal(home("2a02::1"), "2a02:0:0:0");
+});
+
+test("a full server and a used-up day turn new setups away, but not those that sync already", async () => {
+  const { ask, env, counter } = server();
+  const etag = (await create(ask, 1)).headers.get("etag");
+  assert.equal((await relay.fetch(new Request("https://s.example/status"), env)).status, 200);
+  counter.storage.map.set("all", { boxes: 9, units: FULL });
+  assert.equal((await create(ask, 2)).status, 507);
+  assert.equal((await ask("GET", { id: id(2) })).status, 404);
+  const again = await ask("PUT", { id: id(1), body: "y", "if-match": etag });
+  assert.equal(again.status, 204);
+  assert.equal((await ask("PUT", { id: id(1), body: new Uint8Array(2 * UNIT), "if-match": again.headers.get("etag") })).status, 507);
+  assert.equal(await (await ask("GET", { id: id(1) })).text(), "y");
+  assert.equal((await relay.fetch(new Request("https://s.example/status"), env)).status, 503);
+
+  for (const used of [{ added: NEW_PER_DAY }, { grown: GROWTH_PER_DAY }]) {
+    const s = server();
+    await create(s.ask, 1);
+    s.counter.storage.map.set("day", { ...s.counter.storage.map.get("day"), ...used });
+    assert.equal((await create(s.ask, 2)).status, 503);
+  }
+});
+
+test("two devices starting at the same moment: one wins, and only it is counted", async () => {
+  const { ask, counter } = server();
+  const status = (await Promise.all([create(ask, 1), create(ask, 1)])).map((r) => r.status).sort();
+  assert.deepEqual(status, [204, 412]);
+  assert.deepEqual(held(counter), { boxes: 1, units: 1 });
+});
+
+test("when Cloudflare's own limit is used up, the app is told to come back later", async () => {
+  const { ask, env } = server();
+  env.BOXES.get = () => ({ fetch: async () => { throw new Error("Exceeded allowed rows written in Durable Objects free tier."); } });
+  assert.equal((await ask("GET")).status, 503);
 });
