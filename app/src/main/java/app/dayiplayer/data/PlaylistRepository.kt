@@ -1,6 +1,7 @@
 package app.dayiplayer.data
 
 import androidx.room.withTransaction
+import app.dayiplayer.core.match.ChannelCopies
 import app.dayiplayer.core.match.NameEditor
 import app.dayiplayer.core.xtream.XtreamAccount
 import app.dayiplayer.core.xtream.XtreamCredentials
@@ -211,6 +212,18 @@ class PlaylistRepository(
         for (p in db.playlists().all()) {
             renameAll(p, on)
             db.channels().setSeparatorsHidden(p.id, on, db.channels().nameRows(p.id).filter { NameEditor.isSeparator(it.originalName ?: it.name) }.map { it.id })
+        }
+    }
+
+    /**
+     * "Show HD, FHD and 4K copies as one channel": finds the copies among channels stored while it was off. Asked at each start
+     * too (nothing to do then), as the setting can also come from another device or a backup.
+     */
+    suspend fun findCopies() = withContext(Dispatchers.Default) {
+        for (p in db.playlists().all()) {
+            val rows = db.channels().withoutMergeKey(p.id).ifEmpty { null } ?: continue
+            val found = rows.map { r -> (r.originalName ?: r.name).let { Triple(r.id, ChannelCopies.key(it, r.groupName), ChannelCopies.quality(it)) } }
+            db.withTransaction { for ((id, key, quality) in found) db.channels().setMergeKey(id, key, quality) }
         }
     }
 

@@ -281,7 +281,7 @@ fun PlayerScreen() {
                 "option_quality", t("Quality"),
                 if (playback.videoHeight > 0) "${playback.videoWidth} × ${playback.videoHeight}" else t("Automatic"),
             ) { pick("option_quality", PickerKind.QUALITY) },
-            if (catchup == null && settings.repeatsAsSources) OptionItem("option_sources", t("Sources"), sourceCount.takeIf { it > 1 }?.let { tf("Link %d / %d", vm.currentLine(), it) } ?: tf("Link %d", vm.currentLine())) {
+            if (catchup == null && (settings.repeatsAsSources || settings.mergeQualities)) OptionItem("option_sources", t("Sources"), sourceCount.takeIf { it > 1 }?.let { tf("Link %d / %d", vm.currentLine(), it) } ?: tf("Link %d", vm.currentLine())) {
                 pick("option_sources", PickerKind.SOURCES)
             } else null,
             OptionItem("option_stats", t("Stats"), if (showStats) t("On") else t("Off")) { vm.lastOptionTag = "option_stats"; vm.toggleStats() },

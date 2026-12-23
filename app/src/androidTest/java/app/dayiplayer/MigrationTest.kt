@@ -20,6 +20,23 @@ class MigrationTest {
     @get:Rule
     val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), DayiPlayerDatabase::class.java)
 
+    /** v12 (0.9.75): channels stay; their HD, FHD and 4K copies are not looked for yet. */
+    @Test
+    fun channelsGainTheirCopiesKey() {
+        val v11 = "migration-v11-test.db"
+        helper.createDatabase(v11, 11).apply {
+            execSQL("INSERT INTO channel (id, playlistId, stableKey, number, name, streamUrl, sortIndex, syncStamp, hidden, addedAt, renamed) VALUES (1, 1, 'k', 1, 'A HD', 's', 1, 1, 0, 0, 0)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(v11, 12, true, Migrations.MIGRATION_11_12)
+        db.query("SELECT name, mergeKey, quality FROM channel").use { c ->
+            assertTrue(c.moveToFirst())
+            assertEquals("A HD", c.getString(0))
+            assertTrue(c.isNull(1))
+            assertEquals(1, c.getInt(2))
+        }
+    }
+
     /** v11 (0.9.5): channels gain request headers from the playlist, empty until the next sync. */
     @Test
     fun channelsGainRequestHeaders() {

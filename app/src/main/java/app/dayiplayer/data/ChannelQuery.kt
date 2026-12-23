@@ -63,14 +63,29 @@ object ChannelQuery {
     }
 
     /** [foldRepeats]: a channel listed several times shows once (its first row): the repeats carry the "#k" key suffix [app.dayiplayer.core.match.StableKeyAssigner] gives them. */
-    fun select(playlistId: Long, category: Category, sort: ChannelSort, columns: String = "c.*", includeHidden: Boolean = false, foldRepeats: Boolean = false, limit: Int? = null): SimpleSQLiteQuery {
+    /** [mergeCopies]: of a channel's HD, FHD and 4K copies in one group only the best shows ([app.dayiplayer.core.match.ChannelCopies]). */
+    fun select(
+        playlistId: Long, category: Category, sort: ChannelSort, columns: String = "c.*", includeHidden: Boolean = false, foldRepeats: Boolean = false,
+        limit: Int? = null, mergeCopies: Boolean = false,
+    ): SimpleSQLiteQuery {
         val p = parts(playlistId, category, sort, includeHidden)
-        val where = if (foldRepeats) "${p.where} AND $NOT_A_REPEAT" else p.where
+        val where = when {
+            // A 4K copy can itself be a "#k" repeat: only rows without copies go by their key then.
+            foldRepeats && mergeCopies -> "${p.where} AND $BEST_COPY AND (COALESCE(c.mergeKey, '') != '' OR $NOT_A_REPEAT)"
+            mergeCopies -> "${p.where} AND $BEST_COPY"
+            foldRepeats -> "${p.where} AND $NOT_A_REPEAT"
+            else -> p.where
+        }
         return SimpleSQLiteQuery("SELECT $columns FROM ${p.from} WHERE $where ORDER BY ${p.orderBy}${limit?.let { " LIMIT $it" }.orEmpty()}", p.args.toTypedArray())
     }
 
     // shortcut: up to 999 rows of one channel, far beyond any real multi-source list.
     private const val NOT_A_REPEAT = "NOT (c.stableKey GLOB '*#[0-9]' OR c.stableKey GLOB '*#[0-9][0-9]' OR c.stableKey GLOB '*#[0-9][0-9][0-9]')"
+
+    /** No visible copy of it is better, or as good and higher in the list. Hiding the best copy brings up the next. */
+    private const val BEST_COPY =
+        "(c.mergeKey IS NULL OR c.mergeKey = '' OR NOT EXISTS (SELECT 1 FROM channel b WHERE b.playlistId = c.playlistId AND b.mergeKey = c.mergeKey AND b.hidden = 0 " +
+            "AND (b.quality > c.quality OR (b.quality = c.quality AND (b.sortIndex < c.sortIndex OR (b.sortIndex = c.sortIndex AND b.id < c.id))))))"
 
     private fun fromFor(sort: ChannelSort) =
         if (sort == ChannelSort.MOST_WATCHED) "channel c LEFT JOIN history h ON h.playlistId = c.playlistId AND h.stableKey = c.stableKey" else "channel c"

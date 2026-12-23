@@ -26,12 +26,12 @@ object SeriesRecordings {
     }
 
     private const val US = "\u001F"
-    private const val AHEAD_MS = 2 * 24 * 3_600_000L
+    internal const val AHEAD_MS = 2 * 24 * 3_600_000L
 
     /** How an airing is named in Recordings: the show, then its episode when the guide gives one. */
     fun named(p: ProgrammeEntity): String = listOfNotNull(p.title, (p.episode ?: p.subtitle)?.takeIf { it.isNotBlank() }).joinToString(" · ")
 
-    private fun episodeOf(p: ProgrammeEntity) = (p.episode ?: p.subtitle)?.takeIf { it.isNotBlank() }
+    internal fun episodeOf(p: ProgrammeEntity) = (p.episode ?: p.subtitle)?.takeIf { it.isNotBlank() }
 
     /** The airings of [rule] among [programmes] to book now: still to come, not booked at that time (a cancelled one stays cancelled), and with skip-repeats, an episode not recorded before. */
     fun toBook(rule: Rule, programmes: List<ProgrammeEntity>, existing: List<RecordingEntity>, now: Long): List<ProgrammeEntity> {
@@ -50,7 +50,7 @@ object SeriesRecordings {
     private val booking = Mutex()
 
     /**
-     * Books every rule's coming airings: when Dayi Player opens, every hour while it is open, when a rule is added,
+     * Books every rule's coming airings, then what "Record by keyword" finds ([KeywordRecordings]): when Dayi Player opens, every hour while it is open, when a rule is added,
      * and after each background update ([app.dayiplayer.data.sync.SyncWorker]), so a TV nobody opens Dayi Player on keeps recording.
      */
     suspend fun bookDue(context: Context, now: Long = System.currentTimeMillis()) = booking.withLock {
@@ -65,5 +65,6 @@ object SeriesRecordings {
             val existing = graph.db.recordings().forChannel(rule.playlistId, rule.stableKey)
             for (p in toBook(rule, programmes, existing, now)) Recordings.schedule(context, channel, named(p), p.startMs, p.stopMs + Recordings.lateMs(s))
         }
+        KeywordRecordings.book(context, s, now)
     }
 }
