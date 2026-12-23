@@ -68,9 +68,9 @@ fun RecordingsScreen() {
     // Record by keyword: typing the words, then what they find, then the rule; null: the list.
     var asking by remember { mutableStateOf<Asking?>(null) }
     val add = remember { FocusRequester() }
-    var closed by remember { mutableStateOf(false) }
-    LaunchedEffect(recordings.isNotEmpty()) { if (asking == null && !closed) focusSoon(first) }
-    LaunchedEffect(asking) { if (asking != null) closed = true else if (closed) { focusSoon(add); closed = false } }
+    var asked by remember { mutableStateOf(false) }
+    LaunchedEffect(recordings.isNotEmpty()) { if (asking == null && (!asked || recordings.isEmpty())) focusSoon(first) } // not onto what a keyword just booked
+    LaunchedEffect(asking) { if (asking != null) asked = true else if (asked) focusSoon(add) }
     LaunchedEffect(Unit) { runCatching { Recordings.reconcile(context) } } // entries left "recording" by a killed app
 
     fun play(r: RecordingEntity) {

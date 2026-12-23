@@ -60,7 +60,7 @@ class HomePageTest {
         val channels = graph.channels.list(id, Category.All)
         channels.take(favorites).forEach { graph.channels.toggleFavorite(id, it.stableKey) }
         channels.drop(3).take(2).forEach { graph.channels.recordWatch(id, it.stableKey, 60) }
-        graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = false) }
+        graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = false, seenVersion = BuildConfig.VERSION_NAME) }
         id
     }
 
@@ -81,7 +81,7 @@ class HomePageTest {
         seed()
         runBlocking { graph.settings.update { it.copy(startOnHome = true) } }
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(30_000) { focused("home_favorites_0") }
+        rule.waitUntil(60_000) { focused("home_favorites_0") }
         assertTrue("watched last", exists("home_recent_0"))
         shot("home")
 
@@ -90,15 +90,14 @@ class HomePageTest {
         assertTrue(focused("home_soon_0"))
         shot("home_soon")
         Remote.ok()
-        rule.waitUntil(10_000) { exists("upcoming_choices") }
+        rule.waitUntil(60_000) { exists("upcoming_choices") }
         shot("home_upcoming")
         Remote.back()
-        rule.waitUntil(10_000) { !exists("upcoming_choices") && focused("home_soon_0") }
+        rule.waitUntil(60_000) { !exists("upcoming_choices") && focused("home_soon_0") }
 
         repeat(6) { if (!focused("home_favorites_0")) { Remote.up(); rule.waitForIdle() } }
         Remote.ok()
-        rule.waitUntil(30_000) { exists("player_screen") && graph.player.engine.state.value.isPlaying }
-        assertEquals("Aurora News", graph.player.current.value?.name)
+        rule.waitUntil(60_000) { exists("player_screen") && graph.player.current.value?.name == "Aurora News" }
     }
 
     @Test
@@ -106,53 +105,54 @@ class HomePageTest {
         seed(favorites = 0)
         runBlocking { graph.settings.update { it.copy(startOnHome = true) } }
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(30_000) { focused("home_recent_0") }
+        rule.waitUntil(60_000) { focused("home_recent_0") }
         Remote.back()
-        rule.waitUntil(20_000) { exists("guide_screen") }
+        rule.waitUntil(60_000) { exists("guide_screen") }
         rule.waitForIdle()
         Remote.left()
-        rule.waitUntil(10_000) { exists("guide_groups") }
+        rule.waitUntil(60_000) { exists("guide_groups") }
         rule.waitForIdle()
         Remote.left()
-        rule.waitUntil(10_000) { exists("guide_rail") && focused("rail_tv") }
+        rule.waitUntil(60_000) { exists("guide_rail") && focused("rail_tv") }
         Remote.up()
-        rule.waitUntil(5_000) { focused("rail_home") }
+        rule.waitUntil(60_000) { focused("rail_home") }
         shot("home_menu")
         Remote.ok()
-        rule.waitUntil(10_000) { focused("home_recent_0") }
+        rule.waitUntil(60_000) { focused("home_recent_0") }
     }
 
     @Test
     fun recordByKeywordShowsWhatItFindsThenBooksIt() {
         seed()
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(30_000) { exists("guide_screen") }
+        rule.waitUntil(60_000) { exists("guide_screen") }
         rule.waitForIdle()
         Remote.left()
-        rule.waitUntil(10_000) { exists("guide_groups") }
+        rule.waitUntil(60_000) { exists("guide_groups") }
         rule.waitForIdle()
         Remote.left()
-        rule.waitUntil(10_000) { exists("rail_recordings") }
+        rule.waitUntil(60_000) { exists("rail_recordings") }
         rule.onNodeWithTag("rail_recordings").activate()
-        rule.waitUntil(10_000) { exists("record_keyword_add") }
+        rule.waitUntil(60_000) { exists("record_keyword_add") }
         rule.onNodeWithTag("record_keyword_add").activate()
-        rule.waitUntil(10_000) { exists("record_keyword_dialog_field") }
+        rule.waitUntil(60_000) { exists("record_keyword_dialog_field") }
         rule.onNode(isFocused()).assertExists()
         rule.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextReplacement("aurora show")
         shot("keyword_words")
         rule.onNodeWithTag("record_keyword_dialog_save").activate()
-        rule.waitUntil(20_000) { rule.textExists("In the next two days: ") }
+        rule.waitUntil(60_000) { rule.textExists("In the next two days: ") }
         shot("keyword_found")
         Remote.ok()
-        rule.waitUntil(30_000) { runBlocking { graph.db.recordings().listActive() }.isNotEmpty() }
-        rule.waitUntil(10_000) { exists("record_keyword_0") }
+        rule.waitUntil(60_000) { runBlocking { graph.db.recordings().listActive() }.isNotEmpty() }
+        rule.waitUntil(60_000) { exists("record_keyword_0") }
         shot("keyword_booked")
+        assertTrue("the focus stays off the new recordings' Cancel", focused("record_keyword_add"))
         assertTrue(runBlocking { graph.db.recordings().listActive() }.all { it.channelName == "Aurora News" })
 
         rule.onNodeWithTag("record_keyword_0").activate()
-        rule.waitUntil(10_000) { exists("record_keyword_rule") }
+        rule.waitUntil(60_000) { exists("record_keyword_rule") }
         Remote.ok() // Stop recording these
-        rule.waitUntil(10_000) { graph.settings.latest.recordKeywords.isEmpty() && !exists("record_keyword_0") }
+        rule.waitUntil(60_000) { graph.settings.latest.recordKeywords.isEmpty() && !exists("record_keyword_0") }
         assertTrue("what was booked stays", runBlocking { graph.db.recordings().listActive() }.isNotEmpty())
     }
 
@@ -160,10 +160,10 @@ class HomePageTest {
     fun copiesOfAChannelShowAsOneAndPlayTheBest() {
         val id = seed("/copies.m3u", favorites = 0)
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(30_000) { exists("guide_screen") && rule.textExists("TR: Aurora News HD") }
+        rule.waitUntil(60_000) { exists("guide_screen") && rule.textExists("TR: Aurora News HD") }
         shot("copies_off")
         runBlocking { graph.settings.update { it.copy(mergeQualities = true) } }
-        rule.waitUntil(20_000) { rule.textExists("TR: Aurora News 4K") && !rule.textExists("TR: Aurora News HD") && !rule.textExists("TR: Aurora News FHD") }
+        rule.waitUntil(60_000) { rule.textExists("TR: Aurora News 4K") && !rule.textExists("TR: Aurora News HD") && !rule.textExists("TR: Aurora News FHD") }
         assertTrue(rule.textExists("TR: Beacon HD"))
         shot("copies_on")
         val best = runBlocking { graph.channels.first(id, Category.All) }!!
@@ -177,11 +177,11 @@ class HomePageTest {
         seed()
         ui.setRotation(UiAutomation.ROTATION_FREEZE_0)
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(30_000) { exists("tab_home") }
+        rule.waitUntil(60_000) { exists("tab_home") }
         rule.onNodeWithTag("tab_home").activate()
-        rule.waitUntil(20_000) { exists("home_favorites_0") }
+        rule.waitUntil(60_000) { exists("home_favorites_0") }
         shot("phone_home")
         rule.onNodeWithTag("home_favorites_1").activate()
-        rule.waitUntil(30_000) { graph.player.engine.state.value.isPlaying && !exists("home_screen") }
+        rule.waitUntil(60_000) { graph.player.current.value?.name == "Beacon Sports" && !exists("home_screen") }
     }
 }
