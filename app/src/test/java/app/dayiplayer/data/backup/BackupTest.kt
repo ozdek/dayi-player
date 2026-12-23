@@ -185,9 +185,9 @@ class BackupTest {
             override suspend fun write(json: String) { this.json = json }
         }
         val bases = object : SyncBases {
-            val m = HashMap<String, Pair<String?, String?>>()
-            override suspend fun get(storeId: String) = m[storeId] ?: (null to null)
-            override suspend fun set(storeId: String, local: String?, remote: String?) { m[storeId] = local to remote }
+            val m = HashMap<String, String>()
+            override suspend fun get(storeId: String) = m[storeId]
+            override suspend fun set(storeId: String, state: String) { m[storeId] = state }
         }
         val engine = SyncEngine(side, bases)
         assertEquals(SyncResult.SENT, engine.sync(store))
@@ -209,6 +209,116 @@ class BackupTest {
         Backup(target, newSettings(), "1").applySync(Backup(source, newSettings(), "1").snapshot()) { reloaded += it }
         assertEquals(listOf(pid), reloaded)
         assertEquals(listOf("Theirs"), target.playlists().all().map { it.name })
+    }
+
+    /** A device's real database and settings, syncing with [store]. */
+    private inner class Synced(val db: DayiPlayerDatabase, val settings: SettingsStore, store: SyncStore) {
+        val loaded = ArrayList<Long>()
+        private val backup = Backup(db, settings, "1")
+        private val engine = SyncEngine(
+            object : SyncSide {
+                override suspend fun snapshot() = backup.snapshot()
+                override suspend fun apply(json: String) = backup.applySync(json) { id -> loaded += id; if (db.channels().count(id) == 0) db.channels().insertAll(channels(id)) }
+                override suspend fun isEmpty() = db.playlists().all().isEmpty()
+                override suspend fun absent(channels: Set<Pair<Long, String>>) = backup.absent(channels)
+            },
+            object : SyncBases {
+                var state: String? = null
+                override suspend fun get(storeId: String) = state
+                override suspend fun set(storeId: String, state: String) { this.state = state }
+            },
+        )
+        val sync: suspend () -> SyncResult = { engine.sync(store, onFailure = { throw it }) }
+    }
+
+    private class MemoryStore : SyncStore {
+        override val id = "mem"
+        var json: String? = null
+        override suspend fun read() = json
+        override suspend fun write(json: String) { this.json = json }
+    }
+
+    /** Two real databases: both change things between syncs, with a profile each, and both end up with everything. */
+    @Test
+    fun twoDevicesThatBothChangedEndUpAlike() = runBlocking {
+        val store = MemoryStore()
+        val tv = Synced(source, newSettings(), store)
+        val phone = Synced(target, newSettings(), store)
+        val pid = source.playlists().insert(PlaylistEntity(name = "My IPTV", type = PlaylistType.M3U_URL, url = "http://x/list.m3u"))
+        source.channels().insertAll(channels(pid))
+        source.favorites().toggle(pid, "A", nowMs = 5)
+        tv.settings.update { it.copy(activePlaylistId = pid, zoomPercent = 110) }
+        assertEquals(SyncResult.SENT, tv.sync())
+        assertEquals(SyncResult.RECEIVED, phone.sync())
+        assertEquals("a new device loads the playlist", listOf(pid), phone.loaded)
+
+        source.history().record(pid, "A", nowMs = 10, watchedSec = 60)
+        source.channels().setHidden(pid, listOf("A"), true)
+        target.history().record(pid, "B", nowMs = 20, watchedSec = 60)
+        target.channels().setName(target.channels().byKey(pid, "A")!!.id, "Mine", renamed = true)
+        target.favorites().toggle(pid, "A", nowMs = 6) // off
+        // Both add a playlist, and both databases give it the same number.
+        val tvs = source.playlists().insert(PlaylistEntity(name = "TV's", type = PlaylistType.M3U_URL, url = "http://x/tv.m3u"))
+        val phones = target.playlists().insert(PlaylistEntity(name = "Phone's", type = PlaylistType.M3U_URL, url = "http://x/phone.m3u"))
+        assertEquals(tvs, phones)
+        source.channels().insertAll(channels(tvs)); target.channels().insertAll(channels(phones))
+        source.favorites().toggle(tvs, "B", nowMs = 7); target.channels().setHidden(phones, listOf("B"), true)
+
+        assertEquals(SyncResult.SENT, tv.sync())
+        assertEquals(SyncResult.MERGED, phone.sync())
+        assertEquals(SyncResult.RECEIVED, tv.sync())
+        assertEquals(SyncResult.IN_SYNC, phone.sync())
+        assertEquals(SyncResult.IN_SYNC, tv.sync())
+
+        for (d in listOf(tv, phone)) {
+            val id = d.db.playlists().all().associate { it.url!!.substringAfterLast('/') to it.id }
+            assertEquals(setOf("list.m3u", "tv.m3u", "phone.m3u"), id.keys)
+            assertEquals(setOf("A", "B"), d.db.history().run { listOf("A", "B").filter { k -> entry(pid, k) != null } }.toSet())
+            val a = d.db.channels().byKey(pid, "A")!!
+            assertTrue("hidden on the TV, renamed on the phone", a.hidden && a.renamed && a.name == "Mine")
+            assertEquals("the favourite taken off stays off", emptySet<String>(), d.db.favorites().observeKeys(pid).first().toSet())
+            assertEquals(setOf("B"), d.db.favorites().observeKeys(id.getValue("tv.m3u")).first().toSet())
+            assertTrue(d.db.channels().byKey(id.getValue("phone.m3u"), "B")!!.hidden)
+            assertTrue(!d.db.channels().byKey(id.getValue("tv.m3u"), "B")!!.hidden)
+        }
+        assertEquals("only the other's new playlist loads", 1, tv.loaded.size)
+        assertEquals(2, phone.loaded.size)
+
+        // A channel shown again and a playlist removed reach the other device too.
+        source.channels().setHidden(pid, listOf("A"), false)
+        source.playlists().delete(tvs); source.favorites().clear(tvs); source.channels().deleteAll(tvs)
+        tv.sync()
+        assertEquals(SyncResult.RECEIVED, phone.sync())
+        val a = target.channels().byKey(pid, "A")!!
+        assertTrue(!a.hidden && a.name == "Mine")
+        assertEquals(setOf("list.m3u", "phone.m3u"), target.playlists().all().map { it.url!!.substringAfterLast('/') }.toSet())
+    }
+
+    /** The TV on Ali's profile, the phone on Ayşe's: each keeps their own favourites in front, and has the other's behind. */
+    @Test
+    fun aSyncKeepsEachDeviceOnItsOwnProfile() = runBlocking {
+        val store = MemoryStore()
+        val tv = Synced(source, newSettings(), store)
+        val phone = Synced(target, newSettings(), store)
+        val pid = source.playlists().insert(PlaylistEntity(name = "My IPTV", type = PlaylistType.M3U_URL, url = "http://x/list.m3u"))
+        source.channels().insertAll(channels(pid))
+        source.favorites().toggle(pid, "A", nowMs = 5)
+        val people = app.dayiplayer.data.Profiles(source, tv.settings)
+        val ali = people.enable("Ali")
+        val ayse = people.add("Ayşe", kids = false, allowed = emptySet())
+        tv.sync(); phone.sync()
+        assertEquals("a new device starts on the first profile", ali, phone.settings.settings.first().activeProfileId)
+        assertEquals(setOf("A"), target.favorites().observeKeys(pid).first().toSet())
+
+        val onPhone = app.dayiplayer.data.Profiles(target, phone.settings)
+        onPhone.switchTo(ayse)
+        target.favorites().toggle(pid, "B", nowMs = 6)
+        phone.sync(); tv.sync()
+        assertEquals("the TV is still Ali's", ali to setOf("A"), tv.settings.settings.first().activeProfileId to source.favorites().observeKeys(pid).first().toSet())
+        assertEquals("the phone Ayşe's", ayse to setOf("B"), phone.settings.settings.first().activeProfileId to target.favorites().observeKeys(pid).first().toSet())
+        people.switchTo(ayse)
+        assertEquals(setOf("B"), source.favorites().observeKeys(pid).first().toSet())
+        assertEquals(SyncResult.IN_SYNC, tv.sync())
     }
 
     /** One app under three names (Dayi Player on GitHub, TVphile on Google Play, Couchwave TV before): each one's backup restores in the other. */

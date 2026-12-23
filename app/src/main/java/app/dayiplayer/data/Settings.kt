@@ -607,10 +607,13 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
     suspend fun exportRaw(): Map<String, Any> = store.data.first().asMap().mapKeys { it.key.name }
 
     /** Replaces all settings with [values] (a restored backup). */
+    suspend fun importRaw(values: Map<String, Any>) = changeRaw(values) { false }
+
+    /** Replaces all settings with [values] but those [keep] says (a synced setup leaves this device's own). */
     @Suppress("UNCHECKED_CAST")
-    suspend fun importRaw(values: Map<String, Any>) {
+    suspend fun changeRaw(values: Map<String, Any>, keep: (String) -> Boolean) {
         store.edit { p ->
-            p.clear()
+            for (k in p.asMap().keys.toList()) if (k.name !in values && !keep(k.name)) p.remove(k)
             for ((k, v) in values) {
                 when (v) {
                     is Boolean -> p[androidx.datastore.preferences.core.booleanPreferencesKey(k)] = v
@@ -1213,11 +1216,17 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SYNC_LAST_RESULT = stringPreferencesKey("sync_last_result")
         /** Settings this device keeps to itself: never in a backup or a synced setup. */
         fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version" || key == "ai_key" // the AI key costs money if it leaks
-        /** Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade step. */
+        /**
+         * Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade
+         * step, and what suits its hardware and screen (a TV box's decoder is no use to a phone).
+         */
         fun syncLocal(key: String) = deviceOnly(key) || key in SYNC_LOCAL
         private val SYNC_LOCAL = setOf(
             "last_channel_key", "last_channel_playlist", "last_group", "active_profile", "recording_folder", "logo_folder",
             "defaults_version", "skipped_update",
+            "buffer_preset", "prefer_software_decoder", "prefer_software_audio", "player_engine", "tunneling", "match_refresh_rate",
+            "video_texture_view", "compat_video", "audio_passthrough", "prefer_surround", "stereo_upmix", "stereo_upmix_mode",
+            "rear_speaker_percent", "audio_offset_ms", "font_size", "guide_font_size", "auto_start_on_boot",
         )
         private val SKIPPED_UPDATE = stringPreferencesKey("skipped_update")
         private val SEEN_VERSION = stringPreferencesKey("seen_version")

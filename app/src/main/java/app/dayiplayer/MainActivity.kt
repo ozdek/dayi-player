@@ -242,7 +242,7 @@ class DayiPlayerActivity : ComponentActivity() {
         // Free the provider connection (many accounts allow only one) whenever the app leaves the screen,
         // unless "Keep playing in the background" goes on with it.
         if (!isChangingConfigurations && !playingInBackground) graph.player.onAppHidden()
-        if (!isChangingConfigurations) graph.deviceSync.auto()
+        if (!isChangingConfigurations) graph.deviceSync.auto(leaving = true)
         // A new app icon picked in Settings: switched once Dayi Player itself leaves the screen (see AppIcons). Not while a
         // file picker, an external player or the installer runs in Dayi Player's task: switching closes the task with them.
         // The pending check first: it is a local read, while asking the system about the task can wait on it.

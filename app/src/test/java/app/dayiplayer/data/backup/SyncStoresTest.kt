@@ -38,6 +38,18 @@ class SyncStoresTest {
         assertEquals("PUT" to """{"a":1}""", put.method to put.body.readUtf8())
     }
 
+    /** Two devices syncing at once: the second one's write is refused, and it merges with what the first one wrote. */
+    @Test
+    fun webDavDoesNotOverwriteWhatAnotherDeviceJustWrote() = runBlocking {
+        val store = WebDavStore(http, server.url("/dav").toString(), "amit", "pw")
+        server.enqueue(MockResponse().setHeader("ETag", "\"v1\"").setBody("{}"))
+        store.read()
+        server.enqueue(MockResponse().setResponseCode(412))
+        assertTrue(runCatching { store.write("{}") }.exceptionOrNull() is SyncStoreChanged)
+        server.takeRequest()
+        assertEquals("\"v1\"", server.takeRequest().getHeader("If-Match"))
+    }
+
     @Test
     fun webDavRefusingTheLoginIsAFailureNotAnEmptyFolder() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(401))
