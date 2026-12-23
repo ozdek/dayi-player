@@ -64,7 +64,7 @@ internal fun AboutSection() {
         var logNote by remember { mutableStateOf<String?>(null) }
         NavRow(
             t("Send logs"), { scope.launch { if (!app.dayiplayer.data.Logs.share(context)) logNote = t("No app on this device can receive the log.") } }, tag = "about_send_logs",
-            caption = logNote ?: t("Shares Dayi Player's recent log as a text file for a bug report. Links are cut down to their server name and logins are taken out."),
+            caption = logNote ?: t("Shares Dayı Player's recent log as a text file for a bug report. Links are cut down to their server name and logins are taken out."),
         )
         // Owner (4 Dec 2026): a report straight to the developer, also from a TV with no app to share to (GitHub #31).
         if (app.dayiplayer.data.Reports.available) {
@@ -72,17 +72,17 @@ internal fun AboutSection() {
             val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
             NavRow(
                 t("Send a report to the developer"), { reporting = true }, tag = "about_send_report",
-                caption = t("Sends what Dayi Player did lately (what played, errors), the Dayi Player version and the device model to the developer. Logins and links are taken out."),
+                caption = t("Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out."),
             )
             ToggleRow(
                 t("Send crash and problem reports automatically"), settings.autoCrashReports,
                 { scope.launch { graph.settings.update { it.copy(autoCrashReports = !it.autoCrashReports) } } }, tag = "setting_auto_crash_reports",
-                caption = t("On by default: when Dayi Player closes unexpectedly or notices a problem of its own, a report goes to the developer by itself (what played, errors, the app and device model; logins and links are taken out). Turn it off here at any time."),
+                caption = t("On by default: when Dayı Player closes unexpectedly or notices a problem of its own, a report goes to the developer by itself (what played, errors, the app and device model; logins and links are taken out). Turn it off here at any time."),
             )
             ToggleRow(
                 t("Count me in the daily user number"), settings.dailyCount,
                 { scope.launch { graph.settings.update { it.copy(dailyCount = !it.dailyCount) } } }, tag = "setting_daily_count",
-                caption = t("On by default. While on, Dayi Player tells the developer once a day that it is in use: a random number made on this device and the Dayi Player version, nothing else. It is not linked to you or your device, and your address is not kept."),
+                caption = t("On by default. While on, Dayı Player tells the developer once a day that it is in use: a random number made on this device and the Dayı Player version, nothing else. It is not linked to you or your device, and your address is not kept."),
             )
         }
         // Google Play builds: no donation links in the app (Play's payments policy), and the privacy policy linked.
@@ -90,10 +90,10 @@ internal fun AboutSection() {
         PrivacyRow()
         Heading(t("Legal"))
         Column(Modifier.fillMaxWidth().reachableByRemote().background(Tokens.Cell, AboutPanel).padding(horizontal = 20.dp, vertical = 18.dp).testTag("about_legal"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            LegalText(t("Dayi Player is a player only. It does not provide, host or store any channels, playlists or streams."))
+            LegalText(t("Dayı Player is a player only. It does not provide, host or store any channels, playlists or streams."))
             LegalText(t("You add your own subscription from your own provider, and you are responsible for having the right to watch it."))
             // Not in the Play build: naming another app there invites a trademark flag, and the lines above already say it.
-            if (!BuildConfig.PLAY) LegalText(t("Dayi Player is an independent project. It is not affiliated with TiviMate or any IPTV provider, and contains none of their code, images or text."))
+            if (!BuildConfig.PLAY) LegalText(t("Dayı Player is an independent project. It is not affiliated with TiviMate or any IPTV provider, and contains none of their code, images or text."))
             LegalText(t("No accounts, no ads and no tracking: your logins stay on this device."))
             Text(t("Licence: GNU GPL v3.0"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))
             LegalText(
@@ -147,7 +147,7 @@ private fun AboutHero() {
                         style = TextStyle(color = Tokens.Cyan, fontSize = 14.sp, fontWeight = FontWeight.Bold),
                     )
                 }
-                Text(t("A player for your own IPTV playlists. Dayi Player doesn't provide any channels or content."), style = TextStyle(color = Tokens.TextSecondary, fontSize = 14.sp, lineHeight = 20.sp))
+                Text(t("A player for your own IPTV playlists. Dayı Player doesn't provide any channels or content."), style = TextStyle(color = Tokens.TextSecondary, fontSize = 14.sp, lineHeight = 20.sp))
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.Background))
@@ -246,7 +246,7 @@ private fun ReportDialog(onClose: () -> Unit) {
             // The owner (7 Dec 2026): reports came in anonymous and couldn't be answered. Only if the viewer fills it in.
             TvTextField(t("How can I reach you? (optional: an email, or a Reddit or GitHub name)"), contact, { contact = it }, Modifier.fillMaxWidth(), tag = "report_contact", keyboardType = androidx.compose.ui.text.input.KeyboardType.Email)
         }
-        Caption(status ?: t("Sends what Dayi Player did lately (what played, errors), the Dayi Player version and the device model to the developer. Logins and links are taken out."))
+        Caption(status ?: t("Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out."))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (!sent) ActionButton(if (busy) t("Sending…") else t("Send"), {
                 if (busy) return@ActionButton

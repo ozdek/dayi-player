@@ -64,7 +64,7 @@ object Reports {
         if (!available || !pingDue(context.filesDir, now)) return
         // The first ping of an install (or of an update that brought this): a short notice, once; it can be turned off in Settings → About.
         if (!java.io.File(context.filesDir, INSTALL_ID).exists()) withContext(Dispatchers.Main) {
-            runCatching { android.widget.Toast.makeText(context, app.dayiplayer.ui.I18n.t("Dayi Player counts anonymous daily use. Turn it off in Settings → About."), android.widget.Toast.LENGTH_LONG).show() }
+            runCatching { android.widget.Toast.makeText(context, app.dayiplayer.ui.I18n.t("Dayı Player counts anonymous daily use. Turn it off in Settings → About."), android.widget.Toast.LENGTH_LONG).show() }
         }
         pingSent(context.filesDir, now) // before sending: a failing relay isn't asked again and again
         runCatching { ping(http, relay, installId(context.filesDir), BuildConfig.VERSION_NAME) }

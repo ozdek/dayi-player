@@ -21,7 +21,7 @@ data class BackupFile(val name: String, val uri: Uri, val modifiedMs: Long)
  * lists only the files this install wrote; older ones are opened with "Choose a file…" (system picker).
  */
 object BackupFiles {
-    private val FOLDER = app.dayiplayer.APP_NAME
+    private val FOLDER = app.dayiplayer.APP_PLAIN_NAME
     /** This build's backups first, then those of the app's other names (Android 9 and older let one app read another's). */
     private val FOLDERS = (listOf(FOLDER) + app.dayiplayer.APP_NAMES).distinct()
     private val PREFIXES = FOLDERS.map { it.lowercase() + "-backup-" }
@@ -44,7 +44,7 @@ object BackupFiles {
             try {
                 saveInDocuments(context, name, json).also { app.dayiplayer.data.EventLog.note("Backup", "Download refused (${e.message}); saved in Documents") }
             } catch (e2: Exception) {
-                app.dayiplayer.data.EventLog.note("Backup", "Download and Documents refused (${e.message}; ${e2.message}); saved in Dayi Player's own folder")
+                app.dayiplayer.data.EventLog.note("Backup", "Download and Documents refused (${e.message}; ${e2.message}); saved in Dayı Player's own folder")
                 File(ownFolder(context).apply { mkdirs() }, name).writeText(json)
                 if (context.getExternalFilesDir(null) != null) "Android/data/${context.packageName}/files/$FOLDER/$name" else name
             }

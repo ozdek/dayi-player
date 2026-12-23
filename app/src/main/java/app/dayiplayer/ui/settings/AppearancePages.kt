@@ -66,7 +66,7 @@ private fun AppIconPicker() {
             }
         }
     }
-    if (picked != shown) Caption(t("The new icon appears after you leave Dayi Player."))
+    if (picked != shown) Caption(t("The new icon appears after you leave Dayı Player."))
 }
 
 /** Appearance → Theme and colours: how the whole app looks. */

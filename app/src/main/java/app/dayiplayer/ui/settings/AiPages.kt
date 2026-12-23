@@ -90,7 +90,7 @@ internal fun AiSection() {
     }
 
     SectionColumn {
-        Caption(t("Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account."))
+        Caption(t("Ask Dayı Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account."))
         ValueRow(t("AI service"), service.label, "setting_ai_service") { pickingService = true }
         if (service != app.dayiplayer.data.ai.AiService.OFF) {
             TvTextField(
@@ -121,8 +121,8 @@ internal fun AiSection() {
                 { scope.launch { graph.settings.update { it.copy(aiChangesSettings = !it.aiChangesSettings) } } },
                 tag = "setting_ai_changes", caption = t("Each change shows Undo. Off: it only says where a setting is."),
             )
-            NavRow(t("Talk to Dayi Player now"), { scope.launch { save(); nav.push(Screen.Assistant) } }, tag = "setting_ai_open")
-            Caption(t("What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups."))
+            NavRow(t("Talk to Dayı Player now"), { scope.launch { save(); nav.push(Screen.Assistant) } }, tag = "setting_ai_open")
+            Caption(t("What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayı Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups."))
         }
     }
     if (pickingService) {
@@ -184,7 +184,7 @@ internal fun ApiKeysSection() {
     var checking by remember { mutableStateOf(false) }
     var guide by remember { mutableStateOf(false) }
     SectionColumn {
-        Caption(t("Optional. With your own free keys, Movies & Series add IMDb and Rotten Tomatoes ratings, cast, Top 10 today, Because you watched and subtitles from the internet. Without keys, Dayi Player shows what your provider sends."))
+        Caption(t("Optional. With your own free keys, Movies & Series add IMDb and Rotten Tomatoes ratings, cast, Top 10 today, Because you watched and subtitles from the internet. Without keys, Dayı Player shows what your provider sends."))
         NavRow(if (guide) t("Hide the guide") else t("How to get the keys"), { guide = !guide }, tag = "apikeys_guide")
         if (guide) ApiKeysGuide()
         // Long keys are easier to paste on a phone.
@@ -253,6 +253,6 @@ private fun ApiKeysGuide() {
         Text(t("1. Create a free account on opensubtitles.com."), style = step)
         Text(t("2. Open opensubtitles.com/consumers, add a consumer (any name) and copy its API key into OpenSubtitles here."), style = step)
         Text(t("3. A free key allows a few subtitle downloads a day."), style = step)
-        Caption(t("To look titles up, Dayi Player sends their names to these services. Your playlist, logins and viewing history stay on this device."))
+        Caption(t("To look titles up, Dayı Player sends their names to these services. Your playlist, logins and viewing history stay on this device."))
     }
 }

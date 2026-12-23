@@ -563,7 +563,7 @@ class Assistant internal constructor(
                 "sleep_timer" -> {
                     val minutes = value.filter(Char::isDigit).toIntOrNull()?.takeIf { it > 0 }
                     graph.player.setSleepTimer(minutes)
-                    if (minutes == null) "Sleep timer off." else app.dayiplayer.branded("Dayi Player stops playing in $minutes minutes.")
+                    if (minutes == null) "Sleep timer off." else app.dayiplayer.branded("Dayı Player stops playing in $minutes minutes.")
                 }
                 "seek" -> {
                     val seconds = value.replace("+", "").trim().toDoubleOrNull() ?: return@withContext "Say how many seconds (negative to go back)."
@@ -898,7 +898,7 @@ class Assistant internal constructor(
     /** A report to the developer (Settings → About sends the same): the viewer's words, Dayi Player's log, versions and device. */
     private suspend fun sendReport(whatHappened: String, effects: MutableList<Effect>): String {
         if (!app.dayiplayer.data.Reports.available) return "Reports can't be sent from this version: the viewer can use Settings › About and help › Send logs."
-        val n = app.dayiplayer.data.Reports.send(context, graph.http, "report", "[Ask Dayi Player] " + whatHappened.trim().take(1_000))
+        val n = app.dayiplayer.data.Reports.send(context, graph.http, "report", "[Ask Dayı Player] " + whatHappened.trim().take(1_000))
         effects += Effect.ReportSent(n)
         return "Sent as report number $n. Tell the viewer the number, so they can mention it when they write about the problem."
     }
@@ -963,7 +963,7 @@ class Assistant internal constructor(
         internal val TOOLS: List<AiTool> = listOf(
             tool("search", "Find channels, programmes (on now, later this week, and in the archive) and films or series by name. Use it before playing, recording or reminding.", "query" to "string:Words to look for: a channel, programme, team, film or series name"),
             tool("whats_on", "What is on. With channel_id: that channel's programmes from earlier today (if it has an archive) to tomorrow. Without: what's on now on the viewer's favourite channels (or the first channels).", "channel_id" to "integer?:A channel_id from search"),
-            tool("play", "Play a channel live (by channel_id, or by its number); with start_ms of a programme that has ended and can_replay, play that programme from the archive. Dayi Player then shows it fullscreen.", "channel_id" to "integer?:The channel_id", "number" to "integer?:The channel's number in the list", "start_ms" to "integer?:start_ms of an archive programme"),
+            tool("play", "Play a channel live (by channel_id, or by its number); with start_ms of a programme that has ended and can_replay, play that programme from the archive. Dayı Player then shows it fullscreen.", "channel_id" to "integer?:The channel_id", "number" to "integer?:The channel's number in the list", "start_ms" to "integer?:start_ms of an archive programme"),
             tool("previous_channel", "Go back to the channel watched before this one."),
             tool("favourite", "Add a channel to Favorites, or take it out.", "channel_id" to "integer:The channel_id", "add" to "boolean:true to add, false to remove"),
             tool("groups", "Without group: the playlist's groups with their channel counts. With group: that group's channels and what's on them.", "group" to "string?:A group name"),
@@ -988,12 +988,12 @@ class Assistant internal constructor(
             tool("playlists", "The viewer's playlists (which is active), and for Xtream accounts when they expire and how many connections are in use."),
             tool("switch_playlist", "Make another playlist the active one.", "playlist_id" to "integer:A playlist_id from playlists"),
             tool("refresh", "Update the playlists (and their guides), or only the TV guide, now.", "what" to "enum:playlists,guide:What to update"),
-            tool("app_info", "Dayi Player's version and whether a newer one is out."),
-            tool("open_screen", "Open one of Dayi Player's screens; who_is_watching asks which profile is watching.", "screen" to "enum:guide,search,sports,radar,movies_series,recordings,settings,multi_view,fullscreen,who_is_watching:Which screen"),
+            tool("app_info", "Dayı Player's version and whether a newer one is out."),
+            tool("open_screen", "Open one of Dayı Player's screens; who_is_watching asks which profile is watching.", "screen" to "enum:guide,search,sports,radar,movies_series,recordings,settings,multi_view,fullscreen,who_is_watching:Which screen"),
             tool("change_setting", "Change a setting from the settings list. value: on or off for switches, else one of its choices.", "id" to "string:The setting's id", "value" to "string:The new value"),
             tool("setting_details", "What a setting does, its current value and choices. It also gives the viewer an Open it button for that setting, so use it when explaining where something is.", "id" to "string:The setting's id"),
-            tool("playback_check", "What is playing now and Dayi Player's recent player and playlist log, to explain why a channel won't play, stops or stutters."),
-            tool("send_report", "Send a report to Dayi Player's developer: the viewer's description and Dayi Player's recent log. Only when the viewer asks for a report to be sent.", "what_happened" to "string:What the viewer says happened, and what you found, in a few sentences"),
+            tool("playback_check", "What is playing now and Dayı Player's recent player and playlist log, to explain why a channel won't play, stops or stutters."),
+            tool("send_report", "Send a report to Dayı Player's developer: the viewer's description and Dayı Player's recent log. Only when the viewer asks for a report to be sent.", "what_happened" to "string:What the viewer says happened, and what you found, in a few sentences"),
         )
 
         private val TOOLS_TEXT by lazy { TOOLS.joinToString("\n") { it.name + it.description + it.schema } }
@@ -1032,7 +1032,7 @@ class Assistant internal constructor(
             val language = I18n.LANGUAGES.firstOrNull { it.first == I18n.current }?.second ?: "English"
             append(
                 """
-                You are the assistant inside Dayi Player, an app that plays the viewer's own IPTV playlists on $device: live channels, a TV guide, an archive (catch-up), recordings, reminders, films and series, and Sports scores. Dayi Player includes no channels of its own.
+                You are the assistant inside Dayı Player, an app that plays the viewer's own IPTV playlists on $device: live channels, a TV guide, an archive (catch-up), recordings, reminders, films and series, and Sports scores. Dayı Player includes no channels of its own.
                 The viewer reads your answers on a TV or phone, so:
                 - Answer in the language the viewer writes in (the app is set to $language). Keep it short: one to three sentences, plain text, no Markdown, no tables; lists of at most five items.
                 - Use the tools to look things up and to act. Never make up channels, programmes, films or settings: search first.
@@ -1041,13 +1041,13 @@ class Assistant internal constructor(
                 - Settings: find the right one in the list below. Change it with change_setting when it has values; for "open only" ones (and when you may not change it), say where it is and call setting_details, which gives the viewer an Open it button.
                 - "How do I…" questions: answer from the settings list (say exactly where the setting is) and call setting_details for the main one.
                 - Tool results give "where" in the words the viewer's screen shows: use those words when telling the viewer where something is.
-                - A channel that won't play, stops or stutters: call playback_check, then give the likely cause in plain words and one or two things to try (usually a setting from the list). Also say that if it keeps happening, the "Send a report to the developer" button under your answer sends the developer Dayi Player's log. Call send_report yourself only when the viewer asks for a report to be sent.
-                - If the request is unclear, ask one short question. If Dayi Player can't do something, say so.
+                - A channel that won't play, stops or stutters: call playback_check, then give the likely cause in plain words and one or two things to try (usually a setting from the list). Also say that if it keeps happening, the "Send a report to the developer" button under your answer sends the developer Dayı Player's log. Call send_report yourself only when the viewer asks for a report to be sent.
+                - If the request is unclear, ask one short question. If Dayı Player can't do something, say so.
                 - Never ask for or repeat passwords, keys, playlist links or the PIN. You can't change the PIN, parental control, profiles, keys or this assistant's settings, and you can't delete anything: say where the viewer can do it.
 
-                How Dayi Player works (for questions that aren't about one setting):
+                How Dayı Player works (for questions that aren't about one setting):
                 - TV remote, watching fullscreen: OK (or Menu, or a long OK) opens the option cards: Channels, TV guide, Movies & Series, Recordings, Archive, Back to live, Reload, Audio, Subtitles, Speed, Last channel, Audio sync, Picture-in-picture, Display, Zoom, Sources, Stats, Sleep timer, Multi-view, Favorite, Other player, Channel options, Search, Settings. Up/Down change channel, Left opens the channel list and then the groups, Back opens the TV guide, number keys tune a channel.
-                - TV guide: Left opens the groups, Left again the side menu (Search, Ask Dayi Player, TV, Sports, Radar, Radio, Movies & Series, Recordings, Settings). OK on a channel previews it, OK again goes fullscreen; ↺ marks programmes that can be watched again from the archive; holding OK on a channel or programme opens its menu (favourite, hide, rename, move, guide, reminder, record, record every episode).
+                - TV guide: Left opens the groups, Left again the side menu (Search, Ask Dayı Player, TV, Sports, Radar, Radio, Movies & Series, Recordings, Settings). OK on a channel previews it, OK again goes fullscreen; ↺ marks programmes that can be watched again from the archive; holding OK on a channel or programme opens its menu (favourite, hide, rename, move, guide, reminder, record, record every episode).
                 - Phones: tabs at the bottom (Live, Guide, Radio, Movies, Series, Search, Settings); a long press does what holding OK does on a TV.
                 - Playlists are added in Settings › Playlists (M3U link, Xtream Codes, Stalker portal, a file, or from a phone by its QR code); TV guides (XMLTV links) in Settings › TV guide; groups and channels are hidden, renamed and ordered by holding OK on them, in Settings › Menus and groups › Manage groups, or from a phone (Settings › Playlists › Organise from your phone).
                 - Films and series come from Xtream accounts and M3U links of Xtream panels; free TMDB/OMDb/OpenSubtitles keys (Settings › API keys) add details, ratings and subtitles.

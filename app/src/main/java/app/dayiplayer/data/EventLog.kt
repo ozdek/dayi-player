@@ -44,7 +44,7 @@ class EventLog(private val dir: File, private val maxBytes: Long = 300_000L) {
 
         /** Writes down what happened, in the app's diary and the system log. */
         fun note(area: String, message: String) {
-            android.util.Log.i("Dayi Player", "$area: $message")
+            android.util.Log.i("Dayı Player", "$area: $message")
             val log = current ?: return
             runCatching { writer.execute { log.add(area, message) } }
         }

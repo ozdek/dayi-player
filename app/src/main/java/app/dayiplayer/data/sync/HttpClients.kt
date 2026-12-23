@@ -17,7 +17,7 @@ import okhttp3.Response
 object HttpClients {
 
     val defaultUserAgent: String =
-        "${app.dayiplayer.APP_NAME}/${BuildConfig.VERSION_NAME} (Linux; Android ${Build.VERSION.RELEASE}) ExoPlayerLib/1.11.1"
+        "${app.dayiplayer.APP_PLAIN_NAME}/${BuildConfig.VERSION_NAME} (Linux; Android ${Build.VERSION.RELEASE}) ExoPlayerLib/1.11.1"
 
     /**
      * One shared client (one connection pool) for playlists, guides, logos and streams.

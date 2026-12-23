@@ -114,8 +114,8 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
                         }
                         try {
                             if (!UpdateChecker.install(context, apk)) {
-                                message = t("Allow Dayi Player to install apps, then press Install again.") +
-                                    "\n" + t("Fire TV: Settings → My Fire TV → Developer options → Install unknown apps → Dayi Player.")
+                                message = t("Allow Dayı Player to install apps, then press Install again.") +
+                                    "\n" + t("Fire TV: Settings → My Fire TV → Developer options → Install unknown apps → Dayı Player.")
                             }
                         } catch (e: Exception) {
                             Log.w("Dayi Player", "Update installer failed", e)
