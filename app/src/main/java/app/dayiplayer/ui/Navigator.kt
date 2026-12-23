@@ -16,6 +16,8 @@ sealed interface Screen {
     data class Syncing(val playlistId: Long, val isEdit: Boolean = false) : Screen
     data object Player : Screen
     data object Guide : Screen
+    /** What's on now, soon and tonight on the viewer's own channels, and the films to go on with. */
+    data object Home : Screen
     data object Search : Screen
     /** "Ask Dayi Player": the AI assistant. */
     data object Assistant : Screen

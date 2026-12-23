@@ -12,6 +12,7 @@ import app.dayiplayer.ui.forcedFormFactor
 class DayiPlayerTestRunner : AndroidJUnitRunner() {
     override fun onCreate(arguments: Bundle) {
         if (arguments.getString("phone") != "true") forcedFormFactor = FormFactor.TV
+        app.dayiplayer.data.Reports.relay = "" // test runs are not daily users, and send no reports
         super.onCreate(arguments)
     }
 }
