@@ -40,11 +40,18 @@ class BackgroundPicture private constructor(val sharp: ImageBitmap, val frosted:
 
         /** What the brightest parts look like: one point in twenty is brighter (a lamp or the sun does not darken the rest). */
         private fun bright(points: IntArray): Color {
-            fun light(p: Int) = 2126 * lin(p shr 16 and 255) + 7152 * lin(p shr 8 and 255) + 722 * lin(p and 255)
-            return Color(points.sortedBy(::light)[(points.size - 1) * 19 / 20] or (0xFF shl 24))
+            fun light(p: Int): Int {
+                val r = p shr 16 and 255; val g = p shr 8 and 255; val b = p and 255
+                return (2126 * r * r + 7152 * g * g + 722 * b * b) / (10_000 * 255) // squared: near enough to how bright it looks
+            }
+            // Counted, not sorted: this runs on slow boxes.
+            val counts = IntArray(256)
+            for (p in points) counts[light(p)]++
+            var brighter = 0
+            var step = 255
+            while (step > 0 && brighter + counts[step] <= points.size / 20) brighter += counts[step--]
+            return average(points.filter { light(it) == step }.toIntArray())
         }
-
-        private fun lin(c: Int): Float = (c / 255f).let { it * it }
 
         internal fun blurred(source: Bitmap, side: Int, radius: Int): Bitmap {
             // Halved step by step: one big step would skip points and flicker with fine patterns.
