@@ -21,9 +21,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.components.Text
+import app.dayiplayer.data.backup.CloudStore
 import app.dayiplayer.data.backup.DriveAuth
 import app.dayiplayer.data.backup.DriveCode
 import app.dayiplayer.data.backup.LanStore
+import app.dayiplayer.data.backup.SyncCode
 import app.dayiplayer.data.backup.SyncDirection
 import app.dayiplayer.data.backup.SyncProblem
 import app.dayiplayer.data.backup.SyncResult
@@ -40,9 +42,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-private val MODES = listOf("off", "wifi", "drive", "webdav", "folder")
+private val MODES = listOf("off", "cloud", "wifi", "drive", "webdav", "folder")
 
 private fun modeLabel(mode: String) = when (mode) {
+    "cloud" -> t("Encrypted, with a code")
     "wifi" -> t("Same Wi-Fi")
     "drive" -> t("Your Google Drive")
     "webdav" -> t("WebDAV (Nextcloud, a NAS)")
@@ -51,9 +54,10 @@ private fun modeLabel(mode: String) = when (mode) {
 }
 
 /** What went wrong, when the last sync failed (GitHub #92): the code, the network, or the error itself. */
-private fun problemLabel(p: Pair<SyncProblem, String>) = when (p.first) {
+private fun problemLabel(p: Pair<SyncProblem, String>, mode: String) = when (p.first) {
+    SyncProblem.GONE -> t("The synced setup was deleted. Make a new code.")
     SyncProblem.WRONG_CODE -> t("Sync failed: wrong code. Type the code the other device shows.")
-    SyncProblem.UNREACHABLE -> t("Sync failed: the other device didn't answer. Open Settings → Sync on it, on the same Wi-Fi.")
+    SyncProblem.UNREACHABLE -> if (mode != "wifi") resultLabel(SyncResult.FAILED.name).orEmpty() else t("Sync failed: the other device didn't answer. Open Settings → Sync on it, on the same Wi-Fi.")
     SyncProblem.OTHER -> tf("Sync failed: %s", p.second)
 }
 
@@ -68,7 +72,7 @@ private fun resultLabel(r: String?) = when (r) {
 }
 
 /**
- * Settings → Sync: one setup on all the viewer's devices, without a server of ours: the same Wi-Fi, the viewer's
+ * Settings → Sync: one setup on all the viewer's devices: encrypted on the sync server, the same Wi-Fi, the viewer's
  * own Google Drive, WebDAV or a folder another app keeps in step.
  */
 @Composable
@@ -85,8 +89,16 @@ internal fun SyncSection() {
         scope.launch {
             val result = graph.deviceSync.syncNow(direction, store)
             choosing = if (result == SyncResult.CHOOSE) store ?: graph.deviceSync.store(graph.settings.settings.first()) else null
-            message = graph.deviceSync.lastProblem.value?.takeIf { result == SyncResult.FAILED }?.let(::problemLabel) ?: resultLabel(result.name)
+            message = graph.deviceSync.lastProblem.value?.takeIf { result == SyncResult.FAILED }?.let { problemLabel(it, settings.syncMode) } ?: resultLabel(result.name)
         }
+    }
+    // A new device came here from the first screen: once the playlists it got have loaded, it is ready to watch.
+    val nav = app.dayiplayer.ui.LocalNavigator.current
+    val loading by graph.deviceSync.loadingPlaylists.collectAsStateWithLifecycle()
+    var wasEmpty by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { wasEmpty = graph.db.playlists().all().isEmpty() }
+    LaunchedEffect(loading, wasEmpty, running) {
+        if (wasEmpty && !running && loading.isEmpty() && graph.db.playlists().all().isNotEmpty()) nav.replaceAll(app.dayiplayer.ui.Screen.Player)
     }
     SectionColumn {
         Heading(t("Sync between devices"))
@@ -99,13 +111,21 @@ internal fun SyncSection() {
             message = null
         }
         when (settings.syncMode) {
+            "cloud" -> CloudSync { result ->
+                message = when (result) {
+                    null -> t("No setup found for this code")
+                    SyncResult.FAILED -> graph.deviceSync.lastProblem.value?.let { problemLabel(it, "cloud") } ?: resultLabel(result.name)
+                    else -> resultLabel(result.name)
+                }
+                choosing = if (result == SyncResult.CHOOSE) graph.deviceSync.store(graph.settings.settings.first()) else null
+            }
             "wifi" -> WifiSync(onSync = { run(it) })
             "drive" -> DriveSync()
             "webdav" -> WebDavSync()
             "folder" -> FolderSync()
         }
-        if (settings.syncMode in setOf("drive", "webdav", "folder") && graph.deviceSync.store(settings) != null) {
-            ToggleRow(t("Sync by itself"), settings.syncAuto, { graph.appScope.launch { graph.settings.update { it.copy(syncAuto = !it.syncAuto) } } }, tag = "setting_sync_auto", caption = t("When the app opens and when you leave it."))
+        if (settings.syncMode in setOf("cloud", "drive", "webdav", "folder") && graph.deviceSync.store(settings) != null) {
+            ToggleRow(t("Sync by itself"), settings.syncAuto, { graph.appScope.launch { graph.settings.update { it.copy(syncAuto = !it.syncAuto) } } }, tag = "setting_sync_auto", caption = t("When the app opens, after a change and when you leave it."))
             NavRow(if (running) t("Syncing…") else t("Sync now"), { if (!running) run(null) }, tag = "setting_sync_now")
         }
         val choice = choosing
@@ -115,10 +135,55 @@ internal fun SyncSection() {
             NavRow(t("Keep this device's setup"), { run(choice, SyncDirection.SEND) }, tag = "setting_sync_send")
             NavRow(t("Use the other setup"), { run(choice, SyncDirection.TAKE) }, tag = "setting_sync_take")
         }
-        val last = problem?.takeIf { settings.syncLastResult == SyncResult.FAILED.name }?.let(::problemLabel) ?: resultLabel(settings.syncLastResult)
-        (message ?: last?.takeIf { settings.syncLastAt > 0 }?.let {
+        val last = problem?.takeIf { settings.syncLastResult == SyncResult.FAILED.name }?.let { problemLabel(it, settings.syncMode) } ?: resultLabel(settings.syncLastResult)
+        (t("Loading your channels…").takeIf { loading.isNotEmpty() } ?: message ?: last?.takeIf { settings.syncLastAt > 0 }?.let {
             it + " · " + android.text.format.DateUtils.getRelativeTimeSpanString(settings.syncLastAt)
         })?.let { Text(it, modifier = Modifier.testTag("setting_sync_status"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
+    }
+}
+
+/** The sync server: the first device makes a code, the others enter it. [onDone]: the first sync's result, null for a code nobody made. */
+@Composable
+private fun CloudSync(onDone: suspend (SyncResult?) -> Unit) {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val asked by graph.pairRequest.collectAsStateWithLifecycle()
+    val code = settings.syncCloudCode
+    var busy by remember { mutableStateOf(false) }
+    fun work(what: suspend () -> Unit) { if (!busy) scope.launch { busy = true; try { what() } finally { busy = false } } }
+    if (code == null) {
+        var typed by remember(asked) { mutableStateOf(asked?.second.orEmpty()) }
+        var server by remember(asked, settings.syncCloudServer) { mutableStateOf((if (asked != null) asked?.first else settings.syncCloudServer).orEmpty()) }
+        var badServer by remember { mutableStateOf(false) }
+        fun connect(how: suspend (server: String?) -> SyncResult?) {
+            val own = SyncCode.server(server)
+            badServer = server.isNotBlank() && own == null
+            if (!badServer) work { onDone(how(own)); if (graph.settings.settings.first().syncCloudCode != null) graph.pairRequest.value = null }
+        }
+        Caption(t("Your setup is encrypted on this device before it goes to the server; only devices with your code can read it."))
+        if (asked == null) ActionButton(if (busy) t("Syncing…") else t("Make a code"), { connect { graph.deviceSync.startCloud(it) } }, tag = "sync_cloud_start", primary = true)
+        TvTextField(
+            t("Code from your other device"), SyncCode.shown(typed), { typed = SyncCode.clean(it) }, tag = "sync_cloud_code_field", hint = "XXXX-XXXX-XXXX-XXXX",
+            keyboardType = androidx.compose.ui.text.input.KeyboardType.Ascii,
+        )
+        ActionButton(if (busy) t("Syncing…") else t("Connect"), {
+            if (typed.length == SyncCode.LENGTH) connect { graph.deviceSync.joinCloud(it, typed) } else scope.launch { onDone(null) }
+        }, tag = "sync_cloud_join", primary = asked != null)
+        TvTextField(t("Your own server (optional)"), server, { server = it.trim(); badServer = false }, tag = "sync_cloud_server", hint = CloudStore.SERVER)
+        if (badServer) Caption(t("Enter an address starting with http:// or https://"))
+    } else {
+        InfoRow(t("Code for your other devices"), caption = t("Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.")) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                app.dayiplayer.ui.components.QrImage(SyncCode.link(settings.syncCloudServer ?: CloudStore.SERVER, code), 120.dp)
+                Text(SyncCode.shown(code), modifier = Modifier.testTag("sync_cloud_code"), style = TextStyle(color = Tokens.Cyan, fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp))
+            }
+        }
+        NavRow(t("Disconnect this device"), { work { graph.deviceSync.leaveCloud(delete = false) } }, tag = "sync_cloud_leave")
+        var sure by remember { mutableStateOf(false) }
+        var failed by remember { mutableStateOf(false) }
+        NavRow(t("Delete from the server"), { if (!sure) sure = true else work { failed = !graph.deviceSync.leaveCloud(delete = true) } }, tag = "sync_cloud_delete", danger = true,
+            caption = when { failed -> t("Sync failed: check the connection and the login"); sure -> t("Press OK again to delete it. Your devices keep what they have."); else -> null })
     }
 }
 

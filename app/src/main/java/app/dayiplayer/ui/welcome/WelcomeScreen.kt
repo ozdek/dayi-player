@@ -96,6 +96,13 @@ fun WelcomeScreen() {
         }
         // TVs: Dayi Player's own folders, which the remote can use (Reddit, Sir-3842: Fire TV's picker showed the file but couldn't select it).
         ActionButton(t("Restore a backup"), { if (onTv) browsing = true else openPicker() }, tag = "welcome_restore", icon = Icons.Rounded.Restore)
+        ActionButton(t("Sync from another device"), {
+            app.dayiplayer.ui.settings.settingsOpenSection("Sync")
+            scope.launch {
+                graph.settings.update { it.copy(syncMode = "cloud") }
+                nav.push(Screen.Settings)
+            }
+        }, tag = "welcome_sync")
         // Radio needs no playlist: the viewer can come in without one and add it later (Settings → Playlists, or the home's button).
         ActionButton(t("Set up later"), {
             scope.launch {

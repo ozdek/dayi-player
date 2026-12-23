@@ -132,6 +132,15 @@ fun AppRoot() {
         }
     }
 
+    // A sync code scanned with the phone's camera: Settings → Sync, filled in, for the viewer to press Connect.
+    LaunchedEffect(Unit) {
+        graph.pairRequest.collect { pick ->
+            if (pick == null) return@collect
+            app.dayiplayer.ui.settings.settingsOpenSection("Sync")
+            if (nav.current == Screen.Settings) nav.back()
+            nav.push(Screen.Settings)
+        }
+    }
     // A film or episode picked in the home screen's Watch Next row: its page (Resume is there).
     LaunchedEffect(Unit) {
         graph.openTitle.collect { pick ->

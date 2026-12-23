@@ -1,0 +1,34 @@
+name: Deploy sync server
+
+# Publishes sync-relay/ to Cloudflare Workers with the report relay's two repository secrets (Settings → Secrets and
+# variables → Actions): CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. See sync-relay/README.md.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["sync-relay/**", ".github/workflows/deploy-sync.yml"]
+
+concurrency:
+  group: deploy-sync
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sync-relay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - name: Deploy the Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: sync-relay
+          wranglerVersion: "4"
+          command: deploy

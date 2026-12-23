@@ -338,9 +338,12 @@ data class AppSettings(
     val recordingFolder: String? = null,
     val lastUpdateCheck: Long = 0,
     // Sync between devices (Settings → Sync). Kept on this device only: never in backups or synced setups ("sync_" keys).
-    /** off, wifi, drive, webdav or folder. */
+    /** off, cloud, wifi, drive, webdav or folder. */
     val syncMode: String = "off",
     val syncAuto: Boolean = true,
+    /** The code that pairs this device with the others on the sync server ([app.dayiplayer.data.backup.SyncCode]), and the server when it isn't ours. */
+    val syncCloudCode: String? = null,
+    val syncCloudServer: String? = null,
     val syncWebdavUrl: String? = null,
     val syncWebdavUser: String? = null,
     val syncWebdavPass: String? = null,
@@ -749,6 +752,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LAST_UPDATE_CHECK] = next.lastUpdateCheck
             p[SYNC_MODE] = next.syncMode
             p[SYNC_AUTO] = next.syncAuto
+            p.setOrRemove(SYNC_CLOUD_CODE, next.syncCloudCode)
+            p.setOrRemove(SYNC_CLOUD_SERVER, next.syncCloudServer)
             p.setOrRemove(SYNC_WEBDAV_URL, next.syncWebdavUrl)
             p.setOrRemove(SYNC_WEBDAV_USER, next.syncWebdavUser)
             p.setOrRemove(SYNC_WEBDAV_PASS, next.syncWebdavPass)
@@ -984,6 +989,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         lastUpdateCheck = p[LAST_UPDATE_CHECK] ?: 0L,
         syncMode = p[SYNC_MODE] ?: "off",
         syncAuto = p[SYNC_AUTO] ?: true,
+        syncCloudCode = p[SYNC_CLOUD_CODE],
+        syncCloudServer = p[SYNC_CLOUD_SERVER],
         syncWebdavUrl = p[SYNC_WEBDAV_URL],
         syncWebdavUser = p[SYNC_WEBDAV_USER],
         syncWebdavPass = p[SYNC_WEBDAV_PASS],
@@ -1220,6 +1227,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LAST_UPDATE_CHECK = longPreferencesKey("last_update_check")
         private val SYNC_MODE = stringPreferencesKey("sync_mode")
         private val SYNC_AUTO = booleanPreferencesKey("sync_auto")
+        private val SYNC_CLOUD_CODE = stringPreferencesKey("sync_cloud_code")
+        private val SYNC_CLOUD_SERVER = stringPreferencesKey("sync_cloud_server")
         private val SYNC_WEBDAV_URL = stringPreferencesKey("sync_webdav_url")
         private val SYNC_WEBDAV_USER = stringPreferencesKey("sync_webdav_user")
         private val SYNC_WEBDAV_PASS = stringPreferencesKey("sync_webdav_pass")

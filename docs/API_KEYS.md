@@ -63,5 +63,6 @@ nothing goes to a server of ours. Like the keys above, it needs a free key from 
    computer open the address shown (google.com/device) and type the code from the TV. Do the same on each device
    (the same key works on all of them).
 
-Other ways that need no key: **Same Wi-Fi** (open Settings → Sync on both devices and enter the code the other one
+Other ways that need no key: **Encrypted, with a code** (make a code on one device, enter it on the others),
+**Same Wi-Fi** (open Settings → Sync on both devices and enter the code the other one
 shows), **WebDAV** (Nextcloud, a NAS) and **a folder** that Syncthing, Dropbox or OneDrive keeps the same.
