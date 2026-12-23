@@ -316,36 +316,38 @@ fun AppRoot() {
                 keptStates += key
                 libraryStates.SaveableStateProvider(key, content)
             }
-            when (val screen = nav.current) {
-                Screen.Loading -> Unit
-                Screen.Welcome -> WelcomeScreen()
-                Screen.NoPlaylist -> app.dayiplayer.ui.welcome.NoPlaylistScreen()
-                is Screen.AddPlaylist -> AddPlaylistScreen(screen.type, screen.editId)
-                is Screen.Syncing -> SyncingScreen(screen.playlistId, screen.isEdit)
-                Screen.Player -> if (phoneLayout && portrait) app.dayiplayer.ui.phone.PhoneHome() else PlayerScreen()
-                Screen.Guide -> if (phoneLayout) app.dayiplayer.ui.phone.PhoneGuide() else GuideScreen()
-                Screen.Home -> app.dayiplayer.ui.home.HomeScreen()
-                Screen.Search -> SearchScreen()
-                Screen.Assistant -> app.dayiplayer.ui.assistant.AssistantScreen()
-                Screen.Sports -> SearchScreen(sports = true)
-                Screen.Radar -> SearchScreen(radar = true)
-                Screen.Radio -> app.dayiplayer.ui.radio.RadioScreen()
-                is Screen.ManageChannels -> app.dayiplayer.ui.organise.ManageChannelsScreen(screen.playlistId, screen.category, screen.reorder)
-                is Screen.ManageGroups -> app.dayiplayer.ui.organise.ManageGroupsScreen(screen.playlistId)
-                is Screen.ManageLibraryGroups -> app.dayiplayer.ui.organise.ManageLibraryGroupsScreen(screen.playlistId, screen.series)
-                Screen.OptionCards -> app.dayiplayer.ui.organise.OptionCardsScreen()
-                Screen.SettingsOrder -> app.dayiplayer.ui.settings.SettingsOrderScreen()
-                Screen.RailOrder -> app.dayiplayer.ui.settings.RailOrderScreen()
-                Screen.RemoteButtonSettings -> app.dayiplayer.ui.organise.RemoteButtonsScreen()
-                Screen.Settings -> SettingsScreen(playInSettings)
-                Screen.Library -> Kept(screen) { app.dayiplayer.ui.library.LibraryScreen() }
-                is Screen.Person -> app.dayiplayer.ui.library.PersonScreen(screen.playlistId, screen.personId)
-                is Screen.LibraryAll -> Kept(screen) { app.dayiplayer.ui.library.LibraryAllScreen(screen.series, screen.category, screen.all, screen.newest) }
-                is Screen.MovieDetails -> app.dayiplayer.ui.library.MovieDetailsScreen(screen.playlistId, screen.streamId)
-                is Screen.SeriesDetails -> app.dayiplayer.ui.library.SeriesDetailsScreen(screen.playlistId, screen.seriesId)
-                is Screen.VodPlayer -> app.dayiplayer.ui.library.VodPlayerScreen(screen.item)
-                Screen.Recordings -> app.dayiplayer.ui.library.RecordingsScreen()
-                Screen.MultiView -> app.dayiplayer.ui.player.MultiViewScreen()
+            app.dayiplayer.ui.phone.BottomMenu(upright = phoneLayout && portrait, video = immersive) {
+                when (val screen = nav.current) {
+                    Screen.Loading -> Unit
+                    Screen.Welcome -> WelcomeScreen()
+                    Screen.NoPlaylist -> app.dayiplayer.ui.welcome.NoPlaylistScreen()
+                    is Screen.AddPlaylist -> AddPlaylistScreen(screen.type, screen.editId)
+                    is Screen.Syncing -> SyncingScreen(screen.playlistId, screen.isEdit)
+                    Screen.Player -> if (phoneLayout && portrait) app.dayiplayer.ui.phone.PhoneHome() else PlayerScreen()
+                    Screen.Guide -> if (phoneLayout) app.dayiplayer.ui.phone.PhoneGuide() else GuideScreen()
+                    Screen.Home -> app.dayiplayer.ui.home.HomeScreen()
+                    Screen.Search -> SearchScreen()
+                    Screen.Assistant -> app.dayiplayer.ui.assistant.AssistantScreen()
+                    Screen.Sports -> SearchScreen(sports = true)
+                    Screen.Radar -> SearchScreen(radar = true)
+                    Screen.Radio -> app.dayiplayer.ui.radio.RadioScreen()
+                    is Screen.ManageChannels -> app.dayiplayer.ui.organise.ManageChannelsScreen(screen.playlistId, screen.category, screen.reorder)
+                    is Screen.ManageGroups -> app.dayiplayer.ui.organise.ManageGroupsScreen(screen.playlistId)
+                    is Screen.ManageLibraryGroups -> app.dayiplayer.ui.organise.ManageLibraryGroupsScreen(screen.playlistId, screen.series)
+                    Screen.OptionCards -> app.dayiplayer.ui.organise.OptionCardsScreen()
+                    Screen.SettingsOrder -> app.dayiplayer.ui.settings.SettingsOrderScreen()
+                    Screen.RailOrder -> app.dayiplayer.ui.settings.RailOrderScreen()
+                    Screen.RemoteButtonSettings -> app.dayiplayer.ui.organise.RemoteButtonsScreen()
+                    Screen.Settings -> SettingsScreen(playInSettings)
+                    Screen.Library -> Kept(screen) { app.dayiplayer.ui.library.LibraryScreen() }
+                    is Screen.Person -> app.dayiplayer.ui.library.PersonScreen(screen.playlistId, screen.personId)
+                    is Screen.LibraryAll -> Kept(screen) { app.dayiplayer.ui.library.LibraryAllScreen(screen.series, screen.category, screen.all, screen.newest, screen.genre) }
+                    is Screen.MovieDetails -> app.dayiplayer.ui.library.MovieDetailsScreen(screen.playlistId, screen.streamId)
+                    is Screen.SeriesDetails -> app.dayiplayer.ui.library.SeriesDetailsScreen(screen.playlistId, screen.seriesId)
+                    is Screen.VodPlayer -> app.dayiplayer.ui.library.VodPlayerScreen(screen.item)
+                    Screen.Recordings -> app.dayiplayer.ui.library.RecordingsScreen()
+                    Screen.MultiView -> app.dayiplayer.ui.player.MultiViewScreen()
+                }
             }
             }
             }

@@ -271,7 +271,6 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
                 }
             }
         }
-        if (!embedded) PhoneBottomBar(PhoneTab.GUIDE)
     }
     details?.let { (ch, block) ->
         ProgrammeDetails(ch, block, now, onWatch = {

@@ -103,8 +103,6 @@ import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.ProgressLine
 import app.dayiplayer.ui.components.RemoteImage
-import app.dayiplayer.ui.phone.PhoneBottomBar
-import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.player.clock
@@ -244,6 +242,15 @@ fun LibraryScreen() {
                 if (search.isNotEmpty()) {
                     LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it })
                 } else {
+                    // Phones and tablets: the series genres right here; a tap shows that genre's series.
+                    val genres = if (!tv && seriesTab && !savedTab) seriesGenres(pid) else emptyList()
+                    if (genres.isNotEmpty()) {
+                        LazyRow(Modifier.testTag("library_genres"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(genres, key = { it }) { g ->
+                                Chip(g, false, "library_genre_$g") { nav.push(Screen.LibraryAll(series = true, category = null, all = true, genre = g)) }
+                            }
+                        }
+                    }
                     HomeRows(
                         pid, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
                         onLeft = if (tv) ({ openDrawer(fromTabs = false) }) else null,
@@ -253,7 +260,6 @@ fun LibraryScreen() {
                     )
                 }
             }
-            if (phone) PhoneBottomBar(if (seriesTab) PhoneTab.SERIES else PhoneTab.LIBRARY)
         }
         if (drawer) LibraryDrawer(
             pid, seriesTab, menu = !phone,

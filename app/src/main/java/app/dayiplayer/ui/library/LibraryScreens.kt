@@ -65,8 +65,6 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.RemoteImage
 import app.dayiplayer.ui.components.TvTextField
-import app.dayiplayer.ui.phone.PhoneBottomBar
-import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
@@ -79,7 +77,7 @@ import kotlinx.coroutines.launch
  * poster grid with group chips; on the TV, what the highlighted title is about beside it.
  */
 @Composable
-fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFirst: Boolean = false) {
+fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFirst: Boolean = false, onlyGenre: String? = null) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val phone = LocalFormFactor.current == FormFactor.PHONE
@@ -90,16 +88,10 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     var chosen by rememberSaveable { mutableStateOf(category) }
     var everything by rememberSaveable { mutableStateOf(all) }
     var sort by rememberSaveable { mutableStateOf(if (newestFirst) VodSort.NEWEST else VodSort.PROVIDER) }
-    var genre by rememberSaveable { mutableStateOf<String?>(null) }
+    var genre by rememberSaveable { mutableStateOf(onlyGenre) }
     val categories by remember(pid, series) { if (series) graph.db.vod().seriesCategories(pid) else graph.db.vod().movieCategories(pid) }
         .collectAsStateWithLifecycle(emptyList())
-    // Series genres, most common first ("Drama, Crime" counts for both).
-    val genreValues by remember(pid, series) { if (series) graph.db.vod().seriesGenreValues(pid) else kotlinx.coroutines.flow.flowOf(emptyList()) }
-        .collectAsStateWithLifecycle(emptyList())
-    val genres = remember(genreValues) {
-        genreValues.flatMap { it.split(',', '/', '|') }.map { it.trim() }.filter { it.isNotEmpty() }
-            .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(20).map { it.key }
-    }
+    val genres = if (series) seriesGenres(pid) else emptyList()
     val sortNames = listOf(t("As listed"), t("Newest"), t("A–Z"), t("Rating"))
     val first = remember { FocusRequester() }
     // The poster opened from here: coming back from its page, the focus returns to it (not to the first chip).
@@ -146,14 +138,16 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                 }
             }
             if (series && genres.isNotEmpty()) {
-                LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // A genre picked on the Series page: its chip in view.
+                val genreChips = rememberLazyListState()
+                LaunchedEffect(Unit) { onlyGenre?.let { genreChips.scrollToItem(1 + genres.indexOf(it).coerceAtLeast(0)) } }
+                LazyRow(Modifier.roomForFocus(), state = genreChips, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item(key = "any") { Chip(t("Every genre"), genre == null, "library_genre_any") { genre = null } }
                     items(genres, key = { "g:$it" }) { g -> Chip(g, genre == g, "library_genre_$g") { genre = if (genre == g) null else g } }
                 }
             }
             LibraryGrid(pid, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null })
         }
-        if (phone) PhoneBottomBar(if (series) PhoneTab.SERIES else PhoneTab.LIBRARY)
     }
     if (drawer) LibraryDrawer(
         pid, series, menu = false, shown = chosen, showsGroup = !everything,
@@ -164,6 +158,17 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
             scope.launch { chips.scrollToItem(if (all) 3 else 4 + categories.indexOfFirst { it.name == category }) }
         },
     ) { drawer = false }
+    }
+}
+
+/** The series genres of a playlist, most common first ("Drama, Crime" counts for both). */
+@Composable
+internal fun seriesGenres(pid: Long): List<String> {
+    val graph = LocalGraph.current
+    val values by remember(pid) { graph.db.vod().seriesGenreValues(pid) }.collectAsStateWithLifecycle(emptyList())
+    return remember(values) {
+        values.flatMap { it.split(',', '/', '|') }.map { it.trim() }.filter { it.isNotEmpty() }
+            .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(20).map { it.key }
     }
 }
 

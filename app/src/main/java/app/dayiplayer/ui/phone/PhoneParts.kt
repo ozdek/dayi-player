@@ -71,7 +71,7 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.pageBackground
 
-enum class PhoneTab { LIVE, HOME, GUIDE, LIBRARY, SERIES, SEARCH, SETTINGS }
+enum class PhoneTab { LIVE, HOME, GUIDE, RADIO, LIBRARY, SERIES, SEARCH, SETTINGS }
 
 /** What the Live screen shows below the video (GitHub issue #5: watching while browsing). */
 enum class PhoneView { CHANNELS, PROGRAMMES, GUIDE }
@@ -87,10 +87,17 @@ object PhoneHomeView {
     }
 }
 
-/** Live, Guide, Radio, Movies, Series, Search and Settings, at the bottom of the phone screens (the bar scrolls sideways when they don't fit). [onHome]: on the Live screen, Live and TV guide only switch what is below the video. */
+/**
+ * Live, Guide, Radio, Movies, Series, Search and Settings, at the bottom of the screens of phones and tablets
+ * ([BottomMenu]; the bar scrolls sideways when they don't fit). [upright]: the Live screen has its list under the video.
+ */
 @Composable
-fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
+internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean) {
     val nav = LocalNavigator.current
+    // On the upright Live screen, Live and TV guide only switch what is below the video.
+    val onHome = upright && nav.current == Screen.Player
+    // Without a playlist ("set up later") there is no Live screen to go back to.
+    fun toRoot() = nav.replaceAll(if (nav.entries.first() == Screen.NoPlaylist) Screen.NoPlaylist else Screen.Player)
     val graph = app.dayiplayer.ui.LocalGraph.current
     // The guide opens below the video, which keeps playing; Settings → Language and start-up → Show the TV guide off: no tab (discussion #42).
     val guideOn by graph.settings.screenSettings.map { it.guideScreen }.collectAsState(initial = true)
@@ -117,6 +124,7 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
             PhoneTab.LIVE -> 0
             PhoneTab.HOME -> 1
             PhoneTab.GUIDE -> 1 + home
+            PhoneTab.RADIO -> 1 + home + (if (showGuide) 1 else 0)
             PhoneTab.LIBRARY -> 1 + home + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0)
             PhoneTab.SERIES -> 1 + home + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0) + (if (showLibrary) 1 else 0)
             PhoneTab.SEARCH -> count - 2
@@ -129,36 +137,42 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
         Row(Modifier.horizontalScroll(scroll).padding(horizontal = 8.dp, vertical = 6.dp)) {
             BarItem(itemWidth, Icons.Rounded.LiveTv, t("Live"), selected == PhoneTab.LIVE, "tab_live") {
                 PhoneHomeView.current = PhoneView.CHANNELS
-                if (!onHome) nav.replaceAll(Screen.Player)
+                if (!onHome) toRoot()
             }
             if (showHome) BarItem(itemWidth, Icons.Rounded.Home, t("Home"), selected == PhoneTab.HOME, "tab_home") {
-                if (selected != PhoneTab.HOME) { nav.replaceAll(Screen.Player); nav.push(Screen.Home) }
+                if (nav.current != Screen.Home) { toRoot(); nav.push(Screen.Home) }
             }
             if (showGuide) {
                 BarItem(itemWidth, Icons.Rounded.CalendarMonth, t("TV guide"), selected == PhoneTab.GUIDE, "tab_guide") {
                     PhoneHomeView.current = PhoneView.GUIDE
-                    if (!onHome) nav.replaceAll(Screen.Player)
+                    if (!onHome && nav.current != Screen.Guide) {
+                        toRoot()
+                        // Held sideways the Live screen is the video alone: the guide is a screen of its own.
+                        if (!upright && nav.current == Screen.Player) nav.push(Screen.Guide)
+                    }
                 }
             }
-            if (!kids) BarItem(itemWidth, Icons.Rounded.Radio, t("Radio"), false, "tab_radio") { nav.push(Screen.Radio) }
+            if (!kids) BarItem(itemWidth, Icons.Rounded.Radio, t("Radio"), selected == PhoneTab.RADIO, "tab_radio") {
+                if (nav.current != Screen.Radio) { toRoot(); nav.push(Screen.Radio) }
+            }
             if (showLibrary) {
                 BarItem(itemWidth, Icons.Rounded.Movie, t("Movies"), selected == PhoneTab.LIBRARY, "tab_library") {
-                    app.dayiplayer.ui.library.LibraryTab.series = false
-                    if (selected != PhoneTab.LIBRARY) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
+                    app.dayiplayer.ui.library.LibraryTab.pick(false)
+                    if (nav.current != Screen.Library) { toRoot(); nav.push(Screen.Library) }
                 }
             }
             if (showSeries) {
                 BarItem(itemWidth, Icons.Rounded.Tv, t("Series"), selected == PhoneTab.SERIES, "tab_series") {
-                    app.dayiplayer.ui.library.LibraryTab.series = true
-                    if (selected != PhoneTab.SERIES) { nav.replaceAll(Screen.Player); nav.push(Screen.Library) }
+                    app.dayiplayer.ui.library.LibraryTab.pick(true)
+                    if (nav.current != Screen.Library) { toRoot(); nav.push(Screen.Library) }
                 }
             }
             // Tabs like the others (upstream 0.9.2: the bar stays on Search and Settings): lit there, and Back goes to Live.
             BarItem(itemWidth, Icons.Rounded.Search, t("Search"), selected == PhoneTab.SEARCH, "tab_search") {
-                if (selected != PhoneTab.SEARCH) { nav.replaceAll(Screen.Player); nav.push(Screen.Search) }
+                if (nav.current != Screen.Search) { toRoot(); nav.push(Screen.Search) }
             }
             BarItem(itemWidth, Icons.Rounded.Settings, t("Settings"), selected == PhoneTab.SETTINGS, "tab_settings") {
-                if (selected != PhoneTab.SETTINGS) { nav.replaceAll(Screen.Player); nav.push(Screen.Settings) }
+                if (nav.current != Screen.Settings) { toRoot(); nav.push(Screen.Settings) } else app.dayiplayer.ui.settings.SettingsPlace.close()
             }
         }
     }
