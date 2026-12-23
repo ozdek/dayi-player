@@ -2,6 +2,12 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.72 — 2026-12-23
+
+### Fixed
+- **The app froze for about 8 seconds when the video left the screen** on Android 9 boxes with an Amlogic decoder (X3, N5MAX, GT King; reports #41, #55, #56, #57, #62, #65), and the channel then had to connect again. These decoders refuse to move their picture elsewhere, and the app waited for an answer that never came. The decoder is now closed and opened again when the picture is back. Not yet tried on such a box.
+- **A channel that drops while it plays is tried again** when the provider's first answer after it isn't video: up to five times over about half a minute, instead of "This device can't play this channel" at once (reports #38, #49, #68).
+
 ## 0.9.71 — 2026-12-22
 
 Fixes and new features from upstream Tiviate 0.9.9 to 0.9.17, fitted to Dayi Player.

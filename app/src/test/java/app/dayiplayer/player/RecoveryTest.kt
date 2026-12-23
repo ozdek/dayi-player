@@ -227,6 +227,25 @@ class ReconnectorTest {
         assertEquals(PlaybackIssue.CHANNEL_UNAVAILABLE, gaveUp)
     }
 
+    /** Reports #38, #49, #68: the channel dropped and the reconnect got something that isn't video; one try, then an error card. */
+    @Test
+    fun aPlayingChannelThatComesBackWithoutVideoIsTriedAgain() {
+        val code = PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED
+        val issue = PlaybackIssue.classify(null, code, played = true)
+        assertEquals(PlaybackIssue.CHANNEL_UNAVAILABLE, issue)
+        repeat(5) { r.onIssue(issue, null, played = true); r.onStarted() }
+        assertEquals(listOf(1_000L, 2_000L, 4_000L, 8_000L, 16_000L), scheduled)
+        assertNull(gaveUp)
+        r.onIssue(issue, null, played = true)
+        assertEquals("not for ever", issue, gaveUp)
+
+        assertEquals("never played: a format problem", PlaybackIssue.UNSUPPORTED_FORMAT, PlaybackIssue.classify(null, code))
+        assertEquals(
+            "a decoder that won't start is still a format problem",
+            PlaybackIssue.UNSUPPORTED_FORMAT, PlaybackIssue.classify(null, PlaybackException.ERROR_CODE_DECODER_INIT_FAILED, played = true),
+        )
+    }
+
     @Test
     fun aChannelThatNeverPlayedStillGivesUpSoonWhenNotFound() {
         repeat(2) { r.onIssue(PlaybackIssue.CHANNEL_UNAVAILABLE, null); r.onStarted() }
