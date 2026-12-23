@@ -2,6 +2,13 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.74 — unreleased
+
+### Changed
+- **The VLC player engine is gone, and there is one APK for everyone**, about 14 MB instead of 120 MB. Few used VLC, and in the reports that did, switching to it froze the app (reports #32, #33, #70). ExoPlayer plays every channel now; if you had chosen VLC or Automatic, nothing needs changing. Settings, playlists and favourites stay.
+- **No separate Lite APK any more**: the one APK is what Lite was, and installed Lite apps update to it by themselves.
+- Channels can still be opened in an installed VLC app: Settings → Playback → "Always open channels in another player".
+
 ## 0.9.73 — 2026-12-23
 
 ### New

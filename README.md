@@ -297,22 +297,22 @@ Gereksinimler: **JDK 17** ve **Android SDK** (compileSdk 36). Android Studio da 
 git clone https://github.com/ozdek/dayi-player.git
 cd dayiplayer
 ./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest   # birim testleri (JVM)
-./gradlew :app:connectedVlcDebugAndroidTest      # Android TV emülatör veya cihazda UI testleri
-./gradlew :app:assembleVlcDebug                  # hata ayıklama APK'sı
-./gradlew :app:assembleVlcRelease                # imzalı sürüm APK'sı (keystore.properties gerekir)
+./gradlew :app:connectedLiteDebugAndroidTest      # Android TV emülatör veya cihazda UI testleri
+./gradlew :app:assembleLiteDebug                 # hata ayıklama APK'sı
+./gradlew :app:assembleLiteRelease               # imzalı sürüm APK'sı (keystore.properties gerekir)
 ```
 
 - **Sürüm imzalama:** `keystore.properties` (git-yoksayılan) `storeFile`, `storePassword`, `keyAlias`, `keyPassword` ile. Her güncelleme aynı anahtarla imzalanmalıdır, yoksa TV'ler eskisinin üzerine yüklemeyi reddeder.
 - **Sürüm derlemesi** R8 ile küçültülür (`app/proguard-rules.pro`); FFmpeg renderer gibi adıyla yüklenen sınıfların tutma kuralları vardır.
-- **Google Play derlemesi (TVphile):** `./gradlew :app:bundleVlcRelease -Pplay` aynı kodu **TVphile** olarak derler, Google Play'deki sürüm: kendi adı, simgesi (`app/src/play/res`) ve paketi, Play üzerinden güncelleme ve bağış bağlantıları yok. `-Pfdroid` F-Droid sürümünü derler (güncelleme F-Droid'e bırakılır).
-- **README ekran görüntüleri:** `./gradlew :app:connectedVlcDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, sonra `adb pull /sdcard/dayiplayer-shots/ docs/screenshots/`.
+- **Google Play derlemesi (TVphile):** `./gradlew :app:bundleLiteRelease -Pplay` aynı kodu **TVphile** olarak derler, Google Play'deki sürüm: kendi adı, simgesi (`app/src/play/res`) ve paketi, Play üzerinden güncelleme ve bağış bağlantıları yok. `-Pfdroid` F-Droid sürümünü derler (güncelleme F-Droid'e bırakılır).
+- **README ekran görüntüleri:** `./gradlew :app:connectedLiteDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, sonra `adb pull /sdcard/dayiplayer-shots/ docs/screenshots/`.
 - **İsteğe bağlı gerçek sağlayıcı kontrolü:** `local.test.properties` (git-yoksayılan) `xtream.server`, `xtream.username`, `xtream.password` ile `RealProviderSyncTest`'i etkinleştirir. Asla commit etmeyin.
 
 ### Sürüm çıkarma
 
 1. `app/build.gradle.kts`'de `versionCode` ve `versionName`'i artırın ve [CHANGELOG.md](CHANGELOG.md)'ye bir bölüm ekleyin.
-2. Birim ve emülatör testlerini çalıştırın, sonra `./gradlew :app:assembleVlcRelease`.
-3. `app/build/outputs/apk/vlc/release/app-vlc-release.apk`'yı `Dayi-Player-<sürüm>.apk` olarak yeniden adlandırın.
+2. Birim ve emülatör testlerini çalıştırın, sonra `./gradlew :app:assembleLiteRelease`.
+3. `app/build/outputs/apk/lite/release/app-lite-release.apk`'yı `Dayi-Player-<sürüm>.apk` olarak yeniden adlandırın.
 4. `v<sürüm>` etiketli bir GitHub Sürümü oluşturun ve APK'yı iki kez ekleyin: `Dayi-Player-<sürüm>.apk` ve `Dayi-Player.apk` olarak (`gh release create v<sürüm> "Dayi-Player-<sürüm>.apk" "Dayi-Player.apk" --notes-file <notlar>`). Sürümsüz kopya Downloader kodu `6911659` (aftv.news) ve adresi (`docs/apk/`) çalışır durumda tutar: ikisi de `releases/latest/download/Dayi-Player.apk`'ya yönlendirir.
 
 
@@ -704,28 +704,28 @@ Requirements: **JDK 17** and the **Android SDK** (compileSdk 36). Android Studio
 git clone https://github.com/ozdek/dayi-player.git
 cd dayiplayer
 ./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest   # unit tests (JVM)
-./gradlew :app:connectedVlcDebugAndroidTest      # UI tests on an Android TV emulator or device
-./gradlew :app:assembleVlcDebug                  # debug APK
-./gradlew :app:assembleVlcRelease                # signed release APK (needs keystore.properties)
+./gradlew :app:connectedLiteDebugAndroidTest      # UI tests on an Android TV emulator or device
+./gradlew :app:assembleLiteDebug                 # debug APK
+./gradlew :app:assembleLiteRelease               # signed release APK (needs keystore.properties)
 ```
 
 - **Release signing:** `keystore.properties` (git-ignored) with `storeFile`, `storePassword`, `keyAlias`,
   `keyPassword`. Every update must be signed with the same key, or TVs refuse to install it over the old one.
 - **Release build** is minified with R8 (`app/proguard-rules.pro`); classes loaded by name, like the FFmpeg
   renderer, have keep rules.
-- **Full and lite builds:** two product flavors share all code. `vlc` (`Dayi-Player.apk`) carries libVLC; `lite` (`Dayi-Player-lite.apk`) leaves it out (ExoPlayer only, no Player engine setting, much smaller). Use `assembleVlcRelease` / `assembleLiteRelease`; each build updates itself to its own APK.
-- **Google Play build (TVphile):** `./gradlew :app:bundleVlcRelease -Pplay` builds the same code as **TVphile**, the
+- **Builds with and without VLC:** two product flavors share all code. `lite` (ExoPlayer only) is the one released, as `Dayi-Player.apk`. `vlc` adds libVLC as a second player engine; 0.9.73 was the last release with it, and `./gradlew :app:assembleVlcRelease` still builds it.
+- **Google Play build (TVphile):** `./gradlew :app:bundleLiteRelease -Pplay` builds the same code as **TVphile**, the
   version on Google Play: its own name, icon (`app/src/play/res`) and package, updates through Play, and no donation
   links. `-Pfdroid` builds the F-Droid version (updates left to F-Droid).
-- **README screenshots:** `./gradlew :app:connectedVlcDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, then `adb pull /sdcard/dayiplayer-shots/ docs/screenshots/`.
+- **README screenshots:** `./gradlew :app:connectedLiteDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, then `adb pull /sdcard/dayiplayer-shots/ docs/screenshots/`.
 - **Optional real-provider check:** `local.test.properties` (git-ignored) with `xtream.server`,
   `xtream.username`, `xtream.password` enables `RealProviderSyncTest`. Never commit it.
 
 ### Making a release
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` and add a section to [CHANGELOG.md](CHANGELOG.md).
-2. Run the unit and emulator tests, then `./gradlew :app:assembleVlcRelease`.
-3. Rename `app/build/outputs/apk/vlc/release/app-vlc-release.apk` to `Dayi-Player-<version>.apk`.
+2. Run the unit and emulator tests, then `./gradlew :app:assembleLiteRelease`.
+3. Rename `app/build/outputs/apk/lite/release/app-lite-release.apk` to `Dayi-Player-<version>.apk`.
 4. Create a GitHub Release tagged `v<version>` and attach the APK twice: as `Dayi-Player-<version>.apk` and as
    `Dayi-Player.apk` (`gh release create v<version> "Dayi-Player-<version>.apk" "Dayi-Player.apk" --notes-file <notes>`). The
    unversioned copy keeps the Downloader code `6911659` (aftv.news) and address (`docs/apk/`) working: both lead

@@ -11,7 +11,7 @@ This product includes software developed by third parties:
 - Kotlin standard library and kotlinx.coroutines — Apache License 2.0 — JetBrains s.r.o.
 - XZ for Java — BSD Zero Clause License (0BSD) — Lasse Collin and contributors
 - Jellyfin media3-ffmpeg-decoder (FFmpeg audio decoding) — GPL-3.0 — Jellyfin contributors; FFmpeg — The FFmpeg developers
-- libVLC for Android (the optional VLC player engine) — LGPL-2.1-or-later — VideoLAN and the VLC authors (https://www.videolan.org/); the unmodified libvlc-all library is linked as a separate shared library, and its source is at https://code.videolan.org/videolan/vlc-android
+- libVLC for Android (the optional VLC player engine; only in builds of the "vlc" flavor, last released in 0.9.73) — LGPL-2.1-or-later — VideoLAN and the VLC authors (https://www.videolan.org/); the unmodified libvlc-all library is linked as a separate shared library, and its source is at https://code.videolan.org/videolan/vlc-android
 - ZXing (QR codes) — Apache License 2.0 — ZXing authors
 - Bedstead (letters of the Teletext theme, with Ğ and ğ added) — public domain (CC0 1.0) — Ben Harris and contributors (https://bjh21.me.uk/bedstead/)
 

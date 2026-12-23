@@ -1,8 +1,8 @@
 name: Release
 
-# Push a tag like v0.8.8 (it must match versionName in app/build.gradle.kts) and this builds the APKs and
-# attaches them to a GitHub Release (the full APK with libVLC and the lite one without it). F-Droid (-Pfdroid) and
-# Legacy (-Plegacy, Android 5.1 / Fire OS 5) builds are no longer released; 0.9.72 was the last with them.
+# Push a tag like v0.8.8 (it must match versionName in app/build.gradle.kts) and this builds the APK (the
+# "lite" flavor: ExoPlayer only) and attaches it to a GitHub Release. No longer released, but still in the code: the "vlc"
+# flavor with libVLC (last in 0.9.73), F-Droid (-Pfdroid) and Legacy (-Plegacy, Android 5.1 / Fire OS 5; both last in 0.9.72).
 # Run it by hand (Actions -> Release -> Run workflow) to rebuild a tag.
 on:
   push:
@@ -16,7 +16,7 @@ on:
         description: 'Branch or commit to build'
         default: main
       main_only:
-        description: 'Interim release: publish as a pre-release (same APKs as a full release)'
+        description: 'Interim release: publish as a pre-release (same APK as a full release)'
         type: boolean
         default: false
       prerelease:
@@ -95,17 +95,15 @@ jobs:
       - name: Unit tests
         run: ./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest --no-daemon
 
-      - name: Build APKs
+      - name: Build the APK
         run: |
           v="${TAG#v}"
           mkdir -p dist
-          # Two builds of the same code: full (libVLC) keeps the old names, lite (no libVLC) gets "-lite".
-          ./gradlew :app:assembleVlcRelease --no-daemon
-          cp app/build/outputs/apk/vlc/release/app-vlc-release.apk "dist/Dayi-Player-$v.apk"
-          cp app/build/outputs/apk/vlc/release/app-vlc-release.apk "dist/Dayi-Player.apk"
           ./gradlew :app:assembleLiteRelease --no-daemon
-          cp app/build/outputs/apk/lite/release/app-lite-release.apk "dist/Dayi-Player-$v-lite.apk"
-          cp app/build/outputs/apk/lite/release/app-lite-release.apk "dist/Dayi-Player-lite.apk"
+          apk=app/build/outputs/apk/lite/release/app-lite-release.apk
+          # One APK for everyone. The copy without a version keeps fixed links working (Downloader code 6911659, docs/apk).
+          cp "$apk" "dist/Dayi-Player-$v.apk"
+          cp "$apk" dist/Dayi-Player.apk
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
           ls -l dist
 
@@ -118,7 +116,7 @@ jobs:
             printf '\n> **Pre-release:** signed with a throwaway CI key, so it cannot update an installed Dayı Player.\n' >> notes.md
           fi
 
-      # The full APK goes up first: the in-app updater takes the first matching .apk (the lite build looks for "lite").
+      # The in-app updater takes Dayi-Player-<v>.apk, on installed full and lite builds alike (no lite name: the plain one).
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -133,7 +131,7 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 \
             && gh release edit "$TAG" --title "Dayı Player $v" --notes-file notes.md $flags \
             || gh release create "$TAG" --title "Dayı Player $v" --notes-file notes.md --verify-tag $flags
-          for f in "dist/Dayi-Player-$v.apk" "dist/Dayi-Player.apk" "dist/Dayi-Player-$v-lite.apk" dist/Dayi-Player-lite.apk dist/SHA256SUMS.txt; do
+          for f in "dist/Dayi-Player-$v.apk" "dist/Dayi-Player.apk" dist/SHA256SUMS.txt; do
             [ -e "$f" ] || continue
             gh release upload "$TAG" "$f" --clobber
           done

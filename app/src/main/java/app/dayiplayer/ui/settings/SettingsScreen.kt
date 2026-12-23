@@ -1817,7 +1817,7 @@ private fun PlayerSection() {
         }
         ToggleRow(t("Always highest quality"), settings.highestQuality, { update { it.copy(highestQuality = !it.highestQuality) } }, tag = "setting_highest_quality", caption = t("Off: automatic — the quality follows your connection."))
         ToggleRow(t("Black screen while switching channels"), settings.blackOnSwitch, { update { it.copy(blackOnSwitch = !it.blackOnSwitch) } }, tag = "setting_black")
-        // The lite build has no libVLC: ExoPlayer is the only engine, so there is nothing to choose.
+        // Released builds have no libVLC: ExoPlayer is the only engine, so there is nothing to choose.
         if (app.dayiplayer.BuildConfig.VLC) {
             ValueRow(t("Player engine"), when (settings.playerEngine) {
                 PlayerEngineChoice.EXOPLAYER -> t("ExoPlayer")
@@ -2236,9 +2236,9 @@ private fun Modifier.reachableByRemote(): Modifier {
 @Composable
 private fun LegalText(text: String) = Text(text, style = TextStyle(color = Tokens.TextSecondary, fontSize = 13.sp, lineHeight = 19.sp))
 
-/** Version plus which APK is installed (the full build bundles libVLC, the lite one doesn't); the names are not translated. */
+/** The version, and which build it is when it isn't the one released (with libVLC, or for Fire OS 5); the names are not translated. */
 private fun aboutVersionLabel(): String =
-    BuildConfig.VERSION_NAME + (if (BuildConfig.VLC) " · VLC" else if (BuildConfig.LEGACY) " · Legacy" else " · Lite")
+    BuildConfig.VERSION_NAME + (if (BuildConfig.VLC) " · VLC" else if (BuildConfig.LEGACY) " · Legacy" else "")
 
 /** About's header (design A): the app with its version and what it is, then who made it. */
 @Composable
