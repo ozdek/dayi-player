@@ -1386,5 +1386,9 @@
 "The lists and menus over the video.": "Videonun üzerindeki listeler ve menüler.",
 "Choose a photo or a colour for the background of Dayi Player on your TV.": "TV'nizdeki Dayi Player'ın arka planı için bir fotoğraf veya renk seçin.",
 "Choose a photo first.": "Önce bir fotoğraf seçin.",
-"Choose a photo or a colour and send it. It shows here at once.": "Bir fotoğraf veya renk seçip gönderin. Burada hemen görünür."
+"Choose a photo or a colour and send it. It shows here at once.": "Bir fotoğraf veya renk seçip gönderin. Burada hemen görünür.",
+"Couldn't download the update": "Güncelleme indirilemedi",
+"Couldn't open the installer": "Yükleyici açılamadı",
+"There isn't enough free space on this device.": "Bu cihazda yeterli boş alan yok.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Bu cihaz, indirme sunucusunun sertifikasına güvenmiyor. Cihazın tarihini ve saatini denetleyin. Doğruysa yeni sürümü tarayıcıyla indirin: github.com/ozdek/dayi-player"
 }

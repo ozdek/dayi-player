@@ -1301,5 +1301,9 @@
 "Blur the photo": "تمويه الصورة",
 "Remove your photo": "إزالة صورتك",
 "Card transparency": "شفافية البطاقات",
-"This picture can't be opened.": "لا يمكن فتح هذه الصورة."
+"This picture can't be opened.": "لا يمكن فتح هذه الصورة.",
+"Couldn't download the update": "تعذّر تنزيل التحديث",
+"Couldn't open the installer": "تعذّر فتح أداة التثبيت",
+"There isn't enough free space on this device.": "لا توجد مساحة خالية كافية على هذا الجهاز.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "هذا الجهاز لا يثق بشهادة خادم التنزيل. تحقق من تاريخ الجهاز ووقته. إذا كانا صحيحين، فنزّل الإصدار الجديد من المتصفح: github.com/ozdek/dayi-player"
 }

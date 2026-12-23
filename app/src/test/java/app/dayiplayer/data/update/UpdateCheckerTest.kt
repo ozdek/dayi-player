@@ -1,6 +1,15 @@
 package app.dayiplayer.data.update
 
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.net.UnknownHostException
+import java.security.MessageDigest
+import java.security.cert.CertificateException
+import java.security.cert.CertificateFactory
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -124,5 +133,31 @@ class UpdateCheckerTest {
     fun releaseNotesShowAsPlainText() {
         val md = "Made by **ozdek** ([@ozdek](https://github.com/ozdek)).\n\n> **Player only.** No channels.\n\n## Install\n- `adb install`"
         assertEquals("Made by ozdek (@ozdek).\n\nPlayer only. No channels.\n\nInstall\n- adb install", app.dayiplayer.ui.components.plainNotes(md))
+    }
+
+    /** Android 7.0 and Let's Encrypt: the dialog said "Couldn't check for updates" for every failed download. */
+    @Test
+    fun aFailedDownloadSaysWhy() {
+        val untrusted = SSLHandshakeException("Trust anchor for certification path not found.").apply { initCause(CertificateException("no anchor")) }
+        assertEquals(DownloadProblem.CERTIFICATE, UpdateChecker.problem(untrusted))
+        assertEquals(DownloadProblem.STORAGE, UpdateChecker.problem(IOException("write failed: ENOSPC (No space left on device)")))
+        assertEquals(DownloadProblem.STORAGE, UpdateChecker.problem(FileNotFoundException("a.apk: open failed: ENOSPC (No space left on device)")))
+        assertEquals(DownloadProblem.OTHER, UpdateChecker.problem(FileNotFoundException("a.apk: open failed: EACCES")))
+        assertEquals("a dropped TLS connection isn't the certificate", DownloadProblem.CONNECTION, UpdateChecker.problem(SSLException("Connection reset")))
+        assertEquals(DownloadProblem.CONNECTION, UpdateChecker.problem(UnknownHostException("github.com")))
+        assertEquals(DownloadProblem.OTHER, UpdateChecker.problem(IllegalStateException("HTTP 404")))
+        val text = app.dayiplayer.ui.components.downloadFailed(untrusted)
+        assertTrue(text, "SSLHandshakeException: Trust anchor for certification path not found." in text)
+        assertFalse(text, "check for updates" in text)
+    }
+
+    /** The roots in res/raw are Let's Encrypt's own (fingerprints from letsencrypt.org/certificates). */
+    @Test
+    fun theBundledRootsAreLetsEncrypts() {
+        val res = ApplicationProvider.getApplicationContext<android.content.Context>().resources
+        fun sha256(id: Int) = res.openRawResource(id).use { CertificateFactory.getInstance("X.509").generateCertificate(it) }
+            .let { MessageDigest.getInstance("SHA-256").digest(it.encoded) }.joinToString("") { "%02x".format(it) }
+        assertEquals("96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6", sha256(app.dayiplayer.R.raw.isrg_root_x1))
+        assertEquals("69729b8e15a86efc177a57afb7171dfc64add28c2fca8cf1507e34453ccb1470", sha256(app.dayiplayer.R.raw.isrg_root_x2))
     }
 }

@@ -1293,5 +1293,9 @@
 "Blur the photo": "ছবি ঝাপসা করুন",
 "Remove your photo": "আপনার ছবি সরান",
 "Card transparency": "কার্ডের স্বচ্ছতা",
-"This picture can't be opened.": "এই ছবিটি খোলা যাচ্ছে না।"
+"This picture can't be opened.": "এই ছবিটি খোলা যাচ্ছে না।",
+"Couldn't download the update": "আপডেট ডাউনলোড করা যায়নি",
+"Couldn't open the installer": "ইনস্টলার খোলা যায়নি",
+"There isn't enough free space on this device.": "এই ডিভাইসে যথেষ্ট খালি জায়গা নেই।",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "এই ডিভাইস ডাউনলোড সার্ভারের সার্টিফিকেট বিশ্বাস করে না। ডিভাইসের তারিখ ও সময় দেখুন। সেগুলো ঠিক থাকলে ব্রাউজার দিয়ে নতুন সংস্করণ ডাউনলোড করুন: github.com/ozdek/dayi-player"
 }

@@ -1293,5 +1293,9 @@
 "Blur the photo": "Rozmazat fotku",
 "Remove your photo": "Odebrat vaši fotku",
 "Card transparency": "Průhlednost karet",
-"This picture can't be opened.": "Tento obrázek nelze otevřít."
+"This picture can't be opened.": "Tento obrázek nelze otevřít.",
+"Couldn't download the update": "Aktualizaci se nepodařilo stáhnout",
+"Couldn't open the installer": "Instalátor se nepodařilo otevřít",
+"There isn't enough free space on this device.": "Na tomto zařízení není dost volného místa.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Toto zařízení nedůvěřuje certifikátu serveru pro stahování. Zkontrolujte datum a čas zařízení. Pokud jsou správné, stáhněte novou verzi v prohlížeči: github.com/ozdek/dayi-player"
 }

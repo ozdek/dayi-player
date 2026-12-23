@@ -18,4 +18,15 @@
             <certificates src="@raw/apple_root_ca_g3" />
         </trust-anchors>
     </domain-config>
+    <!-- The app's own updates: GitHub hands out release files from release-assets.githubusercontent.com, signed under Let's
+         Encrypt's ISRG roots. Android has X1 only from 7.1.1 on and X2 only in recent versions, so Android 7.0 found the update
+         (api.github.com has another issuer) but couldn't download it. Both roots expire after 2034. Checking stays on. -->
+    <domain-config>
+        <domain includeSubdomains="true">githubusercontent.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
+            <certificates src="@raw/isrg_root_x2" />
+        </trust-anchors>
+    </domain-config>
 </network-security-config>

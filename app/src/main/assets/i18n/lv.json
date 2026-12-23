@@ -1292,5 +1292,9 @@
 "Blur the photo": "Izpludināt foto",
 "Remove your photo": "Noņemt jūsu foto",
 "Card transparency": "Kartīšu caurspīdīgums",
-"This picture can't be opened.": "Šo attēlu nevar atvērt."
+"This picture can't be opened.": "Šo attēlu nevar atvērt.",
+"Couldn't download the update": "Neizdevās lejupielādēt atjauninājumu",
+"Couldn't open the installer": "Neizdevās atvērt instalētāju",
+"There isn't enough free space on this device.": "Šajā ierīcē nepietiek brīvas vietas.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Šī ierīce neuzticas lejupielādes servera sertifikātam. Pārbaudiet ierīces datumu un laiku. Ja tie ir pareizi, lejupielādējiet jauno versiju ar pārlūku: github.com/ozdek/dayi-player"
 }

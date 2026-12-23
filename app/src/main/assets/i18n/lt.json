@@ -1293,5 +1293,9 @@
 "Blur the photo": "Sulieti nuotrauką",
 "Remove your photo": "Pašalinti jūsų nuotrauką",
 "Card transparency": "Kortelių skaidrumas",
-"This picture can't be opened.": "Šio paveikslėlio atidaryti nepavyksta."
+"This picture can't be opened.": "Šio paveikslėlio atidaryti nepavyksta.",
+"Couldn't download the update": "Nepavyko atsisiųsti naujinio",
+"Couldn't open the installer": "Nepavyko atidaryti diegimo programos",
+"There isn't enough free space on this device.": "Šiame įrenginyje nepakanka laisvos vietos.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Šis įrenginys nepasitiki atsisiuntimo serverio sertifikatu. Patikrinkite įrenginio datą ir laiką. Jei jie teisingi, atsisiųskite naują versiją naršykle: github.com/ozdek/dayi-player"
 }

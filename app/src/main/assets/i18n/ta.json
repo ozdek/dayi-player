@@ -1293,5 +1293,9 @@
 "Blur the photo": "புகைப்படத்தை மங்கலாக்கு",
 "Remove your photo": "உங்கள் புகைப்படத்தை நீக்கு",
 "Card transparency": "அட்டைகளின் வெளிப்படைத்தன்மை",
-"This picture can't be opened.": "இந்தப் படத்தைத் திறக்க முடியவில்லை."
+"This picture can't be opened.": "இந்தப் படத்தைத் திறக்க முடியவில்லை.",
+"Couldn't download the update": "புதுப்பிப்பைப் பதிவிறக்க முடியவில்லை",
+"Couldn't open the installer": "நிறுவியைத் திறக்க முடியவில்லை",
+"There isn't enough free space on this device.": "இந்தச் சாதனத்தில் போதுமான காலி இடம் இல்லை.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "பதிவிறக்க சேவையகத்தின் சான்றிதழை இந்தச் சாதனம் நம்பவில்லை. சாதனத்தின் தேதியையும் நேரத்தையும் சரிபார்க்கவும். அவை சரியாக இருந்தால், புதிய பதிப்பை உலாவியில் பதிவிறக்கவும்: github.com/ozdek/dayi-player"
 }

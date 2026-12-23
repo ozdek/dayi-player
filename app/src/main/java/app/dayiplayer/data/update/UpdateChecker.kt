@@ -12,9 +12,17 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.security.cert.CertPathValidatorException
+import java.security.cert.CertificateException
+import javax.net.ssl.SSLPeerUnverifiedException
 
 /** A newer Dayi Player on GitHub Releases. */
 data class Release(val version: String, val apkUrl: String, val apkSize: Long, val notes: String)
+
+/** Why an update couldn't be downloaded, as far as the viewer can do something about it. */
+enum class DownloadProblem { CERTIFICATE, STORAGE, CONNECTION, OTHER }
 
 /**
  * Updates for sideloaded installs: asks the project's GitHub Releases for the latest version, downloads
@@ -125,6 +133,19 @@ object UpdateChecker {
             if (release.apkSize > 0) check(file.length() == release.apkSize) { "Incomplete download" }
         }
         file
+    }
+
+    /** What [e], thrown by [download], means. */
+    fun problem(e: Throwable): DownloadProblem {
+        val causes = generateSequence(e) { it.cause }.take(8).toList()
+        return when {
+            causes.any { it is CertificateException || it is CertPathValidatorException || it is SSLPeerUnverifiedException } -> DownloadProblem.CERTIFICATE
+            causes.any { val m = it.message.orEmpty(); "ENOSPC" in m || "No space left" in m } -> DownloadProblem.STORAGE
+            // Files that can't be written are IOExceptions too, but not the connection's fault.
+            causes.any { it is FileNotFoundException } -> DownloadProblem.OTHER
+            e is IOException -> DownloadProblem.CONNECTION
+            else -> DownloadProblem.OTHER
+        }
     }
 
     /**

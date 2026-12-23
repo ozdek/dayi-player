@@ -1290,5 +1290,9 @@
 "Blur the photo": "Gör bilden suddig",
 "Remove your photo": "Ta bort din bild",
 "Card transparency": "Kortens genomskinlighet",
-"This picture can't be opened.": "Den här bilden kan inte öppnas."
+"This picture can't be opened.": "Den här bilden kan inte öppnas.",
+"Couldn't download the update": "Det gick inte att ladda ner uppdateringen",
+"Couldn't open the installer": "Det gick inte att öppna installationsprogrammet",
+"There isn't enough free space on this device.": "Det finns inte tillräckligt med ledigt utrymme på den här enheten.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Den här enheten litar inte på nedladdningsserverns certifikat. Kontrollera enhetens datum och tid. Om de stämmer, ladda ner den nya versionen med en webbläsare: github.com/ozdek/dayi-player"
 }

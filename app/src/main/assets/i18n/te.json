@@ -1293,5 +1293,9 @@
 "Blur the photo": "ఫోటోను మసకబార్చండి",
 "Remove your photo": "మీ ఫోటోను తీసివేయండి",
 "Card transparency": "కార్డ్ పారదర్శకత",
-"This picture can't be opened.": "ఈ చిత్రాన్ని తెరవడం సాధ్యం కాదు."
+"This picture can't be opened.": "ఈ చిత్రాన్ని తెరవడం సాధ్యం కాదు.",
+"Couldn't download the update": "అప్‌డేట్‌ను డౌన్‌లోడ్ చేయలేకపోయాం",
+"Couldn't open the installer": "ఇన్‌స్టాలర్‌ను తెరవలేకపోయాం",
+"There isn't enough free space on this device.": "ఈ పరికరంలో తగినంత ఖాళీ స్థలం లేదు.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ఈ పరికరం డౌన్‌లోడ్ సర్వర్ సర్టిఫికెట్‌ను విశ్వసించడం లేదు. పరికరం తేదీ, సమయాన్ని తనిఖీ చేయండి. అవి సరిగ్గా ఉంటే, కొత్త వెర్షన్‌ను బ్రౌజర్‌తో డౌన్‌లోడ్ చేయండి: github.com/ozdek/dayi-player"
 }

@@ -1294,5 +1294,9 @@
 "Blur the photo": "Làm mờ ảnh",
 "Remove your photo": "Xóa ảnh của bạn",
 "Card transparency": "Độ trong suốt của thẻ",
-"This picture can't be opened.": "Không thể mở hình này."
+"This picture can't be opened.": "Không thể mở hình này.",
+"Couldn't download the update": "Không tải được bản cập nhật",
+"Couldn't open the installer": "Không mở được trình cài đặt",
+"There isn't enough free space on this device.": "Thiết bị này không còn đủ dung lượng trống.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Thiết bị này không tin cậy chứng chỉ của máy chủ tải xuống. Hãy kiểm tra ngày giờ của thiết bị. Nếu đã đúng, hãy tải phiên bản mới bằng trình duyệt: github.com/ozdek/dayi-player"
 }
