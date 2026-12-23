@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.LiveTv
@@ -70,7 +71,7 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.pageBackground
 
-enum class PhoneTab { LIVE, GUIDE, LIBRARY, SERIES, SEARCH, SETTINGS }
+enum class PhoneTab { LIVE, HOME, GUIDE, LIBRARY, SERIES, SEARCH, SETTINGS }
 
 /** What the Live screen shows below the video (GitHub issue #5: watching while browsing). */
 enum class PhoneView { CHANNELS, PROGRAMMES, GUIDE }
@@ -101,9 +102,12 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
     // Radio was only in the TV side menu, so phones with a playlist had no way in; not for kids profiles.
     val kids by graph.profiles.kidsOn.collectAsState(initial = false)
     val showGuide = guideOn || selected == PhoneTab.GUIDE
+    val homeOn by graph.settings.screenSettings.map { it.showHome }.collectAsState(initial = true)
+    val showHome = homeOn || selected == PhoneTab.HOME
+    val home = if (showHome) 1 else 0
     val showLibrary = library || selected == PhoneTab.LIBRARY
     val showSeries = series > 0 || selected == PhoneTab.SERIES
-    val count = 3 + listOf(showGuide, showLibrary, showSeries, !kids).count { it }
+    val count = 3 + home + listOf(showGuide, showLibrary, showSeries, !kids).count { it }
     // Equal shares when they fit; otherwise at least 72 dp each and the bar scrolls, the selected tab brought into view.
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().background(Tokens.Surface).testTag("phone_bottom_bar")) {
         val itemWidth = maxOf(72.dp, (maxWidth - 16.dp) / count)
@@ -111,9 +115,10 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
         val density = androidx.compose.ui.platform.LocalDensity.current
         val selectedIndex = when (selected) {
             PhoneTab.LIVE -> 0
-            PhoneTab.GUIDE -> 1
-            PhoneTab.LIBRARY -> 1 + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0)
-            PhoneTab.SERIES -> 1 + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0) + (if (showLibrary) 1 else 0)
+            PhoneTab.HOME -> 1
+            PhoneTab.GUIDE -> 1 + home
+            PhoneTab.LIBRARY -> 1 + home + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0)
+            PhoneTab.SERIES -> 1 + home + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0) + (if (showLibrary) 1 else 0)
             PhoneTab.SEARCH -> count - 2
             PhoneTab.SETTINGS -> count - 1
         }
@@ -125,6 +130,9 @@ fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
             BarItem(itemWidth, Icons.Rounded.LiveTv, t("Live"), selected == PhoneTab.LIVE, "tab_live") {
                 PhoneHomeView.current = PhoneView.CHANNELS
                 if (!onHome) nav.replaceAll(Screen.Player)
+            }
+            if (showHome) BarItem(itemWidth, Icons.Rounded.Home, t("Home"), selected == PhoneTab.HOME, "tab_home") {
+                if (selected != PhoneTab.HOME) { nav.replaceAll(Screen.Player); nav.push(Screen.Home) }
             }
             if (showGuide) {
                 BarItem(itemWidth, Icons.Rounded.CalendarMonth, t("TV guide"), selected == PhoneTab.GUIDE, "tab_guide") {

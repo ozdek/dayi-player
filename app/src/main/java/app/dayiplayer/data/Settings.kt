@@ -511,6 +511,9 @@ data class AppSettings(
     val showSports: Boolean = true,
     /** Radar in the side menus (Reddit, WillingObscurity: some never use it); Search keeps its button. */
     val showRadar: Boolean = true,
+    /** Settings → General: the home page (what's on now, soon and tonight on the viewer's channels) in the menus, and Dayi Player opening on it. */
+    val showHome: Boolean = true,
+    val startOnHome: Boolean = false,
     /** A channel still loading after this long starts again (Reddit, azione1992: 5–30 s like another player); 20 s before. */
     val stuckRestartSec: Int = 20,
     /** The number of channels beside each group (Reddit, flchamp89: some want them gone). */
@@ -840,6 +843,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SPORTS_SCORES] = next.sportsScores
             p[SHOW_SPORTS] = next.showSports
             p[SHOW_RADAR] = next.showRadar
+            p[SHOW_HOME] = next.showHome
+            p[START_ON_HOME] = next.startOnHome
             p[STUCK_RESTART] = next.stuckRestartSec
             p[GROUP_COUNTS] = next.groupCounts
             p[PLAYLIST_SECTIONS] = next.playlistSections
@@ -1073,6 +1078,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
         showRadar = p[SHOW_RADAR] ?: true,
+        showHome = p[SHOW_HOME] ?: true,
+        startOnHome = p[START_ON_HOME] ?: false,
         stuckRestartSec = p[STUCK_RESTART] ?: 20,
         groupCounts = p[GROUP_COUNTS] ?: true,
         playlistSections = p[PLAYLIST_SECTIONS] ?: true,
@@ -1304,6 +1311,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val TOUCH_SIDE_GESTURES = booleanPreferencesKey("touch_side_gestures")
         private val FOLLOW_TILT = booleanPreferencesKey("follow_tilt")
         private val SHOW_SPORTS = booleanPreferencesKey("show_sports")
+        private val SHOW_HOME = booleanPreferencesKey("show_home")
+        private val START_ON_HOME = booleanPreferencesKey("start_on_home")
         private val SHOW_RADAR = booleanPreferencesKey("show_radar")
         private val STUCK_RESTART = intPreferencesKey("stuck_restart_sec")
         private val GROUP_COUNTS = booleanPreferencesKey("group_counts")

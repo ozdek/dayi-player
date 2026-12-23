@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 183 rows, 126 of them it can change. */
+/** Every Settings row the assistant knows: 185 rows, 128 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayi Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -18,6 +18,8 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_ai_subtitle_language", "Translate into", "AI assistant", null, null),
     SettingInfo("setting_language", "Language", "General", null, null),
     SettingInfo("setting_start_fullscreen", "Open last channel fullscreen on start", "General", "When Dayi Player starts", "When off, Dayi Player starts on the TV guide; OK on a channel plays it.", Change.Switch({ it.startFullscreen }, { s, v -> s.copy(startFullscreen = v) })),
+    SettingInfo("setting_show_home", "Show the home page", "General", "When Dayi Player starts", "Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with.", Change.Switch({ it.showHome }, { s, v -> s.copy(showHome = v) })),
+    SettingInfo("setting_start_home", "Start on the home page", "General", "When Dayi Player starts", null, Change.Switch({ it.startOnHome }, { s, v -> s.copy(startOnHome = v) })),
     SettingInfo("setting_resume_phone", "Play the last channel when Dayi Player opens", "General", "When Dayi Player starts", null, Change.Switch({ it.resumeOnPhone }, { s, v -> s.copy(resumeOnPhone = v) })),
     SettingInfo("setting_guide_screen", "Show the TV guide", "General", "When Dayi Player starts", "When off, Dayi Player opens fullscreen, Right opens the channel list and Back leaves the app.", Change.Switch({ it.guideScreen }, { s, v -> s.copy(guideScreen = v) })),
     SettingInfo("setting_autostart", "Start Dayi Player when the TV turns on", "General", "When Dayi Player starts", "On Android 10 and newer, allow \"Display over other apps\" for Dayi Player when asked — the TV needs it to open Dayi Player at start-up."),

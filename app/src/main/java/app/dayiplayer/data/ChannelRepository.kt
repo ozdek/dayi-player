@@ -489,6 +489,15 @@ class ChannelRepository(
     /** Every kind at once: the screen picks one with [RadarNow.of]. */
     suspend fun radar(playlistId: Long): RadarNow = radarFinder.find(playlistId)
 
+    /** The home page: every enabled playlist's favourites, what was watched lately, and what comes on them today. */
+    suspend fun liveHome(playlistId: Long): LiveHome {
+        val now = clock()
+        val favorites = list(playlistId, Category.AllFavorites, limit = 40)
+        val recent = list(playlistId, Category.AllRecent, limit = 20)
+        val until = maxOf(now + LiveHome.SOON_MS, LiveHome.evening(now).last)
+        return LiveHome.of(favorites, recent, programmes((favorites + recent).mapNotNull { it.epgRef }, now, until), now)
+    }
+
     /** Current and next programme for each guide reference. */
     suspend fun nowNext(refs: List<String>): Map<String, NowNext> {
         val now = clock()

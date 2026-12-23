@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** The screens a kids profile reaches without the PIN. */
-private val KIDS_SCREENS = setOf(Screen.Loading, Screen.Player, Screen.Guide, Screen.Search, Screen.Sports)
+private val KIDS_SCREENS = setOf(Screen.Loading, Screen.Player, Screen.Guide, Screen.Search, Screen.Sports, Screen.Home)
 
 @Composable
 fun AppRoot() {
@@ -97,8 +97,10 @@ fun AppRoot() {
         // it remembered), and "Open last channel fullscreen on start" really turns to fullscreen.
         if (!opening && phoneLayout) {
             if (!settings.guideScreen) app.dayiplayer.ui.phone.PhoneHomeView.current = app.dayiplayer.ui.phone.PhoneView.CHANNELS
-            if (settings.startFullscreen) (context as? android.app.Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
+            if (settings.startFullscreen && !settings.startOnHome) (context as? android.app.Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
         }
+        // Over the guide or the player: Back goes there.
+        if (!opening && settings.startOnHome) nav.push(Screen.Home)
         if (graph.playlists.needsStartSync(settings.playlistUpdate, settings.updateOnStart)) {
             // A playlist that never loaded goes now; a routine refresh waits until the viewer has settled in.
             SyncScheduler.syncNow(context, atStart = true, delaySec = if (playlists.any { it.lastSyncAt == null }) 0 else 45)
@@ -313,6 +315,7 @@ fun AppRoot() {
                 is Screen.Syncing -> SyncingScreen(screen.playlistId, screen.isEdit)
                 Screen.Player -> if (phoneLayout && portrait) app.dayiplayer.ui.phone.PhoneHome() else PlayerScreen()
                 Screen.Guide -> if (phoneLayout) app.dayiplayer.ui.phone.PhoneGuide() else GuideScreen()
+                Screen.Home -> app.dayiplayer.ui.home.HomeScreen()
                 Screen.Search -> SearchScreen()
                 Screen.Assistant -> app.dayiplayer.ui.assistant.AssistantScreen()
                 Screen.Sports -> SearchScreen(sports = true)

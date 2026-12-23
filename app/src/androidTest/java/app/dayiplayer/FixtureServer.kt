@@ -82,6 +82,11 @@ class FixtureServer {
                     path == "/dav/dayiplayer-sync.json" && request.method == "PUT" -> { davFile = request.body.readUtf8(); MockResponse().setResponseCode(201) }
                     path == "/dav/dayiplayer-sync.json" -> davFile?.let { MockResponse().setBody(it) } ?: MockResponse().setResponseCode(404)
                     path == "/list.m3u" -> MockResponse().setBody(playlist())
+                    // One channel in three qualities, and another in one, on the guide of /list.m3u.
+                    path == "/copies.m3u" -> MockResponse().setBody(
+                        "#EXTM3U url-tvg=\"${url("/epg.xml")}\"\n" + listOf("ch0" to "TR: Aurora News HD", "ch0" to "TR: Aurora News FHD", "ch0" to "TR: Aurora News 4K", "ch1" to "TR: Beacon HD")
+                            .mapIndexed { i, (id, name) -> "#EXTINF:-1 tvg-id=\"$id\" group-title=\"News\",$name\n${url("/hls/master.m3u8")}?copy=$i\n" }.joinToString(""),
+                    )
                     // PR #27: one channel listed twice (two links, a multi-source list), then another channel.
                     // Reddit (Mi Box S): a plain MPEG-TS stream that doesn't state its frame rate (no master playlist).
                     path == "/ts.m3u" -> MockResponse().setBody("#EXTM3U\n#EXTINF:-1 group-title=\"News\",TS Channel\n${url("/hls/video/index.m3u8")}\n")
