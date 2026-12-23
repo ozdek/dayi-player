@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.73 — 2026-12-23
 
 ### New
 - **Themes** (Settings → Appearance → Theme): Night blue, Forest, Burgundy, Purple and Graphite, beside Dark, Black and Blue grey, which were "Background" and look as they did. Each is shown as a small TV guide in its own colours, and OK puts the whole app in it. A theme brings its own accent unless you picked one; "Accent colour" has "Theme's colour" to go back to it.
