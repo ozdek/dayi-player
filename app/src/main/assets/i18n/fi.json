@@ -1297,5 +1297,10 @@
 "Couldn't download the update": "Päivitystä ei voitu ladata",
 "Couldn't open the installer": "Asennusohjelmaa ei voitu avata",
 "There isn't enough free space on this device.": "Tässä laitteessa ei ole tarpeeksi vapaata tilaa.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Tämä laite ei luota latauspalvelimen varmenteeseen. Tarkista laitteen päivämäärä ja kellonaika. Jos ne ovat oikein, lataa uusi versio selaimella: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Tämä laite ei luota latauspalvelimen varmenteeseen. Tarkista laitteen päivämäärä ja kellonaika. Jos ne ovat oikein, lataa uusi versio selaimella: github.com/ozdek/dayi-player",
+"Sections in the menu": "Valikon osiot",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Poista käytöstä se, mitä et tarvitse, niin se poistuu valikoista. Mitään ei poisteta, ja voit ottaa sen takaisin käyttöön täällä.",
+"Show Recordings": "Näytä Tallenteet",
+"Show Radio": "Näytä Radio",
+"Show Movies & Series": "Näytä Elokuvat ja sarjat"
 }

@@ -13,6 +13,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.work.Configuration
 import androidx.work.testing.WorkManagerTestInitHelper
 import app.dayiplayer.AppGraph
+import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.MenuSections
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
@@ -56,7 +58,7 @@ class BottomMenuTest {
         I18n.use(RuntimeEnvironment.getApplication(), "en")
     }
 
-    private fun show(device: FormFactor) {
+    private fun show(device: FormFactor, change: (AppSettings) -> AppSettings = { it }) {
         forcedFormFactor = device
         WorkManagerTestInitHelper.initializeTestWorkManager(RuntimeEnvironment.getApplication(), Configuration.Builder().build())
         I18n.use(RuntimeEnvironment.getApplication(), language)
@@ -67,6 +69,7 @@ class BottomMenuTest {
             graph.db.vod().upsertMoviesBlocking(List(12) { MovieEntity(pid, it + 1L, "Film ${it + 1}", "Drama", null, null, "mp4", null, it, 1) })
             graph.db.vod().upsertSeriesBlocking(List(6) { SeriesEntity(pid, it + 1L, "Show ${it + 1}", "Drama", null, null, null, listOf("Drama, Crime", "Comedy")[it % 2], null, it, 1) })
             graph.settings.update { it.copy(activePlaylistId = pid, language = language, seenVersion = app.dayiplayer.BuildConfig.VERSION_NAME) }
+            graph.settings.update(change)
         }
         val s = runBlocking { graph.settings.settings.first() }
         rule.setContent {
@@ -156,6 +159,66 @@ class BottomMenuTest {
     fun aTabletHeldSidewaysShowsTheGenresOnTheSeriesPage() {
         show(FormFactor.TABLET)
         aGenreOnTheSeriesPageShowsItsSeries("tablet")
+    }
+
+    private fun hidden(s: AppSettings) = s.copy(showHome = false, menu = MenuSections(radar = false, radio = false, library = false, recordings = false))
+
+    @Test
+    fun hiddenSectionsLeaveAPhonesMenuAndComeBack() {
+        show(FormFactor.PHONE)
+        tab("tab_radio")
+        for (name in listOf("tab_series", "tab_library")) rule.waitUntil(15_000) { exists(name) }
+        runBlocking(Dispatchers.IO) { graph.settings.update(::hidden) }
+        rule.waitUntil(10_000) { !exists("tab_library") && !exists("tab_series") }
+        assertTrue("the open section keeps its tab", exists("tab_radio"))
+        tab("tab_search")
+        rule.waitUntil(10_000) { !exists("tab_radio") }
+        assertTrue(!exists("search_radar") && !exists("tab_home"))
+        shot("sections-phone-hidden")
+        runBlocking(Dispatchers.IO) { graph.settings.update { it.copy(showHome = true, menu = MenuSections()) } }
+        rule.waitUntil(10_000) { exists("tab_radio") && exists("tab_library") && exists("tab_series") && exists("tab_home") && exists("search_radar") }
+    }
+
+    @Test
+    fun aHiddenHomePageIsNotTheStartPageEither() {
+        show(FormFactor.PHONE) { it.copy(startOnHome = true, showHome = false) }
+        rule.waitUntil(15_000) { exists("tab_live") }
+        rule.waitForIdle()
+        assertTrue(!exists("tab_home"))
+    }
+
+    @Test
+    fun theSectionsAreTurnedOffInSettings() {
+        show(FormFactor.PHONE)
+        tab("tab_settings")
+        rule.onNodeWithTag("section_menus").performScrollTo().performClick()
+        rule.waitUntil(10_000) { exists("setting_show_recordings") }
+        rule.onNodeWithTag("setting_show_recordings").performScrollTo()
+        shot("sections-phone-settings")
+        for (name in listOf("home", "radar", "radio", "library", "recordings")) {
+            rule.onNodeWithTag("setting_show_$name").performScrollTo().performClick()
+            rule.waitForIdle()
+        }
+        rule.waitUntil(10_000) { with(graph.settings.latest) { !showHome && !showRadar && !showRadio && !showLibrary && !showRecordings } }
+        rule.waitUntil(10_000) { !exists("tab_radio") && !exists("tab_library") && !exists("tab_home") }
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
+    fun hiddenSectionsLeaveATvsSideMenu() {
+        show(FormFactor.TV) { it.copy(startFullscreen = false) }
+        // Back walks from the guide's channels to its groups, then to the side menu.
+        repeat(4) {
+            Thread.sleep(1000)
+            rule.waitForIdle()
+            if (!exists("rail_tv")) rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        }
+        rule.waitUntil(15_000) { exists("rail_recordings") && exists("rail_radio") && exists("rail_library") && exists("rail_home") }
+        shot("sections-tv")
+        runBlocking(Dispatchers.IO) { graph.settings.update(::hidden) }
+        rule.waitUntil(10_000) { !exists("rail_recordings") && !exists("rail_radio") && !exists("rail_library") && !exists("rail_home") }
+        assertTrue(exists("rail_settings") && exists("rail_tv"))
+        shot("sections-tv-hidden")
     }
 
     @Test

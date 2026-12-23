@@ -1298,5 +1298,10 @@
 "Couldn't download the update": "Δεν ήταν δυνατή η λήψη της ενημέρωσης",
 "Couldn't open the installer": "Δεν ήταν δυνατό το άνοιγμα του προγράμματος εγκατάστασης",
 "There isn't enough free space on this device.": "Δεν υπάρχει αρκετός ελεύθερος χώρος σε αυτή τη συσκευή.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Αυτή η συσκευή δεν εμπιστεύεται το πιστοποιητικό του διακομιστή λήψης. Ελέγξτε την ημερομηνία και την ώρα της συσκευής. Αν είναι σωστές, κατεβάστε τη νέα έκδοση με ένα πρόγραμμα περιήγησης: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Αυτή η συσκευή δεν εμπιστεύεται το πιστοποιητικό του διακομιστή λήψης. Ελέγξτε την ημερομηνία και την ώρα της συσκευής. Αν είναι σωστές, κατεβάστε τη νέα έκδοση με ένα πρόγραμμα περιήγησης: github.com/ozdek/dayi-player",
+"Sections in the menu": "Ενότητες στο μενού",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Απενεργοποιήστε ό,τι δεν χρησιμοποιείτε και φεύγει από τα μενού. Τίποτα δεν διαγράφεται και μπορείτε να το ενεργοποιήσετε ξανά εδώ.",
+"Show Recordings": "Εμφάνιση Εγγραφών",
+"Show Radio": "Εμφάνιση Ραδιοφώνου",
+"Show Movies & Series": "Εμφάνιση Ταινιών και σειρών"
 }

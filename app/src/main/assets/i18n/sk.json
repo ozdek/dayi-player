@@ -1298,5 +1298,10 @@
 "Couldn't download the update": "Aktualizáciu sa nepodarilo stiahnuť",
 "Couldn't open the installer": "Inštalátor sa nepodarilo otvoriť",
 "There isn't enough free space on this device.": "Na tomto zariadení nie je dosť voľného miesta.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Toto zariadenie nedôveruje certifikátu servera na sťahovanie. Skontrolujte dátum a čas zariadenia. Ak sú správne, stiahnite novú verziu v prehliadači: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Toto zariadenie nedôveruje certifikátu servera na sťahovanie. Skontrolujte dátum a čas zariadenia. Ak sú správne, stiahnite novú verziu v prehliadači: github.com/ozdek/dayi-player",
+"Sections in the menu": "Sekcie v ponuke",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Vypnite, čo nepoužívate, a zmizne to z ponúk. Nič sa nevymaže a tu to môžete znova zapnúť.",
+"Show Recordings": "Zobraziť Nahrávky",
+"Show Radio": "Zobraziť Rádio",
+"Show Movies & Series": "Zobraziť Filmy a seriály"
 }

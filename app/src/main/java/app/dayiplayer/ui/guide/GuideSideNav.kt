@@ -414,7 +414,7 @@ private class RailEntryRow(val icon: ImageVector, val label: String, val tag: St
  */
 @Composable
 fun NavRail(
-    onSearch: () -> Unit, onTv: () -> Unit, onSettings: () -> Unit, onLibrary: (() -> Unit)? = null, onRecordings: () -> Unit = {},
+    onSearch: () -> Unit, onTv: () -> Unit, onSettings: () -> Unit, onLibrary: (() -> Unit)? = null, onRecordings: (() -> Unit)? = null,
     onSports: (() -> Unit)? = null,
     onRadar: (() -> Unit)? = null,
     onRadio: (() -> Unit)? = null,
@@ -450,7 +450,7 @@ fun NavRail(
                 if (kinds.series) put("rail_series", RailEntryRow(Icons.Rounded.Tv, t("Series"), "rail_series", { LibraryTab.pick(true); open() }, selected = inLibrary && LibraryTab.series))
             }
         }
-        put("rail_recordings", RailEntryRow(Icons.Rounded.FiberManualRecord, t("Recordings"), "rail_recordings", onRecordings))
+        onRecordings?.let { put("rail_recordings", RailEntryRow(Icons.Rounded.FiberManualRecord, t("Recordings"), "rail_recordings", it)) }
     }
     val top = buildList {
         onPlaylists?.let { add(RailEntryRow(Icons.Rounded.PlaylistPlay, playlistName ?: t("Playlists"), "rail_playlists", it)) }

@@ -1298,5 +1298,10 @@
 "Couldn't download the update": "Không tải được bản cập nhật",
 "Couldn't open the installer": "Không mở được trình cài đặt",
 "There isn't enough free space on this device.": "Thiết bị này không còn đủ dung lượng trống.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Thiết bị này không tin cậy chứng chỉ của máy chủ tải xuống. Hãy kiểm tra ngày giờ của thiết bị. Nếu đã đúng, hãy tải phiên bản mới bằng trình duyệt: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Thiết bị này không tin cậy chứng chỉ của máy chủ tải xuống. Hãy kiểm tra ngày giờ của thiết bị. Nếu đã đúng, hãy tải phiên bản mới bằng trình duyệt: github.com/ozdek/dayi-player",
+"Sections in the menu": "Các mục trong menu",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Tắt những gì bạn không dùng và chúng sẽ biến khỏi menu. Không có gì bị xóa, và bạn có thể bật lại tại đây.",
+"Show Recordings": "Hiện Bản ghi",
+"Show Radio": "Hiện Radio",
+"Show Movies & Series": "Hiện Phim lẻ & Phim bộ"
 }

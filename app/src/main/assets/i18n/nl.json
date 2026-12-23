@@ -1298,5 +1298,10 @@
 "Couldn't download the update": "De update kon niet worden gedownload",
 "Couldn't open the installer": "Het installatieprogramma kon niet worden geopend",
 "There isn't enough free space on this device.": "Er is niet genoeg vrije ruimte op dit apparaat.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Dit apparaat vertrouwt het certificaat van de downloadserver niet. Controleer de datum en tijd van het apparaat. Als die kloppen, download de nieuwe versie dan met een browser: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Dit apparaat vertrouwt het certificaat van de downloadserver niet. Controleer de datum en tijd van het apparaat. Als die kloppen, download de nieuwe versie dan met een browser: github.com/ozdek/dayi-player",
+"Sections in the menu": "Onderdelen in het menu",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Zet uit wat je niet gebruikt en het verdwijnt uit de menu's. Er wordt niets verwijderd en je kunt het hier weer aanzetten.",
+"Show Recordings": "Opnamen tonen",
+"Show Radio": "Radio tonen",
+"Show Movies & Series": "Films en series tonen"
 }

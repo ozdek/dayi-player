@@ -1297,5 +1297,10 @@
 "Couldn't download the update": "আপডেট ডাউনলোড করা যায়নি",
 "Couldn't open the installer": "ইনস্টলার খোলা যায়নি",
 "There isn't enough free space on this device.": "এই ডিভাইসে যথেষ্ট খালি জায়গা নেই।",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "এই ডিভাইস ডাউনলোড সার্ভারের সার্টিফিকেট বিশ্বাস করে না। ডিভাইসের তারিখ ও সময় দেখুন। সেগুলো ঠিক থাকলে ব্রাউজার দিয়ে নতুন সংস্করণ ডাউনলোড করুন: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "এই ডিভাইস ডাউনলোড সার্ভারের সার্টিফিকেট বিশ্বাস করে না। ডিভাইসের তারিখ ও সময় দেখুন। সেগুলো ঠিক থাকলে ব্রাউজার দিয়ে নতুন সংস্করণ ডাউনলোড করুন: github.com/ozdek/dayi-player",
+"Sections in the menu": "মেনুর বিভাগগুলো",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "যা ব্যবহার করেন না তা বন্ধ করুন, মেনু থেকে সরে যাবে। কিছুই মুছে যায় না, এখান থেকেই আবার চালু করতে পারবেন।",
+"Show Recordings": "রেকর্ডিং দেখান",
+"Show Radio": "রেডিও দেখান",
+"Show Movies & Series": "মুভি ও সিরিজ দেখান"
 }

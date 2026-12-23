@@ -112,9 +112,13 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean) {
     val homeOn by graph.settings.screenSettings.map { it.showHome }.collectAsState(initial = true)
     val showHome = homeOn || selected == PhoneTab.HOME
     val home = if (showHome) 1 else 0
-    val showLibrary = library || selected == PhoneTab.LIBRARY
-    val showSeries = series > 0 || selected == PhoneTab.SERIES
-    val count = 3 + home + listOf(showGuide, showLibrary, showSeries, !kids).count { it }
+    // Settings → Menus and groups: sections the viewer hides; the one on screen keeps its tab until it is left.
+    val radioOn by graph.settings.screenSettings.map { it.showRadio }.collectAsState(initial = graph.settings.latest.showRadio)
+    val libraryOn by graph.settings.screenSettings.map { it.showLibrary }.collectAsState(initial = graph.settings.latest.showLibrary)
+    val showRadio = !kids && (radioOn || selected == PhoneTab.RADIO)
+    val showLibrary = (library && libraryOn) || selected == PhoneTab.LIBRARY
+    val showSeries = (series > 0 && libraryOn) || selected == PhoneTab.SERIES
+    val count = 3 + home + listOf(showGuide, showLibrary, showSeries, showRadio).count { it }
     // Equal shares when they fit; otherwise at least 72 dp each and the bar scrolls, the selected tab brought into view.
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().background(Tokens.Surface).testTag("phone_bottom_bar")) {
         val itemWidth = maxOf(72.dp, (maxWidth - 16.dp) / count)
@@ -125,8 +129,8 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean) {
             PhoneTab.HOME -> 1
             PhoneTab.GUIDE -> 1 + home
             PhoneTab.RADIO -> 1 + home + (if (showGuide) 1 else 0)
-            PhoneTab.LIBRARY -> 1 + home + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0)
-            PhoneTab.SERIES -> 1 + home + (if (showGuide) 1 else 0) + (if (!kids) 1 else 0) + (if (showLibrary) 1 else 0)
+            PhoneTab.LIBRARY -> 1 + home + (if (showGuide) 1 else 0) + (if (showRadio) 1 else 0)
+            PhoneTab.SERIES -> 1 + home + (if (showGuide) 1 else 0) + (if (showRadio) 1 else 0) + (if (showLibrary) 1 else 0)
             PhoneTab.SEARCH -> count - 2
             PhoneTab.SETTINGS -> count - 1
         }
@@ -152,7 +156,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean) {
                     }
                 }
             }
-            if (!kids) BarItem(itemWidth, Icons.Rounded.Radio, t("Radio"), selected == PhoneTab.RADIO, "tab_radio") {
+            if (showRadio) BarItem(itemWidth, Icons.Rounded.Radio, t("Radio"), selected == PhoneTab.RADIO, "tab_radio") {
                 if (nav.current != Screen.Radio) { toRoot(); nav.push(Screen.Radio) }
             }
             if (showLibrary) {

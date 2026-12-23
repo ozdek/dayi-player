@@ -238,8 +238,6 @@ internal fun GuideSection() {
         }
         // GitHub #94: a reminder nobody answers switches to its channel when the programme starts.
         ToggleRow(t("Switch to the channel when it starts"), settings.reminderAutoSwitch, { scope.launch { graph.settings.update { it.copy(reminderAutoSwitch = !it.reminderAutoSwitch) } } }, tag = "setting_reminder_auto_switch")
-        // Reddit (WillingObscurity): Radar out of the side menus; Search keeps its button.
-        ToggleRow(t("Show Radar"), settings.showRadar, { scope.launch { graph.settings.update { it.copy(showRadar = !it.showRadar) } } }, tag = "setting_show_radar")
         // My reminders: the ones still to come; OK cancels one.
         val upcoming = app.dayiplayer.data.Reminders.all(settings).filter { it.startMs > System.currentTimeMillis() }
         if (upcoming.isNotEmpty()) {
