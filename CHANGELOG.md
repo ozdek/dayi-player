@@ -3,7 +3,7 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.78 — 2026-12-23
 
 ### Fixed
 - **The menu stays at the bottom on phones and tablets**: Live, Home, TV guide, Radio, Movies, Series, Search and Settings are now on every screen, including the pages you open from them, and on tablets held sideways. It makes way for full-screen video and for the keyboard.
