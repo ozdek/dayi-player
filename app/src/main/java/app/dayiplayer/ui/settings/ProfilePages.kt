@@ -47,7 +47,7 @@ internal fun ProfilesSection() {
     SectionColumn {
         ToggleRow(t("Profiles"), settings.profiles, {
             scope.launch { if (settings.profiles) graph.profiles.disable() else graph.profiles.enable(t("Me")) }
-        }, tag = "setting_profiles", caption = t("Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayi Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."))
+        }, tag = "setting_profiles", caption = t("Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."))
         if (settings.profiles) {
             profiles.forEach { p ->
                 val pinned = settings.pinHash != null && p.id.toString() in settings.lockedProfiles
@@ -167,7 +167,7 @@ internal fun ParentalSection() {
             ValueRow(
                 t("Stay unlocked"),
                 when (settings.unlockMinutes) {
-                    0 -> t("Until you leave Dayi Player")
+                    0 -> t("Until you leave Dayı Player")
                     app.dayiplayer.data.UNLOCK_EVERY_TIME -> t("Ask every time")
                     else -> tf("%d min", settings.unlockMinutes)
                 },

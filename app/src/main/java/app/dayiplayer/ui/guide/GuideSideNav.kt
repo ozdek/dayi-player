@@ -392,7 +392,7 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
 
 /** The side menu's entries the viewer can put in order (tag, label), in the default order; Playlists, the profile and Settings keep their places. */
 private val RAIL_MOVABLE = listOf(
-    "rail_search" to "Search", "rail_assistant" to "Ask Dayi Player", "rail_home" to "Home", "rail_tv" to "TV", "rail_sports" to "Sports", "rail_radar" to "Radar", "rail_radio" to "Radio",
+    "rail_search" to "Search", "rail_assistant" to "Ask Dayı Player", "rail_home" to "Home", "rail_tv" to "TV", "rail_sports" to "Sports", "rail_radar" to "Radar", "rail_radio" to "Radio",
     "rail_library" to "Movies", "rail_series" to "Series", "rail_recordings" to "Recordings",
 )
 
@@ -436,7 +436,7 @@ fun NavRail(
         .collectAsStateWithLifecycle(app.dayiplayer.data.LibraryKinds())
     val movable = buildMap<String, RailEntryRow> {
         put("rail_search", RailEntryRow(Icons.Rounded.Search, t("Search"), "rail_search", onSearch))
-        onAssistant?.let { put("rail_assistant", RailEntryRow(Icons.Rounded.AutoAwesome, t("Ask Dayi Player"), "rail_assistant", it)) }
+        onAssistant?.let { put("rail_assistant", RailEntryRow(Icons.Rounded.AutoAwesome, t("Ask Dayı Player"), "rail_assistant", it)) }
         onHome?.let { put("rail_home", RailEntryRow(Icons.Rounded.Home, t("Home"), "rail_home", it)) }
         put("rail_tv", RailEntryRow(Icons.Rounded.LiveTv, "TV", "rail_tv", onTv, selected = here == RailItem.TV))
         onSports?.let { put("rail_sports", RailEntryRow(Icons.Rounded.SportsSoccer, t("Sports"), "rail_sports", it)) }
@@ -499,7 +499,7 @@ fun NavRail(
         Row(Modifier.padding(start = 6.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // The logo layer of the adaptive icon (as on the welcome screen); the Play build's resources give TVphile's.
             androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.dayiplayer.R.mipmap.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(40.dp))
-            Text(t("Dayi Player"), maxLines = 1, style = TextStyle(color = Tokens.Text, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp))
+            Text(t("Dayı Player"), maxLines = 1, style = TextStyle(color = Tokens.Text, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp))
         }
         // Scrolls when the entries outgrow a short screen: Settings at the bottom was pushed out of sight (a column without
         // a scroll clips what does not fit), and only the icons of the entries above it were left.

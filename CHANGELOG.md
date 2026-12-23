@@ -3,6 +3,11 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Fixed
+- **The app’s name** is now spelled Dayı Player (with a dotless ı) under the icon and inside the app, in every language.
+
 ## 0.9.78 — 2026-12-23
 
 ### Fixed

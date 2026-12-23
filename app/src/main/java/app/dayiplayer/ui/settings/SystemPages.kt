@@ -47,31 +47,31 @@ internal fun GeneralSection() {
     }
     SectionColumn {
         ValueRow(t("Language"), settings.language?.let { tag -> app.dayiplayer.ui.I18n.LANGUAGES.firstOrNull { it.first == tag }?.second } ?: t("TV's language"), "setting_language") { pickLanguage = true }
-        Heading(t("When Dayi Player starts"))
-        ToggleRow(t("Open last channel fullscreen on start"), settings.startFullscreen, { update { it.copy(startFullscreen = !it.startFullscreen) } }, tag = "setting_start_fullscreen", caption = t("When off, Dayi Player starts on the TV guide; OK on a channel plays it."))
+        Heading(t("When Dayı Player starts"))
+        ToggleRow(t("Open last channel fullscreen on start"), settings.startFullscreen, { update { it.copy(startFullscreen = !it.startFullscreen) } }, tag = "setting_start_fullscreen", caption = t("When off, Dayı Player starts on the TV guide; OK on a channel plays it."))
         ToggleRow(t("Show the home page"), settings.showHome, { update { it.copy(showHome = !it.showHome) } }, tag = "setting_show_home", caption = t("Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with."))
         ToggleRow(t("Start on the home page"), settings.startOnHome, { update { it.copy(startOnHome = !it.startOnHome) } }, tag = "setting_start_home")
         // Phones upright (GitHub discussion #42): the last channel plays below the list; a TV always resumes it.
         if (LocalFormFactor.current != FormFactor.TV) {
-            ToggleRow(t("Play the last channel when Dayi Player opens"), settings.resumeOnPhone, { update { it.copy(resumeOnPhone = !it.resumeOnPhone) } }, tag = "setting_resume_phone")
+            ToggleRow(t("Play the last channel when Dayı Player opens"), settings.resumeOnPhone, { update { it.copy(resumeOnPhone = !it.resumeOnPhone) } }, tag = "setting_resume_phone")
         }
         ToggleRow(
             t("Show the TV guide"), settings.guideScreen, { update { it.copy(guideScreen = !it.guideScreen) } }, tag = "setting_guide_screen",
-            caption = t("When off, Dayi Player opens fullscreen, Right opens the channel list and Back leaves the app.") +
+            caption = t("When off, Dayı Player opens fullscreen, Right opens the channel list and Back leaves the app.") +
                 (if (!settings.guideScreen) " " + t("The TV guide is still in the player's options when your playlist has one.") else ""),
         )
         val context = androidx.compose.ui.platform.LocalContext.current
         // Google Play builds leave out starting with the TV: it needs "Display over other apps", which Play restricts.
         if (!BuildConfig.PLAY) {
-            ToggleRow(t("Start Dayi Player when the TV turns on"), settings.autoStartOnBoot, {
+            ToggleRow(t("Start Dayı Player when the TV turns on"), settings.autoStartOnBoot, {
                 val turningOn = !settings.autoStartOnBoot
                 update { it.copy(autoStartOnBoot = turningOn) }
                 if (turningOn) AutoStart.askPermissionIfNeeded(context)
-            }, tag = "setting_autostart", caption = t("On Android 10 and newer, allow \"Display over other apps\" for Dayi Player when asked — the TV needs it to open Dayi Player at start-up."))
+            }, tag = "setting_autostart", caption = t("On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up."))
         }
         Heading(t("Back"))
         // GitHub #63 (trmdi): Back from the guide back to the channel, not out of Dayi Player.
-        ToggleRow(t("Back in the TV guide returns to the channel"), settings.guideBackToVideo, { update { it.copy(guideBackToVideo = !it.guideBackToVideo) } }, tag = "setting_guide_back_to_video", caption = t("Back then goes between the channel and the TV guide; leave Dayi Player with Exit Dayi Player in the options."))
+        ToggleRow(t("Back in the TV guide returns to the channel"), settings.guideBackToVideo, { update { it.copy(guideBackToVideo = !it.guideBackToVideo) } }, tag = "setting_guide_back_to_video", caption = t("Back then goes between the channel and the TV guide; leave Dayı Player with Exit Dayı Player in the options."))
         ToggleRow(t("Confirm exit with a second Back"), settings.confirmExit, { update { it.copy(confirmExit = !it.confirmExit) } }, tag = "setting_confirm_exit")
         ToggleRow(t("Keep the channel playing in Settings"), settings.playInSettings, { update { it.copy(playInSettings = !it.playInSettings) } }, tag = "setting_play_in_settings", caption = t("To lock Settings with a PIN: Parental control → Lock Settings too."))
     }

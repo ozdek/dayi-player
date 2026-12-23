@@ -192,7 +192,7 @@ class PhoneLink(
             Form.KEYS -> field("TMDB", "tmdb") + field("OMDb", "omdb") + field("OpenSubtitles", "opensubtitles") + field(t("AI key"), "ai")
             Form.SCENERY_KEYS -> field("Pixabay API", "pixabay") + field("Pexels API", "pexels")
             Form.DRIVE_KEY -> field(t("Client ID"), "client_id") + field(t("Client secret"), "client_secret")
-            Form.WEBDAV -> field(t("Folder address"), "url", "url", "https://cloud.example.com/remote.php/dav/files/you/Dayi Player") + field(t("Username"), "username") + field(t("Password"), "password", "password")
+            Form.WEBDAV -> field(t("Folder address"), "url", "url", "https://cloud.example.com/remote.php/dav/files/you/Dayı Player") + field(t("Username"), "username") + field(t("Password"), "password", "password")
             Form.GUIDE_LINK -> field(t("Add a guide link"), "value", "url", "http://…/guide.xml.gz")
             Form.UDP_PROXY -> field(t("UDP proxy (optional)"), "value", "text", "192.168.1.1:4022")
             Form.USER_AGENT -> field(t("Custom User-Agent"), "value")
@@ -211,7 +211,7 @@ class PhoneLink(
         val intro = when (form) {
             Form.PLAYLIST -> t("Send a playlist to your TV: your provider's login, a playlist link or an M3U file.")
             Form.TEXT -> t("Type it here with your phone's keyboard and send it to the TV.")
-            Form.BACKGROUND -> t("Choose a photo or a colour for the background of Dayi Player on your TV.")
+            Form.BACKGROUND -> t("Choose a photo or a colour for the background of Dayı Player on your TV.")
             else -> t("Send your API keys to your TV. Fields you leave empty stay as they are.")
         }
         return """<!doctype html><html lang="${h(I18n.current)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -283,7 +283,7 @@ button{padding:10px 14px;border:1px solid #2a3a52;border-radius:9px;background:#
 button.main{background:#3fd0e0;color:#08131f;border:0;font-weight:600}
 .q{background:#1c2940;border-radius:14px;padding:10px 14px;margin:14px 0 6px auto;max-width:85%;width:fit-content}.a{margin:0 0 6px;line-height:1.5}
 .hide{display:none}#status{min-height:22px;color:#3fd0e0}.bar{display:flex;gap:8px;margin-top:10px}
-</style></head><body><main><h1>${h(t("Ask Dayi Player"))}</h1><p>${h(t("Type, or speak with your phone's microphone: the TV answers here and on screen."))}</p>
+</style></head><body><main><h1>${h(t("Ask Dayı Player"))}</h1><p>${h(t("Type, or speak with your phone's microphone: the TV answers here and on screen."))}</p>
 <div id="login"><input id="code" maxlength="$CODE_LENGTH" autocapitalize="characters" placeholder="${h(t("Code shown on the TV"))}"> <div class="bar"><button class="main" id="open">${h(t("Open"))}</button></div></div>
 <div id="status" role="status"></div>
 <div id="app" class="hide"><div id="talk"></div>
@@ -385,7 +385,7 @@ async function open() {
 $('open').onclick = () => { code = $('code').value.trim(); open(); };
 $('backup').onclick = async () => {
   const text = JSON.stringify(await api('backup'));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = '${app.dayiplayer.APP_NAME.lowercase()}-backup.json'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = '${app.dayiplayer.APP_PLAIN_NAME.lowercase()}-backup.json'; a.click();
 };
 $('addGuide').onclick = async () => {
   const url = $('guide').value.trim(); if (!url) return;

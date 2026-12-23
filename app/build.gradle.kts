@@ -25,7 +25,7 @@ android {
         targetSdk = if (play) 36 else 35
         versionCode = 134
         versionName = if (play) "1.2.4" else "0.9.78"
-        resValue("string", "app_name", if (play) "TVphile" else "Dayi Player")
+        resValue("string", "app_name", if (play) "TVphile" else "Dayı Player")
         testInstrumentationRunner = "app.dayiplayer.DayiPlayerTestRunner"
         // Each instrumented test runs in a fresh process with cleared app data.
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
