@@ -47,14 +47,17 @@ internal fun GroupsButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 
 /**
  * A swipe towards the end of the line (right; left in right-to-left languages), or back with [towardsStart]. A row that
- * scrolls sideways keeps its swipes: only one that starts with the row already at its beginning counts.
+ * scrolls sideways keeps its swipes: only one that starts with the row already at its beginning counts. Where both
+ * directions mean something (the player), [onSwipeBack] takes the other one: two of these on one element would take
+ * the finger from each other.
  */
 @Composable
-internal fun Modifier.onSwipe(enabled: Boolean, towardsStart: Boolean = false, onSwipe: () -> Unit): Modifier {
+internal fun Modifier.onSwipe(enabled: Boolean, towardsStart: Boolean = false, onSwipeBack: (() -> Unit)? = null, onSwipe: () -> Unit): Modifier {
     val act by rememberUpdatedState(onSwipe)
+    val back by rememberUpdatedState(onSwipeBack)
     val threshold = with(LocalDensity.current) { 48.dp.toPx() }
     val sign = if ((LocalLayoutDirection.current == LayoutDirection.Rtl) != towardsStart) -1f else 1f
-    val swipe = remember(threshold, sign) { Swipe(threshold, sign) { act() } }
+    val swipe = remember(threshold, sign) { Swipe(threshold, sign, back = { back?.invoke() }) { act() } }
     if (!enabled) return this
     return nestedScroll(swipe)
         .pointerInput(swipe) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial); swipe.start() } }
@@ -62,7 +65,7 @@ internal fun Modifier.onSwipe(enabled: Boolean, towardsStart: Boolean = false, o
 }
 
 /** One finger's way so far; [act] once it has gone far enough. */
-private class Swipe(private val threshold: Float, private val sign: Float, private val act: () -> Unit) : NestedScrollConnection {
+private class Swipe(private val threshold: Float, private val sign: Float, private val back: () -> Unit, private val act: () -> Unit) : NestedScrollConnection {
     private var way = 0f
     private var over = false
 
@@ -72,6 +75,7 @@ private class Swipe(private val threshold: Float, private val sign: Float, priva
         if (over) return
         way += dx * sign
         if (way >= threshold) { over = true; act() }
+        else if (way <= -threshold) { over = true; back() }
     }
 
     override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {

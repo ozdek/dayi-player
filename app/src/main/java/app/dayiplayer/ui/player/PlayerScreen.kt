@@ -46,6 +46,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.pointer.pointerInput
+import app.dayiplayer.ui.library.onSwipe
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.testTag
@@ -567,6 +568,17 @@ fun PlayerScreen() {
             .pointerInput(Unit) {
                 // A tap opens the options with the programme on now (GitHub #48); another tap on the video closes them.
                 detectTapGestures(onTap = { if (overlay == Overlay.None || overlay == Overlay.Banner) vm.open(Overlay.Options) else vm.close() })
+            }
+            // Sideways swipes work as Left does on the remote: from the video the channel list, from the list its
+            // groups. A swipe back steps out again.
+            .onSwipe(
+                enabled = !screenOff && sheet == null && programmeDetails == null && (inFullscreen || overlay is Overlay.Panel),
+                onSwipeBack = {
+                    (overlay as? Overlay.Panel)?.let { if (it.categoriesFocused) vm.open(Overlay.Panel(categoriesFocused = false)) else vm.close() }
+                },
+            ) {
+                val panel = overlay as? Overlay.Panel
+                if (panel == null) openPanel(categories = false) else if (!panel.categoriesFocused) vm.open(Overlay.Panel(categoriesFocused = true))
             }
             .sideSwipes(settings.touchSideGestures, onLevel = { sideLevel = it }) { forward ->
                 haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.GestureThresholdActivate)
