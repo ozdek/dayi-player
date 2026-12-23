@@ -44,9 +44,9 @@ android {
         listOf("debug", "release").forEach { sourceSets[it].res.srcDir("src/play/res") }
     }
 
-    // Two builds of the same code: "vlc" carries libVLC (some 100 MB across chips, the optional second player) and
-    // "lite" leaves it out (ExoPlayer only; the Player engine setting is hidden). Everything else lives in src/main,
-    // so each change lands in both. src/vlc holds the real VlcEngine, src/lite an inert stand-in.
+    // Two builds of the same code. "lite" (ExoPlayer only) is the one released, as Dayi-Player.apk. "vlc" adds libVLC (some
+    // 100 MB across chips, the optional second player); 0.9.73 was the last release with it, and it is kept so it can come
+    // back. Everything else lives in src/main. src/vlc holds the real VlcEngine, src/lite an inert stand-in.
     flavorDimensions += "engine"
     productFlavors {
         create("vlc") {
@@ -54,6 +54,7 @@ android {
             buildConfigField("boolean", "VLC", "true")
         }
         create("lite") {
+            isDefault = true
             dimension = "engine"
             buildConfigField("boolean", "VLC", "false")
         }

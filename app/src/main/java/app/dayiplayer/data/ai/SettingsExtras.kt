@@ -93,7 +93,7 @@ internal val SETTINGS_EXTRA: Map<String, Pair<Change, (suspend (app.dayiplayer.A
         ),
 )
 
-/** Every Settings row the assistant knows, with [SETTINGS_EXTRA] made changeable. */
+/** Every Settings row the assistant knows, with [SETTINGS_EXTRA] made changeable. Without libVLC there is no Player engine row. */
 internal val CATALOGUE: List<SettingInfo> by lazy {
-    SETTINGS_CATALOGUE.map { info -> SETTINGS_EXTRA[info.id]?.let { (change, after) -> info.copy(change = change, after = after) } ?: info }
+    SETTINGS_CATALOGUE.filter { app.dayiplayer.BuildConfig.VLC || it.id != "setting_player_engine" }.map { info -> SETTINGS_EXTRA[info.id]?.let { (change, after) -> info.copy(change = change, after = after) } ?: info }
 }

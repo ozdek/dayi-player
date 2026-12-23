@@ -81,8 +81,8 @@ object UpdateChecker {
         val isLegacy = { a: JSONObject -> a.optString("name").lowercase().contains("legacy") }
         if (legacy && all.none(isLegacy)) return null
         val apks = if (legacy) all.filter(isLegacy) else all.filterNot(isLegacy)
-        // The lite build (no libVLC) updates to the lite APK, the full build to the full one; a release with no lite APK
-        // (older ones) still updates a lite build with the full APK rather than leaving it behind.
+        // Releases up to 0.9.73 had a full APK (libVLC) and a lite one, and each build updates to its own. Later ones have one
+        // APK, without libVLC, under both names; with no lite name a lite build takes the plain one.
         val own = if (lite && !legacy) apks.filter { it.optString("name").lowercase().contains("lite") } else apks.filterNot { it.optString("name").lowercase().contains("lite") }
         val a = (own.ifEmpty { apks }).let { pool ->
             pool.firstOrNull { val n = it.optString("name").lowercase(); n.startsWith("dayi-player-") && !n.contains("fdroid") }

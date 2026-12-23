@@ -59,6 +59,15 @@ class UpdateCheckerTest {
         assertEquals("https://x/full.apk", UpdateChecker.parseLatest(json, lite = false)!!.apkUrl)
         assertEquals("https://x/lite.apk", UpdateChecker.parseLatest(json, lite = true)!!.apkUrl)
         val old = """{"tag_name":"v0.9.39","assets":[{"name":"Dayi-Player-0.9.39.apk","browser_download_url":"https://x/old.apk","size":2}]}"""
+        // From 0.9.74 one APK goes up under both names: every installed build finds it.
+        val one = """
+            {"tag_name":"v0.9.74","assets":[{"name":"Dayi-Player-0.9.74.apk","browser_download_url":"https://x/one.apk","size":1},
+                       {"name":"Dayi-Player-lite.apk","browser_download_url":"https://x/one-lite.apk","size":1},
+                       {"name":"Dayi-Player.apk","browser_download_url":"https://x/one-latest.apk","size":1}]}
+        """.trimIndent()
+        assertEquals("https://x/one.apk", UpdateChecker.parseLatest(one, lite = false, legacy = false)!!.apkUrl)
+        assertEquals("https://x/one-lite.apk", UpdateChecker.parseLatest(one, lite = true, legacy = false)!!.apkUrl)
+        assertNull("no legacy APK any more", UpdateChecker.parseLatest(one, lite = true, legacy = true))
         assertEquals("a release without a lite APK still updates a lite build", "https://x/old.apk", UpdateChecker.parseLatest(old, lite = true)!!.apkUrl)
     }
 
