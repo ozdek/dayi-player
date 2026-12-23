@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Írd be rajtuk a Beállítások → Szinkronizálás részben, vagy olvasd be a QR-kódot a telefonoddal. Ha minden eszköz és a kód is elvész, az adatok nem állíthatók vissza.",
 "Disconnect this device": "Eszköz leválasztása",
 "Delete from the server": "Törlés a kiszolgálóról",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "A szinkronizáló kiszolgáló megtelt vagy foglalt. Az adataid ezen az eszközön biztonságban vannak, később újra próbáljuk.",
 "The synced setup was deleted. Make a new code.": "A szinkronizált adatokat törölték. Hozz létre új kódot.",
 "Your own server (optional)": "Saját kiszolgáló (nem kötelező)",
 "Sync from another device": "Szinkronizálás másik eszközről",

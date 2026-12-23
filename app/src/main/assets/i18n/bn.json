@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "সেগুলোতে সেটিংস → সিঙ্ক-এ এটি লিখুন, বা ফোন দিয়ে QR কোড স্ক্যান করুন। সব ডিভাইস ও কোড হারালে সেটআপ ফেরানো যাবে না।",
 "Disconnect this device": "এই ডিভাইস সংযোগ বিচ্ছিন্ন করুন",
 "Delete from the server": "সার্ভার থেকে মুছুন",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "সিঙ্ক সার্ভার পূর্ণ বা ব্যস্ত। আপনার ডেটা এই ডিভাইসে নিরাপদ, পরে আবার চেষ্টা করা হবে।",
 "The synced setup was deleted. Make a new code.": "সিঙ্ক করা সেটআপ মুছে ফেলা হয়েছে। নতুন কোড তৈরি করুন।",
 "Your own server (optional)": "আপনার নিজের সার্ভার (ঐচ্ছিক)",
 "Sync from another device": "অন্য ডিভাইস থেকে সিঙ্ক করুন",

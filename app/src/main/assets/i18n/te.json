@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "వాటిలో సెట్టింగ్‌లు → సింక్‌లో నమోదు చేయండి, లేదా ఫోన్‌తో QR కోడ్ స్కాన్ చేయండి. అన్ని పరికరాలు, కోడ్ పోతే సెటప్‌ను తిరిగి పొందలేరు.",
 "Disconnect this device": "ఈ పరికరాన్ని డిస్‌కనెక్ట్ చేయండి",
 "Delete from the server": "సర్వర్ నుండి తొలగించండి",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "సింక్ సర్వర్ నిండింది లేదా బిజీగా ఉంది. మీ డేటా ఈ పరికరంలో సురక్షితంగా ఉంది, తర్వాత మళ్లీ ప్రయత్నిస్తుంది.",
 "The synced setup was deleted. Make a new code.": "సింక్ చేసిన సెటప్ తొలగించబడింది. కొత్త కోడ్ సృష్టించండి.",
 "Your own server (optional)": "మీ సొంత సర్వర్ (ఐచ్ఛికం)",
 "Sync from another device": "మరో పరికరం నుండి సింక్ చేయండి",

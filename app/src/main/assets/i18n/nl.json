@@ -985,6 +985,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Voer hem daar in bij Instellingen → Synchroniseren, of scan de QR-code met je telefoon. Raak je al je apparaten en de code kwijt, dan zijn de gegevens niet te herstellen.",
 "Disconnect this device": "Dit apparaat loskoppelen",
 "Delete from the server": "Van de server verwijderen",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "De synchronisatieserver is vol of bezet. Je gegevens staan veilig op dit apparaat en het wordt later opnieuw geprobeerd.",
 "The synced setup was deleted. Make a new code.": "De gesynchroniseerde gegevens zijn verwijderd. Maak een nieuwe code.",
 "Your own server (optional)": "Je eigen server (optioneel)",
 "Sync from another device": "Synchroniseren vanaf een ander apparaat",

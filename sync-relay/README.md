@@ -6,7 +6,11 @@ app encrypts the setup with a key made from the pairing code, and the code never
 long: [../PRIVACY.md](../PRIVACY.md).
 
 - `src/index.js`: the addresses it answers, the rate limits, and `/pair`, the page behind the QR code.
-- `src/box.js`: one group's setup: its version, the hash of its secret, and deletion after 400 days without use.
+- `src/box.js`: one group's setup: its version, the hash of its secret, and deletion after 180 days without use.
+- `src/meter.js`: what all setups hold together, and the limits: 4.5 GB in all (of the free plan's 5), 500 MB and 500 new
+  setups a day, 20 of them from one address. When one is reached, setups that are there still sync, as long as they don't
+  grow.
+- `src/main.js`: what is deployed; adds the numbers for the report relay's daily issue, which the internet can't ask for.
 - `test/index.test.mjs`: `npm test` (Node 20+, no dependencies).
 
 ## Running your own
@@ -23,9 +27,14 @@ The last command prints the address, `https://dayiplayer-sync.<your-subdomain>.w
 code**. On the other devices enter the same address and the code; the QR code holds both.
 Anyone who knows the address can keep a setup there. `npx wrangler@4 delete` removes the server and everything on it.
 
+`GET /status` answers 503 when it is half full, or turned setups away since yesterday; point any uptime checker at it.
+
 ## Dayı Player's own server
 
 `.github/workflows/deploy-sync.yml` deploys it when something here changes on `main`, with the same two repository
 secrets as the report relay (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). The log prints the address. If it differs
 from `CloudStore.SERVER` (`app/src/main/java/app/dayiplayer/data/backup/CloudSync.kt`), change that constant before the
 app is released.
+
+`.github/workflows/sync-status.yml` asks `/status` once a day and fails when it needs a look, so GitHub notifies whoever set
+the schedule up. **Run workflow** with *Fail on purpose* shows whether that notification arrives.

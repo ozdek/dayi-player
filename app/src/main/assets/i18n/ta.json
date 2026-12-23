@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "அவற்றில் அமைப்புகள் → ஒத்திசைவு பகுதியில் உள்ளிடவும், அல்லது தொலைபேசியால் QR குறியீட்டை ஸ்கேன் செய்யவும். எல்லா சாதனங்களும் குறியீடும் தொலைந்தால் மீட்க முடியாது.",
 "Disconnect this device": "இந்தச் சாதனத்தைத் துண்டி",
 "Delete from the server": "சேவையகத்திலிருந்து நீக்கு",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "ஒத்திசைவு சேவையகம் நிரம்பியுள்ளது அல்லது வேலையாக உள்ளது. உங்கள் தரவு இந்தச் சாதனத்தில் பாதுகாப்பாக உள்ளது, பின்னர் மீண்டும் முயற்சிக்கப்படும்.",
 "The synced setup was deleted. Make a new code.": "ஒத்திசைத்த அமைப்பு நீக்கப்பட்டது. புதிய குறியீட்டை உருவாக்கவும்.",
 "Your own server (optional)": "உங்கள் சொந்த சேவையகம் (விருப்பம்)",
 "Sync from another device": "மற்றொரு சாதனத்திலிருந்து ஒத்திசை",

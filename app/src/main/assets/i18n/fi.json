@@ -991,6 +991,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Syötä se niissä kohtaan Asetukset → Synkronointi tai skannaa QR-koodi puhelimella. Jos menetät kaikki laitteet ja koodin, tietoja ei voi palauttaa.",
 "Disconnect this device": "Katkaise tämän laitteen yhteys",
 "Delete from the server": "Poista palvelimelta",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Synkronointipalvelin on täynnä tai varattu. Tietosi ovat turvassa tällä laitteella, ja synkronointia yritetään myöhemmin uudelleen.",
 "The synced setup was deleted. Make a new code.": "Synkronoidut tiedot on poistettu. Luo uusi koodi.",
 "Your own server (optional)": "Oma palvelin (valinnainen)",
 "Sync from another device": "Synkronoi toisesta laitteesta",

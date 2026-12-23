@@ -990,6 +990,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "在其他设备的“设置 → 同步”中输入，或用手机扫描二维码。如果丢失所有设备和代码，将无法恢复设置。",
 "Disconnect this device": "断开此设备",
 "Delete from the server": "从服务器删除",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "同步服务器已满或繁忙。你的数据在此设备上是安全的，稍后会重试同步。",
 "The synced setup was deleted. Make a new code.": "已同步的设置已被删除。请创建新代码。",
 "Your own server (optional)": "你自己的服务器（可选）",
 "Sync from another device": "从另一台设备同步",

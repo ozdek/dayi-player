@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "יש להזין אותו בהם בהגדרות ← סנכרון, או לסרוק את קוד ה-QR בטלפון. אם כל המכשירים והקוד יאבדו, לא ניתן לשחזר את הנתונים.",
 "Disconnect this device": "ניתוק המכשיר הזה",
 "Delete from the server": "מחיקה מהשרת",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "שרת הסנכרון מלא או עמוס. הנתונים שמורים במכשיר הזה, והסנכרון ינוסה שוב מאוחר יותר.",
 "The synced setup was deleted. Make a new code.": "הנתונים המסונכרנים נמחקו. יש ליצור קוד חדש.",
 "Your own server (optional)": "שרת משלך (לא חובה)",
 "Sync from another device": "סנכרון ממכשיר אחר",

@@ -16,6 +16,12 @@ namespace_id = "1001"
   limit = 5
   period = 60
 
+# How full the sync server (../sync-relay) is, for the daily issue. It must be deployed first.
+[[services]]
+binding = "SYNC"
+service = "dayiplayer-sync"
+entrypoint = "Usage"
+
 # The GitHub token is a secret, never in this file: npx wrangler secret put GITHUB_TOKEN
 
 # The daily count: one key per install per day (3 days kept). Wrangler makes the namespace on the first deploy.

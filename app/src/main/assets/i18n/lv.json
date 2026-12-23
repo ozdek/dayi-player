@@ -990,6 +990,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Ievadiet to tajās sadaļā Iestatījumi → Sinhronizācija vai noskenējiet QR kodu ar tālruni. Ja zaudēsiet visas ierīces un kodu, datus nevarēs atgūt.",
 "Disconnect this device": "Atvienot šo ierīci",
 "Delete from the server": "Dzēst no servera",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Sinhronizācijas serveris ir pilns vai aizņemts. Dati šajā ierīcē ir drošībā, vēlāk tiks mēģināts vēlreiz.",
 "The synced setup was deleted. Make a new code.": "Sinhronizētie dati ir dzēsti. Izveidojiet jaunu kodu.",
 "Your own server (optional)": "Savs serveris (neobligāti)",
 "Sync from another device": "Sinhronizēt no citas ierīces",

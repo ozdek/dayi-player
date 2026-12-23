@@ -992,6 +992,7 @@
 "Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.": "Nhập mã trên các thiết bị đó tại Cài đặt → Đồng bộ, hoặc quét mã QR bằng điện thoại. Nếu mất hết thiết bị và mã thì không thể khôi phục.",
 "Disconnect this device": "Ngắt kết nối thiết bị này",
 "Delete from the server": "Xóa khỏi máy chủ",
+"The sync server is full or busy. Your data is safe on this device, and sync is tried again later.": "Máy chủ đồng bộ đã đầy hoặc đang bận. Dữ liệu của bạn vẫn an toàn trên thiết bị này và sẽ được thử lại sau.",
 "The synced setup was deleted. Make a new code.": "Thiết lập đã đồng bộ bị xóa. Hãy tạo mã mới.",
 "Your own server (optional)": "Máy chủ riêng (tùy chọn)",
 "Sync from another device": "Đồng bộ từ thiết bị khác",
