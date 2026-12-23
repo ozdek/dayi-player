@@ -1,0 +1,186 @@
+package app.dayiplayer.ui.library
+
+import android.app.Application
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import app.dayiplayer.AppGraph
+import app.dayiplayer.data.db.MovieEntity
+import app.dayiplayer.data.db.PlaylistEntity
+import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.I18n
+import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.Navigator
+import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.theme.pageBackground
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Movies & Series on phones and tablets: the groups open with a swipe to the right or the Groups button. SETTINGS_SHOTS saves pictures. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = Application::class, qualifiers = "w411dp-h891dp-port-xhdpi")
+class GroupsByTouchTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
+    private val nav = Navigator(Screen.Library)
+    private val language = System.getenv("SHOTS_LANGUAGE") ?: "en"
+
+    @After
+    fun tearDown() { LibraryTab.pick(false); I18n.use(RuntimeEnvironment.getApplication(), "en") }
+
+    private fun show(device: FormFactor = FormFactor.PHONE, group: String? = null) {
+        I18n.use(RuntimeEnvironment.getApplication(), language)
+        runBlocking(Dispatchers.IO) {
+            val pid = graph.db.playlists().insert(PlaylistEntity(name = "Example", type = PlaylistType.M3U_FILE))
+            val groups = listOf("Action", "Comedy", "Drama", "Family", "Science fiction", "Documentary")
+            graph.db.vod().upsertMoviesBlocking(
+                groups.flatMapIndexed { g, name -> List(12) { i -> MovieEntity(pid, g * 100L + i, "$name film ${i + 1}", name, null, null, "mp4", null, g * 100 + i, 1) } },
+            )
+            graph.settings.update { it.copy(activePlaylistId = pid, language = language) }
+        }
+        val s = runBlocking { graph.settings.settings.first() }
+        rule.setContent {
+            DayiPlayerTheme(s) {
+                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
+                    Box(Modifier.fillMaxSize().pageBackground({ null })) {
+                        if (group == null) LibraryScreen() else LibraryAllScreen(series = false, category = group, all = false)
+                    }
+                }
+            }
+        }
+        rule.waitUntil(10_000) { exists("library_groups") && (exists("library_grid") || exists("library_rows")) }
+        rule.waitForIdle()
+    }
+
+    private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+
+    /** Across the middle of [tag], by [dp] (to the right, or left when negative). */
+    private fun swipe(tag: String, dp: Int, x: Float = 0.3f, y: Float = 0.5f) {
+        rule.onNodeWithTag(tag).performTouchInput {
+            val from = Offset(width * x, height * y)
+            swipe(from, from + Offset(dp * density, 0f), durationMillis = 200)
+        }
+        rule.waitForIdle()
+    }
+
+    private fun shot(name: String) {
+        val folder = System.getenv("SETTINGS_SHOTS") ?: return
+        rule.runOnUiThread {
+            val view = rule.activity.window.decorView
+            val picture = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+            view.draw(android.graphics.Canvas(picture))
+            File(folder, "$name.png").outputStream().use { picture.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    @Test
+    fun aSwipeOverThePostersOpensTheGroupsAndOneBackClosesThem() {
+        show()
+        rule.waitUntil(10_000) { exists("library_rows") && rule.onAllNodesWithTag("library_rows").fetchSemanticsNodes().isNotEmpty() }
+        shot("phone-home")
+        swipe("library_rows", 150)
+        assertTrue(exists("library_drawer"))
+        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        shot("phone-groups")
+        swipe("library_drawer", -150, x = 0.8f)
+        assertFalse(exists("library_drawer"))
+    }
+
+    @Test
+    fun aRowThatHasMovedKeepsTheSwipe() {
+        show()
+        swipe("library_rows", -250, x = 0.9f)
+        swipe("library_rows", 120)
+        assertFalse(exists("library_drawer"))
+    }
+
+    @Test
+    fun aGroupOpensWithATap() {
+        show()
+        rule.onNodeWithTag("library_groups").performClick()
+        rule.waitUntil(5_000) { exists("library_drawer_1") }
+        rule.onNodeWithTag("library_drawer_1").performClick()
+        rule.waitForIdle()
+        val open = nav.current as Screen.LibraryAll
+        assertEquals(false, open.all)
+        assertTrue(open.category != null)
+        assertFalse(exists("library_drawer"))
+    }
+
+    @Test
+    fun aTapBesideTheGroupsClosesThem() {
+        show()
+        rule.onNodeWithTag("library_groups").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("library_drawer_beside").performTouchInput { down(Offset(width - 10f, height / 2f)); up() }
+        rule.waitForIdle()
+        assertFalse(exists("library_drawer"))
+        assertEquals(Screen.Library, nav.current)
+    }
+
+    @Test
+    fun aGroupsPageChangesItsGroupInPlace() {
+        show(group = "Drama")
+        rule.waitUntil(10_000) { exists("library_item_0") }
+        swipe("library_grid", 150)
+        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        shot("phone-group-page")
+        rule.onNodeWithTag("library_drawer_0").performClick()
+        rule.waitForIdle()
+        assertFalse(exists("library_drawer"))
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("library_cat_Action").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(10_000) { runCatching { rule.onNodeWithText("Action film 1").assertExists() }.isSuccess }
+        shot("phone-group-page-after")
+        assertEquals(Screen.Library, nav.current)
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aTabletHasTheMenuBesideTheGroups() {
+        show(FormFactor.TABLET)
+        shot("tablet-home")
+        swipe("library_rows", 200)
+        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        assertTrue(exists("rail_settings"))
+        shot("tablet-groups")
+    }
+
+    @Test
+    @Config(qualifiers = "w600dp-h960dp-port-xhdpi")
+    fun anUprightTabletHasRoomForBoth() {
+        show(FormFactor.TABLET)
+        swipe("library_rows", 200)
+        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        shot("tablet-upright-groups")
+    }
+}
