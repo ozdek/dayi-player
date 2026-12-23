@@ -4,6 +4,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## 0.9.74 — unreleased
 
+### New
+- **Liquid glass theme**: clear glass panels over bright coloured discs, which blur where a panel covers them. The blurred picture is drawn once, so no filter runs while you move.
+- **Teletext looks like a text page**: bright blue blocks, a filled yellow selection with black words, yellow times, green descriptions, the page number and title on top, and what the keys do in the four colours below. The guide shows one row fewer for it.
+- **Frosted glass is more like glass**: blue light behind the page, a bright edge around every card, and a white selection.
+
 ### Changed
 - **The VLC player engine is gone, and there is one APK for everyone**, about 14 MB instead of 120 MB. Few used VLC, and in the reports that did, switching to it froze the app (reports #32, #33, #70). ExoPlayer plays every channel now; if you had chosen VLC or Automatic, nothing needs changing. Settings, playlists and favourites stay.
 - **No separate Lite APK any more**: the one APK is what Lite was, and installed Lite apps update to it by themselves.

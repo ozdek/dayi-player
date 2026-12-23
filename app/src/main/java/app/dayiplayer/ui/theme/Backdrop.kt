@@ -1,12 +1,15 @@
 package app.dayiplayer.ui.theme
 
+import android.view.View
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
@@ -22,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -37,16 +41,28 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
-/** A soft light behind the panels: its centre and radius as shares of the screen's width and height. */
-data class Glow(val color: Color, val x: Float, val y: Float, val radius: Float)
+/**
+ * A light behind the panels: its centre and radius as shares of the screen's width and height. A [disc] has a clear edge,
+ * which a [glassPanel] over it blurs.
+ */
+data class Glow(val color: Color, val x: Float, val y: Float, val radius: Float, val disc: Boolean = false)
 
-/** The backdrop without its screen: also the small picture in the theme picker. */
-fun DrawScope.drawGlows(base: Color, glows: List<Glow>) {
-    drawRect(base)
-    glows.forEach { g ->
+/** What stands behind a theme's pages: colours that run from the top left to the bottom right, and lights on them. */
+data class Backdrop(val wash: List<Color>, val glows: List<Glow>)
+
+/** The backdrop without its screen: also the small picture in the theme picker. [frosted]: as seen through a pane of glass. */
+fun DrawScope.drawBackdrop(backdrop: Backdrop, frosted: Boolean = false) {
+    drawRect(Brush.linearGradient(backdrop.wash, Offset.Zero, Offset(size.width, size.height)))
+    backdrop.glows.forEach { g ->
         val center = Offset(g.x * size.width, g.y * size.height)
-        // Fades to nothing well before its edge, so there is nothing sharp to blur under a see-through panel.
         val radius = g.radius * size.maxDimension
+        if (g.disc) {
+            if (!frosted) return@forEach drawCircle(g.color, radius, center)
+            // Blurred by drawing, not by a filter: Android has none before 12, and it is slow on a TV.
+            val out = radius * 1.25f
+            return@forEach drawCircle(Brush.radialGradient(0f to g.color, 0.55f to g.color, 0.8f to g.color.copy(alpha = 0.5f), 1f to g.color.copy(alpha = 0f), center = center, radius = out), out, center)
+        }
+        // Fades to nothing well before its edge, so there is nothing sharp to blur under a see-through panel.
         drawCircle(Brush.radialGradient(0f to g.color, 0.5f to g.color.copy(alpha = 0.45f), 1f to g.color.copy(alpha = 0f), center = center, radius = radius), radius, center)
     }
 }
@@ -56,16 +72,20 @@ fun DrawScope.drawGlows(base: Color, glows: List<Glow>) {
  * what low-end TVs can afford (no blur and no layers of see-through circles in each frame).
  */
 private object BackdropPicture {
-    private var key: Pair<Palette, Boolean>? = null
-    private var picture: ImageBitmap? = null
+    private var key: Pair<Backdrop, Boolean>? = null
+    private val pictures = arrayOfNulls<ImageBitmap>(2)
 
-    fun of(palette: Palette, glows: List<Glow>, upright: Boolean): ImageBitmap {
-        picture?.let { if (key == palette to upright) return it }
-        val (w, h) = if (upright) 180 to 320 else 320 to 180
+    fun of(backdrop: Backdrop, upright: Boolean, frosted: Boolean): ImageBitmap {
+        if (key != backdrop to upright) pictures.fill(null)
+        key = backdrop to upright
+        val slot = if (frosted) 1 else 0
+        pictures[slot]?.let { return it }
+        // The clear edge of a disc needs more points than a soft light does.
+        val short = if (!frosted && backdrop.glows.any { it.disc }) 540 else 180
+        val (w, h) = (short * 16 / 9).let { long -> if (upright) short to long else long to short }
         val image = ImageBitmap(w, h)
-        CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(w.toFloat(), h.toFloat())) { drawGlows(palette.background, glows) }
-        key = palette to upright
-        picture = image
+        CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(w.toFloat(), h.toFloat())) { drawBackdrop(backdrop, frosted) }
+        pictures[slot] = image
         return image
     }
 }
@@ -76,16 +96,14 @@ private object BackdropPicture {
  */
 fun Modifier.pageBackground(hole: (() -> Rect?)? = null, holeRadius: Dp = 0.dp): Modifier = composed {
     val palette = ThemeState.palette
-    val glows = palette.backdrop
-    if (glows == null && hole == null) return@composed background(palette.background)
+    val backdrop = palette.backdrop
+    if (backdrop == null && hole == null) return@composed background(palette.background)
     val view = LocalView.current
     var at by remember { mutableStateOf(Offset.Zero) }
-    (if (glows == null) this else onPlaced { at = it.positionInRoot() }).drawBehind {
+    (if (backdrop == null) this else onPlaced { at = it.positionInRoot() }).drawBehind {
         fun fill() {
-            if (glows == null) return drawRect(palette.background)
-            val screen = IntSize(view.width.coerceAtLeast(1), view.height.coerceAtLeast(1))
-            val picture = BackdropPicture.of(palette, glows, upright = screen.height > screen.width)
-            clipRect { drawImage(picture, dstOffset = IntOffset(-at.x.toInt(), -at.y.toInt()), dstSize = screen) }
+            if (backdrop == null) return drawRect(palette.background)
+            clipRect { drawPicture(backdrop, view, at, frosted = false) }
         }
         val open = hole?.invoke()
         if (open == null) fill() else {
@@ -93,6 +111,33 @@ fun Modifier.pageBackground(hole: (() -> Rect?)? = null, holeRadius: Dp = 0.dp):
             clipPath(Path().apply { addRoundRect(RoundRect(open, CornerRadius(r, r))) }, ClipOp.Difference) { fill() }
         }
     }
+}
+
+private fun DrawScope.drawPicture(backdrop: Backdrop, view: View, at: Offset, frosted: Boolean) {
+    val screen = IntSize(view.width.coerceAtLeast(1), view.height.coerceAtLeast(1))
+    val picture = BackdropPicture.of(backdrop, upright = screen.height > screen.width, frosted = frosted)
+    drawImage(picture, dstOffset = IntOffset(-at.x.toInt(), -at.y.toInt()), dstSize = screen)
+}
+
+/**
+ * A panel of glass: over a backdrop its blurred picture, a white [tint] and a bright edge, elsewhere the plain [solid] colour.
+ * It must stand on the page itself, as what is between them doesn't show through.
+ */
+fun Modifier.glassPanel(shape: Shape, solid: Color, tint: Color = ThemeState.palette.cell): Modifier = composed {
+    val palette = ThemeState.palette
+    val backdrop = palette.backdrop ?: return@composed background(solid, shape)
+    val view = LocalView.current
+    var at by remember { mutableStateOf(Offset.Zero) }
+    onPlaced { at = it.positionInRoot() }.clip(shape).drawBehind {
+        drawPicture(backdrop, view, at, frosted = true)
+        drawRect(tint)
+    }.glassEdge(shape)
+}
+
+/** The thin bright edge of a pane of glass, brighter at the top where the light falls. Nothing in a theme without glass. */
+fun Modifier.glassEdge(shape: Shape): Modifier {
+    val edge = ThemeState.palette.edge ?: return this
+    return border(1.dp, Brush.verticalGradient(listOf(edge.copy(alpha = (edge.alpha * 1.6f).coerceAtMost(1f)), edge)), shape)
 }
 
 /**

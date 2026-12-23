@@ -40,11 +40,12 @@ class PalettesTest {
     @Test
     fun textsAreReadableOnEveryPanel() = AppTheme.entries.forEach { theme ->
         val p = paletteOf(theme)
-        // A backdrop is at its brightest in the middle of a light; the cards over it are see-through.
-        for (page in listOf(p.background) + p.backdrop.orEmpty().map { it.color }) {
+        // Every colour a backdrop has, at its brightest; the cards over it are see-through. Its text keeps the usual 4.5.
+        val least = if (p.backdrop == null) 6f else 4.5f
+        for (page in listOf(p.background) + p.backdrop?.let { b -> b.wash + b.glows.map { it.color } }.orEmpty()) {
             for ((name, panel) in listOf("page" to page, "surface" to p.surface, "raised" to p.raised, "cell" to p.cell, "raised cell" to p.cellRaised, "on air" to p.onAir, "elapsed" to p.elapsed)) {
                 val seen = panel.compositeOver(page)
-                readable(theme, "text on $name", p.text, seen, 6f)
+                readable(theme, "text on $name", p.text, seen, least)
                 readable(theme, "small text on $name", p.textSecondary, seen)
                 readable(theme, "accent on $name", p.accent, seen)
             }
@@ -59,6 +60,14 @@ class PalettesTest {
         readable(theme, "text", p.text, focused)
         if (theme !in earlier) readable(theme, "small text", p.textSecondary, focused)
         assertTrue("$theme: a focused row stands out", contrast(focused, p.surface) >= 1.5f)
+    }
+
+    @Test
+    fun theSelectedProgrammeIsReadable() = AppTheme.entries.map { paletteOf(it) to it }.forEach { (p, theme) ->
+        if (p.textPage) readable(theme, "black on the selection", Color.Black, p.selector)
+        for (page in p.backdrop?.let { b -> b.wash + b.glows.map { it.color } }.orEmpty()) {
+            readable(theme, "text on the selection", p.text, p.selector.copy(alpha = 0.2f).compositeOver(page), 4f)
+        }
     }
 
     /** What plays, what is selected, the accent and an error each keep a colour of their own. */

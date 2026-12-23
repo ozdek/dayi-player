@@ -105,7 +105,7 @@ class ThemesFlowTest {
         rule.waitUntil(30_000) { Tokens.Background == paletteOf(AppTheme.BURGUNDY).background }
         assertEquals("its accent comes along", paletteOf(AppTheme.BURGUNDY).accent, Tokens.Cyan)
         shot("settings-burgundy")
-        if (screenshots) for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT)) {
+        if (screenshots) for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT, AppTheme.LIQUID_GLASS)) {
             rule.onNodeWithTag("theme_${theme.name.lowercase()}").activate()
             rule.waitUntil(30_000) { Tokens.Background == paletteOf(theme).background }
             shot("settings-${theme.name.lowercase()}")
@@ -136,12 +136,12 @@ class ThemesFlowTest {
         rule.waitUntil(30_000) { Tokens.Background == paletteOf(AppTheme.PURPLE).background }
         shot("phone-settings")
         if (!screenshots) return
-        for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT)) {
+        for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT, AppTheme.LIQUID_GLASS)) {
             runBlocking { graph.settings.update { it.withTheme(theme) } }
             rule.waitUntil(30_000) { Tokens.Background == paletteOf(theme).background }
             shot("phone-settings-${theme.name.lowercase()}")
         }
-        for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT)) {
+        for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT, AppTheme.LIQUID_GLASS)) {
             runBlocking { graph.settings.update { it.withTheme(theme) } }
             for (tab in listOf("live", "guide")) {
                 rule.onNodeWithTag("tab_$tab").performClick()
