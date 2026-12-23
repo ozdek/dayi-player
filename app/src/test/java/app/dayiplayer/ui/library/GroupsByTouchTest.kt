@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -119,8 +120,12 @@ class GroupsByTouchTest {
     @Test
     fun aRowThatHasMovedKeepsTheSwipe() {
         show()
-        swipe("library_rows", -250, x = 0.9f)
-        swipe("library_rows", 120)
+        // On the row itself, once it is there: the middle of the page holds nothing while the titles load.
+        rule.waitUntil(10_000) { exists("library_row_Action_item_0") }
+        swipe("library_row_Action", -250, x = 0.9f)
+        val moved = rule.onNodeWithTag("library_row_Action").fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange]
+        assertTrue(moved.value() > 0f)
+        swipe("library_row_Action", 120)
         assertFalse(exists("library_drawer"))
     }
 
