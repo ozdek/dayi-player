@@ -101,11 +101,9 @@ jobs:
           mkdir -p dist
           ./gradlew :app:assembleLiteRelease --no-daemon
           apk=app/build/outputs/apk/lite/release/app-lite-release.apk
-          # One APK for everyone. The copies without a version keep fixed links working (Downloader codes, docs/apk);
-          # Dayi-Player-lite.apk is the same file, for links made when lite was a separate download.
+          # One APK for everyone. The copy without a version keeps fixed links working (Downloader code 6911659, docs/apk).
           cp "$apk" "dist/Dayi-Player-$v.apk"
           cp "$apk" dist/Dayi-Player.apk
-          cp "$apk" dist/Dayi-Player-lite.apk
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
           ls -l dist
 
@@ -118,7 +116,7 @@ jobs:
             printf '\n> **Pre-release:** signed with a throwaway CI key, so it cannot update an installed Dayı Player.\n' >> notes.md
           fi
 
-      # Installed full builds update to Dayi-Player-<v>.apk, installed lite builds to Dayi-Player-lite.apk: the same file.
+      # The in-app updater takes Dayi-Player-<v>.apk, on installed full and lite builds alike (no lite name: the plain one).
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -133,7 +131,7 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 \
             && gh release edit "$TAG" --title "Dayı Player $v" --notes-file notes.md $flags \
             || gh release create "$TAG" --title "Dayı Player $v" --notes-file notes.md --verify-tag $flags
-          for f in "dist/Dayi-Player-$v.apk" "dist/Dayi-Player.apk" dist/Dayi-Player-lite.apk dist/SHA256SUMS.txt; do
+          for f in "dist/Dayi-Player-$v.apk" "dist/Dayi-Player.apk" dist/SHA256SUMS.txt; do
             [ -e "$f" ] || continue
             gh release upload "$TAG" "$f" --clobber
           done
