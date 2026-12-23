@@ -82,7 +82,7 @@ internal fun PlayerPage() {
                 if (turningOn && android.os.Build.VERSION.SDK_INT >= 33 &&
                     bgContext.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
                 ) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-            }, tag = "setting_background_playback", caption = t("Leaving Dayi Player or turning the screen off keeps the sound playing, with play/pause in the notification."))
+            }, tag = "setting_background_playback", caption = t("Leaving Dayı Player or turning the screen off keeps the sound playing, with play/pause in the notification."))
         }
         // Sofiane: channels go straight to the player picked the first time; turning this off forgets it (the next pick asks again).
         val externalContext = androidx.compose.ui.platform.LocalContext.current
@@ -236,7 +236,7 @@ internal fun ArchivePage() {
                 update { it.copy(liveRewindMinutes = listOf(15, 30, 60, 120).after(it.liveRewindMinutes)) }
             }
         }
-        Caption(t("Pause and go back on any live channel: Dayi Player keeps the last minutes on the device while you watch (about 1 GB an hour in HD). Channels take a moment longer to start."))
+        Caption(t("Pause and go back on any live channel: Dayı Player keeps the last minutes on the device while you watch (about 1 GB an hour in HD). Channels take a moment longer to start."))
         // GitHub #53: how far Left/Right skip in the archive (to jump past adverts).
         ValueRow(t("Skip with Left/Right in the archive"), settings.archiveSkipSec.let { if (it < 60) tf("%d s", it) else tf("%d min", it / 60) }, "setting_archive_skip") {
             update { it.copy(archiveSkipSec = listOf(5, 10, 15, 30, 60, 120, 300).after(it.archiveSkipSec)) }
@@ -289,7 +289,7 @@ internal fun AdvancedPage() {
             Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list."))
         }
         Heading(t("Connection"))
-        UserAgentField(uaPicker, t("Default User-Agent (optional)"), ua, { ua = it }, tag = "setting_ua", hint = t("Leave empty to use Dayi Player's"))
+        UserAgentField(uaPicker, t("Default User-Agent (optional)"), ua, { ua = it }, tag = "setting_ua", hint = t("Leave empty to use Dayı Player's"))
         ActionButton(t("Save User-Agent"), { update { it.copy(defaultUserAgent = ua.trim().ifEmpty { null }) } })
         var udpProxy by remember(settings.udpProxy) { mutableStateOf(settings.udpProxy.orEmpty()) }
         app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.UDP_PROXY) { f -> f["value"]?.let { udpProxy = it; update { s -> s.copy(udpProxy = it) } } }

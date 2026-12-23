@@ -101,7 +101,7 @@ fun AssistantScreen() {
         text = ""
         asking = q
         graph.appScope.launch {
-            val turn = assistant.ask(q, onScreen = "Ask Dayi Player", device = if (tv) "a TV" else "a phone or tablet")
+            val turn = assistant.ask(q, onScreen = "Ask Dayı Player", device = if (tv) "a TV" else "a phone or tablet")
             asking = null
             turn.effects.filterIsInstance<Assistant.Effect.Go>().lastOrNull()?.let { go(it.screen) }
             // Picture-in-picture: the channel fullscreen, then the activity shrinks it.
@@ -134,7 +134,7 @@ fun AssistantScreen() {
                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(24.dp))
             }
             Column(Modifier.weight(1f)) {
-                Text(t("Ask Dayi Player"), style = TextStyle(color = Tokens.Text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold))
+                Text(t("Ask Dayı Player"), style = TextStyle(color = Tokens.Text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold))
                 if (ready) Text(
                     settings.aiService.label + "  ·  " + (settings.aiModel ?: settings.aiService.defaultModel ?: t("Choose one")),
                     style = TextStyle(color = Tokens.TextSecondary, fontSize = 13.sp), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -165,7 +165,7 @@ fun AssistantScreen() {
                     onProblemReport = {
                         graph.appScope.launch {
                             note = runCatching {
-                                val n = app.dayiplayer.data.Reports.send(context, graph.http, "report", "[Ask Dayi Player] playback problem\nQ: ${turn.question}\nA: ${turn.answer}")
+                                val n = app.dayiplayer.data.Reports.send(context, graph.http, "report", "[Ask Dayı Player] playback problem\nQ: ${turn.question}\nA: ${turn.answer}")
                                 tf("Sent, report number %d. Mention it when you write about the problem.", n)
                             }.getOrElse { e -> tf("Couldn't send the report: %s", e.message.orEmpty()) }
                         }
@@ -175,7 +175,7 @@ fun AssistantScreen() {
                             note = runCatching {
                                 val n = app.dayiplayer.data.Reports.send(
                                     context, graph.http, "report",
-                                    "[Ask Dayi Player] ${settings.aiService.name} ${settings.aiModel ?: settings.aiService.defaultModel}\nQ: ${turn.question}\nA: ${turn.answer.ifEmpty { turn.error?.detail.orEmpty() }}",
+                                    "[Ask Dayı Player] ${settings.aiService.name} ${settings.aiModel ?: settings.aiService.defaultModel}\nQ: ${turn.question}\nA: ${turn.answer.ifEmpty { turn.error?.detail.orEmpty() }}",
                                 )
                                 tf("Sent, report number %d. Mention it when you write about the problem.", n)
                             }.getOrElse { e -> tf("Couldn't send the report: %s", e.message.orEmpty()) }
@@ -200,7 +200,7 @@ fun AssistantScreen() {
                         "ask" -> {
                             val q = fields["q"].orEmpty().take(1_000)
                             asking = q
-                            val turn = assistant.ask(q, onScreen = "the phone, while the TV shows Ask Dayi Player", device = "a TV, asked from a phone")
+                            val turn = assistant.ask(q, onScreen = "the phone, while the TV shows Ask Dayı Player", device = "a TV, asked from a phone")
                             asking = null
                             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                                 turn.effects.filterIsInstance<Assistant.Effect.Go>().lastOrNull()?.let { go(it.screen) }
@@ -218,7 +218,7 @@ fun AssistantScreen() {
             // In a box of its own: on touch screens the field fills its parent's width, which pushed Ask off the row.
             Box(Modifier.weight(1f)) {
                 TvTextField(
-                    t("Ask Dayi Player"), text, { text = it }, Modifier.focusRequester(field), tag = "assistant_field",
+                    t("Ask Dayı Player"), text, { text = it }, Modifier.focusRequester(field), tag = "assistant_field",
                     hint = t("Play the news, what films are on tonight, make the subtitles bigger…"),
                     keyboardType = KeyboardType.Text, imeAction = ImeAction.Search, onSearch = { send(text) }, clearable = true,
                 )
@@ -249,9 +249,9 @@ private fun SetUp(onSetUp: () -> Unit) {
         Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(t("Talk to Dayi Player in your own words"), style = TextStyle(color = Tokens.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold))
+        Text(t("Talk to Dayı Player in your own words"), style = TextStyle(color = Tokens.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold))
         Text(
-            t("Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account."),
+            t("Ask Dayı Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account."),
             style = TextStyle(color = Tokens.TextSecondary, fontSize = 15.sp, lineHeight = 21.sp),
         )
         ActionButton(t("Set up the AI assistant"), onSetUp, primary = true, tag = "assistant_setup")

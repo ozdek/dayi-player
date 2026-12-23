@@ -64,7 +64,7 @@ object RemoteButtons {
 
     /** The actions: a few of the player's own, then its option cards (by tag), which run exactly as the card does. */
     val ACTIONS: List<Pair<String, String>> = listOf(
-        NOTHING to "Nothing", OPTIONS to "Player options", INFO to "Info bar", PROGRAMME_DETAILS to "Programme details", GROUPS to "Groups", LIBRARY to "Movies & Series", EXIT to "Exit Dayi Player",
+        NOTHING to "Nothing", OPTIONS to "Player options", INFO to "Info bar", PROGRAMME_DETAILS to "Programme details", GROUPS to "Groups", LIBRARY to "Movies & Series", EXIT to "Exit Dayı Player",
         CHANNEL_UP to "Next channel", CHANNEL_DOWN to "Previous channel in the list", NEXT_PLAYLIST to "Next playlist", PREVIOUS_PLAYLIST to "Previous playlist",
     ) +
         listOf(

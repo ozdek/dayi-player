@@ -245,7 +245,7 @@ fun PlayerScreen() {
             if (phoneFullscreen) OptionItem("option_exit_fullscreen", t("Exit fullscreen"), null) { vm.close(); leaveFullscreen() } else null,
             // TVs: the same way out, also for touch screens in the TV layout that have no Back key (discussion #43).
             // On every layout: a car box with a small screen counts as a phone and has no Back key (discussion #43).
-            OptionItem("option_exit", t("Exit Dayi Player"), null) { (context as? Activity)?.finish() },
+            OptionItem("option_exit", t("Exit Dayı Player"), null) { (context as? Activity)?.finish() },
             // The channel's archive in one step (GitHub #16): the guide's "This channel" list, on what aired last.
             // Phones (GitHub #105, Denio-7: the card never showed though it was on): upright, the channel's own programme list.
             ch?.takeIf { settings.guideScreen && app.dayiplayer.core.catchup.Catchup.supported(app.dayiplayer.core.catchup.Catchup.effectiveType(it.catchupType, it.catchupSource, settings.catchupGuess), it.catchupSource) }?.let { c ->
@@ -326,7 +326,7 @@ fun PlayerScreen() {
             },
             ch?.let { OptionItem("option_channel", t("Channel options"), null) { vm.lastOptionTag = "option_channel"; vm.close(); sheet = SheetTarget(it.playlistId, it, category, vm.nowNext[it.epgRef]?.now?.title) } },
             OptionItem("option_search", t("Search"), null) { vm.close(); nav.push(Screen.Search) },
-            if (!kidsOn && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) OptionItem("option_assistant", t("Ask Dayi Player"), null) { vm.close(); nav.push(Screen.Assistant) } else null,
+            if (!kidsOn && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) OptionItem("option_assistant", t("Ask Dayı Player"), null) { vm.close(); nav.push(Screen.Assistant) } else null,
             OptionItem("option_settings", t("Settings"), null) { vm.close(); nav.push(Screen.Settings) },
         )
     }
@@ -921,7 +921,7 @@ fun PlayerScreen() {
                     PickerKind.SLEEP -> ChoiceDialog(
                         title = t("Sleep timer"),
                         choices = listOf(Choice(t("Off"), sleepMinutes == null) { graph.player.setSleepTimer(null); done() }) +
-                            SLEEP_STEPS.map { m -> Choice(tf("%d min", m), false) { graph.player.setSleepTimer(m); vm.showToast(tf("Dayi Player will stop in %d min", m)); done() } },
+                            SLEEP_STEPS.map { m -> Choice(tf("%d min", m), false) { graph.player.setSleepTimer(m); vm.showToast(tf("Dayı Player will stop in %d min", m)); done() } },
                         tag = "sleep_dialog", onDismiss = { done() },
                     )
                 }

@@ -416,7 +416,7 @@ fun AppRoot() {
                 // Back on TV is the owner's: here it is "Not now" (it went to the screen behind, the dialog stayed). (Upstream 0.9.2.)
                 BackHandler { crashOffer = false; app.dayiplayer.data.Logs.forgetCrash(appContext.filesDir) }
                 app.dayiplayer.ui.player.ChoiceDialog(
-                    t("Dayi Player closed unexpectedly last time"),
+                    t("Dayı Player closed unexpectedly last time"),
                     listOfNotNull(
                         // With the relay running: straight to the developer, now or every time (owner, 4 Dec 2026).
                         if (app.dayiplayer.data.Reports.available) app.dayiplayer.ui.player.Choice(t("Send to the developer"), false) {

@@ -447,11 +447,11 @@ fun ReorderList(items: SnapshotStateList<Pair<String, String>>, onDrop: (List<Pa
 
 /** Names of the fullscreen option cards, for the "Option cards" setting. */
 val OPTION_CARD_TITLES = mapOf(
-    "option_channels" to "Channels", "option_guide" to "TV guide", "option_library" to "Movies", "option_series" to "Series", "option_recordings" to "Recordings", "option_exit" to "Exit Dayi Player", "option_archive" to "Archive", "option_playpause" to "Pause / Back to live", "option_previous" to "Last channel",
+    "option_channels" to "Channels", "option_guide" to "TV guide", "option_library" to "Movies", "option_series" to "Series", "option_recordings" to "Recordings", "option_exit" to "Exit Dayı Player", "option_archive" to "Archive", "option_playpause" to "Pause / Back to live", "option_previous" to "Last channel",
     "option_audio" to "Audio", "option_speed" to "Speed", "option_subtitles" to "Subtitles", "option_display" to "Display", "option_zoom" to "Zoom",
     "option_quality" to "Quality", "option_audio_sync" to "Audio sync", "option_stats" to "Stats", "option_sleep" to "Sleep timer", "option_screen_off" to "Screen off",
     "option_record" to "Record", "option_multiview" to "Multi-view", "option_favorite" to "Favorite", "option_channel" to "Channel options", "option_pip" to "Picture-in-picture",
-    "option_external" to "Other player", "option_search" to "Search", "option_assistant" to "Ask Dayi Player", "option_settings" to "Settings", "option_reload" to "Reload",
+    "option_external" to "Other player", "option_search" to "Search", "option_assistant" to "Ask Dayı Player", "option_settings" to "Settings", "option_reload" to "Reload",
 )
 
 /** A card's name; with Movies & Series in one entry, that one's. */
@@ -589,7 +589,7 @@ fun RemoteButtonsScreen() {
         when {
             warning -> app.dayiplayer.ui.player.ChoiceDialog(
                 title = t("Advanced mode"),
-                message = t("OK, the arrows and CH± move you around Dayi Player. If you give them other actions in fullscreen, you may not be able to get around as before. Hold Back for 5 seconds on any screen to bring back the normal keys."),
+                message = t("OK, the arrows and CH± move you around Dayı Player. If you give them other actions in fullscreen, you may not be able to get around as before. Hold Back for 5 seconds on any screen to bring back the normal keys."),
                 choices = listOf(
                     app.dayiplayer.ui.player.Choice(t("Turn on"), false) { warning = false; scope.launch { graph.settings.update { it.copy(remoteAdvanced = true) } } },
                     app.dayiplayer.ui.player.Choice(t("Cancel"), true) { warning = false },

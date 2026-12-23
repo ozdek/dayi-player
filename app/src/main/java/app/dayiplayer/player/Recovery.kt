@@ -39,7 +39,7 @@ enum class PlaybackIssue(val title: String, val body: String, val retry: RetryPo
     ),
     NO_CONNECTION(
         "Can't reach the stream",
-        "Check that this device is connected to the internet. Dayi Player keeps trying automatically.",
+        "Check that this device is connected to the internet. Dayı Player keeps trying automatically.",
         RetryPolicy(),
     ),
     UNSUPPORTED_FORMAT(

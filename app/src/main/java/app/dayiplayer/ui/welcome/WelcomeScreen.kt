@@ -143,7 +143,7 @@ fun WelcomeScreen() {
                 Column {
                     Logo(64.dp)
                     Headline(40.sp, Modifier.padding(top = 12.dp))
-                    Text(t("Add the playlist from your TV provider to start watching. Dayi Player is a player only and includes no channels."), Modifier.padding(top = 14.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 14.5.sp, lineHeight = 21.sp))
+                    Text(t("Add the playlist from your TV provider to start watching. Dayı Player is a player only and includes no channels."), Modifier.padding(top = 14.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 14.5.sp, lineHeight = 21.sp))
                     Text(t("Add your playlist"), Modifier.padding(top = 28.dp, bottom = 10.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium))
                     sources(136.dp, true)
                 }
@@ -162,7 +162,7 @@ fun WelcomeScreen() {
                 Column(Modifier.weight(1f)) {
                     Logo(76.dp)
                     Headline(46.sp, Modifier.padding(top = 14.dp))
-                    Text(t("Add the playlist from your TV provider to start watching. Dayi Player is a player only and includes no channels."), Modifier.padding(top = 16.dp).widthIn(max = 330.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize, lineHeight = 22.sp))
+                    Text(t("Add the playlist from your TV provider to start watching. Dayı Player is a player only and includes no channels."), Modifier.padding(top = 16.dp).widthIn(max = 330.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize, lineHeight = 22.sp))
                     FlowRow(Modifier.padding(top = 28.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { restore() }
                     Text(caption, Modifier.padding(top = 10.dp, start = 4.dp).widthIn(max = 320.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.5.sp, lineHeight = 18.sp))
                 }
@@ -181,7 +181,7 @@ private fun Logo(size: Dp) {
 
 @Composable
 private fun Headline(fontSize: TextUnit, modifier: Modifier) {
-    val (text, nameAt) = brandTitle(t("Welcome to Dayi Player"), APP_NAME)
+    val (text, nameAt) = brandTitle(t("Welcome to Dayı Player"), APP_NAME)
     val styled = buildAnnotatedString {
         append(text)
         if (nameAt >= 0) addStyle(SpanStyle(color = Tokens.Cyan), nameAt, nameAt + APP_NAME.length)
