@@ -1294,5 +1294,9 @@
 "Blur the photo": "Θόλωμα φωτογραφίας",
 "Remove your photo": "Αφαίρεση της φωτογραφίας σας",
 "Card transparency": "Διαφάνεια καρτών",
-"This picture can't be opened.": "Αυτή η εικόνα δεν ανοίγει."
+"This picture can't be opened.": "Αυτή η εικόνα δεν ανοίγει.",
+"Couldn't download the update": "Δεν ήταν δυνατή η λήψη της ενημέρωσης",
+"Couldn't open the installer": "Δεν ήταν δυνατό το άνοιγμα του προγράμματος εγκατάστασης",
+"There isn't enough free space on this device.": "Δεν υπάρχει αρκετός ελεύθερος χώρος σε αυτή τη συσκευή.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Αυτή η συσκευή δεν εμπιστεύεται το πιστοποιητικό του διακομιστή λήψης. Ελέγξτε την ημερομηνία και την ώρα της συσκευής. Αν είναι σωστές, κατεβάστε τη νέα έκδοση με ένα πρόγραμμα περιήγησης: github.com/ozdek/dayi-player"
 }

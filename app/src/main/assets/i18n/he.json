@@ -1294,5 +1294,9 @@
 "Blur the photo": "טשטוש התמונה",
 "Remove your photo": "הסרת התמונה שלך",
 "Card transparency": "שקיפות הכרטיסים",
-"This picture can't be opened.": "אי אפשר לפתוח את התמונה הזו."
+"This picture can't be opened.": "אי אפשר לפתוח את התמונה הזו.",
+"Couldn't download the update": "לא ניתן להוריד את העדכון",
+"Couldn't open the installer": "לא ניתן לפתוח את תוכנית ההתקנה",
+"There isn't enough free space on this device.": "אין מספיק מקום פנוי במכשיר הזה.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "המכשיר הזה לא נותן אמון באישור של שרת ההורדות. בדקו את התאריך והשעה במכשיר. אם הם נכונים, הורידו את הגרסה החדשה בדפדפן: github.com/ozdek/dayi-player"
 }

@@ -1294,5 +1294,9 @@
 "Blur the photo": "ფოტოს გაბუნდოვნება",
 "Remove your photo": "თქვენი ფოტოს წაშლა",
 "Card transparency": "ბარათების გამჭვირვალობა",
-"This picture can't be opened.": "ეს სურათი ვერ იხსნება."
+"This picture can't be opened.": "ეს სურათი ვერ იხსნება.",
+"Couldn't download the update": "განახლების ჩამოტვირთვა ვერ მოხერხდა",
+"Couldn't open the installer": "ინსტალატორის გახსნა ვერ მოხერხდა",
+"There isn't enough free space on this device.": "ამ მოწყობილობაზე საკმარისი თავისუფალი ადგილი არ არის.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ეს მოწყობილობა არ ენდობა ჩამოტვირთვის სერვერის სერტიფიკატს. შეამოწმეთ მოწყობილობის თარიღი და დრო. თუ სწორია, ჩამოტვირთეთ ახალი ვერსია ბრაუზერით: github.com/ozdek/dayi-player"
 }

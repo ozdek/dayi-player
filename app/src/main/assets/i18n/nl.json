@@ -1294,5 +1294,9 @@
 "Blur the photo": "Foto vervagen",
 "Remove your photo": "Je foto verwijderen",
 "Card transparency": "Transparantie van kaarten",
-"This picture can't be opened.": "Deze afbeelding kan niet worden geopend."
+"This picture can't be opened.": "Deze afbeelding kan niet worden geopend.",
+"Couldn't download the update": "De update kon niet worden gedownload",
+"Couldn't open the installer": "Het installatieprogramma kon niet worden geopend",
+"There isn't enough free space on this device.": "Er is niet genoeg vrije ruimte op dit apparaat.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Dit apparaat vertrouwt het certificaat van de downloadserver niet. Controleer de datum en tijd van het apparaat. Als die kloppen, download de nieuwe versie dan met een browser: github.com/ozdek/dayi-player"
 }

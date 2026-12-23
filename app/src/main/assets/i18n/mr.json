@@ -1293,5 +1293,9 @@
 "Blur the photo": "फोटो धूसर करा",
 "Remove your photo": "तुमचा फोटो काढा",
 "Card transparency": "कार्डची पारदर्शकता",
-"This picture can't be opened.": "हा फोटो उघडता येत नाही."
+"This picture can't be opened.": "हा फोटो उघडता येत नाही.",
+"Couldn't download the update": "अपडेट डाउनलोड करता आले नाही",
+"Couldn't open the installer": "इंस्टॉलर उघडता आला नाही",
+"There isn't enough free space on this device.": "या डिव्हाइसवर पुरेशी मोकळी जागा नाही.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "हे डिव्हाइस डाउनलोड सर्व्हरच्या प्रमाणपत्रावर विश्वास ठेवत नाही. डिव्हाइसची तारीख आणि वेळ तपासा. ती बरोबर असल्यास, नवीन आवृत्ती ब्राउझरने डाउनलोड करा: github.com/ozdek/dayi-player"
 }

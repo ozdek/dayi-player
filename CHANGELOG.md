@@ -3,6 +3,12 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Fixed
+- **Updating from the app on Android 7.0**: the new version was found but never downloaded, because those devices don't know the certificate of GitHub's download server. Dayı Player now brings it along. Devices with this problem need to install this version once with a browser.
+- **A failed update says why**: no connection, no free space, an unknown certificate or an installer that didn't open, instead of always "Couldn't check for updates".
+
 ## 0.9.77 — 2026-12-23
 
 ### New

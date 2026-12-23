@@ -1294,5 +1294,9 @@
 "Blur the photo": "A fotó elmosása",
 "Remove your photo": "Saját fotó eltávolítása",
 "Card transparency": "Kártyák átlátszósága",
-"This picture can't be opened.": "Ez a kép nem nyitható meg."
+"This picture can't be opened.": "Ez a kép nem nyitható meg.",
+"Couldn't download the update": "A frissítést nem sikerült letölteni",
+"Couldn't open the installer": "A telepítőt nem sikerült megnyitni",
+"There isn't enough free space on this device.": "Nincs elég szabad hely ezen az eszközön.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Ez az eszköz nem bízik a letöltési kiszolgáló tanúsítványában. Ellenőrizze az eszköz dátumát és idejét. Ha helyesek, töltse le az új verziót böngészővel: github.com/ozdek/dayi-player"
 }

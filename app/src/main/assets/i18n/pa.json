@@ -1293,5 +1293,9 @@
 "Blur the photo": "ਫ਼ੋਟੋ ਧੁੰਦਲੀ ਕਰੋ",
 "Remove your photo": "ਆਪਣੀ ਫ਼ੋਟੋ ਹਟਾਓ",
 "Card transparency": "ਕਾਰਡਾਂ ਦੀ ਪਾਰਦਰਸ਼ਤਾ",
-"This picture can't be opened.": "ਇਹ ਫ਼ੋਟੋ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਦੀ।"
+"This picture can't be opened.": "ਇਹ ਫ਼ੋਟੋ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਦੀ।",
+"Couldn't download the update": "ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+"Couldn't open the installer": "ਇੰਸਟਾਲਰ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ",
+"There isn't enough free space on this device.": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਕਾਫ਼ੀ ਖਾਲੀ ਥਾਂ ਨਹੀਂ ਹੈ।",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ਇਹ ਡਿਵਾਈਸ ਡਾਊਨਲੋਡ ਸਰਵਰ ਦੇ ਸਰਟੀਫਿਕੇਟ 'ਤੇ ਭਰੋਸਾ ਨਹੀਂ ਕਰਦਾ। ਡਿਵਾਈਸ ਦੀ ਤਾਰੀਖ ਅਤੇ ਸਮਾਂ ਜਾਂਚੋ। ਜੇ ਉਹ ਸਹੀ ਹਨ, ਤਾਂ ਨਵਾਂ ਸੰਸਕਰਣ ਬ੍ਰਾਊਜ਼ਰ ਨਾਲ ਡਾਊਨਲੋਡ ਕਰੋ: github.com/ozdek/dayi-player"
 }

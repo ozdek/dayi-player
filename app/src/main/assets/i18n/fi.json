@@ -1293,5 +1293,9 @@
 "Blur the photo": "Sumenna kuvaa",
 "Remove your photo": "Poista kuvasi",
 "Card transparency": "Korttien läpinäkyvyys",
-"This picture can't be opened.": "Tätä kuvaa ei voi avata."
+"This picture can't be opened.": "Tätä kuvaa ei voi avata.",
+"Couldn't download the update": "Päivitystä ei voitu ladata",
+"Couldn't open the installer": "Asennusohjelmaa ei voitu avata",
+"There isn't enough free space on this device.": "Tässä laitteessa ei ole tarpeeksi vapaata tilaa.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Tämä laite ei luota latauspalvelimen varmenteeseen. Tarkista laitteen päivämäärä ja kellonaika. Jos ne ovat oikein, lataa uusi versio selaimella: github.com/ozdek/dayi-player"
 }

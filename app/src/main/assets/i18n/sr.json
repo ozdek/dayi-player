@@ -1294,5 +1294,9 @@
 "Blur the photo": "Замути фотографију",
 "Remove your photo": "Уклони своју фотографију",
 "Card transparency": "Провидност картица",
-"This picture can't be opened.": "Ова слика не може да се отвори."
+"This picture can't be opened.": "Ова слика не може да се отвори.",
+"Couldn't download the update": "Ажурирање није преузето",
+"Couldn't open the installer": "Инсталациони програм није могао да се отвори",
+"There isn't enough free space on this device.": "На овом уређају нема довољно слободног простора.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Овај уређај не верује сертификату сервера за преузимање. Проверите датум и време уређаја. Ако су тачни, преузмите нову верзију прегледачем: github.com/ozdek/dayi-player"
 }

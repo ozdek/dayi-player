@@ -1301,5 +1301,9 @@
 "Blur the photo": "Размыть фото",
 "Remove your photo": "Удалить ваше фото",
 "Card transparency": "Прозрачность карточек",
-"This picture can't be opened.": "Не удаётся открыть это изображение."
+"This picture can't be opened.": "Не удаётся открыть это изображение.",
+"Couldn't download the update": "Не удалось скачать обновление",
+"Couldn't open the installer": "Не удалось открыть установщик",
+"There isn't enough free space on this device.": "На этом устройстве недостаточно свободного места.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Это устройство не доверяет сертификату сервера загрузки. Проверьте дату и время на устройстве. Если они верны, скачайте новую версию через браузер: github.com/ozdek/dayi-player"
 }

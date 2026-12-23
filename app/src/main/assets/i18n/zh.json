@@ -1298,5 +1298,9 @@
 "Blur the photo": "模糊照片",
 "Remove your photo": "移除您的照片",
 "Card transparency": "卡片透明度",
-"This picture can't be opened.": "无法打开此图片。"
+"This picture can't be opened.": "无法打开此图片。",
+"Couldn't download the update": "无法下载更新",
+"Couldn't open the installer": "无法打开安装程序",
+"There isn't enough free space on this device.": "此设备的可用空间不足。",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "此设备不信任下载服务器的证书。请检查设备的日期和时间。如果正确，请用浏览器下载新版本：github.com/ozdek/dayi-player"
 }

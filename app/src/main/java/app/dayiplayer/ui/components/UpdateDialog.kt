@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
+import app.dayiplayer.data.update.DownloadProblem
 import app.dayiplayer.data.update.Release
 import app.dayiplayer.data.update.UpdateChecker
 import app.dayiplayer.ui.LocalGraph
@@ -36,6 +38,7 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /** The update being offered, drawn by the app root over whatever screen is open. */
@@ -97,14 +100,28 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
                 ActionButton(t("Install"), {
                     if (progress != null && progress!! < 100) return@ActionButton
                     scope.launch {
-                        runCatching {
-                            progress = 0
-                            val apk = UpdateChecker.download(context, graph.http, release) { progress = it }
+                        progress = 0
+                        message = null
+                        val apk = try {
+                            UpdateChecker.download(context, graph.http, release) { progress = it }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            Log.w("Dayi Player", "Update download failed", e)
+                            progress = null
+                            message = downloadFailed(e)
+                            return@launch
+                        }
+                        try {
                             if (!UpdateChecker.install(context, apk)) {
                                 message = t("Allow Dayi Player to install apps, then press Install again.") +
                                     "\n" + t("Fire TV: Settings → My Fire TV → Developer options → Install unknown apps → Dayi Player.")
                             }
-                        }.onFailure { progress = null; message = t("Couldn't check for updates") }
+                        } catch (e: Exception) {
+                            Log.w("Dayi Player", "Update installer failed", e)
+                            progress = null
+                            message = t("Couldn't open the installer") + "\n" + details(e)
+                        }
                     }
                 }, modifier = Modifier.focusRequester(install), primary = true, tag = "update_install")
                 ActionButton(t("Later"), {
@@ -121,6 +138,22 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
         Column(Modifier.width(620.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body() }
     }
 }
+
+/** What went wrong with the download, what to do about it, and the error itself for a screenshot sent to the developer. */
+internal fun downloadFailed(e: Throwable): String = listOfNotNull(
+    t("Couldn't download the update"),
+    when (UpdateChecker.problem(e)) {
+        DownloadProblem.CERTIFICATE -> t("This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player")
+        DownloadProblem.STORAGE -> t("There isn't enough free space on this device.")
+        DownloadProblem.CONNECTION -> t("Couldn't reach the server. Check the internet connection.")
+        DownloadProblem.OTHER -> null
+    },
+    details(e),
+).joinToString("\n")
+
+/** The error in one short line, e.g. "SSLHandshakeException: Trust anchor for certification path not found." */
+private fun details(e: Throwable): String =
+    listOfNotNull(e.javaClass.simpleName, e.message?.lineSequence()?.firstOrNull()?.takeIf { it.isNotBlank() }).joinToString(": ").take(160)
 
 /** Release notes as plain text: links show their label, and Markdown marks (#, *, >, `) go. */
 internal fun plainNotes(markdown: String): String = markdown

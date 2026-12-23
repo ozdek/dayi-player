@@ -1301,5 +1301,9 @@
 "Blur the photo": "Desenfocar la foto",
 "Remove your photo": "Quitar tu foto",
 "Card transparency": "Transparencia de las tarjetas",
-"This picture can't be opened.": "No se puede abrir esta imagen."
+"This picture can't be opened.": "No se puede abrir esta imagen.",
+"Couldn't download the update": "No se pudo descargar la actualización",
+"Couldn't open the installer": "No se pudo abrir el instalador",
+"There isn't enough free space on this device.": "No hay suficiente espacio libre en este dispositivo.",
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Este dispositivo no confía en el certificado del servidor de descarga. Comprueba la fecha y la hora del dispositivo. Si son correctas, descarga la nueva versión con un navegador: github.com/ozdek/dayi-player"
 }
