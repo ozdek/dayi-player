@@ -3,6 +3,11 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### New
+- **Swipe for channels and groups while watching** (phones and tablets): swipe to the right over the full-screen video for the channel list, as Left does on a TV remote, and once more for the groups. Swipe back to close them.
+
 ## 0.9.79 — 2026-12-23
 
 ### Added
