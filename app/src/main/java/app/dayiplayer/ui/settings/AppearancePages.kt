@@ -258,6 +258,15 @@ internal fun MenusPage() {
         settings.activePlaylistId?.let { pid ->
             NavRow(t("Manage groups"), { nav.push(Screen.ManageGroups(pid)) }, tag = "setting_manage_groups")
         }
+        // Owner: every section that can leave the menus, in one place. Home and Sports are also on their own pages.
+        Heading(t("Sections in the menu"))
+        Caption(t("Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here."))
+        ToggleRow(t("Show the home page"), settings.showHome, { update { it.copy(showHome = !it.showHome) } }, tag = "setting_show_home", caption = t("Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with."))
+        ToggleRow(t("Show Sports"), settings.showSports, { update { it.copy(showSports = !it.showSports) } }, tag = "setting_show_sports", caption = t("Off takes Sports out of the menus and the games out of an empty Search. Turn it back on here."))
+        ToggleRow(t("Show Radar"), settings.menu.radar, { update { it.copy(menu = it.menu.copy(radar = !it.menu.radar)) } }, tag = "setting_show_radar")
+        ToggleRow(t("Show Radio"), settings.menu.radio, { update { it.copy(menu = it.menu.copy(radio = !it.menu.radio)) } }, tag = "setting_show_radio")
+        ToggleRow(t("Show Movies & Series"), settings.menu.library, { update { it.copy(menu = it.menu.copy(library = !it.menu.library)) } }, tag = "setting_show_library")
+        ToggleRow(t("Show Recordings"), settings.menu.recordings, { update { it.copy(menu = it.menu.copy(recordings = !it.menu.recordings)) } }, tag = "setting_show_recordings")
         Heading(t("Menu"))
         // Phones have Movies and Series in the bottom bar, each its own tab.
         if (LocalFormFactor.current != FormFactor.PHONE) {

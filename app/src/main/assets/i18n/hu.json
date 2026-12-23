@@ -1298,5 +1298,10 @@
 "Couldn't download the update": "A frissítést nem sikerült letölteni",
 "Couldn't open the installer": "A telepítőt nem sikerült megnyitni",
 "There isn't enough free space on this device.": "Nincs elég szabad hely ezen az eszközön.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Ez az eszköz nem bízik a letöltési kiszolgáló tanúsítványában. Ellenőrizze az eszköz dátumát és idejét. Ha helyesek, töltse le az új verziót böngészővel: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Ez az eszköz nem bízik a letöltési kiszolgáló tanúsítványában. Ellenőrizze az eszköz dátumát és idejét. Ha helyesek, töltse le az új verziót böngészővel: github.com/ozdek/dayi-player",
+"Sections in the menu": "A menü részei",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Kapcsold ki, amit nem használsz, és eltűnik a menükből. Semmi sem törlődik, és itt bármikor visszakapcsolhatod.",
+"Show Recordings": "Felvételek megjelenítése",
+"Show Radio": "Rádió megjelenítése",
+"Show Movies & Series": "Filmek és sorozatok megjelenítése"
 }

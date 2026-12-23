@@ -1299,5 +1299,10 @@
 "Couldn't download the update": "Impossibile scaricare l'aggiornamento",
 "Couldn't open the installer": "Impossibile aprire il programma di installazione",
 "There isn't enough free space on this device.": "Non c'è abbastanza spazio libero su questo dispositivo.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Questo dispositivo non considera attendibile il certificato del server di download. Controlla data e ora del dispositivo. Se sono corrette, scarica la nuova versione con un browser: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Questo dispositivo non considera attendibile il certificato del server di download. Controlla data e ora del dispositivo. Se sono corrette, scarica la nuova versione con un browser: github.com/ozdek/dayi-player",
+"Sections in the menu": "Sezioni nel menu",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Disattiva ciò che non usi e sparisce dai menu. Non viene eliminato nulla e puoi riattivarlo qui.",
+"Show Recordings": "Mostra Registrazioni",
+"Show Radio": "Mostra Radio",
+"Show Movies & Series": "Mostra Film e serie"
 }

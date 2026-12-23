@@ -1297,5 +1297,10 @@
 "Couldn't download the update": "ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ",
 "Couldn't open the installer": "ਇੰਸਟਾਲਰ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ",
 "There isn't enough free space on this device.": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਕਾਫ਼ੀ ਖਾਲੀ ਥਾਂ ਨਹੀਂ ਹੈ।",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ਇਹ ਡਿਵਾਈਸ ਡਾਊਨਲੋਡ ਸਰਵਰ ਦੇ ਸਰਟੀਫਿਕੇਟ 'ਤੇ ਭਰੋਸਾ ਨਹੀਂ ਕਰਦਾ। ਡਿਵਾਈਸ ਦੀ ਤਾਰੀਖ ਅਤੇ ਸਮਾਂ ਜਾਂਚੋ। ਜੇ ਉਹ ਸਹੀ ਹਨ, ਤਾਂ ਨਵਾਂ ਸੰਸਕਰਣ ਬ੍ਰਾਊਜ਼ਰ ਨਾਲ ਡਾਊਨਲੋਡ ਕਰੋ: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ਇਹ ਡਿਵਾਈਸ ਡਾਊਨਲੋਡ ਸਰਵਰ ਦੇ ਸਰਟੀਫਿਕੇਟ 'ਤੇ ਭਰੋਸਾ ਨਹੀਂ ਕਰਦਾ। ਡਿਵਾਈਸ ਦੀ ਤਾਰੀਖ ਅਤੇ ਸਮਾਂ ਜਾਂਚੋ। ਜੇ ਉਹ ਸਹੀ ਹਨ, ਤਾਂ ਨਵਾਂ ਸੰਸਕਰਣ ਬ੍ਰਾਊਜ਼ਰ ਨਾਲ ਡਾਊਨਲੋਡ ਕਰੋ: github.com/ozdek/dayi-player",
+"Sections in the menu": "ਮੀਨੂ ਦੇ ਭਾਗ",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "ਜੋ ਤੁਸੀਂ ਨਹੀਂ ਵਰਤਦੇ ਉਸਨੂੰ ਬੰਦ ਕਰੋ, ਉਹ ਮੀਨੂ ਵਿੱਚੋਂ ਹਟ ਜਾਵੇਗਾ। ਕੁਝ ਵੀ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾਂਦਾ, ਅਤੇ ਤੁਸੀਂ ਇੱਥੋਂ ਮੁੜ ਚਾਲੂ ਕਰ ਸਕਦੇ ਹੋ।",
+"Show Recordings": "ਰਿਕਾਰਡਿੰਗਾਂ ਦਿਖਾਓ",
+"Show Radio": "ਰੇਡੀਓ ਦਿਖਾਓ",
+"Show Movies & Series": "ਫ਼ਿਲਮਾਂ ਅਤੇ ਸੀਰੀਜ਼ ਦਿਖਾਓ"
 }

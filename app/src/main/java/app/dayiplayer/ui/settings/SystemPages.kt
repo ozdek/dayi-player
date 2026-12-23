@@ -50,7 +50,7 @@ internal fun GeneralSection() {
         Heading(t("When Dayı Player starts"))
         ToggleRow(t("Open last channel fullscreen on start"), settings.startFullscreen, { update { it.copy(startFullscreen = !it.startFullscreen) } }, tag = "setting_start_fullscreen", caption = t("When off, Dayı Player starts on the TV guide; OK on a channel plays it."))
         ToggleRow(t("Show the home page"), settings.showHome, { update { it.copy(showHome = !it.showHome) } }, tag = "setting_show_home", caption = t("Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with."))
-        ToggleRow(t("Start on the home page"), settings.startOnHome, { update { it.copy(startOnHome = !it.startOnHome) } }, tag = "setting_start_home")
+        if (settings.showHome) ToggleRow(t("Start on the home page"), settings.startOnHome, { update { it.copy(startOnHome = !it.startOnHome) } }, tag = "setting_start_home")
         // Phones upright (GitHub discussion #42): the last channel plays below the list; a TV always resumes it.
         if (LocalFormFactor.current != FormFactor.TV) {
             ToggleRow(t("Play the last channel when Dayı Player opens"), settings.resumeOnPhone, { update { it.copy(resumeOnPhone = !it.resumeOnPhone) } }, tag = "setting_resume_phone")

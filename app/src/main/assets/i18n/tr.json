@@ -1390,5 +1390,10 @@
 "Couldn't download the update": "Güncelleme indirilemedi",
 "Couldn't open the installer": "Yükleyici açılamadı",
 "There isn't enough free space on this device.": "Bu cihazda yeterli boş alan yok.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Bu cihaz, indirme sunucusunun sertifikasına güvenmiyor. Cihazın tarihini ve saatini denetleyin. Doğruysa yeni sürümü tarayıcıyla indirin: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Bu cihaz, indirme sunucusunun sertifikasına güvenmiyor. Cihazın tarihini ve saatini denetleyin. Doğruysa yeni sürümü tarayıcıyla indirin: github.com/ozdek/dayi-player",
+"Sections in the menu": "Menüdeki bölümler",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Kullanmadığını kapat, menülerden kalksın. Hiçbir şey silinmez, istediğinde buradan yeniden açabilirsin.",
+"Show Recordings": "Kayıtları göster",
+"Show Radio": "Radyoyu göster",
+"Show Movies & Series": "Filmler ve Dizileri göster"
 }

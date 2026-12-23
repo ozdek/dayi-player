@@ -1292,5 +1292,10 @@
 "Couldn't download the update": "Actualizarea nu a putut fi descărcată",
 "Couldn't open the installer": "Programul de instalare nu a putut fi deschis",
 "There isn't enough free space on this device.": "Nu există suficient spațiu liber pe acest dispozitiv.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Acest dispozitiv nu are încredere în certificatul serverului de descărcare. Verificați data și ora dispozitivului. Dacă sunt corecte, descărcați noua versiune cu un browser: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Acest dispozitiv nu are încredere în certificatul serverului de descărcare. Verificați data și ora dispozitivului. Dacă sunt corecte, descărcați noua versiune cu un browser: github.com/ozdek/dayi-player",
+"Sections in the menu": "Secțiuni în meniu",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Dezactivează ce nu folosești și dispare din meniuri. Nu se șterge nimic și poți reactiva de aici.",
+"Show Recordings": "Afișează Înregistrări",
+"Show Radio": "Afișează Radio",
+"Show Movies & Series": "Afișează Filme și seriale"
 }

@@ -1297,5 +1297,10 @@
 "Couldn't download the update": "Ažuriranje nije preuzeto",
 "Couldn't open the installer": "Instalacijski program nije se mogao otvoriti",
 "There isn't enough free space on this device.": "Na ovom uređaju nema dovoljno slobodnog prostora.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Ovaj uređaj ne vjeruje certifikatu poslužitelja za preuzimanje. Provjerite datum i vrijeme uređaja. Ako su točni, preuzmite novu verziju preglednikom: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Ovaj uređaj ne vjeruje certifikatu poslužitelja za preuzimanje. Provjerite datum i vrijeme uređaja. Ako su točni, preuzmite novu verziju preglednikom: github.com/ozdek/dayi-player",
+"Sections in the menu": "Odjeljci u izborniku",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Isključite što ne koristite i nestat će iz izbornika. Ništa se ne briše, a ovdje to možete ponovno uključiti.",
+"Show Recordings": "Prikaži Snimke",
+"Show Radio": "Prikaži Radio",
+"Show Movies & Series": "Prikaži Filmove i serije"
 }

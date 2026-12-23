@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 204 rows, 137 of them it can change. */
+/** Every Settings row the assistant knows: 207 rows, 140 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -14,7 +14,6 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_ai_open", "Talk to Dayı Player now", "AI assistant", null, null),
     SettingInfo("setting_language", "Language", "Language and start-up", null, null),
     SettingInfo("setting_start_fullscreen", "Open last channel fullscreen on start", "Language and start-up", "When Dayı Player starts", "When off, Dayı Player starts on the TV guide; OK on a channel plays it.", Change.Switch({ it.startFullscreen }, { s, v -> s.copy(startFullscreen = v) })),
-    SettingInfo("setting_show_home", "Show the home page", "Language and start-up", "When Dayı Player starts", "Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with.", Change.Switch({ it.showHome }, { s, v -> s.copy(showHome = v) })),
     SettingInfo("setting_start_home", "Start on the home page", "Language and start-up", "When Dayı Player starts", null, Change.Switch({ it.startOnHome }, { s, v -> s.copy(startOnHome = v) })),
     SettingInfo("setting_resume_phone", "Play the last channel when Dayı Player opens", "Language and start-up", "When Dayı Player starts", null, Change.Switch({ it.resumeOnPhone }, { s, v -> s.copy(resumeOnPhone = v) })),
     SettingInfo("setting_guide_screen", "Show the TV guide", "Language and start-up", "When Dayı Player starts", "When off, Dayı Player opens fullscreen, Right opens the channel list and Back leaves the app.", Change.Switch({ it.guideScreen }, { s, v -> s.copy(guideScreen = v) })),
@@ -78,8 +77,6 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_phone_guide_minutes", "Time shown in the guide", "TV guide", "How the guide looks", null),
     SettingInfo("setting_reminder_lead", "Reminders come before the start", "TV guide", "Reminders", null, Change.Choice(listOf("1", "2", "5", "10", "15").map { it to it }, { it.reminderLeadMinutes.toString() }, { s, v -> s.copy(reminderLeadMinutes = v.toInt()) })),
     SettingInfo("setting_reminder_auto_switch", "Switch to the channel when it starts", "TV guide", "Reminders", null, Change.Switch({ it.reminderAutoSwitch }, { s, v -> s.copy(reminderAutoSwitch = v) })),
-    SettingInfo("setting_show_radar", "Show Radar", "TV guide", "Reminders", null, Change.Switch({ it.showRadar }, { s, v -> s.copy(showRadar = v) })),
-    SettingInfo("setting_show_sports", "Show Sports", "Sports", null, "Off takes Sports out of the menus and the games out of an empty Search. Turn it back on here.", Change.Switch({ it.showSports }, { s, v -> s.copy(showSports = v) })),
     SettingInfo("setting_sports_scores", "Scores and fixtures from the internet", "Sports", null, "Downloads public scores and schedules from ESPN for the leagues below, only while Sports is open. ESPN sees your IP address, the app and Android versions, and which leagues and days are asked for. Nothing about your channels or playlists is sent.", Change.Switch({ it.sportsScores }, { s, v -> s.copy(sportsScores = v) })),
     SettingInfo("setting_sports_best_quality", "Best quality first", "Sports", null, "A game's channels list 4K first, then FHD, HD and SD, as their names say.", Change.Switch({ it.sportsBestQuality }, { s, v -> s.copy(sportsBestQuality = v) })),
     SettingInfo("setting_sports_hide_scores", "Hide scores", "Sports", null, "Spoiler-free: scores stay hidden until you ask. OK on a finished game, or hold OK on any game, shows its score.", Change.Choice(choices(ScoreSpoilers.entries), { it.sportsHideScores.name }, { s, v -> s.copy(sportsHideScores = ScoreSpoilers.valueOf(v)) })),
@@ -184,6 +181,12 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_playlist_sections", "Playlists as sections in the groups", "Menus and groups", "Groups list", null, Change.Switch({ it.playlistSections }, { s, v -> s.copy(playlistSections = v) })),
     SettingInfo("setting_favorites_only", "Show Favorites only", "Menus and groups", "Groups list", "The groups list offers only your favorites, and every playlist opens on them.", Change.Switch({ it.favoritesOnly }, { s, v -> s.copy(favoritesOnly = v) })),
     SettingInfo("setting_manage_groups", "Manage groups", "Menus and groups", "Groups list", null),
+    SettingInfo("setting_show_home", "Show the home page", "Menus and groups", "Sections in the menu", "Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with.", Change.Switch({ it.showHome }, { s, v -> s.copy(showHome = v) })),
+    SettingInfo("setting_show_sports", "Show Sports", "Menus and groups", "Sections in the menu", "Off takes Sports out of the menus and the games out of an empty Search. Turn it back on here.", Change.Switch({ it.showSports }, { s, v -> s.copy(showSports = v) })),
+    SettingInfo("setting_show_radar", "Show Radar", "Menus and groups", "Sections in the menu", null, Change.Switch({ it.menu.radar }, { s, v -> s.copy(menu = s.menu.copy(radar = v)) })),
+    SettingInfo("setting_show_radio", "Show Radio", "Menus and groups", "Sections in the menu", null, Change.Switch({ it.menu.radio }, { s, v -> s.copy(menu = s.menu.copy(radio = v)) })),
+    SettingInfo("setting_show_library", "Show Movies & Series", "Menus and groups", "Sections in the menu", null, Change.Switch({ it.menu.library }, { s, v -> s.copy(menu = s.menu.copy(library = v)) })),
+    SettingInfo("setting_show_recordings", "Show Recordings", "Menus and groups", "Sections in the menu", null, Change.Switch({ it.menu.recordings }, { s, v -> s.copy(menu = s.menu.copy(recordings = v)) })),
     SettingInfo("setting_library_together", "Movies and series in one entry", "Menus and groups", "Menu", "One entry in the menu, with a tab for each. When off, Movies and Series each have their own.", Change.Switch({ it.libraryTogether }, { s, v -> s.copy(libraryTogether = v) })),
     SettingInfo("setting_home_watch_next", "Continue watching on the TV's home screen", "Menus and groups", "Menu", "Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV).", Change.Switch({ it.homeWatchNext }, { s, v -> s.copy(homeWatchNext = v) })),
     SettingInfo("setting_order_rail", "Order of the home screen menu", "Menus and groups", "Menu", null),

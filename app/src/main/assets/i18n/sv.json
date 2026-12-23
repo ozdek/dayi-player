@@ -1294,5 +1294,10 @@
 "Couldn't download the update": "Det gick inte att ladda ner uppdateringen",
 "Couldn't open the installer": "Det gick inte att öppna installationsprogrammet",
 "There isn't enough free space on this device.": "Det finns inte tillräckligt med ledigt utrymme på den här enheten.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Den här enheten litar inte på nedladdningsserverns certifikat. Kontrollera enhetens datum och tid. Om de stämmer, ladda ner den nya versionen med en webbläsare: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Den här enheten litar inte på nedladdningsserverns certifikat. Kontrollera enhetens datum och tid. Om de stämmer, ladda ner den nya versionen med en webbläsare: github.com/ozdek/dayi-player",
+"Sections in the menu": "Avsnitt i menyn",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Stäng av det du inte använder så försvinner det från menyerna. Inget raderas och du kan slå på det igen här.",
+"Show Recordings": "Visa Inspelningar",
+"Show Radio": "Visa Radio",
+"Show Movies & Series": "Visa Filmer och serier"
 }

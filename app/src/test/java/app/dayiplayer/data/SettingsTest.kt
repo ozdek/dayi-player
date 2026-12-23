@@ -206,6 +206,18 @@ class SettingsTest {
     }
 
     @Test
+    fun theMenusSectionsShowUntilTheViewerHidesThem() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val store = SettingsStore.forFile(File(context.filesDir, "settings-ms-${System.nanoTime()}.preferences_pb"))
+        val shown = { s: AppSettings -> listOf(s.showRadar, s.showRadio, s.showLibrary, s.showRecordings) }
+        assertEquals(listOf(true, true, true, true), shown(store.settings.first()))
+        store.update { it.copy(menu = it.menu.copy(recordings = false)) }
+        assertEquals("each on its own", listOf(true, true, true, false), shown(store.settings.first()))
+        store.update { it.copy(menu = MenuSections(radar = false, radio = false, library = false)) }
+        assertEquals(listOf(false, false, false, true), shown(store.settings.first()))
+    }
+
+    @Test
     fun sportsScoresAreOffAndTheLeaguesFollowTheCountryUntilPicked() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val store = SettingsStore.forFile(File(context.filesDir, "settings-sp-${System.nanoTime()}.preferences_pb"))

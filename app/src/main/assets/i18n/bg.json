@@ -1298,5 +1298,10 @@
 "Couldn't download the update": "Актуализацията не можа да се изтегли",
 "Couldn't open the installer": "Инсталаторът не можа да се отвори",
 "There isn't enough free space on this device.": "Няма достатъчно свободно място на това устройство.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Това устройство не се доверява на сертификата на сървъра за изтегляне. Проверете датата и часа на устройството. Ако са верни, изтеглете новата версия с браузър: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "Това устройство не се доверява на сертификата на сървъра за изтегляне. Проверете датата и часа на устройството. Ако са верни, изтеглете новата версия с браузър: github.com/ozdek/dayi-player",
+"Sections in the menu": "Раздели в менюто",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Изключете това, което не използвате, и то изчезва от менютата. Нищо не се изтрива и можете да го включите отново тук.",
+"Show Recordings": "Показване на Записи",
+"Show Radio": "Показване на Радио",
+"Show Movies & Series": "Показване на Филми и сериали"
 }

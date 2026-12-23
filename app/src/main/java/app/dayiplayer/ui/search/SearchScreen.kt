@@ -155,6 +155,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     val scoresOn by remember { graph.settings.screenSettings.map<app.dayiplayer.data.AppSettings, Boolean?> { it.sportsScores } }.collectAsStateWithLifecycle(null)
     // Settings → Sports → Show Sports off: the empty Search leaves the games out too.
     val sportsShown by remember { graph.settings.screenSettings.map { it.showSports } }.collectAsStateWithLifecycle(graph.settings.latest.showSports)
+    val radarShownInMenus by remember { graph.settings.screenSettings.map { it.showRadar } }.collectAsStateWithLifecycle(graph.settings.latest.showRadar)
     // A TV's Search never shows (or asks for) scores.
     val showBoard = !radar && (sports || (phone && text.isBlank() && sportsShown))
     var day by remember { mutableStateOf(SportsDay.TODAY) }
@@ -537,8 +538,8 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         // Recent searches under the empty field: OK fills it in.
-        // Phones reach Radar from here (a TV from its side menu).
-        if (phone && !sports && !radar && text.isBlank()) {
+        // Phones reach Radar from here (a TV from its side menu), unless Settings hides it.
+        if (phone && radarShownInMenus && !sports && !radar && text.isBlank()) {
             app.dayiplayer.ui.components.ActionButton(t("Radar: just started and starting soon"), { nav.push(Screen.Radar) }, tag = "search_radar", icon = androidx.compose.material.icons.Icons.Rounded.Radar)
         }
         if (!sports && !radar && text.isBlank() && searchSettings.searchHistoryOn && searchSettings.recentSearches.isNotEmpty()) {

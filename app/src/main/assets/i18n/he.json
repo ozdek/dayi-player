@@ -1298,5 +1298,10 @@
 "Couldn't download the update": "לא ניתן להוריד את העדכון",
 "Couldn't open the installer": "לא ניתן לפתוח את תוכנית ההתקנה",
 "There isn't enough free space on this device.": "אין מספיק מקום פנוי במכשיר הזה.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "המכשיר הזה לא נותן אמון באישור של שרת ההורדות. בדקו את התאריך והשעה במכשיר. אם הם נכונים, הורידו את הגרסה החדשה בדפדפן: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "המכשיר הזה לא נותן אמון באישור של שרת ההורדות. בדקו את התאריך והשעה במכשיר. אם הם נכונים, הורידו את הגרסה החדשה בדפדפן: github.com/ozdek/dayi-player",
+"Sections in the menu": "אזורים בתפריט",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "כבו את מה שלא בשימוש והוא ייעלם מהתפריטים. שום דבר לא נמחק, ואפשר להפעיל אותו שוב כאן.",
+"Show Recordings": "הצגת הקלטות",
+"Show Radio": "הצגת רדיו",
+"Show Movies & Series": "הצגת סרטים וסדרות"
 }

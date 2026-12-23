@@ -204,6 +204,16 @@ enum class PlayerEngineChoice {
     }
 }
 
+/** What [AppSettings.menu] shows. Its own class because AppSettings is at the JVM's limit of 255 constructor arguments. */
+data class MenuSections(
+    /** Radar in the side menus, and its button in a phone's Search (Reddit, WillingObscurity: some never use it). */
+    val radar: Boolean = true,
+    val radio: Boolean = true,
+    /** Movies & Series. */
+    val library: Boolean = true,
+    val recordings: Boolean = true,
+)
+
 data class AppSettings(
     val activePlaylistId: Long? = null,
     val bufferPreset: BufferPreset = BufferPreset.MEDIUM,
@@ -527,8 +537,8 @@ data class AppSettings(
     val sportsScores: Boolean = false,
     /** Sports in the menus and the empty Search (Settings → Sports); off hides it for viewers who don't watch any. */
     val showSports: Boolean = true,
-    /** Radar in the side menus (Reddit, WillingObscurity: some never use it); Search keeps its button. */
-    val showRadar: Boolean = true,
+    /** Sections the viewer can take out of the menus, apart from Home and Sports. */
+    val menu: MenuSections = MenuSections(),
     /** Settings → General: the home page (what's on now, soon and tonight on the viewer's channels) in the menus, and Dayi Player opening on it. */
     val showHome: Boolean = true,
     /** TV and tablets: Movies & Series as one menu entry with a tab for each; off: an entry and a page of its own for each. */
@@ -619,6 +629,11 @@ data class AppSettings(
     val stereoUpmixMode: StereoUpmixMode = StereoUpmixMode.OFF,
     val rearSpeakerPercent: Int = DEFAULT_REAR_PERCENT,
 ) {
+    val showRadar: Boolean get() = menu.radar
+    val showRadio: Boolean get() = menu.radio
+    val showLibrary: Boolean get() = menu.library
+    val showRecordings: Boolean get() = menu.recordings
+
     val stereoUpmix: Boolean get() = stereoUpmixMode != StereoUpmixMode.OFF
 
     /** Another theme brings its own accent, unless the viewer picked one: cyan is what every install before 0.9.76 started with. */
@@ -889,7 +904,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[FAILOVER_SIBLINGS] = next.failoverWithinPlaylist
             p[SPORTS_SCORES] = next.sportsScores
             p[SHOW_SPORTS] = next.showSports
-            p[SHOW_RADAR] = next.showRadar
+            p[SHOW_RADAR] = next.menu.radar
+            p[SHOW_RADIO] = next.menu.radio
+            p[SHOW_LIBRARY] = next.menu.library
+            p[SHOW_RECORDINGS] = next.menu.recordings
             p[SHOW_HOME] = next.showHome
             p[LIBRARY_TOGETHER] = next.libraryTogether
             p[START_ON_HOME] = next.startOnHome
@@ -1138,7 +1156,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         mergeQualities = p[MERGE_QUALITIES] ?: false,
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
-        showRadar = p[SHOW_RADAR] ?: true,
+        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true),
         showHome = p[SHOW_HOME] ?: true,
         libraryTogether = p[LIBRARY_TOGETHER] ?: false,
         startOnHome = p[START_ON_HOME] ?: false,
@@ -1393,6 +1411,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIBRARY_TOGETHER = booleanPreferencesKey("library_together")
         private val START_ON_HOME = booleanPreferencesKey("start_on_home")
         private val SHOW_RADAR = booleanPreferencesKey("show_radar")
+        private val SHOW_RECORDINGS = booleanPreferencesKey("show_recordings")
+        private val SHOW_RADIO = booleanPreferencesKey("show_radio")
+        private val SHOW_LIBRARY = booleanPreferencesKey("show_library")
         private val STUCK_RESTART = intPreferencesKey("stuck_restart_sec")
         private val GROUP_COUNTS = booleanPreferencesKey("group_counts")
         private val PLAYLIST_SECTIONS = booleanPreferencesKey("playlist_sections")

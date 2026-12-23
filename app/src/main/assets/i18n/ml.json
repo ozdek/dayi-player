@@ -1297,5 +1297,10 @@
 "Couldn't download the update": "അപ്ഡേറ്റ് ഡൗൺലോഡ് ചെയ്യാനായില്ല",
 "Couldn't open the installer": "ഇൻസ്റ്റാളർ തുറക്കാനായില്ല",
 "There isn't enough free space on this device.": "ഈ ഉപകരണത്തിൽ മതിയായ ഒഴിഞ്ഞ ഇടമില്ല.",
-"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ഡൗൺലോഡ് സെർവറിന്റെ സർട്ടിഫിക്കറ്റിനെ ഈ ഉപകരണം വിശ്വസിക്കുന്നില്ല. ഉപകരണത്തിലെ തീയതിയും സമയവും പരിശോധിക്കുക. അവ ശരിയാണെങ്കിൽ, പുതിയ പതിപ്പ് ബ്രൗസർ വഴി ഡൗൺലോഡ് ചെയ്യുക: github.com/ozdek/dayi-player"
+"This device doesn't trust the download server's certificate. Check the device's date and time. If they are right, download the new version with a browser: github.com/ozdek/dayi-player": "ഡൗൺലോഡ് സെർവറിന്റെ സർട്ടിഫിക്കറ്റിനെ ഈ ഉപകരണം വിശ്വസിക്കുന്നില്ല. ഉപകരണത്തിലെ തീയതിയും സമയവും പരിശോധിക്കുക. അവ ശരിയാണെങ്കിൽ, പുതിയ പതിപ്പ് ബ്രൗസർ വഴി ഡൗൺലോഡ് ചെയ്യുക: github.com/ozdek/dayi-player",
+"Sections in the menu": "മെനുവിലെ വിഭാഗങ്ങൾ",
+"Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "ഉപയോഗിക്കാത്തവ ഓഫാക്കുക, അവ മെനുകളിൽ നിന്ന് മാറും. ഒന്നും ഇല്ലാതാക്കില്ല, ഇവിടെ നിന്ന് വീണ്ടും ഓണാക്കാം.",
+"Show Recordings": "റെക്കോർഡിംഗുകൾ കാണിക്കുക",
+"Show Radio": "റേഡിയോ കാണിക്കുക",
+"Show Movies & Series": "സിനിമകളും സീരീസുകളും കാണിക്കുക"
 }
