@@ -2,7 +2,7 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
-## Unreleased
+## 0.9.77 — 2026-12-23
 
 ### New
 - **Your own background in every theme** (Settings → Background and transparency): a colour (plain, a gradient, or with coloured lights), your own photo, or one of four landscapes that come with the app. Send the photo or any colour from your phone: scan the QR code on the TV, choose it and send it; the phone makes it smaller first. Photos on the device or a USB drive work too. It stays on the device: backups and sync leave it out.
