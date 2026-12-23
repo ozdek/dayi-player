@@ -146,12 +146,12 @@ private fun androidx.compose.foundation.layout.BoxScope.TranslatedSubtitle(line:
         ) {
             // The original a little smaller and greyer, so the translation stays the line that's read.
             original?.let {
-                androidx.tv.material3.Text(
+                app.dayiplayer.ui.components.Text(
                     it, modifier = Modifier.background(box).padding(horizontal = 8.dp, vertical = 2.dp).testTag("ai_subtitle_original"),
                     style = style.copy(color = androidx.compose.ui.graphics.Color(0xFFD0D0D0), fontSize = textSp * 0.85f),
                 )
             }
-            line?.let { androidx.tv.material3.Text(it, modifier = Modifier.background(box).padding(horizontal = 8.dp, vertical = 2.dp).testTag("ai_subtitle"), style = style) }
+            line?.let { app.dayiplayer.ui.components.Text(it, modifier = Modifier.background(box).padding(horizontal = 8.dp, vertical = 2.dp).testTag("ai_subtitle"), style = style) }
         }
     }
 }

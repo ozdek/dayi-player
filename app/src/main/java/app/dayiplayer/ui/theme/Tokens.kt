@@ -63,11 +63,21 @@ object ThemeState {
 
 fun accentOf(accent: AccentColor, theme: AppTheme): Color = if (accent == AccentColor.THEME) paletteOf(theme).accent else Color(accent.argb)
 
+private val Small = RoundedCornerShape(10.dp)
+private val Medium = RoundedCornerShape(14.dp)
+private val Row = RoundedCornerShape(18.dp)
+private val Pill = RoundedCornerShape(50)
+private val Straight = RoundedCornerShape(0.dp)
+
 /** Dayi Player's own visual language, derived from the app logo (deep navy, blue → cyan). */
 object Tokens {
     val Background: Color get() = ThemeState.palette.background
     val Surface: Color get() = ThemeState.palette.surface
     val Raised: Color get() = ThemeState.palette.raised
+    /** Cards and rows that stand on a page, and their stronger tone; a gap between them. See-through over a backdrop. */
+    val Cell: Color get() = ThemeState.palette.cell
+    val CellRaised: Color get() = ThemeState.palette.cellRaised
+    val Gap: Color get() = if (ThemeState.palette.backdrop == null) Background else Color.Transparent
     val Outline: Color get() = ThemeState.palette.outline
     val Text: Color get() = ThemeState.palette.text
     val TextSecondary: Color get() = ThemeState.palette.textSecondary
@@ -95,17 +105,18 @@ object Tokens {
 
     /** TVs draw Dayi Player at 960 × 540 dp (2× on a 1080p panel), so margins stay small: 24 dp = 48 px. */
     val SafeMargin = 24.dp
-    val Radius = 14.dp
-    val Shape = RoundedCornerShape(Radius)
-    val SmallShape = RoundedCornerShape(10.dp)
+    val Shape: RoundedCornerShape get() = corners(Medium)
+    val SmallShape: RoundedCornerShape get() = corners(Small)
     /** Settings rows and other list rows (Expressive look: rounder than cards' content). */
-    val RowShape = RoundedCornerShape(18.dp)
-    val PillShape = RoundedCornerShape(50)
+    val RowShape: RoundedCornerShape get() = corners(Row)
+    val PillShape: RoundedCornerShape get() = corners(Pill)
+    /** [round], or straight corners in a theme that has them. */
+    fun corners(round: RoundedCornerShape): RoundedCornerShape = if (ThemeState.palette.square) Straight else round
 
     /** Focused rows and cards: a glow of the accent over the raised surface (white text stays readable). */
     val Focused: Color get() = Cyan.copy(alpha = ThemeState.palette.focusTint).compositeOver(Raised)
     /** The selected (current) item when not focused: a faint accent tint. */
-    val Selected: Color get() = Cyan.copy(alpha = 0.12f).compositeOver(Surface)
+    val Selected: Color get() = Cyan.copy(alpha = 0.12f).compositeOver(Cell)
 
     val LogoShape: Shape get() = when (ThemeState.logoStyle) {
         LogoStyle.ROUNDED -> SmallShape

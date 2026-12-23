@@ -32,7 +32,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.player.PlaybackEngine
 import app.dayiplayer.player.PlaybackStats
 import app.dayiplayer.ui.components.FocusSurface

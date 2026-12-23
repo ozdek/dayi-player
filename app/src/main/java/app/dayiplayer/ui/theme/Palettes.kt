@@ -1,6 +1,9 @@
 package app.dayiplayer.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import app.dayiplayer.R
 import app.dayiplayer.data.AppTheme
 
 /**
@@ -29,6 +32,17 @@ data class Palette(
     val liveSoft: Color = Color(0xFF9BEFC0),
     /** The channel the viewer is moving through in the guide. */
     val selector: Color = Color(0xFFFFD23F),
+    /** Lights behind the pages; null = the plain [background]. */
+    val backdrop: List<Glow>? = null,
+    /** Cards and rows that stand on a page: see-through over a backdrop. Dialogs and menus keep the solid [surface]. */
+    val cell: Color = surface,
+    val cellRaised: Color = raised,
+    /** The thin bright edge of a see-through card. */
+    val edge: Color? = null,
+    /** Straight corners instead of round ones. */
+    val square: Boolean = false,
+    /** null = the device's own font. */
+    val font: FontFamily? = null,
 )
 
 private val DayiDark = Palette(
@@ -85,6 +99,31 @@ private val Graphite = Palette(
     onAir = Color(0xFF22262E), elapsed = Color(0xFF323742), focusTint = 0.24f,
 )
 
+/** Soft lights in the dark with see-through cards over them. The lights stay dim enough for small text on a card. */
+private val FrostedGlass = Palette(
+    background = Color(0xFF0E1026), surface = Color(0xFF1C1E3C), raised = Color(0xFF2B2D52), outline = Color(0xFF4A4C78),
+    text = Color(0xFFF5F6FF), textSecondary = Color(0xFFCFD3EC),
+    accent = Color(0xFF7FE3E0), brand = Color(0xFF7A4CE0),
+    onAir = Color(0x26FFFFFF), elapsed = Color(0x14FFFFFF), focusTint = 0.24f,
+    backdrop = listOf(
+        Glow(Color(0xFF0A404A), 0.08f, 0.05f, 0.55f),
+        Glow(Color(0xFF5C2044), 0.92f, 0.1f, 0.42f),
+        Glow(Color(0xFF3A2378), 0.85f, 0.95f, 0.6f),
+        Glow(Color(0xFF163470), 0.25f, 0.95f, 0.45f),
+    ),
+    cell = Color(0x17FFFFFF), cellRaised = Color(0x2BFFFFFF), edge = Color(0x2EFFFFFF),
+)
+
+/** Black, blue bands, a yellow selection and the blocky letters of the text pages TVs had. */
+private val Teletext = Palette(
+    background = Color(0xFF000000), surface = Color(0xFF00005A), raised = Color(0xFF0000AA), outline = Color(0xFF3C3CD8),
+    text = Color(0xFFFFFFFF), textSecondary = Color(0xFFA8F0F0),
+    accent = Color(0xFF00FFFF), brand = Color(0xFF0000FF),
+    onAir = Color(0xFF000082), elapsed = Color(0xFF0000AA), focusTint = 0.26f,
+    live = Color(0xFF00FF00), liveSoft = Color(0xFF9BFF9B), selector = Color(0xFFFFFF00),
+    square = true, font = FontFamily(Font(R.font.teletext)),
+)
+
 fun paletteOf(theme: AppTheme): Palette = when (theme) {
     AppTheme.DARK -> DayiDark
     AppTheme.BLACK -> DayiBlack
@@ -94,4 +133,6 @@ fun paletteOf(theme: AppTheme): Palette = when (theme) {
     AppTheme.BURGUNDY -> Burgundy
     AppTheme.PURPLE -> Purple
     AppTheme.GRAPHITE -> Graphite
+    AppTheme.FROSTED_GLASS -> FrostedGlass
+    AppTheme.TELETEXT -> Teletext
 }

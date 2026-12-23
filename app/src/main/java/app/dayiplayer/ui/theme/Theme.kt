@@ -30,7 +30,7 @@ private fun typography() = Typography(
 @Composable
 fun DayiPlayerTheme(settings: AppSettings = AppSettings(), content: @Composable () -> Unit) {
     // While composing, not after: applied afterwards, the first picture was drawn in the colours before the change.
-    remember(settings) { ThemeState.apply(settings) }
+    remember(settings) { settings.also(ThemeState::apply) }
     val context = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.LaunchedEffect(settings.language) { app.dayiplayer.ui.I18n.use(context, settings.language) }
     val colors = darkColorScheme(

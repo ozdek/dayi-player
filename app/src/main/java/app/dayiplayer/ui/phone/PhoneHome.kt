@@ -53,7 +53,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.components.FocusSurface
@@ -74,6 +74,7 @@ import app.dayiplayer.ui.player.VideoSlot
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -192,7 +193,7 @@ fun PhoneHome() {
                 value = playlist?.id?.takeIf { q.isNotEmpty() }?.let { graph.channels.searchChannels(it, q, settings.searchFavoritesFirst) }.orEmpty()
             }
             LaunchedEffect(found) { vm.loadNowNext(found.mapNotNull { it.epgRef }) }
-            Box(Modifier.weight(1f).fillMaxWidth().background(Tokens.Background)) {
+            Box(Modifier.weight(1f).fillMaxWidth().pageBackground()) {
                 if (q.isNotEmpty() && found.isEmpty()) Text(
                     tf("Nothing found for “%s”", q), modifier = Modifier.align(Alignment.TopCenter).padding(24.dp).testTag("phone_channel_search_none"),
                     style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize),
@@ -249,7 +250,7 @@ fun PhoneHome() {
             // Marked even at pos 0: otherwise later zaps would keep dragging the list to each new channel.
             openedOnPlaying = true
         }
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().background(Tokens.Background)) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().pageBackground()) {
             // Tablets held upright have room for what's on next beside each channel.
             val wide = maxWidth >= 600.dp
             if (channels.itemCount == 0) {
@@ -319,7 +320,7 @@ private fun ThisChannel(
     }
     var details by remember { mutableStateOf<app.dayiplayer.ui.guide.FocusBlock?>(null) }
     val other = channel != null && channel.stableKey != playing?.stableKey
-    Column(modifier.background(Tokens.Background)) {
+    Column(modifier.pageBackground()) {
         // Which channel this is; another channel than the one playing gets Watch.
         if (channel != null) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -355,7 +356,7 @@ private fun NowStrip(vm: PlayerViewModel, now: Long, source: String? = null, des
     val current by vm.current.collectAsStateWithLifecycle()
     val ch = current
     LaunchedEffect(ch?.epgRef) { ch?.epgRef?.let { vm.loadNowNext(listOf(it)) } }
-    Column(Modifier.fillMaxWidth().background(Tokens.Background).padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Column(Modifier.fillMaxWidth().pageBackground().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         if (ch == null) {
             Text(t("Tap a channel to start watching"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
             return@Column

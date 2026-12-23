@@ -45,7 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.ui.LocalGraph
@@ -66,6 +66,7 @@ import app.dayiplayer.ui.guide.dayLabel
 import app.dayiplayer.ui.guide.groupEntries
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 
 private val LOGO_COLUMN = 72.dp
 
@@ -112,7 +113,7 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
         if (!embedded) nav.replaceAll(Screen.Player) // below the video: it plays right there
     }
 
-    Column(modifier.background(Tokens.Background).testTag("phone_guide")) {
+    Column(modifier.pageBackground().testTag("phone_guide")) {
         var pickingPlaylist by remember { mutableStateOf(false) }
         if (pickingPlaylist) PlaylistPicker(playlists, playlist?.id, { vm.switchPlaylist(it.id) }) { pickingPlaylist = false }
         GroupChips(

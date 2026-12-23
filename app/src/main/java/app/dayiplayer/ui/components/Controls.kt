@@ -63,7 +63,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.t
 
@@ -126,7 +125,7 @@ fun TvTextField(
                 value = value,
                 onValueChange = onValueChange,
                 singleLine = true,
-                textStyle = TextStyle(color = Tokens.Text, fontSize = textSize),
+                textStyle = TextStyle(color = Tokens.Text, fontSize = textSize).inThemeFont(),
                 cursorBrush = SolidColor(Tokens.Cyan),
                 visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
                 keyboardOptions = KeyboardOptions(
@@ -349,7 +348,7 @@ val LocalRowIcon = androidx.compose.runtime.staticCompositionLocalOf<(String?) -
 @Composable
 fun RowIcon(icon: ImageVector, danger: Boolean = false) {
     val tint = if (danger) Tokens.Danger else Tokens.Cyan
-    Box(Modifier.size(36.dp).background(tint.copy(alpha = 0.16f).compositeOver(Tokens.Surface), androidx.compose.foundation.shape.RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(36.dp).background(tint.copy(alpha = 0.16f).compositeOver(Tokens.Surface), Tokens.corners(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))), contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(19.dp))
     }
 }

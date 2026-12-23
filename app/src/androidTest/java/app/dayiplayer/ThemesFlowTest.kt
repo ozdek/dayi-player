@@ -66,6 +66,7 @@ class ThemesFlowTest {
 
     @Test
     fun aThemePickedInSettingsColoursTheAppAndComesBackAfterARestart() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("phone") != "true")
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitUntil(30_000) { rule.textExists("Aurora News") }
@@ -75,6 +76,13 @@ class ThemesFlowTest {
             runBlocking { graph.settings.update { it.withTheme(theme) } }
             rule.waitUntil(30_000) { Tokens.Background == paletteOf(theme).background }
             shot("guide-${theme.name.lowercase()}")
+            if (screenshots && theme >= AppTheme.FROSTED_GLASS) {
+                Remote.left()
+                rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("guide_groups") }
+                shot("groups-${theme.name.lowercase()}")
+                Remote.right()
+                rule.waitUntil(30_000) { !rule.onAllNodesWithTagExists("guide_groups") }
+            }
         }
         runBlocking { graph.settings.update { it.copy(theme = AppTheme.DARK, accent = AccentColor.CYAN) } }
 
@@ -97,6 +105,13 @@ class ThemesFlowTest {
         rule.waitUntil(30_000) { Tokens.Background == paletteOf(AppTheme.BURGUNDY).background }
         assertEquals("its accent comes along", paletteOf(AppTheme.BURGUNDY).accent, Tokens.Cyan)
         shot("settings-burgundy")
+        if (screenshots) for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT)) {
+            rule.onNodeWithTag("theme_${theme.name.lowercase()}").activate()
+            rule.waitUntil(30_000) { Tokens.Background == paletteOf(theme).background }
+            shot("settings-${theme.name.lowercase()}")
+            rule.onNodeWithTag("theme_burgundy").activate()
+            rule.waitUntil(30_000) { Tokens.Background == paletteOf(AppTheme.BURGUNDY).background }
+        }
 
         scenario?.close()
         scenario = ActivityScenario.launch(MainActivity::class.java)
@@ -120,5 +135,18 @@ class ThemesFlowTest {
         rule.onNodeWithTag("theme_purple").performScrollTo().performClick()
         rule.waitUntil(30_000) { Tokens.Background == paletteOf(AppTheme.PURPLE).background }
         shot("phone-settings")
+        if (!screenshots) return
+        for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT)) {
+            runBlocking { graph.settings.update { it.withTheme(theme) } }
+            rule.waitUntil(30_000) { Tokens.Background == paletteOf(theme).background }
+            shot("phone-settings-${theme.name.lowercase()}")
+        }
+        for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT)) {
+            runBlocking { graph.settings.update { it.withTheme(theme) } }
+            for (tab in listOf("live", "guide")) {
+                rule.onNodeWithTag("tab_$tab").performClick()
+                shot("phone-$tab-${theme.name.lowercase()}")
+            }
+        }
     }
 }

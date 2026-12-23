@@ -71,7 +71,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.xtream.XtreamDetails
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.LibraryRepository
@@ -102,6 +102,7 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.ThemeState
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.fadeIntoPage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -172,7 +173,7 @@ fun LibraryScreen() {
         if (!phone && search.isEmpty()) {
             Crossfade(heroImage, animationSpec = if (ThemeState.animations) tween(450) else snap(), label = "hero") { image ->
                 if (image != null) {
-                    Box(Modifier.fillMaxWidth().fillMaxHeight(0.62f)) {
+                    Box(Modifier.fillMaxWidth().fillMaxHeight(0.62f).fadeIntoPage(0.45f)) {
                         RemoteImage(image, Modifier.fillMaxSize().testTag("library_hero_image"))
                         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Tokens.Background, 0.38f to Tokens.Background.copy(alpha = 0.85f), 1f to Tokens.Background.copy(alpha = 0.15f))))
                         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Tokens.Background.copy(alpha = 0f), 1f to Tokens.Background)))

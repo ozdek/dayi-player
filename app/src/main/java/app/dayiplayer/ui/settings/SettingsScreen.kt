@@ -115,9 +115,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.layout.aspectRatio
-import app.dayiplayer.ui.player.backgroundWithHole
 import kotlinx.coroutines.flow.map
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.BuildConfig
 import app.dayiplayer.core.xtream.XtreamAccount
 import app.dayiplayer.core.xtream.XtreamUrls
@@ -150,6 +149,7 @@ import app.dayiplayer.ui.components.UserAgentField
 import app.dayiplayer.ui.components.rememberUserAgentPicker
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.launch
@@ -242,7 +242,7 @@ fun SettingsScreen(playInSettings: Boolean) {
     val withVideo = playInSettings && current != null
     androidx.compose.foundation.layout.BoxWithConstraints(
         // With the channel playing, Settings paints its own background around the picture (AppRoot leaves it see-through).
-        Modifier.fillMaxSize().then(if (playInSettings) Modifier.backgroundWithHole(Tokens.Background, { videoRect.takeIf { withVideo } }) else Modifier),
+        Modifier.fillMaxSize().then(if (playInSettings) Modifier.pageBackground({ videoRect.takeIf { withVideo } }) else Modifier),
     ) {
         val video: (@Composable (Modifier) -> Unit)? = if (!withVideo) null else { m ->
             app.dayiplayer.ui.player.VideoSlot(app.dayiplayer.data.DisplayMode.FIT, 100, m.testTag("settings_video"), onBounds = { videoRect = it })
@@ -349,7 +349,7 @@ private fun PhoneSettings() {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                FocusSurface(onClick = { open = null }, container = Tokens.Surface, shape = CircleShape, scale = 1f, modifier = Modifier.size(44.dp).testTag("settings_back")) {
+                FocusSurface(onClick = { open = null }, container = Tokens.Cell, shape = CircleShape, scale = 1f, modifier = Modifier.size(44.dp).testTag("settings_back")) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = t("Back"), tint = Tokens.Text, modifier = Modifier.size(22.dp))
                     }
@@ -408,7 +408,7 @@ private fun SectionBadge(s: Section, lit: Boolean, size: androidx.compose.ui.uni
     Box(
         Modifier.size(size).background(
             if (lit) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Surface),
-            if (lit) CircleShape else RoundedCornerShape(size / 3),
+            if (lit) CircleShape else Tokens.corners(RoundedCornerShape(size / 3)),
         ),
         contentAlignment = Alignment.Center,
     ) { Icon(s.icon, contentDescription = null, tint = if (lit) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(size * 0.56f)) }
@@ -860,7 +860,7 @@ private fun ApiKeysSection() {
         ).forEachIndexed { i, (name, what, field) ->
             val service = services[i]
             // Design A: one panel per key: what it adds and its state on top, the field under them.
-            Column(Modifier.fillMaxWidth().background(Tokens.Surface, RoundedCornerShape(24.dp)).padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     app.dayiplayer.ui.components.RowText(name, what, Modifier.weight(1f))
                     results[service]?.let { r ->
@@ -895,7 +895,7 @@ private fun ApiKeysSection() {
 @Composable
 private fun ApiKeysGuide() {
     val step = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize)
-    Column(Modifier.fillMaxWidth().background(Tokens.Surface, RoundedCornerShape(24.dp)).padding(20.dp).testTag("apikeys_guide_text"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(20.dp).testTag("apikeys_guide_text"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Caption(t("Use a phone or a computer for the websites; then type each key here once, or paste it on a phone."))
         Text("TMDB", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
         Text(t("1. Create a free account on themoviedb.org."), style = step)
@@ -927,7 +927,8 @@ private class PanelGeometry {
 @Composable
 internal fun SectionColumn(content: @Composable () -> Unit) {
     val geometry = remember { PanelGeometry() }
-    val panel = Tokens.Surface
+    // See-through rows bring their own glass; a panel under them would show twice.
+    val panel = if (app.dayiplayer.ui.theme.ThemeState.palette.backdrop == null) Tokens.Cell else Color.Transparent
     val line = Tokens.Background
     val top = LocalSectionTop.current
     androidx.compose.runtime.CompositionLocalProvider(
@@ -936,7 +937,7 @@ internal fun SectionColumn(content: @Composable () -> Unit) {
     ) { Layout(
         { top?.invoke(); content() },
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 48.dp).drawBehind {
-            val corner = CornerRadius(24.dp.toPx())
+            val corner = CornerRadius(if (app.dayiplayer.ui.theme.ThemeState.palette.square) 0f else 24.dp.toPx())
             geometry.panels.forEach { (top, bottom) -> drawRoundRect(panel, Offset(0f, top), Size(size.width, bottom - top), corner) }
             val inset = 22.dp.toPx()
             geometry.lines.forEach { y -> drawLine(line, Offset(inset, y), Offset(size.width - inset, y), 1.dp.toPx()) }
@@ -1979,7 +1980,7 @@ private fun AppIconPicker() {
                 onClick = { app.dayiplayer.AppIcons.choose(context, c); picked = c },
                 modifier = Modifier.testTag("app_icon_${c.key}")
                     .then(if (selected) Modifier.border(1.5.dp, Tokens.Cyan, Tokens.SmallShape) else Modifier),
-                container = if (selected) Tokens.Selected else Tokens.Surface,
+                container = if (selected) Tokens.Selected else Tokens.Cell,
                 shape = Tokens.SmallShape,
             ) {
                 Column(Modifier.width(96.dp).padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -2200,7 +2201,7 @@ private fun AboutSection() {
         // The privacy policy, linked.
         PrivacyRow()
         Heading(t("Legal"))
-        Column(Modifier.fillMaxWidth().reachableByRemote().background(Tokens.Surface, AboutPanel).padding(horizontal = 20.dp, vertical = 18.dp).testTag("about_legal"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.fillMaxWidth().reachableByRemote().background(Tokens.Cell, AboutPanel).padding(horizontal = 20.dp, vertical = 18.dp).testTag("about_legal"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             LegalText(t("Dayi Player is a player only. It does not provide, host or store any channels, playlists or streams."))
             LegalText(t("You add your own subscription from your own provider, and you are responsible for having the right to watch it."))
             // Not in the Play build: naming another app there invites a trademark flag, and the lines above already say it.
@@ -2218,7 +2219,7 @@ private fun AboutSection() {
     if (reporting) ReportDialog { reporting = false }
 }
 
-private val AboutPanel = RoundedCornerShape(24.dp)
+private val AboutPanel get() = Tokens.corners(RoundedCornerShape(24.dp))
 
 /**
  * A panel with nothing to press (QR codes, the legal text) that the remote can still reach: Down moves onto it, so the
@@ -2245,7 +2246,7 @@ private fun AboutHero() {
     // Up from the first row below lands on the Telegram line at the hero's foot: show the whole hero, not just that line.
     val whole = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
-    Column(Modifier.fillMaxWidth().bringIntoViewRequester(whole).onFocusChanged { if (it.hasFocus) scope.launch { kotlinx.coroutines.delay(60); whole.bringIntoView() } }.background(Tokens.Surface, AboutPanel).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.fillMaxWidth().bringIntoViewRequester(whole).onFocusChanged { if (it.hasFocus) scope.launch { kotlinx.coroutines.delay(60); whole.bringIntoView() } }.background(Tokens.Cell, AboutPanel).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // The logo layer of the adaptive icon (as on the welcome screen); the Play build's resources give TVphile's.
             androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.dayiplayer.R.mipmap.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(84.dp))
@@ -2295,7 +2296,7 @@ const val PROJECT_URL = "github.com/ozdek/dayi-player"
 private fun PrivacyRow() {
     val context = androidx.compose.ui.platform.LocalContext.current
     if (LocalFormFactor.current == FormFactor.TV) {
-        Row(Modifier.fillMaxWidth().reachableByRemote().background(Tokens.Surface, AboutPanel).padding(20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().reachableByRemote().background(Tokens.Cell, AboutPanel).padding(20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             app.dayiplayer.ui.components.QrImage(PRIVACY_URL, 96.dp, Modifier.testTag("about_privacy"))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(t("Privacy policy"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
@@ -2504,7 +2505,7 @@ private fun BackupRows() {
     }
     status?.let { Caption(it) }
     confirm?.let { uri ->
-        Column(Modifier.fillMaxWidth().background(Tokens.Surface, RoundedCornerShape(24.dp)).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(t("Restore this backup?"), style = TextStyle(color = Tokens.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold))
             Caption(t("It replaces the playlists, favourites and settings on this TV."))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -2535,7 +2536,7 @@ private fun SceneryLinks(urls: List<String>, pixabayKey: String?, pexelsKey: Str
     Caption(t("Show in Scenery"))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         listOf("both" to t("Photos and videos"), "photos" to t("Photos only"), "videos" to t("Videos only")).forEach { (v, label) ->
-            app.dayiplayer.ui.components.FocusSurface(onClick = { saveMedia(v) }, container = if (media == v) Tokens.Selected else Tokens.Surface, modifier = Modifier.testTag("scenery_media_$v")) {
+            app.dayiplayer.ui.components.FocusSurface(onClick = { saveMedia(v) }, container = if (media == v) Tokens.Selected else Tokens.Cell, modifier = Modifier.testTag("scenery_media_$v")) {
                 Text(label, color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
             }
         }

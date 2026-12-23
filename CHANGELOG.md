@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### New
 - **Themes** (Settings → Appearance → Theme): Night blue, Forest, Burgundy, Purple and Graphite, beside Dark, Black and Blue grey, which were "Background" and look as they did. Each is shown as a small TV guide in its own colours, and OK puts the whole app in it. A theme brings its own accent unless you picked one; "Accent colour" has "Theme's colour" to go back to it.
+- **Two themes with a look of their own**: **Frosted glass** has soft coloured lights behind the page and see-through cards over them, drawn once as a small picture so that slow boxes keep up; **Teletext** has black pages, blue blocks, square corners and teletext letters. Turkish letters are included; letters the font lacks, such as Arabic, show in the device's own font. Not yet tried on a real TV.
 
 ### Fixed
 - **The app no longer starts in its default colours for a moment** when another background or accent is chosen.

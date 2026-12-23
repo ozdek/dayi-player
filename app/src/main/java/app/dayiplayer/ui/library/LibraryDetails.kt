@@ -69,7 +69,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.meta.Kind
 import app.dayiplayer.core.meta.Ratings
 import app.dayiplayer.core.meta.TmdbCast
@@ -97,6 +97,7 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.fadeIntoPage
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -536,7 +537,7 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
 private fun SeasonTab(n: Int, count: Int, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     FocusSurface(
         onClick = onClick, modifier = modifier.testTag("series_season_$n"), shape = Tokens.PillShape, scale = 1.04f,
-        container = if (selected) Tokens.Selected else Tokens.Surface,
+        container = if (selected) Tokens.Selected else Tokens.Cell,
     ) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(tf("Season %d", n), maxLines = 1, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
@@ -696,8 +697,10 @@ private fun DetailsLayout(
             // then Play across the width, the actions, the story and the rest.
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 Box(Modifier.fillMaxWidth().height(312.dp)) {
-                    RemoteImage(backdrop ?: poster, Modifier.fillMaxWidth().height(230.dp).then(if (backdrop != null) Modifier.testTag("details_backdrop") else Modifier))
-                    Box(Modifier.fillMaxWidth().height(230.dp).background(Brush.verticalGradient(0.3f to Tokens.Background.copy(alpha = 0.15f), 1f to Tokens.Background)))
+                    Box(Modifier.fillMaxWidth().height(230.dp).fadeIntoPage(0.3f)) {
+                        RemoteImage(backdrop ?: poster, Modifier.fillMaxSize().then(if (backdrop != null) Modifier.testTag("details_backdrop") else Modifier))
+                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.3f to Tokens.Background.copy(alpha = 0.15f), 1f to Tokens.Background)))
+                    }
                     val back = t("Back")
                     FocusSurface(
                         onClick = { nav.back() },

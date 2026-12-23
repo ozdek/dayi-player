@@ -31,7 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.catchup.Catchup
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.ProgrammeEntity
@@ -41,6 +41,7 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 
 private const val DAY = 86_400_000L
+
 /**
  * [channel]'s programmes, from as far back as its archive (or [pastDays] of guide) reaches to two days ahead.
  * Reloaded every five minutes of [now].

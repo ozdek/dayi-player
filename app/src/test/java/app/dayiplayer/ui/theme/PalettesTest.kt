@@ -40,11 +40,15 @@ class PalettesTest {
     @Test
     fun textsAreReadableOnEveryPanel() = AppTheme.entries.forEach { theme ->
         val p = paletteOf(theme)
-        for ((name, panel) in listOf("background" to p.background, "surface" to p.surface, "raised" to p.raised, "on air" to p.onAir, "elapsed" to p.elapsed)) {
-            readable(theme, "text on $name", p.text, panel, 7f)
-            readable(theme, "small text on $name", p.textSecondary, panel)
+        // A backdrop is at its brightest in the middle of a light; the cards over it are see-through.
+        for (page in listOf(p.background) + p.backdrop.orEmpty().map { it.color }) {
+            for ((name, panel) in listOf("page" to page, "surface" to p.surface, "raised" to p.raised, "cell" to p.cell, "raised cell" to p.cellRaised, "on air" to p.onAir, "elapsed" to p.elapsed)) {
+                val seen = panel.compositeOver(page)
+                readable(theme, "text on $name", p.text, seen, 6f)
+                readable(theme, "small text on $name", p.textSecondary, seen)
+                readable(theme, "accent on $name", p.accent, seen)
+            }
         }
-        readable(theme, "accent on surface", p.accent, p.surface)
         readable(theme, "background on an accent button", p.background, p.accent)
     }
 

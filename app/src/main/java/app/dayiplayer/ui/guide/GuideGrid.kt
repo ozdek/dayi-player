@@ -46,7 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.match.ProgrammeKind
 import app.dayiplayer.core.match.ProgrammeKinds
 import app.dayiplayer.core.xmltv.XmltvProgramme
@@ -56,6 +56,7 @@ import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.ui.components.ChannelLogo
 import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.components.minutesLeft
@@ -260,7 +261,7 @@ private fun NoGuideRow(focused: Boolean, hint: Boolean) {
             .clip(Tokens.SmallShape)
             .then(
                 if (focused) Modifier.background(FOCUSED.compositeOver(Tokens.Background)).border(1.5.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_focused")
-                else Modifier.background(Tokens.Background).drawBehind { dashedOutline(outline) },
+                else Modifier.background(Tokens.Gap).drawBehind { dashedOutline(outline) },
             )
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.CenterStart,
@@ -363,7 +364,7 @@ private fun ChannelCell(channel: ChannelEntity?, isPlaying: Boolean, showNumber:
             .fillMaxHeight()
             .padding(end = 4.dp)
             .clip(Tokens.SmallShape)
-            .background(if (rowFocused) Tokens.Raised else Tokens.Surface)
+            .background(if (rowFocused) Tokens.CellRaised else Tokens.Cell)
             // The playing channel: a green edge on the left.
             .then(if (isPlaying) Modifier.drawBehind { drawRect(Tokens.Live, size = size.copy(width = 3.dp.toPx())) } else Modifier)
             .padding(horizontal = if (logoOnly) 6.dp else 10.dp),
@@ -444,9 +445,9 @@ private fun ProgrammeBlock(
     val live = startMs <= nowMs && nowMs < stopMs
     val bg = when {
         focused -> FOCUSED.compositeOver(Tokens.Background)
-        empty -> Tokens.Background // a gap in the guide: a quiet dashed outline
+        empty -> Tokens.Gap // a gap in the guide: a quiet dashed outline
         live && highlight == GuideHighlight.ON_AIR -> Tokens.OnAir
-        else -> Tokens.Surface
+        else -> Tokens.Cell
     }
     val played = if (live && !empty && cluster == null) ((nowMs - startMs).toFloat() / (stopMs - startMs).coerceAtLeast(1)).coerceIn(0f, 1f) else 0f
     // "Progress only": the elapsed part of the programme on air is shaded instead.
@@ -548,6 +549,8 @@ private fun ProgrammeBlock(
 @Composable
 fun NowLine(viewStartMs: Long, windowMs: Long, nowMs: Long, stripWidth: Dp, channelWidth: Dp = GUIDE_CHANNEL_WIDTH, slide: (() -> Float)? = null) {
     if (nowMs < viewStartMs || nowMs >= viewStartMs + windowMs) return
+    // See-through tiles would let it run through the words; the time in the header and the progress bars say it there.
+    if (app.dayiplayer.ui.theme.ThemeState.palette.backdrop != null) return
     val x = channelWidth + stripWidth * ((nowMs - viewStartMs).toFloat() / windowMs)
     Box(Modifier.fillMaxSize()) {
         // Drawn under the rows: tiles are opaque, so it shows only in the gaps between them, never through words.

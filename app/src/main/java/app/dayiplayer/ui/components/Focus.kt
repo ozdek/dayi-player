@@ -36,7 +36,7 @@ fun FocusSurface(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     shape: Shape = Tokens.Shape,
-    container: Color = Tokens.Surface,
+    container: Color = Tokens.Cell,
     focusedContainer: Color = Tokens.Focused,
     scale: Float = Tokens.FocusScale,
     content: @Composable BoxScope.() -> Unit,
@@ -46,6 +46,7 @@ fun FocusSurface(
     val longClick by rememberUpdatedState(onLongClick)
     val haptics = LocalHapticFeedback.current
     val ok = remember { OkPress() }
+    val edge = app.dayiplayer.ui.theme.ThemeState.palette.edge.takeIf { container == Tokens.Cell }
     Surface(
         onClick = { if (ok.swallowClick) ok.swallowClick = false else click() },
         // The remote's long press is handled by [OkPress], which never lets the TV Surface see a held OK; passing it
@@ -70,6 +71,8 @@ fun FocusSurface(
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = if (app.dayiplayer.ui.theme.ThemeState.animations && !touch) scale else 1f),
         border = ClickableSurfaceDefaults.border(
+            // A see-through card gets a thin bright edge, as glass has; other themes have none.
+            border = edge?.let { Border(BorderStroke(1.dp, it), shape = shape) } ?: Border.None,
             focusedBorder = if (touch) Border.None else Border(BorderStroke(Tokens.FocusBorder, Tokens.Cyan), shape = shape),
         ),
         // No glow: it is drawn as a shadow, which is expensive on low-end TV GPUs. Border + scale read clearly.
