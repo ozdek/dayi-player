@@ -38,14 +38,21 @@ class WebDavStore(private val http: OkHttpClient, folder: String, private val us
         if (!user.isNullOrEmpty()) header("Authorization", Credentials.basic(user, password.orEmpty()))
     }
 
+    /** The version read last; servers that name none (or only a weak one) are written to without the check. */
+    private var version: String? = null
+
     override suspend fun read(): String? {
         val r = http.call(request().get().build())
+        version = r.header("ETag")?.takeIf { !it.startsWith("W/") && r.isSuccessful }
         if (r.code == 404) { r.close(); return null }
         return r.text()
     }
 
     override suspend fun write(json: String) {
-        http.call(request().put(json.toRequestBody(JSON_TYPE)).build()).text()
+        val put = request().put(json.toRequestBody(JSON_TYPE)).apply { version?.let { header("If-Match", it) } }.build()
+        val r = http.call(put)
+        if (r.code == 412) { r.close(); throw SyncStoreChanged() }
+        r.text()
     }
 }
 

@@ -14,11 +14,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.json.JSONArray
 import org.json.JSONObject
 
 /** Sync between devices (Settings → Sync): the store the settings name, this device's side, and automatic syncs. */
@@ -31,27 +31,54 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
     private val lock = Mutex()
     @Volatile private var lastAutoAt = 0L
 
+    /** Playlists a sync brought whose channels are on their way: their choices aren't in place yet. */
+    private val loading = MutableStateFlow(emptySet<Long>())
+
     val side = object : SyncSide {
         private fun backup() = Backup(graph.db, graph.settings, BuildConfig.VERSION_NAME)
         override suspend fun snapshot() = backup().snapshot()
         override suspend fun apply(json: String) {
-            var reloaded = false
-            backup().applySync(json) { id -> graph.playlists.syncChannels(id); reloaded = true }
-            // The other device's playlists replaced these, guide included: it loads again too, as after a restore
-            // (Reddit, n8th8n: after a sync the channels had no programmes until "Update guide now").
-            if (reloaded) graph.playlists.loadGuidesAndLibraries()
+            val taken = backup().applySyncRows(json)
+            if (taken.reload.isEmpty() && !taken.guides) return
+            // New playlists load after the sync, not in it: a slow provider must not hold up the other devices' changes.
+            loading.update { it + taken.reload }
+            graph.appScope.launch {
+                for (id in taken.reload) {
+                    runCatching { graph.playlists.syncChannels(id) }
+                    runCatching { backup().applySyncChoices(taken) { it == id } }
+                    loading.update { it - id }
+                }
+                // Their guide and films too (Reddit, n8th8n: after a sync the channels had no programmes until "Update guide now").
+                graph.playlists.loadGuidesAndLibraries(taken.reload.takeIf { !taken.guides })
+            }
+        }
+        override suspend fun absent(channels: Set<Pair<Long, String>>): Set<Pair<Long, String>> {
+            val now = loading.value
+            return backup().absent(channels) + channels.filter { it.first in now }
         }
         override suspend fun isEmpty() = graph.db.playlists().all().isEmpty()
     }
 
+    /** In files, not in the settings: they hold a whole setup, and the settings are read at every start. */
     private val bases = object : SyncBases {
-        private suspend fun map() = graph.settings.settings.first().syncBases?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
-        override suspend fun get(storeId: String): Pair<String?, String?> =
-            map().optJSONArray(storeId)?.let { it.optString(0).ifEmpty { null } to it.optString(1).ifEmpty { null } } ?: (null to null)
-        override suspend fun set(storeId: String, local: String?, remote: String?) {
-            val m = map().put(storeId, JSONArray().put(local.orEmpty()).put(remote.orEmpty()))
-            graph.settings.update { it.copy(syncBases = m.toString()) }
+        private fun file(storeId: String) = java.io.File(java.io.File(context.filesDir, "sync").apply { mkdirs() }, SyncEngine.sha256(storeId).take(32) + ".json")
+        override suspend fun get(storeId: String): String? = file(storeId).takeIf { it.exists() }?.let { f ->
+            runCatching { f.readText().also { JSONObject(it) } }.getOrNull()
         }
+        override suspend fun set(storeId: String, state: String) {
+            val f = androidx.core.util.AtomicFile(file(storeId))
+            val out = f.startWrite()
+            try { out.write(state.toByteArray()); f.finishWrite(out) } catch (e: java.io.IOException) { f.failWrite(out); throw e }
+            // The fingerprints an older version kept have done their job.
+            graph.settings.update { s ->
+                val old = s.syncBases?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return@update s
+                old.remove(storeId)
+                s.copy(syncBases = old.takeIf { it.length() > 0 }?.toString())
+            }
+        }
+        override suspend fun legacy(storeId: String): Pair<String?, String?> =
+            graph.settings.settings.first().syncBases?.let { runCatching { JSONObject(it) }.getOrNull() }?.optJSONArray(storeId)
+                ?.let { it.optString(0).ifEmpty { null } to it.optString(1).ifEmpty { null } } ?: (null to null)
     }
 
     /** The store the settings name; null for Wi-Fi (a device is picked each time) or when it isn't set up yet. */
@@ -78,10 +105,13 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
         }
     }
 
-    /** On start and when the app leaves the screen: at most every few minutes, and never asks (CHOOSE waits for Settings). */
-    fun auto() {
+    /**
+     * On start and when the app leaves the screen ([leaving]), and never asks (CHOOSE waits for Settings). Coming back
+     * within a few minutes doesn't sync again; leaving always does, or what was watched just now stays on this device.
+     */
+    fun auto(leaving: Boolean = false) {
         val now = System.currentTimeMillis()
-        if (now - lastAutoAt < AUTO_EVERY_MS) return
+        if (!leaving && now - lastAutoAt < AUTO_EVERY_MS) return
         lastAutoAt = now
         graph.appScope.launch {
             val s = graph.settings.settings.first()

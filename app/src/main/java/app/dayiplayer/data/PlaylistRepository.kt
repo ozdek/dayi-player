@@ -302,9 +302,9 @@ class PlaylistRepository(
     /** The playlist's channels only (a restore applies its channel choices to them; the guide can come later). */
     suspend fun syncChannels(playlistId: Long) = syncLock.withLock { playlistSyncer.sync(playlistId) {} }
 
-    /** After a restore: each playlist's guide and Movies & Series, in the background. */
-    fun loadGuidesAndLibraries() {
-        scope?.launch { for (p in db.playlists().all()) { runCatching { refreshGuide(p.id) }; syncLibraryLater(p.id) } }
+    /** After a restore or a sync: the guide and Movies & Series of each playlist (or of [only] these), in the background. */
+    fun loadGuidesAndLibraries(only: List<Long>? = null) {
+        scope?.launch { for (p in db.playlists().all()) if (only == null || p.id in only) { runCatching { refreshGuide(p.id) }; syncLibraryLater(p.id) } }
     }
 
     private val RETRY_LIBRARY_MS = 45_000L

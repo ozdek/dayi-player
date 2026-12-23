@@ -90,7 +90,7 @@ internal fun SyncSection() {
     }
     SectionColumn {
         Heading(t("Sync between devices"))
-        Caption(t("Keeps your playlists, favourites, groups, watch progress and settings the same on your devices, without an account with us. When both devices changed since the last sync, the one you sync from wins."))
+        Caption(t("Keeps your playlists, favourites, groups, watch progress and settings the same on your devices, without an account with us."))
         ValueRow(t("Way to sync"), modeLabel(settings.syncMode), "setting_sync_mode") {
             graph.appScope.launch {
                 graph.settings.update { it.copy(syncMode = MODES[(MODES.indexOf(it.syncMode) + 1) % MODES.size]) }
@@ -111,6 +111,7 @@ internal fun SyncSection() {
         val choice = choosing
         if (choice != null) {
             Caption(t("This device and the other one were both set up before their first sync. Which setup should both keep?"))
+            NavRow(t("Combine both"), { run(choice, SyncDirection.MERGE) }, tag = "setting_sync_merge")
             NavRow(t("Keep this device's setup"), { run(choice, SyncDirection.SEND) }, tag = "setting_sync_send")
             NavRow(t("Use the other setup"), { run(choice, SyncDirection.TAKE) }, tag = "setting_sync_take")
         }

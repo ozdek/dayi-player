@@ -4,6 +4,14 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## 0.9.74 — unreleased
 
+### Fixed
+- **Sync between devices lost changes when two devices had changed the same list** (Settings → Sync). Every playlist, favourite, watched channel, hidden or renamed channel and setting is now compared on its own: what one device adds, hides or removes reaches the others, and what two devices changed meanwhile is kept from both. A film goes on where it was watched last.
+- **Playlists added on two devices no longer take each other's place**, and a new playlist loads by itself without loading the others again.
+- **Two people's favourites no longer mix** when the devices are on different profiles.
+- **What you did just before leaving the app is synced**: leaving within five minutes of opening it sent nothing.
+- **Decoder, player engine, buffer, sound output, refresh rate and text size stay each device's own.**
+- Two devices already set up can now **combine both setups** at their first sync, instead of having to drop one.
+
 ### Changed
 - **The VLC player engine is gone, and there is one APK for everyone**, about 14 MB instead of 120 MB. Few used VLC, and in the reports that did, switching to it froze the app (reports #32, #33, #70). ExoPlayer plays every channel now; if you had chosen VLC or Automatic, nothing needs changing. Settings, playlists and favourites stay.
 - **No separate Lite APK any more**: the one APK is what Lite was, and installed Lite apps update to it by themselves.
