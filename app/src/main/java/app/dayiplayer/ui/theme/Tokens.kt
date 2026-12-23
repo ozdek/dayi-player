@@ -95,6 +95,13 @@ object Tokens {
     /** The TV guide's programme on air, and the part of it that has played. */
     val OnAir: Color get() = ThemeState.palette.onAir
     val Elapsed: Color get() = ThemeState.palette.elapsed
+    /** The guide's clock times and descriptions. */
+    val Time: Color get() = ThemeState.palette.time
+    val Description: Color get() = ThemeState.palette.description
+    /** The selected programme in the guide: filled with the selection colour in a text page theme, else a tint of it. */
+    val FilledSelection: Boolean get() = ThemeState.palette.textPage
+    /** One frame around the whole selected row; glass and text pages frame the channel and the programme each. */
+    val RowFrame: Boolean get() = !FilledSelection && ThemeState.palette.edge == null
 
     /** Panel backgrounds over video; "UI transparency" makes them more see-through. */
     // Neutral black (not the navy background) so panels over the video never tint the picture blue.

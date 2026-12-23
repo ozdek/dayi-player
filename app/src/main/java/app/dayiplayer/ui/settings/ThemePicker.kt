@@ -28,7 +28,7 @@ import app.dayiplayer.data.AppTheme
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.theme.Palette
 import app.dayiplayer.ui.theme.Tokens
-import app.dayiplayer.ui.theme.drawGlows
+import app.dayiplayer.ui.theme.drawBackdrop
 import app.dayiplayer.ui.theme.paletteOf
 
 /** Every theme as a small TV guide in its own colours; OK puts the whole app in it. */
@@ -68,7 +68,7 @@ private fun DrawScope.miniGuide(p: Palette) {
     val round = if (p.square) 0f else 1f
     fun box(color: Color, x: Float, y: Float, w: Float, h: Float, radius: Float = 2f) =
         drawRoundRect(color, Offset(x * u, y * u), Size(w * u, h * u), CornerRadius(radius * u * round))
-    if (p.backdrop == null) drawRect(p.background) else drawGlows(p.background, p.backdrop)
+    if (p.backdrop == null) drawRect(p.background) else drawBackdrop(p.backdrop)
     box(p.text, 8f, 8f, 40f, 5f)
     box(p.textSecondary, 8f, 16f, 26f, 3f)
     box(p.accent, 100f, 8f, 20f, 8f, 4f)

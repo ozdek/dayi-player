@@ -74,6 +74,7 @@ import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.glassPanel
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 
@@ -236,7 +237,7 @@ fun GroupsColumn(
             .width(268.dp)
             .fillMaxHeight()
             // Full height, with the right-hand corners rounded; a shade lighter than the side menu beside it.
-            .background(Tokens.Raised, Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)))
+            .glassPanel(Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)), solid = Tokens.Raised, tint = Tokens.CellRaised)
             .padding(top = 20.dp, start = 12.dp, end = 12.dp)
             .onPreviewKeyEvent { e ->
                 // A diary line per D-pad press (every 10th while held): whether the keys arrive, and how much of the list is on screen.
@@ -348,7 +349,7 @@ internal fun groupIcon(c: Category): ImageVector = when (c) {
 }
 
 /** The container of a group row: the group on screen is tinted. */
-internal fun groupRowColor(selected: Boolean): Color = if (selected) Tokens.Cyan.copy(alpha = 0.14f).compositeOver(Tokens.Raised) else Color.Transparent
+internal fun groupRowColor(selected: Boolean): Color = if (selected) Tokens.Cyan.copy(alpha = 0.14f).compositeOver(Tokens.CellRaised) else Color.Transparent
 
 /**
  * A group row's look, in the guide's groups and the player's list: an icon badge (a filled circle for the group on
@@ -363,7 +364,7 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
     ) {
         Box(
             Modifier.size(30.dp).background(
-                if (selected) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Raised),
+                if (selected) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.CellRaised),
                 if (selected) CircleShape else Tokens.SmallShape,
             ),
             contentAlignment = Alignment.Center,
@@ -471,7 +472,7 @@ fun NavRail(
             // With the groups beside it, 212 + 268 dp as the menu and groups took before: the guide keeps its room.
             .width(212.dp)
             .fillMaxHeight()
-            .background(Tokens.Surface, Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)))
+            .glassPanel(Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)), solid = Tokens.Surface)
             .padding(top = 20.dp, bottom = 16.dp, start = 12.dp, end = 12.dp)
             .leftRight(onLeft = {}, onRight = onRight)
             .testTag("guide_rail"),
@@ -487,7 +488,7 @@ fun NavRail(
         Column(Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             top.forEach { Entry(it) }
         }
-        Box(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp).height(1.dp).background(Tokens.Raised))
+        Box(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp).height(1.dp).background(Tokens.CellRaised))
         bottom.forEach { Entry(it) }
     }
 }
@@ -504,7 +505,7 @@ private fun RailRow(icon: ImageVector, label: String, tag: String, onClick: () -
                 // The screen it is on: a filled circle; the others: a tonal square badge.
                 Box(
                     Modifier.size(32.dp).background(
-                        if (selected) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Surface),
+                        if (selected) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Cell),
                         if (selected) CircleShape else Tokens.SmallShape,
                     ),
                     contentAlignment = Alignment.Center,

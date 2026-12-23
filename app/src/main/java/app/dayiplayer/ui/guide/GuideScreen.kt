@@ -83,6 +83,7 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.components.panelNoDismiss
 import app.dayiplayer.ui.components.scrimDismiss
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.glassPanel
 import app.dayiplayer.ui.theme.pageBackground
 import app.dayiplayer.ui.components.RemoteImage
 import kotlinx.coroutines.launch
@@ -572,8 +573,13 @@ private fun GuideScreenBody() {
     ) {
         // Top: live preview of the playing channel and details of the focused programme.
         // "Smaller video preview in the TV guide" leaves more rows of the guide in view (Reddit, 5 Dec 2026).
-        val top = if (settings.guideSmallPreview) 0.25f else 0.4f
-        Row(Modifier.fillMaxWidth().weight(top).padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, top = 24.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+        val textPage = app.dayiplayer.ui.theme.ThemeState.palette.textPage
+        // Not over the video: the panes show the page's picture, not what plays under them.
+        val panes = app.dayiplayer.ui.theme.ThemeState.palette.panes && !settings.guideOverlay
+        if (textPage) TextPageTop(if (listView) t("This channel") else t("TV guide"), categoryLabel(category))
+        // A text page's title and keys take room too: a lower preview keeps the rows.
+        val top = if (settings.guideSmallPreview) 0.25f else if (textPage) 0.33f else 0.4f
+        Row(Modifier.fillMaxWidth().weight(top).padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, top = if (textPage) 10.dp else 24.dp, bottom = if (textPage) 8.dp else 12.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
             if (!settings.guideOverlay) Box(Modifier.fillMaxHeight().aspectRatio(16f / 9f).testTag("guide_preview"), contentAlignment = Alignment.Center) {
                 val playback by graph.player.engine.state.collectAsStateWithLifecycle()
                 VideoSlot(DisplayMode.FIT, 100, Modifier.fillMaxSize(), onBounds = { previewRect = it })
@@ -599,13 +605,14 @@ private fun GuideScreenBody() {
             val focusedChannel = withTick(tick) { if (listView) listChannel else channelAt(state.row) }
             withTick(tick) {
                 val listed = listProgrammes.getOrNull(listIndex)?.takeIf { listView }
-                FocusDetails(listed?.let { FocusBlock(it.startMs, it.stopMs, it) } ?: state.focused.takeIf { !listView }, focusedChannel, now, Modifier.weight(1f))
+                FocusDetails(listed?.let { FocusBlock(it.startMs, it.stopMs, it) } ?: state.focused.takeIf { !listView }, focusedChannel, now, Modifier.weight(1f).then(if (panes) Modifier.glassPanel(Tokens.RowShape, Tokens.Surface).padding(horizontal = 16.dp, vertical = 10.dp) else Modifier))
             }
-            Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium))
+            if (!textPage) Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium))
         }
 
         BoxWithConstraints(
             Modifier.fillMaxWidth().weight(1f - top).padding(horizontal = 12.dp)
+                .then(if (panes) Modifier.padding(bottom = 8.dp).glassPanel(Tokens.RowShape, Tokens.Surface).padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 4.dp) else Modifier)
                 // One holder takes the keys for the grid and "This channel" alike (the guide's own key handling).
                 .focusRequester(gridFocus).focusable().onKeyEvent { handleKey(it.nativeKeyEvent) },
         ) {
@@ -627,7 +634,7 @@ private fun GuideScreenBody() {
                     }
                     return@Column
                 }
-                GuideHeader(viewStart, state.windowMs, state.slotMs, stripWidth, dayLabel(viewStart, now) + "  ·  " + categoryLabel(category), nowMs = now)
+                GuideHeader(viewStart, state.windowMs, state.slotMs, stripWidth, dayLabel(viewStart, now) + if (textPage) "" else "  ·  " + categoryLabel(category), nowMs = now)
                 // Touch screens (a tablet held sideways) and pointers (an air mouse on a TV box, TOX3 report #70; TVs once
                 // ignored them): drag sideways through time, up and down through channels; a click picks, a second plays.
                 val stripPx = with(androidx.compose.ui.platform.LocalDensity.current) { stripWidth.toPx() }
@@ -704,6 +711,7 @@ private fun GuideScreenBody() {
                 }
             }
         }
+        if (textPage) TextPageKeys(listView, backToMenu = !backToVideo && !(settings.guideBackToVideo && current != null))
     }
     }
     details?.let { ProgrammeDetailsDialog(it) { details = null } }
@@ -804,10 +812,11 @@ private fun FocusDetails(block: FocusBlock?, channel: app.dayiplayer.data.db.Cha
             channel?.name?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
             Text(p?.title ?: t("No programme information"), maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             if (block != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${formatTime(block.startMs)} – ${formatTime(block.stopMs)}" + (p?.episode?.let { "  ·  $it" } ?: ""), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-                    if (p?.isNew == true) app.dayiplayer.ui.components.NewBadge()
-                }
+                // Beside the open groups the header is narrow: the badge shows whole or not at all.
+                WholeOrNothingAfter(
+                    { Text("${formatTime(block.startMs)} – ${formatTime(block.stopMs)}" + (p?.episode?.let { "  ·  $it" } ?: ""), style = TextStyle(color = Tokens.Time, fontSize = Tokens.BodySize)) },
+                    { if (p?.isNew == true) Box(Modifier.padding(start = 10.dp)) { app.dayiplayer.ui.components.NewBadge() } },
+                )
                 // No room for the card: the time left as a line under the times, as before.
                 if (live && !card) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -817,7 +826,7 @@ private fun FocusDetails(block: FocusBlock?, channel: app.dayiplayer.data.db.Cha
                 }
             }
             // Discussion #132 (dav-hofmann): as much of it as the space below holds, not four lines with room left under them.
-            p?.description?.let { Text(it, modifier = Modifier.weight(1f, fill = false).testTag("guide_description"), overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize)) }
+            p?.description?.let { Text(it, modifier = Modifier.weight(1f, fill = false).testTag("guide_description"), overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Description, fontSize = Tokens.CaptionSize)) }
         }
         // Design 4: the time left as a ring on a card, over the programme's picture or the channel's logo.
         if (card) {
