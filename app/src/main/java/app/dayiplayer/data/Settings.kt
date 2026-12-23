@@ -73,13 +73,23 @@ enum class ChannelSort(override val english: String) : Labelled {
 /** What a playlist opens on when you switch to it. */
 enum class OpenOn(override val english: String) : Labelled { ALL("All channels"), FAVORITES("Favorites") }
 
+/** [THEME] takes the colour that belongs to the theme; its [argb] is not used. */
 enum class AccentColor(override val english: String, val argb: Long) : Labelled {
+    THEME("Theme's colour", 0),
     CYAN("Cyan", 0xFF2EC5E8), BLUE("Blue", 0xFF3B8BFF), INDIGO("Indigo", 0xFF6C7BFF), PURPLE("Purple", 0xFFB06CFF),
     PINK("Pink", 0xFFFF5FA2), RED("Red", 0xFFFF5A5A), ORANGE("Orange", 0xFFFF9A3C), AMBER("Amber", 0xFFFFC23D),
     YELLOW("Yellow", 0xFFE8E04A), LIME("Lime", 0xFFA6E04A), GREEN("Green", 0xFF45D483), TEAL("Teal", 0xFF2BC2A8),
 }
 
-enum class BackgroundTheme(override val english: String) : Labelled { DARK("Dark"), BLACK("Black"), BLUE_GREY("Blue grey") }
+/**
+ * The app's colours (see ui/theme/Palettes.kt). The first three were the "Background" setting and are stored under its
+ * key, so earlier installs, backups and synced devices keep what they had; a name an older version doesn't know is its default.
+ */
+enum class AppTheme(override val english: String) : Labelled {
+    DARK("Dark"), BLACK("Black"), BLUE_GREY("Blue grey"),
+    NIGHT_BLUE("Night blue"), FOREST("Forest"), BURGUNDY("Burgundy"), PURPLE("Purple"), GRAPHITE("Graphite"),
+    FROSTED_GLASS("Frosted glass"), TELETEXT("Teletext"),
+}
 
 enum class FontSize(override val english: String, val scale: Float) : Labelled { SMALL("Small", 0.9f), MEDIUM("Medium", 1.0f), LARGE("Large", 1.15f), XLARGE("Extra large", 1.3f), LARGEST("Largest", 1.6f) }
 
@@ -519,7 +529,7 @@ data class AppSettings(
     val goalAlerts: Boolean = true,
     // --- B2: appearance
     val accent: AccentColor = AccentColor.CYAN,
-    val backgroundTheme: BackgroundTheme = BackgroundTheme.DARK,
+    val theme: AppTheme = AppTheme.DARK,
     val fontSize: FontSize = FontSize.MEDIUM,
     /** Panel transparency, 0 (solid) to 60 %. */
     val panelTransparency: Int = 0,
@@ -567,6 +577,9 @@ data class AppSettings(
     val rearSpeakerPercent: Int = DEFAULT_REAR_PERCENT,
 ) {
     val stereoUpmix: Boolean get() = stereoUpmixMode != StereoUpmixMode.OFF
+
+    /** Another theme brings its own accent, unless the viewer picked one: cyan is what every install starts with. */
+    fun withTheme(next: AppTheme): AppSettings = copy(theme = next, accent = if (accent == AccentColor.CYAN) AccentColor.THEME else accent)
 
     fun displayModeFor(channelKey: String?): DisplayMode = channelKey?.let { channelDisplayModes[it] } ?: displayMode
 }
@@ -829,7 +842,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SPORTS_LIVE_ONLY] = next.sportsLiveOnly
             p[GOAL_ALERTS] = next.goalAlerts
             p[ACCENT] = next.accent.name
-            p[BACKGROUND] = next.backgroundTheme.name
+            p[THEME] = next.theme.name
             p[FONT_SIZE] = next.fontSize.name
             p[TRANSPARENCY] = next.panelTransparency
             p[CLOCK_SIZE] = next.clockSize.name
@@ -1060,7 +1073,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsLiveOnly = p[SPORTS_LIVE_ONLY] ?: false,
         goalAlerts = p[GOAL_ALERTS] ?: true,
         accent = enumOr(p[ACCENT], AccentColor.CYAN),
-        backgroundTheme = enumOr(p[BACKGROUND], BackgroundTheme.DARK),
+        theme = enumOr(p[THEME], AppTheme.DARK),
         fontSize = enumOr(p[FONT_SIZE], FontSize.MEDIUM),
         panelTransparency = p[TRANSPARENCY] ?: 0,
         clockSize = enumOr(p[CLOCK_SIZE], ClockSize.MEDIUM),
@@ -1302,7 +1315,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SPORTS_LIVE_ONLY = booleanPreferencesKey("sports_live_only")
         private val GOAL_ALERTS = booleanPreferencesKey("goal_alerts")
         private val ACCENT = stringPreferencesKey("accent")
-        private val BACKGROUND = stringPreferencesKey("background_theme")
+        private val THEME = stringPreferencesKey("background_theme") // the key it had as "Background"
         private val FONT_SIZE = stringPreferencesKey("font_size")
         private val TRANSPARENCY = intPreferencesKey("panel_transparency")
         private val CLOCK_SIZE = stringPreferencesKey("clock_size")

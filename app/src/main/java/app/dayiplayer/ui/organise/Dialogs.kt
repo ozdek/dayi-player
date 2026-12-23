@@ -30,7 +30,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.GuideChoice
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.CustomGroupEntity

@@ -38,7 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.Spinner
 import app.dayiplayer.ui.theme.Tokens

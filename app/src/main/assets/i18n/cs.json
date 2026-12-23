@@ -1182,5 +1182,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Zeptejte se Dayi Player vlastními slovy: pustit kanál, zjistit, co běží, nahrát, změnit nastavení nebo se zeptat, jak něco funguje a proč kanál nehraje. Používá váš vlastní klíč k AI, takže každá otázka na tom účtu AI něco málo stojí.",
 "Talk to Dayi Player in your own words": "Mluvte s Dayi Player vlastními slovy",
 "Talk to Dayi Player now": "Mluvit s Dayi Player teď",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Co jde do služby AI: vaše otázky a názvy kanálů, pořadů, filmů a nastavení, které Dayi Player pro odpověď vyhledá. Nikdy vaše přihlašovací údaje, odkazy na playlisty ani PIN. Klíč zůstává v tomto zařízení a není v zálohách."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Co jde do služby AI: vaše otázky a názvy kanálů, pořadů, filmů a nastavení, které Dayi Player pro odpověď vyhledá. Nikdy vaše přihlašovací údaje, odkazy na playlisty ani PIN. Klíč zůstává v tomto zařízení a není v zálohách.",
+"Theme": "Motiv",
+"Theme's colour": "Barva motivu",
+"Night blue": "Noční modrá",
+"Forest": "Les",
+"Burgundy": "Vínová",
+"Graphite": "Grafitová",
+"Frosted glass": "Matné sklo",
+"Teletext": "Teletext"
 }

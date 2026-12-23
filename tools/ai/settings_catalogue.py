@@ -25,6 +25,12 @@ SECTIONS = {
 PROTECTED = {"Parental control", "Profiles", "API keys", "Sync", "AI assistant"}
 
 
+# Rows that open a picker instead of changing on OK: how the assistant changes them.
+PICKERS = {
+    "setting_theme": "Change.Choice(choices(AppTheme.entries), { it.theme.name }, { s, v -> s.withTheme(AppTheme.valueOf(v)) })",
+}
+
+
 def balanced(s, i, open_ch, close_ch):
     """Index just past the bracket closing the one at s[i], skipping string literals."""
     depth, j, n = 0, i, len(s)
@@ -167,7 +173,7 @@ def main():
         seen.add(tag)
         caption = named(args, "caption")
         caption = literal(caption) if caption else None
-        change = setter(body) if body and kind != "NavRow" and section not in PROTECTED else None
+        change = PICKERS.get(tag) or setter(body) if body and kind != "NavRow" and section not in PROTECTED else None
         entries.append((tag, label, section, heading(m.start()), caption, kind, change))
         if "--missed" in sys.argv and change is None and kind != "NavRow" and section not in PROTECTED:
             print("MISSED", tag, "::", " ".join((body or "").split())[:170])
@@ -179,6 +185,9 @@ def main():
         base = "%s, %s, %s, %s, %s" % (kotlin_string(tag), kotlin_string(label), kotlin_string(section), head_s, kotlin_string(caption))
         if change is None:
             lines.append("    SettingInfo(%s)," % base)
+            continue
+        if isinstance(change, str):
+            lines.append("    SettingInfo(%s, %s)," % (base, change))
             continue
         field, values = change
         if values is None:

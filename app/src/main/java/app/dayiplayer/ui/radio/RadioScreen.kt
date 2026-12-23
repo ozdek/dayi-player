@@ -48,7 +48,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.radio.RadioBrowser
 import app.dayiplayer.core.radio.RadioDetector
 import app.dayiplayer.core.radio.RadioStation
@@ -63,6 +63,7 @@ import app.dayiplayer.ui.components.ChannelLogo
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -133,7 +134,7 @@ fun RadioScreen() {
     var videoSkip by remember { mutableIntStateOf(0) }
     val bgVideo = videoMode && engineState.isPlaying && current != null &&
         shownEffect != app.dayiplayer.ui.radio.calm.SCENERY_MODE && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(Tokens.Background)) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) {
     if (bgVideo) app.dayiplayer.ui.radio.bgvideo.RadioBackgroundVideo(current?.let { "${it.playlistId}:${it.stableKey}" }, videoSkip)
     // A narrow screen (a phone upright) has no room for the list beside the player: the player goes above the list.
     val compact = !full && maxWidth < 700.dp
@@ -142,7 +143,7 @@ fun RadioScreen() {
             Text(t("Radio"), color = Tokens.Text, fontSize = 28.sp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
                 listOf(t("My playlist"), "Radio Browser").forEachIndexed { i, n ->
-                    FocusSurface(onClick = { tab = i }, container = if (i == tab) Tokens.Selected else Tokens.Surface) {
+                    FocusSurface(onClick = { tab = i }, container = if (i == tab) Tokens.Selected else Tokens.Cell) {
                         Text(n, color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
                     }
                 }
@@ -162,7 +163,7 @@ fun RadioScreen() {
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 6.dp)) {
                     listOf("TR", "DE", "US", "GB", "FR", "").forEach { cc ->
-                        FocusSurface(onClick = { country = cc }, container = if (cc == country) Tokens.Selected else Tokens.Surface) {
+                        FocusSurface(onClick = { country = cc }, container = if (cc == country) Tokens.Selected else Tokens.Cell) {
                             Text(cc.ifEmpty { t("All") }, color = Tokens.Text, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
                         }
                     }
@@ -234,7 +235,7 @@ fun RadioScreen() {
                     Text("⛶  " + t("Full screen"), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                 }
                 app.dayiplayer.ui.radio.calm.CALM_MODES.forEachIndexed { i, n ->
-                    FocusSurface(onClick = { if (i == shownEffect) { effect = -1; visOff = true } else { effect = i; visOff = false } }, container = if (i == shownEffect) Tokens.Selected else Tokens.Surface) {
+                    FocusSurface(onClick = { if (i == shownEffect) { effect = -1; visOff = true } else { effect = i; visOff = false } }, container = if (i == shownEffect) Tokens.Selected else Tokens.Cell) {
                         Text(t(n), color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
                     }
                 }
@@ -273,7 +274,7 @@ fun RadioScreen() {
 
 @Composable
 private fun StationRow(c: ChannelEntity, playing: Boolean, onPlay: () -> Unit) {
-    FocusSurface(onClick = { if (!playing) onPlay() }, modifier = Modifier.fillMaxWidth(), container = if (playing) Tokens.Selected else Tokens.Surface) {
+    FocusSurface(onClick = { if (!playing) onPlay() }, modifier = Modifier.fillMaxWidth(), container = if (playing) Tokens.Selected else Tokens.Cell) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ChannelLogo(c, 44.dp)
             Text(c.name, color = Tokens.Text, fontSize = 16.sp, maxLines = 1)

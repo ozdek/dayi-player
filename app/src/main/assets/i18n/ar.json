@@ -1190,5 +1190,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "اسأل Dayi Player بكلماتك: شغّل قناة، اعرف ما يُعرض، سجّل، غيّر إعدادًا، أو اسأل كيف يعمل شيء ولماذا لا تعمل قناة. يستخدم مفتاح الذكاء الاصطناعي الخاص بك، لذا يكلّف كل سؤال قليلًا في ذلك الحساب.",
 "Talk to Dayi Player in your own words": "تحدّث إلى Dayi Player بكلماتك",
 "Talk to Dayi Player now": "تحدّث إلى Dayi Player الآن",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "ما يُرسل إلى خدمة الذكاء الاصطناعي: أسئلتك وأسماء القنوات والبرامج والأفلام والإعدادات التي يبحث عنها Dayi Player للإجابة. أبدًا بيانات دخولك أو روابط قوائم التشغيل أو رمز PIN. يبقى المفتاح على هذا الجهاز ولا يدخل النسخ الاحتياطية."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "ما يُرسل إلى خدمة الذكاء الاصطناعي: أسئلتك وأسماء القنوات والبرامج والأفلام والإعدادات التي يبحث عنها Dayi Player للإجابة. أبدًا بيانات دخولك أو روابط قوائم التشغيل أو رمز PIN. يبقى المفتاح على هذا الجهاز ولا يدخل النسخ الاحتياطية.",
+"Theme": "السمة",
+"Theme's colour": "لون السمة",
+"Night blue": "أزرق ليلي",
+"Forest": "غابة",
+"Burgundy": "عنابي",
+"Graphite": "غرافيت",
+"Frosted glass": "زجاج مصنفر",
+"Teletext": "تيليتكست"
 }

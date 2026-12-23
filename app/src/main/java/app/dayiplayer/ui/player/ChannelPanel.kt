@@ -66,7 +66,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.NowNext
 import app.dayiplayer.data.db.CategoryRow
@@ -752,7 +752,7 @@ private fun CategoriesRail(
             .width(300.dp)
             .fillMaxHeight()
             // Full height, the right-hand corners rounded, a shade lighter than the channels beside it (as in the guide).
-            .background(Tokens.Raised.copy(alpha = 0.98f * (1f - app.dayiplayer.ui.theme.ThemeState.transparency / 100f)), RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp))
+            .background(Tokens.Raised.copy(alpha = 0.98f * (1f - app.dayiplayer.ui.theme.ThemeState.transparency / 100f)), Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)))
             .padding(start = 12.dp, end = 12.dp) // its top space is inside the list, below: outside it cut the first ring flat
             .testTag("categories_rail")
             .onPreviewKeyEvent { e ->

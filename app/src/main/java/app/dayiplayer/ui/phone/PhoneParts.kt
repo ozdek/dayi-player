@@ -57,7 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.SearchText
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.db.PlaylistEntity
@@ -68,6 +68,7 @@ import app.dayiplayer.ui.guide.GroupEntry
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 
 enum class PhoneTab { LIVE, GUIDE, LIBRARY, SERIES, SEARCH, SETTINGS }
 
@@ -194,7 +195,7 @@ fun GroupChips(
         // Reddit (opolanin26): rearranging them is a tap away (Manage groups → Reorder groups).
         onManage = activeId?.let { id -> { listOpen = false; nav.push(Screen.ManageGroups(id)) } },
     ) { listOpen = false }
-    Row(Modifier.fillMaxWidth().background(Tokens.Background), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().pageBackground(), verticalAlignment = Alignment.CenterVertically) {
         // Pinned before the groups: scrolling them to the open group never hides it.
         if (onPlaylists != null) {
             val name = playlistName ?: t("Playlists")
@@ -240,7 +241,7 @@ fun PlaylistSwitcher(name: String, onClick: () -> Unit) {
     FocusSurface(
         onClick = onClick,
         modifier = Modifier.height(48.dp).widthIn(max = 150.dp).testTag("phone_playlist_chip"),
-        container = Tokens.Surface, shape = Tokens.PillShape, scale = 1f,
+        container = Tokens.Cell, shape = Tokens.PillShape, scale = 1f,
     ) {
         Row(Modifier.align(Alignment.Center).padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Icon(Icons.Rounded.PlaylistPlay, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(18.dp))
@@ -283,7 +284,7 @@ private fun Pill(label: String, selected: Boolean, modifier: Modifier = Modifier
 fun ViewChips(selected: PhoneView, guide: Boolean = true, leading: (@Composable () -> Unit)? = null, onSearch: (() -> Unit)? = null) {
     // Owner, 15 Dec: the playlist first, then the views, then search. The ends stay put; the views between them
     // slide sideways when a language's words (or a small phone) don't leave room for all three.
-    Row(Modifier.fillMaxWidth().background(Tokens.Background).padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().pageBackground().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         leading?.invoke()
         Row(Modifier.weight(1f).horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((view, label, tag) in listOf(
@@ -318,7 +319,7 @@ private fun RoundIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, lab
 fun ChannelSearchBar(query: String, onQuery: (String) -> Unit, onClose: () -> Unit) {
     val field = remember { androidx.compose.ui.focus.FocusRequester() }
     androidx.compose.runtime.LaunchedEffect(Unit) { app.dayiplayer.ui.player.focusSoon(field) }
-    Row(Modifier.fillMaxWidth().background(Tokens.Background).padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().pageBackground().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
             app.dayiplayer.ui.components.TvTextField(
                 "", query, onQuery, Modifier.fillMaxWidth().focusRequester(field), tag = "phone_channel_search_field", hint = t("Channel name"),

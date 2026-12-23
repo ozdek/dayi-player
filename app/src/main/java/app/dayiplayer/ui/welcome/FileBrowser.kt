@@ -27,10 +27,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import java.io.File
 import app.dayiplayer.ui.t
 
@@ -98,7 +99,7 @@ fun FileBrowser(
 @Composable
 fun BackupBrowserDialog(onPicked: (android.net.Uri) -> Unit, onCancel: () -> Unit, systemPicker: () -> Unit) {
     androidx.compose.ui.window.Dialog(onCancel, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(Tokens.Background)) {
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().pageBackground()) {
             // Opens where "Back up now" saves: Download/Dayi Player, or Documents/Dayi Player where Download isn't allowed.
             val saved = remember { listOf(Environment.DIRECTORY_DOWNLOADS, Environment.DIRECTORY_DOCUMENTS).map { File(Environment.getExternalStoragePublicDirectory(it), app.dayiplayer.APP_NAME) }.firstOrNull { it.isDirectory } }
             FileBrowser({ onPicked(android.net.Uri.fromFile(File(it))) }, onCancel, t("Restore a backup"), setOf("json"), systemPicker, saved)

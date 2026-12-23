@@ -1183,5 +1183,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "ჰკითხეთ Dayi Player-ს საკუთარი სიტყვებით: ჩართეთ არხი, ნახეთ რა გადის, ჩაწერეთ, შეცვალეთ პარამეტრი ან იკითხეთ, როგორ მუშაობს რამე და რატომ არ უკრავს არხი. იყენებს თქვენს საკუთარ AI გასაღებს, ამიტომ თითოეული კითხვა ამ AI ანგარიშზე ცოტა ღირს.",
 "Talk to Dayi Player in your own words": "ესაუბრეთ Dayi Player-ს საკუთარი სიტყვებით",
 "Talk to Dayi Player now": "ესაუბრეთ Dayi Player-ს ახლა",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "რა მიდის AI სერვისთან: თქვენი კითხვები და იმ არხების, გადაცემების, ფილმებისა და პარამეტრების სახელები, რომლებსაც Dayi Player პასუხისთვის ეძებს. არასოდეს თქვენი შესვლის მონაცემები, დასაკრავი სიების ბმულები ან PIN. გასაღები რჩება ამ მოწყობილობაზე და არ არის სარეზერვო ასლებში."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "რა მიდის AI სერვისთან: თქვენი კითხვები და იმ არხების, გადაცემების, ფილმებისა და პარამეტრების სახელები, რომლებსაც Dayi Player პასუხისთვის ეძებს. არასოდეს თქვენი შესვლის მონაცემები, დასაკრავი სიების ბმულები ან PIN. გასაღები რჩება ამ მოწყობილობაზე და არ არის სარეზერვო ასლებში.",
+"Theme": "თემა",
+"Theme's colour": "თემის ფერი",
+"Night blue": "ღამის ლურჯი",
+"Forest": "ტყე",
+"Burgundy": "ბორდო",
+"Graphite": "გრაფიტი",
+"Frosted glass": "მქრქალი მინა",
+"Teletext": "ტელეტექსტი"
 }

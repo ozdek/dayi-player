@@ -1184,5 +1184,13 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Chiedi a Dayi Player con parole tue: avviare un canale, vedere cosa c'è, registrare, cambiare un'impostazione o chiedere come funziona qualcosa e perché un canale non parte. Usa la tua chiave IA, quindi ogni domanda costa un po' su quell'account IA.",
 "Talk to Dayi Player in your own words": "Parla con Dayi Player con parole tue",
 "Talk to Dayi Player now": "Parla con Dayi Player ora",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Cosa va al servizio IA: le tue domande e i nomi di canali, programmi, film e impostazioni che Dayi Player cerca per rispondere. Mai le tue credenziali, i link delle playlist o il PIN. La chiave resta su questo dispositivo e non è nei backup."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Cosa va al servizio IA: le tue domande e i nomi di canali, programmi, film e impostazioni che Dayi Player cerca per rispondere. Mai le tue credenziali, i link delle playlist o il PIN. La chiave resta su questo dispositivo e non è nei backup.",
+"Theme": "Tema",
+"Theme's colour": "Colore del tema",
+"Night blue": "Blu notte",
+"Forest": "Foresta",
+"Burgundy": "Bordeaux",
+"Graphite": "Grafite",
+"Frosted glass": "Vetro satinato",
+"Teletext": "Televideo"
 }

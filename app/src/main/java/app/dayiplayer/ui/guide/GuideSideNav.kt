@@ -66,7 +66,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.db.CategoryRow
 import app.dayiplayer.data.db.CustomGroupEntity
@@ -236,7 +236,7 @@ fun GroupsColumn(
             .width(268.dp)
             .fillMaxHeight()
             // Full height, with the right-hand corners rounded; a shade lighter than the side menu beside it.
-            .background(Tokens.Raised, RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp))
+            .background(Tokens.Raised, Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)))
             .padding(top = 20.dp, start = 12.dp, end = 12.dp)
             .onPreviewKeyEvent { e ->
                 // A diary line per D-pad press (every 10th while held): whether the keys arrive, and how much of the list is on screen.
@@ -364,7 +364,7 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
         Box(
             Modifier.size(30.dp).background(
                 if (selected) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Raised),
-                if (selected) CircleShape else RoundedCornerShape(10.dp),
+                if (selected) CircleShape else Tokens.SmallShape,
             ),
             contentAlignment = Alignment.Center,
         ) { Icon(icon, contentDescription = null, tint = if (selected) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(16.dp)) }
@@ -471,7 +471,7 @@ fun NavRail(
             // With the groups beside it, 212 + 268 dp as the menu and groups took before: the guide keeps its room.
             .width(212.dp)
             .fillMaxHeight()
-            .background(Tokens.Surface, RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp))
+            .background(Tokens.Surface, Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)))
             .padding(top = 20.dp, bottom = 16.dp, start = 12.dp, end = 12.dp)
             .leftRight(onLeft = {}, onRight = onRight)
             .testTag("guide_rail"),
@@ -505,7 +505,7 @@ private fun RailRow(icon: ImageVector, label: String, tag: String, onClick: () -
                 Box(
                     Modifier.size(32.dp).background(
                         if (selected) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Surface),
-                        if (selected) CircleShape else RoundedCornerShape(10.dp),
+                        if (selected) CircleShape else Tokens.SmallShape,
                     ),
                     contentAlignment = Alignment.Center,
                 ) { Icon(icon, contentDescription = null, tint = if (selected) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(17.dp)) }

@@ -39,7 +39,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.match.Seen
 import app.dayiplayer.core.sports.Game
 import app.dayiplayer.core.sports.GameState
@@ -147,7 +147,7 @@ private fun GameRow(
 internal fun DayTab(day: SportsDay, selected: Boolean, modifier: Modifier, compact: Boolean = false, onClick: () -> Unit) {
     FocusSurface(
         onClick = onClick, modifier = modifier.testTag("sports_day_${day.name.lowercase()}"), shape = Tokens.PillShape,
-        container = if (selected) Tokens.Selected else Tokens.Surface, scale = 1.05f,
+        container = if (selected) Tokens.Selected else Tokens.Cell, scale = 1.05f,
     ) {
         Text(
             day.label, modifier = Modifier.padding(horizontal = if (compact) 11.dp else 18.dp, vertical = 8.dp),
@@ -327,7 +327,7 @@ internal fun DayTabs(day: SportsDay, todayTab: FocusRequester, onDay: (SportsDay
 @Composable
 internal fun BigGame(g: BoardGame, hideScore: Boolean, modifier: Modifier) {
     val game = g.game
-    Column(modifier.background(Tokens.Surface, RoundedCornerShape(22.dp)).padding(horizontal = 20.dp, vertical = 14.dp).testTag("sports_big_game"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.background(Tokens.Cell, Tokens.corners(RoundedCornerShape(22.dp))).padding(horizontal = 20.dp, vertical = 14.dp).testTag("sports_big_game"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (g.followed.isNotEmpty()) Icon(Icons.Rounded.Star, contentDescription = null, tint = Tokens.Selector, modifier = Modifier.size(16.dp))
             Text(t(g.league.name), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold))

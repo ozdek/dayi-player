@@ -33,7 +33,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
 import app.dayiplayer.ui.theme.Tokens
 import java.util.Date
 import kotlinx.coroutines.delay
@@ -121,7 +120,7 @@ fun Spinner(size: Dp = 44.dp, modifier: Modifier = Modifier) {
 /** The guide's "New": a first showing (XMLTV `<new/>`), beside a programme's time (a TiviMate update's idea). */
 @androidx.compose.runtime.Composable
 fun NewBadge(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
-    androidx.tv.material3.Text(
+    app.dayiplayer.ui.components.Text(
         app.dayiplayer.ui.t("New"),
         // In a tight row it wrapped one letter per line (GitHub #97, Skates1616).
         maxLines = 1, softWrap = false,

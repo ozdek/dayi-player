@@ -7,7 +7,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.rounded.PlayCircle
-import app.dayiplayer.ui.player.backgroundWithHole
 import app.dayiplayer.ui.player.VideoSlot
 import android.text.format.DateUtils
 import android.view.KeyEvent as AndroidKeyEvent
@@ -58,7 +57,7 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.tv.material3.Text
+import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.DisplayMode
@@ -84,6 +83,7 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.components.panelNoDismiss
 import app.dayiplayer.ui.components.scrimDismiss
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 import app.dayiplayer.ui.components.RemoteImage
 import kotlinx.coroutines.launch
 import app.dayiplayer.ui.t
@@ -503,7 +503,7 @@ private fun GuideScreenBody() {
     }
     Row(Modifier.fillMaxSize()) {
     if (side != SideNav.GRID) {
-        Row(Modifier.fillMaxHeight().background(Tokens.Background)) {
+        Row(Modifier.fillMaxHeight().pageBackground()) {
             if (side == SideNav.RAIL) {
                 NavRail(
                     onSearch = { side = SideNav.GRID; nav.push(Screen.Search) },
@@ -566,7 +566,7 @@ private fun GuideScreenBody() {
             .then(
                 // Report 248: Settings → Panel transparency reaches the guide over the video too (0 % keeps it as it was).
                 if (settings.guideOverlay) Modifier.background(Tokens.Background.copy(alpha = 0.82f * (1f - app.dayiplayer.ui.theme.ThemeState.transparency / 100f)))
-                else Modifier.backgroundWithHole(Tokens.Background, { previewRect?.translate(-guideOrigin) }, cornerRadius = 10.dp),
+                else Modifier.pageBackground({ previewRect?.translate(-guideOrigin) }, holeRadius = 10.dp),
             )
             .testTag("guide_screen"),
     ) {
@@ -848,7 +848,7 @@ private fun TimeRing(played: Float, modifier: Modifier, stroke: androidx.compose
 @Composable
 private fun TimeCard(pictureUrl: String?, channel: app.dayiplayer.data.db.ChannelEntity?, left: Pair<Float, Int>?) {
     androidx.compose.foundation.layout.BoxWithConstraints(
-        Modifier.fillMaxHeight().aspectRatio(0.87f, matchHeightConstraintsFirst = true).clip(RoundedCornerShape(16.dp)).background(Tokens.Surface),
+        Modifier.fillMaxHeight().aspectRatio(0.87f, matchHeightConstraintsFirst = true).clip(Tokens.corners(RoundedCornerShape(16.dp))).background(Tokens.Surface),
     ) {
         if (pictureUrl != null) {
             RemoteImage(pictureUrl, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().testTag("guide_programme_icon"))

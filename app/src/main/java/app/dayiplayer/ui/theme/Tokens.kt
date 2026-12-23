@@ -16,8 +16,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.dayiplayer.data.AccentColor
 import app.dayiplayer.data.AppSettings
-import app.dayiplayer.data.BackgroundTheme
+import app.dayiplayer.data.AppTheme
 import app.dayiplayer.data.ClockSize
 import app.dayiplayer.data.LogoStyle
 
@@ -26,8 +27,8 @@ import app.dayiplayer.data.LogoStyle
  * when the viewer changes a colour, transparency or style — no restart needed.
  */
 object ThemeState {
-    var accent by mutableStateOf(Color(0xFF16D9E3))
-    var background by mutableStateOf(BackgroundTheme.DARK)
+    var palette by mutableStateOf(paletteOf(AppTheme.DARK))
+    var accent by mutableStateOf(accentOf(AccentColor.CYAN, AppTheme.DARK))
     /** 0 (solid) … 60 % see-through panels. */
     var transparency by mutableStateOf(0)
     var animations by mutableStateOf(true)
@@ -46,8 +47,8 @@ object ThemeState {
         loadingSpinner = s.loadingSpinner
         guideLogosFirst = s.guideLogosFirst
         bigLogos = s.bigLogos
-        accent = Color(s.accent.argb)
-        background = s.backgroundTheme
+        palette = paletteOf(s.theme)
+        accent = accentOf(s.accent, s.theme)
         transparency = s.panelTransparency.coerceIn(0, 60)
         animations = s.animations
         logoStyle = s.logoStyle
@@ -60,42 +61,40 @@ object ThemeState {
     }
 }
 
+fun accentOf(accent: AccentColor, theme: AppTheme): Color = if (accent == AccentColor.THEME) paletteOf(theme).accent else Color(accent.argb)
+
+private val Small = RoundedCornerShape(10.dp)
+private val Medium = RoundedCornerShape(14.dp)
+private val Row = RoundedCornerShape(18.dp)
+private val Pill = RoundedCornerShape(50)
+private val Straight = RoundedCornerShape(0.dp)
+
 /** Dayi Player's own visual language, derived from the app logo (deep navy, blue → cyan). */
 object Tokens {
-    val Background: Color get() = when (ThemeState.background) {
-        BackgroundTheme.DARK -> Color(0xFF05080F)
-        BackgroundTheme.BLACK -> Color(0xFF000000)
-        BackgroundTheme.BLUE_GREY -> Color(0xFF0F1720)
-    }
-    val Surface: Color get() = when (ThemeState.background) {
-        BackgroundTheme.DARK -> Color(0xFF0B1220)
-        BackgroundTheme.BLACK -> Color(0xFF0B0B0B)
-        BackgroundTheme.BLUE_GREY -> Color(0xFF18232E)
-    }
-    val Raised: Color get() = when (ThemeState.background) {
-        BackgroundTheme.DARK -> Color(0xFF121C30)
-        BackgroundTheme.BLACK -> Color(0xFF171717)
-        BackgroundTheme.BLUE_GREY -> Color(0xFF223140)
-    }
-    val Outline: Color get() = when (ThemeState.background) {
-        BackgroundTheme.DARK -> Color(0xFF1E2A44)
-        BackgroundTheme.BLACK -> Color(0xFF282828)
-        BackgroundTheme.BLUE_GREY -> Color(0xFF2E3F50)
-    }
-    val Text = Color(0xFFEAF2FF)
-    // Brighter than the first 0xFF8DA2C0: times, descriptions and past shows were hard to read from the sofa (Reddit, 17 Dec).
-    val TextSecondary = Color(0xFFA9BBD6)
-    val Blue = Color(0xFF2D6BFF)
+    val Background: Color get() = ThemeState.palette.background
+    val Surface: Color get() = ThemeState.palette.surface
+    val Raised: Color get() = ThemeState.palette.raised
+    /** Cards and rows that stand on a page, and their stronger tone; a gap between them. See-through over a backdrop. */
+    val Cell: Color get() = ThemeState.palette.cell
+    val CellRaised: Color get() = ThemeState.palette.cellRaised
+    val Gap: Color get() = if (ThemeState.palette.backdrop == null) Background else Color.Transparent
+    val Outline: Color get() = ThemeState.palette.outline
+    val Text: Color get() = ThemeState.palette.text
+    val TextSecondary: Color get() = ThemeState.palette.textSecondary
+    val Blue: Color get() = ThemeState.palette.brand
 
     /** The accent colour (named Cyan for its default). */
     val Cyan: Color get() = ThemeState.accent
     val Danger = Color(0xFFFF5A6E)
     /** The playing ("live") channel: its own colour, different from the focus. */
-    val Live = Color(0xFF3DDC84)
-    /** The playing channel's outline: a light green, so the yellow selection stands out over it. */
-    val LiveSoft = Color(0xFF9BEFC0).copy(alpha = 0.6f)
+    val Live: Color get() = ThemeState.palette.live
+    /** The playing channel's outline: a light tone of it, so the yellow selection stands out over it. */
+    val LiveSoft: Color get() = ThemeState.palette.liveSoft.copy(alpha = 0.6f)
     /** The channel the viewer is moving through with Up/Down in the guide: yellow, noticed at once. */
-    val Selector = Color(0xFFFFD23F)
+    val Selector: Color get() = ThemeState.palette.selector
+    /** The TV guide's programme on air, and the part of it that has played. */
+    val OnAir: Color get() = ThemeState.palette.onAir
+    val Elapsed: Color get() = ThemeState.palette.elapsed
 
     /** Panel backgrounds over video; "UI transparency" makes them more see-through. */
     // Neutral black (not the navy background) so panels over the video never tint the picture blue.
@@ -106,17 +105,18 @@ object Tokens {
 
     /** TVs draw Dayi Player at 960 × 540 dp (2× on a 1080p panel), so margins stay small: 24 dp = 48 px. */
     val SafeMargin = 24.dp
-    val Radius = 14.dp
-    val Shape = RoundedCornerShape(Radius)
-    val SmallShape = RoundedCornerShape(10.dp)
+    val Shape: RoundedCornerShape get() = corners(Medium)
+    val SmallShape: RoundedCornerShape get() = corners(Small)
     /** Settings rows and other list rows (Expressive look: rounder than cards' content). */
-    val RowShape = RoundedCornerShape(18.dp)
-    val PillShape = RoundedCornerShape(50)
+    val RowShape: RoundedCornerShape get() = corners(Row)
+    val PillShape: RoundedCornerShape get() = corners(Pill)
+    /** [round], or straight corners in a theme that has them. */
+    fun corners(round: RoundedCornerShape): RoundedCornerShape = if (ThemeState.palette.square) Straight else round
 
     /** Focused rows and cards: a glow of the accent over the raised surface (white text stays readable). */
-    val Focused: Color get() = Cyan.copy(alpha = 0.38f).compositeOver(Raised)
+    val Focused: Color get() = Cyan.copy(alpha = ThemeState.palette.focusTint).compositeOver(Raised)
     /** The selected (current) item when not focused: a faint accent tint. */
-    val Selected: Color get() = Cyan.copy(alpha = 0.12f).compositeOver(Surface)
+    val Selected: Color get() = Cyan.copy(alpha = 0.12f).compositeOver(Cell)
 
     val LogoShape: Shape get() = when (ThemeState.logoStyle) {
         LogoStyle.ROUNDED -> SmallShape

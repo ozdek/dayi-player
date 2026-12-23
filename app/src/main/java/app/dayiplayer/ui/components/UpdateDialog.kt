@@ -29,7 +29,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
-import androidx.tv.material3.Text
 import app.dayiplayer.data.update.Release
 import app.dayiplayer.data.update.UpdateChecker
 import app.dayiplayer.ui.LocalGraph
