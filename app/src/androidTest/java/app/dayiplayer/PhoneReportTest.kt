@@ -47,8 +47,8 @@ class PhoneReportTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(15_000) { rule.onAllNodesWithTagExists("phone_home") }
         rule.onNodeWithTag("tab_settings").performClick()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_about") }
-        rule.onNodeWithTag("section_about").performScrollTo().performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
+        rule.openSettingsPage("section_about")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("about_send_report") }
         rule.onNodeWithTag("about_send_report").performScrollTo().performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("report_note") }

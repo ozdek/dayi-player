@@ -100,7 +100,7 @@ class XtreamNewGroupTest {
         rule.downToRailSettings()
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("playlist_refresh_0") }
 
         // The viewer turns the group on at the provider.

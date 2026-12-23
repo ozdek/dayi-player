@@ -93,7 +93,7 @@ class ThemesFlowTest {
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("rail_settings") }
         rule.onNodeWithTag("rail_settings").activate()
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("settings_screen") }
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_theme")
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("setting_theme") }
         rule.onNodeWithTag("setting_theme").activate()
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("theme_burgundy") }
@@ -127,8 +127,8 @@ class ThemesFlowTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("tab_settings") }
         rule.onNodeWithTag("tab_settings").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("section_appearance") }
-        rule.onNodeWithTag("section_appearance").performScrollTo().performClick()
+        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("settings_screen") }
+        rule.openSettingsPage("section_theme")
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("setting_theme") }
         rule.onNodeWithTag("setting_theme").performClick()
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("theme_purple") }

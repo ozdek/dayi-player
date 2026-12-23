@@ -96,6 +96,24 @@ fun androidx.compose.ui.test.junit4.ComposeTestRule.sendFromPhone(vararg fields:
     return http.newCall(okhttp3.Request.Builder().url("$address/send").header(app.dayiplayer.data.PhoneLink.GUARD_HEADER, "1").post(body).build()).execute().use { it.code }
 }
 
+/** In Settings: opens the page whose card has [tag], from the first screen or from any other page. */
+fun androidx.compose.ui.test.junit4.ComposeTestRule.openSettingsPage(tag: String) {
+    waitUntil(10_000) { onAllNodesWithTagExists(tag) || onAllNodesWithTagExists("settings_back") }
+    if (!onAllNodesWithTagExists(tag)) { // a page of another category
+        onNodeWithTag("settings_back").activate()
+        waitUntil(5_000) { onAllNodesWithTagExists(tag) }
+    }
+    onNodeWithTag(tag).activate()
+    waitForIdle()
+}
+
+/** Settings reopens where the viewer left it, also from one test to the next: this one needs its first screen. */
+fun settingsFromTheStart() = InstrumentationRegistry.getInstrumentation().runOnMainSync {
+    app.dayiplayer.ui.settings.SettingsPlace.open(app.dayiplayer.ui.settings.Section.THEME)
+    app.dayiplayer.ui.settings.SettingsPlace.close()
+    app.dayiplayer.ui.settings.SettingsPlace.query = ""
+}
+
 /** In the guide's side menu: Down until Settings (Sports, Movies & Series and Recordings sit above it). */
 fun androidx.compose.ui.test.junit4.ComposeTestRule.downToRailSettings() = downToRail("rail_settings")
 

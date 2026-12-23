@@ -176,9 +176,9 @@ class Release089Test {
         }
     }
 
-    /** Discussion #83: Playback's rarely needed options are folded under Advanced. */
+    /** Discussion #83: the player's rarely needed options have their own page, Advanced. */
     @Test
-    fun playbacksAdvancedOptionsAreFoldedAway() {
+    fun thePlayersAdvancedOptionsHaveTheirOwnPage() {
         launch(addM3u("/list.m3u", "Fixture"))
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
@@ -188,12 +188,11 @@ class Release089Test {
         Remote.left()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_settings") }
         rule.onNodeWithTag("rail_settings").activate()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_player") }
-        rule.onNodeWithTag("section_player").activate()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_playback_advanced") || rule.onAllNodesWithTagExists("setting_buffer") }
-        assertTrue("folded", !rule.onAllNodesWithTagExists("setting_software"))
-        runCatching { rule.onNodeWithTag("setting_playback_advanced").performScrollTo() }
-        rule.onNodeWithTag("setting_playback_advanced").activate()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
+        rule.openSettingsPage("section_player")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_buffer") }
+        assertTrue("not among the player's everyday settings", !rule.onAllNodesWithTagExists("setting_software"))
+        rule.openSettingsPage("section_advanced")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_software") }
         androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/dayiplayer-tv-advanced.png").close(); Thread.sleep(800)
     }

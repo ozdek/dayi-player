@@ -160,7 +160,7 @@ fun AssistantScreen() {
                     turn,
                     onUndo = { c -> graph.appScope.launch { assistant.undo(c) } },
                     onUndoOther = { u -> graph.appScope.launch { assistant.undo(u) } },
-                    onOpen = { s -> app.dayiplayer.ui.settings.settingsOpenSection(s.section); nav.push(Screen.Settings) },
+                    onOpen = { s -> app.dayiplayer.ui.settings.settingsOpenSection(s.section, s.id); nav.push(Screen.Settings) },
                     onSettings = { app.dayiplayer.ui.settings.settingsOpenSection("AI assistant"); nav.push(Screen.Settings) },
                     onProblemReport = {
                         graph.appScope.launch {

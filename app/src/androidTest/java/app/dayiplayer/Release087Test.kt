@@ -107,8 +107,8 @@ class Release087Test {
         Remote.left(); rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
         rule.downToRailSettings()
         Remote.ok()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_sync") }
-        rule.onNodeWithTag("section_sync").activate()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
+        rule.openSettingsPage("section_sync")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_sync_now") }
         // The app's own sync at start may have written the file already: wait for this one to finish.
         val before = runBlocking { graph.settings.settings.first().syncLastAt }

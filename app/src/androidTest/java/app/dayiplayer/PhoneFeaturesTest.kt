@@ -142,18 +142,18 @@ class PhoneFeaturesTest {
         }
     }
 
-    /** Discussion #69: turning the phone sideways in Settings keeps the section that was open, not General. */
+    /** Discussion #69: turning the phone sideways in Settings keeps the page that was open. */
     @Test
     fun turningSidewaysKeepsTheOpenSettingsSection() {
         start(xtream = false)
         rule.onNodeWithTag("tab_settings").performClick()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_player") }
-        rule.onNodeWithTag("section_player").performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
+        rule.openSettingsPage("section_phone")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_follow_tilt") }
         InstrumentationRegistry.getInstrumentation().uiAutomation.setRotation(UiAutomation.ROTATION_FREEZE_90)
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("section_general") && rule.onAllNodesWithTagExists("section_about") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("section_phone") && rule.onAllNodesWithTagExists("section_general") } // the pills
         rule.waitForIdle()
-        assertTrue("Playback stays open", rule.onAllNodesWithTagExists("setting_follow_tilt"))
+        assertTrue("Phone stays open", rule.onAllNodesWithTagExists("setting_follow_tilt"))
     }
 
     /** GitHub #89 (trmdi): showing less time in the phone guide makes each programme's tile wider. */

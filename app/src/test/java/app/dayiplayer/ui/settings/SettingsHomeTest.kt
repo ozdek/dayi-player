@@ -1,0 +1,249 @@
+package app.dayiplayer.ui.settings
+
+import android.app.Application
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.pressKey
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.AppGraph
+import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.AppTheme
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.I18n
+import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.Navigator
+import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.theme.pageBackground
+import java.io.File
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Settings with a remote and by touch: categories, pages, help and search. With SETTINGS_SHOTS set to a folder it also
+ * saves pictures of the screens there.
+ */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
+class SettingsHomeTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
+    private val nav = Navigator(Screen.Settings)
+    private val settings get() = runBlocking { graph.settings.settings.first() }
+
+    @After
+    fun tearDown() {
+        SettingsPlace.open(Section.THEME) // the first card has the focus again
+        SettingsPlace.close()
+        SettingsPlace.query = ""
+        I18n.use(RuntimeEnvironment.getApplication(), "en")
+    }
+
+    private fun show(device: FormFactor = FormFactor.TV, language: String = "en", change: (AppSettings) -> AppSettings = { it }) {
+        I18n.use(RuntimeEnvironment.getApplication(), language)
+        runBlocking { graph.settings.update { change(it).copy(language = language) } }
+        rule.setContent {
+            // A TV has no touch mode: in it no card takes the focus.
+            val mode = LocalInputModeManager.current
+            if (device == FormFactor.TV) remember { mode.requestInputMode(InputMode.Keyboard) }
+            val s by graph.settings.settings.collectAsStateWithLifecycle(settings)
+            DayiPlayerTheme(s) {
+                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
+                    Box(Modifier.fillMaxSize().pageBackground({ null })) { SettingsFrame(s, phone = device == FormFactor.PHONE) }
+                }
+            }
+        }
+        rule.waitForIdle()
+    }
+
+    private fun press(key: Key, times: Int = 1) = repeat(times) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
+    private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+    private fun waitFor(what: () -> Boolean) = try { rule.waitUntil(5_000, what) } catch (e: Throwable) {
+        val now = rule.onAllNodes(isFocused()).fetchSemanticsNodes().map { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { "?" } }
+        throw AssertionError("focus is on $now, page ${SettingsPlace.page}, row ${SettingsPlace.row}, touch ${rule.activity.window.decorView.isInTouchMode}", e)
+    }
+    private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Focused) { false } }
+    private fun back() { rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }; rule.waitForIdle() }
+    private fun search(words: String) { rule.runOnUiThread { SettingsPlace.query = words }; rule.waitForIdle() }
+
+    private fun shot(name: String) {
+        val folder = System.getenv("SETTINGS_SHOTS") ?: return
+        rule.waitForIdle()
+        rule.runOnUiThread {
+            val view = rule.activity.window.decorView
+            val picture = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+            view.draw(android.graphics.Canvas(picture))
+            File(folder, "$name.png").outputStream().use { picture.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    @Test
+    fun aCardOpensItsPageAndBackReturnsToTheCard() {
+        show()
+        waitFor { focused("section_theme") }
+        press(Key.DirectionRight)
+        waitFor { focused("section_player") }
+        press(Key.DirectionDown, 2)
+        waitFor { focused("section_subtitles") }
+        press(Key.DirectionCenter)
+        waitFor { focused("setting_subs_all") }
+        rule.onNodeWithTag("settings_help").assertIsDisplayed()
+        press(Key.DirectionCenter)
+        waitFor { settings.subtitlesForAll }
+        rule.onNodeWithTag("settings_help_value", useUnmergedTree = true).assertTextContains("Now: On")
+        back()
+        waitFor { focused("section_subtitles") }
+        assertTrue(exists("section_theme"))
+    }
+
+    /** Reddit (Cool_Preference4053, 7 Dec 2026): Left from a page's settings goes to the open page, not to one beside the row. */
+    @Test
+    fun leftAndUpFromTheRowsGoToTheOpenPagesPill() {
+        show()
+        rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES) }
+        waitFor { focused("setting_subs_all") }
+        press(Key.DirectionDown, 3)
+        press(Key.DirectionLeft)
+        waitFor { focused("section_subtitles") }
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter)
+        waitFor { exists("setting_live_rewind") }
+        assertTrue("the focus stays on the pills", focused("section_archive"))
+        press(Key.DirectionDown)
+        assertTrue(focused("setting_live_rewind"))
+    }
+
+    @Test
+    fun aSearchResultOpensItsRow() {
+        show()
+        search("subtitle backgr")
+        assertTrue(exists("result_setting_subtitle_background"))
+        rule.onNodeWithTag("result_setting_subtitle_background").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { focused("setting_subtitle_background") }
+        rule.onNodeWithText("Subtitles sent as pictures keep their own look.").assertIsDisplayed()
+        back()
+        waitFor { focused("result_setting_subtitle_background") }
+        back()
+        waitFor { exists("section_theme") }
+        search("qzxw")
+        rule.onNodeWithTag("settings_no_results").assertIsDisplayed()
+    }
+
+    /** A list that takes the page's place (the languages) gives the focus back to its row. */
+    @Test
+    fun theFocusReturnsToARowThatOpenedAList() {
+        show()
+        rule.runOnUiThread { SettingsPlace.open(Section.GENERAL) }
+        waitFor { focused("setting_language") }
+        press(Key.DirectionCenter)
+        waitFor { exists("language_dialog") }
+        back()
+        waitFor { focused("setting_language") }
+    }
+
+    @Test
+    fun everyPageOpensOnATv() {
+        show(language = "tr")
+        Section.entries.filter { it != Section.PHONE }.forEach { s ->
+            rule.runOnUiThread { SettingsPlace.open(s) }
+            waitFor { rule.onAllNodes(isFocused()).fetchSemanticsNodes().isNotEmpty() && exists("settings_help") }
+            shot("tv-page-${s.tag}")
+            rule.runOnUiThread { SettingsPlace.close() }
+            rule.waitForIdle()
+        }
+        shot("tv-home")
+        search("saat")
+        shot("tv-search")
+    }
+
+    @Test
+    fun theThemesKeepTheirLook() {
+        show(language = "tr")
+        for (theme in listOf(AppTheme.FROSTED_GLASS, AppTheme.TELETEXT, AppTheme.LIQUID_GLASS, AppTheme.BURGUNDY)) {
+            runBlocking { graph.settings.update { it.withTheme(theme) } }
+            rule.waitForIdle()
+            shot("tv-home-${theme.name.lowercase()}")
+            rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES) }
+            waitFor { focused("setting_subs_all") }
+            shot("tv-page-${theme.name.lowercase()}")
+            rule.runOnUiThread { SettingsPlace.close() }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun aPhoneShowsTilesAndKeepsTheHelpInTheRows() {
+        show(FormFactor.PHONE, "tr")
+        shot("phone-home")
+        rule.onNodeWithTag("section_subtitles").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { exists("setting_subs_all") }
+        shot("phone-subtitles")
+        assertTrue("no help panel", !exists("settings_help"))
+        rule.onNodeWithTag("settings_back").performClick()
+        waitFor { exists("section_phone") }
+        search("altyazi arka")
+        shot("phone-search")
+        rule.onNodeWithTag("result_setting_subtitle_background").performClick()
+        waitFor { exists("setting_subtitle_background") }
+        rule.onNodeWithTag("setting_subtitle_background").assertIsDisplayed()
+        shot("phone-found")
+        back(); back()
+        waitFor { exists("section_theme") }
+        Section.entries.forEach { s ->
+            rule.runOnUiThread { SettingsPlace.open(s) }
+            rule.waitForIdle()
+            assertEquals(s, SettingsPlace.page)
+            shot("phone-page-${s.tag}")
+            rule.runOnUiThread { SettingsPlace.close() }
+        }
+    }
+
+    /** A tablet has no focus to explain: the rows keep their help lines, and a sideways phone gets three columns. */
+    @Test
+    @Config(qualifiers = "w800dp-h400dp-land-xhdpi")
+    fun aWideTouchScreenShowsColumnsAndHelpInTheRows() {
+        show(FormFactor.TABLET, "tr")
+        shot("wide-home")
+        rule.onNodeWithTag("section_subtitles").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { exists("setting_subs_all") }
+        assertTrue(!exists("settings_help"))
+        shot("wide-subtitles")
+    }
+}

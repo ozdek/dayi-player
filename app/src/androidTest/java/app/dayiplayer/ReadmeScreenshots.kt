@@ -106,13 +106,13 @@ class ReadmeScreenshots {
         Remote.ok() // Settings (last entry)
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
         shot("08-settings-general")
-        rule.onNodeWithTag("section_playlists").activate()
+        rule.openSettingsPage("section_playlists")
         shot("09-settings-playlists")
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_theme")
         shot("10-settings-appearance")
-        rule.onNodeWithTag("section_player").activate()
+        rule.openSettingsPage("section_player")
         shot("11-settings-playback")
-        rule.onNodeWithTag("section_about").activate()
+        rule.openSettingsPage("section_about")
         shot("12-about")
     }
 
@@ -218,14 +218,14 @@ class ReadmeScreenshots {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_settings") }
         rule.onNodeWithTag("rail_settings").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_theme")
         rule.waitForIdle()
         rule.onNodeWithTag("setting_app_icon_group").activate() // folded away
         rule.waitForIdle()
         rule.onNodeWithTag("app_icon_dark").performScrollTo() // the whole picker in view
         rule.onNodeWithTag("app_icon_retro").requestFocusOnNode()
         shot("19-app-icon")
-        rule.onNodeWithTag("section_sports").activate()
+        rule.openSettingsPage("section_sports")
         rule.waitForIdle()
         shot("20-settings-sports")
     }

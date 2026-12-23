@@ -93,6 +93,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import app.dayiplayer.ui.components.GroupedRow
+import app.dayiplayer.ui.components.captionBesideOrIn
+import app.dayiplayer.ui.components.describedRow
 import app.dayiplayer.ui.components.leftTo
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.key
@@ -158,44 +160,13 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.data.Parental
 import app.dayiplayer.ui.components.PinDialog
 
-internal enum class Section(val tag: String, val english: String, val icon: ImageVector) {
-    GENERAL("section_general", "General", Icons.Rounded.Tune),
-    PLAYLISTS("section_playlists", "Playlists", Icons.Rounded.PlaylistPlay),
-    GUIDE("section_guide", "TV guide", Icons.Rounded.CalendarMonth),
-    SPORTS("section_sports", "Sports", Icons.Rounded.SportsSoccer),
-    APPEARANCE("section_appearance", "Appearance", Icons.Rounded.Palette),
-    PLAYER("section_player", "Playback", Icons.Rounded.PlayCircle),
-    REMOTE("section_remote", "Remote control", Icons.Rounded.SettingsRemote),
-    RECORDING("section_recording", "Recording", Icons.Rounded.FiberManualRecord),
-    PARENTAL("section_parental", "Parental control", Icons.Rounded.Lock),
-    PROFILES("section_profiles", "Profiles", Icons.Rounded.People),
-    AI("section_ai", "AI assistant", Icons.Rounded.AutoAwesome),
-    API_KEYS("section_api_keys", "API keys", Icons.Rounded.Key),
-    SYNC("section_sync", "Sync", Icons.Rounded.Sync),
-    OTHER("section_other", "Other", Icons.Rounded.MoreHoriz),
-    ABOUT("section_about", "About", Icons.Rounded.Info);
-
-    /** Looked up each time, so a language change shows at once. */
-    val label: String get() = t(english)
-
-    companion object {
-        val defaultOrder: List<String> get() = entries.map { it.tag }
-
-        /** The sections in the viewer's saved order; one added by a later version sits where it does by default. */
-        fun ordered(saved: List<String>): List<Section> {
-            val byTag = entries.associateBy { it.tag }
-            return app.dayiplayer.data.mergeCardOrder(saved, defaultOrder).mapNotNull { byTag[it] }
-        }
-    }
-}
-
 /** Settings → Appearance → "Order of the settings menu": pick a section, move it with Up/Down (or ▲ ▼ on touch), OK drops it. */
 @Composable
 fun SettingsOrderScreen() {
     val graph = LocalGraph.current
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     OrderScreen(
-        t("Order of the settings menu"), "settings_order", Section.ordered(settings.settingsSectionOrder).map { it.tag to it.label },
+        t("Order of the settings menu"), "settings_order", Section.ordered(settings.settingsSectionOrder, LocalFormFactor.current == FormFactor.TV).map { it.tag to "${it.category.label} › ${it.label}" },
         onSave = { order -> graph.settings.update { it.copy(settingsSectionOrder = order) } },
     )
 }
@@ -228,252 +199,38 @@ private fun OrderScreen(title: String, tag: String, current: List<Pair<String, S
     }
 }
 
-/**
- * Two-pane settings: sections on the left drive the content on the right. On a phone (narrower than
- * 600 dp) it is two pages instead: the list of sections, then the chosen section full width.
- */
+/** One page's rows. */
 @Composable
-fun SettingsScreen(playInSettings: Boolean) {
-    val graph = LocalGraph.current
-    // [playInSettings] comes from AppRoot, which already has it: read here, the first frame said "off" while AppRoot had
-    // stopped drawing the background, so the video showed through Settings for a moment (Reddit, Cool_Preference4053).
-    val current by graph.player.current.collectAsStateWithLifecycle()
-    var videoRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
-    val withVideo = playInSettings && current != null
-    androidx.compose.foundation.layout.BoxWithConstraints(
-        // With the channel playing, Settings paints its own background around the picture (AppRoot leaves it see-through).
-        Modifier.fillMaxSize().then(if (playInSettings) Modifier.pageBackground({ videoRect.takeIf { withVideo } }) else Modifier),
-    ) {
-        val video: (@Composable (Modifier) -> Unit)? = if (!withVideo) null else { m ->
-            app.dayiplayer.ui.player.VideoSlot(app.dayiplayer.data.DisplayMode.FIT, 100, m.testTag("settings_video"), onBounds = { videoRect = it })
-        }
-        if (maxWidth < 600.dp) PhoneSettings() else TwoPaneSettings(video)
+internal fun SectionContent(section: Section) {
+    when (section) {
+        Section.THEME -> ThemePage()
+        Section.CHANNEL_LIST -> ChannelListPage()
+        Section.LOGOS -> LogosPage()
+        Section.INFO_BAR -> InfoBarPage()
+        Section.MENUS -> MenusPage()
+        Section.PLAYER -> PlayerPage()
+        Section.AUDIO -> AudioPage()
+        Section.SUBTITLES -> SubtitlesPage()
+        Section.ARCHIVE -> ArchivePage()
+        Section.ADVANCED -> AdvancedPage()
+        Section.PLAYLISTS -> PlaylistsSection()
+        Section.CHANNELS -> ChannelsPage()
+        Section.GUIDE -> GuideSection()
+        Section.RECORDING -> RecordingSection()
+        Section.SPORTS -> SportsSection()
+        Section.RADIO -> RadioPage()
+        Section.PROFILES -> ProfilesSection()
+        Section.PARENTAL -> ParentalSection()
+        Section.SYNC -> SyncSection()
+        Section.AI -> AiSection()
+        Section.API_KEYS -> ApiKeysSection()
+        Section.GENERAL -> GeneralSection()
+        Section.REMOTE -> RemoteSection()
+        Section.SEARCH -> SearchPage()
+        Section.BACKUP -> BackupPage()
+        Section.ABOUT -> AboutSection()
+        Section.PHONE -> PhonePage()
     }
-}
-
-/** The section the viewer had open last: Settings reopens where they left it, focus included. */
-private object SettingsMemory {
-    var section: Section = Section.GENERAL
-    /** Phones: open [section] at once (a hint elsewhere sent the viewer here), not the list. */
-    var jump = false
-    /**
-     * Phones: the section open while the viewer went to a page from it (GitHub #116: Back, Save or Cancel on Edit
-     * playlist came back to the Settings list, not to Playlists). Back from the section clears it.
-     */
-    var phoneOpen: Section? = null
-}
-
-/** Settings opens on API keys: the films' "free TMDB key" hint (sofiane, 11 Dec: TMDB was there but hard to find). */
-fun settingsOnApiKeys() {
-    SettingsMemory.section = Section.API_KEYS
-    SettingsMemory.jump = true
-}
-
-/** Settings opens on the section named [english] (as the section list says it): the assistant's "Open it". */
-fun settingsOpenSection(english: String) {
-    Section.entries.firstOrNull { it.english == english }?.let {
-        SettingsMemory.section = it
-        SettingsMemory.jump = true
-    }
-}
-
-/** The open section's place in the TV settings' list, for Left from its rows (see LocalRowLeft). */
-private val LocalSectionsFocus = androidx.compose.runtime.compositionLocalOf<FocusRequester?> { null }
-
-@Composable
-private fun TwoPaneSettings(video: (@Composable (Modifier) -> Unit)? = null) {
-    val order by LocalGraph.current.settings.settings.collectAsStateWithLifecycle(LocalGraph.current.settings.latest)
-    var section by remember { mutableStateOf(SettingsMemory.section) }
-    val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusSoon(first) }
-
-    // Scrolling lists reach the screen's bottom edge; a padding around them would slice rows off part-way up (see SectionColumn).
-    Row(Modifier.fillMaxSize().padding(horizontal = Tokens.SafeMargin).testTag("settings_screen"), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-        Column(Modifier.width(232.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(t("Settings"), style = BigTitle, modifier = Modifier.padding(start = 10.dp, top = 20.dp, bottom = 14.dp))
-            SectionList(section, first, Modifier.weight(1f), spacing = 4.dp, order = order.settingsSectionOrder) { section = it; SettingsMemory.section = it }
-            video?.invoke(Modifier.padding(bottom = 20.dp).fillMaxWidth().aspectRatio(16f / 9f))
-        }
-        Column(Modifier.weight(1f).fillMaxHeight()) {
-            Text(section.label, style = BigTitle, modifier = Modifier.padding(start = 4.dp, top = 20.dp, bottom = 12.dp))
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                androidx.compose.runtime.CompositionLocalProvider(LocalSectionsFocus provides first) { SectionContent(section) }
-            }
-        }
-    }
-}
-
-/** Page titles in Settings (design A): big and bold, like the welcome screen's. */
-private val BigTitle get() = TextStyle(color = Tokens.Text, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.6).sp)
-
-/**
- * Phones: what a section's scroll starts with (its big title, so the title scrolls away with the rows instead of
- * standing above them), set by [PhoneSettings] and read by [SectionColumn].
- */
-private val LocalSectionTop = androidx.compose.runtime.compositionLocalOf<(@Composable () -> Unit)?> { null }
-
-
-/**
- * Phones: the sections as tiles; a tap opens one full width, Back (or the edge swipe) returns. The big title scrolls
- * with the page; on a section a small bar keeps Back in reach and takes the section's name once the big title has gone
- * under it (a fixed header took a fifth of the screen and cut the rows off flat below it).
- */
-@Composable
-private fun PhoneSettings() {
-    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsMemory.section.takeIf { SettingsMemory.jump } ?: SettingsMemory.phoneOpen) }
-    SettingsMemory.jump = false
-    androidx.compose.runtime.SideEffect { SettingsMemory.phoneOpen = open }
-    androidx.activity.compose.BackHandler(enabled = open != null) { open = null }
-    val s = open
-    var barBottom by remember { mutableStateOf(0f) }
-    var titleGone by remember(s) { mutableStateOf(false) }
-    val bigTitle = @Composable { text: String ->
-        Text(
-            text, style = BigTitle.copy(fontSize = 34.sp, lineHeight = 38.sp),
-            modifier = Modifier.padding(start = 4.dp, top = if (s == null) 12.dp else 4.dp, bottom = 10.dp)
-                .onGloballyPositioned { titleGone = it.positionInRoot().y + it.size.height < barBottom },
-        )
-    }
-    Column(Modifier.fillMaxSize().testTag("settings_screen")) {
-    Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
-        if (s == null) {
-            // Remembered for the wide layout too, so turning the phone sideways keeps this section open.
-            SectionTiles(Modifier.weight(1f), header = { bigTitle(t("Settings")) }) { open = it; SettingsMemory.section = it }
-        } else {
-            val shown by androidx.compose.animation.core.animateFloatAsState(if (titleGone) 1f else 0f, label = "bar title")
-            Row(
-                Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp)
-                    .onGloballyPositioned { barBottom = it.positionInRoot().y + it.size.height }
-                    // A thin line under the bar once the rows go under it.
-                    .drawBehind { if (shown > 0f) drawLine(Tokens.Outline.copy(alpha = shown), Offset(0f, size.height + 6.dp.toPx()), Offset(size.width, size.height + 6.dp.toPx()), 1.dp.toPx()) },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                FocusSurface(onClick = { open = null }, container = Tokens.Cell, shape = CircleShape, scale = 1f, modifier = Modifier.size(44.dp).testTag("settings_back")) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = t("Back"), tint = Tokens.Text, modifier = Modifier.size(22.dp))
-                    }
-                }
-                Text(
-                    s.label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = shown },
-                    style = TextStyle(color = Tokens.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold),
-                )
-            }
-            Box(Modifier.weight(1f).fillMaxWidth().padding(top = 6.dp)) {
-                androidx.compose.runtime.CompositionLocalProvider(LocalSectionTop provides { bigTitle(s.label) }) { SectionContent(s) }
-            }
-        }
-    }
-        // The tabs stay at the foot (owner, 15 Dec); out of the way while the keyboard is up (API keys, the guide's links).
-        @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-        if (!androidx.compose.foundation.layout.WindowInsets.isImeVisible) app.dayiplayer.ui.phone.PhoneBottomBar(app.dayiplayer.ui.phone.PhoneTab.SETTINGS)
-    }
-}
-
-/** The sections; the list scrolls, so on a short screen (a TV, larger text) the last ones come into view too. */
-@Composable
-private fun SectionList(selectedSection: Section?, first: FocusRequester, modifier: Modifier, spacing: androidx.compose.ui.unit.Dp, order: List<String>, onPick: (Section) -> Unit) {
-    Column(
-        modifier
-            // Back from a section's settings, focus returns to that section, not the one beside the row it left (Reddit,
-            // Cool_Preference4053, 7 Dec 2026: Left from General's settings landed on Profiles).
-            .then(if (selectedSection == null) Modifier else Modifier.focusProperties { onEnter = { first.requestFocus() } }.focusGroup())
-            .verticalScroll(androidx.compose.foundation.rememberScrollState())
-            // Inside the scroll: room for the focused row's zoom and ring, which the scroll's clip would cut flat (and for the gesture bar).
-            .padding(top = 6.dp, bottom = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(spacing),
-    ) {
-            Section.ordered(order).forEachIndexed { i, s ->
-                val selected = s == selectedSection
-                FocusSurface(
-                    onClick = { onPick(s) },
-                    // Focus lands on the section in use, so re-entering Settings keeps the viewer's place.
-                    modifier = (if (s == selectedSection || (selectedSection == null && i == 0)) Modifier.focusRequester(first) else Modifier).fillMaxWidth().testTag(s.tag),
-                    container = if (selected) Tokens.Selected else Color.Transparent,
-                    shape = Tokens.PillShape,
-                    scale = 1.02f,
-                ) {
-                    Row(Modifier.padding(start = 6.dp, end = 12.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        SectionBadge(s, selected, 28.dp)
-                        Text(s.label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
-                    }
-                }
-            }
-    }
-}
-
-/** A section's icon in a tonal badge; the open (or lit) section's badge is a filled circle. */
-@Composable
-private fun SectionBadge(s: Section, lit: Boolean, size: androidx.compose.ui.unit.Dp) {
-    Box(
-        Modifier.size(size).background(
-            if (lit) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Surface),
-            if (lit) CircleShape else Tokens.corners(RoundedCornerShape(size / 3)),
-        ),
-        contentAlignment = Alignment.Center,
-    ) { Icon(s.icon, contentDescription = null, tint = if (lit) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(size * 0.56f)) }
-}
-
-/** Phones (design B): the sections as tiles, two a row, each with its current value or what it holds. */
-@Composable
-private fun SectionTiles(modifier: Modifier, header: @Composable () -> Unit = {}, onPick: (Section) -> Unit) {
-    val graph = LocalGraph.current
-    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
-    Column(modifier.verticalScroll(rememberScrollState()).padding(top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        header()
-        Section.ordered(settings.settingsSectionOrder).chunked(2).forEach { pair ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                pair.forEach { s ->
-                    FocusSurface(onClick = { onPick(s) }, modifier = Modifier.weight(1f).height(104.dp).testTag(s.tag), shape = RoundedCornerShape(22.dp), scale = 1f) {
-                        Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                            SectionBadge(s, lit = s == Section.GENERAL, size = 36.dp)
-                            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                                Text(s.label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 15.5.sp, fontWeight = FontWeight.Bold))
-                                sectionSummary(s, settings)?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.sp)) }
-                            }
-                        }
-                    }
-                }
-                if (pair.size == 1) Box(Modifier.weight(1f))
-            }
-        }
-    }
-}
-
-/** A tile's second line: the section's current value where one says it all, else what it holds (texts already translated). */
-private fun sectionSummary(s: Section, settings: AppSettings): String? = when (s) {
-    Section.GENERAL -> settings.language?.let { tag -> app.dayiplayer.ui.I18n.LANGUAGES.firstOrNull { it.first == tag }?.second } ?: t("TV's language")
-    Section.GUIDE -> t("TV guide sources")
-    Section.SPORTS -> if (settings.showSports) t("On") else t("Off")
-    Section.APPEARANCE -> settings.accent.label
-    Section.PLAYER -> settings.bufferPreset.label
-    Section.PROFILES -> if (settings.profiles) t("On") else t("Off")
-    Section.AI -> if (settings.aiService == app.dayiplayer.data.ai.AiService.OFF) t("Off") else settings.aiService.label
-    Section.SYNC -> t("Sync between devices")
-    Section.OTHER -> t("Recent channels")
-    Section.ABOUT -> aboutVersionLabel()
-    else -> null
-}
-
-@Composable
-private fun SectionContent(section: Section) {
-            when (section) {
-                Section.GENERAL -> GeneralSection()
-                Section.PLAYLISTS -> PlaylistsSection()
-                Section.GUIDE -> GuideSection()
-                Section.SPORTS -> SportsSection()
-                Section.APPEARANCE -> AppearanceSection()
-                Section.PLAYER -> PlayerSection()
-                Section.REMOTE -> RemoteSection()
-                Section.RECORDING -> RecordingSection()
-                Section.PARENTAL -> ParentalSection()
-                Section.PROFILES -> ProfilesSection()
-                Section.AI -> AiSection()
-                Section.API_KEYS -> ApiKeysSection()
-                Section.SYNC -> SyncSection()
-                Section.OTHER -> OtherSection()
-                Section.ABOUT -> AboutSection()
-            }
 }
 
 /**
@@ -530,6 +287,7 @@ private fun ProfilesSection() {
         }, onCancel = { renaming = null }, tag = "profile_name_dialog")
     }
     acting?.let { p ->
+        androidx.activity.compose.BackHandler { acting = null }
         val watching = p.id == settings.activeProfileId
         app.dayiplayer.ui.player.ChoiceDialog(
             p.name,
@@ -637,6 +395,7 @@ private fun KidsGroupsDialog(profile: app.dayiplayer.data.db.ProfileEntity, onDo
             graph.db.profiles().groups(pl.id).map { g -> app.dayiplayer.data.Profiles.groupKey(pl.id, g) to if (playlists.size > 1) "${pl.name} · $g" else g }
         }
     }
+    androidx.activity.compose.BackHandler(onBack = onDone)
     app.dayiplayer.ui.player.ChoiceDialog(
         tf("Groups for %s", profile.name),
         listOf(app.dayiplayer.ui.player.Choice(tf("Done (%d chosen)", picked.size), false) {
@@ -664,10 +423,9 @@ private fun AiSection() {
     var pickingService by remember { mutableStateOf(false) }
     var models by remember(service) { mutableStateOf<List<String>?>(null) }
     var pickingModel by remember { mutableStateOf(false) }
-    var pickingLanguage by remember { mutableStateOf(false) }
     var status by remember(service) { mutableStateOf<Pair<String, Boolean>?>(null) }
     var checking by remember { mutableStateOf(false) }
-    androidx.activity.compose.BackHandler(enabled = pickingService || pickingModel || pickingLanguage) { pickingService = false; pickingModel = false; pickingLanguage = false }
+    androidx.activity.compose.BackHandler(enabled = pickingService || pickingModel) { pickingService = false; pickingModel = false }
 
     suspend fun save() = graph.settings.update { s ->
         s.copy(aiKey = key.trim().ifEmpty { null }, aiAddress = address.trim().takeIf { it.isNotEmpty() && it != service.address })
@@ -730,41 +488,6 @@ private fun AiSection() {
                 tag = "setting_ai_changes", caption = t("Each change shows Undo. Off: it only says where a setting is."),
             )
             NavRow(t("Talk to Dayi Player now"), { scope.launch { save(); nav.push(Screen.Assistant) } }, tag = "setting_ai_open")
-            // AI subtitles: their own switch, off until turned on (owner: "give option to on off ai subtitle").
-            ToggleRow(
-                t("Translate subtitles with AI"), settings.aiSubtitles,
-                { scope.launch { graph.settings.update { it.copy(aiSubtitles = !it.aiSubtitles) } } },
-                tag = "setting_ai_subtitles",
-                caption = t("Subtitles that are on are translated as they appear. Each new line is one short question to the AI service, so a quick, cheap model is best. Subtitles sent as pictures stay as they are."),
-            )
-            if (settings.aiSubtitles) ToggleRow(
-                t("Show the original above the translation"), settings.aiSubtitlesBilingual,
-                { scope.launch { graph.settings.update { it.copy(aiSubtitlesBilingual = !it.aiSubtitlesBilingual) } } },
-                tag = "setting_ai_subtitles_bilingual",
-            )
-            ToggleRow(
-                t("Live subtitles from the sound (test)"), settings.aiLiveSubtitles,
-                { scope.launch { graph.settings.update { it.copy(aiLiveSubtitles = !it.aiLiveSubtitles) } } },
-                tag = "setting_ai_live_subtitles",
-                caption = t("Turns what's said into subtitles, a few seconds behind the speech. While it's on, the channel's sound goes to the AI service's speech-to-text (OpenAI, Groq, or another that offers it; Claude has none)."),
-            )
-            if (settings.aiLiveSubtitles) {
-                if (service.isClaude) InfoRow(t("Claude has no speech-to-text: choose OpenAI, Groq or another service for live subtitles."), color = Tokens.Danger)
-                else {
-                    var speech by remember(settings.aiSpeechModel) { mutableStateOf(settings.aiSpeechModel.orEmpty()) }
-                    TvTextField(
-                        t("Speech model"), speech, { v -> speech = v; scope.launch { graph.settings.update { it.copy(aiSpeechModel = v.trim().ifEmpty { null }) } } },
-                        Modifier.fillMaxWidth(), tag = "ai_speech_model", hint = app.dayiplayer.data.ai.speechModelFor(settings.copy(aiSpeechModel = null)) ?: "whisper-1",
-                    )
-                }
-            }
-            if (settings.aiSubtitles) {
-                ValueRow(
-                    t("Translate into"),
-                    app.dayiplayer.ui.I18n.LANGUAGES.firstOrNull { it.first == (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current) }?.second ?: (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current),
-                    "setting_ai_subtitle_language",
-                ) { pickingLanguage = true }
-            }
             Caption(t("What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups."))
         }
     }
@@ -779,18 +502,6 @@ private fun AiSection() {
                 }
             },
             tag = "ai_service_dialog", onDismiss = { pickingService = false },
-        )
-    }
-    if (pickingLanguage) {
-        app.dayiplayer.ui.player.ChoiceDialog(
-            t("Translate into"),
-            app.dayiplayer.ui.I18n.LANGUAGES.map { (tag, name) ->
-                app.dayiplayer.ui.player.Choice(name, tag == (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current)) {
-                    pickingLanguage = false
-                    scope.launch { graph.settings.update { it.copy(aiSubtitleLanguage = tag) } }
-                }
-            },
-            tag = "ai_language_dialog", onDismiss = { pickingLanguage = false },
         )
     }
     if (pickingModel) {
@@ -933,7 +644,7 @@ internal fun SectionColumn(content: @Composable () -> Unit) {
     val top = LocalSectionTop.current
     androidx.compose.runtime.CompositionLocalProvider(
         app.dayiplayer.ui.components.LocalRowIcon provides ::settingIcon,
-        app.dayiplayer.ui.components.LocalRowLeft provides LocalSectionsFocus.current,
+        app.dayiplayer.ui.components.LocalRowLeft provides LocalOpenPill.current,
     ) { Layout(
         { top?.invoke(); content() },
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 48.dp).drawBehind {
@@ -995,10 +706,10 @@ internal fun Caption(text: String) = Text(text, Modifier.padding(horizontal = 16
 @Composable
 internal fun ValueRow(label: String, value: String, tag: String, caption: String? = null, swatch: androidx.compose.ui.graphics.Color? = null, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val badge = app.dayiplayer.ui.components.LocalRowIcon.current(tag)
-    FocusSurface(onClick = onClick, modifier = modifier.leftTo(app.dayiplayer.ui.components.LocalRowLeft.current).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).testTag(tag), shape = Tokens.RowShape, scale = 1.01f) {
+    FocusSurface(onClick = onClick, modifier = modifier.describedRow(tag, label, caption, value).leftTo(app.dayiplayer.ui.components.LocalRowLeft.current).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).testTag(tag), shape = Tokens.RowShape, scale = 1.01f) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             badge?.let { app.dayiplayer.ui.components.RowIcon(it) }
-            SideOrUnder(Modifier.weight(1f), { app.dayiplayer.ui.components.RowText(label, caption) }) {
+            SideOrUnder(Modifier.weight(1f), { app.dayiplayer.ui.components.RowText(label, captionBesideOrIn(caption)) }) {
                 Row(
                     Modifier.widthIn(max = 280.dp).background(Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Surface), Tokens.PillShape).padding(horizontal = 14.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1039,16 +750,16 @@ private fun SideOrUnder(modifier: Modifier, text: @Composable () -> Unit, minTex
  * any setting, instead of a small button found with Left/Right.
  */
 @Composable
-internal fun NavRow(label: String, onClick: () -> Unit, tag: String? = null, caption: String? = null, danger: Boolean = false, icon: ImageVector? = null) {
+internal fun NavRow(label: String, onClick: () -> Unit, tag: String? = null, caption: String? = null, danger: Boolean = false, icon: ImageVector? = null, captionInRow: Boolean = false) {
     FocusSurface(
         onClick = onClick,
-        modifier = Modifier.leftTo(app.dayiplayer.ui.components.LocalRowLeft.current).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).then(if (tag != null) Modifier.testTag(tag) else Modifier),
+        modifier = Modifier.describedRow(tag, label, caption, null).leftTo(app.dayiplayer.ui.components.LocalRowLeft.current).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).then(if (tag != null) Modifier.testTag(tag) else Modifier),
         shape = Tokens.RowShape,
         scale = 1.01f,
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             (icon ?: app.dayiplayer.ui.components.LocalRowIcon.current(tag))?.let { app.dayiplayer.ui.components.RowIcon(it, danger) }
-            app.dayiplayer.ui.components.RowText(label, caption, Modifier.weight(1f), color = if (danger) Tokens.Danger else Tokens.Text)
+            app.dayiplayer.ui.components.RowText(label, if (captionInRow) caption else captionBesideOrIn(caption), Modifier.weight(1f), color = if (danger) Tokens.Danger else Tokens.Text)
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = Tokens.TextSecondary, modifier = Modifier.size(22.dp))
         }
     }
@@ -1101,11 +812,10 @@ private fun GeneralSection() {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
-    var ua by remember(settings.defaultUserAgent) { mutableStateOf(settings.defaultUserAgent.orEmpty()) }
-    val uaPicker = rememberUserAgentPicker(ua)
     var pickLanguage by remember { mutableStateOf(false) }
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     if (pickLanguage) {
+        androidx.activity.compose.BackHandler { pickLanguage = false }
         app.dayiplayer.ui.player.ChoiceDialog(
             title = t("Language"),
             choices = listOf(app.dayiplayer.ui.player.Choice(t("TV's language"), settings.language == null) { pickLanguage = false; update { it.copy(language = null) } }) +
@@ -1115,10 +825,6 @@ private fun GeneralSection() {
             tag = "language_dialog",
             onDismiss = { pickLanguage = false },
         )
-        return
-    }
-    if (uaPicker.open) {
-        UserAgentDialog(uaPicker, ua, { ua = it })
         return
     }
     SectionColumn {
@@ -1148,14 +854,6 @@ private fun GeneralSection() {
         ToggleRow(t("Back in the TV guide returns to the channel"), settings.guideBackToVideo, { update { it.copy(guideBackToVideo = !it.guideBackToVideo) } }, tag = "setting_guide_back_to_video", caption = t("Back then goes between the channel and the TV guide; leave Dayi Player with Exit Dayi Player in the options."))
         ToggleRow(t("Confirm exit with a second Back"), settings.confirmExit, { update { it.copy(confirmExit = !it.confirmExit) } }, tag = "setting_confirm_exit")
         ToggleRow(t("Keep the channel playing in Settings"), settings.playInSettings, { update { it.copy(playInSettings = !it.playInSettings) } }, tag = "setting_play_in_settings", caption = t("To lock Settings with a PIN: Parental control → Lock Settings too."))
-        Heading(t("Connection"))
-        UserAgentField(uaPicker, t("Default User-Agent (optional)"), ua, { ua = it }, tag = "setting_ua", hint = t("Leave empty to use Dayi Player's"))
-        ActionButton(t("Save User-Agent"), { update { it.copy(defaultUserAgent = ua.trim().ifEmpty { null }) } })
-        var udpProxy by remember(settings.udpProxy) { mutableStateOf(settings.udpProxy.orEmpty()) }
-        app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.UDP_PROXY) { f -> f["value"]?.let { udpProxy = it; update { s -> s.copy(udpProxy = it) } } }
-        TvTextField(t("UDP proxy (optional)"), udpProxy, { udpProxy = it }, tag = "setting_udp_proxy", hint = "192.168.1.1:4022")
-        Caption(t("For udp:// and rtp:// multicast channels: the address of a udpxy proxy on your network."))
-        ActionButton(t("Save proxy"), { update { it.copy(udpProxy = udpProxy.trim().ifEmpty { null }) } }, tag = "setting_udp_proxy_save")
     }
 }
 
@@ -1412,10 +1110,10 @@ private fun PlaylistsSection() {
         }
         // Rows, not a line of buttons: Down walks through them like the settings (design A); same words as the welcome screen.
         Heading(t("Add another playlist"))
-        NavRow(t("M3U link"), { nav.push(Screen.AddPlaylist(PlaylistType.M3U_URL)) }, caption = t("Paste a playlist web address"), icon = Icons.Rounded.Link)
-        NavRow(t("Xtream Codes"), { nav.push(Screen.AddPlaylist(PlaylistType.XTREAM)) }, caption = t("Server, username and password"), icon = Icons.Rounded.Key)
+        NavRow(t("M3U link"), { nav.push(Screen.AddPlaylist(PlaylistType.M3U_URL)) }, tag = "add_m3u", caption = t("Paste a playlist web address"), icon = Icons.Rounded.Link)
+        NavRow(t("Xtream Codes"), { nav.push(Screen.AddPlaylist(PlaylistType.XTREAM)) }, tag = "add_xtream", caption = t("Server, username and password"), icon = Icons.Rounded.Key)
         NavRow(t("Stalker portal"), { nav.push(Screen.AddPlaylist(PlaylistType.STALKER)) }, tag = "add_stalker", caption = t("Portal address and MAC"))
-        NavRow(t("Local file"), { nav.push(Screen.AddPlaylist(PlaylistType.M3U_FILE)) }, caption = t("An .m3u file on this device"), icon = Icons.Rounded.FolderOpen)
+        NavRow(t("Local file"), { nav.push(Screen.AddPlaylist(PlaylistType.M3U_FILE)) }, tag = "add_file", caption = t("An .m3u file on this device"), icon = Icons.Rounded.FolderOpen)
         // Organise from your phone (0.7.4): the page is served only while this panel is open.
         val active = settings.activePlaylistId
         if (active != null) {
@@ -1452,7 +1150,29 @@ private fun PlaylistsSection() {
                 )
             }
         }
-        Heading(t("Channels"))
+        Heading(t("Updates"))
+        ValueRow(t("Update playlists"), settings.playlistUpdate.label, "setting_playlist_update") {
+            val next = app.dayiplayer.data.PlaylistUpdate.entries.after(settings.playlistUpdate)
+            scope.launch { graph.settings.update { it.copy(playlistUpdate = next) } }
+            graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, settings.updateIntervalHours, next.hours) }
+        }
+        ToggleRow(t("Update a playlist when switching to it"), settings.updateOnSwitch, { scope.launch { graph.settings.update { it.copy(updateOnSwitch = !it.updateOnSwitch) } } }, tag = "setting_update_on_switch")
+        ToggleRow(t("Don't load hidden groups"), settings.skipHiddenGroups, {
+            scope.launch {
+                graph.settings.update { it.copy(skipHiddenGroups = !it.skipHiddenGroups) }
+                graph.appScope.launch { graph.playlists.syncAll() } // the change shows after a reload
+            }
+        }, tag = "setting_skip_hidden", caption = t("Hidden groups are left out when a playlist loads, guide included: much faster with very big playlists. Showing a group again reloads the playlist."))
+    }
+}
+
+/** Content → Channels and favorites: names, order and numbers. */
+@Composable
+private fun ChannelsPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    SectionColumn {
         ToggleRow(t("Tidier channel names"), settings.plainChannelNames, {
             val on = !settings.plainChannelNames
             scope.launch { graph.settings.update { it.copy(plainChannelNames = on) }; graph.playlists.applyPlainNames(on) }
@@ -1460,39 +1180,17 @@ private fun PlaylistsSection() {
         ValueRow(t("Sort channels"), settings.channelSort.label, "setting_channel_sort") {
             scope.launch { graph.settings.update { it.copy(channelSort = ChannelSort.entries.after(it.channelSort)) } }
         }
-        ToggleRow(t("Number every group 1, 2, 3…"), settings.numberEachGroup, { scope.launch { graph.settings.update { it.copy(numberEachGroup = !it.numberEachGroup) } } }, tag = "setting_number_each_group", caption = t("Each group counts its channels from 1, and the number keys pick from the group you are in. All channels keeps the playlist's numbers."))
-        ToggleRow(t("Give a channel's repeats one number"), settings.oneNumberForRepeats, { scope.launch { graph.settings.update { it.copy(oneNumberForRepeats = !it.oneNumberForRepeats) } } }, tag = "setting_one_number_repeats")
         ValueRow(t("Open a playlist on"), settings.openPlaylistOn.label, "setting_open_on") {
             scope.launch { graph.settings.update { it.copy(openPlaylistOn = OpenOn.entries.after(it.openPlaylistOn)) } }
         }
-        Heading(t("Guide"))
-        ToggleRow(t("Match guides more loosely"), settings.looseGuideMatch, {
-            val on = !settings.looseGuideMatch
-            scope.launch { graph.settings.update { it.copy(looseGuideMatch = on) }; graph.playlists.relinkGuides(on, settings.guideIdOnly) }
-        }, tag = "setting_loose_guide", caption = t("More channels find their guide: \"&\" counts as \"and\", long names one letter apart match, and a channel without a guide takes its other copy's. Hold OK on a channel → Assign guide to fix one."))
-        ToggleRow(t("Match guides by channel id only"), settings.guideIdOnly, {
-            val on = !settings.guideIdOnly
-            scope.launch { graph.settings.update { it.copy(guideIdOnly = on) }; graph.playlists.relinkGuides(settings.looseGuideMatch, on) }
-        }, tag = "setting_guide_id_only", caption = t("For a guide made for your list: a channel gets a guide only when its tvg-id is the guide's channel id, never by its name."))
+        ToggleRow(t("Number every group 1, 2, 3…"), settings.numberEachGroup, { scope.launch { graph.settings.update { it.copy(numberEachGroup = !it.numberEachGroup) } } }, tag = "setting_number_each_group", caption = t("Each group counts its channels from 1, and the number keys pick from the group you are in. All channels keeps the playlist's numbers."))
+        ToggleRow(t("Give a channel's repeats one number"), settings.oneNumberForRepeats, { scope.launch { graph.settings.update { it.copy(oneNumberForRepeats = !it.oneNumberForRepeats) } } }, tag = "setting_one_number_repeats")
         // Favorites (Reddit, r/Dayi Player): their own sort, and numbers 1, 2, 3… for the remote's number keys.
         Heading(t("Favorites"))
         ValueRow(t("Sort favorites"), settings.favoritesSort.label, "setting_favorites_sort") {
             scope.launch { graph.settings.update { it.copy(favoritesSort = listOf(ChannelSort.MANUAL, ChannelSort.NAME, ChannelSort.NUMBER).after(it.favoritesSort)) } }
         }
         ToggleRow(t("Number favorites 1, 2, 3…"), settings.numberFavorites, { scope.launch { graph.settings.update { it.copy(numberFavorites = !it.numberFavorites) } } }, tag = "setting_number_favorites", caption = t("In Favorites the list counts from 1, and the number keys pick from it."))
-        Heading(t("Updates"))
-        ValueRow(t("Update playlists"), settings.playlistUpdate.label, "setting_playlist_update") {
-            val next = app.dayiplayer.data.PlaylistUpdate.entries.after(settings.playlistUpdate)
-            scope.launch { graph.settings.update { it.copy(playlistUpdate = next) } }
-            graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, settings.updateIntervalHours, next.hours) }
-        }
-        ToggleRow(t("Don't load hidden groups"), settings.skipHiddenGroups, {
-            scope.launch {
-                graph.settings.update { it.copy(skipHiddenGroups = !it.skipHiddenGroups) }
-                graph.appScope.launch { graph.playlists.syncAll() } // the change shows after a reload
-            }
-        }, tag = "setting_skip_hidden")
-        ToggleRow(t("Update a playlist when switching to it"), settings.updateOnSwitch, { scope.launch { graph.settings.update { it.copy(updateOnSwitch = !it.updateOnSwitch) } } }, tag = "setting_update_on_switch", caption = t("Hidden groups are left out when a playlist loads, guide included: much faster with very big playlists. Showing a group again reloads the playlist."))
     }
 }
 
@@ -1625,6 +1323,7 @@ private fun GuideSection() {
     val scope = rememberCoroutineScope()
     val sources by graph.playlists.epgSources.collectAsStateWithLifecycle(emptyList())
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     var url by remember { mutableStateOf("") }
     // The update runs app-wide: coming back to Settings shows it going on instead of offering another (GitHub #44).
     val guide by graph.playlists.guideProgress.collectAsStateWithLifecycle()
@@ -1656,6 +1355,7 @@ private fun GuideSection() {
                 else s.url.split(',').map { it.trim() }.filter { it.isNotEmpty() }.let { links ->
                     XtreamUrls.redact(links.firstOrNull() ?: s.url) + if (links.size > 1) "  +${links.size - 1}" else ""
                 } + "\n" + updated,
+                captionInRow = true,
             )
             s.lastError?.let { InfoRow(t(it), color = Tokens.Danger) } // known errors are translated
             // A guide in the wrong time zone: move all its programmes by an hour at a time.
@@ -1714,20 +1414,51 @@ private fun GuideSection() {
                 }
             }
         }
+        Heading(t("Match channels with their guide"))
+        ToggleRow(t("Match guides more loosely"), settings.looseGuideMatch, {
+            val on = !settings.looseGuideMatch
+            scope.launch { graph.settings.update { it.copy(looseGuideMatch = on) }; graph.playlists.relinkGuides(on, settings.guideIdOnly) }
+        }, tag = "setting_loose_guide", caption = t("More channels find their guide: \"&\" counts as \"and\", long names one letter apart match, and a channel without a guide takes its other copy's. Hold OK on a channel → Assign guide to fix one."))
+        ToggleRow(t("Match guides by channel id only"), settings.guideIdOnly, {
+            val on = !settings.guideIdOnly
+            scope.launch { graph.settings.update { it.copy(guideIdOnly = on) }; graph.playlists.relinkGuides(settings.looseGuideMatch, on) }
+        }, tag = "setting_guide_id_only", caption = t("For a guide made for your list: a channel gets a guide only when its tvg-id is the guide's channel id, never by its name."))
         Heading(t("Updates"))
         val context = androidx.compose.ui.platform.LocalContext.current
+        ToggleRow(t("Update the guide when Dayi Player starts"), settings.updateOnStart, { scope.launch { graph.settings.update { it.copy(updateOnStart = !it.updateOnStart) } } }, tag = "setting_update_on_start")
+        ValueRow(t("Update the guide every"), tf("%d hours", settings.updateIntervalHours), "setting_update_interval") {
+            val next = app.dayiplayer.data.GUIDE_UPDATE_HOURS.let { o -> o.firstOrNull { it > settings.updateIntervalHours } ?: o.first() }
+            scope.launch { graph.settings.update { it.copy(updateIntervalHours = next) } }
+            graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, next, settings.playlistUpdate.hours) }
+        }
         ValueRow(t("Keep past programmes for"), if (settings.epgPastDays == 1) "1 day" else "${settings.epgPastDays} days", "setting_epg_past_days") {
             scope.launch { graph.settings.update { it.copy(epgPastDays = listOf(1, 2, 3, 7).after(it.epgPastDays)) } }
         }
         ToggleRow(t("Programme descriptions"), settings.guideDescriptions, { scope.launch { graph.settings.update { it.copy(guideDescriptions = !it.guideDescriptions) } } }, tag = "setting_guide_descriptions", caption = t("Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update."))
-        ValueRow(t("Reminders come before the start"), tf("%d min", settings.reminderLeadMinutes), "setting_reminder_lead") {
-            scope.launch { graph.settings.update { it.copy(reminderLeadMinutes = listOf(1, 2, 5, 10, 15).after(it.reminderLeadMinutes)) } }
+        Heading(t("How the guide looks"))
+        // Reddit (dberthia): the guide's text apart from the rest of the app.
+        ValueRow(t("TV guide font size"), settings.guideFontSize?.label ?: t("Same as the app"), "setting_guide_font_size") {
+            update { it.copy(guideFontSize = app.dayiplayer.ui.guide.nextGuideFontSize(it.guideFontSize)) }
+        }
+        ToggleRow(t("TV guide over the full-screen video"), settings.guideOverlay, { update { it.copy(guideOverlay = !it.guideOverlay) } }, tag = "setting_guide_overlay")
+        if (!settings.guideOverlay) ToggleRow(t("Smaller video preview in the TV guide"), settings.guideSmallPreview, { update { it.copy(guideSmallPreview = !it.guideSmallPreview) } }, tag = "setting_guide_small_preview")
+        ToggleRow(t("Two-line programme titles in the guide"), settings.twoLineTitles, { update { it.copy(twoLineTitles = !it.twoLineTitles) } }, tag = "setting_two_line_titles")
+        ToggleRow(
+            t("Colour shows by genre"), settings.genreColours, { update { it.copy(genreColours = !it.genreColours) } }, tag = "setting_genre_colours",
+            caption = t("Movies purple, series pink, sports orange, news blue, kids yellow, documentaries teal. Not every guide says the genre."),
+        )
+        ValueRow(t("Highlight in the TV guide"), settings.guideHighlight.label, "setting_guide_highlight") {
+            update { it.copy(guideHighlight = GuideHighlight.entries.after(it.guideHighlight)) }
         }
         // GitHub #89 (trmdi): phones and tablets choose how much time the guide shows; less time, wider tiles.
         if (app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV) {
             ValueRow(t("Time shown in the guide"), tf("%d min", settings.phoneGuideMinutes), "setting_phone_guide_minutes") {
                 scope.launch { graph.settings.update { it.copy(phoneGuideMinutes = app.dayiplayer.ui.phone.nextPhoneGuideMinutes(it.phoneGuideMinutes)) } }
             }
+        }
+        Heading(t("Reminders"))
+        ValueRow(t("Reminders come before the start"), tf("%d min", settings.reminderLeadMinutes), "setting_reminder_lead") {
+            scope.launch { graph.settings.update { it.copy(reminderLeadMinutes = listOf(1, 2, 5, 10, 15).after(it.reminderLeadMinutes)) } }
         }
         // GitHub #94: a reminder nobody answers switches to its channel when the programme starts.
         ToggleRow(t("Switch to the channel when it starts"), settings.reminderAutoSwitch, { scope.launch { graph.settings.update { it.copy(reminderAutoSwitch = !it.reminderAutoSwitch) } } }, tag = "setting_reminder_auto_switch")
@@ -1745,12 +1476,6 @@ private fun GuideSection() {
                     scope.launch { app.dayiplayer.data.Reminders.cancel(context, graph.settings, r) }
                 }, tag = "reminder_row_${r.startMs}")
             }
-        }
-        ToggleRow(t("Update the guide when Dayi Player starts"), settings.updateOnStart, { scope.launch { graph.settings.update { it.copy(updateOnStart = !it.updateOnStart) } } }, tag = "setting_update_on_start")
-        ValueRow(t("Update the guide every"), tf("%d hours", settings.updateIntervalHours), "setting_update_interval") {
-            val next = app.dayiplayer.data.GUIDE_UPDATE_HOURS.let { o -> o.firstOrNull { it > settings.updateIntervalHours } ?: o.first() }
-            scope.launch { graph.settings.update { it.copy(updateIntervalHours = next) } }
-            graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, next, settings.playlistUpdate.hours) }
         }
     }
 }
@@ -1803,37 +1528,74 @@ private fun SportsSection() {
     }
 }
 
+/** Viewing → Player: the picture, loading, and what happens when a channel fails. */
 @Composable
-private fun PlayerSection() {
+private fun PlayerPage() {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
-        // Discussion #83: related options together, the rarely needed ones folded away (Advanced, at the end).
+        ToggleRow(t("Always highest quality"), settings.highestQuality, { update { it.copy(highestQuality = !it.highestQuality) } }, tag = "setting_highest_quality", caption = t("Off: automatic — the quality follows your connection."))
         val label = settings.bufferPreset.label
         ValueRow(t("Buffer size"), label, "setting_buffer", caption = t("A bigger buffer helps if channels often pause to load; a smaller one changes channels faster on a good connection.")) {
             update { it.copy(bufferPreset = nextPreset(it.bufferPreset)) }
-        }
-        ToggleRow(t("Always highest quality"), settings.highestQuality, { update { it.copy(highestQuality = !it.highestQuality) } }, tag = "setting_highest_quality", caption = t("Off: automatic — the quality follows your connection."))
-        ToggleRow(t("Black screen while switching channels"), settings.blackOnSwitch, { update { it.copy(blackOnSwitch = !it.blackOnSwitch) } }, tag = "setting_black")
-        // Released builds have no libVLC: ExoPlayer is the only engine, so there is nothing to choose.
-        if (app.dayiplayer.BuildConfig.VLC) {
-            ValueRow(t("Player engine"), when (settings.playerEngine) {
-                PlayerEngineChoice.EXOPLAYER -> t("ExoPlayer")
-                PlayerEngineChoice.AUTO -> t("Automatic (ExoPlayer, then VLC)")
-                PlayerEngineChoice.VLC -> t("VLC")
-            }, "setting_player_engine") {
-                update { it.copy(playerEngine = PlayerEngineChoice.entries.after(it.playerEngine)) }
-            }
-            Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list."))
         }
         // Reddit (azione1992): another player restarts a stream stuck loading after 5–30 s, the viewer's choice.
         ValueRow(t("Restart a channel stuck loading after"), tf("%d s", settings.stuckRestartSec), "setting_stuck_restart") {
             update { it.copy(stuckRestartSec = listOf(5, 10, 15, 20, 30).after(it.stuckRestartSec)) }
         }
-        Heading(t("Picture and sound"))
+        ToggleRow(t("Black screen while switching channels"), settings.blackOnSwitch, { update { it.copy(blackOnSwitch = !it.blackOnSwitch) } }, tag = "setting_black")
+        ValueRow(t("Display mode"), settings.displayMode.label, "setting_display_mode") { update { it.copy(displayMode = DisplayMode.entries.after(it.displayMode)) } }
+        ValueRow(t("Zoom"), "${settings.zoomPercent}%", "setting_zoom") { update { it.copy(zoomPercent = listOf(100, 110, 120, 130, 140, 150).after(it.zoomPercent)) } }
         ToggleRow(t("Match TV refresh rate to video"), settings.matchRefreshRate, { update { it.copy(matchRefreshRate = !it.matchRefreshRate) } }, tag = "setting_afr", caption = t("Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches."))
+        Heading(t("When a channel can't play"))
+        ToggleRow(t("Play from another playlist when a channel can't play"), settings.failoverToOtherPlaylists, { update { it.copy(failoverToOtherPlaylists = !it.failoverToOtherPlaylists) } }, tag = "setting_failover")
+        ToggleRow(t("Play a channel's repeats as its sources"), settings.repeatsAsSources, { update { it.copy(repeatsAsSources = !it.repeatsAsSources) } }, tag = "setting_repeats_as_sources", caption = t("Multi-source lists (one channel listed with several links) show one row; the player's Sources option picks a link."))
+        // Only with repeats as sources: the player looks up a channel's other links then.
+        if (settings.repeatsAsSources) {
+            ToggleRow(t("Try the channel's other sources in the same list"), settings.failoverWithinPlaylist, { update { it.copy(failoverWithinPlaylist = !it.failoverWithinPlaylist) } }, tag = "setting_failover_siblings", caption = t("Multi-source lists (one channel listed with several links) play the next link when one fails."))
+        }
+        Heading(t("More"))
+        // Reddit (dberthia): more Multi-view layouts; four equal, one big and three small, or two side by side.
+        val multiLayout = when { settings.multiViewTwo -> t("Two pictures side by side"); settings.multiViewBig -> t("One big picture and three small"); else -> t("Four equal pictures") }
+        ValueRow(t("Multi-view"), multiLayout, "setting_multiview_layout") {
+            update { s -> when { s.multiViewTwo -> s.copy(multiViewTwo = false, multiViewBig = false); s.multiViewBig -> s.copy(multiViewBig = false, multiViewTwo = true); else -> s.copy(multiViewBig = true) } }
+        }
+        ToggleRow(t("Picture-in-picture when Home is pressed"), settings.pipOnHome, { update { it.copy(pipOnHome = !it.pipOnHome) } }, tag = "setting_pip_home")
+        // Phones and tablets only: on TVs it would lag and fail.
+        if (app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV) {
+            val bgContext = androidx.compose.ui.platform.LocalContext.current
+            // Android 13+: the notification with play/pause and stop needs this permission.
+            val askNotifications = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+            ToggleRow(t("Keep playing in the background"), settings.backgroundPlayback, {
+                val turningOn = !settings.backgroundPlayback
+                update { it.copy(backgroundPlayback = !it.backgroundPlayback) }
+                if (turningOn && android.os.Build.VERSION.SDK_INT >= 33 &&
+                    bgContext.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                ) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }, tag = "setting_background_playback", caption = t("Leaving Dayi Player or turning the screen off keeps the sound playing, with play/pause in the notification."))
+        }
+        // Sofiane: channels go straight to the player picked the first time; turning this off forgets it (the next pick asks again).
+        val externalContext = androidx.compose.ui.platform.LocalContext.current
+        ToggleRow(t("Always open channels in another player"), settings.alwaysExternalPlayer, { app.dayiplayer.player.ExternalPlayer.forget(externalContext); update { it.copy(alwaysExternalPlayer = !it.alwaysExternalPlayer) } }, tag = "setting_external")
+    }
+}
+
+/** Viewing → Audio. */
+@Composable
+private fun AudioPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        ValueRow(
+            t("Audio language"),
+            settings.preferredAudioLanguage?.let { java.util.Locale.forLanguageTag(it).displayLanguage.ifBlank { it } } ?: t("Not set"),
+            "setting_audio_lang",
+        ) { if (settings.preferredAudioLanguage != null) update { it.copy(preferredAudioLanguage = null) } }
+        Caption(t("Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it."))
         ToggleRow(t("Prefer surround sound (5.1/7.1) when a channel has it"), settings.preferSurround, { update { it.copy(preferSurround = !it.preferSurround) } }, tag = "setting_surround")
         if (!app.dayiplayer.BuildConfig.LEGACY) { // the legacy build (Fire OS 5) has no 5.1 probing
             ValueRow(t("Upmix stereo to 5.1"), settings.stereoUpmixMode.label, "setting_stereo_upmix",
@@ -1855,6 +1617,110 @@ private fun PlayerSection() {
         ValueRow(t("Audio sync"), app.dayiplayer.ui.player.audioSyncLabel(settings.audioOffsetMs), "setting_audio_sync") {
             update { it.copy(audioOffsetMs = listOf(0, 50, 100, 150, 200, 300, 400, 500, -500, -400, -300, -200, -150, -100, -50).after(it.audioOffsetMs)) }
         }
+    }
+}
+
+/** Viewing → Subtitles: their look, and the AI ones. */
+@Composable
+private fun SubtitlesPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    var pickingLanguage by remember { mutableStateOf(false) }
+    SectionColumn {
+        ToggleRow(t("Subtitles on"), settings.subtitlesForAll, { update { it.copy(subtitlesForAll = !it.subtitlesForAll) } }, tag = "setting_subs_all")
+        ToggleRow(t("Subtitles on for English channels"), settings.englishSubtitles, { update { it.copy(englishSubtitles = !it.englishSubtitles) } }, tag = "setting_subs_english")
+        // The app's own subtitle look, each over the TV's caption setting (the default) and the channel's own style. libVLC draws its own.
+        if (!app.dayiplayer.BuildConfig.VLC || settings.playerEngine != PlayerEngineChoice.VLC) {
+            ValueRow(t("Subtitle size"), settings.subtitleSize.label, "setting_subtitle_size") {
+                update { it.copy(subtitleSize = app.dayiplayer.data.SubtitleSize.entries.after(it.subtitleSize)) }
+            }
+            ValueRow(t("Subtitle position"), settings.subtitlePosition.label, "setting_subtitle_position") {
+                update { it.copy(subtitlePosition = app.dayiplayer.data.SubtitlePosition.entries.after(it.subtitlePosition)) }
+            }
+            ValueRow(t("Subtitle background"), settings.subtitleBackground.label, "setting_subtitle_background", caption = t("Subtitles sent as pictures keep their own look.")) {
+                update { it.copy(subtitleBackground = app.dayiplayer.data.SubtitleBackground.entries.after(it.subtitleBackground)) }
+            }
+        }
+        val captionContext = androidx.compose.ui.platform.LocalContext.current
+        NavRow(t("Subtitle style (TV settings)"), {
+            runCatching { captionContext.startActivity(android.content.Intent(android.provider.Settings.ACTION_CAPTIONING_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }, tag = "setting_caption_style", caption = t("Subtitles use the size, colour and background chosen in the TV's caption settings."))
+        AiSubtitleRows(settings, onChooseLanguage = { pickingLanguage = true })
+    }
+    if (pickingLanguage) {
+        androidx.activity.compose.BackHandler { pickingLanguage = false }
+        app.dayiplayer.ui.player.ChoiceDialog(
+            t("Translate into"),
+            app.dayiplayer.ui.I18n.LANGUAGES.map { (tag, name) ->
+                app.dayiplayer.ui.player.Choice(name, tag == (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current)) {
+                    pickingLanguage = false
+                    update { it.copy(aiSubtitleLanguage = tag) }
+                }
+            },
+            tag = "ai_language_dialog", onDismiss = { pickingLanguage = false },
+        )
+    }
+}
+
+/** Subtitles translated or made by the viewer's AI service; without a service, one row that leads to choosing it. */
+@Composable
+private fun AiSubtitleRows(settings: AppSettings, onChooseLanguage: () -> Unit) {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val service = settings.aiService
+    Heading(t("AI assistant"))
+    if (service != app.dayiplayer.data.ai.AiService.OFF) {
+        // AI subtitles: their own switch, off until turned on (owner: "give option to on off ai subtitle").
+        ToggleRow(
+            t("Translate subtitles with AI"), settings.aiSubtitles,
+            { scope.launch { graph.settings.update { it.copy(aiSubtitles = !it.aiSubtitles) } } },
+            tag = "setting_ai_subtitles",
+            caption = t("Subtitles that are on are translated as they appear. Each new line is one short question to the AI service, so a quick, cheap model is best. Subtitles sent as pictures stay as they are."),
+        )
+        if (settings.aiSubtitles) ToggleRow(
+            t("Show the original above the translation"), settings.aiSubtitlesBilingual,
+            { scope.launch { graph.settings.update { it.copy(aiSubtitlesBilingual = !it.aiSubtitlesBilingual) } } },
+            tag = "setting_ai_subtitles_bilingual",
+        )
+        ToggleRow(
+            t("Live subtitles from the sound (test)"), settings.aiLiveSubtitles,
+            { scope.launch { graph.settings.update { it.copy(aiLiveSubtitles = !it.aiLiveSubtitles) } } },
+            tag = "setting_ai_live_subtitles",
+            caption = t("Turns what's said into subtitles, a few seconds behind the speech. While it's on, the channel's sound goes to the AI service's speech-to-text (OpenAI, Groq, or another that offers it; Claude has none)."),
+        )
+        if (settings.aiLiveSubtitles) {
+            if (service.isClaude) InfoRow(t("Claude has no speech-to-text: choose OpenAI, Groq or another service for live subtitles."), color = Tokens.Danger)
+            else {
+                var speech by remember(settings.aiSpeechModel) { mutableStateOf(settings.aiSpeechModel.orEmpty()) }
+                TvTextField(
+                    t("Speech model"), speech, { v -> speech = v; scope.launch { graph.settings.update { it.copy(aiSpeechModel = v.trim().ifEmpty { null }) } } },
+                    Modifier.fillMaxWidth(), tag = "ai_speech_model", hint = app.dayiplayer.data.ai.speechModelFor(settings.copy(aiSpeechModel = null)) ?: "whisper-1",
+                )
+            }
+        }
+        if (settings.aiSubtitles) {
+            ValueRow(
+                t("Translate into"),
+                app.dayiplayer.ui.I18n.LANGUAGES.firstOrNull { it.first == (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current) }?.second ?: (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current),
+                "setting_ai_subtitle_language",
+            ) { onChooseLanguage() }
+        }
+        return
+    }
+    val open = LocalOpenSection.current
+    NavRow(t("Translate subtitles with AI"), { open(Section.AI) }, tag = "setting_ai_subtitles", caption = t("Choose an AI service first, in Settings → AI assistant."))
+}
+
+/** Viewing → Rewind, films and series. */
+@Composable
+private fun ArchivePage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
         Heading(t("Live TV and the archive"))
         ToggleRow(t("Rewind live TV"), settings.liveRewind, { update { it.copy(liveRewind = !it.liveRewind) } }, tag = "setting_live_rewind")
         if (settings.liveRewind) {
@@ -1869,86 +1735,76 @@ private fun PlayerSection() {
         }
         // GitHub #105 (Denio-7): the corner badge while the archive plays can go.
         ToggleRow(t("Show \"Catch-up\" in the corner while the archive plays"), settings.catchupBadge, { update { it.copy(catchupBadge = !it.catchupBadge) } }, tag = "setting_catchup_badge")
-        ToggleRow(t("Play from another playlist when a channel can't play"), settings.failoverToOtherPlaylists, { update { it.copy(failoverToOtherPlaylists = !it.failoverToOtherPlaylists) } }, tag = "setting_failover")
-        ToggleRow(t("Play a channel's repeats as its sources"), settings.repeatsAsSources, { update { it.copy(repeatsAsSources = !it.repeatsAsSources) } }, tag = "setting_repeats_as_sources", caption = t("Multi-source lists (one channel listed with several links) show one row; the player's Sources option picks a link."))
-        // Only with repeats as sources: the player looks up a channel's other links then.
-        if (settings.repeatsAsSources) {
-            ToggleRow(t("Try the channel's other sources in the same list"), settings.failoverWithinPlaylist, { update { it.copy(failoverWithinPlaylist = !it.failoverWithinPlaylist) } }, tag = "setting_failover_siblings", caption = t("Multi-source lists (one channel listed with several links) play the next link when one fails."))
-        }
+        ToggleRow(t("Try catch-up even when the playlist says nothing about it"), settings.catchupGuess, { update { it.copy(catchupGuess = !it.catchupGuess) } }, tag = "setting_catchup_guess")
         Heading(t("Films and series"))
-        ToggleRow(t("Speed button for films and episodes"), settings.filmSpeed, { update { it.copy(filmSpeed = !it.filmSpeed) } }, tag = "setting_film_speed", caption = t("Play films and episodes from 0.5× to 2×. Live channels always play at normal speed."))
         ToggleRow(t("Play the next episode automatically"), settings.autoNextEpisode, { update { it.copy(autoNextEpisode = !it.autoNextEpisode) } }, tag = "setting_auto_next")
-        Heading(t("More"))
-        // Reddit (dberthia): more Multi-view layouts; four equal, one big and three small, or two side by side.
-        val multiLayout = when { settings.multiViewTwo -> t("Two pictures side by side"); settings.multiViewBig -> t("One big picture and three small"); else -> t("Four equal pictures") }
-        ValueRow(t("Multi-view"), multiLayout, "setting_multiview_layout") {
-            update { s -> when { s.multiViewTwo -> s.copy(multiViewTwo = false, multiViewBig = false); s.multiViewBig -> s.copy(multiViewBig = false, multiViewTwo = true); else -> s.copy(multiViewBig = true) } }
+        ToggleRow(t("Speed button for films and episodes"), settings.filmSpeed, { update { it.copy(filmSpeed = !it.filmSpeed) } }, tag = "setting_film_speed", caption = t("Play films and episodes from 0.5× to 2×. Live channels always play at normal speed."))
+        ValueRow(t("Series: Recently added shows updates from"), if (settings.seriesRecentDays == 0) t("All") else tf("The last %d days", settings.seriesRecentDays), "setting_series_recent_days") {
+            scope.launch { graph.settings.update { it.copy(seriesRecentDays = listOf(0, 7, 30, 90).after(it.seriesRecentDays)) } }
         }
-        // Sofiane: channels go straight to the player picked the first time; turning this off forgets it (the next pick asks again).
-        val externalContext = androidx.compose.ui.platform.LocalContext.current
-        ToggleRow(t("Always open channels in another player"), settings.alwaysExternalPlayer, { app.dayiplayer.player.ExternalPlayer.forget(externalContext); update { it.copy(alwaysExternalPlayer = !it.alwaysExternalPlayer) } }, tag = "setting_external")
-        ToggleRow(t("Picture-in-picture when Home is pressed"), settings.pipOnHome, { update { it.copy(pipOnHome = !it.pipOnHome) } }, tag = "setting_pip_home")
-        // Swipes need a touch screen; a TV remote has none (review of PR #60).
-        if (app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV) {
-            ToggleRow(t("Brightness and volume gestures"), settings.touchSideGestures, { update { it.copy(touchSideGestures = !it.touchSideGestures) } }, tag = "setting_touch_gestures", caption = t("Phones and tablets: swipe up/down in the left quarter of the screen to change brightness and in the right quarter for volume; the middle of the screen still changes channels."))
-            // Discussion #69 (AlexYangYH): turning the phone works also with its rotation lock on.
-            ToggleRow(t("Turn with the device, even with auto-rotate off"), settings.followTilt, { update { it.copy(followTilt = !it.followTilt) } }, tag = "setting_follow_tilt", caption = t("Sideways goes fullscreen and upright brings back the list and the TV guide, whatever the rotation lock says."))
-            // GitHub #73: the clock and battery stay in view; fullscreen video still hides them.
-            ToggleRow(t("Show the status bar when the phone is upright"), settings.statusBarUpright, { update { it.copy(statusBarUpright = !it.statusBarUpright) } }, tag = "setting_status_bar")
-        }
-        // Phones and tablets only: on TVs it would lag and fail.
-        if (app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV) {
-            val bgContext = androidx.compose.ui.platform.LocalContext.current
-            // Android 13+: the notification with play/pause and stop needs this permission.
-            val askNotifications = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
-            ToggleRow(t("Keep playing in the background"), settings.backgroundPlayback, {
-                val turningOn = !settings.backgroundPlayback
-                update { it.copy(backgroundPlayback = !it.backgroundPlayback) }
-                if (turningOn && android.os.Build.VERSION.SDK_INT >= 33 &&
-                    bgContext.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
-                ) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-            }, tag = "setting_background_playback", caption = t("Leaving Dayi Player or turning the screen off keeps the sound playing, with play/pause in the notification."))
-        }
-        val captionContext = androidx.compose.ui.platform.LocalContext.current
-        NavRow(t("Subtitle style (TV settings)"), {
-            runCatching { captionContext.startActivity(android.content.Intent(android.provider.Settings.ACTION_CAPTIONING_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        }, tag = "setting_caption_style", caption = t("Subtitles use the size, colour and background chosen in the TV's caption settings."))
-        // The app's own subtitle look, each over the TV's caption setting (the default) and the channel's own style. libVLC draws its own.
-        if (!app.dayiplayer.BuildConfig.VLC || settings.playerEngine != PlayerEngineChoice.VLC) {
-            ValueRow(t("Subtitle size"), settings.subtitleSize.label, "setting_subtitle_size") {
-                update { it.copy(subtitleSize = app.dayiplayer.data.SubtitleSize.entries.after(it.subtitleSize)) }
-            }
-            ValueRow(t("Subtitle position"), settings.subtitlePosition.label, "setting_subtitle_position") {
-                update { it.copy(subtitlePosition = app.dayiplayer.data.SubtitlePosition.entries.after(it.subtitlePosition)) }
-            }
-            ValueRow(t("Subtitle background"), settings.subtitleBackground.label, "setting_subtitle_background", caption = t("Subtitles sent as pictures keep their own look.")) {
-                update { it.copy(subtitleBackground = app.dayiplayer.data.SubtitleBackground.entries.after(it.subtitleBackground)) }
-            }
-        }
-        Heading(t("For all channels"))
-        ValueRow(
-            t("Audio language"),
-            settings.preferredAudioLanguage?.let { java.util.Locale.forLanguageTag(it).displayLanguage.ifBlank { it } } ?: t("Not set"),
-            "setting_audio_lang",
-        ) { if (settings.preferredAudioLanguage != null) update { it.copy(preferredAudioLanguage = null) } }
-        Caption(t("Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it."))
-        ToggleRow(t("Subtitles on"), settings.subtitlesForAll, { update { it.copy(subtitlesForAll = !it.subtitlesForAll) } }, tag = "setting_subs_all")
-        ToggleRow(t("Subtitles on for English channels"), settings.englishSubtitles, { update { it.copy(englishSubtitles = !it.englishSubtitles) } }, tag = "setting_subs_english")
-        ValueRow(t("Display mode"), settings.displayMode.label, "setting_display_mode") { update { it.copy(displayMode = DisplayMode.entries.after(it.displayMode)) } }
-        ValueRow(t("Zoom"), "${settings.zoomPercent}%", "setting_zoom") { update { it.copy(zoomPercent = listOf(100, 110, 120, 130, 140, 150).after(it.zoomPercent)) } }
+    }
+}
+
+/** Viewing → Advanced: decoders and the connection. */
+@Composable
+private fun AdvancedPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    var ua by remember(settings.defaultUserAgent) { mutableStateOf(settings.defaultUserAgent.orEmpty()) }
+    val uaPicker = rememberUserAgentPicker(ua)
+    if (uaPicker.open) {
+        UserAgentDialog(uaPicker, ua, { ua = it })
+        return
+    }
+    SectionColumn {
         // For a channel that plays without sound or a picture that turns green: most never need these.
-        Folded(t("Advanced"), "setting_playback_advanced") {
-            ToggleRow(t("Prefer software video decoder"), settings.preferSoftwareDecoder, { update { it.copy(preferSoftwareDecoder = !it.preferSoftwareDecoder) } }, tag = "setting_software")
-            ToggleRow(t("Prefer software audio decoder"), settings.preferSoftwareAudio, { update { it.copy(preferSoftwareAudio = !it.preferSoftwareAudio) } }, tag = "setting_software_audio", caption = t("Turn on if a channel plays without sound or the sound stutters."))
-            ToggleRow(t("Tunneled playback"), settings.tunneling, { update { it.copy(tunneling = !it.tunneling) } }, tag = "setting_tunneling")
-            ToggleRow(t("Use TextureView for the video"), settings.videoTextureView, { update { it.copy(videoTextureView = !it.videoTextureView) } }, tag = "setting_texture_view", caption = t("Keeps the last picture on screen while switching (some TVs turn green without it); may cost HDR or overlays on others."))
-            ToggleRow(t("Compatible video mode"), settings.compatVideo, { update { it.copy(compatVideo = !it.compatVideo) } }, tag = "setting_compat_video", caption = t("Turn on if the picture freezes or stutters while the sound goes on (seen on Google TV Streamer): reads the stream the plain way and leaves the picture's size to the TV."))
-            ToggleRow(
-                t("Sync DVB subtitles to the picture (beta)"), settings.syncDvbSubtitles, { update { it.copy(syncDvbSubtitles = !it.syncDvbSubtitles) } }, tag = "setting_sync_dvb_subs",
-                caption = t("On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before."),
-            )
-            ToggleRow(t("Try catch-up even when the playlist says nothing about it"), settings.catchupGuess, { update { it.copy(catchupGuess = !it.catchupGuess) } }, tag = "setting_catchup_guess")
+        ToggleRow(t("Compatible video mode"), settings.compatVideo, { update { it.copy(compatVideo = !it.compatVideo) } }, tag = "setting_compat_video", caption = t("Turn on if the picture freezes or stutters while the sound goes on (seen on Google TV Streamer): reads the stream the plain way and leaves the picture's size to the TV."))
+        ToggleRow(t("Prefer software video decoder"), settings.preferSoftwareDecoder, { update { it.copy(preferSoftwareDecoder = !it.preferSoftwareDecoder) } }, tag = "setting_software")
+        ToggleRow(t("Prefer software audio decoder"), settings.preferSoftwareAudio, { update { it.copy(preferSoftwareAudio = !it.preferSoftwareAudio) } }, tag = "setting_software_audio", caption = t("Turn on if a channel plays without sound or the sound stutters."))
+        ToggleRow(t("Tunneled playback"), settings.tunneling, { update { it.copy(tunneling = !it.tunneling) } }, tag = "setting_tunneling")
+        ToggleRow(t("Use TextureView for the video"), settings.videoTextureView, { update { it.copy(videoTextureView = !it.videoTextureView) } }, tag = "setting_texture_view", caption = t("Keeps the last picture on screen while switching (some TVs turn green without it); may cost HDR or overlays on others."))
+        ToggleRow(
+            t("Sync DVB subtitles to the picture (beta)"), settings.syncDvbSubtitles, { update { it.copy(syncDvbSubtitles = !it.syncDvbSubtitles) } }, tag = "setting_sync_dvb_subs",
+            caption = t("On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before."),
+        )
+        // Released builds have no libVLC: ExoPlayer is the only engine, so there is nothing to choose.
+        if (app.dayiplayer.BuildConfig.VLC) {
+            ValueRow(t("Player engine"), when (settings.playerEngine) {
+                PlayerEngineChoice.EXOPLAYER -> t("ExoPlayer")
+                PlayerEngineChoice.AUTO -> t("Automatic (ExoPlayer, then VLC)")
+                PlayerEngineChoice.VLC -> t("VLC")
+            }, "setting_player_engine") {
+                update { it.copy(playerEngine = PlayerEngineChoice.entries.after(it.playerEngine)) }
+            }
+            Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list."))
         }
+        Heading(t("Connection"))
+        UserAgentField(uaPicker, t("Default User-Agent (optional)"), ua, { ua = it }, tag = "setting_ua", hint = t("Leave empty to use Dayi Player's"))
+        ActionButton(t("Save User-Agent"), { update { it.copy(defaultUserAgent = ua.trim().ifEmpty { null }) } })
+        var udpProxy by remember(settings.udpProxy) { mutableStateOf(settings.udpProxy.orEmpty()) }
+        app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.UDP_PROXY) { f -> f["value"]?.let { udpProxy = it; update { s -> s.copy(udpProxy = it) } } }
+        TvTextField(t("UDP proxy (optional)"), udpProxy, { udpProxy = it }, tag = "setting_udp_proxy", hint = "192.168.1.1:4022")
+        Caption(t("For udp:// and rtp:// multicast channels: the address of a udpxy proxy on your network."))
+        ActionButton(t("Save proxy"), { update { it.copy(udpProxy = udpProxy.trim().ifEmpty { null }) } }, tag = "setting_udp_proxy_save")
+    }
+}
+
+/** System → Phone: phones and tablets only. */
+@Composable
+private fun PhonePage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        // Swipes need a touch screen; a TV remote has none (review of PR #60).
+        ToggleRow(t("Brightness and volume gestures"), settings.touchSideGestures, { update { it.copy(touchSideGestures = !it.touchSideGestures) } }, tag = "setting_touch_gestures", caption = t("Phones and tablets: swipe up/down in the left quarter of the screen to change brightness and in the right quarter for volume; the middle of the screen still changes channels."))
+        // Discussion #69 (AlexYangYH): turning the phone works also with its rotation lock on.
+        ToggleRow(t("Turn with the device, even with auto-rotate off"), settings.followTilt, { update { it.copy(followTilt = !it.followTilt) } }, tag = "setting_follow_tilt", caption = t("Sideways goes fullscreen and upright brings back the list and the TV guide, whatever the rotation lock says."))
+        // GitHub #73: the clock and battery stay in view; fullscreen video still hides them.
+        ToggleRow(t("Show the status bar when the phone is upright"), settings.statusBarUpright, { update { it.copy(statusBarUpright = !it.statusBarUpright) } }, tag = "setting_status_bar")
     }
 }
 
@@ -1996,8 +1852,9 @@ private fun AppIconPicker() {
     if (picked != shown) Caption(t("The new icon appears after you leave Dayi Player."))
 }
 
+/** Appearance → Theme and colours: how the whole app looks. */
 @Composable
-private fun AppearanceSection() {
+private fun ThemePage() {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
@@ -2008,15 +1865,53 @@ private fun AppearanceSection() {
         if (themesOpen) ThemePicker(settings.theme) { picked -> update { it.withTheme(picked) } }
         ValueRow(t("Accent colour"), settings.accent.label, "setting_accent", swatch = app.dayiplayer.ui.theme.accentOf(settings.accent, settings.theme)) { update { it.copy(accent = app.dayiplayer.data.AccentColor.entries.after(it.accent)) } }
         ValueRow(t("Font size"), settings.fontSize.label, "setting_font_size") { update { it.copy(fontSize = app.dayiplayer.data.FontSize.entries.after(it.fontSize)) } }
-        // Reddit (dberthia): the guide's text apart from the rest of the app.
-        ValueRow(t("TV guide font size"), settings.guideFontSize?.label ?: t("Same as the app"), "setting_guide_font_size") {
-            update { it.copy(guideFontSize = app.dayiplayer.ui.guide.nextGuideFontSize(it.guideFontSize)) }
-        }
         ValueRow(t("Panel transparency"), "${settings.panelTransparency} %", "setting_transparency") { update { it.copy(panelTransparency = listOf(0, 20, 40, 60).after(it.panelTransparency)) } }
-        ToggleRow(t("Solid black info bar"), settings.solidInfoBar, { update { it.copy(solidInfoBar = !it.solidInfoBar) } }, tag = "setting_solid_info_bar")
         ToggleRow(t("Animations"), settings.animations, { update { it.copy(animations = !it.animations) } }, tag = "setting_animations")
         ToggleRow(t("Loading spinner"), settings.loadingSpinner, { update { it.copy(loadingSpinner = !it.loadingSpinner) } }, tag = "setting_loading_spinner", caption = t("The spinning wheel while a channel opens or changes."))
-        Heading(t("Channels"))
+        // The Play build has its own single icon (TVphile's); the picker's choices are Dayi Player's.
+        if (!BuildConfig.PLAY) {
+            // Discussion #83: set once, so folded away.
+            Folded(t("App icon"), "setting_app_icon_group") { AppIconPicker() }
+        }
+    }
+}
+
+/** Appearance → Channel list: what the list over the video shows and when it closes. */
+@Composable
+private fun ChannelListPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        ToggleRow(t("Channel list with a small video window"), settings.listPreview, { update { it.copy(listPreview = !it.listPreview) } }, tag = "setting_list_preview")
+        ToggleRow(t("Stay on the channel list after switching"), settings.stayOnList, { update { it.copy(stayOnList = !it.stayOnList) } }, tag = "setting_stay_on_list")
+        ValueRow(t("Play the channel you stop on in the list"), if (settings.autoplayDelaySec == 0) t("Off") else "after ${settings.autoplayDelaySec} s", "setting_autoplay") {
+            update { it.copy(autoplayDelaySec = listOf(0, 1, 2, 3).after(it.autoplayDelaySec)) }
+        }
+        ToggleRow(t("Show what's on in the channel list"), settings.listShowProgramme, { update { it.copy(listShowProgramme = !it.listShowProgramme) } }, tag = "setting_list_programme")
+        ToggleRow(t("Show programme descriptions"), settings.listShowDescription, { update { it.copy(listShowDescription = !it.listShowDescription) } }, tag = "setting_list_description")
+        if (LocalFormFactor.current == FormFactor.TV) {
+            ToggleRow(t("The channel's programmes beside the list"), settings.programmesBesideList, { update { it.copy(programmesBesideList = !it.programmesBesideList) } }, tag = "setting_programmes_beside_list", caption = t("Right goes to them: OK plays an aired one from the archive, the one on now, or sets a reminder for a later one."))
+            // Discussion #131 (baloo2): with both off, the Channels action shows the list alone.
+            ToggleRow(t("The channel's details beside the list"), settings.detailsBesideList, { update { it.copy(detailsBesideList = !it.detailsBesideList) } }, tag = "setting_details_beside_list", caption = t("What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens."))
+        }
+        ValueRow(
+            t("Close the channel list and options after"),
+            if (settings.panelTimeoutSec == 0) t("Never") else "${settings.panelTimeoutSec} s",
+            "setting_panel_timeout",
+        ) { update { it.copy(panelTimeoutSec = listOf(0, 10, 20, 30).after(it.panelTimeoutSec)) } }
+    }
+}
+
+/** Appearance → Logos and names: how a channel looks in the lists. */
+@Composable
+private fun LogosPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
         ToggleRow(t("Bigger channel logos"), settings.bigLogos, { update { it.copy(bigLogos = !it.bigLogos) } }, tag = "setting_big_logos")
         ValueRow(t("Logo style"), settings.logoStyle.label, "setting_logo_style") { update { it.copy(logoStyle = app.dayiplayer.data.LogoStyle.entries.after(it.logoStyle)) } }
         ToggleRow(t("Two-line channel names"), settings.twoLineNames, { update { it.copy(twoLineNames = !it.twoLineNames) } }, tag = "setting_two_line_names")
@@ -2038,17 +1933,50 @@ private fun AppearanceSection() {
         )
         if (settings.logoFolder != null) NavRow(t("Stop using the folder"), { update { it.copy(logoFolder = null) } }, tag = "setting_logo_folder_off")
         // Logos and posters load again from the provider: for pictures that changed or broke.
-        SceneryLinks(settings.sceneryUrls, settings.pixabayKey, settings.pexelsKey, settings.sceneryKeywords, settings.sceneryMedia, { m -> update { it.copy(sceneryMedia = m) } }, { k -> update { it.copy(pixabayKey = k) } }, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
-        ToggleRow(t("Background video"), settings.radioBackgroundVideo, { update { it.copy(radioBackgroundVideo = !it.radioBackgroundVideo) } }, tag = "setting_radio_background_video")
-        Caption(t("A silent scenery video behind the radio while it plays."))
-        ToggleRow(t("Album covers"), settings.radioCovers, { update { it.copy(radioCovers = !it.radioCovers) } }, tag = "setting_radio_covers")
-        Caption(t("Shows the cover of the song a radio plays. Only the song text is sent to Apple's iTunes Search."))
-        val imageContext = androidx.compose.ui.platform.LocalContext.current
         var cacheCleared by remember { mutableStateOf(false) }
         NavRow(if (cacheCleared) t("Picture cache cleared") else t("Clear picture cache"), {
-            coil3.SingletonImageLoader.get(imageContext).let { it.memoryCache?.clear(); it.diskCache?.clear() }
+            coil3.SingletonImageLoader.get(logoContext).let { it.memoryCache?.clear(); it.diskCache?.clear() }
             cacheCleared = true
         }, tag = "setting_clear_images")
+    }
+}
+
+/** Appearance → Info bar and clock. */
+@Composable
+private fun InfoBarPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        Heading(t("Info bar"))
+        val seconds = settings.bannerTimeoutMs / 1000
+        ValueRow(t("Info bar stays for"), "$seconds s", "setting_banner_timeout") { update { it.copy(bannerTimeoutMs = nextBanner(it.bannerTimeoutMs)) } }
+        ToggleRow(t("Solid black info bar"), settings.solidInfoBar, { update { it.copy(solidInfoBar = !it.solidInfoBar) } }, tag = "setting_solid_info_bar")
+        ToggleRow(t("Show video and sound details"), settings.showStreamBadges, { update { it.copy(showStreamBadges = !it.showStreamBadges) } }, tag = "setting_stream_badges", caption = t("The resolution, frame rate and sound format beside the channel's name."))
+        ToggleRow(t("Show playlist and group name in the info bar"), settings.showPlaylistAndGroup, { update { it.copy(showPlaylistAndGroup = !it.showPlaylistAndGroup) } }, tag = "setting_show_source")
+        ToggleRow(t("Show the real picture size (1920×1080) in the info bar"), settings.showPixelResolution, { update { it.copy(showPixelResolution = !it.showPixelResolution) } }, tag = "setting_pixel_resolution")
+        ToggleRow(t("Show network speed (Mb/s) while playing"), settings.showNetworkSpeed, { update { it.copy(showNetworkSpeed = !it.showNetworkSpeed) } }, tag = "setting_network_speed")
+        Heading(t("Clock"))
+        ToggleRow(t("Show clock"), settings.showClock, { update { it.copy(showClock = !it.showClock) } }, tag = "setting_show_clock")
+        ValueRow(t("Clock size"), settings.clockSize.label, "setting_clock_size") { update { it.copy(clockSize = app.dayiplayer.data.ClockSize.entries.after(it.clockSize)) } }
+        ToggleRow(t("Show the date"), settings.clockShowDate, { update { it.copy(clockShowDate = !it.clockShowDate) } }, tag = "setting_clock_date")
+        ToggleRow(t("Also show the clock on movies and series"), settings.clockOnVod, { update { it.copy(clockOnVod = !it.clockOnVod) } }, tag = "setting_clock_on_vod", caption = t("Uses the corner chosen below; the top right when it is off."))
+        ValueRow(t("Clock text colour"), settings.clockTextColor.label, "setting_clock_text_color") { update { it.copy(clockTextColor = app.dayiplayer.data.ClockTextColor.entries.after(it.clockTextColor)) } }
+        ValueRow(t("Clock background"), settings.clockBackground.label, "setting_clock_background") { update { it.copy(clockBackground = app.dayiplayer.data.ClockBackground.entries.after(it.clockBackground)) } }
+        ValueRow(t("Clock on the video"), settings.clockCorner.label, "setting_clock_corner") { update { it.copy(clockCorner = app.dayiplayer.data.ClockCorner.entries.after(it.clockCorner)) } }
+    }
+}
+
+/** Appearance → Menus and groups: the groups list, the home screen menu and the order of these pages. */
+@Composable
+private fun MenusPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        val nav = LocalNavigator.current
         Heading(t("Groups list"))
         ToggleRow(t("Show \"All channels\""), settings.showAllChannels, { update { it.copy(showAllChannels = !it.showAllChannels) } }, tag = "setting_show_all")
         // Every enabled playlist's channels in one group (with two playlists or more).
@@ -2058,106 +1986,72 @@ private fun AppearanceSection() {
         ToggleRow(t("Show \"Catch-up\": every channel with an archive"), settings.showCatchupGroup, { update { it.copy(showCatchupGroup = !it.showCatchupGroup) } }, tag = "setting_show_catchup")
         ToggleRow(t("Channel counts beside the groups"), settings.groupCounts, { update { it.copy(groupCounts = !it.groupCounts) } }, tag = "setting_group_counts")
         ToggleRow(t("Playlists as sections in the groups"), settings.playlistSections, { update { it.copy(playlistSections = !it.playlistSections) } }, tag = "setting_playlist_sections")
-        ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
         ToggleRow(t("Show Favorites only"), settings.favoritesOnly, { update { it.copy(favoritesOnly = !it.favoritesOnly) } }, tag = "setting_favorites_only", caption = t("The groups list offers only your favorites, and every playlist opens on them."))
         // Hide, show and order the playlist's groups (also in a channel's menu): where people coming from other players look.
         settings.activePlaylistId?.let { pid ->
-            val nav = LocalNavigator.current
             NavRow(t("Manage groups"), { nav.push(Screen.ManageGroups(pid)) }, tag = "setting_manage_groups")
         }
-        Heading(t("TV guide"))
-        ToggleRow(t("TV guide over the full-screen video"), settings.guideOverlay, { update { it.copy(guideOverlay = !it.guideOverlay) } }, tag = "setting_guide_overlay")
-        if (!settings.guideOverlay) ToggleRow(t("Smaller video preview in the TV guide"), settings.guideSmallPreview, { update { it.copy(guideSmallPreview = !it.guideSmallPreview) } }, tag = "setting_guide_small_preview")
-        ToggleRow(t("Two-line programme titles in the guide"), settings.twoLineTitles, { update { it.copy(twoLineTitles = !it.twoLineTitles) } }, tag = "setting_two_line_titles")
-        ToggleRow(
-            t("Colour shows by genre"), settings.genreColours, { update { it.copy(genreColours = !it.genreColours) } }, tag = "setting_genre_colours",
-            caption = t("Movies purple, series pink, sports orange, news blue, kids yellow, documentaries teal. Not every guide says the genre."),
-        )
-        ValueRow(t("Highlight in the TV guide"), settings.guideHighlight.label, "setting_guide_highlight") {
-            update { it.copy(guideHighlight = GuideHighlight.entries.after(it.guideHighlight)) }
-        }
-        Heading(t("Screens"))
-        ToggleRow(t("Channel list with a small video window"), settings.listPreview, { update { it.copy(listPreview = !it.listPreview) } }, tag = "setting_list_preview")
-        ToggleRow(t("Stay on the channel list after switching"), settings.stayOnList, { update { it.copy(stayOnList = !it.stayOnList) } }, tag = "setting_stay_on_list")
-        ValueRow(t("Play the channel you stop on in the list"), if (settings.autoplayDelaySec == 0) t("Off") else "after ${settings.autoplayDelaySec} s", "setting_autoplay") {
-            update { it.copy(autoplayDelaySec = listOf(0, 1, 2, 3).after(it.autoplayDelaySec)) }
-        }
-        ToggleRow(t("Show what's on in the channel list"), settings.listShowProgramme, { update { it.copy(listShowProgramme = !it.listShowProgramme) } }, tag = "setting_list_programme")
-        ToggleRow(t("Show programme descriptions"), settings.listShowDescription, { update { it.copy(listShowDescription = !it.listShowDescription) } }, tag = "setting_list_description")
-        if (LocalFormFactor.current == FormFactor.TV) {
-            ToggleRow(t("The channel's programmes beside the list"), settings.programmesBesideList, { update { it.copy(programmesBesideList = !it.programmesBesideList) } }, tag = "setting_programmes_beside_list", caption = t("Right goes to them: OK plays an aired one from the archive, the one on now, or sets a reminder for a later one."))
-            // Discussion #131 (baloo2): with both off, the Channels action shows the list alone.
-            ToggleRow(t("The channel's details beside the list"), settings.detailsBesideList, { update { it.copy(detailsBesideList = !it.detailsBesideList) } }, tag = "setting_details_beside_list", caption = t("What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens."))
-        }
-        ValueRow(
-            t("Close the channel list and options after"),
-            if (settings.panelTimeoutSec == 0) t("Never") else "${settings.panelTimeoutSec} s",
-            "setting_panel_timeout",
-        ) { update { it.copy(panelTimeoutSec = listOf(0, 10, 20, 30).after(it.panelTimeoutSec)) } }
-        Heading(t("Search"))
-        ToggleRow(t("Favorites first in search"), settings.searchFavoritesFirst, { update { it.copy(searchFavoritesFirst = !it.searchFavoritesFirst) } }, tag = "setting_search_favorites_first")
-        ToggleRow(t("Remember recent searches"), settings.searchHistoryOn, {
-            update { it.copy(searchHistoryOn = !it.searchHistoryOn, recentSearches = if (it.searchHistoryOn) emptyList() else it.recentSearches) }
-        }, tag = "setting_search_history")
-        ToggleRow(t("Movies and series in search"), settings.searchLibrary, { update { it.copy(searchLibrary = !it.searchLibrary) } }, tag = "setting_search_library")
-        ToggleRow(
-            t("Also search descriptions, cast and directors"), settings.searchDetails, { update { it.copy(searchDetails = !it.searchDetails) } }, tag = "setting_search_details",
-            caption = t("Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides."),
-        )
-        ToggleRow(t("Remember watched programmes"), settings.programmeHistoryOn, {
-            update { it.copy(programmeHistoryOn = !it.programmeHistoryOn, programmeHistory = if (it.programmeHistoryOn) emptyList() else it.programmeHistory) }
-        }, tag = "setting_programme_history", caption = t("Search shows the programmes you watched lately; OK plays one again from catch-up when the channel has it."))
-        Heading(t("Info bar"))
-        ToggleRow(t("Show video and sound details"), settings.showStreamBadges, { update { it.copy(showStreamBadges = !it.showStreamBadges) } }, tag = "setting_stream_badges", caption = t("The resolution, frame rate and sound format beside the channel's name."))
-        ToggleRow(t("Show playlist and group name in the info bar"), settings.showPlaylistAndGroup, { update { it.copy(showPlaylistAndGroup = !it.showPlaylistAndGroup) } }, tag = "setting_show_source")
-        val seconds = settings.bannerTimeoutMs / 1000
-        ValueRow(t("Info bar stays for"), "$seconds s", "setting_banner_timeout") { update { it.copy(bannerTimeoutMs = nextBanner(it.bannerTimeoutMs)) } }
-        ToggleRow(t("Show clock"), settings.showClock, { update { it.copy(showClock = !it.showClock) } })
-        ToggleRow(t("Show the real picture size (1920×1080) in the info bar"), settings.showPixelResolution, { update { it.copy(showPixelResolution = !it.showPixelResolution) } }, tag = "setting_pixel_resolution")
-        ToggleRow(t("Show network speed (Mb/s) while playing"), settings.showNetworkSpeed, { update { it.copy(showNetworkSpeed = !it.showNetworkSpeed) } }, tag = "setting_network_speed")
-        Folded(t("Clock"), "setting_clock_group") {
-            ValueRow(t("Clock size"), settings.clockSize.label, "setting_clock_size") { update { it.copy(clockSize = app.dayiplayer.data.ClockSize.entries.after(it.clockSize)) } }
-            ToggleRow(t("Show the date"), settings.clockShowDate, { update { it.copy(clockShowDate = !it.clockShowDate) } }, tag = "setting_clock_date")
-            ToggleRow(t("Also show the clock on movies and series"), settings.clockOnVod, { update { it.copy(clockOnVod = !it.clockOnVod) } }, tag = "setting_clock_on_vod", caption = t("Uses the corner chosen below; the top right when it is off."))
-            ValueRow(t("Clock text colour"), settings.clockTextColor.label, "setting_clock_text_color") { update { it.copy(clockTextColor = app.dayiplayer.data.ClockTextColor.entries.after(it.clockTextColor)) } }
-            ValueRow(t("Clock background"), settings.clockBackground.label, "setting_clock_background") { update { it.copy(clockBackground = app.dayiplayer.data.ClockBackground.entries.after(it.clockBackground)) } }
-            ValueRow(t("Clock on the video"), settings.clockCorner.label, "setting_clock_corner") { update { it.copy(clockCorner = app.dayiplayer.data.ClockCorner.entries.after(it.clockCorner)) } }
-        }
-        val orderNav = LocalNavigator.current
-        ActionButton(t("Order of the settings menu"), { orderNav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
-        ActionButton(t("Order of the home screen menu"), { orderNav.push(Screen.RailOrder) }, tag = "setting_order_rail")
-        // The Play build has its own single icon (TVphile's); the picker's choices are Dayi Player's.
-        if (!BuildConfig.PLAY) {
-            // Discussion #83: set once, so folded away.
-            Folded(t("App icon"), "setting_app_icon_group") { AppIconPicker() }
-        }
+        Heading(t("Menu"))
+        ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
+        NavRow(t("Order of the home screen menu"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
+        NavRow(t("Order of the settings menu"), { nav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
     }
 }
 
 private fun nextBanner(ms: Int): Int = listOf(3_000, 4_000, 6_000, 8_000).let { list -> list[(list.indexOf(ms).coerceAtLeast(0) + 1) % list.size] }
 
+/** System → Search and history. */
 @Composable
-private fun OtherSection() {
+private fun SearchPage() {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
-    var done by remember { mutableStateOf(false) }
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
-        BackupRows()
-        Heading(t("Recent channels"))
+        Heading(t("Search"))
+        ToggleRow(t("Favorites first in search"), settings.searchFavoritesFirst, { update { it.copy(searchFavoritesFirst = !it.searchFavoritesFirst) } }, tag = "setting_search_favorites_first")
+        ToggleRow(t("Movies and series in search"), settings.searchLibrary, { update { it.copy(searchLibrary = !it.searchLibrary) } }, tag = "setting_search_library")
+        ToggleRow(
+            t("Also search descriptions, cast and directors"), settings.searchDetails, { update { it.copy(searchDetails = !it.searchDetails) } }, tag = "setting_search_details",
+            caption = t("Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides."),
+        )
+        ToggleRow(t("Remember recent searches"), settings.searchHistoryOn, {
+            update { it.copy(searchHistoryOn = !it.searchHistoryOn, recentSearches = if (it.searchHistoryOn) emptyList() else it.recentSearches) }
+        }, tag = "setting_search_history")
+        Heading(t("History"))
+        ToggleRow(t("Remember watched programmes"), settings.programmeHistoryOn, {
+            update { it.copy(programmeHistoryOn = !it.programmeHistoryOn, programmeHistory = if (it.programmeHistoryOn) emptyList() else it.programmeHistory) }
+        }, tag = "setting_programme_history", caption = t("Search shows the programmes you watched lately; OK plays one again from catch-up when the channel has it."))
         ValueRow(t("Channels to keep"), "${settings.recentCount}", "setting_recent_count") {
             scope.launch { graph.settings.update { it.copy(recentCount = listOf(20, 50, 100).after(it.recentCount)) } }
         }
         ValueRow(t("Add a channel after watching for"), "${settings.recentDelaySec} s", "setting_recent_delay") {
             scope.launch { graph.settings.update { it.copy(recentDelaySec = listOf(3, 5, 10, 30).after(it.recentDelaySec)) } }
         }
-        Heading(t("Movies & Series"))
-        ValueRow(t("Series: Recently added shows updates from"), if (settings.seriesRecentDays == 0) t("All") else tf("The last %d days", settings.seriesRecentDays), "setting_series_recent_days") {
-            scope.launch { graph.settings.update { it.copy(seriesRecentDays = listOf(0, 7, 30, 90).after(it.seriesRecentDays)) } }
-        }
+        var done by remember { mutableStateOf(false) }
         NavRow(if (done) t("History cleared") else t("Clear history"), {
             settings.activePlaylistId?.let { pid -> scope.launch { graph.playlists.clearHistory(pid); done = true } }
         }, tag = "clear_history")
+    }
+}
+
+/** System → Backup. */
+@Composable
+private fun BackupPage() = SectionColumn { BackupRows() }
+
+/** Content → Radio. */
+@Composable
+private fun RadioPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        ToggleRow(t("Background video"), settings.radioBackgroundVideo, { update { it.copy(radioBackgroundVideo = !it.radioBackgroundVideo) } }, tag = "setting_radio_background_video")
+        Caption(t("A silent scenery video behind the radio while it plays."))
+        ToggleRow(t("Album covers"), settings.radioCovers, { update { it.copy(radioCovers = !it.radioCovers) } }, tag = "setting_radio_covers")
+        Caption(t("Shows the cover of the song a radio plays. Only the song text is sent to Apple's iTunes Search."))
+        SceneryLinks(settings.sceneryUrls, settings.pixabayKey, settings.pexelsKey, settings.sceneryKeywords, settings.sceneryMedia, { m -> update { it.copy(sceneryMedia = m) } }, { k -> update { it.copy(pixabayKey = k) } }, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
     }
 }
 
@@ -2335,7 +2229,7 @@ private fun UpdateRows() {
                     else -> t("You have the latest version")
                 }
             }
-        }, tag = "about_check_updates", caption = result)
+        }, tag = "about_check_updates", caption = result, captionInRow = true)
     ToggleRow(t("Check for updates automatically"), settings.checkUpdates, { scope.launch { graph.settings.update { it.copy(checkUpdates = !it.checkUpdates) } } }, tag = "setting_check_updates")
     ToggleRow(t("Test builds"), settings.testBuilds, { scope.launch { graph.settings.update { it.copy(testBuilds = !it.testBuilds) } } }, tag = "setting_test_builds", caption = t("Early versions with the newest fixes, before the release. They can have new bugs; the next release replaces them."))
 }

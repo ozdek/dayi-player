@@ -201,7 +201,7 @@ class PlayerExtrasTest {
         rule.downUntilFocused("Settings")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
-        rule.onNodeWithTag("section_appearance").activate()
+        rule.openSettingsPage("section_theme")
         rule.waitForIdle()
         holdBack()
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("settings_screen") }
@@ -217,7 +217,7 @@ class PlayerExtrasTest {
         rule.downUntilFocused("Einstellungen")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
-        rule.waitUntil(3_000) { rule.textExists("Allgemein") && rule.textExists("Darstellung") }
+        rule.waitUntil(3_000) { rule.textExists("Design und Farben") && rule.textExists("Sprache und Start") }
     }
 
     @Test
