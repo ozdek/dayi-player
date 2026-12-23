@@ -41,8 +41,6 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 
 private const val DAY = 86_400_000L
-private val ON_AIR = Color(0xFF0F1A2E)
-
 /**
  * [channel]'s programmes, from as far back as its archive (or [pastDays] of guide) reaches to two days ahead.
  * Reloaded every five minutes of [now].
@@ -107,7 +105,7 @@ private fun ProgrammeLine(channel: ChannelEntity, p: ProgrammeEntity, now: Long,
     val replay = Catchup.available(Catchup.effectiveType(channel.catchupType, channel.catchupSource, guessCatchup), channel.catchupSource, channel.catchupDays, p.startMs, p.stopMs, now)
     Row(
         modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp)
-            .background(if (selected) Tokens.Raised else if (live) ON_AIR else Color.Transparent, Tokens.SmallShape)
+            .background(if (selected) Tokens.Raised else if (live) Tokens.OnAir else Color.Transparent, Tokens.SmallShape)
             .then(if (selected) Modifier.border(1.dp, Tokens.Selector.copy(alpha = 0.45f), Tokens.SmallShape).testTag("guide_programme_selected") else Modifier)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
