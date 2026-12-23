@@ -91,7 +91,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     var genre by rememberSaveable { mutableStateOf(onlyGenre) }
     val categories by remember(pid, series) { if (series) graph.db.vod().seriesCategories(pid) else graph.db.vod().movieCategories(pid) }
         .collectAsStateWithLifecycle(emptyList())
-    val genres = if (series) seriesGenres(pid) else emptyList()
+    val genres = libraryGenres(pid, series)
     val sortNames = listOf(t("As listed"), t("Newest"), t("A–Z"), t("Rating"))
     val first = remember { FocusRequester() }
     // The poster opened from here: coming back from its page, the focus returns to it (not to the first chip).
@@ -137,7 +137,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                     }
                 }
             }
-            if (series && genres.isNotEmpty()) {
+            if (genres.isNotEmpty()) {
                 // A genre picked on the Series page: its chip in view.
                 val genreChips = rememberLazyListState()
                 LaunchedEffect(Unit) { onlyGenre?.let { genreChips.scrollToItem(1 + genres.indexOf(it).coerceAtLeast(0)) } }
@@ -161,11 +161,11 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     }
 }
 
-/** The series genres of a playlist, most common first ("Drama, Crime" counts for both). */
+/** The film or series genres of a playlist, most common first ("Drama, Crime" counts for both). */
 @Composable
-internal fun seriesGenres(pid: Long): List<String> {
+internal fun libraryGenres(pid: Long, series: Boolean): List<String> {
     val graph = LocalGraph.current
-    val values by remember(pid) { graph.db.vod().seriesGenreValues(pid) }.collectAsStateWithLifecycle(emptyList())
+    val values by remember(pid, series) { if (series) graph.db.vod().seriesGenreValues(pid) else graph.db.vod().movieGenreValues(pid) }.collectAsStateWithLifecycle(emptyList())
     return remember(values) {
         values.flatMap { it.split(',', '/', '|') }.map { it.trim() }.filter { it.isNotEmpty() }
             .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(20).map { it.key }
@@ -184,7 +184,7 @@ internal fun LibraryGrid(
     val nav = LocalNavigator.current
     val tv = LocalFormFactor.current == FormFactor.TV
     val phone = LocalFormFactor.current == FormFactor.PHONE
-    val movies = remember(pid, all, category, search, sort) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().movies(pid, all, category, SearchText.glob(search), sort) }.flow }.collectAsLazyPagingItems()
+    val movies = remember(pid, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().movies(pid, all, category, SearchText.glob(search), sort, genre) }.flow }.collectAsLazyPagingItems()
     val shows = remember(pid, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().series(pid, all, category, SearchText.glob(search), sort, genre) }.flow }.collectAsLazyPagingItems()
     val newEpisodes by remember(pid) { graph.db.vod().seriesWithNewEpisodes(pid) }.collectAsStateWithLifecycle(emptyList())
     // The highlighted poster (a film or a series) and the films' details, fetched once each.

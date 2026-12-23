@@ -10,10 +10,10 @@ import androidx.room.RoomDatabase
         PlaylistEntity::class, ChannelEntity::class, ChannelFts::class, FavoriteEntity::class,
         HistoryEntity::class, EpgSourceEntity::class, EpgChannelEntity::class, ProgrammeEntity::class,
         GroupPrefEntity::class, CustomGroupEntity::class, CustomGroupMemberEntity::class,
-        MovieEntity::class, SeriesEntity::class, WatchProgressEntity::class, RecordingEntity::class,
+        MovieEntity::class, FilmGenreEntity::class, SeriesEntity::class, WatchProgressEntity::class, RecordingEntity::class,
         VodMarkEntity::class, TitlePrefEntity::class, MetaCacheEntity::class, ProfileEntity::class, KidsGroupEntity::class,
     ],
-    version = 12,
+    version = 13,
     exportSchema = true,
 )
 abstract class DayiPlayerDatabase : RoomDatabase() {

@@ -14,6 +14,8 @@ data class XtreamMovie(
     val addedAt: Long?,
     /** The provider marks it for adults (is_adult), discussion #177. */
     val adult: Boolean = false,
+    /** Few providers send it in the film list; the others only in a film's details. */
+    val genre: String? = null,
 )
 
 data class XtreamSeries(
@@ -79,8 +81,10 @@ object XtreamVodJson {
         var ext: String? = null
         var added: Long? = null
         var adult = false
+        var genre: String? = null
         while (r.hasNext()) {
             when (r.nextName()) {
+                "genre" -> genre = scalar(r)?.trim()?.ifEmpty { null }
                 "stream_id" -> id = scalar(r)?.toLongValue()
                 "is_adult" -> adult = yes(scalar(r))
                 "name" -> name = scalar(r)?.trim()
@@ -93,7 +97,7 @@ object XtreamVodJson {
             }
         }
         val streamId = id ?: return@eachObject false
-        onMovie(XtreamMovie(streamId, name?.ifEmpty { null } ?: "Film $streamId", poster, cat, rating, ext ?: "mp4", added, adult))
+        onMovie(XtreamMovie(streamId, name?.ifEmpty { null } ?: "Film $streamId", poster, cat, rating, ext ?: "mp4", added, adult, genre))
         true
     }
 

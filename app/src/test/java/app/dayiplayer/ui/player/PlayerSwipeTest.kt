@@ -1,6 +1,7 @@
 package app.dayiplayer.ui.player
 
 import android.app.Application
+import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Offset
@@ -28,6 +29,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -63,7 +65,11 @@ class PlayerSwipeTest {
                 }
             }
         }
-        rule.waitUntil(20_000) { graph.player.current.value != null }
+        // Room answers on its own threads; the rest of the start-up waits on the main looper.
+        rule.waitUntil(20_000) {
+            shadowOf(Looper.getMainLooper()).idle()
+            graph.player.current.value != null
+        }
         rule.waitForIdle()
     }
 

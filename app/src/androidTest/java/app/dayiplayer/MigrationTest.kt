@@ -20,6 +20,15 @@ class MigrationTest {
     @get:Rule
     val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), DayiPlayerDatabase::class.java)
 
+    /** v13 (0.9.80): a table for films' genres. */
+    @Test
+    fun filmGenresGetATable() {
+        val v12 = "migration-v12-test.db"
+        helper.createDatabase(v12, 12).close()
+        val db = helper.runMigrationsAndValidate(v12, 13, true, Migrations.MIGRATION_12_13)
+        db.query("SELECT playlistId, streamId, genre FROM film_genre").use { c -> assertTrue(!c.moveToFirst()) }
+    }
+
     /** v12 (0.9.75): channels stay; their HD, FHD and 4K copies are not looked for yet. */
     @Test
     fun channelsGainTheirCopiesKey() {

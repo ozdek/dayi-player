@@ -194,7 +194,7 @@ class PlaylistRepository(
         edit(id) { it.copy(name = name.trim().ifEmpty { it.name }, url = url.trim(), epgUrl = epgUrl.blankToNull(), userAgent = userAgent.blankToNull()) }
         // A panel link's (get.php) films and series play with its login only. A link without one takes them away now:
         // the next library update may fail and would leave titles that cannot play.
-        if (xtreamCredentialsFromM3uUrl(url.trim()) == null) { db.vod().deleteMovies(id); db.vod().deleteSeries(id) }
+        if (xtreamCredentialsFromM3uUrl(url.trim()) == null) { db.vod().deleteMovies(id); db.vod().deleteSeries(id); db.vod().deleteFilmGenres(id) }
     }
 
     /** Names editor: saves the lists and renames the playlist's channels right away. */
@@ -485,6 +485,7 @@ class PlaylistRepository(
             }
             db.channels().deleteAll(playlistId)
             db.vod().deleteMovies(playlistId)
+            db.vod().deleteFilmGenres(playlistId)
             db.vod().deleteSeries(playlistId)
             db.vod().clearProgress(playlistId)
             db.vod().clearMarks(playlistId)

@@ -30,6 +30,9 @@ import kotlin.math.abs
 import app.dayiplayer.data.db.WatchProgressEntity
 import app.dayiplayer.data.sync.getOrThrow
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -122,12 +125,50 @@ class LibraryRepository(
             val body = http.getOrThrow(XtreamUrls.api(creds(p), "get_vod_info") + "&vod_id=$streamId", p.userAgent, "Film").use { it.body.string() }
             XtreamVodJson.movieDetails(okio.Buffer().writeUtf8(body)).also {
                 // An answer with nothing in it isn't kept: the provider may just have hiccuped.
+                it.genre?.let { genre -> db.vod().upsertFilmGenres(listOf(app.dayiplayer.data.db.FilmGenreEntity(p.id, streamId, genre))) }
                 if (it != XtreamDetails() && body.length < SERIES_INFO_MAX) db.withTransaction {
                     db.vod().cache(app.dayiplayer.data.db.MetaCacheEntity(VOD_INFO, key, body, now))
                     db.vod().dropOldFilmDetails(now - VOD_INFO_MS) // every film looked at leaves one: those of a week ago go
                 }
             }
         }.getOrDefault(XtreamDetails())
+    }
+
+    /**
+     * Asks the provider for the genres of every film that has none yet, one film at a time with [pauseMs] between, so
+     * it isn't flooded. Stops at the tenth failure in a row (it may be refusing us); the next call goes on from there.
+     * Portals give genres in their film list only, so they aren't asked.
+     */
+    suspend fun fillFilmGenres(pauseMs: Long = FILM_GENRE_PAUSE_MS) = withContext(Dispatchers.IO) {
+        for (p in db.playlists().all().filter { it.enabled && it.loadMovies && it.type != PlaylistType.STALKER }) {
+            val url = runCatching { XtreamUrls.api(creds(p), "get_vod_info") }.getOrNull() ?: continue
+            val found = ArrayList<app.dayiplayer.data.db.FilmGenreEntity>()
+            var before = Long.MAX_VALUE
+            var failures = 0
+            try {
+                while (failures < 10) {
+                    val ids = db.vod().filmsWithoutGenre(p.id, before, 50)
+                    if (ids.isEmpty()) break
+                    for (id in ids) {
+                        before = id
+                        val genre = runCatching {
+                            val body = http.getOrThrow("$url&vod_id=$id", p.userAgent, "Film").use { it.body.string() }
+                            check("\"info\"" in body) // an error page is not "no genre"
+                            XtreamVodJson.movieDetails(okio.Buffer().writeUtf8(body)).genre.orEmpty()
+                        }.getOrElse { if (it is CancellationException) throw it else null }
+                        if (genre == null) { if (++failures >= 10) break } else {
+                            failures = 0
+                            found += app.dayiplayer.data.db.FilmGenreEntity(p.id, id, genre)
+                        }
+                        // Saved some at a time: each save reloads the lists on screen.
+                        if (found.size >= 25) { db.vod().upsertFilmGenres(found.toList()); found.clear() }
+                        delay(pauseMs)
+                    }
+                }
+            } finally {
+                if (found.isNotEmpty()) withContext(NonCancellable) { db.vod().upsertFilmGenres(found.toList()) }
+            }
+        }
     }
 
     /**
@@ -464,6 +505,7 @@ class LibraryRepository(
         private const val SERIES_INFO_UNDATED_MS = 24 * 3_600_000L
         private const val SERIES_INFO_MAX = 1_000_000
         const val VOD_INFO = "xtream_vod_info"
+        private const val FILM_GENRE_PAUSE_MS = 1_500L
         private const val VOD_INFO_MS = 7 * 24 * 3_600_000L
 
         /** A title or group for adults (see [VodMarkEntity]); also the "hide them" switch, on playlist 0. */
