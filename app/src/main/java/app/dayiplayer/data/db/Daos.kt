@@ -199,6 +199,20 @@ interface ChannelDao {
     @Query("UPDATE channel SET epgOverride = 'none', epgRef = NULL, logoFallback = NULL WHERE id = :id")
     suspend fun setNoGuide(id: Long)
 
+    /** Channels whose copies were never looked for ("Show HD, FHD and 4K copies as one channel" was off when they came). */
+    @Query("SELECT id, originalName, name, groupName FROM channel WHERE playlistId = :playlistId AND mergeKey IS NULL")
+    suspend fun withoutMergeKey(playlistId: Long): List<CopyRow>
+
+    @Query("UPDATE channel SET mergeKey = :key, quality = :quality WHERE id = :id")
+    suspend fun setMergeKey(id: Long, key: String, quality: Int)
+
+    /** The visible copies of channel [id] in its group, itself too, the best first ([ChannelQuery.BEST_COPY]'s order). */
+    @Query(
+        """SELECT b.* FROM channel c JOIN channel b ON b.playlistId = c.playlistId AND b.mergeKey = c.mergeKey
+           WHERE c.id = :id AND c.mergeKey != '' AND b.hidden = 0 ORDER BY b.quality DESC, b.sortIndex, b.id""",
+    )
+    suspend fun copies(id: Long): List<ChannelEntity>
+
     @Query("SELECT id, originalName, name, renamed FROM channel WHERE playlistId = :playlistId")
     suspend fun nameRows(playlistId: Long): List<NameRow>
 

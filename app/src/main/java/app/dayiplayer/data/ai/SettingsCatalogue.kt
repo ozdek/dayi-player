@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 182 rows, 125 of them it can change. */
+/** Every Settings row the assistant knows: 183 rows, 126 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayi Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -51,6 +51,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_hide_adult", "Hide adult films and series", "Parental control", null, "The ones the provider marks for adults, and the ones whose name or group says XXX, 18+ or Adult, in every group. Providers send no age ratings, so some may still show."),
     SettingInfo("add_stalker", "Stalker portal", "Playlists", "Add another playlist", "Portal address and MAC"),
     SettingInfo("setting_plain_names", "Tidier channel names", "Playlists", "Channels", "Styled letters such as ⓋⒾⓅ or ᴿᴬᵂ become plain, symbols go, and rows like \"##### UK SPORTS #####\" that only separate the list are hidden."),
+    SettingInfo("setting_merge_qualities", "Show HD, FHD and 4K copies as one channel", "Playlists", "Channels", "Copies of a channel in the same group become one row. The best one plays, the next takes over if it fails, and the player's Sources option picks another.", Change.Switch({ it.mergeQualities }, { s, v -> s.copy(mergeQualities = v) })),
     SettingInfo("setting_channel_sort", "Sort channels", "Playlists", "Channels", null, Change.Choice(choices(ChannelSort.entries), { it.channelSort.name }, { s, v -> s.copy(channelSort = ChannelSort.valueOf(v)) })),
     SettingInfo("setting_number_each_group", "Number every group 1, 2, 3…", "Playlists", "Channels", "Each group counts its channels from 1, and the number keys pick from the group you are in. All channels keeps the playlist's numbers.", Change.Switch({ it.numberEachGroup }, { s, v -> s.copy(numberEachGroup = v) })),
     SettingInfo("setting_one_number_repeats", "Give a channel's repeats one number", "Playlists", "Channels", null, Change.Switch({ it.oneNumberForRepeats }, { s, v -> s.copy(oneNumberForRepeats = v) })),

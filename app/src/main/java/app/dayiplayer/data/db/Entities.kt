@@ -57,6 +57,7 @@ val PlaylistEntity.accountKey: String
         Index(value = ["playlistId", "groupName", "sortIndex"]),
         Index(value = ["playlistId", "sortIndex"]),
         Index(value = ["playlistId", "number"]),
+        Index(value = ["playlistId", "mergeKey"]),
     ],
 )
 data class ChannelEntity(
@@ -101,6 +102,10 @@ data class ChannelEntity(
     val ownNumber: Int? = null,
     /** Other request headers from the playlist (`#EXTHTTP`, `link|Cookie=…`), see [app.dayiplayer.core.m3u.StoredHeaders]. */
     val headers: String? = null,
+    /** Same for a channel's HD, FHD and 4K copies in its group ([app.dayiplayer.core.match.ChannelCopies]): "" for a row that has none, null while the setting never needed it. */
+    val mergeKey: String? = null,
+    /** How good the name says this copy is: 4K 4, Full HD 3, HD 2, nothing 1, SD 0. */
+    @ColumnInfo(defaultValue = "1") val quality: Int = 1,
 ) {
     /** What every request for this channel's stream sends, besides its User-Agent. */
     fun requestHeaders(): Map<String, String> =
@@ -210,6 +215,9 @@ data class CategoryRow(
 }
 
 /** Name state of a channel, for the names editor and "Restore name". */
+/** A channel whose copies were never looked for. */
+data class CopyRow(val id: Long, val originalName: String?, val name: String, val groupName: String?)
+
 data class NameRow(val id: Long, val originalName: String?, val name: String, val renamed: Boolean)
 
 /** A provider group with the viewer's choices, for the group managers. */

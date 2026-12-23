@@ -39,6 +39,7 @@ import app.dayiplayer.ui.welcome.AddPlaylistScreen
 import app.dayiplayer.ui.welcome.SyncingScreen
 import app.dayiplayer.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -160,6 +161,10 @@ fun AppRoot() {
     }
 
     BackHandler(enabled = nav.canGoBack) { nav.back() }
+    // HD, FHD and 4K copies as one channel: the copies are found when it is turned on, here or by a synced device.
+    LaunchedEffect(Unit) {
+        graph.settings.settings.map { it.mergeQualities }.distinctUntilChanged().collect { on -> if (on) graph.appScope.launch { graph.playlists.findCopies() } }
+    }
     // Sports and Radar loaded in the background once the channel has started, so they open at once (a user's request).
     LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(20_000)

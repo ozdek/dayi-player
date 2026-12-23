@@ -1457,6 +1457,7 @@ private fun PlaylistsSection() {
             val on = !settings.plainChannelNames
             scope.launch { graph.settings.update { it.copy(plainChannelNames = on) }; graph.playlists.applyPlainNames(on) }
         }, tag = "setting_plain_names", caption = t("Styled letters such as ⓋⒾⓅ or ᴿᴬᵂ become plain, symbols go, and rows like \"##### UK SPORTS #####\" that only separate the list are hidden."))
+        ToggleRow(t("Show HD, FHD and 4K copies as one channel"), settings.mergeQualities, { scope.launch { graph.settings.update { it.copy(mergeQualities = !it.mergeQualities) } } }, tag = "setting_merge_qualities", caption = t("Copies of a channel in the same group become one row. The best one plays, the next takes over if it fails, and the player's Sources option picks another."))
         ValueRow(t("Sort channels"), settings.channelSort.label, "setting_channel_sort") {
             scope.launch { graph.settings.update { it.copy(channelSort = ChannelSort.entries.after(it.channelSort)) } }
         }

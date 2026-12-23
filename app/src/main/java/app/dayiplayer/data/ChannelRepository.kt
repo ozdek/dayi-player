@@ -115,6 +115,8 @@ class ChannelRepository(
     private val sortSetting: Flow<ChannelSort> = flowOf(ChannelSort.PLAYLIST),
     /** "Play a channel's repeats as its sources" (Settings): off by default, so every list keeps its rows. */
     private val repeatsAsSources: Flow<Boolean> = flowOf(false),
+    /** "Show HD, FHD and 4K copies as one channel" (Settings, off by default). */
+    private val mergeQualities: Flow<Boolean> = flowOf(false),
     /** "Tidier channel names" (Settings, off by default). */
     private val plainNames: Flow<Boolean> = flowOf(false),
     /** Settings → Playlists → Sort favorites (Reddit, r/Dayi Player): "My order" keeps them as added or moved. */
@@ -134,11 +136,12 @@ class ChannelRepository(
     suspend fun favoriteAt(playlistId: Long, position: Int): ChannelEntity? = list(playlistId, Category.Favorites).getOrNull(position - 1)
 
     /** The channel at [place] (from 1) in [category], as listed: what a number picks where groups count from 1. */
-    suspend fun channelAt(playlistId: Long, category: Category, place: Int): ChannelEntity? = list(playlistId, category).getOrNull(place - 1)
+    suspend fun channelAt(playlistId: Long, category: Category, place: Int): ChannelEntity? =
+        orderedIds(playlistId, category).getOrNull(place - 1)?.let { db.channels().byId(it) }
 
     /** [channel]'s place (from 1) in [category]; null when it isn't listed there (opened from search, say). */
     suspend fun placeOf(playlistId: Long, category: Category, channel: ChannelEntity): Int? =
-        orderedIds(playlistId, category).indexOf(channel.id).takeIf { it >= 0 }?.plus(1)
+        indexIn(orderedIds(playlistId, category), channel).takeIf { it >= 0 }?.plus(1)
 
     suspend fun playlist(id: Long): PlaylistEntity? = db.playlists().get(id)
 
@@ -151,14 +154,14 @@ class ChannelRepository(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     fun page(playlistId: Long, category: Category, includeHidden: Boolean = false): Flow<PagingData<ChannelEntity>> =
-        combine(sortSetting.distinctUntilChanged(), favoritesSort.distinctUntilChanged(), repeatsAsSources.distinctUntilChanged()) { s, fav, fold ->
-            (if (isFavorites(category)) fav else s) to fold
+        combine(sortSetting.distinctUntilChanged(), favoritesSort.distinctUntilChanged(), repeatsAsSources.distinctUntilChanged(), mergeQualities.distinctUntilChanged()) { s, fav, fold, merge ->
+            Triple(if (isFavorites(category)) fav else s, fold, merge)
         }
-            .distinctUntilChanged().flatMapLatest { (sort, fold) ->
+            .distinctUntilChanged().flatMapLatest { (sort, fold, merge) ->
             // With the setting on the viewer browses one row per channel: repeats of the same channel (multi-source
             // lists) stay out of the list and play as its extra sources. Favorites, recents and managers keep their rows.
             val folded = fold && !includeHidden && foldsRepeats(category)
-            val query = ChannelQuery.select(playlistId, category, sort, includeHidden = includeHidden, foldRepeats = folded)
+            val query = ChannelQuery.select(playlistId, category, sort, includeHidden = includeHidden, foldRepeats = folded, mergeCopies = merge && !includeHidden && foldsRepeats(category))
             val channelsOnly = foldsRepeats(category) && sort != ChannelSort.MOST_WATCHED
             Pager(PagingConfig(pageSize = 60, prefetchDistance = 40, enablePlaceholders = true, maxSize = 600, jumpThreshold = 180)) {
                 // A history write every minute used to reload every open list (a stutter 5 s after each tune).
@@ -181,7 +184,13 @@ class ChannelRepository(
     // With the setting on, the browsing lists show one row per channel (repeats play as extra sources): zapping skips the repeats too.
     private suspend fun orderedIds(playlistId: Long, category: Category): List<Long> {
         val fold = repeatsAsSources.first() && foldsRepeats(category)
-        return db.channels().idsRaw(ChannelQuery.select(playlistId, category, sortFor(category), columns = "c.id", foldRepeats = fold))
+        return db.channels().idsRaw(ChannelQuery.select(playlistId, category, sortFor(category), columns = "c.id", foldRepeats = fold, mergeCopies = mergeQualities.first() && foldsRepeats(category)))
+    }
+
+    /** [channel]'s row in [ids], or the row of its best copy, which stands for it (a favourite HD copy plays, the list shows the 4K one). */
+    private suspend fun indexIn(ids: List<Long>, channel: ChannelEntity): Int {
+        val own = ids.indexOf(channel.id)
+        return if (own >= 0 || !mergeQualities.first()) own else db.channels().copies(channel.id).firstOrNull()?.let { ids.indexOf(it.id) } ?: -1
     }
 
     /** All channels of [category] in list order (managers and pickers). */
@@ -195,18 +204,18 @@ class ChannelRepository(
     suspend fun neighbor(playlistId: Long, category: Category, current: ChannelEntity, forward: Boolean): ChannelEntity? {
         val ids = orderedIds(playlistId, category)
         if (ids.isEmpty()) return null
-        val i = ids.indexOf(current.id)
+        val i = indexIn(ids, current)
         if (i < 0) return db.channels().byId(ids.first())
         return db.channels().byId(ids[Math.floorMod(i + if (forward) 1 else -1, ids.size)])
     }
 
     /** Index of [channel] inside [category]'s list, used to open the channel list on the playing channel. */
     suspend fun positionOf(playlistId: Long, category: Category, channel: ChannelEntity): Int =
-        orderedIds(playlistId, category).indexOf(channel.id).coerceAtLeast(0)
+        indexIn(orderedIds(playlistId, category), channel).coerceAtLeast(0)
 
     /** Is [channel] in [category]'s list? ([positionOf] says 0 for a channel that isn't.) */
     suspend fun contains(playlistId: Long, category: Category, channel: ChannelEntity): Boolean =
-        channel.id in orderedIds(playlistId, category)
+        indexIn(orderedIds(playlistId, category), channel) >= 0
 
     // ---------------------------------------------------------------- organising
 
@@ -396,8 +405,18 @@ class ChannelRepository(
             .distinctBy { it.playlist.accountKey }
     }
 
-    /** The same channel's other streams inside its own playlist (multi-source lists): list order, only rows that really match. */
+    /**
+     * The same channel's other streams inside its own playlist (multi-source lists): list order, only rows that really match.
+     * With its HD, FHD and 4K copies merged, those come first, the best on top (alone unless repeats are sources too).
+     */
     suspend fun siblingSources(channel: ChannelEntity): List<PlaylistChannel> {
+        if (!mergeQualities.first()) return matchingSources(channel)
+        val playlist = db.playlists().get(channel.playlistId) ?: return emptyList()
+        val copies = db.channels().copies(channel.id).filter { it.id != channel.id }.map { PlaylistChannel(it, playlist) }
+        return (copies + if (repeatsAsSources.first()) matchingSources(channel) else emptyList()).distinctBy { it.channel.streamUrl }
+    }
+
+    private suspend fun matchingSources(channel: ChannelEntity): List<PlaylistChannel> {
         val own = matchIds(channel)
         val ids = listOfNotNull(ChannelMatch.usable(own.tvgId), ChannelMatch.usable(own.guideId)).distinct()
         val pattern = NameNormalizer.words(own.name).takeIf { it.isNotEmpty() }?.joinToString("%", prefix = "%", postfix = "%")
@@ -504,6 +523,8 @@ class ChannelRepository(
         // "Play a channel's repeats as its sources": search folds the repeats like the browsing lists do —
         // one row per channel, the repeats staying out (they remain extra sources of the row kept here).
         if (repeatsAsSources.first()) found = found.distinctBy { it.stableKey }
+        // Copies in other qualities likewise: of those found, the best, in the first one's place.
+        if (mergeQualities.first()) found = found.groupBy { it.mergeKey?.ifEmpty { null } ?: it.id }.values.map { copies -> copies.maxBy { it.quality } }
         // shortcut: only an index that finds nothing is checked; one missing some channels isn't noticed.
         if (found.isEmpty() && containing == null && db.channels().visibleNames(playlistId).any { nameMatches(it, text) }) {
             // The index missed channels that are there (GitHub #52: a TV found nothing for "ТНТ"): it is built again.
