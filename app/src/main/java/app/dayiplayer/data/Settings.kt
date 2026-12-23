@@ -326,6 +326,8 @@ data class AppSettings(
     val lockedProfiles: Set<String> = emptySet(),
     /** Record series rules ([app.dayiplayer.data.record.SeriesRecordings.Rule.stored]). */
     val seriesRecordings: Set<String> = emptySet(),
+    /** Record by keyword: the words, one entry per rule ([app.dayiplayer.data.record.KeywordRecordings]). */
+    val recordKeywords: Set<String> = emptySet(),
     /** Probe catch-up on channels whose playlist says nothing about it (many servers keep one anyway). */
     val catchupGuess: Boolean = false,
     /** Settings open only with the PIN. */
@@ -506,6 +508,8 @@ data class AppSettings(
     val failoverWithinPlaylist: Boolean = true,
     /** A channel listed several times (multi-source lists) plays as one row, with its repeats as its sources. */
     val repeatsAsSources: Boolean = false,
+    /** Settings → Playlists: a channel's HD, FHD and 4K copies show as one, the best plays, the others are its sources. Off by default. */
+    val mergeQualities: Boolean = false,
     // --- Sports
     /** Scores and fixtures from ESPN (Settings → Sports); off = nothing is asked of it. */
     val sportsScores: Boolean = false,
@@ -513,6 +517,9 @@ data class AppSettings(
     val showSports: Boolean = true,
     /** Radar in the side menus (Reddit, WillingObscurity: some never use it); Search keeps its button. */
     val showRadar: Boolean = true,
+    /** Settings → General: the home page (what's on now, soon and tonight on the viewer's channels) in the menus, and Dayi Player opening on it. */
+    val showHome: Boolean = true,
+    val startOnHome: Boolean = false,
     /** A channel still loading after this long starts again (Reddit, azione1992: 5–30 s like another player); 20 s before. */
     val stuckRestartSec: Int = 20,
     /** The number of channels beside each group (Reddit, flchamp89: some want them gone). */
@@ -740,6 +747,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LOCKED_GROUPS] = next.lockedGroups
             p[LOCKED_PROFILES] = next.lockedProfiles
             p[SERIES_RECORDINGS] = next.seriesRecordings
+            p[RECORD_KEYWORDS] = next.recordKeywords
             p[CATCHUP_GUESS] = next.catchupGuess
             p[LOCK_SETTINGS] = next.lockSettings
             p[REMINDERS] = next.reminders
@@ -839,11 +847,14 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[AI_LIVE_SUBTITLES] = next.aiLiveSubtitles
             p.setOrRemove(AI_SPEECH_MODEL, next.aiSpeechModel)
             p[REPEATS_AS_SOURCES] = next.repeatsAsSources
+            p[MERGE_QUALITIES] = next.mergeQualities
             p[FAILOVER] = next.failoverToOtherPlaylists
             p[FAILOVER_SIBLINGS] = next.failoverWithinPlaylist
             p[SPORTS_SCORES] = next.sportsScores
             p[SHOW_SPORTS] = next.showSports
             p[SHOW_RADAR] = next.showRadar
+            p[SHOW_HOME] = next.showHome
+            p[START_ON_HOME] = next.startOnHome
             p[STUCK_RESTART] = next.stuckRestartSec
             p[GROUP_COUNTS] = next.groupCounts
             p[PLAYLIST_SECTIONS] = next.playlistSections
@@ -975,6 +986,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         lockedGroups = p[LOCKED_GROUPS] ?: emptySet(),
         lockedProfiles = p[LOCKED_PROFILES] ?: emptySet(),
         seriesRecordings = p[SERIES_RECORDINGS] ?: emptySet(),
+        recordKeywords = p[RECORD_KEYWORDS] ?: emptySet(),
         catchupGuess = p[CATCHUP_GUESS] ?: false,
         lockSettings = p[LOCK_SETTINGS] ?: false,
         reminders = p[REMINDERS] ?: emptySet(),
@@ -1076,9 +1088,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         failoverToOtherPlaylists = p[FAILOVER] ?: true,
         failoverWithinPlaylist = p[FAILOVER_SIBLINGS] ?: true,
         repeatsAsSources = p[REPEATS_AS_SOURCES] ?: false,
+        mergeQualities = p[MERGE_QUALITIES] ?: false,
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
         showRadar = p[SHOW_RADAR] ?: true,
+        showHome = p[SHOW_HOME] ?: true,
+        startOnHome = p[START_ON_HOME] ?: false,
         stuckRestartSec = p[STUCK_RESTART] ?: 20,
         groupCounts = p[GROUP_COUNTS] ?: true,
         playlistSections = p[PLAYLIST_SECTIONS] ?: true,
@@ -1211,6 +1226,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LOCKED_GROUPS = stringSetPreferencesKey("locked_groups")
         private val LOCKED_PROFILES = stringSetPreferencesKey("locked_profiles")
         private val SERIES_RECORDINGS = stringSetPreferencesKey("series_recordings")
+        private val RECORD_KEYWORDS = stringSetPreferencesKey("record_keywords")
         private val CATCHUP_GUESS = booleanPreferencesKey("catchup_guess")
         private val LOCK_SETTINGS = booleanPreferencesKey("lock_settings")
         private val REMINDERS = stringSetPreferencesKey("reminders")
@@ -1314,6 +1330,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val TOUCH_SIDE_GESTURES = booleanPreferencesKey("touch_side_gestures")
         private val FOLLOW_TILT = booleanPreferencesKey("follow_tilt")
         private val SHOW_SPORTS = booleanPreferencesKey("show_sports")
+        private val SHOW_HOME = booleanPreferencesKey("show_home")
+        private val START_ON_HOME = booleanPreferencesKey("start_on_home")
         private val SHOW_RADAR = booleanPreferencesKey("show_radar")
         private val STUCK_RESTART = intPreferencesKey("stuck_restart_sec")
         private val GROUP_COUNTS = booleanPreferencesKey("group_counts")
@@ -1333,6 +1351,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val AI_SPEECH_MODEL = stringPreferencesKey("ai_speech_model")
         private val FAILOVER = booleanPreferencesKey("failover_to_other_playlists")
         private val FAILOVER_SIBLINGS = booleanPreferencesKey("failover_within_playlist")
+        private val MERGE_QUALITIES = booleanPreferencesKey("merge_qualities")
         private val REPEATS_AS_SOURCES = booleanPreferencesKey("repeats_as_sources")
         private val SPORTS_SCORES = booleanPreferencesKey("sports_scores")
         private val SPORTS_LEAGUES = stringSetPreferencesKey("sports_leagues")

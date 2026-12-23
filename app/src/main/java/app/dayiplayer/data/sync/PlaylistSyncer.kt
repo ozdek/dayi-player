@@ -1,6 +1,7 @@
 package app.dayiplayer.data.sync
 
 import app.dayiplayer.core.m3u.M3uParser
+import app.dayiplayer.core.match.ChannelCopies
 import app.dayiplayer.core.match.NameEditor
 import app.dayiplayer.core.match.StableKeyAssigner
 import app.dayiplayer.core.xtream.XtreamCredentials
@@ -40,6 +41,8 @@ class PlaylistSyncer(
     private val looseGuideMatch: suspend () -> Boolean = { false },
     private val guideIdOnly: suspend () -> Boolean = { false },
     private val stalker: app.dayiplayer.data.stalker.StalkerPortal = app.dayiplayer.data.stalker.StalkerPortal(http),
+    /** "Show HD, FHD and 4K copies as one channel" (Settings, off by default): which rows are copies is found as they arrive. */
+    private val mergeCopies: suspend () -> Boolean = { false },
 ) {
 
     /**
@@ -68,6 +71,7 @@ class PlaylistSyncer(
             val plain = plainNames()
             writer.cleanName = { NameEditor.clean(it, prefixes, suffixes, plain) }
             writer.hideSeparators = plain
+            writer.mergeCopies = mergeCopies()
             if (skipHiddenGroups()) writer.skipGroups = db.organise().hiddenGroupNames(playlist.id).toHashSet()
             val result = when (playlist.type) {
                 PlaylistType.M3U_URL -> syncM3uUrl(playlist, writer, keepOneNumber)
@@ -320,6 +324,7 @@ class PlaylistSyncer(
         var cleanName: (String) -> String = { it }
         var skipGroups: Set<String> = emptySet()
         var hideSeparators = false
+        var mergeCopies = false
         var count = 0
             private set
 
@@ -327,6 +332,7 @@ class PlaylistSyncer(
         fun add(row: ChannelEntity) {
             if (row.groupName != null && row.groupName in skipGroups) return
             buffer += row.copy(originalName = row.name, name = cleanName(row.name), addedAt = stamp, hidden = row.hidden || (hideSeparators && NameEditor.isSeparator(row.name)))
+                .let { if (mergeCopies) it.copy(mergeKey = ChannelCopies.key(row.name, row.groupName), quality = ChannelCopies.quality(row.name)) else it }
             count++
             if (buffer.size >= BATCH) flush()
         }

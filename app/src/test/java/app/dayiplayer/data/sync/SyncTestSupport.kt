@@ -37,8 +37,8 @@ class SyncHarness {
 
     fun url(path: String) = server.url(path).toString()
 
-    fun playlistSyncer(oneNumberForRepeats: Boolean = false, plainNames: Boolean = false) =
-        PlaylistSyncer(db, http, openLocal = { File(it).inputStream() }, clock = { now }, oneNumberForRepeats = { oneNumberForRepeats }, plainNames = { plainNames })
+    fun playlistSyncer(oneNumberForRepeats: Boolean = false, plainNames: Boolean = false, mergeCopies: Boolean = false) =
+        PlaylistSyncer(db, http, openLocal = { File(it).inputStream() }, clock = { now }, oneNumberForRepeats = { oneNumberForRepeats }, plainNames = { plainNames }, mergeCopies = { mergeCopies })
     fun epgSyncer(channelOffsets: Map<String, Int> = emptyMap()) =
         EpgSyncer(db, http, newPullParser = { Xml.newPullParser() }, clock = { now }, channelOffsets = { channelOffsets })
 

@@ -166,12 +166,15 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Yayın tekrarı (Catch-up)**: yayınlanmış programlar sağlayıcının arşivinden oynar (TV rehberinde ↺, kanal listesinde kanal adından sonra bir saat); Huawei/ZTE `playseek` bağlantıları ve oynatma listesinde duyurulmayan kanallarda yayın tekrarını deneme seçeneği
 - **Sporlar**: TV rehberinizden şu an ve bugün daha sonra olan maçlar, oynamaya bir OK uzakta (veya hatırlatıcı); puanları ve fikstürü açın (**Ayarlar → Sporlar**, varsayılan kapalı) — canlı skorlar, dünden yarına, seçtiğiniz liglerde, her maçı gösteren kanallarla (*GÖSTERİYOR* / *BELKİ*), takımlarınızı takip edin; futbol alt liglere, kupalara ve uluslararası turnuvalara kadar, ragbi, golf, NASCAR ve daha fazlası; **maç detayları** (kadrolar, goller ve kartlar, form, lig tablosu), **spoilersız skorlar**, **önce en iyi kalite** ve seçerken maçın **önizlemesi** (her biri siz açana kadar kapalı); sağlayıcınızın **etkinlik kanalları** (CANLI ETKİNLİKLER, PPV) maçlarıyla adlandırılmış ve **Yalnızca canlı etkinlikler**; spor izlemiyorsanız **Sporları Göster** kapalı menülerden kaldırır
 - **Radar**: son yarım saatte başlayan ve sonraki ikide başlayacak olan, kanallarınız genelinde, türe göre (sporlar, filmler, diziler, haberler, çocuk, belgeseller), kendi TV rehberinizden
+- **Ana sayfa** (yan menüde TV'nin üstünde, telefonlarda bir sekme): favorileriniz ve son izledikleriniz şu an ne oynattıklarıyla, canlı sporlar, birazdan ve bu akşam başlayacaklar; uygulama isterseniz bu sayfayla açılır (**Ayarlar → Dil ve açılış**)
 - **Film ve Diziler** (Xtream hesapları ve Xtream panellerinden M3U bağlantıları için): öne çıkan yapımın büyük resmi, satırlar (İzlemeye devam, Yeni eklenen, Listem, Favoriler, grup başına bir), arama, sıralama ve türler; arka plan resmi, fragman, oyuncular, resimli sezonlar ve bölümler içeren sayfalar; kaldığınız yerden devam edin, **İzlemeye devam sonraki bölümü sunar** (kartı kaldırmak için OK'a basılı tutun), sonraki bölüm kendiliğinden oynar (arka arkaya üçten sonra *Hâlâ izliyor musunuz?*), jenerik atlama, "Yeni bölümler" rozetleri, **istemediğiniz grupları gizleyin** veya **kendi sıranıza koyun**, birden fazla listede film varsa **oynatma listesi seçici**, seçtiğiniz ses ve altyazı yapım başına hatırlanır; canlı TV'deki gibi **İstatistik**, bilgi çubuğu ve seçenekler; filmleri ve bölümleri **indirin** ve bir **Hız** düğmesi (0,5×–2×, 1,1×, 1,15× ve 1,2× ile; arşiv programları için de) (her ikisi siz açana kadar kapalı)
 - **Radyo** (yan menü ve telefonlarda alt çubuk): oynatma listenizde bulunan radyo istasyonları, ayrıca **Radio Browser** dizini (radio-browser.info, ülkeye göre, aramalı); sakin, ışığa duyarlılık açısından güvenli **görselleştirmeler** (Spektrum, Çubuklar, Osiloskop ve analog VU metreler) ve **Pixabay** veya **Pexels** (kendi ücretsiz anahtarınız), kendi bağlantılarınız veya çevrimdışıyken dahili resimlerden yavaş resimler ve sessiz video döngüleri (şömine, doğa…) gösteren **Manzara** sekmesi; *Önceki / Sonraki*, sahneyi tutmak için **Sabitle**, **Tam ekran**, ve yalnızca fotoğraf, yalnızca video ya da ikisi (Ayarlar → Görünüm → Radyo manzarası)
 - **Sonra kur**: ilk açılış ekranı atlanabilir; oynatma listesi yokken bir ana ekran Radyo, Ayarlar ve *Oynatma listesi ekle* sunar, seçim hatırlanır
 - **Başka oynatma listesinden oynat**: oynatılamayan kanal, aynı kanalı diğer oynatma listelerinizden oynatır
 - **Kendi ücretsiz anahtarlarınızla isteğe bağlı ekstralar** ([nasıl alınır](docs/API_KEYS.md)): IMDb ve Rotten Tomatoes puanları, oyuncu sayfaları, **Bugünün En İyi 10'u**, **Bunu izlediğiniz için…** ve internetten altyazılar
 - **Kayıt**: izlediğiniz kanal veya TV rehberinden programlar, cihaza veya **USB sürücüye**, seçtiğiniz dakika kadar erken başlayıp geç bitirerek
+- **Kelimeyle kaydet**: adında yazdığınız kelimeler geçen her program, TV rehberinizdeki hangi kanalda olursa olsun, kendiliğinden kaydedilir
+- **HD, FHD ve 4K kopyaları tek kanal** (varsayılan kapalı): grubundaki tek satır en iyisini oynatır, diğerleri **Kaynaklar**'da kalır
 - **Canlı TV'yi geri sar** (varsayılan kapalı): Dayı Player son 15 dakika ile 2 saati cihazda tutar
 - **Profiller** (varsayılan kapalı): her kişinin kendi favorileri, son kanalları, İzlemeye devam, Listem ve takımları, ve yalnızca seçtiğiniz grupları gösteren ve çıkmak için PIN gerektiren **çocuk profili**
 - **Çoklu görünüm**: aynı anda **dört kanala** kadar, dört eşit resim veya **bir büyük üç küçük** olarak (*Ana resim yap* yer değiştirir); seçili olanın sesi açık; hesabınızın izin verdiğinden fazla yayın olmaz
@@ -517,6 +520,8 @@ Every feature is free. There is no premium version, no account, no activation an
   their game, and **Live events only**; don't watch sports? **Show Sports** off takes it out of the menus
 - **Radar**: what started in the last half hour and what starts in the next two, across your channels, by kind
   (sports, movies, series, news, kids, documentaries), from your own TV guide
+- **Home** (above TV in the side menu, a tab on phones): your favourites and the channels you watched last with
+  what is on now, live sports, and what starts soon and tonight; the app can open on it (Settings → Language and start-up)
 - **Movies & Series** for Xtream accounts and M3U links from Xtream panels: a large picture of the highlighted
   title, rows (Continue watching, Recently added, My list, Favorites, one per group), search, sorting and genres;
   pages with backdrop, trailer, cast, seasons and episodes with pictures; resume where you stopped, **Continue
@@ -536,6 +541,8 @@ Every feature is free. There is no premium version, no account, no activation an
   ratings, cast pages, **Top 10 today**, **Because you watched…** and subtitles from the internet
 - **Recording**: the channel you watch, or programmes from the TV guide, to the device or a **USB drive**, starting
   early and ending late by the minutes you choose
+- **Record by keyword**: every programme with your words in its title is recorded, on any channel in your TV guide
+- **HD, FHD and 4K copies as one channel** (off by default): one row in its group plays the best copy, the others stay under **Sources**
 - **Rewind live TV** on any channel (off by default): Dayı Player keeps the last 15 minutes to 2 hours on the device
 - **Profiles** (off by default): each person's own favourites, recent channels, Continue watching, My list and teams,
   and a **kids profile** that shows only the groups you choose and needs the PIN to leave
