@@ -1,4 +1,4 @@
-// Written by tools/ai/settings_catalogue.py from SettingsScreen.kt: run it again after changing Settings rows.
+// Written by tools/ai/settings_catalogue.py from the Settings pages: run it again after changing Settings rows.
 package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*

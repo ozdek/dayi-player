@@ -1,0 +1,429 @@
+// Settings pages: Playlists, and Channels and favorites.
+package app.dayiplayer.ui.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Backup
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Event
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.LiveTv
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Router
+import androidx.compose.material.icons.rounded.Sync
+import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.layoutId
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.tv.material3.Icon
+import app.dayiplayer.BuildConfig
+import app.dayiplayer.core.xtream.XtreamAccount
+import app.dayiplayer.data.ChannelSort
+import app.dayiplayer.data.OpenOn
+import app.dayiplayer.data.db.PlaylistEntity
+import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.data.sync.SyncScheduler
+import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.components.ActionButton
+import app.dayiplayer.ui.components.GroupedRow
+import app.dayiplayer.ui.components.InfoChip
+import app.dayiplayer.ui.components.Text
+import app.dayiplayer.ui.components.ToggleRow
+import app.dayiplayer.ui.components.TvTextField
+import app.dayiplayer.ui.player.focusSoon
+import app.dayiplayer.ui.t
+import app.dayiplayer.ui.tf
+import app.dayiplayer.ui.theme.Tokens
+import java.text.DateFormat
+import java.util.Date
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+/** One country's groups: live TV's, and those of Movies and Series (films came back from every country). */
+private data class CountryGroups(
+    val live: List<String> = emptyList(), val liveShown: Boolean = false,
+    val movies: List<String?> = emptyList(), val moviesShown: Boolean = false,
+    val series: List<String?> = emptyList(), val seriesShown: Boolean = false,
+) {
+    val size get() = live.size + movies.size + series.size
+    val shown get() = liveShown || moviesShown || seriesShown
+}
+
+private suspend fun countryGroups(graph: app.dayiplayer.AppGraph, playlistId: Long): Map<String, CountryGroups> {
+    val out = HashMap<String, CountryGroups>()
+    fun country(name: String?) = name?.let(app.dayiplayer.core.match.GroupCountry::of)
+    for (g in graph.channels.allGroups(playlistId).first()) {
+        val c = country(g.name) ?: continue
+        val e = out[c] ?: CountryGroups()
+        out[c] = e.copy(live = e.live + g.name, liveShown = e.liveShown || !g.hidden)
+    }
+    for (g in graph.library.groups(playlistId, series = false).first()) {
+        val c = country(g.name) ?: continue
+        val e = out[c] ?: CountryGroups()
+        out[c] = e.copy(movies = e.movies + g.name, moviesShown = e.moviesShown || !g.hidden)
+    }
+    for (g in graph.library.groups(playlistId, series = true).first()) {
+        val c = country(g.name) ?: continue
+        val e = out[c] ?: CountryGroups()
+        out[c] = e.copy(series = e.series + g.name, seriesShown = e.seriesShown || !g.hidden)
+    }
+    return out
+}
+
+/**
+ * Choose countries: the groups of the countries left out are hidden (and shown again when picked), in live TV, Movies
+ * and Series; groups with no country stay. Closing the list (Back, a tap above it) keeps the choice as Done does.
+ */
+@Composable
+private fun CountriesDialog(playlistId: Long, countries: Map<String, CountryGroups>, onDone: () -> Unit) {
+    val graph = LocalGraph.current
+    val initial = remember(countries) { countries.filterValues { it.shown }.keys }
+    var picked by remember(countries) { mutableStateOf(initial) }
+    fun finish() {
+        val choice = picked
+        if (choice != initial) graph.appScope.launch {
+            countries.forEach { (country, g) ->
+                val hidden = country !in choice
+                graph.channels.setGroupsHidden(playlistId, g.live, hidden)
+                if (g.movies.isNotEmpty()) graph.library.setGroupsHidden(playlistId, false, g.movies, hidden)
+                if (g.series.isNotEmpty()) graph.library.setGroupsHidden(playlistId, true, g.series, hidden)
+            }
+        }
+        onDone()
+    }
+    app.dayiplayer.ui.player.ChoiceDialog(
+        t("Choose countries"),
+        listOf(app.dayiplayer.ui.player.Choice(tf("Done (%d chosen)", picked.size), false) { finish() }) + countries.keys.sorted().map { c ->
+            app.dayiplayer.ui.player.Choice(tf("%s · %d groups", c, countries.getValue(c).size), c in picked) { picked = if (c in picked) picked - c else picked + c }
+        },
+        message = t("The groups of the countries you leave out are hidden. Groups without a country stay as they are."),
+        tag = "countries_dialog", onDismiss = ::finish,
+    )
+}
+
+@Composable
+internal fun PlaylistsSection() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val graph = LocalGraph.current
+    val nav = LocalNavigator.current
+    val scope = rememberCoroutineScope()
+    val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    var confirm by remember { mutableStateOf<PlaylistEntity?>(null) }
+    // Playlists being deleted: hidden at once, so a delete that waits for a running load doesn't look like it did nothing.
+    var deleting by remember { mutableStateOf(emptySet<Long>()) }
+
+    val pending = confirm
+    if (pending != null) {
+        val first = remember { FocusRequester() }
+        LaunchedEffect(Unit) { focusSoon(first) }
+        Column(Modifier.fillMaxWidth().background(Tokens.Surface, Tokens.Shape).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(tf("Delete “%s”?", pending.name), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
+            Caption(t("Its channels, favorites and history on this device are removed."))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ActionButton(t("Delete"), {
+                    confirm = null
+                    deleting = deleting + pending.id
+                    // On the app's scope: leaving Settings right away must not stop a delete halfway.
+                    graph.appScope.launch {
+                        try {
+                            graph.player.stop()
+                            graph.playlists.delete(pending.id)
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            app.dayiplayer.data.EventLog.note("Playlist", "${pending.id} delete failed: ${e.message ?: e.javaClass.simpleName}")
+                        } finally {
+                            deleting = deleting - pending.id
+                        }
+                        val remaining = graph.db.playlists().all()
+                        if (remaining.isEmpty()) {
+                            graph.settings.update { it.copy(activePlaylistId = null, lastChannelKey = null, lastGroup = null) }
+                            nav.replaceAll(Screen.Welcome)
+                        } else if (settings.activePlaylistId == pending.id) {
+                            graph.settings.update { it.copy(activePlaylistId = (remaining.firstOrNull { p -> p.enabled } ?: remaining.first()).id, lastChannelKey = null, lastGroup = null) }
+                        }
+                    }
+                }, Modifier.focusRequester(first), primary = true, tag = "confirm_delete")
+                ActionButton(t("Cancel"), { confirm = null })
+            }
+        }
+        return
+    }
+
+    SectionColumn {
+        // Your playlists first: most come here to manage them; the options follow, grouped.
+        // The same player model the Live screen uses: switching here plays the new playlist there.
+        val player: app.dayiplayer.ui.player.PlayerViewModel = androidx.lifecycle.viewmodel.compose.viewModel(factory = app.dayiplayer.ui.player.PlayerViewModel.factory(graph))
+        playlists.filter { it.id !in deleting }.forEachIndexed { i, p ->
+            // Keyed: after Move up / down the focused button travels with its playlist.
+            androidx.compose.runtime.key(p.id) {
+                PlaylistCard(i, p, active = p.id == settings.activePlaylistId, movable = playlists.size > 1, onDelete = { confirm = p }, onUse = { player.switchPlaylist(p.id); nav.replaceAll(Screen.Player) })
+            }
+        }
+        if (playlists.any { !it.enabled }) Caption(t("A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup."))
+        if (playlists.size > 1) {
+            var updatingAll by remember { mutableStateOf(false) }
+            NavRow(if (updatingAll) t("Updating…") else t("Update all playlists"), {
+                if (!updatingAll) {
+                    updatingAll = true
+                    graph.appScope.launch { graph.playlists.syncAll(); updatingAll = false }
+                }
+            }, tag = "playlist_update_all")
+        }
+        // Rows, not a line of buttons: Down walks through them like the settings (design A); same words as the welcome screen.
+        Heading(t("Add another playlist"))
+        NavRow(t("M3U link"), { nav.push(Screen.AddPlaylist(PlaylistType.M3U_URL)) }, tag = "add_m3u", caption = t("Paste a playlist web address"), icon = Icons.Rounded.Link)
+        NavRow(t("Xtream Codes"), { nav.push(Screen.AddPlaylist(PlaylistType.XTREAM)) }, tag = "add_xtream", caption = t("Server, username and password"), icon = Icons.Rounded.Key)
+        NavRow(t("Stalker portal"), { nav.push(Screen.AddPlaylist(PlaylistType.STALKER)) }, tag = "add_stalker", caption = t("Portal address and MAC"))
+        NavRow(t("Local file"), { nav.push(Screen.AddPlaylist(PlaylistType.M3U_FILE)) }, tag = "add_file", caption = t("An .m3u file on this device"), icon = Icons.Rounded.FolderOpen)
+        // Organise from your phone (0.7.4): the page is served only while this panel is open.
+        val active = settings.activePlaylistId
+        if (active != null) {
+            var organising by remember { mutableStateOf(false) }
+            NavRow(
+                if (organising) t("Stop organising from your phone") else t("Organise from your phone"), { organising = !organising }, tag = "setting_organise_phone",
+                caption = t("Hide, rename and move groups and channels from a phone on the same Wi-Fi, or copy this TV's setup to another TV."),
+            )
+            if (organising) {
+                val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+                val organiser = remember(active) {
+                    app.dayiplayer.data.PhoneOrganiser(
+                        graph.channels, active,
+                        backup = { app.dayiplayer.data.backup.Backup(graph.db, graph.settings, BuildConfig.VERSION_NAME).toJson() },
+                        restore = { json ->
+                            require(org.json.JSONObject(json).optString("app") in app.dayiplayer.APP_NAMES) { "Not a ${app.dayiplayer.APP_NAME} backup" }
+                            graph.appScope.launch {
+                                restoreJson(graph, json)
+                                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { activity?.recreate() }
+                            }
+                        },
+                        addGuide = { url -> graph.playlists.addEpgSource(url) },
+                    )
+                }
+                // On a TV the panel opened below the screen, and Down had nothing to move to (Reddit, Tokyotree, 5 Dec 2026):
+                // it scrolls into view, again as it grows (the code shows once its server is up).
+                val inView = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+                var panelHeight by remember { mutableIntStateOf(0) }
+                LaunchedEffect(panelHeight) { if (panelHeight > 0) inView.bringIntoView() }
+                app.dayiplayer.ui.components.PhonePanel(
+                    app.dayiplayer.data.PhoneLink.Form.ORGANISE, onReceive = {},
+                    Modifier.fillMaxWidth().bringIntoViewRequester(inView).onSizeChanged { panelHeight = it.height },
+                    onAsk = organiser::answer,
+                )
+            }
+        }
+        Heading(t("Updates"))
+        ValueRow(t("Update playlists"), settings.playlistUpdate.label, "setting_playlist_update") {
+            val next = app.dayiplayer.data.PlaylistUpdate.entries.after(settings.playlistUpdate)
+            scope.launch { graph.settings.update { it.copy(playlistUpdate = next) } }
+            graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, settings.updateIntervalHours, next.hours) }
+        }
+        ToggleRow(t("Update a playlist when switching to it"), settings.updateOnSwitch, { scope.launch { graph.settings.update { it.copy(updateOnSwitch = !it.updateOnSwitch) } } }, tag = "setting_update_on_switch")
+        ToggleRow(t("Don't load hidden groups"), settings.skipHiddenGroups, {
+            scope.launch {
+                graph.settings.update { it.copy(skipHiddenGroups = !it.skipHiddenGroups) }
+                graph.appScope.launch { graph.playlists.syncAll() } // the change shows after a reload
+            }
+        }, tag = "setting_skip_hidden", caption = t("Hidden groups are left out when a playlist loads, guide included: much faster with very big playlists. Showing a group again reloads the playlist."))
+    }
+}
+
+/** Content → Channels and favorites: names, order and numbers. */
+@Composable
+internal fun ChannelsPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    SectionColumn {
+        ToggleRow(t("Tidier channel names"), settings.plainChannelNames, {
+            val on = !settings.plainChannelNames
+            scope.launch { graph.settings.update { it.copy(plainChannelNames = on) }; graph.playlists.applyPlainNames(on) }
+        }, tag = "setting_plain_names", caption = t("Styled letters such as ⓋⒾⓅ or ᴿᴬᵂ become plain, symbols go, and rows like \"##### UK SPORTS #####\" that only separate the list are hidden."))
+        ToggleRow(t("Show HD, FHD and 4K copies as one channel"), settings.mergeQualities, { scope.launch { graph.settings.update { it.copy(mergeQualities = !it.mergeQualities) } } }, tag = "setting_merge_qualities", caption = t("Copies of a channel in the same group become one row. The best one plays, the next takes over if it fails, and the player's Sources option picks another."))
+        ValueRow(t("Sort channels"), settings.channelSort.label, "setting_channel_sort") {
+            scope.launch { graph.settings.update { it.copy(channelSort = ChannelSort.entries.after(it.channelSort)) } }
+        }
+        ValueRow(t("Open a playlist on"), settings.openPlaylistOn.label, "setting_open_on") {
+            scope.launch { graph.settings.update { it.copy(openPlaylistOn = OpenOn.entries.after(it.openPlaylistOn)) } }
+        }
+        ToggleRow(t("Number every group 1, 2, 3…"), settings.numberEachGroup, { scope.launch { graph.settings.update { it.copy(numberEachGroup = !it.numberEachGroup) } } }, tag = "setting_number_each_group", caption = t("Each group counts its channels from 1, and the number keys pick from the group you are in. All channels keeps the playlist's numbers."))
+        ToggleRow(t("Give a channel's repeats one number"), settings.oneNumberForRepeats, { scope.launch { graph.settings.update { it.copy(oneNumberForRepeats = !it.oneNumberForRepeats) } } }, tag = "setting_one_number_repeats")
+        // Favorites (Reddit, r/Dayi Player): their own sort, and numbers 1, 2, 3… for the remote's number keys.
+        Heading(t("Favorites"))
+        ValueRow(t("Sort favorites"), settings.favoritesSort.label, "setting_favorites_sort") {
+            scope.launch { graph.settings.update { it.copy(favoritesSort = listOf(ChannelSort.MANUAL, ChannelSort.NAME, ChannelSort.NUMBER).after(it.favoritesSort)) } }
+        }
+        ToggleRow(t("Number favorites 1, 2, 3…"), settings.numberFavorites, { scope.launch { graph.settings.update { it.copy(numberFavorites = !it.numberFavorites) } } }, tag = "setting_number_favorites", caption = t("In Favorites the list counts from 1, and the number keys pick from it."))
+    }
+}
+
+@Composable
+private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable: Boolean, onDelete: () -> Unit, onUse: () -> Unit) {
+    val graph = LocalGraph.current
+    val nav = LocalNavigator.current
+    val scope = rememberCoroutineScope()
+    var channels by remember(p.id) { mutableStateOf<Int?>(null) }
+    var account by remember(p.id) { mutableStateOf<XtreamAccount?>(null) }
+    var syncing by remember(p.id) { mutableStateOf(false) }
+    var namesEditor by remember(p.id) { mutableStateOf(false) }
+    // Choose countries (an imd-tv idea, 0.7.4): offered when the groups name two countries or more.
+    var choosingCountries by remember { mutableStateOf(false) }
+    // Read again each time the list opens: films and series load after the channels, and the choice changes what is hidden.
+    val countries by produceState(emptyMap<String, CountryGroups>(), p.id, p.lastSyncAt, choosingCountries) {
+        value = countryGroups(graph, p.id)
+    }
+    // Its own window over the whole screen: drawn here, inside the scrolling list of settings, the sheet showed only its
+    // title and none of the countries.
+    if (choosingCountries) androidx.compose.ui.window.Dialog(
+        { choosingCountries = false },
+        androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(app.dayiplayer.ui.components.LocalRowLeft provides null) { CountriesDialog(p.id, countries) { choosingCountries = false } }
+    }
+    // What to load (an imd-tv idea, 0.7.4): only accounts with films and series offer it.
+    var loadChoices by remember { mutableStateOf(false) }
+    val hasLibrary = remember(p) { p.type == app.dayiplayer.data.db.PlaylistType.STALKER || runCatching { app.dayiplayer.data.LibraryRepository.libraryCreds(p) }.getOrNull() != null }
+    fun setLoad(live: Boolean = p.loadLive, movies: Boolean = p.loadMovies, series: Boolean = p.loadSeries) = graph.appScope.launch {
+        graph.playlists.setLoad(p.id, live, movies, series)
+        graph.playlists.sync(p.id).collect { }
+    }
+    var prefixes by remember(p.id, p.namePrefixes) { mutableStateOf(p.namePrefixes.orEmpty()) }
+    var suffixes by remember(p.id, p.nameSuffixes) { mutableStateOf(p.nameSuffixes.orEmpty()) }
+    LaunchedEffect(p.id, p.lastSyncAt) {
+        channels = graph.playlists.channelCount(p.id)
+        if (p.type == PlaylistType.XTREAM || p.type == PlaylistType.M3U_URL) account = graph.playlists.xtreamAccount(p.id)
+    }
+    val typeIcon = when (p.type) {
+        PlaylistType.M3U_URL -> Icons.Rounded.Link
+        PlaylistType.M3U_FILE -> Icons.Rounded.FolderOpen
+        PlaylistType.XTREAM -> Icons.Rounded.Dns
+        PlaylistType.STALKER -> Icons.Rounded.Router
+    }
+    // Design A: the playlist is one panel of rows in the Settings list (they group by themselves): what it is first,
+    // then each action as a row with a › that Down reaches, instead of a block of small buttons.
+    Column(Modifier.fillMaxWidth().layoutId(GroupedRow).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(Modifier.size(48.dp).background(Tokens.BrandGradient, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(typeIcon, contentDescription = null, tint = Tokens.Text, modifier = Modifier.size(24.dp))
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(p.name, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 19.sp, fontWeight = FontWeight.Bold))
+                    if (active) Text(t("Active"), style = TextStyle(color = Tokens.Background, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold), modifier = Modifier.background(Tokens.Cyan, Tokens.PillShape).padding(horizontal = 10.dp, vertical = 2.dp))
+                    if (!p.enabled) Text(t("Off"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold), modifier = Modifier.background(Tokens.TextSecondary.copy(alpha = 0.35f), Tokens.PillShape).padding(horizontal = 10.dp, vertical = 2.dp).testTag("playlist_off_$index"))
+                }
+                Text(
+                    when (p.type) {
+                        PlaylistType.M3U_URL -> t("M3U link")
+                        PlaylistType.M3U_FILE -> t("Local file")
+                        PlaylistType.XTREAM -> t("Xtream Codes")
+                        PlaylistType.STALKER -> t("Stalker portal")
+                    },
+                    style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
+                )
+            }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            channels?.let { InfoChip(Icons.Rounded.LiveTv, "$it") }
+            p.lastSyncAt?.let { InfoChip(Icons.Rounded.Sync, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(it))) }
+            account?.let { a ->
+                a.status?.let { InfoChip(Icons.Rounded.VerifiedUser, it, if (it.equals("Active", ignoreCase = true)) Tokens.Cyan else Tokens.Danger) }
+                a.expiresAtMs?.let { exp ->
+                    val days = ((exp - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0)
+                    InfoChip(Icons.Rounded.Event, tf("Expires %s", DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(exp))) + "  ·  $days d", if (days < 7) Tokens.Danger else Tokens.TextSecondary)
+                }
+                a.maxConnections?.let { InfoChip(Icons.Rounded.Devices, "${a.activeConnections ?: 0}/$it") }
+            }
+        }
+        p.lastError?.let { Text(it, style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize)) }
+    }
+    if (!active && p.enabled) NavRow(t("Use this playlist"), onUse, tag = "playlist_use_$index", icon = Icons.Rounded.PlayArrow)
+    NavRow(if (syncing) t("Updating…") else t("Update now"), {
+        if (!syncing) {
+            syncing = true
+            graph.appScope.launch {
+                graph.playlists.sync(p.id).collect { }
+                syncing = false
+            }
+        }
+    }, tag = "playlist_refresh_$index", icon = Icons.Rounded.Refresh)
+    NavRow(t("Edit"), { nav.push(Screen.AddPlaylist(p.type, editId = p.id)) }, tag = "playlist_edit_$index", icon = Icons.Rounded.Edit)
+    NavRow(t("Names editor"), { namesEditor = !namesEditor }, tag = "playlist_names_$index", icon = Icons.Rounded.TextFields)
+    if (namesEditor) {
+        Caption(t("Remove these from the start and end of channel names, separated by commas — for example \"UK:, IN |\" and \"| FHD, HEVC\"."))
+        TvTextField(t("Prefixes to remove"), prefixes, { prefixes = it }, tag = "names_prefixes_$index")
+        TvTextField(t("Suffixes to remove"), suffixes, { suffixes = it }, tag = "names_suffixes_$index")
+        ActionButton(t("Apply"), {
+            namesEditor = false
+            scope.launch { graph.playlists.setNameEditor(p.id, prefixes, suffixes) }
+        }, primary = true, tag = "names_apply_$index")
+    }
+    if (hasLibrary) {
+        NavRow(
+            t("What to load"), { loadChoices = !loadChoices }, tag = "playlist_load_$index", icon = Icons.Rounded.Tune,
+            caption = if (loadChoices) t("Turn off what you don't watch from this account: it loads faster and uses less storage. The playlist updates now.") else null,
+        )
+        if (loadChoices) {
+            ToggleRow(t("Live TV"), p.loadLive, { setLoad(live = !p.loadLive) }, tag = "playlist_load_live_$index")
+            ToggleRow(t("Movies"), p.loadMovies, { setLoad(movies = !p.loadMovies) }, tag = "playlist_load_movies_$index")
+            ToggleRow(t("Series"), p.loadSeries, { setLoad(series = !p.loadSeries) }, tag = "playlist_load_series_$index")
+        }
+    }
+    if (countries.size > 1) NavRow(t("Choose countries"), { choosingCountries = true }, tag = "playlist_countries_$index", icon = Icons.Rounded.Public)
+    if (!active) NavRow(if (p.enabled) t("Turn off") else t("Turn on"), { scope.launch { graph.playlists.setEnabled(p.id, !p.enabled) } }, tag = "playlist_enabled_$index", icon = Icons.Rounded.PowerSettingsNew)
+    if (movable) {
+        // Always shown (a no-op at the ends) so the focused row never vanishes on TV.
+        NavRow(t("Move up"), { scope.launch { graph.playlists.move(p.id, up = true) } }, tag = "playlist_up_$index", icon = Icons.Rounded.ArrowUpward)
+        NavRow(t("Move down"), { scope.launch { graph.playlists.move(p.id, up = false) } }, tag = "playlist_down_$index", icon = Icons.Rounded.ArrowDownward)
+    }
+    NavRow(t("Delete"), onDelete, tag = "playlist_delete_$index", icon = Icons.Rounded.Delete, danger = true)
+    Box(Modifier) // ends this playlist's panel: the next playlist gets its own
+}
