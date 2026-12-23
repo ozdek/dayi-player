@@ -171,7 +171,7 @@ private fun CloudSync(onDone: suspend (SyncResult?) -> Unit) {
         ActionButton(if (busy) t("Syncing…") else t("Connect"), {
             if (typed.length == SyncCode.LENGTH) connect { graph.deviceSync.joinCloud(it, typed) } else scope.launch { onDone(null) }
         }, tag = "sync_cloud_join", primary = asked != null)
-        TvTextField(t("Your own server (optional)"), server, { server = it.trim(); badServer = false }, tag = "sync_cloud_server", hint = CloudStore.SERVER)
+        TvTextField(t("Your own server (optional)"), server, { server = it.trim(); badServer = false }, tag = "sync_cloud_server", hint = "https://sync.example.com")
         if (badServer) Caption(t("Enter an address starting with http:// or https://"))
     } else {
         InfoRow(t("Code for your other devices"), caption = t("Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.")) {

@@ -2,6 +2,11 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.76 — unreleased
+
+### Fixed
+- **"Your own server" in Settings → Sync no longer shows our server's address** as its example.
+
 ## 0.9.75 — 2026-12-23
 
 ### New
