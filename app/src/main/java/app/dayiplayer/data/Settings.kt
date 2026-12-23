@@ -342,6 +342,9 @@ data class AppSettings(
     /** The code that pairs this device with the others on the sync server ([app.dayiplayer.data.backup.SyncCode]), and the server when it isn't ours. */
     val syncCloudCode: String? = null,
     val syncCloudServer: String? = null,
+    /** The cloud backup this device made last ([app.dayiplayer.data.backup.CloudBackup]): its code, and when the server deletes it. */
+    val cloudBackupCode: String? = null,
+    val cloudBackupUntil: Long = 0,
     val syncWebdavUrl: String? = null,
     val syncWebdavUser: String? = null,
     val syncWebdavPass: String? = null,
@@ -746,6 +749,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SYNC_AUTO] = next.syncAuto
             p.setOrRemove(SYNC_CLOUD_CODE, next.syncCloudCode)
             p.setOrRemove(SYNC_CLOUD_SERVER, next.syncCloudServer)
+            p.setOrRemove(CLOUD_BACKUP_CODE, next.cloudBackupCode)
+            p[CLOUD_BACKUP_UNTIL] = next.cloudBackupUntil
             p.setOrRemove(SYNC_WEBDAV_URL, next.syncWebdavUrl)
             p.setOrRemove(SYNC_WEBDAV_USER, next.syncWebdavUser)
             p.setOrRemove(SYNC_WEBDAV_PASS, next.syncWebdavPass)
@@ -979,6 +984,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         syncAuto = p[SYNC_AUTO] ?: true,
         syncCloudCode = p[SYNC_CLOUD_CODE],
         syncCloudServer = p[SYNC_CLOUD_SERVER],
+        cloudBackupCode = p[CLOUD_BACKUP_CODE],
+        cloudBackupUntil = p[CLOUD_BACKUP_UNTIL] ?: 0L,
         syncWebdavUrl = p[SYNC_WEBDAV_URL],
         syncWebdavUser = p[SYNC_WEBDAV_USER],
         syncWebdavPass = p[SYNC_WEBDAV_PASS],
@@ -1213,6 +1220,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SYNC_AUTO = booleanPreferencesKey("sync_auto")
         private val SYNC_CLOUD_CODE = stringPreferencesKey("sync_cloud_code")
         private val SYNC_CLOUD_SERVER = stringPreferencesKey("sync_cloud_server")
+        // "sync_": kept on this device only, as the code opens a backup with every login.
+        private val CLOUD_BACKUP_CODE = stringPreferencesKey("sync_backup_code")
+        private val CLOUD_BACKUP_UNTIL = longPreferencesKey("sync_backup_until")
         private val SYNC_WEBDAV_URL = stringPreferencesKey("sync_webdav_url")
         private val SYNC_WEBDAV_USER = stringPreferencesKey("sync_webdav_user")
         private val SYNC_WEBDAV_PASS = stringPreferencesKey("sync_webdav_pass")

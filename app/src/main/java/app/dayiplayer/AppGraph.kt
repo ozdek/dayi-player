@@ -47,6 +47,7 @@ class AppGraph(context: Context) {
     /** A backup file opened from a file manager: Dayi Player asks whether to restore it. */
     /** A sync code opened from the phone's camera (server, null for ours, and code): Settings → Sync asks before it is used. */
     val pairRequest = kotlinx.coroutines.flow.MutableStateFlow<Pair<String?, String>?>(null)
+    /** A backup to ask about: a file, or one in the cloud ([app.dayiplayer.data.backup.CloudBackup.uri]). */
     val restoreRequest = kotlinx.coroutines.flow.MutableStateFlow<android.net.Uri?>(null)
     /** "Who's watching?" is open (Settings → Profiles: at start and from the side menu). */
     val askProfile = kotlinx.coroutines.flow.MutableStateFlow(false)

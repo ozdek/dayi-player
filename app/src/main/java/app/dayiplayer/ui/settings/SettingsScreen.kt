@@ -2037,7 +2037,10 @@ private fun SearchPage() {
 
 /** System → Backup. */
 @Composable
-private fun BackupPage() = SectionColumn { BackupRows() }
+private fun BackupPage() = SectionColumn {
+    BackupRows()
+    CloudBackupRows()
+}
 
 /** Content → Radio. */
 @Composable
@@ -2235,19 +2238,20 @@ private fun UpdateRows() {
 }
 
 /**
- * Restores the backup at [uri] (its playlists' channels load first), then restarts the screens; [done] says whether it
- * worked. The guides and Movies & Series load afterwards in the background: waiting for a big guide kept the dialog up
+ * Restores the backup at [uri] (its playlists' channels load first), then restarts the screens; [done] gets what went
+ * wrong, or null. The guides and Movies & Series load afterwards in the background: waiting for a big guide kept the dialog up
  * for many minutes (GitHub #45).
  */
-internal fun restoreBackup(graph: app.dayiplayer.AppGraph, activity: android.app.Activity, uri: android.net.Uri, done: (Boolean) -> Unit) {
+internal fun restoreBackup(graph: app.dayiplayer.AppGraph, activity: android.app.Activity, uri: android.net.Uri, done: (problem: String?) -> Unit) {
     graph.appScope.launch {
-        val ok = runCatching {
-            val json = app.dayiplayer.data.backup.BackupFiles.read(activity, uri)
+        val problem = runCatching {
+            val code = app.dayiplayer.data.backup.CloudBackup.codeIn(uri)
+            val json = if (code != null) app.dayiplayer.data.backup.CloudBackup(graph.http).load(code) else app.dayiplayer.data.backup.BackupFiles.read(activity, uri)
             restoreJson(graph, json)
-        }.isSuccess
+        }.exceptionOrNull()?.let { cloudProblem(it) ?: t("Couldn't read this backup") }
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-            done(ok)
-            if (ok) activity.recreate()
+            done(problem)
+            if (problem == null) activity.recreate()
         }
     }
 }
@@ -2265,7 +2269,7 @@ internal fun RestoreBackupDialog(uri: android.net.Uri, onClose: () -> Unit) {
     val graph = LocalGraph.current
     val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     var busy by remember { mutableStateOf(false) }
-    var failed by remember { mutableStateOf(false) }
+    var problem by remember { mutableStateOf<String?>(null) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
     // Back closes it, also while restoring (that goes on, and the screens restart when it's done): on a TV the dialog
@@ -2274,7 +2278,7 @@ internal fun RestoreBackupDialog(uri: android.net.Uri, onClose: () -> Unit) {
     app.dayiplayer.ui.organise.DialogFrame(t("Restore this backup?"), "restore_backup_dialog", onDismiss = { onClose() }) {
         Caption(
             when {
-                failed -> t("Couldn't read this backup")
+                problem != null -> problem.orEmpty()
                 busy -> t("Restoring… loading your channels")
                 else -> t("It replaces the playlists, favourites and settings on this TV.")
             },
@@ -2284,7 +2288,8 @@ internal fun RestoreBackupDialog(uri: android.net.Uri, onClose: () -> Unit) {
                 ActionButton(t("Restore"), {
                     val a = activity ?: return@ActionButton
                     busy = true
-                    restoreBackup(graph, a, uri) { ok -> busy = false; if (ok) onClose() else failed = true }
+                    problem = null
+                    restoreBackup(graph, a, uri) { p -> busy = false; problem = p; if (p == null) onClose() }
                 }, Modifier.focusRequester(first), primary = true, tag = "restore_backup_confirm")
                 ActionButton(t("Cancel"), onClose, tag = "restore_backup_cancel")
             }
@@ -2345,7 +2350,7 @@ private fun BackupRows() {
     fun restore(uri: android.net.Uri) {
         busy = true
         status = t("Restoring… loading your channels")
-        restoreBackup(graph, activity ?: return, uri) { ok -> busy = false; if (!ok) status = t("Couldn't read this backup") }
+        restoreBackup(graph, activity ?: return, uri) { problem -> busy = false; if (problem != null) status = problem }
     }
     val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) confirm = uri
@@ -2419,6 +2424,54 @@ private fun BackupRows() {
     }
 }
 
+
+/** Backup → the backup kept on our server for six hours, and restoring one with its code. */
+@Composable
+private fun CloudBackupRows() {
+    val graph = LocalGraph.current
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    var status by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var typing by remember { mutableStateOf(false) }
+    val cloud = remember { app.dayiplayer.data.backup.CloudBackup(graph.http) }
+    // The app's scope: leaving the page while it is sent must not lose the code.
+    fun work(what: suspend () -> Unit) { if (!busy) graph.appScope.launch(kotlinx.coroutines.Dispatchers.Main) { busy = true; try { what() } finally { busy = false } } }
+    var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(settings.cloudBackupUntil) {
+        now = System.currentTimeMillis()
+        val left = settings.cloudBackupUntil - now
+        if (left > 0) { kotlinx.coroutines.delay(left); now = System.currentTimeMillis() }
+    }
+    val code = app.dayiplayer.data.backup.CloudBackup.current(settings, now)
+
+    Heading(t("Cloud backup"))
+    NavRow(t("Back up to the cloud"), {
+        work {
+            status = t("Sending…")
+            status = runCatching {
+                val before = app.dayiplayer.data.backup.CloudBackup.current(settings)
+                val new = cloud.save(app.dayiplayer.data.backup.Backup(graph.db, graph.settings, BuildConfig.VERSION_NAME).toJson())
+                graph.settings.update { it.copy(cloudBackupCode = new, cloudBackupUntil = System.currentTimeMillis() + app.dayiplayer.data.backup.CloudBackup.KEEP_MS) }
+                // Its code isn't shown any more. If this fails, it goes by itself.
+                if (before != null) runCatching { cloud.delete(before) }
+            }.exceptionOrNull()?.let { e ->
+                app.dayiplayer.data.EventLog.note("Backup", "cloud backup failed: $e")
+                cloudProblem(e) ?: tf("Couldn't save the backup: %s", e.message ?: e.javaClass.simpleName)
+            }
+        }
+    }, tag = "backup_cloud", caption = t("Encrypted on this device and kept on our server for 6 hours. You get a code and a QR code to restore it on other devices."))
+    if (code != null) CloudBackupCode(code, settings.cloudBackupUntil) {
+        work {
+            status = runCatching { cloud.delete(code) }.fold(
+                { graph.settings.update { it.copy(cloudBackupCode = null, cloudBackupUntil = 0) }; t("Backup deleted") },
+                { e -> cloudProblem(e) ?: e.message ?: e.javaClass.simpleName },
+            )
+        }
+    }
+    NavRow(t("Restore with a code"), { typing = true }, tag = "backup_code")
+    status?.let { Caption(it) }
+    if (typing) RestoreCodeDialog { typing = false }
+}
 
 /** Appearance → Radio scenery: the viewer's own https links to pictures or short video loops for Radio's Scenery tab. */
 @Composable

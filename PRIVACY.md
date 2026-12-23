@@ -41,6 +41,18 @@ none of its devices has synced for 180 days is deleted by itself; the devices ke
 **Settings → Sync → Delete from the server** deletes it at once. The server's code is public in this repository
 ([sync-relay/](sync-relay/src/index.js)).
 
+## Cloud backup
+
+Nothing is sent until you press **Settings → Backup → Back up to the cloud**. Your backup (the same things as a backup file:
+playlists with their logins, favourites, groups, hidden channels, what you watched and how far, and settings) then goes to
+Dayı Player's own server, also if you sync through a server of yours. It is encrypted on your device first, with a key made
+from the 12-character code you get, which is never sent, so nobody running the server can read it. Anyone who has the code
+can restore the backup while it is there, so share it like a password.
+
+The server deletes the backup 6 hours after you made it, whether it was used or not; **Delete from the server** does so at
+once. Until then it keeps the encrypted backup, a hash of a second secret made from the code, and the times it was made and
+ends. New backups are counted per address in the same way as new synced setups, above.
+
 ## Radio album covers
 
 When a radio station sends the song it plays, only that "Artist - Song" text is sent to Apple's iTunes Search service to find the cover; Apple can see your IP address. The station and your identity are not sent. **Settings → Album covers** turns it off.

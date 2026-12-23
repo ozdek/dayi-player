@@ -193,6 +193,24 @@ class SettingsHomeTest {
         shot("tv-search")
     }
 
+    /** A cloud backup's code shows while the server has it; another device's is typed in a dialog, and asked about first. */
+    @Test
+    fun aCloudBackupShowsItsCodeAndTakesAnother() {
+        show(language = "tr") { it.copy(cloudBackupCode = "ABCDEFGHJKMN", cloudBackupUntil = System.currentTimeMillis() + 3_600_000) }
+        rule.runOnUiThread { SettingsPlace.open(Section.BACKUP) }
+        waitFor { focused("backup_now") }
+        rule.onNodeWithTag("backup_cloud_code").assertTextContains("ABCD-EFGH-JKMN")
+        press(Key.DirectionDown, 4)
+        assertTrue(focused("backup_code"))
+        shot("tv-cloud-backup")
+        press(Key.DirectionCenter)
+        waitFor { exists("restore_code_dialog") }
+        rule.onNodeWithTag("restore_code_go").performClick()
+        assertTrue("nothing typed yet", exists("restore_code_dialog"))
+        rule.runOnUiThread { runBlocking { graph.settings.update { it.copy(cloudBackupUntil = System.currentTimeMillis() - 1) } } }
+        waitFor { !exists("backup_cloud_code") }
+    }
+
     @Test
     fun theThemesKeepTheirLook() {
         show(language = "tr")

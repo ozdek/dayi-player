@@ -2,6 +2,14 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## 0.9.76 — unreleased
+
+### New
+- **Cloud backup for 6 hours** (Settings → Backup → Back up to the cloud): one press keeps a backup on our server and shows a code and a QR code. Enter the code on another device (Settings → Backup → Restore with a code, or on the first screen of a new one), or scan the QR code with a phone, and it gets your playlists, favourites and settings. The backup is encrypted on your device first, so the server can't read it, and is deleted after 6 hours, or sooner with "Delete from the server" ([PRIVACY.md](PRIVACY.md)).
+
+### Fixed
+- **On a TV's first screen, "Sync from another device" and "Set up later" were cut off**: the buttons now wrap onto more lines.
+
 ## 0.9.75 — 2026-12-23
 
 ### New

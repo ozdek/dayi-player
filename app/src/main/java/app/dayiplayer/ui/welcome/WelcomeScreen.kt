@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -89,6 +90,7 @@ fun WelcomeScreen() {
         runCatching { pick.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }.onFailure { note = t("This device can't pick a file.") }
     }
     var browsing by remember { mutableStateOf(false) }
+    var typingCode by remember { mutableStateOf(false) }
     val onTv = app.dayiplayer.ui.LocalFormFactor.current == app.dayiplayer.ui.FormFactor.TV
     val restore: @Composable () -> Unit = {
         latest?.let { f ->
@@ -96,6 +98,7 @@ fun WelcomeScreen() {
         }
         // TVs: Dayi Player's own folders, which the remote can use (Reddit, Sir-3842: Fire TV's picker showed the file but couldn't select it).
         ActionButton(t("Restore a backup"), { if (onTv) browsing = true else openPicker() }, tag = "welcome_restore", icon = Icons.Rounded.Restore)
+        ActionButton(t("Restore with a code"), { typingCode = true }, tag = "welcome_restore_code")
         ActionButton(t("Sync from another device"), {
             app.dayiplayer.ui.settings.settingsOnSync()
             scope.launch {
@@ -112,6 +115,7 @@ fun WelcomeScreen() {
         }, tag = "welcome_skip")
     }
     if (browsing) BackupBrowserDialog({ browsing = false; graph.restoreRequest.value = it }, { browsing = false }) { browsing = false; openPicker() }
+    if (typingCode) app.dayiplayer.ui.settings.RestoreCodeDialog { typingCode = false }
     val caption = note ?: t("New device or a reinstall? Your playlists and settings come back.")
     val sources: @Composable (Dp, Boolean) -> Unit = { height, phone ->
         val gap = if (phone) 12.dp else 16.dp
@@ -159,7 +163,7 @@ fun WelcomeScreen() {
                     Logo(76.dp)
                     Headline(46.sp, Modifier.padding(top = 14.dp))
                     Text(t("Add the playlist from your TV provider to start watching. Dayi Player is a player only and includes no channels."), Modifier.padding(top = 16.dp).widthIn(max = 330.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize, lineHeight = 22.sp))
-                    Row(Modifier.padding(top = 28.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { restore() }
+                    FlowRow(Modifier.padding(top = 28.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { restore() }
                     Text(caption, Modifier.padding(top = 10.dp, start = 4.dp).widthIn(max = 320.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.5.sp, lineHeight = 18.sp))
                 }
                 Box(Modifier.weight(1.3f)) { sources(160.dp, false) }
