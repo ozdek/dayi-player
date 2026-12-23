@@ -1303,5 +1303,7 @@
 "Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Tắt những gì bạn không dùng và chúng sẽ biến khỏi menu. Không có gì bị xóa, và bạn có thể bật lại tại đây.",
 "Show Recordings": "Hiện Bản ghi",
 "Show Radio": "Hiện Radio",
-"Show Movies & Series": "Hiện Phim lẻ & Phim bộ"
+"Show Movies & Series": "Hiện Phim lẻ & Phim bộ",
+"Collect film genres": "Thu thập thể loại phim",
+"Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Hầu hết nhà cung cấp chỉ cho biết thể loại theo từng phim. Dayi Player hỏi dần trong nền, với danh sách lớn có thể mất nhiều giờ. Thể loại sẽ hiện trên trang Phim khi nhận được."
 }

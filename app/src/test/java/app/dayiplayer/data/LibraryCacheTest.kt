@@ -1,12 +1,16 @@
 package app.dayiplayer.data
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.paging.PagingSource
 import app.dayiplayer.data.db.MetaCacheEntity
+import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.SeriesEntity
+import app.dayiplayer.data.db.VodSort
 import app.dayiplayer.data.sync.SyncHarness
 import app.dayiplayer.data.sync.text
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -36,6 +40,24 @@ class LibraryCacheTest {
     private suspend fun age(p: PlaylistEntity, streamId: Long, age: Long) {
         val row = h.db.vod().cached(LibraryRepository.VOD_INFO, "${p.id}|$streamId")!!
         h.db.vod().cache(MetaCacheEntity(row.kind, row.query, row.json, System.currentTimeMillis() - age))
+    }
+
+    @Test
+    fun filmGenresAreAskedOnceEachAndFilterTheFilms() = runBlocking {
+        val p = account()
+        h.db.vod().upsertMoviesBlocking((1L..3L).map { MovieEntity(p.id, it, "Film $it", "G", null, null, "mp4", null, it.toInt(), 1) })
+        h.routes["/player_api.php?username=u&password=p&action=get_vod_info&vod_id=1"] = { text("""{"info":{"genre":"Drama, Crime"}}""") }
+        h.routes["/player_api.php?username=u&password=p&action=get_vod_info&vod_id=2"] = { text("""{"info":[]}""") }
+        h.routes["/player_api.php?username=u&password=p&action=get_vod_info&vod_id=3"] = { text("too many requests") }
+        repo.fillFilmGenres(pauseMs = 0)
+        assertEquals(listOf("Drama, Crime"), h.db.vod().movieGenreValues(p.id).first())
+        // Only the one that got no real answer is asked again.
+        assertEquals(listOf(3L), h.db.vod().filmsWithoutGenre(p.id, Long.MAX_VALUE, 10))
+        repo.fillFilmGenres(pauseMs = 0)
+        assertEquals(4, h.server.requestCount)
+        val page = h.db.vod().movies(p.id, true, null, "*", VodSort.PROVIDER, "Crime")
+            .load(PagingSource.LoadParams.Refresh(null, 10, false)) as PagingSource.LoadResult.Page
+        assertEquals(listOf(1L), page.data.map { it.streamId })
     }
 
     @Test

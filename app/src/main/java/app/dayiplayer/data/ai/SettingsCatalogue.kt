@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 207 rows, 140 of them it can change. */
+/** Every Settings row the assistant knows: 208 rows, 141 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayi Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -118,6 +118,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_catchup_guess", "Try catch-up even when the playlist says nothing about it", "Rewind, films and series", "Live TV and the archive", null, Change.Switch({ it.catchupGuess }, { s, v -> s.copy(catchupGuess = v) })),
     SettingInfo("setting_auto_next", "Play the next episode automatically", "Rewind, films and series", "Films and series", null, Change.Switch({ it.autoNextEpisode }, { s, v -> s.copy(autoNextEpisode = v) })),
     SettingInfo("setting_film_speed", "Speed button for films and episodes", "Rewind, films and series", "Films and series", "Play films and episodes from 0.5× to 2×. Live channels always play at normal speed.", Change.Switch({ it.filmSpeed }, { s, v -> s.copy(filmSpeed = v) })),
+    SettingInfo("setting_film_genres", "Collect film genres", "Rewind, films and series", "Films and series", "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.", Change.Switch({ it.menu.filmGenres }, { s, v -> s.copy(menu = s.menu.copy(filmGenres = v)) })),
     SettingInfo("setting_series_recent_days", "Series: Recently added shows updates from", "Rewind, films and series", "Films and series", null, Change.Choice(listOf("0", "7", "30", "90").map { it to it }, { it.seriesRecentDays.toString() }, { s, v -> s.copy(seriesRecentDays = v.toInt()) })),
     SettingInfo("setting_compat_video", "Compatible video mode", "Advanced", null, "Turn on if the picture freezes or stutters while the sound goes on (seen on Google TV Streamer): reads the stream the plain way and leaves the picture's size to the TV.", Change.Switch({ it.compatVideo }, { s, v -> s.copy(compatVideo = v) })),
     SettingInfo("setting_software", "Prefer software video decoder", "Advanced", null, null, Change.Switch({ it.preferSoftwareDecoder }, { s, v -> s.copy(preferSoftwareDecoder = v) })),

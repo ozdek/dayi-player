@@ -211,6 +211,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_show_library" to Icons.Rounded.Movie,
     "setting_show_recordings" to Icons.Rounded.VideoLibrary,
     "setting_library_together" to Icons.Rounded.Movie,
+    "setting_film_genres" to Icons.Rounded.Movie,
     "setting_start_home" to Icons.Rounded.Home,
     "setting_plain_names" to Icons.Rounded.TextFields,
     "setting_merge_qualities" to Icons.Rounded.Layers,

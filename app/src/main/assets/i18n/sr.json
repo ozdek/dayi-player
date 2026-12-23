@@ -1303,5 +1303,7 @@
 "Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "Искључите оно што не користите и нестаће из менија. Ништа се не брише, а овде то можете поново да укључите.",
 "Show Recordings": "Прикажи Снимке",
 "Show Radio": "Прикажи Радио",
-"Show Movies & Series": "Прикажи Филмове и серије"
+"Show Movies & Series": "Прикажи Филмове и серије",
+"Collect film genres": "Прикупљај жанрове филмова",
+"Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Већина провајдера даје жанр само филм по филм. Dayi Player их полако тражи у позадини, што за велику листу може трајати сатима. Жанрови се појављују на страници Филмови како пристижу."
 }

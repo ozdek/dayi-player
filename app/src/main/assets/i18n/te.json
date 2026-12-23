@@ -1302,5 +1302,7 @@
 "Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "మీరు ఉపయోగించని వాటిని ఆఫ్ చేయండి, అవి మెనూల నుండి తొలగిపోతాయి. ఏదీ డిలీట్ కాదు, ఇక్కడే మళ్లీ ఆన్ చేయవచ్చు.",
 "Show Recordings": "రికార్డింగ్‌లు చూపించు",
 "Show Radio": "రేడియో చూపించు",
-"Show Movies & Series": "సినిమాలు & సిరీస్ చూపించు"
+"Show Movies & Series": "సినిమాలు & సిరీస్ చూపించు",
+"Collect film genres": "సినిమా జానర్‌లను సేకరించు",
+"Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "చాలా ప్రొవైడర్లు ఒక్కో సినిమాకు విడిగా మాత్రమే జానర్ ఇస్తారు. Dayi Player వాటిని బ్యాక్‌గ్రౌండ్‌లో నెమ్మదిగా అడుగుతుంది; పెద్ద జాబితాకు గంటలు పట్టవచ్చు. వచ్చిన కొద్దీ జానర్‌లు సినిమాల పేజీలో కనిపిస్తాయి."
 }

@@ -6,6 +6,7 @@ import app.dayiplayer.core.xtream.XtreamJson
 import app.dayiplayer.core.xtream.XtreamUrls
 import app.dayiplayer.core.xtream.XtreamVodJson
 import app.dayiplayer.data.LibraryRepository
+import app.dayiplayer.data.db.FilmGenreEntity
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.SeriesEntity
@@ -74,16 +75,19 @@ class LibrarySyncer(
         val http = slow
         val movieCats = rank(http.getOrThrow(XtreamUrls.api(creds, "get_vod_categories"), p.userAgent, "Movie groups").use { XtreamJson.categories(it.body.source()) })
         val movies = ArrayList<MovieEntity>(BATCH)
+        val genres = ArrayList<FilmGenreEntity>()
         var position = 0
         val movieCount = http.getOrThrow(XtreamUrls.api(creds, "get_vod_streams"), p.userAgent, "Movies").use { response ->
             XtreamVodJson.movies(response.body.source()) { m ->
                 val (category, rank) = movieCats[m.categoryId] ?: (null to movieCats.size)
                 movies += MovieEntity(p.id, m.streamId, m.name, category, m.poster, m.rating, m.extension, m.addedAt, sortIndex(rank, ++position), stamp)
                 if (m.adult) adult += m.streamId
+                m.genre?.let { genres += FilmGenreEntity(p.id, m.streamId, it) }
                 if (movies.size >= BATCH) { db.vod().upsertMoviesBlocking(ArrayList(movies)); movies.clear() }
             }
         }
         if (movies.isNotEmpty()) db.vod().upsertMoviesBlocking(movies)
+        if (genres.isNotEmpty()) db.vod().upsertFilmGenresBlocking(genres)
         // Only after the list arrived in full: what the provider dropped goes.
         db.vod().deleteStaleMoviesBlocking(p.id, stamp)
         return movieCount
@@ -128,6 +132,7 @@ class LibrarySyncer(
                 val groups = rank(stalker.categories(portal, mac, p.userAgent, p.xtreamPass, "vod").map { (id, name) -> XtreamCategory(id, name) })
                 val movies = ArrayList<MovieEntity>(BATCH)
                 val oldSeries = ArrayList<SeriesEntity>()
+                val genres = ArrayList<FilmGenreEntity>()
                 var position = 0
                 stalker.titles(portal, mac, p.userAgent, p.xtreamPass, "vod") { page ->
                     for (v in page) {
@@ -137,6 +142,7 @@ class LibrarySyncer(
                             // shortcut: a series opens its seasons by its numeric id; one with another kind of id is left out.
                             if (p.loadSeries && v.id.toLongOrNull() != null) oldSeries += series(p, v, id, category, sortIndex(rank, ++position), stamp, ::picture)
                         } else if (p.loadMovies && v.cmd != null) {
+                            v.genre?.takeIf { it.isNotBlank() }?.let { genres += FilmGenreEntity(p.id, id, it) }
                             movies += MovieEntity(p.id, id, v.name, category, picture(v.poster), v.rating, v.cmd.orEmpty(), v.addedAt, sortIndex(rank, ++position), stamp)
                             if (movies.size >= BATCH) { db.vod().upsertMoviesBlocking(ArrayList(movies)); movies.clear() }
                         }
@@ -144,6 +150,7 @@ class LibrarySyncer(
                 }
                 if (movies.isNotEmpty()) db.vod().upsertMoviesBlocking(movies)
                 if (oldSeries.isNotEmpty()) db.vod().upsertSeriesBlocking(oldSeries)
+                if (genres.isNotEmpty()) db.vod().upsertFilmGenresBlocking(genres)
                 films = position - oldSeries.size
                 shows = oldSeries.size
             }

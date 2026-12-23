@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import app.dayiplayer.AppGraph
+import app.dayiplayer.data.db.FilmGenreEntity
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
@@ -127,6 +128,21 @@ class GroupsByTouchTest {
         assertTrue(moved.value() > 0f)
         swipe("library_row_Action", 120)
         assertFalse(exists("library_drawer"))
+    }
+
+    @Test
+    fun aFilmGenreShowsItsFilms() {
+        show()
+        runBlocking(Dispatchers.IO) {
+            val pid = graph.db.playlists().all().single().id
+            graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
+        }
+        rule.waitUntil(10_000) { exists("library_genre_Thriller") }
+        rule.onNodeWithTag("library_genre_Thriller").performClick()
+        rule.waitForIdle()
+        val open = nav.current as Screen.LibraryAll
+        assertFalse(open.series)
+        assertEquals("Thriller", open.genre)
     }
 
     @Test

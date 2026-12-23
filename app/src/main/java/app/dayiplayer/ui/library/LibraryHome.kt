@@ -242,12 +242,12 @@ fun LibraryScreen() {
                 if (search.isNotEmpty()) {
                     LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it })
                 } else {
-                    // Phones and tablets: the series genres right here; a tap shows that genre's series.
-                    val genres = if (!tv && seriesTab && !savedTab) seriesGenres(pid) else emptyList()
+                    // Phones and tablets: the genres right here; a tap shows that genre's films or series.
+                    val genres = if (!tv && !savedTab) libraryGenres(pid, seriesTab) else emptyList()
                     if (genres.isNotEmpty()) {
                         LazyRow(Modifier.testTag("library_genres"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(genres, key = { it }) { g ->
-                                Chip(g, false, "library_genre_$g") { nav.push(Screen.LibraryAll(series = true, category = null, all = true, genre = g)) }
+                                Chip(g, false, "library_genre_$g") { nav.push(Screen.LibraryAll(series = seriesTab, category = null, all = true, genre = g)) }
                             }
                         }
                     }

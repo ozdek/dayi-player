@@ -247,6 +247,7 @@ internal fun ArchivePage() {
         Heading(t("Films and series"))
         ToggleRow(t("Play the next episode automatically"), settings.autoNextEpisode, { update { it.copy(autoNextEpisode = !it.autoNextEpisode) } }, tag = "setting_auto_next")
         ToggleRow(t("Speed button for films and episodes"), settings.filmSpeed, { update { it.copy(filmSpeed = !it.filmSpeed) } }, tag = "setting_film_speed", caption = t("Play films and episodes from 0.5× to 2×. Live channels always play at normal speed."))
+        ToggleRow(t("Collect film genres"), settings.menu.filmGenres, { update { it.copy(menu = it.menu.copy(filmGenres = !it.menu.filmGenres)) } }, tag = "setting_film_genres", caption = t("Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive."))
         ValueRow(t("Series: Recently added shows updates from"), if (settings.seriesRecentDays == 0) t("All") else tf("The last %d days", settings.seriesRecentDays), "setting_series_recent_days") {
             scope.launch { graph.settings.update { it.copy(seriesRecentDays = listOf(0, 7, 30, 90).after(it.seriesRecentDays)) } }
         }

@@ -1302,5 +1302,7 @@
 "Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here.": "ഉപയോഗിക്കാത്തവ ഓഫാക്കുക, അവ മെനുകളിൽ നിന്ന് മാറും. ഒന്നും ഇല്ലാതാക്കില്ല, ഇവിടെ നിന്ന് വീണ്ടും ഓണാക്കാം.",
 "Show Recordings": "റെക്കോർഡിംഗുകൾ കാണിക്കുക",
 "Show Radio": "റേഡിയോ കാണിക്കുക",
-"Show Movies & Series": "സിനിമകളും സീരീസുകളും കാണിക്കുക"
+"Show Movies & Series": "സിനിമകളും സീരീസുകളും കാണിക്കുക",
+"Collect film genres": "സിനിമാ വിഭാഗങ്ങൾ ശേഖരിക്കുക",
+"Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "മിക്ക ദാതാക്കളും ഓരോ സിനിമയ്ക്കും വെവ്വേറെയാണ് വിഭാഗം നൽകുന്നത്. Dayi Player അവ പശ്ചാത്തലത്തിൽ സാവധാനം ചോദിക്കുന്നു; വലിയ പട്ടികയ്ക്ക് മണിക്കൂറുകൾ എടുത്തേക്കാം. ലഭിക്കുന്ന മുറയ്ക്ക് വിഭാഗങ്ങൾ സിനിമ പേജിൽ കാണാം."
 }

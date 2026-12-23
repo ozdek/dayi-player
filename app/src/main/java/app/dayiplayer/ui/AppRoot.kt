@@ -39,6 +39,7 @@ import app.dayiplayer.ui.welcome.AddPlaylistScreen
 import app.dayiplayer.ui.welcome.SyncingScreen
 import app.dayiplayer.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -175,6 +176,16 @@ fun AppRoot() {
     // HD, FHD and 4K copies as one channel: the copies are found when it is turned on, here or by a synced device.
     LaunchedEffect(Unit) {
         graph.settings.settings.map { it.mergeQualities }.distinctUntilChanged().collect { on -> if (on) graph.appScope.launch { graph.playlists.findCopies() } }
+    }
+    // Films' genres, when asked for (Settings → Rewind, films and series): the films a playlist update adds are picked up later.
+    LaunchedEffect(Unit) {
+        graph.settings.settings.map { it.menu.filmGenres }.distinctUntilChanged().collectLatest { on ->
+            while (on) {
+                kotlinx.coroutines.delay(30_000) // the app's start comes first
+                runCatching { graph.library.fillFilmGenres() }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+                kotlinx.coroutines.delay(10 * 60_000L)
+            }
+        }
     }
     // Sports and Radar loaded in the background once the channel has started, so they open at once (a user's request).
     LaunchedEffect(Unit) {

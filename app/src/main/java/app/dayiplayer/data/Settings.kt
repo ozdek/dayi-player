@@ -212,6 +212,8 @@ data class MenuSections(
     /** Movies & Series. */
     val library: Boolean = true,
     val recordings: Boolean = true,
+    /** Ask the provider for films' genres, film by film, in the background (off: many requests). */
+    val filmGenres: Boolean = false,
 )
 
 data class AppSettings(
@@ -908,6 +910,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SHOW_RADIO] = next.menu.radio
             p[SHOW_LIBRARY] = next.menu.library
             p[SHOW_RECORDINGS] = next.menu.recordings
+            p[FILM_GENRES] = next.menu.filmGenres
             p[SHOW_HOME] = next.showHome
             p[LIBRARY_TOGETHER] = next.libraryTogether
             p[START_ON_HOME] = next.startOnHome
@@ -1156,7 +1159,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         mergeQualities = p[MERGE_QUALITIES] ?: false,
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
-        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true),
+        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false),
         showHome = p[SHOW_HOME] ?: true,
         libraryTogether = p[LIBRARY_TOGETHER] ?: false,
         startOnHome = p[START_ON_HOME] ?: false,
@@ -1409,6 +1412,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SHOW_SPORTS = booleanPreferencesKey("show_sports")
         private val SHOW_HOME = booleanPreferencesKey("show_home")
         private val LIBRARY_TOGETHER = booleanPreferencesKey("library_together")
+        private val FILM_GENRES = booleanPreferencesKey("film_genres")
         private val START_ON_HOME = booleanPreferencesKey("start_on_home")
         private val SHOW_RADAR = booleanPreferencesKey("show_radar")
         private val SHOW_RECORDINGS = booleanPreferencesKey("show_recordings")

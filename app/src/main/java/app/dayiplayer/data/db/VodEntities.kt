@@ -26,6 +26,13 @@ data class MovieEntity(
     val syncStamp: Long,
 )
 
+/**
+ * A film's genres ("Drama, Crime"), apart from [MovieEntity] so a playlist update doesn't lose them: most providers
+ * give them only film by film. "": asked, the film has none.
+ */
+@Entity(tableName = "film_genre", primaryKeys = ["playlistId", "streamId"])
+data class FilmGenreEntity(val playlistId: Long, val streamId: Long, val genre: String)
+
 /** A series from an Xtream account; its episodes are fetched when it is opened. */
 @Entity(tableName = "series", primaryKeys = ["playlistId", "seriesId"], indices = [Index(value = ["playlistId", "category"])])
 data class SeriesEntity(
@@ -132,6 +139,22 @@ object VodSort {
 interface VodDao {
     @Upsert fun upsertMoviesBlocking(rows: List<MovieEntity>)
     @Upsert fun upsertSeriesBlocking(rows: List<SeriesEntity>)
+    @Upsert fun upsertFilmGenresBlocking(rows: List<FilmGenreEntity>)
+    @Upsert suspend fun upsertFilmGenres(rows: List<FilmGenreEntity>)
+    @Query("DELETE FROM film_genre WHERE playlistId = :playlistId") suspend fun deleteFilmGenres(playlistId: Long)
+
+    /** Films whose genres were never asked, the highest ids (the newest) first, from [before] down. */
+    @Query(
+        """SELECT streamId FROM movie WHERE playlistId = :playlistId AND streamId < :before AND NOT EXISTS
+           (SELECT 1 FROM film_genre g WHERE g.playlistId = movie.playlistId AND g.streamId = movie.streamId) ORDER BY streamId DESC LIMIT :limit""",
+    )
+    suspend fun filmsWithoutGenre(playlistId: Long, before: Long, limit: Int): List<Long>
+
+    @Query(
+        """SELECT g.genre FROM movie JOIN film_genre g ON g.playlistId = movie.playlistId AND g.streamId = movie.streamId
+           WHERE movie.playlistId = :playlistId AND g.genre != '' AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT""",
+    )
+    fun movieGenreValues(playlistId: Long): Flow<List<String>>
 
     @Query("DELETE FROM movie WHERE playlistId = :playlistId AND syncStamp != :keep") fun deleteStaleMoviesBlocking(playlistId: Long, keep: Long): Int
     @Query("DELETE FROM series WHERE playlistId = :playlistId AND syncStamp != :keep") fun deleteStaleSeriesBlocking(playlistId: Long, keep: Long): Int
@@ -188,13 +211,14 @@ interface VodDao {
     /** [all] = every film outside hidden groups, else [category]'s; [query] "" = no filter; [sort] one of [VodSort] (the provider's order otherwise). */
     @Query(
         """SELECT * FROM movie WHERE playlistId = :playlistId AND (:all OR category IS :category) AND (NOT :all OR NOT $MOVIE_GROUP_HIDDEN) AND NOT $MOVIE_ADULT
+           AND (:genre IS NULL OR EXISTS (SELECT 1 FROM film_genre g WHERE g.playlistId = movie.playlistId AND g.streamId = movie.streamId AND g.genre LIKE '%' || :genre || '%'))
            AND (:query = '' OR name GLOB :query)
            ORDER BY CASE WHEN :sort = 1 THEN -IFNULL(addedAt, 0) ELSE 0 END,
                     CASE WHEN :sort = 2 THEN name END COLLATE NOCASE,
                     CASE WHEN :sort = 3 THEN -CAST(IFNULL(rating, 0) AS REAL) ELSE 0 END,
                     sortIndex""",
     )
-    fun movies(playlistId: Long, all: Boolean, category: String?, query: String, sort: Int): PagingSource<Int, MovieEntity>
+    fun movies(playlistId: Long, all: Boolean, category: String?, query: String, sort: Int, genre: String? = null): PagingSource<Int, MovieEntity>
 
     /** Like [movies]; [genre] null = every genre; "newest" = the most recently updated. */
     @Query(
