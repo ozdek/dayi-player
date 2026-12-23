@@ -29,7 +29,7 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
     suspend fun toJson(nowMs: Long = System.currentTimeMillis()): String = withContext(Dispatchers.IO) {
         val sql = db.openHelper.readableDatabase
         val out = JSONObject()
-            .put("app", app.dayiplayer.APP_NAME)
+            .put("app", app.dayiplayer.APP_PLAIN_NAME)
             .put("format", FORMAT)
             .put("version", appVersion)
             .put("createdAt", nowMs)

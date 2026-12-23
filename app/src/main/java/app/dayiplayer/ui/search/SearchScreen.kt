@@ -507,7 +507,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // "Ask Dayi Player": what's typed goes to the AI assistant (not in a kids profile).
                     if (assistant) {
-                        val ask = t("Ask Dayi Player")
+                        val ask = t("Ask Dayı Player")
                         FocusSurface(
                             onClick = { app.dayiplayer.ui.assistant.AssistantDraft.set(text); nav.push(Screen.Assistant) },
                             modifier = Modifier.padding(end = if (canSpeak) 8.dp else 7.dp).size(44.dp).testTag("search_assistant").semantics { contentDescription = ask },
@@ -638,7 +638,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
             Text(if (searching) t("Searching…") else tf("Nothing found for “%s”", text), modifier = Modifier.testTag("search_status"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
             // Nothing by name: the assistant can still understand it ("the football tonight", "something like Friends").
             if (!searching && assistant) app.dayiplayer.ui.components.ActionButton(
-                tf("Ask Dayi Player about “%s”", text.trim()),
+                tf("Ask Dayı Player about “%s”", text.trim()),
                 { app.dayiplayer.ui.assistant.AssistantDraft.set(text); nav.push(Screen.Assistant) },
                 icon = androidx.compose.material.icons.Icons.Rounded.AutoAwesome, tag = "search_ask_assistant",
             )

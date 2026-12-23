@@ -72,7 +72,7 @@ class AppGraph(context: Context) {
     val profiles: app.dayiplayer.data.Profiles by lazy { app.dayiplayer.data.Profiles(db, settings) }
     val meta: app.dayiplayer.data.MetaRepository by lazy {
         val version = runCatching { appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName }.getOrNull() ?: "1"
-        app.dayiplayer.data.MetaRepository(db, http, settings, "$APP_NAME v$version")
+        app.dayiplayer.data.MetaRepository(db, http, settings, "$APP_PLAIN_NAME v$version")
     }
 
     /** Scores and fixtures from ESPN, only once the viewer turns them on (Settings → Sports). */

@@ -137,7 +137,7 @@ internal class SyncSetup {
         )
         if (me != null) s.put(TEAMS, JSONObject().put("t", "ss").put("v", JSONArray(me.optString("teams").split(RS).filter { it.isNotEmpty() })))
 
-        val out = JSONObject().put("app", app.dayiplayer.APP_NAME).put("format", Backup.FORMAT)
+        val out = JSONObject().put("app", app.dayiplayer.APP_PLAIN_NAME).put("format", Backup.FORMAT)
         for ((k, v) in foreign) out.put(k, v)
         return out.put("tables", tables)
             .put("channels", JSONArray(rows[CHANNELS]?.values?.map { full(CHANNELS, it) }.orEmpty()))

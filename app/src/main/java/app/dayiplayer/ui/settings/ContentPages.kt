@@ -201,7 +201,7 @@ internal fun GuideSection() {
         }, tag = "setting_guide_id_only", caption = t("For a guide made for your list: a channel gets a guide only when its tvg-id is the guide's channel id, never by its name."))
         Heading(t("Updates"))
         val context = androidx.compose.ui.platform.LocalContext.current
-        ToggleRow(t("Update the guide when Dayi Player starts"), settings.updateOnStart, { scope.launch { graph.settings.update { it.copy(updateOnStart = !it.updateOnStart) } } }, tag = "setting_update_on_start")
+        ToggleRow(t("Update the guide when Dayı Player starts"), settings.updateOnStart, { scope.launch { graph.settings.update { it.copy(updateOnStart = !it.updateOnStart) } } }, tag = "setting_update_on_start")
         ValueRow(t("Update the guide every"), tf("%d hours", settings.updateIntervalHours), "setting_update_interval") {
             val next = app.dayiplayer.data.GUIDE_UPDATE_HOURS.let { o -> o.firstOrNull { it > settings.updateIntervalHours } ?: o.first() }
             scope.launch { graph.settings.update { it.copy(updateIntervalHours = next) } }
@@ -278,7 +278,7 @@ internal fun SportsSection() {
             ValueRow(t("Hide scores"), settings.sportsHideScores.label, "setting_sports_hide_scores", caption = t("Spoiler-free: scores stay hidden until you ask. OK on a finished game, or hold OK on any game, shows its score.")) {
                 update { it.copy(sportsHideScores = app.dayiplayer.data.ScoreSpoilers.entries.after(it.sportsHideScores)) }
             }
-            ToggleRow(t("Goal alerts for my teams"), settings.goalAlerts, { update { it.copy(goalAlerts = !it.goalAlerts) } }, tag = "setting_goal_alerts", caption = t("While Dayi Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen."))
+            ToggleRow(t("Goal alerts for my teams"), settings.goalAlerts, { update { it.copy(goalAlerts = !it.goalAlerts) } }, tag = "setting_goal_alerts", caption = t("While Dayı Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen."))
             ToggleRow(t("Preview a game while choosing"), settings.sportsPreview, { update { it.copy(sportsPreview = !it.sportsPreview) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
             Heading(t("Leagues"))
             val picked = app.dayiplayer.data.SportsScores.leagues(settings, country)

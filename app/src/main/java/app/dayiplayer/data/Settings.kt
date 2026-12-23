@@ -149,7 +149,7 @@ val GUIDE_UPDATE_HOURS = listOf(2, 4, 8, 16, 24, 48, 72, 96, 120, 144, 168)
  * nearest option, see [fromStored].
  */
 enum class PlaylistUpdate(override val english: String, val hours: Int) : Labelled {
-    ON_START("When Dayi Player starts", 0),
+    ON_START("When Dayı Player starts", 0),
     H2("%d hours", 2), H4("%d hours", 4), H8("%d hours", 8), H16("%d hours", 16), H24("%d hours", 24),
     H48("%d hours", 48), H72("%d hours", 72), H96("%d hours", 96), H120("%d hours", 120), H144("%d hours", 144),
     H168("%d hours", 168);

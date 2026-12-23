@@ -7,11 +7,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Added
 - **Film genres**: turn on Settings › Rewind, films and series › Collect film genres, and the Movies page gets genre buttons as Series has. Most providers give the genre only film by film, so Dayı Player asks for them slowly in the background; a big list can take hours.
+- **Hide the sections you don't use**: Settings › Appearance › Menus and groups now has one list for Home, Sports, Radar, Radio, Movies & Series and Recordings. What you turn off leaves the TV's side menu, the menu at the bottom on phones and tablets, and the options over the picture. With Home off, Dayı Player no longer starts on it either. Nothing is deleted: recordings are still made, and Settings › Recording and downloads still opens them.
+
+### Fixed
+- **The app’s name** is now spelled Dayı Player (with a dotless ı) under the icon and inside the app, in every language.
 
 ## 0.9.79 — 2026-12-23
-
-### Added
-- **Hide the sections you don't use**: Settings › Appearance › Menus and groups now has one list for Home, Sports, Radar, Radio, Movies & Series and Recordings. What you turn off leaves the TV's side menu, the menu at the bottom on phones and tablets, and the options over the picture. With Home off, Dayı Player no longer starts on it either. Nothing is deleted: recordings are still made, and Settings › Recording and downloads still opens them.
 
 ### Fixed
 - **The menu stays at the bottom on phones and tablets**: Live, Home, TV guide, Radio, Movies, Series, Search and Settings are now on every screen, including the pages you open from them, and on tablets held sideways. It makes way for full-screen video and for the keyboard.

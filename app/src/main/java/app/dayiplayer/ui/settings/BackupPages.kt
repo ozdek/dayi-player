@@ -143,7 +143,7 @@ private fun BackupRows() {
                 status = runCatching {
                     val where = app.dayiplayer.data.backup.BackupFiles.save(context, backup.toJson())
                     tf("Saved to %s", where) + if (where.startsWith("Android/data/")) " " +
-                        t("This TV doesn't let apps save in Download, so it's in Dayi Player's own folder, which goes if Dayi Player is uninstalled: copy it elsewhere to keep it.") else ""
+                        t("This TV doesn't let apps save in Download, so it's in Dayı Player's own folder, which goes if Dayı Player is uninstalled: copy it elsewhere to keep it.") else ""
                 }
                     .getOrElse { e ->
                         app.dayiplayer.data.EventLog.note("Backup", "save failed: $e")
