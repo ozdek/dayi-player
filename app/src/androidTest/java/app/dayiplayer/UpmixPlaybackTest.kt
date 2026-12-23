@@ -37,8 +37,8 @@ class UpmixPlaybackTest {
                 if (phone) {
                     rule.waitUntil(20_000) { rule.onAllNodesWithTagExists("tab_settings") }
                     rule.onNodeWithTag("tab_settings").performClick()
-                    rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("section_player") }
-                    rule.onNodeWithTag("section_player").performClick()
+                    rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("settings_screen") }
+                    rule.openSettingsPage("section_audio")
                 } else {
                     rule.waitUntil(25_000) { graph.player.engine.state.value.isPlaying }
                     rule.openCategories()
@@ -46,10 +46,7 @@ class UpmixPlaybackTest {
                     Remote.ok()
                     rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("settings_screen") }
                     rule.waitForIdle()
-                    rule.downUntilFocused("Playback")
-                    Remote.ok()
-                    rule.waitForIdle()
-                    Remote.right()
+                    rule.openSettingsPage("section_audio")
                     rule.downUntilFocused("Upmix stereo")
                 }
                 val modeRow = rule.onNodeWithTag("setting_stereo_upmix")

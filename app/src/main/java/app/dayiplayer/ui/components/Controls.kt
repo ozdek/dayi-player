@@ -323,13 +323,18 @@ val LocalRowLeft = androidx.compose.runtime.compositionLocalOf<FocusRequester?> 
 /** [LocalRowLeft] as this row's Left, when there is one. */
 fun Modifier.leftTo(row: FocusRequester?): Modifier = if (row == null) this else focusProperties { left = row }
 
+/** [caption] for a row, or null where the page shows it beside the list (see [RowHelpHost.beside]). */
 @Composable
-fun ToggleRow(label: String, checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, tag: String? = null, caption: String? = null, icon: ImageVector? = null) {
+internal fun captionBesideOrIn(caption: String?): String? = caption.takeUnless { LocalRowHelp.current?.beside == true }
+
+/** A switch as a row. [captionInRow]: the caption is information about this row (an address, a date), shown on every screen. */
+@Composable
+fun ToggleRow(label: String, checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, tag: String? = null, caption: String? = null, icon: ImageVector? = null, captionInRow: Boolean = false) {
     val badge = icon ?: LocalRowIcon.current(tag)
-    FocusSurface(onClick = onToggle, modifier = modifier.leftTo(LocalRowLeft.current).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).then(if (tag != null) Modifier.testTag(tag) else Modifier), shape = Tokens.RowShape, scale = 1.01f) {
+    FocusSurface(onClick = onToggle, modifier = modifier.describedRow(tag, label, caption, if (checked) t("On") else t("Off")).leftTo(LocalRowLeft.current).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).then(if (tag != null) Modifier.testTag(tag) else Modifier), shape = Tokens.RowShape, scale = 1.01f) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             badge?.let { RowIcon(it) }
-            RowText(label, caption, Modifier.weight(1f))
+            RowText(label, if (captionInRow) caption else captionBesideOrIn(caption), Modifier.weight(1f))
             Switch(checked, Modifier.semantics { stateDescription = if (checked) t("On") else t("Off") })
         }
     }

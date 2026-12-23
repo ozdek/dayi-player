@@ -51,7 +51,7 @@ class AssistantLiveTest {
     }
 
     private val sizeDetails = mapOf(
-        "setting_details" to """{"name":"Subtitle size","where":"Settings › Playback › More › Subtitle size","now":"TV setting","choices":"TV (TV setting), SMALL (Small), MEDIUM (Medium), LARGE (Large), EXTRA_LARGE (Extra large)"}""",
+        "setting_details" to """{"name":"Subtitle size","where":"Settings › Viewing › Subtitles › Subtitle size","now":"TV setting","choices":"TV (TV setting), SMALL (Small), MEDIUM (Medium), LARGE (Large), EXTRA_LARGE (Extra large)"}""",
         "change_setting" to "Changed Subtitle size from TV setting to Large. The viewer can undo it.",
     )
 

@@ -23,7 +23,7 @@ import app.dayiplayer.data.ClockSize
 import app.dayiplayer.data.LogoStyle
 
 /**
- * Appearance chosen in Settings → Appearance. Compose state, so anything reading [Tokens] redraws
+ * Appearance chosen in Settings → Theme and colours. Compose state, so anything reading [Tokens] redraws
  * when the viewer changes a colour, transparency or style — no restart needed.
  */
 object ThemeState {

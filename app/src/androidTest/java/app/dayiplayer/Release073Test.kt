@@ -128,7 +128,7 @@ class Release073Test {
         rule.downUntilFocused("Settings") // the last entry
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
-        rule.onNodeWithTag("section_remote").activate()
+        rule.openSettingsPage("section_remote")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_remote_buttons") }
         rule.onNodeWithTag("setting_remote_buttons").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("remote_buttons") }
@@ -156,7 +156,7 @@ class Release073Test {
         rule.downUntilFocused("Settings")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
-        rule.onNodeWithTag("section_remote").activate()
+        rule.openSettingsPage("section_remote")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_remote_buttons") }
         rule.onNodeWithTag("setting_remote_buttons").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("remote_buttons") }

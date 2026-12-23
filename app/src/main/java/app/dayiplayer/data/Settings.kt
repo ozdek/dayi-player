@@ -177,7 +177,7 @@ fun rememberSearch(recent: List<String>, query: String): List<String> {
     return (listOf(q) + recent.filterNot { it.equals(q, ignoreCase = true) }).take(MAX_RECENT_SEARCHES)
 }
 
-/** Settings → Playback → Player engine. */
+/** Settings → Player → Player engine. */
 enum class PlayerEngineChoice {
     /** ExoPlayer (Media3); the default. */
     EXOPLAYER,

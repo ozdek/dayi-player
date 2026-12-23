@@ -97,7 +97,7 @@ fun WelcomeScreen() {
         // TVs: Dayi Player's own folders, which the remote can use (Reddit, Sir-3842: Fire TV's picker showed the file but couldn't select it).
         ActionButton(t("Restore a backup"), { if (onTv) browsing = true else openPicker() }, tag = "welcome_restore", icon = Icons.Rounded.Restore)
         ActionButton(t("Sync from another device"), {
-            app.dayiplayer.ui.settings.settingsOpenSection("Sync")
+            app.dayiplayer.ui.settings.settingsOnSync()
             scope.launch {
                 graph.settings.update { it.copy(syncMode = "cloud") }
                 nav.push(Screen.Settings)

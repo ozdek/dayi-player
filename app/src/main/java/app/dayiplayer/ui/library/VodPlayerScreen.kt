@@ -468,7 +468,7 @@ private fun IconControl(icon: ImageVector, label: String, onClick: () -> Unit, m
 /** How a subtitle file from the internet is named in the subtitles list (and found again). */
 private const val ONLINE_LABEL = "OpenSubtitles"
 
-/** Settings → Playback → "Speed button for films", and an archive programme's Speed: the choices (1.1–1.2 like YouTube, a viewer's email). */
+/** Settings → Rewind, films and series → "Speed button for films", and an archive programme's Speed: the choices (1.1–1.2 like YouTube, a viewer's email). */
 internal val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.1f, 1.15f, 1.2f, 1.25f, 1.5f, 2f)
 
 /** "1×", "1.5×" ("1,5×" where a comma is the decimal mark). */

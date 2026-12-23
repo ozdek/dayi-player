@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import androidx.annotation.DrawableRes
 
 /**
- * The launcher icons to choose from (Settings → Appearance → App icon). Each is an activity-alias in the manifest
+ * The launcher icons to choose from (Settings → Theme and colours → App icon). Each is an activity-alias in the manifest
  * and exactly one is enabled. The first keeps the launcher name older versions had, so home-screen shortcuts survive.
  *
  * Android closes the app when the alias that started it is switched off, so a choice waits until Dayi Player
