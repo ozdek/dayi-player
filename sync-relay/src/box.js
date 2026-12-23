@@ -6,8 +6,8 @@ import { UNIT, meter } from "./meter.js";
 export const MAX_BYTES = 4_000_000;
 /** A stored value may not pass 2 MB. */
 const CHUNK = 1_000_000;
-/** A box nobody opened for this long is deleted. */
-export const KEEP_MS = 400 * 86_400_000;
+/** A box none of its devices opened for this long is deleted. Every sync reads it first, so any sync starts this anew. */
+export const KEEP_MS = 180 * 86_400_000;
 const DAY_MS = 86_400_000;
 
 export const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -120,14 +120,22 @@ export class Box {
     if (box) await this.free(true, box.units ?? 0);
   }
 
+  /** Opened now. When that can't be noted (the storage is full), reading still works, and the next sync notes it. */
   async keep(box) {
-    await this.storage.put("box", box);
-    await this.storage.setAlarm(box.seen + KEEP_MS);
+    try {
+      await this.storage.put("box", box);
+      await this.storage.setAlarm(box.seen + KEEP_MS);
+    } catch (e) {
+      console.error(e);
+    }
   }
 
   /** Not opened for KEEP_MS. */
   async alarm() {
-    await this.clear(await this.storage.get("box"));
+    const box = await this.storage.get("box");
+    // Opened since the alarm was set: it goes on from then.
+    if (box && box.seen + KEEP_MS > Date.now()) await this.storage.setAlarm(box.seen + KEEP_MS);
+    else await this.clear(box);
   }
 }
 

@@ -81,6 +81,10 @@ test("deleting forgets everything, and so does a long time unused", async () => 
   assert.equal((await ask("GET")).status, 404);
   await ask("PUT", { body: "x", "if-none-match": "*" });
   await [...boxes.values()][0].alarm();
+  assert.equal((await ask("GET")).status, 200, "used a moment ago");
+  const box = [...boxes.values()][0];
+  box.storage.map.set("box", { ...box.storage.map.get("box"), seen: Date.now() - KEEP_MS });
+  await box.alarm();
   assert.equal((await ask("GET")).status, 404);
 });
 
@@ -176,4 +180,19 @@ test("when Cloudflare's own limit is used up, the app is told to come back later
   const { ask, env } = server();
   env.BOXES.get = () => ({ fetch: async () => { throw new Error("Exceeded allowed rows written in Durable Objects free tier."); } });
   assert.equal((await ask("GET")).status, 503);
+});
+
+test("a device that only reads, even an unchanged setup, keeps it for its group", async () => {
+  const { ask, boxes } = server();
+  const etag = (await ask("PUT", { body: "x", "if-none-match": "*" })).headers.get("etag");
+  const { storage } = [...boxes.values()][0];
+  const old = Date.now() - KEEP_MS + 86_400_000;
+  storage.map.set("box", { ...storage.map.get("box"), seen: old });
+  storage.alarm = old + KEEP_MS;
+  assert.equal((await ask("GET", { "if-none-match": etag })).status, 304);
+  assert.ok(storage.alarm > Date.now() + KEEP_MS - 5_000);
+  // The storage is full: reading goes on.
+  storage.map.set("box", { ...storage.map.get("box"), seen: old });
+  storage.put = async () => { throw new Error("database or disk is full: SQLITE_FULL"); };
+  assert.equal(await (await ask("GET")).text(), "x");
 });

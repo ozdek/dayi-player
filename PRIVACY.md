@@ -37,7 +37,7 @@ The server keeps the encrypted setup, its version number, a hash of a second sec
 was last opened (at most once a day). It keeps no names, accounts, device details or addresses; it runs on Cloudflare Workers, which sees the
 address a request comes from, like any web server. To keep strangers from filling it, it counts how many new setups came
 from each address in a day, under a scrambled form of the address; that and its key are thrown away the next day. A setup
-no device has opened for 400 days is deleted by itself.
+none of its devices has synced for 180 days is deleted by itself; the devices keep theirs.
 **Settings → Sync → Delete from the server** deletes it at once. The server's code is public in this repository
 ([sync-relay/](sync-relay/src/index.js)).
 
