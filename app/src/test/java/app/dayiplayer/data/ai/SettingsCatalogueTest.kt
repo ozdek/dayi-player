@@ -16,8 +16,9 @@ class SettingsCatalogueTest {
 
     @Test
     fun everySettingsRowIsInTheList() {
-        val screen = File("src/main/java/app/dayiplayer/ui/settings/SettingsScreen.kt").readText()
-        val tags = Regex("""(?:ToggleRow|ValueRow|NavRow)\(\s*t\("[^\n]*?"(setting_\w+)"""").findAll(screen).map { it.groupValues[1] }.toSet()
+        val pages = File("src/main/java/app/dayiplayer/ui/settings").listFiles { f -> "Page" in f.name }!!.joinToString("\n") { it.readText() }
+        val tags = Regex("""(?:ToggleRow|ValueRow|NavRow)\(\s*t\("[^\n]*?"(setting_\w+)"""").findAll(pages).map { it.groupValues[1] }.toSet()
+        assertTrue("the pages were read: ${tags.size} rows", tags.size > 100)
         val missing = tags - ids.toSet()
         assertTrue("Run python tools/ai/settings_catalogue.py — missing: $missing", missing.isEmpty())
         assertEquals("one row per id", ids.size, ids.toSet().size)

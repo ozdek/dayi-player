@@ -1,0 +1,302 @@
+// Settings pages: Player, Audio, Subtitles, Rewind, films and series, and Advanced.
+package app.dayiplayer.ui.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.rounded.Sync
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.BuildConfig
+import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.BufferPreset
+import app.dayiplayer.data.DisplayMode
+import app.dayiplayer.data.PlayerEngineChoice
+import app.dayiplayer.data.REAR_PERCENT_RANGE
+import app.dayiplayer.data.StereoUpmixMode
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.components.ActionButton
+import app.dayiplayer.ui.components.ToggleRow
+import app.dayiplayer.ui.components.TvTextField
+import app.dayiplayer.ui.components.UserAgentDialog
+import app.dayiplayer.ui.components.UserAgentField
+import app.dayiplayer.ui.components.rememberUserAgentPicker
+import app.dayiplayer.ui.t
+import app.dayiplayer.ui.tf
+import app.dayiplayer.ui.theme.Tokens
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+/** Viewing → Player: the picture, loading, and what happens when a channel fails. */
+@Composable
+internal fun PlayerPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        ToggleRow(t("Always highest quality"), settings.highestQuality, { update { it.copy(highestQuality = !it.highestQuality) } }, tag = "setting_highest_quality", caption = t("Off: automatic — the quality follows your connection."))
+        val label = settings.bufferPreset.label
+        ValueRow(t("Buffer size"), label, "setting_buffer", caption = t("A bigger buffer helps if channels often pause to load; a smaller one changes channels faster on a good connection.")) {
+            update { it.copy(bufferPreset = nextPreset(it.bufferPreset)) }
+        }
+        // Reddit (azione1992): another player restarts a stream stuck loading after 5–30 s, the viewer's choice.
+        ValueRow(t("Restart a channel stuck loading after"), tf("%d s", settings.stuckRestartSec), "setting_stuck_restart") {
+            update { it.copy(stuckRestartSec = listOf(5, 10, 15, 20, 30).after(it.stuckRestartSec)) }
+        }
+        ToggleRow(t("Black screen while switching channels"), settings.blackOnSwitch, { update { it.copy(blackOnSwitch = !it.blackOnSwitch) } }, tag = "setting_black")
+        ValueRow(t("Display mode"), settings.displayMode.label, "setting_display_mode") { update { it.copy(displayMode = DisplayMode.entries.after(it.displayMode)) } }
+        ValueRow(t("Zoom"), "${settings.zoomPercent}%", "setting_zoom") { update { it.copy(zoomPercent = listOf(100, 110, 120, 130, 140, 150).after(it.zoomPercent)) } }
+        ToggleRow(t("Match TV refresh rate to video"), settings.matchRefreshRate, { update { it.copy(matchRefreshRate = !it.matchRefreshRate) } }, tag = "setting_afr", caption = t("Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches."))
+        Heading(t("When a channel can't play"))
+        ToggleRow(t("Play from another playlist when a channel can't play"), settings.failoverToOtherPlaylists, { update { it.copy(failoverToOtherPlaylists = !it.failoverToOtherPlaylists) } }, tag = "setting_failover")
+        ToggleRow(t("Play a channel's repeats as its sources"), settings.repeatsAsSources, { update { it.copy(repeatsAsSources = !it.repeatsAsSources) } }, tag = "setting_repeats_as_sources", caption = t("Multi-source lists (one channel listed with several links) show one row; the player's Sources option picks a link."))
+        // Only with repeats as sources: the player looks up a channel's other links then.
+        if (settings.repeatsAsSources) {
+            ToggleRow(t("Try the channel's other sources in the same list"), settings.failoverWithinPlaylist, { update { it.copy(failoverWithinPlaylist = !it.failoverWithinPlaylist) } }, tag = "setting_failover_siblings", caption = t("Multi-source lists (one channel listed with several links) play the next link when one fails."))
+        }
+        Heading(t("More"))
+        // Reddit (dberthia): more Multi-view layouts; four equal, one big and three small, or two side by side.
+        val multiLayout = when { settings.multiViewTwo -> t("Two pictures side by side"); settings.multiViewBig -> t("One big picture and three small"); else -> t("Four equal pictures") }
+        ValueRow(t("Multi-view"), multiLayout, "setting_multiview_layout") {
+            update { s -> when { s.multiViewTwo -> s.copy(multiViewTwo = false, multiViewBig = false); s.multiViewBig -> s.copy(multiViewBig = false, multiViewTwo = true); else -> s.copy(multiViewBig = true) } }
+        }
+        ToggleRow(t("Picture-in-picture when Home is pressed"), settings.pipOnHome, { update { it.copy(pipOnHome = !it.pipOnHome) } }, tag = "setting_pip_home")
+        // Phones and tablets only: on TVs it would lag and fail.
+        if (app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV) {
+            val bgContext = androidx.compose.ui.platform.LocalContext.current
+            // Android 13+: the notification with play/pause and stop needs this permission.
+            val askNotifications = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+            ToggleRow(t("Keep playing in the background"), settings.backgroundPlayback, {
+                val turningOn = !settings.backgroundPlayback
+                update { it.copy(backgroundPlayback = !it.backgroundPlayback) }
+                if (turningOn && android.os.Build.VERSION.SDK_INT >= 33 &&
+                    bgContext.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                ) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }, tag = "setting_background_playback", caption = t("Leaving Dayi Player or turning the screen off keeps the sound playing, with play/pause in the notification."))
+        }
+        // Sofiane: channels go straight to the player picked the first time; turning this off forgets it (the next pick asks again).
+        val externalContext = androidx.compose.ui.platform.LocalContext.current
+        ToggleRow(t("Always open channels in another player"), settings.alwaysExternalPlayer, { app.dayiplayer.player.ExternalPlayer.forget(externalContext); update { it.copy(alwaysExternalPlayer = !it.alwaysExternalPlayer) } }, tag = "setting_external")
+    }
+}
+
+/** Viewing → Audio. */
+@Composable
+internal fun AudioPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        ValueRow(
+            t("Audio language"),
+            settings.preferredAudioLanguage?.let { java.util.Locale.forLanguageTag(it).displayLanguage.ifBlank { it } } ?: t("Not set"),
+            "setting_audio_lang",
+        ) { if (settings.preferredAudioLanguage != null) update { it.copy(preferredAudioLanguage = null) } }
+        Caption(t("Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it."))
+        ToggleRow(t("Prefer surround sound (5.1/7.1) when a channel has it"), settings.preferSurround, { update { it.copy(preferSurround = !it.preferSurround) } }, tag = "setting_surround")
+        if (!app.dayiplayer.BuildConfig.LEGACY) { // the legacy build (Fire OS 5) has no 5.1 probing
+            ValueRow(t("Upmix stereo to 5.1"), settings.stereoUpmixMode.label, "setting_stereo_upmix",
+                caption = t("Requires 5.1 PCM output. Passthrough skips the effect. Tunneling is suspended while upmix is on.")) {
+                update { it.copy(stereoUpmixMode = StereoUpmixMode.entries.after(it.stereoUpmixMode)) }
+            }
+            if (settings.stereoUpmixMode == StereoUpmixMode.FULL_STEREO) {
+                fun adjustRear(delta: Int) = update {
+                    it.copy(rearSpeakerPercent = (it.rearSpeakerPercent + delta).coerceIn(REAR_PERCENT_RANGE))
+                }
+                StepperRow(
+                    tf("Rear speakers (%d%% of front level)", settings.rearSpeakerPercent), "setting_rear_level",
+                    "−1%", "setting_rear_minus", { adjustRear(-1) },
+                    "+1%", "setting_rear_plus", { adjustRear(1) },
+                )
+            }
+        }
+        ToggleRow(t("Audio passthrough (Dolby, DTS)"), settings.audioPassthrough, { update { it.copy(audioPassthrough = !it.audioPassthrough) } }, tag = "setting_passthrough", caption = t("Surround sound goes to the TV, soundbar or receiver as it is, when it can take it. Turn off if one gives no sound: Tiviate then decodes it."))
+        ValueRow(t("Audio sync"), app.dayiplayer.ui.player.audioSyncLabel(settings.audioOffsetMs), "setting_audio_sync") {
+            update { it.copy(audioOffsetMs = listOf(0, 50, 100, 150, 200, 300, 400, 500, -500, -400, -300, -200, -150, -100, -50).after(it.audioOffsetMs)) }
+        }
+    }
+}
+
+/** Viewing → Subtitles: their look, and the AI ones. */
+@Composable
+internal fun SubtitlesPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    var pickingLanguage by remember { mutableStateOf(false) }
+    SectionColumn {
+        ToggleRow(t("Subtitles on"), settings.subtitlesForAll, { update { it.copy(subtitlesForAll = !it.subtitlesForAll) } }, tag = "setting_subs_all")
+        ToggleRow(t("Subtitles on for English channels"), settings.englishSubtitles, { update { it.copy(englishSubtitles = !it.englishSubtitles) } }, tag = "setting_subs_english")
+        // The app's own subtitle look, each over the TV's caption setting (the default) and the channel's own style. libVLC draws its own.
+        if (!app.dayiplayer.BuildConfig.VLC || settings.playerEngine != PlayerEngineChoice.VLC) {
+            ValueRow(t("Subtitle size"), settings.subtitleSize.label, "setting_subtitle_size") {
+                update { it.copy(subtitleSize = app.dayiplayer.data.SubtitleSize.entries.after(it.subtitleSize)) }
+            }
+            ValueRow(t("Subtitle position"), settings.subtitlePosition.label, "setting_subtitle_position") {
+                update { it.copy(subtitlePosition = app.dayiplayer.data.SubtitlePosition.entries.after(it.subtitlePosition)) }
+            }
+            ValueRow(t("Subtitle background"), settings.subtitleBackground.label, "setting_subtitle_background", caption = t("Subtitles sent as pictures keep their own look.")) {
+                update { it.copy(subtitleBackground = app.dayiplayer.data.SubtitleBackground.entries.after(it.subtitleBackground)) }
+            }
+        }
+        val captionContext = androidx.compose.ui.platform.LocalContext.current
+        NavRow(t("Subtitle style (TV settings)"), {
+            runCatching { captionContext.startActivity(android.content.Intent(android.provider.Settings.ACTION_CAPTIONING_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }, tag = "setting_caption_style", caption = t("Subtitles use the size, colour and background chosen in the TV's caption settings."))
+        AiSubtitleRows(settings, onChooseLanguage = { pickingLanguage = true })
+    }
+    if (pickingLanguage) {
+        androidx.activity.compose.BackHandler { pickingLanguage = false }
+        app.dayiplayer.ui.player.ChoiceDialog(
+            t("Translate into"),
+            app.dayiplayer.ui.I18n.LANGUAGES.map { (tag, name) ->
+                app.dayiplayer.ui.player.Choice(name, tag == (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current)) {
+                    pickingLanguage = false
+                    update { it.copy(aiSubtitleLanguage = tag) }
+                }
+            },
+            tag = "ai_language_dialog", onDismiss = { pickingLanguage = false },
+        )
+    }
+}
+
+/** Subtitles translated or made by the viewer's AI service; without a service, one row that leads to choosing it. */
+@Composable
+private fun AiSubtitleRows(settings: AppSettings, onChooseLanguage: () -> Unit) {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val service = settings.aiService
+    Heading(t("AI assistant"))
+    if (service != app.dayiplayer.data.ai.AiService.OFF) {
+        // AI subtitles: their own switch, off until turned on (owner: "give option to on off ai subtitle").
+        ToggleRow(
+            t("Translate subtitles with AI"), settings.aiSubtitles,
+            { scope.launch { graph.settings.update { it.copy(aiSubtitles = !it.aiSubtitles) } } },
+            tag = "setting_ai_subtitles",
+            caption = t("Subtitles that are on are translated as they appear. Each new line is one short question to the AI service, so a quick, cheap model is best. Subtitles sent as pictures stay as they are."),
+        )
+        if (settings.aiSubtitles) ToggleRow(
+            t("Show the original above the translation"), settings.aiSubtitlesBilingual,
+            { scope.launch { graph.settings.update { it.copy(aiSubtitlesBilingual = !it.aiSubtitlesBilingual) } } },
+            tag = "setting_ai_subtitles_bilingual",
+        )
+        ToggleRow(
+            t("Live subtitles from the sound (test)"), settings.aiLiveSubtitles,
+            { scope.launch { graph.settings.update { it.copy(aiLiveSubtitles = !it.aiLiveSubtitles) } } },
+            tag = "setting_ai_live_subtitles",
+            caption = t("Turns what's said into subtitles, a few seconds behind the speech. While it's on, the channel's sound goes to the AI service's speech-to-text (OpenAI, Groq, or another that offers it; Claude has none)."),
+        )
+        if (settings.aiLiveSubtitles) {
+            if (service.isClaude) InfoRow(t("Claude has no speech-to-text: choose OpenAI, Groq or another service for live subtitles."), color = Tokens.Danger)
+            else {
+                var speech by remember(settings.aiSpeechModel) { mutableStateOf(settings.aiSpeechModel.orEmpty()) }
+                TvTextField(
+                    t("Speech model"), speech, { v -> speech = v; scope.launch { graph.settings.update { it.copy(aiSpeechModel = v.trim().ifEmpty { null }) } } },
+                    Modifier.fillMaxWidth(), tag = "ai_speech_model", hint = app.dayiplayer.data.ai.speechModelFor(settings.copy(aiSpeechModel = null)) ?: "whisper-1",
+                )
+            }
+        }
+        if (settings.aiSubtitles) {
+            ValueRow(
+                t("Translate into"),
+                app.dayiplayer.ui.I18n.LANGUAGES.firstOrNull { it.first == (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current) }?.second ?: (settings.aiSubtitleLanguage ?: app.dayiplayer.ui.I18n.current),
+                "setting_ai_subtitle_language",
+            ) { onChooseLanguage() }
+        }
+        return
+    }
+    val open = LocalOpenSection.current
+    NavRow(t("Translate subtitles with AI"), { open(Section.AI) }, tag = "setting_ai_subtitles", caption = t("Choose an AI service first, in Settings → AI assistant."))
+}
+
+/** Viewing → Rewind, films and series. */
+@Composable
+internal fun ArchivePage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        Heading(t("Live TV and the archive"))
+        ToggleRow(t("Rewind live TV"), settings.liveRewind, { update { it.copy(liveRewind = !it.liveRewind) } }, tag = "setting_live_rewind")
+        if (settings.liveRewind) {
+            ValueRow(t("Keep the last"), tf("%d min", settings.liveRewindMinutes), "setting_live_rewind_minutes") {
+                update { it.copy(liveRewindMinutes = listOf(15, 30, 60, 120).after(it.liveRewindMinutes)) }
+            }
+        }
+        Caption(t("Pause and go back on any live channel: Dayi Player keeps the last minutes on the device while you watch (about 1 GB an hour in HD). Channels take a moment longer to start."))
+        // GitHub #53: how far Left/Right skip in the archive (to jump past adverts).
+        ValueRow(t("Skip with Left/Right in the archive"), settings.archiveSkipSec.let { if (it < 60) tf("%d s", it) else tf("%d min", it / 60) }, "setting_archive_skip") {
+            update { it.copy(archiveSkipSec = listOf(5, 10, 15, 30, 60, 120, 300).after(it.archiveSkipSec)) }
+        }
+        // GitHub #105 (Denio-7): the corner badge while the archive plays can go.
+        ToggleRow(t("Show \"Catch-up\" in the corner while the archive plays"), settings.catchupBadge, { update { it.copy(catchupBadge = !it.catchupBadge) } }, tag = "setting_catchup_badge")
+        ToggleRow(t("Try catch-up even when the playlist says nothing about it"), settings.catchupGuess, { update { it.copy(catchupGuess = !it.catchupGuess) } }, tag = "setting_catchup_guess")
+        Heading(t("Films and series"))
+        ToggleRow(t("Play the next episode automatically"), settings.autoNextEpisode, { update { it.copy(autoNextEpisode = !it.autoNextEpisode) } }, tag = "setting_auto_next")
+        ToggleRow(t("Speed button for films and episodes"), settings.filmSpeed, { update { it.copy(filmSpeed = !it.filmSpeed) } }, tag = "setting_film_speed", caption = t("Play films and episodes from 0.5× to 2×. Live channels always play at normal speed."))
+        ValueRow(t("Series: Recently added shows updates from"), if (settings.seriesRecentDays == 0) t("All") else tf("The last %d days", settings.seriesRecentDays), "setting_series_recent_days") {
+            scope.launch { graph.settings.update { it.copy(seriesRecentDays = listOf(0, 7, 30, 90).after(it.seriesRecentDays)) } }
+        }
+    }
+}
+
+/** Viewing → Advanced: decoders and the connection. */
+@Composable
+internal fun AdvancedPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    var ua by remember(settings.defaultUserAgent) { mutableStateOf(settings.defaultUserAgent.orEmpty()) }
+    val uaPicker = rememberUserAgentPicker(ua)
+    if (uaPicker.open) {
+        UserAgentDialog(uaPicker, ua, { ua = it })
+        return
+    }
+    SectionColumn {
+        // For a channel that plays without sound or a picture that turns green: most never need these.
+        ToggleRow(t("Compatible video mode"), settings.compatVideo, { update { it.copy(compatVideo = !it.compatVideo) } }, tag = "setting_compat_video", caption = t("Turn on if the picture freezes or stutters while the sound goes on (seen on Google TV Streamer): reads the stream the plain way and leaves the picture's size to the TV."))
+        ToggleRow(t("Prefer software video decoder"), settings.preferSoftwareDecoder, { update { it.copy(preferSoftwareDecoder = !it.preferSoftwareDecoder) } }, tag = "setting_software")
+        ToggleRow(t("Prefer software audio decoder"), settings.preferSoftwareAudio, { update { it.copy(preferSoftwareAudio = !it.preferSoftwareAudio) } }, tag = "setting_software_audio", caption = t("Turn on if a channel plays without sound or the sound stutters."))
+        ToggleRow(t("Tunneled playback"), settings.tunneling, { update { it.copy(tunneling = !it.tunneling) } }, tag = "setting_tunneling")
+        ToggleRow(t("Use TextureView for the video"), settings.videoTextureView, { update { it.copy(videoTextureView = !it.videoTextureView) } }, tag = "setting_texture_view", caption = t("Keeps the last picture on screen while switching (some TVs turn green without it); may cost HDR or overlays on others."))
+        ToggleRow(
+            t("Sync DVB subtitles to the picture (beta)"), settings.syncDvbSubtitles, { update { it.copy(syncDvbSubtitles = !it.syncDvbSubtitles) } }, tag = "setting_sync_dvb_subs",
+            caption = t("On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before."),
+        )
+        // Released builds have no libVLC: ExoPlayer is the only engine, so there is nothing to choose.
+        if (app.dayiplayer.BuildConfig.VLC) {
+            ValueRow(t("Player engine"), when (settings.playerEngine) {
+                PlayerEngineChoice.EXOPLAYER -> t("ExoPlayer")
+                PlayerEngineChoice.AUTO -> t("Automatic (ExoPlayer, then VLC)")
+                PlayerEngineChoice.VLC -> t("VLC")
+            }, "setting_player_engine") {
+                update { it.copy(playerEngine = PlayerEngineChoice.entries.after(it.playerEngine)) }
+            }
+            Caption(t("ExoPlayer suits most channels. VLC plays some streams ExoPlayer can't; Automatic tries VLC when ExoPlayer gives up. Protected (DRM) channels and Multi-view always use ExoPlayer, and VLC has no live rewind or quality list."))
+        }
+        Heading(t("Connection"))
+        UserAgentField(uaPicker, t("Default User-Agent (optional)"), ua, { ua = it }, tag = "setting_ua", hint = t("Leave empty to use Dayi Player's"))
+        ActionButton(t("Save User-Agent"), { update { it.copy(defaultUserAgent = ua.trim().ifEmpty { null }) } })
+        var udpProxy by remember(settings.udpProxy) { mutableStateOf(settings.udpProxy.orEmpty()) }
+        app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.UDP_PROXY) { f -> f["value"]?.let { udpProxy = it; update { s -> s.copy(udpProxy = it) } } }
+        TvTextField(t("UDP proxy (optional)"), udpProxy, { udpProxy = it }, tag = "setting_udp_proxy", hint = "192.168.1.1:4022")
+        Caption(t("For udp:// and rtp:// multicast channels: the address of a udpxy proxy on your network."))
+        ActionButton(t("Save proxy"), { update { it.copy(udpProxy = udpProxy.trim().ifEmpty { null }) } }, tag = "setting_udp_proxy_save")
+    }
+}
+
+private fun nextPreset(p: BufferPreset) = BufferPreset.entries[(p.ordinal + 1) % BufferPreset.entries.size]

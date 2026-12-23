@@ -1,30 +1,32 @@
-"""Writes the AI assistant's list of settings (SettingsCatalogue.kt) from SettingsScreen.kt.
+"""Writes the AI assistant's list of settings (SettingsCatalogue.kt) from the Settings pages (ui/settings/*Page.kt, *Pages.kt).
 
 Every Settings row with a fixed tag and an English label goes in, with its section, heading and caption, so the
 assistant can say where a setting is and open it. A switch or a choice whose button only changes one AppSettings field
 can also be changed by the assistant; the rest are "open only". Run it again after adding or moving Settings rows
 (SettingsCatalogueTest fails until then):  python tools/ai/settings_catalogue.py
 """
+import glob
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SCREEN = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/ui/settings/SettingsScreen.kt")
+PAGES = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/ui/settings/*Page*.kt")
 SETTINGS = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/data/Settings.kt")
 OUT = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/data/ai/SettingsCatalogue.kt")
 
+# The composable of each page and its name, in the order the list is written.
 SECTIONS = {
-    "ThemePage": "Theme and colours", "BackgroundPage": "Background and transparency", "ChannelListPage": "Channel list", "LogosPage": "Logos and names",
-    "InfoBarPage": "Info bar and clock", "MenusPage": "Menus and groups",
+    "ProfilesSection": "Profiles", "AiSection": "AI assistant", "ApiKeysSection": "API keys",
+    "GeneralSection": "Language and start-up", "RemoteSection": "Remote control", "RecordingSection": "Recording and downloads",
+    "ParentalSection": "Parental control", "PlaylistsSection": "Playlists", "ChannelsPage": "Channels and favorites",
+    "GuideSection": "TV guide", "SportsSection": "Sports",
     "PlayerPage": "Player", "AudioPage": "Audio", "SubtitlesPage": "Subtitles", "ArchivePage": "Rewind, films and series",
-    "AdvancedPage": "Advanced",
-    "PlaylistsSection": "Playlists", "ChannelsPage": "Channels and favorites", "GuideSection": "TV guide",
-    "RecordingSection": "Recording and downloads", "SportsSection": "Sports", "RadioPage": "Radio",
-    "ProfilesSection": "Profiles", "ParentalSection": "Parental control", "SyncSection": "Sync between devices",
-    "AiSection": "AI assistant", "ApiKeysSection": "API keys",
-    "GeneralSection": "Language and start-up", "RemoteSection": "Remote control", "SearchPage": "Search and history",
-    "BackupPage": "Backup", "AboutSection": "About and help", "PhonePage": "Phone",
+    "AdvancedPage": "Advanced", "PhonePage": "Phone",
+    "ThemePage": "Theme and colours", "BackgroundPage": "Background and transparency", "ChannelListPage": "Channel list",
+    "LogosPage": "Logos and names", "InfoBarPage": "Info bar and clock", "MenusPage": "Menus and groups",
+    "SearchPage": "Search and history", "RadioPage": "Radio", "AboutSection": "About and help", "BackupPage": "Backup",
+    "SyncSection": "Sync between devices",
 }
 # The assistant explains these and opens them, but never changes them (PIN, profiles, keys, its own settings).
 PROTECTED = {"Parental control", "Profiles", "API keys", "Sync between devices", "AI assistant"}
@@ -127,10 +129,10 @@ def kotlin_string(s):
 
 
 def main():
-    src = open(SCREEN, encoding="utf-8").read()
+    src = "\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(PAGES)))
     settings_src = open(SETTINGS, encoding="utf-8").read()
-    # Which section each private composable belongs to: sections by name, helpers by the section that calls them.
-    funcs = [(m.start(), m.group(1)) for m in re.finditer(r"\nprivate fun (\w+)\(", src)]
+    # Which section each composable belongs to: sections by name, helpers by the section that calls them.
+    funcs = [(m.start(), m.group(1)) for m in re.finditer(r"\n(?:private|internal) fun (\w+)\(", src)]
     owner = dict((name, SECTIONS[name]) for _, name in funcs if name in SECTIONS)
     for _ in range(3):
         for k, (start, name) in enumerate(funcs):
@@ -187,6 +189,9 @@ def main():
         if "--missed" in sys.argv and change is None and kind != "NavRow" and not locked:
             print("MISSED", tag, "::", " ".join((body or "").split())[:170])
 
+    order = list(SECTIONS.values())
+    entries.sort(key=lambda e: order.index(e[2]))
+
     enums = set(re.findall(r"enum class (\w+)", settings_src))
     lines = []
     for tag, label, section, head, caption, kind, change in entries:
@@ -216,7 +221,7 @@ def main():
         lines.append("    SettingInfo(%s, %s)," % (base, how))
 
     out = (
-        "// Written by tools/ai/settings_catalogue.py from SettingsScreen.kt: run it again after changing Settings rows.\n"
+        "// Written by tools/ai/settings_catalogue.py from the Settings pages: run it again after changing Settings rows.\n"
         "package app.dayiplayer.data.ai\n\n"
         "import app.dayiplayer.data.*\n\n"
         "/** Every Settings row the assistant knows: %d rows, %d of them it can change. */\n"
