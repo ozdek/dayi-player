@@ -27,8 +27,8 @@ import app.dayiplayer.data.LogoStyle
  * when the viewer changes a colour, transparency or style — no restart needed.
  */
 object ThemeState {
-    var palette by mutableStateOf(paletteOf(AppTheme.DARK))
-    var accent by mutableStateOf(accentOf(AccentColor.CYAN, AppTheme.DARK))
+    var palette by mutableStateOf(paletteOf(AppSettings().theme))
+    var accent by mutableStateOf(AppSettings().let { accentOf(it.accent, it.theme) })
     /** 0 (solid) … 60 % see-through panels. */
     var transparency by mutableStateOf(0)
     var animations by mutableStateOf(true)
