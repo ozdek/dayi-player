@@ -1,0 +1,29 @@
+# Dayi Player's sync server (see src/index.js and ../PRIVACY.md). To run your own, see README.md.
+name = "dayiplayer-sync"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# One small database for each group of paired devices. The SQLite kind is the one the free plan has.
+[[durable_objects.bindings]]
+name = "BOXES"
+class_name = "Box"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Box"]
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1011"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+[[ratelimits]]
+name = "NEW_LIMITER"
+namespace_id = "1012"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60

@@ -3,7 +3,7 @@
 Dayı Player has no accounts and no ads, and does not follow what you watch. Your playlists, logins and settings stay on your device. The one thing it counts is how many installs are in use each day (see below).
 
 Dayı Player only connects to the servers you add (your playlists and TV guides), to GitHub to check for updates, and to the
-services you turn on yourself (film details, subtitles, sports scores, an AI assistant).
+services you turn on yourself (film details, subtitles, sports scores, an AI assistant, sync between devices).
 
 ## Daily user count
 
@@ -21,6 +21,23 @@ keeps, for three days, only a daily hash of that number, which cannot be traced 
 not keep the address the ping came from (Cloudflare Workers sees it, like any web server). Once a day the relay files
 the totals (how many installs, and how many per version) as one issue in the developer's private reports repository.
 Nothing about what you watch, your playlists or your device is sent. Reinstalling makes a new random number.
+
+## Sync between devices
+
+Sync is off until you turn it on in **Settings → Sync**. With **Same Wi-Fi**, **Your Google Drive**, **WebDAV** or **A
+folder**, nothing goes to a server of ours.
+
+With **Encrypted, with a code**, your setup (playlists with their logins, favourites, groups, hidden channels, what you
+watched and how far, and settings) goes to Dayı Player's sync server, or to your own if you enter its address. It is
+encrypted on your device first, with a key made from the 16-character code. The code itself is never sent, so nobody
+running the server can read the setup, or give it back to you if you lose the code. Anyone who has the code can read and
+change the setup, so share it like a password.
+
+The server keeps the encrypted setup, its version number, a hash of a second secret made from the code, and when it
+was last opened (at most once a day). It keeps no names, accounts, device details or addresses; it runs on Cloudflare Workers, which sees the
+address a request comes from, like any web server. A setup no device has opened for 400 days is deleted by itself.
+**Settings → Sync → Delete from the server** deletes it at once. The server's code is public in this repository
+([sync-relay/](sync-relay/src/index.js)).
 
 ## Radio album covers
 

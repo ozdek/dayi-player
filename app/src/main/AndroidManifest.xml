@@ -85,6 +85,13 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="dayiplayer" android:host="play" />
             </intent-filter>
+            <!-- The page behind a sync QR code (Settings → Sync): fills the code in; the viewer still presses Connect. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dayiplayer" android:host="sync" />
+            </intent-filter>
             <!-- A Dayi Player backup opened from a file manager: Dayi Player offers to restore it. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

@@ -1,0 +1,136 @@
+package app.dayiplayer.data.backup
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.security.SecureRandom
+import java.util.zip.GZIPInputStream
+import java.util.zip.GZIPOutputStream
+import javax.crypto.Cipher
+import javax.crypto.Mac
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
+
+/** The code that pairs devices ("ABCD-EFGH-JKMN-PQRS"): 80 random bits, all a device needs to find and read the setup. */
+object SyncCode {
+    /** No I, L, O or U: read aloud and typed with a remote, they are taken for others. */
+    private const val ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+    const val LENGTH = 16
+
+    fun new(random: SecureRandom = SecureRandom()): String = String(CharArray(LENGTH) { ALPHABET[random.nextInt(ALPHABET.length)] })
+
+    /** What was typed, as far as it can be part of a code: case, spaces and dashes don't matter, look-alikes are taken as meant. */
+    fun clean(typed: String): String = typed.uppercase(java.util.Locale.ROOT)
+        .map { when (it) { 'O' -> '0'; 'I', 'L', 'İ' -> '1'; 'U' -> 'V'; else -> it } }
+        .filter { it in ALPHABET }.take(LENGTH).joinToString("")
+
+    fun shown(code: String): String = code.chunked(4).joinToString("-")
+
+    /** The link in the QR code. The code is after the #: a browser keeps that to itself. */
+    fun link(server: String, code: String) = "$server/pair#$code"
+
+    /** Server (null: the app's own) and code of "dayiplayer://sync?server=…&code=…", which the page behind [link] opens. */
+    fun parse(link: String?): Pair<String?, String>? {
+        val uri = runCatching { java.net.URI(link ?: return null) }.getOrNull() ?: return null
+        if (uri.scheme != "dayiplayer" || uri.host != "sync") return null
+        val query = uri.rawQuery.orEmpty().split('&').associate {
+            it.substringBefore('=') to runCatching { java.net.URLDecoder.decode(it.substringAfter('=', ""), "UTF-8") }.getOrDefault("")
+        }
+        val code = clean(query["code"].orEmpty()).takeIf { it.length == LENGTH } ?: return null
+        return query["server"]?.let(::server)?.takeIf { it != CloudStore.SERVER } to code
+    }
+
+    /** A server's address as typed, "https://" added when it has none; null when it can't be one. */
+    fun server(typed: String): String? {
+        val t = typed.trim().trimEnd('/').ifEmpty { return null }
+        return (if ("://" in t) t else "https://$t").toHttpUrlOrNull()?.toString()?.trimEnd('/')
+    }
+}
+
+/**
+ * The sync server (sync-relay/ in the repository; ours, or one the viewer runs). It gets the setup compressed and
+ * encrypted (AES-256-GCM), under a name and with a secret that say nothing about the code: all three come from the
+ * code, which stays on the devices.
+ */
+class CloudStore(
+    private val http: OkHttpClient, server: String, code: String,
+    /** This device synced here before: nothing there now means it was deleted, not that it is the first. */
+    private val known: suspend (storeId: String) -> Boolean = { false },
+) : SyncStore {
+    private val name = derive(code, "id").hex()
+    private val secret = derive(code, "auth").hex()
+    private val key = SecretKeySpec(derive(code, "key"), "AES")
+    private val url = "$server/v1/box/$name"
+    override val id = "cloud:" + SyncEngine.sha256(url)
+
+    /** The setup read or written last and its version: unchanged, the server only says so. */
+    private var version: String? = null
+    private var last: String? = null
+
+    private fun request() = Request.Builder().url(url).header("Authorization", "Bearer $secret")
+
+    private suspend fun <T> call(request: Request, use: (okhttp3.Response) -> T): T = withContext(Dispatchers.IO) { http.newCall(request).execute().use(use) }
+
+    override suspend fun read(): String? = fetch() ?: if (known(id)) throw SyncGone() else null
+
+    private suspend fun fetch(): String? = call(request().apply { if (last != null) version?.let { header("If-None-Match", it) } }.build()) { r ->
+        when {
+            r.code == 304 -> last
+            r.code == 404 && r.header("Content-Type").orEmpty().startsWith("application/json") -> { version = null; last = null; null }
+            !r.isSuccessful -> throw IOException("HTTP ${r.code}")
+            else -> decrypt(r.body?.bytes() ?: ByteArray(0)).also { last = it; version = r.header("ETag") ?: throw IOException("No version from the server") }
+        }
+    }
+
+    override suspend fun write(json: String) {
+        val put = request().put(encrypt(json).toRequestBody(BYTES)).apply { version?.let { header("If-Match", it) } ?: header("If-None-Match", "*") }.build()
+        call(put) { r ->
+            if (r.code == 412) { version = null; last = null; throw SyncStoreChanged() }
+            if (!r.isSuccessful) throw IOException("HTTP ${r.code}")
+            version = r.header("ETag"); last = json.takeIf { version != null }
+        }
+    }
+
+    /** The setup is gone from the server; the devices keep theirs. */
+    suspend fun delete() = call(request().delete().build()) { r -> if (!r.isSuccessful) throw IOException("HTTP ${r.code}"); version = null; last = null }
+
+    private fun encrypt(json: String): ByteArray {
+        val plain = ByteArrayOutputStream().also { o -> GZIPOutputStream(o).use { it.write(json.toByteArray(Charsets.UTF_8)) } }.toByteArray()
+        val iv = ByteArray(IV).also(SecureRandom()::nextBytes)
+        return byteArrayOf(FORMAT) + iv + cipher(Cipher.ENCRYPT_MODE, iv).doFinal(plain)
+    }
+
+    private fun decrypt(sealed: ByteArray): String {
+        if (sealed.size <= 1 + IV || sealed[0] != FORMAT) throw IOException("Not a setup this version can read")
+        val plain = try {
+            cipher(Cipher.DECRYPT_MODE, sealed.copyOfRange(1, 1 + IV)).doFinal(sealed, 1 + IV, sealed.size - 1 - IV)
+        } catch (e: java.security.GeneralSecurityException) {
+            throw IOException("The setup on the server is damaged", e)
+        }
+        return GZIPInputStream(ByteArrayInputStream(plain)).use { it.readBytes().toString(Charsets.UTF_8) }
+    }
+
+    /** Bound to its place: the server can't pass off another box's content. */
+    private fun cipher(mode: Int, iv: ByteArray) = Cipher.getInstance("AES/GCM/NoPadding").apply { init(mode, key, GCMParameterSpec(128, iv)); updateAAD(name.toByteArray()) }
+
+    companion object {
+        /** Deployed from sync-relay/ by .github/workflows/deploy-sync.yml. */
+        const val SERVER = "https://dayiplayer-sync.santiyeci.workers.dev"
+        private const val FORMAT: Byte = 1
+        private const val IV = 12
+        private val BYTES = "application/octet-stream".toMediaType()
+
+        /** 80 random bits can't be tried out, so one HMAC per use is enough; there is no password here to stretch. */
+        private fun derive(code: String, use: String): ByteArray =
+            Mac.getInstance("HmacSHA256").apply { init(SecretKeySpec(code.toByteArray(), "HmacSHA256")) }.doFinal("dayiplayer-sync-1:$use".toByteArray())
+
+        private fun ByteArray.hex() = joinToString("") { "%02x".format(it) }
+    }
+}

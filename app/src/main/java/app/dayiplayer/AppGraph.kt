@@ -45,6 +45,8 @@ class AppGraph(context: Context) {
     /** A programme reminder that is due while the app is on screen. */
     val reminderDue = kotlinx.coroutines.flow.MutableStateFlow<app.dayiplayer.data.Reminder?>(null)
     /** A backup file opened from a file manager: Dayi Player asks whether to restore it. */
+    /** A sync code opened from the phone's camera (server, null for ours, and code): Settings → Sync asks before it is used. */
+    val pairRequest = kotlinx.coroutines.flow.MutableStateFlow<Pair<String?, String>?>(null)
     val restoreRequest = kotlinx.coroutines.flow.MutableStateFlow<android.net.Uri?>(null)
     /** "Who's watching?" is open (Settings → Profiles: at start and from the side menu). */
     val askProfile = kotlinx.coroutines.flow.MutableStateFlow(false)
