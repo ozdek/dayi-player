@@ -295,10 +295,6 @@ fun PhoneHome() {
             }
         }
         }
-        // Typing a channel's name: the keyboard's room goes to the results, not to the tabs riding up on it.
-        @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-        val typing = searching && androidx.compose.foundation.layout.WindowInsets.isImeVisible
-        if (!typing) PhoneBottomBar(if (view == PhoneView.GUIDE) PhoneTab.GUIDE else PhoneTab.LIVE, onHome = true)
     }
     sheet?.let { s -> ChannelSheet(s, onClose = { sheet = null }, onMessage = vm::showToast, onProgrammes = s.channel?.let { c -> { PhoneHomeView.showProgrammes(c) } }) }
     toast?.let { Toast(it) }

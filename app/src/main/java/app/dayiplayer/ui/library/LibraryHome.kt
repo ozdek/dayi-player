@@ -26,7 +26,17 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.snap
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -93,8 +103,6 @@ import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.ProgressLine
 import app.dayiplayer.ui.components.RemoteImage
-import app.dayiplayer.ui.phone.PhoneBottomBar
-import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.player.clock
@@ -132,6 +140,7 @@ object LibraryTab {
 @Composable
 fun LibraryScreen() {
     val graph = LocalGraph.current
+    val nav = LocalNavigator.current
     val tv = LocalFormFactor.current == FormFactor.TV
     val phone = !tv && LocalFormFactor.current == FormFactor.PHONE
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
@@ -167,11 +176,13 @@ fun LibraryScreen() {
         else { kotlinx.coroutines.delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the card is gone: the tabs
     }
     // TV: Left from the rows or the Movies tab opens the groups beside the menu (like Live TV); closing it goes back there.
+    // Phones and tablets: a swipe to the right, or the Groups button.
     var drawer by remember { mutableStateOf(false) }
     var drawerUsed by remember { mutableStateOf(false) }
     var drawerFromTabs by remember { mutableStateOf(false) }
     val rowsFocus = remember { FocusRequester() }
-    LaunchedEffect(drawer) { if (!drawer && drawerUsed) focusSoon(if (drawerFromTabs) first else rowsFocus) }
+    val inputMode = LocalInputModeManager.current
+    LaunchedEffect(drawer) { if (!drawer && drawerUsed && (tv || inputMode.inputMode != InputMode.Touch)) focusSoon(if (drawerFromTabs) first else rowsFocus) }
     fun openDrawer(fromTabs: Boolean) { drawer = true; drawerUsed = true; drawerFromTabs = fromTabs }
     // Hold OK on a Continue watching card: its menu; closing it goes back to the rows.
     var holding by remember { mutableStateOf<Resume?>(null) }
@@ -179,7 +190,7 @@ fun LibraryScreen() {
     LaunchedEffect(holding) { if (holding == null && held) focusSoon(rowsFocus) }
     var removing by remember { mutableStateOf<String?>(null) } // the card taken off, until it has gone
 
-    Box(Modifier.fillMaxSize().testTag("library_screen")) {
+    Box(Modifier.fillMaxSize().onSwipe(enabled = !tv && !drawer) { openDrawer(fromTabs = true) }.testTag("library_screen")) {
         // The highlighted title's picture, behind the top of the screen, fading into the background.
         if (!phone && search.isEmpty()) {
             Crossfade(heroImage, animationSpec = if (ThemeState.animations) tween(450) else snap(), label = "hero") { image ->
@@ -217,6 +228,7 @@ fun LibraryScreen() {
                         if (together) Chip(t("Series"), !savedTab && seriesTab, "library_tab_series") { savedChoice = false; seriesTab = true }
                         if (listed == true || savedTab) Chip(t("My list"), savedTab, "library_tab_mylist") { savedChoice = true }
                     }
+                    if (!tv) GroupsButton(if (phone) Modifier.focusRequester(first) else Modifier) { openDrawer(fromTabs = true) }
                     if (pickable.size > 1) {
                         val shownName = allPlaylists.firstOrNull { it.id == pid }?.name.orEmpty()
                         Chip(shownName, false, "library_playlist_picker") { pickList = true }
@@ -230,6 +242,15 @@ fun LibraryScreen() {
                 if (search.isNotEmpty()) {
                     LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it })
                 } else {
+                    // Phones and tablets: the series genres right here; a tap shows that genre's series.
+                    val genres = if (!tv && seriesTab && !savedTab) seriesGenres(pid) else emptyList()
+                    if (genres.isNotEmpty()) {
+                        LazyRow(Modifier.testTag("library_genres"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(genres, key = { it }) { g ->
+                                Chip(g, false, "library_genre_$g") { nav.push(Screen.LibraryAll(series = true, category = null, all = true, genre = g)) }
+                            }
+                        }
+                    }
                     HomeRows(
                         pid, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
                         onLeft = if (tv) ({ openDrawer(fromTabs = false) }) else null,
@@ -239,9 +260,11 @@ fun LibraryScreen() {
                     )
                 }
             }
-            if (phone) PhoneBottomBar(if (seriesTab) PhoneTab.SERIES else PhoneTab.LIBRARY)
         }
-        if (drawer) LibraryDrawer(pid, seriesTab) { drawer = false }
+        if (drawer) LibraryDrawer(
+            pid, seriesTab, menu = !phone,
+            onPick = { category, all -> nav.push(Screen.LibraryAll(series = seriesTab, category = category, all = all, newest = all)) },
+        ) { drawer = false }
         if (pickList) {
             androidx.activity.compose.BackHandler { pickList = false }
             ChoiceDialog(
@@ -279,33 +302,59 @@ private fun ResumeMenu(card: Resume, onRemove: () -> Unit, onClose: () -> Unit) 
     }
 }
 
-/** The groups of the Movies or the Series tab, from the left edge (TV); OK opens one. */
+/** The groups of the Movies or the Series tab, from the left edge; OK or a tap opens one. */
 @Composable
-private fun LibraryDrawer(pid: Long, series: Boolean, onClose: () -> Unit) {
+internal fun LibraryDrawer(
+    pid: Long, series: Boolean,
+    /** The app's menu beside the groups (not on phones: they have the bottom bar). */
+    menu: Boolean,
+    /** The group shown now, marked and brought into view: its name, and whether one is shown at all. */
+    shown: String? = null, showsGroup: Boolean = false,
+    /** A group, or (all) the titles added last. */
+    onPick: (category: String?, all: Boolean) -> Unit,
+    onClose: () -> Unit,
+) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val vod = graph.db.vod()
     val categories by remember(pid, series) { if (series) vod.seriesCategories(pid) else vod.movieCategories(pid) }.collectAsStateWithLifecycle(emptyList())
     val first = remember { FocusRequester() }
-    LaunchedEffect(categories.isNotEmpty()) { focusSoon(first) }
+    val list = rememberLazyListState()
+    val tv = LocalFormFactor.current == FormFactor.TV
+    val inputMode = LocalInputModeManager.current
+    val shownAt = if (showsGroup) categories.indexOfFirst { it.name == shown } else -1
+    LaunchedEffect(categories.isNotEmpty()) {
+        if (shownAt >= 0) list.scrollToItem(shownAt) // two entries come before the groups: it is the third from the top
+        if (tv || inputMode.inputMode != InputMode.Touch) focusSoon(first)
+    }
+    // By touch it slides in, as the finger does.
+    val away = remember { Animatable(if (!tv && ThemeState.animations) 1f else 0f) }
+    LaunchedEffect(Unit) { away.animateTo(0f, tween(180)) }
+    val side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
     androidx.activity.compose.BackHandler(onBack = onClose)
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
     val hasGuide by remember(pid) { graph.db.channels().hasGuide(pid) }.collectAsStateWithLifecycle(false)
     val profiles by graph.profiles.observe().collectAsStateWithLifecycle(emptyList())
     fun go(screen: Screen) { onClose(); nav.push(screen) }
+    val close by rememberUpdatedState(onClose)
     @Composable
-    fun Entry(label: String, count: Int?, tag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-        FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1.02f) {
+    fun Entry(label: String, count: Int?, tag: String, modifier: Modifier = Modifier, selected: Boolean = false, onClick: () -> Unit) {
+        FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = if (selected) Tokens.Selected else Color.Transparent, shape = Tokens.SmallShape, scale = 1.02f) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(label, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
+                Text(label, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize))
                 count?.takeIf { settings.groupCounts }?.let { Text("$it", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
             }
         }
     }
-    Box(Modifier.fillMaxSize().background(Tokens.Scrim)) {
-        Row(Modifier.fillMaxHeight()) {
+    Box(
+        Modifier.fillMaxSize().background(Tokens.Scrim)
+            .onSwipe(enabled = !tv, towardsStart = true, onSwipe = onClose)
+            .pointerInput(Unit) { detectTapGestures { close() } } // beside the groups
+            .testTag("library_drawer_beside"),
+    ) {
+        Row(Modifier.fillMaxHeight().graphicsLayer { translationX = side * away.value * size.width }) {
         // The menu beside the groups, as in the TV guide: TV, Search and Settings are one Left away (a viewer's email).
-        app.dayiplayer.ui.guide.NavRail(
+        if (menu) app.dayiplayer.ui.guide.NavRail(
             onSearch = { go(Screen.Search) },
             onTv = {
                 onClose()
@@ -327,7 +376,9 @@ private fun LibraryDrawer(pid: Long, series: Boolean, onClose: () -> Unit) {
             onRight = { runCatching { first.requestFocus() } },
         )
         Column(
-            Modifier.fillMaxHeight().width(360.dp).background(Tokens.Surface)
+            // On a phone a strip of the page stays beside it, to tap.
+            Modifier.fillMaxHeight().then(if (menu) Modifier.width(360.dp) else Modifier.fillMaxWidth(0.85f).widthIn(max = 360.dp)).background(Tokens.Surface)
+                .pointerInput(Unit) { detectTapGestures { } } // between the entries: stays open
                 .padding(horizontal = 16.dp, vertical = Tokens.SafeMargin)
                 // Left goes to the menu; Right (or Back) closes; focus stays in here otherwise.
                 .focusProperties {
@@ -344,18 +395,18 @@ private fun LibraryDrawer(pid: Long, series: Boolean, onClose: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(if (series) t("Series") else t("Movies"), modifier = Modifier.padding(horizontal = 14.dp), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
+            LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
                 item(key = "manage") {
                     Entry(t("Manage groups"), null, "library_drawer_manage") { onClose(); nav.push(Screen.ManageLibraryGroups(pid, series)) }
                 }
                 item(key = "recent") {
-                    Entry(t("Recently added"), null, "library_drawer_recent", Modifier.focusRequester(first)) {
-                        onClose(); nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true))
+                    Entry(t("Recently added"), null, "library_drawer_recent", if (shownAt < 0) Modifier.focusRequester(first) else Modifier) {
+                        onClose(); onPick(null, true)
                     }
                 }
                 itemsIndexed(categories, key = { _, c -> "c:" + c.name }) { i, c ->
-                    Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", Modifier) {
-                        onClose(); nav.push(Screen.LibraryAll(series = series, category = c.name, all = false))
+                    Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", if (i == shownAt) Modifier.focusRequester(first) else Modifier, selected = i == shownAt) {
+                        onClose(); onPick(c.name, false)
                     }
                 }
             }

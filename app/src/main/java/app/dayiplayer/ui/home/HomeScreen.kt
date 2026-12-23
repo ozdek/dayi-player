@@ -69,8 +69,6 @@ import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.guide.UpcomingChoices
 import app.dayiplayer.ui.library.ResumeRow
-import app.dayiplayer.ui.phone.PhoneBottomBar
-import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
@@ -205,7 +203,6 @@ fun HomeScreen() {
                 }
             }
         }
-        if (phone) PhoneBottomBar(PhoneTab.HOME)
     }
     upcoming?.let { hit ->
         androidx.activity.compose.BackHandler { upcoming = null }

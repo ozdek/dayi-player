@@ -42,7 +42,7 @@ sealed interface Screen {
     /** A Movies & Series row in full: a group ([category]), every title ([all]) or the newest films or series first ([newest]). */
     /** Someone from a title's cast (TMDB). */
     data class Person(val playlistId: Long, val personId: Long) : Screen
-    data class LibraryAll(val series: Boolean, val category: String?, val all: Boolean, val newest: Boolean = false) : Screen
+    data class LibraryAll(val series: Boolean, val category: String?, val all: Boolean, val newest: Boolean = false, val genre: String? = null) : Screen
     data class MovieDetails(val playlistId: Long, val streamId: Long) : Screen
     data class SeriesDetails(val playlistId: Long, val seriesId: Long) : Screen
     data class VodPlayer(val item: app.dayiplayer.data.VodPlay) : Screen

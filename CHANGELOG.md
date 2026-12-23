@@ -3,6 +3,13 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Fixed
+- **The menu stays at the bottom on phones and tablets**: Live, Home, TV guide, Radio, Movies, Series, Search and Settings are now on every screen, including the pages you open from them, and on tablets held sideways. It makes way for full-screen video and for the keyboard.
+- **Movie and series groups on phones and tablets**: the list of groups on the left only opened with a TV remote. Now swipe to the right, or tap Groups; swipe back or tap beside the list to close it. It also works on a group's own page.
+- **Series genres on phones and tablets**: the genres are now on the Series page itself; tap one to see its series.
+
 ## 0.9.78 — 2026-12-23
 
 ### Fixed

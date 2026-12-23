@@ -71,7 +71,6 @@ import app.dayiplayer.ui.components.LocalRowHelp
 import app.dayiplayer.ui.components.RowHelpHost
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.TvTextField
-import app.dayiplayer.ui.phone.PhoneBottomBar
 import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.player.VideoSlot
 import app.dayiplayer.ui.player.tryFocus
@@ -414,9 +413,6 @@ private fun PhoneSettings(settings: AppSettings) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
             if (page == null) PhoneHome(settings, Modifier.weight(1f)) else PhonePageFrame(page, Modifier.weight(1f))
         }
-        // The tabs stay at the foot (owner, 15 Dec); out of the way while the keyboard is up (API keys, the guide's links).
-        @OptIn(ExperimentalLayoutApi::class)
-        if (!WindowInsets.isImeVisible) PhoneBottomBar(PhoneTab.SETTINGS)
     }
 }
 
