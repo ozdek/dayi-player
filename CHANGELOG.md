@@ -2,6 +2,13 @@
 
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 
+## Unreleased
+
+### New
+- **Your own background in every theme** (Settings → Background and transparency): a colour (plain, a gradient, or with coloured lights), your own photo, or one of four landscapes that come with the app. Send the photo or any colour from your phone: scan the QR code on the TV, choose it and send it; the phone makes it smaller first. Photos on the device or a USB drive work too. It stays on the device: backups and sync leave it out.
+- **Darkness, blur and position of the photo**: by itself the photo is darkened just as much as the texts need to stay readable, or you set it yourself. The blur is worked out once, so slow boxes don't draw it again and again.
+- **Transparency of cards** on the pages, also in the glass themes without a background of your own. "Panel transparency" (the lists over the video) moved to the same page.
+
 ## 0.9.76 — 2026-12-23
 
 ### New

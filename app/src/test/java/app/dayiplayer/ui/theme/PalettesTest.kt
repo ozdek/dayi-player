@@ -136,7 +136,7 @@ class PalettesTest {
     @Test
     fun theLastThemeIsThereBeforeTheSettingsAre() {
         assertEquals(AppTheme.LIQUID_GLASS, ThemeMemory.settings(context).theme)
-        ThemeMemory.save(context, AppTheme.PURPLE, AccentColor.LIME)
+        ThemeMemory.save(context, AppSettings(theme = AppTheme.PURPLE, accent = AccentColor.LIME))
         assertEquals(AppTheme.PURPLE, ThemeMemory.settings(context).theme)
         assertEquals(AccentColor.LIME, ThemeMemory.settings(context).accent)
         context.getSharedPreferences("theme", Context.MODE_PRIVATE).edit().putString("theme", "GONE").commit()

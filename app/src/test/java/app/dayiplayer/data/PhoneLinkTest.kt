@@ -45,7 +45,26 @@ class PhoneLinkTest {
         val page = http.newCall(Request.Builder().url(base() + "/?code=1234").build()).execute().use { it.body!!.string() }
         assertTrue("a Stalker choice", page.contains("value=\"stalker\""))
         assertTrue("its portal and MAC fields", page.contains("name=\"portal\"") && page.contains("name=\"mac\""))
-        assertTrue("shown when chosen", page.contains("'stalker'"))
+        assertTrue("shown when chosen", page.contains("id=\"stalker\" class=\"hide\""))
+    }
+
+    /** Background: the page has a photo and a colour, and a photo of a few MB arrives whole. */
+    @Test
+    fun aPhotoArrivesWhole() {
+        val got = LinkedBlockingQueue<Map<String, String>>()
+        val photos = PhoneLink(PhoneLink.Form.BACKGROUND) { got.add(it) }
+        try {
+            assertTrue(photos.start(LOOPBACK))
+            val base = "http://127.0.0.1:${photos.port}"
+            val page = http.newCall(Request.Builder().url(base).build()).execute().use { it.body!!.string() }
+            assertTrue(page.contains("accept=\"image/*\"") && page.contains("type=\"color\""))
+            val photo = "data:image/jpeg;base64," + "aB+/".repeat(700_000) + "=="
+            val body = FormBody.Builder().add("code", photos.code.value).add("type", "photo").add("photo", photo).build()
+            assertEquals(200, http.newCall(Request.Builder().url("$base/send").post(body).header(PhoneLink.GUARD_HEADER, "1").build()).execute().use { it.code })
+            assertEquals(photo, got.poll(5, TimeUnit.SECONDS)!!["photo"])
+        } finally {
+            photos.stop()
+        }
     }
 
     @Test

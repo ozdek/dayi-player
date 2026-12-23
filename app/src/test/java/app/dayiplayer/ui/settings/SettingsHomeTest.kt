@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.AppTheme
+import app.dayiplayer.data.BackgroundKind
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.I18n
 import app.dayiplayer.ui.LocalFormFactor
@@ -37,6 +38,7 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.theme.ThemeState
 import app.dayiplayer.ui.theme.pageBackground
 import java.io.File
 import kotlinx.coroutines.flow.first
@@ -223,6 +225,49 @@ class SettingsHomeTest {
             shot("tv-page-${theme.name.lowercase()}")
             rule.runOnUiThread { SettingsPlace.close() }
         }
+    }
+
+    /** The viewer's own background shows behind every theme; what a phone sends is put there at once. */
+    @Test
+    fun aBackgroundOfTheViewersOwn() {
+        show(language = "tr") { it.withTheme(AppTheme.LIQUID_GLASS) }
+        rule.runOnUiThread { SettingsPlace.open(Section.BACKGROUND) }
+        waitFor { focused("setting_background") }
+        shot("background-theme")
+        press(Key.DirectionDown)
+        assertTrue("down goes to the pictures", BackgroundKind.entries.any { focused("background_${it.name.lowercase()}") })
+        rule.onNodeWithTag("background_colour").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { settings.backgroundKind == BackgroundKind.COLOUR && exists("setting_background_style") }
+        val context = RuntimeEnvironment.getApplication()
+        fun sent(vararg fields: Pair<String, String>) = runBlocking { useSentBackground(context, graph, mapOf(*fields)) }
+        assertTrue(sent("colour" to "#2f7a4f"))
+        assertEquals(0xFF2F7A4F.toInt(), settings.backgroundColour)
+        rule.waitForIdle()
+        shot("background-colour-glass")
+        assertTrue("not a colour", !sent("colour" to "red"))
+        assertTrue("not a photo", !sent("photo" to "data:image/jpeg;base64,aGVsbG8="))
+        assertEquals("a bad photo changes nothing", BackgroundKind.COLOUR, settings.backgroundKind)
+        val photo = System.getenv("SETTINGS_PHOTO")?.let { File(it).readBytes() } ?: java.io.ByteArrayOutputStream().also { out ->
+            android.graphics.Bitmap.createBitmap(640, 360, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(0xFFDD8844.toInt()) }.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out)
+        }.toByteArray()
+        assertTrue(sent("photo" to "data:image/jpeg;base64," + android.util.Base64.encodeToString(photo, android.util.Base64.NO_WRAP)))
+        waitFor { settings.backgroundKind == BackgroundKind.PHOTO && ThemeState.palette.backdrop?.picture != null && exists("setting_background_blur") }
+        for (theme in listOf(AppTheme.LIQUID_GLASS, AppTheme.FROSTED_GLASS, AppTheme.DARK, AppTheme.TELETEXT)) {
+            runBlocking { graph.settings.update { it.withTheme(theme) } }
+            rule.waitForIdle()
+            Thread.sleep(300); rule.waitForIdle()
+            shot("background-photo-${theme.name.lowercase()}")
+        }
+        runBlocking { graph.settings.update { it.withTheme(AppTheme.LIQUID_GLASS).copy(backgroundBlur = 2, backgroundPlacement = app.dayiplayer.data.BackgroundPlacement.WHOLE) } }
+        Thread.sleep(500); rule.waitForIdle()
+        rule.runOnUiThread { SettingsPlace.close() }
+        rule.waitForIdle()
+        shot("background-photo-home-blurred")
+        rule.runOnUiThread { SettingsPlace.open(Section.BACKGROUND) }
+        waitFor { exists("setting_background_remove") }
+        rule.onNodeWithTag("setting_background_remove").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { settings.backgroundKind == BackgroundKind.THEME && settings.backgroundPhoto == 0L }
+        assertTrue(!exists("setting_background_remove"))
     }
 
     @Test

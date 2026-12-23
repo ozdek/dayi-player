@@ -204,6 +204,7 @@ private fun OrderScreen(title: String, tag: String, current: List<Pair<String, S
 internal fun SectionContent(section: Section) {
     when (section) {
         Section.THEME -> ThemePage()
+        Section.BACKGROUND -> BackgroundPage()
         Section.CHANNEL_LIST -> ChannelListPage()
         Section.LOGOS -> LogosPage()
         Section.INFO_BAR -> InfoBarPage()
@@ -1868,7 +1869,6 @@ private fun ThemePage() {
         if (themesOpen) ThemePicker(settings.theme) { picked -> update { it.withTheme(picked) } }
         ValueRow(t("Accent colour"), settings.accent.label, "setting_accent", swatch = app.dayiplayer.ui.theme.accentOf(settings.accent, settings.theme)) { update { it.copy(accent = app.dayiplayer.data.AccentColor.entries.after(it.accent)) } }
         ValueRow(t("Font size"), settings.fontSize.label, "setting_font_size") { update { it.copy(fontSize = app.dayiplayer.data.FontSize.entries.after(it.fontSize)) } }
-        ValueRow(t("Panel transparency"), "${settings.panelTransparency} %", "setting_transparency") { update { it.copy(panelTransparency = listOf(0, 20, 40, 60).after(it.panelTransparency)) } }
         ToggleRow(t("Animations"), settings.animations, { update { it.copy(animations = !it.animations) } }, tag = "setting_animations")
         ToggleRow(t("Loading spinner"), settings.loadingSpinner, { update { it.copy(loadingSpinner = !it.loadingSpinner) } }, tag = "setting_loading_spinner", caption = t("The spinning wheel while a channel opens or changes."))
         // The Play build has its own single icon (TVphile's); the picker's choices are Dayi Player's.
@@ -1876,6 +1876,56 @@ private fun ThemePage() {
             // Discussion #83: set once, so folded away.
             Folded(t("App icon"), "setting_app_icon_group") { AppIconPicker() }
         }
+    }
+}
+
+/** Appearance → Background and transparency: what stands behind the pages of any theme, and how much shows through. */
+@Composable
+private fun BackgroundPage() {
+    val graph = LocalGraph.current
+    val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    val onTv = LocalFormFactor.current == FormFactor.TV
+    var note by remember { mutableStateOf<String?>(null) }
+    fun usePhoto(uri: android.net.Uri) {
+        scope.launch { note = if (useBackgroundPhoto(context, graph) { context.contentResolver.openInputStream(uri) }) null else t("This picture can't be opened.") }
+    }
+    val openPicker = rememberPhotoPicker(::usePhoto) { note = t("This device can't pick a file.") }
+    var browsing by remember { mutableStateOf(false) }
+    if (browsing) PhotoBrowserDialog({ browsing = false; usePhoto(it) }, { browsing = false }) { browsing = false; openPicker() }
+    val kind = settings.backgroundKind
+    val picture = kind.asset != null || (kind == app.dayiplayer.data.BackgroundKind.PHOTO && settings.backgroundPhoto != 0L)
+    SectionColumn {
+        var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }
+        ValueRow(t("Background"), kind.label, "setting_background", caption = t("Behind the pages of every theme. Dark enough for the texts by itself.")) { open = !open }
+        if (open) BackgroundPicker(settings) { picked -> update { it.copy(backgroundKind = picked) } }
+        if (kind == app.dayiplayer.data.BackgroundKind.COLOUR) {
+            ColourPicker(settings.backgroundColour) { picked -> update { it.copy(backgroundColour = picked) } }
+            ValueRow(t("Colour style"), settings.backgroundStyle.label, "setting_background_style") { update { it.copy(backgroundStyle = app.dayiplayer.data.BackgroundStyle.entries.after(it.backgroundStyle)) } }
+        }
+        if (onTv) {
+            var sending by remember { mutableStateOf(false) }
+            NavRow(t("Send a photo or colour from your phone"), { sending = !sending; note = null }, tag = "setting_background_phone", caption = t("From a phone on the same Wi-Fi: scan the code, choose a photo and send it."))
+            if (sending) app.dayiplayer.ui.components.PhonePanel(app.dayiplayer.data.PhoneLink.Form.BACKGROUND, { fields -> note = if (useSentBackground(context, graph, fields)) null else t("This picture can't be opened.") })
+        }
+        NavRow(t("Choose a photo"), { note = null; if (onTv) browsing = true else openPicker() }, tag = "setting_background_photo", caption = t("From this device. It stays here: backups and sync leave it out."))
+        note?.let { Caption(it) }
+        if (picture) {
+            ValueRow(t("Photo position"), settings.backgroundPlacement.label, "setting_background_placement") { update { it.copy(backgroundPlacement = app.dayiplayer.data.BackgroundPlacement.entries.after(it.backgroundPlacement)) } }
+            ValueRow(t("Darken the photo"), if (settings.backgroundDarkness < 0) t("Automatic") else "${settings.backgroundDarkness} %", "setting_background_darkness", caption = t("Automatic: as much as the texts need to be readable.")) { update { it.copy(backgroundDarkness = listOf(-1, 0, 20, 40, 60, 80).after(it.backgroundDarkness)) } }
+            ValueRow(t("Blur the photo"), if (settings.backgroundBlur == 0) t("Off") else "${settings.backgroundBlur} / 3", "setting_background_blur") { update { it.copy(backgroundBlur = listOf(0, 1, 2, 3).after(it.backgroundBlur)) } }
+        }
+        if (settings.backgroundPhoto != 0L) NavRow(t("Remove your photo"), {
+            scope.launch {
+                graph.settings.update { it.copy(backgroundPhoto = 0, backgroundKind = if (it.backgroundKind == app.dayiplayer.data.BackgroundKind.PHOTO) app.dayiplayer.data.BackgroundKind.THEME else it.backgroundKind) }
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { app.dayiplayer.data.BackgroundPhoto.keepOnly(context, 0) }
+            }
+        }, tag = "setting_background_remove", danger = true)
+        Heading(t("Transparency"))
+        ValueRow(t("Card transparency"), if (settings.cardTransparency < 0) t("Automatic") else "${settings.cardTransparency} %", "setting_card_transparency", caption = t("Cards and rows on the pages, over a background of yours or a glass theme.")) { update { it.copy(cardTransparency = listOf(-1, 0, 20, 40, 60, 80, 100).after(it.cardTransparency)) } }
+        ValueRow(t("Panel transparency"), "${settings.panelTransparency} %", "setting_transparency", caption = t("The lists and menus over the video.")) { update { it.copy(panelTransparency = listOf(0, 20, 40, 60).after(it.panelTransparency)) } }
     }
 }
 

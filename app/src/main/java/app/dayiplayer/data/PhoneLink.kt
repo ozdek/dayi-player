@@ -37,7 +37,7 @@ class PhoneLink(
     private val onReceive: (Map<String, String>) -> Unit,
 ) {
     /** SYNC: another device on the Wi-Fi syncs with this one (Settings → Sync); it has no page of its own. */
-    enum class Form { PLAYLIST, KEYS, SCENERY_KEYS, DRIVE_KEY, WEBDAV, GUIDE_LINK, UDP_PROXY, USER_AGENT, ORGANISE, SYNC, TEXT, ASK }
+    enum class Form { PLAYLIST, KEYS, SCENERY_KEYS, DRIVE_KEY, WEBDAV, GUIDE_LINK, UDP_PROXY, USER_AGENT, ORGANISE, SYNC, TEXT, ASK, BACKGROUND }
 
     /** The one box of a [Form.TEXT] page: [label] above it, [secret] for a password or key, [hint] as its placeholder. */
     data class TextField(val label: String = "", val secret: Boolean = false, val hint: String = "")
@@ -197,11 +197,21 @@ class PhoneLink(
             Form.UDP_PROXY -> field(t("UDP proxy (optional)"), "value", "text", "192.168.1.1:4022")
             Form.USER_AGENT -> field(t("Custom User-Agent"), "value")
             Form.TEXT -> field(text.label.ifEmpty { t("Text") }, "value", if (text.secret) "password" else "text", text.hint)
+            // The page makes the photo smaller before it sends it: a phone's is 10 MB and more, a TV shows 2 million points of it.
+            Form.BACKGROUND -> """
+                <div class="tabs" role="radiogroup">
+                  <label><input type="radio" name="type" value="photo" checked><span>${h(t("Photo"))}</span></label>
+                  <label><input type="radio" name="type" value="paint"><span>${h(t("Colour"))}</span></label>
+                </div>
+                <div id="photo"><label for="photofile">${h(t("Photo"))}</label><input id="photofile" type="file" accept="image/*"><img id="preview" class="hide" alt=""></div>
+                <div id="paint" class="hide"><label for="colour">${h(t("Colour"))}</label><input id="colour" name="colour" type="color" value="#1d3e9a"></div>
+            """
             Form.ORGANISE, Form.SYNC, Form.ASK -> ""
         }
         val intro = when (form) {
             Form.PLAYLIST -> t("Send a playlist to your TV: your provider's login, a playlist link or an M3U file.")
             Form.TEXT -> t("Type it here with your phone's keyboard and send it to the TV.")
+            Form.BACKGROUND -> t("Choose a photo or a colour for the background of Dayi Player on your TV.")
             else -> t("Send your API keys to your TV. Fields you leave empty stay as they are.")
         }
         return """<!doctype html><html lang="${h(I18n.current)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -214,7 +224,7 @@ input:focus{outline:2px solid #3fd0e0;border-color:transparent}#code{font-size:2
 .tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.tabs label{margin:0;padding:10px 14px;border-radius:999px;background:#121c2e;border:1px solid #2a3a52;color:#e8eef7}
 .tabs input{position:absolute;opacity:0;width:1px}.tabs label:has(input:checked){border-color:#3fd0e0;color:#3fd0e0}
 button{margin-top:24px;width:100%;padding:15px;border:0;border-radius:12px;background:#3fd0e0;color:#08131f;font-size:17px;font-weight:600}
-#status{margin-top:16px;min-height:24px;line-height:1.5}.hide{display:none}
+#status{margin-top:16px;min-height:24px;line-height:1.5}#preview{max-width:100%;max-height:45vh;margin-top:12px;border-radius:12px}input[type=color]{height:64px;padding:6px}.hide{display:none}
 </style></head><body><main><h1>${app.dayiplayer.APP_NAME}</h1><p>${h(intro)}</p>
 <form id="f">${field(t("Code shown on the TV"), "code", "text")}$fields
 <button type="submit">${h(t("Send to the TV"))}</button><div id="status" role="status"></div></form></main>
@@ -222,9 +232,18 @@ button{margin-top:24px;width:100%;padding:15px;border:0;border-radius:12px;backg
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search); if (q.get('code')) $('code').value = q.get('code');
 $('code').setAttribute('maxlength', '$CODE_LENGTH'); $('code').setAttribute('autocapitalize', 'characters');
-document.querySelectorAll('input[name=type]').forEach(r => r.addEventListener('change', () => {
-  for (const id of ['xtream', 'm3u', 'file', 'stalker']) $(id).classList.toggle('hide', id !== r.value);
-}));
+const kinds = [...document.querySelectorAll('input[name=type]')];
+kinds.forEach(r => r.addEventListener('change', () => { for (const k of kinds) $(k.value).classList.toggle('hide', k !== r); }));
+function smaller(img) {
+  const s = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.88);
+}
+if ($('photofile')) $('photofile').addEventListener('change', () => {
+  const file = $('photofile').files[0]; $('status').textContent = '';
+  $('preview').classList.toggle('hide', !file); if (file) $('preview').src = URL.createObjectURL(file);
+});
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const status = $('status');
@@ -233,6 +252,11 @@ $('f').addEventListener('submit', async e => {
     const file = $('m3ufile').files[0];
     if (!file) { status.textContent = ${js(t("Choose an M3U file first."))}; return; }
     data.set('m3u', await file.text()); data.set('filename', file.name);
+  }
+  if (data.get('type') === 'photo') {
+    if (!$('photofile').files[0]) { status.textContent = ${js(t("Choose a photo first."))}; return; }
+    data.delete('colour');
+    try { await $('preview').decode(); data.set('photo', smaller($('preview'))); } catch (x) { status.textContent = ${js(t("This picture can't be opened."))}; return; }
   }
   status.textContent = ${js(t("Sending…"))};
   try {

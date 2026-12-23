@@ -12,9 +12,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.dayiplayer.data.AccentColor
 import app.dayiplayer.data.AppTheme
+import app.dayiplayer.data.BackgroundKind
+import app.dayiplayer.data.BackgroundStyle
 import app.dayiplayer.data.SyncProgress
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.forcedFormFactor
+import app.dayiplayer.ui.theme.ThemeState
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.paletteOf
 import kotlinx.coroutines.flow.first
@@ -50,7 +53,7 @@ class ThemesFlowTest {
     fun tearDown() {
         scenario?.close()
         forcedFormFactor = FormFactor.TV
-        runBlocking { graph.settings.update { it.copy(theme = AppTheme.DARK, accent = AccentColor.CYAN) } }
+        runBlocking { graph.settings.update { it.copy(theme = AppTheme.DARK, accent = AccentColor.CYAN, backgroundKind = BackgroundKind.THEME) } }
         fixtures.shutdown()
     }
 
@@ -117,6 +120,35 @@ class ThemesFlowTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("guide_screen") }
         assertEquals(paletteOf(AppTheme.BURGUNDY).background, Tokens.Background)
+    }
+
+    /** A colour, then a picture that comes with the app, behind the guide and Settings, with the remote. */
+    @Test
+    fun aBackgroundOfTheViewersOwnShowsBehindTheGuide() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("phone") != "true")
+        runBlocking { graph.settings.update { it.withTheme(AppTheme.LIQUID_GLASS) } }
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("guide_screen") }
+        rule.waitUntil(30_000) { rule.textExists("Aurora News") }
+        if (rule.onAllNodesWithTagExists("telegram_close")) rule.onNodeWithTag("telegram_close").activate()
+        runBlocking { graph.settings.update { it.copy(backgroundKind = BackgroundKind.COLOUR, backgroundColour = 0xFF7E1F45.toInt(), backgroundStyle = BackgroundStyle.LIGHTS) } }
+        rule.waitUntil(30_000) { ThemeState.palette.backdrop?.wash != paletteOf(AppTheme.LIQUID_GLASS).backdrop?.wash }
+        shot("background-guide-colour")
+        runBlocking { graph.settings.update { it.copy(backgroundKind = BackgroundKind.HILLS) } }
+        rule.waitUntil(30_000) { ThemeState.palette.backdrop?.picture != null }
+        for (theme in if (screenshots) listOf(AppTheme.LIQUID_GLASS, AppTheme.FROSTED_GLASS, AppTheme.DARK, AppTheme.TELETEXT) else listOf(AppTheme.DARK)) {
+            runBlocking { graph.settings.update { it.withTheme(theme) } }
+            rule.waitForIdle()
+            shot("background-guide-hills-${theme.name.lowercase()}")
+        }
+        Remote.left()
+        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("guide_groups") }
+        shot("background-groups")
+
+        scenario?.close()
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("guide_screen") }
+        rule.waitUntil(30_000) { ThemeState.palette.backdrop?.picture != null }
     }
 
     /** The same picker by touch, on a phone's narrower page. */

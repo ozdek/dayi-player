@@ -75,11 +75,10 @@ class DayiPlayerActivity : ComponentActivity() {
         setContent {
             val settings by graph.settings.screenSettings.collectAsState(initial = remember { app.dayiplayer.ui.theme.ThemeMemory.settings(this) })
             // What shows behind the screens for a moment, such as while the app starts or turns.
-            androidx.compose.runtime.LaunchedEffect(settings.theme, settings.accent) {
-                app.dayiplayer.ui.theme.ThemeMemory.save(this@DayiPlayerActivity, settings.theme, settings.accent)
-                window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(app.dayiplayer.ui.theme.paletteOf(settings.theme).background.toArgb()))
-            }
+            androidx.compose.runtime.LaunchedEffect(settings) { app.dayiplayer.ui.theme.ThemeMemory.save(this@DayiPlayerActivity, settings) }
             DayiPlayerTheme(settings) {
+                val page = app.dayiplayer.ui.theme.Tokens.Background
+                androidx.compose.runtime.LaunchedEffect(page) { window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(page.toArgb())) }
                 CompositionLocalProvider(LocalGraph provides graph) { AppRoot() }
             }
         }
