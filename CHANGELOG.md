@@ -11,6 +11,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Fixed
 - **The app no longer starts in its default colours for a moment** when another background or accent is chosen.
 
+### Changed
+- **No more F-Droid and Legacy (Fire OS 5) APKs**, from this version on. The last ones stay in the 0.9.72 release.
+
 ## 0.9.72 — 2026-12-23
 
 ### Fixed
