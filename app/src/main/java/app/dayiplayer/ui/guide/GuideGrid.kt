@@ -166,7 +166,7 @@ fun GuideRow(
     reminders: Set<String> = emptySet(),
     /** Recordings booked or under way: their programmes get a red dot before the title (Reddit: avoid booking twice). */
     recordings: List<app.dayiplayer.data.db.RecordingEntity> = emptyList(),
-    /** Settings → Playback → Try catch-up even when the playlist says nothing about it (PR #39). */
+    /** Settings → Rewind, films and series → Try catch-up even when the playlist says nothing about it (PR #39). */
     guessCatchup: Boolean = false,
     /** The row's place in a group that counts from 1 (discussion #56); null shows the channel's own number. */
     number: Int? = null,

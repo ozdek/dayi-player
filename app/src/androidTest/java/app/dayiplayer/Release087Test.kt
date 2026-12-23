@@ -81,7 +81,7 @@ class Release087Test {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("categories_rail") }
     }
 
-    /** Reddit (flchamp89): the channel counts beside the groups can be turned off (Settings → Appearance). */
+    /** Reddit (flchamp89): the channel counts beside the groups can be turned off (Settings → Menus and groups). */
     @Test
     fun groupCountsCanBeTurnedOff() {
         start { it.copy(groupCounts = false) }

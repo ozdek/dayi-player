@@ -159,6 +159,9 @@ internal object SettingsPlace {
 /** Settings opens on API keys: the films' "free TMDB key" hint (sofiane, 11 Dec: TMDB was there but hard to find). */
 fun settingsOnApiKeys() = settingsOpenSection(Section.API_KEYS.english)
 
+/** Settings opens on sync: a code scanned with the phone's camera, or "I have a code" on the first screen. */
+fun settingsOnSync() = settingsOpenSection(Section.SYNC.english)
+
 /** Settings opens on the page named [english], at its row [id]: the assistant's "Open it". */
 fun settingsOpenSection(english: String, id: String? = null) {
     Section.named(english)?.let {

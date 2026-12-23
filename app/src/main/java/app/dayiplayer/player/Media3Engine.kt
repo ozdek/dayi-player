@@ -104,7 +104,7 @@ class Media3Engine(
     private var stillHereAtMs = 0L
     /** A Pluto TV session of this playback's own (see [withOwnPlutoSession]). */
     @Volatile private var plutoSid = java.util.UUID.randomUUID().toString()
-    /** Rewind live TV (Settings → Playback): the buffer on the device, and which link it holds (or couldn't). */
+    /** Rewind live TV (Settings → Rewind, films and series): the buffer on the device, and which link it holds (or couldn't). */
     private var liveBuffer: LiveBuffer? = null
     private var bufferedLink: String? = null
     private var bufferedLocal: String? = null

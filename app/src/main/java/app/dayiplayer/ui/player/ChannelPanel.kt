@@ -837,7 +837,7 @@ private fun CategoriesRail(
 private fun panelBackground() = Tokens.Background.copy(alpha = 0.95f * (1f - app.dayiplayer.ui.theme.ThemeState.transparency / 100f))
 
 /** A clock after the name of a channel with an archive (catch-up), as on the guide's past programmes (report #149). */
-/** Settings → Appearance → "Channel counts beside the groups" (Reddit, flchamp89: some want them gone). */
+/** Settings → Menus and groups → "Channel counts beside the groups" (Reddit, flchamp89: some want them gone). */
 @Composable
 internal fun groupCountsShown(): Boolean {
     val graph = app.dayiplayer.ui.LocalGraph.current

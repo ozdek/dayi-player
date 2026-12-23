@@ -208,7 +208,7 @@ class ReadmeScreenshots {
         shot("18-sports")
         Remote.back()
 
-        // Settings → Appearance → App icon.
+        // Settings → Theme and colours → App icon.
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
         Remote.left()

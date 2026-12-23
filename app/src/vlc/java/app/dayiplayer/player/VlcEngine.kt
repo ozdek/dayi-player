@@ -27,7 +27,7 @@ import org.videolan.libvlc.interfaces.IMedia
 import org.videolan.libvlc.util.VLCUtil
 
 /**
- * libVLC (3.x) as a second player (Settings → Playback → Player engine). It plays what ExoPlayer can't: odd transport
+ * libVLC (3.x) as a second player (Settings → Player → Player engine). It plays what ExoPlayer can't: odd transport
  * streams, old codecs, broken playlists. It has no DRM, no live rewind and no quality list; those stay with ExoPlayer.
  * Must be used from the main thread.
  */

@@ -133,7 +133,7 @@ fun AppRoot() {
     LaunchedEffect(Unit) {
         graph.pairRequest.collect { pick ->
             if (pick == null) return@collect
-            app.dayiplayer.ui.settings.settingsOpenSection("Sync")
+            app.dayiplayer.ui.settings.settingsOnSync()
             if (nav.current == Screen.Settings) nav.back()
             nav.push(Screen.Settings)
         }

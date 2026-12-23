@@ -517,7 +517,7 @@ class MoviesSeriesTest {
         rule.waitUntil(5_000) { order() == listOf("Films", "Open Films", "Shorts") }
     }
 
-    /** 0.7.4 (Tevium idea): with Settings → Playback → Speed button on, a film plays faster; live TV is back at 1×. */
+    /** 0.7.4 (Tevium idea): with Settings → Rewind, films and series → Speed button on, a film plays faster; live TV is back at 1×. */
     @Test
     fun aFilmCanPlayFasterWhenTheSpeedButtonIsOn() {
         runBlocking { graph.settings.update { it.copy(filmSpeed = true) } }

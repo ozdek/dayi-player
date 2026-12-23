@@ -528,7 +528,7 @@ Every feature is free. There is no premium version, no account, no activation an
   directory (radio-browser.info, by country, with search); calm, photosensitive-safe **visualisers** (Spectrum, Bars,
   Oscilloscope and analog VU meters) and a **Scenery** tab of slow pictures and muted video loops (fireplace, nature…)
   from **Pixabay** or **Pexels** (your own free key), your own links, or built-in pictures offline; *Previous / Next*,
-  **Pin** to keep a scene, **Full screen**, and photos only, videos only or both (Settings → Appearance → Radio scenery)
+  **Pin** to keep a scene, **Full screen**, and photos only, videos only or both (Settings → Radio)
 - **Set up later**: the first-run screen can be skipped; without a playlist a home screen offers Radio, Settings and
   *Add a playlist*, and the choice is remembered
 - **Play from another playlist**: a channel that can't play plays from the same channel in your other playlists
@@ -555,7 +555,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - The layout follows the device: **TV**, **phone** or **tablet**, and changes when you turn it
 - **Phones**: video on top, what's on now, and below it **Channels · This channel · TV guide** (the video keeps
   playing while you browse; tap a channel's logo for its programmes), and a bottom bar (Live, TV guide, Radio, Search,
-  Settings, scrolling sideways when it doesn't fit); turn the phone for **fullscreen**, even with auto-rotate off if you like (Settings → Playback)
+  Settings, scrolling sideways when it doesn't fit); turn the phone for **fullscreen**, even with auto-rotate off if you like (Settings → Phone)
 - **Touch TV guide**: drag through time, tap a programme for details and *Watch*
 - **Options** on the video opens every player option, as on TV
 - **Tablets**: upright like a phone with what's next beside each channel; sideways like the TV app, with touch
@@ -576,7 +576,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Audio sync** (−500 to +500 ms), per channel or for all
 - **Display mode** (Fit, Stretch, Fill, 16:9, 4:3) and **zoom**, per channel or for all
 - **Video quality** (automatic or a fixed resolution), **stats** overlay (codec, real picture size, frame rate, bitrate, buffer, dropped frames, connection speed in Mbps and MB/s), a **real picture size badge** and live **network speed** readout (both optional)
-- **Reload** a frozen stream without zapping away; **Compatible video mode** (Settings → Playback → Advanced, off by default) for a picture that freezes while the sound goes on
+- **Reload** a frozen stream without zapping away; **Compatible video mode** (Settings → Advanced, off by default) for a picture that freezes while the sound goes on
 - **Sleep timer**, **picture-in-picture** (option card, or on the Home button), always-open-in-another-player
 - **Screen off** for music channels: the picture goes black, the sound goes on, any button brings it back
 - **Android TV home screen rows**: your **Favorites** and **Recent** channels on the home screen; pick one to start watching it;
@@ -625,7 +625,7 @@ Every feature is free. There is no premium version, no account, no activation an
 ### 🎨 Look and feel
 - Modern TV design: accent glow focus, rounded panels, icons, pill switches, info chips
 - **12 accent colours**, 3 backgrounds, **font size** (up to *Largest*), panel transparency, logo style, two-line names and titles
-- **Your own order** for the home screen menu and for Settings' left menu (Settings → Appearance)
+- **Your own order** for the home screen menu and for Settings' cards (Settings → Menus and groups)
 - **Choose the app icon**: eight styles (TV, retro TV, play buttons, satellite, mono and the classic one)
 - Clock size, date and position, clock over the video; show or hide *All channels*, *Favorites* and *Recent*
 - Animations on/off (everything stays light on low-memory TV boxes)
@@ -799,7 +799,7 @@ Bug reports, ideas, translations and pull requests are welcome — see **[CONTRI
 - **Privacy.** No accounts, no ads, no tracking of what you watch. The only count is one anonymous ping a day (a random number made on the device, plus the version; on by default, off in *Settings → About*, see [PRIVACY.md](PRIVACY.md)). Your playlist logins are stored only on your
   device, and the only network requests go to the addresses you entered (your provider, guide links and
   logo hosts) and, unless you turn it off, a daily update check with GitHub (`api.github.com`) that sends
-  nothing about you. Only if you enter your own Pixabay key (same place), your search words go to pixabay.com, and a Turkish word missing from the built-in dictionary is also sent once to api.mymemory.translated.net to get its English form. Only if you enter your own Pexels key (*Settings → Appearance → Radio scenery*), your search words (such as "fireplace") go to api.pexels.com for the Scenery tab. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),
+  nothing about you. Only if you enter your own Pixabay key (same place), your search words go to pixabay.com, and a Turkish word missing from the built-in dictionary is also sent once to api.mymemory.translated.net to get its English form. Only if you enter your own Pexels key (*Settings → Radio*), your search words (such as "fireplace") go to api.pexels.com for the Scenery tab. Only if you enter your own keys for TMDB, OMDb or OpenSubtitles (*Settings → API keys*),
   the names of titles you open are sent to those services to look them up. Only if you turn on *Settings → Sports →
   Scores and fixtures from the internet*, Dayı Player asks ESPN's public website for the scores and schedules of the
   leagues you picked, while Sports is on screen (on phones, the Search screen). ESPN then sees your IP address,

@@ -384,7 +384,7 @@ class Assistant internal constructor(
     }
 
     private suspend fun record(channelId: Long, startMs: Long?, s: AppSettings, everyEpisode: Boolean = false): String {
-        if (!s.recordingAllowed) return "Recording is turned off (Settings › Recording › Allow recording)."
+        if (!s.recordingAllowed) return "Recording is turned off (Settings › Content › Recording and downloads › Allow recording)."
         val c = graph.db.channels().byId(channelId) ?: return "No channel $channelId."
         val now = clock()
         val p = if (startMs != null) programmeAt(c, startMs) else c.epgRef?.let { graph.db.epg().programmesFor(listOf(it), now, now + 1).firstOrNull() }
@@ -843,7 +843,7 @@ class Assistant internal constructor(
                 if (c.hidden == hide) return if (hide) "${c.name} is already hidden." else "${c.name} isn't hidden."
                 graph.channels.setHidden(c.playlistId, listOf(c.stableKey), hide)
                 effects += undoable(if (hide) "Hidden: ${c.name}" else "Shown: ${c.name}") { graph.channels.setHidden(c.playlistId, listOf(c.stableKey), !hide) }
-                if (hide) "Hid ${c.name}. It's back with Undo, or in Settings › Appearance › Manage visibility." else "${c.name} shows again."
+                if (hide) "Hid ${c.name}. It's back with Undo, or in Manage visibility: hold OK on its group." else "${c.name} shows again."
             }
             "rename_channel" -> {
                 val c = graph.db.channels().byId(channelId) ?: return "No channel $channelId."

@@ -160,7 +160,7 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.data.Parental
 import app.dayiplayer.ui.components.PinDialog
 
-/** Settings → Appearance → "Order of the settings menu": pick a section, move it with Up/Down (or ▲ ▼ on touch), OK drops it. */
+/** Settings → Menus and groups → "Order of the settings menu": pick a section, move it with Up/Down (or ▲ ▼ on touch), OK drops it. */
 @Composable
 fun SettingsOrderScreen() {
     val graph = LocalGraph.current
@@ -171,7 +171,7 @@ fun SettingsOrderScreen() {
     )
 }
 
-/** Settings → Appearance → "Order of the home screen menu": TV, Sports, Radio… in the side menu of the main screen. */
+/** Settings → Menus and groups → "Order of the home screen menu": TV, Sports, Radio… in the side menu of the main screen. */
 @Composable
 fun RailOrderScreen() {
     val graph = LocalGraph.current

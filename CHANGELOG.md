@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## 0.9.75 — unreleased
 
 ### New
+- **Settings by category**: five columns of cards (Appearance, Viewing, Content, Personal, System) on the first screen, each card with a few words on what is inside. A card opens a short page of its own instead of one long list; the pages beside it are one press away at the top, and what the focused row does shows beside the list. Phones show the cards as tiles, two a row. Every setting is still there, some under a new name: "Playback" is now Player, Audio, Subtitles, "Rewind, films and series" and Advanced.
+- **Search in Settings**: type a few letters of a setting's name to see it with its value, and open it with OK.
 - **Sync all your devices with one code** (Settings → Sync → Encrypted, with a code). Make a code on the first device and enter it on the others, or scan its QR code with a phone; a new device can do it from the first screen. Changes go out about 20 seconds after you make them, when the app opens and when you leave it. Everything is encrypted on your device first, so the server can't read it ([PRIVACY.md](PRIVACY.md)).
 - **Your own sync server**: enter its address when you make or enter the code ([how to run one](sync-relay/README.md), free on Cloudflare).
 

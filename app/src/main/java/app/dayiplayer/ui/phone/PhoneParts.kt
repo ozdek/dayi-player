@@ -91,7 +91,7 @@ object PhoneHomeView {
 fun PhoneBottomBar(selected: PhoneTab, onHome: Boolean = false) {
     val nav = LocalNavigator.current
     val graph = app.dayiplayer.ui.LocalGraph.current
-    // The guide opens below the video, which keeps playing; Settings → General → Show the TV guide off: no tab (discussion #42).
+    // The guide opens below the video, which keeps playing; Settings → Language and start-up → Show the TV guide off: no tab (discussion #42).
     val guideOn by graph.settings.screenSettings.map { it.guideScreen }.collectAsState(initial = true)
     // Movies & Series: Xtream accounts that have them.
     val pid by graph.settings.screenSettings.map { it.activePlaylistId }.collectAsState(initial = null)
@@ -175,7 +175,7 @@ private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
 fun GroupChips(
     all: List<GroupEntry>, selected: Category, onPick: (Category) -> Unit, onSwitch: (PlaylistEntity) -> Unit,
     playlistName: String? = null, onPlaylists: (() -> Unit)? = null,
-    /** Settings → Appearance → "Playlists as sections": the Groups sheet lists them as sections ([app.dayiplayer.ui.guide.groupTree]). */
+    /** Settings → Menus and groups → "Playlists as sections": the Groups sheet lists them as sections ([app.dayiplayer.ui.guide.groupTree]). */
     sections: Boolean = false, playlists: List<PlaylistEntity> = emptyList(), activeId: Long? = null,
     /** The playlists are switched above (the Live screen's [PlaylistSwitcher]): no playlist chips in this row. */
     playlistsElsewhere: Boolean = false,

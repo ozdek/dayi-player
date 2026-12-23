@@ -27,7 +27,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Settings → Appearance → Theme, with the remote. With `screenshots=true`, pictures of every theme land in /sdcard/dayiplayer-shots/. */
+/** Settings → Theme and colours → Theme, with the remote. With `screenshots=true`, pictures of every theme land in /sdcard/dayiplayer-shots/. */
 @RunWith(AndroidJUnit4::class)
 class ThemesFlowTest {
 

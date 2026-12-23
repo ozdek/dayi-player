@@ -1031,7 +1031,7 @@ internal fun optionOrder(order: List<String>, tag: String): Double {
 }
 
 /**
- * Vertical swipes on phones and tablets: with [sides] on (Settings → Playback, like mainstream video apps) the outer
+ * Vertical swipes on phones and tablets: with [sides] on (Settings → Phone, like mainstream video apps) the outer
  * quarters change brightness (left) / volume (right); the rest of the screen calls [onMiddle] (zapping) after a clear
  * swipe. Each move adds to where the swipe got to (smooth; reports #137 #139 #143) and [onLevel] shows Dayi Player's own
  * indicator instead of Android's volume panel. Films and episodes have the same (sofiane, 11 Dec).
