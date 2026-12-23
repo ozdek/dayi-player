@@ -41,6 +41,9 @@ none of its devices has synced for 180 days is deleted by itself; the devices ke
 **Settings → Sync → Delete from the server** deletes it at once. The server's code is public in this repository
 ([sync-relay/](sync-relay/src/index.js)).
 
+**Set up your own server** sends the Cloudflare API token you paste to Cloudflare only, uses it to put the server in your
+account, and doesn't keep it.
+
 ## Cloud backup
 
 Nothing is sent until you press **Settings → Backup → Back up to the cloud**. Your backup (the same things as a backup file:

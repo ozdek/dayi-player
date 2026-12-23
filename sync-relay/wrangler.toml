@@ -1,5 +1,6 @@
 # Dayi Player's sync server (see src/index.js and ../PRIVACY.md). To run your own, see README.md.
-name = "dayiplayer-sync"
+# Our own server is deployed as "dayiplayer-sync" (deploy-sync.yml), so that trying this out can't replace it.
+name = "my-dayiplayer-sync"
 main = "src/main.js"
 compatibility_date = "2026-12-01"
 
