@@ -1,8 +1,17 @@
 package app.dayiplayer.ui.library
 
+import androidx.activity.compose.BackHandler
+import app.dayiplayer.data.ProgrammeHit
+import app.dayiplayer.data.record.KeywordRecordings
+import app.dayiplayer.data.record.SeriesRecordings
 import app.dayiplayer.ui.components.ListFocusRoom
+import app.dayiplayer.ui.guide.dayLabel
+import app.dayiplayer.ui.organise.TextInputDialog
+import app.dayiplayer.ui.player.Choice
+import app.dayiplayer.ui.player.ChoiceDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +21,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,7 +51,10 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Recordings: the ones to come, the one running, and the finished ones to watch or delete. */
 @Composable
@@ -49,7 +64,13 @@ fun RecordingsScreen() {
     val context = LocalContext.current
     val recordings by remember { graph.db.recordings().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val first = remember { FocusRequester() }
-    LaunchedEffect(recordings.isNotEmpty()) { focusSoon(first) }
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    // Record by keyword: typing the words, then what they find, then the rule; null: the list.
+    var asking by remember { mutableStateOf<Asking?>(null) }
+    val add = remember { FocusRequester() }
+    var closed by remember { mutableStateOf(false) }
+    LaunchedEffect(recordings.isNotEmpty()) { if (asking == null && !closed) focusSoon(first) }
+    LaunchedEffect(asking) { if (asking != null) closed = true else if (closed) { focusSoon(add); closed = false } }
     LaunchedEffect(Unit) { runCatching { Recordings.reconcile(context) } } // entries left "recording" by a killed app
 
     fun play(r: RecordingEntity) {
@@ -57,8 +78,14 @@ fun RecordingsScreen() {
         nav.push(Screen.VodPlayer(VodPlay(r.playlistId, "recording:${r.id}", "${r.title} · ${r.channelName}", null, File(path).toURI().toString())))
     }
 
+    asking?.let { KeywordDialogs(it, onAsk = { next -> asking = next }); return }
+
     Column(Modifier.fillMaxSize().padding(Tokens.SafeMargin).testTag("recordings_screen"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(t("Recordings"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
+        if (settings.recordingAllowed) FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            ActionButton(t("Record by keyword"), { asking = Asking.Words("") }, Modifier.focusRequester(add), tag = "record_keyword_add")
+            settings.recordKeywords.sorted().forEachIndexed { i, k -> ActionButton("\"$k\"", { asking = Asking.Rule(k) }, tag = "record_keyword_$i") }
+        }
         if (recordings.isEmpty()) {
             Text(
                 t("Nothing recorded yet. In the TV guide, long-press OK on a programme and pick Record; while watching, open the options and pick Record."),
@@ -88,6 +115,78 @@ fun RecordingsScreen() {
             }
         }
     }
+}
+
+/** The steps of "Record by keyword". */
+private sealed interface Asking {
+    data class Words(val typed: String) : Asking
+    data class Found(val keyword: String) : Asking
+    data class Rule(val keyword: String) : Asking
+}
+
+@Composable
+private fun KeywordDialogs(asking: Asking, onAsk: (Asking?) -> Unit) {
+    val graph = LocalGraph.current
+    val context = LocalContext.current
+    when (asking) {
+        is Asking.Words -> TextInputDialog(
+            t("Record by keyword"), t("Words in the programme's title"), asking.typed, tag = "record_keyword_dialog",
+            onSave = { typed -> KeywordRecordings.clean(typed)?.let { onAsk(Asking.Found(it)) } }, onCancel = { onAsk(null) },
+        )
+        // What the words find is shown first: "news" would fill the disk.
+        is Asking.Found -> {
+            val k = asking.keyword
+            val found by produceState<List<ProgrammeHit>?>(null, k) {
+                value = withContext(Dispatchers.IO) { runCatching { KeywordRecordings.find(context, graph.settings.settings.first(), listOf(k)) }.getOrDefault(emptyList()) }
+            }
+            BackHandler { onAsk(Asking.Words(k)) }
+            val hits = found
+            ChoiceDialog(
+                "\"$k\"",
+                if (hits == null) emptyList() else listOf(
+                    Choice(t("Record them all, now and later"), false) {
+                        onAsk(null)
+                        graph.appScope.launch {
+                            graph.settings.update { it.copy(recordKeywords = it.recordKeywords + k) }
+                            SeriesRecordings.bookDue(context)
+                        }
+                    },
+                    Choice(t("Other words"), false) { onAsk(Asking.Words(k)) },
+                    Choice(t("Cancel"), false) { onAsk(null) },
+                ),
+                empty = t("Searching…"), tag = "record_keyword_found", onDismiss = { onAsk(null) },
+                message = hits?.let { found(it) },
+            )
+        }
+        is Asking.Rule -> {
+            BackHandler { onAsk(null) }
+            ChoiceDialog(
+                "\"${asking.keyword}\"",
+                listOf(
+                    Choice(t("Stop recording these"), false) {
+                        onAsk(null)
+                        graph.appScope.launch { graph.settings.update { it.copy(recordKeywords = it.recordKeywords - asking.keyword) } }
+                    },
+                    Choice(t("Cancel"), false) { onAsk(null) },
+                ),
+                message = t("Records every programme with these words in its title, on any channel. Recordings already booked stay in Recordings."),
+                tag = "record_keyword_rule", onDismiss = { onAsk(null) },
+            )
+        }
+    }
+}
+
+/** How many programmes the words find, and the first of them. */
+@Composable
+private fun found(hits: List<ProgrammeHit>): String {
+    if (hits.isEmpty()) return t("Nothing to record in the next two days. What the guide lists later is recorded too.")
+    val context = LocalContext.current
+    val now = System.currentTimeMillis()
+    val lines = hits.sortedBy { it.programme.startMs }.take(4).map { h ->
+        val at = dayLabel(h.programme.startMs, now) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(h.programme.startMs))
+        "$at  ·  ${h.channel.name}  ·  ${h.programme.title}"
+    }
+    return (listOf(tf("In the next two days: %d", hits.size)) + lines + listOfNotNull("…".takeIf { hits.size > 4 })).joinToString("\n")
 }
 
 @Composable
