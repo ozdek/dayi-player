@@ -1183,5 +1183,11 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Попитайте Dayi Player със свои думи: пуснете канал, вижте какво дават, запишете, променете настройка или попитайте как работи нещо и защо канал не върви. Използва вашия собствен ключ за ИИ, затова всеки въпрос струва малко в този ИИ акаунт.",
 "Talk to Dayi Player in your own words": "Говорете с Dayi Player със свои думи",
 "Talk to Dayi Player now": "Говорете с Dayi Player сега",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Какво отива към ИИ услугата: въпросите ви и имената на каналите, предаванията, филмите и настройките, които Dayi Player проверява, за да отговори. Никога данните ви за вход, връзките към плейлисти или ПИН. Ключът остава на това устройство и не е в резервните копия."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Какво отива към ИИ услугата: въпросите ви и имената на каналите, предаванията, филмите и настройките, които Dayi Player проверява, за да отговори. Никога данните ви за вход, връзките към плейлисти или ПИН. Ключът остава на това устройство и не е в резервните копия.",
+"Theme": "Тема",
+"Theme's colour": "Цвят на темата",
+"Night blue": "Нощно синьо",
+"Forest": "Гора",
+"Burgundy": "Бордо",
+"Graphite": "Графит"
 }

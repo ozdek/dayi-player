@@ -1190,5 +1190,11 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Zapytaj Dayi Player własnymi słowami: włącz kanał, sprawdź, co leci, nagraj, zmień ustawienie albo zapytaj, jak coś działa i dlaczego kanał nie gra. Korzysta z Twojego własnego klucza AI, więc każde pytanie trochę kosztuje na tym koncie AI.",
 "Talk to Dayi Player in your own words": "Rozmawiaj z Dayi Player własnymi słowami",
 "Talk to Dayi Player now": "Porozmawiaj z Dayi Player teraz",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Co trafia do usługi AI: Twoje pytania oraz nazwy kanałów, programów, filmów i ustawień, które Dayi Player sprawdza, by odpowiedzieć. Nigdy Twoje dane logowania, linki do playlist ani PIN. Klucz zostaje na tym urządzeniu i nie trafia do kopii zapasowych."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Co trafia do usługi AI: Twoje pytania oraz nazwy kanałów, programów, filmów i ustawień, które Dayi Player sprawdza, by odpowiedzieć. Nigdy Twoje dane logowania, linki do playlist ani PIN. Klucz zostaje na tym urządzeniu i nie trafia do kopii zapasowych.",
+"Theme": "Motyw",
+"Theme's colour": "Kolor motywu",
+"Night blue": "Granat nocy",
+"Forest": "Las",
+"Burgundy": "Burgund",
+"Graphite": "Grafit"
 }

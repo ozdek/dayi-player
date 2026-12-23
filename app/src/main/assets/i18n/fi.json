@@ -1182,5 +1182,11 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Kysy Dayi Playerlta omin sanoin: toista kanava, katso mitä tulee, tallenna, muuta asetusta tai kysy, miten jokin toimii ja miksi kanava ei toistu. Se käyttää omaa tekoälyavaintasi, joten jokainen kysymys maksaa hieman sillä tekoälytilillä.",
 "Talk to Dayi Player in your own words": "Puhu Dayi Playerlle omin sanoin",
 "Talk to Dayi Player now": "Puhu Dayi Playerlle nyt",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Tekoälypalveluun lähtee: kysymyksesi sekä niiden kanavien, ohjelmien, elokuvien ja asetusten nimet, joita Dayi Player hakee vastatakseen. Ei koskaan kirjautumistietojasi, soittolistalinkkejä tai PIN-koodia. Avain pysyy tällä laitteella eikä ole varmuuskopioissa."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Tekoälypalveluun lähtee: kysymyksesi sekä niiden kanavien, ohjelmien, elokuvien ja asetusten nimet, joita Dayi Player hakee vastatakseen. Ei koskaan kirjautumistietojasi, soittolistalinkkejä tai PIN-koodia. Avain pysyy tällä laitteella eikä ole varmuuskopioissa.",
+"Theme": "Teema",
+"Theme's colour": "Teeman väri",
+"Night blue": "Yönsininen",
+"Forest": "Metsä",
+"Burgundy": "Viininpunainen",
+"Graphite": "Grafiitti"
 }

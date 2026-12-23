@@ -1183,5 +1183,11 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "שאלו את Dayi Player במילים שלכם: להפעיל ערוץ, לראות מה משודר, להקליט, לשנות הגדרה, או לשאול איך משהו עובד ולמה ערוץ לא מתנגן. הוא משתמש במפתח ה-AI שלכם, כך שכל שאלה עולה קצת בחשבון ה-AI הזה.",
 "Talk to Dayi Player in your own words": "דברו עם Dayi Player במילים שלכם",
 "Talk to Dayi Player now": "לדבר עם Dayi Player עכשיו",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "מה נשלח לשירות ה-AI: השאלות שלכם, ושמות הערוצים, התוכניות, הסרטים וההגדרות ש-Dayi Player בודק כדי לענות. לעולם לא פרטי ההתחברות, קישורי רשימות ההשמעה או ה-PIN. המפתח נשאר במכשיר הזה ולא נכנס לגיבויים."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "מה נשלח לשירות ה-AI: השאלות שלכם, ושמות הערוצים, התוכניות, הסרטים וההגדרות ש-Dayi Player בודק כדי לענות. לעולם לא פרטי ההתחברות, קישורי רשימות ההשמעה או ה-PIN. המפתח נשאר במכשיר הזה ולא נכנס לגיבויים.",
+"Theme": "ערכת נושא",
+"Theme's colour": "צבע ערכת הנושא",
+"Night blue": "כחול לילה",
+"Forest": "יער",
+"Burgundy": "בורדו",
+"Graphite": "גרפיט"
 }

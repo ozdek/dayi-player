@@ -445,7 +445,7 @@ private fun ProgrammeBlock(
     val bg = when {
         focused -> FOCUSED.compositeOver(Tokens.Background)
         empty -> Tokens.Background // a gap in the guide: a quiet dashed outline
-        live && highlight == GuideHighlight.ON_AIR -> Color(0xFF0F1A2E)
+        live && highlight == GuideHighlight.ON_AIR -> Tokens.OnAir
         else -> Tokens.Surface
     }
     val played = if (live && !empty && cluster == null) ((nowMs - startMs).toFloat() / (stopMs - startMs).coerceAtLeast(1)).coerceIn(0f, 1f) else 0f
@@ -472,7 +472,7 @@ private fun ProgrammeBlock(
             .background(bg)
             .drawBehind {
                 val edge = edgePx()
-                if (elapsed > 0f) drawRect(ELAPSED, size = size.copy(width = size.width * elapsed))
+                if (elapsed > 0f) drawRect(Tokens.Elapsed, size = size.copy(width = size.width * elapsed))
                 if (progress > 0f) progressBar(progress, from = edge, to = minOf(size.width, edge + stripWidth.toPx()), track = outline, fill = accent)
                 if (empty && !focused) dashedOutline(outline)
                 // Not on a sliver with no title (a show that just ended): a lone coloured bar says nothing.
@@ -554,8 +554,6 @@ fun NowLine(viewStartMs: Long, windowMs: Long, nowMs: Long, stripWidth: Dp, chan
         Box(Modifier.offset(x = x).slide(slide).width(2.dp).fillMaxHeight().background(nowLineColor))
     }
 }
-
-private val ELAPSED = Color(0xFF16263D)
 
 /** The selected programme: a yellow tint under the yellow frame. */
 private val FOCUSED get() = Tokens.Selector.copy(alpha = 0.14f)

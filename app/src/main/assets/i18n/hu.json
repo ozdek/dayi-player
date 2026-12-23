@@ -1183,5 +1183,11 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Kérdezd a Dayi Player-et a saját szavaiddal: indíts el egy csatornát, nézd meg, mi megy, rögzíts, változtass meg egy beállítást, vagy kérdezd meg, hogyan működik valami, és miért nem megy egy csatorna. A saját MI-kulcsodat használja, ezért minden kérdés kerül egy kicsit azon az MI-fiókon.",
 "Talk to Dayi Player in your own words": "Beszélj a Dayi Player-tel a saját szavaiddal",
 "Talk to Dayi Player now": "Beszélj most a Dayi Player-tel",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Ami az MI-szolgáltatáshoz kerül: a kérdéseid, és azoknak a csatornáknak, műsoroknak, filmeknek és beállításoknak a neve, amelyeket a Dayi Player a válaszhoz megnéz. Soha a belépési adataid, lejátszási lista linkjeid vagy a PIN-kódod. A kulcs ezen az eszközön marad, és nincs a biztonsági mentésekben."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Ami az MI-szolgáltatáshoz kerül: a kérdéseid, és azoknak a csatornáknak, műsoroknak, filmeknek és beállításoknak a neve, amelyeket a Dayi Player a válaszhoz megnéz. Soha a belépési adataid, lejátszási lista linkjeid vagy a PIN-kódod. A kulcs ezen az eszközön marad, és nincs a biztonsági mentésekben.",
+"Theme": "Téma",
+"Theme's colour": "A téma színe",
+"Night blue": "Éjkék",
+"Forest": "Erdő",
+"Burgundy": "Bordó",
+"Graphite": "Grafit"
 }

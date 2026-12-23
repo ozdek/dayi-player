@@ -304,7 +304,7 @@ private fun TwoPaneSettings(video: (@Composable (Modifier) -> Unit)? = null) {
 }
 
 /** Page titles in Settings (design A): big and bold, like the welcome screen's. */
-private val BigTitle = TextStyle(color = Tokens.Text, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.6).sp)
+private val BigTitle get() = TextStyle(color = Tokens.Text, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.6).sp)
 
 /**
  * Phones: what a section's scroll starts with (its big title, so the title scrolls away with the rows instead of
@@ -2002,8 +2002,10 @@ private fun AppearanceSection() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
-        ValueRow(t("Accent colour"), settings.accent.label, "setting_accent", swatch = androidx.compose.ui.graphics.Color(settings.accent.argb)) { update { it.copy(accent = app.dayiplayer.data.AccentColor.entries.after(it.accent)) } }
-        ValueRow(t("Background"), settings.backgroundTheme.label, "setting_background") { update { it.copy(backgroundTheme = app.dayiplayer.data.BackgroundTheme.entries.after(it.backgroundTheme)) } }
+        var themesOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+        ValueRow(t("Theme"), settings.theme.label, "setting_theme") { themesOpen = !themesOpen }
+        if (themesOpen) ThemePicker(settings.theme) { picked -> update { it.withTheme(picked) } }
+        ValueRow(t("Accent colour"), settings.accent.label, "setting_accent", swatch = app.dayiplayer.ui.theme.accentOf(settings.accent, settings.theme)) { update { it.copy(accent = app.dayiplayer.data.AccentColor.entries.after(it.accent)) } }
         ValueRow(t("Font size"), settings.fontSize.label, "setting_font_size") { update { it.copy(fontSize = app.dayiplayer.data.FontSize.entries.after(it.fontSize)) } }
         // Reddit (dberthia): the guide's text apart from the rest of the app.
         ValueRow(t("TV guide font size"), settings.guideFontSize?.label ?: t("Same as the app"), "setting_guide_font_size") {

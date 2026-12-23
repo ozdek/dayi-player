@@ -1186,5 +1186,11 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "用你自己的话问 Dayi Player：播放频道、看看在播什么、录制、更改设置，或问某个功能怎么用、某个频道为什么播不了。它使用你自己的 AI 密钥，所以每个问题都会在那个 AI 账户上产生少量费用。",
 "Talk to Dayi Player in your own words": "用你自己的话和 Dayi Player 说",
 "Talk to Dayi Player now": "现在和 Dayi Player 对话",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "发送给 AI 服务的内容：你的问题，以及 Dayi Player 为回答而查找的频道、节目、电影和设置的名称。绝不包括你的登录信息、播放列表链接或 PIN。密钥只保存在本设备上，不会进入备份。"
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "发送给 AI 服务的内容：你的问题，以及 Dayi Player 为回答而查找的频道、节目、电影和设置的名称。绝不包括你的登录信息、播放列表链接或 PIN。密钥只保存在本设备上，不会进入备份。",
+"Theme": "主题",
+"Theme's colour": "主题颜色",
+"Night blue": "夜蓝",
+"Forest": "森林",
+"Burgundy": "酒红",
+"Graphite": "石墨"
 }

@@ -1183,5 +1183,11 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Ρωτήστε το Dayi Player με δικά σας λόγια: βάλτε ένα κανάλι, δείτε τι παίζει, ηχογραφήστε, αλλάξτε μια ρύθμιση ή ρωτήστε πώς λειτουργεί κάτι και γιατί ένα κανάλι δεν παίζει. Χρησιμοποιεί το δικό σας κλειδί ΤΝ, οπότε κάθε ερώτηση κοστίζει λίγο σε αυτόν τον λογαριασμό ΤΝ.",
 "Talk to Dayi Player in your own words": "Μιλήστε στο Dayi Player με δικά σας λόγια",
 "Talk to Dayi Player now": "Μιλήστε στο Dayi Player τώρα",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Τι πηγαίνει στην υπηρεσία ΤΝ: οι ερωτήσεις σας και τα ονόματα καναλιών, εκπομπών, ταινιών και ρυθμίσεων που ψάχνει το Dayi Player για να απαντήσει. Ποτέ τα στοιχεία σύνδεσης, οι σύνδεσμοι λιστών ή το PIN. Το κλειδί μένει σε αυτή τη συσκευή και δεν μπαίνει στα αντίγραφα ασφαλείας."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Τι πηγαίνει στην υπηρεσία ΤΝ: οι ερωτήσεις σας και τα ονόματα καναλιών, εκπομπών, ταινιών και ρυθμίσεων που ψάχνει το Dayi Player για να απαντήσει. Ποτέ τα στοιχεία σύνδεσης, οι σύνδεσμοι λιστών ή το PIN. Το κλειδί μένει σε αυτή τη συσκευή και δεν μπαίνει στα αντίγραφα ασφαλείας.",
+"Theme": "Θέμα",
+"Theme's colour": "Χρώμα του θέματος",
+"Night blue": "Μπλε της νύχτας",
+"Forest": "Δάσος",
+"Burgundy": "Μπορντό",
+"Graphite": "Γραφίτης"
 }

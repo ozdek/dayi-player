@@ -1179,5 +1179,11 @@
 "Ask Dayi Player in your own words: play a channel, find what's on, record, change a setting, or ask how something works and why a channel won't play. It uses your own AI key, so each question costs a little on that AI account.": "Fråga Dayi Player med dina egna ord: spela en kanal, se vad som går, spela in, ändra en inställning, eller fråga hur något fungerar och varför en kanal inte spelar. Den använder din egen AI-nyckel, så varje fråga kostar lite på det AI-kontot.",
 "Talk to Dayi Player in your own words": "Prata med Dayi Player med dina egna ord",
 "Talk to Dayi Player now": "Prata med Dayi Player nu",
-"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Det här går till AI-tjänsten: dina frågor och namnen på de kanaler, program, filmer och inställningar som Dayi Player slår upp för att svara. Aldrig dina inloggningsuppgifter, spellistlänkar eller PIN. Nyckeln stannar på den här enheten och finns inte i säkerhetskopior."
+"What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayi Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups.": "Det här går till AI-tjänsten: dina frågor och namnen på de kanaler, program, filmer och inställningar som Dayi Player slår upp för att svara. Aldrig dina inloggningsuppgifter, spellistlänkar eller PIN. Nyckeln stannar på den här enheten och finns inte i säkerhetskopior.",
+"Theme": "Tema",
+"Theme's colour": "Temats färg",
+"Night blue": "Nattblå",
+"Forest": "Skog",
+"Burgundy": "Vinröd",
+"Graphite": "Grafit"
 }
