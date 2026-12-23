@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 193 rows, 129 of them it can change. */
+/** Every Settings row the assistant knows: 194 rows, 130 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayi Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -174,6 +174,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_playlist_sections", "Playlists as sections in the groups", "Menus and groups", "Groups list", null, Change.Switch({ it.playlistSections }, { s, v -> s.copy(playlistSections = v) })),
     SettingInfo("setting_favorites_only", "Show Favorites only", "Menus and groups", "Groups list", "The groups list offers only your favorites, and every playlist opens on them.", Change.Switch({ it.favoritesOnly }, { s, v -> s.copy(favoritesOnly = v) })),
     SettingInfo("setting_manage_groups", "Manage groups", "Menus and groups", "Groups list", null),
+    SettingInfo("setting_library_together", "Movies and series in one entry", "Menus and groups", "Menu", "One entry in the menu, with a tab for each. When off, Movies and Series each have their own.", Change.Switch({ it.libraryTogether }, { s, v -> s.copy(libraryTogether = v) })),
     SettingInfo("setting_home_watch_next", "Continue watching on the TV's home screen", "Menus and groups", "Menu", "Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV).", Change.Switch({ it.homeWatchNext }, { s, v -> s.copy(homeWatchNext = v) })),
     SettingInfo("setting_order_rail", "Order of the home screen menu", "Menus and groups", "Menu", null),
     SettingInfo("setting_order_sections", "Order of the settings menu", "Menus and groups", "Menu", null),

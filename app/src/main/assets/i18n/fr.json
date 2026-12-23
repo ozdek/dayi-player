@@ -1267,5 +1267,7 @@
 "How the guide looks": "Apparence du guide",
 "When a channel can't play": "Quand une chaîne ne se lit pas",
 "Match channels with their guide": "Associer les chaînes à leur guide",
-"Choose an AI service first, in Settings → AI assistant.": "Choisissez d'abord un service d'IA dans Paramètres → Assistant IA."
+"Choose an AI service first, in Settings → AI assistant.": "Choisissez d'abord un service d'IA dans Paramètres → Assistant IA.",
+"Movies and series in one entry": "Films et séries dans une seule entrée",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Une seule entrée dans le menu, avec un onglet pour chacun. Désactivé, Films et Séries ont chacun leur entrée."
 }

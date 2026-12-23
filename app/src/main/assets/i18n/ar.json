@@ -1272,5 +1272,7 @@
 "How the guide looks": "مظهر الدليل",
 "When a channel can't play": "عندما لا تعمل القناة",
 "Match channels with their guide": "مطابقة القنوات مع دليلها",
-"Choose an AI service first, in Settings → AI assistant.": "اختر خدمة ذكاء اصطناعي أولاً من الإعدادات ← مساعد الذكاء الاصطناعي."
+"Choose an AI service first, in Settings → AI assistant.": "اختر خدمة ذكاء اصطناعي أولاً من الإعدادات ← مساعد الذكاء الاصطناعي.",
+"Movies and series in one entry": "الأفلام والمسلسلات في عنصر واحد",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "عنصر واحد في القائمة مع علامة تبويب لكل منهما. عند الإيقاف يكون للأفلام والمسلسلات عنصران منفصلان."
 }

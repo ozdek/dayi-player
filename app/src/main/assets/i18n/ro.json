@@ -1259,5 +1259,7 @@
 "How the guide looks": "Aspectul ghidului",
 "When a channel can't play": "Când un canal nu pornește",
 "Match channels with their guide": "Asocierea canalelor cu ghidul lor",
-"Choose an AI service first, in Settings → AI assistant.": "Alege mai întâi un serviciu AI în Setări → Asistent AI."
+"Choose an AI service first, in Settings → AI assistant.": "Alege mai întâi un serviciu AI în Setări → Asistent AI.",
+"Movies and series in one entry": "Filme și seriale într-o singură intrare",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "O singură intrare în meniu, cu câte o filă pentru fiecare. Când e dezactivat, Filme și Seriale au fiecare intrarea lor."
 }

@@ -177,7 +177,7 @@ fun RailOrderScreen() {
     val graph = LocalGraph.current
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     OrderScreen(
-        t("Order of the home screen menu"), "rail_order", app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder).map { it.first to it.second },
+        t("Order of the home screen menu"), "rail_order", app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder, settings.libraryTogether).map { it.first to it.second },
         onSave = { order -> graph.settings.update { it.copy(railOrder = order) } },
     )
 }
@@ -1995,6 +1995,10 @@ private fun MenusPage() {
             NavRow(t("Manage groups"), { nav.push(Screen.ManageGroups(pid)) }, tag = "setting_manage_groups")
         }
         Heading(t("Menu"))
+        // Phones have Movies and Series in the bottom bar, each its own tab.
+        if (LocalFormFactor.current != FormFactor.PHONE) {
+            ToggleRow(t("Movies and series in one entry"), settings.libraryTogether, { update { it.copy(libraryTogether = !it.libraryTogether) } }, tag = "setting_library_together", caption = t("One entry in the menu, with a tab for each. When off, Movies and Series each have their own."))
+        }
         ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
         NavRow(t("Order of the home screen menu"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
         NavRow(t("Order of the settings menu"), { nav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")

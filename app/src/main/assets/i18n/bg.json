@@ -1265,5 +1265,7 @@
 "How the guide looks": "Как изглежда програмата",
 "When a channel can't play": "Когато канал не тръгва",
 "Match channels with their guide": "Свързване на каналите с програмата им",
-"Choose an AI service first, in Settings → AI assistant.": "Първо изберете ИИ услуга в Настройки → ИИ асистент."
+"Choose an AI service first, in Settings → AI assistant.": "Първо изберете ИИ услуга в Настройки → ИИ асистент.",
+"Movies and series in one entry": "Филми и сериали в един елемент",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Един елемент в менюто с раздел за всяко. Когато е изключено, Филми и Сериали са отделни елементи."
 }

@@ -447,12 +447,16 @@ fun ReorderList(items: SnapshotStateList<Pair<String, String>>, onDrop: (List<Pa
 
 /** Names of the fullscreen option cards, for the "Option cards" setting. */
 val OPTION_CARD_TITLES = mapOf(
-    "option_channels" to "Channels", "option_guide" to "TV guide", "option_library" to "Movies & Series", "option_recordings" to "Recordings", "option_exit" to "Exit Dayi Player", "option_archive" to "Archive", "option_playpause" to "Pause / Back to live", "option_previous" to "Last channel",
+    "option_channels" to "Channels", "option_guide" to "TV guide", "option_library" to "Movies", "option_series" to "Series", "option_recordings" to "Recordings", "option_exit" to "Exit Dayi Player", "option_archive" to "Archive", "option_playpause" to "Pause / Back to live", "option_previous" to "Last channel",
     "option_audio" to "Audio", "option_speed" to "Speed", "option_subtitles" to "Subtitles", "option_display" to "Display", "option_zoom" to "Zoom",
     "option_quality" to "Quality", "option_audio_sync" to "Audio sync", "option_stats" to "Stats", "option_sleep" to "Sleep timer", "option_screen_off" to "Screen off",
     "option_record" to "Record", "option_multiview" to "Multi-view", "option_favorite" to "Favorite", "option_channel" to "Channel options", "option_pip" to "Picture-in-picture",
     "option_external" to "Other player", "option_search" to "Search", "option_assistant" to "Ask Dayi Player", "option_settings" to "Settings", "option_reload" to "Reload",
 )
+
+/** A card's name; with Movies & Series in one entry, that one's. */
+private fun cardTitle(tag: String, s: app.dayiplayer.data.AppSettings): String =
+    t(if (tag == "option_library" && s.libraryTogether) "Movies & Series" else OPTION_CARD_TITLES[tag] ?: tag)
 
 /** Which option cards show in the fullscreen options, and in what order. */
 @Composable
@@ -462,7 +466,7 @@ fun OptionCardsScreen() {
     val settings by graph.settings.settings.collectAsState(initial = app.dayiplayer.data.AppSettings())
     var reorder by remember { mutableStateOf(false) }
     val list = remember { mutableStateListOf<Pair<String, String>>() }
-    LaunchedEffect(reorder) { if (reorder) { list.clear(); list.addAll(settings.optionCards.map { it to t(OPTION_CARD_TITLES[it] ?: it) }) } }
+    LaunchedEffect(reorder) { if (reorder) { list.clear(); list.addAll(settings.optionCards.map { it to cardTitle(it, settings) }) } }
     val first = remember { FocusRequester() }
     LaunchedEffect(reorder) { if (!reorder) focusSoon(first) }
     ManagerFrame(
@@ -484,7 +488,7 @@ fun OptionCardsScreen() {
                         scale = 1.01f,
                     ) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(t(OPTION_CARD_TITLES[tag] ?: tag), modifier = Modifier.weight(1f), style = TextStyle(color = if (hidden) Tokens.TextSecondary else Tokens.Text, fontSize = Tokens.BodySize))
+                            Text(cardTitle(tag, settings), modifier = Modifier.weight(1f), style = TextStyle(color = if (hidden) Tokens.TextSecondary else Tokens.Text, fontSize = Tokens.BodySize))
                             Text(if (hidden) t("Hidden") else t("Shown"), style = TextStyle(color = if (hidden) Tokens.TextSecondary else Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
                         }
                     }

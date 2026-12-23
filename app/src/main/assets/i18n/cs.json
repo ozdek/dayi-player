@@ -1264,5 +1264,7 @@
 "How the guide looks": "Vzhled programu",
 "When a channel can't play": "Když kanál nehraje",
 "Match channels with their guide": "Přiřazení programu ke kanálům",
-"Choose an AI service first, in Settings → AI assistant.": "Nejprve vyberte službu AI v Nastavení → Asistent AI."
+"Choose an AI service first, in Settings → AI assistant.": "Nejprve vyberte službu AI v Nastavení → Asistent AI.",
+"Movies and series in one entry": "Filmy a seriály v jedné položce",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Jedna položka v nabídce s kartou pro každé. Když je vypnuto, mají Filmy a Seriály vlastní položky."
 }

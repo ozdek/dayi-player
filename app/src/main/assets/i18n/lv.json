@@ -1263,5 +1263,7 @@
 "How the guide looks": "Programmas izskats",
 "When a channel can't play": "Ja kanālu nevar atskaņot",
 "Match channels with their guide": "Kanālu saistīšana ar programmu",
-"Choose an AI service first, in Settings → AI assistant.": "Vispirms izvēlieties MI pakalpojumu: Iestatījumi → MI asistents."
+"Choose an AI service first, in Settings → AI assistant.": "Vispirms izvēlieties MI pakalpojumu: Iestatījumi → MI asistents.",
+"Movies and series in one entry": "Filmas un seriāli vienā vienumā",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Viens izvēlnes vienums ar cilni katram. Ja izslēgts, Filmām un Seriāliem ir atsevišķi vienumi."
 }

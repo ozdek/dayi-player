@@ -1264,5 +1264,7 @@
 "How the guide looks": "ഗൈഡിന്റെ രൂപം",
 "When a channel can't play": "ഒരു ചാനൽ പ്ലേ ആകാത്തപ്പോൾ",
 "Match channels with their guide": "ചാനലുകളെ അവയുടെ ഗൈഡുമായി ചേർക്കുക",
-"Choose an AI service first, in Settings → AI assistant.": "ആദ്യം ക്രമീകരണങ്ങൾ → AI സഹായി എന്നതിൽ ഒരു AI സേവനം തിരഞ്ഞെടുക്കുക."
+"Choose an AI service first, in Settings → AI assistant.": "ആദ്യം ക്രമീകരണങ്ങൾ → AI സഹായി എന്നതിൽ ഒരു AI സേവനം തിരഞ്ഞെടുക്കുക.",
+"Movies and series in one entry": "സിനിമകളും സീരീസുകളും ഒരുമിച്ച്",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "മെനുവിൽ ഒറ്റ എൻട്രി, ഓരോന്നിനും ഒരു ടാബ്. ഓഫായിരിക്കുമ്പോൾ സിനിമകൾക്കും സീരീസുകൾക്കും പ്രത്യേകം എൻട്രികൾ ഉണ്ടാകും."
 }
