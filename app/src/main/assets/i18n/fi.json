@@ -1251,5 +1251,7 @@
 "How the guide looks": "Oppaan ulkoasu",
 "When a channel can't play": "Kun kanava ei toimi",
 "Match channels with their guide": "Yhdistä kanavat oppaaseensa",
-"Choose an AI service first, in Settings → AI assistant.": "Valitse ensin tekoälypalvelu kohdassa Asetukset → Tekoälyavustaja."
+"Choose an AI service first, in Settings → AI assistant.": "Valitse ensin tekoälypalvelu kohdassa Asetukset → Tekoälyavustaja.",
+"Movies and series in one entry": "Elokuvat ja sarjat samassa kohdassa",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Yksi kohta valikossa, jossa molemmilla on oma välilehti. Kun pois päältä, Elokuvat ja Sarjat ovat omia kohtiaan."
 }

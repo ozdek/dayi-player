@@ -1252,5 +1252,7 @@
 "How the guide looks": "გიდის იერსახე",
 "When a channel can't play": "როცა არხი არ ირთვება",
 "Match channels with their guide": "არხების გიდთან დაკავშირება",
-"Choose an AI service first, in Settings → AI assistant.": "ჯერ აირჩიეთ AI სერვისი: პარამეტრები → AI ასისტენტი."
+"Choose an AI service first, in Settings → AI assistant.": "ჯერ აირჩიეთ AI სერვისი: პარამეტრები → AI ასისტენტი.",
+"Movies and series in one entry": "ფილმები და სერიალები ერთ პუნქტში",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "ერთი პუნქტი მენიუში, თითოეულისთვის თავისი ჩანართით. გამორთვისას ფილმებს და სერიალებს ცალკე პუნქტები აქვთ."
 }

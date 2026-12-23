@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.player
 
+import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Refresh
@@ -220,6 +221,7 @@ fun optionIcon(tag: String): ImageVector = when (tag) {
     "option_exit_fullscreen" -> Icons.Rounded.FullscreenExit
     "option_exit" -> Icons.AutoMirrored.Rounded.ExitToApp
     "option_library" -> Icons.Rounded.Movie
+    "option_series" -> Icons.Rounded.Tv
     "option_recordings" -> Icons.Rounded.VideoLibrary
     "option_archive" -> Icons.Rounded.History // the guide's ↺ (GitHub #16)
     "option_playpause" -> Icons.Rounded.Pause

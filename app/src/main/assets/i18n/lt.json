@@ -1251,5 +1251,7 @@
 "How the guide looks": "Programos išvaizda",
 "When a channel can't play": "Kai kanalas neveikia",
 "Match channels with their guide": "Kanalų susiejimas su programa",
-"Choose an AI service first, in Settings → AI assistant.": "Pirmiausia pasirinkite DI paslaugą: Nustatymai → DI asistentas."
+"Choose an AI service first, in Settings → AI assistant.": "Pirmiausia pasirinkite DI paslaugą: Nustatymai → DI asistentas.",
+"Movies and series in one entry": "Filmai ir serialai viename punkte",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Vienas meniu punktas su atskirais skirtukais. Kai išjungta, Filmai ir Serialai turi atskirus punktus."
 }

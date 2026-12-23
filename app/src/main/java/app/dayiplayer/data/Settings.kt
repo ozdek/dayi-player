@@ -114,7 +114,7 @@ enum class LogoStyle(override val english: String) : Labelled { ROUNDED("Rounded
 
 /** The fullscreen options cards, in their default order. */
 val DEFAULT_OPTION_CARDS = listOf(
-    "option_channels", "option_guide", "option_exit", "option_library", "option_recordings", "option_archive", "option_playpause", "option_reload", "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom",
+    "option_channels", "option_guide", "option_exit", "option_library", "option_series", "option_recordings", "option_archive", "option_playpause", "option_reload", "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom",
     "option_quality", "option_audio_sync", "option_stats", "option_sleep", "option_screen_off", "option_record", "option_multiview", "option_favorite", "option_channel", "option_pip",
     "option_external", "option_search", "option_assistant", "option_settings",
 )
@@ -516,6 +516,8 @@ data class AppSettings(
     val showRadar: Boolean = true,
     /** Settings → General: the home page (what's on now, soon and tonight on the viewer's channels) in the menus, and Dayi Player opening on it. */
     val showHome: Boolean = true,
+    /** TV and tablets: Movies & Series as one menu entry with a tab for each; off: an entry and a page of its own for each. */
+    val libraryTogether: Boolean = false,
     val startOnHome: Boolean = false,
     /** A channel still loading after this long starts again (Reddit, azione1992: 5–30 s like another player); 20 s before. */
     val stuckRestartSec: Int = 20,
@@ -849,6 +851,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SHOW_SPORTS] = next.showSports
             p[SHOW_RADAR] = next.showRadar
             p[SHOW_HOME] = next.showHome
+            p[LIBRARY_TOGETHER] = next.libraryTogether
             p[START_ON_HOME] = next.startOnHome
             p[STUCK_RESTART] = next.stuckRestartSec
             p[GROUP_COUNTS] = next.groupCounts
@@ -1086,6 +1089,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         showSports = p[SHOW_SPORTS] ?: true,
         showRadar = p[SHOW_RADAR] ?: true,
         showHome = p[SHOW_HOME] ?: true,
+        libraryTogether = p[LIBRARY_TOGETHER] ?: false,
         startOnHome = p[START_ON_HOME] ?: false,
         stuckRestartSec = p[STUCK_RESTART] ?: 20,
         groupCounts = p[GROUP_COUNTS] ?: true,
@@ -1321,6 +1325,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val FOLLOW_TILT = booleanPreferencesKey("follow_tilt")
         private val SHOW_SPORTS = booleanPreferencesKey("show_sports")
         private val SHOW_HOME = booleanPreferencesKey("show_home")
+        private val LIBRARY_TOGETHER = booleanPreferencesKey("library_together")
         private val START_ON_HOME = booleanPreferencesKey("start_on_home")
         private val SHOW_RADAR = booleanPreferencesKey("show_radar")
         private val STUCK_RESTART = intPreferencesKey("stuck_restart_sec")

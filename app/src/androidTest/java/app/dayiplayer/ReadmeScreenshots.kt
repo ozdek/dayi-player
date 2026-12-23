@@ -64,7 +64,7 @@ class ReadmeScreenshots {
         runBlocking {
             val id = graph.playlists.addM3uUrl("My IPTV", fixtures.url("/list.m3u"), null, null)
             graph.playlists.sync(id).first { it is SyncProgress.Done || it is SyncProgress.Failed }
-            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = false) }
+            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = false, libraryTogether = true) }
         }
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(15_000) { rule.onAllNodesWithTagExists("guide_screen") }

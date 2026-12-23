@@ -146,7 +146,7 @@ object Migrations {
         }
     }
 
-    /** v12 (0.9.75): a channel's HD, FHD and 4K copies as one row (filled in once the setting is on). */
+    /** v12 (0.9.76): a channel's HD, FHD and 4K copies as one row (filled in once the setting is on). */
     val MIGRATION_11_12 = object : Migration(11, 12) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("ALTER TABLE `channel` ADD COLUMN `mergeKey` TEXT")

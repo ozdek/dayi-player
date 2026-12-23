@@ -1252,5 +1252,7 @@
 "How the guide looks": "A műsorújság megjelenése",
 "When a channel can't play": "Ha egy csatorna nem indul",
 "Match channels with their guide": "Csatornák párosítása a műsorújsággal",
-"Choose an AI service first, in Settings → AI assistant.": "Előbb válasszon MI-szolgáltatást: Beállítások → MI-asszisztens."
+"Choose an AI service first, in Settings → AI assistant.": "Előbb válasszon MI-szolgáltatást: Beállítások → MI-asszisztens.",
+"Movies and series in one entry": "Filmek és sorozatok egy menüpontban",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Egy menüpont, mindkettőnek külön füllel. Kikapcsolva a Filmek és a Sorozatok külön menüpontot kapnak."
 }

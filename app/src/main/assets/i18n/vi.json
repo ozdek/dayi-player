@@ -1252,5 +1252,7 @@
 "How the guide looks": "Giao diện lịch phát sóng",
 "When a channel can't play": "Khi một kênh không phát được",
 "Match channels with their guide": "Ghép kênh với lịch phát sóng",
-"Choose an AI service first, in Settings → AI assistant.": "Trước tiên hãy chọn dịch vụ AI trong Cài đặt → Trợ lý AI."
+"Choose an AI service first, in Settings → AI assistant.": "Trước tiên hãy chọn dịch vụ AI trong Cài đặt → Trợ lý AI.",
+"Movies and series in one entry": "Gộp phim lẻ và phim bộ vào một mục",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Một mục trong menu, mỗi loại một thẻ. Khi tắt, Phim lẻ và Phim bộ có mục riêng."
 }

@@ -1251,5 +1251,7 @@
 "How the guide looks": "Videz vodnika",
 "When a channel can't play": "Ko se kanal ne predvaja",
 "Match channels with their guide": "Povezava kanalov z vodnikom",
-"Choose an AI service first, in Settings → AI assistant.": "Najprej izberite storitev UI v Nastavitve → Pomočnik UI."
+"Choose an AI service first, in Settings → AI assistant.": "Najprej izberite storitev UI v Nastavitve → Pomočnik UI.",
+"Movies and series in one entry": "Filmi in serije v enem vnosu",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "En vnos v meniju z zavihkom za vsako. Ko je izklopljeno, imajo Filmi in Serije vsak svoj vnos."
 }

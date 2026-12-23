@@ -1251,5 +1251,7 @@
 "How the guide looks": "வழிகாட்டியின் தோற்றம்",
 "When a channel can't play": "சேனல் இயங்காதபோது",
 "Match channels with their guide": "சேனல்களை அவற்றின் வழிகாட்டியுடன் பொருத்து",
-"Choose an AI service first, in Settings → AI assistant.": "முதலில் அமைப்புகள் → AI உதவியாளர் பகுதியில் AI சேவையைத் தேர்ந்தெடுக்கவும்."
+"Choose an AI service first, in Settings → AI assistant.": "முதலில் அமைப்புகள் → AI உதவியாளர் பகுதியில் AI சேவையைத் தேர்ந்தெடுக்கவும்.",
+"Movies and series in one entry": "திரைப்படங்களும் தொடர்களும் ஒன்றாக",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "மெனுவில் ஒரே பதிவு, ஒவ்வொன்றுக்கும் ஒரு தாவல். அணைத்திருக்கும்போது திரைப்படங்களுக்கும் தொடர்களுக்கும் தனித்தனிப் பதிவுகள் இருக்கும்."
 }

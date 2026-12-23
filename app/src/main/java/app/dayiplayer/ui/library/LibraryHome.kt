@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.library
 
+import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.rounded.Movie
@@ -110,9 +111,17 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/** The Movies or the Series tab, kept between visits; the phone's Movies and Series buttons pick it. */
+/** The Movies or the Series tab, kept between visits; the phone's Movies and Series buttons and the menu's entries pick it. */
 object LibraryTab {
     var series by mutableStateOf(false)
+    /** My list's own tab instead (TV, tablets). */
+    var saved by mutableStateOf(false)
+
+    /** Opened from a menu: on Movies or on Series ([series]), or on the one shown last (null). */
+    fun pick(series: Boolean?) {
+        series?.let { this.series = it }
+        saved = false
+    }
 }
 
 /**
@@ -125,7 +134,7 @@ fun LibraryScreen() {
     val graph = LocalGraph.current
     val tv = LocalFormFactor.current == FormFactor.TV
     val phone = !tv && LocalFormFactor.current == FormFactor.PHONE
-    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
     // The playlist in use, or the one beside it with the films (Reddit, n8th8n).
     val shownPid by remember(settings.activePlaylistId) { graph.library.libraryPlaylist(settings.activePlaylistId) }.collectAsStateWithLifecycle(-1L)
     // -1: not looked up yet; null: no playlist has films, so the one in use (its tabs say they're empty, and why).
@@ -138,10 +147,12 @@ fun LibraryScreen() {
     val pickable = remember(allPlaylists) { allPlaylists.filter { it.enabled } }
     // TV, tablets: My list's own tab, once it has titles: them and Continue watching only, nothing asked of the provider.
     // (Phones pick Movies or Series in the bottom bar, each with its My list row.)
-    val listed by remember(pid) {
-        combine(graph.db.vod().markedMovies(pid, LibraryRepository.MY_LIST), graph.db.vod().markedSeries(pid, LibraryRepository.MY_LIST)) { m, s -> m.isNotEmpty() || s.isNotEmpty() }
-    }.collectAsStateWithLifecycle(null)
-    var savedChoice by rememberSaveable { mutableStateOf(false) }
+    val listed = remember(pid) {
+        combine(graph.db.vod().markedMovies(pid, LibraryRepository.MY_LIST), graph.db.vod().markedSeries(pid, LibraryRepository.MY_LIST)) { m, s -> m.isNotEmpty() to s.isNotEmpty() }
+    }.collectAsStateWithLifecycle(null).value?.let { (m, s) -> if (settings.libraryTogether) m || s else if (seriesTab) s else m }
+    var savedChoice by LibraryTab::saved
+    // Movies and Series each on a page of its own (the menu switches), or together with a tab for each.
+    val together = settings.libraryTogether
     val savedTab = !phone && savedChoice && listed != false
     var pickList by remember { mutableStateOf(false) }
     var searchBusy by remember { mutableStateOf(false) }
@@ -190,9 +201,9 @@ fun LibraryScreen() {
                 ) {
                     if (!phone) {
                         Box(Modifier.size(46.dp).background(Tokens.Cyan.copy(alpha = 0.16f), androidx.compose.foundation.shape.RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
-                            androidx.tv.material3.Icon(Icons.Rounded.Movie, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(24.dp))
+                            androidx.tv.material3.Icon(if (seriesTab && !together) Icons.Rounded.Tv else Icons.Rounded.Movie, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(24.dp))
                         }
-                        Text(t("Movies & Series"), modifier = Modifier.padding(start = 4.dp, end = 12.dp), style = TextStyle(color = Tokens.Text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp))
+                        Text(if (together) t("Movies & Series") else if (seriesTab) t("Series") else t("Movies"), modifier = Modifier.padding(start = 4.dp, end = 12.dp), style = TextStyle(color = Tokens.Text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp))
                     }
                     // Left on the first tab led nowhere (a viewer's email): it opens the groups and the menu too.
                     val leftOpens = if (tv) Modifier.onPreviewKeyEvent { e ->
@@ -201,8 +212,9 @@ fun LibraryScreen() {
                     // Phones: the bottom bar's Movies and Series tabs pick the tab; the page says which it is.
                     if (phone) Text(if (seriesTab) t("Series") else t("Movies"), modifier = Modifier.padding(top = 4.dp), style = TextStyle(color = Tokens.Text, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp))
                     else {
-                        Chip(t("Movies"), !savedTab && !seriesTab, "library_tab_movies", Modifier.focusRequester(first).then(leftOpens)) { savedChoice = false; seriesTab = false }
-                        Chip(t("Series"), !savedTab && seriesTab, "library_tab_series") { savedChoice = false; seriesTab = true }
+                        if (!together) Chip(t("All"), !savedTab, "library_tab_all", Modifier.focusRequester(first).then(leftOpens)) { savedChoice = false }
+                        else Chip(t("Movies"), !savedTab && !seriesTab, "library_tab_movies", Modifier.focusRequester(first).then(leftOpens)) { savedChoice = false; seriesTab = false }
+                        if (together) Chip(t("Series"), !savedTab && seriesTab, "library_tab_series") { savedChoice = false; seriesTab = true }
                         if (listed == true || savedTab) Chip(t("My list"), savedTab, "library_tab_mylist") { savedChoice = true }
                     }
                     if (pickable.size > 1) {
@@ -219,7 +231,7 @@ fun LibraryScreen() {
                     LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it })
                 } else {
                     HomeRows(
-                        pid, seriesTab, saved = savedTab, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
+                        pid, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
                         onLeft = if (tv) ({ openDrawer(fromTabs = false) }) else null,
                         onResumeHold = { holding = it; held = true },
                         removing = removing, onRemoved = { removing = null },
@@ -358,6 +370,8 @@ private fun HomeRows(
     pid: Long, series: Boolean, onHeroImage: (String?) -> Unit, modifier: Modifier,
     /** The My list tab: Continue watching and My list's films and series, from the database only. */
     saved: Boolean = false,
+    /** With [saved]: films and series both, or only this page's kind. */
+    together: Boolean = true,
     rowsFocus: FocusRequester = remember { FocusRequester() },
     /** Left past the first poster of a row (TV: opens the groups). */
     onLeft: (() -> Unit)? = null,
@@ -378,13 +392,13 @@ private fun HomeRows(
     val topRated by remember(pid, series, saved) { if (series && !saved) vod.topRatedSeries(pid, 20) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     val myList by remember(pid, series) { if (series) vod.markedSeries(pid, LibraryRepository.MY_LIST) else vod.markedMovies(pid, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(emptyList())
     // The My list tab: its films and its series, each in a row.
-    val savedMovies by remember(pid, saved) { if (saved) vod.markedMovies(pid, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
-    val savedSeries by remember(pid, saved) { if (saved) vod.markedSeries(pid, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val savedMovies by remember(pid, saved, series, together) { if (saved && (together || !series)) vod.markedMovies(pid, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val savedSeries by remember(pid, saved, series, together) { if (saved && (together || series)) vod.markedSeries(pid, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     val favorites by remember(pid, series, saved) { if (saved) flowOf(emptyList()) else if (series) vod.markedSeries(pid, LibraryRepository.FAVORITE) else vod.markedMovies(pid, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(emptyList())
     val categories by remember(pid, series) { if (series) vod.seriesCategories(pid) else vod.movieCategories(pid) }.collectAsStateWithLifecycle(null)
     val heroSeries by remember(pid, series, saved) { if (series && !saved) vod.heroSeries(pid, 6) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     val newEpisodes by remember(pid) { vod.seriesWithNewEpisodes(pid) }.collectAsStateWithLifecycle(emptyList())
-    val resumeHere = remember(resume, series, saved) { if (saved) resume else resume.filter { (it.progress.seriesId != null) == series } }
+    val resumeHere = remember(resume, series, saved, together) { if (saved && together) resume else resume.filter { (it.progress.seriesId != null) == series } }
     // With a TMDB key: today's most watched that this playlist has, and more like the title watched last (not on My list's tab).
     val services by remember { graph.meta.services }.collectAsStateWithLifecycle(emptySet())
     val online = !saved && MetaRepository.Service.TMDB in services

@@ -1252,5 +1252,7 @@
 "How the guide looks": "गाइड कैसी दिखे",
 "When a channel can't play": "जब कोई चैनल न चले",
 "Match channels with their guide": "चैनलों को उनकी गाइड से मिलाएँ",
-"Choose an AI service first, in Settings → AI assistant.": "पहले सेटिंग्स → AI सहायक में एक AI सेवा चुनें।"
+"Choose an AI service first, in Settings → AI assistant.": "पहले सेटिंग्स → AI सहायक में एक AI सेवा चुनें।",
+"Movies and series in one entry": "मूवी और सीरीज़ एक साथ दिखाएँ",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "मेनू में एक ही एंट्री, दोनों के लिए अलग टैब। बंद होने पर मूवी और सीरीज़ की अपनी-अपनी एंट्री होती है।"
 }

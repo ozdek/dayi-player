@@ -1252,5 +1252,7 @@
 "How the guide looks": "Εμφάνιση του οδηγού",
 "When a channel can't play": "Όταν ένα κανάλι δεν παίζει",
 "Match channels with their guide": "Αντιστοίχιση καναλιών με τον οδηγό τους",
-"Choose an AI service first, in Settings → AI assistant.": "Επιλέξτε πρώτα μια υπηρεσία ΤΝ στις Ρυθμίσεις → Βοηθός ΤΝ."
+"Choose an AI service first, in Settings → AI assistant.": "Επιλέξτε πρώτα μια υπηρεσία ΤΝ στις Ρυθμίσεις → Βοηθός ΤΝ.",
+"Movies and series in one entry": "Ταινίες και σειρές σε μία επιλογή",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Μία επιλογή στο μενού με καρτέλα για το καθένα. Όταν είναι ανενεργό, οι Ταινίες και οι Σειρές έχουν ξεχωριστές επιλογές."
 }

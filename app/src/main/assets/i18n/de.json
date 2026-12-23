@@ -1259,5 +1259,7 @@
 "How the guide looks": "Aussehen des TV-Guides",
 "When a channel can't play": "Wenn ein Sender nicht läuft",
 "Match channels with their guide": "Sender mit ihrem Guide verknüpfen",
-"Choose an AI service first, in Settings → AI assistant.": "Wähle zuerst einen KI-Dienst unter Einstellungen → KI-Assistent."
+"Choose an AI service first, in Settings → AI assistant.": "Wähle zuerst einen KI-Dienst unter Einstellungen → KI-Assistent.",
+"Movies and series in one entry": "Filme und Serien in einem Eintrag",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Ein Eintrag im Menü mit je einem Tab. Wenn aus, haben Filme und Serien jeweils einen eigenen Eintrag."
 }

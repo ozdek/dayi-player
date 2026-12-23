@@ -1259,5 +1259,7 @@
 "How the guide looks": "Вид телепрограммы",
 "When a channel can't play": "Если канал не воспроизводится",
 "Match channels with their guide": "Сопоставление каналов с телепрограммой",
-"Choose an AI service first, in Settings → AI assistant.": "Сначала выберите службу ИИ в разделе «Настройки → ИИ-помощник»."
+"Choose an AI service first, in Settings → AI assistant.": "Сначала выберите службу ИИ в разделе «Настройки → ИИ-помощник».",
+"Movies and series in one entry": "Фильмы и сериалы в одном пункте",
+"One entry in the menu, with a tab for each. When off, Movies and Series each have their own.": "Один пункт в меню с вкладкой для каждого. Если выключено, у Фильмов и Сериалов отдельные пункты."
 }
