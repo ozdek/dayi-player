@@ -105,7 +105,7 @@ class ReadmeScreenshots {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         shot("06-player-options")
 
-        repeat(6) { Remote.left() }
+        repeat(4) { Remote.left() } // from Pause to the first card (one more would wrap to the last)
         Remote.ok() // "Channels"
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_panel") }
         shot("07-channel-list")
@@ -277,7 +277,7 @@ class ReadmeScreenshots {
         try {
             rule.waitUntil(10_000) { !rule.onAllNodesWithTagExists("phone_home") }
             Thread.sleep(6_000) // the info bar leaves
-            ui.executeShellCommand("input tap 1200 400").close()
+            rule.onNodeWithTag("player_screen").performTouchInput { click() }
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("options_panel") }
             shot("phone-options")
         } finally {
@@ -319,7 +319,9 @@ class ReadmeScreenshots {
         val pid = runBlocking {
             val id = graph.playlists.addXtream("My IPTV", app.dayiplayer.core.xtream.XtreamCredentials(fixtures.url("/").trimEnd('/'), "u", "p"), preferHls = true)
             graph.playlists.sync(id).first { it is SyncProgress.Done || it is SyncProgress.Failed }
-            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = true, tmdbKey = "good-key", omdbKey = "good-key") }
+            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = true, tmdbKey = "good-key", omdbKey = "good-key",
+                // Otherwise a playlist that is already there reads as an update, and the Telegram invitation covers the screen.
+                seenVersion = BuildConfig.VERSION_NAME) }
             id
         }
         rule.waitUntil(20_000) { runBlocking { graph.library.count(pid).first() } == FixtureServer.LIBRARY_COUNT }
