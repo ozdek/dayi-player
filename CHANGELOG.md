@@ -3,11 +3,12 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.81 — 2026-12-24
 
 ### Added
 - **Film genres**: turn on Settings › Rewind, films and series › Collect film genres, and the Movies page gets genre buttons as Series has. Most providers give the genre only film by film, so Dayı Player asks for them slowly in the background; a big list can take hours.
 - **Radio controls**: the Radio page now has Previous, Pause, Stop and Next station buttons under the picture.
+- **Swipe while watching live TV**: on phones and tablets, swipe right to open the channel list and again for the groups; swipe left to go back.
 
 ### Fixed
 - **Search box on Movies and Series**: it now says “Type what you’re looking for”, since it finds actors too, not only titles.
