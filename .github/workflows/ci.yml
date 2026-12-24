@@ -29,7 +29,7 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :core:test :app:testLiteDebugUnitTest --no-daemon
+      - run: ./gradlew :core:test :app:testLiteDebugUnitTest --no-daemon --no-build-cache
 
   # The released build (R8 on), and what its APK weighs.
   apk:
@@ -48,7 +48,7 @@ jobs:
       - name: Build and weigh the APK
         run: |
           # Lint has its own job.
-          ./gradlew :app:assembleLiteRelease -x lintVitalLiteRelease --no-daemon
+          ./gradlew :app:assembleLiteRelease -x lintVitalLiteRelease --no-daemon --no-build-cache
           f=$(ls app/build/outputs/apk/lite/release/*.apk | head -1)
           echo "### APK size" >> "$GITHUB_STEP_SUMMARY"
           ls -l "$f" | awk '{printf "Release APK: %.1f MB\n", $5/1048576}' | tee -a "$GITHUB_STEP_SUMMARY"
@@ -69,7 +69,7 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :app:lintVitalLiteRelease --no-daemon
+      - run: ./gradlew :app:lintVitalLiteRelease --no-daemon --no-build-cache
 
   # The vlc flavor is no longer released, but it is still compiled and tested so it can come back: on main only,
   # so that pull requests don't wait for it.
@@ -87,4 +87,4 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :app:testVlcDebugUnitTest :app:assembleVlcDebug --no-daemon
+      - run: ./gradlew :app:testVlcDebugUnitTest :app:assembleVlcDebug --no-daemon --no-build-cache
