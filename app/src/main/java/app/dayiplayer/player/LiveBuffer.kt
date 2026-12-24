@@ -40,6 +40,13 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
     @Volatile var alive = false
         private set
 
+    /** Why the last [start] gave no list, for the log: never an address (an error's own text can name the server). */
+    @Volatile var failure: String? = null
+        private set
+
+    /** Our own reasons, safe to log as they are. */
+    private class NotKept(message: String) : IOException(message)
+
     /** The take-in [alive] speaks for: one that was stopped can end after the next has started, and must not mark that one stopped. */
     private var current: Any? = null
 
@@ -53,8 +60,12 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
             init = null
             newConnection = false
         }
+        failure = null
         dir.deleteRecursively()
-        if (!dir.mkdirs() || dir.usableSpace < MIN_FREE) return null
+        if (!dir.mkdirs() || dir.usableSpace < MIN_FREE) {
+            failure = "not enough free storage"
+            return null
+        }
         val ready = CompletableDeferred<Boolean>()
         synchronized(lock) { current = ready; alive = true }
         job = scope.launch {
@@ -62,12 +73,15 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
                 fill(url, userAgent, headers) { if (synchronized(lock) { segments.size } >= READY) ready.complete(true) }
             } catch (e: IOException) {
                 // Can't be reached, or stopped for good.
+                synchronized(lock) { if (current === ready) failure = if (e is NotKept) e.message else e.javaClass.simpleName }
             } finally {
                 synchronized(lock) { if (current === ready) alive = false }
                 ready.complete(false)
             }
         }
-        if (withTimeoutOrNull(START_TIMEOUT_MS) { ready.await() } != true) {
+        val started = withTimeoutOrNull(START_TIMEOUT_MS) { ready.await() }
+        if (started != true) {
+            if (failure == null) failure = if (started == null) "not enough of the stream yet" else "the stream ended"
             stop()
             return null
         }
@@ -100,7 +114,7 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
 
     private fun playlistText(response: Response): String {
         val source = response.body.source()
-        if (source.request(MAX_PLAYLIST_BYTES + 1)) throw java.io.IOException("Not a playlist: over 2 MB")
+        if (source.request(MAX_PLAYLIST_BYTES + 1)) throw NotKept("Not a playlist: over 2 MB")
         return source.buffer.readUtf8()
     }
 
@@ -133,7 +147,7 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
                 }
             }
             failures = if (got > WORKING_BYTES) 1 else failures + 1
-            if (failures > MAX_FAILURES) throw IOException("The channel kept stopping")
+            if (failures > MAX_FAILURES) throw NotKept("The channel kept stopping")
             delay(RETRY_MS)
         }
     }
@@ -144,8 +158,8 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
         if (Hls.isMaster(text)) {
             // TOX3 reports (Go3 Sport HD): kept without its separate sound, the channel played silent with no language
             // to pick. Such a channel plays as usual, without Rewind.
-            if (Hls.separateAudio(text)) throw IOException("Separate audio isn't kept")
-            playlistUrl = Hls.bestVariant(text, url) ?: throw IOException("No variant")
+            if (Hls.separateAudio(text)) throw NotKept("Separate audio isn't kept")
+            playlistUrl = Hls.bestVariant(text, url) ?: throw NotKept("No variant")
             text = get(playlistUrl, userAgent, headers).use { it.body.string() }
         }
         var last = -1L
@@ -153,7 +167,7 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
         while (true) {
             coroutineContext.ensureActive()
             val media = Hls.media(text, playlistUrl)
-            if (media.encrypted) throw IOException("Encrypted streams aren't kept")
+            if (media.encrypted) throw NotKept("Encrypted streams aren't kept")
             media.init?.let { uri -> if (init == null) { File(dir, "init.mp4").writeBytes(get(uri, userAgent, headers).use { it.body.bytes() }); init = "init.mp4" } }
             for (s in media.segments) {
                 if (s.sequence <= last) continue
@@ -213,7 +227,7 @@ class LiveBuffer(private val dir: File, private val http: OkHttpClient, val wind
         val response = http.newCall(request).execute()
         if (!response.isSuccessful) {
             response.close()
-            throw IOException("HTTP ${response.code}")
+            throw NotKept("HTTP ${response.code}")
         }
         return response
     }

@@ -105,5 +105,6 @@ class LiveBufferTest {
     fun aLinkThatDoesNotPlayGivesNoList() = runBlocking {
         val buffer = LiveBuffer(dir, OkHttpClient(), windowMs = 60_000)
         assertNull("the channel then plays as usual", buffer.start(server.url("/missing.ts").toString(), "Dayi Player-test", emptyMap()))
+        assertEquals("the log says why", "HTTP 404", buffer.failure)
     }
 }
