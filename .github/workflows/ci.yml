@@ -8,29 +8,83 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request stops the run for the older one.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+# The jobs run side by side, so a run takes as long as its slowest one. Each repeats the same set-up steps:
+# the runner image already has the Android SDK, only the licences need accepting.
 jobs:
-  build:
+  test:
+    name: Unit tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
-      # The runner image already has the Android SDK; only the licences need accepting.
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      # The vlc flavor is no longer released, but it is still compiled and tested so it can come back.
-      - run: ./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest :app:assembleVlcDebug :app:assembleLiteDebug --no-daemon
-      # The released build too (R8 on), and what its APK weighs.
-      - name: Release build and APK size
+      - run: ./gradlew :core:test :app:testLiteDebugUnitTest --no-daemon
+
+  # The released build (R8 on), and what its APK weighs.
+  apk:
+    name: Release build and APK size
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Accept Android SDK licences
+        run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build and weigh the APK
         run: |
-          ./gradlew :app:assembleLiteRelease --no-daemon
+          # Lint has its own job.
+          ./gradlew :app:assembleLiteRelease -x lintVitalLiteRelease --no-daemon
           f=$(ls app/build/outputs/apk/lite/release/*.apk | head -1)
           echo "### APK size" >> "$GITHUB_STEP_SUMMARY"
           ls -l "$f" | awk '{printf "Release APK: %.1f MB\n", $5/1048576}' | tee -a "$GITHUB_STEP_SUMMARY"
           unzip -l "$f" | grep -E "lib/.*\.so" | awk '{printf "%8.1f MB  %s\n", $1/1048576, $4}' | sort -k3 | tee -a "$GITHUB_STEP_SUMMARY"
           # The released APK must really be free of libVLC.
           ! unzip -l "$f" | grep -qi libvlc
+
+  lint:
+    name: Release lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Accept Android SDK licences
+        run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :app:lintVitalLiteRelease --no-daemon
+
+  # The vlc flavor is no longer released, but it is still compiled and tested so it can come back: on main only,
+  # so that pull requests don't wait for it.
+  vlc:
+    name: VLC flavor
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Accept Android SDK licences
+        run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :app:testVlcDebugUnitTest :app:assembleVlcDebug --no-daemon
