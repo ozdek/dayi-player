@@ -199,8 +199,10 @@ class ReadmeScreenshots {
         rule.waitForIdle()
 
         // Hide the groups you don't want (Left from the rows opens them; Manage groups is the first entry).
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("library_resume_0") }
-        rule.onNodeWithTag("library_resume_0").requestFocusOnNode()
+        // Coming back from the Series tab, Continue watching may be scrolled away: take the first card there is.
+        val firstCards = listOf("library_resume_0", "library_row_because_item_0", "library_row_recent_item_0")
+        rule.waitUntil(10_000) { firstCards.any { rule.onAllNodesWithTagExists(it) } }
+        rule.onNodeWithTag(firstCards.first { rule.onAllNodesWithTagExists(it) }).requestFocusOnNode()
         Remote.left()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_drawer_manage") }
         rule.onNodeWithTag("library_drawer_manage").activate()
