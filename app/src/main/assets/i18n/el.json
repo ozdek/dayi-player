@@ -1333,6 +1333,7 @@
   "OK follows a team, OK again stops.": "Το OK ακολουθεί μια ομάδα, ξανά OK σταματά.",
   "Team name": "Όνομα ομάδας",
   "The teams couldn't be loaded. Check the internet connection.": "Δεν ήταν δυνατή η φόρτωση των ομάδων. Ελέγξτε τη σύνδεση στο διαδίκτυο.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Αυτή η συσκευή δεν εμπιστεύεται το πιστοποιητικό του ESPN. Ελέγξτε την ημερομηνία και την ώρα της συσκευής.",
   "No team found.": "Δεν βρέθηκε ομάδα.",
   "Type more of the name to narrow the list.": "Πληκτρολογήστε περισσότερα από το όνομα για να περιοριστεί η λίστα.",
   "Preferred subtitle 1": "Προτιμώμενοι υπότιτλοι 1",

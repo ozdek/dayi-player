@@ -1332,6 +1332,7 @@
   "OK follows a team, OK again stops.": "OK அணியைப் பின்தொடரும், மீண்டும் OK நிறுத்தும்.",
   "Team name": "அணியின் பெயர்",
   "The teams couldn't be loaded. Check the internet connection.": "அணிகளை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "இந்தச் சாதனம் ESPN-இன் சான்றிதழை நம்பவில்லை. சாதனத்தின் தேதியையும் நேரத்தையும் சரிபார்க்கவும்.",
   "No team found.": "அணி எதுவும் கிடைக்கவில்லை.",
   "Type more of the name to narrow the list.": "பட்டியலைச் சுருக்க பெயரின் கூடுதல் பகுதியைத் தட்டச்சு செய்யவும்.",
   "Preferred subtitle 1": "விருப்ப வசன வரிகள் 1",

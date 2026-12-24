@@ -1332,6 +1332,7 @@
   "OK follows a team, OK again stops.": "OK prati momčad, ponovni OK prestaje.",
   "Team name": "Ime momčadi",
   "The teams couldn't be loaded. Check the internet connection.": "Momčadi se nisu mogle učitati. Provjerite internetsku vezu.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Ovaj uređaj ne vjeruje certifikatu ESPN-a. Provjerite datum i vrijeme uređaja.",
   "No team found.": "Nije pronađena nijedna momčad.",
   "Type more of the name to narrow the list.": "Upišite više od imena da suzite popis.",
   "Preferred subtitle 1": "Preferirani titlovi 1",

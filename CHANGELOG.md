@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 - **League tables in Sports.** A **Standings** button on the Sports screen (TV, phone and tablet) shows the tables of your leagues and of your teams' leagues, with your teams picked out. Needs scores turned on (Settings → Sports). With spoiler-free scores on, the table is shown only when you ask. The table inside Game details is still there.
+- **Sports on Android 7.0 and older**: the app now carries the certificate ESPN's address is signed with, which these versions don't have. When scores or team lists can't be loaded, the reason is shown.
 
 ## 0.9.82.3 — 2026-12-24
 

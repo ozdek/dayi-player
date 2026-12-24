@@ -1333,6 +1333,7 @@
   "OK follows a team, OK again stops.": "OK מתחיל לעקוב אחרי קבוצה, OK נוסף מפסיק.",
   "Team name": "שם הקבוצה",
   "The teams couldn't be loaded. Check the internet connection.": "לא ניתן היה לטעון את הקבוצות. בדקו את החיבור לאינטרנט.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "המכשיר הזה לא סומך על האישור של ESPN. בדקו את התאריך והשעה במכשיר.",
   "No team found.": "לא נמצאה קבוצה.",
   "Type more of the name to narrow the list.": "הקלידו עוד מהשם כדי לצמצם את הרשימה.",
   "Preferred subtitle 1": "כתוביות מועדפות 1",

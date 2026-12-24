@@ -1333,6 +1333,7 @@
   "OK follows a team, OK again stops.": "OK იწერს გუნდს, ხელახალი OK წყვეტს.",
   "Team name": "გუნდის სახელი",
   "The teams couldn't be loaded. Check the internet connection.": "გუნდები ვერ ჩაიტვირთა. შეამოწმეთ ინტერნეტკავშირი.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "ეს მოწყობილობა არ ენდობა ESPN-ის სერტიფიკატს. შეამოწმეთ მოწყობილობის თარიღი და დრო.",
   "No team found.": "გუნდი ვერ მოიძებნა.",
   "Type more of the name to narrow the list.": "სიის შესამცირებლად აკრიფეთ სახელის მეტი ნაწილი.",
   "Preferred subtitle 1": "სასურველი სუბტიტრები 1",

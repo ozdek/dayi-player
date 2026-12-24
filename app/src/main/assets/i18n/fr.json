@@ -1335,6 +1335,7 @@
   "OK follows a team, OK again stops.": "OK suit une équipe, OK à nouveau arrête.",
   "Team name": "Nom de l'équipe",
   "The teams couldn't be loaded. Check the internet connection.": "Impossible de charger les équipes. Vérifiez la connexion Internet.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Cet appareil ne fait pas confiance au certificat d'ESPN. Vérifiez la date et l'heure de l'appareil.",
   "No team found.": "Aucune équipe trouvée.",
   "Type more of the name to narrow the list.": "Tapez une plus grande partie du nom pour réduire la liste.",
   "Preferred subtitle 1": "Sous-titres préférés 1",

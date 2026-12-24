@@ -1327,6 +1327,7 @@
   "OK follows a team, OK again stops.": "OK følger et hold, OK igen stopper.",
   "Team name": "Holdnavn",
   "The teams couldn't be loaded. Check the internet connection.": "Holdene kunne ikke indlæses. Tjek internetforbindelsen.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Denne enhed har ikke tillid til ESPN's certifikat. Kontrollér enhedens dato og klokkeslæt.",
   "No team found.": "Intet hold fundet.",
   "Type more of the name to narrow the list.": "Skriv mere af navnet for at indsnævre listen.",
   "Preferred subtitle 1": "Foretrukne undertekster 1",

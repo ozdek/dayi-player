@@ -1333,6 +1333,7 @@
   "OK follows a team, OK again stops.": "OK прати тим, поново OK престаје.",
   "Team name": "Име тима",
   "The teams couldn't be loaded. Check the internet connection.": "Тимови нису могли да се учитају. Проверите интернет везу.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Овај уређај нема поверења у сертификат сајта ESPN. Проверите датум и време уређаја.",
   "No team found.": "Није пронађен ниједан тим.",
   "Type more of the name to narrow the list.": "Унесите више од имена да бисте сузили листу.",
   "Preferred subtitle 1": "Жељени титлови 1",

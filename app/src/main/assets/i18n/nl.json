@@ -1333,6 +1333,7 @@
   "OK follows a team, OK again stops.": "OK volgt een team, nog eens OK stopt.",
   "Team name": "Teamnaam",
   "The teams couldn't be loaded. Check the internet connection.": "De teams konden niet worden geladen. Controleer de internetverbinding.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Dit apparaat vertrouwt het certificaat van ESPN niet. Controleer de datum en tijd van het apparaat.",
   "No team found.": "Geen team gevonden.",
   "Type more of the name to narrow the list.": "Typ meer van de naam om de lijst in te korten.",
   "Preferred subtitle 1": "Voorkeursondertiteling 1",

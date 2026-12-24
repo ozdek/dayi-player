@@ -1333,6 +1333,7 @@
   "OK follows a team, OK again stops.": "OK टीम को फ़ॉलो करता है, दोबारा OK रोकता है।",
   "Team name": "टीम का नाम",
   "The teams couldn't be loaded. Check the internet connection.": "टीमें लोड नहीं हो सकीं। इंटरनेट कनेक्शन जाँचें।",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "यह डिवाइस ESPN के प्रमाणपत्र पर भरोसा नहीं करता। डिवाइस की तारीख और समय जांचें।",
   "No team found.": "कोई टीम नहीं मिली।",
   "Type more of the name to narrow the list.": "सूची छोटी करने के लिए नाम का और हिस्सा लिखें।",
   "Preferred subtitle 1": "पसंदीदा सबटाइटल 1",

@@ -1333,6 +1333,7 @@
   "OK follows a team, OK again stops.": "OK следва отбор, още веднъж OK спира.",
   "Team name": "Име на отбор",
   "The teams couldn't be loaded. Check the internet connection.": "Отборите не можаха да се заредят. Проверете интернет връзката.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Това устройство не се доверява на сертификата на ESPN. Проверете датата и часа на устройството.",
   "No team found.": "Не е намерен отбор.",
   "Type more of the name to narrow the list.": "Въведете още от името, за да стесните списъка.",
   "Preferred subtitle 1": "Предпочитани субтитри 1",

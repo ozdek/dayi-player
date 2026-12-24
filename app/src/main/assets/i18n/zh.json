@@ -1337,6 +1337,7 @@
   "OK follows a team, OK again stops.": "按 OK 关注球队，再按一次取消。",
   "Team name": "球队名称",
   "The teams couldn't be loaded. Check the internet connection.": "无法加载球队。请检查网络连接。",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "此设备不信任 ESPN 的证书。请检查设备的日期和时间。",
   "No team found.": "未找到球队。",
   "Type more of the name to narrow the list.": "请输入更多名称以缩小列表范围。",
   "Preferred subtitle 1": "首选字幕 1",

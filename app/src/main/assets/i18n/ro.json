@@ -1327,6 +1327,7 @@
   "OK follows a team, OK again stops.": "OK urmărește o echipă, OK din nou oprește.",
   "Team name": "Numele echipei",
   "The teams couldn't be loaded. Check the internet connection.": "Echipele nu au putut fi încărcate. Verificați conexiunea la internet.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Acest dispozitiv nu are încredere în certificatul ESPN. Verificați data și ora dispozitivului.",
   "No team found.": "Nu s-a găsit nicio echipă.",
   "Type more of the name to narrow the list.": "Scrieți mai mult din nume pentru a restrânge lista.",
   "Preferred subtitle 1": "Subtitrare preferată 1",

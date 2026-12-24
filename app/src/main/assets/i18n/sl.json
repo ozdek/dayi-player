@@ -1332,6 +1332,7 @@
   "OK follows a team, OK again stops.": "OK začne spremljati ekipo, ponovni OK neha.",
   "Team name": "Ime ekipe",
   "The teams couldn't be loaded. Check the internet connection.": "Ekip ni bilo mogoče naložiti. Preverite internetno povezavo.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Ta naprava ne zaupa potrdilu ESPN. Preverite datum in uro naprave.",
   "No team found.": "Ni najdene ekipe.",
   "Type more of the name to narrow the list.": "Vpišite več imena, da zožite seznam.",
   "Preferred subtitle 1": "Prednostni podnapisi 1",
