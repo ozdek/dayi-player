@@ -1,45 +1,40 @@
 package app.dayiplayer.ui.search
 
-import app.dayiplayer.ui.components.ListFocusRoom
-import app.dayiplayer.ui.components.roomForFocus
-import app.dayiplayer.ui.components.FocusRoom
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Star
-import androidx.tv.material3.Icon
-import androidx.compose.ui.unit.sp
-import app.dayiplayer.ui.components.ChannelLogo
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.getValue
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import app.dayiplayer.ui.components.Text
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.Icon
 import app.dayiplayer.core.match.Seen
 import app.dayiplayer.core.sports.Game
 import app.dayiplayer.core.sports.GameState
@@ -49,8 +44,16 @@ import app.dayiplayer.data.GameChannel
 import app.dayiplayer.data.ScoreSpoilers
 import app.dayiplayer.data.SportsBoard
 import app.dayiplayer.data.SportsDay
+import app.dayiplayer.data.update.DownloadProblem
+import app.dayiplayer.data.update.UpdateChecker
+import app.dayiplayer.ui.components.ChannelLogo
+import app.dayiplayer.ui.components.FocusRoom
 import app.dayiplayer.ui.components.FocusSurface
+import app.dayiplayer.ui.components.ListFocusRoom
+import app.dayiplayer.ui.components.Text
+import app.dayiplayer.ui.components.errorLine
 import app.dayiplayer.ui.components.formatTime
+import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.guide.dayLabel
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
@@ -84,7 +87,7 @@ internal fun SportsBoardRows(
         board.leagues.isEmpty() -> Text(t("No games in your leagues on this day."), modifier = Modifier.testTag("sports_day_empty"), style = secondary)
     }
     if (board?.failed == true) {
-        Text(t("Scores couldn't be updated. Showing the last ones."), modifier = Modifier.testTag("sports_scores_error"), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize))
+        Text(listOfNotNull(t("Scores couldn't be updated. Showing the last ones."), board.problem?.let(::sportsProblem)).joinToString("\n"), modifier = Modifier.testTag("sports_scores_error"), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize))
     }
     board?.leagues?.forEachIndexed { i, (league, games) ->
         // A row keeps its cards, and the focus, when its league goes live and moves up.
@@ -93,6 +96,16 @@ internal fun SportsBoardRows(
         }
     }
 }
+
+/** Why ESPN couldn't be asked: what to check, where that is known, and the error itself for a screenshot sent to the developer. */
+internal fun sportsProblem(e: Throwable): String = listOfNotNull(
+    when (UpdateChecker.problem(e)) {
+        DownloadProblem.CERTIFICATE -> t("This device doesn't trust ESPN's certificate. Check the device's date and time.")
+        DownloadProblem.CONNECTION -> t("Couldn't reach the server. Check the internet connection.")
+        else -> null
+    },
+    errorLine(e),
+).joinToString("\n")
 
 /** The sides as cards show them: home first for football and cricket, away first otherwise (US sports, fight cards). */
 internal fun sides(g: BoardGame): List<Side> = listOfNotNull(g.game.home, g.game.away).let { if (g.league.homeFirst) it else it.reversed() }
@@ -275,7 +288,7 @@ internal fun SportsBoardByState(
         board.leagues.isEmpty() && (league != MY_TEAMS || board.mine.isEmpty()) -> Text(t("No games in your leagues on this day."), modifier = Modifier.testTag("sports_day_empty"), style = secondary)
     }
     if (board?.failed == true) {
-        Text(t("Scores couldn't be updated. Showing the last ones."), modifier = Modifier.testTag("sports_scores_error"), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize))
+        Text(listOfNotNull(t("Scores couldn't be updated. Showing the last ones."), board.problem?.let(::sportsProblem)).joinToString("\n"), modifier = Modifier.testTag("sports_scores_error"), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize))
     }
     board ?: return
     val games = boardGames(board, league)

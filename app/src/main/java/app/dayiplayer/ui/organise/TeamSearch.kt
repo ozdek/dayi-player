@@ -30,6 +30,10 @@ import app.dayiplayer.core.sports.Leagues
 import app.dayiplayer.data.FollowedTeam
 import app.dayiplayer.data.ListedTeam
 import app.dayiplayer.data.SportsScores
+import app.dayiplayer.data.update.DownloadProblem
+import app.dayiplayer.data.update.UpdateChecker
+import app.dayiplayer.ui.components.errorLine
+import app.dayiplayer.ui.search.sportsProblem
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
@@ -51,7 +55,7 @@ private const val MAX_FOUND = 60
 
 /**
  * Settings → Sports → Find a team: the teams followed, a search over every league's teams and each league's list.
- * OK follows a team, OK again stops. Teams are asked of ESPN league by league, only once searched or opened.
+ * OK follows a team, OK again stops. Teams are read league by league, only once searched or opened ([SportsScores.teams]).
  */
 @Composable
 fun TeamSearchScreen() {
@@ -100,6 +104,13 @@ fun TeamSearchScreen() {
         }
     }
 
+    // The reason says what to check; without one known, the general advice.
+    fun failedText(leagueId: String): String {
+        val e = graph.scores.teamsProblem(leagueId) ?: return t("The teams couldn't be loaded. Check the internet connection.")
+        val general = UpdateChecker.problem(e) != DownloadProblem.CERTIFICATE
+        return if (general) t("The teams couldn't be loaded. Check the internet connection.") + "\n" + errorLine(e) else sportsProblem(e)
+    }
+
     fun leagueName(id: String) = Leagues.byId(id)?.name?.let(::t) ?: id
     fun LazyListScope.teams(kind: String, list: List<FollowedTeam>, withLeague: Boolean, first: FocusRequester? = null) {
         items(list, key = { "$kind:${it.league}:${it.teamId}" }) { team ->
@@ -139,7 +150,7 @@ fun TeamSearchScreen() {
                     val list = lists[league]
                     when {
                         league !in lists || (list == null && lists.isEmpty()) -> note("team_loading", t("Loading…"))
-                        list == null -> note("team_failed", t("The teams couldn't be loaded. Check the internet connection."))
+                        list == null -> note("team_failed", failedText(league))
                         list.isEmpty() -> note("team_none", t("No team found."))
                         else -> teams("list", list.map { it.team }, withLeague = false, first = teamRow)
                     }
@@ -152,7 +163,7 @@ fun TeamSearchScreen() {
                     teams("found", found.take(MAX_FOUND), withLeague = true)
                     when {
                         loading -> note("team_loading", t("Loading…"))
-                        leagues.all { lists[it.id] == null } -> note("team_failed", t("The teams couldn't be loaded. Check the internet connection."))
+                        leagues.all { lists[it.id] == null } -> note("team_failed", failedText(leagues.firstOrNull()?.id.orEmpty()))
                         found.isEmpty() -> note("team_none", t("No team found."))
                         found.size > MAX_FOUND -> note("team_more", t("Type more of the name to narrow the list."))
                     }

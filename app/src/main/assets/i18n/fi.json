@@ -1332,6 +1332,7 @@
   "OK follows a team, OK again stops.": "OK alkaa seurata joukkuetta, uusi OK lopettaa.",
   "Team name": "Joukkueen nimi",
   "The teams couldn't be loaded. Check the internet connection.": "Joukkueita ei voitu ladata. Tarkista internetyhteys.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Tämä laite ei luota ESPN:n varmenteeseen. Tarkista laitteen päivämäärä ja kellonaika.",
   "No team found.": "Joukkuetta ei löytynyt.",
   "Type more of the name to narrow the list.": "Kirjoita nimeä pidemmälle, niin luettelo lyhenee.",
   "Preferred subtitle 1": "Ensisijainen tekstitys 1",

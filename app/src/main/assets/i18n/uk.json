@@ -1333,6 +1333,7 @@
   "OK follows a team, OK again stops.": "OK — стежити за командою, повторне OK — припинити.",
   "Team name": "Назва команди",
   "The teams couldn't be loaded. Check the internet connection.": "Не вдалося завантажити команди. Перевірте з'єднання з інтернетом.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Цей пристрій не довіряє сертифікату ESPN. Перевірте дату й час на пристрої.",
   "No team found.": "Команду не знайдено.",
   "Type more of the name to narrow the list.": "Введіть більше з назви, щоб звузити список.",
   "Preferred subtitle 1": "Бажані субтитри 1",

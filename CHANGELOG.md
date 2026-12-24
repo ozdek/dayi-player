@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+- **Find a team without reaching ESPN.** The team lists of every league now come with the app, so searching and following teams also works where ESPN can't be reached. They are renewed with every release. Scores still need ESPN.
+- **Sports on Android 7.0 and older**: the app now carries the certificate ESPN's address is signed with, which these versions don't have. When scores or team lists can't be loaded, the reason is shown.
+
 ### Fixed
 - When the player had to restart itself and the box had not yet let go of the screen, you got a playback error. It now waits a moment and tries once more.
 

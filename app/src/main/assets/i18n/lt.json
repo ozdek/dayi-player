@@ -1332,6 +1332,7 @@
   "OK follows a team, OK again stops.": "OK pradeda sekti komandą, dar kartą OK nustoja.",
   "Team name": "Komandos pavadinimas",
   "The teams couldn't be loaded. Check the internet connection.": "Nepavyko įkelti komandų. Patikrinkite interneto ryšį.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Šis įrenginys nepasitiki ESPN sertifikatu. Patikrinkite įrenginio datą ir laiką.",
   "No team found.": "Komanda nerasta.",
   "Type more of the name to narrow the list.": "Įrašykite daugiau pavadinimo, kad sąrašas sutrumpėtų.",
   "Preferred subtitle 1": "Pageidaujami subtitrai 1",

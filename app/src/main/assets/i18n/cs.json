@@ -1332,6 +1332,7 @@
   "OK follows a team, OK again stops.": "OK začne tým sledovat, další OK skončí.",
   "Team name": "Název týmu",
   "The teams couldn't be loaded. Check the internet connection.": "Týmy se nepodařilo načíst. Zkontrolujte připojení k internetu.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Toto zařízení nedůvěřuje certifikátu ESPN. Zkontrolujte datum a čas zařízení.",
   "No team found.": "Žádný tým nenalezen.",
   "Type more of the name to narrow the list.": "Napište víc z názvu a seznam se zúží.",
   "Preferred subtitle 1": "Preferované titulky 1",

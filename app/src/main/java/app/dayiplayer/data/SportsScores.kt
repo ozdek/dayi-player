@@ -12,6 +12,8 @@ import app.dayiplayer.core.sports.GameState
 import app.dayiplayer.core.sports.League
 import app.dayiplayer.core.sports.Leagues
 import app.dayiplayer.core.sports.Side
+import app.dayiplayer.core.sports.Team
+import app.dayiplayer.core.sports.TeamLists
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.data.db.DayiPlayerDatabase
@@ -35,10 +37,11 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-/** Where ESPN's public scoreboards live (tests point them at a local server). */
+/** Where ESPN's public scoreboards live, and the team lists shipped instead of asking it (tests replace both). */
 object SportsEndpoints {
     @Volatile var espn = "https://site.api.espn.com/apis/site/v2/sports"
     @Volatile var cricket = "https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel"
+    @Volatile var teams: (league: String) -> List<Team> = TeamLists::of
 }
 
 /** The board's day tabs. */
@@ -60,7 +63,11 @@ data class BoardGame(val game: Game, val league: League, val channels: List<Game
  * first. [failed]: a league's day couldn't be updated and shows its last games; [seenProgrammes]: guide programmes
  * shown as SHOWING IT, which the guide's own rows leave out.
  */
-data class SportsBoard(val mine: List<BoardGame>, val leagues: List<Pair<League, List<BoardGame>>>, val failed: Boolean, val seenProgrammes: Set<Long>)
+data class SportsBoard(
+    val mine: List<BoardGame>, val leagues: List<Pair<League, List<BoardGame>>>, val failed: Boolean, val seenProgrammes: Set<Long>,
+    /** Why, when [failed]. */
+    val problem: Throwable? = null,
+)
 
 data class FollowedTeam(val league: String, val teamId: String, val name: String) {
     /** As [AppSettings.sportsTeams] keeps it. */
@@ -100,15 +107,19 @@ class SportsScores(
     // An unreachable ESPN must not keep Sports on "Loading…" for long.
     private val http = http.newBuilder().callTimeout(10, TimeUnit.SECONDS).build()
 
-    private class Fetched(val atMs: Long, val games: List<Game>, val ok: Boolean)
+    private class Fetched(val atMs: Long, val games: List<Game>, val error: Throwable?) {
+        val ok get() = error == null
+    }
     private class Matched(val atMs: Long, val channels: List<GameChannel>)
 
     /** By "league|yyyyMMdd". */
     private val fetched = ConcurrentHashMap<String, Fetched>()
     /** By "gameId|state", for [matchedFor] (playlist, guide version). */
     private val matched = HashMap<String, Matched>()
-    /** Each league's teams, once asked for. */
+    /** Each league's teams, once read or asked for. */
     private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
+    /** By league: why its teams couldn't be had the last time. */
+    private val teamErrors = ConcurrentHashMap<String, Throwable>()
     private var matchedFor: Triple<Long, Long, Boolean>? = null
     // One board at a time, so two refreshes never ask for the same days.
     private val lock = Mutex()
@@ -131,18 +142,28 @@ class SportsScores(
         }.getOrNull()
     }
 
-    /** [league]'s teams by name, or null when they can't be had (or scores are off: then nothing is asked). */
+    /**
+     * [league]'s teams by name: the list shipped with the app, so finding a team never waits for ESPN, which some
+     * viewers can't reach; ESPN is asked only for a league without one. Null when they can't be had (or scores are off).
+     */
     suspend fun teams(league: League): List<ListedTeam>? = withContext(Dispatchers.IO) {
         if (!settings.settings.first().sportsScores) return@withContext null
-        teamLists[league.id] ?: runCatching {
-            // Without a limit a long list (college) comes cut short.
-            val url = "${SportsEndpoints.espn}/${league.id}/teams?limit=1000${league.query}"
-            http.newCall(Request.Builder().url(url).build()).execute().use { r ->
-                check(r.isSuccessful) { "HTTP ${r.code}" }
-                EspnJson.teams(r.body.source()).map { ListedTeam(FollowedTeam(league.id, it.id, it.name), it.other) }.sortedBy { it.team.name }
-            }
-        }.getOrNull()?.also { teamLists[league.id] = it }
+        teamLists[league.id] ?: (SportsEndpoints.teams(league.id).ifEmpty { null } ?: askTeams(league))
+            ?.map { ListedTeam(FollowedTeam(league.id, it.id, it.name), it.other) }?.sortedBy { it.team.name }
+            ?.also { teamLists[league.id] = it }
     }
+
+    private fun askTeams(league: League): List<Team>? = runCatching {
+        // Without a limit a long list (college) comes cut short.
+        val url = "${SportsEndpoints.espn}/${league.id}/teams?limit=1000${league.query}"
+        http.newCall(Request.Builder().url(url).build()).execute().use { r ->
+            check(r.isSuccessful) { "HTTP ${r.code}" }
+            EspnJson.teams(r.body.source())
+        }
+    }.onFailure { teamErrors[league.id] = it }.getOrNull()
+
+    /** Why [teams] last gave null for [leagueId]. */
+    fun teamsProblem(leagueId: String): Throwable? = teamErrors[leagueId]
 
     /** Follows [side] of [game] in every competition of its family ([Leagues.family]), or stops; true when it is now followed. */
     suspend fun toggleFollow(game: Game, side: Side): Boolean {
@@ -178,7 +199,8 @@ class SportsScores(
         val dayDates = EspnDays.covering(midnight(day.offset), midnight(day.offset + 1))
         val allDates = EspnDays.covering(midnight(-1), midnight(2)) // My teams: yesterday to tomorrow
         val followLeagues = followLeagues(follows)
-        val failed = refresh((picked.flatMap { l -> dayDates.map { "${l.id}|$it" } } + followLeagues.flatMap { l -> allDates.map { "$l|$it" } }).distinct(), now)
+        val keys = (picked.flatMap { l -> dayDates.map { "${l.id}|$it" } } + followLeagues.flatMap { l -> allDates.map { "$l|$it" } }).distinct()
+        val failed = refresh(keys, now)
 
         val local = SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = tz }
         val days = SportsDay.entries.associateWith { local.format(Date(midnight(it.offset))) }
@@ -205,6 +227,7 @@ class SportsScores(
             mine = mine.map(::card),
             leagues = rows.map { (l, games) -> l to games.map(::card) },
             failed = failed,
+            problem = keys.firstNotNullOfOrNull { fetched[it]?.error },
             seenProgrammes = channels.values.flatten().filter { it.seen == Seen.SURE }.mapNotNullTo(HashSet()) { it.programme?.id },
         )
     }
@@ -215,7 +238,7 @@ class SportsScores(
         val stale = keys.filter { k -> fetched[k].let { it == null || now - it.atMs >= ttl(it, k.substringAfter('|'), today, now) } }
         for (batch in stale.chunked(4)) {
             val results = coroutineScope { batch.map { k -> async { k to runCatching { fetch(k, now) } } }.awaitAll() }
-            for ((k, r) in results) fetched[k] = Fetched(now, r.getOrNull() ?: fetched[k]?.games.orEmpty(), r.isSuccess)
+            for ((k, r) in results) fetched[k] = Fetched(now, r.getOrNull() ?: fetched[k]?.games.orEmpty(), r.exceptionOrNull())
             // Unreachable (offline, blocked): the rest would each wait for their timeout too.
             if (results.any { it.second.exceptionOrNull() is IOException }) break
         }
