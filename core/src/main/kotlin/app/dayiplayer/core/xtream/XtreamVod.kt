@@ -64,6 +64,8 @@ data class XtreamDetails(
     val trailer: String? = null,
     /** yyyy-MM-dd. */
     val releaseDate: String? = null,
+    /** The title's number on TMDB, when the provider knows it. */
+    val tmdbId: Long? = null,
 )
 
 data class XtreamSeriesInfo(val details: XtreamDetails, val episodes: List<XtreamEpisode>)
@@ -233,6 +235,7 @@ object XtreamVodJson {
             val name = r.nextName()
             if (extra(name, r)) continue
             when (name) {
+                "tmdb_id", "tmdb" -> { val v = scalar(r)?.toLongValue()?.takeIf { it > 0 }; d = d.copy(tmdbId = d.tmdbId ?: v) }
                 // Always read the value: panels send the plot and the cast under two names each.
                 "plot", "description" -> { val v = scalar(r)?.trim()?.ifEmpty { null }; d = d.copy(plot = d.plot ?: v) }
                 "genre" -> d = d.copy(genre = scalar(r)?.trim()?.ifEmpty { null })

@@ -1,15 +1,17 @@
 package app.dayiplayer.core.meta
 
+import app.dayiplayer.core.xtream.XtreamDetails
 import com.squareup.moshi.JsonReader
 import okio.BufferedSource
 import kotlin.math.abs
+import java.util.Locale
 
 enum class Kind { MOVIE, TV }
 
 /** A film or series on TMDB, as lists name it (recommendations, trending, a person's credits). */
 data class TmdbTitle(val id: Long, val kind: Kind, val title: String, val year: Int?)
 
-data class TmdbHit(val id: Long, val title: String, val year: Int?, val poster: String?)
+data class TmdbHit(val id: Long, val title: String, val year: Int?, val poster: String?, val originalTitle: String? = null)
 
 data class TmdbCast(val id: Long, val name: String, val character: String?, val photo: String?)
 
@@ -24,7 +26,32 @@ data class TmdbDetails(
     val recommendations: List<TmdbTitle>,
     /** The age rating for the viewer's country, else the US one ("PG-13", "16", "TV-MA"); D#177. */
     val certification: String? = null,
-)
+    val title: String = "",
+    val originalTitle: String? = null,
+    val year: Int? = null,
+    /** yyyy-MM-dd. */
+    val releaseDate: String? = null,
+    val genres: List<String> = emptyList(),
+    /** A film's length. */
+    val runtimeMinutes: Int? = null,
+    /** TMDB's viewers' score out of ten ("7.4"); null when nobody has voted. */
+    val score: String? = null,
+    /** A film's directors, a series' creators. */
+    val directors: List<String> = emptyList(),
+) {
+    /** A page's information: TMDB's wherever it has some, else the provider's [own]. [backdropUrl]: [backdrop]'s address. */
+    fun over(own: XtreamDetails, backdropUrl: String?): XtreamDetails = own.copy(
+        plot = overview ?: own.plot,
+        genre = genres.joinToString(", ").ifEmpty { own.genre },
+        cast = cast.take(6).joinToString(", ") { it.name }.ifEmpty { own.cast },
+        director = directors.joinToString(", ").ifEmpty { own.director },
+        year = year?.toString() ?: own.year,
+        releaseDate = releaseDate ?: own.releaseDate,
+        durationSec = runtimeMinutes?.let { it * 60 } ?: own.durationSec,
+        backdrop = backdropUrl ?: own.backdrop,
+        rating = score ?: own.rating,
+    )
+}
 
 /**
  * the youngest age an age rating allows, as Kodi's and Jellyfin's TMDB scrapers read them: numbers ("12", "16+",
@@ -54,11 +81,23 @@ data class SubHit(val fileId: Long, val language: String, val release: String, v
 /** TMDB (themoviedb.org) API v3 answers. */
 object TmdbJson {
 
-    fun search(src: BufferedSource, kind: Kind): List<TmdbHit> = results(src) { o -> TmdbHit(o.id, o.title, o.year, o.poster) }
+    fun search(src: BufferedSource, kind: Kind): List<TmdbHit> = results(src) { o -> TmdbHit(o.id, o.title, o.year, o.poster, o.originalTitle) }
 
-    /** The hit with the same title and, when the year is known, a year at most one off; otherwise none. */
+    /**
+     * The hit with the same title (in the app's language or the original one: playlists often keep that) and, when the year
+     * is known, a year at most one off; otherwise none.
+     */
     fun best(hits: List<TmdbHit>, name: String, year: Int?): TmdbHit? =
-        hits.filter { TitleCleaner.same(it.title, name) }.firstOrNull { year == null || (it.year != null && abs(it.year - year) <= 1) }
+        hits.filter { sameTitle(name, it.title, it.originalTitle) }.firstOrNull { year == null || closeYear(it.year, year) }
+
+    /** Whether the page for the provider's TMDB number is this title: the same name or, when the year is known, the same year. */
+    fun fits(page: TmdbDetails, name: String, year: Int?): Boolean =
+        if (year != null && page.year != null) closeYear(page.year, year) else sameTitle(name, page.title, page.originalTitle)
+
+    private fun sameTitle(name: String, title: String, original: String?) =
+        TitleCleaner.same(title, name) || original != null && TitleCleaner.same(original, name)
+
+    private fun closeYear(a: Int?, b: Int) = a != null && abs(a - b) <= 1
 
     fun details(src: BufferedSource, kind: Kind, country: String = "US"): TmdbDetails {
         val r = reader(src)
@@ -70,10 +109,26 @@ object TmdbJson {
         val cast = ArrayList<TmdbCast>()
         val recs = ArrayList<TmdbTitle>()
         val ratings = HashMap<String, String>() // country → rating
+        var title = ""
+        var original: String? = null
+        var date: String? = null
+        var runtime: Int? = null
+        var score = 0.0
+        var votes = 0L
+        val genres = ArrayList<String>()
+        val directors = ArrayList<String>()
         r.beginObject()
         while (r.hasNext()) {
             when (r.nextName()) {
                 "id" -> id = long(r) ?: 0
+                "title", "name" -> title = string(r).orEmpty()
+                "original_title", "original_name" -> original = string(r)
+                "release_date", "first_air_date" -> date = string(r)
+                "runtime" -> runtime = long(r)?.toInt()?.takeIf { it > 0 }
+                "vote_average" -> score = string(r)?.toDoubleOrNull() ?: 0.0
+                "vote_count" -> votes = long(r) ?: 0
+                "genres" -> array(r) { obj(r) { f -> if (f == "name") { string(r)?.let { genres += it }; true } else false } }
+                "created_by" -> array(r) { obj(r) { f -> if (f == "name") { string(r)?.let { directors += it }; true } else false } }
                 "imdb_id" -> imdb = string(r)
                 // films' ratings per country (release_dates), series' (content_ratings).
                 "release_dates", "content_ratings" -> obj(r) { name ->
@@ -101,7 +156,19 @@ object TmdbJson {
                 // Always read a value before keeping an earlier one: an unread value breaks the rest of the answer.
                 "external_ids" -> obj(r) { name -> if (name == "imdb_id") { val v = string(r); imdb = imdb ?: v; true } else false }
                 "credits" -> obj(r) { name ->
-                    if (name == "cast") { array(r) { val o = item(r); cast += TmdbCast(o.id, o.title, o.character, o.profile) }; true } else false
+                    when (name) {
+                        "cast" -> { array(r) { val o = item(r); cast += TmdbCast(o.id, o.title, o.character, o.profile) }; true }
+                        "crew" -> {
+                            array(r) {
+                                var who: String? = null
+                                var job: String? = null
+                                obj(r) { f -> when (f) { "name" -> { who = string(r); true }; "job" -> { job = string(r); true }; else -> false } }
+                                if (job == "Director") who?.let { directors += it }
+                            }
+                            true
+                        }
+                        else -> false
+                    }
                 }
                 "recommendations" -> obj(r) { name ->
                     if (name == "results") { array(r) { val o = item(r); recs += TmdbTitle(o.id, o.kind ?: kind, o.title, o.year) }; true } else false
@@ -113,6 +180,14 @@ object TmdbJson {
         return TmdbDetails(
             id, imdb, overview, backdrop, poster, cast.filter { it.name.isNotEmpty() }, recs.filter { it.title.isNotEmpty() },
             certification = ratings[country.uppercase()] ?: ratings["US"],
+            title = title,
+            originalTitle = original,
+            year = date?.take(4)?.toIntOrNull(),
+            releaseDate = date,
+            genres = genres,
+            runtimeMinutes = runtime,
+            score = if (votes > 0 && score > 0) String.format(Locale.US, "%.1f", score) else null,
+            directors = directors.distinct(),
         )
     }
 
@@ -144,11 +219,12 @@ object TmdbJson {
     }
 
     /** One object of a TMDB list (a film, a series, a cast member, a person). */
-    private class Item(val id: Long, val title: String, val year: Int?, val poster: String?, val kind: Kind?, val character: String?, val profile: String?)
+    private class Item(val id: Long, val title: String, val year: Int?, val poster: String?, val kind: Kind?, val character: String?, val profile: String?, val originalTitle: String?)
 
     private fun item(r: JsonReader): Item {
         var id = 0L
         var title = ""
+        var original: String? = null
         var date: String? = null
         var poster: String? = null
         var kind: Kind? = null
@@ -159,6 +235,7 @@ object TmdbJson {
             when (r.nextName()) {
                 "id" -> id = long(r) ?: 0
                 "title", "name" -> { val v = string(r).orEmpty(); title = title.ifEmpty { v } }
+                "original_title", "original_name" -> original = string(r)
                 "release_date", "first_air_date" -> { val v = string(r); date = date ?: v }
                 "poster_path" -> poster = string(r)
                 "media_type" -> kind = when (string(r)) { "movie" -> Kind.MOVIE; "tv" -> Kind.TV; else -> null }
@@ -168,7 +245,7 @@ object TmdbJson {
             }
         }
         r.endObject()
-        return Item(id, title, date?.take(4)?.toIntOrNull(), poster, kind, character, profile)
+        return Item(id, title, date?.take(4)?.toIntOrNull(), poster, kind, character, profile, original)
     }
 
     private fun <T> results(src: BufferedSource, map: (Item) -> T): List<T> {

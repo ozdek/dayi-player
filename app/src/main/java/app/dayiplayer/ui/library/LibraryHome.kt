@@ -493,11 +493,7 @@ private fun HomeRows(
         val playlist = graph.playlists.get(pid) ?: return@LaunchedEffect
         filmDetails[id] = graph.library.movieDetails(playlist, id, offline = saved)
     }
-    val image = when (shown) {
-        is MovieEntity -> filmDetails[shown.streamId]?.backdrop
-        is SeriesEntity -> shown.backdrop
-        else -> null
-    }
+    val image = shownInfo(shown, shownFilm?.let { filmDetails[it] }).details.backdrop
     LaunchedEffect(image) { onHeroImage(image) }
     val highlight = { item: Any -> highlighted = item }
 
@@ -705,14 +701,13 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
         // card cut posters off), the same picture darkened behind for atmosphere.
         Box(modifier.fillMaxWidth().height(300.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).background(Tokens.Surface).testTag("library_hero")) {
             Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "hero card") { item ->
-                val (name, parts, rating) = when (item) {
-                    is MovieEntity -> Triple(item.name, filmParts(filmDetails[item.streamId] ?: XtreamDetails()), filmDetails[item.streamId]?.rating ?: item.rating)
-                    is SeriesEntity -> Triple(item.name, seriesParts(item), item.rating)
-                    else -> Triple("", emptyList(), null)
-                }
-                val poster = when (item) { is MovieEntity -> item.poster; is SeriesEntity -> item.cover; else -> null }
-                val wide = when (item) { is MovieEntity -> filmDetails[item.streamId]?.backdrop; is SeriesEntity -> item.backdrop; else -> null }
-                val plot = when (item) { is MovieEntity -> filmDetails[item.streamId]?.plot; is SeriesEntity -> item.plot; else -> null }
+                val info = shownInfo(item, (item as? MovieEntity)?.let { filmDetails[it.streamId] })
+                val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
+                val parts = if (item is SeriesEntity) listOfNotNull(info.details.year, info.details.genre) else filmParts(info.details)
+                val rating = info.details.rating
+                val poster = info.poster
+                val wide = info.details.backdrop
+                val plot = info.details.plot
                 Box(Modifier.fillMaxSize()) {
                     RemoteImage(wide ?: poster, Modifier.fillMaxSize())
                     Box(Modifier.fillMaxSize().background(Tokens.Background.copy(alpha = 0.72f)))
@@ -744,12 +739,10 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
         return
     }
     Column(modifier.fillMaxWidth(0.58f).testTag("library_hero"), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
+        val d = shownInfo(shown, (shown as? MovieEntity)?.let { filmDetails[it.streamId] }).details
         when (shown) {
-            is MovieEntity -> {
-                val d = filmDetails[shown.streamId] ?: XtreamDetails()
-                TitleInfo(shown.name, filmParts(d), d.rating ?: shown.rating, if (full) d.plot else null, 2, big = true)
-            }
-            is SeriesEntity -> TitleInfo(shown.name, seriesParts(shown), shown.rating, if (full) shown.plot else null, 2, big = true)
+            is MovieEntity -> TitleInfo(shown.name, filmParts(d), d.rating, if (full) d.plot else null, 2, big = true)
+            is SeriesEntity -> TitleInfo(shown.name, listOfNotNull(d.year, d.genre), d.rating, if (full) d.plot else null, 2, big = true)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ActionButton(t("Watch now"), ::watch, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)

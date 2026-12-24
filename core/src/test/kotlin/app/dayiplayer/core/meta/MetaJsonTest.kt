@@ -1,5 +1,6 @@
 package app.dayiplayer.core.meta
 
+import app.dayiplayer.core.xtream.XtreamDetails
 import okio.Buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -143,5 +144,45 @@ class MetaJsonTest {
             src("""{"data":[{"attributes":{"language":"en","files":[{"file_id":1,"cd_number":1},{"file_id":2,"cd_number":2}],"release":"CD"}},{"attributes":{"language":"fr","files":[{"file_id":3}]}}]}"""),
         )
         assertEquals(listOf(1L, 3L), hits.map { it.fileId })
+    }
+
+    /** A playlist often keeps the original title while TMDB answers in the app's language. */
+    @Test
+    fun theOriginalTitleMatchesToo() {
+        val hits = TmdbJson.search(src("""{"results":[{"id":603,"title":"Matrix","original_title":"The Matrix","release_date":"1999-03-31"}]}"""), Kind.MOVIE)
+        assertEquals(603L, TmdbJson.best(hits, "TR - The Matrix (1999) DUBLAJ", 1999)?.id)
+        assertEquals(603L, TmdbJson.best(hits, "Matrix ALTYAZILI", null)?.id)
+    }
+
+    @Test
+    fun tmdbsInformationWinsAndTheProvidersFillsTheGaps() {
+        val page = TmdbJson.details(
+            src(
+                """{"id":1,"title":"Sintel","release_date":"2010-09-27","runtime":15,"vote_average":7.44,"vote_count":900,"overview":"TMDB story.",""" +
+                    """"genres":[{"id":16,"name":"Animation"},{"id":14,"name":"Fantasy"}],""" +
+                    """"credits":{"cast":[{"id":2,"name":"Halina Reijn"}],"crew":[{"name":"Colin Levy","job":"Director"},{"name":"Ton","job":"Producer"}]}}""",
+            ),
+            Kind.MOVIE,
+        )
+        val own = XtreamDetails(plot = "Old story.", genre = "Kids", director = "?", year = "2011", rating = "5", trailer = "abc", backdrop = "http://own/b.jpg")
+        assertEquals(
+            XtreamDetails(
+                plot = "TMDB story.", genre = "Animation, Fantasy", cast = "Halina Reijn", director = "Colin Levy", year = "2010",
+                releaseDate = "2010-09-27", durationSec = 900, rating = "7.4", trailer = "abc", backdrop = "http://own/b.jpg",
+            ),
+            page.over(own, null),
+        )
+        // A page TMDB has nothing on (not translated, nobody voted) changes nothing.
+        assertEquals(own, TmdbJson.details(src("""{"id":1,"overview":"","vote_average":0,"vote_count":0,"genres":[],"runtime":0}"""), Kind.MOVIE).over(own, null))
+    }
+
+    /** The provider's TMDB number is only believed when its page is the same year or name. */
+    @Test
+    fun aWrongProviderNumberIsNotTaken() {
+        val page = TmdbJson.details(src("""{"id":9,"name":"Dark","original_name":"Dark","first_air_date":"2017-12-01"}"""), Kind.TV)
+        assertTrue(TmdbJson.fits(page, "Dark", null))
+        assertTrue(TmdbJson.fits(page, "Karanlık", 2017))
+        assertFalse(TmdbJson.fits(page, "Dark", 1990))
+        assertFalse(TmdbJson.fits(page, "Sintel", null))
     }
 }
