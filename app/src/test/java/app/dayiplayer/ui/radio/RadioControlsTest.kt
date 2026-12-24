@@ -36,7 +36,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The Radio page's Pause, Stop and Next station buttons. SETTINGS_SHOTS saves pictures. */
+/** The Radio page's Previous, Pause, Stop and Next station buttons. SETTINGS_SHOTS saves pictures. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w411dp-h891dp-port-xhdpi")
@@ -108,6 +108,10 @@ class RadioControlsTest {
         assertEquals("Radio Two", playing())
         press("radio_next") // round to the first again
         assertEquals("Radio One", playing())
+        press("radio_previous") // round to the last
+        assertEquals("Radio Two", playing())
+        press("radio_previous")
+        assertEquals("Radio One", playing())
         press("radio_stop")
         assertEquals(null, playing())
         press("radio_play_pause") // the stopped station comes back
@@ -115,7 +119,7 @@ class RadioControlsTest {
     }
 
     @Test
-    fun aPhoneHasPauseStopAndNext() {
+    fun aPhoneHasTheTransportButtons() {
         show(FormFactor.PHONE)
         rule.waitUntil(15_000) { exists("tab_radio") }
         rule.onNodeWithTag("tab_radio").performScrollTo().performClick()
@@ -124,7 +128,7 @@ class RadioControlsTest {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
-    fun aTabletHasPauseStopAndNext() {
+    fun aTabletHasTheTransportButtons() {
         show(FormFactor.TABLET)
         rule.waitUntil(15_000) { exists("tab_radio") }
         rule.onNodeWithTag("tab_radio").performScrollTo().performClick()

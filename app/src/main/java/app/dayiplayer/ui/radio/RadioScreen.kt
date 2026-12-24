@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -207,8 +208,8 @@ fun RadioScreen() {
     var last by remember { mutableStateOf<ChannelEntity?>(null) }
     val onAir = current?.takeIf { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) || it.playlistId == -1L }
     LaunchedEffect(onAir) { if (onAir != null) last = onAir }
-    // Next station: the one after it in the list it is in (else in the list shown), round to the first again.
-    fun next() {
+    // Previous (-1) or next (1) station in the list it is in (else in the list shown), round at both ends.
+    fun skip(step: Int) {
         val at = onAir ?: last ?: return
         val mine = stations.orEmpty()
         val found = browser.map { RadioBrowserClient.asChannel(it) }
@@ -219,7 +220,7 @@ fun RadioScreen() {
             tab == 0 -> mine
             else -> found
         }
-        if (list.isNotEmpty()) graph.player.tune(list[(list.place() + 1) % list.size], null)
+        if (list.isNotEmpty()) graph.player.tune(list[if (list.place() < 0) 0 else (list.place() + step).mod(list.size)], null)
     }
     val nowPane: @Composable (Modifier) -> Unit = { m ->
         Column(m, verticalArrangement = Arrangement.spacedBy(if (full) 0.dp else 14.dp)) {
@@ -263,11 +264,12 @@ fun RadioScreen() {
                 Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
             ) {
                 val playing = station != null && !engineState.isPaused
+                TransportButton(Icons.Rounded.SkipPrevious, t("Previous channel"), "radio_previous") { skip(-1) }
                 TransportButton(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (playing) t("Pause") else t("Play"), "radio_play_pause") {
                     if (station != null) graph.player.engine.togglePause() else last?.let { graph.player.tune(it, null) }
                 }
                 TransportButton(Icons.Rounded.Stop, t("Stop"), "radio_stop") { if (station != null) graph.player.stop() }
-                TransportButton(Icons.Rounded.SkipNext, t("Next channel"), "radio_next") { next() }
+                TransportButton(Icons.Rounded.SkipNext, t("Next channel"), "radio_next") { skip(1) }
             }
             if (!full) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
                 // On Scenery the button sits beside Pin, over the picture.
