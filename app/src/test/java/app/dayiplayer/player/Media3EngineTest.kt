@@ -139,6 +139,28 @@ class Media3EngineTest {
         engine.release()
     }
 
+    /** Report #75: a rebuilt player found the screen still held by the old decoder, and the viewer got an error. */
+    @Test
+    fun aRebuiltPlayerThatCannotOpenItsDecoderIsTriedOnceMore() {
+        val engine = Media3Engine(ApplicationProvider.getApplicationContext(), HttpClients.create(), AppSettings())
+        engine.play("rtsp://camera.example/live", emptyMap(), "Dayi Player", "cam")
+        engine.reconfigure(AppSettings(bufferPreset = BufferPreset.LARGE))
+        val failed = androidx.media3.exoplayer.ExoPlaybackException.createForRenderer(
+            IllegalStateException("already connected"), "MediaCodecVideoRenderer", 0,
+            androidx.media3.common.Format.Builder().setSampleMimeType(androidx.media3.common.MimeTypes.VIDEO_H264).build(),
+            androidx.media3.common.C.FORMAT_HANDLED, false, androidx.media3.common.PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
+        )
+
+        engine.handleError(failed)
+        assertNull("the first failure is not shown", engine.state.value.issue)
+        assertEquals(0, engine.state.value.retrying)
+        assertTrue(engine.state.value.isBuffering)
+
+        engine.handleError(failed)
+        assertTrue("a second one is a real failure", engine.state.value.issue != null || engine.state.value.retrying > 0)
+        engine.release()
+    }
+
     @Test
     fun audioLanguageForAllChannelsIsPreferred() {
         val engine = Media3Engine(ApplicationProvider.getApplicationContext(), HttpClients.create(), AppSettings())

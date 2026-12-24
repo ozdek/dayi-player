@@ -577,7 +577,10 @@ class Media3Engine(
                             amlogicFailed("The picture decoder dropped $droppedFrames frames at once", player.videoFormat)
                         }
                     }
-                    override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) { videoDecoder = decoderName }
+                    override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) {
+                        videoDecoder = decoderName
+                        freshPlayer = false
+                    }
                     override fun onVideoInputFormatChanged(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, format: Format, decoderReuseEvaluation: androidx.media3.exoplayer.DecoderReuseEvaluation?) = noteHdr(format)
                 })
                 addListener(listener)
@@ -620,11 +623,7 @@ class Media3Engine(
             if (prefsChanged) applyPreferences(newSettings, keepOverrides = true, textDefaultChanged = subtitlesForAllChanged)
             return
         }
-        player.removeListener(listener)
-        player.release()
-        player = buildPlayer(newSettings)
-        applyPreferences(newSettings)
-        boundView?.player = player
+        rebuildPlayer()
         // A new player starts with no tracks listed: put the channel's own audio/subtitle picks back as they arrive.
         audioChecked = false
         surroundChecked = false
@@ -822,6 +821,12 @@ class Media3Engine(
     private val zapRunnable = Runnable { startCurrent() }
     private var decoderRetryPending = false
     private var tooLargeNoted = false
+    /** The player replaced another and has not opened its picture decoder yet. */
+    private var freshPlayer = false
+    private val freshPlayerRetry = Runnable {
+        decoderRetryPending = false
+        startCurrent(keepPlace = true)
+    }
     private val decoderRetry = Runnable {
         decoderRetryPending = false
         dropBurst.reset()
@@ -830,6 +835,7 @@ class Media3Engine(
 
     private fun cancelDecoderRetry() {
         main.removeCallbacks(decoderRetry)
+        main.removeCallbacks(freshPlayerRetry)
         decoderRetryPending = false
     }
 
@@ -868,6 +874,21 @@ class Media3Engine(
         player = buildPlayer(settings)
         applyPreferences(settings)
         boundView?.player = player
+        freshPlayer = true
+    }
+
+    /**
+     * A player just built could not open its picture decoder. Releasing the old one gives up waiting after a moment, and
+     * a stuck decoder then still holds the screen ("already connected", report #75): the same player once more, a little
+     * later, before this counts against the box's decoder.
+     */
+    private fun retryFreshPlayer() {
+        freshPlayer = false
+        app.dayiplayer.data.EventLog.note("Player", "The new player could not open the picture decoder: once more in a moment")
+        lastZapStartMs = SystemClock.elapsedRealtime() + FRESH_PLAYER_WAIT_MS
+        decoderRetryPending = true
+        main.postDelayed(freshPlayerRetry, FRESH_PLAYER_WAIT_MS)
+        _state.update { it.copy(isBuffering = true) }
     }
 
     /** For the log: how much each decoder took in and gave out, which shows which one a stall is in (upstream report 318). */
@@ -902,7 +923,7 @@ class Media3Engine(
         return true
     }
 
-    private fun handleError(error: PlaybackException) {
+    internal fun handleError(error: PlaybackException) {
         val r = request ?: return
         if (leaveAllAudioPath(r, generateSequence<Throwable>(error) { it.cause }.last().let { it.message ?: it.javaClass.simpleName })) return
         // A portal's link refused before it played (report 305: create_link's answered 404 every time): the channel's own
@@ -930,6 +951,10 @@ class Media3Engine(
                 app.dayiplayer.data.EventLog.note("Player", "No decoder can play this sound (${(error as androidx.media3.exoplayer.ExoPlaybackException).rendererFormat?.sampleMimeType}): playing without sound")
                 onNotice?.invoke("This channel's sound can't be played on this device: playing without it")
                 rebuildAndResume()
+                return
+            }
+            freshPlayer && videoDecoderFailed(error) && error.errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED -> {
+                retryFreshPlayer()
                 return
             }
             videoDecoderFailed(error) && amlogicFailed("The picture decoder failed (${error.errorCodeName})", (error as androidx.media3.exoplayer.ExoPlaybackException).rendererFormat) -> {
@@ -1603,6 +1628,7 @@ class Media3Engine(
         private const val MIN_REWIND_MS = 2 * 60_000L
         private const val LIVE_EDGE_MS = 10_000L
         private const val NOT_STARTED_MS = 5_000L
+        private const val FRESH_PLAYER_WAIT_MS = 1_500L
         private const val BUSY_NOTICE = "Your account is busy on another device — waiting for it to free up…"
 
         private const val TS_FLAGS = DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES or DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS

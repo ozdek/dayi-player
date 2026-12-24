@@ -3,6 +3,11 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Fixed
+- When the player had to restart itself and the box had not yet let go of the screen, you got a playback error. It now waits a moment and tries once more.
+
 ## 0.9.82.3 — 2026-12-24
 
 - **Radar's kinds fill up.** Turkish guide words (Dizi, Haber, Belgesel, Çocuk, Sinema) are understood, and where the guide gives no category, the channel's name or group says the kind. An empty kind now says so, instead of reading like an empty guide.
