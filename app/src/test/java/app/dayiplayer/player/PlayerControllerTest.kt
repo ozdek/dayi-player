@@ -124,6 +124,37 @@ class PlayerControllerTest {
         repeat(5) { shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(20) }
     }
 
+    /** The user heard the live channel behind the Radio screen. */
+    @Test
+    fun theRadioScreenStopsTvAndTheNextVideoScreenBringsItBack() {
+        val (own, _, _) = lineup()
+        controller.tune(own, null)
+
+        controller.enterRadio()
+        assertNull("TV is silent on Radio", controller.current.value)
+        controller.enterRadio() // back from a screen between: the TV channel still waits
+        assertNull(controller.current.value)
+
+        controller.resumeAfterScreen()
+        assertEquals("k", controller.current.value?.stableKey)
+    }
+
+    @Test
+    fun aRadioStationPlaysOnAcrossTheRadioScreen() {
+        val station = row(playlist("Mine"), "r", "Dayı FM", null, "/radio/one")
+        controller.tune(station, null)
+
+        controller.enterRadio()
+        assertEquals("r", controller.current.value?.stableKey)
+
+        // Out to a screen without the video and back to Radio: the station plays again.
+        waitFor { controller.engine.state.value.channelKey != null }
+        controller.pauseForScreen()
+        assertNull(controller.current.value)
+        controller.enterRadio()
+        assertEquals("r", controller.current.value?.stableKey)
+    }
+
     /** GitHub #86: leaving the app while a channel loaded, then coming back, left "Tap a channel" and no channel. */
     @Test
     fun theChannelLeftForAnotherAppPlaysAgainOnReturn() {

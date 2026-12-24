@@ -8,6 +8,7 @@ import app.dayiplayer.data.ChannelRepository
 import app.dayiplayer.data.PlaylistChannel
 import app.dayiplayer.data.SettingsStore
 import app.dayiplayer.core.catchup.Catchup
+import app.dayiplayer.core.radio.RadioDetector
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.sync.HttpClients
@@ -546,12 +547,30 @@ class PlayerController(
         stop()
     }
 
+    /**
+     * The Radio screen opened: a TV channel (live or from the archive) stops instead of being heard behind it, and
+     * comes back live on the next screen with the video. A radio station plays on.
+     */
+    fun enterRadio() {
+        val channel = _current.value
+        if (channel == null) {
+            // A station stopped by the screen left just now plays again; a TV channel waits.
+            if (stoppedForScreen?.first?.isStation() == true) resumeAfterScreen()
+            return
+        }
+        if (channel.isStation()) return
+        if (!vodActive) stoppedForScreen = channel to lastUserAgent
+        stop()
+    }
+
     /** Back on a screen with the video: the channel [pauseForScreen] stopped plays again, live. */
     fun resumeAfterScreen() {
         val (channel, userAgent) = stoppedForScreen ?: return
         stoppedForScreen = null
         if (_current.value == null) tune(channel, userAgent)
     }
+
+    private fun ChannelEntity.isStation() = playlistId == -1L || RadioDetector.isRadio(name, groupName, streamUrl)
 
     fun stop() {
         historyJob?.cancel()
