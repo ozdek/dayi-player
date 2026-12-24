@@ -55,6 +55,7 @@ class SportsScoresTest {
     private val scores = SportsScores(db, OkHttpClient(), store, guideVersion = { 1L }, clock = { now }, zone = { zone }, country = { "GB" })
     private val espn = SportsEndpoints.espn
     private val cricket = SportsEndpoints.cricket
+    private val shipped = SportsEndpoints.teams
 
     @Before
     fun setUp() {
@@ -69,12 +70,14 @@ class SportsScoresTest {
         server.start()
         SportsEndpoints.espn = server.url("/espn").toString()
         SportsEndpoints.cricket = server.url("/espn/cricket/scorepanel").toString()
+        SportsEndpoints.teams = { emptyList() } // ask the server; the shipped lists have their own test
     }
 
     @After
     fun tearDown() {
         SportsEndpoints.espn = espn
         SportsEndpoints.cricket = cricket
+        SportsEndpoints.teams = shipped
         server.shutdown()
         db.close()
     }
@@ -300,6 +303,15 @@ class SportsScoresTest {
         answers.remove("soccer/tur.1/teams|null")
         answers["soccer/tur.1/teams|null"] = { MockResponse().setBody(teamList("432" to "Galatasaray")) }
         assertEquals(listOf("Galatasaray"), scores.teams(league)!!.map { it.team.name })
+    }
+
+    @Test
+    fun aShippedTeamListIsReadWithoutAskingEspn() = runBlocking {
+        SportsEndpoints.teams = shipped
+        scoresOn("soccer/tur.1")
+        val teams = scores.teams(Leagues.byId("soccer/tur.1")!!)!!
+        assertTrue(teams.any { it.matches("galatasaray") })
+        assertEquals(0, server.requestCount)
     }
 
     @Test

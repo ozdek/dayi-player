@@ -51,7 +51,7 @@ private const val MAX_FOUND = 60
 
 /**
  * Settings → Sports → Find a team: the teams followed, a search over every league's teams and each league's list.
- * OK follows a team, OK again stops. Teams are asked of ESPN league by league, only once searched or opened.
+ * OK follows a team, OK again stops. Teams are read league by league, only once searched or opened ([SportsScores.teams]).
  */
 @Composable
 fun TeamSearchScreen() {

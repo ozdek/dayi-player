@@ -12,6 +12,8 @@ import app.dayiplayer.core.sports.GameState
 import app.dayiplayer.core.sports.League
 import app.dayiplayer.core.sports.Leagues
 import app.dayiplayer.core.sports.Side
+import app.dayiplayer.core.sports.Team
+import app.dayiplayer.core.sports.TeamLists
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.data.db.DayiPlayerDatabase
@@ -35,10 +37,11 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-/** Where ESPN's public scoreboards live (tests point them at a local server). */
+/** Where ESPN's public scoreboards live, and the team lists shipped instead of asking it (tests replace both). */
 object SportsEndpoints {
     @Volatile var espn = "https://site.api.espn.com/apis/site/v2/sports"
     @Volatile var cricket = "https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel"
+    @Volatile var teams: (league: String) -> List<Team> = TeamLists::of
 }
 
 /** The board's day tabs. */
@@ -107,7 +110,7 @@ class SportsScores(
     private val fetched = ConcurrentHashMap<String, Fetched>()
     /** By "gameId|state", for [matchedFor] (playlist, guide version). */
     private val matched = HashMap<String, Matched>()
-    /** Each league's teams, once asked for. */
+    /** Each league's teams, once read or asked for. */
     private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
     private var matchedFor: Triple<Long, Long, Boolean>? = null
     // One board at a time, so two refreshes never ask for the same days.
@@ -131,18 +134,25 @@ class SportsScores(
         }.getOrNull()
     }
 
-    /** [league]'s teams by name, or null when they can't be had (or scores are off: then nothing is asked). */
+    /**
+     * [league]'s teams by name: the list shipped with the app, so finding a team never waits for ESPN, which some
+     * viewers can't reach; ESPN is asked only for a league without one. Null when they can't be had (or scores are off).
+     */
     suspend fun teams(league: League): List<ListedTeam>? = withContext(Dispatchers.IO) {
         if (!settings.settings.first().sportsScores) return@withContext null
-        teamLists[league.id] ?: runCatching {
-            // Without a limit a long list (college) comes cut short.
-            val url = "${SportsEndpoints.espn}/${league.id}/teams?limit=1000${league.query}"
-            http.newCall(Request.Builder().url(url).build()).execute().use { r ->
-                check(r.isSuccessful) { "HTTP ${r.code}" }
-                EspnJson.teams(r.body.source()).map { ListedTeam(FollowedTeam(league.id, it.id, it.name), it.other) }.sortedBy { it.team.name }
-            }
-        }.getOrNull()?.also { teamLists[league.id] = it }
+        teamLists[league.id] ?: (SportsEndpoints.teams(league.id).ifEmpty { null } ?: askTeams(league))
+            ?.map { ListedTeam(FollowedTeam(league.id, it.id, it.name), it.other) }?.sortedBy { it.team.name }
+            ?.also { teamLists[league.id] = it }
     }
+
+    private fun askTeams(league: League): List<Team>? = runCatching {
+        // Without a limit a long list (college) comes cut short.
+        val url = "${SportsEndpoints.espn}/${league.id}/teams?limit=1000${league.query}"
+        http.newCall(Request.Builder().url(url).build()).execute().use { r ->
+            check(r.isSuccessful) { "HTTP ${r.code}" }
+            EspnJson.teams(r.body.source())
+        }
+    }.getOrNull()
 
     /** Follows [side] of [game] in every competition of its family ([Leagues.family]), or stops; true when it is now followed. */
     suspend fun toggleFollow(game: Game, side: Side): Boolean {
