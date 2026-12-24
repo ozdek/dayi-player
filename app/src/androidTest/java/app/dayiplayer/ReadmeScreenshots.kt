@@ -59,6 +59,17 @@ class ReadmeScreenshots {
         Thread.sleep(800)
     }
 
+    private fun waitForVideoStart() {
+        runCatching {
+            rule.waitUntil(30_000) {
+                var position = -1L
+                InstrumentationRegistry.getInstrumentation().runOnMainSync { position = graph.player.engine.seekInfo()?.positionMs ?: -1L }
+                val state = graph.player.engine.state.value
+                state.isPlaying && state.retrying == 0 && position in 0..4_000
+            }
+        }
+    }
+
     @Test
     fun takeReadmeScreenshots() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("screenshots") == "true")
@@ -96,6 +107,7 @@ class ReadmeScreenshots {
 
         Remote.ok() // the playing channel: fullscreen
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("guide_screen") }
+        waitForVideoStart() // the short test video starts over: not while it reconnects
         Remote.press(KeyEvent.KEYCODE_INFO)
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("zap_banner") }
         shot("05-fullscreen-info")
@@ -206,7 +218,8 @@ class ReadmeScreenshots {
         Remote.left()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_sports") }
         rule.onNodeWithTag("rail_sports").activate()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") && rule.textExists("SHOWING IT") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") }
+        Thread.sleep(1_500)
         rule.waitForIdle()
         rule.onNodeWithTag("sports_game_9001").requestFocusOnNode()
         Remote.longOk()
