@@ -12,6 +12,9 @@ export const MAX_BYTES = 300_000;
 /** GitHub takes at most 65,536 characters in an issue body; the newest part of the log is kept. */
 export const BODY_LIMIT = 60_000;
 
+/** A version name: two to four numbers (small releases are 0.9.82.1). */
+const VERSION = /^\d+(\.\d+){1,3}$/;
+
 // report: sent by a viewer; crash: Dayi Player closed; problem: something Dayi Player noticed itself (all opt-in for automatic ones).
 const KINDS = new Set(["report", "crash", "problem"]);
 
@@ -19,7 +22,7 @@ const KINDS = new Set(["report", "crash", "problem"]);
 export function problem(report) {
   if (report === null || typeof report !== "object") return "not a report";
   if (!KINDS.has(report.kind)) return "unknown kind";
-  if (typeof report.version !== "string" || !/^\d+\.\d+(\.\d+)?$/.test(report.version)) return "no version";
+  if (typeof report.version !== "string" || !VERSION.test(report.version)) return "no version";
   if (typeof report.log !== "string" || report.log.length === 0) return "no log";
   for (const field of ["android", "device", "note"]) {
     if (report[field] !== undefined && typeof report[field] !== "string") return `bad ${field}`;
@@ -82,7 +85,7 @@ async function sha256(text) {
 export async function recordPing(env, ping, now = new Date()) {
   if (ping === null || typeof ping !== "object") return "not a ping";
   if (typeof ping.id !== "string" || ping.id.length < 16 || ping.id.length > 64) return "no id";
-  if (typeof ping.version !== "string" || !/^\d+\.\d+(\.\d+)?$/.test(ping.version)) return "no version";
+  if (typeof ping.version !== "string" || !VERSION.test(ping.version)) return "no version";
   const day = dayOf(now);
   const hash = (await sha256(`${day}:${ping.id}`)).slice(0, 32);
   await env.STATS.put(`p:${day}:${ping.version}:${hash}`, "1", { expirationTtl: 3 * 86_400 });
