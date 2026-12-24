@@ -3,15 +3,12 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.82.3 — 2026-12-24
 
 - **Goal alerts, fixed and testable.** Settings > Content > Sports has a new "Show a test goal alert" button. When two of your teams' games have a goal in the same minute, both are now shown, and with "Hide scores" on the alert says there was a goal without telling the score.
 - **League tables in Sports.** A **Standings** button on the Sports screen (TV, phone and tablet) shows the tables of your leagues and of your teams' leagues, with your teams picked out. Needs scores turned on (Settings → Sports). With spoiler-free scores on, the table is shown only when you ask. The table inside Game details is still there.
 - **Find a team without reaching ESPN.** The team lists of every league now come with the app, so searching and following teams also works where ESPN can't be reached. They are renewed with every release. Scores still need ESPN.
 - **Sports on Android 7.0 and older**: the app now carries the certificate ESPN's address is signed with, which these versions don't have. When scores or team lists can't be loaded, the reason is shown.
-
-## 0.9.82.3 — 2026-12-24
-
 - **Radar's kinds fill up.** Turkish guide words (Dizi, Haber, Belgesel, Çocuk, Sinema) are understood, and where the guide gives no category, the channel's name or group says the kind. An empty kind now says so, instead of reading like an empty guide.
 - **Connections from the provider's panel**: when your provider has a web panel that lists your devices, the connection count on the playlist's card includes streams open on your other devices. Dayı Player signs in to that panel with the playlist's own username and password.
 
