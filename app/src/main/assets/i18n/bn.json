@@ -1307,5 +1307,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "বেশিরভাগ প্রোভাইডার শুধু একটি একটি করে সিনেমার ধরন দেয়। Dayi Player সেগুলো ব্যাকগ্রাউন্ডে ধীরে ধীরে চায়, বড় তালিকায় কয়েক ঘণ্টা লাগতে পারে। আসার সঙ্গে সঙ্গে ধরনগুলো সিনেমা পাতায় দেখা যায়।",
 "Deleting…": "মুছে ফেলা হচ্ছে…",
 "Opening from the archive": "আর্কাইভ থেকে খোলা হচ্ছে",
-"Watch from start": "শুরু থেকে দেখুন"
+"Watch from start": "শুরু থেকে দেখুন",
+  "Ask for the PIN for titles rated": "এই বয়সের রেটিংয়ে PIN চাও",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "এই বয়স বা তার বেশি রেটিংয়ের সিনেমা ও সিরিজ আগে PIN চায়। রেটিং আসে TMDB থেকে (সেটিংস → API কী); রেটিং ছাড়া শিরোনামে চাওয়া হয় না।",
+  "Volume boost": "ভলিউম বুস্ট",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "কম শব্দের চ্যানেলের জন্য টিভির সর্বোচ্চের চেয়েও জোরে। Passthrough এটি বাদ দেয়; চালু থাকলে tunneling স্থগিত থাকে।",
+  "Night mode": "নাইট মোড",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "রাতে দেখার জন্য জোরালো অংশ আস্তে আর আস্তে কথা জোরে। Passthrough এটি বাদ দেয়।",
+  "Every sound track on HLS channels": "HLS চ্যানেলের সব সাউন্ড ট্র্যাক",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "যেসব লাইভ চ্যানেলে একটি সাউন্ড ট্র্যাক দেখায় কিন্তু অন্য প্লেয়ারে বেশি দেখায়। লাইভ টিভি রিওয়াইন্ড চালু থাকলে নয়।"
 }

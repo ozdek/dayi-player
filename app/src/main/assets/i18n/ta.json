@@ -1307,5 +1307,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "பெரும்பாலான வழங்குநர்கள் ஒவ்வொரு படத்துக்கும் தனித்தனியாகவே வகையைத் தருகின்றனர். Dayi Player அவற்றைப் பின்னணியில் மெதுவாகக் கேட்கிறது; பெரிய பட்டியலுக்கு மணிக்கணக்கில் ஆகலாம். வந்தவுடன் வகைகள் திரைப்படப் பக்கத்தில் தோன்றும்.",
 "Deleting…": "நீக்கப்படுகிறது…",
 "Opening from the archive": "காப்பகத்திலிருந்து திறக்கிறது",
-"Watch from start": "தொடக்கத்திலிருந்து பார்"
+"Watch from start": "தொடக்கத்திலிருந்து பார்",
+  "Ask for the PIN for titles rated": "இந்த வயது மதிப்பீட்டுக்கு PIN கேள்",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "இந்த வயது அல்லது அதற்கு மேல் மதிப்பிடப்பட்ட படங்களும் தொடர்களும் முதலில் PIN கேட்கும். மதிப்பீடுகள் TMDB இலிருந்து வருகின்றன (அமைப்புகள் → API விசைகள்); மதிப்பீடு இல்லாதவற்றுக்குக் கேட்காது.",
+  "Volume boost": "ஒலி ஊக்கம்",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "ஒலி குறைந்த சேனல்களுக்கு டிவியின் அதிகபட்சத்தைவிட சத்தமாக. Passthrough இதைத் தவிர்க்கும்; இயக்கத்தில் இருக்கும்போது tunneling நிறுத்தப்படும்.",
+  "Night mode": "இரவுப் பயன்முறை",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "இரவில் பார்க்க சத்தமான பகுதிகள் மெதுவாகவும் மெதுவான பேச்சு சத்தமாகவும். Passthrough இதைத் தவிர்க்கும்.",
+  "Every sound track on HLS channels": "HLS சேனல்களில் எல்லா ஒலித்தடங்களும்",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "மற்ற பிளேயர்கள் அதிகம் காட்டும்போது ஒரே ஒலித்தடம் காட்டும் நேரலை சேனல்களுக்கு. நேரலை டிவியைப் பின்னோக்கிச் செல்லும் வசதி இயக்கத்தில் இருக்கும்போது அல்ல."
 }

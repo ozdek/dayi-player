@@ -1303,5 +1303,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "De fleste leverandører oppgir sjangeren bare film for film. Dayi Player henter dem sakte i bakgrunnen, noe som kan ta timer for en stor liste. Sjangrene vises på Filmer-siden etter hvert.",
 "Deleting…": "Sletter…",
 "Opening from the archive": "Åpner fra arkivet",
-"Watch from start": "Se fra starten"
+"Watch from start": "Se fra starten",
+  "Ask for the PIN for titles rated": "Be om PIN for titler med grense",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "Filmer og serier med denne aldersgrensen eller høyere ber om PIN først. Aldersgrensene kommer fra TMDB (Innstillinger → API-nøkler); titler uten grense spørres det ikke om.",
+  "Volume boost": "Volumforsterkning",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "Høyere enn TV-ens eget maksimum, for svake kanaler. Passthrough hopper over den; tunneling stanses mens den er på.",
+  "Night mode": "Nattmodus",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Høye partier dempes og lav tale løftes, for sene kvelder. Passthrough hopper over den.",
+  "Every sound track on HLS channels": "Alle lydspor på HLS-kanaler",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "For direktekanaler som viser ett lydspor der andre spillere viser flere. Ikke når Spol tilbake i direkte-TV er på."
 }

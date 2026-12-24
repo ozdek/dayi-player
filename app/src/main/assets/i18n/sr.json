@@ -1308,5 +1308,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Већина провајдера даје жанр само филм по филм. Dayi Player их полако тражи у позадини, што за велику листу може трајати сатима. Жанрови се појављују на страници Филмови како пристижу.",
 "Deleting…": "Брисање…",
 "Opening from the archive": "Отварање из архиве",
-"Watch from start": "Гледај од почетка"
+"Watch from start": "Гледај од почетка",
+  "Ask for the PIN for titles rated": "Тражи PIN за наслове од узраста",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "Филмови и серије са овом узрасном ознаком или вишом прво траже PIN. Ознаке долазе са TMDB-а (Подешавања → API кључеви); за наслове без ознаке не пита.",
+  "Volume boost": "Појачање јачине звука",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "Гласније од највеће јачине телевизора, за тихе канале. Passthrough га прескаче; tunneling је обустављен док је укључено.",
+  "Night mode": "Ноћни режим",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Гласни делови тиши, а тих говор гласнији за касно гледање. Passthrough га прескаче.",
+  "Every sound track on HLS channels": "Сви звучни записи на HLS каналима",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "За канале уживо који показују један звучни запис док их други плејери показују више. Не док је укључено премотавање ТВ-а уживо."
 }

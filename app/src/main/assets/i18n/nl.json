@@ -1308,5 +1308,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "De meeste aanbieders geven het genre alleen per film. Dayi Player vraagt ze langzaam op de achtergrond op; bij een grote lijst kan dat uren duren. Genres verschijnen op de pagina Films zodra ze binnenkomen.",
 "Deleting…": "Verwijderen…",
 "Opening from the archive": "Openen uit het archief",
-"Watch from start": "Vanaf het begin kijken"
+"Watch from start": "Vanaf het begin kijken",
+  "Ask for the PIN for titles rated": "Pincode vragen voor titels vanaf",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "Films en series met deze leeftijdsgrens of hoger vragen eerst om de pincode. De classificaties komen van TMDB (Instellingen → API-sleutels); titels zonder classificatie worden niet gevraagd.",
+  "Volume boost": "Volumeversterking",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "Luider dan het maximum van de tv, voor stille zenders. Passthrough slaat dit over; tunneling is uitgeschakeld zolang het aan staat.",
+  "Night mode": "Nachtmodus",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Harde delen zachter en zachte spraak luider, voor laat kijken. Passthrough slaat dit over.",
+  "Every sound track on HLS channels": "Alle geluidssporen bij HLS-zenders",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Voor live zenders die één geluidsspoor tonen waar andere spelers er meer tonen. Niet als Live-tv terugspoelen aan staat."
 }

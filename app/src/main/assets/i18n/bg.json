@@ -1308,5 +1308,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Повечето доставчици дават жанра само филм по филм. Dayi Player ги изисква бавно във фонов режим, което при голям списък може да отнеме часове. Жанровете се появяват на страницата с филми, щом пристигнат.",
 "Deleting…": "Изтриване…",
 "Opening from the archive": "Отваряне от архива",
-"Watch from start": "Гледай от началото"
+"Watch from start": "Гледай от началото",
+  "Ask for the PIN for titles rated": "Искане на PIN за заглавия от възраст",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "Филми и сериали с тази възрастова оценка или по-висока първо искат PIN. Оценките идват от TMDB (Настройки → API ключове); за заглавия без оценка не се пита.",
+  "Volume boost": "Усилване на звука",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "По-силно от максимума на телевизора, за тихи канали. Passthrough го пропуска; докато е включено, tunneling е спрян.",
+  "Night mode": "Нощен режим",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Силните моменти по-тихо, а тихата реч по-силно за късно гледане. Passthrough го пропуска.",
+  "Every sound track on HLS channels": "Всички звукови писти в HLS каналите",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "За канали на живо, които показват една звукова писта, а други плейъри показват повече. Не работи при включено превъртане назад на живо."
 }

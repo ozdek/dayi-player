@@ -1307,5 +1307,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Dauguma tiekėjų žanrą pateikia tik kiekvienam filmui atskirai. Dayi Player lėtai jų prašo fone; dideliam sąrašui tai gali užtrukti kelias valandas. Žanrai filmų puslapyje atsiranda, kai tik gaunami.",
 "Deleting…": "Trinama…",
 "Opening from the archive": "Atidaroma iš archyvo",
-"Watch from start": "Žiūrėti nuo pradžios"
+"Watch from start": "Žiūrėti nuo pradžios",
+  "Ask for the PIN for titles rated": "Prašyti PIN pavadinimams nuo amžiaus",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "Filmai ir serialai su šiuo ar didesniu amžiaus cenzu pirmiausia prašo PIN. Įvertinimai gaunami iš TMDB (Nustatymai → API raktai); be įvertinimo PIN neprašoma.",
+  "Volume boost": "Garsumo stiprinimas",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "Garsiau nei televizoriaus maksimumas, tyliems kanalams. Passthrough jį praleidžia; kol įjungta, tunneling sustabdytas.",
+  "Night mode": "Nakties režimas",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Garsios vietos tylesnės, o tyli kalba garsesnė, žiūrint vėlai. Passthrough jį praleidžia.",
+  "Every sound track on HLS channels": "Visi garso takeliai HLS kanaluose",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Tiesioginiams kanalams, kurie rodo vieną garso takelį, nors kiti grotuvai rodo daugiau. Neveikia, kai įjungtas tiesioginės TV atsukimas."
 }
