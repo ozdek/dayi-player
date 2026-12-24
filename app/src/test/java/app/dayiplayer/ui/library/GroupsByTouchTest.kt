@@ -203,20 +203,18 @@ class GroupsByTouchTest {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
-    fun onATabletTheGroupsStayNarrow() {
+    fun aTabletHasTheMenuBesideTheGroups() {
         show(FormFactor.TABLET)
         shot("tablet-home")
         swipe("library_rows", 200)
         rule.waitUntil(5_000) { exists("library_drawer_2") }
-        assertFalse(exists("rail_settings")) // the bottom menu has these
-        val width = rule.onNodeWithTag("library_drawer").fetchSemanticsNode().size.width / rule.density.density
-        assertTrue("$width dp", width <= 280f)
+        assertTrue(exists("rail_settings"))
         shot("tablet-groups")
     }
 
     @Test
     @Config(qualifiers = "w600dp-h960dp-port-xhdpi")
-    fun anUprightTabletOpensTheGroupsToo() {
+    fun anUprightTabletHasRoomForBoth() {
         show(FormFactor.TABLET)
         swipe("library_rows", 200)
         rule.waitUntil(5_000) { exists("library_drawer_2") }

@@ -159,6 +159,10 @@ class BottomMenuTest {
     fun aTabletHeldSidewaysShowsTheGenresOnTheSeriesPage() {
         show(FormFactor.TABLET)
         aGenreOnTheSeriesPageShowsItsSeries("tablet")
+        rule.onNodeWithTag("library_groups").performClick() // the groups over it: as wide as anywhere, not most of the screen
+        rule.waitUntil(10_000) { exists("library_drawer") }
+        val width = rule.onNodeWithTag("library_drawer").fetchSemanticsNode().size.width / rule.density.density
+        assertTrue("$width dp", width <= 360f)
     }
 
     private fun hidden(s: AppSettings) = s.copy(showHome = false, menu = MenuSections(radar = false, radio = false, library = false, recordings = false))

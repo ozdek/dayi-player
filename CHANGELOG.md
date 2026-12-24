@@ -9,7 +9,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Film genres**: turn on Settings › Rewind, films and series › Collect film genres, and the Movies page gets genre buttons as Series has. Most providers give the genre only film by film, so Dayı Player asks for them slowly in the background; a big list can take hours.
 
 ### Fixed
-- **Narrower group list on phones and tablets**: on Movies and Series it now takes much less of the screen. Tablets no longer show the side menu next to it; the menu at the bottom has those.
+- **Group list no longer covers most of the screen**: on phones, and after picking a genre on tablets, the list of groups on Movies and Series is back to its normal width.
 - **“All” clears the genre**: on the Movies and Series lists, tapping All now drops the chosen genre and shows everything.
 
 ## 0.9.80 — 2026-12-23
