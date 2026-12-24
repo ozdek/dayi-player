@@ -226,8 +226,8 @@ class ReadmeScreenshots {
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_game_menu") }
         rule.waitForIdle()
         Remote.ok() // Follow Arsenal
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_mine_9001") }
-        rule.onNodeWithTag("sports_mine_9001").requestFocusOnNode()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_league_mine") } // a team is followed now
+        if (rule.onAllNodesWithTagExists("sports_mine_9001")) rule.onNodeWithTag("sports_mine_9001").requestFocusOnNode()
         Thread.sleep(1_500)
         shot("18-sports")
         Remote.back()
