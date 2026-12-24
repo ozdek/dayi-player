@@ -121,6 +121,14 @@ internal fun AudioPage() {
                 )
             }
         }
+        ValueRow(
+            t("Volume boost"), if (settings.playback.volumeBoostDb == 0) t("Off") else "+${settings.playback.volumeBoostDb} dB", "setting_volume_boost",
+            caption = t("Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on."),
+        ) { update { it.copy(playback = it.playback.copy(volumeBoostDb = app.dayiplayer.data.BOOST_STEPS.after(it.playback.volumeBoostDb))) } }
+        ToggleRow(
+            t("Night mode"), settings.playback.nightMode, { update { it.copy(playback = it.playback.copy(nightMode = !it.playback.nightMode)) } },
+            tag = "setting_night_mode", caption = t("Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it."),
+        )
         ToggleRow(t("Audio passthrough (Dolby, DTS)"), settings.audioPassthrough, { update { it.copy(audioPassthrough = !it.audioPassthrough) } }, tag = "setting_passthrough", caption = t("Surround sound goes to the TV, soundbar or receiver as it is, when it can take it. Turn off if one gives no sound: Tiviate then decodes it."))
         ValueRow(t("Audio sync"), app.dayiplayer.ui.player.audioSyncLabel(settings.audioOffsetMs), "setting_audio_sync") {
             update { it.copy(audioOffsetMs = listOf(0, 50, 100, 150, 200, 300, 400, 500, -500, -400, -300, -200, -150, -100, -50).after(it.audioOffsetMs)) }
@@ -275,8 +283,14 @@ internal fun AdvancedPage() {
         ToggleRow(t("Tunneled playback"), settings.tunneling, { update { it.copy(tunneling = !it.tunneling) } }, tag = "setting_tunneling")
         ToggleRow(t("Use TextureView for the video"), settings.videoTextureView, { update { it.copy(videoTextureView = !it.videoTextureView) } }, tag = "setting_texture_view", caption = t("Keeps the last picture on screen while switching (some TVs turn green without it); may cost HDR or overlays on others."))
         ToggleRow(
-            t("Sync DVB subtitles to the picture (beta)"), settings.syncDvbSubtitles, { update { it.copy(syncDvbSubtitles = !it.syncDvbSubtitles) } }, tag = "setting_sync_dvb_subs",
+            t("Sync DVB subtitles to the picture (beta)"), settings.playback.syncDvbSubtitles, { update { it.copy(playback = it.playback.copy(syncDvbSubtitles = !it.playback.syncDvbSubtitles)) } }, tag = "setting_sync_dvb_subs",
             caption = t("On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before."),
+        )
+        ToggleRow(
+            t("Every sound track on HLS channels"), settings.playback.hlsAllAudio,
+            { update { it.copy(playback = it.playback.copy(hlsAllAudio = !it.playback.hlsAllAudio)) } },
+            tag = "setting_hls_all_audio",
+            caption = t("For live channels that show one sound track where other players show more. Not while Rewind live TV is on."),
         )
         // Released builds have no libVLC: ExoPlayer is the only engine, so there is nothing to choose.
         if (app.dayiplayer.BuildConfig.VLC) {

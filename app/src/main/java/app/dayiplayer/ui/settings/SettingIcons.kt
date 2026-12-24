@@ -7,6 +7,9 @@ import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.rounded.Audiotrack
+import androidx.compose.material.icons.rounded.Nightlight
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.AltRoute
@@ -251,7 +254,10 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_highest_quality" to Icons.Rounded.HighQuality,
     "setting_black" to Icons.Rounded.Tonality,
     "setting_afr" to Icons.Rounded.SlowMotionVideo,
+    "setting_hls_all_audio" to Icons.Rounded.Audiotrack,
     "setting_surround" to Icons.Rounded.SurroundSound,
+    "setting_volume_boost" to Icons.AutoMirrored.Rounded.VolumeUp,
+    "setting_night_mode" to Icons.Rounded.Nightlight,
     "setting_passthrough" to Icons.Rounded.Speaker,
     "setting_audio_sync" to Icons.Rounded.AvTimer,
     "setting_live_rewind" to Icons.Rounded.FastRewind,

@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 208 rows, 141 of them it can change. */
+/** Every Settings row the assistant knows: 211 rows, 143 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -99,6 +99,8 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_audio_lang", "Audio language", "Audio", null, null),
     SettingInfo("setting_surround", "Prefer surround sound (5.1/7.1) when a channel has it", "Audio", null, null, Change.Switch({ it.preferSurround }, { s, v -> s.copy(preferSurround = v) })),
     SettingInfo("setting_stereo_upmix", "Upmix stereo to 5.1", "Audio", null, "Requires 5.1 PCM output. Passthrough skips the effect. Tunneling is suspended while upmix is on.", Change.Choice(choices(StereoUpmixMode.entries), { it.stereoUpmixMode.name }, { s, v -> s.copy(stereoUpmixMode = StereoUpmixMode.valueOf(v)) })),
+    SettingInfo("setting_volume_boost", "Volume boost", "Audio", null, "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on."),
+    SettingInfo("setting_night_mode", "Night mode", "Audio", null, "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.", Change.Switch({ it.playback.nightMode }, { s, v -> s.copy(playback = s.playback.copy(nightMode = v)) })),
     SettingInfo("setting_passthrough", "Audio passthrough (Dolby, DTS)", "Audio", null, "Surround sound goes to the TV, soundbar or receiver as it is, when it can take it. Turn off if one gives no sound: Tiviate then decodes it.", Change.Switch({ it.audioPassthrough }, { s, v -> s.copy(audioPassthrough = v) })),
     SettingInfo("setting_audio_sync", "Audio sync", "Audio", null, null, Change.Choice(listOf("0", "50", "100", "150", "200", "300", "400", "500", "-500", "-400", "-300", "-200", "-150", "-100", "-50").map { it to it }, { it.audioOffsetMs.toString() }, { s, v -> s.copy(audioOffsetMs = v.toInt()) })),
     SettingInfo("setting_subs_all", "Subtitles on", "Subtitles", null, null, Change.Switch({ it.subtitlesForAll }, { s, v -> s.copy(subtitlesForAll = v) })),
@@ -125,7 +127,8 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_software_audio", "Prefer software audio decoder", "Advanced", null, "Turn on if a channel plays without sound or the sound stutters.", Change.Switch({ it.preferSoftwareAudio }, { s, v -> s.copy(preferSoftwareAudio = v) })),
     SettingInfo("setting_tunneling", "Tunneled playback", "Advanced", null, null, Change.Switch({ it.tunneling }, { s, v -> s.copy(tunneling = v) })),
     SettingInfo("setting_texture_view", "Use TextureView for the video", "Advanced", null, "Keeps the last picture on screen while switching (some TVs turn green without it); may cost HDR or overlays on others.", Change.Switch({ it.videoTextureView }, { s, v -> s.copy(videoTextureView = v) })),
-    SettingInfo("setting_sync_dvb_subs", "Sync DVB subtitles to the picture (beta)", "Advanced", null, "On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before.", Change.Switch({ it.syncDvbSubtitles }, { s, v -> s.copy(syncDvbSubtitles = v) })),
+    SettingInfo("setting_sync_dvb_subs", "Sync DVB subtitles to the picture (beta)", "Advanced", null, "On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before.", Change.Switch({ it.playback.syncDvbSubtitles }, { s, v -> s.copy(playback = s.playback.copy(syncDvbSubtitles = v)) })),
+    SettingInfo("setting_hls_all_audio", "Every sound track on HLS channels", "Advanced", null, "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.", Change.Switch({ it.playback.hlsAllAudio }, { s, v -> s.copy(playback = s.playback.copy(hlsAllAudio = v)) })),
     SettingInfo("setting_player_engine", "Player engine", "Advanced", null, null, Change.Choice(choices(PlayerEngineChoice.entries), { it.playerEngine.name }, { s, v -> s.copy(playerEngine = PlayerEngineChoice.valueOf(v)) })),
     SettingInfo("setting_touch_gestures", "Brightness and volume gestures", "Phone", null, "Phones and tablets: swipe up/down in the left quarter of the screen to change brightness and in the right quarter for volume; the middle of the screen still changes channels.", Change.Switch({ it.touchSideGestures }, { s, v -> s.copy(touchSideGestures = v) })),
     SettingInfo("setting_follow_tilt", "Turn with the device, even with auto-rotate off", "Phone", null, "Sideways goes fullscreen and upright brings back the list and the TV guide, whatever the rotation lock says.", Change.Switch({ it.followTilt }, { s, v -> s.copy(followTilt = v) })),
