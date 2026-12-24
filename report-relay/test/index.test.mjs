@@ -9,6 +9,7 @@ test("a report needs a kind, a version and a log", () => {
   assert.equal(problem({ ...good, kind: "ad" }), "unknown kind");
   assert.equal(problem({ ...good, kind: "problem" }), null); // noticed by Dayi Player itself
   assert.equal(problem({ ...good, version: "x" }), "no version");
+  assert.equal(problem({ ...good, version: "0.9.82.4" }), null); // a small release has four numbers
   assert.equal(problem({ ...good, log: "" }), "no log");
   assert.equal(problem({ ...good, note: 5 }), "bad note");
   assert.equal(problem(null), "not a report");
@@ -88,6 +89,11 @@ test("a ping is counted once a day per install, and only a hash of its number is
   assert.ok([...env.STATS.map.keys()].every((k) => !k.includes(id)));
   assert.deepEqual(await countDay(env, "2026-12-15"), { total: 2, versions: { "0.9.36": 1, "0.9.35": 1 } });
   assert.deepEqual(await countDay(env, "2026-12-14"), { total: 0, versions: {} });
+});
+
+test("a ping from a small release (four numbers) is counted", async () => {
+  const env = { STATS: fakeKv() };
+  assert.equal(await recordPing(env, { id: "0b9f6a52-6a1e-4c3a-9d55-2d1d0a7a1111", version: "0.9.82.4" }), null);
 });
 
 test("a bad ping is refused", async () => {
