@@ -201,4 +201,13 @@ class EspnJsonTest {
         assertEquals("across the US clock change", listOf("20260306", "20260307", "20260308", "20260309"), days("Europe/London", "2026-03-07", "2026-03-10"))
         assertEquals(emptyList<String>(), EspnDays.covering(1_000L, 1_000L))
     }
+
+    @Test
+    fun aLeaguesTeamListGivesEveryWayItsNamesAreWritten() {
+        val json = """{"sports":[{"leagues":[{"teams":[
+            {"team":{"id":"436","displayName":"Fenerbahçe","shortDisplayName":"Fener","location":"Fenerbahçe","abbreviation":"FEN","logos":[]}},
+            {"team":{"id":"1","displayName":""}}]}]}]}"""
+        assertEquals(listOf(Team("436", "Fenerbahçe", listOf("Fener", "FEN"))), EspnJson.teams(Buffer().writeUtf8(json)))
+        assertThrows(IOException::class.java) { EspnJson.teams(Buffer().writeUtf8("<html>")) }
+    }
 }

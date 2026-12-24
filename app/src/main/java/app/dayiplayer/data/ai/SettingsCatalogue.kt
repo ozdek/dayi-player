@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 218 rows, 143 of them it can change. */
+/** Every Settings row the assistant knows: 219 rows, 143 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -84,6 +84,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_goal_alerts", "Goal alerts for my teams", "Sports", null, "While Dayı Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen.", Change.Switch({ it.goalAlerts }, { s, v -> s.copy(goalAlerts = v) })),
     SettingInfo("setting_sports_preview", "Preview a game while choosing", "Sports", null, "Resting on a live game for a moment plays its channel beside the scores.", Change.Switch({ it.sports.preview }, { s, v -> s.copy(sports = s.sports.copy(preview = v)) })),
     SettingInfo("setting_league_order", "Order of the leagues", "Sports", "Leagues", "Leagues with a game on now still come first."),
+    SettingInfo("setting_find_team", "Find a team", "Sports", "Teams you follow", "Search by name or browse a league, to follow a team or stop."),
     SettingInfo("setting_highest_quality", "Always highest quality", "Player", null, "Off: automatic — the quality follows your connection.", Change.Switch({ it.highestQuality }, { s, v -> s.copy(highestQuality = v) })),
     SettingInfo("setting_buffer", "Buffer size", "Player", null, "A bigger buffer helps if channels often pause to load; a smaller one changes channels faster on a good connection."),
     SettingInfo("setting_stuck_restart", "Restart a channel stuck loading after", "Player", null, null, Change.Choice(listOf("5", "10", "15", "20", "30").map { it to it }, { it.stuckRestartSec.toString() }, { s, v -> s.copy(stuckRestartSec = v.toInt()) })),

@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.dayiplayer.core.match.Seen
 import app.dayiplayer.core.sports.GameState
+import app.dayiplayer.core.sports.Leagues
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.EpgOrigin
 import app.dayiplayer.data.db.EpgSourceEntity
@@ -267,7 +268,55 @@ class SportsScoresTest {
     private fun tournament(id: String, from: Long, state: String = "pre") =
         """{"id":"$id","date":"${iso(from)}","endDate":"${iso(from + 6 * 24 * HOUR)}","name":"ATP Finals","status":{"type":{"state":"$state"}}}"""
 
-    private suspend fun scoresOn(vararg leagues: String) = store.update { it.copy(sportsScores = true, sportsLeagues = leagues.toSet()) }
+@Test
+    fun aLeaguesTeamsAreAskedOnceAndFollowedFromTheList() = runBlocking {
+        answers["soccer/tur.1/teams|null"] = { MockResponse().setBody(teamList("436" to "Fenerbahçe", "432" to "Galatasaray")) }
+        val league = Leagues.byId("soccer/tur.1")!!
+        assertNull("off: nothing is asked", scores.teams(league))
+        assertEquals(0, server.requestCount)
+
+        scoresOn("soccer/tur.1")
+        val teams = scores.teams(league)!!
+        assertEquals(listOf("Fenerbahçe", "Galatasaray"), teams.map { it.team.name })
+        scores.teams(league)
+        assertEquals("kept once had", 1, server.requestCount)
+        assertEquals(listOf("Fenerbahçe"), teams.filter { it.matches("fenerbahce") }.map { it.team.name })
+        assertFalse(teams.first().matches(" "))
+
+        val club = teams.first().team
+        assertTrue(scores.toggleFollow(club))
+        assertEquals(setOf("soccer/tur.1\u001F436\u001FFenerbahçe"), store.settings.first().sportsTeams)
+        // The same club picked from a European list stops it.
+        assertFalse(scores.toggleFollow(club.copy(league = "soccer/uefa.europa")))
+        assertEquals(emptySet<String>(), store.settings.first().sportsTeams)
+    }
+
+    @Test
+    fun aTeamListThatFailsIsAskedAgain() = runBlocking {
+        scoresOn("soccer/tur.1")
+        answers["soccer/tur.1/teams|null"] = { MockResponse().setResponseCode(500) }
+        val league = Leagues.byId("soccer/tur.1")!!
+        assertNull(scores.teams(league))
+        answers.remove("soccer/tur.1/teams|null")
+        answers["soccer/tur.1/teams|null"] = { MockResponse().setBody(teamList("432" to "Galatasaray")) }
+        assertEquals(listOf("Galatasaray"), scores.teams(league)!!.map { it.team.name })
+    }
+
+    @Test
+    fun aClubsOwnLeagueIsSearchedBeforeItsCupsAndEurope() {
+        val ids = SportsScores.teamLeagues(AppSettings(), "GB").map { it.id }
+        val firstCup = ids.indexOfFirst { it.startsWith("soccer/") && !it.last().isDigit() }
+        assertTrue(ids.indexOf("soccer/tur.1") < firstCup)
+        assertEquals("the picked ones lead", "soccer/eng.1", ids.first())
+        assertFalse("college only when picked", "football/college-football" in ids)
+        assertFalse("racing/f1" in ids)
+        assertFalse("no team list at ESPN", ids.any { it.startsWith("cricket/") })
+    }
+
+    private fun teamList(vararg teams: Pair<String, String>) =
+        """{"sports":[{"leagues":[{"teams":[${teams.joinToString(",") { """{"team":{"id":"${it.first}","displayName":"${it.second}"}}""" }}]}]}]}"""
+
+        private suspend fun scoresOn(vararg leagues: String) = store.update { it.copy(sportsScores = true, sportsLeagues = leagues.toSet()) }
 
     private suspend fun playlist(): Pair<Long, Long> =
         db.playlists().insert(PlaylistEntity(name = "P", type = PlaylistType.M3U_URL, url = "u")) to
