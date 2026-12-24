@@ -3,7 +3,7 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.82.2 — 2026-12-24
 
 - Preferred languages 1, 2 and 3 for sound (Settings → Audio) and for subtitles (Settings → Subtitles). In films and series the information over the picture and the Audio and Subtitles lists show only those languages; the others are one step away under “All audio tracks” and “All subtitles”.
 - **Follow a team by searching for it.** Settings > Content > Sports has a new "Find a team" row: type a team's name or browse a league, and press OK to follow it or stop. It no longer has to be playing today.
