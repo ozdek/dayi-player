@@ -135,6 +135,7 @@ class ReadmeScreenshots {
         assumeTrue(InstrumentationRegistry.getArguments().getString("screenshots") == "true")
         assumeTrue(InstrumentationRegistry.getArguments().getString("phone") != "true")
         xtreamLibrary()
+        runBlocking { graph.settings.update { it.copy(libraryTogether = true) } } // one page with Movies and Series tabs
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(15_000) { graph.player.engine.state.value.isPlaying }
         rule.waitForIdle()
