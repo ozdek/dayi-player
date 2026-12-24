@@ -305,6 +305,8 @@ class Media3Engine(
                         app.dayiplayer.data.EventLog.note("Player", "Started in ${"%.1f".format(Locale.US, (SystemClock.elapsedRealtime() - startedAtMs) / 1000.0)} s")
                         val film = player.isCurrentMediaItemSeekable && !player.isCurrentMediaItemLive && player.duration != C.TIME_UNSET
                         request = it.copy(played = true, film = film)
+                        // A link from a few minutes ago isn't judged yet (archiveIgnored), so it proves nothing about its form.
+                        archiveSpan?.let { span -> if (System.currentTimeMillis() - span.first - archiveOffsetMs >= 10 * 60_000) onArchivePlayed?.invoke(it.originalUrl) }
                         if (it.url.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://")) app.dayiplayer.data.stalker.StalkerLinks.played(it.url)
                     }
                 }
@@ -1016,8 +1018,14 @@ class Media3Engine(
      */
     @Volatile var archiveFrom: ((startMs: Long) -> List<String>)? = null
 
-    /** How far into the programme the archive link playing starts (it was reopened there). */
+    /** How far into the programme the archive link playing starts (it was reopened there, or asked for from there). */
     private var archiveOffsetMs = 0L
+
+    /** The link just handed to [play] starts this far into the programme (rewinding out of live TV). */
+    fun startArchiveAt(offsetMs: Long) { archiveOffsetMs = offsetMs }
+
+    /** An archive link started playing: the link as the caller listed it. */
+    var onArchivePlayed: ((url: String) -> Unit)? = null
 
     /** The archive playing can't seek (its timeline says so): jumps and reconnects reopen it at the place. */
     private var archiveUnseekable = false
@@ -1117,8 +1125,9 @@ class Media3Engine(
         request = r.copy(archiveChecked = true)
         val now = System.currentTimeMillis()
         val form = app.dayiplayer.data.Logs.archiveForm(r.url)
-        val list = archiveListNote(window.isLive, window.durationMs, window.windowStartTimeMs, span.first, now)
-        if (!archiveIgnored(r.url, archiveLive, window.isLive, window.durationMs, window.windowStartTimeMs, span.first, span.second, now)) {
+        val from = span.first + archiveOffsetMs // where this link starts: later than the programme after a rewind out of live TV
+        val list = archiveListNote(window.isLive, window.durationMs, window.windowStartTimeMs, from, now)
+        if (!archiveIgnored(r.url, archiveLive, window.isLive, window.durationMs, window.windowStartTimeMs, from, span.second, now)) {
             app.dayiplayer.data.EventLog.note("Player", "$form: playing as the archive ($list)")
             return
         }
@@ -1186,7 +1195,13 @@ class Media3Engine(
         // GitHub #105 (RWKomov): something sends an archive back to its start seconds after a jump; the report names the caller.
         val caller = if (target < 1_000 && info.positionMs > 10_000) " from " + Throwable().stackTrace.drop(1).take(4).joinToString(" < ") { "${it.className}.${it.methodName}:${it.lineNumber}" } else ""
         if (archiveSpan != null) app.dayiplayer.data.EventLog.note("Player", "Archive seek ${info.positionMs / 1000}s → ${target / 1000}s of ${info.durationMs / 1000}s$caller")
-        if (archiveSpan != null && (archiveUnseekable || archiveGrowing) && archiveFrom != null && request != null) {
+        // The archive of a programme still on air has nothing past now: a jump there goes back to the channel live.
+        val span = archiveSpan
+        if (span != null) {
+            val now = System.currentTimeMillis()
+            if (span.second > now && target > info.positionMs && target >= now - span.first - LIVE_EDGE_MS && onEnded?.invoke() == true) return
+        }
+        if (archiveSpan != null && (archiveUnseekable || archiveGrowing || archiveOffsetMs > 0) && archiveFrom != null && request != null) {
             // A growing list: within what it holds, an ordinary seek (its window counts from where it now starts).
             val w = player.currentTimeline.takeUnless { it.isEmpty }?.getWindow(player.currentMediaItemIndex, androidx.media3.common.Timeline.Window())
             val held = w?.takeIf { !it.isPlaceholder && it.durationMs != C.TIME_UNSET }?.let { it.positionInFirstPeriodMs.coerceAtLeast(0) to it.durationMs }
@@ -1602,7 +1617,8 @@ internal fun archiveIgnored(
     // A recording much shorter than the programme: live TV only when Dayi Player sealed the list (a playseek link,
     // SealCatchupInterceptor); any other short recording is a short archive and plays.
     val sealed = formUrl.substringBefore('?').endsWith(".m3u8", ignoreCase = true) && Regex("""[?&]playseek=""").containsMatchIn(formUrl)
-    return sealed && windowMs < (programmeEndMs - programmeStartMs) / 4
+    // A programme still on air has only been recorded up to now.
+    return sealed && windowMs < (minOf(programmeEndMs, nowMs) - programmeStartMs) / 4
 }
 
 /** For the log (D#99): what the archive link answered, "live-style list, 1 min, starts 4 min ago (the programme 277 min ago)". */

@@ -192,4 +192,23 @@ class CatchupTest {
         assertEquals("a pattern that isn't one is left as written", "http://cdn/a?x=\${(b)not-a-pattern-q}",
             Catchup.urls("default", "http://cdn/a?x=\${(b)not-a-pattern-q}", "http://cdn/live", start, end, now, local = china).single())
     }
+
+    /** Live TV into the archive: only the programme on air, on a channel with an archive, still within its days. */
+    @Test
+    fun theProgrammeOnAirCanBeWatchedFromItsStart() {
+        val on = start + 10 * 60_000
+        assertTrue(Catchup.onAir("default", "http://cdn/a?s={utc}", 1, start, end, on))
+        assertFalse("over", Catchup.onAir("default", "http://cdn/a?s={utc}", 1, start, end, end))
+        assertFalse("not begun", Catchup.onAir("default", "http://cdn/a?s={utc}", 1, start, end, start))
+        assertFalse("no archive", Catchup.onAir(null, null, null, start, end, on))
+        assertFalse("began before the archive does", Catchup.onAir("default", "http://cdn/a?s={utc}", 1, on - 2 * 86_400_000L, end, on))
+    }
+
+    @Test
+    fun theFormThatWorkedLastIsTriedFirst() {
+        val links = listOf("a", "b", "c")
+        assertEquals(listOf("c", "a", "b"), Catchup.preferred(links, 2))
+        assertEquals(links, Catchup.preferred(links, 0))
+        assertEquals("fewer forms than before", links, Catchup.preferred(links, 3))
+    }
 }

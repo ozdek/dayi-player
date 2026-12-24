@@ -81,6 +81,47 @@ class PlayerController(
     val catchup: StateFlow<CatchupPlay?> = _catchup
     private var catchupUserAgent: String? = null
 
+    /** Live TV to the archive, or back, before the new picture has arrived: the screens say what is opening. */
+    data class ArchiveSwitch(
+        val id: Int, val toLive: Boolean, val title: String?, val startMs: Long, val stopMs: Long,
+        /** The picture that was on screen, held until the new one arrives (some decoders go black in between). */
+        val frame: android.graphics.Bitmap? = null,
+    )
+    private val _switching = MutableStateFlow<ArchiveSwitch?>(null)
+    val switching: StateFlow<ArchiveSwitch?> = _switching
+    private var switchId = 0
+    private var switchJob: Job? = null
+    /** Set by the video surface: copies the picture on screen. */
+    var frameGrabber: (((android.graphics.Bitmap) -> Unit) -> Unit)? = null
+
+    /** Before the player is given the new link: the picture still on screen is the one to hold. */
+    private fun beginSwitch(toLive: Boolean, title: String?, startMs: Long, stopMs: Long) {
+        endSwitch()
+        val id = switchId
+        _switching.value = ArchiveSwitch(id, toLive, title, startMs, stopMs)
+        val on = engineOrNull?.state?.value ?: return
+        if (settings.blackOnSwitch || !(on.isPlaying || on.isPaused)) return
+        frameGrabber?.invoke { picture -> if (switchId == id) _switching.value = _switching.value?.copy(frame = picture) }
+    }
+
+    /** After the player was given the new link: the card and the held picture go once it plays (or gives up). */
+    private fun watchSwitch() {
+        val id = switchId
+        switchJob = scope.launch {
+            kotlinx.coroutines.withTimeoutOrNull(SWITCH_MAX_MS) { engine.state.first { it.isPlaying || it.error != null } }
+            if (switchId == id) _switching.value = null
+        }
+    }
+
+    private fun endSwitch() {
+        switchId++
+        switchJob?.cancel()
+        _switching.value = null
+    }
+
+    /** Which of a playlist's archive link forms played last time (by its place in the list), so it is tried first. */
+    private val archiveForms by lazy { context.getSharedPreferences("archive_forms", Context.MODE_PRIVATE) }
+
     /** A film or episode is playing (Movies & Series); live channels are off meanwhile. */
     @Volatile private var vodActive = false
     /** The film or episode reached its end. */
@@ -93,6 +134,7 @@ class PlayerController(
         historyJob?.cancel()
         _current.value = null
         _catchup.value = null
+        endSwitch()
         engineOrNull?.archiveSpan = null
         _playingFrom.value = null
         vodActive = true
@@ -198,6 +240,8 @@ class PlayerController(
         if (already && engine.state.value.error == null && (engine.state.value.channelKey == channel.stableKey || _playingFrom.value != null)) return
         _current.value?.takeIf { it.stableKey != channel.stableKey }?.let { _previous.value = it }
         _current.value = channel
+        val archived = _catchup.value
+        if (archived != null && already) beginSwitch(toLive = true, archived.title, archived.startMs, archived.stopMs) else endSwitch()
         _catchup.value = null
         engineOrNull?.archiveSpan = null
         vodActive = false
@@ -207,6 +251,7 @@ class PlayerController(
         }
         val copy = movedTo[channel.id]?.takeIf { settings.failoverToOtherPlaylists && allowed(it.channel) }
         if (copy != null) playCopy(copy) else playOwn(channel, playlistUserAgent)
+        if (_switching.value != null) watchSwitch()
         scope.launch { settingsStore.update { it.copy(lastChannelKey = channel.stableKey, lastChannelPlaylistId = channel.playlistId) } }
         trackHistory(channel)
         followRow(channel)
@@ -328,38 +373,66 @@ class PlayerController(
      * Plays a programme that already aired from the channel's archive. False when the channel has no
      * archive for it (the caller then plays the channel live).
      */
-    fun playCatchup(channel: ChannelEntity, playlist: PlaylistEntity?, title: String?, startMs: Long, stopMs: Long): Boolean {
+    fun playCatchup(channel: ChannelEntity, playlist: PlaylistEntity?, title: String?, startMs: Long, stopMs: Long, fromMs: Long = startMs): Boolean {
         if (!foreground) return false
         val now = System.currentTimeMillis()
         val type = Catchup.effectiveType(channel.catchupType, channel.catchupSource, settings.catchupGuess)
-        if (!Catchup.available(type, channel.catchupSource, channel.catchupDays, startMs, stopMs, now)) return false
-        if (needsPin(channel) { playCatchup(channel, playlist, title, startMs, stopMs) }) return true
+        if (!Catchup.available(type, channel.catchupSource, channel.catchupDays, startMs, stopMs, now) &&
+            !Catchup.onAir(type, channel.catchupSource, channel.catchupDays, startMs, stopMs, now)
+        ) return false
+        if (needsPin(channel) { playCatchup(channel, playlist, title, startMs, stopMs, fromMs) }) return true
+        val linkStart = fromMs.coerceIn(startMs, maxOf(startMs, minOf(stopMs, now)))
         // java.util time zones: Android 7 boxes have no java.time (GitHub #55: archive playback closed Dayi Player there).
         val serverZone = Catchup.zone(playlist?.serverTimezone)
-        val urls = Catchup.urls(type, channel.catchupSource, channel.streamUrl, startMs, stopMs, now, serverZone ?: Catchup.UTC, local = serverZone ?: java.util.TimeZone.getDefault())
+        val listed = Catchup.urls(type, channel.catchupSource, channel.streamUrl, linkStart, stopMs, now, serverZone ?: Catchup.UTC, local = serverZone ?: java.util.TimeZone.getDefault())
             .ifEmpty { return false }
+        val formKey = "${channel.playlistId}|$type|${listed.size}"
+        val form = archiveForms.getInt(formKey, 0)
+        val urls = Catchup.preferred(listed, form)
         app.dayiplayer.data.EventLog.note(
             "Archive", "${channel.name}: type ${type ?: "none"}, ${(stopMs - startMs) / 60_000} min, ${(now - startMs) / 60_000} min ago; " +
                 urls.joinToString { app.dayiplayer.data.Logs.archiveForm(it) },
         )
         _current.value?.takeIf { it.stableKey != channel.stableKey }?.let { _previous.value = it }
         _current.value = channel
+        // Only out of live TV: from one archived programme to the next there is nothing new to say.
+        if (_catchup.value == null) beginSwitch(toLive = false, title, startMs, stopMs) else endSwitch()
         _catchup.value = CatchupPlay(title, startMs, stopMs)
         // The bar measures the programme the guide announced, not the window the provider served.
         engine.archiveSpan = startMs to stopMs
         engine.archiveLive = channel.streamUrl
         engine.archiveFrom = { from ->
-            Catchup.urls(type, channel.catchupSource, channel.streamUrl, from, stopMs, System.currentTimeMillis(), serverZone ?: Catchup.UTC, local = serverZone ?: java.util.TimeZone.getDefault())
+            // The same order as the list playing: the engine picks a form by its place in it.
+            Catchup.preferred(Catchup.urls(type, channel.catchupSource, channel.streamUrl, from, stopMs, System.currentTimeMillis(), serverZone ?: Catchup.UTC, local = serverZone ?: java.util.TimeZone.getDefault()), form)
+        }
+        engine.onArchivePlayed = { url ->
+            val at = listed.indexOf(url)
+            if (at >= 0) archiveForms.edit().putInt(formKey, at).apply()
         }
         _playingFrom.value = null
         vodActive = false
         catchupUserAgent = playlist?.userAgent
         engine.play(
-            urls.first(), headers(channel), userAgent(channel, playlist?.userAgent), "${channel.stableKey}@$startMs",
+            urls.first(), headers(channel), userAgent(channel, playlist?.userAgent), "${channel.stableKey}@$linkStart",
             drm = DrmSupport.of(channel), alternatives = urls.drop(1),
         )
+        engine.startArchiveAt(linkStart - startMs)
+        if (_switching.value != null) watchSwitch()
         followRow(channel)
         return true
+    }
+
+    /** Whether the programme on air can be watched from its start, or gone back into. */
+    fun canGoBack(channel: ChannelEntity, startMs: Long, stopMs: Long): Boolean = Catchup.onAir(
+        Catchup.effectiveType(channel.catchupType, channel.catchupSource, settings.catchupGuess), channel.catchupSource, channel.catchupDays, startMs, stopMs, System.currentTimeMillis(),
+    )
+
+    /** The rewind key on live TV: into the archive of the programme on air, at least a minute back. */
+    fun rewindFromLive(channel: ChannelEntity, playlist: PlaylistEntity?, title: String?, startMs: Long, stopMs: Long, backMs: Long): Boolean {
+        if (!canGoBack(channel, startMs, stopMs)) return false
+        // Whole minutes: some archive links name no seconds.
+        val from = (System.currentTimeMillis() - maxOf(backMs, 60_000L)) / 60_000 * 60_000
+        return playCatchup(channel, playlist, title, startMs, stopMs, fromMs = from)
     }
 
     /** Short messages for the viewer (English, translated where shown). */
@@ -477,6 +550,7 @@ class PlayerController(
         engineOrNull?.stop()
         _current.value = null
         _catchup.value = null
+        endSwitch()
         engineOrNull?.archiveSpan = null
         _playingFrom.value = null
     }
@@ -514,5 +588,7 @@ class PlayerController(
     companion object {
         /** Other playlists tried per tune, at most. */
         private const val MAX_COPIES = 3
+        /** The card and the held picture never outstay this, whatever the stream does. */
+        private const val SWITCH_MAX_MS = 30_000L
     }
 }

@@ -32,6 +32,14 @@ object Catchup {
     fun supported(type: String?, source: String?): Boolean =
         type?.trim()?.lowercase() in setOf("xc", "shift", "flussonic", "flussonic-hls", "flussonic-ts", "fs", "auto", STALKER) || !source.isNullOrBlank()
 
+    /** A programme still on air whose start the archive already reaches: it can be watched from there ("Watch from start"). */
+    fun onAir(type: String?, source: String?, days: Int?, startMs: Long, stopMs: Long, nowMs: Long): Boolean =
+        supported(type, source) && startMs < nowMs && stopMs > nowMs && startMs >= nowMs - (days ?: DEFAULT_DAYS) * 86_400_000L
+
+    /** [links] with the one at [index] (the form that worked last time) first; the others keep their order as fallbacks. */
+    fun preferred(links: List<String>, index: Int): List<String> =
+        if (index <= 0 || index >= links.size) links else listOf(links[index]) + links.filterIndexed { i, _ -> i != index }
+
     /**
      * The archive links for the programme from [startMs] to [endMs], best first (empty when the channel has
      * none): the player tries the next one when a link doesn't open.

@@ -8,6 +8,15 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
@@ -118,6 +127,23 @@ fun VideoHost(engine: PlaybackEngine) {
             textureView = settings.videoTextureView,
             fixedSize = !settings.compatVideo,
         )
+        // Between live TV and the archive the last picture stays where it was.
+        val switching by LocalGraph.current.player.switching.collectAsStateWithLifecycle()
+        switching?.frame?.takeIf { playback.error == null }?.let { picture ->
+            BoxWithConstraints(
+                Modifier
+                    .offset { IntOffset(b.left.roundToInt(), b.top.roundToInt()) }
+                    .size(with(density) { b.width.toDp() }, with(density) { b.height.toDp() })
+                    .clipToBounds().testTag("video_held_frame"),
+                contentAlignment = Alignment.Center,
+            ) {
+                val frame = videoFrame(spec.mode, spec.zoomPercent, constraints.maxWidth, constraints.maxHeight, video.width, video.height)
+                Image(
+                    picture.asImageBitmap(), null, Modifier.requiredSize(with(density) { DpSize(frame.width.toDp(), frame.height.toDp()) }),
+                    contentScale = ContentScale.FillBounds,
+                )
+            }
+        }
     }
 }
 
