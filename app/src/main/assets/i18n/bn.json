@@ -620,7 +620,6 @@
 "No longer following %s": "%s-কে আর ফলো করছেন না",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "এই মুহূর্তে আপনার টিভি গাইডে কোনো খেলা নেই। গাইডে ম্যাচ থাকলে সেগুলি এখানে দেখা যাবে।",
 "None of your channels lists this game yet": "আপনার কোনো চ্যানেলে এখনও এই ম্যাচটি নেই",
-"None yet: in Sports, hold OK on a game to follow a team.": "এখনও নেই: দল ফলো করতে স্পোর্টস-এ কোনো ম্যাচে OK চেপে ধরুন।",
 "Not on your channels": "আপনার চ্যানেলে নেই",
 "Play from another playlist when a channel can't play": "চ্যানেল চালানো না গেলে অন্য প্লেলিস্ট থেকে চালান",
 "Playing from %s": "%s থেকে চলছে",
@@ -1326,5 +1325,13 @@
   "Save to Downloads": "ডাউনলোডে সেভ করুন",
   "Saved in %s": "%s-এ সেভ হয়েছে",
   "Saving…": "সেভ হচ্ছে…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "অনুষ্ঠানের বিবরণ এবং সিরিজের অভিনেতা, পরিচালক ও কাহিনি। খুব বড় গাইডে ধীর।"
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "অনুষ্ঠানের বিবরণ এবং সিরিজের অভিনেতা, পরিচালক ও কাহিনি। খুব বড় গাইডে ধীর।",
+  "Find a team": "দল খুঁজুন",
+  "Search by name or browse a league, to follow a team or stop.": "নাম দিয়ে খুঁজুন বা কোনো লিগ দেখুন, দল অনুসরণ করতে বা বন্ধ করতে।",
+  "None yet: find a team above, or hold OK on a game in Sports.": "এখনও নেই: উপরে দল খুঁজুন, অথবা স্পোর্টসে কোনো খেলার উপর OK চেপে ধরুন।",
+  "OK follows a team, OK again stops.": "OK দল অনুসরণ করে, আবার OK বন্ধ করে।",
+  "Team name": "দলের নাম",
+  "The teams couldn't be loaded. Check the internet connection.": "দলগুলো লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।",
+  "No team found.": "কোনো দল পাওয়া যায়নি।",
+  "Type more of the name to narrow the list.": "তালিকা ছোট করতে নামের আরও অংশ লিখুন।"
 }

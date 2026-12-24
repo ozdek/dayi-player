@@ -620,7 +620,6 @@
 "No longer following %s": "%s-നെ ഇനി പിന്തുടരുന്നില്ല",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "നിങ്ങളുടെ ടിവി ഗൈഡിൽ ഇപ്പോൾ സ്പോർട്സ് ഒന്നുമില്ല. ഗൈഡിൽ മത്സരങ്ങൾ ലിസ്റ്റ് ചെയ്യുമ്പോൾ അവ ഇവിടെ കാണിക്കും.",
 "None of your channels lists this game yet": "നിങ്ങളുടെ ചാനലുകളിലൊന്നും ഇതുവരെ ഈ മത്സരം ലിസ്റ്റ് ചെയ്തിട്ടില്ല",
-"None yet: in Sports, hold OK on a game to follow a team.": "ഇതുവരെ ഒന്നുമില്ല: ഒരു ടീമിനെ പിന്തുടരാൻ, സ്പോർട്സിൽ ഒരു മത്സരത്തിൽ OK അമർത്തിപ്പിടിക്കുക.",
 "Not on your channels": "നിങ്ങളുടെ ചാനലുകളിൽ ഇല്ല",
 "Play from another playlist when a channel can't play": "ഒരു ചാനൽ പ്ലേ ചെയ്യാനാകാത്തപ്പോൾ മറ്റൊരു പ്ലേലിസ്റ്റിൽ നിന്ന് പ്ലേ ചെയ്യുക",
 "Playing from %s": "%s-ൽ നിന്ന് പ്ലേ ചെയ്യുന്നു",
@@ -1326,5 +1325,13 @@
   "Save to Downloads": "ഡൗൺലോഡുകളിൽ സേവ് ചെയ്യുക",
   "Saved in %s": "%s-ൽ സേവ് ചെയ്തു",
   "Saving…": "സേവ് ചെയ്യുന്നു…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "പരിപാടികളുടെ വിവരണങ്ങളും സീരീസുകളുടെ അഭിനേതാക്കളും സംവിധായകനും കഥയും. വളരെ വലിയ ഗൈഡുകളിൽ വേഗം കുറയും."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "പരിപാടികളുടെ വിവരണങ്ങളും സീരീസുകളുടെ അഭിനേതാക്കളും സംവിധായകനും കഥയും. വളരെ വലിയ ഗൈഡുകളിൽ വേഗം കുറയും.",
+  "Find a team": "ടീം കണ്ടെത്തുക",
+  "Search by name or browse a league, to follow a team or stop.": "ഒരു ടീമിനെ പിന്തുടരാനോ നിർത്താനോ പേര് ഉപയോഗിച്ച് തിരയുക അല്ലെങ്കിൽ ലീഗ് നോക്കുക.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "ഇതുവരെ ഒന്നുമില്ല: മുകളിൽ ടീം തിരയുക, അല്ലെങ്കിൽ സ്പോർട്സിൽ ഒരു കളിയിൽ OK അമർത്തിപ്പിടിക്കുക.",
+  "OK follows a team, OK again stops.": "OK ടീമിനെ പിന്തുടരും, വീണ്ടും OK നിർത്തും.",
+  "Team name": "ടീമിന്റെ പേര്",
+  "The teams couldn't be loaded. Check the internet connection.": "ടീമുകൾ ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.",
+  "No team found.": "ടീമൊന്നും കണ്ടെത്തിയില്ല.",
+  "Type more of the name to narrow the list.": "പട്ടിക ചുരുക്കാൻ പേരിന്റെ കൂടുതൽ ഭാഗം ടൈപ്പ് ചെയ്യുക."
 }

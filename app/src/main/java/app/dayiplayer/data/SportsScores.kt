@@ -65,6 +65,22 @@ data class SportsBoard(val mine: List<BoardGame>, val leagues: List<Pair<League,
 data class FollowedTeam(val league: String, val teamId: String, val name: String) {
     /** As [AppSettings.sportsTeams] keeps it. */
     val stored: String get() = listOf(league, teamId, name).joinToString("\u001F")
+
+    /** A club is the same team in every football competition. */
+    fun isSameTeam(other: FollowedTeam): Boolean = teamId == other.teamId && Leagues.family(league) == Leagues.family(other.league)
+}
+
+/** A team found for following: [team] as it is stored, [other] the further ways its name is written. */
+data class ListedTeam(val team: FollowedTeam, val other: List<String>) {
+    private val haystack = plain((listOf(team.name) + other).joinToString(" "))
+
+    /** Every word of [query] is in one of the names, whatever the case or accents. */
+    fun matches(query: String): Boolean = plain(query).split(' ').filter { it.isNotEmpty() }.let { words -> words.isNotEmpty() && words.all { it in haystack } }
+
+    private companion object {
+        val MARKS = Regex("\\p{Mn}+")
+        fun plain(s: String) = SearchText.fold(java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(MARKS, ""))
+    }
 }
 
 /**
@@ -91,6 +107,8 @@ class SportsScores(
     private val fetched = ConcurrentHashMap<String, Fetched>()
     /** By "gameId|state", for [matchedFor] (playlist, guide version). */
     private val matched = HashMap<String, Matched>()
+    /** Each league's teams, once asked for. */
+    private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
     private var matchedFor: Triple<Long, Long, Boolean>? = null
     // One board at a time, so two refreshes never ask for the same days.
     private val lock = Mutex()
@@ -113,15 +131,32 @@ class SportsScores(
         }.getOrNull()
     }
 
+    /** [league]'s teams by name, or null when they can't be had (or scores are off: then nothing is asked). */
+    suspend fun teams(league: League): List<ListedTeam>? = withContext(Dispatchers.IO) {
+        if (!settings.settings.first().sportsScores) return@withContext null
+        teamLists[league.id] ?: runCatching {
+            // Without a limit a long list (college) comes cut short.
+            val url = "${SportsEndpoints.espn}/${league.id}/teams?limit=1000${league.query}"
+            http.newCall(Request.Builder().url(url).build()).execute().use { r ->
+                check(r.isSuccessful) { "HTTP ${r.code}" }
+                EspnJson.teams(r.body.source()).map { ListedTeam(FollowedTeam(league.id, it.id, it.name), it.other) }.sortedBy { it.team.name }
+            }
+        }.getOrNull()?.also { teamLists[league.id] = it }
+    }
+
     /** Follows [side] of [game] in every competition of its family ([Leagues.family]), or stops; true when it is now followed. */
     suspend fun toggleFollow(game: Game, side: Side): Boolean {
         val id = side.id ?: return false
-        val family = Leagues.family(game.league)
+        return toggleFollow(FollowedTeam(game.league, id, side.name))
+    }
+
+    /** The same for a team picked from a league's list. */
+    suspend fun toggleFollow(team: FollowedTeam): Boolean {
         var following = false
         settings.update { s ->
-            val same = followed(s).filter { Leagues.family(it.league) == family && it.teamId == id }.mapTo(HashSet()) { it.stored }
+            val same = followed(s).filter { it.isSameTeam(team) }.mapTo(HashSet()) { it.stored }
             following = same.isEmpty()
-            s.copy(sportsTeams = if (following) s.sportsTeams + FollowedTeam(game.league, id, side.name).stored else s.sportsTeams - same)
+            s.copy(sportsTeams = if (following) s.sportsTeams + team.stored else s.sportsTeams - same)
         }
         return following
     }
@@ -316,6 +351,18 @@ class SportsScores(
         }.sortedBy { it.name }
 
         fun leagues(s: AppSettings, country: String): Set<String> = s.sportsLeagues ?: Leagues.defaults(country)
+
+        /**
+         * The leagues whose teams can be searched (no races or tournaments; international cricket has no list): the picked
+         * ones first, but every football league before any cup or Europe, so a club is stored under its own league (see
+         * [followLeagues]).
+         * College only when picked: hundreds of teams.
+         */
+        fun teamLeagues(s: AppSettings, country: String): List<League> {
+            val picked = leagues(s, country)
+            return Leagues.ALL.filter { !it.event && it.id != Leagues.CRICKET_INTL && (it.id in picked || it.query.isEmpty()) }
+                .sortedWith(compareBy({ it.id.startsWith("soccer/") && !it.id.last().isDigit() }, { it.id !in picked }))
+        }
 
         /** The leagues picked, in the viewer's order; those never put in order follow, as Settings lists them. */
         fun orderedLeagues(s: AppSettings, country: String): List<League> = leagues(s, country).let { ids ->

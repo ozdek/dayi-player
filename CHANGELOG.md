@@ -3,6 +3,10 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+- **Follow a team by searching for it.** Settings > Content > Sports has a new "Find a team" row: type a team's name or browse a league, and press OK to follow it or stop. It no longer has to be playing today.
+
 ## 0.9.82.1 — 2026-12-24
 
 ### Fixed

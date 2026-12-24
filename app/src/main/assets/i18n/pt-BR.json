@@ -616,7 +616,6 @@
 "No longer following %s": "Você deixou de seguir %s",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "Não há esportes no seu guia de TV agora. Os jogos aparecem aqui quando o guia os incluir.",
 "None of your channels lists this game yet": "Nenhum dos seus canais tem este jogo na programação ainda",
-"None yet: in Sports, hold OK on a game to follow a team.": "Nenhum ainda: em Esportes, segure OK em um jogo para seguir um time.",
 "Not on your channels": "Não está nos seus canais",
 "Play from another playlist when a channel can't play": "Usar outra playlist quando um canal não puder ser reproduzido",
 "Playing from %s": "Reproduzindo de %s",
@@ -1332,5 +1331,13 @@
   "Save to Downloads": "Salvar em Downloads",
   "Saved in %s": "Salvo em %s",
   "Saving…": "Salvando…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descrições dos programas e elenco, diretor e história das séries. Mais lento com guias muito grandes."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descrições dos programas e elenco, diretor e história das séries. Mais lento com guias muito grandes.",
+  "Find a team": "Encontrar um time",
+  "Search by name or browse a league, to follow a team or stop.": "Busque pelo nome ou navegue por um campeonato para seguir um time ou parar.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "Nenhum ainda: encontre um time acima ou segure OK em um jogo em Esportes.",
+  "OK follows a team, OK again stops.": "OK segue um time, OK de novo para.",
+  "Team name": "Nome do time",
+  "The teams couldn't be loaded. Check the internet connection.": "Não foi possível carregar os times. Verifique a conexão com a internet.",
+  "No team found.": "Nenhum time encontrado.",
+  "Type more of the name to narrow the list.": "Digite mais do nome para reduzir a lista."
 }

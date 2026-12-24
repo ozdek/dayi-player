@@ -620,7 +620,6 @@
 "No longer following %s": "%s-ஐ இனி பின்தொடரவில்லை",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "உங்கள் டிவி வழிகாட்டியில் இப்போது விளையாட்டு எதுவும் இல்லை. வழிகாட்டி பட்டியலிடும்போது போட்டிகள் இங்கே காட்டப்படும்.",
 "None of your channels lists this game yet": "உங்கள் சேனல்கள் எதிலும் இந்தப் போட்டி இன்னும் பட்டியலிடப்படவில்லை",
-"None yet: in Sports, hold OK on a game to follow a team.": "இன்னும் எதுவும் இல்லை: ஒரு அணியைப் பின்தொடர, விளையாட்டு பகுதியில் ஒரு போட்டியில் OK-ஐ அழுத்திப் பிடிக்கவும்.",
 "Not on your channels": "உங்கள் சேனல்களில் இல்லை",
 "Play from another playlist when a channel can't play": "சேனலை இயக்க முடியாதபோது மற்றொரு பிளேலிஸ்ட்டிலிருந்து இயக்கு",
 "Playing from %s": "%s இலிருந்து இயங்குகிறது",
@@ -1326,5 +1325,13 @@
   "Save to Downloads": "பதிவிறக்கங்களில் சேமி",
   "Saved in %s": "%s இல் சேமிக்கப்பட்டது",
   "Saving…": "சேமிக்கிறது…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "நிகழ்ச்சி விளக்கங்கள் மற்றும் தொடர்களின் நடிகர்கள், இயக்குநர், கதை. மிகப் பெரிய வழிகாட்டிகளில் மெதுவாக இருக்கும்."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "நிகழ்ச்சி விளக்கங்கள் மற்றும் தொடர்களின் நடிகர்கள், இயக்குநர், கதை. மிகப் பெரிய வழிகாட்டிகளில் மெதுவாக இருக்கும்.",
+  "Find a team": "அணியைத் தேடு",
+  "Search by name or browse a league, to follow a team or stop.": "ஒரு அணியைப் பின்தொடர அல்லது நிறுத்த, பெயரால் தேடவும் அல்லது லீக்கைப் பார்க்கவும்.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "இன்னும் எதுவும் இல்லை: மேலே அணியைத் தேடவும், அல்லது ஸ்போர்ட்ஸில் ஒரு போட்டியின் மீது OK-ஐ அழுத்திப் பிடிக்கவும்.",
+  "OK follows a team, OK again stops.": "OK அணியைப் பின்தொடரும், மீண்டும் OK நிறுத்தும்.",
+  "Team name": "அணியின் பெயர்",
+  "The teams couldn't be loaded. Check the internet connection.": "அணிகளை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.",
+  "No team found.": "அணி எதுவும் கிடைக்கவில்லை.",
+  "Type more of the name to narrow the list.": "பட்டியலைச் சுருக்க பெயரின் கூடுதல் பகுதியைத் தட்டச்சு செய்யவும்."
 }

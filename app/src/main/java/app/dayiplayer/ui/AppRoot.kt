@@ -363,6 +363,7 @@ fun AppRoot() {
                     is Screen.ManageLibraryGroups -> app.dayiplayer.ui.organise.ManageLibraryGroupsScreen(screen.playlistId, screen.series)
                     Screen.OptionCards -> app.dayiplayer.ui.organise.OptionCardsScreen()
                 Screen.LeagueOrder -> app.dayiplayer.ui.organise.LeagueOrderScreen()
+                Screen.TeamSearch -> app.dayiplayer.ui.organise.TeamSearchScreen()
                     Screen.SettingsOrder -> app.dayiplayer.ui.settings.SettingsOrderScreen()
                     Screen.RailOrder -> app.dayiplayer.ui.settings.RailOrderScreen()
                     Screen.RemoteButtonSettings -> app.dayiplayer.ui.organise.RemoteButtonsScreen()

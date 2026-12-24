@@ -618,7 +618,6 @@
 "No longer following %s": "Tím %s už nesledujete",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "Vo vašom TV sprievodcovi teraz nie je žiadny šport. Zápasy sa tu zobrazia, keď ich sprievodca uvedie.",
 "None of your channels lists this game yet": "Tento zápas zatiaľ neuvádza žiadny z vašich kanálov",
-"None yet: in Sports, hold OK on a game to follow a team.": "Zatiaľ žiadne: ak chcete sledovať tím, v sekcii Šport podržte OK na zápase.",
 "Not on your channels": "Nie je na vašich kanáloch",
 "Play from another playlist when a channel can't play": "Prehrať z iného playlistu, keď sa kanál nedá prehrať",
 "Playing from %s": "Prehráva sa z „%s“",
@@ -1327,5 +1326,13 @@
   "Save to Downloads": "Uložiť do Stiahnutých",
   "Saved in %s": "Uložené do %s",
   "Saving…": "Ukladá sa…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Popisy relácií a herci, režisér a dej seriálov. Pomalšie pri veľmi veľkých sprievodcoch."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Popisy relácií a herci, režisér a dej seriálov. Pomalšie pri veľmi veľkých sprievodcoch.",
+  "Find a team": "Nájsť tím",
+  "Search by name or browse a league, to follow a team or stop.": "Hľadajte podľa názvu alebo prechádzajte ligu a tím sledujte, či prestaňte.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "Zatiaľ žiadny: nájdite tím vyššie alebo v Športe podržte OK na zápase.",
+  "OK follows a team, OK again stops.": "OK začne tím sledovať, ďalšie OK skončí.",
+  "Team name": "Názov tímu",
+  "The teams couldn't be loaded. Check the internet connection.": "Tímy sa nepodarilo načítať. Skontrolujte pripojenie na internet.",
+  "No team found.": "Nenašiel sa žiadny tím.",
+  "Type more of the name to narrow the list.": "Napíšte viac z názvu a zoznam sa zúži."
 }

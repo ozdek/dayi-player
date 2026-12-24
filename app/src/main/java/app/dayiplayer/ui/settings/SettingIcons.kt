@@ -104,6 +104,7 @@ import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Scoreboard
 import androidx.compose.material.icons.rounded.ScreenRotation
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SettingsRemote
 import androidx.compose.material.icons.rounded.Shield
@@ -152,6 +153,7 @@ internal fun settingIcon(tag: String?): ImageVector? {
 private val SETTING_ICON_PREFIXES: List<Pair<String, ImageVector>> = listOf(
     "setting_profile_" to Icons.Rounded.Person,
     "setting_league_" to Icons.Rounded.EmojiEvents,
+    "setting_find_team" to Icons.Rounded.Search,
     "setting_team_" to Icons.Rounded.Shield,
     "epg_enabled_" to Icons.Rounded.Event,
     "epg_rename_" to Icons.Rounded.Edit,

@@ -620,7 +620,6 @@
 "No longer following %s": "%s ను ఇకపై ఫాలో చేయడం లేదు",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "ప్రస్తుతం మీ టీవీ గైడ్‌లో క్రీడలు లేవు. గైడ్‌లో మ్యాచ్‌లు ఉన్నప్పుడు అవి ఇక్కడ కనిపిస్తాయి.",
 "None of your channels lists this game yet": "మీ ఏ ఛానెల్‌లోనూ ఇంకా ఈ మ్యాచ్ లేదు",
-"None yet: in Sports, hold OK on a game to follow a team.": "ఇంకా ఏవీ లేవు: జట్టును ఫాలో చేయడానికి \"క్రీడలు\"లో మ్యాచ్‌పై OK నొక్కి పట్టుకోండి.",
 "Not on your channels": "మీ ఛానెల్స్‌లో లేదు",
 "Play from another playlist when a channel can't play": "ఛానెల్ ప్లే కాకపోతే వేరే ప్లేలిస్ట్ నుండి ప్లే చేయి",
 "Playing from %s": "%s నుండి ప్లే అవుతోంది",
@@ -1326,5 +1325,13 @@
   "Save to Downloads": "డౌన్‌లోడ్‌లలో సేవ్ చేయి",
   "Saved in %s": "%sలో సేవ్ అయింది",
   "Saving…": "సేవ్ అవుతోంది…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "కార్యక్రమాల వివరణలు, సిరీస్‌ల నటులు, దర్శకుడు, కథ. చాలా పెద్ద గైడ్‌లలో నెమ్మదిగా ఉంటుంది."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "కార్యక్రమాల వివరణలు, సిరీస్‌ల నటులు, దర్శకుడు, కథ. చాలా పెద్ద గైడ్‌లలో నెమ్మదిగా ఉంటుంది.",
+  "Find a team": "జట్టును కనుగొనండి",
+  "Search by name or browse a league, to follow a team or stop.": "జట్టును అనుసరించడానికి లేదా ఆపడానికి పేరుతో వెతకండి లేదా లీగ్‌ను చూడండి.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "ఇంకా ఏవీ లేవు: పైన జట్టును కనుగొనండి, లేదా స్పోర్ట్స్‌లో ఒక మ్యాచ్‌పై OK నొక్కి పట్టుకోండి.",
+  "OK follows a team, OK again stops.": "OK జట్టును అనుసరిస్తుంది, మళ్లీ OK ఆపుతుంది.",
+  "Team name": "జట్టు పేరు",
+  "The teams couldn't be loaded. Check the internet connection.": "జట్లను లోడ్ చేయలేకపోయాం. ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి.",
+  "No team found.": "ఏ జట్టూ కనబడలేదు.",
+  "Type more of the name to narrow the list.": "జాబితాను కుదించడానికి పేరులో మరికొంత టైప్ చేయండి."
 }

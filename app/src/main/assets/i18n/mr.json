@@ -620,7 +620,6 @@
 "No longer following %s": "तुम्ही आता %s ला फॉलो करत नाही",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "तुमच्या टीव्ही गाइडमध्ये सध्या कोणतेही क्रीडा कार्यक्रम नाहीत. गाइडमध्ये सामने आल्यावर ते येथे दिसतील.",
 "None of your channels lists this game yet": "तुमच्या कोणत्याही चॅनेलवर अजून हा सामना दिसत नाही",
-"None yet: in Sports, hold OK on a game to follow a team.": "अजून एकही नाही: संघाला फॉलो करण्यासाठी क्रीडा विभागात एखाद्या सामन्यावर OK दाबून ठेवा.",
 "Not on your channels": "तुमच्या चॅनेलवर नाही",
 "Play from another playlist when a channel can't play": "चॅनेल प्ले होत नसल्यास दुसऱ्या प्लेलिस्टमधून प्ले करा",
 "Playing from %s": "%s मधून प्ले होत आहे",
@@ -1326,5 +1325,13 @@
   "Save to Downloads": "डाउनलोडमध्ये सेव्ह करा",
   "Saved in %s": "%s मध्ये सेव्ह केले",
   "Saving…": "सेव्ह होत आहे…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "कार्यक्रमांची वर्णने आणि मालिकांचे कलाकार, दिग्दर्शक व कथा. खूप मोठ्या गाइडवर हळू."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "कार्यक्रमांची वर्णने आणि मालिकांचे कलाकार, दिग्दर्शक व कथा. खूप मोठ्या गाइडवर हळू.",
+  "Find a team": "संघ शोधा",
+  "Search by name or browse a league, to follow a team or stop.": "संघ फॉलो करण्यासाठी किंवा थांबवण्यासाठी नावाने शोधा किंवा लीग पाहा.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "अजून एकही नाही: वर संघ शोधा, किंवा स्पोर्ट्समध्ये सामन्यावर OK दाबून ठेवा.",
+  "OK follows a team, OK again stops.": "OK संघ फॉलो करते, पुन्हा OK थांबवते.",
+  "Team name": "संघाचे नाव",
+  "The teams couldn't be loaded. Check the internet connection.": "संघ लोड होऊ शकले नाहीत. इंटरनेट कनेक्शन तपासा.",
+  "No team found.": "एकही संघ सापडला नाही.",
+  "Type more of the name to narrow the list.": "यादी लहान करण्यासाठी नावाचा आणखी भाग लिहा."
 }

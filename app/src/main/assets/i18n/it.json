@@ -612,7 +612,6 @@
 "No longer following %s": "Non segui più %s",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "Al momento la tua guida TV non ha sport. Le partite compaiono qui quando la guida le riporta.",
 "None of your channels lists this game yet": "Nessuno dei tuoi canali ha ancora in programma questa partita",
-"None yet: in Sports, hold OK on a game to follow a team.": "Ancora nessuna: in Sport, tieni premuto OK su una partita per seguire una squadra.",
 "Not on your channels": "Non è sui tuoi canali",
 "Play from another playlist when a channel can't play": "Riproduci da un'altra playlist se un canale non funziona",
 "Playing from %s": "In riproduzione da %s",
@@ -1328,5 +1327,13 @@
   "Save to Downloads": "Salva in Download",
   "Saved in %s": "Salvato in %s",
   "Saving…": "Salvataggio…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descrizioni dei programmi e cast, regista e trama delle serie. Più lento con guide molto grandi."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descrizioni dei programmi e cast, regista e trama delle serie. Più lento con guide molto grandi.",
+  "Find a team": "Trova una squadra",
+  "Search by name or browse a league, to follow a team or stop.": "Cerca per nome o sfoglia un campionato per seguire una squadra o smettere.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "Ancora nessuna: cerca una squadra qui sopra o tieni premuto OK su una partita in Sport.",
+  "OK follows a team, OK again stops.": "OK segue una squadra, OK di nuovo smette.",
+  "Team name": "Nome della squadra",
+  "The teams couldn't be loaded. Check the internet connection.": "Impossibile caricare le squadre. Controlla la connessione a Internet.",
+  "No team found.": "Nessuna squadra trovata.",
+  "Type more of the name to narrow the list.": "Scrivi altre lettere del nome per restringere l'elenco."
 }
