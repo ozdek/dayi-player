@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 211 rows, 143 of them it can change. */
+/** Every Settings row the assistant knows: 212 rows, 143 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -41,6 +41,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_lock_settings", "Lock Settings too", "Parental control", null, null),
     SettingInfo("setting_unlock_minutes", "Stay unlocked", "Parental control", null, null),
     SettingInfo("setting_pin_timeout", "Close the PIN screen after", "Parental control", null, null),
+    SettingInfo("setting_pin_age", "Ask for the PIN for titles rated", "Parental control", null, "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about."),
     SettingInfo("setting_pin_lockout", "Pause the PIN after 5 wrong tries", "Parental control", null, null),
     SettingInfo("setting_pin_change", "Change PIN", "Parental control", null, null),
     SettingInfo("setting_pin_recovery", "Recovery word", "Parental control", null, "If the PIN is forgotten, the PIN pad's Forgot PIN? takes this word instead: it opens the lock and removes the PIN, to choose a new one."),

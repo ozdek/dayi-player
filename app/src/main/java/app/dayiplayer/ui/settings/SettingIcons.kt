@@ -6,6 +6,7 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.automirrored.rounded.ViewList
+import androidx.compose.material.icons.rounded.EscalatorWarning
 import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.Nightlight
@@ -200,6 +201,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_lock_settings" to Icons.Rounded.Lock,
     "setting_unlock_minutes" to Icons.Rounded.LockClock,
     "setting_pin_timeout" to Icons.Rounded.Timer,
+    "setting_pin_age" to Icons.Rounded.EscalatorWarning,
     "setting_pin_lockout" to Icons.Rounded.Block,
     "setting_pin_change" to Icons.Rounded.Password,
     "setting_pin_recovery" to Icons.Rounded.Key,

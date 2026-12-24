@@ -29,6 +29,16 @@ object Parental {
     /** A Movies & Series group (Reddit, WillingObscurity); "pid#…" never equals a channel group's "pid|…". */
     fun libraryGroupKey(playlistId: Long, series: Boolean, group: String?) = "$playlistId#${if (series) "series" else "movies"}|${group.orEmpty()}"
 
+    /** A PIN is set and an age limit chosen: films and series only start from their page, which knows the rating. */
+    fun ageGated(settings: AppSettings) = settings.pinHash != null && settings.pin.ageLimit > 0
+
+    /** [rating] (TMDB's) is one the age limit asks the PIN for. */
+    fun ageLocked(settings: AppSettings, rating: String?): Boolean {
+        if (!ageGated(settings)) return false
+        val age = app.dayiplayer.core.meta.Certification.age(rating) ?: return false
+        return age >= settings.pin.ageLimit
+    }
+
     /** A film or series of a locked group (and a PIN is set): its details and playing ask for the PIN. */
     fun libraryLocked(settings: AppSettings, playlistId: Long, series: Boolean, group: String?): Boolean =
         settings.pinHash != null && libraryGroupKey(playlistId, series, group) in settings.lockedGroups

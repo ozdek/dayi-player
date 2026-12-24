@@ -799,6 +799,10 @@ class Assistant internal constructor(
                 effects += Effect.Go(Screen.MovieDetails(pid, item))
                 return "\"${m.name}\" is in a locked group: its page asks for the PIN first."
             }
+            if (ageGated()) {
+                effects += Effect.Go(Screen.MovieDetails(pid, item))
+                return "Opening \"${m.name}\": with the age limit on, its page starts it."
+            }
             effects += Effect.Go(Screen.VodPlayer(graph.library.moviePlay(playlist, m, at)))
             return if (at > 0) "Playing \"${m.name}\" from where you stopped." else "Playing \"${m.name}\"."
         }
@@ -806,6 +810,10 @@ class Assistant internal constructor(
         if (titleLocked(pid, true, graph.db.vod().seriesItem(pid, item)?.category)) {
             effects += Effect.Go(Screen.SeriesDetails(pid, item))
             return "That series is in a locked group: its page asks for the PIN first."
+        }
+        if (ageGated()) {
+            effects += Effect.Go(Screen.SeriesDetails(pid, item))
+            return "Opening the series: with the age limit on, its page starts it."
         }
         val resume = graph.library.continueWatching(pid, early = false).first().firstOrNull { it.progress.seriesId == item }
         resume?.next?.let { next ->
@@ -827,6 +835,9 @@ class Assistant internal constructor(
         effects += Effect.Go(Screen.MultiView)
         return "Multi-view with ${channels.joinToString { it.name }} (as many as the account's connections allow)."
     }
+
+    private suspend fun ageGated() =
+        !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.settings.first())
 
     private suspend fun titleLocked(playlistId: Long, series: Boolean, group: String?) =
         !graph.player.unlocked.value && app.dayiplayer.data.Parental.libraryLocked(graph.settings.settings.first(), playlistId, series, group)

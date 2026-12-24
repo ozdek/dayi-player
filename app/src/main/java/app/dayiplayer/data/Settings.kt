@@ -220,6 +220,14 @@ data class PlaybackExtras(
     val nightMode: Boolean = false,
 )
 
+/** What [AppSettings.pin] holds: its own class for the same limit as [MenuSections]. */
+data class PinExtras(
+    /** Five wrong PINs in a row pause the PIN pad for a minute. */
+    val lockout: Boolean = true,
+    /** With a PIN: films and series TMDB rates for this age or older ask for it; 0 = off. */
+    val ageLimit: Int = 0,
+)
+
 /** What [AppSettings.menu] shows. Its own class because AppSettings is at the JVM's limit of 255 constructor arguments. */
 data class MenuSections(
     /** Radar in the side menus, and its button in a phone's Search (Reddit, WillingObscurity: some never use it). */
@@ -492,8 +500,7 @@ data class AppSettings(
     val seriesRecentDays: Int = 0,
     /** After the PIN: 0 = locked again when Dayi Player leaves the screen, [UNLOCK_EVERY_TIME] = asked each time, else unlocked for this many minutes. */
     val unlockMinutes: Int = 0,
-    /** Five wrong PINs in a row pause the PIN pad for a minute. */
-    val pinLockout: Boolean = true,
+    val pin: PinExtras = PinExtras(),
     /** udpxy-style proxy for udp:// and rtp:// channels ("192.168.1.1:4022"); null = play them directly. */
     val udpProxy: String? = null,
     /** Dolby / DTS go to the TV or receiver as they are when it can take them; off = Dayi Player decodes them. */
@@ -886,7 +893,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SEARCH_DETAILS] = next.searchDetails
             p[SERIES_RECENT_DAYS] = next.seriesRecentDays
             p[UNLOCK_MINUTES] = next.unlockMinutes
-            p[PIN_LOCKOUT] = next.pinLockout
+            p[PIN_LOCKOUT] = next.pin.lockout
+            p[PIN_AGE_LIMIT] = next.pin.ageLimit
             p.setOrRemove(UDP_PROXY, next.udpProxy)
             p[AUDIO_PASSTHROUGH] = next.audioPassthrough
             p[STEREO_UPMIX_MODE] = next.stereoUpmixMode.name
@@ -1142,7 +1150,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         searchDetails = p[SEARCH_DETAILS] ?: false,
         seriesRecentDays = p[SERIES_RECENT_DAYS] ?: 0,
         unlockMinutes = p[UNLOCK_MINUTES] ?: 0,
-        pinLockout = p[PIN_LOCKOUT] ?: true,
+        pin = PinExtras(p[PIN_LOCKOUT] ?: true, p[PIN_AGE_LIMIT] ?: 0),
         udpProxy = p[UDP_PROXY],
         audioPassthrough = p[AUDIO_PASSTHROUGH] ?: true,
         // Older installations and backups only have the on/off switch.
@@ -1415,6 +1423,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SERIES_RECENT_DAYS = intPreferencesKey("series_recent_days")
         private val UNLOCK_MINUTES = intPreferencesKey("unlock_minutes")
         private val PIN_LOCKOUT = booleanPreferencesKey("pin_lockout")
+        private val PIN_AGE_LIMIT = intPreferencesKey("pin_age_limit")
         private val UDP_PROXY = stringPreferencesKey("udp_proxy")
         private val AUDIO_PASSTHROUGH = booleanPreferencesKey("audio_passthrough")
         private val STEREO_UPMIX = booleanPreferencesKey("stereo_upmix")

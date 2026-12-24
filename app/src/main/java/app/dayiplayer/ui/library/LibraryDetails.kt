@@ -124,7 +124,8 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
     val resumeAt = stopped?.positionMs
     val d = details ?: XtreamDetails()
     // Looked up once the provider's details (with the year) are in, so the right film is found.
-    val (tmdb, ratings) = onlineInfo(Kind.MOVIE, m.name.takeIf { details != null }, d.year?.toIntOrNull())
+    val (tmdb, ratings, looked) = onlineInfo(Kind.MOVIE, m.name.takeIf { details != null }, d.year?.toIntOrNull())
+    if (ageFirst(tmdb?.certification, looked)) return
     DetailsLayout(
         title = m.name,
         kicker = m.category,
@@ -132,7 +133,7 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
         backdrop = d.backdrop ?: graph.meta.image(tmdb?.backdrop, "w780"),
         parts = filmParts(d),
         rating = d.rating ?: m.rating,
-        badges = ratingBadges(ratings),
+        badges = ageBadge(tmdb?.certification) + ratingBadges(ratings),
         plot = d.plot ?: tmdb?.overview,
         director = d.director,
         castNames = d.cast,
@@ -224,14 +225,15 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
     if (pinFirst(playlistId, series = true, s.category)) return
     val p = playlist ?: return
     val d = info?.details
-    val (tmdb, ratings) = onlineInfo(Kind.TV, s.name, (s.year ?: d?.year)?.toIntOrNull())
+    val (tmdb, ratings, looked) = onlineInfo(Kind.TV, s.name, (s.year ?: d?.year)?.toIntOrNull())
+    if (ageFirst(tmdb?.certification, looked)) return
     val start = remember(episodes, progress) { seriesStart(episodes, progress) }
     DetailsLayout(
         title = s.name,
         kicker = s.category,
         poster = s.cover,
         backdrop = s.backdrop ?: d?.backdrop ?: graph.meta.image(tmdb?.backdrop, "w780"),
-        badges = ratingBadges(ratings),
+        badges = ageBadge(tmdb?.certification) + ratingBadges(ratings),
         cast = tmdb?.cast.orEmpty(),
         onPerson = { nav.push(Screen.Person(playlistId, it)) },
         parts = listOfNotNull(s.year ?: d?.year, s.genre ?: d?.genre, if (seasons.isNotEmpty()) tf("%d seasons", seasons.size) else null),
@@ -268,13 +270,37 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
     )
 }
 
-/** TMDB's page for the title and its ratings (OMDb); both null without keys. */
+/** TMDB's page for the title and its ratings (OMDb); both null without keys. The last one: TMDB has been asked. */
 @Composable
-private fun onlineInfo(kind: Kind, name: String?, year: Int?): Pair<TmdbDetails?, Ratings?> {
+private fun onlineInfo(kind: Kind, name: String?, year: Int?): Triple<TmdbDetails?, Ratings?, Boolean> {
     val graph = LocalGraph.current
-    val tmdb by produceState<TmdbDetails?>(null, kind, name, year) { if (name != null) value = graph.meta.titleInfo(kind, name, year) }
+    val found by produceState<Pair<Boolean, TmdbDetails?>>(false to null, kind, name, year) { if (name != null) value = true to graph.meta.titleInfo(kind, name, year) }
+    val tmdb = found.second
     val ratings by produceState<Ratings?>(null, tmdb?.imdbId) { tmdb?.imdbId?.let { value = graph.meta.ratings(it) } }
-    return tmdb to ratings
+    return Triple(tmdb, ratings, found.first)
+}
+
+/** The title's age rating (TMDB, the viewer's country first), as a badge. */
+private fun ageBadge(rating: String?) = listOfNotNull(rating?.let { "details_age" to it })
+
+/**
+ * Settings → Parental control → "Ask for the PIN for titles rated": the PIN first when this title's TMDB rating is at or
+ * above it, Cancel goes back. Nothing to press until TMDB has answered. Titles it has no rating for aren't asked about.
+ */
+@Composable
+private fun ageFirst(rating: String?, looked: Boolean): Boolean {
+    val graph = LocalGraph.current
+    val nav = LocalNavigator.current
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle<app.dayiplayer.data.AppSettings?>(null)
+    val unlocked by graph.player.unlocked.collectAsStateWithLifecycle()
+    val s = settings ?: return true
+    if (unlocked || !app.dayiplayer.data.Parental.ageGated(s)) return false
+    if (!looked) return true
+    if (!app.dayiplayer.data.Parental.ageLocked(s, rating)) return false
+    app.dayiplayer.ui.components.PinDialog(t("Enter the PIN"), onPin = { pin ->
+        app.dayiplayer.data.Parental.matches(s, pin).also { if (it) graph.player.unlock() }
+    }, onCancel = { nav.back() })
+    return true
 }
 
 private fun ratingBadges(r: Ratings?) = listOfNotNull(r?.imdb?.let { "details_imdb" to "IMDb $it" }, r?.rottenTomatoes?.let { "details_rt" to "Rotten Tomatoes $it" })
