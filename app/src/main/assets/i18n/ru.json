@@ -1155,7 +1155,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Что идёт сейчас и потом, рядом со списком, когда передачи не показаны. Если выключить оба, откроется только список каналов.",
 "All channels in all playlists": "Все каналы из всех плейлистов",
 "Also search descriptions, cast and directors": "Искать также в описаниях, актёрах и режиссёрах",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Описания передач, а также актёры, режиссёр и сюжет сериалов. Фильмы ищутся по названию: провайдеры не указывают их актёров. Медленнее на очень больших телегидах.",
 "Show \"All channels in all playlists\"": "Показывать «Все каналы из всех плейлистов»",
 "AI assistant": "ИИ-помощник",
 "AI assistant settings": "Настройки ИИ-помощника",
@@ -1323,5 +1322,17 @@
   "Night mode": "Ночной режим",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Громкие фрагменты тише, тихая речь громче для позднего просмотра. Passthrough его пропускает.",
   "Every sound track on HLS channels": "Все звуковые дорожки на HLS-каналах",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Для прямых каналов, где видна одна дорожка, а в других плеерах их больше. Не работает при включённой перемотке прямого эфира."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Для прямых каналов, где видна одна дорожка, а в других плеерах их больше. Не работает при включённой перемотке прямого эфира.",
+  "A small picture over a big one": "Маленькая картинка поверх большой",
+  "One big picture and two small": "Одна большая картинка и две маленькие",
+  "Sound off": "Выключить звук",
+  "Sound on": "Включить звук",
+  "Couldn't save: %s": "Не удалось сохранить: %s",
+  "Leagues with a game on now still come first.": "Лиги, где сейчас идёт матч, по-прежнему идут первыми.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK выбирает лигу; Вверх/Вниз двигают её; Влево/Вправо отправляют в начало или конец; ещё раз OK отпускает.",
+  "Order of the leagues": "Порядок лиг",
+  "Save to Downloads": "Сохранить в Загрузки",
+  "Saved in %s": "Сохранено в %s",
+  "Saving…": "Сохранение…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Описания передач, а также актёры, режиссёр и сюжет сериалов. Медленнее на очень больших телегидах."
 }

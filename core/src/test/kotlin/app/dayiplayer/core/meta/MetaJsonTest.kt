@@ -23,6 +23,26 @@ class MetaJsonTest {
         assertNull(TmdbJson.details(Buffer().writeUtf8("""{"id":3}"""), Kind.MOVIE).certification)
     }
 
+    /** D#176: a person's films include what they directed; the person search gives the best match first. */
+    @Test
+    fun aPersonsCreditsIncludeWhatTheyDirected() {
+        val json = """{"id":5,"name":"Ann","combined_credits":{"cast":[{"id":10,"media_type":"movie","title":"Acted"}],
+            "crew":[{"id":11,"media_type":"movie","title":"Directed","job":"Director"},{"id":12,"media_type":"movie","title":"Produced","job":"Producer"}]}}"""
+        assertEquals(listOf("Acted", "Directed"), TmdbJson.person(Buffer().writeUtf8(json)).credits.map { it.title })
+        val people = """{"results":[{"id":7,"name":"Tom Hanks"},{"id":8,"name":"Tom Hanks Jr"}]}"""
+        assertEquals(7L to "Tom Hanks", TmdbJson.people(Buffer().writeUtf8(people)).first())
+    }
+
+    /** A search only brings a person's films when it names them, not when TMDB merely guessed someone. */
+    @Test
+    fun aSearchNamesAPersonByTheirNameWithOrWithoutAccents() {
+        assertTrue(TitleCleaner.namesPerson("sener sen", "Şener Şen"))
+        assertTrue(TitleCleaner.namesPerson("Hanks", "Tom Hanks"))
+        assertTrue(TitleCleaner.namesPerson("Kivanc Tatlitug", "Kıvanç Tatlıtuğ"))
+        assertFalse(TitleCleaner.namesPerson("news", "Tom Hanks"))
+        assertFalse(TitleCleaner.namesPerson("an", "Tom Hanks"))
+    }
+
     @Test
     fun anAgeRatingGivesTheYoungestAgeItAllows() {
         assertEquals(13, Certification.age("PG-13"))

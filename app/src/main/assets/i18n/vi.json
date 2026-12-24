@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Đang chiếu và sắp chiếu bên cạnh danh sách khi chương trình không được hiển thị. Tắt cả hai thì chỉ mở danh sách kênh.",
 "All channels in all playlists": "Tất cả kênh từ mọi danh sách",
 "Also search descriptions, cast and directors": "Tìm cả trong mô tả, diễn viên và đạo diễn",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Mô tả chương trình và diễn viên, đạo diễn, nội dung của phim bộ. Phim lẻ được tìm theo tên: nhà cung cấp không ghi diễn viên. Chậm hơn với lịch phát sóng rất lớn.",
 "Show \"All channels in all playlists\"": "Hiện \"Tất cả kênh từ mọi danh sách\"",
 "AI assistant": "Trợ lý AI",
 "AI assistant settings": "Cài đặt trợ lý AI",
@@ -1316,5 +1315,17 @@
   "Night mode": "Chế độ ban đêm",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Đoạn to được giảm, lời thoại nhỏ được tăng, để xem khuya. Passthrough bỏ qua tính năng này.",
   "Every sound track on HLS channels": "Mọi rãnh âm thanh trên kênh HLS",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Dành cho kênh trực tiếp chỉ hiện một rãnh âm thanh trong khi trình phát khác hiện nhiều hơn. Không dùng khi bật Tua lại truyền hình trực tiếp."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Dành cho kênh trực tiếp chỉ hiện một rãnh âm thanh trong khi trình phát khác hiện nhiều hơn. Không dùng khi bật Tua lại truyền hình trực tiếp.",
+  "A small picture over a big one": "Hình nhỏ trên hình lớn",
+  "One big picture and two small": "Một hình lớn và hai hình nhỏ",
+  "Sound off": "Tắt tiếng",
+  "Sound on": "Bật tiếng",
+  "Couldn't save: %s": "Không lưu được: %s",
+  "Leagues with a game on now still come first.": "Giải đấu có trận đang diễn ra vẫn đứng đầu.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK để chọn giải đấu; Lên/Xuống để di chuyển; Trái/Phải để đưa về đầu hoặc cuối; OK lần nữa để đặt xuống.",
+  "Order of the leagues": "Thứ tự các giải đấu",
+  "Save to Downloads": "Lưu vào Tải xuống",
+  "Saved in %s": "Đã lưu vào %s",
+  "Saving…": "Đang lưu…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Mô tả chương trình và diễn viên, đạo diễn, nội dung của phim bộ. Chậm hơn với lịch phát sóng rất lớn."
 }

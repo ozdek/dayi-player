@@ -146,6 +146,21 @@ class MetaRepository(
         runCatching { TmdbJson.person(buffer(body)) }.getOrNull()
     }
 
+    /**
+     * D#176: the person TMDB finds for [query] (an actor or a director), with what they played in and directed; null
+     * without a key, or when nobody is found.
+     */
+    suspend fun searchPerson(query: String): TmdbPerson? = withContext(Dispatchers.IO) {
+        val k = key(Service.TMDB) ?: return@withContext null
+        val lang = language()
+        val q = query.trim().lowercase()
+        val body = cached("tmdb_people", "$q|$lang", DAYS_14) {
+            get("${MetaEndpoints.tmdb}/search/person?api_key=${enc(k)}&language=${enc(lang)}&query=${enc(q)}")
+        } ?: return@withContext null
+        val id = runCatching { TmdbJson.people(buffer(body)) }.getOrNull()?.firstOrNull()?.first ?: return@withContext null
+        person(id)
+    }
+
     /** Today's most watched films and series worldwide (TMDB). */
     suspend fun trending(): List<TmdbTitle> = withContext(Dispatchers.IO) {
         val k = key(Service.TMDB) ?: return@withContext emptyList()

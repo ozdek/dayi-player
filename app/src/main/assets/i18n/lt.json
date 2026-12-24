@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Kas rodoma dabar ir vėliau, šalia sąrašo, kai laidos nerodomos. Kai abu išjungti, atsidaro tik kanalų sąrašas.",
 "All channels in all playlists": "Visi kanalai iš visų grojaraščių",
 "Also search descriptions, cast and directors": "Ieškoti ir aprašymuose, aktoriuose bei režisieriuose",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Laidų aprašymai ir serialų aktoriai, režisierius bei siužetas. Filmai randami pagal pavadinimą: teikėjai nenurodo jų aktorių. Lėčiau su labai dideliais gidais.",
 "Show \"All channels in all playlists\"": "Rodyti „Visi kanalai iš visų grojaraščių“",
 "AI assistant": "DI asistentas",
 "AI assistant settings": "DI asistento nustatymai",
@@ -1315,5 +1314,17 @@
   "Night mode": "Nakties režimas",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Garsios vietos tylesnės, o tyli kalba garsesnė, žiūrint vėlai. Passthrough jį praleidžia.",
   "Every sound track on HLS channels": "Visi garso takeliai HLS kanaluose",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Tiesioginiams kanalams, kurie rodo vieną garso takelį, nors kiti grotuvai rodo daugiau. Neveikia, kai įjungtas tiesioginės TV atsukimas."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Tiesioginiams kanalams, kurie rodo vieną garso takelį, nors kiti grotuvai rodo daugiau. Neveikia, kai įjungtas tiesioginės TV atsukimas.",
+  "A small picture over a big one": "Mažas vaizdas virš didelio",
+  "One big picture and two small": "Vienas didelis vaizdas ir du maži",
+  "Sound off": "Išjungti garsą",
+  "Sound on": "Įjungti garsą",
+  "Couldn't save: %s": "Nepavyko išsaugoti: %s",
+  "Leagues with a game on now still come first.": "Lygos, kuriose dabar vyksta rungtynės, vis tiek būna pirmos.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK pasirenka lygą; Aukštyn/Žemyn ją perkelia; Kairėn/Dešinėn nusiunčia į pradžią ar pabaigą; dar kartą OK ją padeda.",
+  "Order of the leagues": "Lygų tvarka",
+  "Save to Downloads": "Išsaugoti atsisiuntimuose",
+  "Saved in %s": "Išsaugota: %s",
+  "Saving…": "Išsaugoma…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Laidų aprašymai ir serialų aktoriai, režisierius bei siužetas. Lėčiau su labai dideliais gidais."
 }

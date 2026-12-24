@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "অনুষ্ঠান না দেখালে তালিকার পাশে এখন ও পরে কী চলছে। দুটোই বন্ধ থাকলে শুধু চ্যানেলের তালিকা খোলে।",
 "All channels in all playlists": "সব প্লেলিস্টের সব চ্যানেল",
 "Also search descriptions, cast and directors": "বিবরণ, অভিনেতা ও পরিচালকেও খুঁজুন",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "অনুষ্ঠানের বিবরণ এবং সিরিজের অভিনেতা, পরিচালক ও কাহিনি। ছবি নাম দিয়ে খোঁজা হয়: প্রদানকারীরা অভিনেতাদের তালিকা দেয় না। খুব বড় গাইডে ধীর।",
 "Show \"All channels in all playlists\"": "\"সব প্লেলিস্টের সব চ্যানেল\" দেখান",
 "AI assistant": "AI সহকারী",
 "AI assistant settings": "AI সহকারীর সেটিংস",
@@ -1315,5 +1314,17 @@
   "Night mode": "নাইট মোড",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "রাতে দেখার জন্য জোরালো অংশ আস্তে আর আস্তে কথা জোরে। Passthrough এটি বাদ দেয়।",
   "Every sound track on HLS channels": "HLS চ্যানেলের সব সাউন্ড ট্র্যাক",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "যেসব লাইভ চ্যানেলে একটি সাউন্ড ট্র্যাক দেখায় কিন্তু অন্য প্লেয়ারে বেশি দেখায়। লাইভ টিভি রিওয়াইন্ড চালু থাকলে নয়।"
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "যেসব লাইভ চ্যানেলে একটি সাউন্ড ট্র্যাক দেখায় কিন্তু অন্য প্লেয়ারে বেশি দেখায়। লাইভ টিভি রিওয়াইন্ড চালু থাকলে নয়।",
+  "A small picture over a big one": "বড় ছবির উপরে একটি ছোট ছবি",
+  "One big picture and two small": "একটি বড় ছবি ও দুটি ছোট",
+  "Sound off": "শব্দ বন্ধ",
+  "Sound on": "শব্দ চালু",
+  "Couldn't save: %s": "সেভ করা যায়নি: %s",
+  "Leagues with a game on now still come first.": "এখন খেলা চলছে এমন লিগ এখনও প্রথমে থাকে।",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK দিয়ে লিগ বাছুন; উপর/নিচ দিয়ে সরান; বাঁ/ডান দিয়ে শুরুতে বা শেষে পাঠান; আবার OK দিয়ে রাখুন।",
+  "Order of the leagues": "লিগের ক্রম",
+  "Save to Downloads": "ডাউনলোডে সেভ করুন",
+  "Saved in %s": "%s-এ সেভ হয়েছে",
+  "Saving…": "সেভ হচ্ছে…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "অনুষ্ঠানের বিবরণ এবং সিরিজের অভিনেতা, পরিচালক ও কাহিনি। খুব বড় গাইডে ধীর।"
 }

@@ -1150,7 +1150,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Ce qui passe maintenant et ensuite, à côté de la liste, quand ses programmes ne sont pas affichés. Les deux désactivés, seule la liste des chaînes s'ouvre.",
 "All channels in all playlists": "Toutes les chaînes de toutes les playlists",
 "Also search descriptions, cast and directors": "Chercher aussi dans les descriptions, les acteurs et les réalisateurs",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Descriptions des programmes, et acteurs, réalisateur et histoire des séries. Les films se trouvent par leur nom : les fournisseurs n'indiquent pas leurs acteurs. Plus lent avec les très grands guides.",
 "Show \"All channels in all playlists\"": "Afficher « Toutes les chaînes de toutes les playlists »",
 "AI assistant": "Assistant IA",
 "AI assistant settings": "Réglages de l'assistant IA",
@@ -1318,5 +1317,17 @@
   "Night mode": "Mode nuit",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Passages forts atténués et voix basses amplifiées, pour regarder tard. Le passthrough l’ignore.",
   "Every sound track on HLS channels": "Toutes les pistes audio sur les chaînes HLS",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Pour les chaînes en direct qui n’affichent qu’une piste audio là où d’autres lecteurs en montrent plus. Pas quand Retour arrière sur le direct est activé."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Pour les chaînes en direct qui n’affichent qu’une piste audio là où d’autres lecteurs en montrent plus. Pas quand Retour arrière sur le direct est activé.",
+  "A small picture over a big one": "Une petite image sur une grande",
+  "One big picture and two small": "Une grande image et deux petites",
+  "Sound off": "Couper le son",
+  "Sound on": "Remettre le son",
+  "Couldn't save: %s": "Impossible d'enregistrer : %s",
+  "Leagues with a game on now still come first.": "Les ligues avec un match en cours restent en tête.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK choisit une ligue ; Haut/Bas la déplacent ; Gauche/Droite l'envoient au début ou à la fin ; OK à nouveau la pose.",
+  "Order of the leagues": "Ordre des ligues",
+  "Save to Downloads": "Enregistrer dans Téléchargements",
+  "Saved in %s": "Enregistré dans %s",
+  "Saving…": "Enregistrement…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descriptions des programmes, et acteurs, réalisateur et histoire des séries. Plus lent avec les très grands guides."
 }

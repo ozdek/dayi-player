@@ -1142,7 +1142,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Ce rulează acum și după, lângă listă, când emisiunile nu sunt afișate. Cu ambele oprite, se deschide doar lista de canale.",
 "All channels in all playlists": "Toate canalele din toate listele",
 "Also search descriptions, cast and directors": "Caută și în descrieri, distribuție și regizori",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Descrierile emisiunilor și distribuția, regizorul și povestea serialelor. Filmele se găsesc după nume: furnizorii nu le dau distribuția. Mai lent la ghiduri foarte mari.",
 "Show \"All channels in all playlists\"": "Afișați „Toate canalele din toate listele”",
 "AI assistant": "Asistent AI",
 "AI assistant settings": "Setările asistentului AI",
@@ -1310,5 +1309,17 @@
   "Night mode": "Mod de noapte",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Părțile tari mai încet și vorbirea slabă mai tare, pentru vizionare târzie. Passthrough îl ignoră.",
   "Every sound track on HLS channels": "Toate pistele audio pe canalele HLS",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Pentru canale live care arată o singură pistă audio, deși alte playere arată mai multe. Nu cu Derulare înapoi în direct pornită."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Pentru canale live care arată o singură pistă audio, deși alte playere arată mai multe. Nu cu Derulare înapoi în direct pornită.",
+  "A small picture over a big one": "O imagine mică peste una mare",
+  "One big picture and two small": "O imagine mare și două mici",
+  "Sound off": "Sunet oprit",
+  "Sound on": "Sunet pornit",
+  "Couldn't save: %s": "Salvarea nu a reușit: %s",
+  "Leagues with a game on now still come first.": "Ligile cu un meci în desfășurare rămân primele.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK alege o ligă; Sus/Jos o mută; Stânga/Dreapta o trimit la început sau la sfârșit; încă un OK o fixează.",
+  "Order of the leagues": "Ordinea ligilor",
+  "Save to Downloads": "Salvați în Descărcări",
+  "Saved in %s": "Salvat în %s",
+  "Saving…": "Se salvează…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descrierile emisiunilor și distribuția, regizorul și povestea serialelor. Mai lent la ghiduri foarte mari."
 }

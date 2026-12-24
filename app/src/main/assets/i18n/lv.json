@@ -1146,7 +1146,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Kas rāda tagad un pēc tam, blakus sarakstam, kad raidījumi netiek rādīti. Ja abi izslēgti, atveras tikai kanālu saraksts.",
 "All channels in all playlists": "Visi kanāli no visiem sarakstiem",
 "Also search descriptions, cast and directors": "Meklēt arī aprakstos, aktieros un režisoros",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Raidījumu apraksti un seriālu aktieri, režisors un sižets. Filmas atrod pēc nosaukuma: piegādātāji nenorāda to aktierus. Lēnāk ar ļoti lieliem ceļvežiem.",
 "Show \"All channels in all playlists\"": "Rādīt „Visi kanāli no visiem sarakstiem“",
 "AI assistant": "MI asistents",
 "AI assistant settings": "MI asistenta iestatījumi",
@@ -1314,5 +1313,17 @@
   "Night mode": "Nakts režīms",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Skaļās vietas klusākas, klusa runa skaļāka, skatoties vēlu. Passthrough to izlaiž.",
   "Every sound track on HLS channels": "Visi skaņas celiņi HLS kanālos",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Tiešraides kanāliem, kuros redzams viens skaņas celiņš, lai gan citos atskaņotājos vairāki. Nedarbojas, ja ieslēgta tiešraides TV attīšana."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Tiešraides kanāliem, kuros redzams viens skaņas celiņš, lai gan citos atskaņotājos vairāki. Nedarbojas, ja ieslēgta tiešraides TV attīšana.",
+  "A small picture over a big one": "Mazs attēls virs liela",
+  "One big picture and two small": "Viens liels attēls un divi mazi",
+  "Sound off": "Izslēgt skaņu",
+  "Sound on": "Ieslēgt skaņu",
+  "Couldn't save: %s": "Neizdevās saglabāt: %s",
+  "Leagues with a game on now still come first.": "Līgas, kurās tagad notiek spēle, joprojām ir pirmās.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK izvēlas līgu; Augšup/Lejup to pārvieto; Pa kreisi/Pa labi to nosūta uz sākumu vai beigām; vēlreiz OK to novieto.",
+  "Order of the leagues": "Līgu secība",
+  "Save to Downloads": "Saglabāt lejupielādēs",
+  "Saved in %s": "Saglabāts: %s",
+  "Saving…": "Saglabā…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Raidījumu apraksti un seriālu aktieri, režisors un sižets. Lēnāk ar ļoti lieliem ceļvežiem."
 }

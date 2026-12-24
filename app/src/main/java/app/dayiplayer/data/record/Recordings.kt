@@ -84,6 +84,32 @@ object Recordings {
         return id
     }
 
+    /**
+     * #105 (Denio-7): saves a programme from [channel]'s archive, [startMs] to [stopMs], from [link] (the archive link that
+     * played, from the programme's start). It lists and plays with the recordings. Only a programme that has ended.
+     */
+    suspend fun recordArchive(context: Context, channel: ChannelEntity, title: String, startMs: Long, stopMs: Long, link: String): Long {
+        val graph = (context.applicationContext as DayiPlayerApp).graph
+        val id = graph.db.recordings().insert(
+            RecordingEntity(
+                playlistId = channel.playlistId, stableKey = channel.stableKey, channelName = channel.name, title = title,
+                startMs = startMs, stopMs = stopMs, status = RecordingStatus.SCHEDULED, url = link,
+            ),
+        )
+        app.dayiplayer.data.EventLog.note("Recording", "from the archive: ${(stopMs - startMs) / 60_000} min, ${app.dayiplayer.data.Logs.archiveForm(link)}")
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            workName(id), ExistingWorkPolicy.REPLACE,
+            OneTimeWorkRequestBuilder<RecordingWorker>().setInputData(workDataOf(RecordingWorker.KEY_ID to id)).addTag(RecordingWorker.TAG).build(),
+        )
+        return id
+    }
+
+    /**
+     * How long an archive download may run: some archive links never end (a timeshift that goes on live) or stall, so
+     * twice the programme plus 10 minutes, at most a day (as IPTVnator bounds its catch-up downloads).
+     */
+    internal fun archiveTimeLimitMs(startMs: Long, stopMs: Long): Long = minOf(24 * 3_600_000L, (stopMs - startMs).coerceAtLeast(0) * 2 + 600_000L)
+
     /** Downloads a film or an episode now (Settings → Recording → Downloads); it lists and plays with the recordings. */
     suspend fun download(context: Context, play: app.dayiplayer.data.VodPlay): Long {
         val graph = (context.applicationContext as DayiPlayerApp).graph
@@ -184,6 +210,21 @@ object Recordings {
     }
 
     private const val TS_PACKET = 188L
+
+    /**
+     * GitHub #105 (Denio-7): a copy of a finished recording in Download/<app>, where a file manager can move it to a USB
+     * drive or share it. Returns where it went. shortcut: one-file recordings only; a FAT32 folder of HLS parts would
+     * need joining into one file first.
+     */
+    suspend fun saveToDownloads(context: Context, r: RecordingEntity): String = withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val file = File(requireNotNull(r.path) { "no file" })
+        require(file.isFile) { "kept as a folder" }
+        val mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase()) ?: "video/mp2t"
+        app.dayiplayer.data.backup.BackupFiles.saveFile(context, file.name, mime) { out -> file.inputStream().use { it.copyTo(out, 1 shl 16) } }
+    }
+
+    /** True when [r] can be saved with [saveToDownloads]: finished and kept as one file. */
+    fun savable(r: RecordingEntity): Boolean = r.status == RecordingStatus.DONE && r.path?.let { File(it).isFile } == true
 
     /** Removes a recording and its file (a running one is stopped first). */
     suspend fun delete(context: Context, id: Long) {
@@ -296,8 +337,15 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
             Recordings.endCutShort(dao, r, earlier, RecordingStatus.FAILED)
             return Result.success()
         }
-        // A download (a film's or an episode's own link) has no channel and no end time.
-        val download = r.url
+        // A download (a film's or an episode's own link) has no channel and no end time; a programme from the archive
+        // (#105) has both, and its link may be a portal's (stalker://), asked for a real one now.
+        val archive = r.url != null && r.stopMs > r.startMs
+        val download = r.url?.let { link ->
+            if (!link.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + ":")) link
+            else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { app.dayiplayer.data.stalker.StalkerLinks.resolve(link) }
+                ?: run { dao.setStatus(id, RecordingStatus.FAILED, t("Recording failed")); return Result.success() }
+        }
+        val archiveChannel = if (archive) graph.db.channels().byKey(r.playlistId, r.stableKey) else null
         // It can't go on: a recording cut short still keeps what it saved.
         val fail: suspend (String) -> Unit = { why -> if (resuming) Recordings.endCutShort(dao, r, earlier, RecordingStatus.FAILED, why) else dao.setStatus(id, RecordingStatus.FAILED, why) }
         val channel = if (download != null) null else {
@@ -345,7 +393,15 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
             val recorder = StreamRecorder(graph.http)
             Recordings.active[id] = recorder
             if (id in Recordings.stopping) throw StoppedByViewer()
-            bytes = before + if (download != null) {
+            bytes = before + if (download != null && archive) {
+                val c = archiveChannel
+                recorder.download(
+                    download,
+                    c?.userAgent ?: playlist?.userAgent ?: app.dayiplayer.data.stalker.StalkerLinks.userAgent(r.url!!) ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent,
+                    c?.requestHeaders().orEmpty() + app.dayiplayer.data.stalker.StalkerLinks.headers(r.url!!), open, openMaster, onProgress,
+                    untilMs = System.currentTimeMillis() + Recordings.archiveTimeLimitMs(r.startMs, r.stopMs), plainExtension = "ts",
+                )
+            } else if (download != null) {
                 recorder.download(download, playlist?.userAgent ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent, emptyMap(), open, openMaster, onProgress)
             } else {
                 recorder.record(

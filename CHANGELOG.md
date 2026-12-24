@@ -13,11 +13,17 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **PIN by age rating**: films and series rated 12+, 16+ or 18+ can ask for the parental PIN (ratings come from TMDB and need its key; titles without a rating aren't asked about). The age rating shows on the title's page.
 - **Volume boost and Night mode**: make quiet channels louder, or soften loud parts and lift speech for watching late.
 - **Watch from start**: on a channel with an archive, the programme on air can be played from its beginning, from the player options, the guide's long-OK menu and, on phones and tablets, the line under the video and the programme's card. The rewind key on live TV goes back into the archive too (both need the TV guide).
+- **Search by actor or director**: type a person's name in Search to get their films and series that are in your list (needs your TMDB key).
+- **Record from the archive**: Record on an archived programme saves that programme to the device or USB drive.
+- **Save to Downloads**: a finished recording can be copied to the device's Downloads folder.
+- **More multi-view layouts**: one big picture and two small, or a small picture over a big one, and a Sound off button.
+- **Order of the leagues** in Sports can be changed in Settings.
 
 ### Changed
 - **Film and series information from TMDB**: with a TMDB key, the story, genre, year, length, score, director, cast and pictures come from TMDB, in the app's language. What TMDB doesn't have, or a title it can't match, still shows your provider's information.
 - **Smoother switch between live TV and the archive**: a card says what is opening instead of a bare spinner, the last picture stays on screen until the new one arrives, and the app remembers which kind of archive address your provider answers, so later programmes open sooner.
 - **Bigger, round logo**: the Dayı Player logo in the menu, on the welcome and "No playlist yet" screens and in About has no dark square behind it any more, so the badge itself shows much bigger and sharper.
+- **Android TV home screen cards** for favourite and recent channels have a grey background, so dark logos show.
 
 ### Fixed
 - **Guide crash**: a programme that runs for weeks no longer closes the app.
@@ -31,6 +37,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Phones**: the system bars no longer stay on screen after turning the phone or coming back to the app.
 - **Google Drive sign-in on TV**: if Google refuses the app's hidden folder, the setup is kept in a "Dayi Player" folder instead, and Google's own reason is shown when sign-in fails.
 - **Radar and other sections on phones and tablets**: the menu at the bottom now has Radar, Sports, Recordings and Ask Dayı Player, like the TV's menu (Radar needs a TV guide, the assistant has to be turned on). Swipe the menu sideways to reach the rest. It also follows your own menu order and the choice to keep Movies & Series together, and kids profiles no longer see Movies there.
+- **Sports, Live events only** no longer lists replays.
 
 ## 0.9.81 — 2026-12-24
 

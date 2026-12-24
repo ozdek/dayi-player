@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Какво върви сега и след това до списъка, когато предаванията не се показват. Когато и двете са изключени, се отваря само списъкът с канали.",
 "All channels in all playlists": "Всички канали от всички плейлисти",
 "Also search descriptions, cast and directors": "Търсене и в описания, актьори и режисьори",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Описания на предаванията и актьорите, режисьорът и сюжетът на сериалите. Филмите се намират по име: доставчиците не дават актьорите им. По-бавно при много големи програми.",
 "Show \"All channels in all playlists\"": "Показване на „Всички канали от всички плейлисти“",
 "AI assistant": "ИИ асистент",
 "AI assistant settings": "Настройки на ИИ асистента",
@@ -1316,5 +1315,17 @@
   "Night mode": "Нощен режим",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Силните моменти по-тихо, а тихата реч по-силно за късно гледане. Passthrough го пропуска.",
   "Every sound track on HLS channels": "Всички звукови писти в HLS каналите",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "За канали на живо, които показват една звукова писта, а други плейъри показват повече. Не работи при включено превъртане назад на живо."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "За канали на живо, които показват една звукова писта, а други плейъри показват повече. Не работи при включено превъртане назад на живо.",
+  "A small picture over a big one": "Малка картина върху голяма",
+  "One big picture and two small": "Една голяма картина и две малки",
+  "Sound off": "Без звук",
+  "Sound on": "Със звук",
+  "Couldn't save: %s": "Неуспешно запазване: %s",
+  "Leagues with a game on now still come first.": "Лигите с мач в момента остават първи.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK избира лига; Нагоре/Надолу я местят; Наляво/Надясно я пращат в началото или края; OK отново я пуска.",
+  "Order of the leagues": "Ред на лигите",
+  "Save to Downloads": "Запазване в Изтегляния",
+  "Saved in %s": "Запазено в %s",
+  "Saving…": "Запазване…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Описания на предаванията и актьорите, режисьорът и сюжетът на сериалите. По-бавно при много големи програми."
 }

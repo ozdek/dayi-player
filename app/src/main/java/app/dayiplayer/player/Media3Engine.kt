@@ -1142,6 +1142,18 @@ class Media3Engine(
         return (if (w.isPlaceholder) 0 else w.positionInFirstPeriodMs.coerceAtLeast(0)) + p.currentPosition
     }
 
+    /**
+     * #105 (Denio-7): the archive link that plays, from the programme's start (a link reopened later in the programme is
+     * made again from its start), for recording the programme; null while no archive plays.
+     */
+    fun archiveLinkFromStart(): String? {
+        val r = request ?: return null
+        val span = archiveSpan ?: return null
+        if (archiveOffsetMs == 0L) return r.url
+        val link = archiveFrom?.let { runCatching { it(span.first) }.getOrNull() }?.let { sameArchiveForm(it, r.alternatives.size) } ?: return null
+        return if (r.url != r.originalUrl) StreamFallback.otherFormat(link) ?: link else link
+    }
+
     /** A jump waiting to reopen the archive (held arrows send several): where it lands, and where the first one began. */
     private var reopenAt: Pair<Long, Long>? = null
 

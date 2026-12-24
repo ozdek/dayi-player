@@ -498,6 +498,21 @@ fun OptionCardsScreen() {
     }
 }
 
+/** Discussion #184 (drnks1-rgb): the order of the leagues in Sports; leagues with a live game still come first. */
+@Composable
+fun LeagueOrderScreen() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val list = remember { mutableStateListOf<Pair<String, String>>() }
+    LaunchedEffect(Unit) {
+        val country = java.util.Locale.getDefault().country
+        list.addAll(app.dayiplayer.data.SportsScores.orderedLeagues(graph.settings.latest, country).map { it.id to t(it.name) })
+    }
+    ManagerFrame(t("Order of the leagues"), t("OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down."), "league_order") {
+        ReorderList(list, onDrop = { ordered -> scope.launch { graph.settings.update { it.copy(sports = it.sports.copy(leagueOrder = ordered.map { p -> p.first })) } } })
+    }
+}
+
 /**
  * Settings → Remote buttons: the remote's buttons, each given its own action in fullscreen for a press, a double press
  * and a hold. Advanced mode (behind a warning) adds OK, the arrows and CH±; holding Back for 5 seconds anywhere brings

@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Що йде зараз і потім, поруч зі списком, коли передачі не показано. Якщо вимкнути обидва, відкриється лише список каналів.",
 "All channels in all playlists": "Усі канали з усіх плейлистів",
 "Also search descriptions, cast and directors": "Шукати також в описах, акторах і режисерах",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Описи передач, а також актори, режисер і сюжет серіалів. Фільми шукаються за назвою: провайдери не вказують їхніх акторів. Повільніше на дуже великих телегідах.",
 "Show \"All channels in all playlists\"": "Показувати «Усі канали з усіх плейлистів»",
 "AI assistant": "ШІ-помічник",
 "AI assistant settings": "Налаштування ШІ-помічника",
@@ -1316,5 +1315,17 @@
   "Night mode": "Нічний режим",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Гучні місця тихіше, тиха мова гучніше для пізнього перегляду. Passthrough його пропускає.",
   "Every sound track on HLS channels": "Усі звукові доріжки на HLS-каналах",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Для прямих каналів, де видно одну доріжку, а в інших плеєрах їх більше. Не працює, коли ввімкнено перемотування прямого ефіру."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Для прямих каналів, де видно одну доріжку, а в інших плеєрах їх більше. Не працює, коли ввімкнено перемотування прямого ефіру.",
+  "A small picture over a big one": "Маленька картинка поверх великої",
+  "One big picture and two small": "Одна велика картинка і дві малі",
+  "Sound off": "Вимкнути звук",
+  "Sound on": "Увімкнути звук",
+  "Couldn't save: %s": "Не вдалося зберегти: %s",
+  "Leagues with a game on now still come first.": "Ліги, де зараз триває матч, і далі йдуть першими.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK вибирає лігу; Вгору/Вниз переміщують її; Ліворуч/Праворуч відправляють на початок або в кінець; ще раз OK відпускає.",
+  "Order of the leagues": "Порядок ліг",
+  "Save to Downloads": "Зберегти в Завантаження",
+  "Saved in %s": "Збережено в %s",
+  "Saving…": "Збереження…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Описи передач, а також актори, режисер і сюжет серіалів. Повільніше на дуже великих телегідах."
 }

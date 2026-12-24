@@ -1,11 +1,16 @@
 package app.dayiplayer.data.ai
 
+import app.dayiplayer.ui.player.MultiLayout
+import app.dayiplayer.ui.player.multiLayout
+import app.dayiplayer.ui.player.withMultiLayout
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.BufferPreset
 import app.dayiplayer.data.ChannelSort
 import app.dayiplayer.data.FontSize
 import app.dayiplayer.data.PlaylistUpdate
 import app.dayiplayer.data.UpDownMode
+
+private val MULTIVIEW_NAMES = listOf("four", "big", "two", "big_two", "pip")
 
 /**
  * Settings rows whose button does more than change one field (owner, 21 Dec: "Language, buffer… should be changeable
@@ -57,9 +62,12 @@ internal val SETTINGS_EXTRA: Map<String, Pair<Change, (suspend (app.dayiplayer.A
         ),
     "setting_multiview_layout" to (
         Change.Choice(
-            listOf("four" to "Four equal pictures", "big" to "One big picture and three small", "two" to "Two pictures side by side"),
-            { if (it.multiViewTwo) "two" else if (it.multiViewBig) "big" else "four" },
-            { s, v -> s.copy(multiViewTwo = v == "two", multiViewBig = v == "big") },
+            listOf(
+                "four" to "Four equal pictures", "big" to "One big picture and three small", "two" to "Two pictures side by side",
+                "big_two" to "One big picture and two small", "pip" to "A small picture over a big one",
+            ),
+            { MULTIVIEW_NAMES[multiLayout(it.multiView.big, it.multiView.two, it.multiView.layout).ordinal] },
+            { s, v -> s.withMultiLayout(MultiLayout.entries[MULTIVIEW_NAMES.indexOf(v).coerceAtLeast(0)]) },
         ) to null
         ),
     "setting_search_history" to (

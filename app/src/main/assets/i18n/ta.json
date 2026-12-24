@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "நிகழ்ச்சிகள் காட்டப்படாதபோது பட்டியலின் அருகே இப்போதும் அடுத்தும் என்ன. இரண்டும் அணைந்திருந்தால் சேனல் பட்டியல் மட்டும் திறக்கும்.",
 "All channels in all playlists": "அனைத்து பிளேலிஸ்ட்களின் அனைத்துச் சேனல்கள்",
 "Also search descriptions, cast and directors": "விளக்கங்கள், நடிகர்கள், இயக்குநர்களிலும் தேடு",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "நிகழ்ச்சி விளக்கங்கள் மற்றும் தொடர்களின் நடிகர்கள், இயக்குநர், கதை. திரைப்படங்கள் பெயரால் கிடைக்கும்: வழங்குநர்கள் அவற்றின் நடிகர்களைத் தருவதில்லை. மிகப் பெரிய வழிகாட்டிகளில் மெதுவாக இருக்கும்.",
 "Show \"All channels in all playlists\"": "\"அனைத்து பிளேலிஸ்ட்களின் அனைத்துச் சேனல்கள்\" என்பதைக் காட்டு",
 "AI assistant": "AI உதவியாளர்",
 "AI assistant settings": "AI உதவியாளர் அமைப்புகள்",
@@ -1315,5 +1314,17 @@
   "Night mode": "இரவுப் பயன்முறை",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "இரவில் பார்க்க சத்தமான பகுதிகள் மெதுவாகவும் மெதுவான பேச்சு சத்தமாகவும். Passthrough இதைத் தவிர்க்கும்.",
   "Every sound track on HLS channels": "HLS சேனல்களில் எல்லா ஒலித்தடங்களும்",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "மற்ற பிளேயர்கள் அதிகம் காட்டும்போது ஒரே ஒலித்தடம் காட்டும் நேரலை சேனல்களுக்கு. நேரலை டிவியைப் பின்னோக்கிச் செல்லும் வசதி இயக்கத்தில் இருக்கும்போது அல்ல."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "மற்ற பிளேயர்கள் அதிகம் காட்டும்போது ஒரே ஒலித்தடம் காட்டும் நேரலை சேனல்களுக்கு. நேரலை டிவியைப் பின்னோக்கிச் செல்லும் வசதி இயக்கத்தில் இருக்கும்போது அல்ல.",
+  "A small picture over a big one": "பெரிய படத்தின் மேல் ஒரு சிறிய படம்",
+  "One big picture and two small": "ஒரு பெரிய படமும் இரண்டு சிறியதும்",
+  "Sound off": "ஒலி அணை",
+  "Sound on": "ஒலி இயக்கு",
+  "Couldn't save: %s": "சேமிக்க முடியவில்லை: %s",
+  "Leagues with a game on now still come first.": "இப்போது போட்டி நடக்கும் லீக்குகள் இன்னும் முதலில் வரும்.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK மூலம் லீகைத் தேர்ந்தெடுக்கவும்; மேல்/கீழ் மூலம் நகர்த்தவும்; இடது/வலது மூலம் தொடக்கத்துக்கு அல்லது முடிவுக்கு அனுப்பவும்; மீண்டும் OK அழுத்தி வைக்கவும்.",
+  "Order of the leagues": "லீக்குகளின் வரிசை",
+  "Save to Downloads": "பதிவிறக்கங்களில் சேமி",
+  "Saved in %s": "%s இல் சேமிக்கப்பட்டது",
+  "Saving…": "சேமிக்கிறது…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "நிகழ்ச்சி விளக்கங்கள் மற்றும் தொடர்களின் நடிகர்கள், இயக்குநர், கதை. மிகப் பெரிய வழிகாட்டிகளில் மெதுவாக இருக்கும்."
 }

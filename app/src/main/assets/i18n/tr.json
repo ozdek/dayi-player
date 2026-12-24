@@ -1230,7 +1230,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Programlar gösterilmediğinde listenin yanında şimdi ve sonra ne olduğu. İkisi de kapalıyken yalnızca kanal listesi açılır.",
 "All channels in all playlists": "Tüm listelerdeki tüm kanallar",
 "Also search descriptions, cast and directors": "Açıklamalarda, oyuncularda ve yönetmenlerde de ara",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Program açıklamaları ile dizilerin oyuncuları, yönetmeni ve konusu. Filmler adıyla bulunur: sağlayıcılar oyuncularını vermez. Çok büyük rehberlerde daha yavaş.",
 "Show \"All channels in all playlists\"": "\"Tüm listelerdeki tüm kanallar\"ı göster",
 "Sync DVB subtitles to the picture (beta)": "DVB altyazılarını görüntüyle eşitle (beta)",
 "On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before.": "Açık: altyazıları başka bir saatle gönderen sağlayıcıların altyazıları yayının saatine alınır. Kapalı: oynatıcı eskisi gibi çalışır.",
@@ -1408,5 +1407,17 @@
   "Night mode": "Gece modu",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Geç saatte izlemek için yüksek sesler kısılır, alçak konuşmalar yükseltilir. Passthrough bunu atlar.",
   "Every sound track on HLS channels": "HLS kanallarında tüm ses parçaları",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Başka oynatıcılar birden çok ses parçası gösterirken burada tek parça görünen canlı kanallar için. Canlı TV'yi geri sar açıkken çalışmaz."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Başka oynatıcılar birden çok ses parçası gösterirken burada tek parça görünen canlı kanallar için. Canlı TV'yi geri sar açıkken çalışmaz.",
+  "A small picture over a big one": "Büyük görüntünün üstünde küçük görüntü",
+  "One big picture and two small": "Bir büyük görüntü ve iki küçük",
+  "Sound off": "Sesi kapat",
+  "Sound on": "Sesi aç",
+  "Couldn't save: %s": "Kaydedilemedi: %s",
+  "Leagues with a game on now still come first.": "Şu an maçı olan ligler yine önce gelir.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK bir lig seçer; Yukarı/Aşağı onu taşır; Sol/Sağ onu başa veya sona gönderir; tekrar OK onu bırakır.",
+  "Order of the leagues": "Liglerin sırası",
+  "Save to Downloads": "İndirilenlere kaydet",
+  "Saved in %s": "Şuraya kaydedildi: %s",
+  "Saving…": "Kaydediliyor…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Program açıklamaları ile dizilerin oyuncuları, yönetmeni ve konusu. Çok büyük rehberlerde daha yavaş."
 }

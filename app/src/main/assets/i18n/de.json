@@ -1155,7 +1155,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Was jetzt und danach läuft, neben der Liste, wenn die Sendungen nicht gezeigt werden. Mit beidem aus öffnet sich nur die Senderliste.",
 "All channels in all playlists": "Alle Sender aus allen Playlists",
 "Also search descriptions, cast and directors": "Auch in Beschreibungen, Besetzung und Regie suchen",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Sendungsbeschreibungen sowie Besetzung, Regie und Handlung von Serien. Filme werden über den Namen gefunden: Anbieter nennen ihre Besetzung nicht. Langsamer bei sehr großen Programmführern.",
 "Show \"All channels in all playlists\"": "„Alle Sender aus allen Playlists“ anzeigen",
 "AI assistant": "KI-Assistent",
 "AI assistant settings": "Einstellungen des KI-Assistenten",
@@ -1323,5 +1322,17 @@
   "Night mode": "Nachtmodus",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Laute Stellen leiser und leise Sprache lauter, fürs späte Fernsehen. Passthrough überspringt ihn.",
   "Every sound track on HLS channels": "Alle Tonspuren bei HLS-Sendern",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Für Live-Sender, die nur eine Tonspur zeigen, wo andere Player mehr zeigen. Nicht, wenn Live-TV zurückspulen an ist."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Für Live-Sender, die nur eine Tonspur zeigen, wo andere Player mehr zeigen. Nicht, wenn Live-TV zurückspulen an ist.",
+  "A small picture over a big one": "Ein kleines Bild über einem großen",
+  "One big picture and two small": "Ein großes Bild und zwei kleine",
+  "Sound off": "Ton aus",
+  "Sound on": "Ton an",
+  "Couldn't save: %s": "Speichern fehlgeschlagen: %s",
+  "Leagues with a game on now still come first.": "Ligen mit einem laufenden Spiel stehen weiter vorn.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK wählt eine Liga; Hoch/Runter verschieben sie; Links/Rechts setzen sie an Anfang oder Ende; erneut OK legt sie ab.",
+  "Order of the leagues": "Reihenfolge der Ligen",
+  "Save to Downloads": "In Downloads speichern",
+  "Saved in %s": "Gespeichert in %s",
+  "Saving…": "Wird gespeichert…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Sendungsbeschreibungen sowie Besetzung, Regie und Handlung von Serien. Langsamer bei sehr großen Programmführern."
 }

@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Wat er nu en daarna is, naast de lijst, als de programma's niet getoond worden. Met beide uit opent alleen de zenderlijst.",
 "All channels in all playlists": "Alle zenders uit alle playlists",
 "Also search descriptions, cast and directors": "Ook zoeken in beschrijvingen, acteurs en regisseurs",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Programmabeschrijvingen en de acteurs, regisseur en het verhaal van series. Films vind je op naam: aanbieders geven hun acteurs niet. Trager bij zeer grote gidsen.",
 "Show \"All channels in all playlists\"": "\"Alle zenders uit alle playlists\" tonen",
 "AI assistant": "AI-assistent",
 "AI assistant settings": "Instellingen van de AI-assistent",
@@ -1316,5 +1315,17 @@
   "Night mode": "Nachtmodus",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Harde delen zachter en zachte spraak luider, voor laat kijken. Passthrough slaat dit over.",
   "Every sound track on HLS channels": "Alle geluidssporen bij HLS-zenders",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Voor live zenders die één geluidsspoor tonen waar andere spelers er meer tonen. Niet als Live-tv terugspoelen aan staat."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Voor live zenders die één geluidsspoor tonen waar andere spelers er meer tonen. Niet als Live-tv terugspoelen aan staat.",
+  "A small picture over a big one": "Een klein beeld over een groot",
+  "One big picture and two small": "Eén groot beeld en twee kleine",
+  "Sound off": "Geluid uit",
+  "Sound on": "Geluid aan",
+  "Couldn't save: %s": "Opslaan mislukt: %s",
+  "Leagues with a game on now still come first.": "Competities met een wedstrijd bezig komen nog steeds eerst.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK kiest een competitie; Omhoog/Omlaag verplaatsen hem; Links/Rechts zetten hem aan het begin of eind; nog eens OK zet hem neer.",
+  "Order of the leagues": "Volgorde van de competities",
+  "Save to Downloads": "Opslaan in Downloads",
+  "Saved in %s": "Opgeslagen in %s",
+  "Saving…": "Opslaan…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programmabeschrijvingen en de acteurs, regisseur en het verhaal van series. Trager bij zeer grote gidsen."
 }

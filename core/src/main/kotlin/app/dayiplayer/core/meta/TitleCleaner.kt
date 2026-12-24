@@ -37,6 +37,18 @@ object TitleCleaner {
     /** Same title, ignoring case, accents, punctuation and the extras. */
     fun same(a: String, b: String): Boolean = key(clean(a)) == key(clean(b))
 
+    /** True when every word typed starts a word of [person]'s name, accents aside ("sener sen" names Şener Şen). */
+    fun namesPerson(query: String, person: String): Boolean {
+        fun words(s: String) = java.text.Normalizer.normalize(s.lowercase(java.util.Locale.ROOT).replace('ı', 'i'), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{Mn}+"), "").split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+        val typed = words(query)
+        val name = words(person)
+        return typed.isNotEmpty() && typed.all { w -> name.any { it.startsWith(w) } }
+    }
+
+    /** What [same] compares, for matching many names at once (D#176). */
+    fun matchKey(name: String): String = key(clean(name))
+
     private fun strip(name: String) = name.replace(PREFIX, "").replace(BRACKETS, " ").replace(QUALITY, " ").replace(Regex("""\s+"""), " ").trim()
 
     private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(MARKS, "").replace(NON_ALNUM, "")

@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "कार्यक्रम दिसत नसताना यादीशेजारी आता आणि नंतर काय आहे. दोन्ही बंद असल्यास फक्त चॅनेल यादी उघडते.",
 "All channels in all playlists": "सर्व प्लेलिस्टमधील सर्व चॅनेल",
 "Also search descriptions, cast and directors": "वर्णन, कलाकार आणि दिग्दर्शकांमध्येही शोधा",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "कार्यक्रमांची वर्णने आणि मालिकांचे कलाकार, दिग्दर्शक व कथा. चित्रपट नावाने सापडतात: पुरवठादार त्यांचे कलाकार देत नाहीत. खूप मोठ्या गाइडवर हळू.",
 "Show \"All channels in all playlists\"": "\"सर्व प्लेलिस्टमधील सर्व चॅनेल\" दाखवा",
 "AI assistant": "AI सहाय्यक",
 "AI assistant settings": "AI सहाय्यकाच्या सेटिंग्ज",
@@ -1315,5 +1314,17 @@
   "Night mode": "रात्र मोड",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "उशिरा पाहण्यासाठी मोठे भाग हळू आणि हळू संवाद मोठे. Passthrough हे वगळते.",
   "Every sound track on HLS channels": "HLS चॅनलवरील सर्व साउंड ट्रॅक",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "इतर प्लेयर जास्त ट्रॅक दाखवत असताना एकच साउंड ट्रॅक दाखवणाऱ्या लाइव्ह चॅनलसाठी. लाइव्ह टीव्ही रिवाइंड चालू असताना नाही."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "इतर प्लेयर जास्त ट्रॅक दाखवत असताना एकच साउंड ट्रॅक दाखवणाऱ्या लाइव्ह चॅनलसाठी. लाइव्ह टीव्ही रिवाइंड चालू असताना नाही.",
+  "A small picture over a big one": "मोठ्या चित्रावर एक लहान चित्र",
+  "One big picture and two small": "एक मोठे चित्र आणि दोन लहान",
+  "Sound off": "आवाज बंद",
+  "Sound on": "आवाज चालू",
+  "Couldn't save: %s": "सेव्ह करता आले नाही: %s",
+  "Leagues with a game on now still come first.": "आत्ता सामना सुरू असलेल्या लीग अजूनही आधी येतात.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ने लीग निवडा; वर/खाली ने हलवा; डावे/उजवे ने सुरुवातीला किंवा शेवटी पाठवा; पुन्हा OK ने ठेवा.",
+  "Order of the leagues": "लीगचा क्रम",
+  "Save to Downloads": "डाउनलोडमध्ये सेव्ह करा",
+  "Saved in %s": "%s मध्ये सेव्ह केले",
+  "Saving…": "सेव्ह होत आहे…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "कार्यक्रमांची वर्णने आणि मालिकांचे कलाकार, दिग्दर्शक व कथा. खूप मोठ्या गाइडवर हळू."
 }

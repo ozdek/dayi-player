@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Co běží teď a potom, vedle seznamu, když se pořady nezobrazují. S oběma vypnutými se otevře jen seznam kanálů.",
 "All channels in all playlists": "Všechny kanály ze všech playlistů",
 "Also search descriptions, cast and directors": "Hledat i v popisech, hercích a režisérech",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Popisy pořadů a herci, režisér a děj seriálů. Filmy se hledají podle názvu: poskytovatelé neuvádějí jejich herce. Pomalejší u velmi velkých průvodců.",
 "Show \"All channels in all playlists\"": "Zobrazit „Všechny kanály ze všech playlistů“",
 "AI assistant": "Asistent AI",
 "AI assistant settings": "Nastavení asistenta AI",
@@ -1315,5 +1314,17 @@
   "Night mode": "Noční režim",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Hlasité pasáže tišší a tichá řeč hlasitější pro pozdní sledování. Passthrough ho přeskočí.",
   "Every sound track on HLS channels": "Všechny zvukové stopy u kanálů HLS",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Pro živé kanály, které ukazují jednu zvukovou stopu, ačkoli jiné přehrávače jich ukazují víc. Ne při zapnutém přetáčení živého vysílání."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Pro živé kanály, které ukazují jednu zvukovou stopu, ačkoli jiné přehrávače jich ukazují víc. Ne při zapnutém přetáčení živého vysílání.",
+  "A small picture over a big one": "Malý obraz přes velký",
+  "One big picture and two small": "Jeden velký obraz a dva malé",
+  "Sound off": "Vypnout zvuk",
+  "Sound on": "Zapnout zvuk",
+  "Couldn't save: %s": "Nelze uložit: %s",
+  "Leagues with a game on now still come first.": "Ligy s právě probíhajícím zápasem zůstávají první.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK vybere ligu; Nahoru/Dolů ji posouvá; Vlevo/Vpravo ji pošle na začátek nebo konec; další OK ji položí.",
+  "Order of the leagues": "Pořadí lig",
+  "Save to Downloads": "Uložit do Stažených",
+  "Saved in %s": "Uloženo do %s",
+  "Saving…": "Ukládání…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Popisy pořadů a herci, režisér a děj seriálů. Pomalejší u velmi velkých průvodců."
 }

@@ -153,7 +153,7 @@ internal fun SearchPage() {
         ToggleRow(t("Movies and series in search"), settings.searchLibrary, { update { it.copy(searchLibrary = !it.searchLibrary) } }, tag = "setting_search_library")
         ToggleRow(
             t("Also search descriptions, cast and directors"), settings.searchDetails, { update { it.copy(searchDetails = !it.searchDetails) } }, tag = "setting_search_details",
-            caption = t("Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides."),
+            caption = t("Programme descriptions and series' cast, director and story. Slower on very big guides."),
         )
         ToggleRow(t("Remember recent searches"), settings.searchHistoryOn, {
             update { it.copy(searchHistoryOn = !it.searchHistoryOn, recentSearches = if (it.searchHistoryOn) emptyList() else it.recentSearches) }

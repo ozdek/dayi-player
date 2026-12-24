@@ -208,8 +208,13 @@ object TmdbJson {
                 "name" -> name = string(r).orEmpty()
                 "profile_path" -> photo = string(r)
                 "biography" -> bio = string(r)
+                // D#176: what they played in, and what they directed.
                 "combined_credits" -> obj(r) { n ->
-                    if (n == "cast") { array(r) { val o = item(r); o.kind?.let { credits += TmdbTitle(o.id, it, o.title, o.year) } }; true } else false
+                    when (n) {
+                        "cast" -> { array(r) { val o = item(r); o.kind?.let { credits += TmdbTitle(o.id, it, o.title, o.year) } }; true }
+                        "crew" -> { array(r) { val o = item(r); if (o.job == "Director") o.kind?.let { credits += TmdbTitle(o.id, it, o.title, o.year) } }; true }
+                        else -> false
+                    }
                 }
                 else -> r.skipValue()
             }
@@ -218,8 +223,14 @@ object TmdbJson {
         return TmdbPerson(id, name, photo, bio, credits.distinctBy { it.kind to it.id })
     }
 
+    /** `search/person` (D#176): the people found, best match first, as (id, name). */
+    fun people(src: BufferedSource): List<Pair<Long, String>> = results(src) { o -> o.id to o.title }.filter { it.first > 0 && it.second.isNotEmpty() }
+
     /** One object of a TMDB list (a film, a series, a cast member, a person). */
-    private class Item(val id: Long, val title: String, val year: Int?, val poster: String?, val kind: Kind?, val character: String?, val profile: String?, val originalTitle: String?)
+    private class Item(
+        val id: Long, val title: String, val year: Int?, val poster: String?, val kind: Kind?, val character: String?, val profile: String?,
+        val originalTitle: String?, val job: String?,
+    )
 
     private fun item(r: JsonReader): Item {
         var id = 0L
@@ -230,6 +241,7 @@ object TmdbJson {
         var kind: Kind? = null
         var character: String? = null
         var profile: String? = null
+        var job: String? = null
         r.beginObject()
         while (r.hasNext()) {
             when (r.nextName()) {
@@ -241,11 +253,12 @@ object TmdbJson {
                 "media_type" -> kind = when (string(r)) { "movie" -> Kind.MOVIE; "tv" -> Kind.TV; else -> null }
                 "character" -> character = string(r)
                 "profile_path" -> profile = string(r)
+                "job" -> job = string(r)
                 else -> r.skipValue()
             }
         }
         r.endObject()
-        return Item(id, title, date?.take(4)?.toIntOrNull(), poster, kind, character, profile, original)
+        return Item(id, title, date?.take(4)?.toIntOrNull(), poster, kind, character, profile, original, job)
     }
 
     private fun <T> results(src: BufferedSource, map: (Item) -> T): List<T> {
