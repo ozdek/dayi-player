@@ -1,5 +1,6 @@
 package app.dayiplayer.core.sports
 
+import java.io.IOException
 import app.dayiplayer.core.meta.array
 import app.dayiplayer.core.meta.obj
 import app.dayiplayer.core.meta.reader
@@ -38,7 +39,10 @@ data class Game(
     val timeValid: Boolean = true,
 )
 
-/** ESPN's site API answers: a league's scoreboard (`events`) or the cricket score panel (`scores[].events`). */
+/** A team of a league's list: [name] as games show it, [other] the further ways it is written (short name, place, "FB"). */
+data class Team(val id: String, val name: String, val other: List<String>)
+
+/** ESPN's site API answers: a league's scoreboard (`events`), its teams, or the cricket score panel (`scores[].events`). */
 object EspnJson {
 
     /**
@@ -49,6 +53,49 @@ object EspnJson {
     fun games(src: BufferedSource, league: String, nowMs: Long, classes: Set<String>? = null): List<Game> {
         val body = Buffer().apply { writeAll(src) }
         return runCatching { read(body, league, nowMs, classes) }.getOrDefault(emptyList())
+    }
+
+    /** A league's `teams` answer (`sports[].leagues[].teams[].team`). Unlike [games], a broken answer throws. */
+    fun teams(src: BufferedSource): List<Team> {
+        val r = reader(src)
+        val out = ArrayList<Team>()
+        var answered = false
+        obj(r) { a ->
+            if (a != "sports") return@obj false
+            answered = true
+            array(r) {
+                obj(r) { b ->
+                    if (b != "leagues") return@obj false
+                    array(r) {
+                        obj(r) { c ->
+                            if (c != "teams") return@obj false
+                            array(r) { obj(r) { d -> if (d != "team") false else { team(r)?.let(out::add); true } } }
+                            true
+                        }
+                    }
+                    true
+                }
+            }
+            true
+        }
+        // A sign-in page or an error in place of the list.
+        if (!answered) throw IOException("No team list")
+        return out
+    }
+
+    private fun team(r: JsonReader): Team? {
+        var id: String? = null
+        val names = LinkedHashMap<String, String>()
+        obj(r) { n ->
+            when (n) {
+                "id" -> id = string(r)
+                "displayName", "shortDisplayName", "name", "location", "nickname", "abbreviation" -> string(r)?.let { names[n] = it }
+                else -> return@obj false
+            }
+            true
+        }
+        val name = names["displayName"] ?: names["name"] ?: return null
+        return Team(id ?: return null, name, names.values.filter { it != name }.distinct())
     }
 
     private const val HOUR = 3_600_000L

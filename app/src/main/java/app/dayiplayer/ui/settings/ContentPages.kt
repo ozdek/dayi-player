@@ -293,7 +293,8 @@ internal fun SportsSection() {
                 }
             }
             Heading(t("Teams you follow"))
-            if (shownTeams.isEmpty()) Caption(t("None yet: in Sports, hold OK on a game to follow a team."))
+            NavRow(t("Find a team"), { nav.push(Screen.TeamSearch) }, tag = "setting_find_team", caption = t("Search by name or browse a league, to follow a team or stop."))
+            if (shownTeams.isEmpty()) Caption(t("None yet: find a team above, or hold OK on a game in Sports."))
             shownTeams.forEach { team ->
                 val league = app.dayiplayer.core.sports.Leagues.byId(team.league)?.name?.let(::t) ?: team.league
                 ToggleRow("${team.name} · $league", team in follows, {

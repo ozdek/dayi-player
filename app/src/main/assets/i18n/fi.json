@@ -618,7 +618,6 @@
 "No longer following %s": "Et enää seuraa joukkuetta %s",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "TV-oppaassasi ei ole juuri nyt urheilua. Ottelut näkyvät täällä, kun ne ovat oppaassa.",
 "None of your channels lists this game yet": "Tämä ottelu ei ole vielä minkään kanavasi ohjelmassa",
-"None yet: in Sports, hold OK on a game to follow a team.": "Ei vielä yhtään: paina Urheilu-osiossa OK pitkään ottelun kohdalla seurataksesi joukkuetta.",
 "Not on your channels": "Ei kanavillasi",
 "Play from another playlist when a channel can't play": "Toista toiselta soittolistalta, kun kanavaa ei voi toistaa",
 "Playing from %s": "Toistetaan soittolistalta %s",
@@ -1326,5 +1325,13 @@
   "Save to Downloads": "Tallenna Latauksiin",
   "Saved in %s": "Tallennettu kohteeseen %s",
   "Saving…": "Tallennetaan…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Ohjelmien kuvaukset sekä sarjojen näyttelijät, ohjaaja ja juoni. Hitaampi hyvin suurilla oppailla."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Ohjelmien kuvaukset sekä sarjojen näyttelijät, ohjaaja ja juoni. Hitaampi hyvin suurilla oppailla.",
+  "Find a team": "Etsi joukkue",
+  "Search by name or browse a league, to follow a team or stop.": "Hae nimellä tai selaa sarjaa seurataksesi joukkuetta tai lopettaaksesi.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "Ei vielä yhtään: etsi joukkue yltä tai pidä OK painettuna ottelun kohdalla Urheilussa.",
+  "OK follows a team, OK again stops.": "OK alkaa seurata joukkuetta, uusi OK lopettaa.",
+  "Team name": "Joukkueen nimi",
+  "The teams couldn't be loaded. Check the internet connection.": "Joukkueita ei voitu ladata. Tarkista internetyhteys.",
+  "No team found.": "Joukkuetta ei löytynyt.",
+  "Type more of the name to narrow the list.": "Kirjoita nimeä pidemmälle, niin luettelo lyhenee."
 }

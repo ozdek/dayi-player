@@ -613,7 +613,6 @@
 "No longer following %s": "Du følger ikke lenger %s",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "Ingen sport i TV-guiden din akkurat nå. Kamper vises her når de står i guiden.",
 "None of your channels lists this game yet": "Ingen av kanalene dine har oppført denne kampen ennå",
-"None yet: in Sports, hold OK on a game to follow a team.": "Ingen ennå: hold inne OK på en kamp i Sport for å følge et lag.",
 "Not on your channels": "Ikke på kanalene dine",
 "Play from another playlist when a channel can't play": "Spill av fra en annen spilleliste når en kanal ikke kan spilles av",
 "Playing from %s": "Spilles av fra %s",
@@ -1322,5 +1321,13 @@
   "Save to Downloads": "Lagre i Nedlastinger",
   "Saved in %s": "Lagret i %s",
   "Saving…": "Lagrer…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programbeskrivelser og seriers skuespillere, regissør og handling. Tregere med svært store guider."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programbeskrivelser og seriers skuespillere, regissør og handling. Tregere med svært store guider.",
+  "Find a team": "Finn et lag",
+  "Search by name or browse a league, to follow a team or stop.": "Søk på navn eller bla i en liga for å følge et lag eller slutte.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "Ingen ennå: finn et lag ovenfor, eller hold inne OK på en kamp i Sport.",
+  "OK follows a team, OK again stops.": "OK følger et lag, OK igjen slutter.",
+  "Team name": "Lagnavn",
+  "The teams couldn't be loaded. Check the internet connection.": "Lagene kunne ikke lastes inn. Sjekk internettforbindelsen.",
+  "No team found.": "Fant ingen lag.",
+  "Type more of the name to narrow the list.": "Skriv mer av navnet for å korte ned listen."
 }

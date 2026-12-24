@@ -612,7 +612,6 @@
 "No longer following %s": "Vous ne suivez plus %s",
 "No sports in your TV guide right now. Games show here when the guide lists them.": "Aucun sport dans votre guide TV pour le moment. Les matchs apparaissent ici quand le guide les affiche.",
 "None of your channels lists this game yet": "Aucune de vos chaînes n'a encore ce match au programme",
-"None yet: in Sports, hold OK on a game to follow a team.": "Aucune pour l'instant : dans Sports, appuyez longuement sur OK sur un match pour suivre une équipe.",
 "Not on your channels": "Pas sur vos chaînes",
 "Play from another playlist when a channel can't play": "Lire depuis une autre playlist si une chaîne ne peut pas être lue",
 "Playing from %s": "Lecture depuis %s",
@@ -1329,5 +1328,13 @@
   "Save to Downloads": "Enregistrer dans Téléchargements",
   "Saved in %s": "Enregistré dans %s",
   "Saving…": "Enregistrement…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descriptions des programmes, et acteurs, réalisateur et histoire des séries. Plus lent avec les très grands guides."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descriptions des programmes, et acteurs, réalisateur et histoire des séries. Plus lent avec les très grands guides.",
+  "Find a team": "Chercher une équipe",
+  "Search by name or browse a league, to follow a team or stop.": "Cherchez par nom ou parcourez un championnat pour suivre une équipe ou arrêter.",
+  "None yet: find a team above, or hold OK on a game in Sports.": "Aucune pour l'instant : cherchez une équipe ci-dessus ou maintenez OK sur un match dans Sport.",
+  "OK follows a team, OK again stops.": "OK suit une équipe, OK à nouveau arrête.",
+  "Team name": "Nom de l'équipe",
+  "The teams couldn't be loaded. Check the internet connection.": "Impossible de charger les équipes. Vérifiez la connexion Internet.",
+  "No team found.": "Aucune équipe trouvée.",
+  "Type more of the name to narrow the list.": "Tapez une plus grande partie du nom pour réduire la liste."
 }
