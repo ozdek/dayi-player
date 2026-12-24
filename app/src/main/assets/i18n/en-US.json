@@ -50,5 +50,17 @@
 "Choose a photo or a colour for the background of Dayı Player on your TV.": "Choose a photo or a color for the background of Dayı Player on your TV.",
 "Choose a photo or a colour and send it. It shows here at once.": "Choose a photo or a color and send it. It shows here at once.",
 "Opening from the archive": "Opening from the archive",
-"Watch from start": "Watch from start"
+"Watch from start": "Watch from start",
+"Preferred subtitle 1": "Preferred subtitle 1",
+"Preferred subtitle 2": "Preferred subtitle 2",
+"Preferred subtitle 3": "Preferred subtitle 3",
+"Preferred subtitle %d": "Preferred subtitle %d",
+"All subtitles (%d)": "All subtitles (%d)",
+"Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".",
+"Preferred audio 1": "Preferred audio 1",
+"Preferred audio 2": "Preferred audio 2",
+"Preferred audio 3": "Preferred audio 3",
+"Preferred audio %d": "Preferred audio %d",
+"All audio tracks (%d)": "All audio tracks (%d)",
+"Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Films and series list only the sound in these languages, with the rest under \"All audio tracks\"."
 }

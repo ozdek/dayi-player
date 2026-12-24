@@ -68,11 +68,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.soundLanguages
+import app.dayiplayer.data.textLanguages
 import app.dayiplayer.data.LibraryRepository
 import app.dayiplayer.data.MetaRepository
 import app.dayiplayer.data.SubQuery
 import app.dayiplayer.core.meta.SubHit
 import app.dayiplayer.player.ExternalSubtitle
+import app.dayiplayer.player.TrackOption
 import androidx.compose.runtime.rememberCoroutineScope
 import java.io.File
 import java.util.Locale
@@ -89,6 +92,7 @@ import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.player.SeekBar
 import app.dayiplayer.ui.player.Badges
+import app.dayiplayer.ui.player.ofLanguages
 import app.dayiplayer.ui.player.StatsOverlay
 import app.dayiplayer.ui.player.ZOOM_STEPS
 import app.dayiplayer.ui.player.SLEEP_STEPS
@@ -286,7 +290,7 @@ fun VodPlayerScreen(item: VodPlay) {
             Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
-                    Badges(playback, settings.showPixelResolution, netSpeed?.takeIf { settings.showNetworkSpeed })
+                    Badges(playback, settings.showPixelResolution, netSpeed?.takeIf { settings.showNetworkSpeed }, settings.soundLanguages, settings.textLanguages)
                     if (touch) IconControl(Icons.Outlined.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
                 }
             }
@@ -423,19 +427,32 @@ fun VodPlayerScreen(item: VodPlay) {
                 SPEEDS.map { v -> Choice(speedLabel(v), v == engine.speed) { engine.setSpeed(v); picker = null; touched() } },
                 tag = "vod_speed_picker", onDismiss = { picker = null },
             )
-            "audio" -> ChoiceDialog(
-                t("Audio"),
-                engine.audioTracks().map { o -> Choice(o.label, o.selected) { engine.selectAudio(o); picker = null; rememberChoice { it.copy(audioLang = o.language) } } },
-                empty = t("This stream has one sound track."), onDismiss = { picker = null },
-            )
-            "subtitles" -> ChoiceDialog(
-                t("Subtitles"),
-                listOf(Choice(t("Off"), engine.textTracks().none { it.selected }) { engine.selectText(null); picker = null; rememberChoice { it.copy(textLang = "off") } }) +
-                    engine.textTracks().map { o -> Choice(o.label, o.selected) { engine.selectText(o); picker = null; rememberChoice { it.copy(textLang = o.language) } } } +
-                    // With the viewer's OpenSubtitles key.
-                    (if (MetaRepository.Service.OPENSUBTITLES in services) listOf(Choice(t("Search online…"), false) { picker = "online" }) else emptyList()),
-                onDismiss = { picker = null },
-            )
+            "audio" -> {
+                val tracks = engine.audioTracks()
+                var all by remember(item) { mutableStateOf(false) }
+                val shown = if (all) tracks else preferredTracks(tracks, settings.soundLanguages)
+                ChoiceDialog(
+                    t("Audio"),
+                    shown.map { o -> Choice(o.label, o.selected) { engine.selectAudio(o); picker = null; rememberChoice { it.copy(audioLang = o.language) } } } +
+                        (if (shown.size < tracks.size) listOf(Choice(tf("All audio tracks (%d)", tracks.size), false) { all = true }) else emptyList()),
+                    empty = t("This stream has one sound track."), onDismiss = { picker = null },
+                )
+            }
+            "subtitles" -> {
+                val tracks = engine.textTracks()
+                var all by remember(item) { mutableStateOf(false) }
+                val shown = if (all) tracks else preferredTracks(tracks, settings.textLanguages)
+                ChoiceDialog(
+                    t("Subtitles"),
+                    listOf(Choice(t("Off"), tracks.none { it.selected }) { engine.selectText(null); picker = null; rememberChoice { it.copy(textLang = "off") } }) +
+                        shown.map { o -> Choice(o.label, o.selected) { engine.selectText(o); picker = null; rememberChoice { it.copy(textLang = o.language) } } } +
+                        // The tracks left out, also the ones without a language or with a wrong one.
+                        (if (shown.size < tracks.size) listOf(Choice(tf("All subtitles (%d)", tracks.size), false) { all = true }) else emptyList()) +
+                        // With the viewer's OpenSubtitles key.
+                        (if (MetaRepository.Service.OPENSUBTITLES in services) listOf(Choice(t("Search online…"), false) { picker = "online" }) else emptyList()),
+                    onDismiss = { picker = null },
+                )
+            }
         }
         if (picker != null) BackHandler { picker = null }
     }
@@ -465,6 +482,16 @@ private fun IconControl(icon: ImageVector, label: String, onClick: () -> Unit, m
     }
 }
 
+/**
+ * The sound or subtitle tracks a film or episode offers first: those in [languages], in that order, then the one that is on
+ * and a file from the internet. With no language chosen, or no track in any of them, all [tracks].
+ */
+internal fun preferredTracks(tracks: List<TrackOption>, languages: List<String>): List<TrackOption> {
+    val matching = ofLanguages(tracks, languages) { it.language }
+    if (matching.isEmpty()) return tracks
+    return matching + tracks.filter { it !in matching && (it.selected || it.label.contains(ONLINE_LABEL)) }
+}
+
 /** How a subtitle file from the internet is named in the subtitles list (and found again). */
 private const val ONLINE_LABEL = "OpenSubtitles"
 
@@ -484,7 +511,9 @@ private fun OnlineSubtitles(item: VodPlay, onDone: () -> Unit, onChosen: (File, 
     var hits by remember { mutableStateOf<List<SubHit>?>(null) }
     var problem by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(item) {
-        val langs = listOf((settings.language ?: Locale.getDefault().language).substringBefore('-').lowercase(), "en").distinct()
+        // The preferred subtitle languages; with none chosen, the app's language and English.
+        val saved = graph.settings.latest
+        val langs = saved.textLanguages.ifEmpty { listOf((saved.language ?: Locale.getDefault().language).substringBefore('-').lowercase(), "en").distinct() }
         hits = runCatching { graph.meta.searchSubtitles(SubQuery(item.seriesName ?: item.title, null, item.season, item.episode, langs)) }
             .getOrElse { problem = it.message; emptyList() }
     }

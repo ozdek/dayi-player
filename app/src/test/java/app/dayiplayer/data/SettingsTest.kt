@@ -132,8 +132,8 @@ class SettingsTest {
 
         store.update {
             it.copy(
-                confirmExit = false, upDownMode = UpDownMode.UP_NEXT_DOWN_OPTIONS, preferredAudioLanguage = "hi", subtitlesForAll = true,
-                preferredTextLanguage = "en", playback = PlaybackExtras(true, true, 6, true), displayMode = DisplayMode.RATIO_16_9, zoomPercent = 120, autoStartOnBoot = true,
+                confirmExit = false, upDownMode = UpDownMode.UP_NEXT_DOWN_OPTIONS, audioLanguages = listOf("hi", "ta"), subtitlesForAll = true,
+                subtitleLanguages = listOf("en", "", "de"), playback = PlaybackExtras(true, true, 6, true), displayMode = DisplayMode.RATIO_16_9, zoomPercent = 120, autoStartOnBoot = true,
                 epgPastDays = 3, updateOnStart = false, updateIntervalHours = 24,
             )
         }
@@ -141,8 +141,10 @@ class SettingsTest {
         assertFalse(s.confirmExit)
         assertEquals(UpDownMode.UP_NEXT_DOWN_OPTIONS, s.upDownMode)
         assertEquals("hi", s.preferredAudioLanguage)
+        assertEquals(listOf("hi", "ta"), s.soundLanguages)
         assertTrue(s.subtitlesForAll)
         assertEquals("en", s.preferredTextLanguage)
+        assertEquals(listOf("en", "de"), s.textLanguages)
         assertEquals(PlaybackExtras(true, true, 6, true), s.playback)
         assertEquals(DisplayMode.RATIO_16_9, s.displayMode)
         assertEquals(120, s.zoomPercent)
@@ -151,7 +153,7 @@ class SettingsTest {
         assertFalse(s.updateOnStart)
         assertEquals(24, s.updateIntervalHours)
 
-        store.update { it.copy(preferredAudioLanguage = null) }
+        store.update { it.copy(audioLanguages = emptyList()) }
         assertNull("Reset clears the language", store.settings.first().preferredAudioLanguage)
     }
 

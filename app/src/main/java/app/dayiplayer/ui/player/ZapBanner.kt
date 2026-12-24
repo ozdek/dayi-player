@@ -115,15 +115,15 @@ fun ChannelInfo(channel: ChannelEntity, info: NowNext?, playback: PlaybackState,
 }
 
 @Composable
-internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?) {
+internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?, sound: List<String> = emptyList(), text: List<String> = emptyList()) {
     val labels = buildList {
         if (p.videoHeight > 0) add(if (pixels && p.videoWidth > 0) "${p.videoWidth}×${p.videoHeight}" else resolutionLabel(p.videoHeight))
         p.frameRate?.let { add("${"%.0f".format(it)} fps") }
         p.audioLabel?.let { add(it) }
         speed?.let { add(it) }
         // Which sound tracks and subtitles the channel has.
-        if (p.audioLanguages.size >= 2) add("${t("Audio")}: ${languagesBadge(p.audioLanguages)}")
-        if (p.subtitleLanguages.isNotEmpty()) add("${t("Subtitles")}: ${languagesBadge(p.subtitleLanguages)}")
+        if (p.audioLanguages.size >= 2) add("${t("Audio")}: ${languagesBadge(ofLanguages(p.audioLanguages, sound) { it }.ifEmpty { p.audioLanguages })}")
+        if (p.subtitleLanguages.isNotEmpty()) add("${t("Subtitles")}: ${languagesBadge(ofLanguages(p.subtitleLanguages, text) { it }.ifEmpty { p.subtitleLanguages })}")
     }
     Row(Modifier.testTag("stream_badges"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         labels.forEach {
@@ -134,6 +134,14 @@ internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?) {
             )
         }
     }
+}
+
+/** The [items] in one of [languages], in that order; none when no language is asked for or none matches. */
+internal fun <T> ofLanguages(items: List<T>, languages: List<String>, languageOf: (T) -> String?): List<T> {
+    fun base(code: String) = java.util.Locale.forLanguageTag(code).language
+    val wanted = languages.map(::base)
+    fun place(item: T) = languageOf(item)?.let { wanted.indexOf(base(it)) } ?: -1
+    return items.filter { place(it) >= 0 }.sortedBy(::place)
 }
 
 /** "DE · EN" for tracks' languages, each once; how many tracks there are when none says its language. */

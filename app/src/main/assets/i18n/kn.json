@@ -229,7 +229,6 @@
 "For all channels": "ಎಲ್ಲಾ ಚಾನಲ್‌ಗಳಿಗೂ",
 "Audio language": "ಆಡಿಯೊ ಭಾಷೆ",
 "Not set": "ಹೊಂದಿಸಿಲ್ಲ",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "ವೀಕ್ಷಿಸುವಾಗ ಆಯ್ಕೆಮಾಡಿ: ಕೆಳಗೆ → ಆಡಿಯೊ → \"ಈ ಭಾಷೆಯನ್ನು ಎಲ್ಲಾ ಚಾನಲ್‌ಗಳಿಗೂ ಬಳಸಿ\". ಇಲ್ಲಿ OK ಒತ್ತಿದರೆ ಅದು ತೆರವಾಗುತ್ತದೆ.",
 "Subtitles on": "ಉಪಶೀರ್ಷಿಕೆಗಳು ಆನ್",
 "Display mode": "ಡಿಸ್‌ಪ್ಲೇ ಮೋಡ್",
 "Accent colour": "ಪ್ರಮುಖ ಬಣ್ಣ",
@@ -1326,5 +1325,17 @@
   "Save to Downloads": "ಡೌನ್‌ಲೋಡ್‌ಗಳಿಗೆ ಉಳಿಸಿ",
   "Saved in %s": "%s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
   "Saving…": "ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "ಕಾರ್ಯಕ್ರಮಗಳ ವಿವರಣೆ ಮತ್ತು ಸರಣಿಗಳ ನಟರು, ನಿರ್ದೇಶಕರು ಮತ್ತು ಕಥೆ. ತುಂಬಾ ದೊಡ್ಡ ಗೈಡ್‌ಗಳಲ್ಲಿ ನಿಧಾನ."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "ಕಾರ್ಯಕ್ರಮಗಳ ವಿವರಣೆ ಮತ್ತು ಸರಣಿಗಳ ನಟರು, ನಿರ್ದೇಶಕರು ಮತ್ತು ಕಥೆ. ತುಂಬಾ ದೊಡ್ಡ ಗೈಡ್‌ಗಳಲ್ಲಿ ನಿಧಾನ.",
+  "Preferred subtitle 1": "ಆದ್ಯತೆಯ ಉಪಶೀರ್ಷಿಕೆ 1",
+  "Preferred subtitle 2": "ಆದ್ಯತೆಯ ಉಪಶೀರ್ಷಿಕೆ 2",
+  "Preferred subtitle 3": "ಆದ್ಯತೆಯ ಉಪಶೀರ್ಷಿಕೆ 3",
+  "Preferred subtitle %d": "ಆದ್ಯತೆಯ ಉಪಶೀರ್ಷಿಕೆ %d",
+  "All subtitles (%d)": "ಎಲ್ಲಾ ಉಪಶೀರ್ಷಿಕೆಗಳು (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳಲ್ಲಿ ಈ ಭಾಷೆಗಳ ಉಪಶೀರ್ಷಿಕೆಗಳು ಮಾತ್ರ ಕಾಣುತ್ತವೆ, ಉಳಿದವು “ಎಲ್ಲಾ ಉಪಶೀರ್ಷಿಕೆಗಳು” ಅಡಿಯಲ್ಲಿವೆ.",
+  "Preferred audio 1": "ಆದ್ಯತೆಯ ಆಡಿಯೊ 1",
+  "Preferred audio 2": "ಆದ್ಯತೆಯ ಆಡಿಯೊ 2",
+  "Preferred audio 3": "ಆದ್ಯತೆಯ ಆಡಿಯೊ 3",
+  "Preferred audio %d": "ಆದ್ಯತೆಯ ಆಡಿಯೊ %d",
+  "All audio tracks (%d)": "ಎಲ್ಲಾ ಆಡಿಯೊಗಳು (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳಲ್ಲಿ ಈ ಭಾಷೆಗಳ ಆಡಿಯೊ ಮಾತ್ರ ಕಾಣುತ್ತದೆ, ಉಳಿದವು “ಎಲ್ಲಾ ಆಡಿಯೊಗಳು” ಅಡಿಯಲ್ಲಿವೆ."
 }

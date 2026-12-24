@@ -226,7 +226,6 @@
 "For all channels": "Visiem kanāliem",
 "Audio language": "Audio valoda",
 "Not set": "Nav iestatīta",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Izvēlieties to skatīšanās laikā: Lejup → Audio → „Izmantot šo valodu visiem kanāliem“. OK šeit to notīra.",
 "Subtitles on": "Subtitri ieslēgti",
 "Display mode": "Attēlojuma režīms",
 "Accent colour": "Akcenta krāsa",
@@ -1325,5 +1324,17 @@
   "Save to Downloads": "Saglabāt lejupielādēs",
   "Saved in %s": "Saglabāts: %s",
   "Saving…": "Saglabā…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Raidījumu apraksti un seriālu aktieri, režisors un sižets. Lēnāk ar ļoti lieliem ceļvežiem."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Raidījumu apraksti un seriālu aktieri, režisors un sižets. Lēnāk ar ļoti lieliem ceļvežiem.",
+  "Preferred subtitle 1": "Vēlamie subtitri 1",
+  "Preferred subtitle 2": "Vēlamie subtitri 2",
+  "Preferred subtitle 3": "Vēlamie subtitri 3",
+  "Preferred subtitle %d": "Vēlamie subtitri %d",
+  "All subtitles (%d)": "Visi subtitri (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Filmās un seriālos tiek rādīti tikai šo valodu subtitri, pārējie ir sadaļā “Visi subtitri”.",
+  "Preferred audio 1": "Vēlamais audio 1",
+  "Preferred audio 2": "Vēlamais audio 2",
+  "Preferred audio 3": "Vēlamais audio 3",
+  "Preferred audio %d": "Vēlamais audio %d",
+  "All audio tracks (%d)": "Visi audio celiņi (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmās un seriālos tiek rādīts tikai šo valodu audio, pārējie ir sadaļā “Visi audio celiņi”."
 }

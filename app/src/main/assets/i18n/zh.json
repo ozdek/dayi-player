@@ -231,7 +231,6 @@
 "For all channels": "所有频道",
 "Audio language": "音频语言",
 "Not set": "未设置",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "观看时选择：下 → 音频 → “所有频道都使用此语言”。在此按 OK 可清除。",
 "Subtitles on": "开启字幕",
 "Display mode": "显示模式",
 "Accent colour": "强调色",
@@ -1331,5 +1330,17 @@
   "Save to Downloads": "保存到下载",
   "Saved in %s": "已保存到 %s",
   "Saving…": "正在保存…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "节目简介，以及剧集的演员、导演和剧情。节目指南很大时会较慢。"
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "节目简介，以及剧集的演员、导演和剧情。节目指南很大时会较慢。",
+  "Preferred subtitle 1": "首选字幕 1",
+  "Preferred subtitle 2": "首选字幕 2",
+  "Preferred subtitle 3": "首选字幕 3",
+  "Preferred subtitle %d": "首选字幕 %d",
+  "All subtitles (%d)": "全部字幕（%d）",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "电影和剧集只列出这些语言的字幕，其余在“全部字幕”中。",
+  "Preferred audio 1": "首选音频 1",
+  "Preferred audio 2": "首选音频 2",
+  "Preferred audio 3": "首选音频 3",
+  "Preferred audio %d": "首选音频 %d",
+  "All audio tracks (%d)": "全部音轨（%d）",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "电影和剧集只列出这些语言的音频，其余在“全部音轨”中。"
 }

@@ -229,7 +229,6 @@
 "For all channels": "എല്ലാ ചാനലുകൾക്കും",
 "Audio language": "ഓഡിയോ ഭാഷ",
 "Not set": "സജ്ജമാക്കിയിട്ടില്ല",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "കാണുമ്പോൾ തിരഞ്ഞെടുക്കുക: താഴേക്ക് → ഓഡിയോ → \"ഈ ഭാഷ എല്ലാ ചാനലുകൾക്കും ഉപയോഗിക്കുക\". ഇവിടെ OK അമർത്തിയാൽ അത് മായ്ക്കും.",
 "Subtitles on": "സബ്ടൈറ്റിലുകൾ ഓൺ",
 "Display mode": "ഡിസ്പ്ലേ മോഡ്",
 "Accent colour": "പ്രധാന നിറം",
@@ -1326,5 +1325,17 @@
   "Save to Downloads": "ഡൗൺലോഡുകളിൽ സേവ് ചെയ്യുക",
   "Saved in %s": "%s-ൽ സേവ് ചെയ്തു",
   "Saving…": "സേവ് ചെയ്യുന്നു…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "പരിപാടികളുടെ വിവരണങ്ങളും സീരീസുകളുടെ അഭിനേതാക്കളും സംവിധായകനും കഥയും. വളരെ വലിയ ഗൈഡുകളിൽ വേഗം കുറയും."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "പരിപാടികളുടെ വിവരണങ്ങളും സീരീസുകളുടെ അഭിനേതാക്കളും സംവിധായകനും കഥയും. വളരെ വലിയ ഗൈഡുകളിൽ വേഗം കുറയും.",
+  "Preferred subtitle 1": "മുൻഗണനാ സബ്ടൈറ്റിൽ 1",
+  "Preferred subtitle 2": "മുൻഗണനാ സബ്ടൈറ്റിൽ 2",
+  "Preferred subtitle 3": "മുൻഗണനാ സബ്ടൈറ്റിൽ 3",
+  "Preferred subtitle %d": "മുൻഗണനാ സബ്ടൈറ്റിൽ %d",
+  "All subtitles (%d)": "എല്ലാ സബ്ടൈറ്റിലുകളും (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "സിനിമകളിലും സീരീസുകളിലും ഈ ഭാഷകളിലെ സബ്ടൈറ്റിലുകൾ മാത്രം കാണിക്കുന്നു, ബാക്കിയുള്ളവ “എല്ലാ സബ്ടൈറ്റിലുകളും” എന്നതിലാണ്.",
+  "Preferred audio 1": "മുൻഗണനാ ഓഡിയോ 1",
+  "Preferred audio 2": "മുൻഗണനാ ഓഡിയോ 2",
+  "Preferred audio 3": "മുൻഗണനാ ഓഡിയോ 3",
+  "Preferred audio %d": "മുൻഗണനാ ഓഡിയോ %d",
+  "All audio tracks (%d)": "എല്ലാ ഓഡിയോകളും (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "സിനിമകളിലും സീരീസുകളിലും ഈ ഭാഷകളിലെ ഓഡിയോ മാത്രം കാണിക്കുന്നു, ബാക്കിയുള്ളവ “എല്ലാ ഓഡിയോകളും” എന്നതിലാണ്."
 }

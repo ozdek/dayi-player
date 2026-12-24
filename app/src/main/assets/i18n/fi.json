@@ -227,7 +227,6 @@
 "For all channels": "Kaikille kanaville",
 "Audio language": "Äänen kieli",
 "Not set": "Ei asetettu",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Valitse se katselun aikana: Alas → Ääni → ”Käytä tätä kieltä kaikilla kanavilla”. OK tässä tyhjentää sen.",
 "Subtitles on": "Tekstitys päällä",
 "Display mode": "Näyttötila",
 "Accent colour": "Korostusväri",
@@ -1326,5 +1325,17 @@
   "Save to Downloads": "Tallenna Latauksiin",
   "Saved in %s": "Tallennettu kohteeseen %s",
   "Saving…": "Tallennetaan…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Ohjelmien kuvaukset sekä sarjojen näyttelijät, ohjaaja ja juoni. Hitaampi hyvin suurilla oppailla."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Ohjelmien kuvaukset sekä sarjojen näyttelijät, ohjaaja ja juoni. Hitaampi hyvin suurilla oppailla.",
+  "Preferred subtitle 1": "Ensisijainen tekstitys 1",
+  "Preferred subtitle 2": "Ensisijainen tekstitys 2",
+  "Preferred subtitle 3": "Ensisijainen tekstitys 3",
+  "Preferred subtitle %d": "Ensisijainen tekstitys %d",
+  "All subtitles (%d)": "Kaikki tekstitykset (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Elokuvissa ja sarjoissa näytetään vain näiden kielten tekstitykset, muut ovat kohdassa ”Kaikki tekstitykset”.",
+  "Preferred audio 1": "Ensisijainen ääni 1",
+  "Preferred audio 2": "Ensisijainen ääni 2",
+  "Preferred audio 3": "Ensisijainen ääni 3",
+  "Preferred audio %d": "Ensisijainen ääni %d",
+  "All audio tracks (%d)": "Kaikki ääniraidat (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Elokuvissa ja sarjoissa näytetään vain näiden kielten ääniraidat, muut ovat kohdassa ”Kaikki ääniraidat”."
 }

@@ -229,7 +229,6 @@
 "For all channels": "সব চ্যানেলের জন্য",
 "Audio language": "অডিওর ভাষা",
 "Not set": "সেট করা নেই",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "দেখার সময় বেছে নিন: নিচে → অডিও → \"এই ভাষা সব চ্যানেলে ব্যবহার করুন\"। এখানে OK টিপলে মুছে যায়।",
 "Subtitles on": "সাবটাইটেল চালু",
 "Display mode": "ডিসপ্লে মোড",
 "Accent colour": "প্রধান রং",
@@ -1326,5 +1325,17 @@
   "Save to Downloads": "ডাউনলোডে সেভ করুন",
   "Saved in %s": "%s-এ সেভ হয়েছে",
   "Saving…": "সেভ হচ্ছে…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "অনুষ্ঠানের বিবরণ এবং সিরিজের অভিনেতা, পরিচালক ও কাহিনি। খুব বড় গাইডে ধীর।"
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "অনুষ্ঠানের বিবরণ এবং সিরিজের অভিনেতা, পরিচালক ও কাহিনি। খুব বড় গাইডে ধীর।",
+  "Preferred subtitle 1": "পছন্দের সাবটাইটেল 1",
+  "Preferred subtitle 2": "পছন্দের সাবটাইটেল 2",
+  "Preferred subtitle 3": "পছন্দের সাবটাইটেল 3",
+  "Preferred subtitle %d": "পছন্দের সাবটাইটেল %d",
+  "All subtitles (%d)": "সব সাবটাইটেল (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "চলচ্চিত্র ও সিরিজে শুধু এই ভাষাগুলোর সাবটাইটেল দেখানো হয়, বাকিগুলো “সব সাবটাইটেল”-এ থাকে।",
+  "Preferred audio 1": "পছন্দের অডিও 1",
+  "Preferred audio 2": "পছন্দের অডিও 2",
+  "Preferred audio 3": "পছন্দের অডিও 3",
+  "Preferred audio %d": "পছন্দের অডিও %d",
+  "All audio tracks (%d)": "সব অডিও (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "চলচ্চিত্র ও সিরিজে শুধু এই ভাষাগুলোর অডিও দেখানো হয়, বাকিগুলো “সব অডিও”-তে থাকে।"
 }

@@ -229,7 +229,6 @@
 "For all channels": "అన్ని ఛానెల్స్‌కూ",
 "Audio language": "ఆడియో భాష",
 "Not set": "సెట్ చేయలేదు",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "చూస్తున్నప్పుడు ఎంచుకోండి: కిందికి → ఆడియో → \"ఈ భాషను అన్ని ఛానెల్స్‌కూ ఉపయోగించు\". ఇక్కడ OK నొక్కితే అది తీసివేయబడుతుంది.",
 "Subtitles on": "ఉపశీర్షికలు ఆన్",
 "Display mode": "డిస్‌ప్లే మోడ్",
 "Accent colour": "ప్రధాన రంగు",
@@ -1326,5 +1325,17 @@
   "Save to Downloads": "డౌన్‌లోడ్‌లలో సేవ్ చేయి",
   "Saved in %s": "%sలో సేవ్ అయింది",
   "Saving…": "సేవ్ అవుతోంది…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "కార్యక్రమాల వివరణలు, సిరీస్‌ల నటులు, దర్శకుడు, కథ. చాలా పెద్ద గైడ్‌లలో నెమ్మదిగా ఉంటుంది."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "కార్యక్రమాల వివరణలు, సిరీస్‌ల నటులు, దర్శకుడు, కథ. చాలా పెద్ద గైడ్‌లలో నెమ్మదిగా ఉంటుంది.",
+  "Preferred subtitle 1": "ప్రాధాన్య ఉపశీర్షిక 1",
+  "Preferred subtitle 2": "ప్రాధాన్య ఉపశీర్షిక 2",
+  "Preferred subtitle 3": "ప్రాధాన్య ఉపశీర్షిక 3",
+  "Preferred subtitle %d": "ప్రాధాన్య ఉపశీర్షిక %d",
+  "All subtitles (%d)": "అన్ని ఉపశీర్షికలు (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "సినిమాలు, సిరీస్‌లలో ఈ భాషల ఉపశీర్షికలు మాత్రమే కనిపిస్తాయి, మిగతావి “అన్ని ఉపశీర్షికలు” కింద ఉంటాయి.",
+  "Preferred audio 1": "ప్రాధాన్య ఆడియో 1",
+  "Preferred audio 2": "ప్రాధాన్య ఆడియో 2",
+  "Preferred audio 3": "ప్రాధాన్య ఆడియో 3",
+  "Preferred audio %d": "ప్రాధాన్య ఆడియో %d",
+  "All audio tracks (%d)": "అన్ని ఆడియోలు (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "సినిమాలు, సిరీస్‌లలో ఈ భాషల ఆడియో మాత్రమే కనిపిస్తుంది, మిగతావి “అన్ని ఆడియోలు” కింద ఉంటాయి."
 }

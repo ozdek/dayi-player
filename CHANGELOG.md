@@ -3,6 +3,10 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+- Preferred languages 1, 2 and 3 for sound (Settings → Audio) and for subtitles (Settings → Subtitles). In films and series the information over the picture and the Audio and Subtitles lists show only those languages; the others are one step away under “All audio tracks” and “All subtitles”.
+
 ## 0.9.82.1 — 2026-12-24
 
 ### Fixed

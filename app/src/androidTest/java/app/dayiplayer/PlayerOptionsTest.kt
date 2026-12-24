@@ -14,6 +14,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.data.SyncProgress
+import app.dayiplayer.data.preferredAudioLanguage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After

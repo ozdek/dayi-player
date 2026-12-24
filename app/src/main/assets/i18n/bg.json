@@ -229,7 +229,6 @@
 "For all channels": "За всички канали",
 "Audio language": "Език на звука",
 "Not set": "Не е зададен",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Изберете го по време на гледане: Надолу → Аудио → „Използване на този език за всички канали“. OK тук го изчиства.",
 "Subtitles on": "Включени субтитри",
 "Display mode": "Режим на показване",
 "Accent colour": "Акцентен цвят",
@@ -1327,5 +1326,17 @@
   "Save to Downloads": "Запазване в Изтегляния",
   "Saved in %s": "Запазено в %s",
   "Saving…": "Запазване…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Описания на предаванията и актьорите, режисьорът и сюжетът на сериалите. По-бавно при много големи програми."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Описания на предаванията и актьорите, режисьорът и сюжетът на сериалите. По-бавно при много големи програми.",
+  "Preferred subtitle 1": "Предпочитани субтитри 1",
+  "Preferred subtitle 2": "Предпочитани субтитри 2",
+  "Preferred subtitle 3": "Предпочитани субтитри 3",
+  "Preferred subtitle %d": "Предпочитани субтитри %d",
+  "All subtitles (%d)": "Всички субтитри (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "При филми и сериали се показват само субтитрите на тези езици; останалите са под „Всички субтитри“.",
+  "Preferred audio 1": "Предпочитано аудио 1",
+  "Preferred audio 2": "Предпочитано аудио 2",
+  "Preferred audio 3": "Предпочитано аудио 3",
+  "Preferred audio %d": "Предпочитано аудио %d",
+  "All audio tracks (%d)": "Всички аудиозаписи (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "При филми и сериали се показва само звукът на тези езици; останалите са под „Всички аудиозаписи“."
 }

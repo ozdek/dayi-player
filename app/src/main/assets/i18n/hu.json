@@ -229,7 +229,6 @@
 "For all channels": "Minden csatornára",
 "Audio language": "Hang nyelve",
 "Not set": "Nincs beállítva",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Nézés közben válassza ki: Le → Hang → „Ennek a nyelvnek a használata minden csatornán”. Az OK itt törli.",
 "Subtitles on": "Feliratok be",
 "Display mode": "Megjelenítési mód",
 "Accent colour": "Kiemelőszín",
@@ -1327,5 +1326,17 @@
   "Save to Downloads": "Mentés a Letöltésekbe",
   "Saved in %s": "Mentve ide: %s",
   "Saving…": "Mentés…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Műsorleírások, valamint a sorozatok szereplői, rendezője és története. Nagyon nagy műsorújságnál lassabb."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Műsorleírások, valamint a sorozatok szereplői, rendezője és története. Nagyon nagy műsorújságnál lassabb.",
+  "Preferred subtitle 1": "Előnyben részesített felirat 1",
+  "Preferred subtitle 2": "Előnyben részesített felirat 2",
+  "Preferred subtitle 3": "Előnyben részesített felirat 3",
+  "Preferred subtitle %d": "Előnyben részesített felirat %d",
+  "All subtitles (%d)": "Összes felirat (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Filmeknél és sorozatoknál csak az ilyen nyelvű feliratok jelennek meg, a többi az „Összes felirat” alatt van.",
+  "Preferred audio 1": "Előnyben részesített hang 1",
+  "Preferred audio 2": "Előnyben részesített hang 2",
+  "Preferred audio 3": "Előnyben részesített hang 3",
+  "Preferred audio %d": "Előnyben részesített hang %d",
+  "All audio tracks (%d)": "Összes hangsáv (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmeknél és sorozatoknál csak az ilyen nyelvű hangsávok jelennek meg, a többi az „Összes hangsáv” alatt van."
 }

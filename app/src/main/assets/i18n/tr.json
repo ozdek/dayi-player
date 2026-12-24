@@ -239,7 +239,6 @@
 "For all channels": "Tüm kanallar için",
 "Audio language": "Ses dili",
 "Not set": "Ayarlanmadı",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "İzlerken seçin: Aşağı → Ses → \"Bu dili tüm kanallar için kullan\". Burada OK ayarı temizler.",
 "Subtitles on": "Altyazılar açık",
 "Display mode": "Ekran modu",
 "Accent colour": "Vurgu rengi",
@@ -1419,5 +1418,17 @@
   "Save to Downloads": "İndirilenlere kaydet",
   "Saved in %s": "Şuraya kaydedildi: %s",
   "Saving…": "Kaydediliyor…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Program açıklamaları ile dizilerin oyuncuları, yönetmeni ve konusu. Çok büyük rehberlerde daha yavaş."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Program açıklamaları ile dizilerin oyuncuları, yönetmeni ve konusu. Çok büyük rehberlerde daha yavaş.",
+  "Preferred subtitle 1": "1. tercih edilen altyazı",
+  "Preferred subtitle 2": "2. tercih edilen altyazı",
+  "Preferred subtitle 3": "3. tercih edilen altyazı",
+  "Preferred subtitle %d": "%d. tercih edilen altyazı",
+  "All subtitles (%d)": "Tüm altyazılar (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Film ve dizilerde yalnızca bu dillerdeki altyazılar listelenir; diğerleri “Tüm altyazılar” altındadır.",
+  "Preferred audio 1": "1. tercih edilen ses",
+  "Preferred audio 2": "2. tercih edilen ses",
+  "Preferred audio 3": "3. tercih edilen ses",
+  "Preferred audio %d": "%d. tercih edilen ses",
+  "All audio tracks (%d)": "Tüm sesler (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Film ve dizilerde yalnızca bu dillerdeki sesler listelenir; diğerleri “Tüm sesler” altındadır."
 }

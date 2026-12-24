@@ -225,7 +225,6 @@
 "For all channels": "Pre všetky kanály",
 "Audio language": "Jazyk zvuku",
 "Not set": "Nenastavené",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Vyberte ho počas sledovania: Dole → Zvuk → „Použiť tento jazyk pre všetky kanály“. OK tu ho vymaže.",
 "Subtitles on": "Titulky zapnuté",
 "Display mode": "Režim zobrazenia",
 "Accent colour": "Farba zvýraznenia",
@@ -1327,5 +1326,17 @@
   "Save to Downloads": "Uložiť do Stiahnutých",
   "Saved in %s": "Uložené do %s",
   "Saving…": "Ukladá sa…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Popisy relácií a herci, režisér a dej seriálov. Pomalšie pri veľmi veľkých sprievodcoch."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Popisy relácií a herci, režisér a dej seriálov. Pomalšie pri veľmi veľkých sprievodcoch.",
+  "Preferred subtitle 1": "Preferované titulky 1",
+  "Preferred subtitle 2": "Preferované titulky 2",
+  "Preferred subtitle 3": "Preferované titulky 3",
+  "Preferred subtitle %d": "Preferované titulky %d",
+  "All subtitles (%d)": "Všetky titulky (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Pri filmoch a seriáloch sa zobrazujú len titulky v týchto jazykoch, ostatné sú pod „Všetky titulky“.",
+  "Preferred audio 1": "Preferovaný zvuk 1",
+  "Preferred audio 2": "Preferovaný zvuk 2",
+  "Preferred audio 3": "Preferovaný zvuk 3",
+  "Preferred audio %d": "Preferovaný zvuk %d",
+  "All audio tracks (%d)": "Všetky zvukové stopy (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Pri filmoch a seriáloch sa zobrazuje len zvuk v týchto jazykoch, ostatné je pod „Všetky zvukové stopy“."
 }

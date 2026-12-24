@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 213 rows, 143 of them it can change. */
+/** Every Settings row the assistant knows: 218 rows, 143 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -98,7 +98,9 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_pip_home", "Picture-in-picture when Home is pressed", "Player", "More", null, Change.Switch({ it.pipOnHome }, { s, v -> s.copy(pipOnHome = v) })),
     SettingInfo("setting_background_playback", "Keep playing in the background", "Player", "More", "Leaving Dayı Player or turning the screen off keeps the sound playing, with play/pause in the notification."),
     SettingInfo("setting_external", "Always open channels in another player", "Player", "More", null),
-    SettingInfo("setting_audio_lang", "Audio language", "Audio", null, null),
+    SettingInfo("setting_audio_lang", "Preferred audio 1", "Audio", null, null),
+    SettingInfo("setting_audio_lang_2", "Preferred audio 2", "Audio", null, null),
+    SettingInfo("setting_audio_lang_3", "Preferred audio 3", "Audio", null, null),
     SettingInfo("setting_surround", "Prefer surround sound (5.1/7.1) when a channel has it", "Audio", null, null, Change.Switch({ it.preferSurround }, { s, v -> s.copy(preferSurround = v) })),
     SettingInfo("setting_stereo_upmix", "Upmix stereo to 5.1", "Audio", null, "Requires 5.1 PCM output. Passthrough skips the effect. Tunneling is suspended while upmix is on.", Change.Choice(choices(StereoUpmixMode.entries), { it.stereoUpmixMode.name }, { s, v -> s.copy(stereoUpmixMode = StereoUpmixMode.valueOf(v)) })),
     SettingInfo("setting_volume_boost", "Volume boost", "Audio", null, "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on."),
@@ -107,6 +109,9 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_audio_sync", "Audio sync", "Audio", null, null, Change.Choice(listOf("0", "50", "100", "150", "200", "300", "400", "500", "-500", "-400", "-300", "-200", "-150", "-100", "-50").map { it to it }, { it.audioOffsetMs.toString() }, { s, v -> s.copy(audioOffsetMs = v.toInt()) })),
     SettingInfo("setting_subs_all", "Subtitles on", "Subtitles", null, null, Change.Switch({ it.subtitlesForAll }, { s, v -> s.copy(subtitlesForAll = v) })),
     SettingInfo("setting_subs_english", "Subtitles on for English channels", "Subtitles", null, null, Change.Switch({ it.englishSubtitles }, { s, v -> s.copy(englishSubtitles = v) })),
+    SettingInfo("setting_subs_language_1", "Preferred subtitle 1", "Subtitles", null, null),
+    SettingInfo("setting_subs_language_2", "Preferred subtitle 2", "Subtitles", null, null),
+    SettingInfo("setting_subs_language_3", "Preferred subtitle 3", "Subtitles", null, null),
     SettingInfo("setting_subtitle_size", "Subtitle size", "Subtitles", null, null, Change.Choice(choices(SubtitleSize.entries), { it.subtitleSize.name }, { s, v -> s.copy(subtitleSize = SubtitleSize.valueOf(v)) })),
     SettingInfo("setting_subtitle_position", "Subtitle position", "Subtitles", null, null, Change.Choice(choices(SubtitlePosition.entries), { it.subtitlePosition.name }, { s, v -> s.copy(subtitlePosition = SubtitlePosition.valueOf(v)) })),
     SettingInfo("setting_subtitle_background", "Subtitle background", "Subtitles", null, "Subtitles sent as pictures keep their own look.", Change.Choice(choices(SubtitleBackground.entries), { it.subtitleBackground.name }, { s, v -> s.copy(subtitleBackground = SubtitleBackground.valueOf(v)) })),

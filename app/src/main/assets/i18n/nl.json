@@ -218,7 +218,6 @@
 "For all channels": "Voor alle zenders",
 "Audio language": "Audiotaal",
 "Not set": "Niet ingesteld",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Kies hem tijdens het kijken: Omlaag → Audio → \"Deze taal voor alle zenders gebruiken\". OK hier wist hem.",
 "Subtitles on": "Ondertitels aan",
 "Display mode": "Weergavemodus",
 "Accent colour": "Accentkleur",
@@ -1327,5 +1326,17 @@
   "Save to Downloads": "Opslaan in Downloads",
   "Saved in %s": "Opgeslagen in %s",
   "Saving…": "Opslaan…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programmabeschrijvingen en de acteurs, regisseur en het verhaal van series. Trager bij zeer grote gidsen."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programmabeschrijvingen en de acteurs, regisseur en het verhaal van series. Trager bij zeer grote gidsen.",
+  "Preferred subtitle 1": "Voorkeursondertiteling 1",
+  "Preferred subtitle 2": "Voorkeursondertiteling 2",
+  "Preferred subtitle 3": "Voorkeursondertiteling 3",
+  "Preferred subtitle %d": "Voorkeursondertiteling %d",
+  "All subtitles (%d)": "Alle ondertitels (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Bij films en series staan alleen de ondertitels in deze talen in de lijst, de rest staat onder ‘Alle ondertitels’.",
+  "Preferred audio 1": "Voorkeursaudio 1",
+  "Preferred audio 2": "Voorkeursaudio 2",
+  "Preferred audio 3": "Voorkeursaudio 3",
+  "Preferred audio %d": "Voorkeursaudio %d",
+  "All audio tracks (%d)": "Alle audiosporen (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Bij films en series staat alleen het geluid in deze talen in de lijst, de rest staat onder ‘Alle audiosporen’."
 }

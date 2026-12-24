@@ -224,7 +224,6 @@
 "For all channels": "För alla kanaler",
 "Audio language": "Ljudspråk",
 "Not set": "Inte angivet",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Välj det under tittande: Ned → Ljud → ”Använd det här språket för alla kanaler”. OK här rensar det.",
 "Subtitles on": "Undertexter på",
 "Display mode": "Visningsläge",
 "Accent colour": "Accentfärg",
@@ -1323,5 +1322,17 @@
   "Save to Downloads": "Spara i Hämtade filer",
   "Saved in %s": "Sparad i %s",
   "Saving…": "Sparar…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programbeskrivningar och seriers skådespelare, regissör och handling. Långsammare med mycket stora guider."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programbeskrivningar och seriers skådespelare, regissör och handling. Långsammare med mycket stora guider.",
+  "Preferred subtitle 1": "Föredragen undertext 1",
+  "Preferred subtitle 2": "Föredragen undertext 2",
+  "Preferred subtitle 3": "Föredragen undertext 3",
+  "Preferred subtitle %d": "Föredragen undertext %d",
+  "All subtitles (%d)": "Alla undertexter (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Filmer och serier visar bara undertexterna på dessa språk, resten finns under ”Alla undertexter”.",
+  "Preferred audio 1": "Föredraget ljud 1",
+  "Preferred audio 2": "Föredraget ljud 2",
+  "Preferred audio 3": "Föredraget ljud 3",
+  "Preferred audio %d": "Föredraget ljud %d",
+  "All audio tracks (%d)": "Alla ljudspår (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmer och serier visar bara ljudet på dessa språk, resten finns under ”Alla ljudspår”."
 }

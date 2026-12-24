@@ -229,7 +229,6 @@
 "For all channels": "सर्व चॅनेलसाठी",
 "Audio language": "ऑडिओची भाषा",
 "Not set": "सेट केलेली नाही",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "पाहताना निवडा: खाली → ऑडिओ → \"हीच भाषा सर्व चॅनेलवर वापरा\". येथे OK दाबल्यावर ती काढली जाते.",
 "Subtitles on": "सबटायटल सुरू",
 "Display mode": "डिस्प्ले मोड",
 "Accent colour": "मुख्य रंग",
@@ -1326,5 +1325,17 @@
   "Save to Downloads": "डाउनलोडमध्ये सेव्ह करा",
   "Saved in %s": "%s मध्ये सेव्ह केले",
   "Saving…": "सेव्ह होत आहे…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "कार्यक्रमांची वर्णने आणि मालिकांचे कलाकार, दिग्दर्शक व कथा. खूप मोठ्या गाइडवर हळू."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "कार्यक्रमांची वर्णने आणि मालिकांचे कलाकार, दिग्दर्शक व कथा. खूप मोठ्या गाइडवर हळू.",
+  "Preferred subtitle 1": "पसंतीचे सबटायटल 1",
+  "Preferred subtitle 2": "पसंतीचे सबटायटल 2",
+  "Preferred subtitle 3": "पसंतीचे सबटायटल 3",
+  "Preferred subtitle %d": "पसंतीचे सबटायटल %d",
+  "All subtitles (%d)": "सर्व सबटायटल (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "चित्रपट आणि मालिकांमध्ये फक्त या भाषांतील सबटायटल दिसतात, बाकीचे “सर्व सबटायटल” मध्ये आहेत.",
+  "Preferred audio 1": "पसंतीचा ऑडिओ 1",
+  "Preferred audio 2": "पसंतीचा ऑडिओ 2",
+  "Preferred audio 3": "पसंतीचा ऑडिओ 3",
+  "Preferred audio %d": "पसंतीचा ऑडिओ %d",
+  "All audio tracks (%d)": "सर्व ऑडिओ (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "चित्रपट आणि मालिकांमध्ये फक्त या भाषांतील ऑडिओ दिसतो, बाकीचे “सर्व ऑडिओ” मध्ये आहेत."
 }

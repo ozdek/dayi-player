@@ -227,7 +227,6 @@
 "For all channels": "Za sve kanale",
 "Audio language": "Jezik zvuka",
 "Not set": "Nije postavljeno",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Odaberite tijekom gledanja: Dolje → Zvuk → „Koristi ovaj jezik za sve kanale”. OK ovdje ga briše.",
 "Subtitles on": "Titlovi uključeni",
 "Display mode": "Način prikaza",
 "Accent colour": "Boja naglaska",
@@ -1326,5 +1325,17 @@
   "Save to Downloads": "Spremi u Preuzimanja",
   "Saved in %s": "Spremljeno u %s",
   "Saving…": "Spremanje…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Opisi emisija te glumci, redatelj i radnja serija. Sporije s vrlo velikim vodičima."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Opisi emisija te glumci, redatelj i radnja serija. Sporije s vrlo velikim vodičima.",
+  "Preferred subtitle 1": "Preferirani titlovi 1",
+  "Preferred subtitle 2": "Preferirani titlovi 2",
+  "Preferred subtitle 3": "Preferirani titlovi 3",
+  "Preferred subtitle %d": "Preferirani titlovi %d",
+  "All subtitles (%d)": "Svi titlovi (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Kod filmova i serija prikazuju se samo titlovi na ovim jezicima, a ostali su pod „Svi titlovi”.",
+  "Preferred audio 1": "Preferirani zvuk 1",
+  "Preferred audio 2": "Preferirani zvuk 2",
+  "Preferred audio 3": "Preferirani zvuk 3",
+  "Preferred audio %d": "Preferirani zvuk %d",
+  "All audio tracks (%d)": "Svi zvučni zapisi (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Kod filmova i serija prikazuje se samo zvuk na ovim jezicima, a ostalo je pod „Svi zvučni zapisi”."
 }

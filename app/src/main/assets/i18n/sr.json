@@ -229,7 +229,6 @@
 "For all channels": "За све канале",
 "Audio language": "Језик звука",
 "Not set": "Није подешено",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Изаберите током гледања: Доле → Звук → „Користи овај језик за све канале“. OK овде га брише.",
 "Subtitles on": "Титлови укључени",
 "Display mode": "Режим приказа",
 "Accent colour": "Боја акцента",
@@ -1327,5 +1326,17 @@
   "Save to Downloads": "Сачувај у Преузимања",
   "Saved in %s": "Сачувано у %s",
   "Saving…": "Чување…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Opisi emisija i glumci, režiser i radnja serija. Sporije sa veoma velikim vodičima."
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Opisi emisija i glumci, režiser i radnja serija. Sporije sa veoma velikim vodičima.",
+  "Preferred subtitle 1": "Жељени титлови 1",
+  "Preferred subtitle 2": "Жељени титлови 2",
+  "Preferred subtitle 3": "Жељени титлови 3",
+  "Preferred subtitle %d": "Жељени титлови %d",
+  "All subtitles (%d)": "Сви титлови (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Код филмова и серија приказују се само титлови на овим језицима, а остали су под „Сви титлови“.",
+  "Preferred audio 1": "Жељени звук 1",
+  "Preferred audio 2": "Жељени звук 2",
+  "Preferred audio 3": "Жељени звук 3",
+  "Preferred audio %d": "Жељени звук %d",
+  "All audio tracks (%d)": "Сви звучни записи (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Код филмова и серија приказује се само звук на овим језицима, а остало је под „Сви звучни записи“."
 }

@@ -229,7 +229,6 @@
 "For all channels": "ਸਾਰੇ ਚੈਨਲਾਂ ਲਈ",
 "Audio language": "ਆਡੀਓ ਦੀ ਭਾਸ਼ਾ",
 "Not set": "ਸੈੱਟ ਨਹੀਂ",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "ਦੇਖਦੇ ਸਮੇਂ ਚੁਣੋ: ਹੇਠਾਂ → ਆਡੀਓ → \"ਇਹੀ ਭਾਸ਼ਾ ਸਾਰੇ ਚੈਨਲਾਂ 'ਤੇ ਵਰਤੋ\"। ਇੱਥੇ OK ਦਬਾਉਣ ਨਾਲ ਇਹ ਹਟ ਜਾਂਦੀ ਹੈ।",
 "Subtitles on": "ਸਬਟਾਈਟਲ ਚਾਲੂ",
 "Display mode": "ਡਿਸਪਲੇ ਮੋਡ",
 "Accent colour": "ਮੁੱਖ ਰੰਗ",
@@ -1326,5 +1325,17 @@
   "Save to Downloads": "ਡਾਊਨਲੋਡਾਂ ਵਿੱਚ ਸੇਵ ਕਰੋ",
   "Saved in %s": "%s ਵਿੱਚ ਸੇਵ ਕੀਤਾ",
   "Saving…": "ਸੇਵ ਹੋ ਰਿਹਾ ਹੈ…",
-  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "ਪ੍ਰੋਗਰਾਮਾਂ ਦੇ ਵੇਰਵੇ ਅਤੇ ਸੀਰੀਜ਼ ਦੇ ਅਦਾਕਾਰ, ਨਿਰਦੇਸ਼ਕ ਅਤੇ ਕਹਾਣੀ। ਬਹੁਤ ਵੱਡੀ ਗਾਈਡ 'ਤੇ ਹੌਲੀ।"
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "ਪ੍ਰੋਗਰਾਮਾਂ ਦੇ ਵੇਰਵੇ ਅਤੇ ਸੀਰੀਜ਼ ਦੇ ਅਦਾਕਾਰ, ਨਿਰਦੇਸ਼ਕ ਅਤੇ ਕਹਾਣੀ। ਬਹੁਤ ਵੱਡੀ ਗਾਈਡ 'ਤੇ ਹੌਲੀ।",
+  "Preferred subtitle 1": "ਪਸੰਦੀਦਾ ਸਬਟਾਈਟਲ 1",
+  "Preferred subtitle 2": "ਪਸੰਦੀਦਾ ਸਬਟਾਈਟਲ 2",
+  "Preferred subtitle 3": "ਪਸੰਦੀਦਾ ਸਬਟਾਈਟਲ 3",
+  "Preferred subtitle %d": "ਪਸੰਦੀਦਾ ਸਬਟਾਈਟਲ %d",
+  "All subtitles (%d)": "ਸਾਰੇ ਸਬਟਾਈਟਲ (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "ਫ਼ਿਲਮਾਂ ਅਤੇ ਸੀਰੀਜ਼ ਵਿੱਚ ਸਿਰਫ਼ ਇਨ੍ਹਾਂ ਭਾਸ਼ਾਵਾਂ ਦੇ ਸਬਟਾਈਟਲ ਦਿਖਦੇ ਹਨ, ਬਾਕੀ “ਸਾਰੇ ਸਬਟਾਈਟਲ” ਵਿੱਚ ਹਨ।",
+  "Preferred audio 1": "ਪਸੰਦੀਦਾ ਆਡੀਓ 1",
+  "Preferred audio 2": "ਪਸੰਦੀਦਾ ਆਡੀਓ 2",
+  "Preferred audio 3": "ਪਸੰਦੀਦਾ ਆਡੀਓ 3",
+  "Preferred audio %d": "ਪਸੰਦੀਦਾ ਆਡੀਓ %d",
+  "All audio tracks (%d)": "ਸਾਰੇ ਆਡੀਓ (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ਫ਼ਿਲਮਾਂ ਅਤੇ ਸੀਰੀਜ਼ ਵਿੱਚ ਸਿਰਫ਼ ਇਨ੍ਹਾਂ ਭਾਸ਼ਾਵਾਂ ਦਾ ਆਡੀਓ ਦਿਖਦਾ ਹੈ, ਬਾਕੀ “ਸਾਰੇ ਆਡੀਓ” ਵਿੱਚ ਹਨ।"
 }
