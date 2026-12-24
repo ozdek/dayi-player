@@ -1155,7 +1155,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Lo que emite ahora y después, junto a la lista, cuando no se muestran sus programas. Con ambos desactivados, solo se abre la lista de canales.",
 "All channels in all playlists": "Todos los canales de todas las listas",
 "Also search descriptions, cast and directors": "Buscar también en descripciones, reparto y directores",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Descripciones de programas y reparto, director y trama de las series. Las películas se encuentran por su nombre: los proveedores no indican su reparto. Más lento con guías muy grandes.",
 "Show \"All channels in all playlists\"": "Mostrar \"Todos los canales de todas las listas\"",
 "AI assistant": "Asistente de IA",
 "AI assistant settings": "Ajustes del asistente de IA",
@@ -1323,5 +1322,17 @@
   "Night mode": "Modo noche",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Baja las partes fuertes y sube las voces suaves, para ver tarde. Passthrough lo omite.",
   "Every sound track on HLS channels": "Todas las pistas de audio en canales HLS",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Para canales en directo que muestran una sola pista de audio donde otros reproductores muestran más. No funciona con Retroceder en directo activado."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Para canales en directo que muestran una sola pista de audio donde otros reproductores muestran más. No funciona con Retroceder en directo activado.",
+  "A small picture over a big one": "Una imagen pequeña sobre una grande",
+  "One big picture and two small": "Una imagen grande y dos pequeñas",
+  "Sound off": "Quitar el sonido",
+  "Sound on": "Activar el sonido",
+  "Couldn't save: %s": "No se pudo guardar: %s",
+  "Leagues with a game on now still come first.": "Las ligas con un partido en curso siguen saliendo primero.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK elige una liga; Arriba/Abajo la mueven; Izquierda/Derecha la llevan al principio o al final; OK otra vez la suelta.",
+  "Order of the leagues": "Orden de las ligas",
+  "Save to Downloads": "Guardar en Descargas",
+  "Saved in %s": "Guardado en %s",
+  "Saving…": "Guardando…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Descripciones de programas y reparto, director y trama de las series. Más lento con guías muy grandes."
 }

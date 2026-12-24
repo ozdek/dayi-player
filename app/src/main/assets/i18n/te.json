@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "కార్యక్రమాలు కనిపించనప్పుడు జాబితా పక్కన ఇప్పుడు, తర్వాత ఏమిటి. రెండూ ఆపివేస్తే ఛానెల్ జాబితా మాత్రమే తెరుచుకుంటుంది.",
 "All channels in all playlists": "అన్ని ప్లేలిస్ట్‌ల అన్ని ఛానెల్స్",
 "Also search descriptions, cast and directors": "వివరణలు, నటులు, దర్శకులలో కూడా వెతకండి",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "కార్యక్రమాల వివరణలు, సిరీస్‌ల నటులు, దర్శకుడు, కథ. సినిమాలు పేరుతో దొరుకుతాయి: ప్రొవైడర్లు వాటి నటుల జాబితా ఇవ్వరు. చాలా పెద్ద గైడ్‌లలో నెమ్మదిగా ఉంటుంది.",
 "Show \"All channels in all playlists\"": "\"అన్ని ప్లేలిస్ట్‌ల అన్ని ఛానెల్స్\" చూపు",
 "AI assistant": "AI సహాయకుడు",
 "AI assistant settings": "AI సహాయకుడి సెట్టింగ్‌లు",
@@ -1315,5 +1314,17 @@
   "Night mode": "నైట్ మోడ్",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "ఆలస్యంగా చూడటానికి పెద్ద శబ్దాలు తక్కువగా, మెల్లని మాటలు స్పష్టంగా. Passthrough దీన్ని దాటవేస్తుంది.",
   "Every sound track on HLS channels": "HLS ఛానెళ్లలో అన్ని సౌండ్ ట్రాక్‌లు",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "ఇతర ప్లేయర్లు ఎక్కువ చూపే చోట ఒకే సౌండ్ ట్రాక్ చూపే లైవ్ ఛానెళ్ల కోసం. లైవ్ టీవీ రివైండ్ ఆన్‌లో ఉన్నప్పుడు కాదు."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "ఇతర ప్లేయర్లు ఎక్కువ చూపే చోట ఒకే సౌండ్ ట్రాక్ చూపే లైవ్ ఛానెళ్ల కోసం. లైవ్ టీవీ రివైండ్ ఆన్‌లో ఉన్నప్పుడు కాదు.",
+  "A small picture over a big one": "పెద్ద చిత్రంపై ఒక చిన్న చిత్రం",
+  "One big picture and two small": "ఒక పెద్ద చిత్రం మరియు రెండు చిన్నవి",
+  "Sound off": "ధ్వని ఆఫ్",
+  "Sound on": "ధ్వని ఆన్",
+  "Couldn't save: %s": "సేవ్ చేయలేకపోయాం: %s",
+  "Leagues with a game on now still come first.": "ఇప్పుడు మ్యాచ్ జరుగుతున్న లీగ్‌లు ఇప్పటికీ ముందు వస్తాయి.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OKతో లీగ్‌ను ఎంచుకోండి; పైకి/కిందికి బటన్‌లతో జరపండి; ఎడమ/కుడితో ప్రారంభానికి లేదా చివరికి పంపండి; మళ్లీ OKతో ఉంచండి.",
+  "Order of the leagues": "లీగ్‌ల క్రమం",
+  "Save to Downloads": "డౌన్‌లోడ్‌లలో సేవ్ చేయి",
+  "Saved in %s": "%sలో సేవ్ అయింది",
+  "Saving…": "సేవ్ అవుతోంది…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "కార్యక్రమాల వివరణలు, సిరీస్‌ల నటులు, దర్శకుడు, కథ. చాలా పెద్ద గైడ్‌లలో నెమ్మదిగా ఉంటుంది."
 }

@@ -1142,7 +1142,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Hvad der vises nu og bagefter ved siden af listen, når programmerne ikke vises. Med begge slået fra åbner kun kanallisten.",
 "All channels in all playlists": "Alle kanaler fra alle playlister",
 "Also search descriptions, cast and directors": "Søg også i beskrivelser, skuespillere og instruktører",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Programbeskrivelser og seriers skuespillere, instruktør og handling. Film findes på navnet: udbydere oplyser ikke deres skuespillere. Langsommere med meget store guider.",
 "Show \"All channels in all playlists\"": "Vis »Alle kanaler fra alle playlister«",
 "AI assistant": "AI-assistent",
 "AI assistant settings": "Indstillinger for AI-assistenten",
@@ -1310,5 +1309,17 @@
   "Night mode": "Nattilstand",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Høje passager dæmpes, og lav tale hæves, til sene aftener. Passthrough springer den over.",
   "Every sound track on HLS channels": "Alle lydspor på HLS-kanaler",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Til livekanaler, der viser ét lydspor, hvor andre afspillere viser flere. Ikke når Spol tilbage i live-TV er slået til."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Til livekanaler, der viser ét lydspor, hvor andre afspillere viser flere. Ikke når Spol tilbage i live-TV er slået til.",
+  "A small picture over a big one": "Et lille billede oven på et stort",
+  "One big picture and two small": "Ét stort billede og to små",
+  "Sound off": "Lyd fra",
+  "Sound on": "Lyd til",
+  "Couldn't save: %s": "Kunne ikke gemme: %s",
+  "Leagues with a game on now still come first.": "Ligaer med en kamp i gang kommer stadig først.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK vælger en liga; Op/Ned flytter den; Venstre/Højre sender den til starten eller slutningen; OK igen sætter den på plads.",
+  "Order of the leagues": "Ligaernes rækkefølge",
+  "Save to Downloads": "Gem i Overførsler",
+  "Saved in %s": "Gemt i %s",
+  "Saving…": "Gemmer…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programbeskrivelser og seriers skuespillere, instruktør og handling. Langsommere med meget store guider."
 }

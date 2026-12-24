@@ -159,6 +159,7 @@ class SwitchableEngine(private val context: Context, http: OkHttpClient, private
         get() = media3.archiveFrom
         set(value) { media3.archiveFrom = value }
     fun startArchiveAt(offsetMs: Long) = media3.startArchiveAt(offsetMs)
+    fun archiveLinkFromStart(): String? = if (active.value === media3) media3.archiveLinkFromStart() else null
     var onArchivePlayed: ((String) -> Unit)?
         get() = media3.onArchivePlayed
         set(value) { media3.onArchivePlayed = value }

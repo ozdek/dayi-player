@@ -1155,7 +1155,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "المعروض الآن والتالي بجانب القائمة حين لا تظهر برامجها. عند إيقاف الاثنين تُفتح قائمة القنوات وحدها.",
 "All channels in all playlists": "كل القنوات في كل قوائم التشغيل",
 "Also search descriptions, cast and directors": "ابحث أيضًا في الأوصاف والممثلين والمخرجين",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "أوصاف البرامج، وممثلو المسلسلات ومخرجوها وقصتها. الأفلام يُعثر عليها بالاسم: المزودون لا يذكرون ممثليها. أبطأ مع الأدلة الكبيرة جدًا.",
 "Show \"All channels in all playlists\"": "إظهار \"كل القنوات في كل قوائم التشغيل\"",
 "AI assistant": "مساعد الذكاء الاصطناعي",
 "AI assistant settings": "إعدادات مساعد الذكاء الاصطناعي",
@@ -1323,5 +1322,17 @@
   "Night mode": "الوضع الليلي",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "يخفض المقاطع العالية ويرفع الكلام الخافت للمشاهدة المتأخرة. يتخطاه Passthrough.",
   "Every sound track on HLS channels": "كل المسارات الصوتية في قنوات HLS",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "للقنوات المباشرة التي تعرض مسارًا صوتيًا واحدًا بينما تعرض مشغلات أخرى أكثر. لا يعمل أثناء تفعيل إرجاع البث المباشر."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "للقنوات المباشرة التي تعرض مسارًا صوتيًا واحدًا بينما تعرض مشغلات أخرى أكثر. لا يعمل أثناء تفعيل إرجاع البث المباشر.",
+  "A small picture over a big one": "صورة صغيرة فوق صورة كبيرة",
+  "One big picture and two small": "صورة كبيرة واثنتان صغيرتان",
+  "Sound off": "إيقاف الصوت",
+  "Sound on": "تشغيل الصوت",
+  "Couldn't save: %s": "تعذّر الحفظ: %s",
+  "Leagues with a game on now still come first.": "الدوريات التي فيها مباراة الآن تأتي أولًا دائمًا.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK لاختيار دوري؛ أعلى/أسفل لتحريكه؛ يسار/يمين لنقله إلى البداية أو النهاية؛ OK مرة أخرى لوضعه.",
+  "Order of the leagues": "ترتيب الدوريات",
+  "Save to Downloads": "حفظ في التنزيلات",
+  "Saved in %s": "تم الحفظ في %s",
+  "Saving…": "جارٍ الحفظ…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "أوصاف البرامج، وممثلو المسلسلات ومخرجوها وقصتها. أبطأ مع الأدلة الكبيرة جدًا."
 }

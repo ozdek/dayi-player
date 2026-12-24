@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Što je sada i poslije, pokraj popisa, kad se emisije ne prikazuju. Kad su oba isključena, otvara se samo popis kanala.",
 "All channels in all playlists": "Svi kanali sa svih popisa",
 "Also search descriptions, cast and directors": "Traži i u opisima, glumcima i redateljima",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Opisi emisija te glumci, redatelj i radnja serija. Filmovi se pronalaze po nazivu: pružatelji ne navode njihove glumce. Sporije s vrlo velikim vodičima.",
 "Show \"All channels in all playlists\"": "Prikaži „Svi kanali sa svih popisa”",
 "AI assistant": "AI pomoćnik",
 "AI assistant settings": "Postavke AI pomoćnika",
@@ -1315,5 +1314,17 @@
   "Night mode": "Noćni način",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Glasni dijelovi tiši, a tihi govor glasniji za kasno gledanje. Passthrough ga preskače.",
   "Every sound track on HLS channels": "Svi zvučni zapisi na HLS kanalima",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Za kanale uživo koji pokazuju jedan zvučni zapis dok ih drugi playeri pokazuju više. Ne dok je uključeno premotavanje TV-a uživo."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Za kanale uživo koji pokazuju jedan zvučni zapis dok ih drugi playeri pokazuju više. Ne dok je uključeno premotavanje TV-a uživo.",
+  "A small picture over a big one": "Mala slika preko velike",
+  "One big picture and two small": "Jedna velika slika i dvije male",
+  "Sound off": "Isključi zvuk",
+  "Sound on": "Uključi zvuk",
+  "Couldn't save: %s": "Spremanje nije uspjelo: %s",
+  "Leagues with a game on now still come first.": "Lige s utakmicom u tijeku i dalje su prve.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK odabire ligu; Gore/Dolje je pomiču; Lijevo/Desno je šalju na početak ili kraj; ponovni OK je spušta.",
+  "Order of the leagues": "Redoslijed liga",
+  "Save to Downloads": "Spremi u Preuzimanja",
+  "Saved in %s": "Spremljeno u %s",
+  "Saving…": "Spremanje…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Opisi emisija te glumci, redatelj i radnja serija. Sporije s vrlo velikim vodičima."
 }

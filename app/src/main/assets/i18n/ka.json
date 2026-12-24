@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "რა გადის ახლა და შემდეგ, სიის გვერდით, როცა გადაცემები არ ჩანს. ორივე გამორთულით იხსნება მხოლოდ არხების სია.",
 "All channels in all playlists": "ყველა სიის ყველა არხი",
 "Also search descriptions, cast and directors": "ძებნა აღწერებში, მსახიობებსა და რეჟისორებშიც",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "გადაცემების აღწერები და სერიალების მსახიობები, რეჟისორი და სიუჟეტი. ფილმები სახელით მოიძებნება: პროვაიდერები მათ მსახიობებს არ უთითებენ. ძალიან დიდ გზამკვლევებზე უფრო ნელია.",
 "Show \"All channels in all playlists\"": "„ყველა სიის ყველა არხის“ ჩვენება",
 "AI assistant": "AI ასისტენტი",
 "AI assistant settings": "AI ასისტენტის პარამეტრები",
@@ -1316,5 +1315,17 @@
   "Night mode": "ღამის რეჟიმი",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "ხმამაღალი ადგილები უფრო ჩუმად, ჩუმი საუბარი კი ხმამაღლა, გვიან ყურებისთვის. Passthrough მას გვერდს უვლის.",
   "Every sound track on HLS channels": "ყველა ხმის ბილიკი HLS არხებზე",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "პირდაპირი არხებისთვის, სადაც ერთი ხმის ბილიკი ჩანს, სხვა ფლეერებში კი მეტი. არ მუშაობს, როცა პირდაპირი ეთერის უკან გადახვევა ჩართულია."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "პირდაპირი არხებისთვის, სადაც ერთი ხმის ბილიკი ჩანს, სხვა ფლეერებში კი მეტი. არ მუშაობს, როცა პირდაპირი ეთერის უკან გადახვევა ჩართულია.",
+  "A small picture over a big one": "პატარა სურათი დიდის ზემოთ",
+  "One big picture and two small": "ერთი დიდი სურათი და ორი პატარა",
+  "Sound off": "ხმის გამორთვა",
+  "Sound on": "ხმის ჩართვა",
+  "Couldn't save: %s": "შენახვა ვერ მოხერხდა: %s",
+  "Leagues with a game on now still come first.": "ლიგები, სადაც ახლა მატჩი მიმდინარეობს, კვლავ პირველია.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ირჩევს ლიგას; ზემოთ/ქვემოთ გადააადგილებს მას; მარცხნივ/მარჯვნივ გადააქვს დასაწყისში ან ბოლოში; ხელახლა OK ათავსებს მას.",
+  "Order of the leagues": "ლიგების რიგი",
+  "Save to Downloads": "ჩამოტვირთვებში შენახვა",
+  "Saved in %s": "შენახულია: %s",
+  "Saving…": "ინახება…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "გადაცემების აღწერები და სერიალების მსახიობები, რეჟისორი და სიუჟეტი. ძალიან დიდ გზამკვლევებზე უფრო ნელია."
 }

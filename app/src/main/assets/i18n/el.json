@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Τι παίζει τώρα και μετά δίπλα στη λίστα, όταν δεν φαίνονται τα προγράμματα. Με τα δύο κλειστά, ανοίγει μόνο η λίστα καναλιών.",
 "All channels in all playlists": "Όλα τα κανάλια από όλες τις λίστες",
 "Also search descriptions, cast and directors": "Αναζήτηση και σε περιγραφές, ηθοποιούς και σκηνοθέτες",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Περιγραφές εκπομπών και ηθοποιοί, σκηνοθέτης και υπόθεση σειρών. Οι ταινίες βρίσκονται με το όνομα: οι πάροχοι δεν δίνουν τους ηθοποιούς τους. Πιο αργό σε πολύ μεγάλους οδηγούς.",
 "Show \"All channels in all playlists\"": "Εμφάνιση «Όλα τα κανάλια από όλες τις λίστες»",
 "AI assistant": "Βοηθός ΤΝ",
 "AI assistant settings": "Ρυθμίσεις του βοηθού ΤΝ",
@@ -1316,5 +1315,17 @@
   "Night mode": "Νυχτερινή λειτουργία",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Χαμηλώνει τα δυνατά σημεία και δυναμώνει τους χαμηλούς διαλόγους για αργά το βράδυ. Το passthrough την παρακάμπτει.",
   "Every sound track on HLS channels": "Όλα τα κομμάτια ήχου στα κανάλια HLS",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Για ζωντανά κανάλια που δείχνουν ένα κομμάτι ήχου ενώ άλλοι players δείχνουν περισσότερα. Όχι με ενεργή την επιστροφή πίσω στη ζωντανή TV."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Για ζωντανά κανάλια που δείχνουν ένα κομμάτι ήχου ενώ άλλοι players δείχνουν περισσότερα. Όχι με ενεργή την επιστροφή πίσω στη ζωντανή TV.",
+  "A small picture over a big one": "Μικρή εικόνα πάνω σε μεγάλη",
+  "One big picture and two small": "Μία μεγάλη εικόνα και δύο μικρές",
+  "Sound off": "Χωρίς ήχο",
+  "Sound on": "Με ήχο",
+  "Couldn't save: %s": "Δεν ήταν δυνατή η αποθήκευση: %s",
+  "Leagues with a game on now still come first.": "Τα πρωταθλήματα με αγώνα σε εξέλιξη έρχονται πάντα πρώτα.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "Το OK επιλέγει ένα πρωτάθλημα. Πάνω/Κάτω: μετακίνηση. Αριστερά/Δεξιά: στην αρχή ή στο τέλος. Ξανά OK: απόθεση.",
+  "Order of the leagues": "Σειρά των πρωταθλημάτων",
+  "Save to Downloads": "Αποθήκευση στις Λήψεις",
+  "Saved in %s": "Αποθηκεύτηκε στο %s",
+  "Saving…": "Αποθήκευση…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Περιγραφές εκπομπών και ηθοποιοί, σκηνοθέτης και υπόθεση σειρών. Πιο αργό σε πολύ μεγάλους οδηγούς."
 }

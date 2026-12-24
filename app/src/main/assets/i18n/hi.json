@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "कार्यक्रम न दिखें तो सूची के पास अभी और आगे क्या है। दोनों बंद हों तो सिर्फ़ चैनल सूची खुलती है।",
 "All channels in all playlists": "सभी प्लेलिस्ट के सभी चैनल",
 "Also search descriptions, cast and directors": "विवरण, कलाकारों और निर्देशकों में भी खोजें",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "कार्यक्रमों के विवरण और सीरीज़ के कलाकार, निर्देशक और कहानी। फ़िल्में नाम से मिलती हैं: प्रदाता उनके कलाकार नहीं बताते। बहुत बड़ी गाइड पर धीमा।",
 "Show \"All channels in all playlists\"": "\"सभी प्लेलिस्ट के सभी चैनल\" दिखाएँ",
 "AI assistant": "AI सहायक",
 "AI assistant settings": "AI सहायक सेटिंग्स",
@@ -1316,5 +1315,17 @@
   "Night mode": "नाइट मोड",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "देर रात देखने के लिए तेज़ हिस्से धीमे और धीमी बातचीत तेज़। Passthrough इसे छोड़ देता है।",
   "Every sound track on HLS channels": "HLS चैनलों पर हर साउंड ट्रैक",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "उन लाइव चैनलों के लिए जो एक ही साउंड ट्रैक दिखाते हैं जबकि दूसरे प्लेयर ज़्यादा दिखाते हैं। लाइव टीवी रिवाइंड चालू होने पर नहीं।"
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "उन लाइव चैनलों के लिए जो एक ही साउंड ट्रैक दिखाते हैं जबकि दूसरे प्लेयर ज़्यादा दिखाते हैं। लाइव टीवी रिवाइंड चालू होने पर नहीं।",
+  "A small picture over a big one": "बड़ी तस्वीर पर एक छोटी तस्वीर",
+  "One big picture and two small": "एक बड़ी तस्वीर और दो छोटी",
+  "Sound off": "आवाज़ बंद",
+  "Sound on": "आवाज़ चालू",
+  "Couldn't save: %s": "सेव नहीं हो सका: %s",
+  "Leagues with a game on now still come first.": "जिन लीग में अभी मैच चल रहा है, वे अब भी पहले आती हैं।",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK से लीग चुनें; ऊपर/नीचे से खिसकाएँ; बाएँ/दाएँ से शुरू या अंत में भेजें; फिर OK से रख दें।",
+  "Order of the leagues": "लीग का क्रम",
+  "Save to Downloads": "डाउनलोड में सेव करें",
+  "Saved in %s": "%s में सेव किया गया",
+  "Saving…": "सेव हो रहा है…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "कार्यक्रमों के विवरण और सीरीज़ के कलाकार, निर्देशक और कहानी। बहुत बड़ी गाइड पर धीमा।"
 }

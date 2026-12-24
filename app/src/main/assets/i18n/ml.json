@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "പരിപാടികൾ കാണിക്കാത്തപ്പോൾ പട്ടികയുടെ അരികിൽ ഇപ്പോഴും അടുത്തതും. രണ്ടും ഓഫാണെങ്കിൽ ചാനൽ പട്ടിക മാത്രം തുറക്കും.",
 "All channels in all playlists": "എല്ലാ പ്ലേലിസ്റ്റുകളിലെയും എല്ലാ ചാനലുകളും",
 "Also search descriptions, cast and directors": "വിവരണങ്ങളിലും അഭിനേതാക്കളിലും സംവിധായകരിലും തിരയുക",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "പരിപാടികളുടെ വിവരണങ്ങളും സീരീസുകളുടെ അഭിനേതാക്കളും സംവിധായകനും കഥയും. സിനിമകൾ പേരുകൊണ്ടാണ് കണ്ടെത്തുന്നത്: ദാതാക്കൾ അവയുടെ അഭിനേതാക്കളെ നൽകുന്നില്ല. വളരെ വലിയ ഗൈഡുകളിൽ വേഗം കുറയും.",
 "Show \"All channels in all playlists\"": "\"എല്ലാ പ്ലേലിസ്റ്റുകളിലെയും എല്ലാ ചാനലുകളും\" കാണിക്കുക",
 "AI assistant": "AI സഹായി",
 "AI assistant settings": "AI സഹായിയുടെ ക്രമീകരണങ്ങൾ",
@@ -1315,5 +1314,17 @@
   "Night mode": "നൈറ്റ് മോഡ്",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "വൈകി കാണുമ്പോൾ ഉച്ചത്തിലുള്ള ഭാഗങ്ങൾ പതുക്കെയും പതിഞ്ഞ സംസാരം ഉച്ചത്തിലും. Passthrough ഇത് ഒഴിവാക്കും.",
   "Every sound track on HLS channels": "HLS ചാനലുകളിലെ എല്ലാ സൗണ്ട് ട്രാക്കുകളും",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "മറ്റ് പ്ലെയറുകൾ കൂടുതൽ കാണിക്കുമ്പോൾ ഒരു സൗണ്ട് ട്രാക്ക് മാത്രം കാണിക്കുന്ന ലൈവ് ചാനലുകൾക്ക്. ലൈവ് ടിവി റിവൈൻഡ് ഓണായിരിക്കുമ്പോൾ ഇല്ല."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "മറ്റ് പ്ലെയറുകൾ കൂടുതൽ കാണിക്കുമ്പോൾ ഒരു സൗണ്ട് ട്രാക്ക് മാത്രം കാണിക്കുന്ന ലൈവ് ചാനലുകൾക്ക്. ലൈവ് ടിവി റിവൈൻഡ് ഓണായിരിക്കുമ്പോൾ ഇല്ല.",
+  "A small picture over a big one": "വലിയ ചിത്രത്തിന് മുകളിൽ ഒരു ചെറിയ ചിത്രം",
+  "One big picture and two small": "ഒരു വലിയ ചിത്രവും രണ്ട് ചെറുതും",
+  "Sound off": "ശബ്ദം ഓഫ്",
+  "Sound on": "ശബ്ദം ഓൺ",
+  "Couldn't save: %s": "സേവ് ചെയ്യാനായില്ല: %s",
+  "Leagues with a game on now still come first.": "ഇപ്പോൾ മത്സരം നടക്കുന്ന ലീഗുകൾ ഇപ്പോഴും ആദ്യം വരും.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ഉപയോഗിച്ച് ലീഗ് തിരഞ്ഞെടുക്കുക; മുകളിലേക്ക്/താഴേക്ക് ഉപയോഗിച്ച് നീക്കുക; ഇടത്/വലത് ഉപയോഗിച്ച് തുടക്കത്തിലേക്കോ അവസാനത്തിലേക്കോ അയയ്ക്കുക; വീണ്ടും OK അമർത്തി വയ്ക്കുക.",
+  "Order of the leagues": "ലീഗുകളുടെ ക്രമം",
+  "Save to Downloads": "ഡൗൺലോഡുകളിൽ സേവ് ചെയ്യുക",
+  "Saved in %s": "%s-ൽ സേവ് ചെയ്തു",
+  "Saving…": "സേവ് ചെയ്യുന്നു…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "പരിപാടികളുടെ വിവരണങ്ങളും സീരീസുകളുടെ അഭിനേതാക്കളും സംവിധായകനും കഥയും. വളരെ വലിയ ഗൈഡുകളിൽ വേഗം കുറയും."
 }

@@ -220,6 +220,17 @@ data class PlaybackExtras(
     val nightMode: Boolean = false,
 )
 
+/** What [AppSettings.multiView] holds (its own class for the same limit as [MenuSections]): two switches for the first layouts, [layout] names the newer ones. */
+data class MultiViewLook(val big: Boolean = false, val two: Boolean = false, val layout: String = "")
+
+/** What [AppSettings.sports] holds: its own class for the same limit as [MenuSections]. */
+data class SportsExtras(
+    /** Resting on a live game for a moment plays its channel beside the scores. */
+    val preview: Boolean = false,
+    /** The leagues in the viewer's order (live ones still come first); the rest after, as listed. */
+    val leagueOrder: List<String> = emptyList(),
+)
+
 /** What [AppSettings.pin] holds: its own class for the same limit as [MenuSections]. */
 data class PinExtras(
     /** Five wrong PINs in a row pause the PIN pad for a minute. */
@@ -435,10 +446,8 @@ data class AppSettings(
     val recordLateMin: Int = 2,
     /** Films and episodes get a Speed button, 0.5× to 2×. */
     val filmSpeed: Boolean = true,
-    /** Multi-view: one big tile and three small ones, instead of 2 × 2 (off by default). */
-    val multiViewBig: Boolean = false,
-    /** Multi-view with two pictures side by side (Reddit, dberthia); over [multiViewBig]. */
-    val multiViewTwo: Boolean = false,
+    /** Multi-view's layout; 2 × 2 by default. */
+    val multiView: MultiViewLook = MultiViewLook(),
     /** Films and episodes get a Download button; downloads list with the recordings. */
     val downloads: Boolean = true,
     /** Rewind live TV (off by default): live channels play from Dayi Player's own buffer on the device, this many minutes long. */
@@ -583,8 +592,7 @@ data class AppSettings(
     val sportsBestQuality: Boolean = true,
     /** Spoiler-free: scores hidden until asked. */
     val sportsHideScores: ScoreSpoilers = ScoreSpoilers.OFF,
-    /** Resting on a live game's card plays its channel beside the board (an imd-tv idea, off by default). */
-    val sportsPreview: Boolean = false,
+    val sports: SportsExtras = SportsExtras(),
     /** Sports → "Live events only" (Reddit, flchamp89): what is on now and the provider's event channels, not what starts later. */
     val sportsLiveOnly: Boolean = false,
     /** A goal of a followed team (football, hockey) pops up over any screen while Dayi Player is open. */
@@ -860,8 +868,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[RECORD_EARLY] = next.recordEarlyMin
             p[RECORD_LATE] = next.recordLateMin
             p[FILM_SPEED] = next.filmSpeed
-            p[MULTIVIEW_BIG] = next.multiViewBig
-            p[MULTIVIEW_TWO] = next.multiViewTwo
+            p[MULTIVIEW_BIG] = next.multiView.big
+            p[MULTIVIEW_TWO] = next.multiView.two
+            p[MULTIVIEW_LAYOUT] = next.multiView.layout
             p[DOWNLOADS] = next.downloads
             p[LIVE_REWIND] = next.liveRewind
             p[LIVE_REWIND_MIN] = next.liveRewindMinutes
@@ -948,7 +957,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SPORTS_TEAMS] = next.sportsTeams
             p[SPORTS_BEST_QUALITY] = next.sportsBestQuality
             p[SPORTS_HIDE_SCORES] = next.sportsHideScores.name
-            p[SPORTS_PREVIEW] = next.sportsPreview
+            p[SPORTS_PREVIEW] = next.sports.preview
+            p[SPORTS_LEAGUE_ORDER] = next.sports.leagueOrder.joinToString(",")
             p[SPORTS_LIVE_ONLY] = next.sportsLiveOnly
             p[GOAL_ALERTS] = next.goalAlerts
             p[ACCENT] = next.accent.name
@@ -1117,8 +1127,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         recordEarlyMin = p[RECORD_EARLY] ?: 1,
         recordLateMin = p[RECORD_LATE] ?: 2,
         filmSpeed = p[FILM_SPEED] ?: true,
-        multiViewBig = p[MULTIVIEW_BIG] ?: false,
-        multiViewTwo = p[MULTIVIEW_TWO] ?: false,
+        multiView = MultiViewLook(p[MULTIVIEW_BIG] ?: false, p[MULTIVIEW_TWO] ?: false, p[MULTIVIEW_LAYOUT] ?: ""),
         downloads = p[DOWNLOADS] ?: true,
         liveRewind = p[LIVE_REWIND] ?: false,
         liveRewindMinutes = p[LIVE_REWIND_MIN] ?: 30,
@@ -1200,7 +1209,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsTeams = p[SPORTS_TEAMS] ?: emptySet(),
         sportsBestQuality = p[SPORTS_BEST_QUALITY] ?: true,
         sportsHideScores = enumOr(p[SPORTS_HIDE_SCORES], ScoreSpoilers.OFF),
-        sportsPreview = p[SPORTS_PREVIEW] ?: false,
+        sports = SportsExtras(p[SPORTS_PREVIEW] ?: false, p[SPORTS_LEAGUE_ORDER]?.split(',')?.filter { it.isNotBlank() } ?: emptyList()),
         sportsLiveOnly = p[SPORTS_LIVE_ONLY] ?: false,
         goalAlerts = p[GOAL_ALERTS] ?: true,
         accent = enumOr(p[ACCENT], AccentColor.THEME),
@@ -1389,6 +1398,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val FILM_SPEED = booleanPreferencesKey("film_speed")
         private val MULTIVIEW_BIG = booleanPreferencesKey("multiview_big")
         private val MULTIVIEW_TWO = booleanPreferencesKey("multiview_two")
+        private val MULTIVIEW_LAYOUT = stringPreferencesKey("multiview_layout")
         private val DOWNLOADS = booleanPreferencesKey("downloads")
         private val DEFAULTS_VERSION = intPreferencesKey("defaults_version")
         private val LIVE_REWIND = booleanPreferencesKey("live_rewind")
@@ -1478,6 +1488,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SPORTS_BEST_QUALITY = booleanPreferencesKey("sports_best_quality")
         private val SPORTS_HIDE_SCORES = stringPreferencesKey("sports_hide_scores")
         private val SPORTS_PREVIEW = booleanPreferencesKey("sports_preview")
+        private val SPORTS_LEAGUE_ORDER = stringPreferencesKey("sports_league_order")
         private val SPORTS_LIVE_ONLY = booleanPreferencesKey("sports_live_only")
         private val GOAL_ALERTS = booleanPreferencesKey("goal_alerts")
         private val ACCENT = stringPreferencesKey("accent")

@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Mitä tulee nyt ja seuraavaksi listan vieressä, kun ohjelmia ei näytetä. Kun molemmat ovat pois, aukeaa vain kanavalista.",
 "All channels in all playlists": "Kaikki kanavat kaikista soittolistoista",
 "Also search descriptions, cast and directors": "Hae myös kuvauksista, näyttelijöistä ja ohjaajista",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Ohjelmien kuvaukset sekä sarjojen näyttelijät, ohjaaja ja juoni. Elokuvat löytyvät nimellä: palveluntarjoajat eivät kerro niiden näyttelijöitä. Hitaampi hyvin suurilla oppailla.",
 "Show \"All channels in all playlists\"": "Näytä ”Kaikki kanavat kaikista soittolistoista”",
 "AI assistant": "Tekoälyavustaja",
 "AI assistant settings": "Tekoälyavustajan asetukset",
@@ -1315,5 +1314,17 @@
   "Night mode": "Yötila",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Kovat kohdat hiljemmalle ja hiljainen puhe kovemmalle myöhäiseen katseluun. Passthrough ohittaa sen.",
   "Every sound track on HLS channels": "Kaikki ääniraidat HLS-kanavilla",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Suorille kanaville, joilla näkyy yksi ääniraita, vaikka muissa soittimissa näkyy useampi. Ei toimi, kun Kelaa suoraa TV:tä taaksepäin on päällä."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Suorille kanaville, joilla näkyy yksi ääniraita, vaikka muissa soittimissa näkyy useampi. Ei toimi, kun Kelaa suoraa TV:tä taaksepäin on päällä.",
+  "A small picture over a big one": "Pieni kuva ison päällä",
+  "One big picture and two small": "Yksi iso kuva ja kaksi pientä",
+  "Sound off": "Ääni pois",
+  "Sound on": "Ääni päälle",
+  "Couldn't save: %s": "Tallennus epäonnistui: %s",
+  "Leagues with a game on now still come first.": "Sarjat, joissa on käynnissä ottelu, tulevat yhä ensin.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK valitsee sarjan; Ylös/Alas siirtää sitä; Vasen/Oikea siirtää sen alkuun tai loppuun; OK uudelleen jättää sen paikalleen.",
+  "Order of the leagues": "Sarjojen järjestys",
+  "Save to Downloads": "Tallenna Latauksiin",
+  "Saved in %s": "Tallennettu kohteeseen %s",
+  "Saving…": "Tallennetaan…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Ohjelmien kuvaukset sekä sarjojen näyttelijät, ohjaaja ja juoni. Hitaampi hyvin suurilla oppailla."
 }
