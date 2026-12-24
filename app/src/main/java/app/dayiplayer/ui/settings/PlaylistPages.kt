@@ -58,7 +58,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.tv.material3.Icon
 import app.dayiplayer.BuildConfig
 import app.dayiplayer.core.xtream.XtreamAccount
@@ -66,6 +68,8 @@ import app.dayiplayer.data.ChannelSort
 import app.dayiplayer.data.OpenOn
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.data.db.RecordingStatus
+import app.dayiplayer.data.db.accountKey
 import app.dayiplayer.data.sync.SyncScheduler
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
@@ -82,6 +86,7 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -202,10 +207,12 @@ internal fun PlaylistsSection() {
         // Your playlists first: most come here to manage them; the options follow, grouped.
         // The same player model the Live screen uses: switching here plays the new playlist there.
         val player: app.dayiplayer.ui.player.PlayerViewModel = androidx.lifecycle.viewmodel.compose.viewModel(factory = app.dayiplayer.ui.player.PlayerViewModel.factory(graph))
+        // The streams this app has open on each account: the panel's count can lag behind them.
+        val ownStreams = rememberOwnStreams(graph, playlists)
         playlists.filter { it.id !in deleting }.forEachIndexed { i, p ->
             // Keyed: after Move up / down the focused button travels with its playlist.
             androidx.compose.runtime.key(p.id) {
-                PlaylistCard(i, p, active = p.id == settings.activePlaylistId, movable = playlists.size > 1, onDelete = { confirm = p }, onUse = { player.switchPlaylist(p.id); nav.replaceAll(Screen.Player) })
+                PlaylistCard(i, p, ownStreams = ownStreams[p.accountKey] ?: 0, active = p.id == settings.activePlaylistId, movable = playlists.size > 1, onDelete = { confirm = p }, onUse = { player.switchPlaylist(p.id); nav.replaceAll(Screen.Player) })
             }
         }
         if (playlists.any { !it.enabled }) Caption(t("A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup."))
@@ -305,8 +312,32 @@ internal fun ChannelsPage() {
     }
 }
 
+private const val ACCOUNT_REFRESH_MS = 10_000L
+
+/**
+ * Connections shown for an account: the panel's count, but never less than the streams this app has open on it
+ * (some panels count late, or not at all while it plays).
+ */
+internal fun connectionsInUse(panel: Int?, own: Int): Int = maxOf(panel ?: 0, own)
+
+/** Streams this app has open, by account: what is playing (e.g. behind Settings) and the running recordings. */
 @Composable
-private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable: Boolean, onDelete: () -> Unit, onUse: () -> Unit) {
+private fun rememberOwnStreams(graph: app.dayiplayer.AppGraph, playlists: List<PlaylistEntity>): Map<String, Int> {
+    val current by graph.player.current.collectAsStateWithLifecycle()
+    val from by graph.player.playingFrom.collectAsStateWithLifecycle()
+    // The player exists once a channel was tuned; asking for it before would create it.
+    val playing = current != null && remember(graph) {
+        graph.player.engine.state.map { it.channelKey != null && it.error == null }.distinctUntilChanged()
+    }.collectAsStateWithLifecycle(false).value
+    val recording by remember(graph) { graph.db.recordings().observeActive() }.collectAsStateWithLifecycle(emptyList())
+    val now = System.currentTimeMillis()
+    val ids = recording.filter { it.status == RecordingStatus.RECORDING && it.stopMs > now }.map { it.playlistId } +
+        listOfNotNull(if (playing) from?.playlist?.id ?: current?.playlistId else null)
+    return ids.mapNotNull { id -> playlists.firstOrNull { it.id == id }?.accountKey }.groupingBy { it }.eachCount()
+}
+
+@Composable
+private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active: Boolean, movable: Boolean, onDelete: () -> Unit, onUse: () -> Unit) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -337,9 +368,18 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable
     }
     var prefixes by remember(p.id, p.namePrefixes) { mutableStateOf(p.namePrefixes.orEmpty()) }
     var suffixes by remember(p.id, p.nameSuffixes) { mutableStateOf(p.nameSuffixes.orEmpty()) }
-    LaunchedEffect(p.id, p.lastSyncAt) {
-        channels = graph.playlists.channelCount(p.id)
-        if (p.type == PlaylistType.XTREAM || p.type == PlaylistType.M3U_URL) account = graph.playlists.xtreamAccount(p.id)
+    LaunchedEffect(p.id, p.lastSyncAt) { channels = graph.playlists.channelCount(p.id) }
+    // The panel is asked again while the page is on screen (connections change), and at once when a stream of this account starts or stops.
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(p.id, p.lastSyncAt, ownStreams, lifecycle) {
+        if (p.type != PlaylistType.XTREAM && p.type != PlaylistType.M3U_URL) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                // A panel that didn't answer leaves the last answer on screen.
+                graph.playlists.xtreamAccount(p.id)?.let { account = it }
+                kotlinx.coroutines.delay(ACCOUNT_REFRESH_MS)
+            }
+        }
     }
     val typeIcon = when (p.type) {
         PlaylistType.M3U_URL -> Icons.Rounded.Link
@@ -380,7 +420,7 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, active: Boolean, movable
                     val days = ((exp - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0)
                     InfoChip(Icons.Rounded.Event, tf("Expires %s", DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(exp))) + "  ·  $days d", if (days < 7) Tokens.Danger else Tokens.TextSecondary)
                 }
-                a.maxConnections?.let { InfoChip(Icons.Rounded.Devices, "${a.activeConnections ?: 0}/$it") }
+                a.maxConnections?.let { InfoChip(Icons.Rounded.Devices, "${connectionsInUse(a.activeConnections, ownStreams)}/$it") }
             }
         }
         p.lastError?.let { Text(it, style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize)) }
