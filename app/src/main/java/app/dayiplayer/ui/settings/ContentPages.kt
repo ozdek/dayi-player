@@ -279,8 +279,10 @@ internal fun SportsSection() {
                 update { it.copy(sportsHideScores = app.dayiplayer.data.ScoreSpoilers.entries.after(it.sportsHideScores)) }
             }
             ToggleRow(t("Goal alerts for my teams"), settings.goalAlerts, { update { it.copy(goalAlerts = !it.goalAlerts) } }, tag = "setting_goal_alerts", caption = t("While Dayı Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen."))
-            ToggleRow(t("Preview a game while choosing"), settings.sportsPreview, { update { it.copy(sportsPreview = !it.sportsPreview) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
+            ToggleRow(t("Preview a game while choosing"), settings.sports.preview, { update { it.copy(sports = it.sports.copy(preview = !it.sports.preview)) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
             Heading(t("Leagues"))
+            val nav = LocalNavigator.current
+            NavRow(t("Order of the leagues"), { nav.push(Screen.LeagueOrder) }, tag = "setting_league_order", caption = t("Leagues with a game on now still come first."))
             val picked = app.dayiplayer.data.SportsScores.leagues(settings, country)
             app.dayiplayer.core.sports.Leagues.ALL.groupBy { it.group }.forEach { (group, leagues) ->
                 Caption(t(group))

@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Mi megy most és utána, a lista mellett, amikor a műsorok nem látszanak. Ha mindkettő ki van kapcsolva, csak a csatornalista nyílik meg.",
 "All channels in all playlists": "Összes csatorna az összes listából",
 "Also search descriptions, cast and directors": "Keresés a leírásokban, szereplőkben és rendezőkben is",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Műsorleírások, valamint a sorozatok szereplői, rendezője és története. A filmeket a nevük alapján találja meg: a szolgáltatók nem adják meg a szereplőiket. Nagyon nagy műsorújságnál lassabb.",
 "Show \"All channels in all playlists\"": "„Összes csatorna az összes listából” megjelenítése",
 "AI assistant": "MI-asszisztens",
 "AI assistant settings": "Az MI-asszisztens beállításai",
@@ -1316,5 +1315,17 @@
   "Night mode": "Éjszakai mód",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "A hangos részek halkabbak, a halk beszéd hangosabb a késői tévézéshez. A passthrough kihagyja.",
   "Every sound track on HLS channels": "Minden hangsáv a HLS-csatornákon",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Azokhoz az élő csatornákhoz, amelyek egy hangsávot mutatnak, míg más lejátszók többet. Bekapcsolt élő adás visszatekerés mellett nem működik."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Azokhoz az élő csatornákhoz, amelyek egy hangsávot mutatnak, míg más lejátszók többet. Bekapcsolt élő adás visszatekerés mellett nem működik.",
+  "A small picture over a big one": "Kis kép egy nagy fölött",
+  "One big picture and two small": "Egy nagy kép és két kicsi",
+  "Sound off": "Hang ki",
+  "Sound on": "Hang be",
+  "Couldn't save: %s": "Nem sikerült menteni: %s",
+  "Leagues with a game on now still come first.": "Az éppen zajló meccses bajnokságok továbbra is elöl vannak.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "Az OK kiválaszt egy bajnokságot; a Fel/Le mozgatja; a Balra/Jobbra az elejére vagy a végére teszi; az újabb OK lerakja.",
+  "Order of the leagues": "A bajnokságok sorrendje",
+  "Save to Downloads": "Mentés a Letöltésekbe",
+  "Saved in %s": "Mentve ide: %s",
+  "Saving…": "Mentés…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Műsorleírások, valamint a sorozatok szereplői, rendezője és története. Nagyon nagy műsorújságnál lassabb."
 }

@@ -311,4 +311,15 @@ class SettingsTest {
         store.update { it.copy(programmeHistory = history) }
         assertEquals(history, store.settings.first().programmeHistory)
     }
+    /** Discussion #184 (drnks1-rgb): the viewer's order of the leagues is kept, and Sports follows it; the rest come after. */
+    @Test
+    fun theLeaguesKeepTheViewersOrder() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val store = SettingsStore.forFile(File(context.filesDir, "settings-leagues-${System.nanoTime()}.preferences_pb"))
+        store.update { it.copy(sportsLeagues = setOf("soccer/eng.1", "basketball/nba", "hockey/nhl"), sports = SportsExtras(leagueOrder = listOf("hockey/nhl", "soccer/eng.1"))) }
+        val s = store.settings.first()
+        assertEquals(listOf("hockey/nhl", "soccer/eng.1"), s.sports.leagueOrder)
+        assertEquals(listOf("hockey/nhl", "soccer/eng.1", "basketball/nba"), SportsScores.orderedLeagues(s, "US").map { it.id })
+    }
+
 }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -87,14 +88,28 @@ private const val TILES = 4
 
 enum class TileMove { LEFT, RIGHT, UP, DOWN }
 
-/** 2 × 2, one big and three small, or two side by side (Reddit, dberthia: more layouts). */
-internal enum class MultiLayout { GRID, BIG, TWO }
+/**
+ * 2 × 2, one big and three small, two side by side (Reddit, dberthia: more layouts), one big and two small, or a small
+ * picture over a big one (D#122; IPTVnator's floating window). [tiles]: how many play; the others stay closed.
+ */
+internal enum class MultiLayout(val tiles: Int) { GRID(4), BIG(4), TWO(2), BIG_TWO(3), PIP(2) }
 
-internal fun multiLayout(big: Boolean, two: Boolean): MultiLayout = when {
+/** The layout chosen in Settings: [name] for the newer ones, else the two switches older versions kept. */
+internal fun multiLayout(big: Boolean, two: Boolean, name: String = ""): MultiLayout = when {
+    name == MultiLayout.BIG_TWO.name -> MultiLayout.BIG_TWO
+    name == MultiLayout.PIP.name -> MultiLayout.PIP
     two -> MultiLayout.TWO
     big -> MultiLayout.BIG
     else -> MultiLayout.GRID
 }
+
+/** [to] as the stored settings (two switches for the older layouts, a name for the newer ones). */
+internal fun app.dayiplayer.data.AppSettings.withMultiLayout(to: MultiLayout) = copy(
+    multiView = app.dayiplayer.data.MultiViewLook(
+        big = to == MultiLayout.BIG, two = to == MultiLayout.TWO,
+        layout = if (to == MultiLayout.BIG_TWO || to == MultiLayout.PIP) to.name else "",
+    ),
+)
 
 internal fun multiViewMove(selected: Int, move: TileMove, big: Boolean): Int = multiViewMove(selected, move, if (big) MultiLayout.BIG else MultiLayout.GRID)
 
@@ -106,10 +121,16 @@ internal fun multiViewMove(selected: Int, move: TileMove, layout: MultiLayout): 
         TileMove.UP -> if (selected >= 2) selected - 1 else selected
         TileMove.DOWN -> if (selected in 1..2) selected + 1 else selected
     }
-    MultiLayout.TWO -> when (move) {
+    MultiLayout.TWO, MultiLayout.PIP -> when (move) {
         TileMove.LEFT -> 0
         TileMove.RIGHT -> 1
         TileMove.UP, TileMove.DOWN -> selected
+    }
+    MultiLayout.BIG_TWO -> when (move) {
+        TileMove.LEFT -> 0
+        TileMove.RIGHT -> if (selected == 0) 1 else selected
+        TileMove.UP -> if (selected == 2) 1 else selected
+        TileMove.DOWN -> if (selected == 1) 2 else selected
     }
     MultiLayout.GRID -> when (move) {
         TileMove.LEFT -> if (selected % 2 == 1) selected - 1 else selected
@@ -141,8 +162,11 @@ fun MultiViewScreen() {
     // Empty for a tile replaces one still waiting.
     val pickLock = remember { Mutex() }
     val picks = remember { arrayOfNulls<Job>(TILES) }
-    val layout by produceState(MultiLayout.GRID) { graph.settings.screenSettings.collect { value = multiLayout(it.multiViewBig, it.multiViewTwo) } }
-    val big = layout == MultiLayout.BIG
+    val layout by produceState(MultiLayout.GRID) { graph.settings.screenSettings.collect { value = multiLayout(it.multiView.big, it.multiView.two, it.multiView.layout) } }
+    // Layouts with a main picture: a small one's channel can swap into it.
+    val big = layout == MultiLayout.BIG || layout == MultiLayout.BIG_TWO || layout == MultiLayout.PIP
+    // Sound off for every tile (IPTV Deck's Mute all); otherwise the selected tile is heard.
+    var muted by remember { mutableStateOf(false) }
     val playlistUa by produceState<String?>(null) {
         value = graph.settings.settings.first().activePlaylistId?.let { graph.playlists.get(it)?.userAgent }
     }
@@ -168,7 +192,9 @@ fun MultiViewScreen() {
                 tiles[1] = withinLimit(graph, extra, tiles.filterIndexed { i, _ -> i != 1 }.filterNotNull(), limits)
             }
         }
-        focusSoon(root)
+        // Retried until it takes: Compose 1.11 doesn't throw for a target not laid out yet, so focusSoon stopped at its
+        // first try and OK right after opening did nothing until an arrow was pressed. The root is a plain focus target.
+        repeat(60) { if (root.tryFocus()) return@LaunchedEffect; delay(16) }
     }
     if (LocalFormFactor.current == FormFactor.PHONE) {
         DisposableEffect(Unit) {
@@ -223,7 +249,8 @@ fun MultiViewScreen() {
     ) {
         @Composable
         fun tile(i: Int, modifier: Modifier) = Tile(
-            choice = tiles[i], index = i, selected = i == selected, http = graph.http,
+            choice = tiles[i], index = i, selected = i == selected, sound = i == selected && !muted, http = graph.http,
+            overlay = layout == MultiLayout.PIP && i == 1,
             modifier = modifier.pointerInput(i) {
                 detectTapGestures(onDoubleTap = { makeMain(i) }, onLongPress = { makeMain(i) }) { if (selected == i) picking = true else selected = i }
             },
@@ -232,6 +259,21 @@ fun MultiViewScreen() {
             // Two side by side: tiles 2 and 3 stay closed (no players, no connections).
             Row(Modifier.fillMaxSize().testTag("multiview_two")) {
                 for (i in 0 until 2) tile(i, Modifier.weight(1f).fillMaxSize())
+            }
+        } else if (layout == MultiLayout.BIG_TWO) {
+            Row(Modifier.fillMaxSize().testTag("multiview_big_two")) {
+                tile(0, Modifier.weight(2f).fillMaxSize())
+                Column(Modifier.weight(1f).fillMaxSize()) { for (i in 1 until 3) tile(i, Modifier.weight(1f).fillMaxWidth()) }
+            }
+        } else if (layout == MultiLayout.PIP) {
+            // A small picture in the corner of a big one.
+            Box(Modifier.fillMaxSize().testTag("multiview_pip")) {
+                tile(0, Modifier.fillMaxSize())
+                tile(
+                    1,
+                    Modifier.align(Alignment.BottomEnd).padding(24.dp)
+                        .fillMaxWidth(0.3f).aspectRatio(16f / 9f).background(androidx.compose.ui.graphics.Color.Black),
+                )
             }
         } else if (big) {
             Row(Modifier.fillMaxSize().testTag("multiview_big")) {
@@ -278,6 +320,7 @@ fun MultiViewScreen() {
             }
             if (at == null) { picking = false; root.requestFocusSafely() }
         }
+        var firstChannel = 0
         ChoiceDialog(
             listOfNotNull(
                 tf("Tile %d", selected + 1),
@@ -288,14 +331,21 @@ fun MultiViewScreen() {
                 // The layout from here too, not only in Settings: on the list the picker opens with.
                 val opening = at.let { it == null || it is PickAt.Channels && it.group == null }
                 fun layoutChoice(to: MultiLayout, label: String) = add(Choice(label, false) {
-                    graph.appScope.launch { graph.settings.update { it.copy(multiViewBig = to == MultiLayout.BIG, multiViewTwo = to == MultiLayout.TWO) } }
-                    if (to == MultiLayout.TWO && selected > 1) selected = 0
+                    graph.appScope.launch { graph.settings.update { it.withMultiLayout(to) } }
+                    if (selected >= to.tiles) selected = 0
                     picking = false
                     root.requestFocusSafely()
                 })
                 if (opening && layout != MultiLayout.GRID) layoutChoice(MultiLayout.GRID, t("Four equal pictures"))
                 if (opening && layout != MultiLayout.BIG) layoutChoice(MultiLayout.BIG, t("One big picture and three small"))
                 if (opening && layout != MultiLayout.TWO) layoutChoice(MultiLayout.TWO, t("Two pictures side by side"))
+                if (opening && layout != MultiLayout.BIG_TWO) layoutChoice(MultiLayout.BIG_TWO, t("One big picture and two small"))
+                if (opening && layout != MultiLayout.PIP) layoutChoice(MultiLayout.PIP, t("A small picture over a big one"))
+                if (opening) add(Choice(if (muted) t("Sound on") else t("Sound off"), false) {
+                    muted = !muted
+                    picking = false
+                    root.requestFocusSafely()
+                })
                 if (big && selected != 0 && tiles[selected] != null) add(Choice(t("Make main picture"), false) {
                     makeMain(selected)
                     picking = false
@@ -312,6 +362,8 @@ fun MultiViewScreen() {
                         add(Choice("${r.shownName} (${r.count})", r.name == tiles[selected]?.picked?.groupName) { at = PickAt.Channels(g.playlist, r.name) })
                     }
                 }
+                // An empty tile opens on its first channel, not on a layout row above it (OK there changed the layout).
+                firstChannel = size
                 channels.forEach { c ->
                     add(
                         Choice(c.name, c.id == tiles[selected]?.picked?.id) {
@@ -332,6 +384,7 @@ fun MultiViewScreen() {
             },
             empty = t("Loading channels…"),
             tag = "multiview_picker",
+            initial = if (at is PickAt.Channels) firstChannel else 0,
             message = if (at is PickAt.Channels) t("Back: the groups, then your playlists") else null,
             onDismiss = { picking = false },
         )
@@ -374,7 +427,7 @@ private suspend fun withinLimit(graph: AppGraph, c: ChannelEntity, others: List<
 
 @OptIn(UnstableApi::class)
 @Composable
-private fun Tile(choice: TileChoice?, index: Int, selected: Boolean, http: OkHttpClient, modifier: Modifier) {
+private fun Tile(choice: TileChoice?, index: Int, selected: Boolean, sound: Boolean, http: OkHttpClient, modifier: Modifier, overlay: Boolean = false) {
     val context = LocalContext.current
     val stream = choice?.playing
     var playing by remember { mutableStateOf(false) }
@@ -405,7 +458,7 @@ private fun Tile(choice: TileChoice?, index: Int, selected: Boolean, http: OkHtt
     LaunchedEffect(player, failed) {
         if (player != null && failed) { delay(4_000); player.prepare(); player.play() }
     }
-    LaunchedEffect(player, selected) { player?.volume = if (selected) 1f else 0f }
+    LaunchedEffect(player, sound) { player?.volume = if (sound) 1f else 0f }
     Box(
         modifier.padding(2.dp)
             .then(if (selected) Modifier.border(3.dp, Tokens.Selector) else Modifier)
@@ -414,7 +467,13 @@ private fun Tile(choice: TileChoice?, index: Int, selected: Boolean, http: OkHtt
     ) {
         if (player != null) {
             AndroidView(
-                factory = { PlayerView(it).apply { useController = false; resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT; setShutterBackgroundColor(android.graphics.Color.BLACK) } },
+                factory = {
+                    PlayerView(it).apply {
+                        useController = false; resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT; setShutterBackgroundColor(android.graphics.Color.BLACK)
+                        // A picture over another: video surfaces that overlap draw in no set order unless the upper one says so.
+                        if (overlay) (videoSurfaceView as? android.view.SurfaceView)?.setZOrderMediaOverlay(true)
+                    }
+                },
                 update = { it.player = player },
                 modifier = Modifier.fillMaxSize(),
             )

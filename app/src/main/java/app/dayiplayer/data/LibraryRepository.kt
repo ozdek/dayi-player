@@ -461,6 +461,37 @@ class LibraryRepository(
     }
 
     /**
+     * D#176: [playlistId]'s films and series that [person] played in or directed (TMDB's credits matched by title), as the
+     * search lists them (hidden groups and hidden adult titles stay out).
+     */
+    suspend fun titlesWith(playlistId: Long, person: app.dayiplayer.core.meta.TmdbPerson): List<Any> = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val credits = person.credits.take(MAX_CREDITS)
+        // Only the names the credits ask about are kept, read a page at a time: big lists don't fit in memory at once.
+        fun matches(kind: Kind, page: (Long, Int) -> List<app.dayiplayer.data.db.TitleName>): Map<String, app.dayiplayer.data.db.TitleName> {
+            val wanted = credits.filter { it.kind == kind }.mapTo(HashSet()) { TitleCleaner.matchKey(it.title) }
+            val out = HashMap<String, app.dayiplayer.data.db.TitleName>()
+            var after = Long.MIN_VALUE
+            while (wanted.isNotEmpty()) {
+                val rows = page(after, ADULT_PAGE)
+                for (r in rows) TitleCleaner.matchKey(r.name).let { if (it in wanted) out.getOrPut(it) { r } }
+                if (rows.size < ADULT_PAGE) break
+                after = rows.last().id
+            }
+            return out
+        }
+        val movies = matches(Kind.MOVIE) { after, n -> db.vod().movieNamesBlocking(playlistId, after, n) }
+        val series = matches(Kind.TV) { after, n -> db.vod().seriesNamesBlocking(playlistId, after, n) }
+        val found = ArrayList<Any>()
+        for (credit in credits) {
+            val match = (if (credit.kind == Kind.MOVIE) movies else series)[TitleCleaner.matchKey(credit.title)] ?: continue
+            val visible: Any? = if (credit.kind == Kind.MOVIE) db.vod().findMovies(playlistId, match.name, 5).firstOrNull { it.streamId == match.id }
+                else db.vod().findSeries(playlistId, match.name, 5).firstOrNull { it.seriesId == match.id }
+            visible?.let(found::add)
+        }
+        found.distinct()
+    }
+
+    /**
      * Parental control's "Hide adult films and series", as the film and series lists read it: a row of its own.
      * Turned on, what the names show is marked at once; the provider's own marks come with each library update.
      */
@@ -510,6 +541,8 @@ class LibraryRepository(
 
         /** A title or group for adults (see [VodMarkEntity]); also the "hide them" switch, on playlist 0. */
         const val ADULT = 5
+        /** A person's credits looked at in their library (D#176): enough for the busiest actors. */
+        private const val MAX_CREDITS = 150
         const val ADULT_HIDDEN_KEY = "adult:hidden"
         private const val FINISHED_MARGIN_MS = 3 * 60_000L
         /** shortcut: a finished series offers its next episode for 60 days, however often the viewer watches; make it a setting if asked. */

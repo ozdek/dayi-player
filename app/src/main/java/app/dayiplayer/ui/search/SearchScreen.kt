@@ -254,6 +254,21 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
                     .map { Triple(it.name, t("Series") + from, Screen.SeriesDetails(id, it.seriesId)) }
         }
         if (text.isNotBlank()) result = graph.channels.search(pid, text, searchSettings.searchFavoritesFirst, result.channels, others, details = searchSettings.searchDetails)
+            // D#176: an actor's or director's films and series in the library (TMDB, whenever its key is in), after the rest.
+            if (searchSettings.searchLibrary && q.length >= 3 && !kids) {
+                graph.meta.searchPerson(q)?.takeIf { app.dayiplayer.core.meta.TitleCleaner.namesPerson(q, it.name) }?.let { person ->
+                    val shown = titles.map { it.third }.toSet()
+                    titles = titles + (listOf(pid) + others).flatMap { id ->
+                        val from = playlistsById[id]?.name?.takeIf { id != pid }?.let { "  ·  $it" }.orEmpty()
+                        graph.library.titlesWith(id, person).map { title ->
+                            when (title) {
+                                is app.dayiplayer.data.db.MovieEntity -> Triple(title.name, t("Movies") + "  ·  " + person.name + from, Screen.MovieDetails(id, title.streamId) as Screen)
+                                else -> (title as app.dayiplayer.data.db.SeriesEntity).let { Triple(it.name, t("Series") + "  ·  " + person.name + from, Screen.SeriesDetails(id, it.seriesId) as Screen) }
+                            }
+                        }
+                    }.filter { it.third !in shown }
+                }
+            }
         searching = false
     }
 
@@ -289,9 +304,9 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         delay(2_500)
         if (!reopened) { reopened = true; focusSoon(field) }
     }
-    LaunchedEffect(focusedGame?.game?.id, searchSettings.sportsPreview) {
+    LaunchedEffect(focusedGame?.game?.id, searchSettings.sports.preview) {
         val g = focusedGame ?: return@LaunchedEffect
-        if (!searchSettings.sportsPreview || g.game.state != GameState.LIVE) return@LaunchedEffect
+        if (!searchSettings.sports.preview || g.game.state != GameState.LIVE) return@LaunchedEffect
         kotlinx.coroutines.delay(1_500)
         val best = g.channels.firstOrNull()?.channel ?: return@LaunchedEffect
         if (best.stableKey != current?.stableKey || best.playlistId != current?.playlistId) graph.player.tune(best, userAgent)

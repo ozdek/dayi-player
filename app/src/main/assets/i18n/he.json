@@ -1148,7 +1148,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "מה משודר עכשיו ואחר כך לצד הרשימה, כשהתוכניות לא מוצגות. כששתיהן כבויות, נפתחת רק רשימת הערוצים.",
 "All channels in all playlists": "כל הערוצים מכל רשימות ההשמעה",
 "Also search descriptions, cast and directors": "לחפש גם בתיאורים, בשחקנים ובבמאים",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "תיאורי תוכניות, ושחקנים, במאי ועלילה של סדרות. סרטים נמצאים לפי השם: הספקים לא מפרטים את השחקנים שלהם. איטי יותר במדריכים גדולים מאוד.",
 "Show \"All channels in all playlists\"": "הצגת \"כל הערוצים מכל רשימות ההשמעה\"",
 "AI assistant": "עוזר AI",
 "AI assistant settings": "הגדרות עוזר ה-AI",
@@ -1316,5 +1315,17 @@
   "Night mode": "מצב לילה",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "קטעים חזקים מונמכים ודיבור שקט מוגבר, לצפייה מאוחרת. Passthrough מדלג על זה.",
   "Every sound track on HLS channels": "כל פסי הקול בערוצי HLS",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "לערוצים חיים שמציגים פס קול אחד כשנגנים אחרים מציגים יותר. לא פועל כשההחזרה אחורה בשידור חי מופעלת."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "לערוצים חיים שמציגים פס קול אחד כשנגנים אחרים מציגים יותר. לא פועל כשההחזרה אחורה בשידור חי מופעלת.",
+  "A small picture over a big one": "תמונה קטנה מעל תמונה גדולה",
+  "One big picture and two small": "תמונה גדולה ושתיים קטנות",
+  "Sound off": "ללא קול",
+  "Sound on": "עם קול",
+  "Couldn't save: %s": "השמירה נכשלה: %s",
+  "Leagues with a game on now still come first.": "ליגות עם משחק שמתקיים עכשיו עדיין מופיעות ראשונות.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK בוחר ליגה; למעלה/למטה מזיזים אותה; שמאלה/ימינה שולחים אותה להתחלה או לסוף; OK נוסף מניח אותה.",
+  "Order of the leagues": "סדר הליגות",
+  "Save to Downloads": "שמירה בהורדות",
+  "Saved in %s": "נשמר ב-%s",
+  "Saving…": "שומר…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "תיאורי תוכניות, ושחקנים, במאי ועלילה של סדרות. איטי יותר במדריכים גדולים מאוד."
 }

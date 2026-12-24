@@ -94,12 +94,12 @@ class MultiViewTest {
         androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/dayiplayer-tv-multiview-layout.png").close(); Thread.sleep(800)
         rule.onNode(androidx.compose.ui.test.hasText("One big picture and three small")).activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("multiview_big") }
-        runBlocking { graph.settings.update { it.copy(multiViewBig = false) } }
+        runBlocking { graph.settings.update { it.copy(multiView = it.multiView.copy(big = false)) } }
     }
 
     @Test
     fun oneBigPictureAndThreeSmall() {
-        runBlocking { graph.settings.update { it.copy(multiViewBig = true) } }
+        runBlocking { graph.settings.update { it.copy(multiView = it.multiView.copy(big = true)) } }
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
@@ -126,7 +126,7 @@ class MultiViewTest {
     /** Reddit (dberthia): more layouts; two pictures side by side, the right one chosen with Right and OK. */
     @Test
     fun twoPicturesSideBySide() {
-        runBlocking { graph.settings.update { it.copy(multiViewTwo = true) } }
+        runBlocking { graph.settings.update { it.copy(multiView = it.multiView.copy(two = true)) } }
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
@@ -141,6 +141,6 @@ class MultiViewTest {
         rule.waitUntil(15_000) { tilePlaying(0) && tilePlaying(1) }
         org.junit.Assert.assertTrue("no third picture", !rule.onAllNodesWithTagExists("multiview_tile_2"))
         androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/dayi-tv/multiview_two.png").close(); Thread.sleep(800)
-        runBlocking { graph.settings.update { it.copy(multiViewTwo = false) } }
+        runBlocking { graph.settings.update { it.copy(multiView = it.multiView.copy(two = false)) } }
     }
 }

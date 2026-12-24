@@ -1144,7 +1144,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "Vad som visas nu och sedan bredvid listan, när programmen inte visas. Med båda av öppnas bara kanallistan.",
 "All channels in all playlists": "Alla kanaler från alla spellistor",
 "Also search descriptions, cast and directors": "Sök även i beskrivningar, skådespelare och regissörer",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "Programbeskrivningar och seriers skådespelare, regissör och handling. Filmer hittas på namnet: leverantörer anger inte deras skådespelare. Långsammare med mycket stora guider.",
 "Show \"All channels in all playlists\"": "Visa ”Alla kanaler från alla spellistor”",
 "AI assistant": "AI-assistent",
 "AI assistant settings": "Inställningar för AI-assistenten",
@@ -1312,5 +1311,17 @@
   "Night mode": "Nattläge",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Höga partier dämpas och lågt tal höjs, för sena kvällar. Passthrough hoppar över det.",
   "Every sound track on HLS channels": "Alla ljudspår på HLS-kanaler",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "För livekanaler som visar ett ljudspår där andra spelare visar fler. Inte när Spola tillbaka live-TV är på."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "För livekanaler som visar ett ljudspår där andra spelare visar fler. Inte när Spola tillbaka live-TV är på.",
+  "A small picture over a big one": "En liten bild över en stor",
+  "One big picture and two small": "En stor bild och två små",
+  "Sound off": "Ljud av",
+  "Sound on": "Ljud på",
+  "Couldn't save: %s": "Kunde inte spara: %s",
+  "Leagues with a game on now still come first.": "Ligor med en match som pågår kommer fortfarande först.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK väljer en liga; Upp/Ned flyttar den; Vänster/Höger skickar den till början eller slutet; OK igen släpper den.",
+  "Order of the leagues": "Ligornas ordning",
+  "Save to Downloads": "Spara i Hämtade filer",
+  "Saved in %s": "Sparad i %s",
+  "Saving…": "Sparar…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "Programbeskrivningar och seriers skådespelare, regissör och handling. Långsammare med mycket stora guider."
 }

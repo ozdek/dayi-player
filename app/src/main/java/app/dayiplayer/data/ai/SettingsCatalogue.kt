@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 212 rows, 143 of them it can change. */
+/** Every Settings row the assistant knows: 213 rows, 143 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -82,7 +82,8 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_sports_best_quality", "Best quality first", "Sports", null, "A game's channels list 4K first, then FHD, HD and SD, as their names say.", Change.Switch({ it.sportsBestQuality }, { s, v -> s.copy(sportsBestQuality = v) })),
     SettingInfo("setting_sports_hide_scores", "Hide scores", "Sports", null, "Spoiler-free: scores stay hidden until you ask. OK on a finished game, or hold OK on any game, shows its score.", Change.Choice(choices(ScoreSpoilers.entries), { it.sportsHideScores.name }, { s, v -> s.copy(sportsHideScores = ScoreSpoilers.valueOf(v)) })),
     SettingInfo("setting_goal_alerts", "Goal alerts for my teams", "Sports", null, "While Dayı Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen.", Change.Switch({ it.goalAlerts }, { s, v -> s.copy(goalAlerts = v) })),
-    SettingInfo("setting_sports_preview", "Preview a game while choosing", "Sports", null, "Resting on a live game for a moment plays its channel beside the scores.", Change.Switch({ it.sportsPreview }, { s, v -> s.copy(sportsPreview = v) })),
+    SettingInfo("setting_sports_preview", "Preview a game while choosing", "Sports", null, "Resting on a live game for a moment plays its channel beside the scores.", Change.Switch({ it.sports.preview }, { s, v -> s.copy(sports = s.sports.copy(preview = v)) })),
+    SettingInfo("setting_league_order", "Order of the leagues", "Sports", "Leagues", "Leagues with a game on now still come first."),
     SettingInfo("setting_highest_quality", "Always highest quality", "Player", null, "Off: automatic — the quality follows your connection.", Change.Switch({ it.highestQuality }, { s, v -> s.copy(highestQuality = v) })),
     SettingInfo("setting_buffer", "Buffer size", "Player", null, "A bigger buffer helps if channels often pause to load; a smaller one changes channels faster on a good connection."),
     SettingInfo("setting_stuck_restart", "Restart a channel stuck loading after", "Player", null, null, Change.Choice(listOf("5", "10", "15", "20", "30").map { it to it }, { it.stuckRestartSec.toString() }, { s, v -> s.copy(stuckRestartSec = v.toInt()) })),
@@ -198,7 +199,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_order_sections", "Order of the settings menu", "Menus and groups", "Menu", null),
     SettingInfo("setting_search_favorites_first", "Favorites first in search", "Search and history", "Search", null, Change.Switch({ it.searchFavoritesFirst }, { s, v -> s.copy(searchFavoritesFirst = v) })),
     SettingInfo("setting_search_library", "Movies and series in search", "Search and history", "Search", null, Change.Switch({ it.searchLibrary }, { s, v -> s.copy(searchLibrary = v) })),
-    SettingInfo("setting_search_details", "Also search descriptions, cast and directors", "Search and history", "Search", "Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.", Change.Switch({ it.searchDetails }, { s, v -> s.copy(searchDetails = v) })),
+    SettingInfo("setting_search_details", "Also search descriptions, cast and directors", "Search and history", "Search", "Programme descriptions and series' cast, director and story. Slower on very big guides.", Change.Switch({ it.searchDetails }, { s, v -> s.copy(searchDetails = v) })),
     SettingInfo("setting_search_history", "Remember recent searches", "Search and history", "Search", null),
     SettingInfo("setting_programme_history", "Remember watched programmes", "Search and history", "History", "Search shows the programmes you watched lately; OK plays one again from catch-up when the channel has it."),
     SettingInfo("setting_recent_count", "Channels to keep", "Search and history", "History", null, Change.Choice(listOf("20", "50", "100").map { it to it }, { it.recentCount.toString() }, { s, v -> s.copy(recentCount = v.toInt()) })),

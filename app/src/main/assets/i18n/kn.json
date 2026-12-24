@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "ಕಾರ್ಯಕ್ರಮಗಳು ಕಾಣದಿದ್ದಾಗ ಪಟ್ಟಿಯ ಪಕ್ಕದಲ್ಲಿ ಈಗ ಮತ್ತು ಮುಂದೆ ಏನು. ಎರಡೂ ಆಫ್ ಆಗಿದ್ದರೆ ಚಾನೆಲ್ ಪಟ್ಟಿ ಮಾತ್ರ ತೆರೆಯುತ್ತದೆ.",
 "All channels in all playlists": "ಎಲ್ಲಾ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳ ಎಲ್ಲಾ ಚಾನಲ್‌ಗಳು",
 "Also search descriptions, cast and directors": "ವಿವರಣೆ, ನಟರು ಮತ್ತು ನಿರ್ದೇಶಕರಲ್ಲೂ ಹುಡುಕಿ",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "ಕಾರ್ಯಕ್ರಮಗಳ ವಿವರಣೆ ಮತ್ತು ಸರಣಿಗಳ ನಟರು, ನಿರ್ದೇಶಕರು ಮತ್ತು ಕಥೆ. ಚಲನಚಿತ್ರಗಳು ಹೆಸರಿನಿಂದ ಸಿಗುತ್ತವೆ: ಪೂರೈಕೆದಾರರು ಅವುಗಳ ನಟರನ್ನು ನೀಡುವುದಿಲ್ಲ. ತುಂಬಾ ದೊಡ್ಡ ಗೈಡ್‌ಗಳಲ್ಲಿ ನಿಧಾನ.",
 "Show \"All channels in all playlists\"": "\"ಎಲ್ಲಾ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳ ಎಲ್ಲಾ ಚಾನಲ್‌ಗಳು\" ತೋರಿಸಿ",
 "AI assistant": "AI ಸಹಾಯಕ",
 "AI assistant settings": "AI ಸಹಾಯಕದ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -1315,5 +1314,17 @@
   "Night mode": "ರಾತ್ರಿ ಮೋಡ್",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "ತಡರಾತ್ರಿ ವೀಕ್ಷಣೆಗೆ ಜೋರು ಭಾಗಗಳು ಮೆಲ್ಲಗೆ, ಮೆಲುಮಾತು ಜೋರಾಗಿ. Passthrough ಇದನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತದೆ.",
   "Every sound track on HLS channels": "HLS ಚಾನಲ್‌ಗಳಲ್ಲಿ ಎಲ್ಲಾ ಸೌಂಡ್ ಟ್ರ್ಯಾಕ್‌ಗಳು",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "ಇತರ ಪ್ಲೇಯರ್‌ಗಳು ಹೆಚ್ಚು ತೋರಿಸುವಾಗ ಒಂದೇ ಸೌಂಡ್ ಟ್ರ್ಯಾಕ್ ತೋರಿಸುವ ಲೈವ್ ಚಾನಲ್‌ಗಳಿಗೆ. ಲೈವ್ ಟಿವಿ ರಿವೈಂಡ್ ಆನ್ ಇರುವಾಗ ಅಲ್ಲ."
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "ಇತರ ಪ್ಲೇಯರ್‌ಗಳು ಹೆಚ್ಚು ತೋರಿಸುವಾಗ ಒಂದೇ ಸೌಂಡ್ ಟ್ರ್ಯಾಕ್ ತೋರಿಸುವ ಲೈವ್ ಚಾನಲ್‌ಗಳಿಗೆ. ಲೈವ್ ಟಿವಿ ರಿವೈಂಡ್ ಆನ್ ಇರುವಾಗ ಅಲ್ಲ.",
+  "A small picture over a big one": "ದೊಡ್ಡ ಚಿತ್ರದ ಮೇಲೆ ಸಣ್ಣ ಚಿತ್ರ",
+  "One big picture and two small": "ಒಂದು ದೊಡ್ಡ ಚಿತ್ರ ಮತ್ತು ಎರಡು ಸಣ್ಣವು",
+  "Sound off": "ಧ್ವನಿ ಆಫ್",
+  "Sound on": "ಧ್ವನಿ ಆನ್",
+  "Couldn't save: %s": "ಉಳಿಸಲಾಗಲಿಲ್ಲ: %s",
+  "Leagues with a game on now still come first.": "ಈಗ ಪಂದ್ಯ ನಡೆಯುತ್ತಿರುವ ಲೀಗ್‌ಗಳು ಈಗಲೂ ಮೊದಲು ಬರುತ್ತವೆ.",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ಮೂಲಕ ಲೀಗ್ ಆಯ್ಕೆಮಾಡಿ; ಮೇಲೆ/ಕೆಳಗೆ ಮೂಲಕ ಸರಿಸಿ; ಎಡ/ಬಲ ಮೂಲಕ ಆರಂಭಕ್ಕೆ ಅಥವಾ ಕೊನೆಗೆ ಕಳುಹಿಸಿ; ಮತ್ತೆ OK ಒತ್ತಿ ಇರಿಸಿ.",
+  "Order of the leagues": "ಲೀಗ್‌ಗಳ ಕ್ರಮ",
+  "Save to Downloads": "ಡೌನ್‌ಲೋಡ್‌ಗಳಿಗೆ ಉಳಿಸಿ",
+  "Saved in %s": "%s ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+  "Saving…": "ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "ಕಾರ್ಯಕ್ರಮಗಳ ವಿವರಣೆ ಮತ್ತು ಸರಣಿಗಳ ನಟರು, ನಿರ್ದೇಶಕರು ಮತ್ತು ಕಥೆ. ತುಂಬಾ ದೊಡ್ಡ ಗೈಡ್‌ಗಳಲ್ಲಿ ನಿಧಾನ."
 }

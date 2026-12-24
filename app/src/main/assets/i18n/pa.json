@@ -1147,7 +1147,6 @@
 "What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens.": "ਪ੍ਰੋਗਰਾਮ ਨਾ ਦਿਖਣ ਤਾਂ ਸੂਚੀ ਦੇ ਨਾਲ ਹੁਣ ਅਤੇ ਅੱਗੇ ਕੀ ਹੈ। ਦੋਵੇਂ ਬੰਦ ਹੋਣ ਤਾਂ ਸਿਰਫ਼ ਚੈਨਲ ਸੂਚੀ ਖੁੱਲ੍ਹਦੀ ਹੈ।",
 "All channels in all playlists": "ਸਾਰੀਆਂ ਪਲੇਲਿਸਟਾਂ ਦੇ ਸਾਰੇ ਚੈਨਲ",
 "Also search descriptions, cast and directors": "ਵੇਰਵਿਆਂ, ਅਦਾਕਾਰਾਂ ਅਤੇ ਨਿਰਦੇਸ਼ਕਾਂ ਵਿੱਚ ਵੀ ਖੋਜੋ",
-"Programme descriptions and series' cast, director and story. Films are found by name: providers don't list their cast. Slower on very big guides.": "ਪ੍ਰੋਗਰਾਮਾਂ ਦੇ ਵੇਰਵੇ ਅਤੇ ਸੀਰੀਜ਼ ਦੇ ਅਦਾਕਾਰ, ਨਿਰਦੇਸ਼ਕ ਅਤੇ ਕਹਾਣੀ। ਫ਼ਿਲਮਾਂ ਨਾਮ ਨਾਲ ਮਿਲਦੀਆਂ ਹਨ: ਪ੍ਰਦਾਤਾ ਉਨ੍ਹਾਂ ਦੇ ਅਦਾਕਾਰ ਨਹੀਂ ਦੱਸਦੇ। ਬਹੁਤ ਵੱਡੀ ਗਾਈਡ 'ਤੇ ਹੌਲੀ।",
 "Show \"All channels in all playlists\"": "\"ਸਾਰੀਆਂ ਪਲੇਲਿਸਟਾਂ ਦੇ ਸਾਰੇ ਚੈਨਲ\" ਦਿਖਾਓ",
 "AI assistant": "AI ਸਹਾਇਕ",
 "AI assistant settings": "AI ਸਹਾਇਕ ਦੀਆਂ ਸੈਟਿੰਗਾਂ",
@@ -1315,5 +1314,17 @@
   "Night mode": "ਨਾਈਟ ਮੋਡ",
   "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "ਦੇਰ ਰਾਤ ਦੇਖਣ ਲਈ ਉੱਚੇ ਹਿੱਸੇ ਹੌਲੀ ਅਤੇ ਹੌਲੀ ਗੱਲਬਾਤ ਉੱਚੀ। Passthrough ਇਸਨੂੰ ਛੱਡ ਦਿੰਦਾ ਹੈ।",
   "Every sound track on HLS channels": "HLS ਚੈਨਲਾਂ 'ਤੇ ਹਰ ਸਾਊਂਡ ਟਰੈਕ",
-  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "ਉਨ੍ਹਾਂ ਲਾਈਵ ਚੈਨਲਾਂ ਲਈ ਜੋ ਇੱਕ ਸਾਊਂਡ ਟਰੈਕ ਦਿਖਾਉਂਦੇ ਹਨ ਜਦਕਿ ਹੋਰ ਪਲੇਅਰ ਵੱਧ ਦਿਖਾਉਂਦੇ ਹਨ। ਲਾਈਵ ਟੀਵੀ ਰਿਵਾਈਂਡ ਚਾਲੂ ਹੋਣ 'ਤੇ ਨਹੀਂ।"
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "ਉਨ੍ਹਾਂ ਲਾਈਵ ਚੈਨਲਾਂ ਲਈ ਜੋ ਇੱਕ ਸਾਊਂਡ ਟਰੈਕ ਦਿਖਾਉਂਦੇ ਹਨ ਜਦਕਿ ਹੋਰ ਪਲੇਅਰ ਵੱਧ ਦਿਖਾਉਂਦੇ ਹਨ। ਲਾਈਵ ਟੀਵੀ ਰਿਵਾਈਂਡ ਚਾਲੂ ਹੋਣ 'ਤੇ ਨਹੀਂ।",
+  "A small picture over a big one": "ਵੱਡੀ ਤਸਵੀਰ ਉੱਤੇ ਇੱਕ ਛੋਟੀ ਤਸਵੀਰ",
+  "One big picture and two small": "ਇੱਕ ਵੱਡੀ ਤਸਵੀਰ ਅਤੇ ਦੋ ਛੋਟੀਆਂ",
+  "Sound off": "ਆਵਾਜ਼ ਬੰਦ",
+  "Sound on": "ਆਵਾਜ਼ ਚਾਲੂ",
+  "Couldn't save: %s": "ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ: %s",
+  "Leagues with a game on now still come first.": "ਜਿਨ੍ਹਾਂ ਲੀਗਾਂ ਵਿੱਚ ਹੁਣ ਮੈਚ ਚੱਲ ਰਿਹਾ ਹੈ, ਉਹ ਅਜੇ ਵੀ ਪਹਿਲਾਂ ਆਉਂਦੀਆਂ ਹਨ।",
+  "OK picks a league; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ਨਾਲ ਲੀਗ ਚੁਣੋ; ਉੱਪਰ/ਹੇਠਾਂ ਨਾਲ ਖਿਸਕਾਓ; ਖੱਬੇ/ਸੱਜੇ ਨਾਲ ਸ਼ੁਰੂ ਜਾਂ ਅੰਤ ਵਿੱਚ ਭੇਜੋ; ਦੁਬਾਰਾ OK ਨਾਲ ਰੱਖ ਦਿਓ।",
+  "Order of the leagues": "ਲੀਗਾਂ ਦਾ ਕ੍ਰਮ",
+  "Save to Downloads": "ਡਾਊਨਲੋਡਾਂ ਵਿੱਚ ਸੇਵ ਕਰੋ",
+  "Saved in %s": "%s ਵਿੱਚ ਸੇਵ ਕੀਤਾ",
+  "Saving…": "ਸੇਵ ਹੋ ਰਿਹਾ ਹੈ…",
+  "Programme descriptions and series' cast, director and story. Slower on very big guides.": "ਪ੍ਰੋਗਰਾਮਾਂ ਦੇ ਵੇਰਵੇ ਅਤੇ ਸੀਰੀਜ਼ ਦੇ ਅਦਾਕਾਰ, ਨਿਰਦੇਸ਼ਕ ਅਤੇ ਕਹਾਣੀ। ਬਹੁਤ ਵੱਡੀ ਗਾਈਡ 'ਤੇ ਹੌਲੀ।"
 }

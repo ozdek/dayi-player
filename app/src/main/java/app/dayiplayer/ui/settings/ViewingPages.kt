@@ -1,6 +1,7 @@
 // Settings pages: Player, Audio, Subtitles, Rewind, films and series, and Advanced.
 package app.dayiplayer.ui.settings
 
+import app.dayiplayer.ui.player.withMultiLayout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -65,10 +66,17 @@ internal fun PlayerPage() {
             ToggleRow(t("Try the channel's other sources in the same list"), settings.failoverWithinPlaylist, { update { it.copy(failoverWithinPlaylist = !it.failoverWithinPlaylist) } }, tag = "setting_failover_siblings", caption = t("Multi-source lists (one channel listed with several links) play the next link when one fails."))
         }
         Heading(t("More"))
-        // Reddit (dberthia): more Multi-view layouts; four equal, one big and three small, or two side by side.
-        val multiLayout = when { settings.multiViewTwo -> t("Two pictures side by side"); settings.multiViewBig -> t("One big picture and three small"); else -> t("Four equal pictures") }
-        ValueRow(t("Multi-view"), multiLayout, "setting_multiview_layout") {
-            update { s -> when { s.multiViewTwo -> s.copy(multiViewTwo = false, multiViewBig = false); s.multiViewBig -> s.copy(multiViewBig = false, multiViewTwo = true); else -> s.copy(multiViewBig = true) } }
+        // More Multi-view layouts (Reddit, dberthia; D#122): one press moves to the next.
+        val layout = app.dayiplayer.ui.player.multiLayout(settings.multiView.big, settings.multiView.two, settings.multiView.layout)
+        val layoutName = when (layout) {
+            app.dayiplayer.ui.player.MultiLayout.GRID -> t("Four equal pictures")
+            app.dayiplayer.ui.player.MultiLayout.BIG -> t("One big picture and three small")
+            app.dayiplayer.ui.player.MultiLayout.TWO -> t("Two pictures side by side")
+            app.dayiplayer.ui.player.MultiLayout.BIG_TWO -> t("One big picture and two small")
+            app.dayiplayer.ui.player.MultiLayout.PIP -> t("A small picture over a big one")
+        }
+        ValueRow(t("Multi-view"), layoutName, "setting_multiview_layout") {
+            update { s -> s.withMultiLayout(app.dayiplayer.ui.player.MultiLayout.entries.after(layout)) }
         }
         ToggleRow(t("Picture-in-picture when Home is pressed"), settings.pipOnHome, { update { it.copy(pipOnHome = !it.pipOnHome) } }, tag = "setting_pip_home")
         // Phones and tablets only: on TVs it would lag and fail.
