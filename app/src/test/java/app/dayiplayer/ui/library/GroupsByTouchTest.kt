@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -146,6 +147,21 @@ class GroupsByTouchTest {
     }
 
     @Test
+    fun allClearsTheChosenGenre() {
+        show(group = "Action")
+        runBlocking(Dispatchers.IO) {
+            val pid = graph.db.playlists().all().single().id
+            graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
+        }
+        fun titled(title: String) = rule.onAllNodesWithText(title, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        rule.waitUntil(10_000) { exists("library_genre_Thriller") && titled("Action film 2") }
+        rule.onNodeWithTag("library_genre_Thriller").performClick()
+        rule.waitUntil(10_000) { titled("Action film 1") && !titled("Action film 2") }
+        rule.onNodeWithTag("library_cat_all").performClick()
+        rule.waitUntil(10_000) { titled("Action film 2") }
+    }
+
+    @Test
     fun aGroupOpensWithATap() {
         show()
         rule.onNodeWithTag("library_groups").performClick()
@@ -187,18 +203,20 @@ class GroupsByTouchTest {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
-    fun aTabletHasTheMenuBesideTheGroups() {
+    fun onATabletTheGroupsStayNarrow() {
         show(FormFactor.TABLET)
         shot("tablet-home")
         swipe("library_rows", 200)
         rule.waitUntil(5_000) { exists("library_drawer_2") }
-        assertTrue(exists("rail_settings"))
+        assertFalse(exists("rail_settings")) // the bottom menu has these
+        val width = rule.onNodeWithTag("library_drawer").fetchSemanticsNode().size.width / rule.density.density
+        assertTrue("$width dp", width <= 280f)
         shot("tablet-groups")
     }
 
     @Test
     @Config(qualifiers = "w600dp-h960dp-port-xhdpi")
-    fun anUprightTabletHasRoomForBoth() {
+    fun anUprightTabletOpensTheGroupsToo() {
         show(FormFactor.TABLET)
         swipe("library_rows", 200)
         rule.waitUntil(5_000) { exists("library_drawer_2") }

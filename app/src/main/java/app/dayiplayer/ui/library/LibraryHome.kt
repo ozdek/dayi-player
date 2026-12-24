@@ -29,7 +29,6 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.InputMode
@@ -262,7 +261,7 @@ fun LibraryScreen() {
             }
         }
         if (drawer) LibraryDrawer(
-            pid, seriesTab, menu = !phone,
+            pid, seriesTab, menu = tv, // by touch the bottom menu has these
             onPick = { category, all -> nav.push(Screen.LibraryAll(series = seriesTab, category = category, all = all, newest = all)) },
         ) { drawer = false }
         if (pickList) {
@@ -341,7 +340,7 @@ internal fun LibraryDrawer(
     fun Entry(label: String, count: Int?, tag: String, modifier: Modifier = Modifier, selected: Boolean = false, onClick: () -> Unit) {
         FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = if (selected) Tokens.Selected else Color.Transparent, shape = Tokens.SmallShape, scale = 1.02f) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(label, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize))
+                Text(label, Modifier.weight(1f), maxLines = if (tv) 1 else 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize))
                 count?.takeIf { settings.groupCounts }?.let { Text("$it", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
             }
         }
@@ -376,8 +375,8 @@ internal fun LibraryDrawer(
             onRight = { runCatching { first.requestFocus() } },
         )
         Column(
-            // On a phone a strip of the page stays beside it, to tap.
-            Modifier.fillMaxHeight().then(if (menu) Modifier.width(360.dp) else Modifier.fillMaxWidth(0.85f).widthIn(max = 360.dp)).background(Tokens.Surface)
+            // By touch only as wide as the names need, the page staying beside it, to tap.
+            Modifier.fillMaxHeight().then(if (tv) Modifier.width(360.dp) else Modifier.width(240.dp)).background(Tokens.Surface)
                 .pointerInput(Unit) { detectTapGestures { } } // between the entries: stays open
                 .padding(horizontal = 16.dp, vertical = Tokens.SafeMargin)
                 // Left goes to the menu; Right (or Back) closes; focus stays in here otherwise.
