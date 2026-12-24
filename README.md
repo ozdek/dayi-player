@@ -56,8 +56,8 @@ Sporlar ise uydurma bir skor tablosu göstermektedir.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/18-sports.png" alt="Skorlu Sporlar"><br><sub><b>Sporlar</b> (yeni) — canlı skorlar, takımlarınız önce, her maçı gösteren kanallar</sub></td>
-    <td align="center"><img src="docs/screenshots/20-settings-sports.png" alt="Ayarlar, Sporlar"><br><sub><b>Ayarlar → Sporlar</b> (yeni) — skorlar açık/kapalı, ligleriniz ve takımlarınız</sub></td>
+    <td align="center"><img src="docs/screenshots/18-sports.png" alt="Skorlu Sporlar"><br><sub><b>Sporlar</b> — canlı skorlar, takımlarınız önce, her maçı gösteren kanallar</sub></td>
+    <td align="center"><img src="docs/screenshots/20-settings-sports.png" alt="Ayarlar, Sporlar"><br><sub><b>Ayarlar → Sporlar</b> — skorlar açık/kapalı, ligleriniz ve takımlarınız</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/13-movies-series.png" alt="Film ve Diziler"><br><sub><b>Film ve Diziler</b> — öne çıkan yapım, İzlemeye devam</sub></td>
@@ -65,10 +65,10 @@ Sporlar ise uydurma bir skor tablosu göstermektedir.
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/16-series-page.png" alt="Dizi sayfası"><br><sub><b>Dizi sayfası</b> — resimli sezonlar ve bölümler</sub></td>
-    <td align="center"><img src="docs/screenshots/17-library-groups.png" alt="Grupları yönet"><br><sub><b>Grupları yönet</b> (yeni) — istemediğiniz film ve dizi gruplarını gizleyin</sub></td>
+    <td align="center"><img src="docs/screenshots/17-library-groups.png" alt="Grupları yönet"><br><sub><b>Grupları yönet</b> — istemediğiniz film ve dizi gruplarını gizleyin</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/screenshots/19-app-icon.png" width="50%" alt="Uygulama simgesi"><br><sub><b>Uygulama simgesi</b> (yeni) — seçebileceğiniz sekiz stil</sub></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/19-app-icon.png" width="50%" alt="Uygulama simgesi"><br><sub><b>Uygulama simgesi</b> — seçebileceğiniz sekiz stil</sub></td>
   </tr>
 </table>
 
@@ -111,8 +111,8 @@ Sporlar ise uydurma bir skor tablosu göstermektedir.
     <td align="center"><img src="docs/img/phone-settings.webp" width="200" alt="Telefon ayarları"><br><sub><b>Ayarlar</b> telefonda</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/img/phone-library.webp" width="200" alt="Telefonda Film ve Diziler"><br><sub><b>Film ve Diziler</b> telefonda (yeni)</sub></td>
-    <td align="center" colspan="2"><img src="docs/img/phone-sports.webp" width="200" alt="Telefonda Sporlar"><br><sub><b>Sporlar</b> skorlu, Arama'nın üstünde (yeni)</sub></td>
+    <td align="center" colspan="2"><img src="docs/img/phone-library.webp" width="200" alt="Telefonda Film ve Diziler"><br><sub><b>Film ve Diziler</b> telefonda</sub></td>
+    <td align="center" colspan="2"><img src="docs/img/phone-sports.webp" width="200" alt="Telefonda Sporlar"><br><sub><b>Sporlar</b> skorlu</sub></td>
   </tr>
   <tr>
     <td align="center" colspan="2"><img src="docs/img/tablet-home.webp" width="300" alt="Dik tutulan tablet"><br><sub><b>Tablet</b> — her kanalın yanında sıradaki</sub></td>
@@ -164,12 +164,15 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 
 ### 🆕 Daha fazla izleyin
 - **Yayın tekrarı (Catch-up)**: yayınlanmış programlar sağlayıcının arşivinden oynar (TV rehberinde ↺, kanal listesinde kanal adından sonra bir saat); Huawei/ZTE `playseek` bağlantıları ve oynatma listesinde duyurulmayan kanallarda yayın tekrarını deneme seçeneği
+- **Baştan izle**: arşivi olan bir kanalda yayındaki programı en başından oynatın (oynatıcı seçenekleri, rehberde OK'a basılı tutunca açılan menü, telefon ve tabletlerde videonun altındaki satır ve program kartı); canlı TV'de geri sarma tuşu da arşive geçer (ikisi de TV rehberi ister)
 - **Sporlar**: TV rehberinizden şu an ve bugün daha sonra olan maçlar, oynamaya bir OK uzakta (veya hatırlatıcı); puanları ve fikstürü açın (**Ayarlar → Sporlar**, varsayılan kapalı) — canlı skorlar, dünden yarına, seçtiğiniz liglerde, her maçı gösteren kanallarla (*GÖSTERİYOR* / *BELKİ*), takımlarınızı takip edin; futbol alt liglere, kupalara ve uluslararası turnuvalara kadar, ragbi, golf, NASCAR ve daha fazlası; **maç detayları** (kadrolar, goller ve kartlar, form, lig tablosu), **spoilersız skorlar**, **önce en iyi kalite** ve seçerken maçın **önizlemesi** (her biri siz açana kadar kapalı); sağlayıcınızın **etkinlik kanalları** (CANLI ETKİNLİKLER, PPV) maçlarıyla adlandırılmış ve **Yalnızca canlı etkinlikler**; spor izlemiyorsanız **Sporları Göster** kapalı menülerden kaldırır
 - **Radar**: son yarım saatte başlayan ve sonraki ikide başlayacak olan, kanallarınız genelinde, türe göre (sporlar, filmler, diziler, haberler, çocuk, belgeseller), kendi TV rehberinizden
 - **Ana sayfa** (yan menüde TV'nin üstünde, telefonlarda bir sekme): favorileriniz ve son izledikleriniz şu an ne oynattıklarıyla, canlı sporlar, birazdan ve bu akşam başlayacaklar; uygulama isterseniz bu sayfayla açılır (**Ayarlar → Dil ve açılış**)
 - **Film ve Diziler** (Xtream hesapları ve Xtream panellerinden M3U bağlantıları için): öne çıkan yapımın büyük resmi, satırlar (İzlemeye devam, Yeni eklenen, Listem, Favoriler, grup başına bir), arama, sıralama ve türler; arka plan resmi, fragman, oyuncular, resimli sezonlar ve bölümler içeren sayfalar; kaldığınız yerden devam edin, **İzlemeye devam sonraki bölümü sunar** (kartı kaldırmak için OK'a basılı tutun), sonraki bölüm kendiliğinden oynar (arka arkaya üçten sonra *Hâlâ izliyor musunuz?*), jenerik atlama, "Yeni bölümler" rozetleri, **istemediğiniz grupları gizleyin** veya **kendi sıranıza koyun**, birden fazla listede film varsa **oynatma listesi seçici**, seçtiğiniz ses ve altyazı yapım başına hatırlanır; canlı TV'deki gibi **İstatistik**, bilgi çubuğu ve seçenekler; filmleri ve bölümleri **indirin** ve bir **Hız** düğmesi (0,5×–2×, 1,1×, 1,15× ve 1,2× ile; arşiv programları için de) (her ikisi siz açana kadar kapalı)
+- **Film türleri** (varsayılan kapalı, **Ayarlar → Geri sarma, film, dizi → Film türlerini topla**): Filmler sayfasına Diziler'deki gibi tür düğmeleri gelir; çoğu sağlayıcı türü film film verdiği için büyük listelerde saatler sürebilir
+- **Yetişkin film ve dizilerini gizle** (**Ayarlar → Ebeveyn denetimi**, varsayılan kapalı)
 - **Filmler** ve **Diziler** yan menüde ayrı ayrı; isterseniz tek satırda (**Ayarlar → Menüler ve gruplar**)
-- **Radyo** (yan menü ve telefonlarda alt çubuk): oynatma listenizde bulunan radyo istasyonları, ayrıca **Radio Browser** dizini (radio-browser.info, ülkeye göre, aramalı); sakin, ışığa duyarlılık açısından güvenli **görselleştirmeler** (Spektrum, Çubuklar, Osiloskop ve analog VU metreler) ve **Pixabay** veya **Pexels** (kendi ücretsiz anahtarınız), kendi bağlantılarınız veya çevrimdışıyken dahili resimlerden yavaş resimler ve sessiz video döngüleri (şömine, doğa…) gösteren **Manzara** sekmesi; *Önceki / Sonraki*, sahneyi tutmak için **Sabitle**, **Tam ekran**, ve yalnızca fotoğraf, yalnızca video ya da ikisi (Ayarlar → Görünüm → Radyo manzarası)
+- **Radyo** (yan menü ve telefonlarda alt çubuk): oynatma listenizde bulunan radyo istasyonları, ayrıca **Radio Browser** dizini (radio-browser.info, ülkeye göre, aramalı); sakin, ışığa duyarlılık açısından güvenli **görselleştirmeler** (Spektrum, Çubuklar, Osiloskop ve analog VU metreler) ve **Pixabay** veya **Pexels** (kendi ücretsiz anahtarınız), kendi bağlantılarınız veya çevrimdışıyken dahili resimlerden yavaş resimler ve sessiz video döngüleri (şömine, doğa…) gösteren **Manzara** sekmesi; resmin altında *Önceki / Duraklat / Durdur / Sonraki istasyon*, sahneyi tutmak için **Sabitle**, **Tam ekran**, ve yalnızca fotoğraf, yalnızca video ya da ikisi (Ayarlar → Radyo)
 - **Sonra kur**: ilk açılış ekranı atlanabilir; oynatma listesi yokken bir ana ekran Radyo, Ayarlar ve *Oynatma listesi ekle* sunar, seçim hatırlanır
 - **Başka oynatma listesinden oynat**: oynatılamayan kanal, aynı kanalı diğer oynatma listelerinizden oynatır
 - **Kendi ücretsiz anahtarlarınızla isteğe bağlı ekstralar** ([nasıl alınır](docs/API_KEYS.md)): IMDb ve Rotten Tomatoes puanları, oyuncu sayfaları, **Bugünün En İyi 10'u**, **Bunu izlediğiniz için…** ve internetten altyazılar
@@ -187,7 +190,9 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 ### 📱 Telefon ve tabletler
 - **Her yerde dokunmatik**: her ekranda dokunma, uzun basma ve kaydırma, dokunsal geri bildirimle
 - Düzen cihaza uyar: **TV**, **telefon** veya **tablet**, çevirdiğinizde değişir
-- **Telefonlar**: üstte video, şu an yayınlanan, altında **Kanallar · Bu kanal · TV rehberi** (göz atarken video oynamaya devam eder; programları için kanalın logosuna dokunun), alt çubuk (Canlı, TV rehberi, Radyo, Arama, Ayarlar; sığmazsa yana kayar); **tam ekran** için telefonu çevirin, isterseniz otomatik döndürme kapalıyken bile (Ayarlar → Oynatma)
+- **Telefonlar**: üstte video, şu an yayınlanan, altında **Kanallar · Bu kanal · TV rehberi** (göz atarken video oynamaya devam eder; programları için kanalın logosuna dokunun); **tam ekran** için telefonu çevirin, isterseniz otomatik döndürme kapalıyken bile (Ayarlar → Telefon)
+- **Her ekranda alt menü** (telefon ve tablet): Canlı, Ana sayfa, TV rehberi, Radyo, Filmler, Diziler, Arama, Ayarlar ile Radar, Sporlar, Kayıtlar ve Dayı Player'e sor; sığmazsa yana kayar ve kendi menü sıranızı izler
+- **Kaydırarak gezinme**: tam ekran videoda sağa kaydırınca kanal listesi, bir daha kaydırınca gruplar açılır, sola kaydırınca kapanır; Filmler ve Diziler'de de sağa kaydırmak grupları açar
 - **Dokunmatik TV rehberi**: zamanı sürükleyin, detaylar ve *İzle* için programa dokunun
 - Video üzerinde **Seçenekler**, TV'deki gibi tüm oynatıcı seçeneklerini açar
 - **Tabletler**: dik tutunca telefon gibi, yanında sıradaki; yatay tutunca TV uygulaması gibi, dokunmatikle
@@ -204,10 +209,11 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Canlı TV'yi duraklatın**, sonra *Canlıya dön*
 - **Ses parçaları**, "tüm kanallar için bu dili kullan", **surround** tercihi
 - **Altyazılar**: kanal başına veya tüm kanallar için, TV'nin altyazı stilini takip et, taşıyan kanallarda **kapalı altyazılar (CC)**; **İngilizce kanallar varsayılan altyazılı**, Hintçe ve diğer kanallar değil (değiştirilebilir)
+- **Altyazı boyutu, konumu ve arka planı** (Ayarlar → Altyazılar); görüntü olarak gelen (DVB) altyazıları görüntüyle eşitleme (beta, Ayarlar → Gelişmiş)
 - **Ses senkronizasyonu** (−500 ile +500 ms), kanal başına veya tümü için
 - **Görüntü modu** (Sığdır, Uzat, Doldur, 16:9, 4:3) ve **yakınlaştırma**, kanal başına veya tümü için
 - **Video kalitesi** (otomatik veya sabit çözünürlük), **istatistik** katmanı (codec, gerçek resim boyutu, kare hızı, bit hızı, arabellek, atlanan kareler, Mbps ve MB/s bağlantı hızı), **gerçek resim boyutu rozeti** ve canlı **ağ hızı** göstergesi (ikisi de isteğe bağlı)
-- Donan yayını kanal değiştirmeden **yeniden yükleyin**; ses devam ederken resmi donan cihazlar için **Uyumlu video modu** (Ayarlar → Oynatma → Gelişmiş, varsayılan kapalı)
+- Donan yayını kanal değiştirmeden **yeniden yükleyin**; ses devam ederken resmi donan cihazlar için **Uyumlu video modu** (Ayarlar → Gelişmiş, varsayılan kapalı)
 - **Uyku zamanlayıcı**, **resim içinde resim** (seçenek kartı veya Ana Sayfa düğmesinde), her-zaman-başka-oynatıcıda-aç
 - Müzik kanalları için **ekran kapatma**: resim siyaha döner, ses devam eder, herhangi bir düğme geri getirir
 - **Android TV ana ekran satırları**: ana ekranda **Favoriler** ve **Son** kanallarınız; birini seçip izlemeye başlayın; bitirmediğiniz filmler ve bölümler **Sonraki İzle** satırında (varsayılan kapalı)
@@ -231,6 +237,7 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Ülkeleri seçin**: izlediğiniz ülkeleri tutun ve diğer ülkelerin gruplarını tek adımda gizleyin
 - **Sıralama**: oynatma listesi sırası, ad, numara, en yeni, en çok izlenen veya kendi sıranız
 - **Seçenek kartları**: hangi oynatıcı seçeneklerinin gösterileceğini ve hangi sırada olacağını seçin
+- **Kullanmadığınız bölümleri gizleyin** (Ayarlar → Menüler ve gruplar): Ana sayfa, Sporlar, Radar, Radyo, Film ve Diziler, Kayıtlar; TV'nin yan menüsünden, telefon ve tabletlerin alt menüsünden ve oynatıcı seçeneklerinden kalkar, hiçbir şey silinmez
 
 ### 📥 Oynatma listeleri ve rehber
 - **M3U / M3U8 bağlantıları**, **Xtream Codes** (hesap durumu, süre sonu ve kalan günler, bağlantılar), **Stalker portalları** (portal adresi ve sağlayıcınızın kaydettiği MAC, ayrıca kontrol eden portallar için seri numarası ve cihaz kimliği), yerleşik dosya tarayıcılı **yerel `.m3u` dosyaları**
@@ -244,14 +251,18 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 
 ### 🎨 Görünüm
 - Modern TV tasarımı: vurgulu parlama odağı, yuvarlatılmış paneller, simgeler, hap anahtarlar, bilgi çipleri
-- **12 vurgu rengi**, 3 arka plan, **yazı boyutu** (*En büyük* dahil), panel saydamlığı, logo stili, iki satırlı isimler ve başlıklar
-- Ana ekran menüsü ve Ayarlar'ın sol menüsü için **kendi sıranız** (Ayarlar → Görünüm)
+- **Temalar** (Ayarlar → Tema ve renkler): **Likit cam** (varsayılan), **Buzlu cam**, **Teletekst**, Koyu, Siyah, Mavi gri, Gece mavisi, Orman, Bordo, Mor ve Grafit
+- **Kendi arka planınız** (Ayarlar → Arka plan ve saydamlık): düz renk, geçiş veya renkli ışıklar, telefonunuzdan QR kodla gönderdiğiniz (veya cihazdaki / USB'deki) fotoğraf ya da hazır dört manzara; fotoğrafın karartması, bulanıklığı ve konumu, kartların ve panellerin saydamlığı
+- **12 vurgu rengi**, **yazı boyutu** (*En büyük* dahil), logo stili
+- **Uzun kanal ve grup adları** seçiliyken kayar; isterseniz ikinci satıra geçer (Ayarlar → Logolar ve adlar)
+- Ana ekran menüsü ve Ayarlar kartları için **kendi sıranız** (Ayarlar → Menüler ve gruplar)
 - **Uygulama simgesini seçin**: sekiz stil (TV, retro TV, oynat düğmeleri, uydu, tek renk ve klasik)
 - Saat boyutu, tarih ve konum, video üstünde saat; *Tüm kanallar*, *Favoriler* ve *Son* göster/gizle
 - Animasyonlar açık/kapalı (düşük bellekli TV kutularında her şey hafif kalır)
 - **41 dil**, TV'nin dilini takip eden veya Ayarlar'dan seçilen
 
 ### ⚙️ Sistem
+- **Kategorilere ayrılmış ayarlar** (Görünüm, İzleme, İçerik, Kişisel, Sistem) ve **Ayarlar'da arama**: adının birkaç harfini yazın, değeriyle birlikte bulun
 - TV açıldığında Dayı Player'ı başlat, başlangıçta son kanalı tam ekran aç, çıkışı onayla
 - **Kumanda düğmeleri**: tam ekranda herhangi bir düğmeye basma, çift basma ve basılı tutma için kendi eyleminizi verin (sonraki / önceki oynatma listesi dahil); gelişmiş mod OK'u, okları ve CH±'yı ekler, Back'e 5 saniye basılı tutmak her zaman normal tuşları geri getirir
 - **Döngüsel listeler**: son kanalda Aşağı ilke geri döner; isterseniz **OK bilgi çubuğunu gösterir**; kulaklık, Bluetooth ve araba direksiyon **medya düğmeleri kanal değiştirir** (isteğe bağlı)
@@ -265,7 +276,7 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - Doğrudan Ayarlar → Hakkında'dan **geliştiriciye rapor gönderin** (yanıt istiyorsanız e-posta veya Reddit/GitHub adı ekleyin) ve **otomatik çökme ve sorun raporları** (varsayılan kapalı); veya dosya olarak **Günlükleri gönder**. Bağlantılar sunucusuna kısaltılır ve giriş bilgileri çıkarılır
 - **Otomatik yayın geri dönüşü**: `.ts` olarak başarısız olan kanal, Dayı Player `.m3u8` bağlantısını dener (veya tersi) ve çalışanı hatırlar
 - **Hızlı başlangıç**: uygulamayla birlikte bir temel profil gelir, ilk açılıştan itibaren hızlı açılır
-- Hesap yok, reklam yok, analitik yok, takip yok — TV'nizden yalnızca kendi sağlayıcınıza yapılan istekler, güncelleme kontrolü ve kendiniz açtıklarınız çıkar (API anahtarlarınız, spor skorları, yapay zekâ asistanı, göndermeyi seçtiğiniz hata raporu: bkz. [PRIVACY.md](PRIVACY.md))
+- Hesap yok, reklam yok, ne izlediğinizin takibi yok — TV'nizden yalnızca kendi sağlayıcınıza yapılan istekler, güncelleme kontrolü, günde bir kez isimsiz bir "bugün kullanımda" sayımı (varsayılan açık, *Ayarlar → Hakkında*'dan kapatılır) ve kendiniz açtıklarınız çıkar (API anahtarlarınız, spor skorları, yapay zekâ asistanı, göndermeyi seçtiğiniz hata raporu: bkz. [PRIVACY.md](PRIVACY.md))
 
 ---
 
@@ -299,16 +310,17 @@ Gereksinimler: **JDK 17** ve **Android SDK** (compileSdk 36). Android Studio da 
 
 ```bash
 git clone https://github.com/ozdek/dayi-player.git
-cd dayiplayer
-./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest   # birim testleri (JVM)
+cd dayi-player
+./gradlew :core:test :app:testLiteDebugUnitTest   # birim testleri (JVM)
 ./gradlew :app:connectedLiteDebugAndroidTest      # Android TV emülatör veya cihazda UI testleri
 ./gradlew :app:assembleLiteDebug                 # hata ayıklama APK'sı
 ./gradlew :app:assembleLiteRelease               # imzalı sürüm APK'sı (keystore.properties gerekir)
 ```
 
 - **Sürüm imzalama:** `keystore.properties` (git-yoksayılan) `storeFile`, `storePassword`, `keyAlias`, `keyPassword` ile. Her güncelleme aynı anahtarla imzalanmalıdır, yoksa TV'ler eskisinin üzerine yüklemeyi reddeder.
+- **Varyantlar:** yayınlanan `lite`'tır (yalnızca ExoPlayer), `Dayi-Player.apk` olarak. `vlc` varyantı (ikinci motor olarak libVLC) en son 0.9.73'te yayınlandı; kodu duruyor ama CI artık derlemiyor ve test etmiyor.
 - **Sürüm derlemesi** R8 ile küçültülür (`app/proguard-rules.pro`); FFmpeg renderer gibi adıyla yüklenen sınıfların tutma kuralları vardır.
-- **Google Play derlemesi (TVphile):** `./gradlew :app:bundleLiteRelease -Pplay` aynı kodu **TVphile** olarak derler, Google Play'deki sürüm: kendi adı, simgesi (`app/src/play/res`) ve paketi, Play üzerinden güncelleme ve bağış bağlantıları yok. `-Pfdroid` F-Droid sürümünü derler (güncelleme F-Droid'e bırakılır).
+- **Google Play derlemesi (TVphile):** `./gradlew :app:bundleLiteRelease -Pplay` aynı kodu **TVphile** olarak derler, Google Play'deki sürüm: kendi adı, simgesi (`app/src/play/res`) ve paketi, Play üzerinden güncelleme ve bağış bağlantıları yok.
 - **README ekran görüntüleri:** `./gradlew :app:connectedLiteDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, sonra `adb pull /sdcard/dayiplayer-shots/ docs/screenshots/`.
 - **İsteğe bağlı gerçek sağlayıcı kontrolü:** `local.test.properties` (git-yoksayılan) `xtream.server`, `xtream.username`, `xtream.password` ile `RealProviderSyncTest`'i etkinleştirir. Asla commit etmeyin.
 
@@ -320,7 +332,7 @@ cd dayiplayer
 4. `v<sürüm>` etiketli bir GitHub Sürümü oluşturun ve APK'yı iki kez ekleyin: `Dayi-Player-<sürüm>.apk` ve `Dayi-Player.apk` olarak (`gh release create v<sürüm> "Dayi-Player-<sürüm>.apk" "Dayi-Player.apk" --notes-file <notlar>`). Sürümsüz kopya Downloader kodu `6911659` (aftv.news) ve adresi (`docs/apk/`) çalışır durumda tutar: ikisi de `releases/latest/download/Dayi-Player.apk`'ya yönlendirir.
 
 
-**Otomatik:** `v<sürüm>` etiketini göndermeniz yeterlidir; GitHub Actions (`.github/workflows/release.yml`) tüm APK'ları derleyip Sürüme ekler. İmzalama için depo gizli anahtarları: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+**Otomatik:** `v<sürüm>` etiketini göndermeniz yeterlidir; GitHub Actions (`.github/workflows/release.yml`) APK'yı derleyip Sürüme ekler. İmzalama için depo gizli anahtarları: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 
 ### Proje yapısı
 
@@ -368,11 +380,11 @@ Hata raporları, fikirler, çeviriler ve pull request'ler memnuniyetle karşıla
 
 ## ⚖️ Hukuki
 
-- **Yalnızca oynatıcı.** Dayı Player bir medya oynatıcı yazılımdır. Herhangi bir kanal, oynatma listesi, yayın, abonelik veya başka içerik sağlamaz, satmaz, barındırmaz, depolamaz, dizinlemez veya bağlantı vermez ve kendi sunucusu yoktur.
+- **Yalnızca oynatıcı.** Dayı Player bir medya oynatıcı yazılımdır. Herhangi bir kanal, oynatma listesi, yayın, abonelik veya başka içerik sağlamaz, satmaz, barındırmaz, depolamaz, dizinlemez veya bağlantı vermez ve hiçbir içerik sunucusu yoktur.
 - **Kendi aboneliğiniz.** Kendi sağlayıcınızdan kendiniz aldığınız bir oynatma listesi veya giriş bilgisi eklersiniz. Gördüğünüz kanallar, rehber verileri ve logolar doğrudan o sağlayıcıdan gelir. İzlediğiniz içerik üzerinde haklara sahip olma ve yaşadığınız yerin yasalarına uyma sorumluluğu size aittir. Proje yetkisiz yayınlara erişimi desteklemez veya onaylamaz.
 - **Bağımsız çalışma.** Dayı Player bağımsız bir açık kaynak projesidir. TiviMate, AR Mobile Dev veya herhangi bir IPTV sağlayıcısı veya yayıncıyla **bağlantılı, onaylanmış veya ilişkili değildir.** TiviMate veya başka herhangi bir tescilli oynatıcıdan **kod, resim, metin, simge, renk veya başka varlık içermez**; kodu, tasarımı ve metinleri bu proje için yazılmıştır. TV oynatıcılarda ortak olan özellikler (rehber, kanal listesi, favoriler…) genel fikirlerdir, kimsenin mülkü değildir.
 - **Ticari markalar.** TiviMate, Fire TV, Android TV, ESPN ve diğer isimler ilgili sahiplerinin ticari markalarıdır ve burada yalnızca uyumluluk, karşılaştırma veya verilerin nereden geldiğini açıklamak için kullanılmaktadır. Dayı Player ESPN ile bağlantılı veya ESPN tarafından onaylanmış değildir; isteğe bağlı skorları ESPN'nin halka açık web sitesinden gelir.
-- **Gizlilik.** Hesap yok, analitik yok, reklam yok, takip yok. Oynatma listesi giriş bilgileriniz yalnızca cihazınızda saklanır ve tek ağ istekleri girdiğiniz adreslere gider (sağlayıcınız, rehber bağlantıları ve logo sunucuları) ve kapatmadığınız sürece GitHub ile günlük güncelleme kontrolü (`api.github.com`) sizin hakkınızda hiçbir şey göndermez. Yalnızca TMDB, OMDb veya OpenSubtitles için kendi anahtarlarınızı girerseniz (*Ayarlar → API anahtarları*), açtığınız yapımların adları arama için bu servislere gönderilir. Yalnızca *Ayarlar → Sporlar → İnternetten skorlar ve fikstür* açarsanız, Dayı Player ESPN'nin halka açık web sitesinden seçtiğiniz liglerin skorlarını ve takvimlerini ister, Sporlar ekrandayken (telefonlarda Arama ekranı). ESPN o zaman IP adresinizi, Dayı Player ve Android sürümlerini ve baktığınız ligleri ve günleri görür; oynatma listeleriniz veya kanallarınız hakkında hiçbir şey gönderilmez. **Telefonunuzla daha kolay** yalnızca ekranı açıkken ev ağınızda bir sayfa sunar ve TV'de gösterilen kod olmadan hiçbir şey kabul etmez. Yedek dosyaları oynatma listesi giriş bilgilerinizi içerir: gizli tutun.
+- **Gizlilik.** Hesap yok, reklam yok, ne izlediğinizin takibi yok. Tek sayım günde bir isimsiz bir bildirimdir (cihazda üretilen rastgele bir sayı ve sürüm; varsayılan açık, *Ayarlar → Hakkında*'dan kapatılır, bkz. [PRIVACY.md](PRIVACY.md)). Oynatma listesi giriş bilgileriniz yalnızca cihazınızda saklanır ve tek ağ istekleri girdiğiniz adreslere gider (sağlayıcınız, rehber bağlantıları ve logo sunucuları) ve kapatmadığınız sürece GitHub ile günlük güncelleme kontrolü (`api.github.com`) sizin hakkınızda hiçbir şey göndermez. Yalnızca TMDB, OMDb veya OpenSubtitles için kendi anahtarlarınızı girerseniz (*Ayarlar → API anahtarları*), açtığınız yapımların adları arama için bu servislere gönderilir. Yalnızca *Ayarlar → Sporlar → İnternetten skorlar ve fikstür* açarsanız, Dayı Player ESPN'nin halka açık web sitesinden seçtiğiniz liglerin skorlarını ve takvimlerini ister, Sporlar ekrandayken (telefonlarda Arama ekranı). ESPN o zaman IP adresinizi, Dayı Player ve Android sürümlerini ve baktığınız ligleri ve günleri görür; oynatma listeleriniz veya kanallarınız hakkında hiçbir şey gönderilmez. **Telefonunuzla daha kolay** yalnızca ekranı açıkken ev ağınızda bir sayfa sunar ve TV'de gösterilen kod olmadan hiçbir şey kabul etmez. Yedek dosyaları oynatma listesi giriş bilgilerinizi içerir: gizli tutun.
 - **Garanti yok.** Dayı Player herhangi bir garanti olmaksızın "olduğu gibi" sağlanmaktadır (GPL'nin 15–16. bölümlerine bakın).
 - **Kaldırma veya hak soruları:** lütfen bu depoda bir sorun açın.
 
@@ -399,8 +411,8 @@ Sports a made-up scoreboard.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/18-sports.png" alt="Sports with scores"><br><sub><b>Sports</b> (new) — live scores, your teams first, the channels that show each game</sub></td>
-    <td align="center"><img src="docs/screenshots/20-settings-sports.png" alt="Settings, Sports"><br><sub><b>Settings → Sports</b> (new) — scores on or off, your leagues and teams</sub></td>
+    <td align="center"><img src="docs/screenshots/18-sports.png" alt="Sports with scores"><br><sub><b>Sports</b> — live scores, your teams first, the channels that show each game</sub></td>
+    <td align="center"><img src="docs/screenshots/20-settings-sports.png" alt="Settings, Sports"><br><sub><b>Settings → Sports</b> — scores on or off, your leagues and teams</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/13-movies-series.png" alt="Movies & Series"><br><sub><b>Movies &amp; Series</b> — the highlighted title, Continue watching</sub></td>
@@ -408,10 +420,10 @@ Sports a made-up scoreboard.
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/16-series-page.png" alt="A series' page"><br><sub><b>Series page</b> — seasons and episodes with pictures</sub></td>
-    <td align="center"><img src="docs/screenshots/17-library-groups.png" alt="Manage groups"><br><sub><b>Manage groups</b> (new) — hide the films and series groups you don't want</sub></td>
+    <td align="center"><img src="docs/screenshots/17-library-groups.png" alt="Manage groups"><br><sub><b>Manage groups</b> — hide the films and series groups you don't want</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/screenshots/19-app-icon.png" width="50%" alt="App icon"><br><sub><b>App icon</b> (new) — eight to choose from</sub></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/19-app-icon.png" width="50%" alt="App icon"><br><sub><b>App icon</b> — eight to choose from</sub></td>
   </tr>
 </table>
 
@@ -454,8 +466,8 @@ Sports a made-up scoreboard.
     <td align="center"><img src="docs/img/phone-settings.webp" width="200" alt="Phone settings"><br><sub><b>Settings</b> on a phone</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/img/phone-library.webp" width="200" alt="Movies & Series on a phone"><br><sub><b>Movies &amp; Series</b> on a phone (new)</sub></td>
-    <td align="center" colspan="2"><img src="docs/img/phone-sports.webp" width="200" alt="Sports on a phone"><br><sub><b>Sports</b> with scores, at the top of Search (new)</sub></td>
+    <td align="center" colspan="2"><img src="docs/img/phone-library.webp" width="200" alt="Movies & Series on a phone"><br><sub><b>Movies &amp; Series</b> on a phone</sub></td>
+    <td align="center" colspan="2"><img src="docs/img/phone-sports.webp" width="200" alt="Sports on a phone"><br><sub><b>Sports</b> with scores</sub></td>
   </tr>
   <tr>
     <td align="center" colspan="2"><img src="docs/img/tablet-home.webp" width="300" alt="Tablet held upright"><br><sub><b>Tablet</b> — what's next beside each channel</sub></td>
@@ -512,6 +524,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Catch-up**: programmes that already aired play from the provider's archive (↺ in the TV guide, a clock after the
   channel's name in the channel list); Huawei/ZTE
   `playseek` links, and an option to try catch-up on channels whose playlist doesn't announce it
+- **Watch from start**: on a channel with an archive, play the programme on air from its beginning (player options, the guide's long-OK menu and, on phones and tablets, the line under the video and the programme's card); the rewind key on live TV goes back into the archive too (both need the TV guide)
 - **Sports**: the games on now and later today from your TV guide, one OK from playing (or a reminder); turn on
   **scores and fixtures** (Settings → Sports, off by default) for live scores, yesterday to tomorrow, in the leagues
   you pick, with the channels that show each game (*SHOWING IT* / *MAYBE*), and follow your teams; football down to
@@ -530,11 +543,13 @@ Every feature is free. There is no premium version, no account, no activation an
   watching?* after three in a row), skip intro, "New episodes" badges, **hide the groups you don't want** or **put them in your own order**, a **playlist picker** when more than one playlist has films, and the
   sound and subtitles you chose are kept per title; the same **Stats**, info bar and options as live TV; **download** films and episodes, and a **Speed** button (0.5×–2×, with 1.1×, 1.15× and 1.2×; also for archive programmes)
   (both off until you turn them on)
+- **Film genres** (off by default, **Settings → Rewind, films and series → Collect film genres**): the Movies page gets genre buttons as Series has; most providers give the genre film by film, so a big list can take hours
+- **Hide adult films and series** (**Settings → Parental control**, off by default)
 - **Movies** and **Series** each in their own side menu entry, or together in one (Settings → Menus and groups)
 - **Radio** (side menu, and the bottom bar on phones): radio stations found in your playlist, plus the **Radio Browser**
   directory (radio-browser.info, by country, with search); calm, photosensitive-safe **visualisers** (Spectrum, Bars,
   Oscilloscope and analog VU meters) and a **Scenery** tab of slow pictures and muted video loops (fireplace, nature…)
-  from **Pixabay** or **Pexels** (your own free key), your own links, or built-in pictures offline; *Previous / Next*,
+  from **Pixabay** or **Pexels** (your own free key), your own links, or built-in pictures offline; *Previous / Pause / Stop / Next station* under the picture,
   **Pin** to keep a scene, **Full screen**, and photos only, videos only or both (Settings → Radio)
 - **Set up later**: the first-run screen can be skipped; without a playlist a home screen offers Radio, Settings and
   *Add a playlist*, and the choice is remembered
@@ -562,9 +577,9 @@ Every feature is free. There is no premium version, no account, no activation an
 ### 📱 Phones and tablets
 - **Touch everywhere**: tap, long-press and scroll on every screen, with haptic feedback
 - The layout follows the device: **TV**, **phone** or **tablet**, and changes when you turn it
-- **Phones**: video on top, what's on now, and below it **Channels · This channel · TV guide** (the video keeps
-  playing while you browse; tap a channel's logo for its programmes), and a bottom bar (Live, TV guide, Radio, Search,
-  Settings, scrolling sideways when it doesn't fit); turn the phone for **fullscreen**, even with auto-rotate off if you like (Settings → Phone)
+- **Phones**: video on top, what's on now, and below it **Channels · This channel · TV guide** (the video keeps playing while you browse; tap a channel's logo for its programmes); turn the phone for **fullscreen**, even with auto-rotate off if you like (Settings → Phone)
+- **A menu at the bottom of every screen** (phones and tablets): Live, Home, TV guide, Radio, Movies, Series, Search, Settings, and Radar, Sports, Recordings and Ask Dayı Player; it scrolls sideways when it doesn't fit and follows your own menu order
+- **Swipe to get around**: swipe right over the full-screen video for the channel list, once more for the groups, and left to close them; on Movies and Series a swipe to the right opens the groups
 - **Touch TV guide**: drag through time, tap a programme for details and *Watch*
 - **Options** on the video opens every player option, as on TV
 - **Tablets**: upright like a phone with what's next beside each channel; sideways like the TV app, with touch
@@ -582,6 +597,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Pause live TV**, then *Back to live*
 - **Audio tracks**, "use this language for all channels", **surround** preference
 - **Subtitles**: per channel or for all channels, follow the TV's caption style, **closed captions (CC)** on channels that carry them; **English channels get subtitles by default**, Hindi and other channels don't (switchable)
+- **Subtitle size, position and background** (Settings → Subtitles); sync picture (DVB) subtitles to the picture (beta, Settings → Advanced)
 - **Audio sync** (−500 to +500 ms), per channel or for all
 - **Display mode** (Fit, Stretch, Fill, 16:9, 4:3) and **zoom**, per channel or for all
 - **Video quality** (automatic or a fixed resolution), **stats** overlay (codec, real picture size, frame rate, bitrate, buffer, dropped frames, connection speed in Mbps and MB/s), a **real picture size badge** and live **network speed** readout (both optional)
@@ -614,6 +630,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Choose countries**: keep the countries you watch and hide the other countries' groups in one step
 - **Sort**: playlist order, name, number, newest, most watched or your own order
 - **Option cards**: choose which player options show and in what order
+- **Hide the sections you don't use** (Settings → Menus and groups): Home, Sports, Radar, Radio, Movies & Series, Recordings; they leave the TV's side menu, the bottom menu on phones and tablets and the player options, and nothing is deleted
 
 ### 📥 Playlists and guide
 - **M3U / M3U8 links**, **Xtream Codes** (account status, expiry with days left, connections), **Stalker portals**
@@ -633,7 +650,10 @@ Every feature is free. There is no premium version, no account, no activation an
 
 ### 🎨 Look and feel
 - Modern TV design: accent glow focus, rounded panels, icons, pill switches, info chips
-- **12 accent colours**, 3 backgrounds, **font size** (up to *Largest*), panel transparency, logo style, two-line names and titles
+- **Themes** (Settings → Theme and colours): **Liquid glass** (the default), **Frosted glass**, **Teletext**, Dark, Black, Blue grey, Night blue, Forest, Burgundy, Purple and Graphite
+- **Your own background** (Settings → Background and transparency): a plain colour, a gradient or coloured lights, a photo you send from your phone by QR code (or from the device or USB), or one of four landscapes; the photo's darkness, blur and position, and the transparency of cards and panels
+- **12 accent colours**, **font size** (up to *Largest*), logo style
+- **Long channel and group names** scroll while selected, or take a second line if you like (Settings → Logos and names)
 - **Your own order** for the home screen menu and for Settings' cards (Settings → Menus and groups)
 - **Choose the app icon**: eight styles (TV, retro TV, play buttons, satellite, mono and the classic one)
 - Clock size, date and position, clock over the video; show or hide *All channels*, *Favorites* and *Recent*
@@ -641,6 +661,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **41 languages**, following the TV's language or chosen in Settings
 
 ### ⚙️ System
+- **Settings by category** (Appearance, Viewing, Content, Personal, System) with a **search**: type a few letters of a setting's name to find it with its value
 - Start Dayı Player when the TV turns on, open the last channel fullscreen on start, confirm exit
 - **Remote buttons**: give any button your own action in fullscreen for a press, a double press and a hold (next /
   previous playlist included); advanced mode adds OK, the arrows and CH±, and holding Back for 5 seconds always brings
@@ -714,8 +735,8 @@ Requirements: **JDK 17** and the **Android SDK** (compileSdk 36). Android Studio
 
 ```bash
 git clone https://github.com/ozdek/dayi-player.git
-cd dayiplayer
-./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest   # unit tests (JVM)
+cd dayi-player
+./gradlew :core:test :app:testLiteDebugUnitTest   # unit tests (JVM)
 ./gradlew :app:connectedLiteDebugAndroidTest      # UI tests on an Android TV emulator or device
 ./gradlew :app:assembleLiteDebug                 # debug APK
 ./gradlew :app:assembleLiteRelease               # signed release APK (needs keystore.properties)
@@ -725,10 +746,10 @@ cd dayiplayer
   `keyPassword`. Every update must be signed with the same key, or TVs refuse to install it over the old one.
 - **Release build** is minified with R8 (`app/proguard-rules.pro`); classes loaded by name, like the FFmpeg
   renderer, have keep rules.
-- **Builds with and without VLC:** two product flavors share all code. `lite` (ExoPlayer only) is the one released, as `Dayi-Player.apk`. `vlc` adds libVLC as a second player engine; 0.9.73 was the last release with it, and `./gradlew :app:assembleVlcRelease` still builds it.
+- **Flavors:** `lite` (ExoPlayer only) is the one released, as `Dayi-Player.apk`. The `vlc` flavor (libVLC as a second player engine) was last released in 0.9.73; its code stays, but CI no longer builds or tests it.
 - **Google Play build (TVphile):** `./gradlew :app:bundleLiteRelease -Pplay` builds the same code as **TVphile**, the
   version on Google Play: its own name, icon (`app/src/play/res`) and package, updates through Play, and no donation
-  links. `-Pfdroid` builds the F-Droid version (updates left to F-Droid).
+  links.
 - **README screenshots:** `./gradlew :app:connectedLiteDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=app.dayiplayer.ReadmeScreenshots -Pandroid.testInstrumentationRunnerArguments.screenshots=true`, then `adb pull /sdcard/dayiplayer-shots/ docs/screenshots/`.
 - **Optional real-provider check:** `local.test.properties` (git-ignored) with `xtream.server`,
   `xtream.username`, `xtream.password` enables `RealProviderSyncTest`. Never commit it.
@@ -744,7 +765,7 @@ cd dayiplayer
    to `releases/latest/download/Dayi-Player.apk`.
 
 
-**Automatic:** just push a `v<version>` tag; GitHub Actions (`.github/workflows/release.yml`) builds every APK and attaches them to the Release. For signing, set the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
+**Automatic:** just push a `v<version>` tag; GitHub Actions (`.github/workflows/release.yml`) builds the APK and attaches it to the Release. For signing, set the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
 
 ### Project layout
 
@@ -793,7 +814,7 @@ Bug reports, ideas, translations and pull requests are welcome — see **[CONTRI
 ## ⚖️ Legal
 
 - **Player only.** Dayı Player is media-player software. It does not provide, sell, host, store, index or link
-  to any channels, playlists, streams, subscriptions or other content, and has no servers of its own.
+  to any channels, playlists, streams, subscriptions or other content, and has no content servers.
 - **Your own subscription.** You add a playlist or login that you obtained yourself from your own provider.
   The channels, guide data and logos you see come directly from that provider. You are responsible for
   having the rights to the content you watch and for following the laws that apply where you live.
