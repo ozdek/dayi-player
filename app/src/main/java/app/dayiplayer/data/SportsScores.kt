@@ -63,7 +63,11 @@ data class BoardGame(val game: Game, val league: League, val channels: List<Game
  * first. [failed]: a league's day couldn't be updated and shows its last games; [seenProgrammes]: guide programmes
  * shown as SHOWING IT, which the guide's own rows leave out.
  */
-data class SportsBoard(val mine: List<BoardGame>, val leagues: List<Pair<League, List<BoardGame>>>, val failed: Boolean, val seenProgrammes: Set<Long>)
+data class SportsBoard(
+    val mine: List<BoardGame>, val leagues: List<Pair<League, List<BoardGame>>>, val failed: Boolean, val seenProgrammes: Set<Long>,
+    /** Why, when [failed]. */
+    val problem: Throwable? = null,
+)
 
 data class FollowedTeam(val league: String, val teamId: String, val name: String) {
     /** As [AppSettings.sportsTeams] keeps it. */
@@ -103,7 +107,9 @@ class SportsScores(
     // An unreachable ESPN must not keep Sports on "Loading…" for long.
     private val http = http.newBuilder().callTimeout(10, TimeUnit.SECONDS).build()
 
-    private class Fetched(val atMs: Long, val games: List<Game>, val ok: Boolean)
+    private class Fetched(val atMs: Long, val games: List<Game>, val error: Throwable?) {
+        val ok get() = error == null
+    }
     private class Matched(val atMs: Long, val channels: List<GameChannel>)
 
     /** By "league|yyyyMMdd". */
@@ -112,6 +118,8 @@ class SportsScores(
     private val matched = HashMap<String, Matched>()
     /** Each league's teams, once read or asked for. */
     private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
+    /** By league: why its teams couldn't be had the last time. */
+    private val teamErrors = ConcurrentHashMap<String, Throwable>()
     private var matchedFor: Triple<Long, Long, Boolean>? = null
     // One board at a time, so two refreshes never ask for the same days.
     private val lock = Mutex()
@@ -152,7 +160,10 @@ class SportsScores(
             check(r.isSuccessful) { "HTTP ${r.code}" }
             EspnJson.teams(r.body.source())
         }
-    }.getOrNull()
+    }.onFailure { teamErrors[league.id] = it }.getOrNull()
+
+    /** Why [teams] last gave null for [leagueId]. */
+    fun teamsProblem(leagueId: String): Throwable? = teamErrors[leagueId]
 
     /** Follows [side] of [game] in every competition of its family ([Leagues.family]), or stops; true when it is now followed. */
     suspend fun toggleFollow(game: Game, side: Side): Boolean {
@@ -188,7 +199,8 @@ class SportsScores(
         val dayDates = EspnDays.covering(midnight(day.offset), midnight(day.offset + 1))
         val allDates = EspnDays.covering(midnight(-1), midnight(2)) // My teams: yesterday to tomorrow
         val followLeagues = followLeagues(follows)
-        val failed = refresh((picked.flatMap { l -> dayDates.map { "${l.id}|$it" } } + followLeagues.flatMap { l -> allDates.map { "$l|$it" } }).distinct(), now)
+        val keys = (picked.flatMap { l -> dayDates.map { "${l.id}|$it" } } + followLeagues.flatMap { l -> allDates.map { "$l|$it" } }).distinct()
+        val failed = refresh(keys, now)
 
         val local = SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = tz }
         val days = SportsDay.entries.associateWith { local.format(Date(midnight(it.offset))) }
@@ -215,6 +227,7 @@ class SportsScores(
             mine = mine.map(::card),
             leagues = rows.map { (l, games) -> l to games.map(::card) },
             failed = failed,
+            problem = keys.firstNotNullOfOrNull { fetched[it]?.error },
             seenProgrammes = channels.values.flatten().filter { it.seen == Seen.SURE }.mapNotNullTo(HashSet()) { it.programme?.id },
         )
     }
@@ -225,7 +238,7 @@ class SportsScores(
         val stale = keys.filter { k -> fetched[k].let { it == null || now - it.atMs >= ttl(it, k.substringAfter('|'), today, now) } }
         for (batch in stale.chunked(4)) {
             val results = coroutineScope { batch.map { k -> async { k to runCatching { fetch(k, now) } } }.awaitAll() }
-            for ((k, r) in results) fetched[k] = Fetched(now, r.getOrNull() ?: fetched[k]?.games.orEmpty(), r.isSuccess)
+            for ((k, r) in results) fetched[k] = Fetched(now, r.getOrNull() ?: fetched[k]?.games.orEmpty(), r.exceptionOrNull())
             // Unreachable (offline, blocked): the rest would each wait for their timeout too.
             if (results.any { it.second.exceptionOrNull() is IOException }) break
         }

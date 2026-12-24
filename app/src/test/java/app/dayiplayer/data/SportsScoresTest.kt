@@ -186,6 +186,7 @@ class SportsScoresTest {
         now += 61_000
         val board = scores.board(null, SportsDay.TODAY)!!
         assertTrue(board.failed)
+        assertEquals("HTTP 503", board.problem?.message)
         assertEquals("30'", board.leagues.single().second.single().game.status)
     }
 
@@ -300,6 +301,7 @@ class SportsScoresTest {
         answers["soccer/tur.1/teams|null"] = { MockResponse().setResponseCode(500) }
         val league = Leagues.byId("soccer/tur.1")!!
         assertNull(scores.teams(league))
+        assertEquals("HTTP 500", scores.teamsProblem(league.id)?.message)
         answers.remove("soccer/tur.1/teams|null")
         answers["soccer/tur.1/teams|null"] = { MockResponse().setBody(teamList("432" to "Galatasaray")) }
         assertEquals(listOf("Galatasaray"), scores.teams(league)!!.map { it.team.name })

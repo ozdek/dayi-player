@@ -29,4 +29,13 @@
             <certificates src="@raw/isrg_root_x2" />
         </trust-anchors>
     </domain-config>
+    <!-- Sports: ESPN's servers are signed under Let's Encrypt's ISRG roots too, which Android before 7.1.1 lacks. -->
+    <domain-config>
+        <domain includeSubdomains="true">espn.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
+            <certificates src="@raw/isrg_root_x2" />
+        </trust-anchors>
+    </domain-config>
 </network-security-config>
