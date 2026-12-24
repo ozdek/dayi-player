@@ -29,13 +29,12 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
-      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
-      - run: ./gradlew :core:test :app:testLiteDebugUnitTest --no-daemon --no-build-cache
+      - run: ./gradlew :core:test :app:testLiteDebugUnitTest --no-daemon
 
-  # The released build (R8 on), and what its APK weighs.
+  # The released build (R8 on), and what its APK weighs: on main only, it takes longer than pull requests should wait.
   apk:
     name: Release build and APK size
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -47,12 +46,10 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
-      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
       - name: Build and weigh the APK
         run: |
           # Lint has its own job.
-          ./gradlew :app:assembleLiteRelease -x lintVitalLiteRelease --no-daemon --no-build-cache
+          ./gradlew :app:assembleLiteRelease -x lintVitalLiteRelease --no-daemon
           f=$(ls app/build/outputs/apk/lite/release/*.apk | head -1)
           echo "### APK size" >> "$GITHUB_STEP_SUMMARY"
           ls -l "$f" | awk '{printf "Release APK: %.1f MB\n", $5/1048576}' | tee -a "$GITHUB_STEP_SUMMARY"
@@ -73,9 +70,7 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
-      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
-      - run: ./gradlew :app:lintVitalLiteRelease --no-daemon --no-build-cache
+      - run: ./gradlew :app:lintVitalLiteRelease --no-daemon
 
   # The vlc flavor is no longer released, but it is still compiled and tested so it can come back: on main only,
   # so that pull requests don't wait for it.
@@ -93,6 +88,4 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
-      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
-      - run: ./gradlew :app:testVlcDebugUnitTest :app:assembleVlcDebug --no-daemon --no-build-cache
+      - run: ./gradlew :app:testVlcDebugUnitTest :app:assembleVlcDebug --no-daemon

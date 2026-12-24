@@ -21,7 +21,7 @@ Search first, then read only the part you need. Never read these whole: `README.
 
 Needs JDK 17 and Android SDK 36.
 - One test class: `./gradlew :app:testLiteDebugUnitTest --tests '*SettingsHomeTest'`
-- What CI runs on a pull request: `./gradlew :core:test :app:testLiteDebugUnitTest`, the release APK and its lint. The `vlc` tests (`:app:testVlcDebugUnitTest`) run only on main.
+- What CI runs on a pull request: `./gradlew :core:test :app:testLiteDebugUnitTest` and the release lint. The release APK (R8) and the `vlc` tests (`:app:testVlcDebugUnitTest`) run only on main.
 - Workers: `npm test` in their folder.
 - `androidTest` needs an emulator and is not in CI: compile it with `:app:compileLiteDebugAndroidTestKotlin` after changing something it uses.
 - As root, `RecordingWorkerTest`'s read-only-file test fails; that is the sandbox, not the code.
