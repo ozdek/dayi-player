@@ -308,9 +308,10 @@ internal fun SearchField(query: String, busy: Boolean = false, onChange: (String
 @Composable
 private fun InfoPanel(item: Any?, film: XtreamDetails?) {
     Column(Modifier.width(300.dp).fillMaxHeight().testTag("library_info"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val d = shownInfo(item, film).details
         when (item) {
-            is MovieEntity -> TitleInfo(item.name, filmParts(film ?: XtreamDetails()), film?.rating ?: item.rating, film?.plot, 12)
-            is SeriesEntity -> TitleInfo(item.name, seriesParts(item), item.rating, item.plot, 12)
+            is MovieEntity -> TitleInfo(item.name, filmParts(d), d.rating, d.plot, 12)
+            is SeriesEntity -> TitleInfo(item.name, listOfNotNull(d.year, d.genre), d.rating, d.plot, 12)
         }
     }
 }
@@ -355,8 +356,6 @@ internal fun filmParts(d: XtreamDetails) = listOfNotNull(d.year, d.genre, d.dura
 
 /** A film's or an episode's length: "1 h 32 min". */
 internal fun runtime(seconds: Int): String = app.dayiplayer.ui.components.hoursMinutes((seconds + 30) / 60)
-
-internal fun seriesParts(s: SeriesEntity) = listOfNotNull(s.year, s.genre)
 
 @Composable
 internal fun Chip(label: String, selected: Boolean, tag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {

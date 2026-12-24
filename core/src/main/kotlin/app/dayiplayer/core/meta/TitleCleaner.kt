@@ -11,7 +11,7 @@ object TitleCleaner {
     /** Leading language/country tags: "EN | ", "DE: ", "[FR] ", "(US) ". */
     private val PREFIX = Regex("""^\s*(?:(?:\[[^\]]{1,12}]|\([A-Za-z]{2,3}\)|[A-Za-z]{2,3}\s*[|:\-–])\s*)+""")
     private val BRACKETS = Regex("""\[[^\]]*]""")
-    private val QUALITY = Regex("""\b(?:4K|UHD|FHD|HD|SD|HDR|HEVC|H\.?26[45]|x26[45]|1080p|720p|2160p|MULTI|SUB|DUB|VOSTFR)\b""", RegexOption.IGNORE_CASE)
+    private val QUALITY = Regex("""\b(?:4K|UHD|FHD|HD|SD|HDR|HEVC|H\.?26[45]|x26[45]|1080p|720p|2160p|MULTI|SUB|DUB|VOSTFR|DUBLAJ|ALTYAZILI|ALTYAZI)\b""", RegexOption.IGNORE_CASE)
     private val YEAR_IN_PARENS = Regex("""\((\d{4})\)""")
     private val TRAILING_YEAR = Regex("""\s(\d{4})\s*$""")
     private val MARKS = Regex("""\p{M}+""")

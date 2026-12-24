@@ -20,6 +20,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Order of the leagues** in Sports can be changed in Settings.
 
 ### Changed
+- **Film and series information from TMDB**: with a TMDB key, the story, genre, year, length, score, director, cast and pictures come from TMDB, in the app's language. What TMDB doesn't have, or a title it can't match, still shows your provider's information.
 - **Smoother switch between live TV and the archive**: a card says what is opening instead of a bare spinner, the last picture stays on screen until the new one arrives, and the app remembers which kind of archive address your provider answers, so later programmes open sooner.
 - **Bigger, round logo**: the Dayı Player logo in the menu, on the welcome and "No playlist yet" screens and in About has no dark square behind it any more, so the badge itself shows much bigger and sharper.
 - **Android TV home screen cards** for favourite and recent channels have a grey background, so dark logos show.

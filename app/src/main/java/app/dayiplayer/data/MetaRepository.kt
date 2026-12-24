@@ -101,24 +101,33 @@ class MetaRepository(
         }.getOrElse { KeyCheck.Failed(it.message ?: it.javaClass.simpleName) }
     }
 
-    /** The title on TMDB (same name; year within one when known), or null: no key, not found, no network. */
-    suspend fun titleInfo(kind: Kind, name: String, year: Int?): TmdbDetails? = withContext(Dispatchers.IO) {
+    /**
+     * The title on TMDB, or null: no key, not found, no network. [providerId] (the provider's TMDB number) is used when
+     * its page fits the name or year; otherwise the title is searched by name (same name; year within one when known).
+     */
+    suspend fun titleInfo(kind: Kind, name: String, year: Int?, providerId: Long? = null): TmdbDetails? = withContext(Dispatchers.IO) {
         val k = key(Service.TMDB) ?: return@withContext null
         val lang = language()
         val clean = TitleCleaner.clean(name)
         val y = year ?: TitleCleaner.year(name)
         val path = if (kind == Kind.MOVIE) "movie" else "tv"
+        providerId?.let { id -> page(k, kind, id, lang)?.takeIf { TmdbJson.fits(it, clean, y) }?.let { return@withContext it } }
         val search = cached("tmdb_search", "$path|$clean|$lang", DAYS_14) {
             get("${MetaEndpoints.tmdb}/search/$path?api_key=${enc(k)}&language=${enc(lang)}&query=${enc(clean)}")
         } ?: return@withContext null
         val hit = runCatching { TmdbJson.best(TmdbJson.search(buffer(search), kind), clean, y) }.getOrNull() ?: return@withContext null
+        page(k, kind, hit.id, lang)
+    }
+
+    private suspend fun page(k: String, kind: Kind, id: Long, lang: String): TmdbDetails? {
+        val path = if (kind == Kind.MOVIE) "movie" else "tv"
         // With the age ratings (films' release_dates, series' content_ratings); a new cache name, so pages kept from before
         // come again with them.
         val ratings = if (kind == Kind.MOVIE) "release_dates" else "content_ratings"
-        val body = cached("tmdb_title2", "$path|${hit.id}|$lang", DAYS_14) {
-            get("${MetaEndpoints.tmdb}/$path/${hit.id}?api_key=${enc(k)}&language=${enc(lang)}&append_to_response=credits,recommendations,external_ids,$ratings")
-        } ?: return@withContext null
-        runCatching { TmdbJson.details(buffer(body), kind, Locale.getDefault().country.ifEmpty { "US" }) }.getOrNull()
+        val body = cached("tmdb_title2", "$path|$id|$lang", DAYS_14) {
+            get("${MetaEndpoints.tmdb}/$path/$id?api_key=${enc(k)}&language=${enc(lang)}&append_to_response=credits,recommendations,external_ids,$ratings")
+        } ?: return null
+        return runCatching { TmdbJson.details(buffer(body), kind, Locale.getDefault().country.ifEmpty { "US" }) }.getOrNull()
     }
 
     /** IMDb's rating and Rotten Tomatoes' score for an IMDb id (needs the OMDb key). */

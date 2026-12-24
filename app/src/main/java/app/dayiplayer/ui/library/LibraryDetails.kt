@@ -122,19 +122,20 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
     val p = playlist ?: return
     val stopped = progress.firstOrNull()?.takeIf { !it.finished && it.positionMs > 0 }
     val resumeAt = stopped?.positionMs
-    val d = details ?: XtreamDetails()
+    val own = details ?: XtreamDetails()
     // Looked up once the provider's details (with the year) are in, so the right film is found.
-    val (tmdb, ratings, looked) = onlineInfo(Kind.MOVIE, m.name.takeIf { details != null }, d.year?.toIntOrNull())
+    val (tmdb, ratings, looked) = onlineInfo(Kind.MOVIE, m.name.takeIf { details != null }, own.lookupYear(), own.tmdbId)
+    val d = tmdb?.over(own, graph.meta.image(tmdb.backdrop, "w780")) ?: own
     if (ageFirst(tmdb?.certification, looked)) return
     DetailsLayout(
         title = m.name,
         kicker = m.category,
-        poster = m.poster,
-        backdrop = d.backdrop ?: graph.meta.image(tmdb?.backdrop, "w780"),
+        poster = graph.meta.image(tmdb?.poster, "w500") ?: m.poster,
+        backdrop = d.backdrop,
         parts = filmParts(d),
         rating = d.rating ?: m.rating,
         badges = ageBadge(tmdb?.certification) + ratingBadges(ratings),
-        plot = d.plot ?: tmdb?.overview,
+        plot = d.plot,
         director = d.director,
         castNames = d.cast,
         cast = tmdb?.cast.orEmpty(),
@@ -224,23 +225,25 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
     val s = series ?: return
     if (pinFirst(playlistId, series = true, s.category)) return
     val p = playlist ?: return
-    val d = info?.details
-    val (tmdb, ratings, looked) = onlineInfo(Kind.TV, s.name, (s.year ?: d?.year)?.toIntOrNull())
+    val provider = s.details(info?.details)
+    // Waits for the provider's answer (it may name the TMDB number), so the page isn't looked up twice.
+    val (tmdb, ratings, looked) = onlineInfo(Kind.TV, s.name.takeIf { info != null || failed }, provider.lookupYear(), provider.tmdbId)
+    val d = tmdb?.over(provider, graph.meta.image(tmdb.backdrop, "w780")) ?: provider
     if (ageFirst(tmdb?.certification, looked)) return
     val start = remember(episodes, progress) { seriesStart(episodes, progress) }
     DetailsLayout(
         title = s.name,
         kicker = s.category,
-        poster = s.cover,
-        backdrop = s.backdrop ?: d?.backdrop ?: graph.meta.image(tmdb?.backdrop, "w780"),
+        poster = graph.meta.image(tmdb?.poster, "w500") ?: s.cover,
+        backdrop = d.backdrop,
         badges = ageBadge(tmdb?.certification) + ratingBadges(ratings),
         cast = tmdb?.cast.orEmpty(),
         onPerson = { nav.push(Screen.Person(playlistId, it)) },
-        parts = listOfNotNull(s.year ?: d?.year, s.genre ?: d?.genre, if (seasons.isNotEmpty()) tf("%d seasons", seasons.size) else null),
-        rating = s.rating ?: d?.rating,
-        plot = s.plot ?: d?.plot ?: tmdb?.overview,
-        director = s.director ?: d?.director,
-        castNames = s.castNames ?: d?.cast,
+        parts = listOfNotNull(d.year, d.genre, if (seasons.isNotEmpty()) tf("%d seasons", seasons.size) else null),
+        rating = d.rating,
+        plot = d.plot,
+        director = d.director,
+        castNames = d.cast,
         // The focus waits for the episodes: Play goes where the viewer stopped.
         focusKey = info != null || failed,
         actions = { first ->
@@ -262,7 +265,7 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
                 }
             }
             // No episodes listed (no Play): the first focus goes to My list.
-            ExtraButtons(playlistId, LibraryRepository.seriesKey(seriesId), s.trailer ?: d?.trailer, s.name, null, if (info != null && start == null) first else Modifier)
+            ExtraButtons(playlistId, LibraryRepository.seriesKey(seriesId), d.trailer, s.name, null, if (info != null && start == null) first else Modifier)
         },
         below = if (info == null || episodes.isEmpty()) null else ({ Episodes(p, s, episodes, seasons, progress) }),
         more = alike.filter { it.seriesId != seriesId }.take(20),
@@ -272,12 +275,11 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
 
 /** TMDB's page for the title and its ratings (OMDb); both null without keys. The last one: TMDB has been asked. */
 @Composable
-private fun onlineInfo(kind: Kind, name: String?, year: Int?): Triple<TmdbDetails?, Ratings?, Boolean> {
+private fun onlineInfo(kind: Kind, name: String?, year: Int?, providerId: Long?): Triple<TmdbDetails?, Ratings?, Boolean> {
     val graph = LocalGraph.current
-    val found by produceState<Pair<Boolean, TmdbDetails?>>(false to null, kind, name, year) { if (name != null) value = true to graph.meta.titleInfo(kind, name, year) }
-    val tmdb = found.second
+    val (looked, tmdb) = tmdbInfo(kind, name, year, providerId)
     val ratings by produceState<Ratings?>(null, tmdb?.imdbId) { tmdb?.imdbId?.let { value = graph.meta.ratings(it) } }
-    return Triple(tmdb, ratings, found.first)
+    return Triple(tmdb, ratings, looked)
 }
 
 /** The title's age rating (TMDB, the viewer's country first), as a badge. */
