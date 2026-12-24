@@ -3,7 +3,7 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.82.1 — 2026-12-24
 
 ### Fixed
 - **Connections in use** on a playlist's card is asked from the provider again while the page is open, and counts what Dayı Player itself is playing or recording even when the provider's panel is behind (it showed 0/1 with a channel on).
