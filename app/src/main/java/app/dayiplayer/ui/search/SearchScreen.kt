@@ -155,7 +155,9 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     val scoresOn by remember { graph.settings.screenSettings.map<app.dayiplayer.data.AppSettings, Boolean?> { it.sportsScores } }.collectAsStateWithLifecycle(null)
     // Settings → Sports → Show Sports off: the empty Search leaves the games out too.
     val sportsShown by remember { graph.settings.screenSettings.map { it.showSports } }.collectAsStateWithLifecycle(graph.settings.latest.showSports)
-    val radarShownInMenus by remember { graph.settings.screenSettings.map { it.showRadar } }.collectAsStateWithLifecycle(graph.settings.latest.showRadar)
+    val menuSettings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
+    val hasGuide by remember(menuSettings.activePlaylistId) { menuSettings.activePlaylistId?.let { graph.db.channels().hasGuide(it) } ?: kotlinx.coroutines.flow.flowOf(false) }.collectAsStateWithLifecycle(false)
+    val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
     // A TV's Search never shows (or asks for) scores.
     val showBoard = !radar && (sports || (phone && text.isBlank() && sportsShown))
     var day by remember { mutableStateOf(SportsDay.TODAY) }
@@ -228,7 +230,6 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     // Films and series whose name matches (Settings can leave them out): label, kind, where OK goes.
     var titles by remember { mutableStateOf<List<Triple<String, String, Screen>>>(emptyList()) }
     // A kids profile (Settings → Profiles): channels of its groups only, no films or series.
-    val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
     // "Ask Dayi Player" beside the search, once an AI service is chosen in Settings (not in a kids profile).
     val assistant = !kids && searchSettings.aiService != app.dayiplayer.data.ai.AiService.OFF
     LaunchedEffect(text, searchSettings.searchFavoritesFirst, searchSettings.searchLibrary, searchSettings.searchDetails, kids) {
@@ -539,7 +540,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     ) {
         // Recent searches under the empty field: OK fills it in.
         // Phones reach Radar from here (a TV from its side menu), unless Settings hides it.
-        if (phone && radarShownInMenus && !sports && !radar && text.isBlank()) {
+        if (phone && app.dayiplayer.ui.MenuShown(menuSettings, hasGuide, library = false, kids = kids).radar && !sports && !radar && text.isBlank()) {
             app.dayiplayer.ui.components.ActionButton(t("Radar: just started and starting soon"), { nav.push(Screen.Radar) }, tag = "search_radar", icon = androidx.compose.material.icons.Icons.Rounded.Radar)
         }
         if (!sports && !radar && text.isBlank() && searchSettings.searchHistoryOn && searchSettings.recentSearches.isNotEmpty()) {

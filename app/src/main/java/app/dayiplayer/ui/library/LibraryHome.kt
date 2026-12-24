@@ -341,6 +341,8 @@ internal fun LibraryDrawer(
     val hasGuide by remember(pid) { graph.db.channels().hasGuide(pid) }.collectAsStateWithLifecycle(false)
     val profiles by graph.profiles.observe().collectAsStateWithLifecycle(emptyList())
     fun go(screen: Screen) { onClose(); nav.push(screen) }
+    val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
+    val shown = app.dayiplayer.ui.MenuShown(settings, hasGuide, library = true, kids = kids)
     val close by rememberUpdatedState(onClose)
     @Composable
     fun Entry(label: String, count: Int?, tag: String, modifier: Modifier = Modifier, selected: Boolean = false, onClick: () -> Unit) {
@@ -369,12 +371,12 @@ internal fun LibraryDrawer(
             },
             onSettings = { go(Screen.Settings) },
             onLibrary = onClose,
-            onRecordings = if (settings.showRecordings) ({ go(Screen.Recordings) }) else null,
-            onSports = if (settings.showSports && (hasGuide || settings.sportsScores)) ({ go(Screen.Sports) }) else null,
-            onRadar = if (settings.showRadar && hasGuide) ({ go(Screen.Radar) }) else null,
-            onRadio = if (settings.showRadio) ({ go(Screen.Radio) }) else null,
-            onHome = if (settings.showHome) ({ go(Screen.Home) }) else null,
-            onAssistant = if (settings.aiService != app.dayiplayer.data.ai.AiService.OFF) ({ go(Screen.Assistant) }) else null,
+            onRecordings = if (shown.recordings) ({ go(Screen.Recordings) }) else null,
+            onSports = if (shown.sports) ({ go(Screen.Sports) }) else null,
+            onRadar = if (shown.radar) ({ go(Screen.Radar) }) else null,
+            onRadio = if (shown.radio) ({ go(Screen.Radio) }) else null,
+            onHome = if (shown.home) ({ go(Screen.Home) }) else null,
+            onAssistant = if (shown.assistant) ({ go(Screen.Assistant) }) else null,
             profileName = if (settings.profiles) profiles.firstOrNull { it.id == settings.activeProfileId }?.name ?: t("Profiles") else null,
             onProfile = { graph.askProfile.value = true },
             here = app.dayiplayer.ui.guide.RailItem.LIBRARY, focusFirst = null,

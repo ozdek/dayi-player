@@ -3,6 +3,11 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Fixed
+- **Radar and other sections on phones and tablets**: the menu at the bottom now has Radar, Sports, Recordings and Ask Dayı Player, like the TV's menu (Radar needs a TV guide, the assistant has to be turned on). Swipe the menu sideways to reach the rest. It also follows your own menu order and the choice to keep Movies & Series together, and kids profiles no longer see Movies there.
+
 ## 0.9.81 — 2026-12-24
 
 ### Added

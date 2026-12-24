@@ -15,6 +15,7 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.MenuSections
+import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
@@ -66,6 +67,7 @@ class BottomMenuTest {
             val pid = graph.db.playlists().insert(
                 PlaylistEntity(name = "Example", type = PlaylistType.XTREAM, lastSyncAt = System.currentTimeMillis()),
             )
+            graph.db.channels().insertAll(listOf(ChannelEntity(playlistId = pid, stableKey = "one", number = 1, name = "Channel One", groupName = null, logoUrl = null, streamUrl = "http://example.invalid/1", tvgId = null, tvgName = null, userAgent = null, referrer = null, epgRef = "1:one", logoFallback = null, catchupDays = null, sortIndex = 0, syncStamp = 0)))
             graph.db.vod().upsertMoviesBlocking(List(12) { MovieEntity(pid, it + 1L, "Film ${it + 1}", "Drama", null, null, "mp4", null, it, 1) })
             graph.db.vod().upsertSeriesBlocking(List(6) { SeriesEntity(pid, it + 1L, "Show ${it + 1}", "Drama", null, null, null, listOf("Drama, Crime", "Comedy")[it % 2], null, it, 1) })
             graph.settings.update { it.copy(activePlaylistId = pid, language = language, seenVersion = app.dayiplayer.BuildConfig.VERSION_NAME) }
@@ -99,7 +101,7 @@ class BottomMenuTest {
     }
 
     private fun everyTab(prefix: String) {
-        for (name in listOf("tab_series", "tab_library", "tab_home", "tab_radio", "tab_search", "tab_settings", "tab_guide")) {
+        for (name in listOf("tab_series", "tab_library", "tab_home", "tab_radio", "tab_sports", "tab_radar", "tab_recordings", "tab_search", "tab_settings", "tab_guide")) {
             tab(name)
             shot("$prefix-${name.removePrefix("tab_")}")
         }
@@ -165,7 +167,7 @@ class BottomMenuTest {
         assertTrue("$width dp", width <= 360f)
     }
 
-    private fun hidden(s: AppSettings) = s.copy(showHome = false, menu = MenuSections(radar = false, radio = false, library = false, recordings = false))
+    private fun hidden(s: AppSettings) = s.copy(showHome = false, showSports = false, menu = MenuSections(radar = false, radio = false, library = false, recordings = false))
 
     @Test
     fun hiddenSectionsLeaveAPhonesMenuAndComeBack() {
@@ -177,10 +179,31 @@ class BottomMenuTest {
         assertTrue("the open section keeps its tab", exists("tab_radio"))
         tab("tab_search")
         rule.waitUntil(10_000) { !exists("tab_radio") }
-        assertTrue(!exists("search_radar") && !exists("tab_home"))
+        assertTrue(!exists("search_radar") && !exists("tab_home") && !exists("tab_radar") && !exists("tab_recordings") && !exists("tab_sports"))
         shot("sections-phone-hidden")
-        runBlocking(Dispatchers.IO) { graph.settings.update { it.copy(showHome = true, menu = MenuSections()) } }
-        rule.waitUntil(10_000) { exists("tab_radio") && exists("tab_library") && exists("tab_series") && exists("tab_home") && exists("search_radar") }
+        runBlocking(Dispatchers.IO) { graph.settings.update { it.copy(showHome = true, showSports = true, menu = MenuSections()) } }
+        rule.waitUntil(10_000) { exists("tab_radio") && exists("tab_library") && exists("tab_series") && exists("tab_home") && exists("search_radar") && exists("tab_radar") && exists("tab_recordings") && exists("tab_sports") }
+    }
+
+    /** The phone's bottom menu has every section the TV's side menu has: one added to the TV's alone fails here. */
+    @Test
+    fun everySectionOfTheSideMenuHasATab() {
+        show(FormFactor.PHONE) { it.copy(aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
+        val tabs = listOf("tab_live", "tab_home", "tab_guide", "tab_search", "tab_sports", "tab_radar", "tab_radio", "tab_library", "tab_series", "tab_recordings", "tab_assistant", "tab_settings")
+        rule.waitUntil(15_000) { tabs.all(::exists) }
+        for ((rail, _) in app.dayiplayer.ui.guide.orderedRailEntries(emptyList())) {
+            val tab = if (rail == "rail_tv") "tab_live" else rail.replace("rail_", "tab_")
+            assertTrue("no tab for $rail", exists(tab))
+        }
+        tab("tab_assistant")
+    }
+
+    @Test
+    fun theViewersOrderOfTheMenuIsThePhonesToo() {
+        show(FormFactor.PHONE) { it.copy(railOrder = listOf("rail_radar", "rail_tv")) }
+        rule.waitUntil(15_000) { exists("tab_radar") && exists("tab_live") }
+        fun left(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot.x
+        assertTrue(left("tab_radar") < left("tab_live"))
     }
 
     @Test

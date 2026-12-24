@@ -58,7 +58,11 @@ private fun tabOf(screen: Screen): PhoneTab? = when (screen) {
     is Screen.ManageLibraryGroups -> libraryTab(screen.series)
     is Screen.MovieDetails -> PhoneTab.LIBRARY
     is Screen.SeriesDetails -> PhoneTab.SERIES
-    Screen.Search, Screen.Sports, Screen.Radar -> PhoneTab.SEARCH
+    Screen.Search -> PhoneTab.SEARCH
+    Screen.Sports -> PhoneTab.SPORTS
+    Screen.Radar -> PhoneTab.RADAR
+    Screen.Recordings -> PhoneTab.RECORDINGS
+    Screen.Assistant -> PhoneTab.ASSISTANT
     Screen.Settings, Screen.SettingsOrder, Screen.RailOrder, Screen.RemoteButtonSettings -> PhoneTab.SETTINGS
     else -> null
 }
