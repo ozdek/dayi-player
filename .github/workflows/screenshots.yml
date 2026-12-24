@@ -49,8 +49,11 @@ jobs:
           arch: x86_64
           profile: ${{ matrix.profile }}
           disable-animations: true
+          # One command per line: the action runs each in its own shell.
           script: |
-            ./gradlew :app:connectedLiteDebugAndroidTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.${{ matrix.tests }} -Pandroid.testInstrumentationRunnerArguments.screenshots=true ${{ matrix.extra }}; code=$?; adb pull /sdcard/dayiplayer-shots shots; exit $code
+            adb shell settings put global hide_error_dialogs 1
+            adb logcat -G 16M
+            ./gradlew :app:connectedLiteDebugAndroidTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.${{ matrix.tests }} -Pandroid.testInstrumentationRunnerArguments.screenshots=true ${{ matrix.extra }}; code=$?; [ $code = 0 ] || adb logcat -d -s TestRunner SCREEN AndroidRuntime:E; adb pull /sdcard/dayiplayer-shots shots; exit $code
       - uses: actions/upload-artifact@v4
         if: always()
         with:

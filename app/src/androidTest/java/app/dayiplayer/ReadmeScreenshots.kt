@@ -4,6 +4,8 @@ import android.app.UiAutomation
 import android.view.KeyEvent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
@@ -43,6 +45,8 @@ class ReadmeScreenshots {
 
     @After
     fun tearDown() {
+        // What was on the screen at the end, for reading a failure in the workflow's log.
+        runCatching { rule.onAllNodes(isRoot()).printToLog("SCREEN") }
         scenario?.close()
         fixtures.shutdown()
     }
@@ -85,7 +89,8 @@ class ReadmeScreenshots {
         Remote.left()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
         shot("04-menu")
-        repeat(3) { if (rule.onAllNodesWithTagExists("guide_rail") || rule.onAllNodesWithTagExists("guide_groups")) Remote.back() }
+        // Right closes the menus: Back in the side menu asks to leave the app.
+        repeat(2) { if (rule.onAllNodesWithTagExists("guide_rail") || rule.onAllNodesWithTagExists("guide_groups")) { Remote.right(); rule.waitForIdle() } }
         rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("guide_groups") }
         rule.waitForIdle()
 
@@ -257,9 +262,8 @@ class ReadmeScreenshots {
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("library_resume_0") }
         Thread.sleep(6_000)
         shot("phone-library")
-        rule.onNodeWithTag("tab_search").activate()
+        rule.onNodeWithTag("tab_sports").activate()
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") && rule.textExists("SHOWING IT") }
-        androidx.test.espresso.Espresso.closeSoftKeyboard() // Search puts the cursor in its field
         Thread.sleep(2_000)
         shot("phone-sports")
         rule.onNodeWithTag("tab_settings").activate()
