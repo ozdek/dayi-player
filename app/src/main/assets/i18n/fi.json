@@ -1305,5 +1305,7 @@
 "Show Movies & Series": "Näytä Elokuvat ja sarjat",
 "Collect film genres": "Kerää elokuvien lajityypit",
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Useimmat palveluntarjoajat ilmoittavat lajityypin vain elokuva kerrallaan. Dayi Player hakee ne hitaasti taustalla, mikä voi kestää tunteja suurella listalla. Lajityypit ilmestyvät Elokuvat-sivulle sitä mukaa.",
-"Deleting…": "Poistetaan…"
+"Deleting…": "Poistetaan…",
+"Opening from the archive": "Avataan arkistosta",
+"Watch from start": "Katso alusta"
 }

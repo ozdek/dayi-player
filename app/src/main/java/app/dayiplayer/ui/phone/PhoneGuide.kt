@@ -282,6 +282,9 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
             } else {
                 watch(ch)
             }
+        }, onFromStart = {
+            details = null
+            if (vm.playCatchup(ch, block) && !embedded) nav.replaceAll(Screen.Player)
         }, onClose = { details = null })
     }
 }
@@ -296,7 +299,7 @@ internal fun nextPhoneGuideMinutes(current: Int): Int = PHONE_GUIDE_MINUTES.getO
 
 /** A programme's sheet with Watch, Remind me and Record (the phone guide and "This channel"). */
 @Composable
-internal fun ProgrammeDetails(ch: ChannelEntity, block: FocusBlock, now: Long, onWatch: () -> Unit, onClose: () -> Unit) {
+internal fun ProgrammeDetails(ch: ChannelEntity, block: FocusBlock, now: Long, onWatch: () -> Unit, onClose: () -> Unit, onFromStart: () -> Unit) {
     val graph = LocalGraph.current
     val haptics = LocalHapticFeedback.current
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -327,7 +330,9 @@ internal fun ProgrammeDetails(ch: ChannelEntity, block: FocusBlock, now: Long, o
         )
         return
     }
-    ProgrammeSheet(ch, block, now, onWatch = onWatch, onClose = onClose, reminded = block.programme?.let { app.dayiplayer.data.Reminders.key(ch.playlistId, ch.stableKey, it.startMs) in reminders },
+    ProgrammeSheet(ch, block, now, onWatch = onWatch, onClose = onClose,
+        // On air on a channel with an archive: from the programme's beginning.
+        onFromStart = onFromStart.takeIf { block.programme != null && graph.player.canGoBack(ch, block.startMs, block.stopMs) }, reminded = block.programme?.let { app.dayiplayer.data.Reminders.key(ch.playlistId, ch.stableKey, it.startMs) in reminders },
         recording = booked != null,
         series = if (!settings.recordingAllowed) null else seriesRules.isNotEmpty(),
         onSeries = {
@@ -360,6 +365,7 @@ private fun ProgrammeSheet(
     /** Record series: null when recording is off; true while this show is recorded as a series. */
     series: Boolean? = null,
     onSeries: () -> Unit = {},
+    onFromStart: (() -> Unit)? = null,
 ) {
     app.dayiplayer.ui.components.BottomSheet(onClose, "phone_programme_scrim") {
         Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp).testTag("phone_programme_sheet"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -371,8 +377,10 @@ private fun ProgrammeSheet(
                 if (p?.isNew == true) app.dayiplayer.ui.components.NewBadge()
             }
             p?.description?.let { Text(it, maxLines = 6, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize)) }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ActionButton(t("Watch"), onWatch, primary = true, tag = "phone_watch")
+                if (onFromStart != null) ActionButton(t("Watch from start"), onFromStart, tag = "phone_from_start")
                 // Still to come: a reminder shortly before it starts.
                 if (p != null && p.startMs > System.currentTimeMillis() && reminded != null) {
                     ActionButton(if (reminded) t("Cancel reminder") else t("Remind me"), { onRemind(p) }, tag = "phone_remind")

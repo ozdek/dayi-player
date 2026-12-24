@@ -77,6 +77,7 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.pageBackground
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -132,6 +133,8 @@ fun PhoneHome() {
         ) {
             val key = current?.let { "${it.playlistId}:${it.stableKey}" }
             VideoSlot(settings.displayModeFor(key), settings.zoomPercent, Modifier.fillMaxSize())
+            val switching by graph.player.switching.collectAsStateWithLifecycle()
+            val card = switching?.takeIf { playback.issue == null }
             when {
                 playback.channelKey == null -> FocusSurface(
                     onClick = { vm.ensurePlaying(autoplay = true) }, container = Color.Transparent, shape = Tokens.PillShape, scale = 1f,
@@ -141,6 +144,7 @@ fun PhoneHome() {
                     Text(t(playback.issue!!.title), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
                     app.dayiplayer.ui.components.ActionButton(t("Try again"), { graph.player.retry() })
                 }
+                card != null -> app.dayiplayer.ui.player.ArchiveSwitchCard(card, small = true)
                 playback.isBuffering -> Spinner(40.dp)
             }
             if (controls && playback.channelKey != null) {
@@ -340,6 +344,9 @@ private fun ThisChannel(
             details = null
             val aired = block.stopMs <= System.currentTimeMillis()
             if (!aired || !graph.player.playCatchup(ch, playlist, block.programme?.title, block.startMs, block.stopMs)) vm.tune(ch)
+        }, onFromStart = {
+            details = null
+            graph.player.playCatchup(ch, playlist, block.programme?.title, block.startMs, block.stopMs)
         }, onClose = { details = null })
     }
 }
@@ -376,6 +383,15 @@ private fun NowStrip(vm: PlayerViewModel, now: Long, source: String? = null, des
                 Text("${formatTime(p.startMs)} – ${formatTime(p.stopMs)}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
                 ProgressLine(progressOf(p.startMs, p.stopMs, now), Modifier.weight(1f))
                 Text(tf("%d min left", minutesLeft(p.stopMs, now)), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+            }
+            val graph = LocalGraph.current
+            if (graph.player.canGoBack(ch, p.startMs, p.stopMs)) {
+                app.dayiplayer.ui.components.ActionButton(t("Watch from start"), {
+                    graph.appScope.launch {
+                        val pl = graph.playlists.get(ch.playlistId)
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { graph.player.playCatchup(ch, pl, p.title, p.startMs, p.stopMs) }
+                    }
+                }, tag = "phone_from_start")
             }
             // GitHub #146 (trmdi): phones showed a description only in a programme's details; the TV shows it under the list.
             if (descriptions) p.description?.takeIf { it.isNotBlank() }?.let {

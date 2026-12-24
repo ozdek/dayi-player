@@ -743,6 +743,7 @@ private fun GuideScreenBody() {
             t, onClose = { sheet = null }, onDescription = state.focused?.let { b -> { details = b } }, onMessage = { toast = it },
             // Any channel's programmes as a list (GitHub issue #7).
             onProgrammes = t.channel?.let { c -> { tabsFocused = false; openList(c) } },
+            onFromStart = t.channel?.let { c -> state.focused?.let { b -> { if (vm.playCatchup(c, b)) nav.back() } } },
         )
     }
     toast?.let { app.dayiplayer.ui.player.Toast(it) }

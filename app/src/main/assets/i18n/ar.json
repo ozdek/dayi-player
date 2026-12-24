@@ -1313,5 +1313,7 @@
 "Show Movies & Series": "إظهار الأفلام والمسلسلات",
 "Collect film genres": "جمع أنواع الأفلام",
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "معظم المزودين يعطون نوع الفيلم لكل فيلم على حدة. يطلبها Dayi Player ببطء في الخلفية، وقد يستغرق ذلك ساعات مع القوائم الكبيرة. تظهر الأنواع في صفحة الأفلام فور وصولها.",
-"Deleting…": "جارٍ الحذف…"
+"Deleting…": "جارٍ الحذف…",
+"Opening from the archive": "يتم الفتح من الأرشيف",
+"Watch from start": "المشاهدة من البداية"
 }

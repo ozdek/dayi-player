@@ -1306,5 +1306,7 @@
 "Show Movies & Series": "Εμφάνιση Ταινιών και σειρών",
 "Collect film genres": "Συλλογή ειδών ταινιών",
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Οι περισσότεροι πάροχοι δίνουν το είδος μόνο ανά ταινία. Το Dayi Player τα ζητά αργά στο παρασκήνιο· για μεγάλες λίστες μπορεί να πάρει ώρες. Τα είδη εμφανίζονται στη σελίδα Ταινίες καθώς φτάνουν.",
-"Deleting…": "Διαγραφή…"
+"Deleting…": "Διαγραφή…",
+"Opening from the archive": "Άνοιγμα από το αρχείο",
+"Watch from start": "Παρακολούθηση από την αρχή"
 }

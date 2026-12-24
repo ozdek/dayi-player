@@ -26,6 +26,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Search
@@ -124,6 +125,8 @@ fun ChannelSheet(
     target: SheetTarget, onClose: () -> Unit, onDescription: (() -> Unit)? = null, onMessage: (String) -> Unit = {},
     /** The channel's programmes as a list (phones). */
     onProgrammes: (() -> Unit)? = null,
+    /** The programme on air from its beginning, out of the channel's archive (the guide). */
+    onFromStart: (() -> Unit)? = null,
 ) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
@@ -277,6 +280,9 @@ fun ChannelSheet(
             add(SheetItem.Row("sheet_description", t("Programme description")) { onClose(); onDescription() })
             val start = target.programmeStartMs
             val stop = target.programmeStopMs
+            if (onFromStart != null && ch != null && start != null && stop != null && !settings.alwaysExternalPlayer && graph.player.canGoBack(ch, start, stop)) {
+                add(SheetItem.Row("sheet_from_start", t("Watch from start")) { onClose(); onFromStart() })
+            }
             // Record the programme (on air now, or later).
             if (settings.recordingAllowed && ch != null && start != null && stop != null && stop > System.currentTimeMillis()) {
                 val booked = activeRecordings.firstOrNull { it.playlistId == ch.playlistId && it.stableKey == ch.stableKey && it.stopMs >= stop && it.startMs <= maxOf(start, it.startMs) && it.title == target.programmeTitle }
@@ -413,7 +419,7 @@ fun ChannelSheet(
 }
 
 /** The rows a kids profile keeps. */
-private val KIDS_ROWS = setOf("sheet_search", "sheet_settings", "sheet_description", "sheet_remind", "sheet_programmes", "sheet_favorite", "sheet_remove_recent")
+private val KIDS_ROWS = setOf("sheet_search", "sheet_settings", "sheet_description", "sheet_from_start", "sheet_remind", "sheet_programmes", "sheet_favorite", "sheet_remove_recent")
 
 private sealed interface SheetItem {
     /** A section's title: the programme (with its times), the channel (its logo and watch time) or the group. */
@@ -489,6 +495,7 @@ private val OPENS_SCREEN = setOf("sheet_programmes", "sheet_manage_favorites", "
 
 private val SHEET_ICONS: Map<String, ImageVector> = mapOf(
     "sheet_description" to Icons.Rounded.Info,
+    "sheet_from_start" to Icons.Rounded.Replay,
     "sheet_record" to Icons.Rounded.FiberManualRecord,
     "sheet_record_series" to Icons.Rounded.Repeat,
     "sheet_remind" to Icons.Rounded.Notifications,
