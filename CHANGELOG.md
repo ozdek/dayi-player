@@ -10,6 +10,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Radio controls**: the Radio page now has Previous, Pause, Stop and Next station buttons under the picture.
 
 ### Fixed
+- **Search box on Movies and Series**: it now says “Type what you’re looking for”, since it finds actors too, not only titles.
+- **Genres and groups on TV**: the Movies and Series pages now have the genre buttons and a Groups button, as on phones and tablets. Inside a group or a genre, Left from the first posters brings the group list back.
 - **Group list no longer covers most of the screen**: on phones, and after picking a genre on tablets, the list of groups on Movies and Series is back to its normal width.
 - **“All” clears the genre**: on the Movies and Series lists, tapping All now drops the chosen genre and shows everything.
 

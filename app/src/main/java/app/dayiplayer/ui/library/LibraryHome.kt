@@ -179,18 +179,19 @@ fun LibraryScreen() {
     // Phones and tablets: a swipe to the right, or the Groups button.
     var drawer by remember { mutableStateOf(false) }
     var drawerUsed by remember { mutableStateOf(false) }
-    var drawerFromTabs by remember { mutableStateOf(false) }
+    var drawerBack by remember { mutableStateOf<FocusRequester?>(null) } // where the remote was when the groups opened
+    val groupsFocus = remember { FocusRequester() }
     val rowsFocus = remember { FocusRequester() }
     val inputMode = LocalInputModeManager.current
-    LaunchedEffect(drawer) { if (!drawer && drawerUsed && (tv || inputMode.inputMode != InputMode.Touch)) focusSoon(if (drawerFromTabs) first else rowsFocus) }
-    fun openDrawer(fromTabs: Boolean) { drawer = true; drawerUsed = true; drawerFromTabs = fromTabs }
+    LaunchedEffect(drawer) { if (!drawer && drawerUsed && (tv || inputMode.inputMode != InputMode.Touch)) drawerBack?.let { focusSoon(it) } }
+    fun openDrawer(back: FocusRequester) { drawer = true; drawerUsed = true; drawerBack = back }
     // Hold OK on a Continue watching card: its menu; closing it goes back to the rows.
     var holding by remember { mutableStateOf<Resume?>(null) }
     var held by remember { mutableStateOf(false) }
     LaunchedEffect(holding) { if (holding == null && held) focusSoon(rowsFocus) }
     var removing by remember { mutableStateOf<String?>(null) } // the card taken off, until it has gone
 
-    Box(Modifier.fillMaxSize().onSwipe(enabled = !tv && !drawer) { openDrawer(fromTabs = true) }.testTag("library_screen")) {
+    Box(Modifier.fillMaxSize().onSwipe(enabled = !tv && !drawer) { openDrawer(first) }.testTag("library_screen")) {
         // The highlighted title's picture, behind the top of the screen, fading into the background.
         if (!phone && search.isEmpty()) {
             Crossfade(heroImage, animationSpec = if (ThemeState.animations) tween(450) else snap(), label = "hero") { image ->
@@ -218,7 +219,7 @@ fun LibraryScreen() {
                     }
                     // Left on the first tab led nowhere (a viewer's email): it opens the groups and the menu too.
                     val leftOpens = if (tv) Modifier.onPreviewKeyEvent { e ->
-                        (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer(fromTabs = true) }
+                        (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer(first) }
                     } else Modifier
                     // Phones: the bottom bar's Movies and Series tabs pick the tab; the page says which it is.
                     if (phone) Text(if (seriesTab) t("Series") else t("Movies"), modifier = Modifier.padding(top = 4.dp), style = TextStyle(color = Tokens.Text, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp))
@@ -228,7 +229,8 @@ fun LibraryScreen() {
                         if (together) Chip(t("Series"), !savedTab && seriesTab, "library_tab_series") { savedChoice = false; seriesTab = true }
                         if (listed == true || savedTab) Chip(t("My list"), savedTab, "library_tab_mylist") { savedChoice = true }
                     }
-                    if (!tv) GroupsButton(if (phone) Modifier.focusRequester(first) else Modifier) { openDrawer(fromTabs = true) }
+                    // The same groups on every screen; a TV's Left opens them too.
+                    GroupsButton(Modifier.focusRequester(if (phone) first else groupsFocus)) { openDrawer(if (phone) first else groupsFocus) }
                     if (pickable.size > 1) {
                         val shownName = allPlaylists.firstOrNull { it.id == pid }?.name.orEmpty()
                         Chip(shownName, false, "library_playlist_picker") { pickList = true }
@@ -242,18 +244,21 @@ fun LibraryScreen() {
                 if (search.isNotEmpty()) {
                     LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it })
                 } else {
-                    // Phones and tablets: the genres right here; a tap shows that genre's films or series.
-                    val genres = if (!tv && !savedTab) libraryGenres(pid, seriesTab) else emptyList()
+                    // The genres right here; a tap shows that genre's films or series.
+                    val genres = if (!savedTab) libraryGenres(pid, seriesTab) else emptyList()
                     if (genres.isNotEmpty()) {
-                        LazyRow(Modifier.testTag("library_genres"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // As wide as the page, and one group: Down from anywhere above reaches it instead of the posters below.
+                        LazyRow(Modifier.roomForFocus().fillMaxWidth().focusGroup().testTag("library_genres"), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(genres, key = { it }) { g ->
-                                Chip(g, false, "library_genre_$g") { nav.push(Screen.LibraryAll(series = seriesTab, category = null, all = true, genre = g)) }
+                                Chip(g, false, "library_genre_$g", if (tv && g == genres.first()) Modifier.onPreviewKeyEvent { e ->
+                                    (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer(groupsFocus) }
+                                } else Modifier) { nav.push(Screen.LibraryAll(series = seriesTab, category = null, all = true, genre = g)) }
                             }
                         }
                     }
                     HomeRows(
                         pid, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
-                        onLeft = if (tv) ({ openDrawer(fromTabs = false) }) else null,
+                        onLeft = if (tv) ({ openDrawer(rowsFocus) }) else null,
                         onResumeHold = { holding = it; held = true },
                         removing = removing, onRemoved = { removing = null },
                         backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
@@ -384,7 +389,7 @@ internal fun LibraryDrawer(
                 .focusProperties {
                     onExit = {
                         when (requestedFocusDirection) {
-                            FocusDirection.Left -> Unit
+                            FocusDirection.Left -> if (!menu) cancelFocusChange() // nothing there to go to
                             FocusDirection.Right -> { cancelFocusChange(); onClose() }
                             else -> cancelFocusChange()
                         }

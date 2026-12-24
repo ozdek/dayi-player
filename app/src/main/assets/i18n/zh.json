@@ -513,7 +513,7 @@
 "Hold OK or press Menu for the player options.": "按住 OK 或按菜单键打开播放器选项。",
 "Don't load hidden groups": "不加载已隐藏的分组",
 "Hidden groups are left out when a playlist loads, guide included: much faster with very big playlists. Showing a group again reloads the playlist.": "加载播放列表时跳过已隐藏的分组（包括节目指南）：超大播放列表会快很多。重新显示分组时会重新加载播放列表。",
-"Film or series name…": "电影或剧集名称…",
+"Type what you’re looking for…": "输入要搜索的内容…",
 "Recently added": "最近添加",
 "No titles match this search.": "没有与此搜索匹配的标题。",
 "Play the next episode automatically": "自动播放下一集",

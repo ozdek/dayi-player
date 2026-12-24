@@ -511,7 +511,7 @@
 "Hold OK or press Menu for the player options.": "დამკვრელის პარამეტრებისთვის დააჭირეთ და გეჭიროთ OK ან დააჭირეთ მენიუს.",
 "Don't load hidden groups": "დამალული ჯგუფები არ ჩაიტვირთოს",
 "Hidden groups are left out when a playlist loads, guide included: much faster with very big playlists. Showing a group again reloads the playlist.": "დამალული ჯგუფები გამოტოვებულია ფლეილისტის ჩატვირთვისას, ტელეგიდიც: გაცილებით სწრაფია ძალიან დიდი ფლეილისტებით. ჯგუფის ხელახლა ჩვენება ფლეილისტს ხელახლა ჩატვირთავს.",
-"Film or series name…": "ფილმის ან სერიალის სახელი…",
+"Type what you’re looking for…": "აკრიფეთ, რას ეძებთ…",
 "Recently added": "ბოლოს დამატებული",
 "No titles match this search.": "ამ ძიებას არცერთი სათაური არ შეესაბამება.",
 "Play the next episode automatically": "შემდეგი ეპიზოდის ავტომატური ჩართვა",

@@ -1,5 +1,13 @@
 package app.dayiplayer.ui.library
 
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Tv
@@ -100,9 +108,21 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
         if (backTo == null) focusSoon(first)
         else { delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the poster is gone: the start
     }
-    // Phones and tablets: the groups from the left, as on the Movies and Series pages; a tap shows that group here.
+    // The groups from the left, as on the Movies and Series pages; OK or a tap shows that group here.
     val touch = LocalFormFactor.current != FormFactor.TV
     var drawer by remember { mutableStateOf(false) }
+    var drawerUsed by remember { mutableStateOf(false) }
+    val groupsFocus = remember { FocusRequester() }
+    // A TV inside a group or a genre: the remote starts on the posters, so Left brings the groups straight back.
+    var enter by rememberSaveable { mutableStateOf(!touch && (!all || onlyGenre != null)) }
+    var leftFrom by remember { mutableStateOf<String?>(null) } // the poster the groups were opened from
+    fun openDrawer(from: String? = null) { leftFrom = from; drawer = true; drawerUsed = true }
+    // Left with nothing further left, on the first chip of a row.
+    val leftOpens = if (touch) Modifier else Modifier.onPreviewKeyEvent { e ->
+        (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer() }
+    }
+    val inputMode = androidx.compose.ui.platform.LocalInputModeManager.current
+    LaunchedEffect(drawer) { if (!drawer && drawerUsed && (!touch || inputMode.inputMode != androidx.compose.ui.input.InputMode.Touch)) { if (leftFrom != null) backTo = leftFrom else if (!enter) focusSoon(groupsFocus) } }
     val chips = rememberLazyListState()
     val scope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize().onSwipe(enabled = touch && !drawer) { drawer = true }) {
@@ -122,7 +142,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) { // as wide as the row's own room
-                if (touch) GroupsButton { drawer = true }
+                GroupsButton(Modifier.focusRequester(groupsFocus).then(leftOpens)) { openDrawer() }
                 LazyRow(Modifier.weight(1f).roomForFocus(), state = chips, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item(key = "sort") { Chip(tf("Sort: %s", sortNames[sort]), sort != VodSort.PROVIDER, "library_sort") { sort = (sort + 1) % sortNames.size } }
                     item(key = "all") {
@@ -142,16 +162,18 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                 val genreChips = rememberLazyListState()
                 LaunchedEffect(Unit) { onlyGenre?.let { genreChips.scrollToItem(1 + genres.indexOf(it).coerceAtLeast(0)) } }
                 LazyRow(Modifier.roomForFocus(), state = genreChips, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item(key = "any") { Chip(t("Every genre"), genre == null, "library_genre_any") { genre = null } }
+                    item(key = "any") { Chip(t("Every genre"), genre == null, "library_genre_any", leftOpens) { genre = null } }
                     items(genres, key = { "g:$it" }) { g -> Chip(g, genre == g, "library_genre_$g") { genre = if (genre == g) null else g } }
                 }
             }
-            LibraryGrid(pid, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null })
+            LibraryGrid(pid, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
+                enter = enter, onEntered = { enter = false }, onLeft = if (touch) null else ({ openDrawer(it) }))
         }
     }
     if (drawer) LibraryDrawer(
-        pid, series, menu = false, shown = chosen, showsGroup = !everything,
+        pid, series, menu = !phone, shown = chosen, showsGroup = !everything,
         onPick = { category, all ->
+            leftFrom = null; enter = !touch
             everything = all; chosen = category
             if (all) sort = VodSort.NEWEST else if (sort == VodSort.NEWEST) sort = VodSort.PROVIDER
             // Its chip into view (four chips stand before the groups).
@@ -179,6 +201,10 @@ internal fun LibraryGrid(
     /** The poster ("m<id>" / "s<id>") opened last: [backTo] is it while its page is open, and the focus goes back to it ([onRestored] once it has). */
     backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
     onSearching: (Boolean) -> Unit = {},
+    /** Puts the focus on the first poster once it is there. */
+    enter: Boolean = false, onEntered: () -> Unit = {},
+    /** Left from the leftmost posters, with the poster the focus was on. */
+    onLeft: ((String?) -> Unit)? = null,
 ) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
@@ -210,6 +236,23 @@ internal fun LibraryGrid(
         focusSoon(back)
         onRestored()
     }
+    LaunchedEffect(enter, pid, all, category, genre, loaded > 0) {
+        if (!enter || loaded == 0) return@LaunchedEffect
+        gridState.scrollToItem(0)
+        focusSoon(back)
+        onEntered()
+    }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    fun highlightedKey() = (highlighted as? MovieEntity)?.let { "m${it.streamId}" } ?: (highlighted as? app.dayiplayer.data.db.SeriesEntity)?.let { "s${it.seriesId}" }
+    val leftOpens = if (onLeft == null) Modifier else Modifier
+        // Left with nothing further left: no focus change happens at all, so onExit below never hears of it.
+        .onPreviewKeyEvent { e ->
+            if (e.type != KeyEventType.KeyDown || e.key != Key.DirectionLeft) return@onPreviewKeyEvent false
+            if (!focusManager.moveFocus(FocusDirection.Left)) onLeft(highlightedKey())
+            true
+        }
+        .focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Left) { cancelFocusChange(); onLeft(highlightedKey()) } } }
+        .focusGroup()
     fun focusOn(item: Any?) = { focused: Boolean -> if (focused) highlighted = item else if (highlighted == item) highlighted = null }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         val count = if (series) shows.itemCount else movies.itemCount
@@ -227,7 +270,7 @@ internal fun LibraryGrid(
                 // Posters stay shorter than the grid, so a highlighted one never needs to scroll itself into view.
                 columns = GridCells.Adaptive(if (phone) 104.dp else 130.dp),
                 state = gridState,
-                modifier = Modifier.weight(1f).testTag("library_grid"),
+                modifier = Modifier.weight(1f).then(leftOpens).testTag("library_grid"),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 contentPadding = ListFocusRoom,
@@ -236,14 +279,14 @@ internal fun LibraryGrid(
                     items(shows.itemCount, key = shows.itemKey { "s${it.seriesId}" }) { i ->
                         val s = shows[i]
                         PosterCard(s?.name.orEmpty(), s?.cover, "library_item_$i", focusOn(s), newTag = s?.seriesId?.takeIf { it in newEpisodes }?.let { "library_new_$it" },
-                            focusRequester = back.takeIf { s != null && backTo == "s${s.seriesId}" }) {
+                            focusRequester = back.takeIf { s != null && (backTo == "s${s.seriesId}" || (enter && i == 0)) }) {
                             s?.let { onOpen("s${it.seriesId}"); nav.push(Screen.SeriesDetails(pid, it.seriesId)) }
                         }
                     }
                 } else {
                     items(movies.itemCount, key = movies.itemKey { "m${it.streamId}" }) { i ->
                         val m = movies[i]
-                        PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m), focusRequester = back.takeIf { m != null && backTo == "m${m.streamId}" }) {
+                        PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m), focusRequester = back.takeIf { m != null && (backTo == "m${m.streamId}" || (enter && i == 0)) }) {
                             m?.let { onOpen("m${it.streamId}"); nav.push(Screen.MovieDetails(pid, it.streamId)) }
                         }
                     }
@@ -257,7 +300,7 @@ internal fun LibraryGrid(
 @Composable
 internal fun SearchField(query: String, busy: Boolean = false, onChange: (String) -> Unit) =
     TvTextField(
-        "", query, onChange, tag = "library_search", hint = t("Film or series name…"), keyboardType = KeyboardType.Text,
+        "", query, onChange, tag = "library_search", hint = t("Type what you’re looking for…"), keyboardType = KeyboardType.Text,
         clearable = true, pill = true, leadingIcon = androidx.compose.material.icons.Icons.Rounded.Search, busy = busy,
     )
 
