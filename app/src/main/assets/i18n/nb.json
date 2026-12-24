@@ -1344,5 +1344,16 @@
   "Preferred audio 3": "Foretrukket lyd 3",
   "Preferred audio %d": "Foretrukket lyd %d",
   "All audio tracks (%d)": "Alle lydspor (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmer og serier viser bare lyden på disse språkene, resten ligger under «Alle lydspor»."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmer og serier viser bare lyden på disse språkene, resten ligger under «Alle lydspor».",
+"Standings": "Tabell",
+"Team": "Lag",
+"Pld": "K",
+"W": "V",
+"D": "U",
+"L": "T",
+"Pts": "P",
+"Show table": "Vis tabellen",
+"Scores are hidden, and the table tells them.": "Resultatene er skjult, og tabellen avslører dem.",
+"The table couldn't be loaded.": "Tabellen kunne ikke lastes.",
+"This competition has no table right now.": "Denne turneringen har ingen tabell akkurat nå."
 }

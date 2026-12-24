@@ -1348,5 +1348,16 @@
   "Preferred audio 3": "ਪਸੰਦੀਦਾ ਆਡੀਓ 3",
   "Preferred audio %d": "ਪਸੰਦੀਦਾ ਆਡੀਓ %d",
   "All audio tracks (%d)": "ਸਾਰੇ ਆਡੀਓ (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ਫ਼ਿਲਮਾਂ ਅਤੇ ਸੀਰੀਜ਼ ਵਿੱਚ ਸਿਰਫ਼ ਇਨ੍ਹਾਂ ਭਾਸ਼ਾਵਾਂ ਦਾ ਆਡੀਓ ਦਿਖਦਾ ਹੈ, ਬਾਕੀ “ਸਾਰੇ ਆਡੀਓ” ਵਿੱਚ ਹਨ।"
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ਫ਼ਿਲਮਾਂ ਅਤੇ ਸੀਰੀਜ਼ ਵਿੱਚ ਸਿਰਫ਼ ਇਨ੍ਹਾਂ ਭਾਸ਼ਾਵਾਂ ਦਾ ਆਡੀਓ ਦਿਖਦਾ ਹੈ, ਬਾਕੀ “ਸਾਰੇ ਆਡੀਓ” ਵਿੱਚ ਹਨ।",
+"Standings": "ਅੰਕ ਸੂਚੀ",
+"Team": "ਟੀਮ",
+"Pld": "ਮੈਚ",
+"W": "ਜਿੱਤ",
+"D": "ਡਰਾਅ",
+"L": "ਹਾਰ",
+"Pts": "ਅੰਕ",
+"Show table": "ਸੂਚੀ ਦਿਖਾਓ",
+"Scores are hidden, and the table tells them.": "ਸਕੋਰ ਲੁਕੇ ਹੋਏ ਹਨ, ਅਤੇ ਸੂਚੀ ਉਨ੍ਹਾਂ ਨੂੰ ਦੱਸ ਦਿੰਦੀ ਹੈ।",
+"The table couldn't be loaded.": "ਸੂਚੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ।",
+"This competition has no table right now.": "ਇਸ ਮੁਕਾਬਲੇ ਦੀ ਹੁਣ ਕੋਈ ਸੂਚੀ ਨਹੀਂ ਹੈ।"
 }

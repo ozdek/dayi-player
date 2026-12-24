@@ -1349,5 +1349,16 @@
   "Preferred audio 3": "Жељени звук 3",
   "Preferred audio %d": "Жељени звук %d",
   "All audio tracks (%d)": "Сви звучни записи (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Код филмова и серија приказује се само звук на овим језицима, а остало је под „Сви звучни записи“."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Код филмова и серија приказује се само звук на овим језицима, а остало је под „Сви звучни записи“.",
+"Standings": "Табела",
+"Team": "Тим",
+"Pld": "У",
+"W": "П",
+"D": "Н",
+"L": "И",
+"Pts": "Бод",
+"Show table": "Прикажи табелу",
+"Scores are hidden, and the table tells them.": "Резултати су скривени, а табела их открива.",
+"The table couldn't be loaded.": "Табела није могла да се учита.",
+"This competition has no table right now.": "Ово такмичење тренутно нема табелу."
 }

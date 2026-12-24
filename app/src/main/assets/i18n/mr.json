@@ -1348,5 +1348,16 @@
   "Preferred audio 3": "पसंतीचा ऑडिओ 3",
   "Preferred audio %d": "पसंतीचा ऑडिओ %d",
   "All audio tracks (%d)": "सर्व ऑडिओ (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "चित्रपट आणि मालिकांमध्ये फक्त या भाषांतील ऑडिओ दिसतो, बाकीचे “सर्व ऑडिओ” मध्ये आहेत."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "चित्रपट आणि मालिकांमध्ये फक्त या भाषांतील ऑडिओ दिसतो, बाकीचे “सर्व ऑडिओ” मध्ये आहेत.",
+"Standings": "गुणतालिका",
+"Team": "संघ",
+"Pld": "सामने",
+"W": "विजय",
+"D": "बरोबरी",
+"L": "पराभव",
+"Pts": "गुण",
+"Show table": "तालिका दाखवा",
+"Scores are hidden, and the table tells them.": "स्कोअर लपवलेले आहेत आणि तालिका ते उघड करते.",
+"The table couldn't be loaded.": "तालिका लोड करता आली नाही.",
+"This competition has no table right now.": "या स्पर्धेची सध्या तालिका नाही."
 }

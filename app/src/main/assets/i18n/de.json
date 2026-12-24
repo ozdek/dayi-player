@@ -1356,5 +1356,16 @@
   "Preferred audio 3": "Bevorzugter Ton 3",
   "Preferred audio %d": "Bevorzugter Ton %d",
   "All audio tracks (%d)": "Alle Tonspuren (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Bei Filmen und Serien werden nur die Tonspuren in diesen Sprachen aufgelistet, der Rest steht unter „Alle Tonspuren“."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Bei Filmen und Serien werden nur die Tonspuren in diesen Sprachen aufgelistet, der Rest steht unter „Alle Tonspuren“.",
+"Standings": "Tabelle",
+"Team": "Team",
+"Pld": "Sp",
+"W": "S",
+"D": "U",
+"L": "N",
+"Pts": "Pkt",
+"Show table": "Tabelle anzeigen",
+"Scores are hidden, and the table tells them.": "Ergebnisse sind ausgeblendet, und die Tabelle verrät sie.",
+"The table couldn't be loaded.": "Die Tabelle konnte nicht geladen werden.",
+"This competition has no table right now.": "Dieser Wettbewerb hat gerade keine Tabelle."
 }

@@ -6,6 +6,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 - **Goal alerts, fixed and testable.** Settings > Content > Sports has a new "Show a test goal alert" button. When two of your teams' games have a goal in the same minute, both are now shown, and with "Hide scores" on the alert says there was a goal without telling the score.
+- **League tables in Sports.** A **Standings** button on the Sports screen (TV, phone and tablet) shows the tables of your leagues and of your teams' leagues, with your teams picked out. Needs scores turned on (Settings → Sports). With spoiler-free scores on, the table is shown only when you ask. The table inside Game details is still there.
+- **Find a team without reaching ESPN.** The team lists of every league now come with the app, so searching and following teams also works where ESPN can't be reached. They are renewed with every release. Scores still need ESPN.
 - **Sports on Android 7.0 and older**: the app now carries the certificate ESPN's address is signed with, which these versions don't have. When scores or team lists can't be loaded, the reason is shown.
 
 ## 0.9.82.3 — 2026-12-24

@@ -1349,5 +1349,16 @@
   "Preferred audio 3": "Előnyben részesített hang 3",
   "Preferred audio %d": "Előnyben részesített hang %d",
   "All audio tracks (%d)": "Összes hangsáv (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmeknél és sorozatoknál csak az ilyen nyelvű hangsávok jelennek meg, a többi az „Összes hangsáv” alatt van."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmeknél és sorozatoknál csak az ilyen nyelvű hangsávok jelennek meg, a többi az „Összes hangsáv” alatt van.",
+"Standings": "Tabella",
+"Team": "Csapat",
+"Pld": "M",
+"W": "GY",
+"D": "D",
+"L": "V",
+"Pts": "P",
+"Show table": "Tabella megjelenítése",
+"Scores are hidden, and the table tells them.": "Az eredmények rejtve vannak, a tabella pedig elárulja őket.",
+"The table couldn't be loaded.": "A tabellát nem sikerült betölteni.",
+"This competition has no table right now.": "Ennek a sorozatnak most nincs tabellája."
 }

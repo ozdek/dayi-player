@@ -1347,5 +1347,16 @@
   "Preferred audio 3": "Vēlamais audio 3",
   "Preferred audio %d": "Vēlamais audio %d",
   "All audio tracks (%d)": "Visi audio celiņi (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmās un seriālos tiek rādīts tikai šo valodu audio, pārējie ir sadaļā “Visi audio celiņi”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmās un seriālos tiek rādīts tikai šo valodu audio, pārējie ir sadaļā “Visi audio celiņi”.",
+"Standings": "Turnīra tabula",
+"Team": "Komanda",
+"Pld": "S",
+"W": "U",
+"D": "N",
+"L": "Z",
+"Pts": "P",
+"Show table": "Rādīt tabulu",
+"Scores are hidden, and the table tells them.": "Rezultāti ir paslēpti, un tabula tos atklāj.",
+"The table couldn't be loaded.": "Tabulu neizdevās ielādēt.",
+"This competition has no table right now.": "Šīm sacensībām pašlaik nav tabulas."
 }

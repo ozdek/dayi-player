@@ -1348,5 +1348,16 @@
   "Preferred audio 3": "விருப்ப ஆடியோ 3",
   "Preferred audio %d": "விருப்ப ஆடியோ %d",
   "All audio tracks (%d)": "அனைத்து ஆடியோ (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "திரைப்படங்கள் மற்றும் தொடர்களில் இந்த மொழிகளின் ஆடியோ மட்டுமே காட்டப்படும், மற்றவை “அனைத்து ஆடியோ” என்பதில் உள்ளன."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "திரைப்படங்கள் மற்றும் தொடர்களில் இந்த மொழிகளின் ஆடியோ மட்டுமே காட்டப்படும், மற்றவை “அனைத்து ஆடியோ” என்பதில் உள்ளன.",
+"Standings": "புள்ளிப் பட்டியல்",
+"Team": "அணி",
+"Pld": "ஆட்டம்",
+"W": "வெற்றி",
+"D": "டிரா",
+"L": "தோல்வி",
+"Pts": "புள்ளி",
+"Show table": "பட்டியலைக் காட்டு",
+"Scores are hidden, and the table tells them.": "ஸ்கோர்கள் மறைக்கப்பட்டுள்ளன, பட்டியல் அவற்றைக் காட்டிவிடும்.",
+"The table couldn't be loaded.": "பட்டியலை ஏற்ற முடியவில்லை.",
+"This competition has no table right now.": "இந்தப் போட்டிக்கு இப்போது பட்டியல் இல்லை."
 }

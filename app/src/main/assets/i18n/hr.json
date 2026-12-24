@@ -1348,5 +1348,16 @@
   "Preferred audio 3": "Preferirani zvuk 3",
   "Preferred audio %d": "Preferirani zvuk %d",
   "All audio tracks (%d)": "Svi zvučni zapisi (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Kod filmova i serija prikazuje se samo zvuk na ovim jezicima, a ostalo je pod „Svi zvučni zapisi”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Kod filmova i serija prikazuje se samo zvuk na ovim jezicima, a ostalo je pod „Svi zvučni zapisi”.",
+"Standings": "Poredak",
+"Team": "Momčad",
+"Pld": "U",
+"W": "P",
+"D": "N",
+"L": "I",
+"Pts": "Bod",
+"Show table": "Prikaži tablicu",
+"Scores are hidden, and the table tells them.": "Rezultati su skriveni, a tablica ih otkriva.",
+"The table couldn't be loaded.": "Tablicu nije moguće učitati.",
+"This competition has no table right now.": "Ovo natjecanje trenutačno nema tablicu."
 }

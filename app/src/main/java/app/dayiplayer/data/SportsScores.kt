@@ -12,6 +12,8 @@ import app.dayiplayer.core.sports.GameState
 import app.dayiplayer.core.sports.League
 import app.dayiplayer.core.sports.Leagues
 import app.dayiplayer.core.sports.Side
+import app.dayiplayer.core.sports.Team
+import app.dayiplayer.core.sports.TeamLists
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.data.db.DayiPlayerDatabase
@@ -35,10 +37,13 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-/** Where ESPN's public scoreboards live (tests point them at a local server). */
+/** Where ESPN's public scoreboards live, and the team lists shipped instead of asking it (tests replace both). */
 object SportsEndpoints {
     @Volatile var espn = "https://site.api.espn.com/apis/site/v2/sports"
+    /** League tables live beside the scoreboards, under another path. */
+    @Volatile var standings = "https://site.api.espn.com/apis/v2/sports"
     @Volatile var cricket = "https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel"
+    @Volatile var teams: (league: String) -> List<Team> = TeamLists::of
 }
 
 /** The board's day tabs. */
@@ -113,8 +118,11 @@ class SportsScores(
     private val fetched = ConcurrentHashMap<String, Fetched>()
     /** By "gameId|state", for [matchedFor] (playlist, guide version). */
     private val matched = HashMap<String, Matched>()
-    /** Each league's teams, once asked for. */
+    /** Each league's teams, once read or asked for. */
     private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
+    /** Each league's table, kept 15 minutes. */
+    private val tables = ConcurrentHashMap<String, Pair<Long, Standings>>()
+
     /** By league: why its teams couldn't be had the last time. */
     private val teamErrors = ConcurrentHashMap<String, Throwable>()
     private var matchedFor: Triple<Long, Long, Boolean>? = null
@@ -139,18 +147,41 @@ class SportsScores(
         }.getOrNull()
     }
 
-    /** [league]'s teams by name, or null when they can't be had (or scores are off: then nothing is asked). */
+    /**
+     * [league]'s table, asked only now; empty for a competition without one (a knock-out cup). Null while scores are off
+     * or when it can't be had (then the last one is shown, if there is one).
+     */
+    suspend fun standings(league: League): Standings? = withContext(Dispatchers.IO) {
+        if (!settings.settings.first().sportsScores || !hasStandings(league)) return@withContext null
+        val kept = tables[league.id]
+        if (kept != null && clock() - kept.first < 15 * MIN) return@withContext kept.second
+        runCatching {
+            http.newCall(Request.Builder().url("${SportsEndpoints.standings}/${league.id}/standings").build()).execute().use { r ->
+                check(r.isSuccessful) { "HTTP ${r.code}" }
+                Standings.parse(r.body.string())
+            }
+        }.getOrNull()?.also { tables[league.id] = clock() to it } ?: kept?.second
+    }
+
+    /**
+     * [league]'s teams by name: the list shipped with the app, so finding a team never waits for ESPN, which some
+     * viewers can't reach; ESPN is asked only for a league without one. Null when they can't be had (or scores are off).
+     */
     suspend fun teams(league: League): List<ListedTeam>? = withContext(Dispatchers.IO) {
         if (!settings.settings.first().sportsScores) return@withContext null
-        teamLists[league.id] ?: runCatching {
-            // Without a limit a long list (college) comes cut short.
-            val url = "${SportsEndpoints.espn}/${league.id}/teams?limit=1000${league.query}"
-            http.newCall(Request.Builder().url(url).build()).execute().use { r ->
-                check(r.isSuccessful) { "HTTP ${r.code}" }
-                EspnJson.teams(r.body.source()).map { ListedTeam(FollowedTeam(league.id, it.id, it.name), it.other) }.sortedBy { it.team.name }
-            }
-        }.onFailure { teamErrors[league.id] = it }.getOrNull()?.also { teamLists[league.id] = it }
+        teamLists[league.id] ?: (SportsEndpoints.teams(league.id).ifEmpty { null } ?: askTeams(league))
+            ?.map { ListedTeam(FollowedTeam(league.id, it.id, it.name), it.other) }?.sortedBy { it.team.name }
+            ?.also { teamLists[league.id] = it }
     }
+
+    private fun askTeams(league: League): List<Team>? = runCatching {
+        // Without a limit a long list (college) comes cut short.
+        val url = "${SportsEndpoints.espn}/${league.id}/teams?limit=1000${league.query}"
+        http.newCall(Request.Builder().url(url).build()).execute().use { r ->
+            check(r.isSuccessful) { "HTTP ${r.code}" }
+            EspnJson.teams(r.body.source())
+        }
+    }.onFailure { teamErrors[league.id] = it }.getOrNull()
 
     /** Why [teams] last gave null for [leagueId]. */
     fun teamsProblem(leagueId: String): Throwable? = teamErrors[leagueId]
@@ -376,6 +407,13 @@ class SportsScores(
             return Leagues.ALL.filter { !it.event && !it.id.startsWith("cricket/") && (it.id in picked || it.query.isEmpty()) }
                 .sortedWith(compareBy({ it.id.startsWith("soccer/") && !it.id.last().isDigit() }, { it.id !in picked }))
         }
+
+        /** Races, tournaments and fight cards have no table; ESPN has none for cricket. */
+        fun hasStandings(league: League): Boolean = !league.event && !league.id.startsWith("cricket/")
+
+        /** The tables offered: the leagues picked, in the viewer's order, then the followed teams' own leagues. */
+        fun standingsLeagues(s: AppSettings, country: String): List<League> =
+            (orderedLeagues(s, country) + followed(s).mapNotNull { Leagues.byId(it.league) }).distinctBy { it.id }.filter(::hasStandings)
 
         /** The leagues picked, in the viewer's order; those never put in order follow, as Settings lists them. */
         fun orderedLeagues(s: AppSettings, country: String): List<League> = leagues(s, country).let { ids ->
