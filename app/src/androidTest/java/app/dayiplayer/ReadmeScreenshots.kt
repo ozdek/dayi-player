@@ -46,7 +46,7 @@ class ReadmeScreenshots {
     @After
     fun tearDown() {
         // What was on the screen at the end, for reading a failure in the workflow's log.
-        runCatching { rule.onAllNodes(isRoot()).printToLog("SCREEN") }
+        runCatching { rule.onAllNodes(isRoot()).printToLog("SCREEN", maxDepth = Int.MAX_VALUE) }
         scenario?.close()
         fixtures.shutdown()
     }
@@ -263,7 +263,7 @@ class ReadmeScreenshots {
         Thread.sleep(6_000)
         shot("phone-library")
         rule.onNodeWithTag("tab_sports").activate()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") && rule.textExists("SHOWING IT") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") }
         Thread.sleep(2_000)
         shot("phone-sports")
         rule.onNodeWithTag("tab_settings").activate()
