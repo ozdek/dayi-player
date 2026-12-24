@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "পছন্দের অডিও 3",
   "Preferred audio %d": "পছন্দের অডিও %d",
   "All audio tracks (%d)": "সব অডিও (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "চলচ্চিত্র ও সিরিজে শুধু এই ভাষাগুলোর অডিও দেখানো হয়, বাকিগুলো “সব অডিও”-তে থাকে।"
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "চলচ্চিত্র ও সিরিজে শুধু এই ভাষাগুলোর অডিও দেখানো হয়, বাকিগুলো “সব অডিও”-তে থাকে।",
+"Standings": "পয়েন্ট তালিকা",
+"Team": "দল",
+"Pld": "ম্যাচ",
+"W": "জয়",
+"D": "ড্র",
+"L": "হার",
+"Pts": "পয়েন্ট",
+"Show table": "তালিকা দেখান",
+"Scores are hidden, and the table tells them.": "স্কোর লুকানো আছে, আর তালিকা তা প্রকাশ করে।",
+"The table couldn't be loaded.": "তালিকা লোড করা যায়নি।",
+"This competition has no table right now.": "এই প্রতিযোগিতার এখন কোনো তালিকা নেই।"
 }

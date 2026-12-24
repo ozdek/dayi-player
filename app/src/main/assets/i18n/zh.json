@@ -1351,5 +1351,16 @@
   "Preferred audio 3": "首选音频 3",
   "Preferred audio %d": "首选音频 %d",
   "All audio tracks (%d)": "全部音轨（%d）",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "电影和剧集只列出这些语言的音频，其余在“全部音轨”中。"
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "电影和剧集只列出这些语言的音频，其余在“全部音轨”中。",
+"Standings": "积分榜",
+"Team": "球队",
+"Pld": "场",
+"W": "胜",
+"D": "平",
+"L": "负",
+"Pts": "积分",
+"Show table": "显示积分榜",
+"Scores are hidden, and the table tells them.": "比分已隐藏，积分榜会透露结果。",
+"The table couldn't be loaded.": "无法加载积分榜。",
+"This competition has no table right now.": "该赛事目前没有积分榜。"
 }

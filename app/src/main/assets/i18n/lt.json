@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "Pageidaujamas garsas 3",
   "Preferred audio %d": "Pageidaujamas garsas %d",
   "All audio tracks (%d)": "Visi garso takeliai (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmuose ir serialuose rodomas tik šių kalbų garsas, kiti yra skiltyje „Visi garso takeliai“."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmuose ir serialuose rodomas tik šių kalbų garsas, kiti yra skiltyje „Visi garso takeliai“.",
+"Standings": "Turnyrinė lentelė",
+"Team": "Komanda",
+"Pld": "R",
+"W": "P",
+"D": "L",
+"L": "Pr",
+"Pts": "Tšk",
+"Show table": "Rodyti lentelę",
+"Scores are hidden, and the table tells them.": "Rezultatai paslėpti, o lentelė juos atskleidžia.",
+"The table couldn't be loaded.": "Nepavyko įkelti lentelės.",
+"This competition has no table right now.": "Šios varžybos šiuo metu neturi lentelės."
 }

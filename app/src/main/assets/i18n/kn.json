@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "ಆದ್ಯತೆಯ ಆಡಿಯೊ 3",
   "Preferred audio %d": "ಆದ್ಯತೆಯ ಆಡಿಯೊ %d",
   "All audio tracks (%d)": "ಎಲ್ಲಾ ಆಡಿಯೊಗಳು (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳಲ್ಲಿ ಈ ಭಾಷೆಗಳ ಆಡಿಯೊ ಮಾತ್ರ ಕಾಣುತ್ತದೆ, ಉಳಿದವು “ಎಲ್ಲಾ ಆಡಿಯೊಗಳು” ಅಡಿಯಲ್ಲಿವೆ."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳಲ್ಲಿ ಈ ಭಾಷೆಗಳ ಆಡಿಯೊ ಮಾತ್ರ ಕಾಣುತ್ತದೆ, ಉಳಿದವು “ಎಲ್ಲಾ ಆಡಿಯೊಗಳು” ಅಡಿಯಲ್ಲಿವೆ.",
+"Standings": "ಅಂಕ ಪಟ್ಟಿ",
+"Team": "ತಂಡ",
+"Pld": "ಪಂದ್ಯ",
+"W": "ಗೆಲುವು",
+"D": "ಡ್ರಾ",
+"L": "ಸೋಲು",
+"Pts": "ಅಂಕ",
+"Show table": "ಪಟ್ಟಿ ತೋರಿಸಿ",
+"Scores are hidden, and the table tells them.": "ಸ್ಕೋರ್‌ಗಳನ್ನು ಮರೆಮಾಡಲಾಗಿದೆ, ಪಟ್ಟಿ ಅವುಗಳನ್ನು ತಿಳಿಸುತ್ತದೆ.",
+"The table couldn't be loaded.": "ಪಟ್ಟಿಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.",
+"This competition has no table right now.": "ಈ ಸ್ಪರ್ಧೆಗೆ ಸದ್ಯ ಯಾವುದೇ ಪಟ್ಟಿ ಇಲ್ಲ."
 }

@@ -1354,5 +1354,16 @@
   "Preferred audio 3": "Предпочитаемое аудио 3",
   "Preferred audio %d": "Предпочитаемое аудио %d",
   "All audio tracks (%d)": "Все аудиодорожки (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "В фильмах и сериалах показывается только звук на этих языках, остальное находится в пункте «Все аудиодорожки»."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "В фильмах и сериалах показывается только звук на этих языках, остальное находится в пункте «Все аудиодорожки».",
+"Standings": "Турнирная таблица",
+"Team": "Команда",
+"Pld": "И",
+"W": "В",
+"D": "Н",
+"L": "П",
+"Pts": "О",
+"Show table": "Показать таблицу",
+"Scores are hidden, and the table tells them.": "Счёт скрыт, а таблица его раскрывает.",
+"The table couldn't be loaded.": "Не удалось загрузить таблицу.",
+"This competition has no table right now.": "У этого турнира сейчас нет таблицы."
 }

@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "ప్రాధాన్య ఆడియో 3",
   "Preferred audio %d": "ప్రాధాన్య ఆడియో %d",
   "All audio tracks (%d)": "అన్ని ఆడియోలు (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "సినిమాలు, సిరీస్‌లలో ఈ భాషల ఆడియో మాత్రమే కనిపిస్తుంది, మిగతావి “అన్ని ఆడియోలు” కింద ఉంటాయి."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "సినిమాలు, సిరీస్‌లలో ఈ భాషల ఆడియో మాత్రమే కనిపిస్తుంది, మిగతావి “అన్ని ఆడియోలు” కింద ఉంటాయి.",
+"Standings": "పాయింట్ల పట్టిక",
+"Team": "జట్టు",
+"Pld": "మ్యాచ్",
+"W": "గెలుపు",
+"D": "డ్రా",
+"L": "ఓటమి",
+"Pts": "పాయింట్లు",
+"Show table": "పట్టికను చూపు",
+"Scores are hidden, and the table tells them.": "స్కోర్‌లు దాచబడ్డాయి, పట్టిక వాటిని తెలియజేస్తుంది.",
+"The table couldn't be loaded.": "పట్టికను లోడ్ చేయలేకపోయాం.",
+"This competition has no table right now.": "ఈ పోటీకి ప్రస్తుతం పట్టిక లేదు."
 }

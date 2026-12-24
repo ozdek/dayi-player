@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "മുൻഗണനാ ഓഡിയോ 3",
   "Preferred audio %d": "മുൻഗണനാ ഓഡിയോ %d",
   "All audio tracks (%d)": "എല്ലാ ഓഡിയോകളും (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "സിനിമകളിലും സീരീസുകളിലും ഈ ഭാഷകളിലെ ഓഡിയോ മാത്രം കാണിക്കുന്നു, ബാക്കിയുള്ളവ “എല്ലാ ഓഡിയോകളും” എന്നതിലാണ്."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "സിനിമകളിലും സീരീസുകളിലും ഈ ഭാഷകളിലെ ഓഡിയോ മാത്രം കാണിക്കുന്നു, ബാക്കിയുള്ളവ “എല്ലാ ഓഡിയോകളും” എന്നതിലാണ്.",
+"Standings": "പോയിന്റ് പട്ടിക",
+"Team": "ടീം",
+"Pld": "കളി",
+"W": "ജയം",
+"D": "സമനില",
+"L": "തോൽവി",
+"Pts": "പോയിന്റ്",
+"Show table": "പട്ടിക കാണിക്കുക",
+"Scores are hidden, and the table tells them.": "സ്കോറുകൾ മറച്ചിരിക്കുന്നു, പട്ടിക അവ വെളിപ്പെടുത്തും.",
+"The table couldn't be loaded.": "പട്ടിക ലോഡ് ചെയ്യാനായില്ല.",
+"This competition has no table right now.": "ഈ മത്സരത്തിന് ഇപ്പോൾ പട്ടികയില്ല."
 }

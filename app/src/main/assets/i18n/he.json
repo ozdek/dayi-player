@@ -1347,5 +1347,16 @@
   "Preferred audio 3": "שמע מועדף 3",
   "Preferred audio %d": "שמע מועדף %d",
   "All audio tracks (%d)": "כל רצועות השמע (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "בסרטים ובסדרות מוצג רק השמע בשפות האלה, והשאר תחת \"כל רצועות השמע\"."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "בסרטים ובסדרות מוצג רק השמע בשפות האלה, והשאר תחת \"כל רצועות השמע\".",
+"Standings": "טבלה",
+"Team": "קבוצה",
+"Pld": "מש'",
+"W": "נ",
+"D": "ת",
+"L": "ה",
+"Pts": "נק'",
+"Show table": "הצגת הטבלה",
+"Scores are hidden, and the table tells them.": "התוצאות מוסתרות, והטבלה חושפת אותן.",
+"The table couldn't be loaded.": "לא ניתן לטעון את הטבלה.",
+"This competition has no table right now.": "לתחרות הזו אין כרגע טבלה."
 }

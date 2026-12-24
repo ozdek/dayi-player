@@ -1354,5 +1354,16 @@
   "Preferred audio 3": "Audio preferido 3",
   "Preferred audio %d": "Audio preferido %d",
   "All audio tracks (%d)": "Todas las pistas de audio (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "En películas y series solo se muestra el audio en estos idiomas; el resto está en «Todas las pistas de audio»."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "En películas y series solo se muestra el audio en estos idiomas; el resto está en «Todas las pistas de audio».",
+"Standings": "Clasificación",
+"Team": "Equipo",
+"Pld": "PJ",
+"W": "G",
+"D": "E",
+"L": "P",
+"Pts": "Pts",
+"Show table": "Mostrar la tabla",
+"Scores are hidden, and the table tells them.": "Los resultados están ocultos y la tabla los revela.",
+"The table couldn't be loaded.": "No se pudo cargar la tabla.",
+"This competition has no table right now.": "Esta competición no tiene tabla ahora."
 }

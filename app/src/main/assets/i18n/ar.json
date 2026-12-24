@@ -1354,5 +1354,16 @@
   "Preferred audio 3": "الصوت المفضل 3",
   "Preferred audio %d": "الصوت المفضل %d",
   "All audio tracks (%d)": "كل المسارات الصوتية (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "تعرض الأفلام والمسلسلات الصوت بهذه اللغات فقط، والبقية تحت «كل المسارات الصوتية»."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "تعرض الأفلام والمسلسلات الصوت بهذه اللغات فقط، والبقية تحت «كل المسارات الصوتية».",
+"Standings": "الترتيب",
+"Team": "الفريق",
+"Pld": "لعب",
+"W": "ف",
+"D": "ت",
+"L": "خ",
+"Pts": "نقاط",
+"Show table": "إظهار الجدول",
+"Scores are hidden, and the table tells them.": "النتائج مخفية، والجدول يكشفها.",
+"The table couldn't be loaded.": "تعذّر تحميل الجدول.",
+"This competition has no table right now.": "لا يوجد جدول لهذه البطولة حاليًا."
 }

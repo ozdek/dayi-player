@@ -40,6 +40,8 @@ import okhttp3.Request
 /** Where ESPN's public scoreboards live, and the team lists shipped instead of asking it (tests replace both). */
 object SportsEndpoints {
     @Volatile var espn = "https://site.api.espn.com/apis/site/v2/sports"
+    /** League tables live beside the scoreboards, under another path. */
+    @Volatile var standings = "https://site.api.espn.com/apis/v2/sports"
     @Volatile var cricket = "https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel"
     @Volatile var teams: (league: String) -> List<Team> = TeamLists::of
 }
@@ -118,6 +120,9 @@ class SportsScores(
     private val matched = HashMap<String, Matched>()
     /** Each league's teams, once read or asked for. */
     private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
+    /** Each league's table, kept 15 minutes. */
+    private val tables = ConcurrentHashMap<String, Pair<Long, Standings>>()
+
     /** By league: why its teams couldn't be had the last time. */
     private val teamErrors = ConcurrentHashMap<String, Throwable>()
     private var matchedFor: Triple<Long, Long, Boolean>? = null
@@ -140,6 +145,22 @@ class SportsScores(
                 GameDetails.parse(r.body.string())
             }
         }.getOrNull()
+    }
+
+    /**
+     * [league]'s table, asked only now; empty for a competition without one (a knock-out cup). Null while scores are off
+     * or when it can't be had (then the last one is shown, if there is one).
+     */
+    suspend fun standings(league: League): Standings? = withContext(Dispatchers.IO) {
+        if (!settings.settings.first().sportsScores || !hasStandings(league)) return@withContext null
+        val kept = tables[league.id]
+        if (kept != null && clock() - kept.first < 15 * MIN) return@withContext kept.second
+        runCatching {
+            http.newCall(Request.Builder().url("${SportsEndpoints.standings}/${league.id}/standings").build()).execute().use { r ->
+                check(r.isSuccessful) { "HTTP ${r.code}" }
+                Standings.parse(r.body.string())
+            }
+        }.getOrNull()?.also { tables[league.id] = clock() to it } ?: kept?.second
     }
 
     /**
@@ -386,6 +407,13 @@ class SportsScores(
             return Leagues.ALL.filter { !it.event && !it.id.startsWith("cricket/") && (it.id in picked || it.query.isEmpty()) }
                 .sortedWith(compareBy({ it.id.startsWith("soccer/") && !it.id.last().isDigit() }, { it.id !in picked }))
         }
+
+        /** Races, tournaments and fight cards have no table; ESPN has none for cricket. */
+        fun hasStandings(league: League): Boolean = !league.event && !league.id.startsWith("cricket/")
+
+        /** The tables offered: the leagues picked, in the viewer's order, then the followed teams' own leagues. */
+        fun standingsLeagues(s: AppSettings, country: String): List<League> =
+            (orderedLeagues(s, country) + followed(s).mapNotNull { Leagues.byId(it.league) }).distinctBy { it.id }.filter(::hasStandings)
 
         /** The leagues picked, in the viewer's order; those never put in order follow, as Settings lists them. */
         fun orderedLeagues(s: AppSettings, country: String): List<League> = leagues(s, country).let { ids ->

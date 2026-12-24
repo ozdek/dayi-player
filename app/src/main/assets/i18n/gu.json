@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "પસંદગીનો ઑડિયો 3",
   "Preferred audio %d": "પસંદગીનો ઑડિયો %d",
   "All audio tracks (%d)": "બધા ઑડિયો (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ફિલ્મો અને સિરીઝમાં માત્ર આ ભાષાઓનો ઑડિયો દેખાય છે, બાકીનો “બધા ઑડિયો” હેઠળ છે."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ફિલ્મો અને સિરીઝમાં માત્ર આ ભાષાઓનો ઑડિયો દેખાય છે, બાકીનો “બધા ઑડિયો” હેઠળ છે.",
+"Standings": "પોઇન્ટ ટેબલ",
+"Team": "ટીમ",
+"Pld": "મેચ",
+"W": "જીત",
+"D": "ડ્રો",
+"L": "હાર",
+"Pts": "પોઇન્ટ",
+"Show table": "ટેબલ બતાવો",
+"Scores are hidden, and the table tells them.": "સ્કોર છુપાયેલા છે, અને ટેબલ તે જણાવી દે છે.",
+"The table couldn't be loaded.": "ટેબલ લોડ થઈ શક્યું નહીં.",
+"This competition has no table right now.": "આ સ્પર્ધાનું હમણાં કોઈ ટેબલ નથી."
 }
