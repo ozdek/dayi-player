@@ -61,6 +61,7 @@ class TeamSearchTest {
     private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
     private val server = MockWebServer()
     private val espn = SportsEndpoints.espn
+    private val shipped = SportsEndpoints.teams
     private val teams get() = runBlocking { graph.settings.settings.first() }.sportsTeams
 
     @Before
@@ -78,6 +79,7 @@ class TeamSearchTest {
         }
         server.start()
         SportsEndpoints.espn = server.url("/").toString().removeSuffix("/")
+        SportsEndpoints.teams = { emptyList() } // the mock server's lists, not the shipped ones
         runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/tur.1", "soccer/eng.1"), sportsTeams = emptySet()) } }
         runBlocking { graph.settings.settings.first() } // as AppRoot, which keeps `latest` current
     }
@@ -85,6 +87,7 @@ class TeamSearchTest {
     @After
     fun tearDown() {
         SportsEndpoints.espn = espn
+        SportsEndpoints.teams = shipped
         server.shutdown()
     }
 
