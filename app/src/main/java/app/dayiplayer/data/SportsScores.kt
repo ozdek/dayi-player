@@ -353,14 +353,14 @@ class SportsScores(
         fun leagues(s: AppSettings, country: String): Set<String> = s.sportsLeagues ?: Leagues.defaults(country)
 
         /**
-         * The leagues whose teams can be searched (no races or tournaments; international cricket has no list): the picked
+         * The leagues whose teams can be searched (no races or tournaments; ESPN has no team list for cricket): the picked
          * ones first, but every football league before any cup or Europe, so a club is stored under its own league (see
          * [followLeagues]).
          * College only when picked: hundreds of teams.
          */
         fun teamLeagues(s: AppSettings, country: String): List<League> {
             val picked = leagues(s, country)
-            return Leagues.ALL.filter { !it.event && it.id != Leagues.CRICKET_INTL && (it.id in picked || it.query.isEmpty()) }
+            return Leagues.ALL.filter { !it.event && !it.id.startsWith("cricket/") && (it.id in picked || it.query.isEmpty()) }
                 .sortedWith(compareBy({ it.id.startsWith("soccer/") && !it.id.last().isDigit() }, { it.id !in picked }))
         }
 

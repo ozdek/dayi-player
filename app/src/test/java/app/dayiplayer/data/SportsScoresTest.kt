@@ -310,6 +310,7 @@ class SportsScoresTest {
         assertEquals("the picked ones lead", "soccer/eng.1", ids.first())
         assertFalse("college only when picked", "football/college-football" in ids)
         assertFalse("racing/f1" in ids)
+        assertFalse("no team list at ESPN", ids.any { it.startsWith("cricket/") })
     }
 
     private fun teamList(vararg teams: Pair<String, String>) =
