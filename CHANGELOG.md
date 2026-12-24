@@ -3,7 +3,7 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.82.4 — 2026-12-24
 
 ### Added
 - League tables show each team's badge, and Turkish clubs are spelled properly (Beşiktaş, Fenerbahçe, Göztepe).
@@ -12,7 +12,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - When the player had to restart itself and the box had not yet let go of the screen, you got a playback error. It now waits a moment and tries once more.
 
 ### Changed
-
 - Sports: match cards, goal alerts and the team lists spell Turkish clubs properly too (Kasımpaşa, Fenerbahçe), and games are found in guides that write them either way.
 
 ## 0.9.82.3 — 2026-12-24

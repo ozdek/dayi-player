@@ -23,8 +23,8 @@ android {
         applicationId = if (play) "com.amitdevstudio.couchwave" else "app.dayiplayer"
         minSdk = if (legacy) 22 else 24
         targetSdk = if (play) 36 else 35
-        versionCode = 141
-        versionName = if (play) "1.2.4" else "0.9.82.3"
+        versionCode = 142
+        versionName = if (play) "1.2.4" else "0.9.82.4"
         resValue("string", "app_name", if (play) "TVphile" else "Dayı Player")
         testInstrumentationRunner = "app.dayiplayer.DayiPlayerTestRunner"
         // Each instrumented test runs in a fresh process with cleared app data.
