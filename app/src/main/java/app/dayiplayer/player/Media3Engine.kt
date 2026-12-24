@@ -53,6 +53,14 @@ class Media3Engine(
     private val watchdog: StallWatchdog = StallWatchdog(),
 ) : PlaybackEngine {
 
+    /**
+     * The sound and subtitles picked on each channel are kept on this device.
+     * shortcut: never trimmed (one short line per channel picked); trim if it grows large.
+     */
+    private val pickStore = context.getSharedPreferences("track_picks", Context.MODE_PRIVATE)
+
+    private fun savePick(kind: Char, key: String, pick: TextPick?) = pickStore.edit().putString("$kind$key", pick?.encode().orEmpty()).apply()
+
     private data class Request(
         val url: String,
         val headers: Map<String, String>,
@@ -433,6 +441,7 @@ class Media3Engine(
                 builder.clearOverridesOfType(C.TRACK_TYPE_TEXT)
                 // The "all channels" choice overrules every channel's remembered pick, not just the one playing.
                 textPicks.clear()
+                pickStore.edit().apply { pickStore.all.keys.filter { it.firstOrNull() == TEXT_PICK }.forEach(::remove) }.apply()
             }
         }
         player.trackSelectionParameters = builder.build()
@@ -1368,13 +1377,15 @@ class Media3Engine(
         (f.codecs?.substringBefore('.')?.takeIf { it.isNotBlank() } ?: f.sampleMimeType?.substringAfter('/') ?: "?").uppercase(Locale.ROOT)
 
     override fun selectAudio(option: TrackOption) {
-        request?.channelKey?.let { audioPicks[it] = TextPick(option.language, option.label, option.formatKey) }
+        request?.channelKey?.let { key -> TextPick(option.language, option.label, option.formatKey).let { audioPicks[key] = it; savePick(AUDIO_PICK, key, it) } }
         app.dayiplayer.data.EventLog.note("Player", "Audio picked: ${option.label}")
         applyAudio(option)
     }
 
-    /** GitHub #134 (zlxyc): the sound track picked on each channel, put back when it plays again, while Dayi Player runs. */
-    private val audioPicks = HashMap<String, TextPick>()
+    /** The sound track picked on each channel, put back when it plays again, after a restart too. */
+    private val audioPicks = HashMap<String, TextPick>().apply {
+        pickStore.all.forEach { (k, v) -> if (k.firstOrNull() == AUDIO_PICK) TextPick.decode(v as? String)?.let { put(k.drop(1), it) } }
+    }
     private var audioChecked = false
 
     /**
@@ -1426,16 +1437,27 @@ class Media3Engine(
     }
 
     override fun selectText(option: TrackOption?) {
-        request?.channelKey?.let { textPicks[it] = option?.let { o -> TextPick(o.language, o.label, o.formatKey) } }
+        request?.channelKey?.let { key -> option?.let { o -> TextPick(o.language, o.label, o.formatKey) }.let { textPicks[key] = it; savePick(TEXT_PICK, key, it) } }
         // A manual pick wins: the automatic choice must not replace it as more tracks arrive.
         subtitlesChecked = true
         applyText(option)
     }
 
-    /** GitHub #126 (zlxyc): the subtitles picked on each channel (null = off), put back when it plays again, while Dayi Player runs. */
-    private val textPicks = HashMap<String, TextPick?>()
+    /** The subtitles picked on each channel (null = off), put back when it plays again, after a restart too. */
+    private val textPicks = HashMap<String, TextPick?>().apply {
+        pickStore.all.forEach { (k, v) -> if (k.firstOrNull() == TEXT_PICK) put(k.drop(1), TextPick.decode(v as? String)) }
+    }
 
-    private data class TextPick(val language: String?, val label: String, val formatKey: String = "")
+    /** A track picked by hand; stored as one line (an empty line: subtitles off). */
+    internal data class TextPick(val language: String?, val label: String, val formatKey: String = "") {
+        fun encode() = listOf(language.orEmpty(), label, formatKey).joinToString(SEP)
+
+        companion object {
+            private const val SEP = "\u001F"
+            fun decode(line: String?): TextPick? = line?.takeIf { it.isNotEmpty() }?.split(SEP)?.takeIf { it.size == 3 }
+                ?.let { (language, label, format) -> TextPick(language.ifEmpty { null }, label, format) }
+        }
+    }
 
     /** The channel's own subtitle choice, if it has one; false lets the defaults decide. */
     private fun restoreSubtitles(): Boolean {
@@ -1682,6 +1704,9 @@ internal fun withOwnPlutoSession(url: String, sid: String, deviceId: String = PL
 }
 
 private val PLUTO_DEVICE = java.util.UUID.randomUUID().toString()
+
+private const val AUDIO_PICK = 'a'
+private const val TEXT_PICK = 't'
 
 /** The player's buffer limit for a heap of [heapMax] bytes: a quarter of it, between 16 MB and Media3's own ~144 MB. */
 internal fun bufferLimitBytes(heapMax: Long): Int = (heapMax / 4).coerceIn(16L shl 20, 144L shl 20).toInt()

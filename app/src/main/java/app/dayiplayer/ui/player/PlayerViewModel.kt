@@ -90,30 +90,37 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
 
     val current: StateFlow<ChannelEntity?> = controller.current
 
-    /** How many links the channel has in the list (own + repeats): the Sources card shows only when there's a choice. */
+    /** How many links the channel has (own, repeats and other playlists' copies), once Sources has looked. */
     val sourceCount = MutableStateFlow(1)
 
-    /** The repeats of the current channel (own row excluded), in list order: filled only when a stream fails
-     *  (for the fallback) or the Sources list opens — a normal channel switch does no extra query. */
+    /** The current channel's other links (own row excluded): its repeats in list order, then other playlists' copies when
+     *  Sources opened. Filled only when a stream fails (for the fallback) or the Sources list opens: a normal channel
+     *  switch does no extra query. */
     private var siblingCache: List<PlaylistChannel> = emptyList()
 
     /** The line number on screen now: 1 = the channel's own link, 2+ = one of its repeats. */
     fun currentLine(): Int {
         val own = controller.current.value ?: return 1
         val from = controller.playingFrom.value ?: return 1
-        if (from.playlist.id != own.playlistId || from.channel.id == own.id) return 1
+        if (from.channel.id == own.id) return 1
         val i = siblingCache.indexOfFirst { it.channel.id == from.channel.id }
-        return if (i >= 0) i + 2 else 2
+        return when {
+            i >= 0 -> i + 2
+            from.playlist.id == own.playlistId -> 2
+            else -> 1
+        }
     }
 
-    /** The channel's sources: its own link first, then the repeats of the same channel in the same list.
-     *  Called only when the Sources list opens; it fills the cache for the line labels. */
+    /** The channel's sources: its own link first, then its repeats in the same list, then the same channel in the viewer's
+     *  other playlists (one per provider account). Called only when the Sources list opens; it fills the cache for the
+     *  line labels. */
     suspend fun sources(channel: ChannelEntity): List<PlaylistChannel> {
         val playlist = graph.playlists.get(channel.playlistId) ?: return emptyList()
         val siblings = runCatching { repo.siblingSources(channel) }.getOrDefault(emptyList())
-        siblingCache = siblings
-        sourceCount.value = 1 + siblings.size
-        return listOf(PlaylistChannel(channel, playlist)) + siblings
+        val elsewhere = runCatching { repo.elsewhere(channel) }.getOrDefault(emptyList()).filter { controller.allowed(it.channel) }
+        siblingCache = siblings + elsewhere
+        sourceCount.value = 1 + siblingCache.size
+        return listOf(PlaylistChannel(channel, playlist)) + siblingCache
     }
 
     /** Plays the source the viewer picked by hand; it stays until the next tune. */

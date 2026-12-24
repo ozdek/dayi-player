@@ -312,7 +312,7 @@ fun PlayerScreen() {
                 "option_quality", t("Quality"),
                 if (playback.videoHeight > 0) "${playback.videoWidth} × ${playback.videoHeight}" else t("Automatic"),
             ) { pick("option_quality", PickerKind.QUALITY) },
-            if (catchup == null && (settings.repeatsAsSources || settings.mergeQualities)) OptionItem("option_sources", t("Sources"), sourceCount.takeIf { it > 1 }?.let { tf("Link %d / %d", vm.currentLine(), it) } ?: tf("Link %d", vm.currentLine())) {
+            if (catchup == null && (settings.repeatsAsSources || settings.mergeQualities || playlists.count { it.enabled } > 1)) OptionItem("option_sources", t("Sources"), sourceCount.takeIf { it > 1 }?.let { tf("Link %d / %d", vm.currentLine(), it) } ?: tf("Link %d", vm.currentLine())) {
                 pick("option_sources", PickerKind.SOURCES)
             } else null,
             OptionItem("option_stats", t("Stats"), if (showStats) t("On") else t("Off")) { vm.lastOptionTag = "option_stats"; vm.toggleStats() },
@@ -938,7 +938,9 @@ fun PlayerScreen() {
                                     val height = vm.seenHeights[src.channel.stableKey] ?: vm.seenHeights["${src.channel.playlistId}:${src.channel.stableKey}"]
                                     Choice(
                                         src.channel.name.ifBlank { tf("Link %d", i + 1) },
-                                        playback.channelKey == src.channel.stableKey || playback.channelKey == "${src.channel.playlistId}:${src.channel.stableKey}",
+                                        // A bare key means the channel's own playlist: another playlist's same channel has the same key.
+                                        (src.channel.playlistId == ch?.playlistId && playback.channelKey == src.channel.stableKey) ||
+                                            playback.channelKey == "${src.channel.playlistId}:${src.channel.stableKey}",
                                         detail = listOfNotNull(tf("Link %d", i + 1), src.playlist.name, height?.let(::resolutionLabel)).joinToString("  ·  "),
                                     ) { vm.playSource(src); done() }
                                 },
