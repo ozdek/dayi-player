@@ -83,19 +83,19 @@ Sporlar ise uydurma bir skor tablosu göstermektedir.
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/07-channel-list.png" alt="Kanal listesi"><br><sub><b>Kanal listesi</b> şu an yayınlananlarla</sub></td>
-    <td align="center"><img src="docs/screenshots/04-menu.png" alt="Yan menü"><br><sub><b>Yan menü</b> (Tekrar Sol) — Arama, TV, Ayarlar</sub></td>
+    <td align="center"><img src="docs/screenshots/04-menu.png" alt="Yan menü"><br><sub><b>Yan menü</b> (Tekrar Sol) — Arama, Ana sayfa, TV, Sporlar, Radyo ve dahası</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/09-settings-playlists.png" alt="Oynatma listeleri"><br><sub><b>Oynatma listeleri</b> — hesap durumu, süre sonu, bağlantılar</sub></td>
-    <td align="center"><img src="docs/screenshots/10-settings-appearance.png" alt="Görünüm ayarları"><br><sub><b>Görünüm</b> — renkler, yazı tipleri, saat, ekranlar</sub></td>
+    <td align="center"><img src="docs/screenshots/10-settings-appearance.png" alt="Tema ve renkler"><br><sub><b>Tema ve renkler</b> — tema, vurgu rengi, yazı boyutu, uygulama simgesi</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/11-settings-playback.png" alt="Oynatma ayarları"><br><sub><b>Oynatma</b> — arabellek, kod çözücüler, altyazılar, surround</sub></td>
+    <td align="center"><img src="docs/screenshots/11-settings-playback.png" alt="Oynatıcı ayarları"><br><sub><b>Oynatıcı</b> — kalite, arabellek, görüntü modu, yakınlaştırma</sub></td>
     <td align="center"><img src="docs/screenshots/12-about.png" alt="Hakkında"><br><sub><b>Hakkında</b> — yapımcı, lisans ve yasal uyarı</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/01-welcome.png" alt="Hoş geldiniz"><br><sub><b>İlk açılış</b> — oynatma listenizi ekleyin</sub></td>
-    <td align="center"><img src="docs/screenshots/08-settings-general.png" alt="Genel ayarlar"><br><sub><b>Genel ayarlar</b></sub></td>
+    <td align="center"><img src="docs/screenshots/08-settings-general.png" alt="Ayarlar"><br><sub><b>Ayarlar</b> — tüm bölümler tek ekranda, arama ile</sub></td>
   </tr>
 </table>
 
@@ -442,19 +442,19 @@ Sports a made-up scoreboard.
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/07-channel-list.png" alt="Channel list"><br><sub><b>Channel list</b> with what's on now</sub></td>
-    <td align="center"><img src="docs/screenshots/04-menu.png" alt="Side menu"><br><sub><b>Side menu</b> (Left again) — Search, TV, Settings</sub></td>
+    <td align="center"><img src="docs/screenshots/04-menu.png" alt="Side menu"><br><sub><b>Side menu</b> (Left again) — Search, Home, TV, Sports, Radio and more</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/09-settings-playlists.png" alt="Playlists"><br><sub><b>Playlists</b> — account status, expiry, connections</sub></td>
-    <td align="center"><img src="docs/screenshots/10-settings-appearance.png" alt="Appearance settings"><br><sub><b>Appearance</b> — colours, fonts, clock, screens</sub></td>
+    <td align="center"><img src="docs/screenshots/10-settings-appearance.png" alt="Theme and colors"><br><sub><b>Theme and colors</b> — theme, accent colour, font size, app icon</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/11-settings-playback.png" alt="Playback settings"><br><sub><b>Playback</b> — buffer, decoders, subtitles, surround</sub></td>
+    <td align="center"><img src="docs/screenshots/11-settings-playback.png" alt="Player settings"><br><sub><b>Player</b> — quality, buffer, display mode, zoom</sub></td>
     <td align="center"><img src="docs/screenshots/12-about.png" alt="About"><br><sub><b>About</b> — who made it, licence and legal notice</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/01-welcome.png" alt="Welcome"><br><sub><b>First start</b> — add your playlist</sub></td>
-    <td align="center"><img src="docs/screenshots/08-settings-general.png" alt="General settings"><br><sub><b>General settings</b></sub></td>
+    <td align="center"><img src="docs/screenshots/08-settings-general.png" alt="Settings"><br><sub><b>Settings</b> — every category on one screen, with search</sub></td>
   </tr>
 </table>
 
