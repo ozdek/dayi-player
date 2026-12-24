@@ -391,7 +391,7 @@ class SportsScores(
         private val ORDER = compareBy<Game>({ if (it.state == GameState.LIVE) 0 else if (it.state == GameState.PRE) 1 else 2 }, { it.startMs })
 
         fun followed(s: AppSettings): List<FollowedTeam> = s.sportsTeams.mapNotNull { e ->
-            e.split(SEP).takeIf { it.size == 3 }?.let { (league, id, name) -> FollowedTeam(league, id, name) }
+            e.split(SEP).takeIf { it.size == 3 }?.let { (league, id, name) -> FollowedTeam(league, id, app.dayiplayer.core.sports.TeamNames.proper(name)) }
         }.sortedBy { it.name }
 
         fun leagues(s: AppSettings, country: String): Set<String> = s.sportsLeagues ?: Leagues.defaults(country)

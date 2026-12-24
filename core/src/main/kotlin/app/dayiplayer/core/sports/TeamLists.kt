@@ -17,5 +17,8 @@ object TeamLists {
     private fun parse(text: String): Map<String, List<Team>> = text.lineSequence()
         .map { it.split('\t') }
         .filter { it.size >= 3 }
-        .groupBy({ it[0] }) { Team(it[1], it[2], it.drop(3)) }
+        .groupBy({ it[0] }) {
+            val shown = TeamNames.proper(it[2])
+            Team(it[1], shown, (it.subList(2, it.size) - shown).distinct())
+        }
 }
