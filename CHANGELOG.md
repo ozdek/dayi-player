@@ -3,7 +3,7 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.82.5 — 2026-12-24
 
 ### Changed
 - About: the round "AK" badge next to the developer's name is gone.
