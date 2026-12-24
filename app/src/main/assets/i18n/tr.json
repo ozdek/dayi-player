@@ -1427,6 +1427,7 @@
   "OK follows a team, OK again stops.": "OK takımı takibe alır, tekrar OK takipten çıkar.",
   "Team name": "Takım adı",
   "The teams couldn't be loaded. Check the internet connection.": "Takımlar yüklenemedi. İnternet bağlantısını kontrol edin.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Bu cihaz ESPN'in sertifikasına güvenmiyor. Cihazın tarihini ve saatini denetleyin.",
   "No team found.": "Takım bulunamadı.",
   "Type more of the name to narrow the list.": "Listeyi daraltmak için adın daha fazlasını yazın.",
   "Preferred subtitle 1": "1. tercih edilen altyazı",

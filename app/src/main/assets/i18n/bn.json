@@ -1334,6 +1334,7 @@
   "OK follows a team, OK again stops.": "OK দল অনুসরণ করে, আবার OK বন্ধ করে।",
   "Team name": "দলের নাম",
   "The teams couldn't be loaded. Check the internet connection.": "দলগুলো লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "এই ডিভাইস ESPN-এর সার্টিফিকেটকে বিশ্বাস করে না। ডিভাইসের তারিখ ও সময় পরীক্ষা করুন।",
   "No team found.": "কোনো দল পাওয়া যায়নি।",
   "Type more of the name to narrow the list.": "তালিকা ছোট করতে নামের আরও অংশ লিখুন।",
   "Preferred subtitle 1": "পছন্দের সাবটাইটেল 1",

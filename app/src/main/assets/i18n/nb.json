@@ -1330,6 +1330,7 @@
   "OK follows a team, OK again stops.": "OK følger et lag, OK igjen slutter.",
   "Team name": "Lagnavn",
   "The teams couldn't be loaded. Check the internet connection.": "Lagene kunne ikke lastes inn. Sjekk internettforbindelsen.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Denne enheten stoler ikke på ESPNs sertifikat. Sjekk dato og klokkeslett på enheten.",
   "No team found.": "Fant ingen lag.",
   "Type more of the name to narrow the list.": "Skriv mer av navnet for å korte ned listen.",
   "Preferred subtitle 1": "Foretrukket undertekst 1",

@@ -1342,6 +1342,7 @@
   "OK follows a team, OK again stops.": "OK sigue a un equipo; OK de nuevo deja de seguirlo.",
   "Team name": "Nombre del equipo",
   "The teams couldn't be loaded. Check the internet connection.": "No se pudieron cargar los equipos. Comprueba la conexión a internet.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Este dispositivo no confía en el certificado de ESPN. Comprueba la fecha y la hora del dispositivo.",
   "No team found.": "No se encontró ningún equipo.",
   "Type more of the name to narrow the list.": "Escribe más del nombre para acortar la lista.",
   "Preferred subtitle 1": "Subtítulos preferidos 1",

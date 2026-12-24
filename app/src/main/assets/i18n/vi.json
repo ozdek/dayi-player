@@ -1335,6 +1335,7 @@
   "OK follows a team, OK again stops.": "OK để theo dõi đội, OK lần nữa để bỏ.",
   "Team name": "Tên đội",
   "The teams couldn't be loaded. Check the internet connection.": "Không tải được danh sách đội. Hãy kiểm tra kết nối internet.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Thiết bị này không tin cậy chứng chỉ của ESPN. Hãy kiểm tra ngày giờ của thiết bị.",
   "No team found.": "Không tìm thấy đội nào.",
   "Type more of the name to narrow the list.": "Nhập thêm tên để thu hẹp danh sách.",
   "Preferred subtitle 1": "Phụ đề ưu tiên 1",

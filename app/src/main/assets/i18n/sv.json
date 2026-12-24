@@ -1331,6 +1331,7 @@
   "OK follows a team, OK again stops.": "OK följer ett lag, OK igen slutar.",
   "Team name": "Lagnamn",
   "The teams couldn't be loaded. Check the internet connection.": "Lagen kunde inte läsas in. Kontrollera internetanslutningen.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Den här enheten litar inte på ESPN:s certifikat. Kontrollera enhetens datum och tid.",
   "No team found.": "Inget lag hittades.",
   "Type more of the name to narrow the list.": "Skriv mer av namnet för att korta listan.",
   "Preferred subtitle 1": "Föredragen undertext 1",

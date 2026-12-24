@@ -1342,6 +1342,7 @@
   "OK follows a team, OK again stops.": "اضغط OK لمتابعة فريق، واضغطه مجددًا للإيقاف.",
   "Team name": "اسم الفريق",
   "The teams couldn't be loaded. Check the internet connection.": "تعذّر تحميل الفرق. تحقق من الاتصال بالإنترنت.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "لا يثق هذا الجهاز بشهادة ESPN. تحقق من تاريخ الجهاز ووقته.",
   "No team found.": "لم يتم العثور على أي فريق.",
   "Type more of the name to narrow the list.": "اكتب المزيد من الاسم لتضييق القائمة.",
   "Preferred subtitle 1": "الترجمة المفضلة 1",

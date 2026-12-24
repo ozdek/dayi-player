@@ -1335,6 +1335,7 @@
   "OK follows a team, OK again stops.": "Az OK követi a csapatot, az újabb OK leállítja.",
   "Team name": "Csapat neve",
   "The teams couldn't be loaded. Check the internet connection.": "A csapatokat nem sikerült betölteni. Ellenőrizze az internetkapcsolatot.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Ez az eszköz nem bízik az ESPN tanúsítványában. Ellenőrizze az eszköz dátumát és idejét.",
   "No team found.": "Nem található csapat.",
   "Type more of the name to narrow the list.": "Írjon be többet a névből a lista szűkítéséhez.",
   "Preferred subtitle 1": "Előnyben részesített felirat 1",
