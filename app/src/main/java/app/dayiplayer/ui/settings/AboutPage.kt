@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -152,20 +151,15 @@ private fun AboutHero() {
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.Background))
         // Who made it.
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.size(48.dp).background(Tokens.BrandGradient, CircleShape), contentAlignment = Alignment.Center) {
-                Text("AK", style = TextStyle(color = Tokens.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold))
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(tf("Made by %s", AUTHOR_NAME), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
-                Text("github.com/$AUTHOR_GITHUB", style = TextStyle(color = Tokens.Cyan, fontSize = 14.sp, fontWeight = FontWeight.Medium))
-                // Google Play builds update only through Play.
-                Text(
-                    if (BuildConfig.PLAY) tf("Source code: %s", PROJECT_URL) else tf("Source code and updates: %s", PROJECT_URL),
-                    style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
-                )
-                if (LocalFormFactor.current != FormFactor.TV) Caption("Telegram: t.me/firetvturk")
-            }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(tf("Made by %s", AUTHOR_NAME), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+            Text("github.com/$AUTHOR_GITHUB", style = TextStyle(color = Tokens.Cyan, fontSize = 14.sp, fontWeight = FontWeight.Medium))
+            // Google Play builds update only through Play.
+            Text(
+                if (BuildConfig.PLAY) tf("Source code: %s", PROJECT_URL) else tf("Source code and updates: %s", PROJECT_URL),
+                style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
+            )
+            if (LocalFormFactor.current != FormFactor.TV) Caption("Telegram: t.me/firetvturk")
         }
         // TV: OK on the line shows the channel's QR code (Fire TV has no browser).
         if (LocalFormFactor.current == FormFactor.TV) {
