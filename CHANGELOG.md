@@ -3,7 +3,7 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.82 — 2026-12-24
 
 ### New
 - **Sound and subtitles remembered**: the track you pick on a channel is picked again the next time you watch it.
@@ -56,7 +56,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## 0.9.80 — 2026-12-23
 
 ### Added
-- **Swipe for channels and groups while watching** (phones and tablets): swipe to the right over the full-screen video for the channel list, as Left does on a TV remote, and once more for the groups. Swipe back to close them.
 - **Hide the sections you don't use**: Settings › Appearance › Menus and groups now has one list for Home, Sports, Radar, Radio, Movies & Series and Recordings. What you turn off leaves the TV's side menu, the menu at the bottom on phones and tablets, and the options over the picture. With Home off, Dayı Player no longer starts on it either. Nothing is deleted: recordings are still made, and Settings › Recording and downloads still opens them.
 
 ### Fixed
