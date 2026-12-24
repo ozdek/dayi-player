@@ -138,7 +138,13 @@ class StandingsDialogTest {
         show(FormFactor.TV)
         waitFor { exists("sports_standings") }
         shot("tv-sports")
-        rule.onNodeWithTag("sports_standings").performClick()
+        // There by remote, as a viewer goes. A click without a key press let a late scores board (it takes the first
+        // focus only until a key is pressed) pull the focus off the button after Back.
+        waitFor { focused("sports_day_today") }
+        press(Key.DirectionDown)
+        press(Key.DirectionDown)
+        waitFor { focused("sports_standings") }
+        press(Key.DirectionCenter)
         // The followed team's league is the one opened.
         waitFor { exists("standings_row_1") && focused("standings_league_soccer/tur.1") }
         shot("tv-standings")
