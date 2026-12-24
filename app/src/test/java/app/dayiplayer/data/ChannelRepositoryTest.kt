@@ -455,6 +455,22 @@ class ChannelRepositoryTest {
         org.junit.Assert.assertNull(repo.sportsPeek(pid))
     }
 
+    /** A guide without categories (Xtream's usually): the channel's name, else its group, says the kind. */
+    @Test
+    fun radarTakesTheKindFromTheChannelWhereTheGuideNamesNone() = runBlocking {
+        val (pid, src) = sportsPlaylist()
+        db.channels().insertAll(
+            listOf(
+                sportsChannel(pid, "TRT Haber", "$src:a", group = "Ulusal", sort = 1),
+                sportsChannel(pid, "TLC", "$src:b", group = "TR | BELGESEL", sort = 2),
+            ),
+        )
+        db.epg().insertProgrammes(listOf(game("$src:a", "Bulletin", start = at - 60_000L), game("$src:b", "Wild", start = at - 60_000L)))
+        val all = sports.radar(pid)
+        assertEquals(listOf("Bulletin"), all.of(app.dayiplayer.core.match.ProgrammeKind.NEWS).started.map { it.programme.title })
+        assertEquals(listOf("Wild"), all.of(app.dayiplayer.core.match.ProgrammeKind.DOCUMENTARIES).started.map { it.programme.title })
+    }
+
     /** GitHub #77 Radar: what started in the last half hour and what starts in the next two, of one kind or all. */
     @Test
     fun radarListsWhatJustStartedAndWhatStartsSoonByKind() = runBlocking {

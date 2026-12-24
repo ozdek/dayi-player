@@ -31,4 +31,30 @@ class ProgrammeKindsTest {
         assertEquals("one programme can be two kinds", setOf(KIDS, MOVIES), kinds("Animation", "Movie"))
         assertEquals(emptySet<ProgrammeKind>(), kinds("Drama"))
     }
+
+    @Test
+    fun turkishCategoriesAreRecognised() {
+        assertEquals(setOf(ProgrammeKind.SERIES), kinds("Yerli Dizi"))
+        assertEquals(setOf(ProgrammeKind.SERIES), kinds("DİZİLER"))
+        assertEquals(setOf(ProgrammeKind.NEWS), kinds("Haberler"))
+        assertEquals(setOf(ProgrammeKind.DOCUMENTARIES), kinds("BELGESEL"))
+        assertEquals(setOf(ProgrammeKind.KIDS), kinds("Çocuk"))
+        assertEquals(setOf(ProgrammeKind.KIDS), kinds("Çizgi Film"))
+        assertEquals(setOf(ProgrammeKind.MOVIES), kinds("Yabancı Sinema"))
+        assertEquals(setOf(ProgrammeKind.SPORTS), kinds("Spor"))
+    }
+
+    @Test
+    fun withoutACategoryTheChannelThenItsGroupSayTheKind() {
+        fun on(channel: String, group: String? = null, vararg categories: String) = ProgrammeKinds.of(categories.toList(), false, channel, group)
+        assertEquals(setOf(ProgrammeKind.NEWS), on("Habertürk HD"))
+        assertEquals(setOf(ProgrammeKind.DOCUMENTARIES), on("TRT 2", "TR | BELGESEL"))
+        assertEquals(setOf(ProgrammeKind.KIDS), on("Sinema Çocuk"))
+        assertEquals(setOf(ProgrammeKind.KIDS), on("Kids Movies"))
+        assertEquals(setOf(ProgrammeKind.MOVIES), on("beIN Movies", "TR | SPOR"))
+        assertEquals(setOf(ProgrammeKind.SPORTS), on("beIN Sports 1"))
+        assertEquals(emptySet<ProgrammeKind>(), on("Filmon TV", "IT | Serie A"))
+        assertEquals("the guide's own category comes first", setOf(ProgrammeKind.NEWS), on("A Spor", null, "Haber"))
+        assertEquals(setOf(ProgrammeKind.SPORTS), on("A Spor", null, "Magazin"))
+    }
 }
