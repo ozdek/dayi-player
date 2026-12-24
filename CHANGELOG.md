@@ -3,9 +3,12 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## 0.9.82.3 — 2026-12-24
+## Unreleased
 
 - **League tables in Sports.** A **Standings** button on the Sports screen (TV, phone and tablet) shows the tables of your leagues and of your teams' leagues, with your teams picked out. Needs scores turned on (Settings → Sports). With spoiler-free scores on, the table is shown only when you ask. The table inside Game details is still there.
+
+## 0.9.82.3 — 2026-12-24
+
 - **Radar's kinds fill up.** Turkish guide words (Dizi, Haber, Belgesel, Çocuk, Sinema) are understood, and where the guide gives no category, the channel's name or group says the kind. An empty kind now says so, instead of reading like an empty guide.
 - **Connections from the provider's panel**: when your provider has a web panel that lists your devices, the connection count on the playlist's card includes streams open on your other devices. Dayı Player signs in to that panel with the playlist's own username and password.
 
