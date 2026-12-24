@@ -343,6 +343,7 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
     val scope = rememberCoroutineScope()
     var channels by remember(p.id) { mutableStateOf<Int?>(null) }
     var account by remember(p.id) { mutableStateOf<XtreamAccount?>(null) }
+    var panelCount by remember(p.id) { mutableStateOf<Int?>(null) }
     var syncing by remember(p.id) { mutableStateOf(false) }
     var namesEditor by remember(p.id) { mutableStateOf(false) }
     // Choose countries (an imd-tv idea, 0.7.4): offered when the groups name two countries or more.
@@ -377,6 +378,7 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
             while (true) {
                 // A panel that didn't answer leaves the last answer on screen.
                 graph.playlists.xtreamAccount(p.id)?.let { account = it }
+                graph.playlists.panelConnections(p.id)?.let { panelCount = it }
                 kotlinx.coroutines.delay(ACCOUNT_REFRESH_MS)
             }
         }
@@ -420,7 +422,7 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
                     val days = ((exp - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0)
                     InfoChip(Icons.Rounded.Event, tf("Expires %s", DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(exp))) + "  ·  $days d", if (days < 7) Tokens.Danger else Tokens.TextSecondary)
                 }
-                a.maxConnections?.let { InfoChip(Icons.Rounded.Devices, "${connectionsInUse(a.activeConnections, ownStreams)}/$it") }
+                a.maxConnections?.let { InfoChip(Icons.Rounded.Devices, "${connectionsInUse(listOfNotNull(a.activeConnections, panelCount).maxOrNull(), ownStreams)}/$it") }
             }
         }
         p.lastError?.let { Text(it, style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize)) }
