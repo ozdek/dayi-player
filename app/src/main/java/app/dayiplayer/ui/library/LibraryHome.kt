@@ -14,6 +14,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.focusRestorer
@@ -29,7 +30,6 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.InputMode
@@ -376,8 +376,8 @@ internal fun LibraryDrawer(
             onRight = { runCatching { first.requestFocus() } },
         )
         Column(
-            // On a phone a strip of the page stays beside it, to tap.
-            Modifier.fillMaxHeight().then(if (menu) Modifier.width(360.dp) else Modifier.fillMaxWidth(0.85f).widthIn(max = 360.dp)).background(Tokens.Surface)
+            // On a narrow screen a strip of the page stays beside it, to tap.
+            Modifier.fillMaxHeight().width(if (menu) 360.dp else minOf(360, LocalConfiguration.current.screenWidthDp * 85 / 100).dp).background(Tokens.Surface)
                 .pointerInput(Unit) { detectTapGestures { } } // between the entries: stays open
                 .padding(horizontal = 16.dp, vertical = Tokens.SafeMargin)
                 // Left goes to the menu; Right (or Back) closes; focus stays in here otherwise.

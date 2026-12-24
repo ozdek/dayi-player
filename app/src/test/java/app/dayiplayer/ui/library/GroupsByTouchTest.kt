@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -143,6 +144,21 @@ class GroupsByTouchTest {
         val open = nav.current as Screen.LibraryAll
         assertFalse(open.series)
         assertEquals("Thriller", open.genre)
+    }
+
+    @Test
+    fun allClearsTheChosenGenre() {
+        show(group = "Action")
+        runBlocking(Dispatchers.IO) {
+            val pid = graph.db.playlists().all().single().id
+            graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
+        }
+        fun titled(title: String) = rule.onAllNodesWithText(title, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        rule.waitUntil(10_000) { exists("library_genre_Thriller") && titled("Action film 2") }
+        rule.onNodeWithTag("library_genre_Thriller").performClick()
+        rule.waitUntil(10_000) { titled("Action film 1") && !titled("Action film 2") }
+        rule.onNodeWithTag("library_cat_all").performClick()
+        rule.waitUntil(10_000) { titled("Action film 2") }
     }
 
     @Test

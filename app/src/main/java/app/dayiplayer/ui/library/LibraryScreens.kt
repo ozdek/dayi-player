@@ -127,7 +127,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                     item(key = "sort") { Chip(tf("Sort: %s", sortNames[sort]), sort != VodSort.PROVIDER, "library_sort") { sort = (sort + 1) % sortNames.size } }
                     item(key = "all") {
                         Chip(t("All"), everything && sort != VodSort.NEWEST, "library_cat_all", Modifier.focusRequester(first)) {
-                            everything = true; chosen = null; if (sort == VodSort.NEWEST) sort = VodSort.PROVIDER
+                            everything = true; chosen = null; genre = null; if (sort == VodSort.NEWEST) sort = VodSort.PROVIDER
                         }
                     }
                     item(key = "manage") { Chip(t("Manage groups"), false, "library_manage_groups") { nav.push(Screen.ManageLibraryGroups(pid, series)) } }
