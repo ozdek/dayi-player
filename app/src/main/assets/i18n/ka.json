@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "სასურველი აუდიო 3",
   "Preferred audio %d": "სასურველი აუდიო %d",
   "All audio tracks (%d)": "ყველა აუდიო (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ფილმებსა და სერიალებში ჩანს მხოლოდ ამ ენების აუდიო, დანარჩენი „ყველა აუდიოშია“."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ფილმებსა და სერიალებში ჩანს მხოლოდ ამ ენების აუდიო, დანარჩენი „ყველა აუდიოშია“.",
+"Standings": "სატურნირო ცხრილი",
+"Team": "გუნდი",
+"Pld": "თ",
+"W": "მ",
+"D": "ფ",
+"L": "წ",
+"Pts": "ქ",
+"Show table": "ცხრილის ჩვენება",
+"Scores are hidden, and the table tells them.": "ანგარიშები დამალულია, ცხრილი კი მათ ამხელს.",
+"The table couldn't be loaded.": "ცხრილი ვერ ჩაიტვირთა.",
+"This competition has no table right now.": "ამ შეჯიბრს ახლა ცხრილი არ აქვს."
 }

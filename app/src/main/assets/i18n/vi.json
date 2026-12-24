@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "Âm thanh ưu tiên 3",
   "Preferred audio %d": "Âm thanh ưu tiên %d",
   "All audio tracks (%d)": "Tất cả âm thanh (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Phim và phim bộ chỉ liệt kê âm thanh bằng các ngôn ngữ này, phần còn lại nằm trong “Tất cả âm thanh”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Phim và phim bộ chỉ liệt kê âm thanh bằng các ngôn ngữ này, phần còn lại nằm trong “Tất cả âm thanh”.",
+"Standings": "Bảng xếp hạng",
+"Team": "Đội",
+"Pld": "Tr",
+"W": "T",
+"D": "H",
+"L": "B",
+"Pts": "Đ",
+"Show table": "Hiện bảng",
+"Scores are hidden, and the table tells them.": "Tỷ số đang ẩn, còn bảng xếp hạng sẽ tiết lộ.",
+"The table couldn't be loaded.": "Không tải được bảng xếp hạng.",
+"This competition has no table right now.": "Giải này hiện chưa có bảng xếp hạng."
 }

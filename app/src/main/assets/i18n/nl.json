@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "Voorkeursaudio 3",
   "Preferred audio %d": "Voorkeursaudio %d",
   "All audio tracks (%d)": "Alle audiosporen (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Bij films en series staat alleen het geluid in deze talen in de lijst, de rest staat onder ‘Alle audiosporen’."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Bij films en series staat alleen het geluid in deze talen in de lijst, de rest staat onder ‘Alle audiosporen’.",
+"Standings": "Stand",
+"Team": "Team",
+"Pld": "G",
+"W": "W",
+"D": "GL",
+"L": "V",
+"Pts": "Ptn",
+"Show table": "Stand tonen",
+"Scores are hidden, and the table tells them.": "Uitslagen zijn verborgen en de stand verraadt ze.",
+"The table couldn't be loaded.": "De stand kon niet worden geladen.",
+"This competition has no table right now.": "Deze competitie heeft nu geen stand."
 }

@@ -1346,5 +1346,16 @@
   "Preferred audio 3": "Προτιμώμενος ήχος 3",
   "Preferred audio %d": "Προτιμώμενος ήχος %d",
   "All audio tracks (%d)": "Όλα τα κομμάτια ήχου (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Στις ταινίες και τις σειρές εμφανίζεται μόνο ο ήχος σε αυτές τις γλώσσες, τα υπόλοιπα βρίσκονται στο «Όλα τα κομμάτια ήχου»."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Στις ταινίες και τις σειρές εμφανίζεται μόνο ο ήχος σε αυτές τις γλώσσες, τα υπόλοιπα βρίσκονται στο «Όλα τα κομμάτια ήχου».",
+"Standings": "Βαθμολογία",
+"Team": "Ομάδα",
+"Pld": "Αγ",
+"W": "Ν",
+"D": "Ι",
+"L": "Η",
+"Pts": "Β",
+"Show table": "Εμφάνιση πίνακα",
+"Scores are hidden, and the table tells them.": "Τα σκορ είναι κρυμμένα και ο πίνακας τα αποκαλύπτει.",
+"The table couldn't be loaded.": "Δεν ήταν δυνατή η φόρτωση του πίνακα.",
+"This competition has no table right now.": "Αυτή η διοργάνωση δεν έχει πίνακα τώρα."
 }
