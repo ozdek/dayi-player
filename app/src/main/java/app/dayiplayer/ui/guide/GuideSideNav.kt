@@ -496,9 +496,9 @@ fun NavRail(
             .testTag("guide_rail"),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Row(Modifier.padding(start = 6.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            // The logo layer of the adaptive icon (as on the welcome screen); the Play build's resources give TVphile's.
-            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.dayiplayer.R.mipmap.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(40.dp))
+        Row(Modifier.padding(start = 2.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // The round badge with nothing around it (as on the welcome screen); the Play build's resources give TVphile's mark.
+            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(48.dp))
             Text(t("Dayı Player"), maxLines = 1, style = TextStyle(color = Tokens.Text, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp))
         }
         // Scrolls when the entries outgrow a short screen: Settings at the bottom was pushed out of sight (a column without

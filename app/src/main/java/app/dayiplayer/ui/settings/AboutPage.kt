@@ -137,7 +137,7 @@ private fun AboutHero() {
     Column(Modifier.fillMaxWidth().bringIntoViewRequester(whole).onFocusChanged { if (it.hasFocus) scope.launch { kotlinx.coroutines.delay(60); whole.bringIntoView() } }.background(Tokens.Cell, AboutPanel).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // The logo layer of the adaptive icon (as on the welcome screen); the Play build's resources give TVphile's.
-            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.dayiplayer.R.mipmap.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(84.dp))
+            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(84.dp))
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(app.dayiplayer.APP_NAME, style = TextStyle(color = Tokens.Text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp))

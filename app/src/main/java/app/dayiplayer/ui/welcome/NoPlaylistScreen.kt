@@ -50,7 +50,7 @@ fun NoPlaylistScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Image(painterResource(R.mipmap.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(88.dp))
+        Image(painterResource(R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(88.dp))
         Spacer(Modifier.height(12.dp))
         Text(t("No playlist yet"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
         Spacer(Modifier.height(8.dp))

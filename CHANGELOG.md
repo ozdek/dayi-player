@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Bigger, round logo**: the Dayı Player logo in the menu, on the welcome and "No playlist yet" screens and in About has no dark square behind it any more, so the badge itself shows much bigger and sharper.
+
 ### Fixed
 - **Radar and other sections on phones and tablets**: the menu at the bottom now has Radar, Sports, Recordings and Ask Dayı Player, like the TV's menu (Radar needs a TV guide, the assistant has to be turned on). Swipe the menu sideways to reach the rest. It also follows your own menu order and the choice to keep Movies & Series together, and kids profiles no longer see Movies there.
 
