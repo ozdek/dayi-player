@@ -42,4 +42,12 @@ class StandingsTest {
     fun aCompetitionWithoutATableHasNoGroups() {
         assertEquals(emptyList<Standings.Group>(), Standings.parse("""{"name":"Cup"}""").groups)
     }
+
+    @Test
+    fun turkishClubsAreSpelledProperlyAndKeepTheirBadge() {
+        val row = Standings.parse(
+            """{"standings":{"entries":[{"team":{"id":"1895","displayName":"Besiktas","logos":[{"href":"https://example.com/1895.png"}]},"stats":[]}]}}""",
+        ).groups.single().rows.single()
+        assertEquals("Beşiktaş" to "https://example.com/1895.png", row.team to row.logo)
+    }
 }
