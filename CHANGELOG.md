@@ -5,6 +5,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+- **Goal alerts, fixed and testable.** Settings > Content > Sports has a new "Show a test goal alert" button. When two of your teams' games have a goal in the same minute, both are now shown, and with "Hide scores" on the alert says there was a goal without telling the score.
 - **Radar's kinds fill up.** Turkish guide words (Dizi, Haber, Belgesel, Çocuk, Sinema) are understood, and where the guide gives no category, the channel's name or group says the kind. An empty kind now says so, instead of reading like an empty guide.
 - **Connections from the provider's panel**: when your provider has a web panel that lists your devices, the connection count on the playlist's card includes streams open on your other devices. Dayı Player signs in to that panel with the playlist's own username and password.
 

@@ -405,26 +405,11 @@ fun AppRoot() {
                 onStopOrDispose { job.cancel() }
             }
             // Goal alerts: while Dayi Player is open, a minute's look at the followed teams' live games.
-            var goal by remember { mutableStateOf<String?>(null) }
             androidx.lifecycle.compose.LifecycleStartEffect(Unit) {
-                val job = graph.appScope.launch {
-                    var lines: Map<String, String>? = null
-                    while (true) {
-                        val s = graph.settings.latest
-                        if (s.sportsScores && s.goalAlerts && s.sportsTeams.isNotEmpty()) {
-                            val mine = runCatching { graph.scores.board(null, app.dayiplayer.data.SportsDay.TODAY)?.mine?.map { it.game } }.getOrNull()
-                            if (mine != null) {
-                                lines?.let { before -> app.dayiplayer.core.sports.GoalAlerts.scored(before, mine).firstOrNull()?.let { goal = tf("Goal: %s", app.dayiplayer.core.sports.GoalAlerts.text(it)) } }
-                                lines = app.dayiplayer.core.sports.GoalAlerts.lines(mine)
-                            }
-                        } else lines = null
-                        kotlinx.coroutines.delay(60_000)
-                    }
-                }
+                val job = graph.appScope.launch { graph.goals.watch() }
                 onStopOrDispose { job.cancel() }
             }
-            LaunchedEffect(goal) { if (goal != null) { kotlinx.coroutines.delay(8_000); goal = null } }
-            goal?.let { app.dayiplayer.ui.player.Toast(it) }
+            app.dayiplayer.ui.components.GoalToast(graph.goals)
             if (app.dayiplayer.ui.components.UpdatePrompt.telegramInvite && app.dayiplayer.ui.components.UpdatePrompt.release == null) {
                 app.dayiplayer.ui.components.TelegramInviteDialog { app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = false }
             }

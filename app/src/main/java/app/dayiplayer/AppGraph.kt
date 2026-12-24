@@ -77,6 +77,7 @@ class AppGraph(context: Context) {
 
     /** Scores and fixtures from ESPN, only once the viewer turns them on (Settings → Sports). */
     val scores: app.dayiplayer.data.SportsScores by lazy { app.dayiplayer.data.SportsScores(db, http, settings, guideVersion = { channels.guideVersion().first() }) }
+    val goals: app.dayiplayer.data.GoalWatch by lazy { app.dayiplayer.data.GoalWatch(settings, scores) }
 
     /** Stalker portals; their channels' links are made at play time, on the player's loading thread. */
     val stalker: app.dayiplayer.data.stalker.StalkerPortal by lazy { app.dayiplayer.data.stalker.StalkerPortal(http) }

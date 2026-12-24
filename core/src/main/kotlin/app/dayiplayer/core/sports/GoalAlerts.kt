@@ -17,9 +17,10 @@ object GoalAlerts {
         g.state == GameState.LIVE && goalSport(g.league) && total(line(g)) > total(was)
     }
 
-    /** "Arsenal 2–1 Chelsea (67')". */
-    fun text(g: Game): String =
-        "${g.home?.name.orEmpty()} ${g.home?.score.orEmpty()}–${g.away?.score.orEmpty()} ${g.away?.name.orEmpty()}" + (g.status?.let { " ($it)" } ?: "")
+    /** "Arsenal 2–1 Chelsea (67')"; with [hideScore] only "Arsenal – Chelsea", as a hidden score's card shows no clock either. */
+    fun text(g: Game, hideScore: Boolean = false): String =
+        if (hideScore) "${g.home?.name.orEmpty()} – ${g.away?.name.orEmpty()}"
+        else "${g.home?.name.orEmpty()} ${g.home?.score.orEmpty()}–${g.away?.score.orEmpty()} ${g.away?.name.orEmpty()}" + (g.status?.let { " ($it)" } ?: "")
 
     private fun line(g: Game) = "${g.home?.score.orEmpty()}-${g.away?.score.orEmpty()}"
 
