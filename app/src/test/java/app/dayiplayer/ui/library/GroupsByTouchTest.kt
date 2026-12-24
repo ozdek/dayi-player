@@ -7,7 +7,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -46,7 +55,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Movies & Series on phones and tablets: the groups open with a swipe to the right or the Groups button. SETTINGS_SHOTS saves pictures. */
+/** Movies & Series: the groups open with the Groups button on every screen, and with a swipe on phones and tablets. SETTINGS_SHOTS saves pictures. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w411dp-h891dp-port-xhdpi")
@@ -61,7 +70,7 @@ class GroupsByTouchTest {
     @After
     fun tearDown() { LibraryTab.pick(false); I18n.use(RuntimeEnvironment.getApplication(), "en") }
 
-    private fun show(device: FormFactor = FormFactor.PHONE, group: String? = null) {
+    private fun show(device: FormFactor = FormFactor.PHONE, group: String? = null, together: Boolean = false) {
         I18n.use(RuntimeEnvironment.getApplication(), language)
         runBlocking(Dispatchers.IO) {
             val pid = graph.db.playlists().insert(PlaylistEntity(name = "Example", type = PlaylistType.M3U_FILE))
@@ -69,7 +78,7 @@ class GroupsByTouchTest {
             graph.db.vod().upsertMoviesBlocking(
                 groups.flatMapIndexed { g, name -> List(12) { i -> MovieEntity(pid, g * 100L + i, "$name film ${i + 1}", name, null, null, "mp4", null, g * 100 + i, 1) } },
             )
-            graph.settings.update { it.copy(activePlaylistId = pid, language = language) }
+            graph.settings.update { it.copy(activePlaylistId = pid, language = language, libraryTogether = together) }
         }
         val s = runBlocking { graph.settings.settings.first() }
         rule.setContent {
@@ -210,6 +219,89 @@ class GroupsByTouchTest {
         rule.waitUntil(5_000) { exists("library_drawer_2") }
         assertTrue(exists("rail_settings"))
         shot("tablet-groups")
+    }
+
+    private val tv = "w960dp-h540dp-land-television-xhdpi"
+
+    private fun focus(tag: String) {
+        rule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.RequestFocus)
+        rule.waitForIdle()
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    private fun press(key: Key) {
+        rule.onNode(isFocused()).performKeyInput { pressKey(key) }
+        rule.waitForIdle()
+    }
+
+    private fun back() {
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+    }
+
+    private fun focused(tag: String) = runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isSuccess
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvShowsTheGenresAndAGroupsButton() {
+        // Films and series together: Groups then stands far from the genres below it.
+        show(FormFactor.TV, together = true)
+        runBlocking(Dispatchers.IO) {
+            val pid = graph.db.playlists().all().single().id
+            graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
+        }
+        rule.waitUntil(10_000) { exists("library_genre_Thriller") }
+        shot("tv-home")
+        focus("library_groups")
+        press(Key.DirectionCenter)
+        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        back()
+        assertFalse(exists("library_drawer"))
+        rule.waitUntil(5_000) { focused("library_groups") }
+        // Down reaches the genres, and OK opens one.
+        press(Key.DirectionDown)
+        assertTrue(focused("library_genre_Thriller"))
+        press(Key.DirectionCenter)
+        assertEquals("Thriller", (nav.current as Screen.LibraryAll).genre)
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvsGroupPageHasTheGroupsButton() {
+        show(FormFactor.TV, group = "Drama")
+        rule.waitUntil(5_000) { focused("library_item_0") } // where the remote starts
+        focus("library_groups")
+        press(Key.DirectionCenter)
+        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        shot("tv-group-page")
+        assertTrue(exists("rail_settings"))
+        back()
+        assertFalse(exists("library_drawer"))
+        rule.waitUntil(5_000) { focused("library_groups") }
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvsLeftInsideAGroupBringsTheGroupsBack() {
+        show(FormFactor.TV, group = "Drama")
+        rule.waitUntil(5_000) { focused("library_item_0") }
+        // Between posters Left only moves along; from the first one it opens the groups, on the group shown.
+        press(Key.DirectionRight)
+        press(Key.DirectionLeft)
+        assertTrue(focused("library_item_0"))
+        assertFalse(exists("library_drawer"))
+        press(Key.DirectionLeft)
+        rule.waitUntil(5_000) { focused("library_drawer_2") }
+        back()
+        rule.waitUntil(5_000) { focused("library_item_0") }
+        press(Key.DirectionLeft)
+        rule.waitUntil(5_000) { focused("library_drawer_2") }
+        press(Key.DirectionDown)
+        press(Key.DirectionCenter)
+        assertFalse(exists("library_drawer"))
+        rule.waitUntil(10_000) { focused("library_item_0") && exists("library_cat_Family") }
+        press(Key.DirectionLeft)
+        rule.waitUntil(5_000) { focused("library_drawer_3") }
     }
 
     @Test
