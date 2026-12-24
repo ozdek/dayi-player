@@ -11,7 +11,7 @@ IPTV player for Android TV, phones and tablets: Kotlin, Compose for TV, media3. 
 - `player/`: `PlayerController.kt`, and the ExoPlayer engine in `Media3Engine.kt`.
 
 `core/`: parsers and rules without Android (M3U, XMLTV, Xtream, Stalker, sports). `sync-relay/`, `report-relay/`: Cloudflare Workers.
-Source sets: `lite` is the released build. `vlc`, `legacy` and `fdroid` are no longer released, but their code stays (CI still builds `vlc`).
+Source sets: `lite` is the released build. `vlc`, `legacy` and `fdroid` are no longer released, but their code stays (CI does not build or test them).
 
 ## Read little
 
@@ -21,7 +21,7 @@ Search first, then read only the part you need. Never read these whole: `README.
 
 Needs JDK 17 and Android SDK 36.
 - One test class: `./gradlew :app:testLiteDebugUnitTest --tests '*SettingsHomeTest'`
-- What CI runs: `./gradlew :core:test :app:testVlcDebugUnitTest :app:testLiteDebugUnitTest`
+- What CI runs on a pull request: `./gradlew :core:test :app:testLiteDebugUnitTest` and the release lint. The release APK (R8) is built only on main.
 - Workers: `npm test` in their folder.
 - `androidTest` needs an emulator and is not in CI: compile it with `:app:compileLiteDebugAndroidTestKotlin` after changing something it uses.
 - As root, `RecordingWorkerTest`'s read-only-file test fails; that is the sandbox, not the code.
