@@ -1305,6 +1305,7 @@
 "Show Movies & Series": "Prikaži Filme in serije",
 "Collect film genres": "Zbiraj žanre filmov",
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Večina ponudnikov navede žanr le za vsak film posebej. Dayi Player jih počasi zahteva v ozadju, kar lahko pri velikem seznamu traja več ur. Žanri se na strani Filmi prikazujejo sproti.",
+"Deleting…": "Brisanje…",
 "Opening from the archive": "Odpiranje iz arhiva",
 "Watch from start": "Glej od začetka"
 }

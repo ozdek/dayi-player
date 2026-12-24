@@ -1305,6 +1305,7 @@
 "Show Movies & Series": "Rodyti Filmus ir serialus",
 "Collect film genres": "Rinkti filmų žanrus",
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Dauguma tiekėjų žanrą pateikia tik kiekvienam filmui atskirai. Dayi Player lėtai jų prašo fone; dideliam sąrašui tai gali užtrukti kelias valandas. Žanrai filmų puslapyje atsiranda, kai tik gaunami.",
+"Deleting…": "Trinama…",
 "Opening from the archive": "Atidaroma iš archyvo",
 "Watch from start": "Žiūrėti nuo pradžios"
 }

@@ -61,19 +61,41 @@ data class DriveCode(val deviceCode: String, val userCode: String, val url: Stri
 
 /**
  * Google sign-in for TVs (the device flow), with the viewer's own OAuth client (Settings → Sync; docs/API_KEYS.md):
- * only the app's own hidden Drive folder (drive.appdata).
+ * only the app's own hidden Drive folder (drive.appdata). Where Google refuses that for the TV sign-in ("invalid_scope",
+ * upstream #197), only the files this app made (drive.file), which still doesn't open the rest of the Drive.
  */
 class DriveAuth(
     private val http: OkHttpClient, private val clientId: String, private val clientSecret: String,
     private val oauthBase: String = "https://oauth2.googleapis.com",
 ) {
+    /** Whether the signed-in account only gave the files this app made (drive.file); known after [accessToken]. */
+    var filesOnly = false
+        private set
+
     suspend fun start(nowMs: Long = System.currentTimeMillis()): DriveCode {
-        val body = FormBody.Builder().add("client_id", clientId).add("scope", SCOPE).build()
-        val o = JSONObject(http.call(Request.Builder().url("$oauthBase/device/code").post(body).build()).text())
+        val o = try {
+            deviceCode(SCOPE)
+        } catch (e: IOException) {
+            if (e.message?.startsWith("invalid_scope") != true) throw e
+            deviceCode(FILE_SCOPE)
+        }
         return DriveCode(
             o.getString("device_code"), o.getString("user_code"), o.optString("verification_url", o.optString("verification_uri")),
             o.optInt("interval", 5), nowMs + o.optLong("expires_in", 1800) * 1000,
         )
+    }
+
+    /** Google's answer to a sign-in request, or an IOException with its own words for the refusal. */
+    private suspend fun deviceCode(scope: String): JSONObject {
+        val body = FormBody.Builder().add("client_id", clientId).add("scope", scope).build()
+        return http.call(Request.Builder().url("$oauthBase/device/code").post(body).build()).use { r ->
+            val json = runCatching { JSONObject(r.body?.string().orEmpty()) }.getOrDefault(JSONObject())
+            if (!r.isSuccessful) {
+                val why = listOf(json.optString("error"), json.optString("error_description")).filter { it.isNotEmpty() }
+                throw IOException(why.joinToString(": ").ifEmpty { "HTTP ${r.code}" })
+            }
+            json
+        }
     }
 
     /** The refresh token once the viewer agreed; null while they haven't yet. Throws when they refused or the code expired. */
@@ -93,15 +115,17 @@ class DriveAuth(
         val body = FormBody.Builder().add("client_id", clientId).add("client_secret", clientSecret)
             .add("refresh_token", refreshToken).add("grant_type", "refresh_token").build()
         val o = JSONObject(http.call(Request.Builder().url("$oauthBase/token").post(body).build()).text())
+        o.optString("scope").let { if (it.isNotEmpty()) filesOnly = FILE_SCOPE in it && SCOPE !in it }
         return o.getString("access_token") to System.currentTimeMillis() + o.optLong("expires_in", 3600) * 1000
     }
 
     companion object {
         const val SCOPE = "https://www.googleapis.com/auth/drive.appdata"
+        const val FILE_SCOPE = "https://www.googleapis.com/auth/drive.file"
     }
 }
 
-/** The viewer's own Google Drive: one file in the app's hidden folder, which only this app sees. */
+/** The viewer's own Google Drive: one file in the app's hidden folder, or (drive.file) in a "Dayi Player" folder it made. */
 class DriveStore(
     private val http: OkHttpClient, private val auth: DriveAuth, private val refreshToken: String,
     private val driveBase: String = "https://www.googleapis.com",
@@ -114,11 +138,25 @@ class DriveStore(
         return "Bearer ${t.first}"
     }
 
-    private suspend fun fileId(): String? {
-        val q = "name='$SYNC_FILE'"
-        val url = "$driveBase/drive/v3/files?spaces=appDataFolder&fields=files(id)&q=" + java.net.URLEncoder.encode(q, "UTF-8")
+    private suspend fun find(q: String, spaces: String = "drive"): String? {
+        val url = "$driveBase/drive/v3/files?spaces=$spaces&fields=files(id)&q=" + java.net.URLEncoder.encode(q, "UTF-8")
         val files = JSONObject(http.call(Request.Builder().url(url).header("Authorization", bearer()).build()).text()).optJSONArray("files")
         return files?.takeIf { it.length() > 0 }?.getJSONObject(0)?.getString("id")
+    }
+
+    private suspend fun folderId(create: Boolean): String? {
+        find("name='$FOLDER' and mimeType='$FOLDER_TYPE' and trashed=false")?.let { return it }
+        if (!create) return null
+        val meta = JSONObject().put("name", FOLDER).put("mimeType", FOLDER_TYPE).toString()
+        val request = Request.Builder().url("$driveBase/drive/v3/files?fields=id").post(meta.toRequestBody(JSON_TYPE))
+        return JSONObject(http.call(request.header("Authorization", bearer()).build()).text()).getString("id")
+    }
+
+    private suspend fun fileId(): String? {
+        bearer() // which of the two places this sign-in may use
+        if (!auth.filesOnly) return find("name='$SYNC_FILE'", "appDataFolder")
+        val folder = folderId(create = false) ?: return null
+        return find("name='$SYNC_FILE' and '$folder' in parents and trashed=false")
     }
 
     override suspend fun read(): String? {
@@ -129,7 +167,8 @@ class DriveStore(
     override suspend fun write(json: String) {
         val id = fileId()
         val request = if (id == null) {
-            val meta = JSONObject().put("name", SYNC_FILE).put("parents", org.json.JSONArray().put("appDataFolder")).toString()
+            val parent = if (auth.filesOnly) folderId(create = true) else "appDataFolder"
+            val meta = JSONObject().put("name", SYNC_FILE).put("parents", org.json.JSONArray().put(parent)).toString()
             val body = MultipartBody.Builder().setType("multipart/related".toMediaType())
                 .addPart(meta.toRequestBody(JSON_TYPE)).addPart(json.toRequestBody(JSON_TYPE)).build()
             Request.Builder().url("$driveBase/upload/drive/v3/files?uploadType=multipart").post(body)
@@ -137,6 +176,11 @@ class DriveStore(
             Request.Builder().url("$driveBase/upload/drive/v3/files/$id?uploadType=media").patch(json.toRequestBody(JSON_TYPE))
         }
         http.call(request.header("Authorization", bearer()).build()).text()
+    }
+
+    private companion object {
+        const val FOLDER = "Dayi Player"
+        const val FOLDER_TYPE = "application/vnd.google-apps.folder"
     }
 }
 

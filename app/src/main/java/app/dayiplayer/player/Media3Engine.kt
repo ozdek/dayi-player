@@ -371,6 +371,7 @@ class Media3Engine(
             _state.update { it.copy(tracksVersion = it.tracksVersion + 1) }
             if (!audioChecked && restoreAudio()) Unit else if (settings.preferSurround && !surroundChecked) preferSurround(tracks)
             if (!subtitlesChecked && !restoreSubtitles()) englishChannelSubtitles(tracks)
+            keepPicks()
             if (!tracks.isEmpty) describeTracks(tracks).takeIf { it != tracksNoted }?.let { tracksNoted = it; app.dayiplayer.data.EventLog.note("Player", "Tracks: $it") }
             // Raima (TOX3, reports #152 #153): HD channels played without sound, no audio track at all. Their HLS playlist names only
             // the video codec, and Media3's quick start believes it. Once per link: start again, reading the stream itself.
@@ -501,7 +502,13 @@ class Media3Engine(
             .setEnableDecoderFallback(true)
             // FFmpeg audio only when the device has no decoder for the track (AC3/DTS on many TV chips).
             .setExtensionRendererMode(if (s.preferSoftwareAudio || softwareAudio) DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER else DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
-        if (s.preferSoftwareDecoder || softwareVideo) renderers.setMediaCodecSelector(SOFTWARE_FIRST)
+        val decoders = if (s.preferSoftwareDecoder || softwareVideo) SOFTWARE_FIRST else MediaCodecSelector.DEFAULT
+        // Samsung phones: their own MP2 decoder never starts the sound of some Full HD channels, so the picture waited for
+        // good (upstream reports 327, 336). FFmpeg plays MP2 there.
+        renderers.setMediaCodecSelector { mimeType, secure, tunneling ->
+            val all = decoders.getDecoderInfos(mimeType, secure, tunneling)
+            if (mimeType == MimeTypes.AUDIO_MPEG_L2 && FFMPEG_MP2) all.filterNot { it.name.startsWith(SAMSUNG_CODEC) } else all
+        }
 
         val preset = s.bufferPreset
         val loadControl = DefaultLoadControl.Builder()
@@ -1370,15 +1377,33 @@ class Media3Engine(
     private val audioPicks = HashMap<String, TextPick>()
     private var audioChecked = false
 
+    /**
+     * A live stream lists its tracks anew now and then (a new period), and Media3 drops a choice made on the old list: the
+     * subtitles picked went back seconds later (upstream report 410). Once the channel's pick was put back, it is put back
+     * again on a new list that lost it. Not the sound with tunnelling on, where a sound change restarts the stream.
+     */
+    private fun keepPicks() {
+        val key = request?.channelKey ?: return
+        if (subtitlesChecked) textPicks[key]?.let { pick -> matchPick(pick, options(C.TRACK_TYPE_TEXT))?.takeIf { !it.selected }?.let(::applyText) }
+        if (audioChecked && !settings.useTunneling) audioPicks[key]?.let { pick ->
+            matchPick(pick, options(C.TRACK_TYPE_AUDIO))?.takeIf { !it.selected }?.let(::applyAudio)
+        }
+    }
+
+    /** The track a pick stands for: the same format, else the same language and name, else the same language. */
+    private fun matchPick(pick: TextPick, options: List<TrackOption>): TrackOption? =
+        options.firstOrNull { pick.formatKey.isNotEmpty() && it.formatKey == pick.formatKey }
+            ?: options.firstOrNull { it.language == pick.language && it.label == pick.label }
+            // A language-less pick (closed captions) waits for its own track, not another undetermined one listed first.
+            ?: options.firstOrNull { pick.language != null && it.language == pick.language }
+
     /** The channel's own sound choice, if it has one; false lets the defaults (surround first, language) decide. */
     private fun restoreAudio(): Boolean {
         val pick = request?.channelKey?.let { audioPicks[it] } ?: return false
         val options = options(C.TRACK_TYPE_AUDIO)
         if (options.isEmpty()) return true // its tracks aren't listed yet: again when they are
         audioChecked = true
-        val match = options.firstOrNull { pick.formatKey.isNotEmpty() && it.formatKey == pick.formatKey }
-            ?: options.firstOrNull { it.language == pick.language && it.label == pick.label }
-            ?: options.firstOrNull { it.language == pick.language }
+        val match = matchPick(pick, options)
         if (match != null && !match.selected) applyAudio(match)
         return true
     }
@@ -1424,13 +1449,7 @@ class Media3Engine(
         }
         // Its tracks may be listed a moment after the video's (a TS stream starts with a synthetic CC
         // track): wait for the picked one instead of giving up on the first list that has any text.
-        val options = options(C.TRACK_TYPE_TEXT)
-        val match = options.firstOrNull { pick.formatKey.isNotEmpty() && it.formatKey == pick.formatKey }
-            ?: options.firstOrNull { it.language == pick.language && it.label == pick.label }
-            // A language-less pick (closed captions) must wait for its own track, not grab another
-            // undetermined track that happened to be listed first.
-            ?: options.firstOrNull { pick.language != null && it.language == pick.language }
-            ?: return true
+        val match = matchPick(pick, options(C.TRACK_TYPE_TEXT)) ?: return true
         subtitlesChecked = true
         applyText(match)
         return true
@@ -1531,6 +1550,11 @@ class Media3Engine(
         private val EXTRACTORS_COMPAT = DefaultExtractorsFactory()
             .setConstantBitrateSeekingEnabled(true)
             .setTsSubtitleFormats(TS_SUBTITLES)
+
+        private const val SAMSUNG_CODEC = "c2.sec."
+        private val FFMPEG_MP2: Boolean by lazy {
+            runCatching { androidx.media3.decoder.ffmpeg.FfmpegLibrary.supportsFormat(MimeTypes.AUDIO_MPEG_L2) }.getOrDefault(false)
+        }
 
         private val SOFTWARE_FIRST = MediaCodecSelector { mimeType, secure, tunneling ->
             MediaCodecUtil.getDecoderInfos(mimeType, secure, tunneling).sortedBy { it.hardwareAccelerated }
