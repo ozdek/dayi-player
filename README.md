@@ -179,12 +179,14 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Kayıt**: izlediğiniz kanal veya TV rehberinden programlar, cihaza veya **USB sürücüye**, seçtiğiniz dakika kadar erken başlayıp geç bitirerek
 - **Kelimeyle kaydet**: adında yazdığınız kelimeler geçen her program, TV rehberinizdeki hangi kanalda olursa olsun, kendiliğinden kaydedilir
 - **HD, FHD ve 4K kopyaları tek kanal** (varsayılan kapalı): grubundaki tek satır en iyisini oynatır, diğerleri **Kaynaklar**'da kalır
+- **Diğer listelerinizdeki aynı kanal**, oynatıcıda **Kaynaklar** altında çıkar
 - **Canlı TV'yi geri sar** (varsayılan kapalı): Dayı Player son 15 dakika ile 2 saati cihazda tutar
 - **Profiller** (varsayılan kapalı): her kişinin kendi favorileri, son kanalları, İzlemeye devam, Listem ve takımları, ve yalnızca seçtiğiniz grupları gösteren ve çıkmak için PIN gerektiren **çocuk profili**
 - **Çoklu görünüm**: aynı anda **dört kanala** kadar, dört eşit resim veya **bir büyük üç küçük** olarak (*Ana resim yap* yer değiştirir); seçili olanın sesi açık; hesabınızın izin verdiğinden fazla yayın olmaz
 - **Ebeveyn kontrolü**: seçili kanallar, gruplar ve Ayarlar için PIN; bir süre açık kal veya her seferinde sor, beş yanlış PIN'den sonra bekleme ve unutulan PIN için **kurtarma kelimesi**
+- **Yaş sınırına göre PIN**: 12+, 16+ veya 18+ film ve diziler ebeveyn PIN'i ister (yaş sınırları TMDB'den gelir, kendi anahtarınızı gerektirir)
 - **Hatırlatıcılar** (1–15 dakika önce, geri sayımla; Ayarlar'da listelenir); **arama** sonraki programları, arşivi, filmleri ve dizileri bulur, son aramalarınızı ve izlediğiniz programları tutar (yayın tekrarından tekrar oynatın), cihazın dinleyebildiği yerde **sesli arama** düğmesiyle
-- **TV rehberi zaman farkı** (yanlış saat dilimindeki rehberler için)
+- **TV rehberi zaman farkı** (yanlış saat dilimindeki rehberler için), 5 dakikalık adımlara kadar
 - **DRM kanalları**: `#KODIPROP` satırlarından Widevine, ClearKey ve PlayReady (sağlayıcının lisans sunucusu veya oynatma listenizdeki anahtarlar) ve **DASH (.mpd)** yayınları
 
 ### 📱 Telefon ve tabletler
@@ -208,6 +210,8 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Arabellek boyutu** (küçük → çok büyük), yazılım video ve ses kod çözücüleri, tünellenmiş oynatma, yenileme hızı eşleştirme, **ses geçişi** anahtarı ve çok noktaya yayın kanalları için **UDP proxy** (udpxy)
 - **Canlı TV'yi duraklatın**, sonra *Canlıya dön*
 - **Ses parçaları**, "tüm kanallar için bu dili kullan", **surround** tercihi
+- Kanalda seçtiğiniz ses ve altyazı **kanal başına hatırlanır**; bazı HLS kanallarda eksik kalan ses parçaları için ayar
+- **Ses yükseltme** ve **Gece modu**: kısık kanalları yükseltir; gece izlerken yüksek sesleri yumuşatıp konuşmaları öne çıkarır
 - **Altyazılar**: kanal başına veya tüm kanallar için, TV'nin altyazı stilini takip et, taşıyan kanallarda **kapalı altyazılar (CC)**; **İngilizce kanallar varsayılan altyazılı**, Hintçe ve diğer kanallar değil (değiştirilebilir)
 - **Altyazı boyutu, konumu ve arka planı** (Ayarlar → Altyazılar); görüntü olarak gelen (DVB) altyazıları görüntüyle eşitleme (beta, Ayarlar → Gelişmiş)
 - **Ses senkronizasyonu** (−500 ile +500 ms), kanal başına veya tümü için
@@ -560,6 +564,7 @@ Every feature is free. There is no premium version, no account, no activation an
   early and ending late by the minutes you choose
 - **Record by keyword**: every programme with your words in its title is recorded, on any channel in your TV guide
 - **HD, FHD and 4K copies as one channel** (off by default): one row in its group plays the best copy, the others stay under **Sources**
+- **The same channel from your other playlists** is offered under **Sources** in the player
 - **Rewind live TV** on any channel (off by default): Dayı Player keeps the last 15 minutes to 2 hours on the device
 - **Profiles** (off by default): each person's own favourites, recent channels, Continue watching, My list and teams,
   and a **kids profile** that shows only the groups you choose and needs the PIN to leave
@@ -567,10 +572,11 @@ Every feature is free. There is no premium version, no account, no activation an
   picture* swaps them); the selected one has the sound; never more streams than your account allows
 - **Parental control**: a PIN for chosen channels, groups and Settings; stay unlocked for a while or ask every time,
   a pause after five wrong PINs, and a **recovery word** for a forgotten PIN
+- **PIN by age rating**: films and series rated 12+, 16+ or 18+ ask for the parental PIN (ratings come from TMDB and need your key)
 - **Reminders** for programmes still to come (1–15 minutes early, with a countdown; Settings lists them); **search**
   finds later programmes, the archive, films and series, keeps your recent searches and the programmes you watched
   (replay them from catch-up), with a **voice search** button where the device can listen
-- **TV guide time offset** for guides in the wrong time zone
+- **TV guide time offset** for guides in the wrong time zone, in steps as fine as 5 minutes
 - **DRM channels**: Widevine, ClearKey and PlayReady from `#KODIPROP` lines (the provider's licence server or keys
   from your playlist), and **DASH (.mpd)** streams
 
@@ -596,6 +602,8 @@ Every feature is free. There is no premium version, no account, no activation an
   an **audio passthrough** switch and a **UDP proxy** (udpxy) for multicast channels
 - **Pause live TV**, then *Back to live*
 - **Audio tracks**, "use this language for all channels", **surround** preference
+- The sound and subtitle track you pick is **remembered per channel**; a setting finds missing sound tracks on some HLS channels
+- **Volume boost** and **Night mode**: make quiet channels louder, or soften loud parts and lift speech when watching late
 - **Subtitles**: per channel or for all channels, follow the TV's caption style, **closed captions (CC)** on channels that carry them; **English channels get subtitles by default**, Hindi and other channels don't (switchable)
 - **Subtitle size, position and background** (Settings → Subtitles); sync picture (DVB) subtitles to the picture (beta, Settings → Advanced)
 - **Audio sync** (−500 to +500 ms), per channel or for all

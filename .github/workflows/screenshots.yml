@@ -1,0 +1,85 @@
+name: Screenshots
+
+# Takes the README's pictures on emulators (test playlist only) and commits them to the branch it runs on.
+# Start it by hand, or change docs/screenshots/request.txt on a claude/ branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: [docs/screenshots/request.txt]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shoot:
+    name: ${{ matrix.device }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { device: tv, api: 36, target: android-tv, profile: tv_1080p, tests: 'class=app.dayiplayer.ReadmeScreenshots', extra: '' }
+          - { device: phone, api: 34, target: google_apis, profile: pixel_6, tests: 'class=app.dayiplayer.ReadmeScreenshots#takePhoneScreenshots', extra: '-Pandroid.testInstrumentationRunnerArguments.phone=true' }
+          - { device: tablet, api: 34, target: google_apis, profile: Nexus 7 2013, tests: 'class=app.dayiplayer.ReadmeScreenshots#takeTabletScreenshots', extra: '-Pandroid.testInstrumentationRunnerArguments.phone=true -Pandroid.testInstrumentationRunnerArguments.tablet=true' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Accept Android SDK licences
+        run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Take the screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          disable-animations: true
+          script: |
+            ./gradlew :app:connectedLiteDebugAndroidTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.${{ matrix.tests }} -Pandroid.testInstrumentationRunnerArguments.screenshots=true ${{ matrix.extra }}; code=$?; adb pull /sdcard/dayiplayer-shots shots; exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.device }}
+          path: |
+            shots
+            app/build/reports/androidTests
+
+  commit:
+    name: Commit the pictures
+    needs: shoot
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: ${{ runner.temp }}/shots
+          pattern: shots-*
+      - name: Put them in docs and push
+        run: |
+          pip install --quiet pillow
+          python3 .github/scripts/screenshots.py "${{ runner.temp }}/shots"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots docs/img
+          git diff --cached --quiet && exit 0
+          git commit -m "New screenshots from the emulators"
+          git pull --rebase
+          git push

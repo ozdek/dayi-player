@@ -1,12 +1,16 @@
 package app.dayiplayer
 
+import android.app.UiAutomation
 import android.view.KeyEvent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -54,6 +58,7 @@ class ReadmeScreenshots {
     @Test
     fun takeReadmeScreenshots() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("screenshots") == "true")
+        assumeTrue(InstrumentationRegistry.getArguments().getString("phone") != "true")
 
         // Welcome (no playlist yet).
         scenario = ActivityScenario.launch(MainActivity::class.java)
@@ -230,15 +235,24 @@ class ReadmeScreenshots {
         shot("20-settings-sports")
     }
 
-    /** Phones: Movies & Series and Sports. Run with -e phone true -e screenshots true, alone, after `pm clear`. */
+    /** Phones: run with -e phone true -e screenshots true, on a 1080×2400 screen. */
     @Test
     fun takePhoneScreenshots() {
         val args = InstrumentationRegistry.getArguments()
-        assumeTrue(args.getString("screenshots") == "true" && args.getString("phone") == "true")
-        xtreamLibrary()
-        runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/eng.1")) } }
-        scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(15_000) { rule.onAllNodesWithTagExists("phone_home") }
+        assumeTrue(args.getString("screenshots") == "true" && args.getString("phone") == "true" && args.getString("tablet") != "true")
+        phoneHome()
+        shot("phone-home")
+
+        rule.onNodeWithTag("tab_guide").activate()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_guide_row_0") }
+        Thread.sleep(2_000)
+        shot("phone-guide")
+        rule.onNodeWithTag("phone_guide_row_0").performTouchInput { click(Offset(width * 0.95f, height / 2f)) }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_programme_sheet") }
+        shot("phone-programme")
+        Remote.back()
+        rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("phone_programme_sheet") }
+
         rule.onNodeWithTag("tab_library").activate()
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("library_resume_0") }
         Thread.sleep(6_000)
@@ -248,6 +262,43 @@ class ReadmeScreenshots {
         androidx.test.espresso.Espresso.closeSoftKeyboard() // Search puts the cursor in its field
         Thread.sleep(2_000)
         shot("phone-sports")
+        rule.onNodeWithTag("tab_settings").activate()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
+        shot("phone-settings")
+
+        // Sideways: fullscreen video, a tap opens the options.
+        rule.onNodeWithTag("tab_live").activate()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_home") }
+        ui.setRotation(UiAutomation.ROTATION_FREEZE_90)
+        try {
+            rule.waitUntil(10_000) { !rule.onAllNodesWithTagExists("phone_home") }
+            Thread.sleep(6_000) // the info bar leaves
+            ui.executeShellCommand("input tap 1200 400").close()
+            rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("options_panel") }
+            shot("phone-options")
+        } finally {
+            ui.setRotation(UiAutomation.ROTATION_FREEZE_0)
+        }
+    }
+
+    /** A tablet held upright: run with -e phone true -e tablet true -e screenshots true, on a 1200×1920 screen. */
+    @Test
+    fun takeTabletScreenshots() {
+        val args = InstrumentationRegistry.getArguments()
+        assumeTrue(args.getString("screenshots") == "true" && args.getString("tablet") == "true")
+        phoneHome()
+        shot("tablet-home")
+    }
+
+    private fun phoneHome() {
+        xtreamLibrary()
+        runBlocking { graph.settings.update { it.copy(startFullscreen = false, sportsScores = true, sportsLeagues = setOf("soccer/eng.1")) } }
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+        rule.waitUntil(15_000) { rule.onAllNodesWithTagExists("phone_home") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_channel_0") }
+        rule.onNodeWithTag("phone_channel_0").activate()
+        rule.waitUntil(15_000) { graph.player.engine.state.value.isPlaying }
+        Thread.sleep(3_000)
     }
 
     /**
