@@ -507,17 +507,18 @@ private fun GuideScreenBody() {
     if (side != SideNav.GRID) {
         Row(Modifier.fillMaxHeight().pageBackground()) {
             if (side == SideNav.RAIL) {
+                val menu = app.dayiplayer.ui.MenuShown(settings, hasGuide, libraryShown, kids)
                 NavRail(
                     onSearch = { side = SideNav.GRID; nav.push(Screen.Search) },
                     onTv = { side = SideNav.GROUPS },
                     onSettings = { side = SideNav.GRID; nav.push(Screen.Settings) },
-                    onLibrary = if (settings.showLibrary && libraryShown && !kids) ({ side = SideNav.GRID; GuideLaunch.menuOnLibrary = true; nav.push(Screen.Library) }) else null,
-                    onRecordings = if (settings.showRecordings) ({ side = SideNav.GRID; nav.push(Screen.Recordings) }) else null,
-                    onSports = if (settings.showSports && (hasGuide || settings.sportsScores)) ({ side = SideNav.GRID; nav.push(Screen.Sports) }) else null,
-                    onRadar = if (settings.showRadar && hasGuide && !kids) ({ side = SideNav.GRID; nav.push(Screen.Radar) }) else null,
-                    onRadio = if (settings.showRadio && !kids) ({ side = SideNav.GRID; nav.push(Screen.Radio) }) else null,
-                    onHome = if (settings.showHome) ({ side = SideNav.GRID; nav.push(Screen.Home) }) else null,
-                    onAssistant = if (!kids && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) ({ side = SideNav.GRID; nav.push(Screen.Assistant) }) else null,
+                    onLibrary = if (menu.library) ({ side = SideNav.GRID; GuideLaunch.menuOnLibrary = true; nav.push(Screen.Library) }) else null,
+                    onRecordings = if (menu.recordings) ({ side = SideNav.GRID; nav.push(Screen.Recordings) }) else null,
+                    onSports = if (menu.sports) ({ side = SideNav.GRID; nav.push(Screen.Sports) }) else null,
+                    onRadar = if (menu.radar) ({ side = SideNav.GRID; nav.push(Screen.Radar) }) else null,
+                    onRadio = if (menu.radio) ({ side = SideNav.GRID; nav.push(Screen.Radio) }) else null,
+                    onHome = if (menu.home) ({ side = SideNav.GRID; nav.push(Screen.Home) }) else null,
+                    onAssistant = if (menu.assistant) ({ side = SideNav.GRID; nav.push(Screen.Assistant) }) else null,
                     playlistName = playlist?.name,
                     onPlaylists = if (playlists.count { it.enabled } > 1) ({ pickingPlaylist = true }) else null,
                     profileName = if (settings.profiles) activeProfile?.name ?: t("Profiles") else null,

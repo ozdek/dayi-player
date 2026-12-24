@@ -1,5 +1,10 @@
 package app.dayiplayer.ui.phone
 
+import app.dayiplayer.ui.MenuShown
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.FiberManualRecord
+import androidx.compose.material.icons.rounded.Radar
+import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.horizontalScroll
@@ -71,7 +76,16 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.pageBackground
 
-enum class PhoneTab { LIVE, HOME, GUIDE, RADIO, LIBRARY, SERIES, SEARCH, SETTINGS }
+/** In the order the bottom menu has them until the viewer picks another (Settings → Menus and groups). */
+enum class PhoneTab { LIVE, HOME, GUIDE, SEARCH, SPORTS, RADAR, RADIO, LIBRARY, SERIES, RECORDINGS, ASSISTANT, SETTINGS }
+
+/** The bottom menu's tabs behind each entry of the TV's side menu, whose saved order both follow. */
+private val TABS_OF_RAIL = mapOf(
+    "rail_search" to listOf(PhoneTab.SEARCH), "rail_assistant" to listOf(PhoneTab.ASSISTANT), "rail_home" to listOf(PhoneTab.HOME),
+    "rail_tv" to listOf(PhoneTab.LIVE, PhoneTab.GUIDE), "rail_sports" to listOf(PhoneTab.SPORTS), "rail_radar" to listOf(PhoneTab.RADAR),
+    "rail_radio" to listOf(PhoneTab.RADIO), "rail_library" to listOf(PhoneTab.LIBRARY), "rail_series" to listOf(PhoneTab.SERIES),
+    "rail_recordings" to listOf(PhoneTab.RECORDINGS),
+)
 
 /** What the Live screen shows below the video (GitHub issue #5: watching while browsing). */
 enum class PhoneView { CHANNELS, PROGRAMMES, GUIDE }
@@ -88,8 +102,9 @@ object PhoneHomeView {
 }
 
 /**
- * Live, Guide, Radio, Movies, Series, Search and Settings, at the bottom of the screens of phones and tablets
- * ([BottomMenu]; the bar scrolls sideways when they don't fit). [upright]: the Live screen has its list under the video.
+ * The menu at the bottom of the screens of phones and tablets ([BottomMenu]): every section the TV's side menu has
+ * ([MenuShown]), with the guide and Settings; it scrolls sideways when they don't fit. [upright]: the Live screen has its
+ * list under the video.
  */
 @Composable
 internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean) {
@@ -98,85 +113,89 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean) {
     val onHome = upright && nav.current == Screen.Player
     // Without a playlist ("set up later") there is no Live screen to go back to.
     fun toRoot() = nav.replaceAll(if (nav.entries.first() == Screen.NoPlaylist) Screen.NoPlaylist else Screen.Player)
+    fun open(screen: Screen) { if (nav.current != screen) { toRoot(); nav.push(screen) } }
     val graph = app.dayiplayer.ui.LocalGraph.current
-    // The guide opens below the video, which keeps playing; Settings → Language and start-up → Show the TV guide off: no tab (discussion #42).
-    val guideOn by graph.settings.screenSettings.map { it.guideScreen }.collectAsState(initial = true)
+    val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
+    val pid = settings.activePlaylistId
+    val hasGuide by remember(pid) { pid?.let { graph.db.channels().hasGuide(it) } ?: kotlinx.coroutines.flow.flowOf(false) }.collectAsState(initial = false)
     // Movies & Series: Xtream accounts that have them.
-    val pid by graph.settings.screenSettings.map { it.activePlaylistId }.collectAsState(initial = null)
     val library by remember(pid) { graph.library.showsEntry(pid) }.collectAsState(initial = false)
     // Series beside Movies (report #159, sofiane): the same Movies & Series screen, on its Series tab.
-    val series by remember(pid) { graph.library.shownSeriesCount(pid) }.collectAsState(initial = 0)
-    // Radio was only in the TV side menu, so phones with a playlist had no way in; not for kids profiles.
+    val kinds by remember(pid) { graph.library.shownKinds(pid, graph.playlists.libraryProblems.map { it.keys }) }.collectAsState(initial = app.dayiplayer.data.LibraryKinds())
     val kids by graph.profiles.kidsOn.collectAsState(initial = false)
-    val showGuide = guideOn || selected == PhoneTab.GUIDE
-    val homeOn by graph.settings.screenSettings.map { it.showHome }.collectAsState(initial = true)
-    val showHome = homeOn || selected == PhoneTab.HOME
-    val home = if (showHome) 1 else 0
-    // Settings → Menus and groups: sections the viewer hides; the one on screen keeps its tab until it is left.
-    val radioOn by graph.settings.screenSettings.map { it.showRadio }.collectAsState(initial = graph.settings.latest.showRadio)
-    val libraryOn by graph.settings.screenSettings.map { it.showLibrary }.collectAsState(initial = graph.settings.latest.showLibrary)
-    val showRadio = !kids && (radioOn || selected == PhoneTab.RADIO)
-    val showLibrary = (library && libraryOn) || selected == PhoneTab.LIBRARY
-    val showSeries = (series > 0 && libraryOn) || selected == PhoneTab.SERIES
-    val count = 3 + home + listOf(showGuide, showLibrary, showSeries, showRadio).count { it }
+    val menu = MenuShown(settings, hasGuide, library, kids)
+    val together = settings.libraryTogether
+    val current = if (together && selected == PhoneTab.SERIES) PhoneTab.LIBRARY else selected
+    val default = PhoneTab.entries.filter {
+        // Settings → Menus and groups: sections the viewer hides; the one on screen keeps its tab until it is left.
+        it == current || when (it) {
+            PhoneTab.LIVE, PhoneTab.SEARCH, PhoneTab.SETTINGS -> true
+            PhoneTab.HOME -> menu.home
+            // The guide opens below the video, which keeps playing; Settings → Language and start-up → Show the TV guide off: no tab (discussion #42).
+            PhoneTab.GUIDE -> settings.guideScreen
+            PhoneTab.SPORTS -> menu.sports
+            PhoneTab.RADAR -> menu.radar
+            PhoneTab.RADIO -> menu.radio
+            PhoneTab.LIBRARY -> menu.library && (together || kinds.movies)
+            PhoneTab.SERIES -> menu.library && !together && kinds.series
+            PhoneTab.RECORDINGS -> menu.recordings
+            PhoneTab.ASSISTANT -> menu.assistant
+        }
+    }
+    // The viewer's own order of the menu (the TV's side menu has the same), Settings always last.
+    val tabs = if (settings.railOrder.isEmpty()) default else {
+        val ordered = app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder, together).flatMap { TABS_OF_RAIL[it.first].orEmpty() }
+        default.sortedBy { if (it == PhoneTab.SETTINGS) Int.MAX_VALUE else ordered.indexOf(it) }
+    }
     // Equal shares when they fit; otherwise at least 72 dp each and the bar scrolls, the selected tab brought into view.
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().background(Tokens.Surface).testTag("phone_bottom_bar")) {
-        val itemWidth = maxOf(72.dp, (maxWidth - 16.dp) / count)
+        val itemWidth = maxOf(72.dp, (maxWidth - 16.dp) / tabs.size)
         val scroll = androidx.compose.foundation.rememberScrollState()
         val density = androidx.compose.ui.platform.LocalDensity.current
-        val selectedIndex = when (selected) {
-            PhoneTab.LIVE -> 0
-            PhoneTab.HOME -> 1
-            PhoneTab.GUIDE -> 1 + home
-            PhoneTab.RADIO -> 1 + home + (if (showGuide) 1 else 0)
-            PhoneTab.LIBRARY -> 1 + home + (if (showGuide) 1 else 0) + (if (showRadio) 1 else 0)
-            PhoneTab.SERIES -> 1 + home + (if (showGuide) 1 else 0) + (if (showRadio) 1 else 0) + (if (showLibrary) 1 else 0)
-            PhoneTab.SEARCH -> count - 2
-            PhoneTab.SETTINGS -> count - 1
-        }
+        val selectedIndex = tabs.indexOf(current)
         LaunchedEffect(selectedIndex, itemWidth) {
             val px = with(density) { itemWidth.toPx() }
             scroll.scrollTo(maxOf(0f, (selectedIndex + 1) * px - with(density) { maxWidth.toPx() } + px / 2).toInt())
         }
+        @Composable
+        fun Item(tab: PhoneTab, icon: ImageVector, label: String, tag: String, onClick: () -> Unit) = BarItem(itemWidth, icon, label, current == tab, tag, onClick)
         Row(Modifier.horizontalScroll(scroll).padding(horizontal = 8.dp, vertical = 6.dp)) {
-            BarItem(itemWidth, Icons.Rounded.LiveTv, t("Live"), selected == PhoneTab.LIVE, "tab_live") {
-                PhoneHomeView.current = PhoneView.CHANNELS
-                if (!onHome) toRoot()
-            }
-            if (showHome) BarItem(itemWidth, Icons.Rounded.Home, t("Home"), selected == PhoneTab.HOME, "tab_home") {
-                if (nav.current != Screen.Home) { toRoot(); nav.push(Screen.Home) }
-            }
-            if (showGuide) {
-                BarItem(itemWidth, Icons.Rounded.CalendarMonth, t("TV guide"), selected == PhoneTab.GUIDE, "tab_guide") {
-                    PhoneHomeView.current = PhoneView.GUIDE
-                    if (!onHome && nav.current != Screen.Guide) {
-                        toRoot()
-                        // Held sideways the Live screen is the video alone: the guide is a screen of its own.
-                        if (!upright && nav.current == Screen.Player) nav.push(Screen.Guide)
+            tabs.forEach { tab ->
+                androidx.compose.runtime.key(tab) {
+                    when (tab) {
+                        PhoneTab.LIVE -> Item(tab, Icons.Rounded.LiveTv, t("Live"), "tab_live") {
+                            PhoneHomeView.current = PhoneView.CHANNELS
+                            if (!onHome) toRoot()
+                        }
+                        PhoneTab.HOME -> Item(tab, Icons.Rounded.Home, t("Home"), "tab_home") { open(Screen.Home) }
+                        PhoneTab.GUIDE -> Item(tab, Icons.Rounded.CalendarMonth, t("TV guide"), "tab_guide") {
+                            PhoneHomeView.current = PhoneView.GUIDE
+                            if (!onHome && nav.current != Screen.Guide) {
+                                toRoot()
+                                // Held sideways the Live screen is the video alone: the guide is a screen of its own.
+                                if (!upright && nav.current == Screen.Player) nav.push(Screen.Guide)
+                            }
+                        }
+                        // Tabs like the others (upstream 0.9.2: the bar stays on Search and Settings): lit there, and Back goes to Live.
+                        PhoneTab.SEARCH -> Item(tab, Icons.Rounded.Search, t("Search"), "tab_search") { open(Screen.Search) }
+                        PhoneTab.SPORTS -> Item(tab, Icons.Rounded.SportsSoccer, t("Sports"), "tab_sports") { open(Screen.Sports) }
+                        PhoneTab.RADAR -> Item(tab, Icons.Rounded.Radar, t("Radar"), "tab_radar") { open(Screen.Radar) }
+                        PhoneTab.RADIO -> Item(tab, Icons.Rounded.Radio, t("Radio"), "tab_radio") { open(Screen.Radio) }
+                        PhoneTab.LIBRARY -> Item(tab, Icons.Rounded.Movie, t(if (together) "Movies & Series" else "Movies"), "tab_library") {
+                            app.dayiplayer.ui.library.LibraryTab.pick(if (together) null else false)
+                            open(Screen.Library)
+                        }
+                        PhoneTab.SERIES -> Item(tab, Icons.Rounded.Tv, t("Series"), "tab_series") {
+                            app.dayiplayer.ui.library.LibraryTab.pick(true)
+                            open(Screen.Library)
+                        }
+                        PhoneTab.RECORDINGS -> Item(tab, Icons.Rounded.FiberManualRecord, t("Recordings"), "tab_recordings") { open(Screen.Recordings) }
+                        PhoneTab.ASSISTANT -> Item(tab, Icons.Rounded.AutoAwesome, t("Ask Dayı Player"), "tab_assistant") { open(Screen.Assistant) }
+                        PhoneTab.SETTINGS -> Item(tab, Icons.Rounded.Settings, t("Settings"), "tab_settings") {
+                            if (nav.current != Screen.Settings) open(Screen.Settings) else app.dayiplayer.ui.settings.SettingsPlace.close()
+                        }
                     }
                 }
-            }
-            if (showRadio) BarItem(itemWidth, Icons.Rounded.Radio, t("Radio"), selected == PhoneTab.RADIO, "tab_radio") {
-                if (nav.current != Screen.Radio) { toRoot(); nav.push(Screen.Radio) }
-            }
-            if (showLibrary) {
-                BarItem(itemWidth, Icons.Rounded.Movie, t("Movies"), selected == PhoneTab.LIBRARY, "tab_library") {
-                    app.dayiplayer.ui.library.LibraryTab.pick(false)
-                    if (nav.current != Screen.Library) { toRoot(); nav.push(Screen.Library) }
-                }
-            }
-            if (showSeries) {
-                BarItem(itemWidth, Icons.Rounded.Tv, t("Series"), selected == PhoneTab.SERIES, "tab_series") {
-                    app.dayiplayer.ui.library.LibraryTab.pick(true)
-                    if (nav.current != Screen.Library) { toRoot(); nav.push(Screen.Library) }
-                }
-            }
-            // Tabs like the others (upstream 0.9.2: the bar stays on Search and Settings): lit there, and Back goes to Live.
-            BarItem(itemWidth, Icons.Rounded.Search, t("Search"), selected == PhoneTab.SEARCH, "tab_search") {
-                if (nav.current != Screen.Search) { toRoot(); nav.push(Screen.Search) }
-            }
-            BarItem(itemWidth, Icons.Rounded.Settings, t("Settings"), selected == PhoneTab.SETTINGS, "tab_settings") {
-                if (nav.current != Screen.Settings) { toRoot(); nav.push(Screen.Settings) } else app.dayiplayer.ui.settings.SettingsPlace.close()
             }
         }
     }
