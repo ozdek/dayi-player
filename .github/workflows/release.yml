@@ -56,6 +56,8 @@ jobs:
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
 
       - uses: gradle/actions/setup-gradle@v4
+      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
+      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
 
       - run: ./gradlew :core:test :app:testLiteDebugUnitTest --no-daemon
 
@@ -83,6 +85,8 @@ jobs:
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
 
       - uses: gradle/actions/setup-gradle@v4
+      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
+      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
 
       - run: ./gradlew :app:lintVitalLiteRelease --no-daemon
 
@@ -111,6 +115,8 @@ jobs:
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
 
       - uses: gradle/actions/setup-gradle@v4
+      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
+      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
 
       # Every update must be signed with the same key. Add these repository secrets (Settings -> Secrets and
       # variables -> Actions): KEYSTORE_BASE64 (base64 of your .jks), KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD.

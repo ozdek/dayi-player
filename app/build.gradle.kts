@@ -115,6 +115,9 @@ android {
 
 kotlin { jvmToolchain(17) }
 
+// The Compose entries for mapping.txt, which no release uploads: making them cost the release build about a minute.
+composeCompiler { includeComposeMappingFile.set(false) }
+
 /** The sync server's files, which the app can put in the viewer's own Cloudflare account (SyncServerSetup). */
 abstract class SyncServerAssets : DefaultTask() {
     @get:InputFiles @get:PathSensitive(PathSensitivity.NAME_ONLY) abstract val modules: ConfigurableFileCollection

@@ -29,6 +29,8 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
+      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
+      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
       - run: ./gradlew :core:test :app:testLiteDebugUnitTest --no-daemon --no-build-cache
 
   # The released build (R8 on), and what its APK weighs.
@@ -45,6 +47,8 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
+      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
+      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
       - name: Build and weigh the APK
         run: |
           # Lint has its own job.
@@ -69,6 +73,8 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
+      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
+      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
       - run: ./gradlew :app:lintVitalLiteRelease --no-daemon --no-build-cache
 
   # The vlc flavor is no longer released, but it is still compiled and tested so it can come back: on main only,
@@ -87,4 +93,6 @@ jobs:
       - name: Accept Android SDK licences
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
+      # The runner has 4 cores and 16 GB. The configuration cache is here to run one module's tasks side by side.
+      - run: printf '%s\n' 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' org.gradle.configuration-cache=true >> ~/.gradle/gradle.properties
       - run: ./gradlew :app:testVlcDebugUnitTest :app:assembleVlcDebug --no-daemon --no-build-cache
