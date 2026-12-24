@@ -87,6 +87,7 @@ private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwi
                 setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
                 isFocusable = false
                 engine.bindView(this)
+                graph.player.frameGrabber = { done -> grabFrame(this, done) }
             }
         },
         update = {
@@ -120,6 +121,23 @@ private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwi
     val source = if (settings.aiSubtitlesBilingual && translating) (if (live) heard else original) else null
     val main = if (source != null) line?.takeIf { it != source } else line
     if (main != null || source != null) TranslatedSubtitle(main, source, settings.subtitleSize, settings.subtitlePosition, settings.subtitleBackground)
+    }
+}
+
+/** Copies the picture in [view] (at most 1280 wide) for the hold while the archive opens. Nothing on Android 6 and older. */
+@OptIn(UnstableApi::class)
+private fun grabFrame(view: PlayerView, done: (android.graphics.Bitmap) -> Unit) {
+    runCatching {
+        val surface = view.videoSurfaceView ?: return
+        if (!view.isAttachedToWindow || surface.width <= 0 || surface.height <= 0) return
+        val width = minOf(surface.width, 1280)
+        val height = maxOf(1, surface.height * width / surface.width)
+        if (surface is android.view.TextureView) {
+            surface.getBitmap(width, height)?.let(done)
+        } else if (surface is android.view.SurfaceView && android.os.Build.VERSION.SDK_INT >= 24 && surface.holder.surface.isValid) {
+            val picture = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
+            android.view.PixelCopy.request(surface, picture, { result -> if (result == android.view.PixelCopy.SUCCESS) done(picture) }, android.os.Handler(android.os.Looper.getMainLooper()))
+        }
     }
 }
 

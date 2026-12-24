@@ -112,6 +112,9 @@ fun PlayerScreen() {
     val groups by vm.groups.collectAsStateWithLifecycle()
     val favorites by vm.favoriteKeys.collectAsStateWithLifecycle()
     val catchup by graph.player.catchup.collectAsStateWithLifecycle()
+    // Between live TV and the archive: the card that says what is opening.
+    val switching by graph.player.switching.collectAsStateWithLifecycle()
+    LaunchedEffect(current?.epgRef) { current?.epgRef?.let { vm.loadNowNext(listOf(it)) } }
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
     app.dayiplayer.ui.guide.FollowCustomGroup(category, customGroups) { vm.selectCategory(it) }
     var sheet by remember { mutableStateOf<SheetTarget?>(null) }
@@ -225,6 +228,26 @@ fun PlayerScreen() {
     val hasRecordings by remember { graph.db.recordings().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val kidsOn by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
 
+    /** The programme on air when live TV can go back to its beginning in the archive. */
+    fun fromStartProgramme(): app.dayiplayer.data.db.ProgrammeEntity? {
+        val c = current ?: return null
+        if (catchup != null || settings.alwaysExternalPlayer) return null
+        return c.epgRef?.let(vm.nowNext::get)?.now?.takeIf { graph.player.canGoBack(c, it.startMs, it.stopMs) }
+    }
+
+    /** Live TV into the archive of [p]: from its beginning, or [backMs] back from now (the rewind key). */
+    fun intoArchive(p: app.dayiplayer.data.db.ProgrammeEntity, backMs: Long? = null) {
+        val c = current ?: return
+        graph.appScope.launch {
+            val pl = graph.playlists.get(c.playlistId)
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                if (backMs == null) graph.player.playCatchup(c, pl, p.title, p.startMs, p.stopMs)
+                else graph.player.rewindFromLive(c, pl, p.title, p.startMs, p.stopMs, backMs)
+                vm.showBanner()
+            }
+        }
+    }
+
     fun optionItems(subtitle: String): List<OptionItem> {
         fun pick(tag: String, kind: PickerKind) { vm.lastOptionTag = tag; vm.open(Overlay.Picker(kind)) }
         val ch = current
@@ -265,6 +288,7 @@ fun PlayerScreen() {
                 // From an archived programme: the channel live again; after a pause: the live edge.
                 if (catchup != null) ch?.let { graph.player.tune(it, playlist?.userAgent) } else engine.goLive()
             } else null,
+            fromStartProgramme()?.let { p -> OptionItem("option_from_start", t("Watch from start"), p.title) { vm.close(); intoArchive(p) } },
             // GitHub #87: a stream that froze starts again from here, without zapping away and back.
             if (ch != null) OptionItem("option_reload", t("Reload"), null) { vm.lastOptionTag = "option_reload"; vm.close(); graph.player.retry() } else null,
             OptionItem("option_audio", t("Audio"), playback.audioLabel ?: t("Default")) { pick("option_audio", PickerKind.AUDIO) },
@@ -447,7 +471,14 @@ fun PlayerScreen() {
             }
             AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD, AndroidKeyEvent.KEYCODE_MEDIA_SKIP_FORWARD,
             AndroidKeyEvent.KEYCODE_MEDIA_REWIND, AndroidKeyEvent.KEYCODE_MEDIA_SKIP_BACKWARD -> {
-                if (engine.seekInfo() == null) return false
+                if (engine.seekInfo() == null) {
+                    // Live TV that can't be rewound: back goes into the archive of the programme on air.
+                    val back = native.keyCode == AndroidKeyEvent.KEYCODE_MEDIA_REWIND || native.keyCode == AndroidKeyEvent.KEYCODE_MEDIA_SKIP_BACKWARD
+                    val p = if (back) fromStartProgramme() else null
+                    if (p == null) return false
+                    if (down && native.repeatCount == 0) intoArchive(p, backMs = settings.archiveSkipSec * 1_000L)
+                    return true
+                }
                 if (down) {
                     val forward = native.keyCode == AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD || native.keyCode == AndroidKeyEvent.KEYCODE_MEDIA_SKIP_FORWARD
                     val step = if (catchup != null) settings.archiveSkipSec * 1_000L else 10_000L
@@ -601,7 +632,10 @@ fun PlayerScreen() {
         // Switching: the previous channel's picture is still on screen (TextureView), so the spinner waits.
         val holdingLastFrame = settings.videoTextureView && !settings.blackOnSwitch &&
             playback.retrying == 0 && playback.notice == null && ChannelSwitch.holdingRecent()
-        if (playback.isBuffering && !playback.isPaused && playback.error == null && !holdingLastFrame) BufferingIndicator(playback.retrying, playback.notice)
+        // A reconnect or a notice says more than the card does.
+        val card = switching?.takeIf { playback.error == null && playback.retrying == 0 && playback.notice == null }
+        if (card != null) ArchiveSwitchCard(card)
+        else if (playback.isBuffering && !playback.isPaused && playback.error == null && !holdingLastFrame) BufferingIndicator(playback.retrying, playback.notice)
         if (playback.isPaused) PausedBadge()
         if (recordingNow != null && inFullscreen) {
             app.dayiplayer.ui.components.Text(
@@ -1043,7 +1077,7 @@ fun audioSyncLabel(ms: Int): String = when {
  */
 internal fun optionOrder(order: List<String>, tag: String): Double {
     val recent = tag.removePrefix("option_recent_").toIntOrNull() // the earlier channels follow "Previous channel"
-    val after = if (recent != null) "option_previous" else mapOf("option_live" to "option_playpause", "option_exit_fullscreen" to "option_guide")[tag]
+    val after = if (recent != null) "option_previous" else mapOf("option_live" to "option_playpause", "option_from_start" to "option_playpause", "option_exit_fullscreen" to "option_guide")[tag]
     val i = order.indexOf(after ?: tag)
     return if (i < 0) Double.MAX_VALUE else i + if (after != null) 0.5 + (recent ?: 0) / 10.0 else 0.0
 }

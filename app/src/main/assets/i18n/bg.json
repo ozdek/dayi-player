@@ -1305,5 +1305,7 @@
 "Show Radio": "Показване на Радио",
 "Show Movies & Series": "Показване на Филми и сериали",
 "Collect film genres": "Събиране на жанровете на филмите",
-"Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Повечето доставчици дават жанра само филм по филм. Dayi Player ги изисква бавно във фонов режим, което при голям списък може да отнеме часове. Жанровете се появяват на страницата с филми, щом пристигнат."
+"Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Повечето доставчици дават жанра само филм по филм. Dayi Player ги изисква бавно във фонов режим, което при голям списък може да отнеме часове. Жанровете се появяват на страницата с филми, щом пристигнат.",
+"Opening from the archive": "Отваряне от архива",
+"Watch from start": "Гледай от началото"
 }
