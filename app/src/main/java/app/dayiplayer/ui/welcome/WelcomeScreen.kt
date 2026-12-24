@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -175,8 +174,7 @@ fun WelcomeScreen() {
 
 @Composable
 private fun Logo(size: Dp) {
-    // The logo layer of the adaptive icon has empty space around it: shift it so the mark lines up with the text.
-    Image(painterResource(R.mipmap.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(size).offset(x = -size * 0.16f))
+    Image(painterResource(R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(size))
 }
 
 @Composable
