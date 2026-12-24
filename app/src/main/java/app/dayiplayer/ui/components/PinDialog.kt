@@ -54,7 +54,7 @@ fun PinDialog(title: String, onPin: (String) -> Boolean, onCancel: () -> Unit) {
     LaunchedEffect(Unit) { focusSoon(first) }
     // "Pause the PIN after 5 wrong tries" (Settings): the pad waits, and says for how long.
     val prefs = app.dayiplayer.ui.LocalGraph.current.settings.screenSettings.collectAsState(app.dayiplayer.data.AppSettings()).value
-    val lockout = prefs.pinLockout
+    val lockout = prefs.pin.lockout
     // "Close the PIN screen after" (Reddit): no key for that long, and the PIN screen goes back where it came from.
     val cancel by androidx.compose.runtime.rememberUpdatedState(onCancel)
     LaunchedEffect(digits, prefs.pinTimeoutSec) {

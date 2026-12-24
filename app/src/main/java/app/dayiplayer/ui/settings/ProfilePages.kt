@@ -182,7 +182,11 @@ internal fun ParentalSection() {
             ) {
                 scope.launch { graph.settings.update { it.copy(pinTimeoutSec = listOf(0, 30, 60, 120).after(it.pinTimeoutSec)) } }
             }
-            ToggleRow(t("Pause the PIN after 5 wrong tries"), settings.pinLockout, { scope.launch { graph.settings.update { it.copy(pinLockout = !it.pinLockout) } } }, tag = "setting_pin_lockout")
+            ValueRow(
+                t("Ask for the PIN for titles rated"), if (settings.pin.ageLimit == 0) t("Off") else "${settings.pin.ageLimit}+", "setting_pin_age",
+                caption = t("Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about."),
+            ) { scope.launch { graph.settings.update { it.copy(pin = it.pin.copy(ageLimit = listOf(0, 12, 16, 18).after(it.pin.ageLimit))) } } }
+            ToggleRow(t("Pause the PIN after 5 wrong tries"), settings.pin.lockout, { scope.launch { graph.settings.update { it.copy(pin = it.pin.copy(lockout = !it.pin.lockout)) } } }, tag = "setting_pin_lockout")
             NavRow(t("Change PIN"), { note = null; step = PinStep.CHECK_THEN_NEW }, tag = "setting_pin_change")
             ValueRow(t("Recovery word"), if (settings.pinRecoveryHash != null) t("Set") else t("None"), "setting_pin_recovery", caption = t("If the PIN is forgotten, the PIN pad's Forgot PIN? takes this word instead: it opens the lock and removes the PIN, to choose a new one.")) { settingWord = true }
             NavRow(t("Turn off parental control"), { note = null; step = PinStep.CHECK_THEN_OFF }, tag = "setting_pin_off", danger = true)

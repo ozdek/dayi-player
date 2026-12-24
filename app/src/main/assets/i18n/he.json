@@ -1308,5 +1308,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "רוב הספקים נותנים את הז'אנר רק לכל סרט בנפרד. Dayi Player מבקש אותם לאט ברקע, וזה יכול להימשך שעות ברשימה גדולה. הז'אנרים מופיעים בדף הסרטים כשהם מגיעים.",
 "Deleting…": "מוחק…",
 "Opening from the archive": "נפתח מהארכיון",
-"Watch from start": "צפייה מההתחלה"
+"Watch from start": "צפייה מההתחלה",
+  "Ask for the PIN for titles rated": "בקשת PIN לתכנים מדורגים מגיל",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "סרטים וסדרות המדורגים לגיל זה ומעלה מבקשים קודם PIN. הדירוגים מגיעים מ-TMDB (הגדרות → מפתחות API); לתכנים ללא דירוג לא מבקשים.",
+  "Volume boost": "הגברת עוצמה",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "חזק יותר מהמקסימום של הטלוויזיה, לערוצים שקטים. Passthrough מדלג על זה; ה-tunneling מושהה כשזה פועל.",
+  "Night mode": "מצב לילה",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "קטעים חזקים מונמכים ודיבור שקט מוגבר, לצפייה מאוחרת. Passthrough מדלג על זה.",
+  "Every sound track on HLS channels": "כל פסי הקול בערוצי HLS",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "לערוצים חיים שמציגים פס קול אחד כשנגנים אחרים מציגים יותר. לא פועל כשההחזרה אחורה בשידור חי מופעלת."
 }

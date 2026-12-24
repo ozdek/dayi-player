@@ -1307,5 +1307,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "చాలా ప్రొవైడర్లు ఒక్కో సినిమాకు విడిగా మాత్రమే జానర్ ఇస్తారు. Dayi Player వాటిని బ్యాక్‌గ్రౌండ్‌లో నెమ్మదిగా అడుగుతుంది; పెద్ద జాబితాకు గంటలు పట్టవచ్చు. వచ్చిన కొద్దీ జానర్‌లు సినిమాల పేజీలో కనిపిస్తాయి.",
 "Deleting…": "తొలగిస్తోంది…",
 "Opening from the archive": "ఆర్కైవ్ నుండి తెరుస్తోంది",
-"Watch from start": "మొదటి నుండి చూడండి"
+"Watch from start": "మొదటి నుండి చూడండి",
+  "Ask for the PIN for titles rated": "ఈ వయసు రేటింగ్‌కు PIN అడుగు",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "ఈ వయసు లేదా అంతకంటే ఎక్కువ రేటింగ్ ఉన్న సినిమాలు, సిరీస్‌లు ముందుగా PIN అడుగుతాయి. రేటింగ్‌లు TMDB నుంచి వస్తాయి (సెట్టింగ్‌లు → API కీలు); రేటింగ్ లేని వాటికి అడగదు.",
+  "Volume boost": "వాల్యూమ్ బూస్ట్",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "తక్కువ శబ్దం ఉన్న ఛానెళ్ల కోసం టీవీ గరిష్ఠం కంటే ఎక్కువ శబ్దం. Passthrough దీన్ని దాటవేస్తుంది; ఆన్‌లో ఉన్నప్పుడు tunneling నిలిపివేయబడుతుంది.",
+  "Night mode": "నైట్ మోడ్",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "ఆలస్యంగా చూడటానికి పెద్ద శబ్దాలు తక్కువగా, మెల్లని మాటలు స్పష్టంగా. Passthrough దీన్ని దాటవేస్తుంది.",
+  "Every sound track on HLS channels": "HLS ఛానెళ్లలో అన్ని సౌండ్ ట్రాక్‌లు",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "ఇతర ప్లేయర్లు ఎక్కువ చూపే చోట ఒకే సౌండ్ ట్రాక్ చూపే లైవ్ ఛానెళ్ల కోసం. లైవ్ టీవీ రివైండ్ ఆన్‌లో ఉన్నప్పుడు కాదు."
 }

@@ -204,6 +204,30 @@ enum class PlayerEngineChoice {
     }
 }
 
+/** Volume boost steps in dB (Settings → Playback). */
+val BOOST_STEPS = listOf(0, 3, 6, 9, 12)
+const val MAX_BOOST_DB = 12
+
+/** What [AppSettings.playback] holds: its own class for the same limit as [MenuSections]. */
+data class PlaybackExtras(
+    /** Beta: put DVB subtitle pages on the stream's own clock (see SubtitleClock.kt). Off keeps main's extractors. */
+    val syncDvbSubtitles: Boolean = false,
+    /** Live HLS channels of plain TS segments read as one stream, so every sound track shows (HlsAsTsDataSource). */
+    val hlsAllAudio: Boolean = false,
+    /** Volume boost in dB (0 = off), for decoded sound. */
+    val volumeBoostDb: Int = 0,
+    /** Night mode: loud parts quieter, quiet speech louder (decoded sound). */
+    val nightMode: Boolean = false,
+)
+
+/** What [AppSettings.pin] holds: its own class for the same limit as [MenuSections]. */
+data class PinExtras(
+    /** Five wrong PINs in a row pause the PIN pad for a minute. */
+    val lockout: Boolean = true,
+    /** With a PIN: films and series TMDB rates for this age or older ask for it; 0 = off. */
+    val ageLimit: Int = 0,
+)
+
 /** What [AppSettings.menu] shows. Its own class because AppSettings is at the JVM's limit of 255 constructor arguments. */
 data class MenuSections(
     /** Radar in the side menus, and its button in a phone's Search (Reddit, WillingObscurity: some never use it). */
@@ -476,8 +500,7 @@ data class AppSettings(
     val seriesRecentDays: Int = 0,
     /** After the PIN: 0 = locked again when Dayi Player leaves the screen, [UNLOCK_EVERY_TIME] = asked each time, else unlocked for this many minutes. */
     val unlockMinutes: Int = 0,
-    /** Five wrong PINs in a row pause the PIN pad for a minute. */
-    val pinLockout: Boolean = true,
+    val pin: PinExtras = PinExtras(),
     /** udpxy-style proxy for udp:// and rtp:// channels ("192.168.1.1:4022"); null = play them directly. */
     val udpProxy: String? = null,
     /** Dolby / DTS go to the TV or receiver as they are when it can take them; off = Dayi Player decodes them. */
@@ -507,8 +530,8 @@ data class AppSettings(
     val videoTextureView: Boolean = false,
     /** "Compatible video mode": plain TS reading, no fixed-size surface, no frame listener (a picture that freezes while the sound goes on). */
     val compatVideo: Boolean = false,
-    /** Beta: DVB subtitle pages go on the stream's own clock (see SubtitleClock.kt). Off keeps the extractors as they are. */
-    val syncDvbSubtitles: Boolean = false,
+    /** Newer playback settings, grouped: see [PlaybackExtras]. */
+    val playback: PlaybackExtras = PlaybackExtras(),
     /** The AI assistant (owner, 21 Dec 2026): the viewer's own AI service and key; off until the viewer picks one. */
     val aiService: app.dayiplayer.data.ai.AiService = app.dayiplayer.data.ai.AiService.OFF,
     val aiKey: String? = null,
@@ -870,7 +893,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SEARCH_DETAILS] = next.searchDetails
             p[SERIES_RECENT_DAYS] = next.seriesRecentDays
             p[UNLOCK_MINUTES] = next.unlockMinutes
-            p[PIN_LOCKOUT] = next.pinLockout
+            p[PIN_LOCKOUT] = next.pin.lockout
+            p[PIN_AGE_LIMIT] = next.pin.ageLimit
             p.setOrRemove(UDP_PROXY, next.udpProxy)
             p[AUDIO_PASSTHROUGH] = next.audioPassthrough
             p[STEREO_UPMIX_MODE] = next.stereoUpmixMode.name
@@ -889,7 +913,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[FOLLOW_TILT] = next.followTilt
             p[VIDEO_TEXTURE] = next.videoTextureView
             p[COMPAT_VIDEO] = next.compatVideo
-            p[SYNC_DVB_SUBS] = next.syncDvbSubtitles
+            p[SYNC_DVB_SUBS] = next.playback.syncDvbSubtitles
+            p[HLS_ALL_AUDIO] = next.playback.hlsAllAudio
+            p[VOLUME_BOOST] = next.playback.volumeBoostDb
+            p[NIGHT_MODE] = next.playback.nightMode
             p[AI_SERVICE] = next.aiService.name
             p.setOrRemove(AI_KEY, next.aiKey)
             p.setOrRemove(AI_MODEL, next.aiModel)
@@ -1123,7 +1150,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         searchDetails = p[SEARCH_DETAILS] ?: false,
         seriesRecentDays = p[SERIES_RECENT_DAYS] ?: 0,
         unlockMinutes = p[UNLOCK_MINUTES] ?: 0,
-        pinLockout = p[PIN_LOCKOUT] ?: true,
+        pin = PinExtras(p[PIN_LOCKOUT] ?: true, p[PIN_AGE_LIMIT] ?: 0),
         udpProxy = p[UDP_PROXY],
         audioPassthrough = p[AUDIO_PASSTHROUGH] ?: true,
         // Older installations and backups only have the on/off switch.
@@ -1142,7 +1169,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         followTilt = p[FOLLOW_TILT] ?: false,
         videoTextureView = p[VIDEO_TEXTURE] ?: false,
         compatVideo = p[COMPAT_VIDEO] ?: false,
-        syncDvbSubtitles = p[SYNC_DVB_SUBS] ?: false,
+        playback = PlaybackExtras(
+            p[SYNC_DVB_SUBS] ?: false, p[HLS_ALL_AUDIO] ?: false,
+            (p[VOLUME_BOOST] ?: 0).coerceIn(0, MAX_BOOST_DB), p[NIGHT_MODE] ?: false,
+        ),
         aiService = enumOr(p[AI_SERVICE], app.dayiplayer.data.ai.AiService.OFF),
         aiKey = p[AI_KEY],
         aiModel = p[AI_MODEL],
@@ -1341,7 +1371,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             "defaults_version", "skipped_update",
             "buffer_preset", "prefer_software_decoder", "prefer_software_audio", "player_engine", "tunneling", "match_refresh_rate",
             "video_texture_view", "compat_video", "audio_passthrough", "prefer_surround", "stereo_upmix", "stereo_upmix_mode",
-            "rear_speaker_percent", "audio_offset_ms", "font_size", "guide_font_size", "auto_start_on_boot",
+            "rear_speaker_percent", "audio_offset_ms", "volume_boost_db", "night_mode", "font_size", "guide_font_size", "auto_start_on_boot",
         )
         private val SKIPPED_UPDATE = stringPreferencesKey("skipped_update")
         private val SEEN_VERSION = stringPreferencesKey("seen_version")
@@ -1393,6 +1423,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SERIES_RECENT_DAYS = intPreferencesKey("series_recent_days")
         private val UNLOCK_MINUTES = intPreferencesKey("unlock_minutes")
         private val PIN_LOCKOUT = booleanPreferencesKey("pin_lockout")
+        private val PIN_AGE_LIMIT = intPreferencesKey("pin_age_limit")
         private val UDP_PROXY = stringPreferencesKey("udp_proxy")
         private val AUDIO_PASSTHROUGH = booleanPreferencesKey("audio_passthrough")
         private val STEREO_UPMIX = booleanPreferencesKey("stereo_upmix")
@@ -1424,6 +1455,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val VIDEO_TEXTURE = booleanPreferencesKey("video_texture_view")
         private val COMPAT_VIDEO = booleanPreferencesKey("compat_video")
         private val SYNC_DVB_SUBS = booleanPreferencesKey("sync_dvb_subtitles")
+        private val HLS_ALL_AUDIO = booleanPreferencesKey("hls_all_audio")
+        private val VOLUME_BOOST = intPreferencesKey("volume_boost_db")
+        private val NIGHT_MODE = booleanPreferencesKey("night_mode")
         private val AI_SERVICE = stringPreferencesKey("ai_service")
         private val AI_KEY = stringPreferencesKey("ai_key")
         private val AI_MODEL = stringPreferencesKey("ai_model")

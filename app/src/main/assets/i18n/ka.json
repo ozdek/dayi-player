@@ -1308,5 +1308,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "პროვაიდერების უმეტესობა ჟანრს მხოლოდ თითო ფილმზე იძლევა. Dayi Player მათ ფონურად ნელა ითხოვს, დიდ სიაზე ამას საათები შეიძლება დასჭირდეს. ჟანრები მოსვლისთანავე ჩნდება ფილმების გვერდზე.",
 "Deleting…": "იშლება…",
 "Opening from the archive": "იხსნება არქივიდან",
-"Watch from start": "თავიდან ყურება"
+"Watch from start": "თავიდან ყურება",
+  "Ask for the PIN for titles rated": "PIN-ის მოთხოვნა ასაკიდან",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "ამ ან უფრო მაღალი ასაკობრივი რეიტინგის ფილმები და სერიალები ჯერ PIN-ს ითხოვს. რეიტინგები TMDB-დანაა (პარამეტრები → API გასაღებები); რეიტინგის გარეშე არ ითხოვს.",
+  "Volume boost": "ხმის გაძლიერება",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "ტელევიზორის მაქსიმუმზე ხმამაღლა, ჩუმი არხებისთვის. Passthrough მას გვერდს უვლის; ჩართვისას tunneling შეჩერებულია.",
+  "Night mode": "ღამის რეჟიმი",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "ხმამაღალი ადგილები უფრო ჩუმად, ჩუმი საუბარი კი ხმამაღლა, გვიან ყურებისთვის. Passthrough მას გვერდს უვლის.",
+  "Every sound track on HLS channels": "ყველა ხმის ბილიკი HLS არხებზე",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "პირდაპირი არხებისთვის, სადაც ერთი ხმის ბილიკი ჩანს, სხვა ფლეერებში კი მეტი. არ მუშაობს, როცა პირდაპირი ეთერის უკან გადახვევა ჩართულია."
 }

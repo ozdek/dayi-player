@@ -121,7 +121,8 @@ class SettingsTest {
         assertNull(d.preferredAudioLanguage)
         assertFalse(d.subtitlesForAll)
         assertNull(d.preferredTextLanguage)
-        assertFalse(d.syncDvbSubtitles)
+        assertFalse(d.playback.syncDvbSubtitles)
+        assertEquals("sound stays as it is until asked", PlaybackExtras(), d.playback)
         assertEquals(DisplayMode.FIT, d.displayMode)
         assertEquals(100, d.zoomPercent)
         assertFalse(d.autoStartOnBoot)
@@ -132,7 +133,7 @@ class SettingsTest {
         store.update {
             it.copy(
                 confirmExit = false, upDownMode = UpDownMode.UP_NEXT_DOWN_OPTIONS, preferredAudioLanguage = "hi", subtitlesForAll = true,
-                preferredTextLanguage = "en", syncDvbSubtitles = true, displayMode = DisplayMode.RATIO_16_9, zoomPercent = 120, autoStartOnBoot = true,
+                preferredTextLanguage = "en", playback = PlaybackExtras(true, true, 6, true), displayMode = DisplayMode.RATIO_16_9, zoomPercent = 120, autoStartOnBoot = true,
                 epgPastDays = 3, updateOnStart = false, updateIntervalHours = 24,
             )
         }
@@ -142,7 +143,7 @@ class SettingsTest {
         assertEquals("hi", s.preferredAudioLanguage)
         assertTrue(s.subtitlesForAll)
         assertEquals("en", s.preferredTextLanguage)
-        assertTrue(s.syncDvbSubtitles)
+        assertEquals(PlaybackExtras(true, true, 6, true), s.playback)
         assertEquals(DisplayMode.RATIO_16_9, s.displayMode)
         assertEquals(120, s.zoomPercent)
         assertTrue(s.autoStartOnBoot)

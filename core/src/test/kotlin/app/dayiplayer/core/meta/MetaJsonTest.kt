@@ -8,6 +8,32 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MetaJsonTest {
+
+    /** the age rating for the viewer's country, else the US one; series' ratings too. */
+    @Test
+    fun ageRatingsComeForTheViewersCountryElseTheUs() {
+        val film = """{"id":1,"release_dates":{"results":[
+            {"iso_3166_1":"US","release_dates":[{"certification":"","type":1},{"certification":"PG-13","type":3}]},
+            {"iso_3166_1":"DE","release_dates":[{"certification":"12","type":3}]}]}}"""
+        assertEquals("12", TmdbJson.details(Buffer().writeUtf8(film), Kind.MOVIE, "DE").certification)
+        assertEquals("PG-13", TmdbJson.details(Buffer().writeUtf8(film), Kind.MOVIE, "IN").certification)
+        val show = """{"id":2,"content_ratings":{"results":[{"iso_3166_1":"US","rating":"TV-MA"}]}}"""
+        assertEquals("TV-MA", TmdbJson.details(Buffer().writeUtf8(show), Kind.TV, "GB").certification)
+        assertNull(TmdbJson.details(Buffer().writeUtf8("""{"id":3}"""), Kind.MOVIE).certification)
+    }
+
+    @Test
+    fun anAgeRatingGivesTheYoungestAgeItAllows() {
+        assertEquals(13, Certification.age("PG-13"))
+        assertEquals(17, Certification.age("TV-MA"))
+        assertEquals(16, Certification.age("16"))
+        assertEquals(16, Certification.age("FSK 16"))
+        assertEquals(12, Certification.age("12A"))
+        assertEquals(0, Certification.age("U"))
+        assertNull(Certification.age("NR"))
+        assertNull(Certification.age(null))
+    }
+
     private fun src(json: String) = Buffer().writeUtf8(json)
 
     @Test

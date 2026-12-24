@@ -1308,5 +1308,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Väčšina poskytovateľov uvádza žáner len pri jednotlivých filmoch. Dayi Player ich pomaly načítava na pozadí, pri veľkom zozname to môže trvať hodiny. Žánre sa na stránke Filmy zobrazujú postupne.",
 "Deleting…": "Odstraňuje sa…",
 "Opening from the archive": "Otvára sa z archívu",
-"Watch from start": "Pozerať od začiatku"
+"Watch from start": "Pozerať od začiatku",
+  "Ask for the PIN for titles rated": "Žiadať PIN pre tituly od veku",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "Filmy a seriály s týmto vekovým obmedzením alebo vyšším si najprv vyžiadajú PIN. Hodnotenia pochádzajú z TMDB (Nastavenia → Kľúče API); pri tituloch bez hodnotenia sa nepýta.",
+  "Volume boost": "Zosilnenie hlasitosti",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "Hlasnejšie ako maximum televízora, pre tiché kanály. Passthrough ho preskočí; počas zapnutia je tunneling pozastavený.",
+  "Night mode": "Nočný režim",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Hlasné pasáže tichšie a tichá reč hlasnejšie na neskoré pozeranie. Passthrough ho preskočí.",
+  "Every sound track on HLS channels": "Všetky zvukové stopy na kanáloch HLS",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Pre živé kanály, ktoré ukazujú jednu zvukovú stopu, hoci iné prehrávače ich ukazujú viac. Nie pri zapnutom pretáčaní živého vysielania."
 }

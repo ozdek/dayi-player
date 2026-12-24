@@ -1309,5 +1309,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "La maggior parte dei fornitori dà il genere solo film per film. Dayi Player li richiede lentamente in background; con elenchi grandi può richiedere ore. I generi compaiono nella pagina Film man mano che arrivano.",
 "Deleting…": "Eliminazione…",
 "Opening from the archive": "Apertura dall'archivio",
-"Watch from start": "Guarda dall'inizio"
+"Watch from start": "Guarda dall'inizio",
+  "Ask for the PIN for titles rated": "Chiedi il PIN per titoli classificati",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "Film e serie classificati per questa età o superiore chiedono prima il PIN. Le classificazioni vengono da TMDB (Impostazioni → Chiavi API); i titoli senza classificazione non lo chiedono.",
+  "Volume boost": "Amplificazione volume",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "Più forte del massimo del televisore, per i canali bassi. Il passthrough la salta; il tunneling è sospeso finché è attiva.",
+  "Night mode": "Modalità notte",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Parti forti più basse e dialoghi sommessi più alti, per guardare tardi. Il passthrough la salta.",
+  "Every sound track on HLS channels": "Tutte le tracce audio nei canali HLS",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Per i canali in diretta che mostrano una sola traccia audio dove altri lettori ne mostrano di più. Non con Riavvolgi la diretta attivo."
 }

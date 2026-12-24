@@ -682,6 +682,8 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
         else -> Unit
     }
     fun watch() {
+        // With an age limit the title's page decides: it knows the rating.
+        if (!graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) { details(); return }
         if (shown is SeriesEntity) {
             scope.launch {
                 val playlist = graph.playlists.get(pid) ?: return@launch
@@ -836,8 +838,8 @@ internal fun ResumeRow(pid: Long, resume: List<Resume>, cardWidth: Dp, onHold: (
         scope.launch {
             val playlist = graph.playlists.get(pid) ?: return@launch
             val movie = graph.db.vod().movie(pid, streamId) ?: return@launch
-            // A locked group's film goes by its details, which ask for the PIN.
-            if (!graph.player.unlocked.value && app.dayiplayer.data.Parental.libraryLocked(graph.settings.latest, pid, false, movie.category)) { nav.push(Screen.MovieDetails(pid, streamId)); return@launch }
+            // A locked group's film goes by its details, which ask for the PIN; with an age limit every film does.
+            if (!graph.player.unlocked.value && (app.dayiplayer.data.Parental.ageGated(graph.settings.latest) || app.dayiplayer.data.Parental.libraryLocked(graph.settings.latest, pid, false, movie.category))) { nav.push(Screen.MovieDetails(pid, streamId)); return@launch }
             nav.push(Screen.VodPlayer(graph.library.moviePlay(playlist, movie, p.positionMs)))
         }
     }
@@ -848,7 +850,12 @@ internal fun ResumeRow(pid: Long, resume: List<Resume>, cardWidth: Dp, onHold: (
                 val p = r.progress
                 val next = r.next
                 FocusSurface(
-                    onClick = { if (next != null) nav.push(Screen.VodPlayer(next)) else open(p) },
+                    onClick = {
+                        val series = p.seriesId
+                        if (next == null) open(p)
+                        else if (series != null && !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) nav.push(Screen.SeriesDetails(pid, series))
+                        else nav.push(Screen.VodPlayer(next))
+                    },
                     modifier = Modifier.width(cardWidth).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
                     onLongClick = { onHold(r) },
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),

@@ -53,6 +53,14 @@ class Media3Engine(
     private val watchdog: StallWatchdog = StallWatchdog(),
 ) : PlaybackEngine {
 
+    /**
+     * The sound and subtitles picked on each channel are kept on this device.
+     * shortcut: never trimmed (one short line per channel picked); trim if it grows large.
+     */
+    private val pickStore = context.getSharedPreferences("track_picks", Context.MODE_PRIVATE)
+
+    private fun savePick(kind: Char, key: String, pick: TextPick?) = pickStore.edit().putString("$kind$key", pick?.encode().orEmpty()).apply()
+
     private data class Request(
         val url: String,
         val headers: Map<String, String>,
@@ -113,6 +121,10 @@ class Media3Engine(
     internal val rewindBufferAlive: Boolean get() = liveBuffer?.alive == true
     /** An HLS link that listed no sound: started again reading the stream itself instead of trusting its playlist. */
     private var hlsReadStream: String? = null
+    /** The source playing reads an HLS list as one TS stream ([HlsAsTsDataSource]); and the channels that failed so. */
+    private var allAudioPath = false
+    // Kept by channel, not link: a link with a new token each tune would be tried (and waited for) every time.
+    private val allAudioFailed = HashSet<String>()
     private val bufferScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
 
     /** Reddit (Mi Box S): MPEG-TS streams don't state their frame rate, so "Match refresh rate" measures it. */
@@ -210,7 +222,8 @@ class Media3Engine(
                 // Logged: these restarts were silent, and a loop of them (report #234) left nothing to go on.
                 if (reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, buffering, p.currentPosition)) {
                     val r = request
-                    if (r != null && archiveSpan != null && !r.played && r.alternatives.isNotEmpty()) {
+                    if (r != null && leaveAllAudioPath(r, "stuck loading for ${settings.stuckRestartSec} s")) Unit
+                    else if (r != null && archiveSpan != null && !r.played && r.alternatives.isNotEmpty()) {
                         // GitHub #105 (iLook): archive-…m3u8 answered with a list that then never loaded, and only that link was
                         // tried again; timeshift_rel-… worked. An archive link that never started gives way to the next form.
                         main.removeCallbacks(retryRunnable)
@@ -300,6 +313,9 @@ class Media3Engine(
                             if (settings.liveRewind) "rewind" else null, if (settings.useTunneling) "tunneling" else null,
                             if (settings.audioPassthrough) null else "passthrough off", if (settings.preferSoftwareAudio) "software audio" else null,
                             if (settings.matchRefreshRate) "refresh rate match" else null,
+                            if (allAudioPath) "every sound track" else null,
+                            if (settings.playback.volumeBoostDb > 0) "volume boost +${settings.playback.volumeBoostDb} dB" else null,
+                            if (settings.playback.nightMode) "night mode" else null,
                         ).joinToString(", ")
                         app.dayiplayer.data.EventLog.note("Player", "Playing ${app.dayiplayer.data.Logs.archiveForm(it.url)}" + if (how.isEmpty()) "" else " ($how)")
                         app.dayiplayer.data.EventLog.note("Player", "Started in ${"%.1f".format(Locale.US, (SystemClock.elapsedRealtime() - startedAtMs) / 1000.0)} s")
@@ -433,13 +449,16 @@ class Media3Engine(
                 builder.clearOverridesOfType(C.TRACK_TYPE_TEXT)
                 // The "all channels" choice overrules every channel's remembered pick, not just the one playing.
                 textPicks.clear()
+                pickStore.edit().apply { pickStore.all.keys.filter { it.firstOrNull() == TEXT_PICK }.forEach(::remove) }.apply()
             }
         }
         player.trackSelectionParameters = builder.build()
     }
 
-    // Hardware tunneling bypasses PCM processing, so it is off while the stereo upmix is on (the setting itself is kept).
-    private val AppSettings.useTunneling get() = tunneling && !videoTextureView && !stereoUpmix
+    // Hardware tunneling bypasses PCM processing, so it is off while the stereo upmix, volume boost or night mode is on
+    // (the setting itself is kept).
+    private val AppSettings.useTunneling get() = tunneling && !videoTextureView && !stereoUpmix && !loudness
+    private val AppSettings.loudness get() = playback.volumeBoostDb > 0 || playback.nightMode
 
     private fun buildPlayer(s: AppSettings): ExoPlayer {
         softwareVideo = request?.let { decoderChoice.softwareFor(it.channelKey) } == true
@@ -477,6 +496,8 @@ class Media3Engine(
                     val fullStereo = s.stereoUpmixMode == StereoUpmixMode.FULL_STEREO
                     processors += StereoUpmix(fullStereo, { rearSpeakerPercent }) { rate -> supportsPcm51(context, rate) }
                 }
+                // Volume boost and night mode: only in the chain while one is on, so the sound path is unchanged otherwise.
+                if (s.loudness) processors += Loudness(s.playback.volumeBoostDb, s.playback.nightMode)
                 processors += AudioLevelProcessor() // feeds the radio visualiser
                 val sink = builder.setEnableFloatOutput(enableFloatOutput)
                     .enablePlaybackParams(enableAudioOutputPlaybackParams)
@@ -578,7 +599,7 @@ class Media3Engine(
             newSettings.stereoUpmixMode != settings.stereoUpmixMode ||
             newSettings.tunneling != settings.tunneling ||
             newSettings.videoTextureView != settings.videoTextureView ||
-            newSettings.syncDvbSubtitles != settings.syncDvbSubtitles || // chosen when the stream is opened
+            newSettings.playback != settings.playback || // the sound chain, or how the stream is opened
             (newSettings.aiLiveSubtitles && newSettings.aiService != app.dayiplayer.data.ai.AiService.OFF) !=
             (settings.aiLiveSubtitles && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) ||
             newSettings.compatVideo != settings.compatVideo
@@ -658,6 +679,7 @@ class Media3Engine(
 
     private fun startCurrent(keepPlace: Boolean = false) {
         val r = request ?: return
+        allAudioPath = false // set again below, once the source is built
         // An archive that can't seek would start over (Media3 plays such a stream from its start): it reopens at its place.
         if (keepPlace && archiveUnseekable && player.playbackState != Player.STATE_ENDED) {
             archiveLinkAt(r, archiveOffsetMs + player.currentPosition)?.let { request = it; return startCurrent() }
@@ -720,20 +742,27 @@ class Media3Engine(
             }
             .build()
         val live = archiveSpan == null && !r.channelKey.startsWith(VOD_KEY) && StreamType.lengthIsMadeUp(r.url)
-        val factory = DefaultMediaSourceFactory(if (live) androidx.media3.datasource.DataSource.Factory { LengthUnknown(dataSource.createDataSource()) } else dataSource, when {
+        val extractors = when {
             // A beta setting: off keeps the extractors exactly as they are; on puts DVB subtitles on the stream's clock (SubtitleClock.kt).
-            settings.syncDvbSubtitles -> SubtitleClockExtractorsFactory(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS, if (settings.compatVideo) 0 else TS_FLAGS, TS_SUBTITLES)
+            settings.playback.syncDvbSubtitles -> SubtitleClockExtractorsFactory(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS, if (settings.compatVideo) 0 else TS_FLAGS, TS_SUBTITLES)
             else -> FlvFixingExtractors(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS)
-        })
+        }
+        val factory = DefaultMediaSourceFactory(if (live) androidx.media3.datasource.DataSource.Factory { LengthUnknown(dataSource.createDataSource()) } else dataSource, extractors)
         r.drm?.let { spec -> val manager = DrmSupport.sessionManager(spec, network); factory.setDrmSessionManagerProvider { manager } }
         // A kind of link this build has no player part for (rtsp://, Smooth Streaming): the error card, not a crash (report #132).
         val source = try {
             val plainHls = r.drm == null && item.localConfiguration?.mimeType == androidx.media3.common.MimeTypes.APPLICATION_M3U8
-            if (hlsReadStream == r.url && plainHls) {
+            // A live HLS channel read as one TS stream (setting, off by default), so every sound PID is a track. Not archives,
+            // films, DRM or the rewind buffer; a channel that failed so before it played goes back to the HLS player.
+            allAudioPath = settings.playback.hlsAllAudio && plainHls && live && local == null && r.channelKey !in allAudioFailed
+            if (allAudioPath) {
+                androidx.media3.exoplayer.source.ProgressiveMediaSource.Factory({ HlsAsTsDataSource(dataSource.createDataSource()) }, extractors)
+                    .createMediaSource(item.buildUpon().setMimeType(androidx.media3.common.MimeTypes.VIDEO_MP2T).build())
+            } else if (hlsReadStream == r.url && plainHls) {
                 androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setAllowChunklessPreparation(false)
-                    .setExtractorFactory(if (settings.syncDvbSubtitles) SubtitleClockHlsExtractorFactory(ignorePlaylistCodecs = true) else HlsIgnoringPlaylistCodecs)
+                    .setExtractorFactory(if (settings.playback.syncDvbSubtitles) SubtitleClockHlsExtractorFactory(ignorePlaylistCodecs = true) else HlsIgnoringPlaylistCodecs)
                     .createMediaSource(item)
-            } else if (settings.syncDvbSubtitles && plainHls && item.localConfiguration?.subtitleConfigurations.isNullOrEmpty()) {
+            } else if (settings.playback.syncDvbSubtitles && plainHls && item.localConfiguration?.subtitleConfigurations.isNullOrEmpty()) {
                 // A subtitle file of the viewer's own is only added by the factory below: that one keeps the plain extractors.
                 androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setExtractorFactory(SubtitleClockHlsExtractorFactory()).createMediaSource(item)
             } else factory.createMediaSource(item)
@@ -859,8 +888,21 @@ class Media3Engine(
         startCurrent(keepPlace = true)
     }
 
+    /** A list read as one stream failed or stalled before it played: once, the usual HLS player instead. */
+    private fun leaveAllAudioPath(r: Request, why: String): Boolean {
+        if (!allAudioPath || r.played) return false
+        allAudioFailed += r.channelKey
+        app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(r.url)}: every sound track failed (${app.dayiplayer.data.Logs.clean(why).take(160)}); the usual HLS player instead")
+        main.removeCallbacks(retryRunnable)
+        reconnector.reset()
+        _state.update { it.copy(retrying = 0, notice = null) }
+        startCurrent()
+        return true
+    }
+
     private fun handleError(error: PlaybackException) {
         val r = request ?: return
+        if (leaveAllAudioPath(r, generateSequence<Throwable>(error) { it.cause }.last().let { it.message ?: it.javaClass.simpleName })) return
         // A portal's link refused before it played (report 305: create_link's answered 404 every time): the channel's own
         // link, or back to create_link's, once each.
         val refused = httpStatus(error)
@@ -1368,13 +1410,15 @@ class Media3Engine(
         (f.codecs?.substringBefore('.')?.takeIf { it.isNotBlank() } ?: f.sampleMimeType?.substringAfter('/') ?: "?").uppercase(Locale.ROOT)
 
     override fun selectAudio(option: TrackOption) {
-        request?.channelKey?.let { audioPicks[it] = TextPick(option.language, option.label, option.formatKey) }
+        request?.channelKey?.let { key -> TextPick(option.language, option.label, option.formatKey).let { audioPicks[key] = it; savePick(AUDIO_PICK, key, it) } }
         app.dayiplayer.data.EventLog.note("Player", "Audio picked: ${option.label}")
         applyAudio(option)
     }
 
-    /** GitHub #134 (zlxyc): the sound track picked on each channel, put back when it plays again, while Dayi Player runs. */
-    private val audioPicks = HashMap<String, TextPick>()
+    /** The sound track picked on each channel, put back when it plays again, after a restart too. */
+    private val audioPicks = HashMap<String, TextPick>().apply {
+        pickStore.all.forEach { (k, v) -> if (k.firstOrNull() == AUDIO_PICK) TextPick.decode(v as? String)?.let { put(k.drop(1), it) } }
+    }
     private var audioChecked = false
 
     /**
@@ -1426,16 +1470,27 @@ class Media3Engine(
     }
 
     override fun selectText(option: TrackOption?) {
-        request?.channelKey?.let { textPicks[it] = option?.let { o -> TextPick(o.language, o.label, o.formatKey) } }
+        request?.channelKey?.let { key -> option?.let { o -> TextPick(o.language, o.label, o.formatKey) }.let { textPicks[key] = it; savePick(TEXT_PICK, key, it) } }
         // A manual pick wins: the automatic choice must not replace it as more tracks arrive.
         subtitlesChecked = true
         applyText(option)
     }
 
-    /** GitHub #126 (zlxyc): the subtitles picked on each channel (null = off), put back when it plays again, while Dayi Player runs. */
-    private val textPicks = HashMap<String, TextPick?>()
+    /** The subtitles picked on each channel (null = off), put back when it plays again, after a restart too. */
+    private val textPicks = HashMap<String, TextPick?>().apply {
+        pickStore.all.forEach { (k, v) -> if (k.firstOrNull() == TEXT_PICK) put(k.drop(1), TextPick.decode(v as? String)) }
+    }
 
-    private data class TextPick(val language: String?, val label: String, val formatKey: String = "")
+    /** A track picked by hand; stored as one line (an empty line: subtitles off). */
+    internal data class TextPick(val language: String?, val label: String, val formatKey: String = "") {
+        fun encode() = listOf(language.orEmpty(), label, formatKey).joinToString(SEP)
+
+        companion object {
+            private const val SEP = "\u001F"
+            fun decode(line: String?): TextPick? = line?.takeIf { it.isNotEmpty() }?.split(SEP)?.takeIf { it.size == 3 }
+                ?.let { (language, label, format) -> TextPick(language.ifEmpty { null }, label, format) }
+        }
+    }
 
     /** The channel's own subtitle choice, if it has one; false lets the defaults decide. */
     private fun restoreSubtitles(): Boolean {
@@ -1682,6 +1737,9 @@ internal fun withOwnPlutoSession(url: String, sid: String, deviceId: String = PL
 }
 
 private val PLUTO_DEVICE = java.util.UUID.randomUUID().toString()
+
+private const val AUDIO_PICK = 'a'
+private const val TEXT_PICK = 't'
 
 /** The player's buffer limit for a heap of [heapMax] bytes: a quarter of it, between 16 MB and Media3's own ~144 MB. */
 internal fun bufferLimitBytes(heapMax: Long): Int = (heapMax / 4).coerceIn(16L shl 20, 144L shl 20).toInt()

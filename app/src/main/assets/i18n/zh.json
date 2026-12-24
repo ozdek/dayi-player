@@ -1312,5 +1312,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "大多数服务商只能逐部提供电影类型。Dayi Player 会在后台慢慢获取，列表很大时可能需要数小时。类型到达后会陆续显示在电影页面上。",
 "Deleting…": "正在删除…",
 "Opening from the archive": "正在从回看中打开",
-"Watch from start": "从头观看"
+"Watch from start": "从头观看",
+  "Ask for the PIN for titles rated": "按年龄分级要求 PIN",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "达到或超过此年龄分级的电影和剧集会先要求输入 PIN。分级来自 TMDB（设置 → API 密钥）；没有分级的内容不会询问。",
+  "Volume boost": "音量增强",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "比电视本身的最大音量更响，适合声音小的频道。直通输出时无效；开启时会暂停 tunneling。",
+  "Night mode": "夜间模式",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "大声部分调低、轻声对白调高，适合深夜观看。直通输出时无效。",
+  "Every sound track on HLS channels": "HLS 频道的全部音轨",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "适用于本应用只显示一条音轨、而其他播放器显示更多的直播频道。开启直播回退时不生效。"
 }

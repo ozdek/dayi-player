@@ -6,6 +6,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### New
+- **Sound and subtitles remembered**: the track you pick on a channel is picked again the next time you watch it.
+- **Every sound track on HLS channels**: a switch in Settings for live channels that show one sound track where other players show more.
+- **The same channel from your other playlists** is offered under Sources in the player.
+- **Guide time offset** can now be moved in 5, 10 and 15 minute steps.
+- **PIN by age rating**: films and series rated 12+, 16+ or 18+ can ask for the parental PIN (ratings come from TMDB and need its key; titles without a rating aren't asked about). The age rating shows on the title's page.
+- **Volume boost and Night mode**: make quiet channels louder, or soften loud parts and lift speech for watching late.
 - **Watch from start**: on a channel with an archive, the programme on air can be played from its beginning, from the player options, the guide's long-OK menu and, on phones and tablets, the line under the video and the programme's card. The rewind key on live TV goes back into the archive too (both need the TV guide).
 
 ### Changed

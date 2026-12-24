@@ -1307,5 +1307,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "മിക്ക ദാതാക്കളും ഓരോ സിനിമയ്ക്കും വെവ്വേറെയാണ് വിഭാഗം നൽകുന്നത്. Dayi Player അവ പശ്ചാത്തലത്തിൽ സാവധാനം ചോദിക്കുന്നു; വലിയ പട്ടികയ്ക്ക് മണിക്കൂറുകൾ എടുത്തേക്കാം. ലഭിക്കുന്ന മുറയ്ക്ക് വിഭാഗങ്ങൾ സിനിമ പേജിൽ കാണാം.",
 "Deleting…": "ഇല്ലാതാക്കുന്നു…",
 "Opening from the archive": "ആർക്കൈവിൽ നിന്ന് തുറക്കുന്നു",
-"Watch from start": "തുടക്കം മുതൽ കാണുക"
+"Watch from start": "തുടക്കം മുതൽ കാണുക",
+  "Ask for the PIN for titles rated": "ഈ പ്രായ റേറ്റിങ്ങിന് PIN ചോദിക്കുക",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "ഈ പ്രായമോ അതിലധികമോ റേറ്റിങ്ങുള്ള സിനിമകളും സീരീസും ആദ്യം PIN ചോദിക്കും. റേറ്റിങ്ങുകൾ TMDB-യിൽ നിന്നാണ് (ക്രമീകരണം → API കീകൾ); റേറ്റിങ്ങില്ലാത്തവയ്ക്ക് ചോദിക്കില്ല.",
+  "Volume boost": "വോളിയം ബൂസ്റ്റ്",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "ശബ്ദം കുറഞ്ഞ ചാനലുകൾക്കായി ടിവിയുടെ പരമാവധിയേക്കാൾ ഉച്ചത്തിൽ. Passthrough ഇത് ഒഴിവാക്കും; ഓണായിരിക്കുമ്പോൾ tunneling നിർത്തിവയ്ക്കും.",
+  "Night mode": "നൈറ്റ് മോഡ്",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "വൈകി കാണുമ്പോൾ ഉച്ചത്തിലുള്ള ഭാഗങ്ങൾ പതുക്കെയും പതിഞ്ഞ സംസാരം ഉച്ചത്തിലും. Passthrough ഇത് ഒഴിവാക്കും.",
+  "Every sound track on HLS channels": "HLS ചാനലുകളിലെ എല്ലാ സൗണ്ട് ട്രാക്കുകളും",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "മറ്റ് പ്ലെയറുകൾ കൂടുതൽ കാണിക്കുമ്പോൾ ഒരു സൗണ്ട് ട്രാക്ക് മാത്രം കാണിക്കുന്ന ലൈവ് ചാനലുകൾക്ക്. ലൈവ് ടിവി റിവൈൻഡ് ഓണായിരിക്കുമ്പോൾ ഇല്ല."
 }

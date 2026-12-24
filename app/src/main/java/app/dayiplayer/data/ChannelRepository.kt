@@ -21,6 +21,7 @@ import app.dayiplayer.data.db.DayiPlayerDatabase
 import app.dayiplayer.data.db.accountKey
 import app.dayiplayer.data.db.chunkedIn
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
@@ -440,10 +441,13 @@ class ChannelRepository(
     suspend fun recordWatch(playlistId: Long, key: String, watchedSec: Int, keep: Int = 50) = db.history().record(playlistId, key, clock(), watchedSec, keep)
     suspend fun lastWatched(playlistId: Long) = db.history().lastWatched(playlistId)
 
-    /** Changes whenever a guide source swaps in a refresh (or is added or removed). */
-    fun guideVersion(): Flow<Long> = db.epg().observeSources()
-        .map { sources -> sources.map { Triple(it.id, it.activeGeneration, it.timeOffsetMin) }.hashCode().toLong() }
-        .distinctUntilChanged()
+    /** Changes whenever a guide source swaps in a refresh (or is added or removed), or a channel's Guide time moves. */
+    fun guideVersion(): Flow<Long> = combine(db.epg().observeSources(), guideShifts) { sources, shifts ->
+        (sources.map { Triple(it.id, it.activeGeneration, it.timeOffsetMin) } to shifts).hashCode().toLong()
+    }.distinctUntilChanged()
+
+    /** Guide time moves stored rows only, so the guide and now/next on screen are told to reload. */
+    private val guideShifts = kotlinx.coroutines.flow.MutableStateFlow(0)
 
     /** What Sports and Radar found holds for this guide and these visible channels: hiding a group or a kids profile starts over. */
     private suspend fun foundVersion(playlistId: Long): Long = guideVersion().first() * 31 + db.channels().visibleStamp(playlistId)
@@ -579,7 +583,9 @@ class ChannelRepository(
 
     /** Guide time for one guide channel ([epgRef]): its stored programmes move by the change; the next guide update keeps it. */
     suspend fun shiftGuide(epgRef: String, fromMinutes: Int, toMinutes: Int) {
-        if (fromMinutes != toMinutes) db.epg().shiftProgrammesOf(epgRef, (toMinutes - fromMinutes) * 60_000L)
+        if (fromMinutes == toMinutes) return
+        db.epg().shiftProgrammesOf(epgRef, (toMinutes - fromMinutes) * 60_000L)
+        guideShifts.value++
     }
 
     /** Programmes for the guide grid window. */

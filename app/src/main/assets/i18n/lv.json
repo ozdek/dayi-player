@@ -1306,5 +1306,13 @@
 "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.": "Lielākā daļa nodrošinātāju žanru sniedz tikai katrai filmai atsevišķi. Dayi Player tos lēnām pieprasa fonā; lielam sarakstam tas var aizņemt stundas. Žanri parādās filmu lapā, tiklīdz tie pienāk.",
 "Deleting…": "Dzēš…",
 "Opening from the archive": "Atver no arhīva",
-"Watch from start": "Skatīties no sākuma"
+"Watch from start": "Skatīties no sākuma",
+  "Ask for the PIN for titles rated": "Prasīt PIN nosaukumiem no vecuma",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about.": "Filmas un seriāli ar šo vai augstāku vecuma ierobežojumu vispirms prasa PIN. Vērtējumi nāk no TMDB (Iestatījumi → API atslēgas); bez vērtējuma PIN neprasa.",
+  "Volume boost": "Skaļuma pastiprinājums",
+  "Louder than the TV's own maximum, for quiet channels. Passthrough skips it; tunneling is suspended while it's on.": "Skaļāk par televizora maksimumu, klusiem kanāliem. Passthrough to izlaiž; kamēr ieslēgts, tunneling ir apturēts.",
+  "Night mode": "Nakts režīms",
+  "Loud parts quieter and quiet speech louder, for watching late. Passthrough skips it.": "Skaļās vietas klusākas, klusa runa skaļāka, skatoties vēlu. Passthrough to izlaiž.",
+  "Every sound track on HLS channels": "Visi skaņas celiņi HLS kanālos",
+  "For live channels that show one sound track where other players show more. Not while Rewind live TV is on.": "Tiešraides kanāliem, kuros redzams viens skaņas celiņš, lai gan citos atskaņotājos vairāki. Nedarbojas, ja ieslēgta tiešraides TV attīšana."
 }
