@@ -74,7 +74,7 @@ object GameMatcher {
     fun terms(game: Game, league: League): List<String> {
         val sides = listOfNotNull(game.home, game.away)
         val texts = sides.flatMap { names(it, league) } + if (league.event || sides.size < 2) league.words else emptyList()
-        val patterns = texts.flatMap { listOf(like(it.lowercase()), like(plain(it))) }.distinct()
+        val patterns = texts.flatMap { listOf(like(it.lowercase()), like(plain(it)), like(plain(it).replace('ı', 'i'))) }.distinct()
         // "%afc%bournemouth%" finds nothing that "%bournemouth%" doesn't.
         return patterns.filter { p -> patterns.none { q -> q != p && q.trim('%') in p } }
     }

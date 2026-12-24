@@ -11,6 +11,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Fixed
 - When the player had to restart itself and the box had not yet let go of the screen, you got a playback error. It now waits a moment and tries once more.
 
+### Changed
+
+- Sports: match cards, goal alerts and the team lists spell Turkish clubs properly too (Kasımpaşa, Fenerbahçe), and games are found in guides that write them either way.
+
 ## 0.9.82.3 — 2026-12-24
 
 - **Goal alerts, fixed and testable.** Settings > Content > Sports has a new "Show a test goal alert" button. When two of your teams' games have a goal in the same minute, both are now shown, and with "Hide scores" on the alert says there was a goal without telling the score.

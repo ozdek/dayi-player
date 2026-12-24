@@ -1,7 +1,7 @@
 package app.dayiplayer.core.sports
 
 /**
- * Turkish clubs and the national team, spelled properly for the tables: ESPN writes most of them without Turkish
+ * Turkish clubs and the national team, spelled properly wherever the app shows them: ESPN writes most of them without Turkish
  * letters ("Besiktas"). A name not listed here is shown as ESPN gives it.
  */
 object TeamNames {

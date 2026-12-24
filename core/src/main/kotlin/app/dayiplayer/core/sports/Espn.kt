@@ -95,7 +95,8 @@ object EspnJson {
             true
         }
         val name = names["displayName"] ?: names["name"] ?: return null
-        return Team(id ?: return null, name, names.values.filter { it != name }.distinct())
+        val shown = TeamNames.proper(name)
+        return Team(id ?: return null, shown, names.values.filter { it != shown }.distinct())
     }
 
     private const val HOUR = 3_600_000L
@@ -252,7 +253,9 @@ object EspnJson {
             true
         }
         val name = display ?: short ?: nick ?: return null
-        return Side(id, name, short ?: name, listOfNotNull(display, short, nick).distinct(), score, winner) to at
+        // The feed's spellings stay first in [Side.names]: guides and channel names are written either way.
+        val feed = listOfNotNull(display, short, nick)
+        return Side(id, TeamNames.proper(name), TeamNames.proper(short ?: name), (feed + feed.map(TeamNames::proper)).distinct(), score, winner) to at
     }
 
     /** A string, or an object's `displayValue`. */
