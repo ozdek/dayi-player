@@ -229,7 +229,6 @@
 "For all channels": "לכל הערוצים",
 "Audio language": "שפת האודיו",
 "Not set": "לא הוגדרה",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "אפשר לבחור בזמן צפייה: למטה → אודיו → \"שימוש בשפה זו בכל הערוצים\". OK כאן מנקה אותה.",
 "Subtitles on": "כתוביות מופעלות",
 "Display mode": "מצב תצוגה",
 "Accent colour": "צבע הדגשה",
@@ -1334,5 +1333,17 @@
   "Team name": "שם הקבוצה",
   "The teams couldn't be loaded. Check the internet connection.": "לא ניתן היה לטעון את הקבוצות. בדקו את החיבור לאינטרנט.",
   "No team found.": "לא נמצאה קבוצה.",
-  "Type more of the name to narrow the list.": "הקלידו עוד מהשם כדי לצמצם את הרשימה."
+  "Type more of the name to narrow the list.": "הקלידו עוד מהשם כדי לצמצם את הרשימה.",
+  "Preferred subtitle 1": "כתוביות מועדפות 1",
+  "Preferred subtitle 2": "כתוביות מועדפות 2",
+  "Preferred subtitle 3": "כתוביות מועדפות 3",
+  "Preferred subtitle %d": "כתוביות מועדפות %d",
+  "All subtitles (%d)": "כל הכתוביות (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "בסרטים ובסדרות מוצגות רק הכתוביות בשפות האלה, והשאר תחת \"כל הכתוביות\".",
+  "Preferred audio 1": "שמע מועדף 1",
+  "Preferred audio 2": "שמע מועדף 2",
+  "Preferred audio 3": "שמע מועדף 3",
+  "Preferred audio %d": "שמע מועדף %d",
+  "All audio tracks (%d)": "כל רצועות השמע (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "בסרטים ובסדרות מוצג רק השמע בשפות האלה, והשאר תחת \"כל רצועות השמע\"."
 }

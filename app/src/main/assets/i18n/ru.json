@@ -229,7 +229,6 @@
 "For all channels": "Для всех каналов",
 "Audio language": "Язык звука",
 "Not set": "Не задан",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Выберите во время просмотра: Вниз → Аудио → «Использовать этот язык на всех каналах». OK здесь сбрасывает.",
 "Subtitles on": "Субтитры включены",
 "Display mode": "Режим отображения",
 "Accent colour": "Цвет акцента",
@@ -1341,5 +1340,17 @@
   "Team name": "Название команды",
   "The teams couldn't be loaded. Check the internet connection.": "Не удалось загрузить команды. Проверьте подключение к интернету.",
   "No team found.": "Команда не найдена.",
-  "Type more of the name to narrow the list.": "Введите название подробнее, чтобы сузить список."
+  "Type more of the name to narrow the list.": "Введите название подробнее, чтобы сузить список.",
+  "Preferred subtitle 1": "Предпочитаемые субтитры 1",
+  "Preferred subtitle 2": "Предпочитаемые субтитры 2",
+  "Preferred subtitle 3": "Предпочитаемые субтитры 3",
+  "Preferred subtitle %d": "Предпочитаемые субтитры %d",
+  "All subtitles (%d)": "Все субтитры (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "В фильмах и сериалах показываются только субтитры на этих языках, остальные находятся в пункте «Все субтитры».",
+  "Preferred audio 1": "Предпочитаемое аудио 1",
+  "Preferred audio 2": "Предпочитаемое аудио 2",
+  "Preferred audio 3": "Предпочитаемое аудио 3",
+  "Preferred audio %d": "Предпочитаемое аудио %d",
+  "All audio tracks (%d)": "Все аудиодорожки (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "В фильмах и сериалах показывается только звук на этих языках, остальное находится в пункте «Все аудиодорожки»."
 }

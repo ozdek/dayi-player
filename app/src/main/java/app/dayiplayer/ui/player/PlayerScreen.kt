@@ -57,6 +57,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.preferredAudioLanguage
+import app.dayiplayer.data.preferredTextLanguage
+import app.dayiplayer.data.withAudioLanguage
+import app.dayiplayer.data.withSubtitleLanguage
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.data.PlaylistChannel
@@ -837,15 +841,15 @@ fun PlayerScreen() {
                             choices = tracks.map { t ->
                                 Choice(t.label, t.selected) {
                                     engine.selectAudio(t)
-                                    if (forAll && t.language != null) save { it.copy(preferredAudioLanguage = t.language) }
+                                    if (forAll && t.language != null) save { it.withAudioLanguage(0, t.language) }
                                     done()
                                 }
                             },
                             toggle = ToggleChoice(t("Use this language for all channels"), forAll) { on ->
                                 val lang = tracks.firstOrNull { it.selected }?.language
                                 when {
-                                    !on -> save { it.copy(preferredAudioLanguage = null) }
-                                    lang != null -> save { it.copy(preferredAudioLanguage = lang) }
+                                    !on -> save { it.withAudioLanguage(0, null) }
+                                    lang != null -> save { it.withAudioLanguage(0, lang) }
                                     else -> vm.showToast(t("This track has no language set"))
                                 }
                             },
@@ -867,7 +871,7 @@ fun PlayerScreen() {
                             ) + tracks.map { t ->
                                 Choice(t.label, t.selected) {
                                     engine.selectText(t)
-                                    if (settings.subtitlesForAll) save { it.copy(preferredTextLanguage = t.language) }
+                                    if (settings.subtitlesForAll) save { it.withSubtitleLanguage(0, t.language) }
                                     done()
                                 }
                             },
@@ -879,7 +883,7 @@ fun PlayerScreen() {
                                 val lang = if (selected != null) selected.language
                                     else settings.preferredTextLanguage
                                         ?: tracks.firstOrNull { it.language != null }?.language
-                                save { it.copy(subtitlesForAll = on, preferredTextLanguage = if (on) lang else it.preferredTextLanguage) }
+                                save { (if (on) it.withSubtitleLanguage(0, lang) else it).copy(subtitlesForAll = on) }
                             },
                             empty = t("This channel sends no subtitles."),
                             tag = "track_dialog", onDismiss = { done() },

@@ -144,17 +144,17 @@ class Media3EngineTest {
         val engine = Media3Engine(ApplicationProvider.getApplicationContext(), HttpClients.create(), AppSettings())
         assertEquals(emptyList<String>(), engine.player.trackSelectionParameters.preferredAudioLanguages)
         val before = engine.player
-        engine.reconfigure(AppSettings(preferredAudioLanguage = "hi"))
+        engine.reconfigure(AppSettings(audioLanguages = listOf("hi")))
         assertEquals(listOf("hi"), engine.player.trackSelectionParameters.preferredAudioLanguages)
         assertTrue("a language change must not rebuild the player", before === engine.player)
-        engine.reconfigure(AppSettings(preferredAudioLanguage = null))
+        engine.reconfigure(AppSettings(audioLanguages = emptyList()))
         assertEquals(emptyList<String>(), engine.player.trackSelectionParameters.preferredAudioLanguages)
         engine.release()
     }
 
     @Test
     fun subtitlesForAllChannelsTurnTextOnWithTheLanguage() {
-        val engine = Media3Engine(ApplicationProvider.getApplicationContext(), HttpClients.create(), AppSettings(subtitlesForAll = true, preferredTextLanguage = "en"))
+        val engine = Media3Engine(ApplicationProvider.getApplicationContext(), HttpClients.create(), AppSettings(subtitlesForAll = true, subtitleLanguages = listOf("en")))
         val p = engine.player.trackSelectionParameters
         assertFalse(androidx.media3.common.C.TRACK_TYPE_TEXT in p.disabledTrackTypes)
         assertEquals(listOf("en"), p.preferredTextLanguages)
@@ -175,10 +175,10 @@ class Media3EngineTest {
         engine.player.trackSelectionParameters = engine.player.trackSelectionParameters.buildUpon()
             .setTrackTypeDisabled(androidx.media3.common.C.TRACK_TYPE_TEXT, false).build()
         engine.selectText(TrackOption(0, 0, "English", selected = true, language = "en"))
-        engine.reconfigure(AppSettings(preferredAudioLanguage = "hi"))
+        engine.reconfigure(AppSettings(audioLanguages = listOf("hi")))
         assertFalse("the pick stays on", androidx.media3.common.C.TRACK_TYPE_TEXT in engine.player.trackSelectionParameters.disabledTrackTypes)
-        engine.reconfigure(AppSettings(preferredAudioLanguage = "hi", subtitlesForAll = true))
-        engine.reconfigure(AppSettings(preferredAudioLanguage = "hi", subtitlesForAll = false))
+        engine.reconfigure(AppSettings(audioLanguages = listOf("hi"), subtitlesForAll = true))
+        engine.reconfigure(AppSettings(audioLanguages = listOf("hi"), subtitlesForAll = false))
         assertTrue("the \"for all channels\" choice still decides", androidx.media3.common.C.TRACK_TYPE_TEXT in engine.player.trackSelectionParameters.disabledTrackTypes)
         engine.release()
     }

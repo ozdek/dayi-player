@@ -222,7 +222,6 @@
 "For all channels": "Para todos os canais",
 "Audio language": "Idioma do áudio",
 "Not set": "Não definido",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Escolha assistindo: Baixo → Áudio → \"Usar este idioma em todos os canais\". OK aqui limpa.",
 "Subtitles on": "Legendas ligadas",
 "Display mode": "Modo de exibição",
 "Accent colour": "Cor de destaque",
@@ -1339,5 +1338,17 @@
   "Team name": "Nome do time",
   "The teams couldn't be loaded. Check the internet connection.": "Não foi possível carregar os times. Verifique a conexão com a internet.",
   "No team found.": "Nenhum time encontrado.",
-  "Type more of the name to narrow the list.": "Digite mais do nome para reduzir a lista."
+  "Type more of the name to narrow the list.": "Digite mais do nome para reduzir a lista.",
+  "Preferred subtitle 1": "Legenda preferida 1",
+  "Preferred subtitle 2": "Legenda preferida 2",
+  "Preferred subtitle 3": "Legenda preferida 3",
+  "Preferred subtitle %d": "Legenda preferida %d",
+  "All subtitles (%d)": "Todas as legendas (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Em filmes e séries aparecem só as legendas nesses idiomas; o restante fica em “Todas as legendas”.",
+  "Preferred audio 1": "Áudio preferido 1",
+  "Preferred audio 2": "Áudio preferido 2",
+  "Preferred audio 3": "Áudio preferido 3",
+  "Preferred audio %d": "Áudio preferido %d",
+  "All audio tracks (%d)": "Todas as faixas de áudio (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Em filmes e séries aparece só o áudio nesses idiomas; o restante fica em “Todas as faixas de áudio”."
 }

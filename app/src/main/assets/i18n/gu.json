@@ -229,7 +229,6 @@
 "For all channels": "બધી ચૅનલ માટે",
 "Audio language": "ઑડિયોની ભાષા",
 "Not set": "સેટ નથી",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "જોતી વખતે પસંદ કરો: નીચે → ઑડિયો → \"આ ભાષા બધી ચૅનલ પર વાપરો\". અહીં OK દબાવવાથી તે હટી જાય છે.",
 "Subtitles on": "સબટાઇટલ ચાલુ",
 "Display mode": "ડિસ્પ્લે મોડ",
 "Accent colour": "મુખ્ય રંગ",
@@ -1333,5 +1332,17 @@
   "Team name": "ટીમનું નામ",
   "The teams couldn't be loaded. Check the internet connection.": "ટીમો લોડ થઈ શકી નહીં. ઇન્ટરનેટ કનેક્શન તપાસો.",
   "No team found.": "કોઈ ટીમ મળી નથી.",
-  "Type more of the name to narrow the list.": "યાદી નાની કરવા નામનો વધુ ભાગ લખો."
+  "Type more of the name to narrow the list.": "યાદી નાની કરવા નામનો વધુ ભાગ લખો.",
+  "Preferred subtitle 1": "પસંદગીનું સબટાઇટલ 1",
+  "Preferred subtitle 2": "પસંદગીનું સબટાઇટલ 2",
+  "Preferred subtitle 3": "પસંદગીનું સબટાઇટલ 3",
+  "Preferred subtitle %d": "પસંદગીનું સબટાઇટલ %d",
+  "All subtitles (%d)": "બધા સબટાઇટલ (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "ફિલ્મો અને સિરીઝમાં માત્ર આ ભાષાઓના સબટાઇટલ દેખાય છે, બાકીના “બધા સબટાઇટલ” હેઠળ છે.",
+  "Preferred audio 1": "પસંદગીનો ઑડિયો 1",
+  "Preferred audio 2": "પસંદગીનો ઑડિયો 2",
+  "Preferred audio 3": "પસંદગીનો ઑડિયો 3",
+  "Preferred audio %d": "પસંદગીનો ઑડિયો %d",
+  "All audio tracks (%d)": "બધા ઑડિયો (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ફિલ્મો અને સિરીઝમાં માત્ર આ ભાષાઓનો ઑડિયો દેખાય છે, બાકીનો “બધા ઑડિયો” હેઠળ છે."
 }

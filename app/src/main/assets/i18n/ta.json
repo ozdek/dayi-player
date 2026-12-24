@@ -229,7 +229,6 @@
 "For all channels": "எல்லாச் சேனல்களுக்கும்",
 "Audio language": "ஆடியோ மொழி",
 "Not set": "அமைக்கப்படவில்லை",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "பார்க்கும்போது தேர்ந்தெடுக்கவும்: கீழ் → ஆடியோ → \"இந்த மொழியை எல்லாச் சேனல்களுக்கும் பயன்படுத்து\". இங்கே OK அழுத்தினால் அது அழிக்கப்படும்.",
 "Subtitles on": "வசனங்கள் ஆன்",
 "Display mode": "டிஸ்ப்ளே பயன்முறை",
 "Accent colour": "முதன்மை நிறம்",
@@ -1333,5 +1332,17 @@
   "Team name": "அணியின் பெயர்",
   "The teams couldn't be loaded. Check the internet connection.": "அணிகளை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.",
   "No team found.": "அணி எதுவும் கிடைக்கவில்லை.",
-  "Type more of the name to narrow the list.": "பட்டியலைச் சுருக்க பெயரின் கூடுதல் பகுதியைத் தட்டச்சு செய்யவும்."
+  "Type more of the name to narrow the list.": "பட்டியலைச் சுருக்க பெயரின் கூடுதல் பகுதியைத் தட்டச்சு செய்யவும்.",
+  "Preferred subtitle 1": "விருப்ப வசன வரிகள் 1",
+  "Preferred subtitle 2": "விருப்ப வசன வரிகள் 2",
+  "Preferred subtitle 3": "விருப்ப வசன வரிகள் 3",
+  "Preferred subtitle %d": "விருப்ப வசன வரிகள் %d",
+  "All subtitles (%d)": "அனைத்து வசன வரிகள் (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "திரைப்படங்கள் மற்றும் தொடர்களில் இந்த மொழிகளின் வசன வரிகள் மட்டுமே காட்டப்படும், மற்றவை “அனைத்து வசன வரிகள்” என்பதில் உள்ளன.",
+  "Preferred audio 1": "விருப்ப ஆடியோ 1",
+  "Preferred audio 2": "விருப்ப ஆடியோ 2",
+  "Preferred audio 3": "விருப்ப ஆடியோ 3",
+  "Preferred audio %d": "விருப்ப ஆடியோ %d",
+  "All audio tracks (%d)": "அனைத்து ஆடியோ (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "திரைப்படங்கள் மற்றும் தொடர்களில் இந்த மொழிகளின் ஆடியோ மட்டுமே காட்டப்படும், மற்றவை “அனைத்து ஆடியோ” என்பதில் உள்ளன."
 }

@@ -229,7 +229,6 @@
 "For all channels": "Για όλα τα κανάλια",
 "Audio language": "Γλώσσα ήχου",
 "Not set": "Δεν έχει οριστεί",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Επιλέξτε την κατά την προβολή: Κάτω → Ήχος → «Χρήση αυτής της γλώσσας για όλα τα κανάλια». Το OK εδώ την καταργεί.",
 "Subtitles on": "Υπότιτλοι ενεργοί",
 "Display mode": "Λειτουργία οθόνης",
 "Accent colour": "Χρώμα έμφασης",
@@ -1334,5 +1333,17 @@
   "Team name": "Όνομα ομάδας",
   "The teams couldn't be loaded. Check the internet connection.": "Δεν ήταν δυνατή η φόρτωση των ομάδων. Ελέγξτε τη σύνδεση στο διαδίκτυο.",
   "No team found.": "Δεν βρέθηκε ομάδα.",
-  "Type more of the name to narrow the list.": "Πληκτρολογήστε περισσότερα από το όνομα για να περιοριστεί η λίστα."
+  "Type more of the name to narrow the list.": "Πληκτρολογήστε περισσότερα από το όνομα για να περιοριστεί η λίστα.",
+  "Preferred subtitle 1": "Προτιμώμενοι υπότιτλοι 1",
+  "Preferred subtitle 2": "Προτιμώμενοι υπότιτλοι 2",
+  "Preferred subtitle 3": "Προτιμώμενοι υπότιτλοι 3",
+  "Preferred subtitle %d": "Προτιμώμενοι υπότιτλοι %d",
+  "All subtitles (%d)": "Όλοι οι υπότιτλοι (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Στις ταινίες και τις σειρές εμφανίζονται μόνο οι υπότιτλοι σε αυτές τις γλώσσες, οι υπόλοιποι βρίσκονται στο «Όλοι οι υπότιτλοι».",
+  "Preferred audio 1": "Προτιμώμενος ήχος 1",
+  "Preferred audio 2": "Προτιμώμενος ήχος 2",
+  "Preferred audio 3": "Προτιμώμενος ήχος 3",
+  "Preferred audio %d": "Προτιμώμενος ήχος %d",
+  "All audio tracks (%d)": "Όλα τα κομμάτια ήχου (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Στις ταινίες και τις σειρές εμφανίζεται μόνο ο ήχος σε αυτές τις γλώσσες, τα υπόλοιπα βρίσκονται στο «Όλα τα κομμάτια ήχου»."
 }

@@ -229,7 +229,6 @@
 "For all channels": "Visiems kanalams",
 "Audio language": "Garso kalba",
 "Not set": "Nenustatyta",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Pasirinkite žiūrėdami: Žemyn → Garsas → „Naudoti šią kalbą visiems kanalams“. OK čia ją išvalo.",
 "Subtitles on": "Subtitrai įjungti",
 "Display mode": "Rodymo režimas",
 "Accent colour": "Akcento spalva",
@@ -1333,5 +1332,17 @@
   "Team name": "Komandos pavadinimas",
   "The teams couldn't be loaded. Check the internet connection.": "Nepavyko įkelti komandų. Patikrinkite interneto ryšį.",
   "No team found.": "Komanda nerasta.",
-  "Type more of the name to narrow the list.": "Įrašykite daugiau pavadinimo, kad sąrašas sutrumpėtų."
+  "Type more of the name to narrow the list.": "Įrašykite daugiau pavadinimo, kad sąrašas sutrumpėtų.",
+  "Preferred subtitle 1": "Pageidaujami subtitrai 1",
+  "Preferred subtitle 2": "Pageidaujami subtitrai 2",
+  "Preferred subtitle 3": "Pageidaujami subtitrai 3",
+  "Preferred subtitle %d": "Pageidaujami subtitrai %d",
+  "All subtitles (%d)": "Visi subtitrai (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Filmuose ir serialuose rodomi tik šių kalbų subtitrai, kiti yra skiltyje „Visi subtitrai“.",
+  "Preferred audio 1": "Pageidaujamas garsas 1",
+  "Preferred audio 2": "Pageidaujamas garsas 2",
+  "Preferred audio 3": "Pageidaujamas garsas 3",
+  "Preferred audio %d": "Pageidaujamas garsas %d",
+  "All audio tracks (%d)": "Visi garso takeliai (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmuose ir serialuose rodomas tik šių kalbų garsas, kiti yra skiltyje „Visi garso takeliai“."
 }

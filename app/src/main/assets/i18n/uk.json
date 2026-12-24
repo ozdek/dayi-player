@@ -229,7 +229,6 @@
 "For all channels": "Для всіх каналів",
 "Audio language": "Мова звуку",
 "Not set": "Не задано",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Виберіть під час перегляду: Вниз → Аудіо → «Використовувати цю мову на всіх каналах». OK тут скидає вибір.",
 "Subtitles on": "Субтитри ввімкнено",
 "Display mode": "Режим відображення",
 "Accent colour": "Колір акценту",
@@ -1334,5 +1333,17 @@
   "Team name": "Назва команди",
   "The teams couldn't be loaded. Check the internet connection.": "Не вдалося завантажити команди. Перевірте з'єднання з інтернетом.",
   "No team found.": "Команду не знайдено.",
-  "Type more of the name to narrow the list.": "Введіть більше з назви, щоб звузити список."
+  "Type more of the name to narrow the list.": "Введіть більше з назви, щоб звузити список.",
+  "Preferred subtitle 1": "Бажані субтитри 1",
+  "Preferred subtitle 2": "Бажані субтитри 2",
+  "Preferred subtitle 3": "Бажані субтитри 3",
+  "Preferred subtitle %d": "Бажані субтитри %d",
+  "All subtitles (%d)": "Усі субтитри (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "У фільмах і серіалах показуються лише субтитри цими мовами, решта — у пункті «Усі субтитри».",
+  "Preferred audio 1": "Бажане аудіо 1",
+  "Preferred audio 2": "Бажане аудіо 2",
+  "Preferred audio 3": "Бажане аудіо 3",
+  "Preferred audio %d": "Бажане аудіо %d",
+  "All audio tracks (%d)": "Усі аудіодоріжки (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "У фільмах і серіалах показується лише звук цими мовами, решта — у пункті «Усі аудіодоріжки»."
 }

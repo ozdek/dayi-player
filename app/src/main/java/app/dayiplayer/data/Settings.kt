@@ -251,6 +251,32 @@ data class MenuSections(
     val filmGenres: Boolean = false,
 )
 
+/** How many preferred languages there are, for sound and for subtitles. */
+const val LANGUAGE_SLOTS = 3
+
+/** [languages] as stored: at most [LANGUAGE_SLOTS], without empty places at the end. */
+private fun languageSlots(languages: List<String>): List<String> = languages.take(LANGUAGE_SLOTS).dropLastWhile { it.isEmpty() }
+
+/** [language] (null: none) in place [slot], counted from 0. A language that had another place swaps with it. */
+private fun List<String>.with(slot: Int, language: String?): List<String> {
+    val places = MutableList(LANGUAGE_SLOTS) { getOrElse(it) { "" } }
+    val had = if (language == null) -1 else places.indexOf(language)
+    if (had >= 0) places[had] = places[slot]
+    places[slot] = language.orEmpty()
+    return languageSlots(places)
+}
+
+/** The first preferred languages: the ones the player's "for all channels" switches set. */
+val AppSettings.preferredAudioLanguage: String? get() = audioLanguages.firstOrNull()?.ifEmpty { null }
+val AppSettings.preferredTextLanguage: String? get() = subtitleLanguages.firstOrNull()?.ifEmpty { null }
+
+/** The preferred languages in order, empty places left out. */
+val AppSettings.soundLanguages: List<String> get() = audioLanguages.filter { it.isNotEmpty() }.distinct()
+val AppSettings.textLanguages: List<String> get() = subtitleLanguages.filter { it.isNotEmpty() }.distinct()
+
+fun AppSettings.withAudioLanguage(slot: Int, language: String?): AppSettings = copy(audioLanguages = audioLanguages.with(slot, language))
+fun AppSettings.withSubtitleLanguage(slot: Int, language: String?): AppSettings = copy(subtitleLanguages = subtitleLanguages.with(slot, language))
+
 data class AppSettings(
     val activePlaylistId: Long? = null,
     val bufferPreset: BufferPreset = BufferPreset.MEDIUM,
@@ -324,9 +350,11 @@ data class AppSettings(
     /** Off: no TV guide screen; Dayi Player opens fullscreen and Back leaves the app. */
     val guideScreen: Boolean = true,
     /** Audio language picked "for all channels" (ISO 639 code from the stream). */
-    val preferredAudioLanguage: String? = null,
+    /** The preferred sound (dubbing) languages 1, 2 and 3 (Settings → Audio); "" as in [subtitleLanguages]. */
+    val audioLanguages: List<String> = emptyList(),
     val subtitlesForAll: Boolean = false,
-    val preferredTextLanguage: String? = null,
+    /** The preferred subtitle languages 1, 2 and 3 (Settings → Subtitles); "" is a place left empty before a later one. */
+    val subtitleLanguages: List<String> = emptyList(),
     val displayMode: DisplayMode = DisplayMode.FIT,
     val zoomPercent: Int = 100,
     val autoStartOnBoot: Boolean = false,
@@ -794,8 +822,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LEFT_TO_ARCHIVE] = next.leftToArchive
             p[GUIDE_SCREEN] = next.guideScreen
             p.setOrRemove(AUDIO_LANG, next.preferredAudioLanguage)
+            p.setOrRemove(AUDIO_LANGS_MORE, next.audioLanguages.drop(1).joinToString(",").ifEmpty { null })
             p[SUBS_FOR_ALL] = next.subtitlesForAll
             p.setOrRemove(TEXT_LANG, next.preferredTextLanguage)
+            p.setOrRemove(TEXT_LANGS_MORE, next.subtitleLanguages.drop(1).joinToString(",").ifEmpty { null })
             p[DISPLAY_MODE] = next.displayMode.name
             p[ZOOM] = next.zoomPercent
             p[AUTO_START] = next.autoStartOnBoot
@@ -1047,9 +1077,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sceneryMedia = p[SCENERY_MEDIA]?.takeIf { it in listOf("both", "photos", "videos") } ?: "both",
         leftToArchive = p[LEFT_TO_ARCHIVE] ?: false,
         guideScreen = p[GUIDE_SCREEN] ?: true,
-        preferredAudioLanguage = p[AUDIO_LANG],
+        audioLanguages = languageSlots(listOf(p[AUDIO_LANG].orEmpty()) + p[AUDIO_LANGS_MORE]?.split(",").orEmpty()),
         subtitlesForAll = p[SUBS_FOR_ALL] ?: false,
-        preferredTextLanguage = p[TEXT_LANG],
+        subtitleLanguages = languageSlots(listOf(p[TEXT_LANG].orEmpty()) + p[TEXT_LANGS_MORE]?.split(",").orEmpty()),
         displayMode = p[DISPLAY_MODE]?.let { runCatching { DisplayMode.valueOf(it) }.getOrNull() } ?: DisplayMode.FIT,
         zoomPercent = p[ZOOM] ?: 100,
         autoStartOnBoot = p[AUTO_START] ?: false,
@@ -1306,7 +1336,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val GUIDE_SCREEN = booleanPreferencesKey("guide_screen")
         private val AUDIO_LANG = stringPreferencesKey("preferred_audio_language")
         private val SUBS_FOR_ALL = booleanPreferencesKey("subtitles_for_all")
+        private val AUDIO_LANGS_MORE = stringPreferencesKey("preferred_audio_languages_more")
         private val TEXT_LANG = stringPreferencesKey("preferred_text_language")
+        private val TEXT_LANGS_MORE = stringPreferencesKey("preferred_text_languages_more")
         private val DISPLAY_MODE = stringPreferencesKey("display_mode")
         private val ZOOM = intPreferencesKey("zoom_percent")
         private val AUTO_START = booleanPreferencesKey("auto_start_on_boot")

@@ -229,7 +229,6 @@
 "For all channels": "لكل القنوات",
 "Audio language": "لغة الصوت",
 "Not set": "غير محددة",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "اخترها أثناء المشاهدة: أسفل → الصوت → \"استخدام هذه اللغة لكل القنوات\". يؤدي OK هنا إلى مسحها.",
 "Subtitles on": "تشغيل الترجمة",
 "Display mode": "وضع العرض",
 "Accent colour": "لون التمييز",
@@ -1341,5 +1340,17 @@
   "Team name": "اسم الفريق",
   "The teams couldn't be loaded. Check the internet connection.": "تعذّر تحميل الفرق. تحقق من الاتصال بالإنترنت.",
   "No team found.": "لم يتم العثور على أي فريق.",
-  "Type more of the name to narrow the list.": "اكتب المزيد من الاسم لتضييق القائمة."
+  "Type more of the name to narrow the list.": "اكتب المزيد من الاسم لتضييق القائمة.",
+  "Preferred subtitle 1": "الترجمة المفضلة 1",
+  "Preferred subtitle 2": "الترجمة المفضلة 2",
+  "Preferred subtitle 3": "الترجمة المفضلة 3",
+  "Preferred subtitle %d": "الترجمة المفضلة %d",
+  "All subtitles (%d)": "كل الترجمات (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "تعرض الأفلام والمسلسلات الترجمات بهذه اللغات فقط، والبقية تحت «كل الترجمات».",
+  "Preferred audio 1": "الصوت المفضل 1",
+  "Preferred audio 2": "الصوت المفضل 2",
+  "Preferred audio 3": "الصوت المفضل 3",
+  "Preferred audio %d": "الصوت المفضل %d",
+  "All audio tracks (%d)": "كل المسارات الصوتية (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "تعرض الأفلام والمسلسلات الصوت بهذه اللغات فقط، والبقية تحت «كل المسارات الصوتية»."
 }

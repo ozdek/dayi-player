@@ -227,7 +227,6 @@
 "For all channels": "Cho tất cả kênh",
 "Audio language": "Ngôn ngữ âm thanh",
 "Not set": "Chưa đặt",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Chọn khi đang xem: Xuống → Âm thanh → \"Dùng ngôn ngữ này cho tất cả kênh\". Nhấn OK tại đây để xóa.",
 "Subtitles on": "Bật phụ đề",
 "Display mode": "Chế độ hiển thị",
 "Accent colour": "Màu nhấn",
@@ -1334,5 +1333,17 @@
   "Team name": "Tên đội",
   "The teams couldn't be loaded. Check the internet connection.": "Không tải được danh sách đội. Hãy kiểm tra kết nối internet.",
   "No team found.": "Không tìm thấy đội nào.",
-  "Type more of the name to narrow the list.": "Nhập thêm tên để thu hẹp danh sách."
+  "Type more of the name to narrow the list.": "Nhập thêm tên để thu hẹp danh sách.",
+  "Preferred subtitle 1": "Phụ đề ưu tiên 1",
+  "Preferred subtitle 2": "Phụ đề ưu tiên 2",
+  "Preferred subtitle 3": "Phụ đề ưu tiên 3",
+  "Preferred subtitle %d": "Phụ đề ưu tiên %d",
+  "All subtitles (%d)": "Tất cả phụ đề (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Phim và phim bộ chỉ liệt kê phụ đề bằng các ngôn ngữ này, phần còn lại nằm trong “Tất cả phụ đề”.",
+  "Preferred audio 1": "Âm thanh ưu tiên 1",
+  "Preferred audio 2": "Âm thanh ưu tiên 2",
+  "Preferred audio 3": "Âm thanh ưu tiên 3",
+  "Preferred audio %d": "Âm thanh ưu tiên %d",
+  "All audio tracks (%d)": "Tất cả âm thanh (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Phim và phim bộ chỉ liệt kê âm thanh bằng các ngôn ngữ này, phần còn lại nằm trong “Tất cả âm thanh”."
 }

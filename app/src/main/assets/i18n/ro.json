@@ -222,7 +222,6 @@
 "For all channels": "Pentru toate canalele",
 "Audio language": "Limba audio",
 "Not set": "Nesetată",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Alegeți-o în timpul vizionării: Jos → Audio → „Folosiți această limbă pentru toate canalele”. OK aici o șterge.",
 "Subtitles on": "Subtitrări activate",
 "Display mode": "Mod de afișare",
 "Accent colour": "Culoare de accent",
@@ -1328,5 +1327,17 @@
   "Team name": "Numele echipei",
   "The teams couldn't be loaded. Check the internet connection.": "Echipele nu au putut fi încărcate. Verificați conexiunea la internet.",
   "No team found.": "Nu s-a găsit nicio echipă.",
-  "Type more of the name to narrow the list.": "Scrieți mai mult din nume pentru a restrânge lista."
+  "Type more of the name to narrow the list.": "Scrieți mai mult din nume pentru a restrânge lista.",
+  "Preferred subtitle 1": "Subtitrare preferată 1",
+  "Preferred subtitle 2": "Subtitrare preferată 2",
+  "Preferred subtitle 3": "Subtitrare preferată 3",
+  "Preferred subtitle %d": "Subtitrare preferată %d",
+  "All subtitles (%d)": "Toate subtitrările (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "La filme și seriale apar doar subtitrările în aceste limbi, restul sunt la „Toate subtitrările”.",
+  "Preferred audio 1": "Audio preferat 1",
+  "Preferred audio 2": "Audio preferat 2",
+  "Preferred audio 3": "Audio preferat 3",
+  "Preferred audio %d": "Audio preferat %d",
+  "All audio tracks (%d)": "Toate pistele audio (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "La filme și seriale apare doar sunetul în aceste limbi, restul este la „Toate pistele audio”."
 }

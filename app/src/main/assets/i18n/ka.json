@@ -229,7 +229,6 @@
 "For all channels": "ყველა არხისთვის",
 "Audio language": "აუდიოს ენა",
 "Not set": "არ არის მითითებული",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "აირჩიეთ ყურებისას: ქვემოთ → აუდიო → „ამ ენის გამოყენება ყველა არხისთვის“. აქ OK ასუფთავებს მას.",
 "Subtitles on": "სუბტიტრები ჩართულია",
 "Display mode": "ჩვენების რეჟიმი",
 "Accent colour": "აქცენტის ფერი",
@@ -1334,5 +1333,17 @@
   "Team name": "გუნდის სახელი",
   "The teams couldn't be loaded. Check the internet connection.": "გუნდები ვერ ჩაიტვირთა. შეამოწმეთ ინტერნეტკავშირი.",
   "No team found.": "გუნდი ვერ მოიძებნა.",
-  "Type more of the name to narrow the list.": "სიის შესამცირებლად აკრიფეთ სახელის მეტი ნაწილი."
+  "Type more of the name to narrow the list.": "სიის შესამცირებლად აკრიფეთ სახელის მეტი ნაწილი.",
+  "Preferred subtitle 1": "სასურველი სუბტიტრები 1",
+  "Preferred subtitle 2": "სასურველი სუბტიტრები 2",
+  "Preferred subtitle 3": "სასურველი სუბტიტრები 3",
+  "Preferred subtitle %d": "სასურველი სუბტიტრები %d",
+  "All subtitles (%d)": "ყველა სუბტიტრი (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "ფილმებსა და სერიალებში ჩანს მხოლოდ ამ ენების სუბტიტრები, დანარჩენი „ყველა სუბტიტრშია“.",
+  "Preferred audio 1": "სასურველი აუდიო 1",
+  "Preferred audio 2": "სასურველი აუდიო 2",
+  "Preferred audio 3": "სასურველი აუდიო 3",
+  "Preferred audio %d": "სასურველი აუდიო %d",
+  "All audio tracks (%d)": "ყველა აუდიო (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ფილმებსა და სერიალებში ჩანს მხოლოდ ამ ენების აუდიო, დანარჩენი „ყველა აუდიოშია“."
 }

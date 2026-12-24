@@ -16,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.BuildConfig
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.withAudioLanguage
+import app.dayiplayer.data.withSubtitleLanguage
 import app.dayiplayer.data.BufferPreset
 import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.data.PlayerEngineChoice
@@ -105,13 +107,12 @@ internal fun AudioPage() {
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    var pickingSlot by remember { mutableStateOf<Int?>(null) }
     SectionColumn {
-        ValueRow(
-            t("Audio language"),
-            settings.preferredAudioLanguage?.let { java.util.Locale.forLanguageTag(it).displayLanguage.ifBlank { it } } ?: t("Not set"),
-            "setting_audio_lang",
-        ) { if (settings.preferredAudioLanguage != null) update { it.copy(preferredAudioLanguage = null) } }
-        Caption(t("Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it."))
+        ValueRow(t("Preferred audio 1"), languageValue(settings.audioLanguages, 0), "setting_audio_lang") { pickingSlot = 0 }
+        ValueRow(t("Preferred audio 2"), languageValue(settings.audioLanguages, 1), "setting_audio_lang_2") { pickingSlot = 1 }
+        ValueRow(t("Preferred audio 3"), languageValue(settings.audioLanguages, 2), "setting_audio_lang_3") { pickingSlot = 2 }
+        Caption(t("Films and series list only the sound in these languages, with the rest under \"All audio tracks\"."))
         ToggleRow(t("Prefer surround sound (5.1/7.1) when a channel has it"), settings.preferSurround, { update { it.copy(preferSurround = !it.preferSurround) } }, tag = "setting_surround")
         if (!app.dayiplayer.BuildConfig.LEGACY) { // the legacy build (Fire OS 5) has no 5.1 probing
             ValueRow(t("Upmix stereo to 5.1"), settings.stereoUpmixMode.label, "setting_stereo_upmix",
@@ -142,9 +143,50 @@ internal fun AudioPage() {
             update { it.copy(audioOffsetMs = listOf(0, 50, 100, 150, 200, 300, 400, 500, -500, -400, -300, -200, -150, -100, -50).after(it.audioOffsetMs)) }
         }
     }
+    pickingSlot?.let { slot ->
+        LanguagePicker(tf("Preferred audio %d", slot + 1), settings.audioLanguages.getOrNull(slot)?.ifEmpty { null }, "audio_language_dialog", { pickingSlot = null }) { language ->
+            update { it.withAudioLanguage(slot, language) }
+        }
+    }
 }
 
-/** Viewing → Subtitles: their look, and the AI ones. */
+/** The languages offered as preferred sound and subtitles. */
+private val TRACK_LANGUAGES = listOf(
+    "ar", "az", "bg", "bs", "cs", "da", "de", "el", "en", "es", "fa", "fi", "fr", "he", "hi", "hr", "hu", "id", "it", "ja", "ko", "ku",
+    "mk", "ms", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sl", "sq", "sr", "sv", "th", "tr", "uk", "ur", "vi", "zh",
+)
+
+/** A language's name in the app's language. */
+private fun languageName(code: String): String {
+    val app = java.util.Locale.forLanguageTag(app.dayiplayer.ui.I18n.current)
+    return java.util.Locale.forLanguageTag(code).getDisplayLanguage(app).ifBlank { code }.replaceFirstChar { it.titlecase(app) }
+}
+
+/** The app's language and English first (no long way down with a remote), then the rest by name; [chosen] is always in it. */
+private fun languageChoices(appLanguage: String, chosen: String?): List<String> {
+    val top = listOf(appLanguage.substringBefore('-'), "en").distinct()
+    val collator = java.text.Collator.getInstance(java.util.Locale.forLanguageTag(appLanguage))
+    val rest = (TRACK_LANGUAGES + listOfNotNull(chosen)).distinct().filter { it !in top }
+    return top + rest.sortedWith { a, b -> collator.compare(languageName(a), languageName(b)) }
+}
+
+/** What a "Preferred …" row shows for place [slot]. */
+private fun languageValue(languages: List<String>, slot: Int) = languages.getOrNull(slot)?.ifEmpty { null }?.let(::languageName) ?: t("Not set")
+
+/** The list for one "Preferred …" row: "Not set" and the languages. */
+@Composable
+private fun LanguagePicker(title: String, chosen: String?, tag: String, onDismiss: () -> Unit, onChoose: (String?) -> Unit) {
+    androidx.activity.compose.BackHandler { onDismiss() }
+    fun choose(language: String?) { onDismiss(); onChoose(language) }
+    app.dayiplayer.ui.player.ChoiceDialog(
+        title,
+        listOf(app.dayiplayer.ui.player.Choice(t("Not set"), chosen == null) { choose(null) }) +
+            languageChoices(app.dayiplayer.ui.I18n.current, chosen).map { code -> app.dayiplayer.ui.player.Choice(languageName(code), code == chosen) { choose(code) } },
+        tag = tag, onDismiss = onDismiss,
+    )
+}
+
+/** Viewing → Subtitles: the preferred languages, their look, and the AI ones. */
 @Composable
 internal fun SubtitlesPage() {
     val graph = LocalGraph.current
@@ -152,9 +194,14 @@ internal fun SubtitlesPage() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     var pickingLanguage by remember { mutableStateOf(false) }
+    var pickingSlot by remember { mutableStateOf<Int?>(null) }
     SectionColumn {
         ToggleRow(t("Subtitles on"), settings.subtitlesForAll, { update { it.copy(subtitlesForAll = !it.subtitlesForAll) } }, tag = "setting_subs_all")
         ToggleRow(t("Subtitles on for English channels"), settings.englishSubtitles, { update { it.copy(englishSubtitles = !it.englishSubtitles) } }, tag = "setting_subs_english")
+        ValueRow(t("Preferred subtitle 1"), languageValue(settings.subtitleLanguages, 0), "setting_subs_language_1") { pickingSlot = 0 }
+        ValueRow(t("Preferred subtitle 2"), languageValue(settings.subtitleLanguages, 1), "setting_subs_language_2") { pickingSlot = 1 }
+        ValueRow(t("Preferred subtitle 3"), languageValue(settings.subtitleLanguages, 2), "setting_subs_language_3") { pickingSlot = 2 }
+        Caption(t("Films and series list only the subtitles in these languages, with the rest under \"All subtitles\"."))
         // The app's own subtitle look, each over the TV's caption setting (the default) and the channel's own style. libVLC draws its own.
         if (!app.dayiplayer.BuildConfig.VLC || settings.playerEngine != PlayerEngineChoice.VLC) {
             ValueRow(t("Subtitle size"), settings.subtitleSize.label, "setting_subtitle_size") {
@@ -172,6 +219,11 @@ internal fun SubtitlesPage() {
             runCatching { captionContext.startActivity(android.content.Intent(android.provider.Settings.ACTION_CAPTIONING_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }, tag = "setting_caption_style", caption = t("Subtitles use the size, colour and background chosen in the TV's caption settings."))
         AiSubtitleRows(settings, onChooseLanguage = { pickingLanguage = true })
+    }
+    pickingSlot?.let { slot ->
+        LanguagePicker(tf("Preferred subtitle %d", slot + 1), settings.subtitleLanguages.getOrNull(slot)?.ifEmpty { null }, "subtitle_language_dialog", { pickingSlot = null }) { language ->
+            update { it.withSubtitleLanguage(slot, language) }
+        }
     }
     if (pickingLanguage) {
         androidx.activity.compose.BackHandler { pickingLanguage = false }

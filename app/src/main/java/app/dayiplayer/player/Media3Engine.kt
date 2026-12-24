@@ -31,6 +31,8 @@ import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import androidx.media3.ui.PlayerView
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.soundLanguages
+import app.dayiplayer.data.textLanguages
 import app.dayiplayer.data.StereoUpmixMode
 import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -433,9 +435,9 @@ class Media3Engine(
     private fun applyPreferences(s: AppSettings, keepOverrides: Boolean = false, textDefaultChanged: Boolean = false) {
         val builder = player.trackSelectionParameters.buildUpon()
             .apply { if (!keepOverrides) clearOverrides() }
-            .setPreferredAudioLanguages(*listOfNotNull(s.preferredAudioLanguage).toTypedArray())
+            .setPreferredAudioLanguages(*s.soundLanguages.toTypedArray())
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, silentAudio)
-            .setPreferredTextLanguages(*listOfNotNull(s.preferredTextLanguage.takeIf { s.subtitlesForAll }).toTypedArray())
+            .setPreferredTextLanguages(*(if (s.subtitlesForAll) s.textLanguages else emptyList()).toTypedArray())
             .setSelectUndeterminedTextLanguage(s.subtitlesForAll)
             // Highest quality by default; "automatic" lets the stream drop to a lower one on a slow connection.
             .setForceHighestSupportedBitrate(s.highestQuality)
@@ -603,9 +605,9 @@ class Media3Engine(
             (newSettings.aiLiveSubtitles && newSettings.aiService != app.dayiplayer.data.ai.AiService.OFF) !=
             (settings.aiLiveSubtitles && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) ||
             newSettings.compatVideo != settings.compatVideo
-        val prefsChanged = newSettings.preferredAudioLanguage != settings.preferredAudioLanguage ||
+        val prefsChanged = newSettings.audioLanguages != settings.audioLanguages ||
             newSettings.subtitlesForAll != settings.subtitlesForAll ||
-            newSettings.preferredTextLanguage != settings.preferredTextLanguage ||
+            newSettings.subtitleLanguages != settings.subtitleLanguages ||
             newSettings.highestQuality != settings.highestQuality
         val subtitlesForAllChanged = newSettings.subtitlesForAll != settings.subtitlesForAll
         audioOffsetUs = newSettings.audioOffsetMs * 1_000L

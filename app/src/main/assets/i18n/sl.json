@@ -227,7 +227,6 @@
 "For all channels": "Za vse kanale",
 "Audio language": "Jezik zvoka",
 "Not set": "Ni nastavljeno",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Izberite ga med gledanjem: Dol → Zvok → »Uporabi ta jezik za vse kanale«. OK tukaj ga počisti.",
 "Subtitles on": "Podnapisi vklopljeni",
 "Display mode": "Način prikaza",
 "Accent colour": "Barva poudarka",
@@ -1333,5 +1332,17 @@
   "Team name": "Ime ekipe",
   "The teams couldn't be loaded. Check the internet connection.": "Ekip ni bilo mogoče naložiti. Preverite internetno povezavo.",
   "No team found.": "Ni najdene ekipe.",
-  "Type more of the name to narrow the list.": "Vpišite več imena, da zožite seznam."
+  "Type more of the name to narrow the list.": "Vpišite več imena, da zožite seznam.",
+  "Preferred subtitle 1": "Prednostni podnapisi 1",
+  "Preferred subtitle 2": "Prednostni podnapisi 2",
+  "Preferred subtitle 3": "Prednostni podnapisi 3",
+  "Preferred subtitle %d": "Prednostni podnapisi %d",
+  "All subtitles (%d)": "Vsi podnapisi (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Pri filmih in serijah so navedeni le podnapisi v teh jezikih, drugi so pod »Vsi podnapisi«.",
+  "Preferred audio 1": "Prednostni zvok 1",
+  "Preferred audio 2": "Prednostni zvok 2",
+  "Preferred audio 3": "Prednostni zvok 3",
+  "Preferred audio %d": "Prednostni zvok %d",
+  "All audio tracks (%d)": "Vsi zvočni posnetki (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Pri filmih in serijah je naveden le zvok v teh jezikih, drugo je pod »Vsi zvočni posnetki«."
 }

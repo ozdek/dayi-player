@@ -229,7 +229,6 @@
 "For all channels": "सभी चैनलों के लिए",
 "Audio language": "ऑडियो की भाषा",
 "Not set": "सेट नहीं",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "देखते समय चुनें: नीचे → ऑडियो → \"यही भाषा सभी चैनलों पर इस्तेमाल करें\"। यहाँ OK दबाने से हट जाती है।",
 "Subtitles on": "सबटाइटल चालू",
 "Display mode": "डिस्प्ले मोड",
 "Accent colour": "मुख्य रंग",
@@ -1334,5 +1333,17 @@
   "Team name": "टीम का नाम",
   "The teams couldn't be loaded. Check the internet connection.": "टीमें लोड नहीं हो सकीं। इंटरनेट कनेक्शन जाँचें।",
   "No team found.": "कोई टीम नहीं मिली।",
-  "Type more of the name to narrow the list.": "सूची छोटी करने के लिए नाम का और हिस्सा लिखें।"
+  "Type more of the name to narrow the list.": "सूची छोटी करने के लिए नाम का और हिस्सा लिखें।",
+  "Preferred subtitle 1": "पसंदीदा सबटाइटल 1",
+  "Preferred subtitle 2": "पसंदीदा सबटाइटल 2",
+  "Preferred subtitle 3": "पसंदीदा सबटाइटल 3",
+  "Preferred subtitle %d": "पसंदीदा सबटाइटल %d",
+  "All subtitles (%d)": "सभी सबटाइटल (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "फ़िल्मों और सीरीज़ में केवल इन भाषाओं के सबटाइटल दिखते हैं, बाकी “सभी सबटाइटल” में हैं।",
+  "Preferred audio 1": "पसंदीदा ऑडियो 1",
+  "Preferred audio 2": "पसंदीदा ऑडियो 2",
+  "Preferred audio 3": "पसंदीदा ऑडियो 3",
+  "Preferred audio %d": "पसंदीदा ऑडियो %d",
+  "All audio tracks (%d)": "सभी ऑडियो (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "फ़िल्मों और सीरीज़ में केवल इन भाषाओं के ऑडियो दिखते हैं, बाकी “सभी ऑडियो” में हैं।"
 }

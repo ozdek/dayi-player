@@ -220,7 +220,6 @@
 "For all channels": "Per tutti i canali",
 "Audio language": "Lingua dell'audio",
 "Not set": "Non impostata",
-"Choose it while watching: Down → Audio → \"Use this language for all channels\". OK here clears it.": "Sceglila durante la visione: Giù → Audio → \"Usa questa lingua per tutti i canali\". OK qui la cancella.",
 "Subtitles on": "Sottotitoli attivi",
 "Display mode": "Modalità di visualizzazione",
 "Accent colour": "Colore di accento",
@@ -1335,5 +1334,17 @@
   "Team name": "Nome della squadra",
   "The teams couldn't be loaded. Check the internet connection.": "Impossibile caricare le squadre. Controlla la connessione a Internet.",
   "No team found.": "Nessuna squadra trovata.",
-  "Type more of the name to narrow the list.": "Scrivi altre lettere del nome per restringere l'elenco."
+  "Type more of the name to narrow the list.": "Scrivi altre lettere del nome per restringere l'elenco.",
+  "Preferred subtitle 1": "Sottotitoli preferiti 1",
+  "Preferred subtitle 2": "Sottotitoli preferiti 2",
+  "Preferred subtitle 3": "Sottotitoli preferiti 3",
+  "Preferred subtitle %d": "Sottotitoli preferiti %d",
+  "All subtitles (%d)": "Tutti i sottotitoli (%d)",
+  "Films and series list only the subtitles in these languages, with the rest under \"All subtitles\".": "Per film e serie sono elencati solo i sottotitoli in queste lingue, gli altri sono in «Tutti i sottotitoli».",
+  "Preferred audio 1": "Audio preferito 1",
+  "Preferred audio 2": "Audio preferito 2",
+  "Preferred audio 3": "Audio preferito 3",
+  "Preferred audio %d": "Audio preferito %d",
+  "All audio tracks (%d)": "Tutte le tracce audio (%d)",
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Per film e serie è elencato solo l’audio in queste lingue, il resto è in «Tutte le tracce audio»."
 }
