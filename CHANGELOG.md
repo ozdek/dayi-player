@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- League tables show each team's badge, and Turkish clubs are spelled properly (Beşiktaş, Fenerbahçe, Göztepe).
+
 ### Fixed
 - When the player had to restart itself and the box had not yet let go of the screen, you got a playback error. It now waits a moment and tries once more.
 

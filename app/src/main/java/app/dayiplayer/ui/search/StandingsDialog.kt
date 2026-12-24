@@ -1,6 +1,10 @@
 package app.dayiplayer.ui.search
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -116,6 +120,12 @@ private fun StandingsTable(table: Standings, family: String, followed: Set<Pair<
                         val style = TextStyle(color = color, fontSize = Tokens.CaptionSize, fontWeight = if (mine) FontWeight.Bold else FontWeight.Normal)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(row?.position?.toString().orEmpty(), Modifier.width(28.dp), style = style)
+                            // The badge's room is kept on every line, so the names stay in one column.
+                            if (group.rows.any { it.logo.isNotEmpty() }) {
+                                Box(Modifier.padding(end = 8.dp).size(20.dp)) {
+                                    if (!row?.logo.isNullOrEmpty()) AsyncImage(row?.logo, contentDescription = null, modifier = Modifier.fillMaxSize())
+                                }
+                            }
                             Text(row?.team ?: t("Team"), Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = style)
                             columns(group, row, narrow).forEach { (value, width) ->
                                 Text(value, Modifier.width(width.dp), maxLines = 1, style = style.copy(textAlign = TextAlign.End))

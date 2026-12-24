@@ -49,7 +49,7 @@ data class GameDetails(
                     ?.optJSONObject("standings")?.optJSONArray("entries").objects().mapIndexedNotNull { i, e ->
                         val team = e.optString("team").takeIf(String::isNotEmpty) ?: return@mapIndexedNotNull null
                         val stats = e.optJSONArray("stats").objects().associate { it.optString("name") to it.optString("displayValue") }
-                        TableRow(i + 1, team, stats["gamesPlayed"]?.toIntOrNull() ?: 0, stats["points"]?.toIntOrNull() ?: 0)
+                        TableRow(i + 1, app.dayiplayer.core.sports.TeamNames.proper(team), stats["gamesPlayed"]?.toIntOrNull() ?: 0, stats["points"]?.toIntOrNull() ?: 0)
                     },
             )
         }.getOrDefault(GameDetails())
