@@ -14,6 +14,7 @@ import app.dayiplayer.data.db.EpgSourceEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.DayiPlayerDatabase
+import app.dayiplayer.data.sync.PanelConnections
 import app.dayiplayer.data.sync.EpgSyncer
 import app.dayiplayer.data.sync.PlaylistSyncer
 import app.dayiplayer.data.sync.SyncScheduler
@@ -505,6 +506,15 @@ class PlaylistRepository(
         val p = db.playlists().get(playlistId) ?: return@withContext null
         val creds = runCatching { LibraryRepository.libraryCreds(p) }.getOrNull() ?: return@withContext null
         runCatching { http.getOrThrow(XtreamUrls.api(creds), p.userAgent, "Account").use { XtreamJson.account(it.body.source()) } }.getOrNull()
+    }
+
+    private val panel = PanelConnections(http)
+
+    /** The open streams according to the provider's web panel; null for the many providers without one. */
+    suspend fun panelConnections(playlistId: Long): Int? = withContext(Dispatchers.IO) {
+        val p = db.playlists().get(playlistId) ?: return@withContext null
+        val creds = runCatching { LibraryRepository.libraryCreds(p) }.getOrNull() ?: return@withContext null
+        panel.count(creds, p.userAgent)
     }
 
     private companion object {
