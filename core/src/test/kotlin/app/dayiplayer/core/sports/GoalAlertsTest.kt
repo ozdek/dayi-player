@@ -17,6 +17,7 @@ class GoalAlertsTest {
         val now = listOf(game("a", "soccer/eng.1", "2", "1"), game("b", "hockey/nhl", "2", "0"), game("c", "basketball/nba", "82", "78"), game("d", "soccer/esp.1", "1", "0"))
         assertEquals("only the football goal: hockey unchanged, basketball left out, a game not seen before only sets its score", listOf("a"), GoalAlerts.scored(before, now).map { it.id })
         assertEquals("Arsenal 2–1 Chelsea (67')", GoalAlerts.text(now.first()))
+        assertEquals("a hidden score tells neither score nor minute", "Arsenal – Chelsea", GoalAlerts.text(now.first(), hideScore = true))
         // A goal taken back (VAR) isn't a goal.
         assertEquals(emptyList<String>(), GoalAlerts.scored(GoalAlerts.lines(now), listOf(game("a", "soccer/eng.1", "1", "1"))).map { it.id })
     }

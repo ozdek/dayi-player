@@ -279,6 +279,8 @@ internal fun SportsSection() {
                 update { it.copy(sportsHideScores = app.dayiplayer.data.ScoreSpoilers.entries.after(it.sportsHideScores)) }
             }
             ToggleRow(t("Goal alerts for my teams"), settings.goalAlerts, { update { it.copy(goalAlerts = !it.goalAlerts) } }, tag = "setting_goal_alerts", caption = t("While Dayı Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen."))
+            ActionButton(t("Show a test goal alert"), { graph.goals.test() }, tag = "setting_goal_alert_test")
+            Caption(t("A made-up goal, to see what an alert looks like. Nothing is asked from the internet."))
             ToggleRow(t("Preview a game while choosing"), settings.sports.preview, { update { it.copy(sports = it.sports.copy(preview = !it.sports.preview)) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
             Heading(t("Leagues"))
             val nav = LocalNavigator.current

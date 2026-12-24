@@ -252,6 +252,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_sports_best_quality" to Icons.Rounded.HighQuality,
     "setting_sports_hide_scores" to Icons.Rounded.VisibilityOff,
     "setting_goal_alerts" to Icons.Rounded.NotificationsActive,
+    "setting_goal_alert_test" to Icons.Rounded.NotificationsActive,
     "setting_sports_preview" to Icons.Rounded.SmartDisplay,
     // Playback
     "setting_buffer" to Icons.Rounded.Speed,
