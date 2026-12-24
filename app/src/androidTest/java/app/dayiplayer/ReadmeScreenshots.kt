@@ -1,12 +1,18 @@
 package app.dayiplayer
 
+import android.app.UiAutomation
 import android.view.KeyEvent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -39,6 +45,8 @@ class ReadmeScreenshots {
 
     @After
     fun tearDown() {
+        // What was on the screen at the end, for reading a failure in the workflow's log.
+        runCatching { rule.onAllNodes(isRoot()).printToLog("SCREEN", maxDepth = Int.MAX_VALUE) }
         scenario?.close()
         fixtures.shutdown()
     }
@@ -51,9 +59,21 @@ class ReadmeScreenshots {
         Thread.sleep(800)
     }
 
+    private fun waitForVideoStart() {
+        runCatching {
+            rule.waitUntil(30_000) {
+                var position = -1L
+                InstrumentationRegistry.getInstrumentation().runOnMainSync { position = graph.player.engine.seekInfo()?.positionMs ?: -1L }
+                val state = graph.player.engine.state.value
+                state.isPlaying && state.retrying == 0 && position in 0..4_000
+            }
+        }
+    }
+
     @Test
     fun takeReadmeScreenshots() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("screenshots") == "true")
+        assumeTrue(InstrumentationRegistry.getArguments().getString("phone") != "true")
 
         // Welcome (no playlist yet).
         scenario = ActivityScenario.launch(MainActivity::class.java)
@@ -80,12 +100,14 @@ class ReadmeScreenshots {
         Remote.left()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
         shot("04-menu")
-        repeat(3) { if (rule.onAllNodesWithTagExists("guide_rail") || rule.onAllNodesWithTagExists("guide_groups")) Remote.back() }
+        // Right closes the menus: Back in the side menu asks to leave the app.
+        repeat(2) { if (rule.onAllNodesWithTagExists("guide_rail") || rule.onAllNodesWithTagExists("guide_groups")) { Remote.right(); rule.waitForIdle() } }
         rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("guide_groups") }
         rule.waitForIdle()
 
         Remote.ok() // the playing channel: fullscreen
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("guide_screen") }
+        waitForVideoStart() // the short test video starts over: not while it reconnects
         Remote.press(KeyEvent.KEYCODE_INFO)
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("zap_banner") }
         shot("05-fullscreen-info")
@@ -95,7 +117,7 @@ class ReadmeScreenshots {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         shot("06-player-options")
 
-        repeat(6) { Remote.left() }
+        repeat(4) { Remote.left() } // from Pause to the first card (one more would wrap to the last)
         Remote.ok() // "Channels"
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_panel") }
         shot("07-channel-list")
@@ -125,6 +147,7 @@ class ReadmeScreenshots {
         assumeTrue(InstrumentationRegistry.getArguments().getString("screenshots") == "true")
         assumeTrue(InstrumentationRegistry.getArguments().getString("phone") != "true")
         xtreamLibrary()
+        runBlocking { graph.settings.update { it.copy(libraryTogether = true) } } // one page with Movies and Series tabs
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(15_000) { graph.player.engine.state.value.isPlaying }
         rule.waitForIdle()
@@ -176,8 +199,10 @@ class ReadmeScreenshots {
         rule.waitForIdle()
 
         // Hide the groups you don't want (Left from the rows opens them; Manage groups is the first entry).
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("library_resume_0") }
-        rule.onNodeWithTag("library_resume_0").requestFocusOnNode()
+        // Coming back from the Series tab, Continue watching may be scrolled away: take the first card there is.
+        val firstCards = listOf("library_resume_0", "library_row_because_item_0", "library_row_recent_item_0")
+        rule.waitUntil(10_000) { firstCards.any { rule.onAllNodesWithTagExists(it) } }
+        rule.onNodeWithTag(firstCards.first { rule.onAllNodesWithTagExists(it) }).requestFocusOnNode()
         Remote.left()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_drawer_manage") }
         rule.onNodeWithTag("library_drawer_manage").activate()
@@ -195,15 +220,16 @@ class ReadmeScreenshots {
         Remote.left()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_sports") }
         rule.onNodeWithTag("rail_sports").activate()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") && rule.textExists("SHOWING IT") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") }
+        Thread.sleep(1_500)
         rule.waitForIdle()
         rule.onNodeWithTag("sports_game_9001").requestFocusOnNode()
         Remote.longOk()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_game_menu") }
         rule.waitForIdle()
         Remote.ok() // Follow Arsenal
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_mine_9001") }
-        rule.onNodeWithTag("sports_mine_9001").requestFocusOnNode()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_league_mine") } // a team is followed now
+        if (rule.onAllNodesWithTagExists("sports_mine_9001")) rule.onNodeWithTag("sports_mine_9001").requestFocusOnNode()
         Thread.sleep(1_500)
         shot("18-sports")
         Remote.back()
@@ -230,24 +256,69 @@ class ReadmeScreenshots {
         shot("20-settings-sports")
     }
 
-    /** Phones: Movies & Series and Sports. Run with -e phone true -e screenshots true, alone, after `pm clear`. */
+    /** Phones: run with -e phone true -e screenshots true, on a 1080×2400 screen. */
     @Test
     fun takePhoneScreenshots() {
         val args = InstrumentationRegistry.getArguments()
-        assumeTrue(args.getString("screenshots") == "true" && args.getString("phone") == "true")
-        xtreamLibrary()
-        runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/eng.1")) } }
-        scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(15_000) { rule.onAllNodesWithTagExists("phone_home") }
+        assumeTrue(args.getString("screenshots") == "true" && args.getString("phone") == "true" && args.getString("tablet") != "true")
+        phoneHome()
+        shot("phone-home")
+
+        rule.onNodeWithTag("tab_guide").activate()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_guide_row_0") }
+        Thread.sleep(2_000)
+        shot("phone-guide")
+        rule.onNodeWithTag("phone_guide_row_0").performTouchInput { click(Offset(width * 0.95f, height / 2f)) }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_programme_sheet") }
+        shot("phone-programme")
+        Remote.back()
+        rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("phone_programme_sheet") }
+
         rule.onNodeWithTag("tab_library").activate()
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("library_resume_0") }
         Thread.sleep(6_000)
         shot("phone-library")
-        rule.onNodeWithTag("tab_search").activate()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") && rule.textExists("SHOWING IT") }
-        androidx.test.espresso.Espresso.closeSoftKeyboard() // Search puts the cursor in its field
+        rule.onNodeWithTag("tab_sports").activate()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") }
         Thread.sleep(2_000)
         shot("phone-sports")
+        rule.onNodeWithTag("tab_settings").activate()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
+        shot("phone-settings")
+
+        // Sideways: fullscreen video, a tap opens the options.
+        rule.onNodeWithTag("tab_live").activate()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_home") }
+        ui.setRotation(UiAutomation.ROTATION_FREEZE_90)
+        try {
+            rule.waitUntil(10_000) { !rule.onAllNodesWithTagExists("phone_home") }
+            Thread.sleep(6_000) // the info bar leaves
+            rule.onNodeWithTag("player_screen").performTouchInput { click() }
+            rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("options_panel") }
+            shot("phone-options")
+        } finally {
+            ui.setRotation(UiAutomation.ROTATION_FREEZE_0)
+        }
+    }
+
+    /** A tablet held upright: run with -e phone true -e tablet true -e screenshots true, on a 1200×1920 screen. */
+    @Test
+    fun takeTabletScreenshots() {
+        val args = InstrumentationRegistry.getArguments()
+        assumeTrue(args.getString("screenshots") == "true" && args.getString("tablet") == "true")
+        phoneHome()
+        shot("tablet-home")
+    }
+
+    private fun phoneHome() {
+        xtreamLibrary()
+        runBlocking { graph.settings.update { it.copy(startFullscreen = false, sportsScores = true, sportsLeagues = setOf("soccer/eng.1")) } }
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+        rule.waitUntil(15_000) { rule.onAllNodesWithTagExists("phone_home") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_channel_0") }
+        rule.onNodeWithTag("phone_channel_0").activate()
+        rule.waitUntil(15_000) { graph.player.engine.state.value.isPlaying }
+        Thread.sleep(3_000)
     }
 
     /**
@@ -264,7 +335,9 @@ class ReadmeScreenshots {
         val pid = runBlocking {
             val id = graph.playlists.addXtream("My IPTV", app.dayiplayer.core.xtream.XtreamCredentials(fixtures.url("/").trimEnd('/'), "u", "p"), preferHls = true)
             graph.playlists.sync(id).first { it is SyncProgress.Done || it is SyncProgress.Failed }
-            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = true, tmdbKey = "good-key", omdbKey = "good-key") }
+            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = true, tmdbKey = "good-key", omdbKey = "good-key",
+                // Otherwise a playlist that is already there reads as an update, and the Telegram invitation covers the screen.
+                seenVersion = BuildConfig.VERSION_NAME) }
             id
         }
         rule.waitUntil(20_000) { runBlocking { graph.library.count(pid).first() } == FixtureServer.LIBRARY_COUNT }
