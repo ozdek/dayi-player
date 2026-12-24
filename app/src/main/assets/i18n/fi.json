@@ -1058,6 +1058,8 @@
 "Films and series": "Elokuvat ja sarjat",
 "Four equal pictures": "Neljä yhtä suurta kuvaa",
 "Goal alerts for my teams": "Maali-ilmoitukset joukkueilleni",
+"Show a test goal alert": "Näytä maali-ilmoituksen esimerkki",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Keksitty maali, jotta näet, miltä ilmoitus näyttää. Internetistä ei pyydetä mitään.",
 "Goal: %s": "Maali: %s",
 "Live TV and the archive": "Suorat lähetykset ja arkisto",
 "Mark season watched": "Merkitse kausi katsotuksi",
@@ -1346,5 +1348,16 @@
   "Preferred audio 3": "Ensisijainen ääni 3",
   "Preferred audio %d": "Ensisijainen ääni %d",
   "All audio tracks (%d)": "Kaikki ääniraidat (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Elokuvissa ja sarjoissa näytetään vain näiden kielten ääniraidat, muut ovat kohdassa ”Kaikki ääniraidat”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Elokuvissa ja sarjoissa näytetään vain näiden kielten ääniraidat, muut ovat kohdassa ”Kaikki ääniraidat”.",
+"Standings": "Sarjataulukko",
+"Team": "Joukkue",
+"Pld": "O",
+"W": "V",
+"D": "T",
+"L": "H",
+"Pts": "P",
+"Show table": "Näytä taulukko",
+"Scores are hidden, and the table tells them.": "Tulokset on piilotettu, ja taulukko paljastaa ne.",
+"The table couldn't be loaded.": "Taulukkoa ei voitu ladata.",
+"This competition has no table right now.": "Tällä kilpailulla ei ole nyt taulukkoa."
 }

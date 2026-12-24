@@ -1053,6 +1053,8 @@
 "Films and series": "Film og serier",
 "Four equal pictures": "Fire lige store billeder",
 "Goal alerts for my teams": "Målalarmer for mine hold",
+"Show a test goal alert": "Vis en prøve på en målbesked",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Et opdigtet mål, så du kan se, hvordan beskeden ser ud. Der hentes intet fra internettet.",
 "Goal: %s": "Mål: %s",
 "Live TV and the archive": "Live-tv og arkivet",
 "Mark season watched": "Markér sæsonen som set",
@@ -1341,5 +1343,16 @@
   "Preferred audio 3": "Foretrukken lyd 3",
   "Preferred audio %d": "Foretrukken lyd %d",
   "All audio tracks (%d)": "Alle lydspor (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Film og serier viser kun lyden på disse sprog; resten ligger under “Alle lydspor”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Film og serier viser kun lyden på disse sprog; resten ligger under “Alle lydspor”.",
+"Standings": "Stilling",
+"Team": "Hold",
+"Pld": "K",
+"W": "V",
+"D": "U",
+"L": "T",
+"Pts": "P",
+"Show table": "Vis tabellen",
+"Scores are hidden, and the table tells them.": "Resultaterne er skjult, og tabellen afslører dem.",
+"The table couldn't be loaded.": "Tabellen kunne ikke indlæses.",
+"This competition has no table right now.": "Denne turnering har ingen tabel lige nu."
 }

@@ -1055,6 +1055,8 @@
 "Films and series": "Filmer och serier",
 "Four equal pictures": "Fyra lika stora bilder",
 "Goal alerts for my teams": "Målnotiser för mina lag",
+"Show a test goal alert": "Visa en testavisering om mål",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Ett påhittat mål, så att du ser hur en avisering ser ut. Inget hämtas från internet.",
 "Goal: %s": "Mål: %s",
 "Live TV and the archive": "Direkt-tv och arkivet",
 "Mark season watched": "Markera säsongen som sedd",
@@ -1343,5 +1345,16 @@
   "Preferred audio 3": "Föredraget ljud 3",
   "Preferred audio %d": "Föredraget ljud %d",
   "All audio tracks (%d)": "Alla ljudspår (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmer och serier visar bara ljudet på dessa språk, resten finns under ”Alla ljudspår”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Filmer och serier visar bara ljudet på dessa språk, resten finns under ”Alla ljudspår”.",
+"Standings": "Tabell",
+"Team": "Lag",
+"Pld": "S",
+"W": "V",
+"D": "O",
+"L": "F",
+"Pts": "P",
+"Show table": "Visa tabellen",
+"Scores are hidden, and the table tells them.": "Resultaten är dolda och tabellen avslöjar dem.",
+"The table couldn't be loaded.": "Tabellen kunde inte läsas in.",
+"This competition has no table right now.": "Den här tävlingen har ingen tabell just nu."
 }

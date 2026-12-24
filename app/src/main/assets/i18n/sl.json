@@ -1058,6 +1058,8 @@
 "Films and series": "Filmi in serije",
 "Four equal pictures": "Štiri enake slike",
 "Goal alerts for my teams": "Obvestila o golih mojih ekip",
+"Show a test goal alert": "Prikaži preskusno obvestilo o golu",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Izmišljen gol, da vidite, kakšno je obvestilo. Z interneta se ne zahteva nič.",
 "Goal: %s": "Gol: %s",
 "Live TV and the archive": "TV v živo in arhiv",
 "Mark season watched": "Označi sezono kot ogledano",
@@ -1346,5 +1348,16 @@
   "Preferred audio 3": "Prednostni zvok 3",
   "Preferred audio %d": "Prednostni zvok %d",
   "All audio tracks (%d)": "Vsi zvočni posnetki (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Pri filmih in serijah je naveden le zvok v teh jezikih, drugo je pod »Vsi zvočni posnetki«."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Pri filmih in serijah je naveden le zvok v teh jezikih, drugo je pod »Vsi zvočni posnetki«.",
+"Standings": "Lestvica",
+"Team": "Ekipa",
+"Pld": "T",
+"W": "Z",
+"D": "N",
+"L": "P",
+"Pts": "Toč",
+"Show table": "Pokaži lestvico",
+"Scores are hidden, and the table tells them.": "Izidi so skriti, lestvica pa jih razkrije.",
+"The table couldn't be loaded.": "Lestvice ni bilo mogoče naložiti.",
+"This competition has no table right now.": "To tekmovanje trenutno nima lestvice."
 }

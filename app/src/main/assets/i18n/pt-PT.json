@@ -1057,6 +1057,8 @@
 "Films and series": "Filmes e séries",
 "Four equal pictures": "Quatro imagens iguais",
 "Goal alerts for my teams": "Alertas de golo das minhas equipas",
+"Show a test goal alert": "Mostrar um alerta de golo de teste",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Um golo inventado, para ver como é um alerta. Nada é pedido à internet.",
 "Goal: %s": "Golo: %s",
 "Live TV and the archive": "TV em direto e arquivo",
 "Mark season watched": "Marcar temporada como vista",
@@ -1352,5 +1354,16 @@
   "Preferred audio 3": "Áudio preferido 3",
   "Preferred audio %d": "Áudio preferido %d",
   "All audio tracks (%d)": "Todas as faixas de áudio (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Nos filmes e séries só aparece o áudio nestes idiomas; o restante está em “Todas as faixas de áudio”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Nos filmes e séries só aparece o áudio nestes idiomas; o restante está em “Todas as faixas de áudio”.",
+"Standings": "Classificação",
+"Team": "Equipa",
+"Pld": "J",
+"W": "V",
+"D": "E",
+"L": "D",
+"Pts": "Pts",
+"Show table": "Mostrar a tabela",
+"Scores are hidden, and the table tells them.": "Os resultados estão ocultos e a tabela revela-os.",
+"The table couldn't be loaded.": "Não foi possível carregar a tabela.",
+"This competition has no table right now.": "Esta competição não tem tabela de momento."
 }

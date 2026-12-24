@@ -1060,6 +1060,8 @@
 "Films and series": "ફિલ્મો અને સિરીઝ",
 "Four equal pictures": "ચાર સરખાં ચિત્રો",
 "Goal alerts for my teams": "મારી ટીમોના ગોલની સૂચના",
+"Show a test goal alert": "ટેસ્ટ ગોલ અલર્ટ બતાવો",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "અલર્ટ કેવું દેખાય છે તે જોવા માટે એક કાલ્પનિક ગોલ. ઇન્ટરનેટ પરથી કંઈ માંગવામાં આવતું નથી.",
 "Goal: %s": "ગોલ: %s",
 "Live TV and the archive": "લાઇવ ટીવી અને આર્કાઇવ",
 "Mark season watched": "સીઝન જોયેલી તરીકે ચિહ્નિત કરો",
@@ -1346,5 +1348,16 @@
   "Preferred audio 3": "પસંદગીનો ઑડિયો 3",
   "Preferred audio %d": "પસંદગીનો ઑડિયો %d",
   "All audio tracks (%d)": "બધા ઑડિયો (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ફિલ્મો અને સિરીઝમાં માત્ર આ ભાષાઓનો ઑડિયો દેખાય છે, બાકીનો “બધા ઑડિયો” હેઠળ છે."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "ફિલ્મો અને સિરીઝમાં માત્ર આ ભાષાઓનો ઑડિયો દેખાય છે, બાકીનો “બધા ઑડિયો” હેઠળ છે.",
+"Standings": "પોઇન્ટ ટેબલ",
+"Team": "ટીમ",
+"Pld": "મેચ",
+"W": "જીત",
+"D": "ડ્રો",
+"L": "હાર",
+"Pts": "પોઇન્ટ",
+"Show table": "ટેબલ બતાવો",
+"Scores are hidden, and the table tells them.": "સ્કોર છુપાયેલા છે, અને ટેબલ તે જણાવી દે છે.",
+"The table couldn't be loaded.": "ટેબલ લોડ થઈ શક્યું નહીં.",
+"This competition has no table right now.": "આ સ્પર્ધાનું હમણાં કોઈ ટેબલ નથી."
 }

@@ -1116,6 +1116,8 @@
 "Films and series": "Filmler ve diziler",
 "Four equal pictures": "Dört eşit görüntü",
 "Goal alerts for my teams": "Takımlarımın gol bildirimleri",
+"Show a test goal alert": "Deneme gol bildirimi göster",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Bildirimin nasıl göründüğünü görmek için uydurma bir gol. İnternetten hiçbir şey istenmez.",
 "Goal: %s": "Gol: %s",
 "Live TV and the archive": "Canlı TV ve arşiv",
 "Mark season watched": "Sezonu izlendi olarak işaretle",
@@ -1439,5 +1441,16 @@
   "Preferred audio 3": "3. tercih edilen ses",
   "Preferred audio %d": "%d. tercih edilen ses",
   "All audio tracks (%d)": "Tüm sesler (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Film ve dizilerde yalnızca bu dillerdeki sesler listelenir; diğerleri “Tüm sesler” altındadır."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Film ve dizilerde yalnızca bu dillerdeki sesler listelenir; diğerleri “Tüm sesler” altındadır.",
+"Standings": "Puan durumu",
+"Team": "Takım",
+"Pld": "O",
+"W": "G",
+"D": "B",
+"L": "M",
+"Pts": "P",
+"Show table": "Tabloyu göster",
+"Scores are hidden, and the table tells them.": "Skorlar gizli, tablo ise onları belli eder.",
+"The table couldn't be loaded.": "Puan durumu yüklenemedi.",
+"This competition has no table right now.": "Bu turnuvanın şu anda puan tablosu yok."
 }

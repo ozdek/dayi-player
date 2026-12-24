@@ -1059,6 +1059,8 @@
 "Films and series": "סרטים וסדרות",
 "Four equal pictures": "ארבע תמונות שוות",
 "Goal alerts for my teams": "התראות שער לקבוצות שלי",
+"Show a test goal alert": "הצגת התראת שער לניסיון",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "שער מומצא, כדי לראות איך נראית התראה. שום דבר לא מתבקש מהאינטרנט.",
 "Goal: %s": "שער: %s",
 "Live TV and the archive": "שידור חי והארכיון",
 "Mark season watched": "סימון העונה כנצפתה",
@@ -1347,5 +1349,16 @@
   "Preferred audio 3": "שמע מועדף 3",
   "Preferred audio %d": "שמע מועדף %d",
   "All audio tracks (%d)": "כל רצועות השמע (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "בסרטים ובסדרות מוצג רק השמע בשפות האלה, והשאר תחת \"כל רצועות השמע\"."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "בסרטים ובסדרות מוצג רק השמע בשפות האלה, והשאר תחת \"כל רצועות השמע\".",
+"Standings": "טבלה",
+"Team": "קבוצה",
+"Pld": "מש'",
+"W": "נ",
+"D": "ת",
+"L": "ה",
+"Pts": "נק'",
+"Show table": "הצגת הטבלה",
+"Scores are hidden, and the table tells them.": "התוצאות מוסתרות, והטבלה חושפת אותן.",
+"The table couldn't be loaded.": "לא ניתן לטעון את הטבלה.",
+"This competition has no table right now.": "לתחרות הזו אין כרגע טבלה."
 }

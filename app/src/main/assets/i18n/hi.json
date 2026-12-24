@@ -1059,6 +1059,8 @@
 "Films and series": "फ़िल्में और सीरीज़",
 "Four equal pictures": "चार बराबर तस्वीरें",
 "Goal alerts for my teams": "मेरी टीमों के गोल की सूचना",
+"Show a test goal alert": "परीक्षण गोल अलर्ट दिखाएँ",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "अलर्ट कैसा दिखता है, यह देखने के लिए एक काल्पनिक गोल। इंटरनेट से कुछ नहीं माँगा जाता।",
 "Goal: %s": "गोल: %s",
 "Live TV and the archive": "लाइव टीवी और आर्काइव",
 "Mark season watched": "सीज़न देखा हुआ मार्क करें",
@@ -1347,5 +1349,16 @@
   "Preferred audio 3": "पसंदीदा ऑडियो 3",
   "Preferred audio %d": "पसंदीदा ऑडियो %d",
   "All audio tracks (%d)": "सभी ऑडियो (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "फ़िल्मों और सीरीज़ में केवल इन भाषाओं के ऑडियो दिखते हैं, बाकी “सभी ऑडियो” में हैं।"
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "फ़िल्मों और सीरीज़ में केवल इन भाषाओं के ऑडियो दिखते हैं, बाकी “सभी ऑडियो” में हैं।",
+"Standings": "अंक तालिका",
+"Team": "टीम",
+"Pld": "मैच",
+"W": "जीत",
+"D": "ड्रॉ",
+"L": "हार",
+"Pts": "अंक",
+"Show table": "तालिका दिखाएँ",
+"Scores are hidden, and the table tells them.": "स्कोर छिपे हैं, और तालिका उन्हें बता देती है।",
+"The table couldn't be loaded.": "तालिका लोड नहीं हो सकी।",
+"This competition has no table right now.": "इस प्रतियोगिता की अभी कोई तालिका नहीं है।"
 }

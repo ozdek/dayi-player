@@ -1059,6 +1059,8 @@
 "Films and series": "Filmy a seriály",
 "Four equal pictures": "Štyri rovnaké obrazy",
 "Goal alerts for my teams": "Upozornenia na góly mojich tímov",
+"Show a test goal alert": "Zobraziť skúšobné upozornenie na gól",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Vymyslený gól, aby ste videli, ako upozornenie vyzerá. Z internetu sa nič nežiada.",
 "Goal: %s": "Gól: %s",
 "Live TV and the archive": "Živé vysielanie a archív",
 "Mark season watched": "Označiť sériu ako pozretú",
@@ -1347,5 +1349,16 @@
   "Preferred audio 3": "Preferovaný zvuk 3",
   "Preferred audio %d": "Preferovaný zvuk %d",
   "All audio tracks (%d)": "Všetky zvukové stopy (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Pri filmoch a seriáloch sa zobrazuje len zvuk v týchto jazykoch, ostatné je pod „Všetky zvukové stopy“."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Pri filmoch a seriáloch sa zobrazuje len zvuk v týchto jazykoch, ostatné je pod „Všetky zvukové stopy“.",
+"Standings": "Tabuľka",
+"Team": "Tím",
+"Pld": "Z",
+"W": "V",
+"D": "R",
+"L": "P",
+"Pts": "B",
+"Show table": "Zobraziť tabuľku",
+"Scores are hidden, and the table tells them.": "Výsledky sú skryté a tabuľka ich prezradí.",
+"The table couldn't be loaded.": "Tabuľku sa nepodarilo načítať.",
+"This competition has no table right now.": "Táto súťaž teraz tabuľku nemá."
 }

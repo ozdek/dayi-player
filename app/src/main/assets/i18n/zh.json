@@ -1058,6 +1058,8 @@
 "Films and series": "电影和剧集",
 "Four equal pictures": "四个相同大小的画面",
 "Goal alerts for my teams": "我的球队进球提醒",
+"Show a test goal alert": "显示测试进球提醒",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "一个虚构的进球，用来查看提醒的样子。不会从互联网请求任何内容。",
 "Goal: %s": "进球：%s",
 "Live TV and the archive": "直播与回看",
 "Mark season watched": "将整季标为已看",
@@ -1351,5 +1353,16 @@
   "Preferred audio 3": "首选音频 3",
   "Preferred audio %d": "首选音频 %d",
   "All audio tracks (%d)": "全部音轨（%d）",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "电影和剧集只列出这些语言的音频，其余在“全部音轨”中。"
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "电影和剧集只列出这些语言的音频，其余在“全部音轨”中。",
+"Standings": "积分榜",
+"Team": "球队",
+"Pld": "场",
+"W": "胜",
+"D": "平",
+"L": "负",
+"Pts": "积分",
+"Show table": "显示积分榜",
+"Scores are hidden, and the table tells them.": "比分已隐藏，积分榜会透露结果。",
+"The table couldn't be loaded.": "无法加载积分榜。",
+"This competition has no table right now.": "该赛事目前没有积分榜。"
 }

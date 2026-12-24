@@ -1053,6 +1053,8 @@
 "Films and series": "Filme și seriale",
 "Four equal pictures": "Patru imagini egale",
 "Goal alerts for my teams": "Alerte de gol pentru echipele mele",
+"Show a test goal alert": "Arată o alertă de gol de probă",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Un gol inventat, ca să vedeți cum arată o alertă. Nu se cere nimic de pe internet.",
 "Goal: %s": "Gol: %s",
 "Live TV and the archive": "TV live și arhivă",
 "Mark season watched": "Marchează sezonul ca vizionat",
@@ -1341,5 +1343,16 @@
   "Preferred audio 3": "Audio preferat 3",
   "Preferred audio %d": "Audio preferat %d",
   "All audio tracks (%d)": "Toate pistele audio (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "La filme și seriale apare doar sunetul în aceste limbi, restul este la „Toate pistele audio”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "La filme și seriale apare doar sunetul în aceste limbi, restul este la „Toate pistele audio”.",
+"Standings": "Clasament",
+"Team": "Echipă",
+"Pld": "M",
+"W": "V",
+"D": "E",
+"L": "Î",
+"Pts": "Pct",
+"Show table": "Arată clasamentul",
+"Scores are hidden, and the table tells them.": "Scorurile sunt ascunse, iar clasamentul le dezvăluie.",
+"The table couldn't be loaded.": "Clasamentul nu a putut fi încărcat.",
+"This competition has no table right now.": "Această competiție nu are clasament acum."
 }

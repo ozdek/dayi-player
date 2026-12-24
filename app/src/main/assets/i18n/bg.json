@@ -1059,6 +1059,8 @@
 "Films and series": "Филми и сериали",
 "Four equal pictures": "Четири еднакви картини",
 "Goal alerts for my teams": "Известия за голове на моите отбори",
+"Show a test goal alert": "Покажи пробно известие за гол",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Измислен гол, за да видите как изглежда известието. Нищо не се иска от интернет.",
 "Goal: %s": "Гол: %s",
 "Live TV and the archive": "Телевизия на живо и архив",
 "Mark season watched": "Отбележи сезона като гледан",
@@ -1347,5 +1349,16 @@
   "Preferred audio 3": "Предпочитано аудио 3",
   "Preferred audio %d": "Предпочитано аудио %d",
   "All audio tracks (%d)": "Всички аудиозаписи (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "При филми и сериали се показва само звукът на тези езици; останалите са под „Всички аудиозаписи“."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "При филми и сериали се показва само звукът на тези езици; останалите са под „Всички аудиозаписи“.",
+"Standings": "Класиране",
+"Team": "Отбор",
+"Pld": "М",
+"W": "П",
+"D": "Р",
+"L": "З",
+"Pts": "Т",
+"Show table": "Покажи таблицата",
+"Scores are hidden, and the table tells them.": "Резултатите са скрити, а таблицата ги издава.",
+"The table couldn't be loaded.": "Таблицата не можа да се зареди.",
+"This competition has no table right now.": "Това състезание няма таблица в момента."
 }

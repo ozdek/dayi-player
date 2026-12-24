@@ -1059,6 +1059,8 @@
 "Films and series": "Phim và phim bộ",
 "Four equal pictures": "Bốn hình bằng nhau",
 "Goal alerts for my teams": "Thông báo bàn thắng của đội tôi",
+"Show a test goal alert": "Hiện thử thông báo bàn thắng",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Một bàn thắng giả để xem thông báo trông thế nào. Không lấy gì từ internet.",
 "Goal: %s": "Bàn thắng: %s",
 "Live TV and the archive": "TV trực tiếp và lưu trữ",
 "Mark season watched": "Đánh dấu cả mùa đã xem",
@@ -1347,5 +1349,16 @@
   "Preferred audio 3": "Âm thanh ưu tiên 3",
   "Preferred audio %d": "Âm thanh ưu tiên %d",
   "All audio tracks (%d)": "Tất cả âm thanh (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Phim và phim bộ chỉ liệt kê âm thanh bằng các ngôn ngữ này, phần còn lại nằm trong “Tất cả âm thanh”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Phim và phim bộ chỉ liệt kê âm thanh bằng các ngôn ngữ này, phần còn lại nằm trong “Tất cả âm thanh”.",
+"Standings": "Bảng xếp hạng",
+"Team": "Đội",
+"Pld": "Tr",
+"W": "T",
+"D": "H",
+"L": "B",
+"Pts": "Đ",
+"Show table": "Hiện bảng",
+"Scores are hidden, and the table tells them.": "Tỷ số đang ẩn, còn bảng xếp hạng sẽ tiết lộ.",
+"The table couldn't be loaded.": "Không tải được bảng xếp hạng.",
+"This competition has no table right now.": "Giải này hiện chưa có bảng xếp hạng."
 }

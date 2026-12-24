@@ -19,3 +19,4 @@ keystore.properties
 # Agent scratch and planning notes (kept on the maintainer's machine only)
 .superpowers/
 docs/superpowers/
+__pycache__/

@@ -1059,6 +1059,8 @@
 "Films and series": "Filmy i seriale",
 "Four equal pictures": "Cztery równe obrazy",
 "Goal alerts for my teams": "Powiadomienia o golach moich drużyn",
+"Show a test goal alert": "Pokaż testowe powiadomienie o golu",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Zmyślony gol, aby zobaczyć, jak wygląda powiadomienie. Nic nie jest pobierane z internetu.",
 "Goal: %s": "Gol: %s",
 "Live TV and the archive": "Telewizja na żywo i archiwum",
 "Mark season watched": "Oznacz sezon jako obejrzany",
@@ -1354,5 +1356,16 @@
   "Preferred audio 3": "Preferowany dźwięk 3",
   "Preferred audio %d": "Preferowany dźwięk %d",
   "All audio tracks (%d)": "Wszystkie ścieżki dźwiękowe (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "W filmach i serialach widać tylko dźwięk w tych językach, pozostałe są pod „Wszystkie ścieżki dźwiękowe”."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "W filmach i serialach widać tylko dźwięk w tych językach, pozostałe są pod „Wszystkie ścieżki dźwiękowe”.",
+"Standings": "Tabela",
+"Team": "Drużyna",
+"Pld": "M",
+"W": "Z",
+"D": "R",
+"L": "P",
+"Pts": "Pkt",
+"Show table": "Pokaż tabelę",
+"Scores are hidden, and the table tells them.": "Wyniki są ukryte, a tabela je zdradza.",
+"The table couldn't be loaded.": "Nie udało się wczytać tabeli.",
+"This competition has no table right now.": "Te rozgrywki nie mają teraz tabeli."
 }

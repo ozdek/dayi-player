@@ -1059,6 +1059,8 @@
 "Films and series": "Ταινίες και σειρές",
 "Four equal pictures": "Τέσσερις ίσες εικόνες",
 "Goal alerts for my teams": "Ειδοποιήσεις γκολ για τις ομάδες μου",
+"Show a test goal alert": "Εμφάνιση δοκιμαστικής ειδοποίησης γκολ",
+"A made-up goal, to see what an alert looks like. Nothing is asked from the internet.": "Ένα φανταστικό γκολ, για να δείτε πώς φαίνεται η ειδοποίηση. Δεν ζητείται τίποτα από το διαδίκτυο.",
 "Goal: %s": "Γκολ: %s",
 "Live TV and the archive": "Ζωντανή TV και αρχείο",
 "Mark season watched": "Σήμανση σεζόν ως προβεβλημένης",
@@ -1347,5 +1349,16 @@
   "Preferred audio 3": "Προτιμώμενος ήχος 3",
   "Preferred audio %d": "Προτιμώμενος ήχος %d",
   "All audio tracks (%d)": "Όλα τα κομμάτια ήχου (%d)",
-  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Στις ταινίες και τις σειρές εμφανίζεται μόνο ο ήχος σε αυτές τις γλώσσες, τα υπόλοιπα βρίσκονται στο «Όλα τα κομμάτια ήχου»."
+  "Films and series list only the sound in these languages, with the rest under \"All audio tracks\".": "Στις ταινίες και τις σειρές εμφανίζεται μόνο ο ήχος σε αυτές τις γλώσσες, τα υπόλοιπα βρίσκονται στο «Όλα τα κομμάτια ήχου».",
+"Standings": "Βαθμολογία",
+"Team": "Ομάδα",
+"Pld": "Αγ",
+"W": "Ν",
+"D": "Ι",
+"L": "Η",
+"Pts": "Β",
+"Show table": "Εμφάνιση πίνακα",
+"Scores are hidden, and the table tells them.": "Τα σκορ είναι κρυμμένα και ο πίνακας τα αποκαλύπτει.",
+"The table couldn't be loaded.": "Δεν ήταν δυνατή η φόρτωση του πίνακα.",
+"This competition has no table right now.": "Αυτή η διοργάνωση δεν έχει πίνακα τώρα."
 }
