@@ -55,7 +55,8 @@ nothing goes to a server of ours. Like the keys above, it needs a free key from 
 2. **APIs & Services → Library**: find **Google Drive API** and press **Enable**.
 3. **APIs & Services → OAuth consent screen** (Google Auth Platform): app name of your choice, your email, audience
    **External**. Under **Data access** add the scope `.../auth/drive.appdata` ("See, create and delete its own
-   configuration data in your Google Drive"). Then **Publish app** ("In production"): this scope needs no review by
+   configuration data in your Google Drive"), and `.../auth/drive.file` too: where Google refuses the first one for
+   TV sign-in, the app keeps the setup in a "Dayi Player" folder it makes, and still sees no other files. Then **Publish app** ("In production"): these scopes need no review by
    Google. (Left in "Testing", add your Google account as a test user; Google then signs you out every 7 days.)
 4. **APIs & Services → Credentials → Create credentials → OAuth client ID**, type **TVs and Limited Input devices**.
    Copy the **Client ID** and the **Client secret**.

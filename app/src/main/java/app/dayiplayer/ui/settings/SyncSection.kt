@@ -289,7 +289,7 @@ private fun DriveSync() {
             graph.appScope.launch {
                 graph.settings.update { it.copy(syncDriveClientId = clientId.ifEmpty { null }, syncDriveClientSecret = secret.ifEmpty { null }) }
                 error = null
-                code = runCatching { DriveAuth(graph.http, clientId, secret).start() }.onFailure { error = t("Google refused the key. Check the client ID and secret.") }.getOrNull()
+                code = runCatching { DriveAuth(graph.http, clientId, secret).start() }.onFailure { e -> error = t("Google refused the key. Check the client ID and secret.") + (e.message?.let { " ($it)" } ?: "") }.getOrNull()
             }
         }, tag = "sync_drive_sign_in", primary = true)
     } else {

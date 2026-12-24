@@ -93,6 +93,41 @@ class SyncStoresTest {
         assertTrue(body, body.contains("appDataFolder") && body.contains("dayiplayer-sync.json") && body.contains("""{"b":2}"""))
     }
 
+    /** Upstream #197: where Google refuses the hidden folder for TV sign-in, a folder the app made holds the setup. */
+    @Test
+    fun googleDriveUsesItsOwnFolderWhereTheHiddenOneIsRefused() = runBlocking {
+        val base = server.url("/").toString().trimEnd('/')
+        val auth = DriveAuth(http, "client.apps.googleusercontent.com", "secret", oauthBase = base)
+        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":"invalid_scope","error_description":"Invalid device flow scope"}"""))
+        server.enqueue(MockResponse().setBody("""{"device_code":"dc","user_code":"ABCD-EFGH","verification_url":"https://www.google.com/device","expires_in":1800,"interval":5}"""))
+        assertEquals("ABCD-EFGH", auth.start().userCode)
+        assertTrue(server.takeRequest().body.readUtf8().contains("drive.appdata"))
+        assertTrue(server.takeRequest().body.readUtf8().contains("drive.file"))
+
+        val drive = DriveStore(http, auth, "rt", driveBase = base)
+        server.enqueue(MockResponse().setBody("""{"access_token":"at","expires_in":3600,"scope":"${DriveAuth.FILE_SCOPE}"}"""))
+        server.enqueue(MockResponse().setBody("""{"files":[]}""")) // the file's folder: none yet
+        server.enqueue(MockResponse().setBody("""{"files":[]}""")) // looked for again before making it
+        server.enqueue(MockResponse().setBody("""{"id":"dir1"}"""))
+        server.enqueue(MockResponse().setBody("""{"id":"f1"}"""))
+        drive.write("""{"b":2}""")
+
+        server.takeRequest() // the token
+        val look = server.takeRequest()
+        assertTrue(look.path!!, look.path!!.contains("spaces=drive"))
+        server.takeRequest()
+        assertTrue(server.takeRequest().body.readUtf8().contains("Dayi Player"))
+        val upload = server.takeRequest().body.readUtf8()
+        assertTrue(upload, upload.contains("dir1") && !upload.contains("appDataFolder"))
+    }
+
+    @Test
+    fun aRefusedKeyShowsGooglesReason() = runBlocking {
+        val auth = DriveAuth(http, "wrong", "secret", oauthBase = server.url("/").toString().trimEnd('/'))
+        server.enqueue(MockResponse().setResponseCode(401).setBody("""{"error":"invalid_client","error_description":"The OAuth client was not found."}"""))
+        assertEquals("invalid_client: The OAuth client was not found.", runCatching { auth.start() }.exceptionOrNull()?.message)
+    }
+
     @Test
     fun anotherDeviceOnTheWifiAnswersWithItsCode() = runBlocking {
         val store = LanStore(http, server.url("/").toString().trimEnd('/'), "4821", "tv")

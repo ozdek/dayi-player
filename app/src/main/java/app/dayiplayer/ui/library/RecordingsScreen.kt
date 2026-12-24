@@ -64,6 +64,8 @@ fun RecordingsScreen() {
     val context = LocalContext.current
     val recordings by remember { graph.db.recordings().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val first = remember { FocusRequester() }
+    // A delete can take a while on a USB drive: the button says so instead of looking stuck.
+    var deleting by remember { mutableStateOf(emptySet<Long>()) }
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     // Record by keyword: typing the words, then what they find, then the rule; null: the list.
     var asking by remember { mutableStateOf<Asking?>(null) }
@@ -109,7 +111,13 @@ fun RecordingsScreen() {
                             RecordingStatus.RECORDING -> ActionButton(if (r.url != null) t("Stop download") else t("Stop recording"), { graph.appScope.launch { Recordings.stop(context, r.id) } }, firstModifier, tag = "recording_stop_$i")
                             RecordingStatus.SCHEDULED -> ActionButton(t("Cancel"), { graph.appScope.launch { Recordings.stop(context, r.id) } }, firstModifier, tag = "recording_cancel_$i")
                         }
-                        ActionButton(t("Delete"), { graph.appScope.launch { Recordings.delete(context, r.id) } }, if (r.status == RecordingStatus.DONE || r.status == RecordingStatus.SCHEDULED || r.status == RecordingStatus.RECORDING) Modifier else firstModifier, tag = "recording_delete_$i", danger = true)
+                        val busy = r.id in deleting
+                        ActionButton(if (busy) t("Deleting…") else t("Delete"), {
+                            if (!busy) {
+                                deleting = deleting + r.id
+                                graph.appScope.launch { try { Recordings.delete(context, r.id) } finally { deleting = deleting - r.id } }
+                            }
+                        }, if (r.status == RecordingStatus.DONE || r.status == RecordingStatus.SCHEDULED || r.status == RecordingStatus.RECORDING) Modifier else firstModifier, tag = "recording_delete_$i", danger = true)
                     }
                 }
             }

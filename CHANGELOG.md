@@ -9,6 +9,16 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Bigger, round logo**: the Dayı Player logo in the menu, on the welcome and "No playlist yet" screens and in About has no dark square behind it any more, so the badge itself shows much bigger and sharper.
 
 ### Fixed
+- **Guide crash**: a programme that runs for weeks no longer closes the app.
+- **Crash in Channels without a guide** while a playlist was updating.
+- **Deleting a recording** no longer freezes the app; the button shows Deleting while a big file goes.
+- **Recording a live channel** starts near what you are watching, not from the oldest part the provider keeps.
+- **Samsung phones and tablets**: channels with MP2 sound (often Full HD) now open.
+- **Match refresh rate** measures the channel's frame rate more reliably.
+- **Links with a user name and password in them** now sign in.
+- **Picked subtitles and sound** stay when a live channel lists its tracks anew.
+- **Phones**: the system bars no longer stay on screen after turning the phone or coming back to the app.
+- **Google Drive sign-in on TV**: if Google refuses the app's hidden folder, the setup is kept in a "Dayi Player" folder instead, and Google's own reason is shown when sign-in fails.
 - **Radar and other sections on phones and tablets**: the menu at the bottom now has Radar, Sports, Recordings and Ask Dayı Player, like the TV's menu (Radar needs a TV guide, the assistant has to be turned on). Swipe the menu sideways to reach the rest. It also follows your own menu order and the choice to keep Movies & Series together, and kids profiles no longer see Movies there.
 
 ## 0.9.81 — 2026-12-24
