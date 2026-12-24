@@ -19,6 +19,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Bigger, round logo**: the Dayı Player logo in the menu, on the welcome and "No playlist yet" screens and in About has no dark square behind it any more, so the badge itself shows much bigger and sharper.
 
 ### Fixed
+- **Radio**: the live TV channel is no longer heard behind the Radio page; it starts again when you go back to TV.
 - **Guide crash**: a programme that runs for weeks no longer closes the app.
 - **Crash in Channels without a guide** while a playlist was updating.
 - **Deleting a recording** no longer freezes the app; the button shows Deleting while a big file goes.

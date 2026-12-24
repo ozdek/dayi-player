@@ -241,8 +241,8 @@ fun AppRoot() {
                     screen is Screen.VodPlayer || screen == Screen.MultiView -> Unit
                     // "Keep the channel playing in Settings" holds for its own screens too (Remote buttons, Option cards…; Reddit).
                     playInSettings && screen.isPartOfSettings() -> Unit
-                    // Radio: the sound keeps playing under its own screen (the visualiser listens to it).
-                    screen == Screen.Radio -> graph.player.resumeAfterScreen()
+                    // Radio: a station keeps playing under its own screen (the visualiser listens to it), TV stops.
+                    screen == Screen.Radio -> graph.player.enterRadio()
                     opaque -> graph.player.pauseForScreen()
                     else -> graph.player.resumeAfterScreen()
                 }
