@@ -8,6 +8,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - About: the round "AK" badge next to the developer's name is gone.
 
+### Fixed
+- With **Rewind live TV** turned on, a film or an episode could sit for up to 20 seconds before it started. It now starts right away.
+
 ## 0.9.82.4 — 2026-12-24
 
 ### Added

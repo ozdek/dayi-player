@@ -312,7 +312,7 @@ class Media3Engine(
                     if (!it.played) {
                         // The settings that change what is heard, for a report on a silent channel (TOX3 reports).
                         val how = listOfNotNull(
-                            if (settings.liveRewind) "rewind" else null, if (settings.useTunneling) "tunneling" else null,
+                            if (bufferedLocal != null && bufferedLink == it.url) "rewind" else null, // in use, not just switched on if (settings.useTunneling) "tunneling" else null,
                             if (settings.audioPassthrough) null else "passthrough off", if (settings.preferSoftwareAudio) "software audio" else null,
                             if (settings.matchRefreshRate) "refresh rate match" else null,
                             if (allAudioPath) "every sound track" else null,
@@ -667,6 +667,7 @@ class Media3Engine(
         tunnelledRate.reset()
         if (player.playbackParameters.speed != 1f) player.setPlaybackSpeed(1f) // a film's speed never carries over
         _state.value = PlaybackState(channelKey = channelKey, isBuffering = true)
+        lastError = null
         dropBurst.reset()
         // Amlogic boxes (reports #50, #53, #54): a decoder rebuilt again within a second or so of the last start has panicked the box.
         main.removeCallbacks(zapRunnable)
@@ -778,8 +779,11 @@ class Media3Engine(
         if (pausedAtMs == null) player.play() else player.pause()
     }
 
-    /** Live (not a film or an archive), a web link with no DRM or DASH, and not already found unbufferable. */
-    private fun bufferable(r: Request): Boolean = settings.liveRewind && !isFilm() && r.drm == null && unbufferable != r.url &&
+    /**
+     * Live (not a film or an archive), a web link with no DRM or DASH, and not already found unbufferable. A film or an
+     * episode is known by its key: [Request.film] is only decided once it has played.
+     */
+    private fun bufferable(r: Request): Boolean = settings.liveRewind && !isFilm() && !r.channelKey.startsWith(VOD_KEY) && r.drm == null && unbufferable != r.url &&
         r.manifestMime != androidx.media3.common.MimeTypes.APPLICATION_MPD && (r.url.startsWith("http://") || r.url.startsWith("https://")) &&
         !r.url.substringBefore('?').endsWith(".mpd") && UdpProxy.rewrite(r.url, settings.udpProxy) == r.url
 
@@ -797,9 +801,13 @@ class Media3Engine(
         bufferedLink = r.url
         bufferedLocal = null
         bufferScope.launch {
+            val askedMs = SystemClock.elapsedRealtime()
             val local = buffer.start(r.url, r.userAgent, r.headers)
             if (request?.url != r.url) return@launch // another channel meanwhile
-            if (local == null) unbufferable = r.url else bufferedLocal = local
+            if (local == null) {
+                unbufferable = r.url
+                app.dayiplayer.data.EventLog.note("Player", "The rewind buffer didn't start in ${(SystemClock.elapsedRealtime() - askedMs) / 1000} s (${buffer.failure}): playing without it")
+            } else bufferedLocal = local
             startCurrent()
         }
     }
@@ -925,6 +933,7 @@ class Media3Engine(
 
     internal fun handleError(error: PlaybackException) {
         val r = request ?: return
+        lastError = httpStatus(error)?.let { "HTTP $it" } ?: error.errorCodeName
         if (leaveAllAudioPath(r, generateSequence<Throwable>(error) { it.cause }.last().let { it.message ?: it.javaClass.simpleName })) return
         // A portal's link refused before it played (report 305: create_link's answered 404 every time): the channel's own
         // link, or back to create_link's, once each.
@@ -1394,10 +1403,29 @@ class Media3Engine(
             val v = player.videoFormat
             app.dayiplayer.data.EventLog.note(
                 "Player", "Not playing ${NOT_STARTED_MS / 1000} s after it was asked for: $state, buffer ${player.totalBufferedDuration / 1000.0} s, " +
-                    "${"%.1f".format(Locale.US, (loaded.get() - startedBytes) * 8 / 1_000_000.0)} Mb read, video ${v?.let { "${codecName(it)} ${it.width}×${it.height}" } ?: "none yet"}, decoder ${videoDecoder ?: "none yet"}",
+                    "${"%.1f".format(Locale.US, (loaded.get() - startedBytes) * 8 / 1_000_000.0)} Mb read, video ${v?.let { "${codecName(it)} ${it.width}×${it.height}" } ?: "none yet"}, decoder ${videoDecoder ?: "none yet"}; " +
+                    whatWasAsked(),
             )
         }
     }
+
+    /** What isn't playing and what it may be waiting for, for the log: never the server or the path (report 84 had neither). */
+    internal fun whatWasAsked(): String {
+        val r = request ?: return ""
+        val kind = when {
+            archiveSpan != null -> "archive"
+            r.channelKey.startsWith(VOD_KEY) || r.film -> "film or series"
+            else -> "live"
+        }
+        val type = r.url.substringBefore('?').substringAfterLast('/').substringAfterLast('.', "")
+            .takeIf { it.length in 1..5 && it.all(Char::isLetterOrDigit) }?.let { ".$it" } ?: "no extension"
+        return "$kind, $type, rewind ${if (settings.liveRewind) "on" else "off"}" +
+            (if (bufferedLink == r.url && bufferedLocal == null && bufferable(r)) ", waiting for the rewind buffer" else "") +
+            (lastError?.let { ", last error $it" } ?: "")
+    }
+
+    /** The last error of what was asked for, for [whatWasAsked]. */
+    private var lastError: String? = null
 
     /** Each stall of a playing channel, one diary line (see [StallNotes]). */
     private val stallNotes = StallNotes()

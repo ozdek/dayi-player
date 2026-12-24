@@ -314,6 +314,31 @@ class Media3EngineTest {
         return engine
     }
 
+    /** Report 84: with Rewind live TV on, a film went into the live buffer first and nothing played for up to 20 s. */
+    @Test
+    fun aFilmIsNotTakenIntoTheRewindBuffer() {
+        val engine = Media3Engine(ApplicationProvider.getApplicationContext(), okhttp3.OkHttpClient(), AppSettings(liveRewind = true))
+        engine.play("http://127.0.0.1:9/movie/1.mkv?token=secret", emptyMap(), "ua", "${VOD_KEY}1")
+        assertEquals("http", engine.player.currentMediaItem?.localConfiguration?.uri?.scheme)
+        assertFalse(engine.rewindBufferAlive)
+        assertEquals("film or series, .mkv, rewind on", engine.whatWasAsked())
+        engine.release()
+    }
+
+    /** A live channel still waiting for its first segments says so in the log, without its address. */
+    @Test
+    fun theLogSaysAChannelWaitsForTheRewindBuffer() {
+        val server = okhttp3.mockwebserver.MockWebServer()
+        server.enqueue(okhttp3.mockwebserver.MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.NO_RESPONSE))
+        server.start()
+        val engine = Media3Engine(ApplicationProvider.getApplicationContext(), okhttp3.OkHttpClient(), AppSettings(liveRewind = true))
+        engine.play(server.url("/live/user/pass/1.ts").toString(), emptyMap(), "ua", "live1")
+        assertNull("nothing is handed to the player yet", engine.player.currentMediaItem)
+        assertEquals("live, .ts, rewind on, waiting for the rewind buffer", engine.whatWasAsked())
+        engine.release()
+        server.shutdown()
+    }
+
     /**
      * Rewind live TV keeps its own connection to the channel. Leaving the channel for a past programme (an archive is not
      * buffered) left that connection downloading the live channel next to the archive: two connections on an account that
