@@ -137,7 +137,9 @@ internal fun RadarTimeline(
             }
         }
         found.started.isEmpty() && found.soon.isEmpty() -> Text(
-            t("Nothing in your TV guide starts around now. Radar lists what the guide shows starting in the last half hour and the next two hours."),
+            // An empty kind is not an empty guide.
+            if (found.count(null) > 0) t("No shows of this kind start around now.")
+            else t("Nothing in your TV guide starts around now. Radar lists what the guide shows starting in the last half hour and the next two hours."),
             modifier = modifier.padding(top = 8.dp).testTag("radar_empty"),
             style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize),
         )

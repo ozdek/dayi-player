@@ -27,7 +27,8 @@ data class RadarNow(val started: List<ProgrammeHit>, val soon: List<ProgrammeHit
 
 /**
  * GitHub #77 (selivanoff2009, an OTT Navigator idea): across the playlist's visible channels, from the viewer's own guide.
- * One channel per guide channel (favourites first, then list order).
+ * One channel per guide channel (favourites first, then list order). Where the guide names no category, that
+ * channel's name and group say the kind.
  */
 internal class RadarFinder(private val db: DayiPlayerDatabase, private val clock: () -> Long, private val version: suspend (playlistId: Long) -> Long = { 0L }) {
 
@@ -55,12 +56,14 @@ internal class RadarFinder(private val db: DayiPlayerDatabase, private val clock
                 arrayOf<Any>(now - STARTED_MS, now + SOON_MS + KEEP_MS, now, playlistId),
             ),
         )
-        val kinds = rows.associate { it.id to ProgrammeKinds.of(it.category?.split(XmltvProgramme.CATEGORY_SEPARATOR).orEmpty(), it.episode != null) }
         val favorites = db.favorites().observeKeys(playlistId).first().toSet()
         val order = compareBy<ChannelEntity>({ it.stableKey !in favorites }, { it.sortIndex })
         val byRef = chunkedIn(rows.map { it.epgRef }.distinct()) { db.channels().byEpgRefs(playlistId, it) }.groupBy { it.epgRef }
         val hits = rows.mapNotNull { p -> byRef[p.epgRef]?.minWithOrNull(order)?.let { ProgrammeHit(p, it) } }
             .distinctBy { it.programme.epgRef to it.programme.startMs } // one guide listed twice
+        val kinds = hits.associate { (p, c) ->
+            p.id to ProgrammeKinds.of(p.category?.split(XmltvProgramme.CATEGORY_SEPARATOR).orEmpty(), p.episode != null, c.name, c.groupName)
+        }
         val found = Found(playlistId, version, now, hits, kinds)
         cache = found
         at(found, now)
