@@ -1340,6 +1340,7 @@
   "OK follows a team, OK again stops.": "OK — следить за командой, повторное OK — перестать.",
   "Team name": "Название команды",
   "The teams couldn't be loaded. Check the internet connection.": "Не удалось загрузить команды. Проверьте подключение к интернету.",
+  "This device doesn't trust ESPN's certificate. Check the device's date and time.": "Это устройство не доверяет сертификату ESPN. Проверьте дату и время на устройстве.",
   "No team found.": "Команда не найдена.",
   "Type more of the name to narrow the list.": "Введите название подробнее, чтобы сузить список.",
   "Preferred subtitle 1": "Предпочитаемые субтитры 1",

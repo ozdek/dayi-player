@@ -120,7 +120,7 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
                         } catch (e: Exception) {
                             Log.w("Dayi Player", "Update installer failed", e)
                             progress = null
-                            message = t("Couldn't open the installer") + "\n" + details(e)
+                            message = t("Couldn't open the installer") + "\n" + errorLine(e)
                         }
                     }
                 }, modifier = Modifier.focusRequester(install), primary = true, tag = "update_install")
@@ -148,11 +148,11 @@ internal fun downloadFailed(e: Throwable): String = listOfNotNull(
         DownloadProblem.CONNECTION -> t("Couldn't reach the server. Check the internet connection.")
         DownloadProblem.OTHER -> null
     },
-    details(e),
+    errorLine(e),
 ).joinToString("\n")
 
 /** The error in one short line, e.g. "SSLHandshakeException: Trust anchor for certification path not found." */
-private fun details(e: Throwable): String =
+internal fun errorLine(e: Throwable): String =
     listOfNotNull(e.javaClass.simpleName, e.message?.lineSequence()?.firstOrNull()?.takeIf { it.isNotBlank() }).joinToString(": ").take(160)
 
 /** Release notes as plain text: links show their label, and Markdown marks (#, *, >, `) go. */
