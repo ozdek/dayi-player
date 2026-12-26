@@ -5,6 +5,15 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **MotoGP in Sports.** Every weekend's practice, qualifying, sprint and race, with the channels that show them, reminders and recording. The 2027 race dates are already in, from the opening race in Thailand on 7 March; the session times follow when they are published. MotoGP has a calendar only: no results or standings. If you picked your leagues yourself, turn it on in **Settings → Sports → Leagues**.
+- **Many more sports and leagues to pick** in **Settings → Sports → Leagues**, on TV, phones and tablets:
+  - Motorsport and fighting: Formula 2, Formula 3, IndyCar, two more NASCAR series and PFL.
+  - New sports: volleyball (US colleges), Australian football and lacrosse.
+  - Women's football: the Champions League, the World Cup, the European Championship and the leagues of England, Spain, France and the US.
+  - Football: the leagues of Greece, Austria, Denmark, Sweden, Norway, Russia, Cyprus, Argentina, Colombia, Chile, Uruguay, Peru, Ecuador, Japan, China and South Africa (on by themselves in their own country), more cups and super cups, and friendlies of countries and clubs.
+  - Basketball, baseball, ice hockey, rugby, cricket and golf: the Basketball World Cup, the G League, Australia's NBL, the World Baseball Classic, college hockey, the Challenge Cup, the T20 Blast and more.
+
 ### Changed
 - **Problem reports say more about a freeze.** When the app stops answering, it now notes where it is stuck twice, a second apart, so the cause is easier to find.
 

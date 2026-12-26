@@ -1,0 +1,26 @@
+{
+  "races": [
+    {"name": "Thailand", "sessions": {"race": "2027-03-07"}},
+    {"name": "Qatar", "sessions": {"race": "2027-03-14"}},
+    {"name": "Brazil", "sessions": {"race": "2027-04-04"}},
+    {"name": "Argentina", "sessions": {"race": "2027-04-11"}},
+    {"name": "Americas", "sessions": {"race": "2027-04-25"}},
+    {"name": "Spain", "sessions": {"race": "2027-05-09"}},
+    {"name": "France", "sessions": {"race": "2027-05-16"}},
+    {"name": "Italy", "sessions": {"race": "2027-05-30"}},
+    {"name": "Catalonia", "sessions": {"race": "2027-06-13"}},
+    {"name": "Netherlands", "sessions": {"race": "2027-06-27"}},
+    {"name": "Germany", "sessions": {"race": "2027-07-11"}},
+    {"name": "Czechia", "sessions": {"race": "2027-07-18"}},
+    {"name": "Great Britain", "sessions": {"race": "2027-08-15"}},
+    {"name": "Austria", "sessions": {"race": "2027-08-29"}},
+    {"name": "San Marino", "sessions": {"race": "2027-09-12"}},
+    {"name": "Aragon", "sessions": {"race": "2027-09-19"}},
+    {"name": "Portugal", "sessions": {"race": "2027-10-03"}},
+    {"name": "Japan", "sessions": {"race": "2027-10-17"}},
+    {"name": "Malaysia", "sessions": {"race": "2027-10-24"}},
+    {"name": "Indonesia", "sessions": {"race": "2027-10-31"}},
+    {"name": "Australia", "sessions": {"race": "2027-11-14"}},
+    {"name": "Valencia", "sessions": {"race": "2027-11-28"}}
+  ]
+}

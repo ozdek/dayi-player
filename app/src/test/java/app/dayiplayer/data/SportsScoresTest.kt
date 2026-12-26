@@ -58,6 +58,7 @@ class SportsScoresTest {
     private val cricket = SportsEndpoints.cricket
     private val shipped = SportsEndpoints.teams
     private val standings = SportsEndpoints.standings
+    private val calendar = SportsEndpoints.calendar
 
     @Before
     fun setUp() {
@@ -67,6 +68,11 @@ class SportsScoresTest {
                 if (url.encodedPath.startsWith("/standings/")) {
                     asked += "standings"
                     return answers["standings"]?.invoke() ?: MockResponse().setBody("{}")
+                }
+                if (url.encodedPath.startsWith("/calendar/")) {
+                    val file = url.encodedPath.removePrefix("/calendar/")
+                    asked += file
+                    return answers[file]?.invoke() ?: MockResponse().setResponseCode(404)
                 }
                 val key = url.encodedPath.removePrefix("/espn/").removeSuffix("/scoreboard") + "|" + url.queryParameter("dates")
                 asked += key
@@ -78,6 +84,7 @@ class SportsScoresTest {
         SportsEndpoints.cricket = server.url("/espn/cricket/scorepanel").toString()
         SportsEndpoints.teams = { emptyList() } // ask the server; the shipped lists have their own test
         SportsEndpoints.standings = server.url("/standings").toString()
+        SportsEndpoints.calendar = server.url("/calendar").toString()
     }
 
     @After
@@ -86,6 +93,7 @@ class SportsScoresTest {
         SportsEndpoints.cricket = cricket
         SportsEndpoints.teams = shipped
         SportsEndpoints.standings = standings
+        SportsEndpoints.calendar = calendar
         server.shutdown()
         db.close()
     }
@@ -442,6 +450,42 @@ class SportsScoresTest {
             MockResponse().setBody("""{"events":[${if (coming) event("2", at = now + HOUR, home = HABS, away = LEAFS) else event("1", at = now - 48 * HOUR, home = HABS, away = LEAFS)}]}""")
         }
         assertEquals(listOf("1", "2"), scores.season("soccer/tur.1", "3")!!.games.map { it.id })
+    }
+
+    @Test
+    fun motoGpComesFromItsYearsCalendarAskedOnce() = runBlocking {
+        scoresOn("racing/motogp")
+        answers["motogp/2026.json"] = {
+            MockResponse().setBody("""{"races":[{"name":"Italy","sessions":{"sprint":"2026-11-29T14:45:00Z","race":"2026-11-30T13:00:00Z"}}]}""")
+        }
+        val today = scores.board(null, SportsDay.TODAY)!!.leagues.single().second.single().game
+        assertEquals("Grand Prix of Italy · Sprint", today.title)
+        assertEquals("by the clock", GameState.LIVE, today.state)
+        assertEquals("Grand Prix of Italy · Race", scores.board(null, SportsDay.TOMORROW)!!.leagues.single().second.single().game.title)
+        assertEquals("one file holds the year", listOf("motogp/2026.json"), asked.toList())
+        now += 60 * MIN
+        assertEquals(GameState.POST, scores.board(null, SportsDay.TODAY)!!.leagues.single().second.single().game.state)
+    }
+
+    @Test
+    fun aSeasonNotPublishedYetHasTheAnnouncedRaceDays() = runBlocking {
+        scoresOn("racing/motogp")
+        now = 1_804_420_800_000L // 2027-03-07T12:00:00Z, the first race's day
+        val board = scores.board(null, SportsDay.TODAY)!!
+        assertEquals(listOf("motogp/2027.json"), asked.toList())
+        val race = board.leagues.single().second.single().game
+        assertEquals("Grand Prix of Thailand · Race", race.title)
+        assertFalse("its hour isn't known", race.timeValid)
+    }
+
+    @Test
+    fun aFollowedWomensClubAsksForWomensCompetitionsOnly() = runBlocking {
+        scoresOn("soccer/eng.1")
+        store.update { it.copy(sportsTeams = setOf("soccer/eng.w.1\u001F19973\u001FArsenal Women")) }
+        scores.followedNow()
+        val leagues = asked.map { it.substringBefore('|') }.toSet()
+        assertTrue("$leagues", "soccer/eng.w.1" in leagues && "soccer/uefa.wchampions" in leagues)
+        assertFalse("$leagues", "soccer/eng.fa" in leagues || "soccer/uefa.champions" in leagues || "soccer/fifa.wwc" in leagues)
     }
 
     @Test

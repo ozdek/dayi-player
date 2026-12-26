@@ -74,6 +74,10 @@ league's table, your followed teams' seasons and a game's details; team badges c
 asked for. Nothing about your channels, playlists or what you watch is sent; matching a game to your channels happens on
 the device.
 
+ESPN has no MotoGP, Formula 2 or Formula 3. If you picked one of them, or MotoGP is on because you never picked leagues,
+its calendar is a public file of the f1calendar.com project on GitHub (raw.githubusercontent.com). GitHub sees your IP
+address and which series and year is asked for.
+
 Today's scoreboard is also asked for when the player's options or multi-view look for the game on a channel ("This
 game", "Live now") and when a game's reminder looks for the best channel. Two settings, both off until you turn them on,
 ask for the leagues your followed teams play in without Sports being open:

@@ -23,7 +23,7 @@ object SportsRecordings {
         val usual = when {
             league.startsWith("soccer/") || league.startsWith("rugby") -> 2 * HOUR
             league.startsWith("football/") -> 3 * HOUR + 30 * MIN
-            league.startsWith("basketball/") -> 2 * HOUR + 30 * MIN
+            league.startsWith("basketball/") || league.startsWith("volleyball/") || league.startsWith("lacrosse/") -> 2 * HOUR + 30 * MIN
             league.startsWith("hockey/") -> 2 * HOUR + 45 * MIN
             league.startsWith("baseball/") -> 3 * HOUR + 15 * MIN
             league.startsWith("cricket/") -> 4 * HOUR

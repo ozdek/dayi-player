@@ -380,4 +380,7 @@ object EspnDays {
         val day = SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = EASTERN }
         return ((fromMs until toMs step STEP_MS) + (toMs - 1)).map { day.format(Date(it)) }.distinct()
     }
+
+    /** The start of the Eastern day [ms] is in. */
+    fun midnight(ms: Long): Long = SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = EASTERN }.run { parse(format(Date(ms)))!!.time }
 }
