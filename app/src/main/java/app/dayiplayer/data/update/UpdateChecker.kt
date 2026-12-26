@@ -6,7 +6,10 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
+import app.dayiplayer.data.UpdateState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -19,7 +22,13 @@ import java.security.cert.CertificateException
 import javax.net.ssl.SSLPeerUnverifiedException
 
 /** A newer Dayi Player on GitHub Releases. */
-data class Release(val version: String, val apkUrl: String, val apkSize: Long, val notes: String)
+data class Release(
+    val version: String, val apkUrl: String, val apkSize: Long, val notes: String,
+    /** A GitHub pre-release: only for viewers with "Test builds" on. */
+    val testBuild: Boolean = false,
+) {
+    fun offeredTo(testBuilds: Boolean) = !testBuild || testBuilds
+}
 
 /** Why an update couldn't be downloaded, as far as the viewer can do something about it. */
 enum class DownloadProblem { CERTIFICATE, STORAGE, CONNECTION, OTHER }
@@ -30,7 +39,8 @@ enum class DownloadProblem { CERTIFICATE, STORAGE, CONNECTION, OTHER }
  */
 object UpdateChecker {
     const val LATEST_URL = "https://api.github.com/repos/ozdek/dayi-player/releases/latest"
-    private const val DAY_MS = 24 * 3_600_000L
+    private const val CHECK_EVERY_MS = 3 * 3_600_000L
+    private const val LATER_MS = 24 * 3_600_000L
 
     const val RELEASES_URL = "https://api.github.com/repos/ozdek/dayi-player/releases?per_page=10"
 
@@ -62,11 +72,13 @@ object UpdateChecker {
         return m.groupValues[1].split('.').map { it.toInt() } to m.groupValues[2].takeIf { it.isNotEmpty() }?.toInt()
     }
 
-    fun dueForCheck(enabled: Boolean, lastCheckAt: Long, nowMs: Long): Boolean = enabled && nowMs - lastCheckAt >= DAY_MS
+    /** At most every three hours. A last check in the future (the clock was wrong) doesn't count. */
+    fun dueForCheck(enabled: Boolean, lastCheckAt: Long, nowMs: Long): Boolean = enabled && nowMs - lastCheckAt !in 0 until CHECK_EVERY_MS
 
-    /** Offer [remote] unless the viewer chose "Later" for exactly that version. */
-    fun shouldOffer(remote: String, current: String, skipped: String?, testBuilds: Boolean = false): Boolean =
-        isNewer(remote, current, testBuilds) && remote.removePrefix("v") != skipped?.removePrefix("v")
+    /** Offer [remote] unless the viewer said "Later" to exactly that version within the last day. */
+    fun shouldOffer(remote: String, current: String, asked: UpdateState, nowMs: Long, testBuilds: Boolean = false): Boolean =
+        isNewer(remote, current, testBuilds) &&
+            (remote.removePrefix("v") != asked.later?.removePrefix("v") || nowMs - asked.laterAt !in 0 until LATER_MS)
 
     /** The latest release from GitHub's JSON, or null for drafts, pre-releases or a release without an APK. */
     fun parseLatest(json: String, lite: Boolean = !app.dayiplayer.BuildConfig.VLC, legacy: Boolean = app.dayiplayer.BuildConfig.LEGACY): Release? =
@@ -96,7 +108,7 @@ object UpdateChecker {
             pool.firstOrNull { val n = it.optString("name").lowercase(); n.startsWith("dayi-player-") && !n.contains("fdroid") }
                 ?: pool.firstOrNull { val n = it.optString("name").lowercase(); !n.contains("fdroid") && !n.startsWith("tvphile") }
         } ?: return null
-        return Release(tag, a.getString("browser_download_url"), a.optLong("size"), o.optString("body"))
+        return Release(tag, a.getString("browser_download_url"), a.optLong("size"), o.optString("body"), testBuild = o.optBoolean("prerelease"))
     }
 
     suspend fun latest(http: OkHttpClient, testBuilds: Boolean = false): Release? = withContext(Dispatchers.IO) {
@@ -108,10 +120,19 @@ object UpdateChecker {
         }.getOrNull()
     }
 
-    /** Downloads the APK into the app's cache; [onProgress] gets 0–100. */
-    suspend fun download(context: Context, http: OkHttpClient, release: Release, onProgress: (Int) -> Unit): File = withContext(Dispatchers.IO) {
-        val dir = File(context.cacheDir, "updates").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
-        val file = File(dir, "Dayi Player-${release.version}.apk")
+    internal fun folder(context: Context) = File(context.cacheDir, "updates")
+
+    private fun apkFile(context: Context, release: Release) = File(folder(context), "Dayi Player-${release.version}.apk")
+
+    /** The APK of [release] from an earlier [download], if it is whole. */
+    fun downloaded(context: Context, release: Release): File? =
+        apkFile(context, release).takeIf { it.isFile && release.apkSize > 0 && it.length() == release.apkSize }
+
+    /** Downloads the APK into the app's cache; [onProgress] gets 0–100. While [gently], at about 1 MB a second. */
+    suspend fun download(context: Context, http: OkHttpClient, release: Release, gently: () -> Boolean = { false }, onProgress: (Int) -> Unit): File = withContext(Dispatchers.IO) {
+        folder(context).apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+        val whole = apkFile(context, release)
+        val file = File(whole.path + ".part") // only a whole one gets the name that [downloaded] looks for
         http.newCall(Request.Builder().url(release.apkUrl).build()).execute().use { resp ->
             check(resp.isSuccessful) { "HTTP ${resp.code}" }
             val total = resp.body.contentLength().takeIf { it > 0 } ?: release.apkSize
@@ -127,12 +148,15 @@ object UpdateChecker {
                         done += n
                         val pct = if (total > 0) (done * 100 / total).toInt().coerceIn(0, 100) else 0
                         if (pct != last) { last = pct; onProgress(pct) }
+                        ensureActive()
+                        if (gently()) delay(n / 1000L)
                     }
                 }
             }
             if (release.apkSize > 0) check(file.length() == release.apkSize) { "Incomplete download" }
         }
-        file
+        if (!file.renameTo(whole)) throw IOException("Couldn't store the update")
+        whole
     }
 
     /** What [e], thrown by [download], means. */

@@ -212,7 +212,7 @@ private fun UpdateRows() {
                 checking = false
                 result = when {
                     latest == null -> t("Couldn't check for updates")
-                    app.dayiplayer.data.update.UpdateChecker.isNewer(latest.version, BuildConfig.VERSION_NAME, settings.testBuilds) -> { app.dayiplayer.ui.components.UpdatePrompt.release = latest; null }
+                    app.dayiplayer.data.update.UpdateChecker.isNewer(latest.version, BuildConfig.VERSION_NAME, settings.testBuilds) -> { graph.updates.note(latest); app.dayiplayer.ui.components.UpdatePrompt.release = latest; null }
                     else -> t("You have the latest version")
                 }
             }

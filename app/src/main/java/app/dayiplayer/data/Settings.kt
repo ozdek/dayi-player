@@ -303,6 +303,9 @@ data class MenuSections(
     val followedSeries: String? = null,
 )
 
+/** When a newer version was last looked for, and the one the viewer said "Later" to, with the time (asked again after a day). */
+data class UpdateState(val lastCheck: Long = 0, val later: String? = null, val laterAt: Long = 0)
+
 /** How many preferred languages there are, for sound and for subtitles. */
 const val LANGUAGE_SLOTS = 3
 
@@ -449,7 +452,7 @@ data class AppSettings(
     val railOrder: List<String> = emptyList(),
     /** Subtitles on by default when the channel's sound is English (Hindi and other channels stay off). */
     val englishSubtitles: Boolean = true,
-    /** Look for a new Dayi Player on GitHub Releases once a day. */
+    /** Look for a new Dayi Player on GitHub Releases when it comes to the front, at most every three hours. */
     val checkUpdates: Boolean = true,
     /** "Test builds": pre-releases with the newest fixes are offered too (a report's fix early). */
     val testBuilds: Boolean = false,
@@ -477,7 +480,7 @@ data class AppSettings(
     val recordingFolder: String? = null,
     /** The network folder finished recordings go to. */
     val nas: NasPrefs = NasPrefs(),
-    val lastUpdateCheck: Long = 0,
+    val update: UpdateState = UpdateState(),
     // Sync between devices (Settings → Sync). Kept on this device only: never in backups or synced setups ("sync_" keys).
     /** off, cloud, wifi, drive, webdav or folder. */
     val syncMode: String = "off",
@@ -501,8 +504,6 @@ data class AppSettings(
     val syncBases: String? = null,
     val syncLastAt: Long = 0,
     val syncLastResult: String? = null,
-    /** The version the viewer said "Later" to (not offered again; a newer one is). */
-    val skippedUpdate: String? = null,
     /** The app version that last ran here; a different one at start means the app was updated. */
     val seenVersion: String? = null,
     val preferSurround: Boolean = false,
@@ -783,7 +784,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
      * are left out, so saving them doesn't redraw every screen.
      */
     val screenSettings: Flow<AppSettings> = settings
-        .map { it.copy(lastChannelKey = null, lastChannelPlaylistId = null, lastGroup = null, lastUpdateCheck = 0L) }
+        .map { it.copy(lastChannelKey = null, lastChannelPlaylistId = null, lastGroup = null, update = UpdateState()) }
         .distinctUntilChanged()
 
     /** Every stored setting, by key name (for backups). */
@@ -942,7 +943,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(NAS_FOLDER, next.nas.nasFolder)
             p.setOrRemove(NAS_USER, next.nas.nasUser)
             p.setOrRemove(NAS_PASS, next.nas.nasPass)
-            p[LAST_UPDATE_CHECK] = next.lastUpdateCheck
+            p[LAST_UPDATE_CHECK] = next.update.lastCheck
             p[SYNC_MODE] = next.syncMode
             p[SYNC_AUTO] = next.syncAuto
             p.setOrRemove(SYNC_CLOUD_CODE, next.syncCloudCode)
@@ -959,7 +960,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(SYNC_BASES, next.syncBases)
             p[SYNC_LAST_AT] = next.syncLastAt
             p.setOrRemove(SYNC_LAST_RESULT, next.syncLastResult)
-            p.setOrRemove(SKIPPED_UPDATE, next.skippedUpdate)
+            p.setOrRemove(SKIPPED_UPDATE, next.update.later)
+            p[SKIPPED_UPDATE_AT] = next.update.laterAt
             p.setOrRemove(SEEN_VERSION, next.seenVersion)
             p[AUDIO_OFFSET] = next.audioOffsetMs
             p[SUBTITLE_OFFSET] = next.subtitleOffsetMs
@@ -1221,7 +1223,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             nasUser = p[NAS_USER],
             nasPass = p[NAS_PASS],
         ),
-        lastUpdateCheck = p[LAST_UPDATE_CHECK] ?: 0L,
+        update = UpdateState(p[LAST_UPDATE_CHECK] ?: 0L, p[SKIPPED_UPDATE], p[SKIPPED_UPDATE_AT] ?: 0L),
         syncMode = p[SYNC_MODE] ?: "off",
         syncAuto = p[SYNC_AUTO] ?: true,
         syncCloudCode = p[SYNC_CLOUD_CODE],
@@ -1238,7 +1240,6 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         syncBases = p[SYNC_BASES],
         syncLastAt = p[SYNC_LAST_AT] ?: 0L,
         syncLastResult = p[SYNC_LAST_RESULT],
-        skippedUpdate = p[SKIPPED_UPDATE],
         seenVersion = p[SEEN_VERSION],
         audioOffsetMs = p[AUDIO_OFFSET] ?: 0,
         pipOnHome = p[PIP_ON_HOME] ?: false,
@@ -1538,7 +1539,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SYNC_LOCAL = setOf(
             "last_channel_key", "last_channel_playlist", "last_group", "active_profile", "recording_folder", "logo_folder",
             "nas_enabled", "nas_host", "nas_share", "nas_folder", "nas_user",
-            "defaults_version", "skipped_update", "followed_series",
+            "defaults_version", "skipped_update", "skipped_update_at", "followed_series",
             "buffer_preset", "prefer_software_decoder", "prefer_software_audio", "player_engine", "tunneling", "match_refresh_rate",
             "video_texture_view", "compat_video", "audio_passthrough", "prefer_surround", "stereo_upmix", "stereo_upmix_mode",
             "rear_speaker_percent", "audio_offset_ms", "volume_boost_db", "night_mode", "font_size", "guide_font_size", "auto_start_on_boot",
@@ -1546,6 +1547,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             "sports_alerts_closed",
         )
         private val SKIPPED_UPDATE = stringPreferencesKey("skipped_update")
+        private val SKIPPED_UPDATE_AT = longPreferencesKey("skipped_update_at")
         private val SEEN_VERSION = stringPreferencesKey("seen_version")
         private val AUDIO_OFFSET = intPreferencesKey("audio_offset_ms")
         private val SUBTITLE_OFFSET = intPreferencesKey("subtitle_offset_ms")

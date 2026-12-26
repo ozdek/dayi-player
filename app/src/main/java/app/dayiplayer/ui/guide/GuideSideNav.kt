@@ -2,6 +2,7 @@ package app.dayiplayer.ui.guide
 
 import kotlinx.coroutines.flow.map
 import app.dayiplayer.ui.library.LibraryTab
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tv
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -457,7 +458,9 @@ fun NavRail(
         onPlaylists?.let { add(RailEntryRow(Icons.Rounded.PlaylistPlay, playlistName ?: t("Playlists"), "rail_playlists", it)) }
         orderedRailEntries(railOrder.railOrder, railOrder.libraryTogether).forEach { (tag, _) -> movable[tag]?.let { add(it) } }
     }
+    val update = app.dayiplayer.ui.components.newVersion()
     val bottom = buildList {
+        update?.let { add(RailEntryRow(Icons.Rounded.SystemUpdate, t("New version"), "rail_update", { app.dayiplayer.ui.components.UpdatePrompt.release = it })) }
         profileName?.let { add(RailEntryRow(Icons.Rounded.Person, it, "rail_profile", onProfile)) }
         add(RailEntryRow(Icons.Rounded.Settings, t("Settings"), "rail_settings", onSettings))
     }
@@ -483,6 +486,7 @@ fun NavRail(
             selected = e.selected,
             // Profiles on: the person's first letter in a round badge, like an account picture.
             avatar = if (e.tag == "rail_profile") e.label.firstOrNull()?.uppercase() else null,
+            highlight = e.tag == "rail_update",
         )
     }
     // Design 1 ("Expressive rail"): a raised panel, the logo and name on top, every entry with an icon badge.
@@ -513,7 +517,7 @@ fun NavRail(
 }
 
 @Composable
-private fun RailRow(icon: ImageVector, label: String, tag: String, onClick: () -> Unit, modifier: Modifier = Modifier, selected: Boolean = false, avatar: String? = null) {
+private fun RailRow(icon: ImageVector, label: String, tag: String, onClick: () -> Unit, modifier: Modifier = Modifier, selected: Boolean = false, avatar: String? = null, highlight: Boolean = false) {
     FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = if (selected) Tokens.Selected else Color.Transparent, shape = Tokens.PillShape, scale = 1.03f) {
         Row(Modifier.padding(start = 6.dp, end = 12.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (avatar != null) {
@@ -524,15 +528,15 @@ private fun RailRow(icon: ImageVector, label: String, tag: String, onClick: () -
                 // The screen it is on: a filled circle; the others: a tonal square badge.
                 Box(
                     Modifier.size(32.dp).background(
-                        if (selected) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Cell),
+                        if (selected || highlight) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Cell),
                         if (selected) CircleShape else Tokens.SmallShape,
                     ),
                     contentAlignment = Alignment.Center,
-                ) { Icon(icon, contentDescription = null, tint = if (selected) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(17.dp)) }
+                ) { Icon(icon, contentDescription = null, tint = if (selected || highlight) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(17.dp)) }
             }
             Text(
                 label, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
+                style = TextStyle(color = if (selected || highlight) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = if (selected || highlight) FontWeight.Bold else FontWeight.Medium),
             )
         }
     }

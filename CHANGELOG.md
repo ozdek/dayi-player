@@ -5,6 +5,14 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **"New version" in the menu.** While there is a version you haven't installed, the menu shows it, on TV, phones and tablets. Press it to install.
+
+### Changed
+- **Updates reach you sooner.** The app looks for a new version when you open it or come back to it, at most every 3 hours, instead of once a day.
+- **The update is downloaded before you are asked**, in the background and gently, so **Install** opens the installer right away. On mobile data nothing is downloaded until you press **Install**.
+- **Later now means tomorrow.** It used to skip that version for good. The switch **Settings → About → Check for updates automatically** turns all of this off.
+
 ## 0.9.83.5 — 2026-12-26
 
 ### Added

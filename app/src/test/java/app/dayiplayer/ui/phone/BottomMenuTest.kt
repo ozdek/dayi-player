@@ -15,15 +15,19 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.MenuSections
+import app.dayiplayer.data.UpdateState
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.SeriesEntity
+import app.dayiplayer.data.update.Release
+import app.dayiplayer.data.update.UpdateChecker
 import app.dayiplayer.ui.AppRoot
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.I18n
 import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.components.UpdatePrompt
 import app.dayiplayer.ui.forcedFormFactor
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import java.io.File
@@ -56,6 +60,7 @@ class BottomMenuTest {
         forcedFormFactor = null
         PhoneHomeView.current = PhoneView.CHANNELS
         app.dayiplayer.ui.library.LibraryTab.pick(false)
+        UpdatePrompt.release = null
         I18n.use(RuntimeEnvironment.getApplication(), "en")
     }
 
@@ -230,16 +235,66 @@ class BottomMenuTest {
         rule.waitUntil(10_000) { !exists("tab_radio") && !exists("tab_library") && !exists("tab_home") }
     }
 
+    private val newer = Release("9.9.9", "https://example.invalid/app.apk", 3, "- Faster channel changes\n- A new page")
+
+    /** A newer version is known and the viewer answered "Later" just now; its APK is already here. */
+    private fun postponed(s: AppSettings): AppSettings {
+        val context = RuntimeEnvironment.getApplication()
+        runBlocking { graph.updates.note(newer) }
+        UpdateChecker.folder(context).mkdirs()
+        File(UpdateChecker.folder(context), "Dayi Player-9.9.9.apk").writeBytes(ByteArray(3))
+        val now = System.currentTimeMillis()
+        return s.copy(startFullscreen = false, update = UpdateState(lastCheck = now, later = newer.version, laterAt = now))
+    }
+
+    /** The mark opens the question again, with the APK ready; Later closes it and the mark stays. */
+    private fun theMarkOpensTheUpdate(tag: String, prefix: String) {
+        rule.waitUntil(15_000) { exists(tag) }
+        assertTrue("not asked by itself", !exists("update_dialog"))
+        shot("update-$prefix-menu")
+        rule.onNodeWithTag(tag).performClick()
+        rule.waitUntil(10_000) { exists("update_dialog") && exists("update_ready") }
+        shot("update-$prefix-ready")
+        rule.onNodeWithTag("update_later").performClick()
+        rule.waitUntil(10_000) { !exists("update_dialog") }
+        assertTrue(exists(tag))
+        runBlocking(Dispatchers.IO) { graph.settings.update { it.copy(checkUpdates = false) } }
+        rule.waitUntil(10_000) { !exists(tag) }
+    }
+
+    @Test
+    fun aPhonesMenuShowsTheNewVersion() {
+        show(FormFactor.PHONE, ::postponed)
+        theMarkOpensTheUpdate("tab_update", "phone")
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aTabletsMenuShowsTheNewVersion() {
+        show(FormFactor.TABLET, ::postponed)
+        theMarkOpensTheUpdate("tab_update", "tablet")
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
+    fun aTvsSideMenuShowsTheNewVersion() {
+        show(FormFactor.TV, ::postponed)
+        backToTheSideMenu()
+        theMarkOpensTheUpdate("rail_update", "tv")
+    }
+
+    /** Back walks from the guide's channels to its groups, then to the side menu. */
+    private fun backToTheSideMenu() = repeat(4) {
+        Thread.sleep(1000)
+        rule.waitForIdle()
+        if (!exists("rail_tv")) rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+    }
+
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
     fun hiddenSectionsLeaveATvsSideMenu() {
         show(FormFactor.TV) { it.copy(startFullscreen = false) }
-        // Back walks from the guide's channels to its groups, then to the side menu.
-        repeat(4) {
-            Thread.sleep(1000)
-            rule.waitForIdle()
-            if (!exists("rail_tv")) rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        }
+        backToTheSideMenu()
         rule.waitUntil(15_000) { exists("rail_recordings") && exists("rail_radio") && exists("rail_library") && exists("rail_home") }
         shot("sections-tv")
         runBlocking(Dispatchers.IO) { graph.settings.update(::hidden) }

@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -147,12 +148,15 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean) {
         val ordered = app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder, together).flatMap { TABS_OF_RAIL[it.first].orEmpty() }
         default.sortedBy { if (it == PhoneTab.SETTINGS) Int.MAX_VALUE else ordered.indexOf(it) }
     }
+    // A newer version to install: before the tabs, where a menu that scrolls shows it too.
+    val update = app.dayiplayer.ui.components.newVersion()
+    val before = if (update != null) 1 else 0
     // Equal shares when they fit; otherwise at least 72 dp each and the bar scrolls, the selected tab brought into view.
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().background(Tokens.Surface).testTag("phone_bottom_bar")) {
-        val itemWidth = maxOf(72.dp, (maxWidth - 16.dp) / tabs.size)
+        val itemWidth = maxOf(72.dp, (maxWidth - 16.dp) / (tabs.size + before))
         val scroll = androidx.compose.foundation.rememberScrollState()
         val density = androidx.compose.ui.platform.LocalDensity.current
-        val selectedIndex = tabs.indexOf(current)
+        val selectedIndex = tabs.indexOf(current) + before
         LaunchedEffect(selectedIndex, itemWidth) {
             val px = with(density) { itemWidth.toPx() }
             scroll.scrollTo(maxOf(0f, (selectedIndex + 1) * px - with(density) { maxWidth.toPx() } + px / 2).toInt())
@@ -160,6 +164,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean) {
         @Composable
         fun Item(tab: PhoneTab, icon: ImageVector, label: String, tag: String, onClick: () -> Unit) = BarItem(itemWidth, icon, label, current == tab, tag, onClick)
         Row(Modifier.horizontalScroll(scroll).padding(horizontal = 8.dp, vertical = 6.dp)) {
+            update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update") { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
             tabs.forEach { tab ->
                 androidx.compose.runtime.key(tab) {
                     when (tab) {

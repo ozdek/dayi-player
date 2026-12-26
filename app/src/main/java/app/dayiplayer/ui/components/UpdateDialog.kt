@@ -29,6 +29,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
 import app.dayiplayer.data.update.DownloadProblem
 import app.dayiplayer.data.update.Release
@@ -40,7 +41,9 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** The update being offered, drawn by the app root over whatever screen is open. */
 object UpdatePrompt {
@@ -75,14 +78,22 @@ fun TelegramInviteDialog(onClose: () -> Unit) {
     }
 }
 
-/** "Version X is available": Install downloads the APK and opens the installer; Later skips this version. */
+/** "Version X is available": Install opens the installer, after the download if the APK isn't here yet; Later asks again after a day. */
 @Composable
 fun UpdateDialog(release: Release, onClose: () -> Unit) {
-    androidx.activity.compose.BackHandler { onClose() }
     val graph = LocalGraph.current
+    // Closed in any way (Later, Back, a tap beside it): the question rests for a day.
+    val later = {
+        graph.appScope.launch { graph.updates.later(release) }
+        onClose()
+    }
+    androidx.activity.compose.BackHandler { later() }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var progress by remember { mutableStateOf<Int?>(null) }
+    var downloading by remember { mutableStateOf(false) }
+    val progress by graph.updates.progress.collectAsStateWithLifecycle()
+    var ready by remember(release) { mutableStateOf(false) }
+    LaunchedEffect(release, downloading) { ready = withContext(Dispatchers.IO) { graph.updates.ready(release) != null } }
     var message by remember { mutableStateOf<String?>(null) }
     val install = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(install) }
@@ -94,26 +105,29 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
             if (release.notes.isNotBlank()) {
                 Text(plainNotes(release.notes), maxLines = 8, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             }
-            progress?.let { p ->
-                Text(tf("Downloading… %d%%", p), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
-                ProgressLine(p / 100f, Modifier.fillMaxWidth())
+            if (downloading && !ready) {
+                Text(tf("Downloading… %d%%", progress), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
+                ProgressLine(progress / 100f, Modifier.fillMaxWidth())
+            } else if (ready) {
+                Text(t("Downloaded and ready to install."), modifier = Modifier.testTag("update_ready"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
             }
             message?.let { Text(it, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize)) }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 ActionButton(t("Install"), {
-                    if (progress != null && progress!! < 100) return@ActionButton
+                    if (downloading) return@ActionButton
                     scope.launch {
-                        progress = 0
+                        downloading = true
                         message = null
                         val apk = try {
-                            UpdateChecker.download(context, graph.http, release) { progress = it }
+                            graph.updates.apk(release)
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
                             Log.w("Dayi Player", "Update download failed", e)
-                            progress = null
                             message = downloadFailed(e)
                             return@launch
+                        } finally {
+                            downloading = false
                         }
                         try {
                             if (!UpdateChecker.install(context, apk)) {
@@ -122,24 +136,30 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
                             }
                         } catch (e: Exception) {
                             Log.w("Dayi Player", "Update installer failed", e)
-                            progress = null
                             message = t("Couldn't open the installer") + "\n" + errorLine(e)
                         }
                     }
                 }, modifier = Modifier.focusRequester(install), primary = true, tag = "update_install")
-                ActionButton(t("Later"), {
-                    scope.launch { graph.settings.update { it.copy(skippedUpdate = release.version) } }
-                    onClose()
-                }, tag = "update_later")
+                ActionButton(t("Later"), { later() }, tag = "update_later")
             }
     }
     if (usesBottomSheets()) {
-        BottomSheet(onClose, "update_dialog") { Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) { body() } }
+        BottomSheet(later, "update_dialog") { Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) { body() } }
         return
     }
-    Box(Modifier.fillMaxSize().background(Tokens.Scrim).testTag("update_dialog").scrimDismiss(onClose), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(Tokens.Scrim).testTag("update_dialog").scrimDismiss(later), contentAlignment = Alignment.Center) {
         Column(Modifier.width(620.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body() }
     }
+}
+
+/** The newer version for the menus' "New version" mark; none while the automatic check is off. OK on it asks about installing. */
+@Composable
+fun newVersion(): Release? {
+    if (!app.dayiplayer.BuildConfig.SELF_UPDATE) return null
+    val graph = LocalGraph.current
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
+    val found by graph.updates.found.collectAsStateWithLifecycle()
+    return found?.takeIf { settings.checkUpdates && it.offeredTo(settings.testBuilds) }
 }
 
 /** What went wrong with the download, what to do about it, and the error itself for a screenshot sent to the developer. */

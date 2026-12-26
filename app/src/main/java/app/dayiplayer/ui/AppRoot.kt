@@ -147,17 +147,10 @@ fun AppRoot() {
         }
     }
 
-    // Once a day: is there a newer Dayi Player on GitHub Releases?
-    LaunchedEffect(Unit) {
-        val s = graph.settings.settings.first()
-        val now = System.currentTimeMillis()
-        if (app.dayiplayer.BuildConfig.SELF_UPDATE && app.dayiplayer.data.update.UpdateChecker.dueForCheck(s.checkUpdates, s.lastUpdateCheck, now)) {
-            graph.settings.update { it.copy(lastUpdateCheck = now) }
-            val latest = app.dayiplayer.data.update.UpdateChecker.latest(graph.http, s.testBuilds)
-            if (latest != null && app.dayiplayer.data.update.UpdateChecker.shouldOffer(latest.version, app.dayiplayer.BuildConfig.VERSION_NAME, s.skippedUpdate, s.testBuilds)) {
-                app.dayiplayer.ui.components.UpdatePrompt.release = latest
-            }
-        }
+    // Each time Dayi Player comes to the front: is there a newer one on GitHub Releases? (At most every three hours.)
+    if (app.dayiplayer.BuildConfig.SELF_UPDATE) androidx.lifecycle.compose.LifecycleStartEffect(Unit) {
+        val job = graph.appScope.launch { graph.updates.look()?.let { app.dayiplayer.ui.components.UpdatePrompt.release = it } }
+        onStopOrDispose { job.cancel() }
     }
 
     // A sync code scanned with the phone's camera: Settings → Sync, filled in, for the viewer to press Connect.
