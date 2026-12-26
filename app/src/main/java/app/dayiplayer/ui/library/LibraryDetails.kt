@@ -77,7 +77,9 @@ import app.dayiplayer.core.meta.TmdbDetails
 import app.dayiplayer.core.xtream.XtreamDetails
 import app.dayiplayer.core.xtream.XtreamEpisode
 import app.dayiplayer.core.xtream.XtreamSeriesInfo
+import app.dayiplayer.core.meta.TitleCleaner
 import app.dayiplayer.data.LibraryRepository
+import app.dayiplayer.data.Media
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.SeriesEntity
@@ -98,7 +100,9 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.fadeIntoPage
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 
 /** A film: backdrop and poster, its facts and story, Play / Resume, Trailer, My list and Favorite, the cast and more like it. */
@@ -127,6 +131,13 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
     val (tmdb, ratings, looked) = onlineInfo(Kind.MOVIE, m.name.takeIf { details != null }, own.lookupYear(), own.tmdbId)
     val d = tmdb?.over(own, graph.meta.image(tmdb.backdrop, "w780")) ?: own
     if (ageFirst(tmdb?.certification, looked)) return
+    // Trakt and Simkl: watched elsewhere counts as watched here.
+    val year = d.year?.take(4)?.toIntOrNull() ?: TitleCleaner.year(m.name)
+    val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
+    val watchedThere by produceState(false, trackerStates, m.name, year, tmdb?.id) {
+        value = withContext(Dispatchers.Default) { trackerStates.values.any { it.movieWatched(m.name, year, tmdb?.id, tmdb?.imdbId) } }
+    }
+    val seen = watchedThere || progress.firstOrNull()?.finished == true
     DetailsLayout(
         title = m.name,
         kicker = m.category,
@@ -134,7 +145,7 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
         backdrop = d.backdrop,
         parts = filmParts(d),
         rating = d.rating ?: m.rating,
-        badges = ageBadge(tmdb?.certification) + ratingBadges(ratings),
+        badges = ageBadge(tmdb?.certification) + ratingBadges(ratings) + listOfNotNull(if (seen) "details_watched" to t("Watched") else null),
         plot = d.plot,
         director = d.director,
         castNames = d.cast,
@@ -154,7 +165,21 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
                 }
             }
             // A portal's link is made at play time (and expires): no download for its films.
-            ExtraButtons(playlistId, key, d.trailer, m.name, if (downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER) ({ startDownload(context, graph, graph.library.moviePlay(p, m, 0)) }) else null)
+            ExtraButtons(playlistId, key, d.trailer, m.name, if (downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER) ({ startDownload(context, graph, graph.library.moviePlay(p, m, 0)) }) else null, watched = seen,
+                toggleWatched = {
+                    val film = Media(TitleCleaner.clean(m.name), year, tmdb?.id, tmdb?.imdbId)
+                    val length = ((d.durationSec ?: 0) * 1000L).coerceAtLeast(1)
+                    graph.appScope.launch {
+                        if (seen) {
+                            graph.library.forgetProgress(playlistId, key)
+                            graph.trackers.markUnwatched(listOf(film))
+                        } else {
+                            graph.library.saveProgress(graph.library.moviePlay(p, m, 0), length, length)
+                            graph.trackers.markWatched(listOf(film))
+                        }
+                    }
+                },
+            )
         },
         more = alike.filter { it.streamId != streamId }.take(20),
         onMore = { nav.push(if (it is MovieEntity) Screen.MovieDetails(playlistId, it.streamId) else Screen.SeriesDetails(playlistId, (it as SeriesEntity).seriesId)) },
@@ -231,6 +256,14 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
     val d = tmdb?.over(provider, graph.meta.image(tmdb.backdrop, "w780")) ?: provider
     if (ageFirst(tmdb?.certification, looked)) return
     val start = remember(episodes, progress) { seriesStart(episodes, progress) }
+    // Trakt and Simkl: episodes watched elsewhere count as watched here, and marks made here go there.
+    val year = d.year?.take(4)?.toIntOrNull() ?: TitleCleaner.year(s.name)
+    val trackers by remember { graph.trackers.connected }.collectAsStateWithLifecycle(emptySet())
+    val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
+    val watchedThere by produceState(emptySet<Pair<Int, Int>>(), trackerStates, s.name, year, tmdb?.id) {
+        value = withContext(Dispatchers.Default) { trackerStates.values.flatMapTo(HashSet()) { it.episodesWatched(s.name, year, tmdb?.id, tmdb?.imdbId) } }
+    }
+    val show = if (trackers.isEmpty()) null else Media(TitleCleaner.clean(s.name), year, tmdb?.id, tmdb?.imdbId, show = true)
     DetailsLayout(
         title = s.name,
         kicker = s.category,
@@ -267,7 +300,7 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
             // No episodes listed (no Play): the first focus goes to My list.
             ExtraButtons(playlistId, LibraryRepository.seriesKey(seriesId), d.trailer, s.name, null, if (info != null && start == null) first else Modifier)
         },
-        below = if (info == null || episodes.isEmpty()) null else ({ Episodes(p, s, episodes, seasons, progress) }),
+        below = if (info == null || episodes.isEmpty()) null else ({ Episodes(p, s, episodes, seasons, progress, watchedThere, show) }),
         more = alike.filter { it.seriesId != seriesId }.take(20),
         onMore = { nav.push(if (it is SeriesEntity) Screen.SeriesDetails(playlistId, it.seriesId) else Screen.MovieDetails(playlistId, (it as MovieEntity).streamId)) },
     )
@@ -353,9 +386,9 @@ private fun MoreRow(titles: List<Any>, onOpen: (Any) -> Unit) {
     }
 }
 
-/** Trailer (when the provider has one), My list, Favorite and Download (when Settings → Recording allows it). */
+/** Trailer (when the provider has one), My list, Favorite, Download (when Settings → Recording allows it) and Mark watched. */
 @Composable
-private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, title: String, download: (() -> Unit)?, first: Modifier = Modifier) {
+private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, title: String, download: (() -> Unit)?, first: Modifier = Modifier, watched: Boolean = false, toggleWatched: (() -> Unit)? = null) {
     val graph = LocalGraph.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -372,6 +405,7 @@ private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, ti
                 scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.FAVORITE) }
             }
             if (download != null) IconAction(Icons.Rounded.Download, t("Download"), "movie_download", download)
+            if (toggleWatched != null) IconAction(Icons.Rounded.CheckCircle, if (watched) t("Mark unwatched") else t("Mark watched"), "movie_mark_watched", toggleWatched)
         }
         return
     }
@@ -390,6 +424,7 @@ private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, ti
             )
         }
         if (download != null) item { ActionButton(t("Download"), download, tag = "movie_download", icon = Icons.Rounded.Download) }
+        if (toggleWatched != null) item { ActionButton(if (watched) t("Mark unwatched") else t("Mark watched"), toggleWatched, tag = "movie_mark_watched", icon = Icons.Rounded.CheckCircle) }
     }
 }
 
@@ -407,15 +442,25 @@ private fun IconAction(icon: androidx.compose.ui.graphics.vector.ImageVector, la
 /**
  * Seasons and the chosen season's episodes. TV: the seasons as tabs (moving onto one shows it), the episodes as a row of
  * cards with their pictures; phones: season chips and a list. Go to episode for long seasons.
+ * [elsewhere]: the episodes (season, number) watched according to Trakt or Simkl; [show]: the series as they take it, null when not connected.
  */
 @Composable
-private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEpisode>, seasons: List<Int>, progress: List<WatchProgressEntity>) {
+private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEpisode>, seasons: List<Int>, progress: List<WatchProgressEntity>, elsewhere: Set<Pair<Int, Int>>, show: Media?) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val tv = LocalFormFactor.current == FormFactor.TV
     val context = LocalContext.current
     val downloads by remember { graph.settings.screenSettings.map { it.downloads } }.collectAsStateWithLifecycle(false)
     val byKey = progress.associateBy { it.itemKey }
+    fun done(e: XtreamEpisode) = byKey[LibraryRepository.episodeKey(e.id)]?.finished == true || (e.season to e.episode) in elsewhere
+    // "Mark watched" and "Mark unwatched", here and at Trakt and Simkl. Watched ones aren't sent again: that would count as seen twice.
+    fun mark(list: List<XtreamEpisode>, watched: Boolean) {
+        val there = show?.let { sh -> list.filter { !watched || !done(it) }.map { sh.copy(season = it.season, episode = it.episode) } }.orEmpty()
+        graph.appScope.launch {
+            if (watched) graph.library.markWatched(p, s, list) else graph.library.markUnwatched(p, list)
+            if (watched) graph.trackers.markWatched(there) else graph.trackers.markUnwatched(there)
+        }
+    }
     // The season of the episode watched last. Where it is known only once the progress has loaded (it comes after the page's first frame).
     val lastSeason = progress.maxByOrNull { it.updatedAt }?.let { last -> episodes.firstOrNull { LibraryRepository.episodeKey(it.id) == last.itemKey }?.season }
     var season by remember(seasons) { mutableIntStateOf(lastSeason ?: seasons.firstOrNull() ?: 1) }
@@ -443,18 +488,18 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
     var menuFor by remember { mutableStateOf<XtreamEpisode?>(null) }
     fun downloadOf(e: XtreamEpisode): (() -> Unit)? = { menuFor = e }
     // The whole season watched at once, or downloaded (now, or tonight at 2:00), one episode after another.
-    val allWatched = inSeason.isNotEmpty() && inSeason.all { byKey[LibraryRepository.episodeKey(it.id)]?.finished == true }
+    val allWatched = inSeason.isNotEmpty() && inSeason.all { done(it) }
     // The menu's rows for [e].
     fun menuChoices(e: XtreamEpisode): List<app.dayiplayer.ui.player.Choice> {
-        val done = byKey[LibraryRepository.episodeKey(e.id)]?.finished == true
+        val done = done(e)
         return buildList {
             add(app.dayiplayer.ui.player.Choice(if (done) t("Mark unwatched") else t("Mark watched"), false) {
                 menuFor = null
-                scope.launch { if (done) graph.library.markUnwatched(p, listOf(e)) else graph.library.markWatched(p, s, listOf(e)) }
+                mark(listOf(e), !done)
             })
             add(app.dayiplayer.ui.player.Choice(if (allWatched) t("Mark season unwatched") else t("Mark season watched"), false) {
                 menuFor = null
-                scope.launch { if (allWatched) graph.library.markUnwatched(p, inSeason) else graph.library.markWatched(p, s, inSeason) }
+                mark(inSeason, !allWatched)
             })
             if (canDownload) add(app.dayiplayer.ui.player.Choice(t("Download"), false) {
                 menuFor = null
@@ -462,16 +507,16 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
             })
         }
     }
-    val allSeriesWatched = episodes.isNotEmpty() && episodes.all { byKey[LibraryRepository.episodeKey(it.id)]?.finished == true }
+    val allSeriesWatched = episodes.isNotEmpty() && episodes.all { done(it) }
     val seasonActions = @Composable {
         if (inSeason.isNotEmpty()) ActionButton(
             if (allWatched) t("Mark season unwatched") else t("Mark season watched"),
-            { scope.launch { if (allWatched) graph.library.markUnwatched(p, inSeason) else graph.library.markWatched(p, s, inSeason) } },
+            { mark(inSeason, !allWatched) },
             tag = "series_season_watched", icon = Icons.Rounded.CheckCircle,
         )
         if (seasons.size > 1) ActionButton(
             if (allSeriesWatched) t("Mark series unwatched") else t("Mark series watched"),
-            { scope.launch { if (allSeriesWatched) graph.library.markUnwatched(p, episodes) else graph.library.markWatched(p, s, episodes) } },
+            { mark(episodes, !allSeriesWatched) },
             tag = "series_watched", icon = Icons.Rounded.CheckCircle,
         )
         if (downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER && inSeason.isNotEmpty()) ActionButton(t("Download season"), { downloadAsk = true }, tag = "series_season_download", icon = Icons.Rounded.Download)
@@ -494,7 +539,7 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
                 itemsIndexed(inSeason, key = { _, e -> e.id }) { i, e ->
                     val prog = byKey[LibraryRepository.episodeKey(e.id)]
                     val at = prog?.takeIf { !it.finished && it.positionMs > 0 }?.positionMs ?: 0
-                    EpisodeCard(e, prog, at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
+                    EpisodeCard(e, prog, done(e), at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
                 }
             }
         }
@@ -511,7 +556,7 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
                 val prog = byKey[LibraryRepository.episodeKey(e.id)]
                 val at = prog?.takeIf { !it.finished && it.positionMs > 0 }?.positionMs ?: 0
                 Box {
-                    EpisodeRow(e, prog, at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
+                    EpisodeRow(e, prog, done(e), at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
                     if (menuFor == e) androidx.compose.ui.window.Popup(alignment = Alignment.TopEnd, onDismissRequest = { menuFor = null }, properties = androidx.compose.ui.window.PopupProperties(focusable = true)) {
                         Column(
                             Modifier.width(260.dp).background(Tokens.Surface, Tokens.Shape).padding(8.dp).testTag("series_episode_menu"),
@@ -576,7 +621,7 @@ private fun SeasonTab(n: Int, count: Int, selected: Boolean, modifier: Modifier,
 
 /** An episode on a TV: its picture (the series' poster without one) with how far it was watched, number and title, length, the start of its story. */
 @Composable
-private fun EpisodeCard(e: XtreamEpisode, prog: WatchProgressEntity?, at: Long, fallback: String?, modifier: Modifier, onLongClick: (() -> Unit)?, onClick: () -> Unit) {
+private fun EpisodeCard(e: XtreamEpisode, prog: WatchProgressEntity?, watched: Boolean, at: Long, fallback: String?, modifier: Modifier, onLongClick: (() -> Unit)?, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     FocusSurface(
         onClick = onClick, onLongClick = onLongClick,
@@ -587,7 +632,7 @@ private fun EpisodeCard(e: XtreamEpisode, prog: WatchProgressEntity?, at: Long, 
             Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Tokens.Raised), contentAlignment = Alignment.Center) {
                 Text("E${e.episode}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.TitleSize, fontWeight = FontWeight.Bold))
                 RemoteImage(e.image ?: fallback, Modifier.fillMaxSize())
-                if (prog?.finished == true) Box(
+                if (watched) Box(
                     Modifier.align(Alignment.TopEnd).padding(8.dp).size(26.dp).background(Tokens.Background.copy(alpha = 0.8f), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Rounded.Check, contentDescription = t("Watched"), tint = Tokens.Cyan, modifier = Modifier.size(16.dp)) }
@@ -598,7 +643,7 @@ private fun EpisodeCard(e: XtreamEpisode, prog: WatchProgressEntity?, at: Long, 
                 val facts = listOfNotNull(
                     e.airDate,
                     when {
-                        prog?.finished == true -> t("Watched")
+                        watched -> t("Watched")
                         at > 0 && prog != null -> tf("%s left", clock(prog.durationMs - at))
                         else -> e.durationSec?.let { runtime(it) }
                     },
@@ -612,13 +657,13 @@ private fun EpisodeCard(e: XtreamEpisode, prog: WatchProgressEntity?, at: Long, 
 
 /** An episode on a phone: its picture (with how far it was watched, or a tick), number and title, length, the start of its story. */
 @Composable
-private fun EpisodeRow(e: XtreamEpisode, prog: WatchProgressEntity?, at: Long, fallback: String?, modifier: Modifier, onLongClick: (() -> Unit)?, onClick: () -> Unit) {
+private fun EpisodeRow(e: XtreamEpisode, prog: WatchProgressEntity?, watched: Boolean, at: Long, fallback: String?, modifier: Modifier, onLongClick: (() -> Unit)?, onClick: () -> Unit) {
     FocusSurface(onClick = onClick, onLongClick = onLongClick, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), scale = 1f) {
         Row(Modifier.padding(10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.width(132.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(10.dp)).background(Tokens.Raised), contentAlignment = Alignment.Center) {
                 Text("E${e.episode}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize, fontWeight = FontWeight.Bold))
                 RemoteImage(e.image ?: fallback, Modifier.fillMaxSize())
-                if (prog?.finished == true) Box(
+                if (watched) Box(
                     Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp).background(Tokens.Background.copy(alpha = 0.8f), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Rounded.Check, contentDescription = t("Watched"), tint = Tokens.Cyan, modifier = Modifier.size(14.dp)) }
@@ -628,7 +673,7 @@ private fun EpisodeRow(e: XtreamEpisode, prog: WatchProgressEntity?, at: Long, f
                 Text("${e.episode}. ${e.title}", maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
                 val facts = listOfNotNull(
                     when {
-                        prog?.finished == true -> t("Watched")
+                        watched -> t("Watched")
                         at > 0 && prog != null -> tf("%s left", clock(prog.durationMs - at))
                         else -> e.durationSec?.let { runtime(it) }
                     },

@@ -601,6 +601,8 @@ data class AppSettings(
     val showSports: Boolean = true,
     /** Sections the viewer can take out of the menus, apart from Home and Sports. */
     val menu: MenuSections = MenuSections(),
+    /** Trakt and Simkl (Settings → API keys). This device only. */
+    val watchSync: WatchSync = WatchSync(),
     /** Settings → General: the home page (what's on now, soon and tonight on the viewer's channels) in the menus, and Dayi Player opening on it. */
     val showHome: Boolean = true,
     /** TV and tablets: Movies & Series as one menu entry with a tab for each; off: an entry and a page of its own for each. */
@@ -815,6 +817,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(TMDB_KEY, next.tmdbKey)
             p.setOrRemove(OMDB_KEY, next.omdbKey)
             p.setOrRemove(OPENSUBTITLES_KEY, next.openSubtitlesKey)
+            p.setOrRemove(TRAKT_CLIENT_ID, next.watchSync.traktClientId)
+            p.setOrRemove(TRAKT_ACCOUNT, next.watchSync.traktAccount)
+            p.setOrRemove(SIMKL_CLIENT_ID, next.watchSync.simklClientId)
+            p.setOrRemove(SIMKL_ACCOUNT, next.watchSync.simklAccount)
             p.setOrRemove(PEXELS_KEY, next.pexelsKey)
             p.setOrRemove(PIXABAY_KEY, next.pixabayKey)
             p.setOrRemove(SCENERY_WORDS, next.sceneryKeywords?.joinToString("\n"))
@@ -1228,6 +1234,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         mergeQualities = p[MERGE_QUALITIES] ?: false,
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
+        watchSync = WatchSync(p[TRAKT_CLIENT_ID], p[TRAKT_ACCOUNT], p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
         menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false),
         showHome = p[SHOW_HOME] ?: true,
         libraryTogether = p[LIBRARY_TOGETHER] ?: false,
@@ -1398,9 +1405,14 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SYNC_BASES = stringPreferencesKey("sync_bases")
         private val SYNC_LAST_AT = longPreferencesKey("sync_last_at")
         private val SYNC_LAST_RESULT = stringPreferencesKey("sync_last_result")
+        private val TRAKT_CLIENT_ID = stringPreferencesKey("trakt_client_id")
+        private val TRAKT_ACCOUNT = stringPreferencesKey("trakt_account")
+        private val SIMKL_CLIENT_ID = stringPreferencesKey("simkl_client_id")
+        private val SIMKL_ACCOUNT = stringPreferencesKey("simkl_account")
         /** Settings this device keeps to itself: never in a backup or a synced setup. */
         fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version" ||
             key == "background_photo" || // names a file of this device
+            key.startsWith("trakt_") || key.startsWith("simkl_") || // sign-ins of Trakt and Simkl
             key == "ai_key" // the AI key costs money if it leaks
         /**
          * Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade

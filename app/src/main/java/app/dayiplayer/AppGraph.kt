@@ -75,6 +75,11 @@ class AppGraph(context: Context) {
         app.dayiplayer.data.MetaRepository(db, http, settings, "$APP_PLAIN_NAME v$version")
     }
 
+    /** Trakt and Simkl, only once the viewer connects an account (Settings → API keys). */
+    val trackers: app.dayiplayer.data.Trackers by lazy {
+        app.dayiplayer.data.Trackers(http, settings, java.io.File(appContext.noBackupFilesDir, "trackers"), BuildConfig.VERSION_NAME)
+    }
+
     /** Scores and fixtures from ESPN, only once the viewer turns them on (Settings → Sports). */
     val scores: app.dayiplayer.data.SportsScores by lazy { app.dayiplayer.data.SportsScores(db, http, settings, guideVersion = { channels.guideVersion().first() }) }
     val goals: app.dayiplayer.data.GoalWatch by lazy { app.dayiplayer.data.GoalWatch(settings, scores) }

@@ -46,6 +46,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -65,12 +66,16 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.soundLanguages
 import app.dayiplayer.data.textLanguages
 import app.dayiplayer.data.LibraryRepository
+import app.dayiplayer.data.Media
 import app.dayiplayer.data.MetaRepository
 import app.dayiplayer.data.SubQuery
 import app.dayiplayer.core.meta.SubHit
@@ -81,6 +86,7 @@ import java.io.File
 import java.util.Locale
 import app.dayiplayer.data.db.TitlePrefEntity
 import app.dayiplayer.data.VodPlay
+import app.dayiplayer.data.mediaOf
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
@@ -160,6 +166,32 @@ fun VodPlayerScreen(item: VodPlay) {
         val info = engine.seekInfo() ?: return
         graph.appScope.launch { graph.library.saveProgress(item, info.positionMs, info.durationMs) }
     }
+    // Trakt and Simkl, once an account is connected: start, pause and stop with how far it got (films and episodes only).
+    val tracked by produceState<Media?>(null, item) {
+        value = null
+        if (graph.trackers.connected.first().isNotEmpty()) value = runCatching { mediaOf(item, graph.db, graph.library, graph.meta) }.getOrNull()
+    }
+    var told by remember(item) { mutableStateOf(false) } // it played to its end and they know
+    fun scrobble(action: String, atEnd: Boolean = false) {
+        val m = tracked ?: return
+        if (told) return
+        val percent = if (atEnd) 100f else engine.seekInfo()?.takeIf { it.durationMs > 0 }?.let { it.positionMs * 100f / it.durationMs } ?: return
+        told = atEnd
+        graph.appScope.launch { graph.trackers.scrobble(action, m, percent) }
+    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle, item) {
+        // Leaving the app stops the film (MainActivity.onStop, after this): coming back and playing on counts from there.
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) scrobble("pause") }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    // Each play and pause by the viewer is one call: the services count on from there.
+    LaunchedEffect(tracked, playback.isPaused) { onMain {
+        if (tracked == null) return@onMain
+        withTimeoutOrNull(30_000) { while ((engine.seekInfo()?.durationMs ?: 0) <= 0) delay(500) }
+        scrobble(if (playback.isPaused) "pause" else "start")
+    } }
     // The player lives on the main thread; the lookup below may resume elsewhere (it did in tests).
     LaunchedEffect(item) { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
         // A subtitle chosen from the internet for this title comes back with it.
@@ -169,10 +201,11 @@ fun VodPlayerScreen(item: VodPlay) {
         while (true) { delay(10_000); save() }
     } }
     DisposableEffect(item) {
-        onDispose { save(); graph.player.stopVod() }
+        onDispose { save(); scrobble("stop"); graph.player.stopVod() }
     }
     LaunchedEffect(ended) { onMain {
         if (!ended) return@onMain
+        scrobble("stop", atEnd = true)
         if (!item.itemKey.startsWith("recording:")) engine.seekInfo()?.let { graph.library.saveProgress(item, it.durationMs, it.durationMs) }
         // A series goes on with its next episode (unless turned off in Settings).
         val next = if (item.seriesId != null && graph.settings.settings.first().autoNextEpisode) runCatching { graph.library.nextEpisode(item) }.getOrNull() else null

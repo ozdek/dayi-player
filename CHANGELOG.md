@@ -3,6 +3,12 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **Trakt and Simkl**: connect your account with a code (*Settings → API keys → Trakt and Simkl*). Films and episodes you watch are marked watched there, what you watched elsewhere is ticked here, and your watchlist is a row in Movies & Series. Off until you connect. For now you need your own free client ID; the page says how to get it.
+- **Mark watched** and **Mark unwatched** on a film's page.
+
 ## 0.9.82.5 — 2026-12-24
 
 ### Changed

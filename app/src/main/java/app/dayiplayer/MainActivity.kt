@@ -103,6 +103,10 @@ class DayiPlayerActivity : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             graph.settings.settings.first().let { SyncScheduler.schedulePeriodic(this@DayiPlayerActivity, it.updateIntervalHours, it.playlistUpdate.hours) }
         }
+        // Trakt or Simkl connected: their lists are fetched once a day.
+        lifecycleScope.launch(Dispatchers.IO) {
+            graph.trackers.connected.map { it.isNotEmpty() }.distinctUntilChanged().collect { app.dayiplayer.data.TrackerWorker.schedule(this@DayiPlayerActivity, it) }
+        }
         // Sleep timer fired: playback has stopped; leave the app so the TV can go to sleep.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

@@ -73,7 +73,7 @@ internal enum class Section(val category: Category, val tag: String, val english
     PARENTAL(Category.PERSONAL, "section_parental", "Parental control", Icons.Rounded.Lock, "PIN", "Lock Settings too"),
     SYNC(Category.PERSONAL, "section_sync", "Sync between devices", Icons.Rounded.Sync, "Way to sync", "Sync now"),
     AI(Category.PERSONAL, "section_ai", "AI assistant", Icons.Rounded.AutoAwesome, "AI service", "Model"),
-    API_KEYS(Category.PERSONAL, "section_api_keys", "API keys", Icons.Rounded.Key, "TMDB", "OMDb", "OpenSubtitles"),
+    API_KEYS(Category.PERSONAL, "section_api_keys", "API keys", Icons.Rounded.Key, "TMDB", "OMDb", "OpenSubtitles", "Trakt", "Simkl"),
 
     GENERAL(Category.SYSTEM, "section_general", "Language and start-up", Icons.Rounded.Tune, "Language", "When Dayı Player starts"),
     REMOTE(Category.SYSTEM, "section_remote", "Remote control", Icons.Rounded.SettingsRemote, "Remote buttons", "Option cards"),
