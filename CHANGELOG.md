@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **No more freezing with very big playlists** when you change guide settings or open the Radio screen.
+
 ## 0.9.83.6 — 2026-12-26
 
 ### Added

@@ -130,7 +130,10 @@ fun RadioScreen() {
         val pid = graph.settings.settings.first().activePlaylistId
         if (pid == null) tab = 1 // no playlist ("Set up later"): straight to Radio Browser
         val all = if (pid == null) emptyList() else graph.channels.list(pid, Category.All)
-        stations = all.filter { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) }
+        // Off the main thread: a big playlist takes seconds to go through (a freeze, reports 89 and 90).
+        stations = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            all.filter { RadioDetector.isRadio(it.name, it.groupName, it.streamUrl) }
+        }
     }
 
     // Silent background video while a radio station plays: not on Scenery (it is its own picture), only with the screen in
