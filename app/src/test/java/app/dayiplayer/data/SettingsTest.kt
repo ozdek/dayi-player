@@ -324,4 +324,38 @@ class SettingsTest {
         assertEquals(listOf("hockey/nhl", "soccer/eng.1", "basketball/nba"), SportsScores.orderedLeagues(s, "US").map { it.id })
     }
 
+    @Test
+    fun subtitleOffsetsDefaultPersistAndFallbackToGlobal() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val store = SettingsStore.forFile(File(context.filesDir, "settings-sub-offset-${System.nanoTime()}.preferences_pb"))
+
+        val d = store.settings.first()
+        assertEquals(0, d.subtitleOffsetMs)
+        assertEquals(emptyMap<String, Int>(), d.channelSubtitleOffsets)
+        assertEquals(0, d.subtitleOffsetFor("1:x:9"))
+        assertEquals(0, d.subtitleOffsetFor(null))
+        assertFalse("subtitle_offset_ms syncs across devices", SettingsStore.syncLocal("subtitle_offset_ms"))
+        assertFalse("channel_subtitle_offsets syncs across devices", SettingsStore.syncLocal("channel_subtitle_offsets"))
+
+        val perChannel = mapOf(
+            "1:x:9" to -1500,
+            "2:http://host/live?id=42&sig=abc=" to 2500,
+            "1:zero" to 0,
+        )
+        store.update { it.withSubtitleOffsets(400, perChannel) }
+        val saved = store.settings.first()
+        assertEquals(400, saved.subtitleOffsetMs)
+        assertEquals(perChannel, saved.channelSubtitleOffsets)
+        assertEquals("per-channel negative offset wins", -1500, saved.subtitleOffsetFor("1:x:9"))
+        assertEquals("per-channel key containing = round-trips", 2500, saved.subtitleOffsetFor("2:http://host/live?id=42&sig=abc="))
+        assertEquals("explicit 0 override beats non-zero global", 0, saved.subtitleOffsetFor("1:zero"))
+        assertEquals("unconfigured channel falls back to global", 400, saved.subtitleOffsetFor("1:other"))
+        assertEquals("null channel key falls back to global", 400, saved.subtitleOffsetFor(null))
+
+        store.update { it.withSubtitleOffsets(-300, emptyMap()) }
+        val updated = store.settings.first()
+        assertEquals(-300, updated.subtitleOffsetMs)
+        assertEquals(emptyMap<String, Int>(), updated.channelSubtitleOffsets)
+        assertEquals(-300, updated.subtitleOffsetFor("1:x:9"))
+    }
 }

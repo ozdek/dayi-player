@@ -1362,5 +1362,17 @@
 "Show table": "Afficher le classement",
 "Scores are hidden, and the table tells them.": "Les scores sont masqués et le classement les révèle.",
 "The table couldn't be loaded.": "Impossible de charger le classement.",
-"This competition has no table right now.": "Cette compétition n'a pas de classement pour le moment."
+"This competition has no table right now.": "Cette compétition n'a pas de classement pour le moment.",
+"Subtitle sync": "Synchro sous-titres",
+"Subtitles %d ms later": "Sous-titres %d ms plus tard",
+"Subtitles %d ms earlier": "Sous-titres %d ms plus tôt",
+"Subtitles %s s later": "Sous-titres %s s plus tard",
+"Subtitles %s s earlier": "Sous-titres %s s plus tôt",
+"Apply to all": "Appliquer à tout",
+"Reset": "Réinitialiser",
+"Choose another model": "Choisir un autre modèle",
+"Skip recap": "Passer le récap",
+"Skip intro times from IntroDB": "Passer l'intro avec les temps d'IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Les épisodes proposent Passer l'intro, Passer le récap et, au générique, Épisode suivant, d'après les temps que les spectateurs partagent sur introdb.app. Pour trouver la série, IntroDB reçoit son identifiant IMDb (trouvé avec votre clé TMDB), la saison et l'épisode. Votre propre « L'intro se termine ici » passe en premier.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Cet appareil manque de mémoire (%d Mo pour les applis). Dayı Player a libéré ce qu'il pouvait. Moins de sources de guide ou un guide plus court (Paramètres → Guide TV) peuvent aider."
 }

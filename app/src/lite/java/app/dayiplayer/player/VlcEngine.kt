@@ -41,6 +41,8 @@ class VlcEngine(@Suppress("UNUSED_PARAMETER") context: Context, @Suppress("UNUSE
     override fun seekBy(deltaMs: Long) {}
     override fun setSpeed(speed: Float) {}
     override val speed: Float get() = 1f
+    override fun setSubtitleOffsetMs(offsetMs: Int) {}
+    override val subtitleOffsetMs: Int get() = 0
     fun isAutoQuality(): Boolean = true
     fun goLive() {}
     fun updateUrl(channelKey: String, url: String) {}

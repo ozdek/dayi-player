@@ -1452,5 +1452,17 @@
 "Show table": "Tabloyu göster",
 "Scores are hidden, and the table tells them.": "Skorlar gizli, tablo ise onları belli eder.",
 "The table couldn't be loaded.": "Puan durumu yüklenemedi.",
-"This competition has no table right now.": "Bu turnuvanın şu anda puan tablosu yok."
+"This competition has no table right now.": "Bu turnuvanın şu anda puan tablosu yok.",
+"Subtitle sync": "Altyazı senkronu",
+"Subtitles %d ms later": "Altyazılar %d ms geç",
+"Subtitles %d ms earlier": "Altyazılar %d ms erken",
+"Subtitles %s s later": "Altyazılar %s sn geç",
+"Subtitles %s s earlier": "Altyazılar %s sn erken",
+"Apply to all": "Tümüne uygula",
+"Reset": "Sıfırla",
+"Choose another model": "Başka bir model seçin",
+"Skip recap": "Özeti atla",
+"Skip intro times from IntroDB": "IntroDB süreleriyle girişi atla",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Bölümlerde Girişi atla, Özeti atla ve jenerikte Sonraki bölüm düğmeleri çıkar. Süreler, izleyicilerin introdb.app'te paylaştıklarıdır. Diziyi bulmak için IntroDB'ye dizinin IMDb kimliği (TMDB anahtarınızla bulunur), sezon ve bölüm gönderilir. Kendi \"Giriş burada bitiyor\" işaretiniz önceliklidir.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Bu cihazda bellek az (uygulamalar için %d MB). Dayı Player boşaltabildiğini boşalttı. Daha az rehber kaynağı veya daha kısa bir rehber (Ayarlar → TV rehberi) işe yarar."
 }
