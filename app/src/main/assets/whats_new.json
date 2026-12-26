@@ -1,4 +1,7 @@
 {
+  "0.9.83.7": [
+    {"title": "Fewer freezes", "text": "With very big playlists, changing guide settings or opening Radio no longer freezes the app."}
+  ],
   "0.9.83.6": [
     {"title": "Updates reach you sooner", "text": "The app checks when you come back to it and downloads the update ahead. A new version also shows in the menu."}
   ],
