@@ -11,14 +11,17 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.work.Configuration
 import androidx.work.testing.WorkManagerTestInitHelper
@@ -197,6 +200,25 @@ class BackToSportsTest {
 
     @Test
     fun theSportsPageOnATv() = withTheRemote(mode = false)
+
+    /** Played from the game's own page: that page is open again. */
+    @Test
+    fun aGamesPageOnATv() {
+        start(FormFactor.TV, mode = false)
+        rule.onNodeWithTag("schedule_game_13").performSemanticsAction(SemanticsActions.OnLongClick)
+        rule.waitForIdle()
+        rule.onNodeWithText("Game details").performClick()
+        waitFor("the game's page") { exists("game_watch") }
+        rule.onNodeWithTag("game_watch").performClick()
+        waitFor("the channel") { playing() == "Channel 13" }
+        rule.waitForIdle()
+        if (!exists("player_screen")) rule.onNodeWithTag("game_watch").performClick()
+        waitFor("fullscreen") { exists("player_screen") && !exists("game_watch") }
+        repeat(3) { if (exists("player_screen")) back() }
+        waitFor("the game's page again") { exists("game_watch") }
+        back()
+        waitFor("the games") { exists("schedule_game_13") && !exists("game_watch") }
+    }
 
     /** The same by touch. */
     private fun byTouch(device: FormFactor, mode: Boolean) {
