@@ -48,9 +48,9 @@ data class WatchSync(val traktClientId: String? = null, val traktAccount: String
 
 /** Trakt and Simkl keep a list of what the viewer watched; Dayı Player talks to them only once an account is connected (Settings → API keys). */
 enum class Tracker(val label: String, private val builtInId: String?) {
-    // Dayı Player isn't registered with either yet: with its client IDs here, viewers connect without one of their own.
+    // Public IDs of a registered app, not secrets. Dayı Player isn't registered with Trakt yet: viewers need one of their own there.
     TRAKT("Trakt", null),
-    SIMKL("Simkl", null);
+    SIMKL("Simkl", "d6917c2275ba739dd493c6273043f14baca57c713becfeb04b9db28de42cb453");
 
     /** Dayı Player has a client ID of its own here, so the viewer needs none. */
     val hasBuiltInId get() = builtInId != null

@@ -185,7 +185,7 @@ Her özellik ücretsizdir. Premium sürüm, hesap, aktivasyon ve reklam yoktur.
 - **Çoklu görünüm**: aynı anda **dört kanala** kadar, dört eşit resim veya **bir büyük üç küçük** olarak (*Ana resim yap* yer değiştirir); seçili olanın sesi açık; hesabınızın izin verdiğinden fazla yayın olmaz
 - **Ebeveyn kontrolü**: seçili kanallar, gruplar ve Ayarlar için PIN; bir süre açık kal veya her seferinde sor, beş yanlış PIN'den sonra bekleme ve unutulan PIN için **kurtarma kelimesi**
 - **Yaş sınırına göre PIN**: 12+, 16+ veya 18+ film ve diziler ebeveyn PIN'i ister (yaş sınırları TMDB'den gelir, kendi anahtarınızı gerektirir)
-- **Trakt ve Simkl**: hesabınızı bir kodla bağlayın; izledikleriniz orada izlendi olarak işaretlenir, başka yerde izledikleriniz burada işaretli görünür ve izleme listeniz Filmler ve Diziler'de çıkar ([kendi istemci kimliğinizi gerektirir](docs/API_KEYS.md))
+- **Trakt ve Simkl**: hesabınızı bir kodla bağlayın; izledikleriniz orada izlendi olarak işaretlenir, başka yerde izledikleriniz burada işaretli görünür ve izleme listeniz Filmler ve Diziler'de çıkar ([Trakt kendi istemci kimliğinizi gerektirir](docs/API_KEYS.md))
 - **Hatırlatıcılar** (1–15 dakika önce, geri sayımla; Ayarlar'da listelenir); **arama** sonraki programları, arşivi, filmleri ve dizileri bulur, son aramalarınızı ve izlediğiniz programları tutar (yayın tekrarından tekrar oynatın), cihazın dinleyebildiği yerde **sesli arama** düğmesiyle
 - **TV rehberi zaman farkı** (yanlış saat dilimindeki rehberler için), 5 dakikalık adımlara kadar
 - **DRM kanalları**: `#KODIPROP` satırlarından Widevine, ClearKey ve PlayReady (sağlayıcının lisans sunucusu veya oynatma listenizdeki anahtarlar) ve **DASH (.mpd)** yayınları
@@ -575,7 +575,7 @@ Every feature is free. There is no premium version, no account, no activation an
   a pause after five wrong PINs, and a **recovery word** for a forgotten PIN
 - **PIN by age rating**: films and series rated 12+, 16+ or 18+ ask for the parental PIN (ratings come from TMDB and need your key)
 - **Trakt and Simkl**: connect your account with a code; what you watch is marked watched there, what you watched
-  elsewhere is ticked here, and your watchlist shows in Movies & Series ([needs your own client ID](docs/API_KEYS.md))
+  elsewhere is ticked here, and your watchlist shows in Movies & Series ([Trakt needs your own client ID](docs/API_KEYS.md))
 - **Reminders** for programmes still to come (1–15 minutes early, with a countdown; Settings lists them); **search**
   finds later programmes, the archive, films and series, keeps your recent searches and the programmes you watched
   (replay them from catch-up), with a **voice search** button where the device can listen

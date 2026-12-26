@@ -306,12 +306,17 @@ private fun ApiKeysGuide() {
         Text(t("1. Create a free account on opensubtitles.com."), style = step)
         Text(t("2. Open opensubtitles.com/consumers, add a consumer (any name) and copy its API key into OpenSubtitles here."), style = step)
         Text(t("3. A free key allows a few subtitle downloads a day."), style = step)
-        Text("Trakt", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
-        Text(tf("1. Create a free account on %s and open %s.", "trakt.tv", "developer.trakt.tv/apps"), style = step)
-        Text(tf("2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.", t("Use my own Trakt client ID")), style = step)
-        Text("Simkl", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
-        Text(tf("1. Create a free account on %s and open %s.", "simkl.com", "simkl.com/settings/developer/new"), style = step)
-        Text(tf("2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.", t("Use my own Simkl client ID")) + " " + tf("The app's type: %s.", "TV, devices & command line"), style = step)
+        // Only where the viewer needs a client ID of their own to connect.
+        if (!Tracker.TRAKT.hasBuiltInId) {
+            Text("Trakt", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+            Text(tf("1. Create a free account on %s and open %s.", "trakt.tv", "developer.trakt.tv/apps"), style = step)
+            Text(tf("2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.", t("Use my own Trakt client ID")), style = step)
+        }
+        if (!Tracker.SIMKL.hasBuiltInId) {
+            Text("Simkl", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+            Text(tf("1. Create a free account on %s and open %s.", "simkl.com", "simkl.com/settings/developer/new"), style = step)
+            Text(tf("2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.", t("Use my own Simkl client ID")) + " " + tf("The app's type: %s.", "TV, devices & command line"), style = step)
+        }
         Caption(t("To look titles up, Dayı Player sends their names to these services. Your playlist, logins and viewing history stay on this device."))
     }
 }

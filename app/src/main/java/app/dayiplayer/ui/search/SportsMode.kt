@@ -67,7 +67,7 @@ internal fun SportsLiveTv(playlistId: Long?, current: ChannelEntity?, onPlay: (C
     val graph = LocalGraph.current
     if (playlistId == null) return
     val groups by remember(playlistId) { graph.channels.groups(playlistId) }.collectAsStateWithLifecycle(emptyList())
-    val custom by remember(playlistId) { graph.channels.customGroups(playlistId) }.collectAsStateWithLifecycle(emptyList())
+    val custom by remember(playlistId) { graph.channels.customGroupsIn(playlistId) }.collectAsStateWithLifecycle(emptyList())
     val picks = remember(groups, custom, playlistId) {
         groupEntries(groups, emptyList(), playlistId, custom).filterIsInstance<GroupEntry.Pick>()
     }
