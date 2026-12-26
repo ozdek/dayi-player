@@ -1553,5 +1553,7 @@
 "Match a film or series by hand": "திரைப்படம் அல்லது தொடரை நீங்களே பொருத்துங்கள்",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "மொழிபெயர்த்த பெயரை Trakt அல்லது Simkl கண்டறியாவிட்டால், அதன் பக்கத்தில் “பொருத்து” என்பதை அழுத்தவும்.",
 "Name your devices": "சாதனங்களுக்குப் பெயரிடுங்கள்",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "அமைப்புகள் → ஒத்திசைவு: பெயரிட ஒரு சாதனத்தில் OK அழுத்தி, அதன் ஆப் பதிப்பைப் பாருங்கள்."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "அமைப்புகள் → ஒத்திசைவு: பெயரிட ஒரு சாதனத்தில் OK அழுத்தி, அதன் ஆப் பதிப்பைப் பாருங்கள்.",
+"Picture freezes": "படம் உறைதல்",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "படம் விட்டுவிட்டு ஓடினாலோ உறைந்தாலோ, பிளேயர் இப்போது தானாகவே சரியாகிவிடும்."
 }

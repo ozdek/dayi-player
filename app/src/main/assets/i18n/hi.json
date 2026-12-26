@@ -1554,5 +1554,7 @@
 "Match a film or series by hand": "फ़िल्म या सीरीज़ को खुद मिलाएँ",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "जब Trakt या Simkl अनुवादित नाम न ढूँढ पाएँ, तो उसके पेज पर “मिलाएँ” दबाएँ।",
 "Name your devices": "अपने डिवाइसों को नाम दें",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "सेटिंग्स → सिंक: नाम देने के लिए किसी डिवाइस पर OK दबाएँ, और उसका ऐप संस्करण देखें।"
+"Settings → Sync: press OK on a device to name it, and see its app version.": "सेटिंग्स → सिंक: नाम देने के लिए किसी डिवाइस पर OK दबाएँ, और उसका ऐप संस्करण देखें।",
+"Picture freezes": "तस्वीर अटकना",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "अगर तस्वीर रुक-रुककर चले या जम जाए, तो प्लेयर अब अपने-आप ठीक हो जाता है।"
 }

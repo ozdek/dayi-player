@@ -1553,5 +1553,7 @@
 "Match a film or series by hand": "സിനിമയോ സീരീസോ നേരിട്ട് ചേർക്കുക",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "വിവർത്തനം ചെയ്ത പേര് Trakt-നോ Simkl-നോ കണ്ടെത്താനായില്ലെങ്കിൽ അതിന്റെ പേജിൽ “ചേർക്കുക” അമർത്തുക.",
 "Name your devices": "ഉപകരണങ്ങൾക്ക് പേരിടുക",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "ക്രമീകരണം → സിങ്ക്: പേരിടാൻ ഒരു ഉപകരണത്തിൽ OK അമർത്തുക, അതിലെ ആപ്പ് പതിപ്പും കാണുക."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "ക്രമീകരണം → സിങ്ക്: പേരിടാൻ ഒരു ഉപകരണത്തിൽ OK അമർത്തുക, അതിലെ ആപ്പ് പതിപ്പും കാണുക.",
+"Picture freezes": "ചിത്രം നിശ്ചലമാകൽ",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "ചിത്രം മുറിഞ്ഞുമുറിഞ്ഞു വരികയോ നിശ്ചലമാകുകയോ ചെയ്താൽ പ്ലെയർ ഇപ്പോൾ സ്വയം ശരിയാകും."
 }
