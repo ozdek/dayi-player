@@ -85,10 +85,12 @@ object TmdbJson {
 
     /**
      * The hit with the same title (in the app's language or the original one: playlists often keep that) and, when the year
-     * is known, a year at most one off; otherwise none.
+     * is known, a year at most one off. Without one, the search's only hit when its year fits: TMDB found it by another
+     * name it knows (a translation). Otherwise none.
      */
     fun best(hits: List<TmdbHit>, name: String, year: Int?): TmdbHit? =
         hits.filter { sameTitle(name, it.title, it.originalTitle) }.firstOrNull { year == null || closeYear(it.year, year) }
+            ?: hits.singleOrNull()?.takeIf { year != null && closeYear(it.year, year) }
 
     /** Whether the page for the provider's TMDB number is this title: the same name or, when the year is known, the same year. */
     fun fits(page: TmdbDetails, name: String, year: Int?): Boolean =

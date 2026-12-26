@@ -205,4 +205,13 @@ class MetaJsonTest {
         assertFalse(TmdbJson.fits(page, "Dark", 1990))
         assertFalse(TmdbJson.fits(page, "Sintel", null))
     }
+
+    @Test
+    fun theOnlyHitOfTheRightYearIsTakenUnderAnotherName() {
+        val hit = TmdbHit(133805, "Carrie", 2013, null)
+        assertEquals(133805L, TmdbJson.best(listOf(hit), "Günah Tohumu", 2013)?.id)
+        assertNull("the year isn't known", TmdbJson.best(listOf(hit), "Günah Tohumu", null))
+        assertNull("another year", TmdbJson.best(listOf(hit), "Günah Tohumu", 1976))
+        assertNull("one of several", TmdbJson.best(listOf(hit, hit.copy(id = 2)), "Günah Tohumu", 2013))
+    }
 }

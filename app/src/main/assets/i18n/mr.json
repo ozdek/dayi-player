@@ -1529,5 +1529,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "आधी तुम्ही एक PIN निवडता. मग या प्लेलिस्टवर जाणे, तिचे चॅनल चालवणे आणि इथे ती बदलणे यासाठी PIN विचारला जाईल.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "या प्लेलिस्टवर जाणे, तिचे चॅनल चालवणे आणि इथे ती बदलणे यासाठी PIN विचारला जातो.",
 "More choices": "आणखी पर्याय",
-"Fewer choices": "कमी पर्याय"
+"Fewer choices": "कमी पर्याय",
+"Match": "जुळवा",
+"Matched": "जुळवले",
+"Match “%s”": "“%s” जुळवा",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "योग्य शीर्षक निवडा. त्यानंतर तपशील, Trakt आणि Simkl तेच वापरतील. यादीत नसेल तर मूळ नावाने शोधा.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "येथे शोधण्यासाठी सेटिंग्ज → API की मध्ये मोफत TMDB की जोडा किंवा Simkl कनेक्ट करा.",
+"The search didn't answer. Check the connection and try again.": "शोधाने उत्तर दिले नाही. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+"Last sent: %s": "शेवटचे पाठवलेले: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "तेथे सापडले नाही: %s. त्याच्या पानावर “जुळवा” दाबा आणि योग्य शीर्षक निवडा."
 }

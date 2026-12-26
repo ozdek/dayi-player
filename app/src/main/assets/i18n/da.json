@@ -1524,5 +1524,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Du vælger først en PIN. Derefter beder skift til denne playliste, afspilning af dens kanaler og ændringer her om PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Skift til denne playliste, afspilning af dens kanaler og ændringer her beder om PIN.",
 "More choices": "Flere valg",
-"Fewer choices": "Færre valg"
+"Fewer choices": "Færre valg",
+"Match": "Match",
+"Matched": "Matchet",
+"Match “%s”": "Match “%s”",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Vælg den rigtige titel. Detaljerne, Trakt og Simkl bruger den derefter. Hvis den ikke er på listen, så søg på originaltitlen.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "For at søge her skal du tilføje en gratis TMDB-nøgle eller forbinde Simkl i Indstillinger → API-nøgler.",
+"The search didn't answer. Check the connection and try again.": "Søgningen svarede ikke. Kontrollér forbindelsen, og prøv igen.",
+"Last sent: %s": "Senest sendt: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Ikke fundet der: %s. Tryk på Match på dens side, og vælg den rigtige titel."
 }

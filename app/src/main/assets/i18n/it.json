@@ -1531,5 +1531,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Prima scegli un PIN. Poi passare a questa playlist, riprodurne i canali e modificarla qui chiedono il PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Passare a questa playlist, riprodurne i canali e modificarla qui chiedono il PIN.",
 "More choices": "Più opzioni",
-"Fewer choices": "Meno opzioni"
+"Fewer choices": "Meno opzioni",
+"Match": "Abbina",
+"Matched": "Abbinato",
+"Match “%s”": "Abbina “%s”",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Scegli il titolo giusto. Dettagli, Trakt e Simkl useranno quello. Se non è nell'elenco, cerca il titolo originale.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Per cercare qui, aggiungi una chiave TMDB gratuita o collega Simkl in Impostazioni → Chiavi API.",
+"The search didn't answer. Check the connection and try again.": "La ricerca non ha risposto. Controlla la connessione e riprova.",
+"Last sent: %s": "Ultimo invio: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Non trovato lì: %s. Premi Abbina nella sua pagina e scegli il titolo giusto."
 }

@@ -1537,5 +1537,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Сначала вы выбираете PIN. Затем переключение на этот плейлист, просмотр его каналов и изменения здесь будут запрашивать PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Переключение на этот плейлист, просмотр его каналов и изменения здесь запрашивают PIN.",
 "More choices": "Больше вариантов",
-"Fewer choices": "Меньше вариантов"
+"Fewer choices": "Меньше вариантов",
+"Match": "Сопоставить",
+"Matched": "Сопоставлено",
+"Match “%s”": "Сопоставить «%s»",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Выберите правильное название. Его будут использовать описание, Trakt и Simkl. Если его нет в списке, ищите по оригинальному названию.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Чтобы искать здесь, добавьте бесплатный ключ TMDB или подключите Simkl: Настройки → Ключи API.",
+"The search didn't answer. Check the connection and try again.": "Поиск не ответил. Проверьте подключение и повторите попытку.",
+"Last sent: %s": "Последнее отправленное: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Там не найдено: %s. Нажмите «Сопоставить» на странице и выберите правильное название."
 }

@@ -1529,5 +1529,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ముందుగా మీరు ఒక PIN ఎంచుకుంటారు. తర్వాత ఈ ప్లేలిస్ట్‌కు మారడానికి, దాని ఛానెల్స్ ప్లే చేయడానికి, ఇక్కడ దాన్ని మార్చడానికి PIN అడుగుతుంది.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ఈ ప్లేలిస్ట్‌కు మారడానికి, దాని ఛానెల్స్ ప్లే చేయడానికి, ఇక్కడ దాన్ని మార్చడానికి PIN అడుగుతుంది.",
 "More choices": "మరిన్ని ఎంపికలు",
-"Fewer choices": "తక్కువ ఎంపికలు"
+"Fewer choices": "తక్కువ ఎంపికలు",
+"Match": "జత చేయి",
+"Matched": "జత చేయబడింది",
+"Match “%s”": "“%s”ను జత చేయి",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "సరైన శీర్షికను ఎంచుకోండి. తర్వాత వివరాలు, Trakt, Simkl దాన్నే ఉపయోగిస్తాయి. జాబితాలో లేకపోతే అసలు పేరుతో వెతకండి.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "ఇక్కడ వెతకడానికి సెట్టింగ్‌లు → API కీలులో ఉచిత TMDB కీని జోడించండి లేదా Simklను కనెక్ట్ చేయండి.",
+"The search didn't answer. Check the connection and try again.": "శోధన స్పందించలేదు. కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+"Last sent: %s": "చివరిగా పంపినది: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "అక్కడ కనబడలేదు: %s. దాని పేజీలో “జత చేయి” నొక్కి సరైన శీర్షికను ఎంచుకోండి."
 }

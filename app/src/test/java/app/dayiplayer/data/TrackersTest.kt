@@ -1,6 +1,7 @@
 package app.dayiplayer.data
 
 import android.content.Context
+import app.dayiplayer.core.meta.TmdbHit
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.io.File
@@ -54,7 +55,7 @@ class TrackersTest {
         runBlocking { settings.update { Tracker.SIMKL.withClientId(Tracker.TRAKT.withClientId(it, traktId), simklId) } }
     }
 
-    private fun newTrackers() = Trackers(OkHttpClient(), settings, dir, "1.0", traktAuth = "$base/auth", traktApi = "$base/trakt", simklApi = "$base/simkl", now = { now })
+    private fun newTrackers() = Trackers(OkHttpClient(), settings, dir, "1.0", traktAuth = "$base/auth", traktApi = "$base/trakt", simklApi = "$base/simkl", now = { now }, lockMs = 10)
 
     @After
     fun tearDown() { server.shutdown() }
@@ -470,5 +471,43 @@ class TrackersTest {
         fun simkl(anime: String, shows: String) = Trackers.fingerprint(Tracker.SIMKL, JSONObject("""{"all":"x$anime","anime":{"all":"$anime"},"tv_shows":{"all":"$shows"}}"""))
         assertEquals(simkl("1", "s"), simkl("2", "s"))
         assertFalse(simkl("1", "s") == simkl("1", "t"))
+    }
+
+    @Test
+    fun aTitleTheServiceDoesNotKnowIsSaidAndNotSentAgainUntilItIsMatched() = runBlocking {
+        connected(Tracker.SIMKL)
+        routes["/simkl/scrobble/"] = { r -> if ("133805" in r.body.clone().readUtf8()) json("{}", 201) else json("""{"error":"id_err"}""", 404) }
+        val unknown = Media("Günah Tohumu", 2013)
+        trackers.scrobble("start", unknown, 0f)
+        assertEquals(Trackers.Told(unknown, false), trackers.told.value[Tracker.SIMKL])
+        trackers.scrobble("pause", unknown, 40f)
+        assertTrue("the same answer again would be no use", requests("/simkl/scrobble/pause").isEmpty())
+        val matched = unknown.copy(tmdb = 133805)
+        trackers.scrobble("start", matched, 40f)
+        trackers.scrobble("stop", matched, 95f)
+        assertEquals(Trackers.Told(matched, true), trackers.told.value[Tracker.SIMKL])
+        assertEquals(1, requests("/simkl/scrobble/stop").size)
+    }
+
+    @Test
+    fun simklsLockIsWaitedOut() = runBlocking {
+        connected(Tracker.SIMKL)
+        val tries = AtomicInteger()
+        routes["/simkl/scrobble/pause"] = { if (tries.incrementAndGet() == 1) json("""{"error":"RATE_LIMIT"}""", 400) else json("{}", 201) }
+        trackers.scrobble("pause", Media("Heat", 1995), 40f)
+        assertEquals(2, requests("/simkl/scrobble/pause").size)
+        assertTrue(trackers.told.value.getValue(Tracker.SIMKL).known)
+    }
+
+    @Test
+    fun simklsSearchGivesTheTitlesWithATmdbNumber() = runBlocking {
+        assertNull("not connected", trackers.search(show = false, "carrie"))
+        connected(Tracker.SIMKL)
+        routes["/simkl/search/movie"] = answer("""[{"title":"Carrie","year":2013,"ids":{"simkl_id":1,"tmdb":"133805"}},{"title":"Carrie: The Musical","ids":{"simkl_id":2}}]""")
+        assertEquals(listOf(TmdbHit(133805, "Carrie", 2013, null)), trackers.search(show = false, " carrie "))
+        assertEquals("carrie", requests("/simkl/search/movie").single().requestUrl!!.queryParameter("q"))
+        routes["/simkl/search/tv"] = answer("[]")
+        routes["/simkl/search/anime"] = answer("""[{"title":"Naruto","year":2002,"ids":{"tmdb":"46260"}}]""")
+        assertEquals("a series may be an anime there", listOf(46260L), trackers.search(show = true, "naruto")?.map { it.id })
     }
 }

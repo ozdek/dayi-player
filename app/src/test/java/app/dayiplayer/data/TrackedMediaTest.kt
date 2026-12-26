@@ -82,4 +82,45 @@ class TrackedMediaTest {
         assertNull(mediaOf(VodPlay(pid, "recording:5", "News", null, "file:///x.ts"), h.db, library, meta))
         assertNull("an episode whose series is gone", mediaOf(VodPlay(pid, "episode:1", "X · S1 E1 · Y", null, "u", seriesId = 77, season = 1, episode = 1), h.db, library, meta))
     }
+
+    @Test
+    fun aTranslatedFilmGoesByTheProvidersNumberElseByItsOriginalName() = runBlocking {
+        val pid = playlist()
+        val p = h.db.playlists().get(pid)!!
+        h.routes["/player_api.php"] = { text("""{"info":{"o_name":"Carrie","releasedate":"2013-10-18","tmdb_id":"133805"},"movie_data":{"stream_id":8}}""") }
+        assertEquals(Media("Günah Tohumu", 2013, 133805), mediaOf(library.moviePlay(p, film(pid, 8), 0), h.db, library, meta))
+        h.routes["/player_api.php"] = { text("""{"info":{"o_name":"Carrie","releasedate":"2013-10-18"},"movie_data":{"stream_id":9}}""") }
+        assertEquals(Media("Carrie", 2013), mediaOf(library.moviePlay(p, film(pid, 9), 0), h.db, library, meta))
+    }
+
+    @Test
+    fun aFilmMatchedByHandGoesWithThatNumberWithOrWithoutATmdbKey() = runBlocking {
+        val pid = playlist()
+        val p = h.db.playlists().get(pid)!!
+        h.routes["/player_api.php"] = { text("""{"info":{"releasedate":"2013-10-18","tmdb_id":"1"},"movie_data":{"stream_id":8}}""") }
+        val play = library.moviePlay(p, film(pid, 8), 0)
+        library.setMatch(pid, LibraryRepository.movieKey(8), 133805)
+        assertEquals(Media("Günah Tohumu", 2013, 133805), mediaOf(play, h.db, library, meta))
+        settings.update { it.copy(tmdbKey = "key") }
+        MetaEndpoints.tmdb = h.url("/tmdb").trimEnd('/')
+        h.routes["/tmdb/movie/133805"] = { text("""{"id":133805,"imdb_id":"tt1939659","title":"Carrie","overview":"x"}""") }
+        assertEquals(Media("Günah Tohumu", 2013, 133805, "tt1939659"), mediaOf(play, h.db, library, meta))
+        library.setMatch(pid, LibraryRepository.movieKey(8), null)
+        assertEquals("automatic again", 1L, mediaOf(play, h.db, library, meta)?.tmdb)
+    }
+
+    @Test
+    fun anEpisodeTakesItsSeriesMatch() = runBlocking {
+        val pid = playlist()
+        val p = h.db.playlists().get(pid)!!
+        h.db.vod().upsertSeriesBlocking(listOf(SeriesEntity(pid, 9, "Efsane Dizi", "Drama", null, null, null, null, "2008", 1, 1)))
+        library.setMatch(pid, LibraryRepository.seriesKey(9), 1396)
+        val e = app.dayiplayer.core.xtream.XtreamEpisode(901, 1, 3, "3", "mkv", null, null, null)
+        assertEquals(
+            Media("Efsane Dizi", 2008, 1396, show = true, season = 1, episode = 3),
+            mediaOf(library.episodePlay(p, 9, "Efsane Dizi", e, null, 0), h.db, library, meta),
+        )
+    }
+
+    private fun film(pid: Long, id: Long) = MovieEntity(pid, id, "Günah Tohumu", null, null, null, "mp4", null, 0, 1)
 }

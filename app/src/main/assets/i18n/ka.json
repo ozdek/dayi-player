@@ -1530,5 +1530,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ჯერ PIN-ს ირჩევთ. შემდეგ ამ პლეილისტზე გადართვა, მისი არხების დაკვრა და აქ მისი შეცვლა PIN-ს მოითხოვს.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ამ პლეილისტზე გადართვა, მისი არხების დაკვრა და აქ მისი შეცვლა PIN-ს მოითხოვს.",
 "More choices": "მეტი არჩევანი",
-"Fewer choices": "ნაკლები არჩევანი"
+"Fewer choices": "ნაკლები არჩევანი",
+"Match": "დაკავშირება",
+"Matched": "დაკავშირებულია",
+"Match “%s”": "„%s“ — დაკავშირება",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "აირჩიეთ სწორი სახელი. შემდეგ მას გამოიყენებს აღწერა, Trakt და Simkl. თუ სიაში არ არის, მოძებნეთ ორიგინალი სახელით.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "აქ მოსაძებნად დაამატეთ უფასო TMDB გასაღები ან დააკავშირეთ Simkl: პარამეტრები → API გასაღებები.",
+"The search didn't answer. Check the connection and try again.": "ძიებამ არ უპასუხა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
+"Last sent: %s": "ბოლოს გაგზავნილი: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "იქ ვერ მოიძებნა: %s. მის გვერდზე დააჭირეთ „დაკავშირება“ და აირჩიეთ სწორი სახელი."
 }

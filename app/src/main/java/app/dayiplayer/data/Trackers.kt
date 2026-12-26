@@ -10,18 +10,23 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import app.dayiplayer.APP_PLAIN_NAME
 import app.dayiplayer.core.meta.Kind
+import app.dayiplayer.core.meta.TmdbHit
+import app.dayiplayer.core.xtream.XtreamDetails
 import app.dayiplayer.core.meta.TitleCleaner
 import app.dayiplayer.data.db.DayiPlayerDatabase
 import java.io.File
 import java.io.IOException
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
@@ -202,6 +207,8 @@ class Trackers(
     private val traktApi: String = "https://api.trakt.tv",
     private val simklApi: String = "https://api.simkl.com",
     private val now: () -> Long = System::currentTimeMillis,
+    /** How long a service that said "too soon" is left alone: Simkl takes one scrobble in 20 seconds. */
+    private val lockMs: Long = 20_500,
 ) {
     private val userAgent = "$APP_PLAIN_NAME/$appVersion"
 
@@ -282,6 +289,7 @@ class Trackers(
         settings.update { t.withAccount(it, null) }
         file(t).delete()
         loaded.update { it?.minus(t) }
+        _told.update { it - t }
         synchronized(pending) { pending.removeAll { it.tracker == t } }
         EventLog.note(t.label, "disconnected")
     }
@@ -335,9 +343,30 @@ class Trackers(
         answer
     }
 
+    /**
+     * What Simkl finds for [query], for matching a title by hand without a TMDB key (only titles whose TMDB number it
+     * knows); null when Simkl isn't connected or doesn't answer.
+     */
+    suspend fun search(show: Boolean, query: String): List<TmdbHit>? {
+        suspend fun hits(type: String): List<TmdbHit>? = attempt {
+            api(Tracker.SIMKL, "/search/$type?limit=20&q=" + enc(query.trim()))?.takeIf { it.code in 200..299 }?.let { simklHits(it.body) }
+        }.getOrNull()
+        if (!show) return hits("movie")
+        return hits("tv")?.ifEmpty { hits("anime") }
+    }
+
     // --- Playing and marking
 
     private val scrobbling = Mutex()
+    private val scrobbles = AtomicInteger()
+
+    /** The title a service was told about last, and whether it knew it. */
+    data class Told(val media: Media, val known: Boolean)
+
+    private val _told = MutableStateFlow<Map<Tracker, Told>>(emptyMap())
+
+    /** Per service, what came of the last play, pause or stop since the app started (Settings → API keys shows it). */
+    val told: StateFlow<Map<Tracker, Told>> = _told
 
     /** A film or an episode to mark [watched] (or not) at [tracker]. */
     private data class Pending(val tracker: Tracker, val media: Media, val watched: Boolean)
@@ -349,16 +378,38 @@ class Trackers(
     private val pending = ArrayDeque<Pending>()
 
     /** "start", "pause" or "stop" of [m] at [percent] to each connected service, in order, one at a time. Never throws: playback goes on. */
-    suspend fun scrobble(action: String, m: Media, percent: Float) = scrobbling.withLock {
-        for (t in connectedNow()) {
-            val r = attempt { api(t, "/scrobble/$action", m.scrobbleBody(percent)) }
-            val a = r.getOrNull()
+    suspend fun scrobble(action: String, m: Media, percent: Float) {
+        val turn = scrobbles.incrementAndGet()
+        scrobbling.withLock { for (t in connectedNow()) scrobble(t, action, m, percent, turn) }
+    }
+
+    private suspend fun scrobble(t: Tracker, action: String, m: Media, percent: Float, turn: Int) {
+        // Not known when it started: the same title isn't known a moment later either.
+        if (action != "start" && _told.value[t] == Told(m, false)) return
+        suspend fun send() = attempt { api(t, "/scrobble/$action", m.scrobbleBody(percent)) }
+        var r = send()
+        if (r.getOrNull()?.tooSoon == true) {
+            delay(lockMs)
+            // What the viewer did meanwhile says more; a stop counts whatever came after it (the next episode).
+            if (action != "stop" && turn != scrobbles.get()) return
+            r = send()
+        }
+        val a = r.getOrNull()
+        if (r.isSuccess && a == null) return // not connected any more
+        val watched = action == "stop" && percent >= WATCHED_PERCENT
+        when {
+            // Past 80 % a stop marks it watched: offline, or the service in trouble, that still has to get there.
+            watched && (a == null || a.tooSoon || a.code >= 500) -> keep(Pending(t, m, true))
+            a == null -> EventLog.note(t.label, "$action not sent: ${r.exceptionOrNull()?.message}")
+            // 409: the same title was just scrobbled; 422: stopped under 1 % (Trakt ignores it).
+            a.code in 200..299 || a.code == 409 || a.code == 422 -> EventLog.note(t.label, "$action sent (${a.code}), ${percent.roundToInt()} %")
+            else -> EventLog.note(t.label, "$action: ${a.problem()}" + if (a.code == 404) ", title not known there (${if (m.tmdb == null && m.imdb == null) "sent without" else "with"} an id)" else "")
+        }
+        _told.update { old ->
             when {
-                // Past 80 % a stop marks it watched: offline, that still has to get there.
-                r.isFailure && action == "stop" && percent >= WATCHED_PERCENT -> keep(Pending(t, m, true))
-                r.isFailure -> EventLog.note(t.label, "$action not sent: ${r.exceptionOrNull()?.message}")
-                // 409: the same title was just scrobbled; 422: stopped under 1 % (Trakt ignores it).
-                a != null && a.code !in 200..299 && a.code != 409 && a.code != 422 -> EventLog.note(t.label, "$action: ${a.problem()}")
+                a?.code == 404 -> old + (t to Told(m, false))
+                a != null && (a.code in 200..299 || a.code == 409 || a.code == 422) -> old + (t to Told(m, true))
+                else -> old - t
             }
         }
     }
@@ -482,6 +533,9 @@ class Trackers(
     // --- Requests
 
     private class Answer(val code: Int, val body: String, val pages: Int) {
+        /** Asked again too quickly; Simkl says so with a 400. */
+        val tooSoon get() = code == 429 || code == 400 && body.contains("rate_limit", ignoreCase = true)
+
         /** What went wrong, in the service's words. */
         fun problem(): String = runCatching { JSONObject(body).let { listOfNotNull(it.str("error"), it.str("error_description") ?: it.str("message")) } }
             .getOrNull()?.joinToString(": ")?.ifEmpty { null } ?: "HTTP $code"
@@ -531,16 +585,25 @@ private inline fun <T> attempt(block: () -> T): Result<T> = try {
 /** A text value; null for a missing, empty or JSON null one (optString gives "null" for that). */
 private fun JSONObject.str(key: String): String? = if (isNull(key)) null else optString(key).ifEmpty { null }
 
+/** Simkl's search answer; titles without a TMDB number are left out (a match is kept by that number). */
+private fun simklHits(body: String): List<TmdbHit> = JSONArray(body).objects().mapNotNull { o ->
+    val id = o.optJSONObject("ids")?.str("tmdb")?.toLongOrNull() ?: return@mapNotNull null
+    TmdbHit(id, o.str("title") ?: return@mapNotNull null, o.optInt("year").takeIf { it > 0 }, poster = null)
+}
+
 private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
 
 /**
- * [item] as Trakt and Simkl take it: the plain title and year, with TMDB and IMDb ids when the viewer has a TMDB key;
- * null for anything but a film or an episode of the library (recordings, downloads, live TV).
+ * [item] as Trakt and Simkl take it; null for anything but a film or an episode of the library (recordings, downloads,
+ * live TV). The title matched by hand wins, then TMDB's answer (when the viewer has a key), then the provider's own TMDB
+ * number: a translated title alone may not be known there, so without any number the original one is sent when known.
  */
 suspend fun mediaOf(item: VodPlay, db: DayiPlayerDatabase, library: LibraryRepository, meta: MetaRepository): Media? {
     val episode = item.itemKey.startsWith("episode:")
+    val kind = if (episode) Kind.TV else Kind.MOVIE
     val name: String
     val year: Int?
+    var own: XtreamDetails? = null
     when {
         episode -> {
             if (item.season == null || item.episode == null) return null
@@ -550,17 +613,28 @@ suspend fun mediaOf(item: VodPlay, db: DayiPlayerDatabase, library: LibraryRepos
         }
         item.itemKey.startsWith("movie:") -> {
             name = item.title
-            year = TitleCleaner.year(name) ?: run {
-                // The provider's details, as the film's page kept them (not asked again).
-                val id = item.itemKey.removePrefix("movie:").toLongOrNull() ?: return@run null
-                db.playlists().get(item.playlistId)?.let { library.movieDetails(it, id, offline = true).year?.take(4)?.toIntOrNull() }
-            }
+            // The provider's details, as the film's page kept them; asked now when it was started from elsewhere.
+            own = item.itemKey.removePrefix("movie:").toLongOrNull()?.let { id -> db.playlists().get(item.playlistId)?.let { library.movieDetails(it, id) } }
+            year = TitleCleaner.year(name) ?: own?.year?.take(4)?.toIntOrNull()
         }
         else -> return null
     }
-    val info = meta.titleInfo(if (episode) Kind.TV else Kind.MOVIE, name, year)
-    return Media(TitleCleaner.clean(name), year, info?.id, info?.imdbId, show = episode, season = item.season, episode = item.episode)
+    val matched = library.match(item.playlistId, LibraryRepository.titleKey(item)).first()
+    var info = meta.titleInfo(kind, name, year, own?.tmdbId, own?.originalName, matched)
+    if (info == null && matched == null && episode) {
+        // Only now: a series' answer holds all its episodes.
+        val series = item.seriesId
+        val p = db.playlists().get(item.playlistId)
+        if (series != null && p != null) own = attempt { library.seriesInfo(p, series).details }.getOrNull()
+        info = own?.takeIf { it.tmdbId != null || it.originalName != null }?.let { meta.titleInfo(kind, name, year, it.tmdbId, it.originalName) }
+    }
+    val tmdbId = matched ?: info?.id ?: own?.tmdbId
+    return Media(sentTitle(name, own?.originalName, tmdbId), year, tmdbId, info?.imdbId, show = episode, season = item.season, episode = item.episode)
 }
+
+/** The title Trakt and Simkl get: the playlist's, or without a TMDB number to find it by the [original] one when known. */
+fun sentTitle(name: String, original: String?, tmdbId: Long?): String =
+    TitleCleaner.clean(original.takeIf { tmdbId == null } ?: name)
 
 /** Once a day while an account is connected: the services' watchlists and watched titles (Settings → API keys). */
 class TrackerWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {

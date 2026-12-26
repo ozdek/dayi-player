@@ -1530,5 +1530,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Először választ egy PIN-t. Ezután az erre a listára váltás, a csatornái lejátszása és az itteni módosítás kéri a PIN-t.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Az erre a listára váltás, a csatornái lejátszása és az itteni módosítás kéri a PIN-t.",
 "More choices": "Több lehetőség",
-"Fewer choices": "Kevesebb lehetőség"
+"Fewer choices": "Kevesebb lehetőség",
+"Match": "Párosítás",
+"Matched": "Párosítva",
+"Match “%s”": "„%s” párosítása",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Válaszd ki a helyes címet. Ezután a részletek, a Trakt és a Simkl is ezt használja. Ha nincs a listában, keress az eredeti címre.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Ha itt keresnél, adj meg egy ingyenes TMDB-kulcsot, vagy csatlakoztasd a Simklt itt: Beállítások → API-kulcsok.",
+"The search didn't answer. Check the connection and try again.": "A keresés nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra.",
+"Last sent: %s": "Utoljára elküldve: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Ott nem található: %s. Nyomd meg a(z) Párosítás gombot az oldalán, és válaszd ki a helyes címet."
 }

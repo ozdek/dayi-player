@@ -8,6 +8,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Added
 - **Name your synced devices.** In Settings > Sync, press OK on a device in the list and give it a name, such as "Living room TV". You can do it from any of your devices, and all of them show the new name.
 - **See each device's version.** The same list shows which version of Dayı Player each device has. If you use your own sync server, it needs no new setup for this.
+- **Match a film or series by hand.** When a film has a translated or unusual name, its details can be missing and Trakt or Simkl may not know it. Press **Match** on its page, on TV, phone or tablet, and pick the right title. The search uses your TMDB key or your Simkl connection. "Automatic" undoes it, and the choice goes along with backup and sync.
+
+### Fixed
+- **Trakt and Simkl: films with a translated name.** The film's TMDB number or original name from your provider is now used when there is one, so "Günah Tohumu" is sent as "Carrie". Settings → API keys shows what was last sent, and which title wasn't found there.
+- **Simkl: quick pause and play.** Simkl accepts one message at a time; the app now waits and sends again instead of losing it.
 
 ## 0.9.83 — 2026-12-26
 

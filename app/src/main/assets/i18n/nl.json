@@ -1530,5 +1530,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Je kiest eerst een PIN. Daarna vragen overschakelen naar deze afspeellijst, de zenders ervan afspelen en hem hier wijzigen om de PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Overschakelen naar deze afspeellijst, de zenders ervan afspelen en hem hier wijzigen vragen om de PIN.",
 "More choices": "Meer keuzes",
-"Fewer choices": "Minder keuzes"
+"Fewer choices": "Minder keuzes",
+"Match": "Koppelen",
+"Matched": "Gekoppeld",
+"Match “%s”": "“%s” koppelen",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Kies de juiste titel. De details, Trakt en Simkl gebruiken die daarna. Staat hij er niet bij, zoek dan op de oorspronkelijke titel.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Voeg om hier te zoeken een gratis TMDB-sleutel toe of verbind Simkl via Instellingen → API-sleutels.",
+"The search didn't answer. Check the connection and try again.": "De zoekopdracht gaf geen antwoord. Controleer de verbinding en probeer het opnieuw.",
+"Last sent: %s": "Laatst verzonden: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Daar niet gevonden: %s. Druk op Koppelen op de pagina ervan en kies de juiste titel."
 }

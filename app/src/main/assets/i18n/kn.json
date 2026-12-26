@@ -1529,5 +1529,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ಮೊದಲು ನೀವು ಒಂದು PIN ಆಯ್ಕೆಮಾಡುತ್ತೀರಿ. ನಂತರ ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಬದಲಾಯಿಸಲು, ಅದರ ಚಾನಲ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಲು ಮತ್ತು ಇಲ್ಲಿ ಅದನ್ನು ಬದಲಿಸಲು PIN ಕೇಳಲಾಗುತ್ತದೆ.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಬದಲಾಯಿಸಲು, ಅದರ ಚಾನಲ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಲು ಮತ್ತು ಇಲ್ಲಿ ಅದನ್ನು ಬದಲಿಸಲು PIN ಕೇಳಲಾಗುತ್ತದೆ.",
 "More choices": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
-"Fewer choices": "ಕಡಿಮೆ ಆಯ್ಕೆಗಳು"
+"Fewer choices": "ಕಡಿಮೆ ಆಯ್ಕೆಗಳು",
+"Match": "ಹೊಂದಿಸಿ",
+"Matched": "ಹೊಂದಿಸಲಾಗಿದೆ",
+"Match “%s”": "“%s” ಹೊಂದಿಸಿ",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "ಸರಿಯಾದ ಶೀರ್ಷಿಕೆಯನ್ನು ಆರಿಸಿ. ನಂತರ ವಿವರಗಳು, Trakt ಮತ್ತು Simkl ಅದನ್ನೇ ಬಳಸುತ್ತವೆ. ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ ಮೂಲ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "ಇಲ್ಲಿ ಹುಡುಕಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → API ಕೀಗಳು ನಲ್ಲಿ ಉಚಿತ TMDB ಕೀ ಸೇರಿಸಿ ಅಥವಾ Simkl ಸಂಪರ್ಕಿಸಿ.",
+"The search didn't answer. Check the connection and try again.": "ಹುಡುಕಾಟ ಪ್ರತಿಕ್ರಿಯಿಸಲಿಲ್ಲ. ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+"Last sent: %s": "ಕೊನೆಯದಾಗಿ ಕಳುಹಿಸಿದ್ದು: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "ಅಲ್ಲಿ ಸಿಗಲಿಲ್ಲ: %s. ಅದರ ಪುಟದಲ್ಲಿ “ಹೊಂದಿಸಿ” ಒತ್ತಿ ಸರಿಯಾದ ಶೀರ್ಷಿಕೆಯನ್ನು ಆರಿಸಿ."
 }
