@@ -15,6 +15,22 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class SettingsTest {
 
+    /** Trakt and Simkl sign-ins and client IDs stay on the device that made them: out of backups and syncs. */
+    @Test
+    fun trackerSignInsStayOnTheirDevice() = runBlocking {
+        listOf("trakt_account", "trakt_client_id", "simkl_account", "simkl_client_id").forEach { assertTrue(it, SettingsStore.deviceOnly(it)) }
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val store = SettingsStore.forFile(File(context.filesDir, "settings-trackers-${System.nanoTime()}.preferences_pb"))
+        val account = TrackerAccount("token", "refresh", 5L, "me", "id")
+        store.update { it.copy(watchSync = WatchSync(traktAccount = account.encode(), simklClientId = "mine")) }
+        val raw = store.exportRaw()
+        assertEquals(account, TrackerAccount.decode(raw["trakt_account"] as String))
+        assertEquals("mine", raw["simkl_client_id"])
+        assertEquals(account, TrackerAccount.decode(store.settings.first().watchSync.traktAccount))
+        store.update { it.copy(watchSync = it.watchSync.copy(traktAccount = null)) }
+        assertFalse("disconnecting removes it", "trakt_account" in store.exportRaw())
+    }
+
     /** Crash report (0.8.0, an H96 box with a full disk): a setting that can't be saved is lost, not the app. */
     @Test
     fun aSettingThatCantBeSavedDoesNotCloseDayiPlayer() = runBlocking {

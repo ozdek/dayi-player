@@ -288,6 +288,9 @@ class LibraryRepository(
         episodes.map { episodeKey(it.id) }.chunked(900).forEach { db.vod().deleteProgress(p.id, it) }
     }
 
+    /** A film "Mark unwatched": not watched any more, nor stopped anywhere. */
+    suspend fun forgetProgress(playlistId: Long, itemKey: String) = db.vod().deleteProgress(playlistId, listOf(itemKey))
+
     /** What "Watch now" plays for a series: where the viewer stopped, the episode after a finished one, or the first. */
     suspend fun seriesPlay(p: PlaylistEntity, s: app.dayiplayer.data.db.SeriesEntity): VodPlay? {
         val episodes = seriesInfo(p, s.seriesId).episodes.sortedWith(compareBy({ it.season }, { it.episode }))
@@ -391,11 +394,11 @@ class LibraryRepository(
     suspend fun removeFromContinueWatching(p: WatchProgressEntity, now: Long = System.currentTimeMillis()) =
         db.vod().addMark(VodMarkEntity(p.playlistId, p.seriesId?.let { seriesKey(it) } ?: p.itemKey, REMOVED_FROM_RESUME, now))
 
-    /** The TMDB titles (Top 10, recommendations, a person's films) that this playlist has, in their order. */
-    suspend fun findInLibrary(playlistId: Long, titles: List<TmdbTitle>): List<Any> {
+    /** The TMDB titles (Top 10, recommendations, a person's films, a watchlist) that this playlist has, in their order. */
+    suspend fun findInLibrary(playlistId: Long, titles: List<TmdbTitle>, limit: Int = 40): List<Any> {
         fun yearFits(a: Int?, b: Int?) = a == null || b == null || abs(a - b) <= 1
         val found = LinkedHashMap<String, Any>()
-        for (t in titles.take(40)) {
+        for (t in titles.take(limit)) {
             when (t.kind) {
                 Kind.MOVIE -> db.vod().moviesNamedLike(playlistId, SearchText.glob(t.title))
                     .firstOrNull { TitleCleaner.same(it.name, t.title) && yearFits(TitleCleaner.year(it.name), t.year) }

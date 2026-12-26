@@ -76,7 +76,7 @@ class SettingsSearchTest {
 
     @Test
     fun theCardsWordsAreTranslated() {
-        val names = setOf("TMDB", "OMDb", "OpenSubtitles")
+        val names = setOf("TMDB", "OMDb", "OpenSubtitles", "Trakt", "Simkl")
         for (language in listOf("tr", "de", "ar", "zh")) {
             val table = JSONObject(File("src/main/assets/i18n/$language.json").readText())
             val words = Category.entries.map { it.english } + Section.entries.flatMap { listOf(it.english) + it.hints }

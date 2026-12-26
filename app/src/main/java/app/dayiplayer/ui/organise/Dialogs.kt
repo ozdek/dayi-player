@@ -69,14 +69,17 @@ fun DialogFrame(title: String, tag: String, width: Int = 620, onDismiss: (() -> 
 
 /** A name to type (rename a channel or group, create a group), or a [password] shown as dots. */
 @Composable
-fun TextInputDialog(title: String, label: String, initial: String, onSave: (String) -> Unit, onCancel: () -> Unit, tag: String = "text_dialog", password: Boolean = false) {
+fun TextInputDialog(
+    title: String, label: String, initial: String, onSave: (String) -> Unit, onCancel: () -> Unit, tag: String = "text_dialog",
+    password: Boolean = false, keyboardType: KeyboardType = if (password) KeyboardType.Password else KeyboardType.Uri, clearable: Boolean = false,
+) {
     var value by remember { mutableStateOf(initial) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
     // Back cancels (on a TV it went to the screen behind and left it, the dialog still open).
     androidx.activity.compose.BackHandler(onBack = onCancel)
     DialogFrame(title, tag, onDismiss = onCancel) {
-        TvTextField(label, value, { value = it }, Modifier.focusRequester(first), tag = "${tag}_field", keyboardType = if (password) KeyboardType.Password else KeyboardType.Uri, password = password)
+        TvTextField(label, value, { value = it }, Modifier.focusRequester(first), tag = "${tag}_field", keyboardType = keyboardType, password = password, clearable = clearable)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ActionButton(t("Save"), { onSave(value) }, primary = true, tag = "${tag}_save")
             ActionButton(t("Cancel"), onCancel)

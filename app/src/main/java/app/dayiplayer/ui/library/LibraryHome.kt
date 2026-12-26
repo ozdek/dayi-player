@@ -85,7 +85,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.xtream.XtreamDetails
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.core.meta.TmdbTitle
 import app.dayiplayer.data.LibraryRepository
+import app.dayiplayer.data.Tracker
 import app.dayiplayer.data.MetaRepository
 import app.dayiplayer.data.Resume
 import app.dayiplayer.core.meta.Kind
@@ -171,6 +173,8 @@ fun LibraryScreen() {
     val first = remember { FocusRequester() }
     // The title opened from a row ("<row>\u001F<title>"): coming back from its page, the focus returns to that row and card.
     var backTo by rememberSaveable { mutableStateOf<String?>(null) }
+    // Trakt and Simkl: their watchlists and what was watched elsewhere, looked at again (one small call when unchanged).
+    LaunchedEffect(Unit) { graph.appScope.launch { graph.trackers.pull() } }
     LaunchedEffect(Unit) {
         if (backTo == null) focusSoon(first)
         else { kotlinx.coroutines.delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the card is gone: the tabs
@@ -422,6 +426,11 @@ internal fun LibraryDrawer(
     }
 }
 
+/** A watchlist's titles looked up in the playlist: one small database question each. */
+private const val WATCHLIST_LOOKUPS = 200
+
+private fun watchlistKey(tracker: Tracker) = "watchlist_" + tracker.name.lowercase()
+
 /** The hero and the rows of the Movies or the Series tab. */
 @Composable
 private fun HomeRows(
@@ -473,6 +482,14 @@ private fun HomeRows(
         val info = name?.let { graph.meta.titleInfo(kind, it, null) } ?: return@produceState
         val found = graph.library.findInLibrary(pid, info.recommendations)
         if (found.isNotEmpty()) value = name to found
+    }
+    // A connected Trakt or Simkl account: its watchlist's titles that this playlist has (not on My list's tab).
+    val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
+    val watchlists by produceState(emptyList<Pair<Tracker, List<Any>>>(), pid, series, saved, trackerStates) {
+        value = if (saved) emptyList() else trackerStates.entries.sortedBy { it.key }.mapNotNull { (tracker, state) ->
+            val wanted = state.watchlist.filter { it.show == series }.map { TmdbTitle(it.tmdb ?: 0, kind, it.title, it.year) }
+            graph.library.findInLibrary(pid, wanted, limit = WATCHLIST_LOOKUPS).takeIf { it.isNotEmpty() }?.let { tracker to it }
+        }
     }
 
     // The hero: the highlighted title; until one is highlighted, recent titles in turn (every 8 s, not without animations).
@@ -530,6 +547,7 @@ private fun HomeRows(
         }
         if (top10.isNotEmpty()) add("top10")
         if (because != null) add("because")
+        watchlists.forEach { (tracker, _) -> add(watchlistKey(tracker)) }
         if (recent.isNotEmpty()) add("recent")
         if (topRated.isNotEmpty()) add("toprated")
         if (myList.isNotEmpty()) add("mylist")
@@ -602,6 +620,11 @@ private fun HomeRows(
                 if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(pid, t("Top 10 today"), "top10", top10, card, newEpisodes, highlight, ranked = true, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
                 because?.let { (name, titles) ->
                     item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(pid, tf("Because you watched %s", name), "because", titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
+                }
+                watchlists.forEach { (tracker, titles) ->
+                    val key = watchlistKey(tracker)
+                    val name = if (tracker == Tracker.TRAKT) t("Trakt watchlist") else t("Simkl watchlist")
+                    item(key = key) { Box(Modifier.homeRow(key)) { TitleRow(pid, name, key, titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
                 }
                 if (recent.isNotEmpty()) item(key = "recent") {
                     Box(Modifier.homeRow("recent")) {

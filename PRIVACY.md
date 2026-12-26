@@ -3,7 +3,7 @@
 Dayı Player has no accounts and no ads, and does not follow what you watch. Your playlists, logins and settings stay on your device. The one thing it counts is how many installs are in use each day (see below).
 
 Dayı Player only connects to the servers you add (your playlists and TV guides, a network folder for recordings), to GitHub to check for updates, and to the
-services you turn on yourself (film details, subtitles, skip intro times, sports scores, an AI assistant, sync between devices).
+services you turn on yourself (film details, subtitles, skip intro times, sports scores, an AI assistant, Trakt or Simkl, sync between devices).
 
 ## Daily user count
 
@@ -90,6 +90,22 @@ can carry on after a restart; **New conversation** deletes it.
 It never sends your logins, passwords, playlist or guide links, or the PIN. That service's own privacy policy applies to
 what it receives, and its charges go to your account with it. Your key stays on this device: it isn't in backups or in
 sync between devices. **Report this answer** sends the question and the answer to the developer as a report (see below).
+
+## Trakt and Simkl
+
+Nothing goes to Trakt or Simkl until you connect your own account in **Settings → API keys → Trakt and Simkl** (you
+enter a code on their website; Dayı Player never sees your password). Once connected, Dayı Player sends that service,
+straight from your device:
+
+- the title, year and, with a TMDB key, the TMDB and IMDb ids of the films and series episodes (season and number) you
+  play in the film player, with how far you got when you start, pause and stop them; live TV and recordings aren't sent;
+- the films, episodes, seasons and series you choose **Mark watched** or **Mark unwatched** for.
+
+It reads back your watchlist and the films and episodes you watched, once a day and when you open Movies & Series, to
+show them in Dayı Player; that copy stays on this device. Your playlists, logins and links are never sent. The sign-in
+(tokens) and any client ID you entered stay on this device: they aren't in backups or in sync between devices, and the
+log never shows them. **Disconnect** ends the sign-in at the service where it allows that and deletes the copy on this
+device. That service's own privacy policy applies to what it receives.
 
 ## Skip intro times (IntroDB)
 

@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -335,4 +336,33 @@ class SettingsHomeTest {
         assertTrue(!exists("settings_help"))
         shot("wide-subtitles")
     }
+
+    /** Trakt and Simkl sit at the end of the API keys page. Without a client ID, connecting asks for the viewer's own first. */
+    private fun trackerRows(device: FormFactor, name: String) {
+        show(device, "tr")
+        rule.runOnUiThread { SettingsPlace.open(Section.API_KEYS) }
+        waitFor { exists("apikeys_guide") }
+        rule.onNodeWithTag("setting_simkl_client_id").performScrollTo().assertIsDisplayed()
+        rule.waitForIdle()
+        shot("$name-trackers")
+        listOf("trakt", "simkl").forEach { tracker ->
+            rule.onNodeWithTag("setting_$tracker").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            waitFor { exists("tracker_client_id_dialog") }
+            shot("$name-$tracker-client-id")
+            back()
+            waitFor { !exists("tracker_client_id_dialog") }
+            assertTrue("connected rows only once connected", !exists("setting_${tracker}_disconnect"))
+        }
+    }
+
+    @Test
+    fun trackersOnATv() = trackerRows(FormFactor.TV, "tv")
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun trackersOnAPhone() = trackerRows(FormFactor.PHONE, "phone")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1200dp-port-xhdpi")
+    fun trackersOnATablet() = trackerRows(FormFactor.TABLET, "tablet")
 }
