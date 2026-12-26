@@ -48,6 +48,7 @@ internal class PictureDecoderChoice(private val retryGapMs: Long = 60_000) {
 
     private val software = mutableSetOf<String>()
     private val frozen = mutableSetOf<String>()
+    private val restartsAtMs = mutableMapOf<String, ArrayDeque<Long>>()
     private var retriedAtMs: Long? = null
 
     fun softwareFor(channel: String): Boolean = channel in software || frozen.size >= FROZEN_CHANNELS
@@ -67,11 +68,31 @@ internal class PictureDecoderChoice(private val retryGapMs: Long = 60_000) {
         return Next.SOFTWARE
     }
 
-    /** The picture froze while the sound played (report #240): software for this channel, and for all once it is not just one channel. */
-    fun onFrozenPicture(channel: String, amlogic: Boolean) {
+    /**
+     * The picture froze while the sound played. A MediaTek Fire TV did so each time the guide opened, and starting the
+     * channel again on the same decoder brought it back (report #104), so that comes first. When it soon freezes again,
+     * or keeps doing so (report #240: every channel), software for this channel, and for all once it is not just one
+     * channel. Amlogic's decoder has had its fresh start by now (see [onHardwareFailed]).
+     */
+    fun onFrozenPicture(channel: String, amlogic: Boolean, nowMs: Long): Next {
+        if (!amlogic) {
+            val restarts = restartsAtMs.getOrPut(channel) { ArrayDeque() }
+            while (restarts.isNotEmpty() && nowMs - restarts.first() > RESTARTS_WITHIN_MS) restarts.removeFirst()
+            if (restarts.size < MAX_RESTARTS && (restarts.isEmpty() || nowMs - restarts.last() > SOON_MS)) {
+                restarts.addLast(nowMs)
+                return Next.HARDWARE_AGAIN
+            }
+            frozen += channel
+        }
         software += channel
-        if (!amlogic) frozen += channel
+        return Next.SOFTWARE
     }
 
-    private companion object { const val FROZEN_CHANNELS = 3 }
+    private companion object {
+        const val FROZEN_CHANNELS = 3
+        const val MAX_RESTARTS = 3
+        const val RESTARTS_WITHIN_MS = 600_000L
+        /** Seeing that a picture is frozen takes 6 s: within this, it froze again almost at once. */
+        const val SOON_MS = 20_000L
+    }
 }

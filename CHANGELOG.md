@@ -3,6 +3,12 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Fixed
+- **Choppy picture until the app was restarted.** On some Fire TV devices the picture could drop to about 10 frames a second and stay so on every channel, though the connection was fine. The app now notices this after about 10 seconds and restarts its player by itself.
+- **Picture stopping when the guide opens.** On the same devices the picture could freeze as the guide opened, and the channel then moved to the software decoder. The app now starts the channel again on the device's own decoder, and uses the software one only if the picture keeps freezing.
+
 ## 0.9.83.1 — 2026-12-26
 
 ### Added

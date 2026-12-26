@@ -149,6 +149,50 @@ class FrozenPictureWatch(private val limitMs: Long = 6_000) {
     }
 }
 
+/**
+ * The decoder runs on but stays late, so most frames are dropped (report #104, a MediaTek Fire TV: about 10 of 50 frames
+ * a second for minutes, on every channel, with a full buffer, until the app was restarted). Changing channel doesn't
+ * help, as the decoder is kept; a new player does what the restart did.
+ */
+class SlowPictureWatch(private val stepMs: Long = 5_000, private val steps: Int = 2, private val minGapMs: Long = 600_000) {
+    private var since = -1L
+    private var shownBefore = 0L
+    private var droppedBefore = 0L
+    private var slowSteps = 0
+    private var firedAtMs: Long? = null
+
+    fun reset() {
+        since = -1L
+        slowSteps = 0
+    }
+
+    /**
+     * True after [steps] slow stretches of [stepMs] in a row; then not again for [minGapMs], as a box too weak for the
+     * picture gains nothing from a new player. A stretch is slow when few frames were shown and far more were dropped:
+     * a channel of few frames drops none, and an empty buffer is the connection's fault.
+     */
+    fun onSample(nowMs: Long, playing: Boolean, framesShown: Long, framesDropped: Long, bufferedMs: Long): Boolean {
+        if (!playing || bufferedMs < MIN_BUFFER_MS || framesShown < shownBefore || framesDropped < droppedBefore) reset()
+        val took = nowMs - since
+        if (since >= 0 && took < stepMs) return false
+        val shown = framesShown - shownBefore
+        val slow = since >= 0 && shown * 1_000 <= MAX_FPS * took && framesDropped - droppedBefore >= shown * 2 && framesDropped > droppedBefore
+        slowSteps = if (slow) slowSteps + 1 else 0
+        since = nowMs
+        shownBefore = framesShown
+        droppedBefore = framesDropped
+        if (slowSteps < steps || firedAtMs?.let { nowMs - it < minGapMs } == true) return false
+        firedAtMs = nowMs
+        reset()
+        return true
+    }
+
+    private companion object {
+        const val MAX_FPS = 15
+        const val MIN_BUFFER_MS = 3_000
+    }
+}
+
 object StreamType {
     /** Picks the media type from the URL path; null lets ExoPlayer detect progressive formats (e.g. MPEG-TS). */
     fun mimeFromUrl(url: String): String? {
