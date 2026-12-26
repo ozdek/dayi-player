@@ -14,6 +14,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -26,6 +28,7 @@ import app.dayiplayer.data.backup.CloudflareKeyRefused
 import app.dayiplayer.data.backup.DriveAuth
 import app.dayiplayer.data.backup.DriveCode
 import app.dayiplayer.data.backup.LanStore
+import app.dayiplayer.data.backup.NoCloudLinks
 import app.dayiplayer.data.backup.SyncCode
 import app.dayiplayer.data.backup.SyncDirection
 import app.dayiplayer.data.backup.SyncProblem
@@ -57,7 +60,8 @@ private fun modeLabel(mode: String) = when (mode) {
 
 /** What went wrong, when the last sync failed (GitHub #92): the code, the network, or the error itself. */
 private fun problemLabel(p: Pair<SyncProblem, String>, mode: String) = when (p.first) {
-    SyncProblem.GONE -> t("The synced setup was deleted. Make a new code.")
+    SyncProblem.GONE -> resultLabel(p.first.name).orEmpty()
+    SyncProblem.REMOVED -> resultLabel(p.first.name).orEmpty()
     SyncProblem.WRONG_CODE -> t("Sync failed: wrong code. Type the code the other device shows.")
     SyncProblem.UNREACHABLE -> if (mode != "wifi") resultLabel(SyncResult.FAILED.name).orEmpty() else t("Sync failed: the other device didn't answer. Open Settings → Sync on it, on the same Wi-Fi.")
     SyncProblem.BUSY -> t("The sync server is full or busy. Your data is safe on this device, and sync is tried again later.")
@@ -70,6 +74,8 @@ private fun resultLabel(r: String?) = when (r) {
     SyncResult.RECEIVED.name -> t("The other setup was taken")
     SyncResult.MERGED.name -> t("Changes from both devices were kept")
     SyncResult.CHOOSE.name -> t("Both devices have a setup: choose which to keep")
+    SyncProblem.GONE.name -> t("The synced setup was deleted or its code was changed. Enter the new code here, or make one.")
+    SyncProblem.REMOVED.name -> t("This device was removed from sync on another device. To add it again, enter a new code from there.")
     SyncResult.FAILED.name -> t("Sync failed: check the connection and the login")
     else -> null
 }
@@ -114,9 +120,9 @@ internal fun SyncSection() {
             message = null
         }
         when (settings.syncMode) {
-            "cloud" -> CloudSync { result ->
+            "cloud" -> CloudSync(say = { message = it }) { result, oneTime ->
                 message = when (result) {
-                    null -> t("No setup found for this code")
+                    null -> if (oneTime) t("This code doesn't work. A one-time code is good for 10 minutes and one device: make a new one on your other device.") else t("No setup found for this code")
                     SyncResult.FAILED -> graph.deviceSync.lastProblem.value?.let { problemLabel(it, "cloud") } ?: resultLabel(result.name)
                     else -> resultLabel(result.name)
                 }
@@ -139,15 +145,24 @@ internal fun SyncSection() {
             NavRow(t("Use the other setup"), { run(choice, SyncDirection.TAKE) }, tag = "setting_sync_take")
         }
         val last = problem?.takeIf { settings.syncLastResult == SyncResult.FAILED.name }?.let { problemLabel(it, settings.syncMode) } ?: resultLabel(settings.syncLastResult)
-        (t("Loading your channels…").takeIf { loading.isNotEmpty() } ?: message ?: last?.takeIf { settings.syncLastAt > 0 }?.let {
+        (t("Loading your channels…").takeIf { loading.isNotEmpty() } ?: message?.takeIf { !endedElsewhere(settings) || it != resultLabel(settings.syncLastResult) } ?: last?.takeIf { settings.syncLastAt > 0 && !endedElsewhere(settings) }?.let {
             it + " · " + android.text.format.DateUtils.getRelativeTimeSpanString(settings.syncLastAt)
-        })?.let { Text(it, modifier = Modifier.testTag("setting_sync_status"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
+        })?.let { SyncStatus(it) }
     }
 }
 
-/** The sync server: the first device makes a code, the others enter it. [onDone]: the first sync's result, null for a code nobody made. */
+/** The setup was deleted, got a new code or no longer takes this device: decided on another device. */
+private fun endedElsewhere(s: app.dayiplayer.data.AppSettings) =
+    s.syncMode == "cloud" && s.syncCloudCode == null && (s.syncLastResult == SyncProblem.GONE.name || s.syncLastResult == SyncProblem.REMOVED.name)
+
 @Composable
-private fun CloudSync(onDone: suspend (SyncResult?) -> Unit) {
+private fun SyncStatus(text: String, tag: String = "setting_sync_status") {
+    Text(text, modifier = Modifier.testTag(tag), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+}
+
+/** The sync server: the first device makes a code, the others enter it. [onDone]: the first sync's result, null for a code nobody made, and whether that was a one-time code. */
+@Composable
+private fun CloudSync(say: (String?) -> Unit, onDone: suspend (result: SyncResult?, oneTime: Boolean) -> Unit) {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
@@ -156,38 +171,117 @@ private fun CloudSync(onDone: suspend (SyncResult?) -> Unit) {
     var busy by remember { mutableStateOf(false) }
     fun work(what: suspend () -> Unit) { if (!busy) scope.launch { busy = true; try { what() } finally { busy = false } } }
     if (code == null) {
+        // Why this device no longer syncs comes first: below the fields it would be off the screen.
+        if (endedElsewhere(settings)) resultLabel(settings.syncLastResult)?.let { SyncStatus(it, "setting_sync_ended") }
         var typed by remember(asked) { mutableStateOf(asked?.second.orEmpty()) }
         var server by remember(asked, settings.syncCloudServer) { mutableStateOf((if (asked != null) asked?.first else settings.syncCloudServer).orEmpty()) }
         var badServer by remember { mutableStateOf(false) }
         fun connect(how: suspend (server: String?) -> SyncResult?) {
             val own = SyncCode.server(server)
             badServer = server.isNotBlank() && own == null
-            if (!badServer) work { onDone(how(own)); if (graph.settings.settings.first().syncCloudCode != null) graph.pairRequest.value = null }
+            if (!badServer) work { onDone(how(own), typed.length == SyncCode.LINK_LENGTH); if (graph.settings.settings.first().syncCloudCode != null) graph.pairRequest.value = null }
         }
         Caption(t("Your setup is encrypted on this device before it goes to the server; only devices with your code can read it."))
         if (asked == null) ActionButton(if (busy) t("Syncing…") else t("Make a code"), { connect { graph.deviceSync.startCloud(it) } }, tag = "sync_cloud_start", primary = true)
         TvTextField(
-            t("Code from your other device"), SyncCode.shown(typed), { typed = SyncCode.clean(it) }, tag = "sync_cloud_code_field", hint = "XXXX-XXXX-XXXX-XXXX",
+            t("Code from your other device"), SyncCode.shown(typed), { typed = SyncCode.clean(it) }, tag = "sync_cloud_code_field", hint = "XXXXX-XXXXX",
             keyboardType = androidx.compose.ui.text.input.KeyboardType.Ascii,
         )
         ActionButton(if (busy) t("Syncing…") else t("Connect"), {
-            if (typed.length == SyncCode.LENGTH) connect { graph.deviceSync.joinCloud(it, typed) } else scope.launch { onDone(null) }
+            if (SyncCode.complete(typed)) connect { graph.deviceSync.joinCloud(it, typed) } else scope.launch { onDone(null, false) }
         }, tag = "sync_cloud_join", primary = asked != null)
         TvTextField(t("Your own server (optional)"), server, { server = it.trim(); badServer = false }, tag = "sync_cloud_server", hint = "https://sync.example.com")
         if (badServer) Caption(t("Enter an address starting with http:// or https://"))
         OwnServer { server = it; badServer = false }
     } else {
-        InfoRow(t("Code for your other devices"), caption = t("Enter it on them in Settings → Sync, or scan the QR code with your phone. If you lose all your devices and the code, the setup can't be recovered.")) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                app.dayiplayer.ui.components.QrImage(SyncCode.link(settings.syncCloudServer ?: CloudStore.SERVER, code), 120.dp)
-                Text(SyncCode.shown(code), modifier = Modifier.testTag("sync_cloud_code"), style = TextStyle(color = Tokens.Cyan, fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp))
-            }
-        }
+        CloudDeviceList(code, say, ::work)
         NavRow(t("Disconnect this device"), { work { graph.deviceSync.leaveCloud(delete = false) } }, tag = "sync_cloud_leave")
         var sure by remember { mutableStateOf(false) }
         var failed by remember { mutableStateOf(false) }
         NavRow(t("Delete from the server"), { if (!sure) sure = true else work { failed = !graph.deviceSync.leaveCloud(delete = true) } }, tag = "sync_cloud_delete", danger = true,
             caption = when { failed -> t("Sync failed: check the connection and the login"); sure -> t("Press OK again to delete it. Your devices keep what they have."); else -> null })
+    }
+}
+
+/** How often a page that shows a one-time code looks for the new device. */
+private const val LINK_LOOK_MS = 10_000L
+
+/** The devices that sync with [code]: adding one with a one-time code, taking one off, and the code itself. */
+@Composable
+private fun CloudDeviceList(code: String, say: (String?) -> Unit, work: (suspend () -> Unit) -> Unit) {
+    val graph = LocalGraph.current
+    val sync = graph.deviceSync
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val server = settings.syncCloudServer ?: CloudStore.SERVER
+    val link by sync.link.collectAsStateWithLifecycle()
+    val devices by sync.devices.collectAsStateWithLifecycle()
+    val add = remember { FocusRequester() }
+    var codeOpen by remember { mutableStateOf(false) }
+    // The viewer's own server, set up by an earlier version of the app.
+    var oldServer by remember { mutableStateOf(false) }
+    LaunchedEffect(code) { sync.loadDevices() }
+    // The one-time code goes away when it runs out, or when the device it was for is on the list.
+    LaunchedEffect(link) {
+        val until = link?.until ?: return@LaunchedEffect
+        val before = sync.devices.value.map { it.id }.toSet()
+        while (System.currentTimeMillis() < until) {
+            delay(LINK_LOOK_MS)
+            sync.loadDevices()
+            if (sync.devices.value.any { it.id !in before }) break
+        }
+        sync.cancelLink()
+    }
+
+    ActionButton(t("Add a device"), {
+        work {
+            say(null)
+            try { sync.offerLink() } catch (e: NoCloudLinks) { oldServer = true; codeOpen = true } catch (e: java.io.IOException) { say(resultLabel(SyncResult.FAILED.name)) }
+        }
+    }, Modifier.focusRequester(add), tag = "sync_cloud_add", primary = true)
+    if (oldServer) {
+        Caption(t("Your own server doesn't know one-time codes yet. Add devices with the permanent code below, or set up your server again to update it."))
+        OwnServer { oldServer = false }
+    }
+    link?.let { CodeRow(t("One-time code"), t("Enter it on the new device in Settings → Sync, or scan the QR code with a phone. It is good for 10 minutes and one device."), server, it.code, "sync_cloud_link") }
+
+    Heading(t("Devices"))
+    var removing by remember { mutableStateOf<String?>(null) }
+    devices.forEachIndexed { i, d ->
+        val seen = android.text.format.DateUtils.getRelativeTimeSpanString(d.seen).toString()
+        if (d.id == sync.deviceId) InfoRow(d.name, caption = t("This device"))
+        else NavRow(d.name, {
+            if (removing != d.id) removing = d.id
+            else work {
+                // The row goes away: the remote's focus moves to a place that stays.
+                if (sync.removeDevice(d.id)) { runCatching { add.requestFocus() }; removing = null; say(null) } else say(resultLabel(SyncResult.FAILED.name))
+            }
+        }, tag = "sync_cloud_device_$i", danger = removing == d.id, captionInRow = true,
+            caption = if (removing == d.id) t("Press OK again to remove it. It stops syncing and keeps what it has.") else tf("Last synced: %s", seen))
+    }
+    Caption(t("A device appears here once it has synced with this version of the app. Press OK on one to remove it."))
+
+    NavRow(t("Permanent code"), { codeOpen = !codeOpen }, tag = "sync_cloud_show")
+    if (codeOpen) CodeRow(
+        t("Permanent code"),
+        t("Keep it somewhere safe and don't share it. If you lose all your devices and the code, the setup can't be recovered."),
+        server, code, "sync_cloud_code",
+    )
+    var changing by remember { mutableStateOf(false) }
+    NavRow(t("Change the code"), {
+        if (!changing) changing = true
+        else work {
+            changing = false
+            say(if (sync.changeCode()) t("The code was changed. Add your other devices again.") else sync.lastProblem.value?.let { problemLabel(it, "cloud") } ?: resultLabel(SyncResult.FAILED.name))
+        }
+    }, tag = "sync_cloud_change", caption = if (changing) t("Press OK again to change it. Your other devices stop syncing until you add them again.") else null)
+}
+
+/** A code with its QR code. */
+@Composable
+private fun CodeRow(label: String, caption: String, server: String, code: String, tag: String) = InfoRow(label, caption = caption) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        app.dayiplayer.ui.components.QrImage(SyncCode.link(server, code), 120.dp)
+        Text(SyncCode.shown(code), modifier = Modifier.testTag(tag), style = TextStyle(color = Tokens.Cyan, fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp))
     }
 }
 

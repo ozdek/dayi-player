@@ -3,6 +3,14 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **Add a device with a one-time code.** Settings > Sync now makes a short code (and a QR code) for a new device. It works once, for 10 minutes, so you no longer have to show or type your long permanent code. The permanent code is still there if you want it.
+- **See which devices sync.** Settings > Sync lists your devices with the time each last synced. You can remove one: it stops syncing and keeps what it has. A new device shows up in the list by itself while you wait.
+- **Change the code** if somebody else got to see it or a device is lost. Your other devices then stop syncing until you add them again.
+- If you use your own sync server, set it up once more (Settings > Sync > Set up your own server) so that it knows one-time codes. What is on it stays.
+
 ## 0.9.82.5 — 2026-12-24
 
 ### Changed

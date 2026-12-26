@@ -1,4 +1,4 @@
-// Dayi Player's sync server: keeps one encrypted setup for each group of paired devices, and backups for 6 hours.
+// Dayi Player's sync server: keeps one encrypted setup for each group of paired devices, backups for 6 hours and one-time links for 10 minutes.
 //
 // A box is named by a 64-digit id and opened by a second secret; the app derives both, and the key the setup is
 // encrypted with, from the pairing code, which never comes here. What is kept is therefore unreadable here: ciphertext,
@@ -9,6 +9,9 @@
 //   DELETE /v1/box/<id>   forgets everything
 //
 //   The same three under /v1/backup/<id>, for a backup: written once (If-None-Match: *), deleted after 6 hours.
+//
+//   And under /v1/link/<id>, for the one-time code that adds a device: up to 4 KB, written once, handed out once (GET
+//   deletes it) and deleted after 10 minutes. It holds the pairing code, encrypted with a key made from the one-time code.
 //
 //   503 is "later" (a daily limit, see meter.js, or Cloudflare's own), 507 "full"; the app tries again by itself.
 //
@@ -35,12 +38,13 @@ a{display:block;background:#4dd0e1;color:#04222a;padding:14px;border-radius:12px
 const tr=navigator.language.startsWith("tr");
 const code=decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^0-9A-Z]/g,"").slice(0,${length});
 document.getElementById("t").textContent=tr?"${tr}":"${en}";
-document.getElementById("c").textContent=(code.match(/.{4}/g)||[]).join(" ");
+document.getElementById("c").textContent=(code.match(${length === 16 ? "code.length===10?/.{5}/g:/.{4}/g" : "/.{4}/g"})||[]).join(" ");
 const o=document.getElementById("o");o.textContent=tr?"Dayi Player'da aç":"Open in Dayi Player";
 o.href=${link}+code;
 </script></body></html>`;
 
 const PAGES = {
+  // A pairing code (16) or the one-time code that adds a device (10).
   "/pair": page({
     title: "Sync", length: 16, link: '"dayiplayer://sync?server="+encodeURIComponent(location.origin)+"&code="',
     tr: "Bu telefonu eşitlemek için uygulamada aç ya da kodu Ayarlar → Eşitleme bölümüne yaz.",
@@ -72,7 +76,7 @@ export default {
       const ok = !usage.some((u) => u.attention);
       return json({ ok }, ok ? 200 : 503);
     }
-    const [, kind, id] = /^\/v1\/(box|backup)\/([0-9a-f]{64})$/.exec(url.pathname) ?? [];
+    const [, kind, id] = /^\/v1\/(box|backup|link)\/([0-9a-f]{64})$/.exec(url.pathname) ?? [];
     if (!id || !["GET", "PUT", "DELETE"].includes(request.method)) return json({ error: "not found" }, 404);
     if (!/^Bearer [0-9a-f]{64}$/.test(request.headers.get("authorization") || "")) return json({ error: "no code" }, 401);
     const key = request.headers.get("cf-connecting-ip") || "unknown";
@@ -80,7 +84,7 @@ export default {
     const limiter = request.method === "PUT" && !request.headers.get("if-match") ? env.NEW_LIMITER : env.LIMITER;
     if (limiter && !(await limiter.limit({ key })).success) return json({ error: "too many requests" }, 429);
     try {
-      return await env.BOXES.get(env.BOXES.idFromName(kind === "backup" ? `backup:${id}` : id)).fetch(request);
+      return await env.BOXES.get(env.BOXES.idFromName(kind === "box" ? id : `${kind}:${id}`)).fetch(request);
     } catch (e) {
       // Cloudflare's daily limit or its storage is used up: the setup is still there.
       console.error(e);

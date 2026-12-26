@@ -84,6 +84,7 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
             }
         }
         fun forget(storeId: String) { file(storeId).delete() }
+        suspend fun move(from: String, to: String) { get(from)?.let { set(to, it) }; forget(from) }
         override suspend fun legacy(storeId: String): Pair<String?, String?> =
             graph.settings.settings.first().syncBases?.let { runCatching { JSONObject(it) }.getOrNull() }?.optJSONArray(storeId)
                 ?.let { it.optString(0).ifEmpty { null } to it.optString(1).ifEmpty { null } } ?: (null to null)
@@ -104,7 +105,70 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
 
     @Synchronized
     private fun cloud(server: String?, code: String): CloudStore = cloud?.takeIf { it.first == server to code }?.second
-        ?: CloudStore(graph.http, server ?: CloudStore.SERVER, code, known = { bases.get(it) != null }).also { cloud = (server to code) to it }
+        ?: CloudStore(graph.http, server ?: CloudStore.SERVER, code, known = { bases.get(it) != null }, me = ::me).also { cloud = (server to code) to it }
+
+    private fun file(name: String) = java.io.File(java.io.File(context.filesDir, "sync").apply { mkdirs() }, name)
+
+    /** This device's made-up number on the list of devices; a removed one gets a new one, so that a new code lets it back in. */
+    val deviceId: String
+        @Synchronized get() = file("device").let { f ->
+            f.takeIf { it.exists() }?.readText()?.takeIf { it.isNotBlank() } ?: java.util.UUID.randomUUID().toString().also(f::writeText)
+        }
+
+    private fun me(): CloudDevice {
+        val given = runCatching { android.provider.Settings.Global.getString(context.contentResolver, "device_name") }.getOrNull()
+        val model = android.os.Build.MODEL.orEmpty()
+        val maker = android.os.Build.MANUFACTURER.orEmpty().replaceFirstChar { it.uppercase() }
+        val name = given?.takeIf { it.isNotBlank() } ?: if (model.startsWith(maker, ignoreCase = true)) model else "$maker $model"
+        return CloudDevice(deviceId, name.trim().take(40), System.currentTimeMillis())
+    }
+
+    private val _devices = MutableStateFlow(emptyList<CloudDevice>())
+    /** The devices that sync with the code, this one among them, as of the last sync. */
+    val devices: StateFlow<List<CloudDevice>> = _devices
+
+    private fun cloudOf(s: AppSettings): CloudStore? = s.syncCloudCode?.let { cloud(s.syncCloudServer, it) }
+
+    /** For the list in Settings: a device may have come or gone since the last sync here. */
+    suspend fun loadDevices(): Unit = lock.withLock {
+        val store = cloudOf(graph.settings.settings.first()) ?: return
+        runCatching { store.read() }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+        _devices.value = store.devices
+    }
+
+    /** That device stops syncing the next time it would; it keeps what it has. False when the server can't be reached. */
+    suspend fun removeDevice(id: String): Boolean = lock.withLock {
+        val store = cloudOf(graph.settings.settings.first()) ?: return false
+        val ok = runCatching { store.remove(id, forGood = true) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.isSuccess
+        _devices.value = store.devices
+        ok
+    }
+
+    /** A one-time code to add a device with, and until when it is good. */
+    data class Link(val code: String, val until: Long)
+
+    private val _link = MutableStateFlow<Link?>(null)
+    val link: StateFlow<Link?> = _link
+
+    /** Makes a one-time code; the one before it stops working. Throws [NoCloudLinks] when the viewer's own server is too old. */
+    suspend fun offerLink() {
+        val s = graph.settings.settings.first()
+        val links = CloudLinks(graph.http, s.syncCloudServer ?: CloudStore.SERVER)
+        cancelLink()
+        val until = System.currentTimeMillis() + CloudLinks.KEEP_MS
+        _link.value = Link(links.offer(s.syncCloudCode ?: return), until)
+    }
+
+    suspend fun cancelLink() {
+        val old = _link.value ?: return
+        _link.value = null
+        val server = graph.settings.settings.first().syncCloudServer ?: CloudStore.SERVER
+        // Not reached: it runs out by itself.
+        if (old.until > System.currentTimeMillis()) runCatching { CloudLinks(graph.http, server).cancel(old.code) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+    }
+
+    /** The last one-time code used here and what it gave: the server hands that out only once, and joining may fail after it. */
+    private var taken: Pair<String, String>? = null
 
     /** The first device: a new code, and its setup goes to the server. */
     suspend fun startCloud(server: String?): SyncResult {
@@ -114,15 +178,25 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
         return result
     }
 
-    /** Another device's [code]: null when there is no setup for it (a mistyped code must not start one of its own). */
-    suspend fun joinCloud(server: String?, code: String): SyncResult? {
-        val store = cloud(server, code)
-        val found = runCatching { store.read() }.getOrElse { e ->
+    /** Another device's [typed] pairing or one-time code: null when there is no setup for it (a mistyped code must not start one of its own). */
+    suspend fun joinCloud(server: String?, typed: String): SyncResult? {
+        var code = typed
+        val found = runCatching {
+            if (typed.length == SyncCode.LINK_LENGTH) {
+                code = taken?.takeIf { it.first == typed }?.second ?: CloudLinks(graph.http, server ?: CloudStore.SERVER).take(typed) ?: return null
+                taken = typed to code
+            }
+            cloud(server, code).read()
+        }.getOrElse { e ->
             if (e is kotlinx.coroutines.CancellationException) throw e
             _lastProblem.value = syncProblem(e) to (e.message ?: e.javaClass.simpleName)
             return SyncResult.FAILED
         }
         if (found == null) return null
+        val store = cloud(server, code)
+        // The same setup under a new code: this device goes on from what it last synced, and needn't ask which to keep.
+        if (bases.get(store.id) == null) CloudDevices.from(found).lastOrNull { bases.get(it) != null }?.let { bases.move(it, store.id) }
+        taken = null
         graph.settings.update { it.copy(syncMode = "cloud", syncCloudCode = code, syncCloudServer = server) }
         return syncNow(store = store)
     }
@@ -130,28 +204,94 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
     /** This device stops syncing with the code; [delete]: the setup goes from the server too, for every device. False when that failed. */
     suspend fun leaveCloud(delete: Boolean): Boolean = lock.withLock {
         val s = graph.settings.settings.first()
-        val store = s.syncCloudCode?.let { cloud(s.syncCloudServer, it) } ?: return true
-        if (delete) runCatching { store.delete() }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; return false }
+        val store = cloudOf(s) ?: return true
+        cancelLink()
+        finishChange(SyncEngine(side, bases))
+        runCatching { if (delete) store.delete() else store.remove(deviceId, forGood = false) }
+            .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; if (delete) return false }
         bases.forget(store.id)
+        file(LEAVING).delete()
+        file("device").delete()
         cloud = null
+        _devices.value = emptyList()
         _lastProblem.value = null
         graph.settings.update { it.copy(syncCloudCode = null, syncLastResult = null, syncLastAt = 0) }
         true
     }
 
+    /**
+     * A new code, for when others know the old one: the setup moves to it and is deleted under the old one, so every
+     * other device needs the new code. False when it couldn't be done; nothing has changed then.
+     */
+    suspend fun changeCode(): Boolean = lock.withLock {
+        val s = graph.settings.settings.first()
+        val old = cloudOf(s) ?: return false
+        if (syncHere(old) in setOf(SyncResult.FAILED, SyncResult.CHOOSE)) return false
+        val code = SyncCode.new()
+        val new = CloudStore(graph.http, s.syncCloudServer ?: CloudStore.SERVER, code, me = ::me)
+        val ok = runCatching { new.write(CloudDevices.moved(old.read() ?: return false, old.id)) }
+            .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; _lastProblem.value = syncProblem(it) to (it.message ?: it.javaClass.simpleName) }.isSuccess
+        if (!ok) return false
+        cancelLink()
+        bases.get(old.id)?.let { bases.set(new.id, it) }
+        // From here on this device knows the new code, and which one is still to be deleted, whatever happens.
+        file(LEAVING).writeText(JSONObject().put("server", s.syncCloudServer ?: JSONObject.NULL).put("code", s.syncCloudCode).toString())
+        graph.settings.update { it.copy(syncCloudCode = code) }
+        syncHere(cloud(s.syncCloudServer, code))
+        true
+    }
+
+    /** Deletes the setup under the code [changeCode] replaced, with what other devices sent there meanwhile taken first. Tried again at every sync until it works. */
+    private suspend fun finishChange(engine: SyncEngine) {
+        val f = file(LEAVING).takeIf { it.exists() } ?: return
+        val left = runCatching { JSONObject(f.readText()) }.getOrNull()
+        // The app was closed before it took the new code: this one is still in use.
+        if (left != null && left.getString("code") != graph.settings.settings.first().syncCloudCode) {
+            val old = CloudStore(graph.http, if (left.isNull("server")) CloudStore.SERVER else left.getString("server"), left.getString("code"), known = { true })
+            var problem: Throwable? = null
+            engine.sync(old, onFailure = { problem = it })
+            // Not deleted before its changes are in: the devices that sent them would take them for deleted under the new code.
+            if (problem != null && problem !is SyncGone) return
+            if (problem == null && runCatching { old.delete() }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.isFailure) return
+            bases.forget(old.id)
+        }
+        f.delete()
+    }
+
     suspend fun syncNow(direction: SyncDirection = SyncDirection.AUTO, store: SyncStore? = null): SyncResult = lock.withLock {
-        val target = store ?: store(graph.settings.settings.first()) ?: return SyncResult.FAILED
+        syncHere(store ?: store(graph.settings.settings.first()) ?: return SyncResult.FAILED, direction)
+    }
+
+    /** With [lock] held. */
+    private suspend fun syncHere(target: SyncStore, direction: SyncDirection = SyncDirection.AUTO): SyncResult {
         _running.value = true
         try {
             var problem: Throwable? = null
-            val result = SyncEngine(side, bases).sync(target, direction, onFailure = { problem = it })
+            val engine = SyncEngine(side, bases)
+            if (target is CloudStore) finishChange(engine)
+            val result = engine.sync(target, direction, onFailure = { problem = it })
+            val ended = problem?.let(::syncProblem)?.takeIf { it == SyncProblem.GONE || it == SyncProblem.REMOVED }
+            if (target is CloudStore) {
+                if (result != SyncResult.FAILED && result != SyncResult.CHOOSE) runCatching { target.checkIn() }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+                _devices.value = target.devices
+                if (ended != null && cloudOf(graph.settings.settings.first()) === target) endCloud(ended)
+            }
             _lastProblem.value = problem?.let { syncProblem(it) to (it.message ?: it.javaClass.simpleName) }
             app.dayiplayer.data.EventLog.note("Sync", "${target.id.substringBefore(':')}: $result" + (problem?.let { " ($it)" } ?: ""))
-            graph.settings.update { it.copy(syncLastAt = System.currentTimeMillis(), syncLastResult = result.name) }
-            result
+            graph.settings.update { it.copy(syncLastAt = System.currentTimeMillis(), syncLastResult = ended?.name ?: result.name) }
+            return result
         } finally {
             _running.value = false
         }
+    }
+
+    /** The setup is gone or this device was removed: the old code is no use, and Settings asks for a new one. The base stays, for the same setup under a new code. */
+    private suspend fun endCloud(why: SyncProblem) {
+        if (why == SyncProblem.REMOVED) file("device").delete()
+        cloud = null
+        _link.value = null
+        _devices.value = emptyList()
+        graph.settings.update { it.copy(syncCloudCode = null) }
     }
 
     /**
@@ -279,6 +419,8 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
             return if (address is java.net.Inet6Address) "http://[$host]:$port" else "http://$host:$port"
         }
 
+        /** The code that [changeCode] replaced, until its setup is deleted. */
+        private const val LEAVING = "old-code.json"
         const val SERVICE_TYPE = "_dayiplayer-sync._tcp"
         private const val AFTER_CHANGE_MS = 20_000L
         private val WATCHED = arrayOf("playlist", "epg_source", "channel", "favorite", "group_pref", "custom_group", "custom_group_member", "profile", "vod_mark")

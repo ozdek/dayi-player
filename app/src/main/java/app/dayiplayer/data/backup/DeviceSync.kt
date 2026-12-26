@@ -38,15 +38,16 @@ interface SyncBases {
 enum class SyncResult { IN_SYNC, SENT, RECEIVED, MERGED, CHOOSE, FAILED }
 
 /** Why a sync failed, in words a viewer can act on (GitHub #92: "check the connection and the login" said nothing). */
-enum class SyncProblem { WRONG_CODE, UNREACHABLE, GONE, BUSY, OTHER }
+enum class SyncProblem { WRONG_CODE, UNREACHABLE, GONE, REMOVED, BUSY, OTHER }
 
-/** The setup these devices shared was deleted from the sync server: sending this one's would bring it back. */
+/** The setup these devices shared was deleted from the sync server, or moved to a new code: sending this one's would bring it back. */
 class SyncGone : java.io.IOException("The synced setup was deleted")
 
 private val BUSY = Regex("""HTTP (429|5\d\d)\b""")
 
 fun syncProblem(e: Throwable): SyncProblem = when {
     e is SyncGone -> SyncProblem.GONE
+    e is SyncRemoved -> SyncProblem.REMOVED
     e.message?.contains("HTTP 403") == true || e.message?.contains("HTTP 401") == true -> SyncProblem.WRONG_CODE
     // Full, over a daily limit (Cloudflare's own is a 429) or down for a moment: nothing here is wrong.
     BUSY.containsMatchIn(e.message.orEmpty()) -> SyncProblem.BUSY
