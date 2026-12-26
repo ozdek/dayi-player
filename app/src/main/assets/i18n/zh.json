@@ -1566,5 +1566,8 @@
 "Remove an added channel": "移除已添加的频道",
 "It only leaves Sources and stays in its playlist.": "只会从线路中移除，仍保留在其播放列表中。",
 "Added by you": "由你添加",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "选择与“%s”相同的频道，之后它会保留在线路中。"
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "选择与“%s”相同的频道，之后它会保留在线路中。",
+"Looking for your channels…": "正在查找你的频道…",
+"%s: next %s, %s": "%s：下一场 %s，%s",
+"%s: nothing in these days": "%s：这几天没有赛事"
 }

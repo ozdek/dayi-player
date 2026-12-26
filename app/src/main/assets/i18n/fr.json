@@ -1564,5 +1564,8 @@
 "Remove an added channel": "Retirer une chaîne ajoutée",
 "It only leaves Sources and stays in its playlist.": "Elle quitte seulement les Sources et reste dans sa playlist.",
 "Added by you": "Ajoutée par vous",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Choisissez la chaîne identique à « %s ». Elle reste ensuite dans les Sources."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Choisissez la chaîne identique à « %s ». Elle reste ensuite dans les Sources.",
+"Looking for your channels…": "Recherche de vos chaînes…",
+"%s: next %s, %s": "%s : prochain %s, %s",
+"%s: nothing in these days": "%s : rien ces jours-ci"
 }

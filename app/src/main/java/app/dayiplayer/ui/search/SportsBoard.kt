@@ -86,7 +86,7 @@ internal fun SportsBoardRows(
         SportsDay.entries.forEach { d -> DayTab(d, d == day, if (d == SportsDay.TODAY) Modifier.focusRequester(todayTab) else Modifier) { onDay(d) } }
     }
     when {
-        board == null -> app.dayiplayer.ui.components.SkeletonSection()
+        board == null || (board.loading && board.leagues.isEmpty()) -> app.dayiplayer.ui.components.SkeletonSection()
         board.leagues.isEmpty() -> Text(t("No games in your leagues on this day."), modifier = Modifier.testTag("sports_day_empty"), style = secondary)
     }
     if (board?.failed == true) {
@@ -155,6 +155,7 @@ internal fun noChannelText(g: BoardGame): String? = when (g.noChannel) {
         "No channel in your playlist for %s", g.game.networks.filter { app.dayiplayer.core.match.GameMatcher.networkTerms(it).isNotEmpty() }.joinToString(", "),
     )
     app.dayiplayer.data.NoChannel.NO_GUIDE -> t("Your TV guide has no programme for it at that time")
+    app.dayiplayer.data.NoChannel.LOOKING -> t("Looking for your channels…")
     null -> null
 }
 
@@ -326,7 +327,7 @@ internal fun SportsBoardByState(
     val secondary = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize)
     when {
         // Loading: two rows of placeholder cards with a shimmer, where the games will be.
-        board == null -> { app.dayiplayer.ui.components.SkeletonSection(); app.dayiplayer.ui.components.SkeletonSection() }
+        board == null || (board.loading && board.leagues.isEmpty()) -> { app.dayiplayer.ui.components.SkeletonSection(); app.dayiplayer.ui.components.SkeletonSection() }
         board.leagues.isEmpty() && (league != MY_TEAMS || board.mine.isEmpty()) -> Text(t("No games in your leagues on this day."), modifier = Modifier.testTag("sports_day_empty"), style = secondary)
     }
     if (board?.failed == true) {

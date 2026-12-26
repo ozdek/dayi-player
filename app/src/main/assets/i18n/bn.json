@@ -1561,5 +1561,8 @@
 "Remove an added channel": "যোগ করা চ্যানেল সরান",
 "It only leaves Sources and stays in its playlist.": "এটি শুধু উৎস থেকে সরবে, প্লেলিস্টে থেকে যাবে।",
 "Added by you": "আপনি যোগ করেছেন",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s”-এর মতো একই চ্যানেলটি বেছে নিন। এরপর সেটি উৎসে থেকে যাবে।"
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s”-এর মতো একই চ্যানেলটি বেছে নিন। এরপর সেটি উৎসে থেকে যাবে।",
+"Looking for your channels…": "আপনার চ্যানেল খোঁজা হচ্ছে…",
+"%s: next %s, %s": "%s: পরবর্তী %s, %s",
+"%s: nothing in these days": "%s: এই দিনগুলোতে কিছু নেই"
 }

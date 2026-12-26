@@ -1561,5 +1561,8 @@
 "Remove an added channel": "जोडलेले चॅनेल काढा",
 "It only leaves Sources and stays in its playlist.": "ते फक्त स्रोतमधून निघेल आणि त्याच्या प्लेलिस्टमध्ये राहील.",
 "Added by you": "तुम्ही जोडलेले",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” सारखेच असलेले चॅनेल निवडा. त्यानंतर ते स्रोतमध्ये राहील."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” सारखेच असलेले चॅनेल निवडा. त्यानंतर ते स्रोतमध्ये राहील.",
+"Looking for your channels…": "तुमचे चॅनेल शोधत आहे…",
+"%s: next %s, %s": "%s: पुढील %s, %s",
+"%s: nothing in these days": "%s: या दिवसांत काही नाही"
 }

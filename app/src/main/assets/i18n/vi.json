@@ -1562,5 +1562,8 @@
 "Remove an added channel": "Xóa kênh đã thêm",
 "It only leaves Sources and stays in its playlist.": "Kênh chỉ rời khỏi Nguồn và vẫn ở trong danh sách của nó.",
 "Added by you": "Bạn đã thêm",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Chọn kênh trùng với “%s”. Sau đó kênh sẽ ở lại trong Nguồn."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Chọn kênh trùng với “%s”. Sau đó kênh sẽ ở lại trong Nguồn.",
+"Looking for your channels…": "Đang tìm kênh của bạn…",
+"%s: next %s, %s": "%s: tiếp theo %s, %s",
+"%s: nothing in these days": "%s: không có gì trong những ngày này"
 }

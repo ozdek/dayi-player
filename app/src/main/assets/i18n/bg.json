@@ -1562,5 +1562,8 @@
 "Remove an added channel": "Премахване на добавен канал",
 "It only leaves Sources and stays in its playlist.": "Премахва се само от „Източници“ и остава в плейлиста си.",
 "Added by you": "Добавен от вас",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Изберете канала, който е същият като „%s“. След това той остава в „Източници“."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Изберете канала, който е същият като „%s“. След това той остава в „Източници“.",
+"Looking for your channels…": "Търсим каналите ви…",
+"%s: next %s, %s": "%s: следва %s, %s",
+"%s: nothing in these days": "%s: нищо през тези дни"
 }

@@ -1558,5 +1558,8 @@
 "Remove an added channel": "Ta bort en tillagd kanal",
 "It only leaves Sources and stays in its playlist.": "Den försvinner bara från Källor och finns kvar i sin spellista.",
 "Added by you": "Tillagd av dig",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Välj kanalen som är samma som ”%s”. Den finns sedan kvar i Källor."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Välj kanalen som är samma som ”%s”. Den finns sedan kvar i Källor.",
+"Looking for your channels…": "Letar efter dina kanaler…",
+"%s: next %s, %s": "%s: nästa %s, %s",
+"%s: nothing in these days": "%s: inget de här dagarna"
 }

@@ -79,6 +79,11 @@ class ScheduleScreenTest {
 
     /** What the scoreboard of a league has in the month or on the day asked for. */
     private fun scoreboard(path: String, dates: String): String {
+        if ("racing/f1" in path) { // the next race is months away
+            val at = today.plusDays(76).atTime(15, 0).atZone(ZoneId.systemDefault()).toInstant()
+            val race = """{"id":"9","date":"$at","name":"Test Grand Prix","competitions":[{"id":"91","date":"$at","type":{"abbreviation":"Race"},"status":{"type":{"state":"pre","shortDetail":"Scheduled"}},"competitors":[]}]}"""
+            return """{"events":[${if (at.toString().startsWith(dates)) race else ""}]}"""
+        }
         val games = when {
             "tur.1" in path -> mapOf(-1 to listOf(11), 0 to listOf(3, 13, 15), 1 to listOf(21), 3 to listOf(31, 33))
             "nba" in path -> mapOf(0 to listOf(41), 2 to listOf(43))
@@ -187,6 +192,26 @@ class ScheduleScreenTest {
         waitFor { exists("schedule_game_13") && exists("schedule_game_41") }
         shot("tablet-schedule")
     }
+
+    /** A sport between seasons (Formula 1 in winter) keeps its chip and says when it goes on, on every device. */
+    private fun aSportBetweenSeasons(device: FormFactor, name: String) {
+        runBlocking { graph.settings.update { it.copy(sportsLeagues = it.sportsLeagues.orEmpty() + "racing/f1") } }
+        show(device)
+        waitFor { exists("schedule_game_13") && exists("schedule_quiet") && says("next Test Grand Prix") }
+        shot(name)
+    }
+
+    @Test
+    fun aSportBetweenSeasonsSaysWhenItGoesOn() {
+        aSportBetweenSeasons(FormFactor.TV, "tv-schedule-quiet")
+        rule.onNodeWithTag("schedule_sport_Motorsport").performClick()
+        waitFor { !exists("schedule_game_13") && says("next Test Grand Prix") }
+        shot("tv-schedule-quiet-racing")
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun andOnAPhone() = aSportBetweenSeasons(FormFactor.PHONE, "phone-schedule-quiet")
 
     @Test
     fun withScoresOffItSaysSo() {

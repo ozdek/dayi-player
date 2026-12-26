@@ -1562,5 +1562,8 @@
 "Remove an added channel": "הסרת ערוץ שנוסף",
 "It only leaves Sources and stays in its playlist.": "הוא יוסר רק מהמקורות ויישאר ברשימה שלו.",
 "Added by you": "נוסף על ידכם",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "בחרו את הערוץ הזהה ל-“%s”. לאחר מכן הוא יישאר במקורות."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "בחרו את הערוץ הזהה ל-“%s”. לאחר מכן הוא יישאר במקורות.",
+"Looking for your channels…": "מחפש את הערוצים שלך…",
+"%s: next %s, %s": "%s: הבא %s, %s",
+"%s: nothing in these days": "%s: אין כלום בימים אלה"
 }

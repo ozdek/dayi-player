@@ -11,6 +11,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Improved
 - **Sources finds more copies of a channel.** Endings such as "(Raw)", "Full HD", "Ultra HD", "Backup", "Yedek" and "VIP" no longer hide the same channel in your other playlists. "+1" channels stay separate.
 
+### Fixed
+- **Sports and the match schedule load faster.** Games now appear league by league as they arrive, instead of all together once the slowest league has answered. A game shows at once and its channels follow.
+- **Moving around Sports with the small player open.** Right from the days and leagues now goes to the games instead of jumping between the small player and the left column. Up from the games reaches the small player, and Down goes back.
+- **Formula 1 and other sports between seasons.** A sport you follow no longer disappears from the match schedule when it has nothing these days: it stays in the list with its next event and date.
+
 ## 0.9.83.2 — 2026-12-26
 
 ### Fixed

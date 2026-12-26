@@ -1562,5 +1562,8 @@
 "Remove an added channel": "Прибрати доданий канал",
 "It only leaves Sources and stays in its playlist.": "Він зникне лише з джерел і залишиться у своєму плейлисті.",
 "Added by you": "Додано вами",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Виберіть канал, який збігається з «%s». Після цього він залишиться в джерелах."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Виберіть канал, який збігається з «%s». Після цього він залишиться в джерелах.",
+"Looking for your channels…": "Шукаємо ваші канали…",
+"%s: next %s, %s": "%s: далі %s, %s",
+"%s: nothing in these days": "%s: у ці дні нічого немає"
 }

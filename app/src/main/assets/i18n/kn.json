@@ -1561,5 +1561,8 @@
 "Remove an added channel": "ಸೇರಿಸಿದ ಚಾನಲ್ ತೆಗೆದುಹಾಕಿ",
 "It only leaves Sources and stays in its playlist.": "ಅದು ಮೂಲಗಳಿಂದ ಮಾತ್ರ ಹೋಗುತ್ತದೆ, ತನ್ನ ಪ್ಲೇಪಟ್ಟಿಯಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
 "Added by you": "ನೀವು ಸೇರಿಸಿದ್ದು",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” ಗೆ ಸಮಾನವಾದ ಚಾನಲ್ ಆರಿಸಿ. ನಂತರ ಅದು ಮೂಲಗಳಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” ಗೆ ಸಮಾನವಾದ ಚಾನಲ್ ಆರಿಸಿ. ನಂತರ ಅದು ಮೂಲಗಳಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
+"Looking for your channels…": "ನಿಮ್ಮ ಚಾನಲ್‌ಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+"%s: next %s, %s": "%s: ಮುಂದಿನದು %s, %s",
+"%s: nothing in these days": "%s: ಈ ದಿನಗಳಲ್ಲಿ ಏನೂ ಇಲ್ಲ"
 }

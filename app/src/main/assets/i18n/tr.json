@@ -1652,5 +1652,8 @@
 "Remove an added channel": "Eklenen kanalı kaldır",
 "It only leaves Sources and stays in its playlist.": "Yalnızca Kaynaklar'dan çıkar, kendi listesinde kalır.",
 "Added by you": "Sen ekledin",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” ile aynı olan kanalı seç. Bundan sonra Kaynaklar'da kalır."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” ile aynı olan kanalı seç. Bundan sonra Kaynaklar'da kalır.",
+"Looking for your channels…": "Kanalların aranıyor…",
+"%s: next %s, %s": "%s: sıradaki %s, %s",
+"%s: nothing in these days": "%s: bu günlerde bir şey yok"
 }

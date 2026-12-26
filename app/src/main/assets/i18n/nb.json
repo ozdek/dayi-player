@@ -1557,5 +1557,8 @@
 "Remove an added channel": "Fjern en kanal du har lagt til",
 "It only leaves Sources and stays in its playlist.": "Den forsvinner bare fra Kilder og blir i spillelisten sin.",
 "Added by you": "Lagt til av deg",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Velg kanalen som er den samme som «%s». Den blir deretter i Kilder."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Velg kanalen som er den samme som «%s». Den blir deretter i Kilder.",
+"Looking for your channels…": "Leter etter kanalene dine…",
+"%s: next %s, %s": "%s: neste %s, %s",
+"%s: nothing in these days": "%s: ingenting disse dagene"
 }

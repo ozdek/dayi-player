@@ -1561,5 +1561,8 @@
 "Remove an added channel": "Ukloni dodani kanal",
 "It only leaves Sources and stays in its playlist.": "Nestaje samo iz Izvora i ostaje na svojem popisu.",
 "Added by you": "Dodali ste vi",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Odaberite kanal koji je isti kao „%s”. Nakon toga ostaje u Izvorima."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Odaberite kanal koji je isti kao „%s”. Nakon toga ostaje u Izvorima.",
+"Looking for your channels…": "Traženje vaših kanala…",
+"%s: next %s, %s": "%s: sljedeće %s, %s",
+"%s: nothing in these days": "%s: ništa u ovim danima"
 }

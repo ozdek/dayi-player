@@ -1562,5 +1562,8 @@
 "Remove an added channel": "დამატებული არხის წაშლა",
 "It only leaves Sources and stays in its playlist.": "ის მხოლოდ წყაროებიდან წაიშლება და თავის სიაში დარჩება.",
 "Added by you": "თქვენ დაამატეთ",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "აირჩიეთ არხი, რომელიც იგივეა, რაც „%s“. შემდეგ ის წყაროებში დარჩება."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "აირჩიეთ არხი, რომელიც იგივეა, რაც „%s“. შემდეგ ის წყაროებში დარჩება.",
+"Looking for your channels…": "თქვენი არხების ძიება…",
+"%s: next %s, %s": "%s: შემდეგი %s, %s",
+"%s: nothing in these days": "%s: ამ დღეებში არაფერია"
 }

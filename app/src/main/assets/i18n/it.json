@@ -1563,5 +1563,8 @@
 "Remove an added channel": "Rimuovi un canale aggiunto",
 "It only leaves Sources and stays in its playlist.": "Esce solo da Fonti e resta nella sua playlist.",
 "Added by you": "Aggiunto da te",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Scegli il canale uguale a “%s”. Poi resta in Fonti."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Scegli il canale uguale a “%s”. Poi resta in Fonti.",
+"Looking for your channels…": "Ricerca dei tuoi canali…",
+"%s: next %s, %s": "%s: prossimo %s, %s",
+"%s: nothing in these days": "%s: niente in questi giorni"
 }

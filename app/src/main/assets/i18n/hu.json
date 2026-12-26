@@ -1562,5 +1562,8 @@
 "Remove an added channel": "Hozzáadott csatorna eltávolítása",
 "It only leaves Sources and stays in its playlist.": "Csak a Források közül kerül ki, a saját listájában megmarad.",
 "Added by you": "Te adtad hozzá",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Válaszd ki azt a csatornát, amelyik azonos ezzel: „%s”. Ezután a Források között marad."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Válaszd ki azt a csatornát, amelyik azonos ezzel: „%s”. Ezután a Források között marad.",
+"Looking for your channels…": "Csatornák keresése…",
+"%s: next %s, %s": "%s: következő %s, %s",
+"%s: nothing in these days": "%s: ezeken a napokon semmi"
 }

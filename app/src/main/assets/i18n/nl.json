@@ -1562,5 +1562,8 @@
 "Remove an added channel": "Toegevoegde zender verwijderen",
 "It only leaves Sources and stays in its playlist.": "Hij verdwijnt alleen uit Bronnen en blijft in zijn afspeellijst.",
 "Added by you": "Door jou toegevoegd",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Kies de zender die dezelfde is als “%s”. Die blijft daarna in Bronnen."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Kies de zender die dezelfde is als “%s”. Die blijft daarna in Bronnen.",
+"Looking for your channels…": "Je zenders worden gezocht…",
+"%s: next %s, %s": "%s: volgende %s, %s",
+"%s: nothing in these days": "%s: niets in deze dagen"
 }

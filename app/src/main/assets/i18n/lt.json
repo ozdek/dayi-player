@@ -1561,5 +1561,8 @@
 "Remove an added channel": "Pašalinti pridėtą kanalą",
 "It only leaves Sources and stays in its playlist.": "Jis dings tik iš Šaltinių ir liks savo sąraše.",
 "Added by you": "Pridėjote jūs",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Pasirinkite kanalą, kuris yra tas pats kaip „%s“. Tada jis liks Šaltiniuose."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Pasirinkite kanalą, kuris yra tas pats kaip „%s“. Tada jis liks Šaltiniuose.",
+"Looking for your channels…": "Ieškoma jūsų kanalų…",
+"%s: next %s, %s": "%s: kitas %s, %s",
+"%s: nothing in these days": "%s: šiomis dienomis nieko nėra"
 }

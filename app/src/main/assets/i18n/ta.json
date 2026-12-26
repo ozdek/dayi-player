@@ -1561,5 +1561,8 @@
 "Remove an added channel": "சேர்த்த சேனலை அகற்று",
 "It only leaves Sources and stays in its playlist.": "இது மூலங்களிலிருந்து மட்டும் நீங்கும், அதன் பட்டியலில் இருக்கும்.",
 "Added by you": "நீங்கள் சேர்த்தது",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” போன்ற அதே சேனலைத் தேர்ந்தெடுக்கவும். பின்னர் அது மூலங்களில் இருக்கும்."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” போன்ற அதே சேனலைத் தேர்ந்தெடுக்கவும். பின்னர் அது மூலங்களில் இருக்கும்.",
+"Looking for your channels…": "உங்கள் சேனல்கள் தேடப்படுகின்றன…",
+"%s: next %s, %s": "%s: அடுத்தது %s, %s",
+"%s: nothing in these days": "%s: இந்த நாட்களில் எதுவும் இல்லை"
 }

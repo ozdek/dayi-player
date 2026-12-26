@@ -1561,5 +1561,8 @@
 "Remove an added channel": "Poista lisätty kanava",
 "It only leaves Sources and stays in its playlist.": "Se poistuu vain Lähteistä ja pysyy soittolistassaan.",
 "Added by you": "Lisäämäsi",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Valitse kanava, joka on sama kuin ”%s”. Se pysyy sen jälkeen Lähteissä."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Valitse kanava, joka on sama kuin ”%s”. Se pysyy sen jälkeen Lähteissä.",
+"Looking for your channels…": "Etsitään kanaviasi…",
+"%s: next %s, %s": "%s: seuraavaksi %s, %s",
+"%s: nothing in these days": "%s: ei mitään näinä päivinä"
 }

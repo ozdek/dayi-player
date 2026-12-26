@@ -29,18 +29,20 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
@@ -62,7 +64,7 @@ enum class SportsDay(val offset: Int, override val english: String) : Labelled {
 enum class Why { PICKED, GUIDE, NAMED, TEAM, NETWORK }
 
 /** Why a game has no channel: no guide programme for it then, only channels the viewer hid, no channel for its broadcasters. */
-enum class NoChannel { NO_GUIDE, HIDDEN, NO_BROADCASTER }
+enum class NoChannel { NO_GUIDE, HIDDEN, NO_BROADCASTER, LOOKING }
 
 /** A channel for a game, SHOWING IT ([Seen.SURE]) or MAYBE, the guide programme that says so (none for a channel's own name), and [why]. */
 data class GameChannel(val channel: ChannelEntity, val seen: Seen, val programme: ProgrammeEntity?, val why: Why = Why.GUIDE, val network: String? = null)
@@ -84,13 +86,23 @@ data class SportsBoard(
     val mine: List<BoardGame>, val leagues: List<Pair<League, List<BoardGame>>>, val failed: Boolean, val seenProgrammes: Set<Long>,
     /** Why, when [failed]. */
     val problem: Throwable? = null,
+    /** Some leagues are still being asked ([SportsScores.boards]): more games may come. */
+    val loading: Boolean = false,
 )
 
 /** One day of the schedule page ([offset] days from today); [loaded] false while some of its leagues are still being asked. */
 data class ScheduleDay(val offset: Int, val dayMs: Long, val leagues: List<Pair<League, List<BoardGame>>>, val loaded: Boolean)
 
+/** A race series, fight cards or a tournament with nothing on in the schedule's days; [next] null until known, or when none is planned. */
+data class QuietLeague(val league: League, val next: Game?)
+
 /** The schedule page: yesterday to six days ahead. [failed]: something couldn't be updated and shows what it had. */
-data class SportsSchedule(val days: List<ScheduleDay>, val failed: Boolean, val problem: Throwable? = null)
+data class SportsSchedule(
+    val days: List<ScheduleDay>, val failed: Boolean, val problem: Throwable? = null,
+    /** The leagues picked, with games or not. */
+    val picked: List<League> = emptyList(),
+    val quiet: List<QuietLeague> = emptyList(),
+)
 
 data class FollowedTeam(val league: String, val teamId: String, val name: String) {
     /** As [AppSettings.sportsTeams] keeps it. */
@@ -138,7 +150,7 @@ class SportsScores(
     /** By "league|yyyyMMdd". */
     private val fetched = ConcurrentHashMap<String, Fetched>()
     /** By "gameId|state", for [matchedFor] (playlist, guide version). */
-    private val matched = HashMap<String, Matched>()
+    private val matched = ConcurrentHashMap<String, Matched>()
     /** Each league's teams, once read or asked for. */
     private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
     /** Each league's table, kept 15 minutes. */
@@ -146,23 +158,46 @@ class SportsScores(
 
     /** By league: why its teams couldn't be had the last time. */
     private val teamErrors = ConcurrentHashMap<String, Throwable>()
-    private var matchedFor: List<Any>? = null
-    // One board at a time, so two refreshes never ask for the same days.
+    @Volatile private var matchedFor: List<Any>? = null
+    // One look through the guide at a time. Never held while ESPN is asked: a screen would wait for another's requests.
     private val lock = Mutex()
+    /** By "league|date": held while it is asked, so two screens never ask for the same one. */
+    private val asking = ConcurrentHashMap<String, Mutex>()
 
     /** The board for [day], or null while scores are off (then nothing is asked). Without [playlistId] no channels are looked up. */
     suspend fun board(playlistId: Long?, day: SportsDay): SportsBoard? = withContext(Dispatchers.IO) {
         val s = settings.settings.first()
         if (!s.sportsScores) return@withContext null
-        // Settings → Sports → the playlist to look in, while it is there and on.
-        val pid = playlistId?.let { s.sports.playlistId?.takeIf { id -> db.playlists().get(id)?.enabled == true } ?: it }
-        lock.withLock { build(s, pid, day) }
+        val now = clock()
+        refresh(boardKeys(s, day, now), now)
+        build(s, playlistToLookIn(s, playlistId), day, now, loading = false, look = true)
     }
+
+    /**
+     * [board] as it comes in: the games known already at once, then those of each league as it answers, and only then their
+     * channels (a big guide takes seconds to look through). Null while scores are off.
+     */
+    fun boards(playlistId: Long?, day: SportsDay): Flow<SportsBoard?> = flow {
+        val s = settings.settings.first()
+        if (!s.sportsScores) {
+            emit(null)
+            return@flow
+        }
+        val pid = playlistToLookIn(s, playlistId)
+        val now = clock()
+        refreshing(boardKeys(s, day, now), now) { asked -> emit(build(s, pid, day, now, loading = !asked, look = false)) }
+        if (pid != null) emit(build(s, pid, day, now, loading = false, look = true))
+    }.flowOn(Dispatchers.IO)
+
+    /** Settings → Sports → the playlist to look in, while it is there and on; else [playlistId]. */
+    private suspend fun playlistToLookIn(s: AppSettings, playlistId: Long?): Long? =
+        playlistId?.let { s.sports.playlistId?.takeIf { id -> db.playlists().get(id)?.enabled == true } ?: it }
 
     /**
      * The picked leagues' games (of another competition a followed team plays in, only the team's), yesterday to six days
      * ahead, told as they come in: today first. Null while scores are off. [again]: ask ESPN even for what is still fresh.
-     * Football is asked a month at a time (a month is small), the others a day at a time (an NBA month is several MB).
+     * Football, races, fights and golf are asked a month at a time (a month is small), the others a day at a time (an NBA
+     * month is several MB).
      */
     fun schedule(playlistId: Long?, again: Boolean = false): Flow<SportsSchedule?> = flow {
         val s = settings.settings.first()
@@ -170,7 +205,7 @@ class SportsScores(
             emit(null)
             return@flow
         }
-        val pid = playlistId?.let { s.sports.playlistId?.takeIf { id -> db.playlists().get(id)?.enabled == true } ?: it }
+        val pid = playlistToLookIn(s, playlistId)
         val now = clock()
         val tz = zone()
         val picked = orderedLeagues(s, country())
@@ -180,7 +215,7 @@ class SportsScores(
         val starts = (SCHEDULE_DAYS.first..SCHEDULE_DAYS.last + 1).map { midnight(now, tz, it) }
         val dates = SCHEDULE_DAYS.indices().associateWith { EspnDays.covering(starts[it], starts[it + 1]) }
         fun keys(league: String, days: List<String>) =
-            days.map { "$league|" + if (league.startsWith("soccer/")) it.take(6) else it }.distinct()
+            days.map { "$league|" + if (league.substringBefore('/') in BY_MONTH) it.take(6) else it }.distinct()
         // Today, then what is coming, then yesterday.
         val order = dates.keys.sortedBy { (it + SCHEDULE_DAYS.first).let { offset -> if (offset < 0) Int.MAX_VALUE else offset } }
         val all = order.flatMap { i -> leagues.flatMap { keys(it.id, dates.getValue(i)) } }.distinct()
@@ -192,7 +227,7 @@ class SportsScores(
         fun followedIn(g: Game) = listOfNotNull(g.home?.id, g.away?.id).filterTo(LinkedHashSet()) { (Leagues.family(g.league) to it) in followedIds }
         val allDates = dates.values.flatten().distinct()
 
-        suspend fun snapshot(finished: Boolean): SportsSchedule = lock.withLock {
+        suspend fun snapshot(finished: Boolean, look: Boolean = false): SportsSchedule {
             val byLeague = leagues.map { l ->
                 l to keys(l.id, allDates).mapNotNull { fetched[it] }.sortedByDescending { it.atMs }.flatMap { it.games }.distinctBy { it.id }
                     .filter { l.id in pickedIds || followedIn(it).isNotEmpty() }
@@ -208,10 +243,10 @@ class SportsScores(
                 )
             }
             val shown = days.flatMap { d -> d.second.flatMap { it.second } }.distinctBy { it.id }
-            val channels = pid?.let { match(it, shown.filter { g -> matchable(g, now) }, now, s) }.orEmpty()
+            val channels = pid?.let { channels(it, shown.filter { g -> matchable(g, now) }, now, s, look) }.orEmpty()
             val picks = HashMap<String, List<GameChannel>>()
             if (pid != null) for (g in shown) if (g.state != GameState.POST) withPick(s, g, channels[g.id]?.channels.orEmpty())?.let { picks[g.id] = it }
-            SportsSchedule(
+            return SportsSchedule(
                 days.mapIndexed { i, (offset, rows, loaded) ->
                     ScheduleDay(
                         offset, starts[i] + 12 * HOUR,
@@ -227,29 +262,38 @@ class SportsScores(
                 },
                 failed = all.any { fetched[it]?.error != null },
                 problem = all.firstNotNullOfOrNull { fetched[it]?.error },
+                picked = picked,
+                quiet = if (!finished) emptyList() else picked.filter { l -> l.event && days.none { d -> d.second.any { it.first.id == l.id } } }
+                    .map { QuietLeague(it, next(it.id, starts.last(), tz)) },
             )
         }
 
-        emit(snapshot(false))
-        for (batch in all.chunked(8)) {
-            lock.withLock { refresh(batch, now) }
-            emit(snapshot(false))
-            // Unreachable (offline, blocked): the rest would each wait for their timeout too.
-            if (batch.any { fetched[it]?.error is IOException }) break
+        refreshing(all, now) { asked -> emit(snapshot(asked)) }
+        // A season that is over (or not begun): when does it go on? This year's list first, then next year's.
+        for (y in years(starts.last(), tz)) {
+            val without = snapshot(true).quiet.filter { it.next == null }.map { "${it.league.id}|$y" }
+            if (without.isEmpty()) break
+            refresh(without, now)
         }
         emit(snapshot(true))
+        if (pid != null) emit(snapshot(true, look = true))
     }.flowOn(Dispatchers.IO)
+
+    /** [league]'s first event from [from] on, of those already asked for by the year. */
+    private fun next(league: String, from: Long, tz: TimeZone): Game? =
+        years(from, tz).flatMap { fetched["$league|$it"]?.games.orEmpty() }.filter { it.startMs >= from }.minByOrNull { it.startMs }
+
+    /** The year of [ms] and the one after it, as ESPN takes them. */
+    private fun years(ms: Long, tz: TimeZone): List<String> =
+        Calendar.getInstance(tz).run { timeInMillis = ms; get(Calendar.YEAR) }.let { listOf("$it", "${it + 1}") }
 
     /** [g] with its channels looked up: the schedule does that by itself only for games within two days. */
     suspend fun withChannels(playlistId: Long?, g: BoardGame): BoardGame = withContext(Dispatchers.IO) {
         val s = settings.settings.first()
         if (playlistId == null || !s.sportsScores) return@withContext g
-        val pid = s.sports.playlistId?.takeIf { db.playlists().get(it)?.enabled == true } ?: playlistId
-        lock.withLock {
-            val found = match(pid, listOf(g.game), clock(), s)[g.game.id]
-            val list = withPick(s, g.game, found?.channels.orEmpty()) ?: found?.channels.orEmpty()
-            g.copy(channels = list, noChannel = found?.none?.takeIf { list.isEmpty() })
-        }
+        val found = channels(playlistToLookIn(s, playlistId)!!, listOf(g.game), clock(), s, look = true)[g.game.id]
+        val list = withPick(s, g.game, found?.channels.orEmpty()) ?: found?.channels.orEmpty()
+        g.copy(channels = list, noChannel = found?.none?.takeIf { list.isEmpty() })
     }
 
     private fun midnight(now: Long, tz: TimeZone, days: Int) = Calendar.getInstance(tz).run {
@@ -394,16 +438,23 @@ class SportsScores(
         settings.update { it.copy(sports = it.sports.copy(picks = SportsPicks.remember(it.sports.picks, game, teamId, channel, clock()))) }
     }
 
-    private suspend fun build(s: AppSettings, playlistId: Long?, day: SportsDay): SportsBoard {
-        val now = clock()
+    /** What [day]'s board asks for: the leagues picked, then the followed teams' from yesterday to tomorrow. */
+    private fun boardKeys(s: AppSettings, day: SportsDay, now: Long): List<String> {
+        val tz = zone()
+        val dayDates = EspnDays.covering(midnight(now, tz, day.offset), midnight(now, tz, day.offset + 1))
+        val allDates = EspnDays.covering(midnight(now, tz, -1), midnight(now, tz, 2))
+        return (orderedLeagues(s, country()).flatMap { l -> dayDates.map { "${l.id}|$it" } } + followLeagues(followed(s)).flatMap { l -> allDates.map { "$l|$it" } }).distinct()
+    }
+
+    /** The board from what ESPN has answered so far. Without [look], only the channels already found are shown. */
+    private suspend fun build(s: AppSettings, playlistId: Long?, day: SportsDay, now: Long, loading: Boolean, look: Boolean): SportsBoard {
         val tz = zone()
         val picked = orderedLeagues(s, country())
         val follows = followed(s)
         val dayDates = EspnDays.covering(midnight(now, tz, day.offset), midnight(now, tz, day.offset + 1))
         val allDates = EspnDays.covering(midnight(now, tz, -1), midnight(now, tz, 2)) // My teams: yesterday to tomorrow
         val followLeagues = followLeagues(follows)
-        val keys = (picked.flatMap { l -> dayDates.map { "${l.id}|$it" } } + followLeagues.flatMap { l -> allDates.map { "$l|$it" } }).distinct()
-        val failed = refresh(keys, now)
+        val keys = boardKeys(s, day, now)
 
         val local = SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = tz }
         val days = SportsDay.entries.associateWith { local.format(Date(midnight(now, tz, it.offset))) }
@@ -424,7 +475,7 @@ class SportsScores(
             .sortedBy { (_, games) -> games.none { it.state == GameState.LIVE } }
 
         val toMatch = (mine + rows.flatMap { it.second }).distinctBy { it.id }.filter { matchable(it, now) }
-        val channels = playlistId?.let { match(it, toMatch, now, s) }.orEmpty()
+        val channels = playlistId?.let { channels(it, toMatch, now, s, look) }.orEmpty()
         val withPicks = HashMap<String, List<GameChannel>>()
         if (playlistId != null) for (g in (mine + rows.flatMap { it.second }).distinctBy { it.id }) {
             if (g.state != GameState.POST) withPick(s, g, channels[g.id]?.channels.orEmpty())?.let { withPicks[g.id] = it }
@@ -437,9 +488,10 @@ class SportsScores(
         return SportsBoard(
             mine = mine.map(::card),
             leagues = rows.map { (l, games) -> l to games.map(::card) },
-            failed = failed,
+            failed = keys.any { fetched[it].let { f -> if (f == null) !loading else !f.ok } },
             problem = keys.firstNotNullOfOrNull { fetched[it]?.error },
             seenProgrammes = channels.values.flatMap { it.channels }.filter { it.seen == Seen.SURE }.mapNotNullTo(HashSet()) { it.programme?.id },
+            loading = loading,
         )
     }
 
@@ -451,17 +503,53 @@ class SportsScores(
         return listOf(chosen.copy(why = Why.PICKED)) + list.filter { it.channel.id != chosen.channel.id }
     }
 
-    /** Asks for the stale ones of [keys] ("league|yyyyMMdd"), 4 at a time. True when one of [keys] couldn't be updated. */
-    private suspend fun refresh(keys: List<String>, now: Long): Boolean {
-        val today = EspnDays.covering(now, now + 1).first()
-        val stale = keys.filter { k -> fetched[k].let { it == null || now - it.atMs >= ttl(it, k.substringAfter('|'), today, now) } }
-        for (batch in stale.chunked(4)) {
-            val results = coroutineScope { batch.map { k -> async { k to runCatching { fetch(k, now) } } }.awaitAll() }
-            for ((k, r) in results) fetched[k] = Fetched(now, r.getOrNull() ?: fetched[k]?.games.orEmpty(), r.exceptionOrNull())
-            // Unreachable (offline, blocked): the rest would each wait for their timeout too.
-            if (results.any { it.second.exceptionOrNull() is IOException }) break
+    /**
+     * [refresh], calling [tell] with what is there at once, about three times a second while answers come in, and with true
+     * once all have.
+     */
+    private suspend fun refreshing(keys: List<String>, now: Long, tell: suspend (asked: Boolean) -> Unit) {
+        val answers = AtomicInteger()
+        coroutineScope {
+            val job = launch(Dispatchers.IO) { refresh(keys, now) { answers.incrementAndGet() } }
+            // What is still fresh takes no time: then it is told once, whole.
+            if (withTimeoutOrNull(50) { job.join() } == null) {
+                var told = -1
+                do {
+                    val n = answers.get()
+                    if (n != told) tell(false)
+                    told = n
+                } while (withTimeoutOrNull(300) { job.join() } == null)
+            }
         }
-        return keys.any { fetched[it]?.ok != true }
+        tell(true)
+    }
+
+    /**
+     * Asks for the stale ones of [keys] ("league|date", a date as short as its year), in order, [AT_ONCE] at a time: a slow
+     * league holds up only itself. [answered] after each.
+     */
+    private suspend fun refresh(keys: List<String>, now: Long, answered: () -> Unit = {}) {
+        val today = EspnDays.covering(now, now + 1).first()
+        fun stale(k: String) = fetched[k].let { it == null || now - it.atMs >= ttl(it, k.substringAfter('|'), today, now) }
+        val todo = ConcurrentLinkedQueue(keys.filter(::stale))
+        // Unreachable (offline, blocked): the rest would each wait for their timeout too. One lost connection isn't that.
+        val lost = AtomicInteger()
+        coroutineScope {
+            repeat(minOf(AT_ONCE, todo.size)) {
+                launch {
+                    while (lost.get() < LOST) {
+                        val k = todo.poll() ?: break
+                        asking.getOrPut(k) { Mutex() }.withLock {
+                            if (!stale(k)) return@withLock // another screen just asked
+                            val r = runCatching { fetch(k, now) }
+                            r.exceptionOrNull().let { e -> if (e == null) lost.set(0) else if (e is IOException) lost.incrementAndGet() }
+                            fetched[k] = Fetched(now, r.getOrNull() ?: fetched[k]?.games.orEmpty(), r.exceptionOrNull())
+                        }
+                        answered()
+                    }
+                }
+            }
+        }
     }
 
     /**
@@ -470,6 +558,7 @@ class SportsScores(
      */
     private fun ttl(f: Fetched, date: String, today: String, now: Long): Long = when {
         !f.ok -> MIN
+        date.length == 4 -> 6 * HOUR
         f.games.any { (it.state == GameState.LIVE && !it.allDay) || (it.state == GameState.PRE && it.timeValid && it.startMs - now <= 15 * MIN) } -> MIN
         date < today.take(date.length) -> 6 * HOUR
         else -> 15 * MIN
@@ -488,16 +577,26 @@ class SportsScores(
         }
     }
 
+    /** [match]; without [look], what it found before (a game it hasn't looked for yet: [NoChannel.LOOKING]). */
+    private suspend fun channels(playlistId: Long, games: List<Game>, now: Long, s: AppSettings, look: Boolean): Map<String, Matched> {
+        if (look) return lock.withLock { match(playlistId, games, now, s) }
+        val same = matchedFor == matchKey(playlistId, s)
+        return games.associate { g ->
+            g.id to ((if (same) matched["${g.id}|${g.state}"] ?: matched["${g.id}|${GameState.PRE}"] else null) ?: Matched(now, emptyList(), NoChannel.LOOKING))
+        }
+    }
+
+    private suspend fun matchKey(playlistId: Long, s: AppSettings): List<Any> = listOf(playlistId, guideVersion(), s.sportsBestQuality, s.sports.countries)
+
     /** The channels for each of [games] (by id): kept 10 minutes per game and state, while the playlist, guide and order stay the same. */
     private suspend fun match(playlistId: Long, games: List<Game>, now: Long, s: AppSettings): Map<String, Matched> {
-        val version = guideVersion()
-        val key = listOf(playlistId, version, s.sportsBestQuality, s.sports.countries)
+        val key = matchKey(playlistId, s)
         if (matchedFor != key) {
             matched.clear()
             matchedFor = key
         }
         matched.values.removeAll { now - it.atMs >= 10 * MIN }
-        val todo = games.filter { "${it.id}|${it.state}" !in matched }
+        val todo = games.filter { !matched.containsKey("${it.id}|${it.state}") }
         if (todo.isNotEmpty()) {
             val found = channelsFor(playlistId, todo, now, s)
             for (g in todo) matched["${g.id}|${g.state}"] = found[g.id] ?: Matched(now, emptyList(), null)
@@ -631,6 +730,12 @@ class SportsScores(
         /** The schedule page's days, from today. */
         private val SCHEDULE_DAYS = -1..6
         private fun IntRange.indices() = 0 until count()
+        /** Sports whose months are small. Not tennis: a month in summer is 3 MB. */
+        private val BY_MONTH = setOf("soccer", "racing", "mma", "golf")
+        /** Requests at a time. */
+        private const val AT_ONCE = 6
+        /** So many lost in a row: ESPN can't be reached. */
+        private const val LOST = 3
         private const val MIN = 60_000L
         private const val HOUR = 3_600_000L
         /** Live, then coming up, then finished; each by start. */

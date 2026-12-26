@@ -1556,5 +1556,8 @@
 "Remove an added channel": "Elimină un canal adăugat",
 "It only leaves Sources and stays in its playlist.": "Dispare doar din Surse și rămâne în lista lui.",
 "Added by you": "Adăugat de tine",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "Alege canalul care este același cu „%s”. Apoi rămâne în Surse."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Alege canalul care este același cu „%s”. Apoi rămâne în Surse.",
+"Looking for your channels…": "Se caută canalele tale…",
+"%s: next %s, %s": "%s: urmează %s, %s",
+"%s: nothing in these days": "%s: nimic în aceste zile"
 }

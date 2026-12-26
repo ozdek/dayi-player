@@ -1561,5 +1561,8 @@
 "Remove an added channel": "జోడించిన ఛానెల్‌ను తీసివేయి",
 "It only leaves Sources and stays in its playlist.": "ఇది మూలాల నుండి మాత్రమే తొలగుతుంది, దాని ప్లేజాబితాలో ఉంటుంది.",
 "Added by you": "మీరు జోడించారు",
-"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” లాంటి అదే ఛానెల్‌ను ఎంచుకోండి. తర్వాత అది మూలాల్లో ఉంటుంది."
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” లాంటి అదే ఛానెల్‌ను ఎంచుకోండి. తర్వాత అది మూలాల్లో ఉంటుంది.",
+"Looking for your channels…": "మీ ఛానెల్‌ల కోసం వెతుకుతోంది…",
+"%s: next %s, %s": "%s: తదుపరి %s, %s",
+"%s: nothing in these days": "%s: ఈ రోజుల్లో ఏమీ లేదు"
 }
