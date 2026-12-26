@@ -1580,5 +1580,6 @@
 "OK: watch": "OK: مشاهدة",
 "OK: full screen": "OK: ملء الشاشة",
 "A new one-page design, a page for every game, and faster loading.": "تصميم جديد من صفحة واحدة، وصفحة لكل مباراة، وتحميل أسرع.",
-"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "اسم مختلف في قائمة أخرى؟ اربط القناة مرة واحدة عبر إضافة قناة في المصادر."
+"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "اسم مختلف في قائمة أخرى؟ اربط القناة مرة واحدة عبر إضافة قناة في المصادر.",
+"Back from a game now returns to Sports, not to the channel list.": "الرجوع من المباراة يعيدك الآن إلى قسم الرياضة، لا إلى قائمة القنوات."
 }

@@ -1575,5 +1575,6 @@
 "OK: watch": "OK: Regarder",
 "OK: full screen": "OK: Plein écran",
 "A new one-page design, a page for every game, and faster loading.": "Nouvelle présentation sur une page, une page par match et un chargement plus rapide.",
-"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Un autre nom dans une autre playlist ? Reliez la chaîne une fois avec « Ajouter une chaîne » dans Sources."
+"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Un autre nom dans une autre playlist ? Reliez la chaîne une fois avec « Ajouter une chaîne » dans Sources.",
+"Back from a game now returns to Sports, not to the channel list.": "Le retour depuis un match ramène désormais à Sports, et non à la liste des chaînes."
 }

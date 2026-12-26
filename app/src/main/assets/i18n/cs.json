@@ -1572,5 +1572,6 @@
 "OK: watch": "OK: Sledovat",
 "OK: full screen": "OK: Celá obrazovka",
 "A new one-page design, a page for every game, and faster loading.": "Nový vzhled na jedné stránce, stránka pro každý zápas a rychlejší načítání.",
-"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "V jiném playlistu jiný název? Propojte kanál jednou přes „Přidat kanál“ ve Zdrojích."
+"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "V jiném playlistu jiný název? Propojte kanál jednou přes „Přidat kanál“ ve Zdrojích.",
+"Back from a game now returns to Sports, not to the channel list.": "Zpět ze zápasu se nyní vrací do Sportu, ne na seznam kanálů."
 }

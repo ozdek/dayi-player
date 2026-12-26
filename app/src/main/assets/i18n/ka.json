@@ -1573,5 +1573,6 @@
 "OK: watch": "OK: ყურება",
 "OK: full screen": "OK: სრული ეკრანი",
 "A new one-page design, a page for every game, and faster loading.": "ახალი ერთგვერდიანი დიზაინი, გვერდი ყველა მატჩისთვის და სწრაფი ჩატვირთვა.",
-"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "სხვა სიაში სხვა სახელი აქვს? დააკავშირეთ არხი ერთხელ: არხის დამატება (წყაროები)."
+"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "სხვა სიაში სხვა სახელი აქვს? დააკავშირეთ არხი ერთხელ: არხის დამატება (წყაროები).",
+"Back from a game now returns to Sports, not to the channel list.": "მატჩიდან უკან დაბრუნება ახლა სპორტში გაბრუნებთ და არა არხების სიაში."
 }
