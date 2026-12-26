@@ -20,7 +20,6 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
-import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import kotlinx.coroutines.launch
@@ -96,7 +95,7 @@ internal fun GameDialogs(actions: GameActions, current: ChannelEntity?, hidden: 
     val scope = rememberCoroutineScope()
     fun closeChoice() {
         state.choosing = null
-        if (state.detailsFor != null) scope.launch { focusSoon(state.pageFocus) } else actions.refocus()
+        if (state.detailsFor != null) scope.launch { focusFirst(state.pageFocus) } else actions.refocus()
     }
     fun closeMenu() {
         state.menu = null

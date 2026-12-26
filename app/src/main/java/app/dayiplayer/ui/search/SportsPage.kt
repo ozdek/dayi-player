@@ -82,7 +82,6 @@ import app.dayiplayer.ui.components.usesBottomSheets
 import app.dayiplayer.ui.library.Chip
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
-import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.pageBackground
@@ -206,7 +205,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     val covered = gameState.detailsFor != null
     val dialog = gameState.choosing != null || gameState.menu != null || covered || choosing != null || teams.open
 
-    fun refocus() { scope.launch { focusSoon(focused[0] ?: home) } }
+    fun refocus() { scope.launch { focusFirst(*listOfNotNull(focused[0], home).toTypedArray()) } }
 
     fun fullscreen() {
         nav.replaceAll(Screen.Player)
@@ -372,10 +371,10 @@ private fun WholePage(
     // The first thing to stand on; then the day's first game, unless the viewer went somewhere already.
     LaunchedEffect(Unit) {
         val first = if (scores && tab != SportsTab.GAMES) chosenTab else home
-        focusSoon(first)
+        focusFirst(first)
     }
     val ready = tab == SportsTab.GAMES && (view.schedule?.days?.firstOrNull { it.offset == offset }?.let { d -> d.loaded && view.leagues(d).isNotEmpty() } == true)
-    LaunchedEffect(ready) { if (ready && !phone && !moved()) { delay(50); if (!moved()) focusSoon(firstGame) } }
+    LaunchedEffect(ready) { if (ready && !phone && !moved()) { delay(50); if (!moved()) focusFirst(firstGame) } }
 
     val refresh: @Composable () -> Unit = { RoundButton(Icons.Rounded.Refresh, t("Refresh"), "schedule_refresh", if (!scores) Modifier.focusRequester(home) else Modifier, onClick = onRefresh) }
     Column(Modifier.fillMaxSize().padding(start = Tokens.SafeMargin - 4.dp, end = Tokens.SafeMargin - 4.dp, top = if (phone) 12.dp else 18.dp).testTag("sports_schedule"), verticalArrangement = Arrangement.spacedBy(6.dp)) {

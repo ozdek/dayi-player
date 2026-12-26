@@ -45,6 +45,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -55,7 +56,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The TV's Sports with a channel playing: the arrows between the left column, the games and the small player. */
+/** The TV's Sports with a channel playing: the arrows between the buttons, the days and the games, never lost at the small picture. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -69,7 +70,9 @@ class SportsFocusTest {
     private val espn = SportsEndpoints.espn
     @Volatile private var games = 8
     private val answers = CountDownLatch(1)
+    /** The answers of the other leagues wait for [answers]; with [all], every answer does. */
     @Volatile private var slow = false
+    @Volatile private var all = false
 
     /** A game that started, or starts, [minutes] from now. */
     private fun game(id: Int, minutes: Long): String {
@@ -83,13 +86,13 @@ class SportsFocusTest {
     fun setUp() {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
-                if (slow) answers.await(20, TimeUnit.SECONDS)
-                return MockResponse().setBody("""{"events":[${if ("tur.1" in request.path!!) (1..games).joinToString(",") { game(it * 2, if (it <= games / 2) -20L else 1L) } else ""}]}""")
+                if (slow && ("tur.1" !in request.path!! || all)) answers.await(20, TimeUnit.SECONDS)
+                return MockResponse().setBody("""{"events":[${if ("tur.1" in request.path!!) (1..games).joinToString(",") { game(it * 2, if (it <= games / 2) -20L else 1L) } else if ("eng.1" in request.path!!) game(90, -10) else ""}]}""")
             }
         }
         server.start()
         SportsEndpoints.espn = server.url("/").toString().removeSuffix("/")
-        runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/tur.1")) } }
+        runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/tur.1", "soccer/eng.1")) } }
         runBlocking { graph.settings.settings.first() }
         // Playing, without a real player behind it.
         val field = graph.player.javaClass.getDeclaredField("_current").apply { isAccessible = true }
@@ -115,7 +118,7 @@ class SportsFocusTest {
             val s by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
             DayiPlayerTheme(s) {
                 CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides Navigator(Screen.Sports), LocalFormFactor provides FormFactor.TV) {
-                    Box(Modifier.fillMaxSize().pageBackground({ null })) { SearchScreen(sports = true) }
+                    Box(Modifier.fillMaxSize().pageBackground({ null })) { SportsScreen() }
                 }
             }
         }
@@ -127,77 +130,92 @@ class SportsFocusTest {
     private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000) { what() }
     private fun press(key: Key): String? { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle(); return at() }
 
-    /** Right until the column ends: the days are side by side in it. */
-    private fun leaveColumn(): String? {
-        repeat(3) { if (press(Key.DirectionRight).orEmpty().startsWith("sports_day").not()) return at() }
-        return at()
-    }
-
-    private fun theArrowsKeepTheirWay() {
-        show()
-        waitFor { at().orEmpty().startsWith("sports_game") }
-        // From every entry of the column, Right goes to the games, and Left comes back.
-        press(Key.DirectionLeft)
-        val seen = mutableSetOf<String?>()
-        var row = 0
-        while (true) {
-            repeat(12) { press(Key.DirectionUp) }
-            repeat(row++) { press(Key.DirectionDown) }
-            val entry = at()
-            assertTrue("in the column: $entry", entry != null && !entry.startsWith("sports_game") && entry != PREVIEW)
-            if (!seen.add(entry)) break // the last one again
-            val right = leaveColumn()
-            assertTrue("Right from $entry went to $right", right.orEmpty().startsWith("sports_game"))
-            val left = press(Key.DirectionLeft)
-            assertTrue("Left went to $left", !left.orEmpty().startsWith("sports_game") && left != PREVIEW)
+    /** Presses [key] until the focus stays where it is; the places it came by. */
+    private fun until(key: Key): List<String?> {
+        val seen = mutableListOf(at())
+        repeat(30) {
+            val now = press(key)
+            assertNotNull("the focus was lost after ${seen.last()}", now)
+            assertTrue("the picture took the focus", now != PICTURE)
+            if (now == seen.last()) return seen
+            seen += now
         }
-        assertTrue("$seen", seen.size >= 6)
-        // Along the first row to its end and beyond: never up to the player.
-        press(Key.DirectionRight)
-        repeat(8) { assertTrue(press(Key.DirectionRight).orEmpty().startsWith("sports_game")) }
-        // The player is above the games: Up there, Down back.
-        repeat(3) { if (at() != PREVIEW) press(Key.DirectionUp) }
-        assertEquals(PREVIEW, at())
-        assertEquals(PREVIEW, press(Key.DirectionRight))
-        assertTrue(press(Key.DirectionDown).orEmpty().startsWith("sports_game"))
-        // The second row, and up again.
-        assertTrue(press(Key.DirectionDown).orEmpty().startsWith("sports_game"))
-        repeat(3) { assertTrue(press(Key.DirectionDown).orEmpty().startsWith("sports_game")) }
+        return seen
     }
 
-    @Test
-    fun theArrowsKeepTheirWayWithTheSmallPlayerOpen() = theArrowsKeepTheirWay()
+    private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
 
     @Test
-    fun andInSportsModeWithThePlayerOnTheLeft() {
-        SportsMode.on = true
-        theArrowsKeepTheirWay()
-    }
-
-    @Test
-    fun withoutGamesThePlayerIsStillReached() {
-        games = 0
+    fun theArrowsKeepTheirWayBesideThePicture() {
         show()
-        waitFor { rule.onAllNodesWithTag("sports_day_empty").fetchSemanticsNodes().isNotEmpty() && at() == "sports_day_today" }
-        assertEquals(PREVIEW, generateSequence { press(Key.DirectionRight) }.take(3).last())
-        assertTrue(press(Key.DirectionLeft) != PREVIEW)
+        waitFor { at().orEmpty().startsWith(GAME) && exists("${GAME}90") }
+        assertTrue(exists(PICTURE))
+        val top = at()
+        // Down through all the games and up again, past the days and the tabs.
+        assertTrue(until(Key.DirectionDown).all { it.orEmpty().startsWith(GAME) })
+        val up = until(Key.DirectionUp)
+        assertTrue("$up", "schedule_day_0" in up && "sports_tab_games" in up)
+        // From the end of every line on top, towards the picture, Down leads back to the games.
+        repeat(up.size) {
+            until(Key.DirectionRight)
+            val end = at()
+            val down = generateSequence { press(Key.DirectionDown) }.take(4).toList()
+            assertTrue("Down from $end: $down", down.any { it.orEmpty().startsWith(GAME) })
+            until(Key.DirectionUp)
+        }
+        // Along a row of games it stops at the ends.
+        repeat(6) { if (!at().orEmpty().startsWith(GAME)) press(Key.DirectionDown) }
+        assertTrue(until(Key.DirectionRight).all { it.orEmpty().startsWith(GAME) })
+        assertTrue(until(Key.DirectionLeft).all { it.orEmpty().startsWith(GAME) })
+        assertTrue("$top", exists(PICTURE))
     }
 
-    /** While the scores are on their way there is nothing to go to on the right: the focus waits in the column. */
     @Test
-    fun whileTheGamesLoadTheFocusWaitsInTheColumn() {
+    fun andInSportsModeWithTheBigPicture() {
+        SportsMode.on = true
+        show()
+        waitFor { exists("${GAME}2") && at() != null }
+        for (key in listOf(Key.DirectionRight, Key.DirectionDown, Key.DirectionLeft, Key.DirectionUp, Key.DirectionRight)) until(key)
+        repeat(8) { if (!at().orEmpty().startsWith(GAME)) press(Key.DirectionRight) }
+        repeat(4) { if (!at().orEmpty().startsWith(GAME)) press(Key.DirectionDown) }
+        assertTrue("${at()}", at().orEmpty().startsWith(GAME))
+    }
+
+    /** One slow league does not hold back the others, and its late games do not move a viewer who is on their way. */
+    @Test
+    fun theFirstLeaguesGamesShowWhileAnotherIsStillAwaited() {
         slow = true
         show()
-        waitFor { at() != null }
-        repeat(5) { assertTrue("${at()}", press(Key.DirectionRight).orEmpty().startsWith("sports_day")) }
+        waitFor { exists("${GAME}2") }
+        assertTrue(!exists("${GAME}90"))
+        repeat(4) { if (!at().orEmpty().startsWith(GAME)) press(Key.DirectionDown) }
+        press(Key.DirectionDown)
+        val place = at()
+        assertTrue("$place", place.orEmpty().startsWith(GAME))
         answers.countDown()
-        waitFor { rule.onAllNodesWithTag("sports_game_2").fetchSemanticsNodes().isNotEmpty() }
+        waitFor { until(Key.DirectionLeft); exists("${GAME}90") || press(Key.DirectionDown) != null && exists("${GAME}90") }
+        assertTrue("${at()}", at().orEmpty().startsWith(GAME))
+    }
+
+    /** Before anything has loaded the page is there to walk through, and the games are reached once they come. */
+    @Test
+    fun whileTheGamesLoadTheFocusStaysOnTheButtons() {
+        slow = true
+        all = true
+        show()
+        waitFor { at() != null }
+        for (key in listOf(Key.DirectionRight, Key.DirectionDown, Key.DirectionUp, Key.DirectionLeft)) until(key)
+        val place = at()
+        answers.countDown()
+        waitFor { exists("${GAME}2") }
         rule.waitForIdle()
-        if (!at().orEmpty().startsWith("sports_game")) press(Key.DirectionRight)
-        assertTrue("${at()}", at().orEmpty().startsWith("sports_game"))
+        assertEquals("the games' coming moved the focus", place, at())
+        repeat(4) { if (!at().orEmpty().startsWith(GAME)) press(Key.DirectionDown) }
+        assertTrue("${at()}", at().orEmpty().startsWith(GAME))
     }
 
     private companion object {
-        const val PREVIEW = "search_video_full"
+        const val GAME = "schedule_game_"
+        const val PICTURE = "sports_picture"
     }
 }

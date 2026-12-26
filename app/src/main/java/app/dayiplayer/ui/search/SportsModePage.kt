@@ -45,7 +45,6 @@ import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
-import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
@@ -67,9 +66,9 @@ internal fun SportsModePage(
     val live = games.filter { it.game.state == GameState.LIVE }.sortedWith(order)
     val next = games.filter { it.game.state == GameState.PRE }.sortedWith(order)
 
-    LaunchedEffect(liveTv) { focusSoon(home) }
+    LaunchedEffect(liveTv) { focusFirst(home) }
     val ready = !liveTv && today?.loaded == true && (live.isNotEmpty() || next.isNotEmpty())
-    LaunchedEffect(ready) { if (ready && !view.phone && !moved()) { delay(50); if (!moved()) focusSoon(firstGame) } }
+    LaunchedEffect(ready) { if (ready && !view.phone && !moved()) { delay(50); if (!moved()) focusFirst(firstGame) } }
 
     BoxWithConstraints(Modifier.fillMaxSize().padding(start = Tokens.SafeMargin - 4.dp, end = Tokens.SafeMargin - 4.dp, top = if (view.phone) 12.dp else 18.dp).testTag("sports_mode")) {
         val wide = maxWidth >= 600.dp && maxWidth > maxHeight

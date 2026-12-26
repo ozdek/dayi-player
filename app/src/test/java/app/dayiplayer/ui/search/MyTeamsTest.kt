@@ -64,7 +64,7 @@ class MyTeamsTest {
     private val server = MockWebServer()
     private val espn = SportsEndpoints.espn
     private val standings = SportsEndpoints.standings
-    private val nav = Navigator(Screen.MyTeams)
+    private val nav = Navigator(Screen.Sports)
 
     private fun game(id: Int, days: Long): String {
         val done = days < 0
@@ -119,7 +119,7 @@ class MyTeamsTest {
             val s by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
             DayiPlayerTheme(s) {
                 CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
-                    Box(Modifier.fillMaxSize()) { MyTeamsScreen() }
+                    Box(Modifier.fillMaxSize()) { SportsScreen(SportsTab.TEAMS) }
                 }
             }
         }
@@ -146,9 +146,9 @@ class MyTeamsTest {
     @Test
     fun aTeamShowsItsPlaceAndComingGamesAndOkOpensItsSeason() {
         show(FormFactor.TV)
-        waitFor { focused("my_teams_add") && says("3rd in Test League") && says("vs Test Club 5") && says("41 pts") }
+        waitFor { focused("sports_tab_teams") && says(" · 3. · 41 pts") && says("vs Test Club 5") }
         shot("tv-my-teams")
-        press(Key.DirectionDown)
+        repeat(3) { if (!focused("my_team_3")) press(Key.DirectionDown) }
         waitFor { focused("my_team_3") }
         press(Key.DirectionCenter)
         // The games played are only in the whole season.
@@ -169,7 +169,9 @@ class MyTeamsTest {
     fun withNoTeamItSaysSoAndLeadsToTheSearch() {
         runBlocking { graph.settings.update { it.copy(sportsTeams = emptySet()) } }
         show(FormFactor.TV)
-        waitFor { exists("my_teams_empty") && focused("my_teams_add") }
+        waitFor { exists("my_teams_empty") && focused("sports_tab_teams") }
+        press(Key.DirectionDown)
+        waitFor { focused("my_teams_add") }
         rule.onNodeWithTag("my_teams_add").performClick()
         rule.waitForIdle()
         assertEquals(Screen.TeamSearch, nav.current)

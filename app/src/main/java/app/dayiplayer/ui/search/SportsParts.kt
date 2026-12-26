@@ -71,6 +71,7 @@ import app.dayiplayer.ui.theme.Tokens
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 /** The sport of a league, from its ESPN path ("soccer/tur.1"), in English. */
 internal fun sportOf(league: String): String = when (league.substringBefore('/')) {
@@ -115,8 +116,20 @@ internal fun quietText(q: QuietLeague): String = q.next?.let {
 /** Entering a strip goes to the chosen item, not to whichever is nearest. */
 @OptIn(ExperimentalComposeUiApi::class)
 internal fun Modifier.entersAt(chosen: FocusRequester): Modifier = focusProperties {
-    onEnter = { if (requestedFocusDirection != FocusDirection.Enter && chosen.tryFocus()) cancelFocusChange() }
+    // Moving the focus here is enough: cancelling as well would send the arrow on past the strip.
+    onEnter = { if (requestedFocusDirection != FocusDirection.Enter) chosen.tryFocus() }
 }.focusGroup()
+
+/**
+ * Gives the focus to the first of [targets] that takes it, and keeps asking for about a second: a row that was just made
+ * (or a page under a closing dialog) refuses at first, and then nothing would have the focus.
+ */
+internal suspend fun focusFirst(vararg targets: FocusRequester) {
+    repeat(60) {
+        if (targets.any { it.tryFocus() }) return
+        delay(16)
+    }
+}
 
 /** Draws nothing while [covered], so the video shows through the page that lies over it. */
 internal fun Modifier.hiddenWhile(covered: () -> Boolean): Modifier = drawWithContent { if (!covered()) drawContent() }

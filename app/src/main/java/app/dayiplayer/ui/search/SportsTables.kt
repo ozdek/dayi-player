@@ -63,7 +63,6 @@ import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.guide.dayLabel
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
-import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
@@ -262,7 +261,7 @@ private fun SeasonDialog(team: FollowedTeam, season: TeamSeason, hideScores: Boo
     val next = games.indexOfFirst { it.state != GameState.POST }.let { if (it < 0) games.size - 1 else it }.coerceAtLeast(0)
     val list = rememberLazyListState(initialFirstVisibleItemIndex = (next - 2).coerceAtLeast(0))
     val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { if (games.isNotEmpty()) focusSoon(first) }
+    LaunchedEffect(Unit) { if (games.isNotEmpty()) focusFirst(first) }
     app.dayiplayer.ui.organise.DialogFrame(tf("%s · Season", team.name), "my_team_season", width = 760, onDismiss = onClose) {
         if (games.isEmpty()) Text(t("No games for this team yet."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
         LazyColumn(Modifier.heightIn(max = 460.dp), state = list, verticalArrangement = Arrangement.spacedBy(2.dp), contentPadding = ListFocusRoom) {

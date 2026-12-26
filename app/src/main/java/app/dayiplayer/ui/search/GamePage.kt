@@ -73,7 +73,6 @@ import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
-import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
@@ -132,7 +131,7 @@ internal fun GamePage(
         actions.remind != null -> "remind"
         else -> "back"
     }
-    LaunchedEffect(lead) { focusSoon(first) }
+    LaunchedEffect(lead) { focusFirst(first) }
     fun lead(name: String) = if (lead == name) Modifier.focusRequester(first) else Modifier
 
     val d = details
