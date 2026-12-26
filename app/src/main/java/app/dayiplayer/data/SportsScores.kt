@@ -157,7 +157,14 @@ class SportsScores(
         if (!settings.settings.first().sportsScores) return@withContext null
         val key = "$league|$teamId"
         seasons[key]?.takeIf { clock() - it.first < 30 * MIN }?.let { return@withContext it.second }
-        get("${SportsEndpoints.espn}/$league/teams/$teamId/schedule") { EspnJson.season(it.source(), league, clock()) }?.also { seasons[key] = clock() to it }
+        val url = "${SportsEndpoints.espn}/$league/teams/$teamId/schedule"
+        val asked = get(url) { EspnJson.season(it.source(), league, clock()) } ?: return@withContext null
+        // Football's schedule holds only the games played; the coming ones are asked for on their own.
+        val coming = if (league.startsWith("soccer/")) get("$url?fixture=true") { EspnJson.season(it.source(), league, clock()) } else TeamSeason(null, null, emptyList())
+        val season = asked.copy(games = (asked.games + coming?.games.orEmpty()).distinctBy { it.id })
+        // Without its coming games it isn't kept, so the next look asks again.
+        if (coming != null) seasons[key] = clock() to season
+        season
     }
 
     private fun <T> get(url: String, read: (okhttp3.ResponseBody) -> T): T? = runCatching {

@@ -21,7 +21,6 @@ import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
@@ -102,8 +101,8 @@ internal fun SportsLiveTv(playlistId: Long?, current: ChannelEntity?, onPlay: (C
                 FocusSurface(onClick = { c?.let(onPlay) }, modifier = Modifier.fillMaxWidth().testTag("sports_live_tv_channel_$i"), shape = Tokens.RowShape) {
                     Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         c?.let { ChannelLogo(it, 36.dp) }
-                        Text(
-                            c?.name.orEmpty(), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                        app.dayiplayer.ui.components.NameText(
+                            c?.name.orEmpty(), twoLines = true, scroll = false, modifier = Modifier.weight(1f, fill = false),
                             style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold),
                         )
                         if (c != null && c.stableKey == current?.stableKey && c.playlistId == current.playlistId) app.dayiplayer.ui.guide.PlayingBars("sports_live_tv_playing")

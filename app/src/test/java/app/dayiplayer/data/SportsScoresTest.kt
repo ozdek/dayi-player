@@ -396,6 +396,16 @@ class SportsScoresTest {
     }
 
     @Test
+    fun aFootballTeamsSeasonHoldsItsPlayedAndItsComingGames() = runBlocking {
+        scoresOn("soccer/tur.1")
+        answers["soccer/tur.1/teams/3/schedule|null"] = {
+            val coming = asked.size == 2 // the second look is for the coming games
+            MockResponse().setBody("""{"events":[${if (coming) event("2", at = now + HOUR, home = HABS, away = LEAFS) else event("1", at = now - 48 * HOUR, home = HABS, away = LEAFS)}]}""")
+        }
+        assertEquals(listOf("1", "2"), scores.season("soccer/tur.1", "3")!!.games.map { it.id })
+    }
+
+    @Test
     fun alertsWhileClosedAskEachLeagueOfTheFollowedTeamsOnceForTheirGames() = runBlocking {
         store.update { it.copy(sportsTeams = setOf("soccer/eng.1\u001F359\u001FArsenal")) }
         assertNull("scores off: nothing asked", scores.followedNow())

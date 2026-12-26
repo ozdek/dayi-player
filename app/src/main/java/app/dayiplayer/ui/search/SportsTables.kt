@@ -46,6 +46,8 @@ import app.dayiplayer.data.FollowedTeam
 import app.dayiplayer.data.ScoreSpoilers
 import app.dayiplayer.data.SportsScores
 import app.dayiplayer.data.Standings
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
@@ -95,7 +97,7 @@ fun MyTeamsScreen() {
             return@Column
         }
         if (follows.isEmpty()) {
-            Text(t("None yet: add a team above, or hold OK on a game in Sports."), modifier = Modifier.testTag("my_teams_empty"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
+            Text(t("None yet: find a team above, or hold OK on a game in Sports."), modifier = Modifier.testTag("my_teams_empty"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
             return@Column
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(20.dp), contentPadding = PaddingValues(top = 8.dp, bottom = Tokens.SafeMargin)) {
@@ -199,7 +201,7 @@ private fun GameLine(g: Game, teamId: String, hideScore: Boolean, modifier: Modi
     FocusSurface(onClick = onClick, onLongClick = onHold, modifier = modifier.fillMaxWidth(), shape = Tokens.RowShape, scale = 1.01f) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
-                dayLabel(g.startMs, now) + if (g.timeValid) " · " + formatTime(g.startMs) else "", modifier = Modifier.width(170.dp), maxLines = 1,
+                dayLabel(g.startMs, now) + if (g.timeValid) " · " + formatTime(g.startMs) else "", modifier = Modifier.width(if (LocalFormFactor.current == FormFactor.PHONE) 136.dp else 170.dp), maxLines = 1,
                 style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold),
             )
             them?.let { TeamLogo(it.logo, it.short, 26.dp) }
