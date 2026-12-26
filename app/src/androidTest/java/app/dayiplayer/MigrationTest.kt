@@ -20,16 +20,16 @@ class MigrationTest {
     @get:Rule
     val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), DayiPlayerDatabase::class.java)
 
-    /** v14: the viewer's own groups hold channels of any playlist; those already in one are of the group's playlist. */
+    /** v15: the viewer's own groups hold channels of any playlist; those already in one are of the group's playlist. */
     @Test
     fun ownGroupsKeepTheirChannels() {
-        val v13 = "migration-v13-test.db"
-        helper.createDatabase(v13, 13).apply {
+        val v14 = "migration-v14-test.db"
+        helper.createDatabase(v14, 14).apply {
             execSQL("INSERT INTO custom_group (id, playlistId, name) VALUES (4, 2, 'Mine')")
             execSQL("INSERT INTO custom_group_member (groupId, stableKey, position) VALUES (4, 'b', 0), (4, 'a', 1)")
             close()
         }
-        val db = helper.runMigrationsAndValidate(v13, 14, true, Migrations.MIGRATION_13_14)
+        val db = helper.runMigrationsAndValidate(v14, 15, true, Migrations.MIGRATION_14_15)
         db.query("SELECT playlistId, stableKey FROM custom_group_member WHERE groupId = 4 ORDER BY position").use { c ->
             assertEquals(listOf(2L to "b", 2L to "a"), generateSequence { if (c.moveToNext()) c.getLong(0) to c.getString(1) else null }.toList())
         }
@@ -59,6 +59,29 @@ class MigrationTest {
             assertTrue(c.isNull(1))
             assertEquals(1, c.getInt(2))
         }
+    }
+
+    /** v14: per-title subtitle sync delay starts unset on existing title_pref rows. */
+    @Test
+    fun migration13To14AddsSubtitleOffsetToTitlePref() {
+        val v13 = "migration-v13-test.db"
+        helper.createDatabase(v13, 13).apply {
+            execSQL("INSERT INTO title_pref (playlistId, titleKey, audioLang, textLang) VALUES (1, 'movie:42', 'en', 'es')")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(v13, 14, true, Migrations.MIGRATION_13_14)
+        db.query("SELECT audioLang, textLang, subtitleOffsetMs FROM title_pref WHERE playlistId = 1 AND titleKey = 'movie:42'").use { c ->
+            assertTrue(c.moveToFirst())
+            assertEquals("en", c.getString(0))
+            assertEquals("es", c.getString(1))
+            assertTrue(c.isNull(2))
+        }
+        db.execSQL("UPDATE title_pref SET subtitleOffsetMs = -500 WHERE playlistId = 1 AND titleKey = 'movie:42'")
+        db.query("SELECT subtitleOffsetMs FROM title_pref WHERE playlistId = 1 AND titleKey = 'movie:42'").use { c ->
+            assertTrue(c.moveToFirst())
+            assertEquals(-500, c.getInt(0))
+        }
+        db.close()
     }
 
     /** v11 (0.9.5): channels gain request headers from the playlist, empty until the next sync. */

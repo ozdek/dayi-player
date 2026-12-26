@@ -6,12 +6,24 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
+- **Subtitles out of step with the sound?** "Subtitle sync" shifts them earlier or later, in live TV, films and series, on TV, phone and tablet. It is in the Subtitles list while something plays, can be put on a remote button, and is remembered for each channel, film and series. A starting value for everything is in Settings > Viewing > Subtitles.
+- **Skip intro, Skip recap and Next episode at the credits** for well-known series, with times from IntroDB (introdb.app). Off by default: turn it on in Settings > Viewing > Rewind, films and series. It needs a TMDB key. An intro you marked yourself always comes first.
+- The **Sources** card of the player options can be hidden and moved like the others: Settings > System > Remote control > Option cards.
 - **Your own groups can hold channels of any playlist.** Long-press a channel in any list, choose "Add to group", and pick one of your groups: the group plays them all, whichever playlist they came from. Groups you already have stay as they are.
 - **Lock a playlist with the PIN.** Settings > Content > Playlists > More choices > "Lock with the PIN". Switching to that playlist, playing its channels, films and series, and changing it in Settings then ask for the PIN.
 
 ### Changed
 - Playlists in Settings are tidier: "Use this playlist" and "Update now" are always there, and the rest opens with "More choices".
 - If you sync several devices, update all of them: an older version doesn't know groups with channels of several playlists, and can lose some of their channels.
+
+### Fixed
+- AI assistant: when the chosen model has been retired by its service, the error now offers "Choose another model" and takes you to that setting.
+- Playlists and guides on servers that ask for a "Digest" login (Tvheadend's default) now load.
+- A link that is a single stream (.m3u8), added as a playlist, becomes one channel instead of a list of pieces that don't play.
+- Searching programmes is faster with many guide sources.
+- The channel list over the picture opens on the channel that is playing, also in long groups that are slow to load.
+- "Save to Downloads" is no longer offered for recordings kept in many pieces, where it only saved a small list.
+- TV sticks with little memory: pictures take less of it, and Dayı Player says so in plain words when memory stays nearly full.
 
 ## 0.9.82.5 — 2026-12-24
 

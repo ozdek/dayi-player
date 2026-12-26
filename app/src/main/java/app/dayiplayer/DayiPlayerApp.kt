@@ -53,6 +53,43 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             graph.settings.settings.map { it.logoFolder }.distinctUntilChanged().collect { app.dayiplayer.ui.components.LocalLogos.index(this@DayiPlayerApp, it) }
         }
+        // Reports 403 and 404 (Fire TV, 384 MB): Dayı Player ran out of memory and the log didn't say what held it. Once the memory
+        // in use passes 80 %, the log says how much and what was going on, once until it falls back.
+        graph.appScope.launch(kotlinx.coroutines.Dispatchers.Default) {
+            var said = false
+            var told = false
+            var tight = 0
+            while (true) {
+                kotlinx.coroutines.delay(60_000)
+                val rt = Runtime.getRuntime()
+                val used = rt.totalMemory() - rt.freeMemory()
+                val high = used > rt.maxMemory() / 5 * 4
+                // Report 433: pictures are the memory that can go at once; the viewer is told in plain words, once, if it stays
+                // nearly full (instead of Dayı Player just closing).
+                if (high) runCatching { coil3.SingletonImageLoader.get(this@DayiPlayerApp).memoryCache?.clear() }
+                tight = if (used > rt.maxMemory() / 10 * 9) tight + 1 else 0
+                if (tight >= 2 && !told) {
+                    told = true
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                        android.widget.Toast.makeText(
+                            this@DayiPlayerApp,
+                            app.dayiplayer.ui.tf("This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.", (rt.maxMemory() shr 20).toInt()),
+                            android.widget.Toast.LENGTH_LONG,
+                        ).show()
+                    }
+                }
+                if (high && !said) {
+                    val s = graph.settings.latest
+                    val engine = graph.player.engine
+                    app.dayiplayer.data.EventLog.note(
+                        "Memory", "${used shr 20} of ${rt.maxMemory() shr 20} MB in use; playing=${engine.state.value.isPlaying}, " +
+                            "buffered=${kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { runCatching { engine.stats().bufferedMs / 1000 }.getOrNull() }} s, " +
+                            "rewind=${s.liveRewind}, buffer=${s.bufferPreset.name}",
+                    )
+                }
+                said = high
+            }
+        }
     }
 
     /**

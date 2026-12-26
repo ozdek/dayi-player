@@ -195,6 +195,7 @@ internal fun SubtitlesPage() {
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     var pickingLanguage by remember { mutableStateOf(false) }
     var pickingSlot by remember { mutableStateOf<Int?>(null) }
+    var subtitleSyncOpen by remember { mutableStateOf(false) }
     SectionColumn {
         ToggleRow(t("Subtitles on"), settings.subtitlesForAll, { update { it.copy(subtitlesForAll = !it.subtitlesForAll) } }, tag = "setting_subs_all")
         ToggleRow(t("Subtitles on for English channels"), settings.englishSubtitles, { update { it.copy(englishSubtitles = !it.englishSubtitles) } }, tag = "setting_subs_english")
@@ -214,11 +215,22 @@ internal fun SubtitlesPage() {
                 update { it.copy(subtitleBackground = app.dayiplayer.data.SubtitleBackground.entries.after(it.subtitleBackground)) }
             }
         }
+        ValueRow(t("Subtitle sync"), app.dayiplayer.ui.player.subtitleSyncDeltaLabel(settings.subtitleOffsetMs), "setting_subtitle_sync") { subtitleSyncOpen = true }
         val captionContext = androidx.compose.ui.platform.LocalContext.current
         NavRow(t("Subtitle style (TV settings)"), {
             runCatching { captionContext.startActivity(android.content.Intent(android.provider.Settings.ACTION_CAPTIONING_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }, tag = "setting_caption_style", caption = t("Subtitles use the size, colour and background chosen in the TV's caption settings."))
         AiSubtitleRows(settings, onChooseLanguage = { pickingLanguage = true })
+    }
+    if (subtitleSyncOpen) {
+        androidx.compose.ui.window.Dialog(onDismissRequest = { subtitleSyncOpen = false }, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+            app.dayiplayer.ui.player.SubtitleSyncDialog(
+                offsetMs = settings.subtitleOffsetMs,
+                onOffsetChange = { ms -> update { it.withSubtitleOffsets(ms) } },
+                tag = "setting_subtitle_sync_dialog",
+                onDismiss = { subtitleSyncOpen = false },
+            )
+        }
     }
     pickingSlot?.let { slot ->
         LanguagePicker(tf("Preferred subtitle %d", slot + 1), settings.subtitleLanguages.getOrNull(slot)?.ifEmpty { null }, "subtitle_language_dialog", { pickingSlot = null }) { language ->
@@ -314,6 +326,7 @@ internal fun ArchivePage() {
         ToggleRow(t("Try catch-up even when the playlist says nothing about it"), settings.catchupGuess, { update { it.copy(catchupGuess = !it.catchupGuess) } }, tag = "setting_catchup_guess")
         Heading(t("Films and series"))
         ToggleRow(t("Play the next episode automatically"), settings.autoNextEpisode, { update { it.copy(autoNextEpisode = !it.autoNextEpisode) } }, tag = "setting_auto_next")
+        ToggleRow(t("Skip intro times from IntroDB"), settings.playback.introDb, { update { it.copy(playback = it.playback.copy(introDb = !it.playback.introDb)) } }, tag = "setting_intro_db", caption = t("Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first."))
         ToggleRow(t("Speed button for films and episodes"), settings.filmSpeed, { update { it.copy(filmSpeed = !it.filmSpeed) } }, tag = "setting_film_speed", caption = t("Play films and episodes from 0.5× to 2×. Live channels always play at normal speed."))
         ToggleRow(t("Collect film genres"), settings.menu.filmGenres, { update { it.copy(menu = it.menu.copy(filmGenres = !it.menu.filmGenres)) } }, tag = "setting_film_genres", caption = t("Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive."))
         ValueRow(t("Series: Recently added shows updates from"), if (settings.seriesRecentDays == 0) t("All") else tf("The last %d days", settings.seriesRecentDays), "setting_series_recent_days") {

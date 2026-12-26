@@ -121,22 +121,43 @@ class Assistant internal constructor(
         if (q.isEmpty()) return Turn(q, "")
         val effects = mutableListOf<Effect>()
         val turn = try {
-            val s = graph.settings.settings.first()
+            var s = withModel(graph.settings.settings.first())
             if (graph.profiles.kidsOn.first()) throw AiException(AiException.Kind.OTHER, app.dayiplayer.ui.t("The assistant isn't available in a kids profile."))
             var chat = chatFor(s, device)
             _working.value = app.dayiplayer.ui.t("Thinking…")
-            var reply = try {
-                chat.ask(context(q, onScreen))
-            } catch (e: AiException) {
-                val service = "${s.aiService}|${s.aiModel ?: s.aiService.defaultModel}|${s.aiAddress?.ifBlank { null } ?: s.aiService.address}"
-                if (!tooLarge(e) || compactFor == service) throw e
-                // Report 321: too large for this service's plan: asked again with the settings' names only, and so from now on.
-                EventLog.note("Assistant", "too large for ${s.aiService}: asking with the short settings list")
-                compactFor = service
-                this.chat = null
-                chat = chatFor(s, device)
-                chat.ask(context(q, onScreen))
+            var first: AiReply? = null
+            var busyRetried = false
+            val tried = mutableSetOf<String>()
+            while (first == null) {
+                first = try {
+                    chat.ask(context(q, onScreen))
+                } catch (e: AiException) {
+                    val service = "${s.aiService}|${s.aiModel ?: s.aiService.defaultModel}|${s.aiAddress?.ifBlank { null } ?: s.aiService.address}"
+                    s.aiModel?.let(tried::add)
+                    // Reports 331, 417, 423-428: the chosen model was retired ("no longer available to new users"), and so was
+                    // the next "flash" one: the model the service names instead, else the newest other, up to MODEL_TRIES, kept.
+                    val other = if (e.kind == AiException.Kind.MODEL && tried.size <= MODEL_TRIES) otherModel(s, e, tried) else null
+                    when {
+                        // Report 326: Gemini "experiencing high demand" passes in seconds: asked once more before giving up.
+                        e.kind == AiException.Kind.BUSY && !busyRetried -> {
+                            busyRetried = true
+                            EventLog.note("Assistant", "busy: asking once more")
+                            kotlinx.coroutines.delay(BUSY_RETRY_MS)
+                        }
+                        other != null -> s = other
+                        !tooLarge(e) || compactFor == service -> throw e
+                        else -> {
+                            // Report 321: too large for this service's plan: asked again with the settings' names only, and so from now on.
+                            EventLog.note("Assistant", "too large for ${s.aiService}: asking with the short settings list")
+                            compactFor = service
+                        }
+                    }
+                    this.chat = null
+                    chat = chatFor(s, device)
+                    null
+                }
             }
+            var reply: AiReply = first
             var rounds = 0
             while (reply is AiReply.Tools && rounds++ < MAX_ROUNDS) {
                 val results = reply.calls.map { call ->
@@ -186,6 +207,34 @@ class Assistant internal constructor(
         graph.settings.update { s -> apply(info, s, changed.from) ?: s }
         info.after?.let { runCatching { it(graph, context, graph.settings.settings.first()) } }
         _turns.value = _turns.value.map { t -> t.copy(effects = t.effects.map { if (it == changed) changed.copy(undone = true) else it }) }
+    }
+
+    /** Another model for an [e] that says this one can't be used: the one the service suggests, else [pickModel]'s, kept. */
+    private suspend fun otherModel(s: AppSettings, e: AiException, tried: Set<String>): AppSettings? {
+        if (s.aiService.defaultModel != null || s.aiService == AiService.OFF) return null
+        val address = s.aiAddress?.ifBlank { null } ?: s.aiService.address ?: return null
+        val models = runCatching { OpenAiChat.models(graph.http, s.aiKey, address) }.getOrDefault(emptyList())
+        val left = models.filter { m -> tried.none { sameModel(it, m) } }
+        val pick = suggestedModel(e.detail)?.let { named -> left.firstOrNull { sameModel(it, named) } ?: named.takeIf { models.isEmpty() && tried.none { t -> sameModel(t, named) } } }
+            ?: pickModel(left) ?: return null
+        EventLog.note("Assistant", "${s.aiModel} unavailable: using $pick")
+        graph.settings.update { it.copy(aiModel = pick) }
+        return s.copy(aiModel = pick)
+    }
+
+    /**
+     * Reports 333–335 (Groq, "No model chosen" three times): a service without a default model, none picked yet, takes the
+     * likeliest chat model from the service's own list, saved as the viewer's choice. [avoid]: one that just failed.
+     */
+    private suspend fun withModel(s: AppSettings, avoid: String? = null): AppSettings {
+        if (s.aiModel != null || s.aiService.defaultModel != null || s.aiService == AiService.OFF) return s
+        val address = s.aiAddress?.ifBlank { null } ?: s.aiService.address ?: return s
+        if (s.aiService.needsKey && s.aiKey.isNullOrBlank()) return s
+        val models = runCatching { OpenAiChat.models(graph.http, s.aiKey, address) }.getOrDefault(emptyList())
+        val pick = pickModel(models, avoid) ?: return s
+        EventLog.note("Assistant", "${if (avoid == null) "no model chosen" else "$avoid unavailable"}: using $pick")
+        graph.settings.update { it.copy(aiModel = pick) }
+        return s.copy(aiModel = pick)
     }
 
     private fun chatFor(s: AppSettings, device: String): AiChat {
@@ -244,6 +293,12 @@ class Assistant internal constructor(
             "favourite" -> favourite(i.optLong("channel_id"), i.optBoolean("add", true))
             "groups" -> groups(i.optString("group"))
             "player" -> player(i.optString("action"), i.optString("value"), effects)
+            "subtitle_sync" -> subtitleSync(
+                offsetMs = if (i.has("offset_ms") && !i.isNull("offset_ms")) i.optInt("offset_ms") else null,
+                deltaMs = if (i.has("delta_ms") && !i.isNull("delta_ms")) i.optInt("delta_ms") else null,
+                scope = i.optString("scope").ifBlank { null },
+                s = s,
+            )
             "remind" -> remind(i.optLong("channel_id"), i.optLong("start_ms"))
             "record" -> record(i.optLong("channel_id"), i.optLong("start_ms", 0).takeIf { it > 0 }, s, i.optBoolean("every_episode", false))
             "recordings_and_reminders" -> recordingsAndReminders(s)
@@ -553,6 +608,7 @@ class Assistant internal constructor(
                 "tracks" -> JSONObject()
                     .put("sound", JSONArray(e.audioTracks().map { (if (it.selected) "* " else "") + it.label }))
                     .put("subtitles", JSONArray(e.textTracks().map { (if (it.selected) "* " else "") + it.label }))
+                    .put("subtitle_offset_ms", e.subtitleOffsetMs)
                     .put("note", "* = on now").toString()
                 "sound" -> pick(e.audioTracks(), value)?.let { t -> e.selectAudio(t); "Sound: ${t.label}." }
                     ?: "No sound track like \"$value\": ${e.audioTracks().joinToString { it.label }}."
@@ -596,6 +652,88 @@ class Assistant internal constructor(
                 else -> "No player action $action."
             }
         }
+    }
+
+    /** Read or adjust subtitle sync (per-channel, per-VOD title, or global). */
+    internal suspend fun subtitleSync(offsetMs: Int?, deltaMs: Int?, scope: String?, s: AppSettings): String {
+        val c = graph.player.current.value
+        val vod = graph.player.isVodActive
+        val chKey = c?.let { "${it.playlistId}:${it.stableKey}" }
+        val active = when {
+            vod -> graph.player.currentVodSubtitleOffsetMs ?: s.subtitleOffsetMs
+            chKey != null -> s.subtitleOffsetFor(chKey)
+            else -> s.subtitleOffsetMs
+        }
+        val activeScope = when {
+            vod && graph.player.currentVodSubtitleOffsetMs != null -> "vod"
+            chKey != null && chKey in s.channelSubtitleOffsets -> "channel"
+            else -> "all"
+        }
+        if (offsetMs == null && deltaMs == null) {
+            return JSONObject()
+                .put("active_offset_ms", active)
+                .put("global_offset_ms", s.subtitleOffsetMs)
+                .put("scope", activeScope)
+                .apply { c?.let { put("channel", it.name) } }
+                .put("label", app.dayiplayer.ui.player.subtitleSyncDeltaLabel(active))
+                .toString()
+        }
+        val targetScope = scope?.lowercase(Locale.ROOT) ?: "current"
+        if (targetScope != "current" && targetScope != "all") {
+            return "Invalid scope \"$scope\" (use \"current\" or \"all\")."
+        }
+        val limit = app.dayiplayer.ui.player.SUBTITLE_SYNC_LIMIT_MS.toLong()
+        val next = (offsetMs?.toLong() ?: (active.toLong() + deltaMs!!.toLong())).coerceIn(-limit, limit).toInt()
+        if (targetScope == "all") {
+            if (!s.aiChangesSettings) return "The viewer turned off settings changes by the assistant."
+            if (locked(s)) return "Settings are locked with a PIN."
+            if (vod) {
+                graph.player.currentVodTitleRef?.let { (pid, titleKey) ->
+                    graph.library.updatePref(pid, titleKey) { it.copy(subtitleOffsetMs = null) }
+                }
+                withContext(Dispatchers.Main) { graph.player.setVodSubtitleOffset(null) }
+            }
+            graph.settings.update { cur ->
+                cur.withSubtitleOffsets(next, if (chKey != null) cur.channelSubtitleOffsets - chKey else cur.channelSubtitleOffsets)
+            }
+            withContext(Dispatchers.Main) { graph.player.engine.setSubtitleOffsetMs(next) }
+            return JSONObject()
+                .put("active_offset_ms", next)
+                .put("global_offset_ms", next)
+                .put("scope", "all")
+                .put("label", app.dayiplayer.ui.player.subtitleSyncDeltaLabel(next))
+                .toString()
+        }
+        // scope == "current"
+        if (vod) {
+            withContext(Dispatchers.Main) { graph.player.setVodSubtitleOffset(next) }
+            graph.player.currentVodTitleRef?.let { (pid, titleKey) ->
+                graph.library.updatePref(pid, titleKey) { it.copy(subtitleOffsetMs = next) }
+            }
+            return JSONObject()
+                .put("active_offset_ms", next)
+                .put("global_offset_ms", s.subtitleOffsetMs)
+                .put("scope", "vod")
+                .put("label", app.dayiplayer.ui.player.subtitleSyncDeltaLabel(next))
+                .toString()
+        }
+        if (c == null || chKey == null) {
+            return "Nothing is playing. Pass scope=\"all\" to change the default for all channels."
+        }
+        graph.settings.update { cur ->
+            cur.withSubtitleOffsets(
+                channels = if (next == cur.subtitleOffsetMs) cur.channelSubtitleOffsets - chKey
+                else cur.channelSubtitleOffsets + (chKey to next),
+            )
+        }
+        withContext(Dispatchers.Main) { graph.player.engine.setSubtitleOffsetMs(next) }
+        return JSONObject()
+            .put("active_offset_ms", next)
+            .put("global_offset_ms", s.subtitleOffsetMs)
+            .put("scope", "channel")
+            .put("channel", c.name)
+            .put("label", app.dayiplayer.ui.player.subtitleSyncDeltaLabel(next))
+            .toString()
     }
 
     private fun pick(tracks: List<app.dayiplayer.player.TrackOption>, wanted: String): app.dayiplayer.player.TrackOption? {
@@ -936,6 +1074,8 @@ class Assistant internal constructor(
     }
 
     companion object {
+        private const val BUSY_RETRY_MS = 3_000L
+        private const val MODEL_TRIES = 3
         private const val MAX_ROUNDS = 8
         private const val MAX_KEPT_TURNS = 30
         /** A longer conversation isn't carried on after a restart (its turns still show): each question would cost more. */
@@ -980,6 +1120,7 @@ class Assistant internal constructor(
             tool("favourite", "Add a channel to Favorites, or take it out.", "channel_id" to "integer:The channel_id", "add" to "boolean:true to add, false to remove"),
             tool("groups", "Without group: the playlist's groups with their channel counts. With group: that group's channels and what's on them.", "group" to "string?:A group name"),
             tool("player", "Control what's playing: pause, resume, tracks (lists sound and subtitle tracks), sound (pick a sound track by language or name), subtitles (a language or name, or off), sleep_timer (minutes, or off), restart (the programme on now from its start, from the archive), seek (seconds, negative = back), speed (0.5 to 2, films and archive only), reload, pip (picture-in-picture), other_player (open it in VLC or another installed player), next_source (try the channel's next link).", "action" to "enum:pause,resume,tracks,sound,subtitles,sleep_timer,restart,seek,speed,reload,pip,other_player,next_source:What to do", "value" to "string?:The language, track name, minutes, seconds or speed"),
+            tool("subtitle_sync", "Read or adjust subtitle sync in milliseconds (positive = subtitles later, negative = subtitles earlier, 0 = reset). With no offset_ms or delta_ms, returns the current sync. Applies to the current channel/title by default, or all channels when scope=all.", "offset_ms" to "integer?:Exact subtitle offset in ms (0 resets)", "delta_ms" to "integer?:Relative shift in ms to add to the current offset (e.g. 500 or -200)", "scope" to "enum?:current,all:Whether to apply to the current channel/title (default) or all channels"),
             tool("play_recording", "Play a recording (ids from recordings_and_reminders).", "id" to "string:The recording's id"),
             tool("play_title", "Play a film (from where the viewer stopped, unless from_start) or a series' next or unfinished episode; a series without one opens its page.", "id" to "string:An id like movie:1:123 or series:1:45", "from_start" to "boolean?:Start the film from the beginning"),
             tool("multi_view", "Watch up to four channels at once in multi-view.", "channel_ids" to "integer[]:The channel_id of each, the one heard first"),
@@ -1021,9 +1162,9 @@ class Assistant internal constructor(
                 if (type == "integer[]") {
                     p.put("type", "array").put("items", JSONObject().put("type", "integer")).put("description", rest)
                     required.put(prop)
-                } else if (type == "enum") {
+                } else if (type == "enum" || type == "enum?") {
                     p.put("type", "string").put("enum", JSONArray(rest.substringBefore(':').split(','))).put("description", rest.substringAfter(':'))
-                    required.put(prop)
+                    if (!type.endsWith("?")) required.put(prop)
                 } else {
                     p.put("type", type.removeSuffix("?")).put("description", rest)
                     if (!type.endsWith("?")) required.put(prop)
@@ -1058,7 +1199,7 @@ class Assistant internal constructor(
                 - Never ask for or repeat passwords, keys, playlist links or the PIN. You can't change the PIN, parental control, profiles, keys or this assistant's settings, and you can't delete anything: say where the viewer can do it.
 
                 How Dayı Player works (for questions that aren't about one setting):
-                - TV remote, watching fullscreen: OK (or Menu, or a long OK) opens the option cards: Channels, TV guide, Movies & Series, Recordings, Archive, Back to live, Reload, Audio, Subtitles, Speed, Last channel, Audio sync, Picture-in-picture, Display, Zoom, Sources, Stats, Sleep timer, Multi-view, Favorite, Other player, Channel options, Search, Settings. Up/Down change channel, Left opens the channel list and then the groups, Back opens the TV guide, number keys tune a channel.
+                - TV remote, watching fullscreen: OK (or Menu, or a long OK) opens the option cards: Channels, TV guide, Movies & Series, Recordings, Archive, Back to live, Reload, Audio, Subtitles, Speed, Last channel, Audio sync, Subtitle sync, Picture-in-picture, Display, Zoom, Sources, Stats, Sleep timer, Multi-view, Favorite, Other player, Channel options, Search, Settings. Up/Down change channel, Left opens the channel list and then the groups, Back opens the TV guide, number keys tune a channel.
                 - TV guide: Left opens the groups, Left again the side menu (Search, Ask Dayı Player, TV, Sports, Radar, Radio, Movies & Series, Recordings, Settings). OK on a channel previews it, OK again goes fullscreen; ↺ marks programmes that can be watched again from the archive; holding OK on a channel or programme opens its menu (favourite, hide, rename, move, guide, reminder, record, record every episode).
                 - Phones: tabs at the bottom (Live, Guide, Radio, Movies, Series, Search, Settings); a long press does what holding OK does on a TV.
                 - Playlists are added in Settings › Playlists (M3U link, Xtream Codes, Stalker portal, a file, or from a phone by its QR code); TV guides (XMLTV links) in Settings › TV guide; groups and channels are hidden, renamed and ordered by holding OK on them, in Settings › Menus and groups › Manage groups, or from a phone (Settings › Playlists › Organise from your phone).
@@ -1090,3 +1231,37 @@ class Assistant internal constructor(
     }
 }
 
+/**
+ * The likeliest chat model in a service's [models] list, not [avoid]: speech, picture, embedding and safety models left out,
+ * then a fast general one ("flash", "versatile", "mini", "chat") first, else the first left.
+ */
+internal fun pickModel(models: List<String>, avoid: String? = null): String? {
+    // Reports 388-393: "gemini-2.5-computer-use-preview" was taken, which free accounts can't use: special-purpose models
+    // are left out, and a stable fast one wins over previews.
+    val skip = listOf(
+        "whisper", "tts", "embed", "guard", "image", "audio", "moderation", "transcribe", "speech", "imagen", "veo", "aqa", "dall",
+        "realtime", "search", "safeguard", "orpheus", "playai", "computer-use", "robotics", "live", "learnlm", "vision",
+    )
+    val chat = models.filter { m -> m != avoid && skip.none { it in m.lowercase() } }
+    fun score(m: String): Int {
+        val l = m.lowercase()
+        var s = 0
+        if (listOf("flash", "versatile", "mini", "chat", "small").any { it in l }) s += 4
+        if ("preview" in l || "exp" in l) s -= 3
+        if ("lite" in l || "nano" in l) s -= 1
+        return s
+    }
+    // Reports 423-428: gemini-2.5-flash outscored the 3.x ones and had been retired: a newer generation of the same kind first.
+    return chat.maxWithOrNull(compareBy<String>({ score(it) }, { modelVersion(it) }).thenByDescending { chat.indexOf(it) })
+}
+
+/** "gemini-3.5-flash" → 3.5, "gpt-4.1-mini" → 4.1; dates ("mistral-small-2506") and names without one → 0. */
+internal fun modelVersion(model: String): Double =
+    Regex("(?<![\\d.])(\\d{1,2}(?:\\.\\d{1,2})?)(?!\\d)").find(model.substringAfterLast('/'))?.groupValues?.get(1)?.toDoubleOrNull() ?: 0.0
+
+/** The model a "no longer available … use models/gemini-3.5-flash-lite" answer names, if it names one. */
+internal fun suggestedModel(detail: String): String? =
+    Regex("\\buse (?:the )?(?:model )?((?:models/)?[a-z][a-z0-9.\\-]*\\d[a-z0-9.\\-]*)", RegexOption.IGNORE_CASE).find(detail)?.groupValues?.get(1)?.trimEnd('.', '-')
+
+/** The same model with or without Gemini's "models/" in front. */
+internal fun sameModel(a: String, b: String): Boolean = a.removePrefix("models/").equals(b.removePrefix("models/"), ignoreCase = true)

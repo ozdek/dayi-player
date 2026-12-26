@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 14,
-    "identityHash": "1ea4844cc39e307c679587ef149c6eca",
+    "identityHash": "8206610c5a4a1f33a9124f388083d664",
     "entities": [
       {
         "tableName": "playlist",
@@ -813,17 +813,11 @@
       },
       {
         "tableName": "custom_group_member",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`groupId` INTEGER NOT NULL, `playlistId` INTEGER NOT NULL, `stableKey` TEXT NOT NULL, `position` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`groupId`, `playlistId`, `stableKey`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`groupId` INTEGER NOT NULL, `stableKey` TEXT NOT NULL, `position` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`groupId`, `stableKey`))",
         "fields": [
           {
             "fieldPath": "groupId",
             "columnName": "groupId",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "playlistId",
-            "columnName": "playlistId",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -845,7 +839,6 @@
           "autoGenerate": false,
           "columnNames": [
             "groupId",
-            "playlistId",
             "stableKey"
           ]
         }
@@ -1259,7 +1252,7 @@
       },
       {
         "tableName": "title_pref",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`playlistId` INTEGER NOT NULL, `titleKey` TEXT NOT NULL, `audioLang` TEXT, `textLang` TEXT, `introEndMs` INTEGER, `seenAt` INTEGER, `subtitlePath` TEXT, PRIMARY KEY(`playlistId`, `titleKey`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`playlistId` INTEGER NOT NULL, `titleKey` TEXT NOT NULL, `audioLang` TEXT, `textLang` TEXT, `introEndMs` INTEGER, `seenAt` INTEGER, `subtitlePath` TEXT, `subtitleOffsetMs` INTEGER, PRIMARY KEY(`playlistId`, `titleKey`))",
         "fields": [
           {
             "fieldPath": "playlistId",
@@ -1297,6 +1290,11 @@
             "fieldPath": "subtitlePath",
             "columnName": "subtitlePath",
             "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "subtitleOffsetMs",
+            "columnName": "subtitleOffsetMs",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -1425,7 +1423,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1ea4844cc39e307c679587ef149c6eca')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8206610c5a4a1f33a9124f388083d664')"
     ]
   }
 }
