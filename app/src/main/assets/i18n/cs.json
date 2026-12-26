@@ -1558,5 +1558,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Když se obraz seká nebo zamrzne, přehrávač se teď zotaví sám.",
 "Looking for your channels…": "Hledají se vaše kanály…",
 "%s: next %s, %s": "%s: další %s, %s",
-"%s: nothing in these days": "%s: v těchto dnech nic"
+"%s: nothing in these days": "%s: v těchto dnech nic",
+"GF": "VG",
+"GA": "OG",
+"Summary": "Přehled",
+"Pick a game: it plays here.": "Vyberte zápas: přehraje se zde.",
+"OK: watch": "OK: Sledovat",
+"OK: full screen": "OK: Celá obrazovka"
 }

@@ -1559,5 +1559,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Nếu hình bị giật hoặc đứng, trình phát giờ đây tự khôi phục.",
 "Looking for your channels…": "Đang tìm kênh của bạn…",
 "%s: next %s, %s": "%s: tiếp theo %s, %s",
-"%s: nothing in these days": "%s: không có gì trong những ngày này"
+"%s: nothing in these days": "%s: không có gì trong những ngày này",
+"GF": "BT",
+"GA": "BB",
+"Summary": "Tóm tắt",
+"Pick a game: it plays here.": "Chọn một trận: trận đó sẽ phát ở đây.",
+"OK: watch": "OK: Xem",
+"OK: full screen": "OK: Toàn màn hình"
 }

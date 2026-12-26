@@ -1558,5 +1558,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "படம் விட்டுவிட்டு ஓடினாலோ உறைந்தாலோ, பிளேயர் இப்போது தானாகவே சரியாகிவிடும்.",
 "Looking for your channels…": "உங்கள் சேனல்கள் தேடப்படுகின்றன…",
 "%s: next %s, %s": "%s: அடுத்தது %s, %s",
-"%s: nothing in these days": "%s: இந்த நாட்களில் எதுவும் இல்லை"
+"%s: nothing in these days": "%s: இந்த நாட்களில் எதுவும் இல்லை",
+"GF": "கோல்+",
+"GA": "கோல்-",
+"Summary": "சுருக்கம்",
+"Pick a game: it plays here.": "ஒரு ஆட்டத்தைத் தேர்ந்தெடுக்கவும்: அது இங்கே ஓடும்.",
+"OK: watch": "OK: பார்",
+"OK: full screen": "OK: முழுத்திரை"
 }

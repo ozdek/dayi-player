@@ -1558,5 +1558,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "ছবি আটকে আটকে চললে বা থেমে গেলে প্লেয়ার এখন নিজে থেকেই ঠিক হয়ে যায়।",
 "Looking for your channels…": "আপনার চ্যানেল খোঁজা হচ্ছে…",
 "%s: next %s, %s": "%s: পরবর্তী %s, %s",
-"%s: nothing in these days": "%s: এই দিনগুলোতে কিছু নেই"
+"%s: nothing in these days": "%s: এই দিনগুলোতে কিছু নেই",
+"GF": "গোল+",
+"GA": "গোল-",
+"Summary": "সারাংশ",
+"Pick a game: it plays here.": "একটি ম্যাচ বেছে নিন: এখানে চলবে।",
+"OK: watch": "OK: দেখুন",
+"OK: full screen": "OK: পূর্ণ পর্দা"
 }

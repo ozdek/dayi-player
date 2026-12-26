@@ -1558,5 +1558,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Jei vaizdas trūkčioja ar sustingsta, leistuvas dabar atsigauna pats.",
 "Looking for your channels…": "Ieškoma jūsų kanalų…",
 "%s: next %s, %s": "%s: kitas %s, %s",
-"%s: nothing in these days": "%s: šiomis dienomis nieko nėra"
+"%s: nothing in these days": "%s: šiomis dienomis nieko nėra",
+"GF": "ĮĮ",
+"GA": "PĮ",
+"Summary": "Santrauka",
+"Pick a game: it plays here.": "Pasirinkite rungtynes: jos bus rodomos čia.",
+"OK: watch": "OK: Žiūrėti",
+"OK: full screen": "OK: Visas ekranas"
 }

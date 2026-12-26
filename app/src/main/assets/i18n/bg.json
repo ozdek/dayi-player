@@ -1559,5 +1559,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Ако картината насича или замръзне, плейърът вече се възстановява сам.",
 "Looking for your channels…": "Търсим каналите ви…",
 "%s: next %s, %s": "%s: следва %s, %s",
-"%s: nothing in these days": "%s: нищо през тези дни"
+"%s: nothing in these days": "%s: нищо през тези дни",
+"GF": "ВГ",
+"GA": "ДГ",
+"Summary": "Обобщение",
+"Pick a game: it plays here.": "Изберете мач: ще се пусне тук.",
+"OK: watch": "OK: Гледане",
+"OK: full screen": "OK: Цял екран"
 }

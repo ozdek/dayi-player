@@ -1559,5 +1559,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Якщо зображення смикається або завмирає, плеєр тепер відновлюється сам.",
 "Looking for your channels…": "Шукаємо ваші канали…",
 "%s: next %s, %s": "%s: далі %s, %s",
-"%s: nothing in these days": "%s: у ці дні нічого немає"
+"%s: nothing in these days": "%s: у ці дні нічого немає",
+"GF": "ЗМ",
+"GA": "ПМ",
+"Summary": "Огляд",
+"Pick a game: it plays here.": "Виберіть матч: він буде показаний тут.",
+"OK: watch": "OK: Дивитися",
+"OK: full screen": "OK: На весь екран"
 }

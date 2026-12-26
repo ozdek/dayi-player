@@ -1559,5 +1559,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "אם התמונה מקוטעת או קופאת, הנגן מתאושש עכשיו בעצמו.",
 "Looking for your channels…": "מחפש את הערוצים שלך…",
 "%s: next %s, %s": "%s: הבא %s, %s",
-"%s: nothing in these days": "%s: אין כלום בימים אלה"
+"%s: nothing in these days": "%s: אין כלום בימים אלה",
+"GF": "זכות",
+"GA": "חובה",
+"Summary": "סיכום",
+"Pick a game: it plays here.": "בחרו משחק: הוא יוצג כאן.",
+"OK: watch": "OK: צפייה",
+"OK: full screen": "OK: מסך מלא"
 }

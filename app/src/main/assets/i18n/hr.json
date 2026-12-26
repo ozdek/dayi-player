@@ -1558,5 +1558,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Ako slika zapinje ili se zamrzne, player se sada oporavlja sam.",
 "Looking for your channels…": "Traženje vaših kanala…",
 "%s: next %s, %s": "%s: sljedeće %s, %s",
-"%s: nothing in these days": "%s: ništa u ovim danima"
+"%s: nothing in these days": "%s: ništa u ovim danima",
+"GF": "GD",
+"GA": "GP",
+"Summary": "Sažetak",
+"Pick a game: it plays here.": "Odaberite utakmicu: prikazat će se ovdje.",
+"OK: watch": "OK: Gledaj",
+"OK: full screen": "OK: Cijeli zaslon"
 }

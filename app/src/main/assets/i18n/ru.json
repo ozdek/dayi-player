@@ -1566,5 +1566,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Если картинка идёт рывками или застывает, плеер теперь восстанавливается сам.",
 "Looking for your channels…": "Ищем ваши каналы…",
 "%s: next %s, %s": "%s: далее %s, %s",
-"%s: nothing in these days": "%s: в эти дни ничего нет"
+"%s: nothing in these days": "%s: в эти дни ничего нет",
+"GF": "ЗМ",
+"GA": "ПМ",
+"Summary": "Обзор",
+"Pick a game: it plays here.": "Выберите матч: он будет показан здесь.",
+"OK: watch": "OK: Смотреть",
+"OK: full screen": "OK: Во весь экран"
 }

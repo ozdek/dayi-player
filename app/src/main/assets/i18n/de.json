@@ -1566,5 +1566,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Wenn das Bild ruckelt oder einfriert, erholt sich der Player jetzt von selbst.",
 "Looking for your channels…": "Deine Sender werden gesucht…",
 "%s: next %s, %s": "%s: als Nächstes %s, %s",
-"%s: nothing in these days": "%s: nichts an diesen Tagen"
+"%s: nothing in these days": "%s: nichts an diesen Tagen",
+"GF": "T+",
+"GA": "T-",
+"Summary": "Übersicht",
+"Pick a game: it plays here.": "Wähle ein Spiel: Es läuft dann hier.",
+"OK: watch": "OK: Ansehen",
+"OK: full screen": "OK: Vollbild"
 }

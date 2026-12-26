@@ -1566,5 +1566,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Si la imagen va a tirones o se congela, el reproductor ahora se recupera solo.",
 "Looking for your channels…": "Buscando tus canales…",
 "%s: next %s, %s": "%s: próximo %s, %s",
-"%s: nothing in these days": "%s: nada en estos días"
+"%s: nothing in these days": "%s: nada en estos días",
+"GF": "GF",
+"GA": "GC",
+"Summary": "Resumen",
+"Pick a game: it plays here.": "Elige un partido: se verá aquí.",
+"OK: watch": "OK: Ver",
+"OK: full screen": "OK: Pantalla completa"
 }

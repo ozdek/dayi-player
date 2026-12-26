@@ -1566,5 +1566,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Gdy obraz klatkuje lub zamarza, odtwarzacz sam teraz wraca do normy.",
 "Looking for your channels…": "Szukanie Twoich kanałów…",
 "%s: next %s, %s": "%s: następne %s, %s",
-"%s: nothing in these days": "%s: nic w tych dniach"
+"%s: nothing in these days": "%s: nic w tych dniach",
+"GF": "BZ",
+"GA": "BS",
+"Summary": "Podsumowanie",
+"Pick a game: it plays here.": "Wybierz mecz: pojawi się tutaj.",
+"OK: watch": "OK: Oglądaj",
+"OK: full screen": "OK: Pełny ekran"
 }

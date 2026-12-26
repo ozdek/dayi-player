@@ -1558,5 +1558,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "ਜੇ ਤਸਵੀਰ ਅਟਕ-ਅਟਕ ਕੇ ਚੱਲੇ ਜਾਂ ਰੁਕ ਜਾਵੇ, ਤਾਂ ਪਲੇਅਰ ਹੁਣ ਆਪਣੇ-ਆਪ ਠੀਕ ਹੋ ਜਾਂਦਾ ਹੈ।",
 "Looking for your channels…": "ਤੁਹਾਡੇ ਚੈਨਲ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…",
 "%s: next %s, %s": "%s: ਅਗਲਾ %s, %s",
-"%s: nothing in these days": "%s: ਇਨ੍ਹਾਂ ਦਿਨਾਂ ਵਿੱਚ ਕੁਝ ਨਹੀਂ"
+"%s: nothing in these days": "%s: ਇਨ੍ਹਾਂ ਦਿਨਾਂ ਵਿੱਚ ਕੁਝ ਨਹੀਂ",
+"GF": "ਗੋਲ+",
+"GA": "ਗੋਲ-",
+"Summary": "ਸਾਰ",
+"Pick a game: it plays here.": "ਮੈਚ ਚੁਣੋ: ਉਹ ਇੱਥੇ ਚੱਲੇਗਾ।",
+"OK: watch": "OK: ਦੇਖੋ",
+"OK: full screen": "OK: ਪੂਰੀ ਸਕ੍ਰੀਨ"
 }

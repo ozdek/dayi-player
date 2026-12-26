@@ -1553,5 +1553,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Hvis billedet hakker eller fryser, retter afspilleren nu selv op på det.",
 "Looking for your channels…": "Leder efter dine kanaler…",
 "%s: next %s, %s": "%s: næste %s, %s",
-"%s: nothing in these days": "%s: intet i disse dage"
+"%s: nothing in these days": "%s: intet i disse dage",
+"GF": "M+",
+"GA": "M-",
+"Summary": "Oversigt",
+"Pick a game: it plays here.": "Vælg en kamp: den vises her.",
+"OK: watch": "OK: Se",
+"OK: full screen": "OK: Fuld skærm"
 }

@@ -1555,5 +1555,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Om bilden hackar eller fryser återhämtar sig spelaren nu av sig själv.",
 "Looking for your channels…": "Letar efter dina kanaler…",
 "%s: next %s, %s": "%s: nästa %s, %s",
-"%s: nothing in these days": "%s: inget de här dagarna"
+"%s: nothing in these days": "%s: inget de här dagarna",
+"GF": "GM",
+"GA": "IM",
+"Summary": "Översikt",
+"Pick a game: it plays here.": "Välj en match: den visas här.",
+"OK: watch": "OK: Titta",
+"OK: full screen": "OK: Helskärm"
 }

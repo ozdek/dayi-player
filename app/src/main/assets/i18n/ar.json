@@ -1566,5 +1566,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "إذا تقطعت الصورة أو تجمدت، يستعيدها المشغّل الآن من تلقاء نفسه.",
 "Looking for your channels…": "جارٍ البحث عن قنواتك…",
 "%s: next %s, %s": "%s: التالي %s، %s",
-"%s: nothing in these days": "%s: لا شيء في هذه الأيام"
+"%s: nothing in these days": "%s: لا شيء في هذه الأيام",
+"GF": "له",
+"GA": "عليه",
+"Summary": "ملخص",
+"Pick a game: it plays here.": "اختر مباراة: ستُعرض هنا.",
+"OK: watch": "OK: مشاهدة",
+"OK: full screen": "OK: ملء الشاشة"
 }

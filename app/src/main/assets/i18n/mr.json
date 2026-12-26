@@ -1558,5 +1558,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "चित्र अडखळत चालले किंवा थांबले, तर प्लेअर आता आपोआप सावरतो.",
 "Looking for your channels…": "तुमचे चॅनेल शोधत आहे…",
 "%s: next %s, %s": "%s: पुढील %s, %s",
-"%s: nothing in these days": "%s: या दिवसांत काही नाही"
+"%s: nothing in these days": "%s: या दिवसांत काही नाही",
+"GF": "गोल+",
+"GA": "गोल-",
+"Summary": "सारांश",
+"Pick a game: it plays here.": "सामना निवडा: तो इथे दिसेल.",
+"OK: watch": "OK: पाहा",
+"OK: full screen": "OK: पूर्ण स्क्रीन"
 }

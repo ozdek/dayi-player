@@ -1559,5 +1559,11 @@
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Αν η εικόνα κολλάει ή παγώνει, η αναπαραγωγή πλέον επανέρχεται μόνη της.",
 "Looking for your channels…": "Αναζήτηση των καναλιών σου…",
 "%s: next %s, %s": "%s: επόμενο %s, %s",
-"%s: nothing in these days": "%s: τίποτα αυτές τις ημέρες"
+"%s: nothing in these days": "%s: τίποτα αυτές τις ημέρες",
+"GF": "ΓΥ",
+"GA": "ΓΚ",
+"Summary": "Σύνοψη",
+"Pick a game: it plays here.": "Επιλέξτε αγώνα: θα παίξει εδώ.",
+"OK: watch": "OK: Παρακολούθηση",
+"OK: full screen": "OK: Πλήρης οθόνη"
 }
