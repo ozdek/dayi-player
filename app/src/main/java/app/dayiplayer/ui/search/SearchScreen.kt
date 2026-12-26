@@ -48,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.KeyEventType
@@ -200,16 +201,24 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     }
     // While on screen (not behind the TV's home screen): the guide's games and the board, again every 30 seconds.
     LifecycleStartEffect(day, showBoard, reload, sportsShown) {
-        val job = scope.launch {
+        // Side by side: neither waits for the other (the guide's games took seconds on a TV with a big guide).
+        val guideJob = scope.launch {
             while (true) {
                 val pid = graph.settings.settings.first().activePlaylistId
                 if (radar) radarNow = pid?.let { graph.channels.radar(it) } ?: app.dayiplayer.data.RadarNow(emptyList(), emptyList())
                 else if (sports || sportsShown) games = pid?.let { graph.channels.sports(it) } ?: SportsNow(emptyList(), emptyList())
-                if (showBoard) board = graph.scores.board(pid, day)
                 delay(30_000)
             }
         }
-        onStopOrDispose { job.cancel() }
+        val boardJob = scope.launch {
+            while (showBoard) {
+                val pid = graph.settings.settings.first().activePlaylistId
+                // The first time, each league's games show as they come in; a refresh replaces the whole board at once.
+                if (board?.loading != false) graph.scores.boards(pid, day).collect { board = it } else board = graph.scores.board(pid, day)
+                delay(30_000)
+            }
+        }
+        onStopOrDispose { guideJob.cancel(); boardJob.cancel() }
     }
     // Scores off: the first game in the guide. On: the Today tab at once, then the first card if the viewer is still there.
     LaunchedEffect(scoresOn) { if (sports && scoresOn == true && !placed) focusSoon(todayTab) }
@@ -223,9 +232,15 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     }
     LaunchedEffect(board) {
         val b = board ?: return@LaunchedEffect
-        if (!sports || placed) return@LaunchedEffect
+        // Still coming in: rows may land above the first one, so the focus waits on Today (Right goes to the games already).
+        if (!sports || placed || b.loading) return@LaunchedEffect
         placed = true
         if (!moved) focusSoon(if (b.mine.isNotEmpty() || b.leagues.isNotEmpty()) firstCard else todayTab)
+    }
+    // The game with the focus as the newest board has it: its channels are often found after the card is there.
+    LaunchedEffect(board) {
+        val shown = focusedGame ?: return@LaunchedEffect
+        board?.let { b -> (b.mine + b.leagues.flatMap { it.second }).firstOrNull { it.game.id == shown.game.id && it.league.id == shown.league.id } }?.let { focusedGame = it }
     }
     // Watching while searching (GitHub issue #5): the playing channel stays in view, above (phones) or beside the title.
     val current by graph.player.current.collectAsStateWithLifecycle()
@@ -312,7 +327,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         delay(2_500)
         if (!reopened) { reopened = true; focusSoon(field) }
     }
-    LaunchedEffect(focusedGame?.game?.id, searchSettings.sports.preview) {
+    LaunchedEffect(focusedGame?.game?.id, focusedGame?.channels?.isNotEmpty(), searchSettings.sports.preview) {
         val g = focusedGame ?: return@LaunchedEffect
         if (!(searchSettings.sports.preview || SportsMode.on) || g.game.state != GameState.LIVE) return@LaunchedEffect
         kotlinx.coroutines.delay(1_500)
@@ -354,18 +369,27 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         val key = SportsMode.pendingGame ?: return@LaunchedEffect
         val b = board ?: return@LaunchedEffect
         if (!sports) return@LaunchedEffect
+        val found = (b.mine + b.leagues.flatMap { it.second }).firstOrNull { "${it.game.league}|${it.game.id}" == key }
+        if (if (found == null) b.loading else found.noChannel == app.dayiplayer.data.NoChannel.LOOKING) return@LaunchedEffect // more to come
         SportsMode.pendingGame = null
-        (b.mine + b.leagues.flatMap { it.second }).firstOrNull { "${it.game.league}|${it.game.id}" == key }?.let { focusedGame = it; gameState.detailsFor = it }
+        found?.let { focusedGame = it; gameState.detailsFor = it }
+    }
+
+    // Pressed before its channels were looked up: they are now, then it goes on.
+    fun withChannels(g: BoardGame, then: (BoardGame) -> Unit) {
+        if (g.noChannel != app.dayiplayer.data.NoChannel.LOOKING) return then(g)
+        toast = t("Looking for your channels…")
+        scope.launch { then(graph.scores.withChannels(activePid ?: graph.settings.latest.activePlaylistId, g)); toast = toast.takeIf { it != t("Looking for your channels…") } }
     }
 
     fun openGame(g: BoardGame) {
         opener[0] = focusedCard[0]
-        gameActions.open(g)
+        if (g.game.state == GameState.POST) gameActions.open(g) else withChannels(g) { gameActions.open(it) }
     }
 
     fun holdGame(g: BoardGame) {
         opener[0] = focusedCard[0]
-        gameState.menu = g
+        withChannels(g) { gameState.menu = it }
     }
 
     val standingsLeagues = remember(menuSettings) { app.dayiplayer.data.SportsScores.standingsLeagues(menuSettings, java.util.Locale.getDefault().country) }
@@ -388,6 +412,23 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         }
     }
 
+    // A TV's Sports has three places: the left column, the games and the preview. The arrows go between them by name: by
+    // distance alone, Right from the column found the preview on top instead of the games, and Left led back.
+    val preview = remember { FocusRequester() }
+    fun Modifier.sportsSide() = focusProperties {
+        onExit = { if (requestedFocusDirection == FocusDirection.Right && body.tryFocus()) cancelFocusChange() }
+    }.focusGroup()
+    fun Modifier.sportsGames() = focusProperties {
+        onExit = {
+            when (requestedFocusDirection) {
+                FocusDirection.Up -> { cancelFocusChange(); if (current != null) preview.tryFocus() }
+                FocusDirection.Right, FocusDirection.Down -> cancelFocusChange() // nothing there to go to
+                else -> {}
+            }
+        }
+    }
+    fun Modifier.sportsPreview() = focusRequester(preview).focusProperties { down = body; right = FocusRequester.Cancel; up = FocusRequester.Cancel }
+
     // The preview names its channel, and OK on it goes fullscreen (owner: there was no way to make it bigger).
     @Composable
     fun Preview(width: androidx.compose.ui.unit.Dp) {
@@ -395,7 +436,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             FocusSurface(
                 onClick = ::fullscreen,
-                modifier = Modifier.width(width).aspectRatio(16f / 9f).testTag("search_video_full").onFocusChanged { previewFocused = it.isFocused },
+                modifier = (if (sports && !phone) Modifier.sportsPreview() else Modifier).width(width).aspectRatio(16f / 9f).testTag("search_video_full").onFocusChanged { previewFocused = it.isFocused },
                 container = androidx.compose.ui.graphics.Color.Transparent, focusedContainer = androidx.compose.ui.graphics.Color.Transparent, scale = 1f,
             ) {
                 VideoSlot(app.dayiplayer.data.DisplayMode.FIT, 100, Modifier.fillMaxSize().testTag("search_video"), onBounds = { videoRect = it })
@@ -442,7 +483,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     fun SportsSide() {
         val withBoard = showBoard && scoresOn == true
         Column(
-            Modifier.width(if (sportsMode) 240.dp else 290.dp).fillMaxHeight().verticalScroll(androidx.compose.foundation.rememberScrollState())
+            Modifier.sportsSide().width(if (sportsMode) 240.dp else 290.dp).fillMaxHeight().verticalScroll(androidx.compose.foundation.rememberScrollState())
                 .padding(start = Tokens.SafeMargin, top = Tokens.SafeMargin, bottom = Tokens.SafeMargin),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -597,7 +638,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     val bodyColumn: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { Column(
         // Room on top: the scrolling page cut off the top of a focused chip in its first row (Radar's kinds).
         Modifier.weight(1f).fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = Tokens.SafeMargin).padding(top = 6.dp, bottom = Tokens.SafeMargin)
-            .focusRequester(body).focusRestorer().focusGroup(),
+            .then(if (tvSports) Modifier.sportsGames() else Modifier).focusRequester(body).focusRestorer().focusGroup(),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         // Recent searches under the empty field: OK fills it in.
@@ -807,7 +848,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
             SportsSide()
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 SportsTop()
-                if (liveTv) SportsLiveTv(activePid ?: searchSettings.activePlaylistId, current, ::play, Modifier.weight(1f).padding(start = Tokens.SafeMargin - 14.dp, end = Tokens.SafeMargin - 14.dp, top = 6.dp))
+                if (liveTv) SportsLiveTv(activePid ?: searchSettings.activePlaylistId, current, ::play, Modifier.weight(1f).padding(start = Tokens.SafeMargin - 14.dp, end = Tokens.SafeMargin - 14.dp, top = 6.dp).sportsGames().focusRequester(body).focusRestorer().focusGroup())
                 else bodyColumn()
             }
         }

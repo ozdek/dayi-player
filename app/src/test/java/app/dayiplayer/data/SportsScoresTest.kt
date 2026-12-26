@@ -20,6 +20,7 @@ import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
@@ -209,13 +210,51 @@ class SportsScoresTest {
 
     @Test
     fun whenESPNCantBeReachedTheRestOfTheRoundIsLeftOut() = runBlocking {
-        scoresOn("soccer/eng.1", "soccer/esp.1", "soccer/ger.1")
-        listOf("eng.1", "esp.1").forEach { l ->
+        val leagues = listOf("eng.1", "esp.1", "ger.1", "ita.1", "fra.1", "tur.1", "ned.1", "por.1")
+        scoresOn(*leagues.map { "soccer/$it" }.toTypedArray())
+        leagues.forEach { l ->
             listOf("20261128", "20261129").forEach { d -> answers["soccer/$l|$d"] = { MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST) } }
         }
         val board = scores.board(null, SportsDay.TODAY)!!
         assertTrue(board.failed)
-        assertTrue("no long wait for the other leagues", asked.none { it.startsWith("soccer/ger.1|") })
+        assertTrue("no long wait for the other leagues: ${asked.distinct().size} of 16 asked", asked.distinct().size < 10)
+    }
+
+    @Test
+    fun aSlowLeagueDoesNotHoldBackTheOthersGames() = runBlocking {
+        scoresOn("soccer/eng.1", "soccer/esp.1")
+        answers["soccer/eng.1|20261129"] = day(event("1", at = now + 2 * HOUR, home = ARSENAL, away = CHELSEA))
+        answers["soccer/esp.1|20261129"] = { day(event("2", at = now + 3 * HOUR, home = CITY, away = BOURNEMOUTH))().setBodyDelay(2, java.util.concurrent.TimeUnit.SECONDS) }
+        val boards = scores.boards(null, SportsDay.TODAY).toList().map { it!! }
+        fun ids(b: SportsBoard) = b.leagues.flatMap { it.second }.map { it.game.id }.toSet()
+        assertTrue("the quick league's game while the slow one loads", boards.any { it.loading && ids(it) == setOf("1") })
+        assertFalse(boards.last().loading)
+        assertEquals(setOf("1", "2"), ids(boards.last()))
+    }
+
+    @Test
+    fun aGameShowsBeforeItsChannelIsFound() = runBlocking {
+        scoresOn("soccer/eng.1")
+        val (pid, source) = playlist()
+        channels(pid, "Beacon" to "$source:b")
+        db.epg().insertProgrammes(listOf(programme("$source:b", "Arsenal v Chelsea", now - HOUR / 2)))
+        answers["soccer/eng.1|20261129"] = day(event("1", at = now - HOUR / 2, home = ARSENAL, away = CHELSEA, state = "in", detail = "30'"))
+        val cards = scores.boards(pid, SportsDay.TODAY).toList().mapNotNull { b -> b!!.leagues.firstOrNull()?.second?.first() }
+        assertEquals(NoChannel.LOOKING, cards.first().noChannel)
+        assertTrue(cards.first().channels.isEmpty())
+        assertEquals("Beacon", cards.last().channels.first().channel.name)
+    }
+
+    @Test
+    fun theScheduleNamesTheNextRaceOfAQuietSeason() = runBlocking {
+        scoresOn("racing/f1", "soccer/eng.1")
+        val next = now + 100 * 24 * HOUR
+        answers["racing/f1|2027"] = day("""{"id":"9","date":"${iso(next)}","name":"Test Grand Prix","competitions":[{"id":"91","date":"${iso(next)}","type":{"abbreviation":"Race"},"status":{"type":{"state":"pre","shortDetail":"Scheduled"}},"competitors":[]}]}""")
+        val schedule = scores.schedule(null).toList().last()!!
+        assertEquals(listOf("racing/f1", "soccer/eng.1"), schedule.picked.map { it.id }.sorted())
+        val quiet = schedule.quiet.first { it.league.id == "racing/f1" }
+        assertEquals(next / 60_000, quiet.next!!.startMs / 60_000)
+        assertTrue("a race calendar comes by the month, not by each day", asked.none { it.startsWith("racing/f1|2026") && it.length > "racing/f1|202611".length })
     }
 
     @Test
