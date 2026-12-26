@@ -8,9 +8,13 @@ long: [../PRIVACY.md](../PRIVACY.md).
 It also keeps **cloud backups** (**Settings → Backup → Cloud backup**) for 6 hours, encrypted the same way under a code of
 their own. The app always sends those to Dayı Player's own server.
 
+And it hands over **one-time codes** (**Settings → Sync → Add a device**): the group's own code, encrypted under the
+one-time code, for at most 10 minutes and to one device. An own server set up before version 0.9.83 doesn't know them:
+set it up again (below); what is on it stays.
+
 - `src/index.js`: the addresses it answers, the rate limits, and `/pair` and `/restore`, the pages behind the QR codes.
 - `src/box.js`: one group's setup: its version, the hash of its secret, and deletion after 180 days without use; or one backup,
-  written once and deleted after 6 hours.
+  written once and deleted after 6 hours; or what a one-time code opens, at most 4 KB, deleted when it is read or after 10 minutes.
 - `src/meter.js`: what all setups hold together, and the limits: 4.5 GB in all (of the free plan's 5), 500 MB and 500 new
   setups a day, 20 of them from one address. When one is reached, setups that are there still sync, as long as they don't
   grow. Backups count too, and give their room back when they are deleted.

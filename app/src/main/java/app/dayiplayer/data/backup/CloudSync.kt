@@ -23,6 +23,8 @@ object SyncCode {
     /** No I, L, O or U: read aloud and typed with a remote, they are taken for others. */
     private const val ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
     const val LENGTH = 16
+    /** The one-time code that adds a device ([CloudLinks]). */
+    const val LINK_LENGTH = 10
 
     fun new(random: SecureRandom = SecureRandom(), length: Int = LENGTH): String = String(CharArray(length) { ALPHABET[random.nextInt(ALPHABET.length)] })
 
@@ -31,7 +33,10 @@ object SyncCode {
         .map { when (it) { 'O' -> '0'; 'I', 'L', 'İ' -> '1'; 'U' -> 'V'; else -> it } }
         .filter { it in ALPHABET }.take(length).joinToString("")
 
-    fun shown(code: String): String = code.chunked(4).joinToString("-")
+    fun shown(code: String): String = code.chunked(if (code.length == LINK_LENGTH) 5 else 4).joinToString("-")
+
+    /** A whole pairing code or a whole one-time code. */
+    fun complete(code: String) = code.length == LENGTH || code.length == LINK_LENGTH
 
     /** The link in the QR code. The code is after the #: a browser keeps that to itself. */
     fun link(server: String, code: String) = "$server/pair#$code"
@@ -43,7 +48,7 @@ object SyncCode {
         val query = uri.rawQuery.orEmpty().split('&').associate {
             it.substringBefore('=') to runCatching { java.net.URLDecoder.decode(it.substringAfter('=', ""), "UTF-8") }.getOrDefault("")
         }
-        val code = clean(query["code"].orEmpty()).takeIf { it.length == LENGTH } ?: return null
+        val code = clean(query["code"].orEmpty()).takeIf(::complete) ?: return null
         return query["server"]?.let(::server)?.takeIf { it != CloudStore.SERVER } to code
     }
 
@@ -63,6 +68,8 @@ class CloudStore(
     private val http: OkHttpClient, server: String, code: String,
     /** This device synced here before: nothing there now means it was deleted, not that it is the first. */
     private val known: suspend (storeId: String) -> Boolean = { false },
+    /** This device as the others' list shows it; null leaves the list alone. */
+    private val me: () -> CloudDevice? = { null },
 ) : SyncStore {
     /** 80 random bits can't be tried out, so one HMAC per use is enough; there is no password here to stretch. */
     private val keys = CodeKeys(code.toByteArray(), "dayiplayer-sync-1")
@@ -77,28 +84,61 @@ class CloudStore(
 
     private suspend fun <T> call(request: Request, use: (okhttp3.Response) -> T): T = withContext(Dispatchers.IO) { http.newCall(request).execute().use(use) }
 
-    override suspend fun read(): String? = fetch() ?: if (known(id)) throw SyncGone() else null
+    /** The devices listed in the setup read or written last; null before that. */
+    private var list: CloudDevices? = null
+    val devices: List<CloudDevice> get() = list?.listed.orEmpty()
+
+    override suspend fun read(): String? {
+        val setup = fetch() ?: if (known(id)) throw SyncGone() else return null
+        if (me()?.id in list?.removed.orEmpty()) throw SyncRemoved()
+        return setup
+    }
 
     private suspend fun fetch(): String? = call(request().apply { if (last != null) version?.let { header("If-None-Match", it) } }.build()) { r ->
         when {
             r.code == 304 -> last
-            r.code == 404 && r.header("Content-Type").orEmpty().startsWith("application/json") -> { version = null; last = null; null }
+            r.code == 404 && r.header("Content-Type").orEmpty().startsWith("application/json") -> { forget(); null }
             !r.isSuccessful -> throw IOException("HTTP ${r.code}")
-            else -> keys.open(r.body?.bytes() ?: ByteArray(0)).also { last = it; version = r.header("ETag") ?: throw IOException("No version from the server") }
+            else -> keys.open(r.body?.bytes() ?: ByteArray(0)).also { last = it; list = CloudDevices.of(it); version = r.header("ETag") ?: throw IOException("No version from the server") }
         }
     }
 
     override suspend fun write(json: String) {
+        val devices = CloudDevices.of(json)
+        val me = me()
+        if (me == null) put(json, devices) else devices.with(me).let { put(it.into(json), it) }
+    }
+
+    /** Puts this device on the list, or its time there right (once a day), when the sync itself had nothing to send. */
+    suspend fun checkIn() {
+        val setup = last ?: return
+        val now = list ?: return
+        me()?.takeIf(now::needs)?.let { me -> now.with(me).let { put(it.into(setup), it) } }
+    }
+
+    /** Takes the device [device] off the list; [forGood]: it stops syncing. */
+    suspend fun remove(device: String, forGood: Boolean) {
+        var tries = 0
+        while (true) {
+            val setup = read() ?: return
+            try { return CloudDevices.of(setup).without(device, forGood).let { put(it.into(setup), it) } } catch (e: SyncStoreChanged) { if (++tries >= 4) throw e }
+        }
+    }
+
+    private fun forget() { version = null; last = null; list = null }
+
+    /** [devices]: the list in [json]. */
+    private suspend fun put(json: String, devices: CloudDevices) {
         val put = request().put(keys.seal(json).toRequestBody(BYTES)).apply { version?.let { header("If-Match", it) } ?: header("If-None-Match", "*") }.build()
         call(put) { r ->
-            if (r.code == 412) { version = null; last = null; throw SyncStoreChanged() }
+            if (r.code == 412) { forget(); throw SyncStoreChanged() }
             if (!r.isSuccessful) throw IOException("HTTP ${r.code}")
-            version = r.header("ETag"); last = json.takeIf { version != null }
+            version = r.header("ETag"); last = json.takeIf { version != null }; list = devices
         }
     }
 
     /** The setup is gone from the server; the devices keep theirs. */
-    suspend fun delete() = call(request().delete().build()) { r -> if (!r.isSuccessful) throw IOException("HTTP ${r.code}"); version = null; last = null }
+    suspend fun delete() = call(request().delete().build()) { r -> if (!r.isSuccessful) throw IOException("HTTP ${r.code}"); forget() }
 
     companion object {
         /** Deployed from sync-relay/ by .github/workflows/deploy-sync.yml. */

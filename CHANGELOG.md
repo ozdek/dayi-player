@@ -6,6 +6,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
+- **Add a device with a one-time code.** Settings > Sync now makes a short code (and a QR code) for a new device. It works once, for 10 minutes, so you no longer have to show or type your long permanent code. The permanent code is still there if you want it.
+- **See which devices sync.** Settings > Sync lists your devices with the time each last synced. You can remove one: it stops syncing and keeps what it has. A new device shows up in the list by itself while you wait.
+- **Change the code** if somebody else got to see it or a device is lost. Your other devices then stop syncing until you add them again.
+- If you use your own sync server, set it up once more (Settings > Sync > Set up your own server) so that it knows one-time codes. What is on it stays.
 - **Subtitles out of step with the sound?** "Subtitle sync" shifts them earlier or later, in live TV, films and series, on TV, phone and tablet. It is in the Subtitles list while something plays, can be put on a remote button, and is remembered for each channel, film and series. A starting value for everything is in Settings > Viewing > Subtitles.
 - **Skip intro, Skip recap and Next episode at the credits** for well-known series, with times from IntroDB (introdb.app). Off by default: turn it on in Settings > Viewing > Rewind, films and series. It needs a TMDB key. An intro you marked yourself always comes first.
 - The **Sources** card of the player options can be hidden and moved like the others: Settings > System > Remote control > Option cards.

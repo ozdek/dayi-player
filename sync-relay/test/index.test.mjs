@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BACKUP_MS, Box, KEEP_MS, MAX_BYTES } from "../src/box.js";
+import { BACKUP_MS, Box, KEEP_MS, LINK_MS, MAX_BYTES, MAX_LINK_BYTES } from "../src/box.js";
 import relay from "../src/index.js";
 import { FULL, GROWTH_PER_DAY, home, Meter, NEW_PER_ADDRESS, NEW_PER_DAY, UNIT } from "../src/meter.js";
 
@@ -146,6 +146,32 @@ test("a backup can be deleted before its time", async () => {
   await ask("PUT", { kind: "backup", body: "saved", "if-none-match": "*" });
   assert.equal((await ask("DELETE", { kind: "backup" })).status, 200);
   assert.equal((await ask("GET", { kind: "backup" })).status, 404);
+});
+
+test("a one-time link is handed out once, small, and gone after 10 minutes", async () => {
+  const { ask, boxes, counter } = server();
+  const link = { kind: "link" };
+  const put = (body) => ask("PUT", { ...link, body, "if-none-match": "*" });
+  assert.equal((await put(new Uint8Array(MAX_LINK_BYTES + 1))).status, 413);
+  assert.equal((await put("sealed")).status, 204);
+  assert.equal((await put("other")).status, 412);
+  const box = [...boxes].find(([name]) => name.startsWith("link:"))[1];
+  assert.ok(Math.abs(box.storage.alarm - Date.now() - LINK_MS) < 5_000);
+  assert.equal((await ask("GET", { ...link, secret: "c".repeat(64) })).status, 403, "a wrong secret doesn't use it up");
+  assert.equal(await (await ask("GET", link)).text(), "sealed");
+  assert.equal((await ask("GET", link)).status, 404);
+  assert.deepEqual([box.storage.map.size, box.storage.alarm], [0, null]);
+  assert.deepEqual(counter.storage.map.get("all"), { boxes: 0, units: 0 });
+
+  await put("late");
+  box.storage.map.set("box", { ...box.storage.map.get("box"), until: Date.now() - 1 });
+  assert.equal((await ask("GET", link)).status, 404);
+  await box.alarm();
+  assert.equal(box.storage.map.size, 0);
+
+  await put("cancelled");
+  assert.equal((await ask("DELETE", link)).status, 200);
+  assert.equal((await ask("GET", link)).status, 404);
 });
 
 const id = (n) => String(n).padStart(64, "0");

@@ -33,6 +33,15 @@ encrypted on your device first, with a key made from the 16-character code. The 
 running the server can read the setup, or give it back to you if you lose the code. Anyone who has the code can read and
 change the setup, so share it like a password.
 
+To add a device, the app can make a 10-character **one-time code** instead. The 16-character code then waits on the server
+for at most 10 minutes, encrypted with a key made from the one-time code, and is deleted as soon as one device fetches it.
+The one-time code itself is never sent.
+
+Your devices show each other in a list: the device's name, a random number the app made for it, and when it last synced.
+The list is part of the encrypted setup, so the server can't read it. Removing a device there makes the app on it (0.9.83
+or newer) stop syncing; it keeps what it already has, and somebody who wrote down the 16-character code could still use it. For a
+lost device or a code that got out, **Change the code** moves the setup to a new code and deletes the old one.
+
 The server keeps the encrypted setup, its version number, a hash of a second secret made from the code, and when it
 was last opened (at most once a day). It keeps no names, accounts, device details or addresses; it runs on Cloudflare Workers, which sees the
 address a request comes from, like any web server. To keep strangers from filling it, it counts how many new setups came
