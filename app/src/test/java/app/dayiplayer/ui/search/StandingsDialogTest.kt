@@ -157,6 +157,19 @@ class StandingsDialogTest {
     }
 
     @Test
+    fun okOnATeamInTheTableFollowsItAndAgainStops() {
+        show(FormFactor.TV)
+        waitFor { exists("sports_standings") }
+        rule.onNodeWithTag("sports_standings").performClick()
+        waitFor { exists("standings_row_1") }
+        fun follows() = runBlocking { graph.settings.settings.first() }.sportsTeams.any { it.startsWith("soccer/tur.1\u001F1\u001F") }
+        rule.onNodeWithTag("standings_row_1").performClick()
+        waitFor { follows() }
+        rule.onNodeWithTag("standings_row_1").performClick()
+        waitFor { !follows() }
+    }
+
+    @Test
     fun aTableThatDoesNotLoadCanBeTriedAgain() {
         down = true
         show(FormFactor.TV)

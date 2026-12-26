@@ -16,6 +16,17 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Recordings on a network folder.** Finished recordings can go to a shared folder on your network (SMB: a NAS, a router's drive or a computer) and play from there, so they don't fill the device. Turn it on in Settings > Content > Recording and downloads > Network folder, and check it with **Test**. A recording leaves the device only once its copy is checked, and Recordings says where each one is. Downloaded films and episodes stay on the device.
 - **Trakt and Simkl**: connect your account with a code (*Settings → API keys → Trakt and Simkl*). Films and episodes you watch are marked watched there, what you watched elsewhere is ticked here, and your watchlist is a row in Movies & Series. Off until you connect. For now you need your own free client ID; the page says how to get it.
 - **Mark watched** and **Mark unwatched** on a film's page.
+- **Record a game.** The menu of a game in Sports (hold OK, or a long press) has a new Record option, and with **Record my teams' games** (Settings → Content → Sports, off by default) every game of the teams you follow is booked by itself.
+- **The right channel for a game.** Pick the channel you want for a game, or for all games of a team, and it is remembered. Sports says why it suggests a channel, or why it found none. You can put countries first and look for games in another playlist (Settings → Content → Sports).
+- **This game** in the player's options: the score and details of the game on the channel you are watching. When you add a channel to multi-view, **Live now** lists the games being played.
+- **My teams**: a page with your teams' places in their leagues and their games of the season. You can also follow a team, or stop following it, with OK in the Standings.
+- **Game details** show the scores of each period, team statistics and injuries, and renew themselves every minute during the game.
+- **Sports alerts when Dayı Player is closed** (Settings → Content → Sports, off by default): notifications for your teams' kick-offs, goals and results. Android lets the app look every 15 minutes, so they can come up to 15 minutes late.
+- **Sports Mode** (Settings → Content → Sports, off by default): Dayı Player opens on a simple page with today's games and your sports channels.
+- EuroLeague, EuroCup and Liga ACB games from your TV guide, and scores for the WNBA, the CFL and the PWHL.
+
+### Changed
+- A game's reminder now opens the best channel for that game.
 
 ### Fixed
 - AI assistant: when the chosen model has been retired by its service, the error now offers "Choose another model" and takes you to that setting.

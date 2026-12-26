@@ -349,6 +349,53 @@ internal fun SportsSection() {
             ActionButton(t("Show a test goal alert"), { graph.goals.test() }, tag = "setting_goal_alert_test")
             Caption(t("A made-up goal, to see what an alert looks like. Nothing is asked from the internet."))
             ToggleRow(t("Preview a game while choosing"), settings.sports.preview, { update { it.copy(sports = it.sports.copy(preview = !it.sports.preview)) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
+            ToggleRow(t("Open Dayı Player in Sports Mode"), settings.sports.mode, { update { it.copy(sports = it.sports.copy(mode = !it.sports.mode)) } }, tag = "setting_sports_mode", caption = t("Dayı Player starts on Sports: your leagues and teams on the left, the day's games, and the game you pick playing beside them. Live TV is one step away."))
+            // Notifications as reminders post them (a Fire TV shows them too). The look starts and stops with this, the scores
+            // and the teams followed (MainActivity); Android 13 and later ask for notifications first.
+            val alertContext = androidx.compose.ui.platform.LocalContext.current
+            val askAlerts = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+            ToggleRow(t("Sports alerts when Dayı Player is closed"), settings.sports.alertsClosed, {
+                val on = !settings.sports.alertsClosed
+                update { it.copy(sports = it.sports.copy(alertsClosed = on)) }
+                if (on && android.os.Build.VERSION.SDK_INT >= 33 &&
+                    alertContext.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                ) askAlerts.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }, tag = "setting_sports_alerts_closed", caption = t("Kick-offs, goals and final scores of the teams you follow, as notifications. Android lets Dayı Player look only every 15 minutes, so an alert can come up to 15 minutes late; each look uses a little battery and data."))
+            if (settings.recordingAllowed) ToggleRow(t("Record my teams' games"), settings.sports.recordTeams, { update { it.copy(sports = it.sports.copy(recordTeams = !it.sports.recordTeams)) } }, tag = "setting_sports_record_teams", caption = t("A game of a team you follow is recorded from kick-off when one of your channels shows it."))
+            Heading(t("Channels for games"))
+            var countriesOpen by remember { mutableStateOf(false) }
+            ValueRow(
+                t("Countries first"), settings.sports.countries.sorted().joinToString(", ").ifEmpty { t("None") }, "setting_sports_countries",
+                caption = t("A game's channels from these countries come first, as their names or groups say (US |, UK:, CA)."),
+            ) { countriesOpen = true }
+            val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
+            val enabled = playlists.filter { it.enabled }
+            if (enabled.size > 1) {
+                val chosen = enabled.firstOrNull { it.id == settings.sports.playlistId }
+                ValueRow(t("Look for games in"), chosen?.name ?: t("The playlist in use"), "setting_sports_playlist") {
+                    update { s -> s.copy(sports = s.sports.copy(playlistId = (listOf<Long?>(null) + enabled.map { it.id }).after(enabled.firstOrNull { it.id == s.sports.playlistId }?.id))) }
+                }
+            }
+            if (countriesOpen) {
+                // The countries the playlists' groups are tagged with.
+                val found by androidx.compose.runtime.produceState<List<String>?>(null) {
+                    value = enabled.flatMap { graph.channels.groups(it.id).first() }.mapNotNull { app.dayiplayer.core.match.ChannelCountry.of("", it.name) }.distinct().sorted()
+                }
+                found?.let { codes ->
+                    app.dayiplayer.ui.player.ChoiceDialog(
+                        t("Countries first"),
+                        (codes + settings.sports.countries).distinct().map { code ->
+                            val name = java.util.Locale("", code).displayCountry.takeIf { it.isNotBlank() && it != code }
+                            app.dayiplayer.ui.player.Choice(listOfNotNull(code, name).joinToString(" · "), code in settings.sports.countries) {
+                                update { s -> s.copy(sports = s.sports.copy(countries = if (code in s.sports.countries) s.sports.countries - code else s.sports.countries + code)) }
+                            }
+                        },
+                        empty = t("Your playlists' groups name no countries."), tag = "sports_countries_dialog",
+                        message = t("OK adds or removes a country. Back when done."), onDismiss = { countriesOpen = false },
+                    )
+                    androidx.activity.compose.BackHandler { countriesOpen = false }
+                }
+            }
             Heading(t("Leagues"))
             val nav = LocalNavigator.current
             NavRow(t("Order of the leagues"), { nav.push(Screen.LeagueOrder) }, tag = "setting_league_order", caption = t("Leagues with a game on now still come first."))

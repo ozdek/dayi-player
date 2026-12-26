@@ -25,4 +25,11 @@ class OptionCardsTest {
     fun theChannelWatchedBeforeIsCalledLastChannel() {
         assertEquals("Last channel", OPTION_CARD_TITLES["option_previous"])
     }
+
+    /** "This game" came after viewers saved their own order: there it is added to it, not lost. */
+    @Test
+    fun aNewerCardJoinsASavedOrder() {
+        val saved = DEFAULT_OPTION_CARDS - "option_this_game"
+        assertEquals(DEFAULT_OPTION_CARDS, app.dayiplayer.data.mergeCardOrder(saved, DEFAULT_OPTION_CARDS))
+    }
 }

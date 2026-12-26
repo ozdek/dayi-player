@@ -285,12 +285,13 @@ internal class SyncIds(private val maps: Map<Kind, Map<Long, Long>>) {
         "reminders" -> field(e, "\u001F", 1)
         "series_recordings" -> field(e, "\u001F", 0)
         "guide_offsets" -> guideRef(e)
+        "sports_picks" -> field(e, "\u001F", 2)
         SyncSetup.PROGRAMMES -> field(e, "\u001E", 2)
         else -> e
     }
 
     fun setting(name: String, v: JSONObject): JSONObject =
-        if (name == "active_playlist") JSONObject().put("t", "l").put("v", playlist(v.getLong("v"))) else v
+        if (name == "active_playlist" || name == "sports_playlist") JSONObject().put("t", "l").put("v", playlist(v.getLong("v"))) else v
 
     fun reversed() = SyncIds(maps.mapValues { (_, m) -> m.entries.associate { (a, b) -> b to a } })
 

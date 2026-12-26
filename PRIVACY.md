@@ -65,6 +65,22 @@ The server deletes the backup 6 hours after you made it, whether it was used or 
 once. Until then it keeps the encrypted backup, a hash of a second secret made from the code, and the times it was made and
 ends. New backups are counted per address in the same way as new synced setups, above.
 
+## Sports scores
+
+**Settings → Sports → Scores and fixtures from the internet** is off until you turn it on. While it is on, Dayı Player
+asks ESPN's public site (site.api.espn.com) for the scoreboards of the leagues you picked and, when you open them, a
+league's table, your followed teams' seasons and a game's details; team badges come from ESPN's image server
+(a.espncdn.com). ESPN sees your IP address, the app and Android versions, and which leagues, teams, games and days are
+asked for. Nothing about your channels, playlists or what you watch is sent; matching a game to your channels happens on
+the device.
+
+Today's scoreboard is also asked for when the player's options or multi-view look for the game on a channel ("This
+game", "Live now") and when a game's reminder looks for the best channel. Two settings, both off until you turn them on,
+ask for the leagues your followed teams play in without Sports being open:
+
+- **Record my teams' games**: when Dayı Player opens, every hour while it is open, and at each background guide update.
+- **Sports alerts when Dayı Player is closed**: every 15 minutes in the background.
+
 ## Radio album covers
 
 When a radio station sends the song it plays, only that "Artist - Song" text is sent to Apple's iTunes Search service to find the cover; Apple can see your IP address. The station and your identity are not sent. **Settings → Album covers** turns it off.

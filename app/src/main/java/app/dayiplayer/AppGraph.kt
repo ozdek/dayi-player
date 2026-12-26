@@ -55,6 +55,8 @@ class AppGraph(context: Context) {
     val multiViewExtra = kotlinx.coroutines.flow.MutableStateFlow<app.dayiplayer.data.db.ChannelEntity?>(null)
     /** Ask Dayi Player → "show these together": the channels for multi-view's tiles, in order (taken once). */
     val multiViewChannels = kotlinx.coroutines.flow.MutableStateFlow<List<app.dayiplayer.data.db.ChannelEntity>>(emptyList())
+    /** A screen asked for from outside the interface (a sports notification tapped while Dayi Player is open). */
+    val openScreen = kotlinx.coroutines.flow.MutableSharedFlow<app.dayiplayer.ui.Screen>(extraBufferCapacity = 4)
     val longBack = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     /** "Ask Dayi Player": the AI assistant with the viewer's own key (Settings → AI assistant). */
