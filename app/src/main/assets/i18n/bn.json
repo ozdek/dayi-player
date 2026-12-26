@@ -1528,5 +1528,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "আগে আপনি একটি PIN বেছে নেন। তারপর এই প্লেলিস্টে যাওয়া, এর চ্যানেল চালানো আর এখানে এটি বদলাতে PIN চাওয়া হবে।",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "এই প্লেলিস্টে যাওয়া, এর চ্যানেল চালানো আর এখানে এটি বদলাতে PIN চাওয়া হয়।",
 "More choices": "আরও বিকল্প",
-"Fewer choices": "কম বিকল্প"
+"Fewer choices": "কম বিকল্প",
+"Match": "মেলান",
+"Matched": "মেলানো হয়েছে",
+"Match “%s”": "“%s” মেলান",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "সঠিক শিরোনামটি বেছে নিন। এরপর বিবরণ, Trakt ও Simkl সেটিই ব্যবহার করবে। তালিকায় না থাকলে মূল নাম দিয়ে খুঁজুন।",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "এখানে খুঁজতে সেটিংস → API কী-এ একটি বিনামূল্যের TMDB কী যোগ করুন বা Simkl সংযুক্ত করুন।",
+"The search didn't answer. Check the connection and try again.": "অনুসন্ধান সাড়া দেয়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+"Last sent: %s": "সর্বশেষ পাঠানো: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "সেখানে পাওয়া যায়নি: %s। এর পাতায় “মেলান” চাপুন এবং সঠিক শিরোনাম বেছে নিন।"
 }

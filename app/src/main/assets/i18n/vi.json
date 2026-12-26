@@ -1529,5 +1529,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Trước tiên bạn chọn một mã PIN. Sau đó, chuyển sang danh sách phát này, phát các kênh của nó và thay đổi nó ở đây đều cần mã PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Chuyển sang danh sách phát này, phát các kênh của nó và thay đổi nó ở đây đều cần mã PIN.",
 "More choices": "Thêm lựa chọn",
-"Fewer choices": "Ít lựa chọn hơn"
+"Fewer choices": "Ít lựa chọn hơn",
+"Match": "Ghép",
+"Matched": "Đã ghép",
+"Match “%s”": "Ghép “%s”",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Chọn đúng tên. Phần chi tiết, Trakt và Simkl sẽ dùng tên đó. Nếu không có trong danh sách, hãy tìm theo tên gốc.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Để tìm ở đây, hãy thêm khóa TMDB miễn phí hoặc kết nối Simkl trong Cài đặt → Khóa API.",
+"The search didn't answer. Check the connection and try again.": "Tìm kiếm không phản hồi. Hãy kiểm tra kết nối rồi thử lại.",
+"Last sent: %s": "Gửi gần nhất: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Không tìm thấy ở đó: %s. Nhấn Ghép trên trang của nó và chọn đúng tên."
 }

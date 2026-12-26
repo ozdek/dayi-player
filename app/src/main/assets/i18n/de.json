@@ -1536,5 +1536,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Du legst zuerst eine PIN fest. Danach fragen der Wechsel zu dieser Playlist, das Abspielen ihrer Sender und Änderungen hier nach der PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Der Wechsel zu dieser Playlist, das Abspielen ihrer Sender und Änderungen hier fragen nach der PIN.",
 "More choices": "Mehr Optionen",
-"Fewer choices": "Weniger Optionen"
+"Fewer choices": "Weniger Optionen",
+"Match": "Zuordnen",
+"Matched": "Zugeordnet",
+"Match “%s”": "„%s“ zuordnen",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Wähle den richtigen Titel. Details, Trakt und Simkl verwenden ihn dann. Fehlt er in der Liste, suche nach dem Originaltitel.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Um hier zu suchen, füge unter Einstellungen → API-Schlüssel einen kostenlosen TMDB-Schlüssel hinzu oder verbinde Simkl.",
+"The search didn't answer. Check the connection and try again.": "Die Suche hat nicht geantwortet. Prüfe die Verbindung und versuche es erneut.",
+"Last sent: %s": "Zuletzt gesendet: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Dort nicht gefunden: %s. Drücke auf der Seite des Titels „Zuordnen“ und wähle den richtigen aus."
 }

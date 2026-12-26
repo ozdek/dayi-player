@@ -77,7 +77,8 @@ data class WatchProgressEntity(
  * A film or series on the viewer's "My list" ([kind] 0) or among their favorites ([kind] 1). [itemKey]: "movie:<id>" or "series:<id>".
  * Also a hidden group ([kind] 2, "mcat:<group>" / "scat:<group>"), a card taken off Continue watching at [addedAt] ([kind] 3)
  * a group's place in the viewer's order ([kind] 4, the position in [addedAt]), and a title or group for adults ([kind] 5;
- * the row "adult:hidden" of playlist 0 hides them). Kind 5 belongs to the device: not to a profile, a backup or device sync.
+ * the row "adult:hidden" of playlist 0 hides them), and the title the viewer matched it with by hand ([kind] 6, its TMDB
+ * number in [addedAt]). Kind 5 belongs to the device: not to a profile, a backup or device sync.
  */
 @Entity(tableName = "vod_mark", primaryKeys = ["playlistId", "itemKey", "kind"])
 data class VodMarkEntity(val playlistId: Long, val itemKey: String, val kind: Int, val addedAt: Long)
@@ -319,6 +320,8 @@ interface VodDao {
     @Query("DELETE FROM vod_mark WHERE playlistId = :playlistId AND itemKey = :itemKey AND kind = :kind") suspend fun removeMark(playlistId: Long, itemKey: String, kind: Int)
     @Query("DELETE FROM vod_mark WHERE playlistId = :playlistId AND kind = :kind AND itemKey LIKE :prefix || '%'") suspend fun removeMarks(playlistId: Long, kind: Int, prefix: String)
     @Query("SELECT COUNT(*) > 0 FROM vod_mark WHERE playlistId = :playlistId AND itemKey = :itemKey AND kind = :kind") fun isMarked(playlistId: Long, itemKey: String, kind: Int): Flow<Boolean>
+    /** The TMDB number the viewer matched a title with by hand (kind 6). */
+    @Query("SELECT addedAt FROM vod_mark WHERE playlistId = :playlistId AND itemKey = :itemKey AND kind = 6") fun match(playlistId: Long, itemKey: String): Flow<Long?>
     @Query("SELECT * FROM vod_mark WHERE playlistId = :playlistId AND kind = :kind ORDER BY addedAt DESC") fun marks(playlistId: Long, kind: Int): Flow<List<VodMarkEntity>>
     @Query("SELECT * FROM title_pref WHERE playlistId = :playlistId AND titleKey = :titleKey") suspend fun pref(playlistId: Long, titleKey: String): TitlePrefEntity?
     @Query("SELECT * FROM title_pref WHERE playlistId = :playlistId") fun prefs(playlistId: Long): Flow<List<TitlePrefEntity>>

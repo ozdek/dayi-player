@@ -430,6 +430,14 @@ class LibraryRepository(
         if (streamId != null) runCatching { movieDetails(p, streamId) }
     }
 
+    // --- A title matched by hand ("Match" on its page): its TMDB number, for the details and for Trakt and Simkl
+    fun match(playlistId: Long, titleKey: String): Flow<Long?> = db.vod().match(playlistId, titleKey)
+    /** null: automatic again. */
+    suspend fun setMatch(playlistId: Long, titleKey: String, tmdbId: Long?) {
+        if (tmdbId == null) db.vod().removeMark(playlistId, titleKey, MATCH)
+        else db.vod().addMark(VodMarkEntity(playlistId, titleKey, MATCH, tmdbId))
+    }
+
     // --- Groups the viewer hid: gone from the rows, the grid and search; My list, Favorites and Continue watching keep their titles
     fun groups(playlistId: Long, series: Boolean) = if (series) db.vod().seriesGroups(playlistId) else db.vod().movieGroups(playlistId)
     suspend fun setGroupsHidden(playlistId: Long, series: Boolean, names: List<String?>, hidden: Boolean, now: Long = System.currentTimeMillis()) =
@@ -564,6 +572,8 @@ class LibraryRepository(
         const val HIDDEN_GROUP = 2
         const val REMOVED_FROM_RESUME = 3
         const val GROUP_POSITION = 4
+        /** See [setMatch]. */
+        const val MATCH = 6
 
         fun creds(p: PlaylistEntity) = requireNotNull(libraryCreds(p))
 

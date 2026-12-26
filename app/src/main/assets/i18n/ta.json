@@ -1528,5 +1528,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "முதலில் நீங்கள் ஒரு PIN-ஐத் தேர்வு செய்கிறீர்கள். பிறகு இந்த பிளேலிஸ்டுக்கு மாறவும், அதன் சேனல்களை இயக்கவும், இங்கே அதை மாற்றவும் PIN கேட்கப்படும்.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "இந்த பிளேலிஸ்டுக்கு மாறவும், அதன் சேனல்களை இயக்கவும், இங்கே அதை மாற்றவும் PIN கேட்கப்படும்.",
 "More choices": "மேலும் தேர்வுகள்",
-"Fewer choices": "குறைவான தேர்வுகள்"
+"Fewer choices": "குறைவான தேர்வுகள்",
+"Match": "பொருத்து",
+"Matched": "பொருத்தப்பட்டது",
+"Match “%s”": "“%s” ஐப் பொருத்து",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "சரியான தலைப்பைத் தேர்ந்தெடுக்கவும். பின்னர் விவரங்கள், Trakt, Simkl அதையே பயன்படுத்தும். பட்டியலில் இல்லையெனில் அசல் பெயரால் தேடவும்.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "இங்கே தேட, அமைப்புகள் → API விசைகள் இல் இலவச TMDB விசையைச் சேர்க்கவும் அல்லது Simkl ஐ இணைக்கவும்.",
+"The search didn't answer. Check the connection and try again.": "தேடல் பதிலளிக்கவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+"Last sent: %s": "கடைசியாக அனுப்பியது: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "அங்கே கிடைக்கவில்லை: %s. அதன் பக்கத்தில் “பொருத்து” ஐ அழுத்தி சரியான தலைப்பைத் தேர்ந்தெடுக்கவும்."
 }

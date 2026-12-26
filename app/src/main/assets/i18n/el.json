@@ -1529,5 +1529,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Πρώτα επιλέγετε ένα PIN. Μετά, η μετάβαση σε αυτή τη λίστα, η αναπαραγωγή των καναλιών της και οι αλλαγές εδώ ζητούν το PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Η μετάβαση σε αυτή τη λίστα, η αναπαραγωγή των καναλιών της και οι αλλαγές εδώ ζητούν το PIN.",
 "More choices": "Περισσότερες επιλογές",
-"Fewer choices": "Λιγότερες επιλογές"
+"Fewer choices": "Λιγότερες επιλογές",
+"Match": "Αντιστοίχιση",
+"Matched": "Αντιστοιχίστηκε",
+"Match “%s”": "Αντιστοίχιση «%s»",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Επιλέξτε τον σωστό τίτλο. Οι λεπτομέρειες, το Trakt και το Simkl θα τον χρησιμοποιούν. Αν δεν υπάρχει στη λίστα, αναζητήστε με τον πρωτότυπο τίτλο.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Για αναζήτηση εδώ, προσθέστε ένα δωρεάν κλειδί TMDB ή συνδέστε το Simkl στο Ρυθμίσεις → Κλειδιά API.",
+"The search didn't answer. Check the connection and try again.": "Η αναζήτηση δεν απάντησε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.",
+"Last sent: %s": "Τελευταία αποστολή: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Δεν βρέθηκε εκεί: %s. Πατήστε Αντιστοίχιση στη σελίδα του και επιλέξτε τον σωστό τίτλο."
 }

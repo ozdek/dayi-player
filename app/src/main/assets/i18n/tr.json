@@ -1619,5 +1619,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Önce bir PIN seçersiniz. Sonra bu listeye geçmek, kanallarını oynatmak ve burada değiştirmek PIN ister.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Bu listeye geçmek, kanallarını oynatmak ve burada değiştirmek PIN ister.",
 "More choices": "Daha fazla seçenek",
-"Fewer choices": "Daha az seçenek"
+"Fewer choices": "Daha az seçenek",
+"Match": "Eşleştir",
+"Matched": "Eşleştirildi",
+"Match “%s”": "“%s” için eşleştir",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "Doğru adı seç. Ayrıntıları, Trakt ve Simkl bundan sonra onu kullanır. Listede yoksa özgün adıyla ara.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Burada aramak için Ayarlar → API anahtarları bölümünde ücretsiz bir TMDB anahtarı ekle ya da Simkl'i bağla.",
+"The search didn't answer. Check the connection and try again.": "Arama yanıt vermedi. Bağlantıyı kontrol edip yeniden dene.",
+"Last sent: %s": "Son gönderilen: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "Orada bulunamadı: %s. Sayfasında Eşleştir düğmesine basıp doğru adı seç."
 }

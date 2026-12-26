@@ -1533,5 +1533,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "你需要先设置 PIN。之后切换到此播放列表、播放其中频道以及在此修改它时都会要求输入 PIN。",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "切换到此播放列表、播放其中频道以及在此修改它时都会要求输入 PIN。",
 "More choices": "更多选项",
-"Fewer choices": "收起选项"
+"Fewer choices": "收起选项",
+"Match": "匹配",
+"Matched": "已匹配",
+"Match “%s”": "匹配“%s”",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "选择正确的影片。之后详情、Trakt 和 Simkl 都会使用它。如果列表中没有，请用原名搜索。",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "要在此搜索，请在 设置 → API 密钥 中添加免费的 TMDB 密钥或连接 Simkl。",
+"The search didn't answer. Check the connection and try again.": "搜索没有响应。请检查网络连接后重试。",
+"Last sent: %s": "最近发送：%s",
+"Not found there: %s. Press Match on its page and pick the right title.": "在那里找不到：%s。请在其页面按“匹配”并选择正确的影片。"
 }

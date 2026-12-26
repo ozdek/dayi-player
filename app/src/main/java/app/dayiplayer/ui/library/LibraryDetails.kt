@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -37,6 +38,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsNone
@@ -73,6 +75,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.meta.Kind
+import app.dayiplayer.data.sentTitle
 import app.dayiplayer.core.meta.Ratings
 import app.dayiplayer.core.meta.TmdbCast
 import app.dayiplayer.core.meta.TmdbDetails
@@ -117,6 +120,9 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
     val movie by produceState<MovieEntity?>(null, playlistId, streamId) { value = graph.db.vod().movie(playlistId, streamId) }
     val details by produceState<XtreamDetails?>(null, playlist) { playlist?.let { value = graph.library.movieDetails(it, streamId) } }
     val key = LibraryRepository.movieKey(streamId)
+    val match = handMatch(playlistId, key)
+    var matching by remember { mutableStateOf(false) }
+    val matchButton = remember { FocusRequester() }
     val progress by remember(playlistId) { graph.library.progressFor(playlistId, listOf(key)) }.collectAsStateWithLifecycle(emptyList())
     val downloads by remember { graph.settings.screenSettings.map { it.downloads } }.collectAsStateWithLifecycle(false)
     val category = movie?.category
@@ -131,14 +137,16 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
     val resumeAt = stopped?.positionMs
     val own = details ?: XtreamDetails()
     // Looked up once the provider's details (with the year) are in, so the right film is found.
-    val (tmdb, ratings, looked) = onlineInfo(Kind.MOVIE, m.name.takeIf { details != null }, own.lookupYear(), own.tmdbId)
+    val (tmdb, ratings, looked) = onlineInfo(Kind.MOVIE, m.name.takeIf { details != null }, own.lookupYear(), own.tmdbId, own.originalName, match)
     val d = tmdb?.over(own, graph.meta.image(tmdb.backdrop, "w780")) ?: own
     if (ageFirst(tmdb?.certification, looked)) return
     // Trakt and Simkl: watched elsewhere counts as watched here.
     val year = d.year?.take(4)?.toIntOrNull() ?: TitleCleaner.year(m.name)
     val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
-    val watchedThere by produceState(false, trackerStates, m.name, year, tmdb?.id) {
-        value = withContext(Dispatchers.Default) { trackerStates.values.any { it.movieWatched(m.name, year, tmdb?.id, tmdb?.imdbId) } }
+    val tmdbId = match?.takeIf { it > 0 } ?: tmdb?.id ?: own.tmdbId
+    val sent = sentTitle(m.name, own.originalName, tmdbId)
+    val watchedThere by produceState(false, trackerStates, sent, year, tmdbId) {
+        value = withContext(Dispatchers.Default) { trackerStates.values.any { it.movieWatched(sent, year, tmdbId, tmdb?.imdbId) } }
     }
     val seen = watchedThere || progress.firstOrNull()?.finished == true
     DetailsLayout(
@@ -170,7 +178,7 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
             // A portal's link is made at play time (and expires): no download for its films.
             ExtraButtons(playlistId, key, d.trailer, m.name, if (downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER) ({ startDownload(context, graph, graph.library.moviePlay(p, m, 0)) }) else null, watched = seen,
                 toggleWatched = {
-                    val film = Media(TitleCleaner.clean(m.name), year, tmdb?.id, tmdb?.imdbId)
+                    val film = Media(sent, year, tmdbId, tmdb?.imdbId)
                     val length = ((d.durationSec ?: 0) * 1000L).coerceAtLeast(1)
                     graph.appScope.launch {
                         if (seen) {
@@ -182,11 +190,13 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
                         }
                     }
                 },
+                matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton,
             )
         },
         more = alike.filter { it.streamId != streamId }.take(20),
         onMore = { nav.push(if (it is MovieEntity) Screen.MovieDetails(playlistId, it.streamId) else Screen.SeriesDetails(playlistId, (it as SeriesEntity).seriesId)) },
     )
+    Matching(matching, matchButton, playlistId, key, m.name, own.originalName, Kind.MOVIE, current = tmdbId, byHand = (match ?: 0) > 0) { matching = false }
 }
 
 /** A title of a locked group (Settings → Parental control; Reddit, WillingObscurity): the PIN first, Cancel goes back. */
@@ -242,6 +252,10 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
     }
     // Opening the page counts as having seen what's new ("New episodes" goes away).
     LaunchedEffect(seriesId) { graph.library.markSeen(playlistId, seriesId); Follows.seen(graph.settings, playlistId, seriesId) }
+    val seriesKey = LibraryRepository.seriesKey(seriesId)
+    val match = handMatch(playlistId, seriesKey)
+    var matching by remember { mutableStateOf(false) }
+    val matchButton = remember { FocusRequester() }
     val context = LocalContext.current
     val following by remember(playlistId, seriesId) { graph.settings.screenSettings.map { Follows.following(it, playlistId, seriesId) } }.collectAsStateWithLifecycle(false)
     val askNotifications = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) {}
@@ -258,7 +272,7 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
     val p = playlist ?: return
     val provider = s.details(info?.details)
     // Waits for the provider's answer (it may name the TMDB number), so the page isn't looked up twice.
-    val (tmdb, ratings, looked) = onlineInfo(Kind.TV, s.name.takeIf { info != null || failed }, provider.lookupYear(), provider.tmdbId)
+    val (tmdb, ratings, looked) = onlineInfo(Kind.TV, s.name.takeIf { info != null || failed }, provider.lookupYear(), provider.tmdbId, provider.originalName, match)
     val d = tmdb?.over(provider, graph.meta.image(tmdb.backdrop, "w780")) ?: provider
     if (ageFirst(tmdb?.certification, looked)) return
     val start = remember(episodes, progress) { seriesStart(episodes, progress) }
@@ -266,10 +280,12 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
     val year = d.year?.take(4)?.toIntOrNull() ?: TitleCleaner.year(s.name)
     val trackers by remember { graph.trackers.connected }.collectAsStateWithLifecycle(emptySet())
     val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
-    val watchedThere by produceState(emptySet<Pair<Int, Int>>(), trackerStates, s.name, year, tmdb?.id) {
-        value = withContext(Dispatchers.Default) { trackerStates.values.flatMapTo(HashSet()) { it.episodesWatched(s.name, year, tmdb?.id, tmdb?.imdbId) } }
+    val tmdbId = match?.takeIf { it > 0 } ?: tmdb?.id ?: provider.tmdbId
+    val sent = sentTitle(s.name, provider.originalName, tmdbId)
+    val watchedThere by produceState(emptySet<Pair<Int, Int>>(), trackerStates, sent, year, tmdbId) {
+        value = withContext(Dispatchers.Default) { trackerStates.values.flatMapTo(HashSet()) { it.episodesWatched(sent, year, tmdbId, tmdb?.imdbId) } }
     }
-    val show = if (trackers.isEmpty()) null else Media(TitleCleaner.clean(s.name), year, tmdb?.id, tmdb?.imdbId, show = true)
+    val show = if (trackers.isEmpty()) null else Media(sent, year, tmdbId, tmdb?.imdbId, show = true)
     DetailsLayout(
         title = s.name,
         kicker = s.category,
@@ -304,24 +320,25 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
                 }
             }
             // No episodes listed (no Play): the first focus goes to My list.
-            ExtraButtons(playlistId, LibraryRepository.seriesKey(seriesId), d.trailer, s.name, null, if (info != null && start == null) first else Modifier, notify = following to {
+            ExtraButtons(playlistId, seriesKey, d.trailer, s.name, null, if (info != null && start == null) first else Modifier, notify = following to {
                 if (!following && android.os.Build.VERSION.SDK_INT >= 33 &&
                     context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
                 ) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                 graph.appScope.launch { Follows.toggle(context, graph.settings, playlistId, seriesId, s.name, info?.episodes) }
-            })
+            }, matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton)
         },
         below = if (info == null || episodes.isEmpty()) null else ({ Episodes(p, s, episodes, seasons, progress, watchedThere, show) }),
         more = alike.filter { it.seriesId != seriesId }.take(20),
         onMore = { nav.push(if (it is SeriesEntity) Screen.SeriesDetails(playlistId, it.seriesId) else Screen.MovieDetails(playlistId, (it as MovieEntity).streamId)) },
     )
+    Matching(matching, matchButton, playlistId, seriesKey, s.name, provider.originalName, Kind.TV, current = tmdbId, byHand = (match ?: 0) > 0) { matching = false }
 }
 
 /** TMDB's page for the title and its ratings (OMDb); both null without keys. The last one: TMDB has been asked. */
 @Composable
-private fun onlineInfo(kind: Kind, name: String?, year: Int?, providerId: Long?): Triple<TmdbDetails?, Ratings?, Boolean> {
+private fun onlineInfo(kind: Kind, name: String?, year: Int?, providerId: Long?, original: String?, match: Long?): Triple<TmdbDetails?, Ratings?, Boolean> {
     val graph = LocalGraph.current
-    val (looked, tmdb) = tmdbInfo(kind, name, year, providerId)
+    val (looked, tmdb) = tmdbInfo(kind, name, year, providerId, original, match)
     val ratings by produceState<Ratings?>(null, tmdb?.imdbId) { tmdb?.imdbId?.let { value = graph.meta.ratings(it) } }
     return Triple(tmdb, ratings, looked)
 }
@@ -399,18 +416,23 @@ private fun MoreRow(titles: List<Any>, onOpen: (Any) -> Unit) {
 
 /**
  * Trailer (when the provider has one), My list, Favorite, Download (when Settings → Recording allows it), for a
- * film Mark watched ([toggleWatched]) and, for a series, Notify me ([notify]: on or off, and its toggle).
+ * film Mark watched ([toggleWatched]) and, for a series, Notify me ([notify]: on or off, and its toggle); last, Match
+ * ([match]: pick the title by hand; [matched]: it was).
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, title: String, download: (() -> Unit)?, first: Modifier = Modifier, watched: Boolean = false, toggleWatched: (() -> Unit)? = null, notify: Pair<Boolean, () -> Unit>? = null) {
+private fun ExtraButtons(
+    playlistId: Long, itemKey: String, trailer: String?, title: String, download: (() -> Unit)?, first: Modifier = Modifier, watched: Boolean = false,
+    toggleWatched: (() -> Unit)? = null, notify: Pair<Boolean, () -> Unit>? = null, matched: Boolean, match: () -> Unit, matchButton: FocusRequester,
+) {
     val graph = LocalGraph.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val onList by remember(playlistId, itemKey) { graph.library.isMarked(playlistId, itemKey, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(false)
     val favorite by remember(playlistId, itemKey) { graph.library.isMarked(playlistId, itemKey, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(false)
     if (LocalFormFactor.current == FormFactor.PHONE) {
-        // Phones: icons with their names under them, side by side, as video apps on phones have them.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+        // Phones: icons with their names under them, side by side, as video apps on phones have them; a second line when they don't fit.
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             if (trailer != null) IconAction(Icons.Rounded.Movie, t("Trailer"), "details_trailer") { Trailer.open(context, trailer, title) }
             IconAction(if (onList) Icons.Rounded.Check else Icons.Rounded.Add, if (onList) t("On my list") else t("My list"), "details_mylist") {
                 scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.MY_LIST) }
@@ -421,6 +443,7 @@ private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, ti
             if (download != null) IconAction(Icons.Rounded.Download, t("Download"), "movie_download", download)
             if (toggleWatched != null) IconAction(Icons.Rounded.CheckCircle, if (watched) t("Mark unwatched") else t("Mark watched"), "movie_mark_watched", toggleWatched)
             notify?.let { (on, toggle) -> IconAction(if (on) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone, if (on) t("Notifications on") else t("Notify me"), "details_notify", toggle) }
+            IconAction(Icons.Rounded.Link, if (matched) t("Matched") else t("Match"), "details_match", match)
         }
         return
     }
@@ -443,6 +466,7 @@ private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, ti
         notify?.let { (on, toggle) ->
             item { ActionButton(if (on) t("Notifications on") else t("Notify me"), toggle, tag = "details_notify", icon = if (on) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone) }
         }
+        item { ActionButton(if (matched) t("Matched") else t("Match"), match, Modifier.focusRequester(matchButton), tag = "details_match", icon = Icons.Rounded.Link) }
     }
 }
 

@@ -1529,5 +1529,13 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "קודם בוחרים PIN. אחר כך מעבר לרשימת ההשמעה הזו, ניגון הערוצים שלה ושינוי שלה כאן מבקשים את ה-PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "מעבר לרשימת ההשמעה הזו, ניגון הערוצים שלה ושינוי שלה כאן מבקשים את ה-PIN.",
 "More choices": "עוד אפשרויות",
-"Fewer choices": "פחות אפשרויות"
+"Fewer choices": "פחות אפשרויות",
+"Match": "התאמה",
+"Matched": "הותאם",
+"Match “%s”": "התאמת „%s”",
+"Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name.": "בחרו את השם הנכון. הפרטים, Trakt ו-Simkl ישתמשו בו. אם הוא לא ברשימה, חפשו לפי השם המקורי.",
+"To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "כדי לחפש כאן, הוסיפו מפתח TMDB חינמי או חברו את Simkl דרך הגדרות ← מפתחות API.",
+"The search didn't answer. Check the connection and try again.": "החיפוש לא הגיב. בדקו את החיבור ונסו שוב.",
+"Last sent: %s": "נשלח לאחרונה: %s",
+"Not found there: %s. Press Match on its page and pick the right title.": "לא נמצא שם: %s. לחצו על „התאמה” בעמוד שלו ובחרו את השם הנכון."
 }
