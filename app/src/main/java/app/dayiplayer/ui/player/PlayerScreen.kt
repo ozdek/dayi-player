@@ -573,6 +573,7 @@ fun PlayerScreen() {
     // The home screen is the guide's side menu: Left and Back walk video → channels → groups → home without ever asking to exit.
     fun goHome() { vm.close(); app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = true; nav.push(Screen.Guide) }
     BackHandler(enabled = LocalScreenActive.current) {
+        val turned = app.dayiplayer.ui.phone.Rotation.buttonFullscreen || app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value
         when {
             programmeDetails != null -> programmeDetails = null
             sheet != null -> sheet = null
@@ -580,6 +581,12 @@ fun PlayerScreen() {
             overlay is Overlay.Panel && !phoneFullscreen -> if ((overlay as Overlay.Panel).categoriesFocused) goHome() else vm.open(Overlay.Panel(categoriesFocused = true))
             !inFullscreen -> vm.close()
             overlay == Overlay.Banner -> vm.close()
+            // A game started in Sports: back to where it was started. Outside Sports Mode a phone that Dayi Player turned
+            // sideways goes to its upright Live screen first (its fullscreen button was pressed there), then to Sports.
+            nav.previous == Screen.Sports && (!phoneFullscreen || !turned || app.dayiplayer.ui.search.SportsMode.on) -> {
+                if (phoneFullscreen && turned) leaveFullscreen()
+                nav.back()
+            }
             phoneFullscreen -> leaveFullscreen()
             // Sports Mode: Sports is the home Back returns to.
             app.dayiplayer.ui.search.SportsMode.on -> nav.push(Screen.Sports)

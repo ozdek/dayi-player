@@ -68,7 +68,7 @@ internal fun SportsModePage(
 
     LaunchedEffect(liveTv) { focusFirst(home) }
     val ready = !liveTv && today?.loaded == true && (live.isNotEmpty() || next.isNotEmpty())
-    LaunchedEffect(ready) { if (ready && !view.phone && !moved()) { delay(50); if (!moved()) focusFirst(firstGame) } }
+    LaunchedEffect(ready) { if (ready && !view.phone && !moved()) { delay(50); if (!moved()) focusFirst(view.back, firstGame) } }
 
     BoxWithConstraints(Modifier.fillMaxSize().padding(start = Tokens.SafeMargin - 4.dp, end = Tokens.SafeMargin - 4.dp, top = if (view.phone) 12.dp else 18.dp).testTag("sports_mode")) {
         val wide = maxWidth >= 600.dp && maxWidth > maxHeight

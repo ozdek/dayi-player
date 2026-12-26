@@ -77,6 +77,17 @@ class Navigator(initial: Screen) {
         }
     }
 
+    /**
+     * The video fullscreen over the current screen, which Back returns to. Opened that way time and again, the screen is
+     * in the stack only once: Sports → video → guide → Sports → video doesn't pile up.
+     */
+    fun playOver() {
+        androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot {
+            stack.removeRange(stack.indexOf(stack.last()) + 1, stack.size)
+            stack.add(Screen.Player)
+        }
+    }
+
     fun back(): Boolean {
         if (stack.size <= 1) return false
         stack.removeAt(stack.lastIndex)
