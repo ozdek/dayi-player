@@ -1554,5 +1554,11 @@
 "Match a film or series by hand": "Зіставте фільм або серіал вручну",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Натисніть «Зіставити» на його сторінці, якщо Trakt чи Simkl не знаходять перекладену назву.",
 "Name your devices": "Назвіть свої пристрої",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Налаштування → Синхронізація: натисніть OK на пристрої, щоб назвати його, і перегляньте версію застосунку."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Налаштування → Синхронізація: натисніть OK на пристрої, щоб назвати його, і перегляньте версію застосунку.",
+"Add a channel": "Додати канал",
+"For a channel with another name in your other playlists": "Для каналу, який в інших ваших плейлистах називається інакше",
+"Remove an added channel": "Прибрати доданий канал",
+"It only leaves Sources and stays in its playlist.": "Він зникне лише з джерел і залишиться у своєму плейлисті.",
+"Added by you": "Додано вами",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Виберіть канал, який збігається з «%s». Після цього він залишиться в джерелах."
 }

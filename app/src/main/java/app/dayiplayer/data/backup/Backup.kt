@@ -50,6 +50,8 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
                 ),
             ),
         )
+        // Not in "tables": there, a synced device with an older version would drop what it doesn't know.
+        out.put(SyncSetup.LINKS, rows(sql.query("SELECT * FROM channel_link")))
         // This device's own sync setup (and its passwords) stays here.
         out.put("settings", encodeSettings(settings.exportRaw().filterKeys { !app.dayiplayer.data.SettingsStore.deviceOnly(it) }))
         out.toString(1)
@@ -98,7 +100,8 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
         val setup = SyncSetup.parse(json)
         val target = JSONObject(setup.toJson(me))
         val rows = target.getJSONObject("tables")
-        val now = JSONObject(mine.toJson(me)).getJSONObject("tables")
+        val before = JSONObject(mine.toJson(me))
+        val now = before.getJSONObject("tables")
         val playlists = mine.table("playlist")
         val reload = setup.table("playlist").values.filter { row ->
             val before = playlists[row.getLong("id").toString()]
@@ -117,6 +120,7 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
                 if (table == "playlist" && cv.getAsLong("id") in reload || table == "epg_source" && cv.getAsLong("id") in newSources) cv.putNull("lastSyncAt")
                 if (table == "epg_source" && new) cv.put("activeGeneration", 0)
             }
+            changeRows(sql, "channel_link", before.optJSONArray(SyncSetup.LINKS), target.optJSONArray(SyncSetup.LINKS)) { _, _ -> }
         }
         val own = app.dayiplayer.data.SettingsStore::syncLocal
         settings.changeRaw(decodeSettings(target.getJSONObject("settings")).filterKeys { !own(it) }, own)
@@ -219,6 +223,7 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
                 // then loads it at the next start, instead of it looking loaded with no channels.
                 for (table in tables) insertAll(sql, table, if (table == "custom_group_member") groupMembers(t) else t.optJSONArray(table)) { if (table == "playlist") it.putNull("lastSyncAt") }
                 insertAll(sql, "epg_source", t.optJSONArray("epg_source")) { it.put("activeGeneration", 0); it.putNull("lastSyncAt") }
+                insertAll(sql, "channel_link", root.optJSONArray(SyncSetup.LINKS))
                 sql.setTransactionSuccessful()
             } finally {
                 sql.endTransaction()
@@ -354,7 +359,7 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
 
         /** Every table, children before parents, cleared before a restore. */
         private val CLEAR_ORDER = listOf(
-            "title_pref", "vod_mark", "watch_progress",
+            "title_pref", "vod_mark", "watch_progress", "channel_link",
             "kids_group", "profile", "custom_group_member", "custom_group", "group_pref", "history", "favorite",
             "programme", "epg_channel", "epg_source", "channel", "playlist",
         )

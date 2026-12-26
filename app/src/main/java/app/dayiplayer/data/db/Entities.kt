@@ -150,6 +150,10 @@ data class CustomGroupEntity(
 @Entity(tableName = "custom_group_member", primaryKeys = ["groupId", "playlistId", "stableKey"])
 data class CustomGroupMemberEntity(val groupId: Long, val playlistId: Long, val stableKey: String, @ColumnInfo(defaultValue = "0") val position: Int = 0)
 
+/** Channels the viewer linked by hand as one channel ("Add a channel" in Sources): all with the same [linkKey] belong together. */
+@Entity(tableName = "channel_link", primaryKeys = ["playlistId", "stableKey"])
+data class ChannelLinkEntity(val playlistId: Long, val stableKey: String, val linkKey: String)
+
 @Entity(tableName = "history", primaryKeys = ["playlistId", "stableKey"])
 data class HistoryEntity(val playlistId: Long, val stableKey: String, val lastWatchedAt: Long, val totalWatchSec: Int)
 

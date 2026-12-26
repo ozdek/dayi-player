@@ -1550,5 +1550,11 @@
 "Match a film or series by hand": "Matcha en film eller serie för hand",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Tryck på Matcha på sidan när Trakt eller Simkl inte hittar ett översatt namn.",
 "Name your devices": "Namnge dina enheter",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Inställningar → Synkronisering: tryck OK på en enhet för att namnge den och se dess appversion."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Inställningar → Synkronisering: tryck OK på en enhet för att namnge den och se dess appversion.",
+"Add a channel": "Lägg till en kanal",
+"For a channel with another name in your other playlists": "För en kanal med ett annat namn i dina andra spellistor",
+"Remove an added channel": "Ta bort en tillagd kanal",
+"It only leaves Sources and stays in its playlist.": "Den försvinner bara från Källor och finns kvar i sin spellista.",
+"Added by you": "Tillagd av dig",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Välj kanalen som är samma som ”%s”. Den finns sedan kvar i Källor."
 }

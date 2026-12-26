@@ -1548,5 +1548,11 @@
 "Match a film or series by hand": "Match en film eller serie manuelt",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Tryk på Match på dens side, når Trakt eller Simkl ikke finder et oversat navn.",
 "Name your devices": "Navngiv dine enheder",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Indstillinger → Synkronisering: tryk OK på en enhed for at navngive den, og se dens appversion."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Indstillinger → Synkronisering: tryk OK på en enhed for at navngive den, og se dens appversion.",
+"Add a channel": "Tilføj en kanal",
+"For a channel with another name in your other playlists": "Til en kanal med et andet navn i dine andre playlister",
+"Remove an added channel": "Fjern en tilføjet kanal",
+"It only leaves Sources and stays in its playlist.": "Den forsvinder kun fra Kilder og bliver i sin playliste.",
+"Added by you": "Tilføjet af dig",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Vælg den kanal, der er den samme som “%s”. Den bliver derefter i Kilder."
 }

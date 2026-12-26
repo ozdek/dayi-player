@@ -1553,5 +1553,11 @@
 "Match a film or series by hand": "సినిమా లేదా సిరీస్‌ను మీరే జత చేయండి",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "అనువదించిన పేరు Trakt లేదా Simklకు దొరకనప్పుడు దాని పేజీలో “జత చేయి” నొక్కండి.",
 "Name your devices": "మీ పరికరాలకు పేరు పెట్టండి",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "సెట్టింగ్‌లు → సింక్: పేరు పెట్టడానికి పరికరంపై OK నొక్కండి, దాని యాప్ వెర్షన్ చూడండి."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "సెట్టింగ్‌లు → సింక్: పేరు పెట్టడానికి పరికరంపై OK నొక్కండి, దాని యాప్ వెర్షన్ చూడండి.",
+"Add a channel": "ఛానెల్‌ను జోడించు",
+"For a channel with another name in your other playlists": "మీ ఇతర ప్లేజాబితాల్లో వేరే పేరు ఉన్న ఛానెల్ కోసం",
+"Remove an added channel": "జోడించిన ఛానెల్‌ను తీసివేయి",
+"It only leaves Sources and stays in its playlist.": "ఇది మూలాల నుండి మాత్రమే తొలగుతుంది, దాని ప్లేజాబితాలో ఉంటుంది.",
+"Added by you": "మీరు జోడించారు",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” లాంటి అదే ఛానెల్‌ను ఎంచుకోండి. తర్వాత అది మూలాల్లో ఉంటుంది."
 }

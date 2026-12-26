@@ -7,7 +7,6 @@ import androidx.paging.PagingData
 import androidx.room.withTransaction
 import app.dayiplayer.core.match.ChannelMatch
 import app.dayiplayer.core.match.NameEditor
-import app.dayiplayer.core.match.NameNormalizer
 import app.dayiplayer.data.db.CategoryRow
 import app.dayiplayer.data.db.CustomGroupEntity
 import app.dayiplayer.data.db.CustomGroupMemberEntity
@@ -15,6 +14,7 @@ import app.dayiplayer.data.db.EpgChannelEntity
 import app.dayiplayer.data.db.GroupPrefEntity
 import app.dayiplayer.data.db.GroupRow
 import app.dayiplayer.data.db.ChannelEntity
+import app.dayiplayer.data.db.ChannelLinkEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.data.db.DayiPlayerDatabase
@@ -94,8 +94,8 @@ data class NowNext(val now: ProgrammeEntity?, val next: ProgrammeEntity?) {
 
 data class ProgrammeHit(val programme: ProgrammeEntity, val channel: ChannelEntity)
 
-/** A channel row with the playlist it belongs to. */
-data class PlaylistChannel(val channel: ChannelEntity, val playlist: PlaylistEntity)
+/** A channel row with the playlist it belongs to. [linked]: the viewer linked it by hand ("Add a channel" in Sources). */
+data class PlaylistChannel(val channel: ChannelEntity, val playlist: PlaylistEntity, val linked: Boolean = false)
 
 /** A guide channel offered by "Assign guide". */
 data class GuideChoice(val ref: String, val name: String, val xmltvId: String, val sourceName: String)
@@ -398,14 +398,51 @@ class ChannelRepository(
         }
     }
 
-    /** The same channel in the viewer's other playlists: the best copy per provider account, best first; never the channel's own account. */
+    /**
+     * The same channel in the viewer's other playlists: first those they linked by hand, then the best copy per provider
+     * account, best first; never from the channel's own account.
+     */
     suspend fun elsewhere(channel: ChannelEntity): List<PlaylistChannel> {
         val playlists = db.playlists().all()
+        val linked = linked(channel, playlists)
+        val chosen = linked.mapTo(HashSet()) { it.channel.id }
+        return linked + matchedElsewhere(channel, playlists).filter { it.channel.id !in chosen }
+    }
+
+    private suspend fun linked(channel: ChannelEntity, playlists: List<PlaylistEntity>): List<PlaylistChannel> {
+        val others = playlists.filter { it.enabled && it.id != channel.playlistId }.associateBy { it.id }
+        if (others.isEmpty()) return emptyList()
+        return db.channels().linked(channel.playlistId, channel.stableKey, others.keys.toList())
+            .map { PlaylistChannel(it, others.getValue(it.playlistId), linked = true) }
+            .sortedBy { it.playlist.sortIndex }
+    }
+
+    /** The channels of the viewer's other playlists with [text] in their name, for linking one to [channel] by hand. */
+    suspend fun linkChoices(channel: ChannelEntity, text: String): List<PlaylistChannel> =
+        db.playlists().all().filter { it.enabled && it.id != channel.playlistId }.sortedBy { it.sortIndex }
+            .flatMap { p -> searchChannels(p.id, text).map { PlaylistChannel(it, p) } }
+
+    /** From now on [channel] and [other] (another playlist's) are one channel's sources, with whatever either was linked to. */
+    suspend fun link(channel: ChannelEntity, other: ChannelEntity) = db.withTransaction {
+        val dao = db.organise()
+        val theirs = dao.linkKey(other.playlistId, other.stableKey)
+        val key = dao.linkKey(channel.playlistId, channel.stableKey) ?: theirs ?: java.util.UUID.randomUUID().toString()
+        if (theirs != null && theirs != key) dao.joinLinks(theirs, key)
+        dao.putLinks(listOf(channel, other).map { ChannelLinkEntity(it.playlistId, it.stableKey, key) })
+    }
+
+    /** Takes [channel] out of what it was linked to by hand. */
+    suspend fun unlink(channel: ChannelEntity) = db.withTransaction {
+        db.organise().removeLink(channel.playlistId, channel.stableKey)
+        db.organise().clearLoneLinks()
+    }
+
+    private suspend fun matchedElsewhere(channel: ChannelEntity, playlists: List<PlaylistEntity>): List<PlaylistChannel> {
         val account = playlists.firstOrNull { it.id == channel.playlistId }?.accountKey
         val others = playlists.filter { it.enabled && it.accountKey != account }.associateBy { it.id }
         val own = matchIds(channel)
         val ids = listOfNotNull(ChannelMatch.usable(own.tvgId), ChannelMatch.usable(own.guideId)).distinct()
-        val pattern = NameNormalizer.words(own.name).takeIf { it.isNotEmpty() }?.joinToString("%", prefix = "%", postfix = "%")
+        val pattern = ChannelMatch.words(own.name).takeIf { it.isNotEmpty() }?.joinToString("%", prefix = "%", postfix = "%")
         if (others.isEmpty() || (ids.isEmpty() && pattern == null)) return emptyList()
         return db.channels().sameChannelCandidates(others.keys.toList(), ids, pattern)
             .mapNotNull { c -> ChannelMatch.rank(own, matchIds(c))?.let { it to PlaylistChannel(c, others.getValue(c.playlistId)) } }
@@ -433,7 +470,7 @@ class ChannelRepository(
     private suspend fun matchingSources(channel: ChannelEntity): List<PlaylistChannel> {
         val own = matchIds(channel)
         val ids = listOfNotNull(ChannelMatch.usable(own.tvgId), ChannelMatch.usable(own.guideId)).distinct()
-        val pattern = NameNormalizer.words(own.name).takeIf { it.isNotEmpty() }?.joinToString("%", prefix = "%", postfix = "%")
+        val pattern = ChannelMatch.words(own.name).takeIf { it.isNotEmpty() }?.joinToString("%", prefix = "%", postfix = "%")
         if (ids.isEmpty() && pattern == null) return emptyList()
         val playlist = db.playlists().get(channel.playlistId) ?: return emptyList()
         return db.channels().siblingCandidates(channel.playlistId, channel.id, ids, pattern)

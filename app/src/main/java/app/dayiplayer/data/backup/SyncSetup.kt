@@ -152,6 +152,7 @@ internal class SyncSetup {
         for ((k, v) in foreign) out.put(k, v)
         return out.put("tables", tables)
             .put("channels", JSONArray(rows[CHANNELS]?.values?.map { full(CHANNELS, it) }.orEmpty()))
+            .put(LINKS, JSONArray(rows[LINKS]?.values?.map { full(LINKS, it) }.orEmpty()))
             .put("autoSources", JSONArray(autoSources.map { (id, p) -> JSONObject().put("id", id).put("playlistId", p) }))
             .put("settings", s).toString()
     }
@@ -160,6 +161,8 @@ internal class SyncSetup {
         const val NOBODY = 0L
         const val OWNER = "owner"
         const val CHANNELS = "channels"
+        /** Channels linked by hand (table channel_link), next to the tables: older versions pass it on untouched there. */
+        const val LINKS = "channelLinks"
         const val PROGRAMMES = "programme_history"
         private const val TEAMS = "sports_teams"
         private const val KEEP_RECENT = 50
@@ -178,6 +181,7 @@ internal class SyncSetup {
             "watch_progress" to listOf(OWNER, "playlistId", "itemKey"), "vod_mark" to listOf(OWNER, "playlistId", "itemKey", "kind"),
             "group_pref" to listOf("playlistId", "name"), "custom_group_member" to listOf("groupId", "playlistId", "stableKey"),
             "title_pref" to listOf("playlistId", "titleKey"), CHANNELS to listOf("playlistId", "stableKey"),
+            LINKS to listOf("playlistId", "stableKey"),
         )
 
         fun key(table: String, row: JSONObject): String = KEYS.getValue(table).joinToString(US) { row.opt(it)?.toString().orEmpty() }
@@ -237,6 +241,7 @@ internal class SyncSetup {
                 }
             }
             root.optJSONArray("channels").objects().forEach { add(CHANNELS, it) }
+            root.optJSONArray(LINKS).objects().forEach { add(LINKS, it) }
             root.optJSONArray("autoSources").objects().forEach { out.autoSources[ids.source(it.getLong("id"))] = ids.playlist(it.getLong("playlistId")) }
             for (k in root.keys()) if (k !in KNOWN) out.foreign[k] = root.get(k)
 
@@ -259,7 +264,7 @@ internal class SyncSetup {
         }
 
         private val ENTRY = JSONObject()
-        private val KNOWN = setOf("app", "format", "version", "createdAt", "tables", "autoSources", "channels", "settings")
+        private val KNOWN = setOf("app", "format", "version", "createdAt", "tables", "autoSources", "channels", LINKS, "settings")
 
         private fun JSONArray?.objects(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).map { getJSONObject(it) }
     }

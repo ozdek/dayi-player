@@ -1561,5 +1561,11 @@
 "Match a film or series by hand": "Film oder Serie von Hand zuordnen",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Drücke auf der Seite „Zuordnen“, wenn Trakt oder Simkl einen übersetzten Namen nicht finden.",
 "Name your devices": "Geräte benennen",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Einstellungen → Synchronisieren: OK auf einem Gerät drücken, um es zu benennen, und seine App-Version sehen."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Einstellungen → Synchronisieren: OK auf einem Gerät drücken, um es zu benennen, und seine App-Version sehen.",
+"Add a channel": "Sender hinzufügen",
+"For a channel with another name in your other playlists": "Für einen Sender, der in deinen anderen Playlists anders heißt",
+"Remove an added channel": "Hinzugefügten Sender entfernen",
+"It only leaves Sources and stays in its playlist.": "Er verschwindet nur aus den Quellen und bleibt in seiner Playlist.",
+"Added by you": "Von dir hinzugefügt",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Wähle den Sender, der derselbe ist wie „%s“. Er bleibt dann in den Quellen."
 }

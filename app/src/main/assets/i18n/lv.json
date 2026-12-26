@@ -1552,5 +1552,11 @@
 "Match a film or series by hand": "Filmas vai seriāla saistīšana ar roku",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Ja Trakt vai Simkl neatrod tulkotu nosaukumu, tā lapā nospiediet “Saistīt”.",
 "Name your devices": "Nosauciet savas ierīces",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Iestatījumi → Sinhronizācija: nospiediet OK uz ierīces, lai to nosauktu, un apskatiet lietotnes versiju."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Iestatījumi → Sinhronizācija: nospiediet OK uz ierīces, lai to nosauktu, un apskatiet lietotnes versiju.",
+"Add a channel": "Pievienot kanālu",
+"For a channel with another name in your other playlists": "Kanālam, kuram citos jūsu sarakstos ir cits nosaukums",
+"Remove an added channel": "Noņemt pievienotu kanālu",
+"It only leaves Sources and stays in its playlist.": "Tas pazudīs tikai no Avotiem un paliks savā sarakstā.",
+"Added by you": "Pievienojāt jūs",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Izvēlieties kanālu, kas ir tas pats, kas “%s”. Pēc tam tas paliks Avotos."
 }

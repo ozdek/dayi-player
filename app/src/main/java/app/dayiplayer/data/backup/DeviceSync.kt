@@ -203,7 +203,7 @@ private object SyncLegacy {
             val name = when (t) {
                 "playlist", "epg_source" -> "playlists"
                 "custom_group_member" -> "tables.custom_group"
-                SyncSetup.CHANNELS -> t
+                SyncSetup.CHANNELS, SyncSetup.LINKS -> t
                 else -> "tables.$t"
             }
             part(name) { from, to -> to.table(t).putAll(from.table(t)) }

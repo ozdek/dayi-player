@@ -431,6 +431,28 @@ class BackupTest {
     }
 
     @Test
+    fun channelsLinkedByHandComeAlongInABackupAndASync() = runBlocking {
+        for (db in listOf(source, target)) {
+            db.playlists().insert(PlaylistEntity(id = 1, name = "A", type = PlaylistType.M3U_URL, url = "http://x/a.m3u"))
+            db.playlists().insert(PlaylistEntity(id = 2, name = "B", type = PlaylistType.M3U_URL, url = "http://x/b.m3u"))
+        }
+        fun links(db: DayiPlayerDatabase) = runBlocking { listOf(db.organise().linkKey(1, "A"), db.organise().linkKey(2, "B")) }
+        source.organise().putLinks(listOf(app.dayiplayer.data.db.ChannelLinkEntity(1, "A", "k"), app.dayiplayer.data.db.ChannelLinkEntity(2, "B", "k")))
+        Backup(target, newSettings(), "1").applySync(Backup(source, newSettings(), "1").snapshot()) {}
+        assertEquals("synced", listOf("k", "k"), links(target))
+        source.organise().removeLink(2, "B"); source.organise().clearLoneLinks()
+        Backup(target, newSettings(), "1").applySync(Backup(source, newSettings(), "1").snapshot()) {}
+        assertEquals("taken out there, taken out here", listOf(null, null), links(target))
+
+        source.organise().putLinks(listOf(app.dayiplayer.data.db.ChannelLinkEntity(1, "A", "k"), app.dayiplayer.data.db.ChannelLinkEntity(2, "B", "k")))
+        val json = Backup(source, newSettings(), "1").toJson()
+        Backup(target, newSettings(), "1").restore(json) {}
+        assertEquals("restored", listOf("k", "k"), links(target))
+        Backup(target, newSettings(), "1").restore(JSONObject(json).apply { remove("channelLinks") }.toString()) {}
+        assertEquals("an older backup has none", listOf(null, null), links(target))
+    }
+
+    @Test
     fun otherFilesAreRefused() = runBlocking {
         val r = runCatching { Backup(target, newSettings(), "0.1.0").restore("""{"app":"Other"}""") {} }
         assertTrue(r.isFailure)

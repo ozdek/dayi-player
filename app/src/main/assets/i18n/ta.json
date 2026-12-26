@@ -1553,5 +1553,11 @@
 "Match a film or series by hand": "திரைப்படம் அல்லது தொடரை நீங்களே பொருத்துங்கள்",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "மொழிபெயர்த்த பெயரை Trakt அல்லது Simkl கண்டறியாவிட்டால், அதன் பக்கத்தில் “பொருத்து” என்பதை அழுத்தவும்.",
 "Name your devices": "சாதனங்களுக்குப் பெயரிடுங்கள்",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "அமைப்புகள் → ஒத்திசைவு: பெயரிட ஒரு சாதனத்தில் OK அழுத்தி, அதன் ஆப் பதிப்பைப் பாருங்கள்."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "அமைப்புகள் → ஒத்திசைவு: பெயரிட ஒரு சாதனத்தில் OK அழுத்தி, அதன் ஆப் பதிப்பைப் பாருங்கள்.",
+"Add a channel": "சேனலைச் சேர்",
+"For a channel with another name in your other playlists": "உங்கள் மற்ற பட்டியல்களில் வேறு பெயர் உள்ள சேனலுக்கு",
+"Remove an added channel": "சேர்த்த சேனலை அகற்று",
+"It only leaves Sources and stays in its playlist.": "இது மூலங்களிலிருந்து மட்டும் நீங்கும், அதன் பட்டியலில் இருக்கும்.",
+"Added by you": "நீங்கள் சேர்த்தது",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” போன்ற அதே சேனலைத் தேர்ந்தெடுக்கவும். பின்னர் அது மூலங்களில் இருக்கும்."
 }

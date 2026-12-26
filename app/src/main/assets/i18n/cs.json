@@ -1553,5 +1553,11 @@
 "Match a film or series by hand": "Ruční přiřazení filmu nebo seriálu",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Když Trakt nebo Simkl nenajdou přeložený název, stiskněte na jeho stránce „Přiřadit“.",
 "Name your devices": "Pojmenujte si zařízení",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavení → Synchronizace: stisknutím OK na zařízení ho pojmenujete a uvidíte verzi aplikace."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavení → Synchronizace: stisknutím OK na zařízení ho pojmenujete a uvidíte verzi aplikace.",
+"Add a channel": "Přidat kanál",
+"For a channel with another name in your other playlists": "Pro kanál, který má v jiných playlistech jiný název",
+"Remove an added channel": "Odebrat přidaný kanál",
+"It only leaves Sources and stays in its playlist.": "Zmizí jen ze Zdrojů a ve svém playlistu zůstane.",
+"Added by you": "Přidáno vámi",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Vyberte kanál, který je stejný jako „%s“. Pak zůstane ve Zdrojích."
 }

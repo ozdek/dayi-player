@@ -1555,5 +1555,11 @@
 "Match a film or series by hand": "Abbina a mano un film o una serie",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Premi «Abbina» nella sua pagina quando Trakt o Simkl non trovano un titolo tradotto.",
 "Name your devices": "Dai un nome ai dispositivi",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Impostazioni → Sincronizza: premi OK su un dispositivo per dargli un nome e vedere la versione dell’app."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Impostazioni → Sincronizza: premi OK su un dispositivo per dargli un nome e vedere la versione dell’app.",
+"Add a channel": "Aggiungi un canale",
+"For a channel with another name in your other playlists": "Per un canale con un altro nome nelle altre tue playlist",
+"Remove an added channel": "Rimuovi un canale aggiunto",
+"It only leaves Sources and stays in its playlist.": "Esce solo da Fonti e resta nella sua playlist.",
+"Added by you": "Aggiunto da te",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Scegli il canale uguale a “%s”. Poi resta in Fonti."
 }

@@ -1558,5 +1558,11 @@
 "Match a film or series by hand": "手动匹配电影或剧集",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "当 Trakt 或 Simkl 找不到译名时，在其页面上按“匹配”。",
 "Name your devices": "给设备命名",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "设置 → 同步：在设备上按 OK 为它命名，并查看其应用版本。"
+"Settings → Sync: press OK on a device to name it, and see its app version.": "设置 → 同步：在设备上按 OK 为它命名，并查看其应用版本。",
+"Add a channel": "添加频道",
+"For a channel with another name in your other playlists": "用于在其他播放列表中名称不同的频道",
+"Remove an added channel": "移除已添加的频道",
+"It only leaves Sources and stays in its playlist.": "只会从线路中移除，仍保留在其播放列表中。",
+"Added by you": "由你添加",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "选择与“%s”相同的频道，之后它会保留在线路中。"
 }

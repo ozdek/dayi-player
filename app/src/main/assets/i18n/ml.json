@@ -1553,5 +1553,11 @@
 "Match a film or series by hand": "സിനിമയോ സീരീസോ നേരിട്ട് ചേർക്കുക",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "വിവർത്തനം ചെയ്ത പേര് Trakt-നോ Simkl-നോ കണ്ടെത്താനായില്ലെങ്കിൽ അതിന്റെ പേജിൽ “ചേർക്കുക” അമർത്തുക.",
 "Name your devices": "ഉപകരണങ്ങൾക്ക് പേരിടുക",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "ക്രമീകരണം → സിങ്ക്: പേരിടാൻ ഒരു ഉപകരണത്തിൽ OK അമർത്തുക, അതിലെ ആപ്പ് പതിപ്പും കാണുക."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "ക്രമീകരണം → സിങ്ക്: പേരിടാൻ ഒരു ഉപകരണത്തിൽ OK അമർത്തുക, അതിലെ ആപ്പ് പതിപ്പും കാണുക.",
+"Add a channel": "ചാനൽ ചേർക്കുക",
+"For a channel with another name in your other playlists": "നിങ്ങളുടെ മറ്റു പ്ലേലിസ്റ്റുകളിൽ വേറെ പേരുള്ള ചാനലിന്",
+"Remove an added channel": "ചേർത്ത ചാനൽ നീക്കം ചെയ്യുക",
+"It only leaves Sources and stays in its playlist.": "ഇത് ഉറവിടങ്ങളിൽ നിന്ന് മാത്രം നീങ്ങും, പ്ലേലിസ്റ്റിൽ തുടരും.",
+"Added by you": "നിങ്ങൾ ചേർത്തത്",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” എന്നതിന് സമാനമായ ചാനൽ തിരഞ്ഞെടുക്കുക. തുടർന്ന് അത് ഉറവിടങ്ങളിൽ നിലനിൽക്കും."
 }

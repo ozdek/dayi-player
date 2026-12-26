@@ -1561,5 +1561,11 @@
 "Match a film or series by hand": "مطابقة فيلم أو مسلسل يدويًا",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "اضغط «مطابقة» في صفحته عندما لا يعثر Trakt أو Simkl على اسم مترجم.",
 "Name your devices": "سمِّ أجهزتك",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "الإعدادات → المزامنة: اضغط OK على جهاز لتسميته، واطّلع على إصدار التطبيق فيه."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "الإعدادات → المزامنة: اضغط OK على جهاز لتسميته، واطّلع على إصدار التطبيق فيه.",
+"Add a channel": "إضافة قناة",
+"For a channel with another name in your other playlists": "لقناة لها اسم آخر في قوائم التشغيل الأخرى لديك",
+"Remove an added channel": "إزالة قناة مضافة",
+"It only leaves Sources and stays in its playlist.": "تُزال من المصادر فقط وتبقى في قائمة تشغيلها.",
+"Added by you": "أضفتها أنت",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "اختر القناة المطابقة لـ “%s”. ستبقى بعد ذلك في المصادر."
 }

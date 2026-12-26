@@ -1554,5 +1554,11 @@
 "Match a film or series by hand": "Film vagy sorozat kézi párosítása",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Ha a Trakt vagy a Simkl nem talál egy lefordított címet, nyomja meg az oldalán a „Párosítás” gombot.",
 "Name your devices": "Nevezze el eszközeit",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Beállítások → Szinkronizálás: nyomjon OK-t egy eszközön az elnevezéséhez, és lássa az alkalmazás verzióját."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Beállítások → Szinkronizálás: nyomjon OK-t egy eszközön az elnevezéséhez, és lássa az alkalmazás verzióját.",
+"Add a channel": "Csatorna hozzáadása",
+"For a channel with another name in your other playlists": "Olyan csatornához, amelynek más a neve a többi listádban",
+"Remove an added channel": "Hozzáadott csatorna eltávolítása",
+"It only leaves Sources and stays in its playlist.": "Csak a Források közül kerül ki, a saját listájában megmarad.",
+"Added by you": "Te adtad hozzá",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Válaszd ki azt a csatornát, amelyik azonos ezzel: „%s”. Ezután a Források között marad."
 }

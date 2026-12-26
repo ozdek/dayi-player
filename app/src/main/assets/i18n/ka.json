@@ -1554,5 +1554,11 @@
 "Match a film or series by hand": "ფილმის ან სერიალის ხელით დაკავშირება",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "როცა Trakt ან Simkl ნათარგმნ სახელს ვერ პოულობს, მის გვერდზე დააჭირეთ „დაკავშირებას“.",
 "Name your devices": "დაარქვით სახელი მოწყობილობებს",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "პარამეტრები → სინქრონიზაცია: სახელის დასარქმევად დააჭირეთ OK-ს მოწყობილობაზე და ნახეთ აპის ვერსია."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "პარამეტრები → სინქრონიზაცია: სახელის დასარქმევად დააჭირეთ OK-ს მოწყობილობაზე და ნახეთ აპის ვერსია.",
+"Add a channel": "არხის დამატება",
+"For a channel with another name in your other playlists": "არხისთვის, რომელსაც სხვა სიებში სხვა სახელი აქვს",
+"Remove an added channel": "დამატებული არხის წაშლა",
+"It only leaves Sources and stays in its playlist.": "ის მხოლოდ წყაროებიდან წაიშლება და თავის სიაში დარჩება.",
+"Added by you": "თქვენ დაამატეთ",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "აირჩიეთ არხი, რომელიც იგივეა, რაც „%s“. შემდეგ ის წყაროებში დარჩება."
 }

@@ -429,7 +429,7 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
         private const val LEAVING = "old-code.json"
         const val SERVICE_TYPE = "_dayiplayer-sync._tcp"
         private const val AFTER_CHANGE_MS = 20_000L
-        private val WATCHED = arrayOf("playlist", "epg_source", "channel", "favorite", "group_pref", "custom_group", "custom_group_member", "profile", "vod_mark")
+        private val WATCHED = arrayOf("playlist", "epg_source", "channel", "favorite", "group_pref", "custom_group", "custom_group_member", "channel_link", "profile", "vod_mark")
         private const val AUTO_EVERY_MS = 5 * 60_000L
     }
 }

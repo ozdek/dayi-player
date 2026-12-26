@@ -1554,5 +1554,11 @@
 "Match a film or series by hand": "התאמה ידנית של סרט או סדרה",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "כש-Trakt או Simkl לא מוצאים שם מתורגם, לחצו על „התאמה” בדף שלו.",
 "Name your devices": "תנו שמות למכשירים",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "הגדרות → סנכרון: לחצו OK על מכשיר כדי לתת לו שם, וראו את גרסת האפליקציה שלו."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "הגדרות → סנכרון: לחצו OK על מכשיר כדי לתת לו שם, וראו את גרסת האפליקציה שלו.",
+"Add a channel": "הוספת ערוץ",
+"For a channel with another name in your other playlists": "לערוץ ששמו שונה ברשימות האחרות שלכם",
+"Remove an added channel": "הסרת ערוץ שנוסף",
+"It only leaves Sources and stays in its playlist.": "הוא יוסר רק מהמקורות ויישאר ברשימה שלו.",
+"Added by you": "נוסף על ידכם",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "בחרו את הערוץ הזהה ל-“%s”. לאחר מכן הוא יישאר במקורות."
 }

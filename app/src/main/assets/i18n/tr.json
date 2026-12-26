@@ -1644,5 +1644,11 @@
 "Match a film or series by hand": "Filmi veya diziyi elle eşleştir",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Trakt ya da Simkl çevrilmiş bir adı bulamazsa sayfasında Eşleştir'e bas.",
 "Name your devices": "Cihazlarına ad ver",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Ayarlar → Eşitleme: ad vermek için cihazda OK'e bas; uygulama sürümünü de gör."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Ayarlar → Eşitleme: ad vermek için cihazda OK'e bas; uygulama sürümünü de gör.",
+"Add a channel": "Kanal ekle",
+"For a channel with another name in your other playlists": "Diğer listelerinde adı farklı olan kanal için",
+"Remove an added channel": "Eklenen kanalı kaldır",
+"It only leaves Sources and stays in its playlist.": "Yalnızca Kaynaklar'dan çıkar, kendi listesinde kalır.",
+"Added by you": "Sen ekledin",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” ile aynı olan kanalı seç. Bundan sonra Kaynaklar'da kalır."
 }

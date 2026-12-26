@@ -348,6 +348,7 @@ class PlaylistRepositoryTest {
         h.db.openHelper.writableDatabase.execSQL("UPDATE channel SET hidden = 1, customSort = 7 WHERE id = ${before.getValue("One").id}")
         val group = h.db.organise().insertCustomGroup(app.dayiplayer.data.db.CustomGroupEntity(playlistId = id, name = "Mine"))
         h.db.organise().addMembers(listOf(app.dayiplayer.data.db.CustomGroupMemberEntity(group, id, twoKey)))
+        h.db.organise().putLinks(listOf(app.dayiplayer.data.db.ChannelLinkEntity(id, oneKey, "link"), app.dayiplayer.data.db.ChannelLinkEntity(99, "a", "link")))
         val moved = HashMap<String, String>()
         val repo = PlaylistRepository(h.db, h.http, h.playlistSyncer(), h.epgSyncer(), clock = { h.now }, onRekeyed = { _, keys -> moved.putAll(keys) })
 
@@ -365,6 +366,7 @@ class PlaylistRepositoryTest {
         assertTrue(h.db.favorites().isFavorite(id, "x:11"))
         assertTrue(h.db.history().entry(id, "x:22") != null)
         assertEquals(listOf("x:22"), h.db.openHelper.readableDatabase.query("SELECT stableKey FROM custom_group_member").use { c -> generateSequence { if (c.moveToNext()) c.getString(0) else null }.toList() })
+        assertEquals("linked by hand", "link", h.db.organise().linkKey(id, "x:11"))
         assertEquals("a link without a stream id keeps its key until the next load", otherKey, h.db.channels().allInPlaylist(id).first { it.name == "Elsewhere" }.stableKey)
 
         // The next load is an Xtream load that updates the same rows: the viewer's choices are still on them.
@@ -532,5 +534,19 @@ class PlaylistRepositoryTest {
             gate.countDown()
             sync.join()
         }
+    }
+
+    @Test
+    fun aDeletedPlaylistTakesItsChannelLinksAlong() = runBlocking {
+        val repo = repo()
+        val (a, b, c) = listOf("a", "b", "c").map { repo.addM3uUrl(it, h.url("/$it.m3u"), null, null) }
+        val organise = h.db.organise()
+        fun link(playlist: Long, name: String, key: String) = app.dayiplayer.data.db.ChannelLinkEntity(playlist, name, key)
+        organise.putLinks(listOf(link(a, "1", "pair"), link(b, "1", "pair"), link(a, "2", "three"), link(b, "2", "three"), link(c, "2", "three")))
+
+        repo.delete(a)
+
+        assertEquals("nothing left to link to", null, organise.linkKey(b, "1"))
+        assertEquals(listOf("three", "three", null), listOf(organise.linkKey(b, "2"), organise.linkKey(c, "2"), organise.linkKey(a, "2")))
     }
 }

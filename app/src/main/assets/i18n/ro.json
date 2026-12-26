@@ -1548,5 +1548,11 @@
 "Match a film or series by hand": "Asociază manual un film sau un serial",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Apasă „Asociază” pe pagina lui când Trakt sau Simkl nu găsesc un nume tradus.",
 "Name your devices": "Dă nume dispozitivelor",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Setări → Sincronizare: apasă OK pe un dispozitiv ca să-i dai un nume și vezi versiunea aplicației."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Setări → Sincronizare: apasă OK pe un dispozitiv ca să-i dai un nume și vezi versiunea aplicației.",
+"Add a channel": "Adaugă un canal",
+"For a channel with another name in your other playlists": "Pentru un canal cu alt nume în celelalte liste ale tale",
+"Remove an added channel": "Elimină un canal adăugat",
+"It only leaves Sources and stays in its playlist.": "Dispare doar din Surse și rămâne în lista lui.",
+"Added by you": "Adăugat de tine",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Alege canalul care este același cu „%s”. Apoi rămâne în Surse."
 }

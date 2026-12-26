@@ -1554,5 +1554,11 @@
 "Match a film or series by hand": "Film of serie met de hand koppelen",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Druk op de pagina op ‘Koppelen’ als Trakt of Simkl een vertaalde naam niet vindt.",
 "Name your devices": "Geef je apparaten een naam",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Instellingen → Synchroniseren: druk op OK op een apparaat om het een naam te geven, en bekijk de appversie."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Instellingen → Synchroniseren: druk op OK op een apparaat om het een naam te geven, en bekijk de appversie.",
+"Add a channel": "Zender toevoegen",
+"For a channel with another name in your other playlists": "Voor een zender die in je andere afspeellijsten anders heet",
+"Remove an added channel": "Toegevoegde zender verwijderen",
+"It only leaves Sources and stays in its playlist.": "Hij verdwijnt alleen uit Bronnen en blijft in zijn afspeellijst.",
+"Added by you": "Door jou toegevoegd",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Kies de zender die dezelfde is als “%s”. Die blijft daarna in Bronnen."
 }

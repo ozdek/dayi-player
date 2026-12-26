@@ -5,6 +5,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Link a channel by hand in Sources.** When another playlist has the same channel under a different name, open Sources while you watch and choose **Add a channel**: search for it, pick it once, and it stays in Sources from then on, in both directions. The app also moves to it when the channel stops working. "Remove an added channel" undoes it, and your links go along with backup and sync. TV, phone and tablet.
+
+### Improved
+- **Sources finds more copies of a channel.** Endings such as "(Raw)", "Full HD", "Ultra HD", "Backup", "Yedek" and "VIP" no longer hide the same channel in your other playlists. "+1" channels stay separate.
+
 ### Fixed
 - **Choppy picture until the app was restarted.** On some Fire TV devices the picture could drop to about 10 frames a second and stay so on every channel, though the connection was fine. The app now notices this after about 10 seconds and restarts its player by itself.
 - **Picture stopping when the guide opens.** On the same devices the picture could freeze as the guide opened, and the channel then moved to the software decoder. The app now starts the channel again on the device's own decoder, and uses the software one only if the picture keeps freezing.
