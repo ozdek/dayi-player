@@ -1564,5 +1564,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” ಗೆ ಸಮಾನವಾದ ಚಾನಲ್ ಆರಿಸಿ. ನಂತರ ಅದು ಮೂಲಗಳಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
 "Looking for your channels…": "ನಿಮ್ಮ ಚಾನಲ್‌ಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
 "%s: next %s, %s": "%s: ಮುಂದಿನದು %s, %s",
-"%s: nothing in these days": "%s: ಈ ದಿನಗಳಲ್ಲಿ ಏನೂ ಇಲ್ಲ"
+"%s: nothing in these days": "%s: ಈ ದಿನಗಳಲ್ಲಿ ಏನೂ ಇಲ್ಲ",
+"GF": "ಗೋಲು+",
+"GA": "ಗೋಲು-",
+"Summary": "ಸಾರಾಂಶ",
+"Pick a game: it plays here.": "ಪಂದ್ಯವನ್ನು ಆರಿಸಿ: ಅದು ಇಲ್ಲಿ ಪ್ರಸಾರವಾಗುತ್ತದೆ.",
+"OK: watch": "OK: ವೀಕ್ಷಿಸಿ",
+"OK: full screen": "OK: ಪೂರ್ಣ ಪರದೆ"
 }

@@ -1572,5 +1572,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Выберите канал, который совпадает с «%s». После этого он останется в источниках.",
 "Looking for your channels…": "Ищем ваши каналы…",
 "%s: next %s, %s": "%s: далее %s, %s",
-"%s: nothing in these days": "%s: в эти дни ничего нет"
+"%s: nothing in these days": "%s: в эти дни ничего нет",
+"GF": "ЗМ",
+"GA": "ПМ",
+"Summary": "Обзор",
+"Pick a game: it plays here.": "Выберите матч: он будет показан здесь.",
+"OK: watch": "OK: Смотреть",
+"OK: full screen": "OK: Во весь экран"
 }

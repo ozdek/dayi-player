@@ -1565,5 +1565,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Изберете канала, който е същият като „%s“. След това той остава в „Източници“.",
 "Looking for your channels…": "Търсим каналите ви…",
 "%s: next %s, %s": "%s: следва %s, %s",
-"%s: nothing in these days": "%s: нищо през тези дни"
+"%s: nothing in these days": "%s: нищо през тези дни",
+"GF": "ВГ",
+"GA": "ДГ",
+"Summary": "Обобщение",
+"Pick a game: it plays here.": "Изберете мач: ще се пусне тук.",
+"OK: watch": "OK: Гледане",
+"OK: full screen": "OK: Цял екран"
 }

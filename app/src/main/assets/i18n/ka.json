@@ -1565,5 +1565,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "აირჩიეთ არხი, რომელიც იგივეა, რაც „%s“. შემდეგ ის წყაროებში დარჩება.",
 "Looking for your channels…": "თქვენი არხების ძიება…",
 "%s: next %s, %s": "%s: შემდეგი %s, %s",
-"%s: nothing in these days": "%s: ამ დღეებში არაფერია"
+"%s: nothing in these days": "%s: ამ დღეებში არაფერია",
+"GF": "გგ",
+"GA": "მგ",
+"Summary": "მიმოხილვა",
+"Pick a game: it plays here.": "აირჩიეთ მატჩი: ის აქ გაეშვება.",
+"OK: watch": "OK: ყურება",
+"OK: full screen": "OK: სრული ეკრანი"
 }

@@ -1565,5 +1565,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Vyberte kanál, ktorý je rovnaký ako „%s“. Potom zostane v Zdrojoch.",
 "Looking for your channels…": "Hľadajú sa vaše kanály…",
 "%s: next %s, %s": "%s: ďalej %s, %s",
-"%s: nothing in these days": "%s: v týchto dňoch nič"
+"%s: nothing in these days": "%s: v týchto dňoch nič",
+"GF": "SG",
+"GA": "IG",
+"Summary": "Prehľad",
+"Pick a game: it plays here.": "Vyberte zápas: prehrá sa tu.",
+"OK: watch": "OK: Sledovať",
+"OK: full screen": "OK: Celá obrazovka"
 }

@@ -1565,5 +1565,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Válaszd ki azt a csatornát, amelyik azonos ezzel: „%s”. Ezután a Források között marad.",
 "Looking for your channels…": "Csatornák keresése…",
 "%s: next %s, %s": "%s: következő %s, %s",
-"%s: nothing in these days": "%s: ezeken a napokon semmi"
+"%s: nothing in these days": "%s: ezeken a napokon semmi",
+"GF": "LG",
+"GA": "KG",
+"Summary": "Összefoglaló",
+"Pick a game: it plays here.": "Válasszon mérkőzést: itt fog menni.",
+"OK: watch": "OK: Megtekintés",
+"OK: full screen": "OK: Teljes képernyő"
 }

@@ -220,16 +220,16 @@ class ReadmeScreenshots {
         Remote.left()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_sports") }
         rule.onNodeWithTag("rail_sports").activate()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("schedule_game_9001") }
         Thread.sleep(1_500)
         rule.waitForIdle()
-        rule.onNodeWithTag("sports_game_9001").requestFocusOnNode()
+        rule.onNodeWithTag("schedule_game_9001").requestFocusOnNode()
         Remote.longOk()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_game_menu") }
         rule.waitForIdle()
         Remote.ok() // Follow Arsenal
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_league_mine") } // a team is followed now
-        if (rule.onAllNodesWithTagExists("sports_mine_9001")) rule.onNodeWithTag("sports_mine_9001").requestFocusOnNode()
+        rule.waitUntil(10_000) { !rule.onAllNodesWithTagExists("sports_game_menu") }
+        rule.onNodeWithTag("schedule_game_9001").requestFocusOnNode()
         Thread.sleep(1_500)
         shot("18-sports")
         Remote.back()
@@ -279,7 +279,7 @@ class ReadmeScreenshots {
         Thread.sleep(6_000)
         shot("phone-library")
         rule.onNodeWithTag("tab_sports").activate()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("schedule_game_9001") }
         Thread.sleep(2_000)
         shot("phone-sports")
         rule.onNodeWithTag("tab_settings").activate()

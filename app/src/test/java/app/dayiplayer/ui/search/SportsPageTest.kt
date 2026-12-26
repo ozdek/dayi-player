@@ -31,10 +31,17 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.theme.pageBackground
 import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import app.dayiplayer.data.db.ChannelEntity
+import app.dayiplayer.data.db.EpgOrigin
+import app.dayiplayer.data.db.EpgSourceEntity
+import app.dayiplayer.data.db.PlaylistEntity
+import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.data.db.ProgrammeEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
@@ -51,12 +58,12 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Sports → Match schedule, with a remote and by touch. With SETTINGS_SHOTS set to a folder it also saves pictures there. */
+/** The Sports page: days, sports, a game's own page and Sports Mode, with a remote and by touch. With SETTINGS_SHOTS set to a folder it also saves pictures there. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
-class ScheduleScreenTest {
+class SportsPageTest {
     @get:Rule
     val rule = createAndroidComposeRule<ComponentActivity>()
 
@@ -64,7 +71,7 @@ class ScheduleScreenTest {
     private val server = MockWebServer()
     private val espn = SportsEndpoints.espn
     private val standings = SportsEndpoints.standings
-    private val nav = Navigator(Screen.Schedule)
+    private val nav = Navigator(Screen.Sports)
     private val today = LocalDate.now()
 
     /** A game [days] from today at [hour], between two made-up sides. */
@@ -114,6 +121,7 @@ class ScheduleScreenTest {
 
     @After
     fun tearDown() {
+        SportsMode.on = false
         SportsEndpoints.espn = espn
         SportsEndpoints.standings = standings
         server.shutdown()
@@ -126,7 +134,7 @@ class ScheduleScreenTest {
             val s by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
             DayiPlayerTheme(s) {
                 CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
-                    Box(Modifier.fillMaxSize()) { ScheduleScreen() }
+                    Box(Modifier.fillMaxSize().pageBackground({ null })) { SportsScreen() }
                 }
             }
         }
@@ -153,9 +161,12 @@ class ScheduleScreenTest {
     @Test
     fun todayOpensFirstAndTheStripLeadsToTheOtherDays() {
         show(FormFactor.TV)
-        waitFor { focused("schedule_day_0") && exists("schedule_game_13") && exists("schedule_game_41") && says(" · 4") }
-        shot("tv-schedule")
+        // The followed team's game is first, and has the focus.
+        waitFor { focused("schedule_game_3") && exists("schedule_game_13") && exists("schedule_game_41") }
+        shot("tv-games")
         // To the next day, with its one game.
+        press(Key.DirectionUp)
+        waitFor { focused("schedule_day_0") }
         press(Key.DirectionRight)
         press(Key.DirectionCenter)
         waitFor { exists("schedule_game_21") && !exists("schedule_game_13") }
@@ -166,7 +177,7 @@ class ScheduleScreenTest {
         waitFor { exists("schedule_empty") }
         rule.onNodeWithTag("schedule_day_-1").performClick()
         waitFor { exists("schedule_game_11") }
-        shot("tv-schedule-yesterday")
+        shot("tv-games-yesterday")
     }
 
     @Test
@@ -182,7 +193,7 @@ class ScheduleScreenTest {
     fun onAPhone() {
         show(FormFactor.PHONE)
         waitFor { exists("schedule_game_13") && exists("schedule_game_41") }
-        shot("phone-schedule")
+        shot("phone-games")
     }
 
     @Test
@@ -190,7 +201,7 @@ class ScheduleScreenTest {
     fun onATablet() {
         show(FormFactor.TABLET)
         waitFor { exists("schedule_game_13") && exists("schedule_game_41") }
-        shot("tablet-schedule")
+        shot("tablet-games")
     }
 
     /** A sport between seasons (Formula 1 in winter) keeps its chip and says when it goes on, on every device. */
@@ -203,20 +214,93 @@ class ScheduleScreenTest {
 
     @Test
     fun aSportBetweenSeasonsSaysWhenItGoesOn() {
-        aSportBetweenSeasons(FormFactor.TV, "tv-schedule-quiet")
+        aSportBetweenSeasons(FormFactor.TV, "tv-games-quiet")
         rule.onNodeWithTag("schedule_sport_Motorsport").performClick()
         waitFor { !exists("schedule_game_13") && says("next Test Grand Prix") }
-        shot("tv-schedule-quiet-racing")
+        shot("tv-games-quiet-racing")
     }
 
     @Test
     @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
-    fun andOnAPhone() = aSportBetweenSeasons(FormFactor.PHONE, "phone-schedule-quiet")
+    fun andOnAPhone() = aSportBetweenSeasons(FormFactor.PHONE, "phone-games-quiet")
+
+    /** A finished game opens its own page over the list; Back returns to the game. */
+    private fun aGameHasItsPage(device: FormFactor, name: String) {
+        show(device)
+        waitFor { exists("schedule_game_13") }
+        rule.onNodeWithTag("schedule_day_-1").performClick()
+        waitFor { exists("schedule_game_11") }
+        rule.onNodeWithTag("schedule_game_11").performClick()
+        waitFor { exists("game_details") && exists("game_back") && says("Club 11") }
+        shot(name)
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor { !exists("game_details") }
+    }
+
+    @Test
+    fun aGameHasItsPageOnTv() = aGameHasItsPage(FormFactor.TV, "tv-game")
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun aGameHasItsPageOnAPhone() = aGameHasItsPage(FormFactor.PHONE, "phone-game")
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aGameHasItsPageOnATablet() = aGameHasItsPage(FormFactor.TABLET, "tablet-game")
+
+    /** Sports Mode shows today's games beside the picture, and the whole page behind a button. */
+    private fun sportsMode(device: FormFactor, name: String) {
+        SportsMode.on = true
+        show(device)
+        waitFor { exists("sports_mode") && exists("schedule_game_13") }
+        shot(name)
+        rule.onNodeWithTag("sports_mode_all").performClick()
+        waitFor { !exists("sports_mode") && exists("schedule_day_1") }
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor { exists("sports_mode") }
+    }
+
+    @Test
+    fun sportsModeOnTv() = sportsMode(FormFactor.TV, "tv-mode")
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun sportsModeOnAPhone() = sportsMode(FormFactor.PHONE, "phone-mode")
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun sportsModeOnATablet() = sportsMode(FormFactor.TABLET, "tablet-mode")
 
     @Test
     fun withScoresOffItSaysSo() {
         runBlocking { graph.settings.update { it.copy(sportsScores = false) } }
         show(FormFactor.TV)
         waitFor { says("Settings") }
+    }
+
+    /** Without scores the TV guide's games are the page: the focus starts on the first, also when they come after the page. */
+    @Test
+    fun withScoresOffTheGuidesFirstGameHasTheFocus() {
+        runBlocking {
+            val list = graph.db.playlists().insert(PlaylistEntity(name = "Test", type = PlaylistType.M3U_URL, url = "u"))
+            val guide = graph.db.epg().insertSource(EpgSourceEntity(url = "e", name = "E", origin = EpgOrigin.MANUAL))
+            graph.db.channels().insertAll(
+                listOf(
+                    ChannelEntity(
+                        playlistId = list, stableKey = "a", number = 1, name = "Test Sports", groupName = "G", logoUrl = null, streamUrl = "u", tvgId = null, tvgName = null,
+                        userAgent = null, referrer = null, epgRef = "$guide:a", logoFallback = null, catchupDays = null, sortIndex = 1, syncStamp = 1,
+                    ),
+                ),
+            )
+            val now = System.currentTimeMillis()
+            graph.db.epg().insertProgrammes(
+                listOf(ProgrammeEntity(sourceId = guide, epgRef = "$guide:a", startMs = now - 1_800_000, stopMs = now + 5_400_000, title = "Test Club 1 v Test Club 2", category = "Sports", generation = 0)),
+            )
+            graph.settings.update { it.copy(sportsScores = false, activePlaylistId = list) }
+            graph.settings.settings.first { it.activePlaylistId == list }
+        }
+        show(FormFactor.TV)
+        waitFor { focused("sports_now_0") }
+        shot("tv-games-guide")
     }
 }

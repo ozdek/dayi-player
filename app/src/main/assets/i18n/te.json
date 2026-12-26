@@ -1564,5 +1564,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” లాంటి అదే ఛానెల్‌ను ఎంచుకోండి. తర్వాత అది మూలాల్లో ఉంటుంది.",
 "Looking for your channels…": "మీ ఛానెల్‌ల కోసం వెతుకుతోంది…",
 "%s: next %s, %s": "%s: తదుపరి %s, %s",
-"%s: nothing in these days": "%s: ఈ రోజుల్లో ఏమీ లేదు"
+"%s: nothing in these days": "%s: ఈ రోజుల్లో ఏమీ లేదు",
+"GF": "గోల్+",
+"GA": "గోల్-",
+"Summary": "సారాంశం",
+"Pick a game: it plays here.": "మ్యాచ్‌ను ఎంచుకోండి: అది ఇక్కడ ప్లే అవుతుంది.",
+"OK: watch": "OK: చూడు",
+"OK: full screen": "OK: పూర్తి స్క్రీన్"
 }

@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.flowOf
 /** Sports Mode for this run of Dayı Player, and the game a sports notification was tapped for. */
 object SportsMode {
     /**
-     * Sports is the home: the leagues on the left, the day's games, the game picked playing on top, Live TV inside.
+     * Sports is the home: the game picked plays in a big picture, today's games beside it, Live TV inside.
      * Settings → Sports → Open Dayı Player in Sports Mode turns it on at the start; the Sports screen enters and leaves it.
      */
     var on by mutableStateOf(false)
@@ -53,14 +53,12 @@ object SportsMode {
     var pendingGame by mutableStateOf<String?>(null)
 }
 
-/** The left column's Live TV in Sports Mode (MY_TEAMS-style key for the board's league filter). */
-internal const val LIVE_TV = "\u0000live-tv"
 
 /**
  * Sports Mode's Live TV: the active playlist's groups (as the guide lists them: Favorites, All channels, Recent, your
  * groups, the provider's) and the chosen group's channels. OK on a channel is [onPlay] (it plays on top; OK again
  * goes fullscreen). A kids profile sees its own groups only (the channel queries keep to them). [onGames]: a chip
- * back to the games first (phones; a TV has the left column).
+ * back to the games first.
  */
 @Composable
 internal fun SportsLiveTv(playlistId: Long?, current: ChannelEntity?, onPlay: (ChannelEntity) -> Unit, modifier: Modifier = Modifier, onGames: (() -> Unit)? = null) {

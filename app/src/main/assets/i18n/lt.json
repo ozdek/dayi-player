@@ -1564,5 +1564,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Pasirinkite kanalą, kuris yra tas pats kaip „%s“. Tada jis liks Šaltiniuose.",
 "Looking for your channels…": "Ieškoma jūsų kanalų…",
 "%s: next %s, %s": "%s: kitas %s, %s",
-"%s: nothing in these days": "%s: šiomis dienomis nieko nėra"
+"%s: nothing in these days": "%s: šiomis dienomis nieko nėra",
+"GF": "ĮĮ",
+"GA": "PĮ",
+"Summary": "Santrauka",
+"Pick a game: it plays here.": "Pasirinkite rungtynes: jos bus rodomos čia.",
+"OK: watch": "OK: Žiūrėti",
+"OK: full screen": "OK: Visas ekranas"
 }

@@ -7,11 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -52,7 +49,6 @@ import app.dayiplayer.data.update.UpdateChecker
 import app.dayiplayer.ui.components.ChannelLogo
 import app.dayiplayer.ui.components.FocusRoom
 import app.dayiplayer.ui.components.FocusSurface
-import app.dayiplayer.ui.components.ListFocusRoom
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.errorLine
 import app.dayiplayer.ui.components.formatTime
@@ -268,12 +264,6 @@ private fun GameCard(g: BoardGame, mine: Boolean, hideScore: Boolean, modifier: 
     FocusSurface(onClick = onOk, onLongClick = onHold, modifier = modifier.width(290.dp), shape = RoundedCornerShape(18.dp)) { GameCardBody(g, mine, hideScore) }
 }
 
-/** Sports Mode: the selected game beside the big player, as its card shows it. Not focusable: OK is on the cards. */
-@Composable
-internal fun GameSummary(g: BoardGame, hideScore: Boolean, modifier: Modifier) {
-    Box(modifier.background(Tokens.Surface, RoundedCornerShape(22.dp)).padding(4.dp).testTag("sports_mode_game")) { GameCardBody(g, g.followed.isNotEmpty(), hideScore) }
-}
-
 @Composable
 private fun GameCardBody(g: BoardGame, mine: Boolean, hideScore: Boolean) {
     val game = g.game
@@ -305,49 +295,7 @@ private fun SideLine(side: Side, withScore: Boolean) {
     }
 }
 
-/** The left column's "My teams" entry (the other entries are league ids). */
-internal const val MY_TEAMS = "\u0000my-teams"
-
-/** The games the left column's choice shows: the day's games of every league (followed teams first), My teams, or one league. */
-internal fun boardGames(board: SportsBoard, league: String?): List<BoardGame> = when (league) {
-    null -> board.leagues.flatMap { it.second }.sortedByDescending { it.followed.isNotEmpty() }
-    MY_TEAMS -> board.mine
-    else -> board.leagues.firstOrNull { it.first.id == league }?.second.orEmpty()
-}
-
-/**
- * TVs: the board as the left column picks it ([league] null: all), in three rows, Live now, Coming up and Results.
- * Loading, an empty day and a failed update say so, as on phones.
- */
-@Composable
-internal fun SportsBoardByState(
-    board: SportsBoard?, league: String?, first: FocusRequester?, onOk: (BoardGame) -> Unit, onHold: (BoardGame) -> Unit,
-    onCardFocused: (FocusRequester) -> Unit, hidden: (BoardGame) -> Boolean, onGameFocused: (BoardGame) -> Unit,
-) {
-    val secondary = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize)
-    when {
-        // Loading: two rows of placeholder cards with a shimmer, where the games will be.
-        board == null || (board.loading && board.leagues.isEmpty()) -> { app.dayiplayer.ui.components.SkeletonSection(); app.dayiplayer.ui.components.SkeletonSection() }
-        board.leagues.isEmpty() && (league != MY_TEAMS || board.mine.isEmpty()) -> Text(t("No games in your leagues on this day."), modifier = Modifier.testTag("sports_day_empty"), style = secondary)
-    }
-    if (board?.failed == true) {
-        Text(listOfNotNull(t("Scores couldn't be updated. Showing the last ones."), board.problem?.let(::sportsProblem)).joinToString("\n"), modifier = Modifier.testTag("sports_scores_error"), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize))
-    }
-    board ?: return
-    val games = boardGames(board, league)
-    val mine = league == MY_TEAMS
-    val rows = listOf(
-        GameState.LIVE to t("Live now"), GameState.PRE to t("Coming up"), GameState.POST to t("Results"),
-    ).map { (state, title) -> title to games.filter { it.game.state == state } }.filter { it.second.isNotEmpty() }
-    rows.forEachIndexed { i, (title, list) ->
-        // A row keeps its cards, and the focus, as games go live and move up.
-        key(title) {
-            Section(title, list.size) { GameRow(list, if (mine) "sports_mine" else "sports_game", mine, first.takeIf { i == 0 }, onOk, onHold, onCardFocused, hidden, onGameFocused) }
-        }
-    }
-}
-
-/** An entry of the left column: a league (or All, My teams) with how many games it has that day (Radar: a kind, with its shows). */
+/** An entry of a left column with its count (Radar: a kind, with its shows; Standings: a league). */
 @Composable
 internal fun LeagueRow(
     name: String, count: Int?, selected: Boolean, tag: String, badge: androidx.compose.ui.graphics.vector.ImageVector? = null,
@@ -364,122 +312,6 @@ internal fun LeagueRow(
             }
             Text(name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
             count?.let { Text("$it", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold)) }
-        }
-    }
-}
-
-/** The day tabs in the TV's left column: they wrap where a language's day names are long. */
-@Composable
-internal fun DayTabs(day: SportsDay, todayTab: FocusRequester, onDay: (SportsDay) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        SportsDay.entries.forEach { d -> DayTab(d, d == day, if (d == SportsDay.TODAY) Modifier.focusRequester(todayTab) else Modifier, compact = true) { onDay(d) } }
-    }
-}
-
-/**
- * The big game at the top of the TV's Sports screen: the game with the focus, else a followed team's game on now, else any on
- * now. Its league and state, the two sides large with the score between, and where it's on. Not focusable: OK is on the cards.
- */
-@Composable
-internal fun BigGame(g: BoardGame, hideScore: Boolean, modifier: Modifier) {
-    val game = g.game
-    Column(modifier.background(Tokens.Cell, Tokens.corners(RoundedCornerShape(22.dp))).padding(horizontal = 20.dp, vertical = 14.dp).testTag("sports_big_game"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (g.followed.isNotEmpty()) Icon(Icons.Rounded.Star, contentDescription = null, tint = Tokens.Selector, modifier = Modifier.size(16.dp))
-            Text(t(g.league.name), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold))
-            statusText(g, g.followed.isNotEmpty(), hideScore)?.let { StatusPill(game.state, it) }
-        }
-        val sides = sides(g)
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            if (sides.size == 2) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    BigSide(sides[0])
-                    val score = if (game.state == GameState.PRE || hideScore || sides.any { it.score == null }) "vs" else "${sides[0].score} – ${sides[1].score}"
-                    Text(score, maxLines = 1, style = TextStyle(color = if (score == "vs") Tokens.Cyan else Tokens.Text, fontSize = if (score == "vs") 22.sp else 38.sp, fontWeight = FontWeight.Black))
-                    BigSide(sides[1])
-                }
-            } else {
-                Text(eventName(game), maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold))
-            }
-        }
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { WhereLine(g) }
-    }
-}
-
-@Composable
-private fun BigSide(side: Side) {
-    Column(Modifier.width(130.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        SideBadge(side, 46.dp)
-        Text(side.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.ExtraBold))
-    }
-}
-
-/**
- * A game's page (hold OK → Game details, an imd-tv idea): the score by period, its moments, team stats, line-ups, injuries,
- * form and the league table, loaded now and every minute while the game is on. With its score hidden (spoiler-free) what
- * tells it (the score by period, the moments, the stats, the table) is left out.
- */
-@Composable
-internal fun GameDetailsDialog(g: BoardGame, scoreHidden: Boolean, onClose: () -> Unit) {
-    val graph = app.dayiplayer.ui.LocalGraph.current
-    val details by androidx.compose.runtime.produceState<app.dayiplayer.data.GameDetails?>(null, g.game.id) {
-        while (true) {
-            value = graph.scores.details(g.game) ?: value ?: app.dayiplayer.data.GameDetails()
-            if (g.game.state != GameState.LIVE) break
-            kotlinx.coroutines.delay(60_000)
-        }
-    }
-    val lines = details?.let { d ->
-        buildList {
-            if (!scoreHidden && d.lineScore.isNotEmpty()) {
-                add(true to t("Score by period"))
-                d.lineScore.forEach { add(false to "${it.team}:  ${it.periods.joinToString("  ")}" + (it.total?.let { total -> "   =  $total" } ?: "")) }
-            }
-            if (!scoreHidden && d.moments.isNotEmpty()) {
-                add(true to t("Moments"))
-                d.moments.forEach { add(false to listOf(it.clock, t(it.kind), it.text).filter(String::isNotEmpty).joinToString("  ·  ")) }
-            }
-            if (!scoreHidden && d.stats.isNotEmpty()) {
-                add(true to (d.statTeams?.let { (a, b) -> t("Team stats") + "  ·  $a – $b" } ?: t("Team stats")))
-                d.stats.forEach { (label, a, b) -> add(false to "$label:  $a – $b") } // ESPN's own English labels
-            }
-            if (d.lineUps.isNotEmpty()) {
-                add(true to t("Line-ups"))
-                d.lineUps.forEach { (team, players) -> add(false to "$team: ${players.joinToString(", ")}") }
-            }
-            if (d.injuries.isNotEmpty()) {
-                add(true to t("Injuries"))
-                d.injuries.forEach { (team, players) -> add(false to "$team: ${players.joinToString(", ")}") }
-            }
-            if (d.form.isNotEmpty()) {
-                add(true to t("Recent form"))
-                d.form.forEach { (team, results) -> add(false to "$team: $results") }
-            }
-            if (!scoreHidden && d.table.isNotEmpty()) {
-                add(true to t("Table"))
-                d.table.forEach { add(false to tf("%d. %s · %d played · %d pts", it.position, it.team, it.played, it.points)) }
-            }
-        }
-    }
-    app.dayiplayer.ui.organise.DialogFrame(gameName(g), "game_details", width = 760, onDismiss = onClose) {
-        when {
-            lines == null -> Text(t("Loading…"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-            lines.isEmpty() -> Text(t("No details for this game yet."), modifier = Modifier.testTag("game_details_empty"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-            else -> {
-                if (scoreHidden) Text(t("Score hidden: the score by period, the moments, the stats and the table are left out."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
-                androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 460.dp), verticalArrangement = Arrangement.spacedBy(2.dp), contentPadding = ListFocusRoom) {
-                    items(lines.size) { i ->
-                        val (heading, text) = lines[i]
-                        // Rows take the focus so the remote scrolls the page.
-                        FocusSurface(onClick = {}, modifier = Modifier.fillMaxWidth().testTag("game_details_$i"), shape = Tokens.SmallShape, scale = 1.0f) {
-                            Text(
-                                text, modifier = Modifier.padding(horizontal = 12.dp, vertical = if (heading) 10.dp else 6.dp),
-                                style = TextStyle(color = if (heading) Tokens.Cyan else Tokens.Text, fontSize = if (heading) Tokens.BodySize else Tokens.CaptionSize, fontWeight = if (heading) FontWeight.SemiBold else FontWeight.Normal),
-                            )
-                        }
-                    }
-                }
-            }
         }
     }
 }

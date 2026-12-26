@@ -1566,5 +1566,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Scegli il canale uguale a “%s”. Poi resta in Fonti.",
 "Looking for your channels…": "Ricerca dei tuoi canali…",
 "%s: next %s, %s": "%s: prossimo %s, %s",
-"%s: nothing in these days": "%s: niente in questi giorni"
+"%s: nothing in these days": "%s: niente in questi giorni",
+"GF": "GF",
+"GA": "GS",
+"Summary": "Riepilogo",
+"Pick a game: it plays here.": "Scegli una partita: si vedrà qui.",
+"OK: watch": "OK: Guarda",
+"OK: full screen": "OK: Schermo intero"
 }

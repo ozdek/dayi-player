@@ -1563,5 +1563,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Izvēlieties kanālu, kas ir tas pats, kas “%s”. Pēc tam tas paliks Avotos.",
 "Looking for your channels…": "Meklē jūsu kanālus…",
 "%s: next %s, %s": "%s: nākamais %s, %s",
-"%s: nothing in these days": "%s: šajās dienās nekā nav"
+"%s: nothing in these days": "%s: šajās dienās nekā nav",
+"GF": "GV",
+"GA": "ZV",
+"Summary": "Kopsavilkums",
+"Pick a game: it plays here.": "Izvēlieties spēli: tā tiks rādīta šeit.",
+"OK: watch": "OK: Skatīties",
+"OK: full screen": "OK: Pilnekrāns"
 }

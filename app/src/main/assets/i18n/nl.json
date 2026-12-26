@@ -1565,5 +1565,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Kies de zender die dezelfde is als “%s”. Die blijft daarna in Bronnen.",
 "Looking for your channels…": "Je zenders worden gezocht…",
 "%s: next %s, %s": "%s: volgende %s, %s",
-"%s: nothing in these days": "%s: niets in deze dagen"
+"%s: nothing in these days": "%s: niets in deze dagen",
+"GF": "DV",
+"GA": "DT",
+"Summary": "Overzicht",
+"Pick a game: it plays here.": "Kies een wedstrijd: die speelt hier af.",
+"OK: watch": "OK: Kijken",
+"OK: full screen": "OK: Volledig scherm"
 }

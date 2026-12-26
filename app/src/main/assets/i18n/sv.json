@@ -1561,5 +1561,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Välj kanalen som är samma som ”%s”. Den finns sedan kvar i Källor.",
 "Looking for your channels…": "Letar efter dina kanaler…",
 "%s: next %s, %s": "%s: nästa %s, %s",
-"%s: nothing in these days": "%s: inget de här dagarna"
+"%s: nothing in these days": "%s: inget de här dagarna",
+"GF": "GM",
+"GA": "IM",
+"Summary": "Översikt",
+"Pick a game: it plays here.": "Välj en match: den visas här.",
+"OK: watch": "OK: Titta",
+"OK: full screen": "OK: Helskärm"
 }

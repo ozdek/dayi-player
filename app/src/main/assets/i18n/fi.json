@@ -1564,5 +1564,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Valitse kanava, joka on sama kuin ”%s”. Se pysyy sen jälkeen Lähteissä.",
 "Looking for your channels…": "Etsitään kanaviasi…",
 "%s: next %s, %s": "%s: seuraavaksi %s, %s",
-"%s: nothing in these days": "%s: ei mitään näinä päivinä"
+"%s: nothing in these days": "%s: ei mitään näinä päivinä",
+"GF": "TM",
+"GA": "PM",
+"Summary": "Yhteenveto",
+"Pick a game: it plays here.": "Valitse ottelu: se näkyy tässä.",
+"OK: watch": "OK: Katso",
+"OK: full screen": "OK: Koko näyttö"
 }

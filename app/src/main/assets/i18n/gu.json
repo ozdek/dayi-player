@@ -1564,5 +1564,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” જેવી જ ચૅનલ પસંદ કરો. પછી તે સ્રોતમાં રહેશે.",
 "Looking for your channels…": "તમારી ચેનલો શોધી રહ્યાં છીએ…",
 "%s: next %s, %s": "%s: આગામી %s, %s",
-"%s: nothing in these days": "%s: આ દિવસોમાં કંઈ નથી"
+"%s: nothing in these days": "%s: આ દિવસોમાં કંઈ નથી",
+"GF": "ગોલ+",
+"GA": "ગોલ-",
+"Summary": "સારાંશ",
+"Pick a game: it plays here.": "મેચ પસંદ કરો: તે અહીં ચાલશે.",
+"OK: watch": "OK: જુઓ",
+"OK: full screen": "OK: પૂર્ણ સ્ક્રીન"
 }

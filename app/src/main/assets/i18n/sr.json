@@ -1565,5 +1565,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "Изаберите канал који је исти као „%s“. Затим остаје у Изворима.",
 "Looking for your channels…": "Траже се ваши канали…",
 "%s: next %s, %s": "%s: следеће %s, %s",
-"%s: nothing in these days": "%s: ништа у овим данима"
+"%s: nothing in these days": "%s: ништа у овим данима",
+"GF": "ДГ",
+"GA": "ПГ",
+"Summary": "Преглед",
+"Pick a game: it plays here.": "Изаберите утакмицу: приказаће се овде.",
+"OK: watch": "OK: Гледај",
+"OK: full screen": "OK: Цео екран"
 }

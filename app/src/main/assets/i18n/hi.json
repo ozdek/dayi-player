@@ -1565,5 +1565,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "वह चैनल चुनें जो “%s” के समान है। इसके बाद वह स्रोत में बना रहेगा।",
 "Looking for your channels…": "आपके चैनल खोजे जा रहे हैं…",
 "%s: next %s, %s": "%s: अगला %s, %s",
-"%s: nothing in these days": "%s: इन दिनों कुछ नहीं"
+"%s: nothing in these days": "%s: इन दिनों कुछ नहीं",
+"GF": "गोल+",
+"GA": "गोल-",
+"Summary": "सारांश",
+"Pick a game: it plays here.": "मैच चुनें: वह यहाँ चलेगा।",
+"OK: watch": "OK: देखें",
+"OK: full screen": "OK: पूर्ण स्क्रीन"
 }

@@ -54,7 +54,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
-class StandingsDialogTest {
+class StandingsTabTest {
     @get:Rule
     val rule = createAndroidComposeRule<ComponentActivity>()
 
@@ -103,7 +103,7 @@ class StandingsDialogTest {
             val s by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
             DayiPlayerTheme(s) {
                 CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides Navigator(Screen.Sports), LocalFormFactor provides device) {
-                    Box(Modifier.fillMaxSize().pageBackground({ null })) { SearchScreen(sports = true) }
+                    Box(Modifier.fillMaxSize().pageBackground({ null })) { SportsScreen() }
                 }
             }
         }
@@ -134,33 +134,36 @@ class StandingsDialogTest {
     }
 
     @Test
-    fun theFollowedLeaguesTableOpensWithTheRemoteAndBackReturnsToTheButton() {
+    fun theFollowedLeaguesTableOpensWithTheRemoteAndTheArrowsLeadBack() {
         show(FormFactor.TV)
-        waitFor { exists("sports_standings") }
+        waitFor { exists("sports_tab_tables") }
         shot("tv-sports")
-        // There by remote, as a viewer goes. A click without a key press let a late scores board (it takes the first
-        // focus only until a key is pressed) pull the focus off the button after Back.
-        waitFor { focused("sports_day_today") }
-        press(Key.DirectionDown)
-        press(Key.DirectionDown)
-        waitFor { focused("sports_standings") }
+        waitFor { focused("schedule_day_0") }
+        press(Key.DirectionUp)
+        waitFor { focused("sports_tab_games") }
+        press(Key.DirectionRight)
+        press(Key.DirectionRight)
+        waitFor { focused("sports_tab_tables") }
         press(Key.DirectionCenter)
         // The followed team's league is the one opened.
-        waitFor { exists("standings_row_1") && focused("standings_league_soccer/tur.1") }
+        waitFor { exists("standings_row_1") && focused("sports_tab_tables") }
         shot("tv-standings")
+        press(Key.DirectionDown)
+        waitFor { focused("standings_league_soccer/tur.1") }
         press(Key.DirectionDown)
         waitFor { focused("standings_row_0") }
         repeat(20) { press(Key.DirectionDown) }
         waitFor { focused("standings_row_20") }
-        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        waitFor { !exists("standings_table") && focused("sports_standings") }
+        // And all the way up to the tabs again.
+        repeat(24) { if (!focused("sports_tab_tables")) press(Key.DirectionUp) }
+        waitFor { focused("sports_tab_tables") }
     }
 
     @Test
     fun okOnATeamInTheTableFollowsItAndAgainStops() {
         show(FormFactor.TV)
-        waitFor { exists("sports_standings") }
-        rule.onNodeWithTag("sports_standings").performClick()
+        waitFor { exists("sports_tab_tables") }
+        rule.onNodeWithTag("sports_tab_tables").performClick()
         waitFor { exists("standings_row_1") }
         fun follows() = runBlocking { graph.settings.settings.first() }.sportsTeams.any { it.startsWith("soccer/tur.1\u001F1\u001F") }
         rule.onNodeWithTag("standings_row_1").performClick()
@@ -173,8 +176,8 @@ class StandingsDialogTest {
     fun aTableThatDoesNotLoadCanBeTriedAgain() {
         down = true
         show(FormFactor.TV)
-        waitFor { exists("sports_standings") }
-        rule.onNodeWithTag("sports_standings").performClick()
+        waitFor { exists("sports_tab_tables") }
+        rule.onNodeWithTag("sports_tab_tables").performClick()
         waitFor { exists("standings_retry") }
         down = false
         rule.onNodeWithTag("standings_retry").performClick()
@@ -185,9 +188,9 @@ class StandingsDialogTest {
     @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
     fun onAPhone() {
         show(FormFactor.PHONE)
-        waitFor { exists("sports_standings") }
+        waitFor { exists("sports_tab_tables") }
         shot("phone-sports")
-        rule.onNodeWithTag("sports_standings").performClick()
+        rule.onNodeWithTag("sports_tab_tables").performClick()
         waitFor { exists("standings_table") }
         shot("phone-standings")
     }
@@ -198,8 +201,8 @@ class StandingsDialogTest {
         runBlocking { graph.settings.update { it.copy(sportsHideScores = app.dayiplayer.data.ScoreSpoilers.ALL) } }
         runBlocking { graph.settings.settings.first() }
         show(FormFactor.TABLET)
-        waitFor { exists("sports_standings") }
-        rule.onNodeWithTag("sports_standings").performClick()
+        waitFor { exists("sports_tab_tables") }
+        rule.onNodeWithTag("sports_tab_tables").performClick()
         waitFor { exists("standings_show") }
         assertTrue(!exists("standings_table"))
         rule.onNodeWithTag("standings_show").performClick()

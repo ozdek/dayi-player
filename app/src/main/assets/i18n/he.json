@@ -1565,5 +1565,11 @@
 "Pick the channel that is the same as “%s”. It then stays in Sources.": "בחרו את הערוץ הזהה ל-“%s”. לאחר מכן הוא יישאר במקורות.",
 "Looking for your channels…": "מחפש את הערוצים שלך…",
 "%s: next %s, %s": "%s: הבא %s, %s",
-"%s: nothing in these days": "%s: אין כלום בימים אלה"
+"%s: nothing in these days": "%s: אין כלום בימים אלה",
+"GF": "זכות",
+"GA": "חובה",
+"Summary": "סיכום",
+"Pick a game: it plays here.": "בחרו משחק: הוא יוצג כאן.",
+"OK: watch": "OK: צפייה",
+"OK: full screen": "OK: מסך מלא"
 }

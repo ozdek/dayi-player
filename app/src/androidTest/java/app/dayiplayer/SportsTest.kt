@@ -82,7 +82,7 @@ class SportsTest {
     fun theSideMenuOpensSportsWhereOkPlaysTheGameOnNow() {
         openSports()
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_now_0") && rule.textExists("Beacon Sports Show") }
-        assertTrue("the video keeps playing beside it", rule.onAllNodesWithTagExists("search_video"))
+        assertTrue("the video keeps playing beside it", rule.onAllNodesWithTagExists("sports_picture"))
         rule.waitForIdle()
         rule.onNodeWithTag("sports_now_0").assertIsFocused()
         Remote.ok()
@@ -124,7 +124,7 @@ class SportsTest {
         rule.waitForIdle()
         Remote.ok()
         rule.waitUntil(5_000) { graph.player.current.value?.name == "Beacon Sports" }
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("search_video_channel") }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_picture") }
         rule.waitForIdle()
         Remote.ok()
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("sports_screen") && !rule.onAllNodesWithTagExists("guide_screen") && rule.onAllNodesWithTagExists("player_screen") }
@@ -147,9 +147,9 @@ class SportsTest {
     fun withScoresTheLiveGameShowsItsChannelsAndOkPlaysIt() {
         runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/eng.1")) } }
         openSports()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") && rule.textExists("SHOWING IT") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("schedule_game_9001") && rule.textExists("Beacon Sports") }
         rule.waitForIdle()
-        rule.onNodeWithTag("sports_game_9001").assertIsFocused()
+        rule.onNodeWithTag("schedule_game_9001").assertIsFocused()
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_channels") && rule.textExists("MAYBE · Aurora News") }
         rule.onNodeWithTag("choice_SHOWING IT · Beacon Sports").activate()
@@ -158,14 +158,14 @@ class SportsTest {
         // Hold OK on the game: following its home side adds it to My teams.
         rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("sports_channels") }
         rule.waitForIdle()
-        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("sports_game_9001").assertIsFocused() }.isSuccess } // back on the card
+        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("schedule_game_9001").assertIsFocused() }.isSuccess } // back on the card
         Remote.longOk()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_game_menu") }
         rule.waitForIdle()
         rule.onNodeWithTag("choice_Follow Arsenal").assertIsFocused()
         Remote.ok()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_mine_9001") }
-        assertTrue(runBlocking { graph.settings.settings.first().sportsTeams }.any { it.startsWith("soccer/eng.1\u001F359\u001F") })
+        rule.waitUntil(10_000) { runBlocking { graph.settings.settings.first().sportsTeams }.any { it.startsWith("soccer/eng.1\u001F359\u001F") } }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("schedule_game_9001") }
     }
 
     /** 0.7.4 (Tevium idea): spoiler-free scores stay hidden until asked; hold OK → Show score. */
@@ -173,10 +173,10 @@ class SportsTest {
     fun hiddenScoresShowOnlyWhenAsked() {
         runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/eng.1"), sportsHideScores = app.dayiplayer.data.ScoreSpoilers.ALL) } }
         openSports()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") && rule.textExists("SHOWING IT") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("schedule_game_9001") && rule.textExists("Beacon Sports") }
         rule.waitForIdle()
-        assertTrue("live, but not the clock or the score", rule.textExists("Premier League · Live") && !rule.textExists("12'"))
-        rule.onNodeWithTag("sports_game_9001").assertIsFocused()
+        assertTrue("live, but not the clock or the score", rule.textExists("Live") && !rule.textExists("12'"))
+        rule.onNodeWithTag("schedule_game_9001").assertIsFocused()
         Remote.longOk()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_game_menu") }
         rule.waitForIdle()
@@ -190,12 +190,16 @@ class SportsTest {
     fun aGamesPageShowsLineUpsAndTheTable() {
         runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/eng.1")) } }
         openSports()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("schedule_game_9001") }
         rule.waitForIdle()
-        rule.onNodeWithTag("sports_game_9001").assertIsFocused()
+        rule.onNodeWithTag("schedule_game_9001").assertIsFocused()
         Remote.longOk()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_game_menu") && rule.textExists("Game details") }
         rule.onNodeWithTag("choice_Game details", useUnmergedTree = true).activate()
-        rule.waitUntil(10_000) { rule.textExists("Line-ups") && rule.textExists("David Raya") && rule.textExists("1. Arsenal") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("game_part_line_ups") }
+        rule.onNodeWithTag("game_part_line_ups").activate()
+        rule.waitUntil(5_000) { rule.textExists("David Raya") }
+        rule.onNodeWithTag("game_part_table").activate()
+        rule.waitUntil(5_000) { rule.textExists("Arsenal") }
     }
 }

@@ -16,6 +16,8 @@ data class Standings(val groups: List<Group> = emptyList()) {
     data class Row(
         val position: Int, val teamId: String, val team: String, val played: String, val wins: String, val draws: String,
         val losses: String, val difference: String, val points: String, val percent: String, val logo: String = "",
+        /** Goals (or points) scored and conceded. */
+        val scored: String = "", val conceded: String = "",
     )
 
     /** A team's group and its row there (null: not in the table). */
@@ -45,6 +47,7 @@ data class Standings(val groups: List<Group> = emptyList()) {
                         Row(
                             i + 1, team.first, name, s["gamesPlayed"].orEmpty(), s["wins"].orEmpty(), s[if (overtime) "otLosses" else "ties"].orEmpty(), s["losses"].orEmpty(),
                             s["pointDifferential"].orEmpty(), s["points"].orEmpty(), s["winPercent"].orEmpty(), team.second,
+                            s["pointsFor"].orEmpty(), s["pointsAgainst"].orEmpty(),
                         )
                     }
                     groups += Group(node.optString("name"), rows, points, overtime)
