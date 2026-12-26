@@ -6,6 +6,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
+- **A new Sports section, all on one page.** Games, My teams and Standings are now three tabs of one page: pick a sport at the top, a day below it, and see that day's games league by league, with your teams' games first. The channel you are watching stays in a small picture that never gets in the remote's way. TV, phone and tablet.
+- **A page for every game.** Instead of a window full of text, a game opens on its own page: the score, buttons to watch, record or set a reminder, and tabs for the summary, statistics, line-ups and standings.
+- **A new Sports Mode.** The game plays large, with the other games beside it (below it on a phone): OK on another one switches to it, and OK again goes fullscreen.
 - **Link a channel by hand in Sources.** When another playlist has the same channel under a different name, open Sources while you watch and choose **Add a channel**: search for it, pick it once, and it stays in Sources from then on, in both directions. The app also moves to it when the channel stops working. "Remove an added channel" undoes it, and your links go along with backup and sync. TV, phone and tablet.
 
 ### Improved
@@ -13,7 +16,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Fixed
 - **Sports and the match schedule load faster.** Games now appear league by league as they arrive, instead of all together once the slowest league has answered. A game shows at once and its channels follow.
-- **Moving around Sports with the small player open.** Right from the days and leagues now goes to the games instead of jumping between the small player and the left column. Up from the games reaches the small player, and Down goes back.
+- **Moving around Sports with the small player open.** The remote no longer jumps between the small player and the left side: the arrows go through the sports, tabs, days and games only.
 - **Formula 1 and other sports between seasons.** A sport you follow no longer disappears from the match schedule when it has nothing these days: it stays in the list with its next event and date.
 
 ## 0.9.83.2 — 2026-12-26

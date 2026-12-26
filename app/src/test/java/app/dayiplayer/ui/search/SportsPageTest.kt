@@ -36,6 +36,12 @@ import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import app.dayiplayer.data.db.ChannelEntity
+import app.dayiplayer.data.db.EpgOrigin
+import app.dayiplayer.data.db.EpgSourceEntity
+import app.dayiplayer.data.db.PlaylistEntity
+import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.data.db.ProgrammeEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
@@ -270,5 +276,31 @@ class SportsPageTest {
         runBlocking { graph.settings.update { it.copy(sportsScores = false) } }
         show(FormFactor.TV)
         waitFor { says("Settings") }
+    }
+
+    /** Without scores the TV guide's games are the page: the focus starts on the first, also when they come after the page. */
+    @Test
+    fun withScoresOffTheGuidesFirstGameHasTheFocus() {
+        runBlocking {
+            val list = graph.db.playlists().insert(PlaylistEntity(name = "Test", type = PlaylistType.M3U_URL, url = "u"))
+            val guide = graph.db.epg().insertSource(EpgSourceEntity(url = "e", name = "E", origin = EpgOrigin.MANUAL))
+            graph.db.channels().insertAll(
+                listOf(
+                    ChannelEntity(
+                        playlistId = list, stableKey = "a", number = 1, name = "Test Sports", groupName = "G", logoUrl = null, streamUrl = "u", tvgId = null, tvgName = null,
+                        userAgent = null, referrer = null, epgRef = "$guide:a", logoFallback = null, catchupDays = null, sortIndex = 1, syncStamp = 1,
+                    ),
+                ),
+            )
+            val now = System.currentTimeMillis()
+            graph.db.epg().insertProgrammes(
+                listOf(ProgrammeEntity(sourceId = guide, epgRef = "$guide:a", startMs = now - 1_800_000, stopMs = now + 5_400_000, title = "Test Club 1 v Test Club 2", category = "Sports", generation = 0)),
+            )
+            graph.settings.update { it.copy(sportsScores = false, activePlaylistId = list) }
+            graph.settings.settings.first { it.activePlaylistId == list }
+        }
+        show(FormFactor.TV)
+        waitFor { focused("sports_now_0") }
+        shot("tv-games-guide")
     }
 }

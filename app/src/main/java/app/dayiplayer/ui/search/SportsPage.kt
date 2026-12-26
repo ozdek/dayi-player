@@ -373,7 +373,8 @@ private fun WholePage(
         val first = if (scores && tab != SportsTab.GAMES) chosenTab else home
         focusFirst(first)
     }
-    val ready = tab == SportsTab.GAMES && (view.schedule?.days?.firstOrNull { it.offset == offset }?.let { d -> d.loaded && view.leagues(d).isNotEmpty() } == true)
+    val listed = view.now?.let { it.onNow.isNotEmpty() || it.events.isNotEmpty() || (it.later.isNotEmpty() && !view.settings.sportsLiveOnly) } == true
+    val ready = if (!scores) listed else tab == SportsTab.GAMES && (view.schedule?.days?.firstOrNull { it.offset == offset }?.let { d -> d.loaded && view.leagues(d).isNotEmpty() } == true)
     LaunchedEffect(ready) { if (ready && !phone && !moved()) { delay(50); if (!moved()) focusFirst(firstGame) } }
 
     val refresh: @Composable () -> Unit = { RoundButton(Icons.Rounded.Refresh, t("Refresh"), "schedule_refresh", if (!scores) Modifier.focusRequester(home) else Modifier, onClick = onRefresh) }
@@ -464,7 +465,7 @@ private fun GamesTab(view: SportsView, offset: Int, first: FocusRequester, onLiv
                 if (quiet.isNotEmpty()) item(key = "quiet", span = whole) {
                     Text(quiet.joinToString("   ·   ") { quietText(it) }, modifier = Modifier.padding(top = 4.dp).testTag("schedule_quiet"), maxLines = 6, overflow = TextOverflow.Ellipsis, style = small)
                 }
-                if (guide) item(key = "guide", span = whole) { GuideGames(view, seen, alone = !scores, onLiveOnly) }
+                if (guide) item(key = "guide", span = whole) { GuideGames(view, seen, first.takeIf { !scores }, onLiveOnly) }
             }
         }
     }
@@ -472,7 +473,9 @@ private fun GamesTab(view: SportsView, offset: Int, first: FocusRequester, onLiv
 
 /** What the TV guide lists as sport beyond the leagues followed: on now, the provider's event channels, later today. */
 @Composable
-private fun GuideGames(view: SportsView, seen: Set<Long>, alone: Boolean, onLiveOnly: () -> Unit) {
+private fun GuideGames(view: SportsView, seen: Set<Long>, first: FocusRequester?, onLiveOnly: () -> Unit) {
+    // Without scores these games are the whole page: the focus starts on the first of them.
+    val alone = first != null
     val found = view.now
     if (found == null) {
         if (alone) SkeletonSection()
@@ -489,9 +492,9 @@ private fun GuideGames(view: SportsView, seen: Set<Long>, alone: Boolean, onLive
     Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // The choice is kept: it leaves out what starts later.
         Chip(t("Live events only") + ": " + (if (liveOnly) t("On") else t("Off")), liveOnly, "sports_live_only", onClick = onLiveOnly)
-        ProgrammeSection(t("Sports on now"), hits(onNow), "sports_now", withDay = false) { hit -> view.watch(onNow.first { it.programme.id == hit.programme.id }) }
-        EventRow(found.events, onPlay = view.play)
-        if (!liveOnly) ProgrammeSection(t("Sports later today"), hits(later), "sports_later", withDay = false, dayAfterMidnight = true, reminds = true) { hit ->
+        ProgrammeSection(t("Sports on now"), hits(onNow), "sports_now", withDay = false, first = first) { hit -> view.watch(onNow.first { it.programme.id == hit.programme.id }) }
+        EventRow(found.events, first.takeIf { onNow.isEmpty() }, onPlay = view.play)
+        if (!liveOnly) ProgrammeSection(t("Sports later today"), hits(later), "sports_later", withDay = false, dayAfterMidnight = true, first = first.takeIf { onNow.isEmpty() && found.events.isEmpty() }, reminds = true) { hit ->
             val game = later.first { it.programme.id == hit.programme.id }
             // Started since the list was made: it plays (a reminder now would go off at once).
             if (game.programme.startMs <= System.currentTimeMillis()) view.watch(game) else view.remind(hit)
