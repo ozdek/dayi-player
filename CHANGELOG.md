@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.83.5 — 2026-12-26
+
 ### Added
 - **MotoGP in Sports.** Every weekend's practice, qualifying, sprint and race, with the channels that show them, reminders and recording. The 2027 race dates are already in, from the opening race in Thailand on 7 March; the session times follow when they are published. MotoGP has a calendar only: no results or standings. If you picked your leagues yourself, turn it on in **Settings → Sports → Leagues**.
 - **Many more sports and leagues to pick** in **Settings → Sports → Leagues**, on TV, phones and tablets:

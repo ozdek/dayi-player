@@ -1,4 +1,8 @@
 {
+  "0.9.83.5": [
+    {"title": "A new player", "text": "OK opens a short bar with what you use most; the rest is under More."},
+    {"title": "MotoGP and more sports", "text": "MotoGP, F2, F3 and many more leagues. Turn them on in Settings → Sports → Leagues."}
+  ],
   "0.9.83.4": [
     {"title": "Sports", "text": "Back from a game now returns to Sports, not to the channel list."}
   ],
