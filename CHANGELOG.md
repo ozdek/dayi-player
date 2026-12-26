@@ -3,13 +3,16 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.83 — 2026-12-26
+
+### Before you update
+- **You sync several devices? Update all of them.** An older version doesn't know groups with channels of several playlists, and can remove some of their channels.
+- **You use your own sync server?** Set it up once more (Settings > Sync > Set up your own server) so that it knows one-time codes. What is on it stays.
 
 ### Added
 - **Add a device with a one-time code.** Settings > Sync now makes a short code (and a QR code) for a new device. It works once, for 10 minutes, so you no longer have to show or type your long permanent code. The permanent code is still there if you want it.
 - **See which devices sync.** Settings > Sync lists your devices with the time each last synced. You can remove one: it stops syncing and keeps what it has. A new device shows up in the list by itself while you wait.
 - **Change the code** if somebody else got to see it or a device is lost. Your other devices then stop syncing until you add them again.
-- If you use your own sync server, set it up once more (Settings > Sync > Set up your own server) so that it knows one-time codes. What is on it stays.
 - **Subtitles out of step with the sound?** "Subtitle sync" shifts them earlier or later, in live TV, films and series, on TV, phone and tablet. It is in the Subtitles list while something plays, can be put on a remote button, and is remembered for each channel, film and series. A starting value for everything is in Settings > Viewing > Subtitles.
 - **Skip intro, Skip recap and Next episode at the credits** for well-known series, with times from IntroDB (introdb.app). Off by default: turn it on in Settings > Viewing > Rewind, films and series. It needs a TMDB key. An intro you marked yourself always comes first.
 - The **Sources** card of the player options can be hidden and moved like the others: Settings > System > Remote control > Option cards.
@@ -36,7 +39,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - A game's reminder now opens the best channel for that game.
 - Playlists in Settings are tidier: "Use this playlist" and "Update now" are always there, and the rest opens with "More choices".
-- If you sync several devices, update all of them: an older version doesn't know groups with channels of several playlists, and can lose some of their channels.
 
 ### Fixed
 - AI assistant: when the chosen model has been retired by its service, the error now offers "Choose another model" and takes you to that setting.
