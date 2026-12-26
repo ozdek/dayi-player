@@ -79,6 +79,46 @@ class FrozenPictureWatchTest {
     }
 }
 
+/** Report #104: a decoder that stays late, about 10 of 50 frames a second, until the player is a new one. */
+class SlowPictureWatchTest {
+
+    /** Feeds one sample a second for [seconds]; the second it fired, or null. */
+    private fun SlowPictureWatch.play(seconds: Int, shown: Int, dropped: Int, from: Int = 0, bufferedMs: Long = 12_000, playing: Boolean = true): Int? =
+        (from..from + seconds).firstOrNull { s -> onSample(s * 1_000L, playing, (s - from) * shown.toLong(), (s - from) * dropped.toLong(), bufferedMs) }
+
+    @Test
+    fun mostFramesDroppedForTenSecondsNeedsANewPlayer() {
+        assertEquals(10, SlowPictureWatch().play(30, shown = 10, dropped = 40))
+    }
+
+    @Test
+    fun aHealthyOrAFewFramesChannelIsLeftAlone() {
+        assertNull(SlowPictureWatch().play(60, shown = 50, dropped = 0))
+        assertNull("25 frames a second", SlowPictureWatch().play(60, shown = 25, dropped = 1))
+        assertNull("a slide show", SlowPictureWatch().play(60, shown = 1, dropped = 0))
+        assertNull("no frames at all: the frozen picture's case", SlowPictureWatch().play(60, shown = 0, dropped = 0))
+    }
+
+    @Test
+    fun aShortBurstAnEmptyBufferOrAPauseIsNotIt() {
+        val w = SlowPictureWatch()
+        assertNull(w.play(7, shown = 10, dropped = 40))
+        assertNull(w.play(20, shown = 50, dropped = 0, from = 8))
+        assertNull(SlowPictureWatch().play(60, shown = 10, dropped = 40, bufferedMs = 1_000))
+        assertNull(SlowPictureWatch().play(60, shown = 10, dropped = 40, playing = false))
+    }
+
+    @Test
+    fun aBoxTooWeakForThePictureIsNotRestartedOverAndOver() {
+        val w = SlowPictureWatch()
+        assertEquals(10, w.play(30, shown = 10, dropped = 40))
+        w.reset()
+        assertNull(w.play(500, shown = 10, dropped = 40, from = 12))
+        w.reset()
+        assertEquals("ten minutes on, once more", 710, w.play(60, shown = 10, dropped = 40, from = 700))
+    }
+}
+
 class StallWatchdogTest {
 
     @Test

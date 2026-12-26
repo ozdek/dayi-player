@@ -97,17 +97,41 @@ class AmlogicGuardTest {
     }
 
     @Test
-    fun aFrozenPictureIsOneChannelsUntilItHappensOnThree() {
+    fun aFrozenPictureStartsAgainOnTheHardwareDecoderFirst() {
         val choice = PictureDecoderChoice()
-        choice.onFrozenPicture("a", amlogic = false)
-        choice.onFrozenPicture("b", amlogic = false)
+        // Report #104: each time the guide opened, minutes apart; the channel started again plays on.
+        assertEquals(PictureDecoderChoice.Next.HARDWARE_AGAIN, choice.onFrozenPicture("a", amlogic = false, nowMs = 0))
+        assertEquals(PictureDecoderChoice.Next.HARDWARE_AGAIN, choice.onFrozenPicture("a", amlogic = false, nowMs = 60_000))
+        assertEquals(PictureDecoderChoice.Next.HARDWARE_AGAIN, choice.onFrozenPicture("a", amlogic = false, nowMs = 120_000))
+        assertFalse(choice.softwareFor("a"))
+        assertEquals("it keeps freezing", PictureDecoderChoice.Next.SOFTWARE, choice.onFrozenPicture("a", amlogic = false, nowMs = 180_000))
+        assertTrue(choice.softwareFor("a"))
+        assertFalse(choice.softwareFor("b"))
+    }
+
+    @Test
+    fun freezesFarApartNeverAddUp() {
+        val choice = PictureDecoderChoice()
+        repeat(10) { assertEquals(PictureDecoderChoice.Next.HARDWARE_AGAIN, choice.onFrozenPicture("a", amlogic = false, nowMs = it * 300_000L)) }
+    }
+
+    /** Report #240: the hardware decoder froze on every channel. */
+    @Test
+    fun aPictureFrozenAgainAtOnceIsOneChannelsUntilItHappensOnThree() {
+        val choice = PictureDecoderChoice()
+        fun freezeTwice(channel: String, nowMs: Long) {
+            assertEquals(PictureDecoderChoice.Next.HARDWARE_AGAIN, choice.onFrozenPicture(channel, amlogic = false, nowMs = nowMs))
+            assertEquals(PictureDecoderChoice.Next.SOFTWARE, choice.onFrozenPicture(channel, amlogic = false, nowMs = nowMs + 8_000))
+        }
+        freezeTwice("a", 0)
+        freezeTwice("b", 30_000)
         assertTrue(choice.softwareFor("a"))
         assertFalse(choice.softwareFor("d"))
-        choice.onFrozenPicture("c", amlogic = false)
+        freezeTwice("c", 60_000)
         assertTrue(choice.softwareFor("d"))
 
         val onAmlogic = PictureDecoderChoice()
-        listOf("a", "b", "c").forEach { onAmlogic.onFrozenPicture(it, amlogic = true) }
+        listOf("a", "b", "c").forEach { assertEquals(PictureDecoderChoice.Next.SOFTWARE, onAmlogic.onFrozenPicture(it, amlogic = true, nowMs = 0)) }
         assertFalse(onAmlogic.softwareFor("d"))
     }
 }

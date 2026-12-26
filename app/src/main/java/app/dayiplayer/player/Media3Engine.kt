@@ -254,14 +254,25 @@ class Media3Engine(
                 // Tunnelled video shows frames the app can't check for a frozen picture; a software decoder in use has nothing to fall back to.
                 val video = p.videoFormat
                 if (video != null && !softwareVideo && !settings.preferSoftwareDecoder && !settings.useTunneling) {
-                    val shown = p.videoDecoderCounters?.let { it.ensureUpdated(); it.renderedOutputBufferCount.toLong() }
+                    val counters = p.videoDecoderCounters?.also { it.ensureUpdated() }
+                    val shown = counters?.renderedOutputBufferCount?.toLong()
                     if (shown != null && frozenPicture.onSample(SystemClock.elapsedRealtime(), p.isPlaying, shown, p.currentPosition)) {
                         val what = "The picture stopped while the sound played (${video.sampleMimeType} ${video.width}×${video.height})"
                         if (!amlogicFailed(what, video)) {
-                            request?.let { decoderChoice.onFrozenPicture(it.channelKey, isAmlogicDecoder(videoDecoder)) }
-                            app.dayiplayer.data.EventLog.note("Player", "$what: software video decoder for this channel")
-                            rebuildAndResume()
+                            val next = request?.let { decoderChoice.onFrozenPicture(it.channelKey, isAmlogicDecoder(videoDecoder), SystemClock.elapsedRealtime()) }
+                            if (next == PictureDecoderChoice.Next.HARDWARE_AGAIN) {
+                                app.dayiplayer.data.EventLog.note("Player", "$what: starting the channel again")
+                                startCurrent(keepPlace = true)
+                            } else {
+                                app.dayiplayer.data.EventLog.note("Player", "$what: software video decoder for this channel")
+                                rebuildAndResume()
+                            }
                         }
+                    } else if (shown != null && !isAmlogicDecoder(videoDecoder) && // that one has its own rules: a new decoder too soon panics the box
+                        slowPicture.onSample(SystemClock.elapsedRealtime(), p.isPlaying, shown, counters.droppedBufferCount.toLong(), p.totalBufferedDuration)
+                    ) {
+                        app.dayiplayer.data.EventLog.note("Player", "Most frames dropped for 10 s with ${p.totalBufferedDuration / 1000} s buffered (${video.sampleMimeType} ${video.width}×${video.height}): a new player")
+                        rebuildAndResume()
                     }
                 }
                 if (p.isPlaying) noteWatch(force = false)
@@ -710,6 +721,7 @@ class Media3Engine(
         main.removeCallbacks(retryRunnable)
         reconnector.onStarted()
         frozenPicture.reset()
+        slowPicture.reset()
         // A player-side client: same pool as the app's, plus the catch-up end tag (see SealCatchupInterceptor).
         val network = OkHttpDataSource.Factory(http.newBuilder().addInterceptor(SealCatchupInterceptor()).addInterceptor(ManifestTokenInterceptor()).build())
             .setUserAgent(r.userAgent)
@@ -831,6 +843,7 @@ class Media3Engine(
     /** Set by [buildPlayer]: this channel's picture is decoded in software, because the box's own decoder failed on it (see [PictureDecoderChoice]). */
     private var softwareVideo = false
     private val frozenPicture = FrozenPictureWatch()
+    private val slowPicture = SlowPictureWatch()
     private val dropBurst = DropBurstWatch()
     private var lastZapStartMs: Long? = null
     private val zapRunnable = Runnable { startCurrent() }
