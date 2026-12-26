@@ -9,6 +9,7 @@ import app.dayiplayer.core.meta.Ratings
 import app.dayiplayer.core.meta.SubHit
 import app.dayiplayer.core.meta.TitleCleaner
 import app.dayiplayer.core.meta.TmdbDetails
+import app.dayiplayer.core.meta.TmdbHit
 import app.dayiplayer.core.meta.TmdbJson
 import app.dayiplayer.core.meta.TmdbPerson
 import app.dayiplayer.core.meta.TmdbTitle
@@ -106,20 +107,35 @@ class MetaRepository(
 
     /**
      * The title on TMDB, or null: no key, not found, no network. [providerId] (the provider's TMDB number) is used when
-     * its page fits the name or year; otherwise the title is searched by name (same name; year within one when known).
+     * its page fits the name or year; otherwise the title is searched by name (same name; year within one when known), then
+     * by its [originalName]. [matched]: the number the viewer picked by hand ([LibraryRepository.match]), which wins over all.
      */
-    suspend fun titleInfo(kind: Kind, name: String, year: Int?, providerId: Long? = null): TmdbDetails? = withContext(Dispatchers.IO) {
+    suspend fun titleInfo(
+        kind: Kind, name: String, year: Int?, providerId: Long? = null, originalName: String? = null, matched: Long? = null,
+    ): TmdbDetails? = withContext(Dispatchers.IO) {
         val k = key(Service.TMDB) ?: return@withContext null
         val lang = language()
+        if (matched != null) return@withContext page(k, kind, matched, lang)
         val clean = TitleCleaner.clean(name)
         val y = year ?: TitleCleaner.year(name)
-        val path = if (kind == Kind.MOVIE) "movie" else "tv"
         providerId?.let { id -> page(k, kind, id, lang)?.takeIf { TmdbJson.fits(it, clean, y) }?.let { return@withContext it } }
-        val search = cached("tmdb_search", "$path|$clean|$lang", DAYS_14) {
-            get("${MetaEndpoints.tmdb}/search/$path?api_key=${enc(k)}&language=${enc(lang)}&query=${enc(clean)}")
-        } ?: return@withContext null
-        val hit = runCatching { TmdbJson.best(TmdbJson.search(buffer(search), kind), clean, y) }.getOrNull() ?: return@withContext null
+        val names = listOfNotNull(clean, originalName?.let(TitleCleaner::clean)).filter { it.isNotBlank() }.distinct()
+        val hit = names.firstNotNullOfOrNull { n -> hits(k, kind, n, lang)?.let { TmdbJson.best(it, n, y) } } ?: return@withContext null
         page(k, kind, hit.id, lang)
+    }
+
+    /** What TMDB finds for [query] (the viewer picks one by hand); null without a key or an answer. */
+    suspend fun search(kind: Kind, query: String): List<TmdbHit>? = withContext(Dispatchers.IO) {
+        val k = key(Service.TMDB) ?: return@withContext null
+        hits(k, kind, query.trim(), language())
+    }
+
+    private suspend fun hits(k: String, kind: Kind, query: String, lang: String): List<TmdbHit>? {
+        val path = if (kind == Kind.MOVIE) "movie" else "tv"
+        val body = cached("tmdb_search", "$path|$query|$lang", DAYS_14) {
+            get("${MetaEndpoints.tmdb}/search/$path?api_key=${enc(k)}&language=${enc(lang)}&query=${enc(query)}")
+        } ?: return null
+        return runCatching { TmdbJson.search(buffer(body), kind) }.getOrNull()
     }
 
     private suspend fun page(k: String, kind: Kind, id: Long, lang: String): TmdbDetails? {
@@ -136,10 +152,11 @@ class MetaRepository(
     /**
      * IntroDB's intro, recap and credits times for an episode (Settings → Viewing → "Skip intro times from IntroDB", off
      * by default). IntroDB knows series by IMDb id, which TMDB gives: without a TMDB key, or not found, null.
+     * [matched]: see [titleInfo].
      */
-    suspend fun episodeSegments(seriesName: String, year: Int?, season: Int, episode: Int): EpisodeSegments? = withContext(Dispatchers.IO) {
+    suspend fun episodeSegments(seriesName: String, year: Int?, season: Int, episode: Int, matched: Long? = null): EpisodeSegments? = withContext(Dispatchers.IO) {
         if (!settings.settings.first().playback.introDb) return@withContext null
-        val imdb = titleInfo(Kind.TV, seriesName, year)?.imdbId?.takeIf { IMDB_ID.matches(it) } ?: return@withContext null
+        val imdb = titleInfo(Kind.TV, seriesName, year, matched = matched)?.imdbId?.takeIf { IMDB_ID.matches(it) } ?: return@withContext null
         val body = cached("introdb", "$imdb|$season|$episode", DAYS_3) {
             get("${MetaEndpoints.introDb}/segments?imdb_id=$imdb&season=$season&episode=$episode")
         } ?: return@withContext null

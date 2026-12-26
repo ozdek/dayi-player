@@ -1,13 +1,16 @@
 package app.dayiplayer.ui.settings
 
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -15,14 +18,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.components.Text
+import app.dayiplayer.data.backup.CloudDevice
+import app.dayiplayer.data.backup.CloudDevices
 import app.dayiplayer.data.backup.CloudStore
 import app.dayiplayer.data.backup.CloudflareKeyRefused
 import app.dayiplayer.data.backup.DriveAuth
@@ -40,6 +49,8 @@ import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.RowText
 import app.dayiplayer.ui.components.ToggleRow
 import app.dayiplayer.ui.components.TvTextField
+import app.dayiplayer.ui.player.focusSoon
+import app.dayiplayer.ui.organise.DialogFrame
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
@@ -215,6 +226,7 @@ private fun CloudDeviceList(code: String, say: (String?) -> Unit, work: (suspend
     val server = settings.syncCloudServer ?: CloudStore.SERVER
     val link by sync.link.collectAsStateWithLifecycle()
     val devices by sync.devices.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
     val add = remember { FocusRequester() }
     var codeOpen by remember { mutableStateOf(false) }
     // The viewer's own server, set up by an earlier version of the app.
@@ -245,20 +257,22 @@ private fun CloudDeviceList(code: String, say: (String?) -> Unit, work: (suspend
     link?.let { CodeRow(t("One-time code"), t("Enter it on the new device in Settings → Sync, or scan the QR code with a phone. It is good for 10 minutes and one device."), server, it.code, "sync_cloud_link") }
 
     Heading(t("Devices"))
-    var removing by remember { mutableStateOf<String?>(null) }
+    var opened by remember { mutableStateOf<String?>(null) }
     devices.forEachIndexed { i, d ->
-        val seen = android.text.format.DateUtils.getRelativeTimeSpanString(d.seen).toString()
-        if (d.id == sync.deviceId) InfoRow(d.name, caption = t("This device"))
-        else NavRow(d.name, {
-            if (removing != d.id) removing = d.id
-            else work {
-                // The row goes away: the remote's focus moves to a place that stays.
-                if (sync.removeDevice(d.id)) { runCatching { add.requestFocus() }; removing = null; say(null) } else say(resultLabel(SyncResult.FAILED.name))
-            }
-        }, tag = "sync_cloud_device_$i", danger = removing == d.id, captionInRow = true,
-            caption = if (removing == d.id) t("Press OK again to remove it. It stops syncing and keeps what it has.") else tf("Last synced: %s", seen))
+        // Its name may move it in the list: the remote's focus goes with it.
+        key(d.id) {
+            val here = d.id == sync.deviceId
+            NavRow(d.shown, { opened = d.id }, tag = if (here) "sync_cloud_this_device" else "sync_cloud_device_$i", captionInRow = true, caption = deviceLine(d, here))
+        }
     }
-    Caption(t("A device appears here once it has synced with this version of the app. Press OK on one to remove it."))
+    Caption(t("Press OK on a device to rename or remove it. A device appears here once it has synced with version 0.9.83 or newer of the app."))
+    devices.firstOrNull { it.id == opened }?.let { d ->
+        CloudDeviceDialog(d, here = d.id == sync.deviceId, onRemoved = {
+            opened = null
+            // The row goes away: the remote's focus moves to a place that stays.
+            scope.launch { focusSoon(add) }
+        }, onClose = { opened = null })
+    }
 
     NavRow(t("Permanent code"), { codeOpen = !codeOpen }, tag = "sync_cloud_show")
     if (codeOpen) CodeRow(
@@ -274,6 +288,55 @@ private fun CloudDeviceList(code: String, say: (String?) -> Unit, work: (suspend
             say(if (sync.changeCode()) t("The code was changed. Add your other devices again.") else sync.lastProblem.value?.let { problemLabel(it, "cloud") } ?: resultLabel(SyncResult.FAILED.name))
         }
     }, tag = "sync_cloud_change", caption = if (changing) t("Press OK again to change it. Your other devices stop syncing until you add them again.") else null)
+}
+
+/** Which version of the app [d] has and when it last synced; [here]: it is the one in hand. */
+@Composable
+private fun deviceLine(d: CloudDevice, here: Boolean): String {
+    val version = tf("Version %s", d.version ?: CloudDevice.FIRST_VERSION)
+    val seen = if (here) t("This device") else tf("Last synced: %s", android.text.format.DateUtils.getRelativeTimeSpanString(d.seen).toString())
+    return "$version · $seen"
+}
+
+/** A device of the list: another name for it on all devices, and taking it off the list ([here], the one in hand, has "Disconnect" for that). */
+@Composable
+private fun CloudDeviceDialog(d: CloudDevice, here: Boolean, onRemoved: () -> Unit, onClose: () -> Unit) {
+    val sync = LocalGraph.current.deviceSync
+    val scope = rememberCoroutineScope()
+    var name by remember { mutableStateOf(d.shown) }
+    var sure by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    val first = remember { FocusRequester() }
+    val save = remember { FocusRequester() }
+    fun work(done: () -> Unit, what: suspend () -> Boolean) {
+        if (!busy) scope.launch {
+            busy = true
+            failed = false
+            try { if (what()) done() else failed = true } finally { busy = false }
+        }
+    }
+    // In a window of its own: the remote's focus then comes back to the row.
+    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        LaunchedEffect(Unit) { focusSoon(first) }
+        DialogFrame(d.shown, "sync_device_dialog", onDismiss = onClose) {
+            Caption(deviceLine(d, here))
+            TvTextField(t("Name"), name, { name = it.take(CloudDevices.NAME_LENGTH) }, Modifier.focusRequester(first), tag = "sync_device_name", hint = d.name, keyboardType = KeyboardType.Text, clearable = true)
+            // From the name on to Save, not to the button under the field's middle.
+            FlowRow(
+                Modifier.focusProperties { onEnter = { save.requestFocus() } }.focusGroup(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                // Left empty or as the device calls itself: no other name.
+                ActionButton(t("Save"), { work(onClose) { sync.renameDevice(d.id, name.trim().takeIf { it != d.name }.orEmpty()) } }, Modifier.focusRequester(save), tag = "sync_device_save", primary = true)
+                if (!here) ActionButton(t("Remove"), { if (!sure) sure = true else work(onRemoved) { sync.removeDevice(d.id) } }, tag = "sync_device_remove", danger = true)
+                ActionButton(t("Cancel"), onClose, tag = "sync_device_cancel")
+            }
+            if (failed) Caption(resultLabel(SyncResult.FAILED.name).orEmpty())
+            else if (sure) Caption(t("Press OK again to remove it. It stops syncing and keeps what it has."))
+        }
+    }
 }
 
 /** A code with its QR code. */

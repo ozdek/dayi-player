@@ -16,12 +16,15 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.AppGraph
@@ -44,6 +47,7 @@ import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -85,6 +89,8 @@ class CloudSyncScreenTest {
             graph.deviceSync.startCloud(address)
             CloudStore(OkHttpClient(), address, code!!, me = { CloudDevice("phone", "Phone", System.currentTimeMillis() - 7_200_000) }).run { read(); checkIn() }
         }
+        // Also for the windows that open later: a TV has no touch mode.
+        if (device == FormFactor.TV) androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         SettingsPlace.open(Section.SYNC)
         rule.setContent {
             val mode = LocalInputModeManager.current
@@ -100,6 +106,7 @@ class CloudSyncScreenTest {
     }
 
     private fun press(key: Key, times: Int = 1) = repeat(times) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
+    private fun pressInDialog(key: Key) { rule.onNodeWithTag("sync_device_dialog").performKeyInput { pressKey(key) }; rule.waitForIdle() }
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun phoneRow() = (0..1).map { "sync_cloud_device_$it" }.firstOrNull(::exists)
     private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000, what)
@@ -107,13 +114,19 @@ class CloudSyncScreenTest {
     private fun downTo(tag: String) { repeat(20) { if (!focused(tag)) press(Key.DirectionDown) }; assertTrue("$tag can't be reached", focused(tag)) }
     private fun tap(tag: String) { rule.onNodeWithTag(tag).performScrollTo().performClick(); rule.waitForIdle() }
 
+    private fun type(name: String) { rule.onNodeWithTag("sync_device_name_input", useUnmergedTree = true).performTextReplacement(name); rule.waitForIdle() }
+    private fun tapInDialog(tag: String) { rule.onNodeWithTag(tag).performClick(); rule.waitForIdle() }
+
     private fun shot(name: String) {
         val folder = System.getenv("SETTINGS_SHOTS") ?: return
         rule.waitForIdle()
         rule.runOnUiThread {
             val view = rule.activity.window.decorView
             val picture = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
-            view.draw(android.graphics.Canvas(picture))
+            val canvas = android.graphics.Canvas(picture)
+            view.draw(canvas)
+            // A dialog is its own window: it is drawn over the screen's picture.
+            org.robolectric.shadows.ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.window?.decorView?.draw(canvas)
             File(folder, "$name.png").outputStream().use { picture.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
@@ -132,10 +145,36 @@ class CloudSyncScreenTest {
         runBlocking { graph.deviceSync.removeDevice("tablet") }
         val phone = phoneRow()!!
         downTo(phone)
+        shot("sync_tv_devices")
         press(Key.DirectionCenter)
-        assertEquals("one press only asks", phone, phoneRow())
+        waitFor { focused("sync_device_name") }
+        rule.runOnUiThread {
+            @Suppress("DEPRECATION")
+            org.robolectric.shadows.ShadowDialog.getLatestDialog().onBackPressed()
+        }
+        waitFor { !exists("sync_device_dialog") && focused(phone) }
+        press(Key.DirectionCenter)
+        waitFor { focused("sync_device_name") }
+        pressInDialog(Key.DirectionCenter)
+        type("Kitchen")
+        shot("sync_tv_device")
+        // The keyboard's Next goes on to Save.
+        rule.onNodeWithTag("sync_device_name_input", useUnmergedTree = true).performImeAction()
+        rule.waitForIdle()
+        waitFor { focused("sync_device_save") }
+        pressInDialog(Key.DirectionCenter)
+        waitFor { !exists("sync_device_dialog") && phoneRow()?.let(::focused) == true }
+        // In the row, and in the help beside it.
+        assertEquals(2, rule.onAllNodesWithText("Kitchen", useUnmergedTree = true).fetchSemanticsNodes().size)
+        press(Key.DirectionCenter)
+        waitFor { focused("sync_device_name") }
+        pressInDialog(Key.DirectionDown)
+        pressInDialog(Key.DirectionRight)
+        waitFor { focused("sync_device_remove") }
+        pressInDialog(Key.DirectionCenter)
+        assertTrue("one press only asks", exists("sync_device_dialog"))
         shot("sync_tv_remove")
-        press(Key.DirectionCenter)
+        pressInDialog(Key.DirectionCenter)
         waitFor { phoneRow() == null }
         waitFor { focused("sync_cloud_add") }
         downTo("sync_cloud_show")
@@ -169,6 +208,18 @@ class CloudSyncScreenTest {
         waitFor { exists("sync_cloud_link") }
         rule.onNodeWithTag("sync_cloud_link", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
         shot("sync_$name")
+        // This device, too, can be renamed, but is disconnected elsewhere on the page.
+        tap("sync_cloud_this_device")
+        assertFalse(exists("sync_device_remove"))
+        tapInDialog("sync_device_cancel")
+        tap(phoneRow()!!)
+        waitFor { exists("sync_device_remove") }
+        type("Kitchen")
+        shot("sync_${name}_device")
+        tapInDialog("sync_device_save")
+        waitFor { !exists("sync_device_dialog") }
+        rule.onNodeWithText("Kitchen").performScrollTo().assertIsDisplayed()
+        shot("sync_${name}_devices")
         val before = code
         tap("sync_cloud_change")
         shot("sync_${name}_end")

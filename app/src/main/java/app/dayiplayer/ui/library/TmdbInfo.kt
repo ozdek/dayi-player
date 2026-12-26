@@ -6,6 +6,7 @@ import androidx.compose.runtime.produceState
 import app.dayiplayer.core.meta.Kind
 import app.dayiplayer.core.meta.TmdbDetails
 import app.dayiplayer.core.xtream.XtreamDetails
+import app.dayiplayer.data.LibraryRepository
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.SeriesEntity
 import app.dayiplayer.ui.LocalGraph
@@ -13,19 +14,29 @@ import kotlinx.coroutines.delay
 
 /**
  * TMDB's page for a title, looked up after [pauseMs] once [name] is known; the flag: TMDB has been asked. An answer for
- * the title shown before is never handed out for this one.
+ * the title shown before is never handed out for this one. [match]: see [handMatch]; asked once it's read.
  */
 @Composable
-internal fun tmdbInfo(kind: Kind, name: String?, year: Int?, providerId: Long?, pauseMs: Long = 0): Pair<Boolean, TmdbDetails?> {
+internal fun tmdbInfo(kind: Kind, name: String?, year: Int?, providerId: Long?, original: String?, match: Long?, pauseMs: Long = 0): Pair<Boolean, TmdbDetails?> {
     val graph = LocalGraph.current
-    val asked = listOf(kind, name, year, providerId)
+    val asked = listOf(kind, name, year, providerId, original, match)
     val found by produceState<Pair<List<Any?>, TmdbDetails?>?>(null, asked) {
-        if (name == null) return@produceState
+        if (name == null || match == null) return@produceState
         delay(pauseMs)
-        value = asked to graph.meta.titleInfo(kind, name, year, providerId)
+        value = asked to graph.meta.titleInfo(kind, name, year, providerId, original, match.takeIf { it > 0 })
     }
     val answer = found?.takeIf { it.first == asked }
     return (answer != null) to answer?.second
+}
+
+/** The TMDB number the viewer matched a title with by hand: 0 for none, null until it's read. */
+@Composable
+internal fun handMatch(playlistId: Long, titleKey: String): Long? {
+    val graph = LocalGraph.current
+    val match by produceState<Pair<String, Long>?>(null, playlistId, titleKey) {
+        graph.library.match(playlistId, titleKey).collect { value = "$playlistId|$titleKey" to (it ?: 0L) }
+    }
+    return match?.takeIf { it.first == "$playlistId|$titleKey" }?.second
 }
 
 /** What a film or series list says about a title: its picture, facts and story. */
@@ -43,7 +54,11 @@ internal fun shownInfo(item: Any?, film: XtreamDetails?): Shown {
     val own = series?.details(null) ?: film ?: XtreamDetails()
     val poster = movie?.poster ?: series?.cover
     val name = series?.name ?: movie?.name?.takeIf { film != null }
-    val tmdb = tmdbInfo(if (series != null) Kind.TV else Kind.MOVIE, name, own.lookupYear(), own.tmdbId, pauseMs = 300).second
+    val match = handMatch(
+        series?.playlistId ?: movie?.playlistId ?: 0,
+        series?.let { LibraryRepository.seriesKey(it.seriesId) } ?: movie?.let { LibraryRepository.movieKey(it.streamId) }.orEmpty(),
+    )
+    val tmdb = tmdbInfo(if (series != null) Kind.TV else Kind.MOVIE, name, own.lookupYear(), own.tmdbId, own.originalName, match, pauseMs = 300).second
     val merged = tmdb?.over(own, graph.meta.image(tmdb.backdrop, "w780")) ?: own
     val rating = merged.rating ?: movie?.rating
     return Shown(graph.meta.image(tmdb?.poster, "w500") ?: poster, merged.copy(rating = rating))

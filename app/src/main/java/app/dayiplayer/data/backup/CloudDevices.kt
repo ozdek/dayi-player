@@ -12,8 +12,18 @@ import java.io.IOException
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
-/** A device that syncs with the code: [id] is made up on it, [name] is what its viewer knows it by, [seen] when it last came by. */
-data class CloudDevice(val id: String, val name: String, val seen: Long)
+/**
+ * A device that syncs with the code: [id] is made up on it, [name] is what it calls itself, [seen] when it last came by,
+ * [version] the app's there then (null: 0.9.83, the first with a list, didn't say) and [given] the name a viewer gave it in the list.
+ */
+data class CloudDevice(val id: String, val name: String, val seen: Long, val version: String? = null, val given: String? = null) {
+    val shown get() = given ?: name
+
+    companion object {
+        /** The first version that put itself on the list, without saying which it is. */
+        const val FIRST_VERSION = "0.9.83"
+    }
+}
 
 /** This device was taken off the list on another one. */
 class SyncRemoved : IOException("This device was removed from sync")
@@ -24,23 +34,34 @@ class SyncRemoved : IOException("This device was removed from sync")
  */
 internal class CloudDevices(val listed: List<CloudDevice>, val removed: List<String>) {
 
-    /** Not listed yet, renamed, or listed as seen more than a day ago. */
+    /** Not listed yet, renamed, updated, or listed as seen more than a day ago. */
     fun needs(me: CloudDevice): Boolean {
         val was = listed.firstOrNull { it.id == me.id } ?: return true
-        return was.name != me.name || me.seen - was.seen !in 0..DAY_MS
+        return was.name != me.name || was.version != me.version || me.seen - was.seen !in 0..DAY_MS
     }
 
-    fun with(me: CloudDevice) = CloudDevices((listed.filter { it.id != me.id && me.seen - it.seen < KEEP_MS } + me).sortedBy { it.name.lowercase() }, removed)
+    /** [me] keeps the name it was given here. */
+    fun with(me: CloudDevice): CloudDevices {
+        val given = listed.firstOrNull { it.id == me.id }?.given
+        return CloudDevices((listed.filter { it.id != me.id && me.seen - it.seen < KEEP_MS } + me.copy(given = given)).sortedBy { it.shown.lowercase() }, removed)
+    }
+
+    /** The device [id] under the name [given]; null: what it calls itself. */
+    fun renamed(id: String, given: String?) = CloudDevices(listed.map { if (it.id == id) it.copy(given = given) else it }.sortedBy { it.shown.lowercase() }, removed)
 
     /** Off the list; [forGood]: that device stops syncing the next time it comes by. */
     fun without(id: String, forGood: Boolean) = CloudDevices(listed.filter { it.id != id }, if (forGood) (removed - id + id).takeLast(KEEP_REMOVED) else removed)
 
     fun into(setup: String): String = JSONObject(setup)
         .put(DEVICES, JSONArray(listed.map { JSONObject().put("id", it.id).put("name", it.name).put("seen", it.seen) }))
+        .put(MORE, JSONObject().apply { for (d in listed) if (d.version != null || d.given != null) put(d.id, JSONObject().putOpt("version", d.version).putOpt("given", d.given)) })
         .put(REMOVED, JSONArray(removed)).toString()
 
     companion object {
+        const val NAME_LENGTH = 40
         private const val DEVICES = "cloudDevices"
+        /** What 0.9.83 doesn't know of a device, by its id: it writes the list anew, and would drop this from there. */
+        private const val MORE = "cloudDevicesMore"
         private const val REMOVED = "cloudRemoved"
         /** The stores this setup was in under earlier codes: who synced there goes on from that state. */
         private const val FROM = "cloudFrom"
@@ -53,8 +74,12 @@ internal class CloudDevices(val listed: List<CloudDevice>, val removed: List<Str
         fun of(setup: String): CloudDevices {
             val o = runCatching { JSONObject(setup) }.getOrDefault(JSONObject())
             val devices = o.optJSONArray(DEVICES) ?: JSONArray()
+            val more = o.optJSONObject(MORE) ?: JSONObject()
             return CloudDevices(
-                (0 until devices.length()).mapNotNull { devices.optJSONObject(it) }.map { CloudDevice(it.optString("id"), it.optString("name"), it.optLong("seen")) },
+                (0 until devices.length()).mapNotNull { devices.optJSONObject(it) }.map {
+                    val extra = more.optJSONObject(it.optString("id")) ?: JSONObject()
+                    CloudDevice(it.optString("id"), it.optString("name"), it.optLong("seen"), extra.optString("version").ifEmpty { null }, extra.optString("given").ifEmpty { null })
+                },
                 o.optJSONArray(REMOVED).strings(),
             )
         }

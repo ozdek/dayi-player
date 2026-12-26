@@ -274,7 +274,10 @@ private suspend fun setClientId(graph: AppGraph, tracker: Tracker, id: String?) 
 @Composable
 private fun TrackerRows(settings: AppSettings, onConnect: (Tracker) -> Unit, onOwnId: (Tracker) -> Unit) {
     val graph = LocalGraph.current
-    fun who(tracker: Tracker) = tracker.account(settings)?.user?.let { tf("Connected as %s", it) } ?: t("Connected")
+    val told by graph.trackers.told.collectAsStateWithLifecycle()
+    fun who(tracker: Tracker) = (tracker.account(settings)?.user?.let { tf("Connected as %s", it) } ?: t("Connected")) + told[tracker]?.let {
+        "\n" + if (it.known) tf("Last sent: %s", it.media.title) else tf("Not found there: %s. Press Match on its page and pick the right title.", it.media.title)
+    }.orEmpty()
     fun disconnect(tracker: Tracker) { graph.appScope.launch { graph.trackers.disconnect(tracker) } }
     fun state(tracker: Tracker) = if (tracker.clientId(settings) == null) t("Needs your own client ID (free): the guide above says how to get it") else t("Not connected")
     fun own(tracker: Tracker) = tracker.ownClientId(settings)?.let { tf("Your own: %s", it.take(10) + "…") } ?: if (tracker.hasBuiltInId) t("Off: Dayı Player's own is used") else t("None")

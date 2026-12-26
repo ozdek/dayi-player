@@ -1,4 +1,9 @@
 {
+  "0.9.83.1": [
+    {"title": "Match schedule", "text": "Sports → Match schedule: eight days of your leagues' games, and the channels that have them."},
+    {"title": "Match a film or series by hand", "text": "Press Match on its page when Trakt or Simkl don't find a translated name."},
+    {"title": "Name your devices", "text": "Settings → Sync: press OK on a device to name it, and see its app version."}
+  ],
   "0.9.83": [
     {"title": "Sports: standings and My teams", "text": "League tables, your teams' next games, logos, live stats and Record this game, with scores on in Settings → Sports."},
     {"title": "New episodes", "text": "Notify me on a series' page tells you when a new episode comes."},

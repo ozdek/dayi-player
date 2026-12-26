@@ -376,6 +376,7 @@ fun AppRoot() {
                     Screen.Sports -> SearchScreen(sports = true)
                     Screen.Radar -> SearchScreen(radar = true)
                     Screen.MyTeams -> app.dayiplayer.ui.search.MyTeamsScreen()
+                    Screen.Schedule -> app.dayiplayer.ui.search.ScheduleScreen()
                     Screen.Radio -> app.dayiplayer.ui.radio.RadioScreen()
                     is Screen.ManageChannels -> app.dayiplayer.ui.organise.ManageChannelsScreen(screen.playlistId, screen.category, screen.reorder)
                     is Screen.ManageGroups -> app.dayiplayer.ui.organise.ManageGroupsScreen(screen.playlistId)

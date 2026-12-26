@@ -176,13 +176,15 @@ fun VodPlayerScreen(item: VodPlay) {
     // Trakt and Simkl, once an account is connected: start, pause and stop with how far it got (films and episodes only).
     val tracked by produceState<Media?>(null, item) {
         value = null
-        if (graph.trackers.connected.first().isNotEmpty()) value = runCatching { mediaOf(item, graph.db, graph.library, graph.meta) }.getOrNull()
+        if (graph.trackers.connected.first().isNotEmpty()) value = runCatching { mediaOf(item, graph.db, graph.library, graph.meta) }
+            .onFailure { app.dayiplayer.data.EventLog.note("Scrobble", "title not looked up: ${it.message}") }.getOrNull()
     }
     var told by remember(item) { mutableStateOf(false) } // it played to its end and they know
     fun scrobble(action: String, atEnd: Boolean = false) {
         val m = tracked ?: return
         if (told) return
-        val percent = if (atEnd) 100f else engine.seekInfo()?.takeIf { it.durationMs > 0 }?.let { it.positionMs * 100f / it.durationMs } ?: return
+        val percent = if (atEnd) 100f else engine.seekInfo()?.takeIf { it.durationMs > 0 }?.let { it.positionMs * 100f / it.durationMs }
+            ?: if (action == "start") 0f else return // not known yet: it has only begun
         told = atEnd
         graph.appScope.launch { graph.trackers.scrobble(action, m, percent) }
     }
@@ -264,7 +266,8 @@ fun VodPlayerScreen(item: VodPlay) {
         val name = item.seriesName
         if (!settings.playback.introDb || seriesId == null || name == null || item.season == null || item.episode == null) return@LaunchedEffect
         val year = graph.db.vod().seriesItem(item.playlistId, seriesId)?.year?.toIntOrNull()
-        segments = graph.meta.episodeSegments(name, year, item.season, item.episode)
+        val matched = graph.library.match(item.playlistId, LibraryRepository.seriesKey(seriesId)).first()
+        segments = graph.meta.episodeSegments(name, year, item.season, item.episode, matched)
     }
     // Skip intro / Skip recap while they play (the viewer's own intro end first), Next episode at the credits.
     var offer by remember(item) { mutableStateOf<SkipOffer?>(null) }
