@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Problem reports say more about a freeze.** When the app stops answering, it now notes where it is stuck twice, a second apart, so the cause is easier to find.
+
 ### Improved
 - **A new player screen for live TV.** OK now opens a short bar with what you use most: pause, watch from start, sources, audio and subtitles, record, multi-view and the game that is on. Everything else is one step away under **More**, sorted into groups, so there is no long row to scroll through. TV, phone and tablet.
 - **Audio, subtitles and their timing in one place.** Choose the audio and the subtitles side by side and shift either of them right there, while the picture keeps playing.
