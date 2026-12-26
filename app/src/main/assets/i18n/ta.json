@@ -1386,5 +1386,17 @@
 "A group you make can now hold channels from any of your playlists.": "நீங்கள் உருவாக்கும் குழுவில் இப்போது உங்கள் எந்த பிளேலிஸ்ட்டின் சேனல்களும் இருக்கலாம்.",
 "Lock a playlist": "பிளேலிஸ்ட்டைப் பூட்டு",
 "Recordings to a network folder": "பதிவுகள் நெட்வொர்க் கோப்புறைக்கு",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "அமைப்புகள் → பதிவு: முடிந்த பதிவுகள் உங்கள் நெட்வொர்க்கில் உள்ள பகிரப்பட்ட கோப்புறைக்குச் செல்லும், எ.கா. ஒரு NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "அமைப்புகள் → பதிவு: முடிந்த பதிவுகள் உங்கள் நெட்வொர்க்கில் உள்ள பகிரப்பட்ட கோப்புறைக்குச் செல்லும், எ.கா. ஒரு NAS.",
+"Subtitle sync": "வசன ஒத்திசைவு",
+"Subtitles %d ms later": "வசனங்கள் %d ms தாமதமாக",
+"Subtitles %d ms earlier": "வசனங்கள் %d ms முன்னதாக",
+"Subtitles %s s later": "வசனங்கள் %s வி தாமதமாக",
+"Subtitles %s s earlier": "வசனங்கள் %s வி முன்னதாக",
+"Apply to all": "அனைத்திற்கும் பயன்படுத்து",
+"Reset": "மீட்டமை",
+"Choose another model": "வேறு மாதிரியைத் தேர்ந்தெடு",
+"Skip recap": "முன்கதைச் சுருக்கத்தைத் தவிர்",
+"Skip intro times from IntroDB": "IntroDB நேரங்களைக் கொண்டு அறிமுகத்தைத் தவிர்",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "பார்வையாளர்கள் introdb.app இல் பகிரும் நேரங்களிலிருந்து, எபிசோடுகள் அறிமுகத்தைத் தவிர், முன்கதைச் சுருக்கத்தைத் தவிர், கிரெடிட்களில் அடுத்த எபிசோடு ஆகியவற்றைத் தருகின்றன. தொடரைக் கண்டுபிடிக்க IntroDB அதன் IMDb id (உங்கள் TMDB key மூலம் தேடியது), சீசன், எபிசோடு ஆகியவற்றைப் பெறுகிறது. உங்கள் சொந்த \"அறிமுகம் இங்கே முடிகிறது\" முதலில் வரும்.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "இந்தச் சாதனத்தில் நினைவகம் குறைவு (ஆப்ஸுக்கு %d MB). Dayı Player முடிந்ததை விடுவித்தது. குறைவான வழிகாட்டி மூலங்கள் அல்லது சிறிய வழிகாட்டி (அமைப்புகள் → டிவி வழிகாட்டி) உதவும்."
 }

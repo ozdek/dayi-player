@@ -1386,5 +1386,17 @@
 "A group you make can now hold channels from any of your playlists.": "Skupina, kterou vytvoříte, teď může obsahovat kanály z kteréhokoli vašeho playlistu.",
 "Lock a playlist": "Zamknout playlist",
 "Recordings to a network folder": "Nahrávky do síťové složky",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nastavení → Nahrávání: hotové nahrávky jdou do sdílené složky ve vaší síti, třeba na NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nastavení → Nahrávání: hotové nahrávky jdou do sdílené složky ve vaší síti, třeba na NAS.",
+"Subtitle sync": "Synchronizace titulků",
+"Subtitles %d ms later": "Titulky o %d ms později",
+"Subtitles %d ms earlier": "Titulky o %d ms dříve",
+"Subtitles %s s later": "Titulky o %s s později",
+"Subtitles %s s earlier": "Titulky o %s s dříve",
+"Apply to all": "Použít pro vše",
+"Reset": "Obnovit",
+"Choose another model": "Vybrat jiný model",
+"Skip recap": "Přeskočit rekapitulaci",
+"Skip intro times from IntroDB": "Přeskakovat úvody podle časů z IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Díly nabízejí Přeskočit úvod, Přeskočit rekapitulaci a u titulků Další díl podle časů, které diváci sdílejí na introdb.app. Aby našla seriál, dostane IntroDB jeho IMDb ID (zjištěné vaším klíčem TMDB), sérii a díl. Vaše vlastní „Zde končí úvod“ má přednost.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Toto zařízení má málo paměti (%d MB pro aplikace). Dayı Player uvolnil, co mohl. Pomůže méně zdrojů programu nebo kratší program (Nastavení → TV průvodce)."
 }

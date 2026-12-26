@@ -1387,5 +1387,17 @@
 "A group you make can now hold channels from any of your playlists.": "Група, която създадете, вече може да съдържа канали от всеки ваш плейлист.",
 "Lock a playlist": "Заключване на плейлист",
 "Recordings to a network folder": "Записи в мрежова папка",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Настройки → Записване: готовите записи отиват в споделена папка във вашата мрежа, например NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Настройки → Записване: готовите записи отиват в споделена папка във вашата мрежа, например NAS.",
+"Subtitle sync": "Синхронизация на субтитрите",
+"Subtitles %d ms later": "Субтитри с %d мс по-късно",
+"Subtitles %d ms earlier": "Субтитри с %d мс по-рано",
+"Subtitles %s s later": "Субтитри с %s с по-късно",
+"Subtitles %s s earlier": "Субтитри с %s с по-рано",
+"Apply to all": "Прилагане за всички",
+"Reset": "Нулиране",
+"Choose another model": "Изберете друг модел",
+"Skip recap": "Пропускане на резюмето",
+"Skip intro times from IntroDB": "Пропускане на интрото по времената от IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Епизодите предлагат Пропускане на интрото, Пропускане на резюмето и при надписите Следващ епизод, по времена, които зрителите споделят в introdb.app. За да намери сериала, IntroDB получава неговия IMDb ID (намерен с вашия TMDB ключ), сезона и епизода. Вашето собствено „Интрото свършва тук“ е с предимство.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Паметта на това устройство е малко (%d MB за приложения). Dayı Player освободи каквото можа. Помагат по-малко източници на програма или по-кратка програма (Настройки → ТВ програма)."
 }

@@ -1394,5 +1394,17 @@
 "A group you make can now hold channels from any of your playlists.": "يمكن لمجموعة تنشئها الآن أن تضم قنوات من أي من قوائم التشغيل لديك.",
 "Lock a playlist": "قفل قائمة تشغيل",
 "Recordings to a network folder": "التسجيلات إلى مجلد على الشبكة",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "الإعدادات → التسجيل: تذهب التسجيلات المكتملة إلى مجلد مشترك على شبكتك، مثل جهاز NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "الإعدادات → التسجيل: تذهب التسجيلات المكتملة إلى مجلد مشترك على شبكتك، مثل جهاز NAS.",
+"Subtitle sync": "مزامنة الترجمة",
+"Subtitles %d ms later": "تأخير الترجمة %d مللي ثانية",
+"Subtitles %d ms earlier": "تقديم الترجمة %d مللي ثانية",
+"Subtitles %s s later": "تأخير الترجمة %s ث",
+"Subtitles %s s earlier": "تقديم الترجمة %s ث",
+"Apply to all": "تطبيق على الكل",
+"Reset": "إعادة تعيين",
+"Choose another model": "اختر نموذجًا آخر",
+"Skip recap": "تخطي الملخص",
+"Skip intro times from IntroDB": "تخطي المقدمة بأوقات IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "تعرض الحلقات تخطي المقدمة وتخطي الملخص، وعند شارة النهاية الحلقة التالية، وفق أوقات يشاركها المشاهدون على introdb.app. لإيجاد المسلسل يتلقى IntroDB معرّف IMDb الخاص به (يُبحث عنه بمفتاح TMDB الخاص بك) والموسم والحلقة. علامتك \"تنتهي المقدمة هنا\" تأتي أولًا.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "ذاكرة هذا الجهاز منخفضة (%d ميغابايت للتطبيقات). حرّر Dayı Player ما أمكنه. يساعد تقليل مصادر الدليل أو تقصير مدة الدليل (الإعدادات → دليل التلفزيون)."
 }

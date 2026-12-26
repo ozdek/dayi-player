@@ -6,6 +6,8 @@
     {"title": "Link a device with a one-time code", "text": "Settings → Sync: a short code that brings your setup to a new device once, within 10 minutes."},
     {"title": "Your groups across playlists", "text": "A group you make can now hold channels from any of your playlists."},
     {"title": "Lock a playlist"},
+    {"title": "Subtitle sync"},
+    {"title": "Skip intro times from IntroDB"},
     {"title": "Recordings to a network folder", "text": "Settings → Recording: finished recordings go to a shared folder on your network, like a NAS."}
   ]
 }

@@ -1386,5 +1386,17 @@
 "A group you make can now hold channels from any of your playlists.": "Jūsų sukurta grupė dabar gali turėti kanalų iš bet kurio jūsų grojaraščio.",
 "Lock a playlist": "Užrakinti grojaraštį",
 "Recordings to a network folder": "Įrašai į tinklo aplanką",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nustatymai → Įrašymas: baigti įrašai keliauja į bendrinamą aplanką jūsų tinkle, pvz., NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nustatymai → Įrašymas: baigti įrašai keliauja į bendrinamą aplanką jūsų tinkle, pvz., NAS.",
+"Subtitle sync": "Subtitrų sinchronizavimas",
+"Subtitles %d ms later": "Subtitrai %d ms vėliau",
+"Subtitles %d ms earlier": "Subtitrai %d ms anksčiau",
+"Subtitles %s s later": "Subtitrai %s s vėliau",
+"Subtitles %s s earlier": "Subtitrai %s s anksčiau",
+"Apply to all": "Taikyti visiems",
+"Reset": "Atstatyti",
+"Choose another model": "Pasirinkti kitą modelį",
+"Skip recap": "Praleisti santrauką",
+"Skip intro times from IntroDB": "Praleisti įžangas pagal IntroDB laikus",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Serijose siūloma Praleisti įžangą, Praleisti santrauką ir, titrų metu, Kita serija, pagal laikus, kuriais žiūrovai dalijasi introdb.app. Kad rastų serialą, IntroDB gauna jo IMDb ID (rastą su jūsų TMDB raktu), sezoną ir seriją. Jūsų paties „Čia baigiasi įžanga“ yra svarbesnis.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Šiame įrenginyje mažai atminties (%d MB programoms). „Dayı Player“ atlaisvino, kiek galėjo. Padeda mažiau programos šaltinių arba trumpesnė programa (Nustatymai → TV programa)."
 }

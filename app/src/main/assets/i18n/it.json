@@ -1388,5 +1388,17 @@
 "A group you make can now hold channels from any of your playlists.": "Un gruppo creato da te ora può contenere canali di qualsiasi tua playlist.",
 "Lock a playlist": "Bloccare una playlist",
 "Recordings to a network folder": "Registrazioni in una cartella di rete",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Impostazioni → Registrazione: le registrazioni finite vanno in una cartella condivisa della tua rete, come un NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Impostazioni → Registrazione: le registrazioni finite vanno in una cartella condivisa della tua rete, come un NAS.",
+"Subtitle sync": "Sincronia sottotitoli",
+"Subtitles %d ms later": "Sottotitoli %d ms dopo",
+"Subtitles %d ms earlier": "Sottotitoli %d ms prima",
+"Subtitles %s s later": "Sottotitoli %s s dopo",
+"Subtitles %s s earlier": "Sottotitoli %s s prima",
+"Apply to all": "Applica a tutti",
+"Reset": "Ripristina",
+"Choose another model": "Scegli un altro modello",
+"Skip recap": "Salta riassunto",
+"Skip intro times from IntroDB": "Salta intro con i tempi di IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Gli episodi offrono Salta intro, Salta riassunto e, ai titoli di coda, Episodio successivo, dai tempi che gli spettatori condividono su introdb.app. Per trovare la serie, IntroDB riceve il suo ID IMDb (trovato con la tua chiave TMDB), stagione ed episodio. Il tuo «L'intro finisce qui» ha la precedenza.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Questo dispositivo ha poca memoria (%d MB per le app). Dayı Player ha liberato il possibile. Aiutano meno fonti della guida o una guida più corta (Impostazioni → Guida TV)."
 }

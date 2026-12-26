@@ -1386,5 +1386,17 @@
 "A group you make can now hold channels from any of your playlists.": "ನೀವು ಮಾಡುವ ಗುಂಪು ಈಗ ನಿಮ್ಮ ಯಾವುದೇ ಪ್ಲೇಲಿಸ್ಟ್‌ನ ಚಾನಲ್‌ಗಳನ್ನು ಹೊಂದಬಹುದು.",
 "Lock a playlist": "ಪ್ಲೇಲಿಸ್ಟ್ ಲಾಕ್ ಮಾಡಿ",
 "Recordings to a network folder": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನೆಟ್‌ವರ್ಕ್ ಫೋಲ್ಡರ್‌ಗೆ",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ರೆಕಾರ್ಡಿಂಗ್: ಮುಗಿದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್‌ನ ಹಂಚಿದ ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗುತ್ತವೆ, ಉದಾ. NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ರೆಕಾರ್ಡಿಂಗ್: ಮುಗಿದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್‌ನ ಹಂಚಿದ ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗುತ್ತವೆ, ಉದಾ. NAS.",
+"Subtitle sync": "ಉಪಶೀರ್ಷಿಕೆ ಸಿಂಕ್",
+"Subtitles %d ms later": "ಉಪಶೀರ್ಷಿಕೆಗಳು %d ms ತಡವಾಗಿ",
+"Subtitles %d ms earlier": "ಉಪಶೀರ್ಷಿಕೆಗಳು %d ms ಮುಂಚಿತವಾಗಿ",
+"Subtitles %s s later": "ಉಪಶೀರ್ಷಿಕೆಗಳು %s ಸೆ ತಡವಾಗಿ",
+"Subtitles %s s earlier": "ಉಪಶೀರ್ಷಿಕೆಗಳು %s ಸೆ ಮುಂಚಿತವಾಗಿ",
+"Apply to all": "ಎಲ್ಲಕ್ಕೂ ಅನ್ವಯಿಸಿ",
+"Reset": "ಮರುಹೊಂದಿಸಿ",
+"Choose another model": "ಬೇರೆ ಮಾದರಿ ಆಯ್ಕೆಮಾಡಿ",
+"Skip recap": "ರೀಕ್ಯಾಪ್ ಸ್ಕಿಪ್ ಮಾಡಿ",
+"Skip intro times from IntroDB": "IntroDB ಸಮಯಗಳಿಂದ ಇಂಟ್ರೋ ಸ್ಕಿಪ್ ಮಾಡಿ",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "ಸಂಚಿಕೆಗಳು ವೀಕ್ಷಕರು introdb.app ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳುವ ಸಮಯಗಳಿಂದ ಇಂಟ್ರೋ ಸ್ಕಿಪ್ ಮಾಡಿ, ರೀಕ್ಯಾಪ್ ಸ್ಕಿಪ್ ಮಾಡಿ ಮತ್ತು ಕ್ರೆಡಿಟ್‌ಗಳಲ್ಲಿ ಮುಂದಿನ ಸಂಚಿಕೆ ನೀಡುತ್ತವೆ. ಸರಣಿಯನ್ನು ಹುಡುಕಲು IntroDB ಗೆ ಅದರ IMDb id (ನಿಮ್ಮ TMDB key ನಿಂದ ಹುಡುಕಿದ್ದು), ಸೀಸನ್ ಮತ್ತು ಸಂಚಿಕೆ ಸಿಗುತ್ತದೆ. ನಿಮ್ಮದೇ \"ಇಂಟ್ರೋ ಇಲ್ಲಿಗೆ ಮುಗಿಯುತ್ತದೆ\" ಮೊದಲು ಬರುತ್ತದೆ.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "ಈ ಸಾಧನದಲ್ಲಿ ಮೆಮೊರಿ ಕಡಿಮೆ ಇದೆ (ಆ್ಯಪ್‌ಗಳಿಗೆ %d MB). Dayı Player ಸಾಧ್ಯವಾದಷ್ಟು ಖಾಲಿ ಮಾಡಿದೆ. ಕಡಿಮೆ ಗೈಡ್ ಮೂಲಗಳು ಅಥವಾ ಚಿಕ್ಕ ಗೈಡ್ (ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಟಿವಿ ಗೈಡ್) ಸಹಾಯ ಮಾಡುತ್ತದೆ."
 }

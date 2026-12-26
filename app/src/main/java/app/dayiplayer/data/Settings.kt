@@ -127,8 +127,8 @@ enum class LogoStyle(override val english: String) : Labelled { ROUNDED("Rounded
 /** The fullscreen options cards, in their default order. */
 val DEFAULT_OPTION_CARDS = listOf(
     "option_channels", "option_guide", "option_exit", "option_library", "option_series", "option_recordings", "option_archive", "option_playpause", "option_from_start", "option_reload", "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom",
-    "option_quality", "option_audio_sync", "option_stats", "option_sleep", "option_screen_off", "option_record", "option_multiview", "option_favorite", "option_channel", "option_pip",
-    "option_external", "option_search", "option_assistant", "option_settings",
+    "option_quality", "option_audio_sync", "option_subtitle_sync", "option_stats", "option_sleep", "option_screen_off", "option_record", "option_multiview", "option_favorite", "option_channel", "option_pip",
+    "option_external", "option_search", "option_assistant", "option_settings", "option_sources",
 )
 
 /** How the TV guide marks programmes on air. */
@@ -218,7 +218,16 @@ data class PlaybackExtras(
     val volumeBoostDb: Int = 0,
     /** Night mode: loud parts quieter, quiet speech louder (decoded sound). */
     val nightMode: Boolean = false,
-)
+    /** Subtitle delay against the picture, ms (+ = subtitles later, - = earlier). */
+    val subtitleOffsetMs: Int = 0,
+    /** Subtitle delay (ms) chosen for single channels ("<playlistId>:<stableKey>"), overriding [subtitleOffsetMs]. */
+    val channelSubtitleOffsets: Map<String, Int> = emptyMap(),
+    /** Skip intro / recap and Next episode at the credits from IntroDB's times (introdb.app; off until the viewer turns it on). */
+    val introDb: Boolean = false,
+) {
+    /** Only what the engine is built with: these three apply without starting the stream again. */
+    fun forEngine() = copy(subtitleOffsetMs = 0, channelSubtitleOffsets = emptyMap(), introDb = false)
+}
 
 /** What [AppSettings.multiView] holds (its own class for the same limit as [MenuSections]): two switches for the first layouts, [layout] names the newer ones. */
 data class MultiViewLook(val big: Boolean = false, val two: Boolean = false, val layout: String = "")
@@ -709,6 +718,14 @@ data class AppSettings(
     fun withTheme(next: AppTheme): AppSettings = copy(theme = next, accent = if (accent == AccentColor.CYAN) AccentColor.THEME else accent)
 
     fun displayModeFor(channelKey: String?): DisplayMode = channelKey?.let { channelDisplayModes[it] } ?: displayMode
+
+    val subtitleOffsetMs: Int get() = playback.subtitleOffsetMs
+    val channelSubtitleOffsets: Map<String, Int> get() = playback.channelSubtitleOffsets
+
+    fun withSubtitleOffsets(ms: Int = subtitleOffsetMs, channels: Map<String, Int> = channelSubtitleOffsets): AppSettings =
+        copy(playback = playback.copy(subtitleOffsetMs = ms, channelSubtitleOffsets = channels))
+
+    fun subtitleOffsetFor(channelKey: String?): Int = channelKey?.let { channelSubtitleOffsets[it] } ?: subtitleOffsetMs
 }
 
 class SettingsStore private constructor(private val store: DataStore<Preferences>) {
@@ -848,6 +865,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[GUIDE_HIGHLIGHT] = next.guideHighlight.name
             p[PANEL_TIMEOUT] = next.panelTimeoutSec
             p[CHANNEL_DISPLAY] = next.channelDisplayModes.map { (k, v) -> "${v.name}=$k" }.toSet()
+            p[CHANNEL_SUBTITLE_OFFSETS] = next.channelSubtitleOffsets.map { (k, v) -> "$v=$k" }.toSet()
             p[CHANNEL_SORT] = next.channelSort.name
             p[PLAYLIST_UPDATE] = next.playlistUpdate.name
             p[OPEN_ON] = next.openPlaylistOn.name
@@ -895,6 +913,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(SKIPPED_UPDATE, next.skippedUpdate)
             p.setOrRemove(SEEN_VERSION, next.seenVersion)
             p[AUDIO_OFFSET] = next.audioOffsetMs
+            p[SUBTITLE_OFFSET] = next.subtitleOffsetMs
+            p[INTRO_DB] = next.playback.introDb
             p[PIP_ON_HOME] = next.pipOnHome
             p[BACKGROUND_PLAYBACK] = next.backgroundPlayback
             p[BUTTON_ACTIONS] = app.dayiplayer.ui.player.RemoteButtons.encode(next.buttonActions)
@@ -1223,6 +1243,13 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         playback = PlaybackExtras(
             p[SYNC_DVB_SUBS] ?: false, p[HLS_ALL_AUDIO] ?: false,
             (p[VOLUME_BOOST] ?: 0).coerceIn(0, MAX_BOOST_DB), p[NIGHT_MODE] ?: false,
+            introDb = p[INTRO_DB] ?: false,
+            subtitleOffsetMs = p[SUBTITLE_OFFSET] ?: 0,
+            channelSubtitleOffsets = p[CHANNEL_SUBTITLE_OFFSETS].orEmpty().mapNotNull { entry ->
+                val ms = entry.substringBefore('=').toIntOrNull() ?: return@mapNotNull null
+                val k = entry.substringAfter('=', "")
+                if (k.isEmpty()) null else k to ms
+            }.toMap(),
         ),
         aiService = enumOr(p[AI_SERVICE], app.dayiplayer.data.ai.AiService.OFF),
         aiKey = p[AI_KEY],
@@ -1365,6 +1392,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val GUIDE_HIGHLIGHT = stringPreferencesKey("guide_highlight")
         private val PANEL_TIMEOUT = intPreferencesKey("panel_timeout_sec")
         private val CHANNEL_DISPLAY = stringSetPreferencesKey("channel_display_modes")
+        private val CHANNEL_SUBTITLE_OFFSETS = stringSetPreferencesKey("channel_subtitle_offsets")
         private val CHANNEL_SORT = stringPreferencesKey("channel_sort")
         private val PLAYLIST_UPDATE = stringPreferencesKey("playlist_update")
         private val OPEN_ON = stringPreferencesKey("open_playlist_on")
@@ -1429,6 +1457,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SKIPPED_UPDATE = stringPreferencesKey("skipped_update")
         private val SEEN_VERSION = stringPreferencesKey("seen_version")
         private val AUDIO_OFFSET = intPreferencesKey("audio_offset_ms")
+        private val SUBTITLE_OFFSET = intPreferencesKey("subtitle_offset_ms")
+        private val INTRO_DB = booleanPreferencesKey("intro_db")
         private val PIP_ON_HOME = booleanPreferencesKey("pip_on_home")
         private val BACKGROUND_PLAYBACK = booleanPreferencesKey("background_playback")
         private val BUTTON_ACTIONS = stringSetPreferencesKey("button_actions")

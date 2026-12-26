@@ -1394,5 +1394,17 @@
 "A group you make can now hold channels from any of your playlists.": "Созданная вами группа теперь может содержать каналы из любого вашего плейлиста.",
 "Lock a playlist": "Заблокировать плейлист",
 "Recordings to a network folder": "Записи в сетевую папку",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Настройки → Запись: готовые записи уходят в общую папку в вашей сети, например на NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Настройки → Запись: готовые записи уходят в общую папку в вашей сети, например на NAS.",
+"Subtitle sync": "Синхронизация субтитров",
+"Subtitles %d ms later": "Субтитры на %d мс позже",
+"Subtitles %d ms earlier": "Субтитры на %d мс раньше",
+"Subtitles %s s later": "Субтитры на %s с позже",
+"Subtitles %s s earlier": "Субтитры на %s с раньше",
+"Apply to all": "Применить ко всем",
+"Reset": "Сбросить",
+"Choose another model": "Выбрать другую модель",
+"Skip recap": "Пропустить пересказ",
+"Skip intro times from IntroDB": "Пропуск заставки по времени из IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "В сериях есть Пропустить заставку, Пропустить пересказ и на титрах Следующая серия — по времени, которым зрители делятся на introdb.app. Чтобы найти сериал, IntroDB получает его IMDb ID (найденный по вашему ключу TMDB), сезон и серию. Ваше собственное «Здесь заканчивается заставка» важнее.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "На этом устройстве мало памяти (%d МБ для приложений). Dayı Player освободил, что смог. Поможет меньше источников программы или более короткая программа (Настройки → Телегид)."
 }

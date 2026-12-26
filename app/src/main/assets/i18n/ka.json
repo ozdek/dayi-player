@@ -1387,5 +1387,17 @@
 "A group you make can now hold channels from any of your playlists.": "თქვენ მიერ შექმნილ ჯგუფს ახლა შეუძლია ნებისმიერი თქვენი პლეილისტის არხები შეიცავდეს.",
 "Lock a playlist": "პლეილისტის დაბლოკვა",
 "Recordings to a network folder": "ჩანაწერები ქსელის საქაღალდეში",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "პარამეტრები → ჩაწერა: დასრულებული ჩანაწერები გადადის თქვენი ქსელის საზიარო საქაღალდეში, მაგალითად NAS-ზე."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "პარამეტრები → ჩაწერა: დასრულებული ჩანაწერები გადადის თქვენი ქსელის საზიარო საქაღალდეში, მაგალითად NAS-ზე.",
+"Subtitle sync": "სუბტიტრების სინქრონიზაცია",
+"Subtitles %d ms later": "სუბტიტრები %d მწმ-ით გვიან",
+"Subtitles %d ms earlier": "სუბტიტრები %d მწმ-ით ადრე",
+"Subtitles %s s later": "სუბტიტრები %s წმ-ით გვიან",
+"Subtitles %s s earlier": "სუბტიტრები %s წმ-ით ადრე",
+"Apply to all": "ყველაზე გავრცელება",
+"Reset": "განულება",
+"Choose another model": "სხვა მოდელის არჩევა",
+"Skip recap": "შეჯამების გამოტოვება",
+"Skip intro times from IntroDB": "ინტროს გამოტოვება IntroDB-ის დროებით",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "ეპიზოდები გთავაზობთ ინტროს გამოტოვებას, შეჯამების გამოტოვებას და ტიტრებზე შემდეგ ეპიზოდს იმ დროების მიხედვით, რომლებსაც მაყურებლები introdb.app-ზე აზიარებენ. სერიალის საპოვნელად IntroDB იღებს მის IMDb ID-ს (ნაპოვნს თქვენი TMDB გასაღებით), სეზონს და ეპიზოდს. თქვენი საკუთარი „ინტრო აქ მთავრდება“ უპირატესია.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "ამ მოწყობილობაზე მეხსიერება ცოტაა (%d MB აპებისთვის). Dayı Player-მა გაათავისუფლა, რაც შეძლო. დაგეხმარებათ პროგრამის ნაკლები წყარო ან უფრო მოკლე პროგრამა (პარამეტრები → ტელეგიდი)."
 }

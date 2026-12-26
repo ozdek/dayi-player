@@ -1386,5 +1386,17 @@
 "A group you make can now hold channels from any of your playlists.": "আপনার তৈরি গ্রুপে এখন আপনার যেকোনো প্লেলিস্টের চ্যানেল রাখা যায়।",
 "Lock a playlist": "একটি প্লেলিস্ট লক করুন",
 "Recordings to a network folder": "রেকর্ডিং নেটওয়ার্ক ফোল্ডারে",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "সেটিংস → রেকর্ডিং: শেষ হওয়া রেকর্ডিং আপনার নেটওয়ার্কের শেয়ার করা ফোল্ডারে যায়, যেমন একটি NAS।"
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "সেটিংস → রেকর্ডিং: শেষ হওয়া রেকর্ডিং আপনার নেটওয়ার্কের শেয়ার করা ফোল্ডারে যায়, যেমন একটি NAS।",
+"Subtitle sync": "সাবটাইটেল সিঙ্ক",
+"Subtitles %d ms later": "সাবটাইটেল %d ms পরে",
+"Subtitles %d ms earlier": "সাবটাইটেল %d ms আগে",
+"Subtitles %s s later": "সাবটাইটেল %s সে পরে",
+"Subtitles %s s earlier": "সাবটাইটেল %s সে আগে",
+"Apply to all": "সবগুলোতে প্রয়োগ করুন",
+"Reset": "রিসেট",
+"Choose another model": "অন্য মডেল বেছে নিন",
+"Skip recap": "রিক্যাপ স্কিপ করুন",
+"Skip intro times from IntroDB": "IntroDB-এর সময় দিয়ে ইন্ট্রো স্কিপ করুন",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "এপিসোডে ইন্ট্রো স্কিপ করুন, রিক্যাপ স্কিপ করুন এবং ক্রেডিটে পরের এপিসোড পাওয়া যায়, দর্শকেরা introdb.app-এ যে সময় শেয়ার করেন তা থেকে। সিরিজ খুঁজতে IntroDB তার IMDb id (আপনার TMDB key দিয়ে খোঁজা), সিজন ও এপিসোড পায়। আপনার নিজের \"ইন্ট্রো এখানে শেষ\" আগে আসে।",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "এই ডিভাইসে মেমরি কম (অ্যাপের জন্য %d MB)। Dayı Player যতটা পেরেছে খালি করেছে। কম গাইড উৎস বা ছোট গাইড (সেটিংস → টিভি গাইড) সাহায্য করে।"
 }
