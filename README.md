@@ -683,9 +683,10 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Hold Back** on any screen to return to the player; optionally **Back in the TV guide returns to the channel**, and
   **Exit Dayı Player** is in the player options on every screen size
 - **Air mouse and other pointers** on TV boxes: click in the TV guide, lists, option cards and text fields
-- **Updates inside the app**: Dayı Player checks this project's GitHub Releases once a day (or when you choose
-  *Check for updates*), shows what's new, downloads the APK and opens the installer; *Later* skips that
-  version, and the check can be turned off
+- **Updates inside the app**: Dayı Player checks this project's GitHub Releases when it starts or comes back to the
+  screen, at most every 3 hours (or when you choose *Check for updates*). It downloads the new APK in the background, except on
+  mobile data, shows what's new and opens the installer; *Later* asks again after a day, a **New version** mark stays in
+  the menu until you update, and the check can be turned off
 - **Backup and restore**: playlists (with their logins), favorites, recent channels, your own groups, hidden /
   renamed / reordered channels, guide links, where you stopped in films and episodes, watched marks and all settings in one file in `Download/Dayi Player` (or Dayı Player's own folder on TVs that don't allow it); restore from
   the list, pick any backup file, or open one from a file manager, for example after reinstalling. **Back up to the cloud** keeps an encrypted backup on

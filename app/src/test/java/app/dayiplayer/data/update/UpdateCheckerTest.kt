@@ -10,6 +10,7 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
+import app.dayiplayer.data.UpdateState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -102,13 +103,20 @@ class UpdateCheckerTest {
     }
 
     @Test
-    fun aDailyCheckAndLaterSkipsThatVersion() {
-        val day = 24 * 3_600_000L
-        assertTrue(UpdateChecker.dueForCheck(enabled = true, lastCheckAt = 0, nowMs = day))
-        assertFalse(UpdateChecker.dueForCheck(enabled = true, lastCheckAt = day, nowMs = day + 3_600_000L))
-        assertFalse(UpdateChecker.dueForCheck(enabled = false, lastCheckAt = 0, nowMs = day))
-        assertFalse(UpdateChecker.shouldOffer("0.2.0", current = "0.1.0", skipped = "0.2.0"))
-        assertTrue(UpdateChecker.shouldOffer("0.3.0", current = "0.1.0", skipped = "0.2.0"))
+    fun aCheckEveryThreeHoursAndLaterRestsForADay() {
+        val hour = 3_600_000L
+        val now = 1_000 * hour
+        assertTrue(UpdateChecker.dueForCheck(enabled = true, lastCheckAt = 0, nowMs = now))
+        assertFalse(UpdateChecker.dueForCheck(enabled = true, lastCheckAt = now - 2 * hour, nowMs = now))
+        assertTrue(UpdateChecker.dueForCheck(enabled = true, lastCheckAt = now - 3 * hour, nowMs = now))
+        assertTrue("the clock was ahead", UpdateChecker.dueForCheck(enabled = true, lastCheckAt = now + hour, nowMs = now))
+        assertFalse(UpdateChecker.dueForCheck(enabled = false, lastCheckAt = 0, nowMs = now))
+        fun offered(remote: String, laterAt: Long) = UpdateChecker.shouldOffer(remote, current = "0.1.0", asked = UpdateState(later = "0.2.0", laterAt = laterAt), nowMs = now)
+        assertFalse(offered("0.2.0", now - 23 * hour))
+        assertTrue(offered("0.2.0", now - 24 * hour))
+        assertTrue("a newer one doesn't wait", offered("0.3.0", now - hour))
+        assertTrue("skipped in an older version, without a time", offered("0.2.0", 0))
+        assertFalse(offered("0.1.0", 0))
     }
 
     /** "Test builds" (a report's fix before the release): pre-releases tagged x.y.z-test.N, offered only when asked. */
