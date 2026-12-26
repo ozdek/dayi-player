@@ -3,7 +3,7 @@
 Dayı Player has no accounts and no ads, and does not follow what you watch. Your playlists, logins and settings stay on your device. The one thing it counts is how many installs are in use each day (see below).
 
 Dayı Player only connects to the servers you add (your playlists and TV guides), to GitHub to check for updates, and to the
-services you turn on yourself (film details, subtitles, sports scores, an AI assistant, Trakt or Simkl, sync between devices).
+services you turn on yourself (film details, subtitles, skip intro times, sports scores, an AI assistant, Trakt or Simkl, sync between devices).
 
 ## Daily user count
 
@@ -97,6 +97,13 @@ show them in Dayı Player; that copy stays on this device. Your playlists, login
 (tokens) and any client ID you entered stay on this device: they aren't in backups or in sync between devices, and the
 log never shows them. **Disconnect** ends the sign-in at the service where it allows that and deletes the copy on this
 device. That service's own privacy policy applies to what it receives.
+
+## Skip intro times (IntroDB)
+
+With **Settings → Viewing → Rewind, films and series → Skip intro times from IntroDB** on (off until you turn it on), Dayı Player asks IntroDB
+(introdb.app) for an episode's intro, recap and credits times when it plays. It sends the series' IMDb id (looked up on
+TMDB with your own key), the season and the episode number, nothing else. Answers are kept on the device for a few days.
+Like any web server, IntroDB sees the address the request comes from.
 
 ## Reports to the developer
 

@@ -1394,5 +1394,17 @@
 "1. Create a free account on %s and open %s.": "1. Ustvarite brezplačen račun na %s in odprite %s.",
 "2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.": "2. Ustvarite aplikacijo in njen Client ID kopirajte sem v »%s«. Client secret ni potreben.",
 "The app's type: %s.": "Vrsta aplikacije: %s.",
-"Needs your own client ID (free): the guide above says how to get it": "Potrebuje vaš lastni ID odjemalca (brezplačen): zgornji vodnik pove, kako ga dobite"
+"Needs your own client ID (free): the guide above says how to get it": "Potrebuje vaš lastni ID odjemalca (brezplačen): zgornji vodnik pove, kako ga dobite",
+"Subtitle sync": "Sinhronizacija podnapisov",
+"Subtitles %d ms later": "Podnapisi %d ms pozneje",
+"Subtitles %d ms earlier": "Podnapisi %d ms prej",
+"Subtitles %s s later": "Podnapisi %s s pozneje",
+"Subtitles %s s earlier": "Podnapisi %s s prej",
+"Apply to all": "Uporabi za vse",
+"Reset": "Ponastavi",
+"Choose another model": "Izberite drug model",
+"Skip recap": "Preskoči povzetek",
+"Skip intro times from IntroDB": "Preskakuj uvode po časih iz IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Epizode ponujajo Preskoči uvod, Preskoči povzetek in ob odjavni špici Naslednja epizoda, po časih, ki jih gledalci delijo na introdb.app. Da najde serijo, IntroDB dobi njen IMDb ID (poiskan z vašim ključem TMDB), sezono in epizodo. Vaš lastni »Tukaj se uvod konča« ima prednost.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Ta naprava ima malo pomnilnika (%d MB za aplikacije). Dayı Player je sprostil, kar je lahko. Pomaga manj virov sporeda ali krajši spored (Nastavitve → TV-vodnik)."
 }

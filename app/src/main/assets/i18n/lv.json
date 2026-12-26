@@ -1393,5 +1393,17 @@
 "1. Create a free account on %s and open %s.": "1. Izveidojiet bezmaksas kontu vietnē %s un atveriet %s.",
 "2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.": "2. Izveidojiet lietotni un nokopējiet tās Client ID šeit laukā “%s”. Client secret nav vajadzīgs.",
 "The app's type: %s.": "Lietotnes veids: %s.",
-"Needs your own client ID (free): the guide above says how to get it": "Vajadzīgs jūsu klienta ID (bez maksas): kā to iegūt, paskaidrots pamācībā augstāk"
+"Needs your own client ID (free): the guide above says how to get it": "Vajadzīgs jūsu klienta ID (bez maksas): kā to iegūt, paskaidrots pamācībā augstāk",
+"Subtitle sync": "Subtitru sinhronizācija",
+"Subtitles %d ms later": "Subtitri par %d ms vēlāk",
+"Subtitles %d ms earlier": "Subtitri par %d ms agrāk",
+"Subtitles %s s later": "Subtitri par %s s vēlāk",
+"Subtitles %s s earlier": "Subtitri par %s s agrāk",
+"Apply to all": "Lietot visiem",
+"Reset": "Atiestatīt",
+"Choose another model": "Izvēlēties citu modeli",
+"Skip recap": "Izlaist kopsavilkumu",
+"Skip intro times from IntroDB": "Izlaist ievadus pēc IntroDB laikiem",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Sērijās ir Izlaist ievadu, Izlaist kopsavilkumu un titros Nākamā sērija pēc laikiem, ko skatītāji kopīgo introdb.app. Lai atrastu seriālu, IntroDB saņem tā IMDb ID (atrastu ar jūsu TMDB atslēgu), sezonu un sēriju. Jūsu pašu „Šeit beidzas ievads” ir svarīgāks.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Šajā ierīcē ir maz atmiņas (%d MB lietotnēm). Dayı Player atbrīvoja, ko varēja. Palīdz mazāk programmas avotu vai īsāka programma (Iestatījumi → TV programma)."
 }

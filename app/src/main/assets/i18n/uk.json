@@ -1395,5 +1395,17 @@
 "1. Create a free account on %s and open %s.": "1. Створіть безкоштовний обліковий запис на %s і відкрийте %s.",
 "2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.": "2. Створіть застосунок і скопіюйте його Client ID сюди, у «%s». Client secret не потрібен.",
 "The app's type: %s.": "Тип застосунку: %s.",
-"Needs your own client ID (free): the guide above says how to get it": "Потрібен ваш власний ID клієнта (безкоштовно): як його отримати, описано в інструкції вище"
+"Needs your own client ID (free): the guide above says how to get it": "Потрібен ваш власний ID клієнта (безкоштовно): як його отримати, описано в інструкції вище",
+"Subtitle sync": "Синхронізація субтитрів",
+"Subtitles %d ms later": "Субтитри на %d мс пізніше",
+"Subtitles %d ms earlier": "Субтитри на %d мс раніше",
+"Subtitles %s s later": "Субтитри на %s с пізніше",
+"Subtitles %s s earlier": "Субтитри на %s с раніше",
+"Apply to all": "Застосувати до всіх",
+"Reset": "Скинути",
+"Choose another model": "Вибрати іншу модель",
+"Skip recap": "Пропустити переказ",
+"Skip intro times from IntroDB": "Пропуск заставки за часом з IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "У серіях є Пропустити заставку, Пропустити переказ і на титрах Наступна серія — за часом, яким глядачі діляться на introdb.app. Щоб знайти серіал, IntroDB отримує його IMDb ID (знайдений за вашим ключем TMDB), сезон і серію. Ваше власне «Тут закінчується заставка» важливіше.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "На цьому пристрої мало пам'яті (%d МБ для застосунків). Dayı Player звільнив, що зміг. Допоможе менше джерел програми або коротша програма (Налаштування → Телегід)."
 }

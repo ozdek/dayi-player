@@ -13,7 +13,7 @@ import androidx.room.RoomDatabase
         MovieEntity::class, FilmGenreEntity::class, SeriesEntity::class, WatchProgressEntity::class, RecordingEntity::class,
         VodMarkEntity::class, TitlePrefEntity::class, MetaCacheEntity::class, ProfileEntity::class, KidsGroupEntity::class,
     ],
-    version = 13,
+    version = 14,
     exportSchema = true,
 )
 abstract class DayiPlayerDatabase : RoomDatabase() {

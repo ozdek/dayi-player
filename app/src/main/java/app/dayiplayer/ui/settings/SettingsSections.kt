@@ -58,8 +58,8 @@ internal enum class Section(val category: Category, val tag: String, val english
 
     PLAYER(Category.VIEWING, "section_player", "Player", Icons.Rounded.PlayCircle, "Quality", "Buffer", "Display mode"),
     AUDIO(Category.VIEWING, "section_audio", "Audio", Icons.AutoMirrored.Rounded.VolumeUp, "Preferred audio 1", "Surround", "Audio sync"),
-    SUBTITLES(Category.VIEWING, "section_subtitles", "Subtitles", Icons.Rounded.Subtitles, "Subtitle size", "Subtitle position"),
-    ARCHIVE(Category.VIEWING, "section_archive", "Rewind, films and series", Icons.Rounded.Replay, "Rewind live TV", "Catch-up", "Next episode"),
+    SUBTITLES(Category.VIEWING, "section_subtitles", "Subtitles", Icons.Rounded.Subtitles, "Subtitle size", "Subtitle sync"),
+    ARCHIVE(Category.VIEWING, "section_archive", "Rewind, films and series", Icons.Rounded.Replay, "Rewind live TV", "Catch-up", "Skip intro"),
     ADVANCED(Category.VIEWING, "section_advanced", "Advanced", Icons.Rounded.Memory, "Decoder", "Connection", "User-Agent"),
 
     PLAYLISTS(Category.CONTENT, "section_playlists", "Playlists", Icons.AutoMirrored.Rounded.PlaylistPlay, "Add playlist", "Edit", "Update now"),
