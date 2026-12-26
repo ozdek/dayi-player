@@ -1628,5 +1628,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Burada aramak için Ayarlar → API anahtarları bölümünde ücretsiz bir TMDB anahtarı ekle ya da Simkl'i bağla.",
 "The search didn't answer. Check the connection and try again.": "Arama yanıt vermedi. Bağlantıyı kontrol edip yeniden dene.",
 "Last sent: %s": "Son gönderilen: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Orada bulunamadı: %s. Sayfasında Eşleştir düğmesine basıp doğru adı seç."
+"Not found there: %s. Press Match on its page and pick the right title.": "Orada bulunamadı: %s. Sayfasında Eşleştir düğmesine basıp doğru adı seç.",
+"Match schedule": "Maç programı",
+"Refresh": "Yenile",
+"Football": "Futbol",
+"American football": "Amerikan futbolu",
+"Basketball": "Basketbol",
+"Ice hockey": "Buz hokeyi",
+"Baseball": "Beyzbol",
+"Cricket": "Kriket",
+"Motorsport": "Motor sporları",
+"Fighting": "Dövüş sporları",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Spor → Maç programı: takip ettiğin liglerin sekiz günlük maçları ve onları veren kanallar.",
+"Match a film or series by hand": "Filmi veya diziyi elle eşleştir",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Trakt ya da Simkl çevrilmiş bir adı bulamazsa sayfasında Eşleştir'e bas.",
+"Name your devices": "Cihazlarına ad ver",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Ayarlar → Eşitleme: ad vermek için cihazda OK'e bas; uygulama sürümünü de gör."
 }

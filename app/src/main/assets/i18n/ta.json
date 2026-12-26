@@ -1537,5 +1537,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "இங்கே தேட, அமைப்புகள் → API விசைகள் இல் இலவச TMDB விசையைச் சேர்க்கவும் அல்லது Simkl ஐ இணைக்கவும்.",
 "The search didn't answer. Check the connection and try again.": "தேடல் பதிலளிக்கவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
 "Last sent: %s": "கடைசியாக அனுப்பியது: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "அங்கே கிடைக்கவில்லை: %s. அதன் பக்கத்தில் “பொருத்து” ஐ அழுத்தி சரியான தலைப்பைத் தேர்ந்தெடுக்கவும்."
+"Not found there: %s. Press Match on its page and pick the right title.": "அங்கே கிடைக்கவில்லை: %s. அதன் பக்கத்தில் “பொருத்து” ஐ அழுத்தி சரியான தலைப்பைத் தேர்ந்தெடுக்கவும்.",
+"Match schedule": "போட்டி அட்டவணை",
+"Refresh": "புதுப்பி",
+"Football": "கால்பந்து",
+"American football": "அமெரிக்கக் கால்பந்து",
+"Basketball": "கூடைப்பந்து",
+"Ice hockey": "ஐஸ் ஹாக்கி",
+"Baseball": "பேஸ்பால்",
+"Cricket": "கிரிக்கெட்",
+"Motorsport": "மோட்டார் விளையாட்டு",
+"Fighting": "சண்டை விளையாட்டுகள்",
+"Tennis": "டென்னிஸ்",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "விளையாட்டு → போட்டி அட்டவணை: உங்கள் லீக்குகளின் எட்டு நாள் போட்டிகளும் அவற்றைக் காட்டும் சேனல்களும்.",
+"Match a film or series by hand": "திரைப்படம் அல்லது தொடரை நீங்களே பொருத்துங்கள்",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "மொழிபெயர்த்த பெயரை Trakt அல்லது Simkl கண்டறியாவிட்டால், அதன் பக்கத்தில் “பொருத்து” என்பதை அழுத்தவும்.",
+"Name your devices": "சாதனங்களுக்குப் பெயரிடுங்கள்",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "அமைப்புகள் → ஒத்திசைவு: பெயரிட ஒரு சாதனத்தில் OK அழுத்தி, அதன் ஆப் பதிப்பைப் பாருங்கள்."
 }

@@ -1538,5 +1538,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Để tìm ở đây, hãy thêm khóa TMDB miễn phí hoặc kết nối Simkl trong Cài đặt → Khóa API.",
 "The search didn't answer. Check the connection and try again.": "Tìm kiếm không phản hồi. Hãy kiểm tra kết nối rồi thử lại.",
 "Last sent: %s": "Gửi gần nhất: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Không tìm thấy ở đó: %s. Nhấn Ghép trên trang của nó và chọn đúng tên."
+"Not found there: %s. Press Match on its page and pick the right title.": "Không tìm thấy ở đó: %s. Nhấn Ghép trên trang của nó và chọn đúng tên.",
+"Match schedule": "Lịch thi đấu",
+"Refresh": "Làm mới",
+"Football": "Bóng đá",
+"American football": "Bóng bầu dục Mỹ",
+"Basketball": "Bóng rổ",
+"Ice hockey": "Khúc côn cầu trên băng",
+"Baseball": "Bóng chày",
+"Cricket": "Cricket",
+"Motorsport": "Đua xe",
+"Fighting": "Võ thuật đối kháng",
+"Tennis": "Quần vợt",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Thể thao → Lịch thi đấu: các trận của giải bạn theo dõi trong tám ngày và kênh phát sóng.",
+"Match a film or series by hand": "Tự ghép phim hoặc phim bộ",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Nhấn “Ghép” trên trang của phim khi Trakt hoặc Simkl không tìm thấy tên đã dịch.",
+"Name your devices": "Đặt tên cho thiết bị",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Cài đặt → Đồng bộ: nhấn OK trên một thiết bị để đặt tên và xem phiên bản ứng dụng."
 }

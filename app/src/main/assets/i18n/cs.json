@@ -1537,5 +1537,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Chcete-li zde hledat, přidejte bezplatný klíč TMDB nebo připojte Simkl v Nastavení → API klíče.",
 "The search didn't answer. Check the connection and try again.": "Hledání neodpovědělo. Zkontrolujte připojení a zkuste to znovu.",
 "Last sent: %s": "Naposledy odesláno: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Tam nenalezeno: %s. Na stránce titulu stiskněte Přiřadit a vyberte správný název."
+"Not found there: %s. Press Match on its page and pick the right title.": "Tam nenalezeno: %s. Na stránce titulu stiskněte Přiřadit a vyberte správný název.",
+"Match schedule": "Program zápasů",
+"Refresh": "Obnovit",
+"Football": "Fotbal",
+"American football": "Americký fotbal",
+"Basketball": "Basketbal",
+"Ice hockey": "Lední hokej",
+"Baseball": "Baseball",
+"Cricket": "Kriket",
+"Motorsport": "Motorsport",
+"Fighting": "Bojové sporty",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Program zápasů: zápasy vašich lig na osm dní a kanály, které je vysílají.",
+"Match a film or series by hand": "Ruční přiřazení filmu nebo seriálu",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Když Trakt nebo Simkl nenajdou přeložený název, stiskněte na jeho stránce „Přiřadit“.",
+"Name your devices": "Pojmenujte si zařízení",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavení → Synchronizace: stisknutím OK na zařízení ho pojmenujete a uvidíte verzi aplikace."
 }

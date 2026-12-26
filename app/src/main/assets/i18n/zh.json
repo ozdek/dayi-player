@@ -1542,5 +1542,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "要在此搜索，请在 设置 → API 密钥 中添加免费的 TMDB 密钥或连接 Simkl。",
 "The search didn't answer. Check the connection and try again.": "搜索没有响应。请检查网络连接后重试。",
 "Last sent: %s": "最近发送：%s",
-"Not found there: %s. Press Match on its page and pick the right title.": "在那里找不到：%s。请在其页面按“匹配”并选择正确的影片。"
+"Not found there: %s. Press Match on its page and pick the right title.": "在那里找不到：%s。请在其页面按“匹配”并选择正确的影片。",
+"Match schedule": "赛程表",
+"Refresh": "刷新",
+"Football": "足球",
+"American football": "美式橄榄球",
+"Basketball": "篮球",
+"Ice hockey": "冰球",
+"Baseball": "棒球",
+"Cricket": "板球",
+"Motorsport": "赛车",
+"Fighting": "格斗",
+"Tennis": "网球",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "体育 → 赛程表：你关注联赛八天的比赛，以及播出它们的频道。",
+"Match a film or series by hand": "手动匹配电影或剧集",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "当 Trakt 或 Simkl 找不到译名时，在其页面上按“匹配”。",
+"Name your devices": "给设备命名",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "设置 → 同步：在设备上按 OK 为它命名，并查看其应用版本。"
 }

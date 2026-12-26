@@ -1537,5 +1537,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Za pretraživanje ovdje dodajte besplatni TMDB ključ ili povežite Simkl u Postavke → API ključevi.",
 "The search didn't answer. Check the connection and try again.": "Pretraživanje nije odgovorilo. Provjerite vezu i pokušajte ponovno.",
 "Last sent: %s": "Zadnje poslano: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Tamo nije pronađeno: %s. Na stranici naslova pritisnite Poveži i odaberite pravi."
+"Not found there: %s. Press Match on its page and pick the right title.": "Tamo nije pronađeno: %s. Na stranici naslova pritisnite Poveži i odaberite pravi.",
+"Match schedule": "Raspored utakmica",
+"Refresh": "Osvježi",
+"Football": "Nogomet",
+"American football": "Američki nogomet",
+"Basketball": "Košarka",
+"Ice hockey": "Hokej na ledu",
+"Baseball": "Bejzbol",
+"Cricket": "Kriket",
+"Motorsport": "Automoto sport",
+"Fighting": "Borilački sportovi",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Raspored utakmica: osam dana utakmica vaših liga i kanali koji ih prenose.",
+"Match a film or series by hand": "Ručno povežite film ili seriju",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Pritisnite „Poveži” na njegovoj stranici kad Trakt ili Simkl ne nađu prevedeni naziv.",
+"Name your devices": "Imenujte svoje uređaje",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Postavke → Sinkronizacija: pritisnite OK na uređaju da ga imenujete i vidite verziju aplikacije."
 }

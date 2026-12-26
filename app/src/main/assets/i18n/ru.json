@@ -1545,5 +1545,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Чтобы искать здесь, добавьте бесплатный ключ TMDB или подключите Simkl: Настройки → Ключи API.",
 "The search didn't answer. Check the connection and try again.": "Поиск не ответил. Проверьте подключение и повторите попытку.",
 "Last sent: %s": "Последнее отправленное: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Там не найдено: %s. Нажмите «Сопоставить» на странице и выберите правильное название."
+"Not found there: %s. Press Match on its page and pick the right title.": "Там не найдено: %s. Нажмите «Сопоставить» на странице и выберите правильное название.",
+"Match schedule": "Расписание матчей",
+"Refresh": "Обновить",
+"Football": "Футбол",
+"American football": "Американский футбол",
+"Basketball": "Баскетбол",
+"Ice hockey": "Хоккей",
+"Baseball": "Бейсбол",
+"Cricket": "Крикет",
+"Motorsport": "Автоспорт",
+"Fighting": "Единоборства",
+"Tennis": "Теннис",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Спорт → Расписание матчей: матчи ваших лиг на восемь дней и каналы, где их показывают.",
+"Match a film or series by hand": "Сопоставьте фильм или сериал вручную",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Нажмите «Сопоставить» на его странице, если Trakt или Simkl не находят переведённое название.",
+"Name your devices": "Назовите свои устройства",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Настройки → Синхронизация: нажмите OK на устройстве, чтобы назвать его, и посмотрите версию приложения."
 }

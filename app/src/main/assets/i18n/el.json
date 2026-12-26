@@ -1538,5 +1538,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Για αναζήτηση εδώ, προσθέστε ένα δωρεάν κλειδί TMDB ή συνδέστε το Simkl στο Ρυθμίσεις → Κλειδιά API.",
 "The search didn't answer. Check the connection and try again.": "Η αναζήτηση δεν απάντησε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.",
 "Last sent: %s": "Τελευταία αποστολή: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Δεν βρέθηκε εκεί: %s. Πατήστε Αντιστοίχιση στη σελίδα του και επιλέξτε τον σωστό τίτλο."
+"Not found there: %s. Press Match on its page and pick the right title.": "Δεν βρέθηκε εκεί: %s. Πατήστε Αντιστοίχιση στη σελίδα του και επιλέξτε τον σωστό τίτλο.",
+"Match schedule": "Πρόγραμμα αγώνων",
+"Refresh": "Ανανέωση",
+"Football": "Ποδόσφαιρο",
+"American football": "Αμερικανικό ποδόσφαιρο",
+"Basketball": "Μπάσκετ",
+"Ice hockey": "Χόκεϊ επί πάγου",
+"Baseball": "Μπέιζμπολ",
+"Cricket": "Κρίκετ",
+"Motorsport": "Μηχανοκίνητος αθλητισμός",
+"Fighting": "Μαχητικά αθλήματα",
+"Tennis": "Τένις",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Αθλητικά → Πρόγραμμα αγώνων: οι αγώνες των διοργανώσεών σας για οκτώ ημέρες και τα κανάλια που τους δείχνουν.",
+"Match a film or series by hand": "Αντιστοίχιση ταινίας ή σειράς με το χέρι",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Πατήστε «Αντιστοίχιση» στη σελίδα της όταν το Trakt ή το Simkl δεν βρίσκουν ένα μεταφρασμένο όνομα.",
+"Name your devices": "Δώστε όνομα στις συσκευές σας",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Ρυθμίσεις → Συγχρονισμός: πατήστε OK σε μια συσκευή για να της δώσετε όνομα και δείτε την έκδοση της εφαρμογής."
 }

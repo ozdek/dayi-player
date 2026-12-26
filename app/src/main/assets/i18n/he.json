@@ -1538,5 +1538,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "כדי לחפש כאן, הוסיפו מפתח TMDB חינמי או חברו את Simkl דרך הגדרות ← מפתחות API.",
 "The search didn't answer. Check the connection and try again.": "החיפוש לא הגיב. בדקו את החיבור ונסו שוב.",
 "Last sent: %s": "נשלח לאחרונה: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "לא נמצא שם: %s. לחצו על „התאמה” בעמוד שלו ובחרו את השם הנכון."
+"Not found there: %s. Press Match on its page and pick the right title.": "לא נמצא שם: %s. לחצו על „התאמה” בעמוד שלו ובחרו את השם הנכון.",
+"Match schedule": "לוח משחקים",
+"Refresh": "רענון",
+"Football": "כדורגל",
+"American football": "פוטבול אמריקאי",
+"Basketball": "כדורסל",
+"Ice hockey": "הוקי קרח",
+"Baseball": "בייסבול",
+"Cricket": "קריקט",
+"Motorsport": "ספורט מוטורי",
+"Fighting": "ספורט לחימה",
+"Tennis": "טניס",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "ספורט ← לוח משחקים: שמונה ימים של משחקים בליגות שלך, והערוצים שמשדרים אותם.",
+"Match a film or series by hand": "התאמה ידנית של סרט או סדרה",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "כש-Trakt או Simkl לא מוצאים שם מתורגם, לחצו על „התאמה” בדף שלו.",
+"Name your devices": "תנו שמות למכשירים",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "הגדרות → סנכרון: לחצו OK על מכשיר כדי לתת לו שם, וראו את גרסת האפליקציה שלו."
 }

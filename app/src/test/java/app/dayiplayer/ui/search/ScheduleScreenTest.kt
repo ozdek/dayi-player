@@ -1,0 +1,197 @@
+package app.dayiplayer.ui.search
+
+import android.app.Application
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.AppGraph
+import app.dayiplayer.data.SportsEndpoints
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.Navigator
+import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.theme.DayiPlayerTheme
+import java.io.File
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
+import org.junit.After
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Sports → Match schedule, with a remote and by touch. With SETTINGS_SHOTS set to a folder it also saves pictures there. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
+class ScheduleScreenTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
+    private val server = MockWebServer()
+    private val espn = SportsEndpoints.espn
+    private val standings = SportsEndpoints.standings
+    private val nav = Navigator(Screen.Schedule)
+    private val today = LocalDate.now()
+
+    /** A game [days] from today at [hour], between two made-up sides. */
+    private fun game(id: Int, days: Int, hour: Int): String {
+        val done = days < 0
+        val at = today.plusDays(days.toLong()).atTime(hour, 0).atZone(ZoneId.systemDefault()).toInstant()
+        fun side(team: Int, where: String, score: Int) =
+            """{"homeAway":"$where","winner":${done && score > 1},"team":{"id":"$team","displayName":"Test Club $team","shortDisplayName":"Club $team"}${if (done) ""","score":{"displayValue":"$score"}""" else ""}}"""
+        val status = """{"type":{"state":"${if (done) "post" else "pre"}","shortDetail":"${if (done) "FT" else "Scheduled"}"}}"""
+        return """{"id":"$id","date":"$at","name":"Test Club v Test Club","competitions":[{"id":"$id","date":"$at","timeValid":true,"status":$status,"competitors":[${side(id % 90, "home", 2)},${side(id % 90 + 1, "away", 1)}]}]}"""
+    }
+
+    /** What the scoreboard of a league has in the month or on the day asked for. */
+    private fun scoreboard(path: String, dates: String): String {
+        val games = when {
+            "tur.1" in path -> mapOf(-1 to listOf(11), 0 to listOf(3, 13, 15), 1 to listOf(21), 3 to listOf(31, 33))
+            "nba" in path -> mapOf(0 to listOf(41), 2 to listOf(43))
+            else -> emptyMap()
+        }
+        val events = games.flatMap { (days, ids) ->
+            val date = today.plusDays(days.toLong()).format(DateTimeFormatter.BASIC_ISO_DATE)
+            if (date.startsWith(dates)) ids.mapIndexed { i, id -> game(id, days, 17 + i) } else emptyList()
+        }
+        return """{"events":[${events.joinToString(",")}]}"""
+    }
+
+    @Before
+    fun setUp() {
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                val url = request.requestUrl!!
+                return MockResponse().setBody(scoreboard(url.encodedPath, url.queryParameter("dates").orEmpty()))
+            }
+        }
+        server.start()
+        val url = server.url("/").toString().removeSuffix("/")
+        SportsEndpoints.espn = url
+        SportsEndpoints.standings = url
+        runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/tur.1", "basketball/nba"), sportsTeams = setOf("soccer/tur.1\u001F3\u001FTest Club 3")) } }
+        runBlocking { graph.settings.settings.first() }
+    }
+
+    @After
+    fun tearDown() {
+        SportsEndpoints.espn = espn
+        SportsEndpoints.standings = standings
+        server.shutdown()
+    }
+
+    private fun show(device: FormFactor) {
+        rule.setContent {
+            val mode = LocalInputModeManager.current
+            if (device == FormFactor.TV) remember { mode.requestInputMode(InputMode.Keyboard) }
+            val s by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+            DayiPlayerTheme(s) {
+                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
+                    Box(Modifier.fillMaxSize()) { ScheduleScreen() }
+                }
+            }
+        }
+        rule.waitForIdle()
+    }
+
+    private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+    private fun says(text: String) = rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+    private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
+    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000) { what() }
+    private fun press(key: Key) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
+
+    private fun shot(name: String) {
+        val folder = System.getenv("SETTINGS_SHOTS") ?: return
+        rule.waitForIdle()
+        rule.runOnUiThread {
+            val view = rule.activity.window.decorView
+            val picture = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+            view.draw(android.graphics.Canvas(picture))
+            File(folder, "$name.png").outputStream().use { picture.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    @Test
+    fun todayOpensFirstAndTheStripLeadsToTheOtherDays() {
+        show(FormFactor.TV)
+        waitFor { focused("schedule_day_0") && exists("schedule_game_13") && exists("schedule_game_41") && says(" · 4") }
+        shot("tv-schedule")
+        // To the next day, with its one game.
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter)
+        waitFor { exists("schedule_game_21") && !exists("schedule_game_13") }
+        press(Key.DirectionDown)
+        waitFor { focused("schedule_game_21") }
+        // A day without any says so.
+        rule.onNodeWithTag("schedule_day_5").performClick()
+        waitFor { exists("schedule_empty") }
+        rule.onNodeWithTag("schedule_day_-1").performClick()
+        waitFor { exists("schedule_game_11") }
+        shot("tv-schedule-yesterday")
+    }
+
+    @Test
+    fun aSportChipLeavesOnlyItsGames() {
+        show(FormFactor.TV)
+        waitFor { exists("schedule_sport_Basketball") && exists("schedule_game_41") }
+        rule.onNodeWithTag("schedule_sport_Basketball").performClick()
+        waitFor { exists("schedule_game_41") && !exists("schedule_game_13") }
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun onAPhone() {
+        show(FormFactor.PHONE)
+        waitFor { exists("schedule_game_13") && exists("schedule_game_41") }
+        shot("phone-schedule")
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun onATablet() {
+        show(FormFactor.TABLET)
+        waitFor { exists("schedule_game_13") && exists("schedule_game_41") }
+        shot("tablet-schedule")
+    }
+
+    @Test
+    fun withScoresOffItSaysSo() {
+        runBlocking { graph.settings.update { it.copy(sportsScores = false) } }
+        show(FormFactor.TV)
+        waitFor { says("Settings") }
+    }
+}

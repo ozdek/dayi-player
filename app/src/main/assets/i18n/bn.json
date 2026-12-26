@@ -1537,5 +1537,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "এখানে খুঁজতে সেটিংস → API কী-এ একটি বিনামূল্যের TMDB কী যোগ করুন বা Simkl সংযুক্ত করুন।",
 "The search didn't answer. Check the connection and try again.": "অনুসন্ধান সাড়া দেয়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
 "Last sent: %s": "সর্বশেষ পাঠানো: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "সেখানে পাওয়া যায়নি: %s। এর পাতায় “মেলান” চাপুন এবং সঠিক শিরোনাম বেছে নিন।"
+"Not found there: %s. Press Match on its page and pick the right title.": "সেখানে পাওয়া যায়নি: %s। এর পাতায় “মেলান” চাপুন এবং সঠিক শিরোনাম বেছে নিন।",
+"Match schedule": "ম্যাচের সূচি",
+"Refresh": "রিফ্রেশ",
+"Football": "ফুটবল",
+"American football": "আমেরিকান ফুটবল",
+"Basketball": "বাস্কেটবল",
+"Ice hockey": "আইস হকি",
+"Baseball": "বেসবল",
+"Cricket": "ক্রিকেট",
+"Motorsport": "মোটরস্পোর্ট",
+"Fighting": "কমব্যাট স্পোর্টস",
+"Tennis": "টেনিস",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "স্পোর্টস → ম্যাচের সূচি: আপনার লিগগুলোর আট দিনের ম্যাচ এবং যেসব চ্যানেলে দেখা যাবে।",
+"Match a film or series by hand": "হাতে করে সিনেমা বা সিরিজ মেলান",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "অনূদিত নাম Trakt বা Simkl খুঁজে না পেলে তার পাতায় “মেলান” চাপুন।",
+"Name your devices": "আপনার ডিভাইসের নাম দিন",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "সেটিংস → সিঙ্ক: নাম দিতে কোনো ডিভাইসে OK চাপুন, আর তার অ্যাপ সংস্করণ দেখুন।"
 }

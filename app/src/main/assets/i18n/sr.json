@@ -1538,5 +1538,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "За претрагу овде додајте бесплатан TMDB кључ или повежите Simkl у Подешавања → API кључеви.",
 "The search didn't answer. Check the connection and try again.": "Претрага није одговорила. Проверите везу и покушајте поново.",
 "Last sent: %s": "Последње послато: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Тамо није пронађено: %s. На страници наслова притисните Повежи и изаберите прави."
+"Not found there: %s. Press Match on its page and pick the right title.": "Тамо није пронађено: %s. На страници наслова притисните Повежи и изаберите прави.",
+"Match schedule": "Распоред утакмица",
+"Refresh": "Освежи",
+"Football": "Фудбал",
+"American football": "Амерички фудбал",
+"Basketball": "Кошарка",
+"Ice hockey": "Хокеј на леду",
+"Baseball": "Бејзбол",
+"Cricket": "Крикет",
+"Motorsport": "Мотоспорт",
+"Fighting": "Борилачки спортови",
+"Tennis": "Тенис",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Спорт → Распоред утакмица: осам дана утакмица ваших лига и канали који их преносе.",
+"Match a film or series by hand": "Ручно повежите филм или серију",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Кад Trakt или Simkl не нађу преведен назив, притисните „Повежи“ на његовој страници.",
+"Name your devices": "Именујте своје уређаје",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Подешавања → Синхронизација: притисните OK на уређају да га именујете и видите верзију апликације."
 }

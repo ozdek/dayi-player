@@ -1532,5 +1532,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Pentru a căuta aici, adaugă o cheie TMDB gratuită sau conectează Simkl în Setări → Chei API.",
 "The search didn't answer. Check the connection and try again.": "Căutarea nu a răspuns. Verifică conexiunea și încearcă din nou.",
 "Last sent: %s": "Ultima trimitere: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Nu a fost găsit acolo: %s. Apasă Asociază pe pagina lui și alege titlul corect."
+"Not found there: %s. Press Match on its page and pick the right title.": "Nu a fost găsit acolo: %s. Apasă Asociază pe pagina lui și alege titlul corect.",
+"Match schedule": "Programul meciurilor",
+"Refresh": "Reîmprospătare",
+"Football": "Fotbal",
+"American football": "Fotbal american",
+"Basketball": "Baschet",
+"Ice hockey": "Hochei pe gheață",
+"Baseball": "Baseball",
+"Cricket": "Cricket",
+"Motorsport": "Sporturi cu motor",
+"Fighting": "Sporturi de contact",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Programul meciurilor: meciurile din ligile dvs. pentru opt zile și canalele care le transmit.",
+"Match a film or series by hand": "Asociază manual un film sau un serial",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Apasă „Asociază” pe pagina lui când Trakt sau Simkl nu găsesc un nume tradus.",
+"Name your devices": "Dă nume dispozitivelor",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Setări → Sincronizare: apasă OK pe un dispozitiv ca să-i dai un nume și vezi versiunea aplicației."
 }

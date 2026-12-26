@@ -1534,5 +1534,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "För att söka här, lägg till en gratis TMDB-nyckel eller anslut Simkl i Inställningar → API-nycklar.",
 "The search didn't answer. Check the connection and try again.": "Sökningen svarade inte. Kontrollera anslutningen och försök igen.",
 "Last sent: %s": "Senast skickat: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Hittades inte där: %s. Tryck på Matcha på dess sida och välj rätt titel."
+"Not found there: %s. Press Match on its page and pick the right title.": "Hittades inte där: %s. Tryck på Matcha på dess sida och välj rätt titel.",
+"Match schedule": "Matchschema",
+"Refresh": "Uppdatera",
+"Football": "Fotboll",
+"American football": "Amerikansk fotboll",
+"Basketball": "Basket",
+"Ice hockey": "Ishockey",
+"Baseball": "Baseboll",
+"Cricket": "Cricket",
+"Motorsport": "Motorsport",
+"Fighting": "Kampsport",
+"Tennis": "Tennis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Matchschema: åtta dagars matcher i dina ligor och kanalerna som visar dem.",
+"Match a film or series by hand": "Matcha en film eller serie för hand",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Tryck på Matcha på sidan när Trakt eller Simkl inte hittar ett översatt namn.",
+"Name your devices": "Namnge dina enheter",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Inställningar → Synkronisering: tryck OK på en enhet för att namnge den och se dess appversion."
 }

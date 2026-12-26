@@ -1,0 +1,149 @@
+package app.dayiplayer.ui.search
+
+import android.content.Context
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.AppGraph
+import app.dayiplayer.core.sports.GameState
+import app.dayiplayer.data.BoardGame
+import app.dayiplayer.data.db.ChannelEntity
+import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.player.Choice
+import app.dayiplayer.ui.player.ChoiceDialog
+import app.dayiplayer.ui.t
+import app.dayiplayer.ui.tf
+import kotlinx.coroutines.launch
+
+/** What a screen of games has open, and the scores it was asked to show. */
+internal class GameActionsState {
+    /** A game's channels: each with why, the pick remembered for the game or (the switch) its team. */
+    var choosing by mutableStateOf<BoardGame?>(null)
+    var forTeam by mutableStateOf(false)
+    var menu by mutableStateOf<BoardGame?>(null)
+    /** Spoiler-free: the games whose score the viewer asked to see (this visit only). */
+    var revealed by mutableStateOf(emptySet<String>())
+    /** A game's page (hold OK → Game details). */
+    var detailsFor by mutableStateOf<BoardGame?>(null)
+}
+
+/**
+ * OK and held OK on a game, the same on the Sports screen and the schedule page. [play] a channel, [toast] a line,
+ * [changed]: a pick or a follow was saved, [refocus]: a dialog closed and the focus goes back to its game.
+ */
+internal class GameActions(
+    val state: GameActionsState,
+    val graph: AppGraph,
+    val context: Context,
+    val play: (ChannelEntity) -> Unit,
+    val toast: (String) -> Unit,
+    val changed: () -> Unit,
+    val refocus: () -> Unit,
+) {
+    fun hidden(g: BoardGame) = scoreHidden(g, graph.settings.latest.sportsHideScores, state.revealed)
+
+    /**
+     * OK: a game on now (or starting within 10 minutes) plays, a later one gets a reminder, a finished one shows its
+     * hidden score (spoiler-free), else nothing.
+     */
+    fun open(g: BoardGame) {
+        val game = g.game
+        if (game.state == GameState.POST) {
+            if (hidden(g)) state.revealed = state.revealed + game.id
+            return
+        }
+        val best = g.channels.firstOrNull()
+        when {
+            best == null -> toast(noChannelText(g) ?: t("None of your channels lists this game yet"))
+            // A tournament's start is only a date: no reminder at midnight in New York, its channels play.
+            // The viewer's pick plays at once.
+            game.state == GameState.LIVE || game.allDay || game.startMs - System.currentTimeMillis() <= 10 * 60_000L ->
+                if (best.why == app.dayiplayer.data.Why.PICKED || g.channels.size == 1) play(best.channel) else { state.forTeam = false; state.choosing = g }
+            else -> graph.appScope.launch { toast(toggleReminder(context, graph, best.channel, gameName(g), game.startMs, "${game.league}|${game.id}")) }
+        }
+    }
+}
+
+/** Sets or cancels the reminder, and says which. */
+internal suspend fun toggleReminder(context: Context, graph: AppGraph, channel: ChannelEntity, title: String, startMs: Long, game: String?): String {
+    val set = app.dayiplayer.data.Reminders.toggle(context, graph.settings, channel, title, startMs, game)
+    return if (set) tf("Reminder set for %s", app.dayiplayer.ui.guide.dayLabel(startMs, System.currentTimeMillis()) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(startMs))) else t("Reminder cancelled")
+}
+
+/** The channel choice, the hold menu (show a hidden score, follow teams, the game's page, record) and the game's page. */
+@Composable
+internal fun GameDialogs(actions: GameActions, current: ChannelEntity?, hidden: (BoardGame) -> Boolean) {
+    val state = actions.state
+    val graph = actions.graph
+    val context = actions.context
+    val nav = LocalNavigator.current
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
+    val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
+    fun closeChoice() {
+        state.choosing = null
+        actions.refocus()
+    }
+    fun closeMenu() {
+        state.menu = null
+        actions.refocus()
+    }
+    state.choosing?.let { g ->
+        // "Always use TSN 1 for the Canadiens": the followed side's, else the home side's.
+        val team = sides(g).filter { it.id != null }.let { s -> s.firstOrNull { it.id in g.followed } ?: g.game.home?.takeIf { it.id != null } }
+        ChoiceDialog(
+            t("Choose a channel"),
+            g.channels.map { c ->
+                Choice(channelLabel(c), c.channel.stableKey == current?.stableKey, detail = whyText(c)) {
+                    closeChoice()
+                    val teamId = team?.id?.takeIf { state.forTeam }
+                    graph.appScope.launch { graph.scores.rememberPick(g.game, teamId, c.channel); actions.changed() }
+                    actions.play(c.channel)
+                }
+            },
+            toggle = team?.let { side -> app.dayiplayer.ui.player.ToggleChoice(tf("Always use it for %s", side.name), state.forTeam) { state.forTeam = it } },
+            tag = "sports_channels", onDismiss = ::closeChoice,
+        )
+        BackHandler { closeChoice() }
+    }
+    state.menu?.let { g ->
+        ChoiceDialog(
+            gameName(g),
+            (if (hidden(g)) listOf(Choice(t("Show score"), false) { closeMenu(); state.revealed = state.revealed + g.game.id }) else emptyList()) +
+            sides(g).filter { it.id != null }.map { side ->
+                Choice(if (side.id in g.followed) tf("Unfollow %s", side.name) else tf("Follow %s", side.name), false) {
+                    closeMenu()
+                    graph.appScope.launch {
+                        actions.toast(if (graph.scores.toggleFollow(g.game, side)) tf("Following %s", side.name) else tf("No longer following %s", side.name))
+                        actions.changed()
+                    }
+                }
+            } + Choice(t("Game details"), false) { state.menu = null; state.detailsFor = g } +
+                // A remembered pick plays at once on OK: here it can be changed (or another channel tried).
+                (if (g.channels.size > 1) listOf(Choice(t("Choose a channel"), false) { state.menu = null; state.forTeam = false; state.choosing = g }) else emptyList()) +
+                // The best channel, from kick-off to its usual end (Settings → Recording's late minutes on top).
+                (if (g.channels.isNotEmpty() && app.dayiplayer.data.record.SportsRecordings.recordable(g.game) && settings.recordingAllowed && !kids) listOf(
+                    Choice(t("Record this game"), false) {
+                        closeMenu()
+                        graph.appScope.launch {
+                            val until = app.dayiplayer.data.record.SportsRecordings.record(context, g)
+                            actions.toast(until?.let { tf("Recording until %s", app.dayiplayer.ui.guide.dayLabel(it, System.currentTimeMillis()) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(it))) } ?: t("Recording failed"))
+                        }
+                    },
+                ) else emptyList()) +
+                // An imd-tv idea: the game beside what's playing, in multi-view.
+                (g.channels.firstOrNull()?.takeIf { g.game.state != GameState.POST }?.let { best ->
+                    listOf(Choice(t("Watch in multi-view"), false) { closeMenu(); graph.multiViewExtra.value = best.channel; nav.push(Screen.MultiView) })
+                } ?: emptyList()),
+            tag = "sports_game_menu", onDismiss = ::closeMenu,
+        )
+        BackHandler { closeMenu() }
+    }
+    state.detailsFor?.let { g ->
+        GameDetailsDialog(g, hidden(g)) { state.detailsFor = null; closeMenu() }
+        BackHandler { state.detailsFor = null; closeMenu() }
+    }
+}

@@ -3,9 +3,10 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.83.1 — 2026-12-26
 
 ### Added
+- **Match schedule.** Sports has a new page with every game of the leagues you follow, from yesterday to six days ahead: each day shows how many games it has, a game shows the channels that have it, and OK and held OK work as they do on the Sports screen (watch, set a reminder, record, follow a team). Filter by sport, and open the standings from the same page. TV, phone and tablet.
 - **Name your synced devices.** In Settings > Sync, press OK on a device in the list and give it a name, such as "Living room TV". You can do it from any of your devices, and all of them show the new name.
 - **See each device's version.** The same list shows which version of Dayı Player each device has. If you use your own sync server, it needs no new setup for this.
 - **Match a film or series by hand.** When a film has a translated or unusual name, its details can be missing and Trakt or Simkl may not know it. Press **Match** on its page, on TV, phone or tablet, and pick the right title. The search uses your TMDB key or your Simkl connection. "Automatic" undoes it, and the choice goes along with backup and sync.

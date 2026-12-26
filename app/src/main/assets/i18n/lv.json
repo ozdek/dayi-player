@@ -1536,5 +1536,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Lai meklētu šeit, pievienojiet bezmaksas TMDB atslēgu vai savienojiet Simkl: Iestatījumi → API atslēgas.",
 "The search didn't answer. Check the connection and try again.": "Meklēšana neatbildēja. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
 "Last sent: %s": "Pēdējais nosūtītais: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Tur nav atrasts: %s. Tā lapā nospiediet “Saistīt” un izvēlieties pareizo nosaukumu."
+"Not found there: %s. Press Match on its page and pick the right title.": "Tur nav atrasts: %s. Tā lapā nospiediet “Saistīt” un izvēlieties pareizo nosaukumu.",
+"Match schedule": "Spēļu kalendārs",
+"Refresh": "Atsvaidzināt",
+"Football": "Futbols",
+"American football": "Amerikāņu futbols",
+"Basketball": "Basketbols",
+"Ice hockey": "Hokejs",
+"Baseball": "Beisbols",
+"Cricket": "Krikets",
+"Motorsport": "Autosports",
+"Fighting": "Cīņas sports",
+"Tennis": "Teniss",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sports → Spēļu kalendārs: jūsu līgu spēles astoņām dienām un kanāli, kas tās rāda.",
+"Match a film or series by hand": "Filmas vai seriāla saistīšana ar roku",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Ja Trakt vai Simkl neatrod tulkotu nosaukumu, tā lapā nospiediet “Saistīt”.",
+"Name your devices": "Nosauciet savas ierīces",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Iestatījumi → Sinhronizācija: nospiediet OK uz ierīces, lai to nosauktu, un apskatiet lietotnes versiju."
 }

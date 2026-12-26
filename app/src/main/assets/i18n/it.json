@@ -1539,5 +1539,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Per cercare qui, aggiungi una chiave TMDB gratuita o collega Simkl in Impostazioni → Chiavi API.",
 "The search didn't answer. Check the connection and try again.": "La ricerca non ha risposto. Controlla la connessione e riprova.",
 "Last sent: %s": "Ultimo invio: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Non trovato lì: %s. Premi Abbina nella sua pagina e scegli il titolo giusto."
+"Not found there: %s. Press Match on its page and pick the right title.": "Non trovato lì: %s. Premi Abbina nella sua pagina e scegli il titolo giusto.",
+"Match schedule": "Calendario partite",
+"Refresh": "Aggiorna",
+"Football": "Calcio",
+"American football": "Football americano",
+"Basketball": "Basket",
+"Ice hockey": "Hockey su ghiaccio",
+"Baseball": "Baseball",
+"Cricket": "Cricket",
+"Motorsport": "Motori",
+"Fighting": "Sport da combattimento",
+"Tennis": "Tennis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Calendario partite: otto giorni di partite dei tuoi campionati e i canali che le trasmettono.",
+"Match a film or series by hand": "Abbina a mano un film o una serie",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Premi «Abbina» nella sua pagina quando Trakt o Simkl non trovano un titolo tradotto.",
+"Name your devices": "Dai un nome ai dispositivi",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Impostazioni → Sincronizza: premi OK su un dispositivo per dargli un nome e vedere la versione dell’app."
 }

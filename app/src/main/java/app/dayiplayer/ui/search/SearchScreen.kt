@@ -37,6 +37,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.Leaderboard
 import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Event
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -141,14 +142,8 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     val liveOnlyChip = remember { FocusRequester() }
     // "Choose a channel": each row's label and channel, for a game in the guide or on the board alike.
     var choosing by remember { mutableStateOf<List<Pair<String, ChannelEntity>>?>(null) }
-    // A board game's channels: each with why, the pick remembered for the game or (the switch) its team.
-    var choosingGame by remember { mutableStateOf<BoardGame?>(null) }
-    var forTeam by remember { mutableStateOf(false) }
-    var menu by remember { mutableStateOf<BoardGame?>(null) }
-    // Spoiler-free: the games whose score the viewer asked to see (this visit only).
-    var revealed by remember { mutableStateOf(emptySet<String>()) }
-    // A game's page (hold OK → Game details).
-    var detailsFor by remember { mutableStateOf<BoardGame?>(null) }
+    // A board game's channels, its hold menu, its page and hidden scores (shared with the schedule page).
+    val gameState = remember { GameActionsState() }
     // Sports → Standings: the tables of the picked and followed leagues.
     var standings by remember { mutableStateOf(false) }
     val standingsButton = remember { FocusRequester() }
@@ -340,29 +335,19 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         scope.launch { focusSoon(card ?: body) }
     }
 
-    fun closeGameChoice() {
-        choosingGame = null
-        val card = opener[0]
-        scope.launch { focusSoon(card ?: body) }
-    }
-
-    fun closeMenu() {
-        menu = null
-        val card = opener[0]
-        scope.launch { focusSoon(card ?: body) }
-    }
-
     // Later programmes and games: a press sets (or cancels) a reminder instead of switching now.
     fun remindOf(channel: ChannelEntity, title: String, startMs: Long, game: String? = null) {
-        graph.appScope.launch {
-            val set = app.dayiplayer.data.Reminders.toggle(context, graph.settings, channel, title, startMs, game)
-            toast = if (set) tf("Reminder set for %s", app.dayiplayer.ui.guide.dayLabel(startMs, System.currentTimeMillis()) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(startMs))) else t("Reminder cancelled")
-        }
+        graph.appScope.launch { toast = toggleReminder(context, graph, channel, title, startMs, game) }
     }
 
     fun remind(hit: ProgrammeHit) = remindOf(hit.channel, hit.programme.title, hit.programme.startMs)
 
-    fun hidden(g: BoardGame) = scoreHidden(g, searchSettings.sportsHideScores, revealed)
+    fun hidden(g: BoardGame) = scoreHidden(g, searchSettings.sportsHideScores, gameState.revealed)
+
+    val gameActions = GameActions(
+        gameState, graph, context, ::play, { toast = it }, { reload++ },
+        refocus = { val card = opener[0]; scope.launch { focusSoon(card ?: body) } },
+    )
 
     // A sports notification was tapped: its game on top, with its details, once the board has it.
     LaunchedEffect(board, SportsMode.pendingGame) {
@@ -370,33 +355,17 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         val b = board ?: return@LaunchedEffect
         if (!sports) return@LaunchedEffect
         SportsMode.pendingGame = null
-        (b.mine + b.leagues.flatMap { it.second }).firstOrNull { "${it.game.league}|${it.game.id}" == key }?.let { focusedGame = it; detailsFor = it }
+        (b.mine + b.leagues.flatMap { it.second }).firstOrNull { "${it.game.league}|${it.game.id}" == key }?.let { focusedGame = it; gameState.detailsFor = it }
     }
 
-    // OK on a card: a game on now (or starting within 10 minutes) plays, a later one gets a reminder, a finished one
-    // shows its hidden score (spoiler-free), else nothing.
     fun openGame(g: BoardGame) {
         opener[0] = focusedCard[0]
-        val game = g.game
-        if (game.state == GameState.POST) {
-            if (hidden(g)) revealed = revealed + game.id
-            return
-        }
-        val best = g.channels.firstOrNull()
-        when {
-            best == null -> toast = noChannelText(g) ?: t("None of your channels lists this game yet")
-            // A tournament's start is only a date: no reminder at midnight in New York, its channels play.
-            // The viewer's pick plays at once.
-            game.state == GameState.LIVE || game.allDay || game.startMs - System.currentTimeMillis() <= 10 * 60_000L ->
-                if (best.why == app.dayiplayer.data.Why.PICKED || g.channels.size == 1) play(best.channel) else { forTeam = false; choosingGame = g }
-            else -> remindOf(best.channel, gameName(g), game.startMs, "${game.league}|${game.id}")
-        }
+        gameActions.open(g)
     }
 
-    // Hold OK: show a hidden score, the game's page, follow or unfollow its teams (races, tournaments and fight cards have none).
     fun holdGame(g: BoardGame) {
         opener[0] = focusedCard[0]
-        menu = g
+        gameState.menu = g
     }
 
     val standingsLeagues = remember(menuSettings) { app.dayiplayer.data.SportsScores.standingsLeagues(menuSettings, java.util.Locale.getDefault().country) }
@@ -490,6 +459,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
                 Modifier.focusRequester(liveOnlyChip), tag = "sports_live_only", icon = androidx.compose.material.icons.Icons.Rounded.LiveTv,
             )
             if (withBoard && standingsLeagues.isNotEmpty()) StandingsButton(Modifier.fillMaxWidth())
+            if (withBoard) LeagueRow(t("Match schedule"), null, false, "sports_schedule_open", androidx.compose.material.icons.Icons.Rounded.Event) { nav.push(Screen.Schedule) }
             if (withBoard) LeagueRow(t("My teams page"), null, false, "sports_my_teams_open", androidx.compose.material.icons.Icons.Rounded.Groups) { nav.push(Screen.MyTeams) }
             if (withBoard || sportsMode) LeagueRow(
                 if (sportsMode) t("Leave Sports Mode") else t("Sports Mode"), null, false, "sports_mode_toggle", androidx.compose.material.icons.Icons.Rounded.SportsSoccer,
@@ -564,7 +534,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         Modifier.fillMaxSize().pageBackground({ videoRect.takeIf { current != null } }).imePadding().testTag(if (sports) "sports_screen" else if (radar) "radar_screen" else "search_screen")
             .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) moved = true; false }
             // While a dialog is open, the cards behind it can't take the focus.
-            .focusProperties { onEnter = { if (choosing != null || choosingGame != null || menu != null || upcoming != null || standings) cancelFocusChange() } }.focusGroup(),
+            .focusProperties { onEnter = { if (choosing != null || gameState.choosing != null || gameState.menu != null || upcoming != null || standings) cancelFocusChange() } }.focusGroup(),
     ) {
     if (phone && current != null) {
         VideoSlot(app.dayiplayer.data.DisplayMode.FIT, 100, Modifier.fillMaxWidth().heightIn(max = 280.dp).aspectRatio(16f / 9f).testTag("search_video"), onBounds = { videoRect = it })
@@ -683,6 +653,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
                     t("Live events only") + ": " + (if (liveOnly) t("On") else t("Off")), liveOnly, "sports_live_only", Modifier.focusRequester(liveOnlyChip),
                 ) { graph.appScope.launch { graph.settings.update { it.copy(sportsLiveOnly = !it.sportsLiveOnly) } } }
                 if (withBoard && standingsLeagues.isNotEmpty()) StandingsButton()
+                if (withBoard) app.dayiplayer.ui.components.ActionButton(t("Match schedule"), { nav.push(Screen.Schedule) }, tag = "sports_schedule_open", icon = androidx.compose.material.icons.Icons.Rounded.Event)
                 if (withBoard) app.dayiplayer.ui.components.ActionButton(t("My teams page"), { nav.push(Screen.MyTeams) }, tag = "sports_my_teams_open", icon = androidx.compose.material.icons.Icons.Rounded.Groups)
                 if (sportsMode) app.dayiplayer.ui.components.ActionButton(t("Live TV"), { leagueFilter = LIVE_TV }, tag = "sports_mode_live_tv", icon = androidx.compose.material.icons.Icons.Rounded.LiveTv)
                 if (withBoard || sportsMode) app.dayiplayer.ui.components.ActionButton(
@@ -896,66 +867,12 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
         )
         BackHandler { closeChoice() }
     }
-    choosingGame?.let { g ->
-        // "Always use TSN 1 for the Canadiens": the followed side's, else the home side's.
-        val team = sides(g).filter { it.id != null }.let { s -> s.firstOrNull { it.id in g.followed } ?: g.game.home?.takeIf { it.id != null } }
-        ChoiceDialog(
-            t("Choose a channel"),
-            g.channels.map { c ->
-                Choice(channelLabel(c), c.channel.stableKey == current?.stableKey, detail = whyText(c)) {
-                    closeGameChoice()
-                    val teamId = team?.id?.takeIf { forTeam }
-                    graph.appScope.launch { graph.scores.rememberPick(g.game, teamId, c.channel); reload++ }
-                    play(c.channel)
-                }
-            },
-            toggle = team?.let { side -> app.dayiplayer.ui.player.ToggleChoice(tf("Always use it for %s", side.name), forTeam) { forTeam = it } },
-            tag = "sports_channels", onDismiss = ::closeGameChoice,
-        )
-        BackHandler { closeGameChoice() }
-    }
-    menu?.let { g ->
-        ChoiceDialog(
-            gameName(g),
-            (if (hidden(g)) listOf(Choice(t("Show score"), false) { closeMenu(); revealed = revealed + g.game.id }) else emptyList()) +
-            sides(g).filter { it.id != null }.map { side ->
-                Choice(if (side.id in g.followed) tf("Unfollow %s", side.name) else tf("Follow %s", side.name), false) {
-                    closeMenu()
-                    graph.appScope.launch {
-                        toast = if (graph.scores.toggleFollow(g.game, side)) tf("Following %s", side.name) else tf("No longer following %s", side.name)
-                        reload++
-                    }
-                }
-            } + Choice(t("Game details"), false) { menu = null; detailsFor = g } +
-                // A remembered pick plays at once on OK: here it can be changed (or another channel tried).
-                (if (g.channels.size > 1) listOf(Choice(t("Choose a channel"), false) { menu = null; forTeam = false; choosingGame = g }) else emptyList()) +
-                // The best channel, from kick-off to its usual end (Settings → Recording's late minutes on top).
-                (if (g.channels.isNotEmpty() && app.dayiplayer.data.record.SportsRecordings.recordable(g.game) && searchSettings.recordingAllowed && !kids) listOf(
-                    Choice(t("Record this game"), false) {
-                        closeMenu()
-                        graph.appScope.launch {
-                            val until = app.dayiplayer.data.record.SportsRecordings.record(context, g)
-                            toast = until?.let { tf("Recording until %s", app.dayiplayer.ui.guide.dayLabel(it, System.currentTimeMillis()) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(it))) } ?: t("Recording failed")
-                        }
-                    },
-                ) else emptyList()) +
-                // An imd-tv idea: the game beside what's playing, in multi-view.
-                (g.channels.firstOrNull()?.takeIf { g.game.state != GameState.POST }?.let { best ->
-                    listOf(Choice(t("Watch in multi-view"), false) { closeMenu(); graph.multiViewExtra.value = best.channel; nav.push(app.dayiplayer.ui.Screen.MultiView) })
-                } ?: emptyList()),
-            tag = "sports_game_menu", onDismiss = ::closeMenu,
-        )
-        BackHandler { closeMenu() }
-    }
     upcoming?.let { hit ->
         fun close() { upcoming = null; scope.launch { focusSoon(radarBody) } }
         app.dayiplayer.ui.guide.UpcomingChoices(hit.channel, hit.programme, onClose = ::close, onMessage = { toast = it }) { close(); play(hit.channel) }
         BackHandler { close() }
     }
-    detailsFor?.let { g ->
-        GameDetailsDialog(g, hidden(g)) { detailsFor = null; closeMenu() }
-        BackHandler { detailsFor = null; closeMenu() }
-    }
+    GameDialogs(gameActions, current, ::hidden)
     }
 }
 

@@ -1538,5 +1538,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Voeg om hier te zoeken een gratis TMDB-sleutel toe of verbind Simkl via Instellingen → API-sleutels.",
 "The search didn't answer. Check the connection and try again.": "De zoekopdracht gaf geen antwoord. Controleer de verbinding en probeer het opnieuw.",
 "Last sent: %s": "Laatst verzonden: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Daar niet gevonden: %s. Druk op Koppelen op de pagina ervan en kies de juiste titel."
+"Not found there: %s. Press Match on its page and pick the right title.": "Daar niet gevonden: %s. Druk op Koppelen op de pagina ervan en kies de juiste titel.",
+"Match schedule": "Wedstrijdschema",
+"Refresh": "Vernieuwen",
+"Football": "Voetbal",
+"American football": "American football",
+"Basketball": "Basketbal",
+"Ice hockey": "IJshockey",
+"Baseball": "Honkbal",
+"Cricket": "Cricket",
+"Motorsport": "Motorsport",
+"Fighting": "Vechtsport",
+"Tennis": "Tennis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Wedstrijdschema: acht dagen wedstrijden van jouw competities en de zenders die ze uitzenden.",
+"Match a film or series by hand": "Film of serie met de hand koppelen",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Druk op de pagina op ‘Koppelen’ als Trakt of Simkl een vertaalde naam niet vindt.",
+"Name your devices": "Geef je apparaten een naam",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Instellingen → Synchroniseren: druk op OK op een apparaat om het een naam te geven, en bekijk de appversie."
 }

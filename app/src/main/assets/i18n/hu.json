@@ -1538,5 +1538,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Ha itt keresnél, adj meg egy ingyenes TMDB-kulcsot, vagy csatlakoztasd a Simklt itt: Beállítások → API-kulcsok.",
 "The search didn't answer. Check the connection and try again.": "A keresés nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra.",
 "Last sent: %s": "Utoljára elküldve: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Ott nem található: %s. Nyomd meg a(z) Párosítás gombot az oldalán, és válaszd ki a helyes címet."
+"Not found there: %s. Press Match on its page and pick the right title.": "Ott nem található: %s. Nyomd meg a(z) Párosítás gombot az oldalán, és válaszd ki a helyes címet.",
+"Match schedule": "Meccsnaptár",
+"Refresh": "Frissítés",
+"Football": "Labdarúgás",
+"American football": "Amerikai futball",
+"Basketball": "Kosárlabda",
+"Ice hockey": "Jégkorong",
+"Baseball": "Baseball",
+"Cricket": "Krikett",
+"Motorsport": "Motorsport",
+"Fighting": "Küzdősportok",
+"Tennis": "Tenisz",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Meccsnaptár: ligáid meccsei nyolc napra, és a csatornák, amelyek adják őket.",
+"Match a film or series by hand": "Film vagy sorozat kézi párosítása",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Ha a Trakt vagy a Simkl nem talál egy lefordított címet, nyomja meg az oldalán a „Párosítás” gombot.",
+"Name your devices": "Nevezze el eszközeit",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Beállítások → Szinkronizálás: nyomjon OK-t egy eszközön az elnevezéséhez, és lássa az alkalmazás verzióját."
 }

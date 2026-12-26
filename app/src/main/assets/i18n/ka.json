@@ -1538,5 +1538,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "აქ მოსაძებნად დაამატეთ უფასო TMDB გასაღები ან დააკავშირეთ Simkl: პარამეტრები → API გასაღებები.",
 "The search didn't answer. Check the connection and try again.": "ძიებამ არ უპასუხა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.",
 "Last sent: %s": "ბოლოს გაგზავნილი: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "იქ ვერ მოიძებნა: %s. მის გვერდზე დააჭირეთ „დაკავშირება“ და აირჩიეთ სწორი სახელი."
+"Not found there: %s. Press Match on its page and pick the right title.": "იქ ვერ მოიძებნა: %s. მის გვერდზე დააჭირეთ „დაკავშირება“ და აირჩიეთ სწორი სახელი.",
+"Match schedule": "მატჩების განრიგი",
+"Refresh": "განახლება",
+"Football": "ფეხბურთი",
+"American football": "ამერიკული ფეხბურთი",
+"Basketball": "კალათბურთი",
+"Ice hockey": "ყინულის ჰოკეი",
+"Baseball": "ბეისბოლი",
+"Cricket": "კრიკეტი",
+"Motorsport": "მოტოსპორტი",
+"Fighting": "საბრძოლო სპორტი",
+"Tennis": "ჩოგბურთი",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "სპორტი → მატჩების განრიგი: თქვენი ლიგების რვა დღის მატჩები და არხები, რომლებიც მათ აჩვენებენ.",
+"Match a film or series by hand": "ფილმის ან სერიალის ხელით დაკავშირება",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "როცა Trakt ან Simkl ნათარგმნ სახელს ვერ პოულობს, მის გვერდზე დააჭირეთ „დაკავშირებას“.",
+"Name your devices": "დაარქვით სახელი მოწყობილობებს",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "პარამეტრები → სინქრონიზაცია: სახელის დასარქმევად დააჭირეთ OK-ს მოწყობილობაზე და ნახეთ აპის ვერსია."
 }

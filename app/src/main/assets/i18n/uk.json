@@ -1538,5 +1538,21 @@
 "To search here, add a free TMDB key or connect Simkl in Settings → API keys.": "Щоб шукати тут, додайте безкоштовний ключ TMDB або підключіть Simkl: Налаштування → Ключі API.",
 "The search didn't answer. Check the connection and try again.": "Пошук не відповів. Перевірте з'єднання та спробуйте ще раз.",
 "Last sent: %s": "Останнє надіслане: %s",
-"Not found there: %s. Press Match on its page and pick the right title.": "Там не знайдено: %s. Натисніть «Зіставити» на сторінці та виберіть правильну назву."
+"Not found there: %s. Press Match on its page and pick the right title.": "Там не знайдено: %s. Натисніть «Зіставити» на сторінці та виберіть правильну назву.",
+"Match schedule": "Розклад матчів",
+"Refresh": "Оновити",
+"Football": "Футбол",
+"American football": "Американський футбол",
+"Basketball": "Баскетбол",
+"Ice hockey": "Хокей",
+"Baseball": "Бейсбол",
+"Cricket": "Крикет",
+"Motorsport": "Автоспорт",
+"Fighting": "Єдиноборства",
+"Tennis": "Теніс",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Спорт → Розклад матчів: матчі ваших ліг на вісім днів і канали, що їх показують.",
+"Match a film or series by hand": "Зіставте фільм або серіал вручну",
+"Press Match on its page when Trakt or Simkl don't find a translated name.": "Натисніть «Зіставити» на його сторінці, якщо Trakt чи Simkl не знаходять перекладену назву.",
+"Name your devices": "Назвіть свої пристрої",
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Налаштування → Синхронізація: натисніть OK на пристрої, щоб назвати його, і перегляньте версію застосунку."
 }
