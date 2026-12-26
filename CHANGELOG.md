@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.83.3 — 2026-12-26
+
 ### Added
 - **A new Sports section, all on one page.** Games, My teams and Standings are now three tabs of one page: pick a sport at the top, a day below it, and see that day's games league by league, with your teams' games first. The channel you are watching stays in a small picture that never gets in the remote's way. TV, phone and tablet.
 - **A page for every game.** Instead of a window full of text, a game opens on its own page: the score, buttons to watch, record or set a reminder, and tabs for the summary, statistics, line-ups and standings.
@@ -15,9 +17,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Sources finds more copies of a channel.** Endings such as "(Raw)", "Full HD", "Ultra HD", "Backup", "Yedek" and "VIP" no longer hide the same channel in your other playlists. "+1" channels stay separate.
 
 ### Fixed
-- **Sports and the match schedule load faster.** Games now appear league by league as they arrive, instead of all together once the slowest league has answered. A game shows at once and its channels follow.
+- **Sports loads faster.** Games now appear league by league as they arrive, instead of all together once the slowest league has answered. A game shows at once and its channels follow.
 - **Moving around Sports with the small player open.** The remote no longer jumps between the small player and the left side: the arrows go through the sports, tabs, days and games only.
-- **Formula 1 and other sports between seasons.** A sport you follow no longer disappears from the match schedule when it has nothing these days: it stays in the list with its next event and date.
+- **Formula 1 and other sports between seasons.** A sport you follow no longer disappears from Sports when it has nothing these days: it stays in the list with its next event and date.
 
 ## 0.9.83.2 — 2026-12-26
 
