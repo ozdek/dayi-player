@@ -240,7 +240,9 @@ class ReadmeScreenshots {
         Remote.ok() // Follow Arsenal
         rule.waitUntil(10_000) { !rule.onAllNodesWithTagExists("sports_game_menu") }
         rule.onNodeWithTag("schedule_game_9001").requestFocusOnNode()
-        Thread.sleep(4_000) // the "Following" note leaves
+        // The test's clock stands still while the thread sleeps: move it on, so the "Following" note leaves and the page scrolls to the game.
+        rule.mainClock.advanceTimeBy(4_000)
+        rule.waitForIdle()
         shot("18-sports")
 
         // The game's page, and the league's table.
