@@ -24,6 +24,8 @@ internal class SyncSetup {
     /** Settings a device keeps to itself that an older version put there, and sections a newer one did: passed on untouched. */
     val foreignSettings = TreeMap<String, JSONObject>()
     val foreign = TreeMap<String, Any>()
+    /** Own group members (their keys) an older version wrote, without the playlist: it is taken to be the group's. */
+    val guessed = HashSet<String>()
     /** The profile whose rows were in the usual tables; [NOBODY] without profiles. */
     var active = NOBODY
 
@@ -56,6 +58,7 @@ internal class SyncSetup {
         for ((t, s) in columns) c.columns[t] = s.toMutableSet()
         c.foreignSettings.putAll(foreignSettings)
         c.foreign.putAll(foreign)
+        c.guessed.addAll(guessed)
         c.active = active
     }
 
@@ -69,6 +72,14 @@ internal class SyncSetup {
     fun tidy() {
         fun ids(t: String) = rows[t]?.values?.mapTo(HashSet()) { it.getLong("id") }.orEmpty()
         val playlists = ids("playlist")
+        // An own group outlives the playlist it was made in while it holds other playlists' channels.
+        rows["custom_group"]?.let { groups ->
+            for ((k, g) in groups.entries.filter { it.value.getLong("playlistId") !in playlists }) {
+                val home = rows["custom_group_member"]?.values?.filter { it.getLong("groupId") == g.getLong("id") }
+                    ?.map { it.getLong("playlistId") }?.filter { it in playlists }?.minOrNull() ?: continue
+                groups[k] = JSONObject(g.toString()).put("playlistId", home)
+            }
+        }
         val groups = ids("custom_group")
         val profiles = ids("profile")
         for (t in rows.keys) rows.getValue(t).values.removeAll { r ->
@@ -165,7 +176,7 @@ internal class SyncSetup {
             "playlist" to listOf("id"), "epg_source" to listOf("id"), "custom_group" to listOf("id"), "profile" to listOf("id"),
             "favorite" to listOf(OWNER, "playlistId", "stableKey"), "history" to listOf(OWNER, "playlistId", "stableKey"),
             "watch_progress" to listOf(OWNER, "playlistId", "itemKey"), "vod_mark" to listOf(OWNER, "playlistId", "itemKey", "kind"),
-            "group_pref" to listOf("playlistId", "name"), "custom_group_member" to listOf("groupId", "stableKey"),
+            "group_pref" to listOf("playlistId", "name"), "custom_group_member" to listOf("groupId", "playlistId", "stableKey"),
             "title_pref" to listOf("playlistId", "titleKey"), CHANNELS to listOf("playlistId", "stableKey"),
         )
 
@@ -192,6 +203,7 @@ internal class SyncSetup {
                 val columns = out.columns.getOrPut(table) { sortedSetOf() }
                 val r = JSONObject()
                 for (c in row.keys()) {
+                    if (c == Backup.GUESSED) continue
                     if (table != "profile" || c != "data") columns += c
                     if (!row.isNull(c)) r.put(c, row.get(c))
                 }
@@ -213,9 +225,10 @@ internal class SyncSetup {
                 }
                 if (owner != null) r.put(OWNER, owner)
                 if (!empty(table, r)) out.table(table)[key(table, r)] = r
+                if (row.has(Backup.GUESSED)) out.guessed += key(table, r)
             }
 
-            for (table in TABLES) if (table !in OWN) t.optJSONArray(table).objects().forEach { add(table, it) }
+            for (table in TABLES) if (table !in OWN) (if (table == "custom_group_member") Backup.groupMembers(t) else t.optJSONArray(table)).objects().forEach { add(table, it) }
             for (table in OWN) {
                 t.optJSONArray(table).objects().forEach { add(table, it, out.active) }
                 for (p in profiles) if (!p.isNull("data")) {
@@ -280,17 +293,19 @@ internal class SyncIds(private val maps: Map<Kind, Map<Long, Long>>) {
     fun entry(setting: String, e: String): String = when (setting) {
         "locked_channels" -> leading(e, ":")
         "locked_groups" -> leading(e, if (e.takeWhile(Char::isDigit).let { e.startsWith("$it#") }) "#" else "|")
+        "locked_playlists" -> changed(e, Kind.PLAYLIST)
         "locked_profiles" -> changed(e, Kind.PROFILE)
         "channel_display_modes" -> e.indexOf('=').let { if (it < 0) e else e.substring(0, it + 1) + leading(e.substring(it + 1), ":") }
         "reminders" -> field(e, "\u001F", 1)
         "series_recordings" -> field(e, "\u001F", 0)
         "guide_offsets" -> guideRef(e)
+        "sports_picks" -> field(e, "\u001F", 2)
         SyncSetup.PROGRAMMES -> field(e, "\u001E", 2)
         else -> e
     }
 
     fun setting(name: String, v: JSONObject): JSONObject =
-        if (name == "active_playlist") JSONObject().put("t", "l").put("v", playlist(v.getLong("v"))) else v
+        if (name == "active_playlist" || name == "sports_playlist") JSONObject().put("t", "l").put("v", playlist(v.getLong("v"))) else v
 
     fun reversed() = SyncIds(maps.mapValues { (_, m) -> m.entries.associate { (a, b) -> b to a } })
 

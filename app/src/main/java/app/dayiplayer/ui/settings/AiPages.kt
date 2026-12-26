@@ -27,7 +27,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
+import androidx.compose.ui.text.input.KeyboardType
+import app.dayiplayer.AppGraph
+import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.Tracker
 import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.organise.TextInputDialog
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.ActionButton
@@ -121,6 +126,11 @@ internal fun AiSection() {
                 { scope.launch { graph.settings.update { it.copy(aiChangesSettings = !it.aiChangesSettings) } } },
                 tag = "setting_ai_changes", caption = t("Each change shows Undo. Off: it only says where a setting is."),
             )
+            ToggleRow(
+                t("Show Ask Dayı Player"), settings.menu.assistant,
+                { scope.launch { graph.settings.update { it.copy(menu = it.menu.copy(assistant = !it.menu.assistant)) } } },
+                tag = "setting_assistant_shown", caption = t("Off hides its buttons in the side menu, the options, Search and the phone's bar. Your key stays."),
+            )
             NavRow(t("Talk to Dayı Player now"), { scope.launch { save(); nav.push(Screen.Assistant) } }, tag = "setting_ai_open")
             Caption(t("What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayı Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups."))
         }
@@ -183,6 +193,8 @@ internal fun ApiKeysSection() {
     var results by remember { mutableStateOf<Map<app.dayiplayer.data.MetaRepository.Service, app.dayiplayer.data.MetaRepository.KeyCheck>>(emptyMap()) }
     var checking by remember { mutableStateOf(false) }
     var guide by remember { mutableStateOf(false) }
+    var connecting by remember { mutableStateOf<Tracker?>(null) }
+    var ownId by remember { mutableStateOf<Tracker?>(null) }
     SectionColumn {
         Caption(t("Optional. With your own free keys, Movies & Series add IMDb and Rotten Tomatoes ratings, cast, Top 10 today, Because you watched and subtitles from the internet. Without keys, Dayı Player shows what your provider sends."))
         NavRow(if (guide) t("Hide the guide") else t("How to get the keys"), { guide = !guide }, tag = "apikeys_guide")
@@ -192,6 +204,8 @@ internal fun ApiKeysSection() {
             app.dayiplayer.ui.components.PhonePanel(app.dayiplayer.data.PhoneLink.Form.KEYS, { f ->
                 fun given(name: String) = f[name]?.trim()?.ifEmpty { null }
                 graph.settings.update { it.copy(tmdbKey = given("tmdb") ?: it.tmdbKey, omdbKey = given("omdb") ?: it.omdbKey, openSubtitlesKey = given("opensubtitles") ?: it.openSubtitlesKey, aiKey = given("ai") ?: it.aiKey) }
+                given("trakt_id")?.let { setClientId(graph, Tracker.TRAKT, it) }
+                given("simkl_id")?.let { setClientId(graph, Tracker.SIMKL, it) }
                 checking = true
                 results = app.dayiplayer.data.MetaRepository.Service.entries.associateWith { graph.meta.check(it) }
                 checking = false
@@ -233,7 +247,46 @@ internal fun ApiKeysSection() {
             }
         }, primary = true, tag = "apikeys_check")
         Caption(t("This product uses the TMDB API but is not endorsed or certified by TMDB."))
+        TrackerRows(settings, onConnect = { if (it.clientId(settings) == null) ownId = it else connecting = it }, onOwnId = { ownId = it })
     }
+    connecting?.let { TrackerConnectDialog(it) { connecting = null } }
+    ownId?.let { tracker ->
+        TextInputDialog(tf("Your own %s client ID", tracker.label), if (tracker.hasBuiltInId) t("Client ID (empty: Dayı Player's own)") else t("Client ID"), tracker.ownClientId(settings).orEmpty(), onSave = { typed ->
+            ownId = null
+            val id = typed.trim().ifEmpty { null }
+            scope.launch {
+                setClientId(graph, tracker, id)
+                // Entered to connect: go on to the code.
+                if (id != null && tracker.account(graph.settings.settings.first()) == null) connecting = tracker
+            }
+        }, onCancel = { ownId = null }, tag = "tracker_client_id_dialog", keyboardType = KeyboardType.Text, clearable = true)
+    }
+}
+
+/** A client ID of the viewer's own for [tracker] (null: none). A sign-in belongs to the client ID that made it, so another ID means connecting again. */
+private suspend fun setClientId(graph: AppGraph, tracker: Tracker, id: String?) {
+    if (id == tracker.ownClientId(graph.settings.settings.first())) return
+    graph.trackers.disconnect(tracker)
+    graph.settings.update { tracker.withClientId(it, id) }
+}
+
+/** Trakt and Simkl, under their own heading: connect with a code, the account connected, disconnect, and a client ID of the viewer's own. */
+@Composable
+private fun TrackerRows(settings: AppSettings, onConnect: (Tracker) -> Unit, onOwnId: (Tracker) -> Unit) {
+    val graph = LocalGraph.current
+    fun who(tracker: Tracker) = tracker.account(settings)?.user?.let { tf("Connected as %s", it) } ?: t("Connected")
+    fun disconnect(tracker: Tracker) { graph.appScope.launch { graph.trackers.disconnect(tracker) } }
+    fun state(tracker: Tracker) = if (tracker.clientId(settings) == null) t("Needs your own client ID (free): the guide above says how to get it") else t("Not connected")
+    fun own(tracker: Tracker) = tracker.ownClientId(settings)?.let { tf("Your own: %s", it.take(10) + "…") } ?: if (tracker.hasBuiltInId) t("Off: Dayı Player's own is used") else t("None")
+    Heading(t("Trakt and Simkl"))
+    Caption(t("Connect an account: the films and episodes you play here are marked watched there, its watchlist shows in Movies & Series, and what you watched elsewhere shows as watched. Nothing is sent before you connect."))
+    if (Tracker.TRAKT.account(settings) == null) NavRow(t("Connect Trakt"), { onConnect(Tracker.TRAKT) }, tag = "setting_trakt", caption = state(Tracker.TRAKT))
+    else NavRow(t("Disconnect Trakt"), { disconnect(Tracker.TRAKT) }, tag = "setting_trakt_disconnect", caption = who(Tracker.TRAKT))
+    NavRow(t("Use my own Trakt client ID"), { onOwnId(Tracker.TRAKT) }, tag = "setting_trakt_client_id", caption = own(Tracker.TRAKT))
+    if (Tracker.SIMKL.account(settings) == null) NavRow(t("Connect Simkl"), { onConnect(Tracker.SIMKL) }, tag = "setting_simkl", caption = state(Tracker.SIMKL))
+    else NavRow(t("Disconnect Simkl"), { disconnect(Tracker.SIMKL) }, tag = "setting_simkl_disconnect", caption = who(Tracker.SIMKL))
+    NavRow(t("Use my own Simkl client ID"), { onOwnId(Tracker.SIMKL) }, tag = "setting_simkl_client_id", caption = own(Tracker.SIMKL))
+    Caption(t("Dayı Player uses Trakt but is not endorsed or certified by Trakt."))
 }
 
 /** How to get each key, step by step (also in docs/API_KEYS.md). */
@@ -253,6 +306,17 @@ private fun ApiKeysGuide() {
         Text(t("1. Create a free account on opensubtitles.com."), style = step)
         Text(t("2. Open opensubtitles.com/consumers, add a consumer (any name) and copy its API key into OpenSubtitles here."), style = step)
         Text(t("3. A free key allows a few subtitle downloads a day."), style = step)
+        // Only where the viewer needs a client ID of their own to connect.
+        if (!Tracker.TRAKT.hasBuiltInId) {
+            Text("Trakt", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+            Text(tf("1. Create a free account on %s and open %s.", "trakt.tv", "developer.trakt.tv/apps"), style = step)
+            Text(tf("2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.", t("Use my own Trakt client ID")), style = step)
+        }
+        if (!Tracker.SIMKL.hasBuiltInId) {
+            Text("Simkl", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+            Text(tf("1. Create a free account on %s and open %s.", "simkl.com", "simkl.com/settings/developer/new"), style = step)
+            Text(tf("2. Create an app and copy its Client ID into \"%s\" here. The client secret isn't needed.", t("Use my own Simkl client ID")) + " " + tf("The app's type: %s.", "TV, devices & command line"), style = step)
+        }
         Caption(t("To look titles up, Dayı Player sends their names to these services. Your playlist, logins and viewing history stay on this device."))
     }
 }

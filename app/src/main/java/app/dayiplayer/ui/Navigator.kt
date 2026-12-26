@@ -27,6 +27,8 @@ sealed interface Screen {
     data object Radio : Screen
     /** GitHub #77: what just started and what starts soon. */
     data object Radar : Screen
+    /** Sports → My teams page: each followed team's record, table and games. */
+    data object MyTeams : Screen
     data object Settings : Screen
     data class ManageChannels(val playlistId: Long, val category: app.dayiplayer.data.Category, val reorder: Boolean) : Screen
     data class ManageGroups(val playlistId: Long) : Screen

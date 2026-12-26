@@ -55,6 +55,8 @@ class AppGraph(context: Context) {
     val multiViewExtra = kotlinx.coroutines.flow.MutableStateFlow<app.dayiplayer.data.db.ChannelEntity?>(null)
     /** Ask Dayi Player → "show these together": the channels for multi-view's tiles, in order (taken once). */
     val multiViewChannels = kotlinx.coroutines.flow.MutableStateFlow<List<app.dayiplayer.data.db.ChannelEntity>>(emptyList())
+    /** A screen asked for from outside the interface (a sports notification tapped while Dayi Player is open). */
+    val openScreen = kotlinx.coroutines.flow.MutableSharedFlow<app.dayiplayer.ui.Screen>(extraBufferCapacity = 4)
     val longBack = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     /** "Ask Dayi Player": the AI assistant with the viewer's own key (Settings → AI assistant). */
@@ -73,6 +75,11 @@ class AppGraph(context: Context) {
     val meta: app.dayiplayer.data.MetaRepository by lazy {
         val version = runCatching { appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName }.getOrNull() ?: "1"
         app.dayiplayer.data.MetaRepository(db, http, settings, "$APP_PLAIN_NAME v$version")
+    }
+
+    /** Trakt and Simkl, only once the viewer connects an account (Settings → API keys). */
+    val trackers: app.dayiplayer.data.Trackers by lazy {
+        app.dayiplayer.data.Trackers(http, settings, java.io.File(appContext.noBackupFilesDir, "trackers"), BuildConfig.VERSION_NAME)
     }
 
     /** Scores and fixtures from ESPN, only once the viewer turns them on (Settings → Sports). */
@@ -133,10 +140,10 @@ class AppGraph(context: Context) {
         )
     }
 
-    private fun openLocal(uri: String): InputStream =
-        if (uri.startsWith("content://")) {
-            requireNotNull(appContext.contentResolver.openInputStream(Uri.parse(uri))) { "Cannot open $uri" }
-        } else {
-            File(uri.removePrefix("file://")).inputStream()
-        }
+    private fun openLocal(uri: String): InputStream = when {
+        // The demo playlist ships with the app, so it also opens on a device it was synced or restored to.
+        uri.startsWith(PlaylistRepository.ASSET_PREFIX) -> appContext.assets.open(uri.removePrefix(PlaylistRepository.ASSET_PREFIX))
+        uri.startsWith("content://") -> requireNotNull(appContext.contentResolver.openInputStream(Uri.parse(uri))) { "Cannot open $uri" }
+        else -> File(uri.removePrefix("file://")).inputStream()
+    }
 }

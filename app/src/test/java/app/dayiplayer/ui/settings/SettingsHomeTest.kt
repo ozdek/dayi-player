@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -195,6 +196,32 @@ class SettingsHomeTest {
         shot("tv-search")
     }
 
+    /** The network folder's rows come with its switch; each is typed in a dialog, and the password never shows. */
+    @Test
+    fun theNetworkFolderIsSetWithARemote() {
+        show(language = "tr")
+        rule.runOnUiThread { SettingsPlace.open(Section.RECORDING, "setting_nas") }
+        waitFor { focused("setting_nas") }
+        assertTrue(!exists("setting_nas_host"))
+        press(Key.DirectionCenter)
+        waitFor { settings.nas.nasEnabled && exists("setting_nas_host") }
+        press(Key.DirectionDown, 6)
+        assertTrue(focused("setting_nas_test"))
+        press(Key.DirectionCenter)
+        rule.onNodeWithText("Önce sunucuyu ve paylaşılan klasörü ayarlayın.").assertExists()
+        press(Key.DirectionUp)
+        assertTrue(focused("setting_nas_password"))
+        press(Key.DirectionCenter)
+        waitFor { exists("setting_nas_dialog") }
+        shot("tv-network-folder-behind")
+        rule.onNodeWithText("İptal").performClick()
+        waitFor { focused("setting_nas_password") }
+        runBlocking { graph.settings.update { it.copy(nas = it.nas.copy(nasHost = "nas.local", nasShare = "Kayıtlar", nasFolder = "TV", nasUser = "viewer", nasPass = "hidden-1")) } }
+        rule.waitForIdle()
+        assertTrue(rule.onAllNodes(androidx.compose.ui.test.hasText("hidden-1", substring = true)).fetchSemanticsNodes().isEmpty())
+        shot("tv-network-folder")
+    }
+
     /** A cloud backup's code shows while the server has it; another device's is typed in a dialog, and asked about first. */
     @Test
     fun aCloudBackupShowsItsCodeAndTakesAnother() {
@@ -309,4 +336,34 @@ class SettingsHomeTest {
         assertTrue(!exists("settings_help"))
         shot("wide-subtitles")
     }
+
+    /** Trakt and Simkl sit at the end of the API keys page. Without a client ID, connecting asks for the viewer's own first. */
+    private fun trackerRows(device: FormFactor, name: String) {
+        show(device, "tr")
+        rule.runOnUiThread { SettingsPlace.open(Section.API_KEYS) }
+        waitFor { exists("apikeys_guide") }
+        rule.onNodeWithTag("setting_simkl_client_id").performScrollTo().assertIsDisplayed()
+        rule.waitForIdle()
+        shot("$name-trackers")
+        // Trakt needs the viewer's client ID first; Simkl has Dayı Player's, so its dialog comes only from its own row.
+        listOf("trakt" to "setting_trakt", "simkl" to "setting_simkl_client_id").forEach { (tracker, row) ->
+            rule.onNodeWithTag(row).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            waitFor { exists("tracker_client_id_dialog") }
+            shot("$name-$tracker-client-id")
+            back()
+            waitFor { !exists("tracker_client_id_dialog") }
+            assertTrue("connected rows only once connected", !exists("setting_${tracker}_disconnect"))
+        }
+    }
+
+    @Test
+    fun trackersOnATv() = trackerRows(FormFactor.TV, "tv")
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun trackersOnAPhone() = trackerRows(FormFactor.PHONE, "phone")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1200dp-port-xhdpi")
+    fun trackersOnATablet() = trackerRows(FormFactor.TABLET, "tablet")
 }

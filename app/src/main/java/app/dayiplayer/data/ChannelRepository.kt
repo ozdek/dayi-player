@@ -151,7 +151,11 @@ class ChannelRepository(
 
     fun allGroups(playlistId: Long): Flow<List<GroupRow>> = db.channels().allGroups(playlistId).distinctUntilChanged()
 
-    fun customGroups(playlistId: Long): Flow<List<CustomGroupEntity>> = db.organise().customGroups(playlistId)
+    /** Every group the viewer made, whatever playlist its channels are of. */
+    fun customGroups(): Flow<List<CustomGroupEntity>> = db.organise().customGroups()
+
+    /** Those [playlistId]'s list shows ([app.dayiplayer.data.db.OrganiseDao.customGroupsIn]). */
+    fun customGroupsIn(playlistId: Long): Flow<List<CustomGroupEntity>> = db.organise().customGroupsIn(playlistId)
 
     @OptIn(ExperimentalCoroutinesApi::class)
     fun page(playlistId: Long, category: Category, includeHidden: Boolean = false): Flow<PagingData<ChannelEntity>> =
@@ -223,6 +227,10 @@ class ChannelRepository(
     suspend fun setHidden(playlistId: Long, keys: Collection<String>, hidden: Boolean) =
         chunkedIn(keys.toList()) { db.channels().setHidden(playlistId, it, hidden); emptyList<Unit>() }
 
+    suspend fun setHidden(channels: Collection<ChannelEntity>, hidden: Boolean) {
+        for ((playlistId, list) in channels.groupBy { it.playlistId }) setHidden(playlistId, list.map { it.stableKey }, hidden)
+    }
+
     suspend fun showAllChannels(playlistId: Long) = db.channels().showAll(playlistId)
 
     suspend fun setGroupHidden(playlistId: Long, group: String, hidden: Boolean) {
@@ -286,21 +294,26 @@ class ChannelRepository(
         other?.name
     }
 
-    /**
-     * "Reorder channels" inside [category]: [orderedKeys] is the new order of that list. Favorites
-     * and custom groups store their own positions; groups and All share the channels' manual order.
-     */
     /** Global favorites in the viewer's order, across playlists (playlist id, channel key); the rest follow as before. */
     suspend fun reorderGlobalFavorites(ordered: List<Pair<Long, String>>) = db.withTransaction {
         db.favorites().clearGlobalPositions()
         ordered.forEachIndexed { i, (playlistId, key) -> db.favorites().setGlobalPosition(playlistId, key, i) }
     }
 
+    /** The viewer's own group in a new order (playlist id, channel key). */
+    suspend fun reorderCustomGroup(groupId: Long, ordered: List<Pair<Long, String>>) = db.withTransaction {
+        ordered.forEachIndexed { i, (playlistId, key) -> db.organise().setMemberPosition(groupId, playlistId, key, i) }
+    }
+
+    /**
+     * "Reorder channels" inside [category]: [orderedKeys] is the new order of that list. Favorites
+     * store their own positions; groups and All share the channels' manual order.
+     */
     suspend fun reorder(playlistId: Long, category: Category, orderedKeys: List<String>) = db.withTransaction {
         when (category) {
             Category.Favorites -> orderedKeys.forEachIndexed { i, k -> db.favorites().setPosition(playlistId, k, i) }
-            is Category.Custom -> orderedKeys.forEachIndexed { i, k -> db.organise().setMemberPosition(category.id, k, i) }
-            Category.Recent, Category.AllFavorites, Category.AllChannels, Category.AllRecent, Category.CatchUp -> Unit
+            // Lists across playlists: [reorderGlobalFavorites] and [reorderCustomGroup].
+            is Category.Custom, Category.Recent, Category.AllFavorites, Category.AllChannels, Category.AllRecent, Category.CatchUp -> Unit
             Category.All, is Category.Group -> {
                 // Reuse the list's current sort keys so channels outside this list keep their places.
                 val current = db.channels().listRaw(ChannelQuery.select(playlistId, category, ChannelSort.MANUAL, includeHidden = true))
@@ -314,7 +327,7 @@ class ChannelRepository(
 
     suspend fun createCustomGroup(playlistId: Long, name: String): Long? {
         val clean = name.trim().takeIf { it.isNotEmpty() } ?: return null
-        val next = db.organise().customGroups(playlistId).first().size
+        val next = db.organise().customGroups().first().size
         return db.organise().insertCustomGroup(CustomGroupEntity(playlistId = playlistId, name = clean, position = next))
     }
 
@@ -328,15 +341,15 @@ class ChannelRepository(
         db.organise().deleteCustomGroup(groupId)
     }
 
-    suspend fun addToCustomGroup(groupId: Long, keys: List<String>) {
+    suspend fun addToCustomGroup(groupId: Long, playlistId: Long, keys: List<String>) {
         var pos = db.organise().lastMemberPosition(groupId)
-        db.organise().addMembers(keys.map { CustomGroupMemberEntity(groupId, it, ++pos) })
+        db.organise().addMembers(keys.map { CustomGroupMemberEntity(groupId, playlistId, it, ++pos) })
     }
 
-    suspend fun removeFromCustomGroup(groupId: Long, keys: List<String>) =
-        chunkedIn(keys) { db.organise().removeMembers(groupId, it); emptyList<Unit>() }
+    suspend fun removeFromCustomGroup(groupId: Long, playlistId: Long, keys: List<String>) =
+        chunkedIn(keys) { db.organise().removeMembers(groupId, playlistId, it); emptyList<Unit>() }
 
-    suspend fun customGroupKeys(groupId: Long): Set<String> = db.organise().memberKeys(groupId).toSet()
+    suspend fun customGroupMembers(groupId: Long): List<CustomGroupMemberEntity> = db.organise().members(groupId)
 
     /** Guide link chosen by hand; null goes back to automatic matching at the next guide update. */
     /** Assign guide → No guide: the channel shows no guide and is never matched again (imd-tv idea, 0.7.4). */

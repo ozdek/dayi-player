@@ -120,7 +120,7 @@ internal class SportsFinder(private val db: DayiPlayerDatabase, private val cloc
         val TITLE_LIKE = listOf(
             " v ", " v. ", " vs ", " vs. ", " @ ", " at ", " x ", " - ", " – ", " / ",
             "nfl", "nba", "nhl", "mlb", "ufc", "f1", "formula 1", "motogp", "darts", "premier league", "laliga", "la liga",
-            "serie a", "bundesliga", "ligue 1", "champions league", "ipl",
+            "serie a", "bundesliga", "ligue 1", "champions league", "ipl", "euroleague", "euroliga", "liga endesa",
         )
     }
 }

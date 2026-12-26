@@ -34,4 +34,5 @@ Needs JDK 17 and Android SDK 36.
 - Everything works with only D-pad, OK and Back, also with an empty list. Keep it light: TV sticks are slow.
 - Never put channels, playlists, server addresses or logins in code, tests or screenshots.
 - **CHANGELOG.md:** write for viewers, under `## Unreleased`. The release notes are the section named after the version, so keep the `## <version> — <date>` form. A release also raises `versionCode` and `versionName` in `app/build.gradle.kts`.
+- **"What's new" window:** a few lines for the version in `app/src/main/assets/whats_new.json`, keyed by the exact `versionName` (no entry: no window), with translations like any other text.
 - More on testing and pull requests: `CONTRIBUTING.md`.

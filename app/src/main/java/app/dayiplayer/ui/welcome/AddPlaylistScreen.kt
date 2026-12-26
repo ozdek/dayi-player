@@ -58,7 +58,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
+import app.dayiplayer.data.Parental
+import app.dayiplayer.ui.components.PinDialog
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.stalker.StalkerUrls
 import app.dayiplayer.data.stalker.StalkerBox
@@ -91,6 +94,20 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+
+    // Editing a locked playlist shows its address and login: the PIN comes first.
+    if (editId != null) {
+        val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+        val unlocked by graph.player.unlocked.collectAsStateWithLifecycle()
+        if (!unlocked && Parental.playlistLocked(settings, editId)) {
+            PinDialog(
+                t("This playlist is locked. Enter the PIN"),
+                onPin = { pin -> Parental.matches(settings, pin).also { if (it) graph.player.unlock() } },
+                onCancel = { nav.back() },
+            )
+            return
+        }
+    }
 
     var name by remember { mutableStateOf("") }
     var url by remember { mutableStateOf("") }

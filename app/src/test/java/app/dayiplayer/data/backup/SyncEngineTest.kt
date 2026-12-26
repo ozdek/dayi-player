@@ -193,6 +193,79 @@ class SyncEngineTest {
             assertEquals(listOf("a"), keys(it, "favorite")); assertEquals(listOf("a"), keys(it, "custom_group_member"))
         }
     }
+
+    private fun members(json: String?) = rows(json, "custom_group_member").map { it.getLong("playlistId") to it.getString("stableKey") }.sortedBy { it.toString() }
+
+    @Test
+    fun aGroupOfTwoPlaylistsFollowsThemWhenTheDevicesNumberThemDifferently() = runBlocking {
+        val p = Pair2()
+        p.phone.edit { add("playlist", one({ playlist(2, "http://phone") }, "playlist")) }
+        p.tv.edit {
+            add("playlist", one({ playlist(2, "http://tv") }, "playlist"))
+            add("custom_group", row("id" to 4, "playlistId" to 1, "name" to "Mix", "position" to 0))
+            add("custom_group_member", row("groupId" to 4, "playlistId" to 1, "stableKey" to "a", "position" to 0))
+            add("custom_group_member", row("groupId" to 4, "playlistId" to 2, "stableKey" to "a", "position" to 1))
+            getJSONObject("settings").put("locked_playlists", JSONObject().put("t", "ss").put("v", JSONArray(listOf("2"))))
+        }
+        p.settle()
+        p.both { json ->
+            val urls = rows(json, "playlist").associate { it.getLong("id") to it.getString("url") }
+            assertEquals(setOf("http://p/1" to "a", "http://tv" to "a"), members(json).map { urls[it.first] to it.second }.toSet())
+            assertEquals("the lock stays on its playlist", listOf("http://tv"), list(setting(json, "locked_playlists")).map { urls[it.toLong()] })
+        }
+    }
+
+    /** A device on an older version sends a group's channels without their playlist: the group's own is only a guess. */
+    @Test
+    fun anOlderDeviceDoesNotMoveAGroupsChannelsToAnotherPlaylist() = runBlocking {
+        val p = Pair2 {
+            playlist(2)
+            table("custom_group") += row("id" to 4, "playlistId" to 1, "name" to "Mix", "position" to 0)
+            table("custom_group_member") += row("groupId" to 4, "playlistId" to 1, "stableKey" to "a", "position" to 0)
+            table("custom_group_member") += row("groupId" to 4, "playlistId" to 2, "stableKey" to "b", "position" to 1)
+        }
+        p.store.json = JSONObject(p.store.json!!).apply { rowsOf("custom_group_member").forEach { it.remove("playlistId") }; add("favorite", one({ favourite("c") }, "favorite")) }.toString()
+        p.settle()
+        assertEquals(listOf(1L to "a", 2L to "b"), members(p.tv.json))
+        assertEquals(listOf(1L to "a", 2L to "b"), members(p.store.json))
+        assertEquals(listOf("c"), keys(p.tv.json, "favorite"))
+    }
+
+    /** Its update gave every channel of a group the group's own playlist; the others know better. */
+    @Test
+    fun aDeviceUpdatedLaterTakesAGroupsPlaylistsFromTheOthers() = runBlocking {
+        fun group(second: Long) = setup {
+            playlist(2)
+            table("custom_group") += row("id" to 4, "playlistId" to 1, "name" to "Mix", "position" to 0)
+            table("custom_group_member") += row("groupId" to 4, "playlistId" to 1, "stableKey" to "a", "position" to 0)
+            table("custom_group_member") += row("groupId" to 4, "playlistId" to second, "stableKey" to "b", "position" to 1)
+        }.json()
+        val store = Store(group(2)); val phone = Device(group(1)); val bases = Bases()
+        val before = JSONObject(phone.json).apply { rowsOf("custom_group_member").forEach { it.remove("playlistId") } }.toString()
+        bases.map["test"] = JSONObject().put("ids", JSONObject()).put("local", before).put("remote", store.json).toString()
+        val engine = SyncEngine(phone, bases)
+        assertEquals(SyncResult.RECEIVED, engine.sync(store, onFailure = { throw it }))
+        assertEquals(listOf(1L to "a", 2L to "b"), members(phone.json))
+        assertEquals(SyncResult.IN_SYNC, engine.sync(store, onFailure = { throw it }))
+        assertEquals(listOf(1L to "a", 2L to "b"), members(store.json))
+    }
+
+    /** A playlist removed on one device: a group that also holds another playlist's channels stays with those. */
+    @Test
+    fun aMixedGroupOutlivesThePlaylistItWasMadeIn() = runBlocking {
+        val p = Pair2 {
+            playlist(2)
+            table("custom_group") += row("id" to 4, "playlistId" to 2, "name" to "Mix", "position" to 0)
+            table("custom_group_member") += row("groupId" to 4, "playlistId" to 1, "stableKey" to "a", "position" to 0)
+            table("custom_group_member") += row("groupId" to 4, "playlistId" to 2, "stableKey" to "b", "position" to 1)
+        }
+        p.tv.edit {
+            removeRows("playlist") { it.getLong("id") == 2L }; removeRows("custom_group_member") { it.getLong("playlistId") == 2L }
+            rowsOf("custom_group").single().put("playlistId", 1)
+        }
+        p.settle()
+        p.both { assertEquals(listOf("Mix"), keys(it, "custom_group", "name")); assertEquals(listOf(1L to "a"), members(it)) }
+    }
     private fun JSONObject.rowsOf(t: String) = getJSONObject("tables").getJSONArray(t).let { a -> (0 until a.length()).map { a.getJSONObject(it) } }
 
     /** The provider doesn't list the hidden channel here right now: that is not "shown again". */

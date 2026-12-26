@@ -3,16 +3,42 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
+## 0.9.83 — 2026-12-26
+
+### Before you update
+- **You sync several devices? Update all of them.** An older version doesn't know groups with channels of several playlists, and can remove some of their channels.
+- **You use your own sync server?** Set it up once more (Settings > Sync > Set up your own server) so that it knows one-time codes. What is on it stays.
 
 ### Added
 - **Add a device with a one-time code.** Settings > Sync now makes a short code (and a QR code) for a new device. It works once, for 10 minutes, so you no longer have to show or type your long permanent code. The permanent code is still there if you want it.
 - **See which devices sync.** Settings > Sync lists your devices with the time each last synced. You can remove one: it stops syncing and keeps what it has. A new device shows up in the list by itself while you wait.
 - **Change the code** if somebody else got to see it or a device is lost. Your other devices then stop syncing until you add them again.
-- If you use your own sync server, set it up once more (Settings > Sync > Set up your own server) so that it knows one-time codes. What is on it stays.
 - **Subtitles out of step with the sound?** "Subtitle sync" shifts them earlier or later, in live TV, films and series, on TV, phone and tablet. It is in the Subtitles list while something plays, can be put on a remote button, and is remembered for each channel, film and series. A starting value for everything is in Settings > Viewing > Subtitles.
 - **Skip intro, Skip recap and Next episode at the credits** for well-known series, with times from IntroDB (introdb.app). Off by default: turn it on in Settings > Viewing > Rewind, films and series. It needs a TMDB key. An intro you marked yourself always comes first.
 - The **Sources** card of the player options can be hidden and moved like the others: Settings > System > Remote control > Option cards.
+- **Recordings on a network folder.** Finished recordings can go to a shared folder on your network (SMB: a NAS, a router's drive or a computer) and play from there, so they don't fill the device. Turn it on in Settings > Content > Recording and downloads > Network folder, and check it with **Test**. A recording leaves the device only once its copy is checked, and Recordings says where each one is. Downloaded films and episodes stay on the device.
+- **Trakt and Simkl**: connect your account with a code (*Settings → API keys → Trakt and Simkl*). Films and episodes you watch are marked watched there, what you watched elsewhere is ticked here, and your watchlist is a row in Movies & Series. Off until you connect. Simkl needs nothing but your account. For Trakt you need your own free client ID for now; the page says how to get it.
+- **Mark watched** and **Mark unwatched** on a film's page.
+- **Record a game.** The menu of a game in Sports (hold OK, or a long press) has a new Record option, and with **Record my teams' games** (Settings → Content → Sports, off by default) every game of the teams you follow is booked by itself.
+- **The right channel for a game.** Pick the channel you want for a game, or for all games of a team, and it is remembered. Sports says why it suggests a channel, or why it found none. You can put countries first and look for games in another playlist (Settings → Content → Sports).
+- **This game** in the player's options: the score and details of the game on the channel you are watching. When you add a channel to multi-view, **Live now** lists the games being played.
+- **My teams**: a page with your teams' places in their leagues and their games of the season. You can also follow a team, or stop following it, with OK in the Standings.
+- **Game details** show the scores of each period, team statistics and injuries, and renew themselves every minute during the game.
+- **Sports alerts when Dayı Player is closed** (Settings → Content → Sports, off by default): notifications for your teams' kick-offs, goals and results. Android lets the app look every 15 minutes, so they can come up to 15 minutes late.
+- **Sports Mode** (Settings → Content → Sports, off by default): Dayı Player opens on a simple page with today's games and your sports channels.
+- EuroLeague, EuroCup and Liga ACB games from your TV guide, and scores for the WNBA, the CFL and the PWHL.
+- **Notify me on a series.** A button on a series' page (TV, phone and tablet). The app looks once a day, also while it is closed, and tells you when a new episode is added. The series gets the "New episodes" tag too, now also in Continue watching. Needs a playlist with series information.
+- **What's new after an update.** The first time a new version opens, a short window says what it brings. It can be turned off there, or in Settings → About and help.
+- **Try it without a playlist.** The first screen has "Try free demo channels": five open movies of the Blender Foundation. Delete the Demo playlist like any other.
+- **Fullscreen stays upright** (phones and tablets). A new switch in Settings → Phone: the fullscreen button fills the upright screen instead of turning it sideways.
+- **Hide the assistant's buttons.** "Show Ask Dayı Player" in Settings → AI assistant. Your key stays.
+- **Look for more sound tracks.** When an HLS channel shows only one sound track, the player's Audio list offers to look for more.
+- **Your own groups can hold channels of any playlist.** Long-press a channel in any list, choose "Add to group", and pick one of your groups: the group plays them all, whichever playlist they came from. Groups you already have stay as they are.
+- **Lock a playlist with the PIN.** Settings > Content > Playlists > More choices > "Lock with the PIN". Switching to that playlist, playing its channels, films and series, and changing it in Settings then ask for the PIN.
+
+### Changed
+- A game's reminder now opens the best channel for that game.
+- Playlists in Settings are tidier: "Use this playlist" and "Update now" are always there, and the rest opens with "More choices".
 
 ### Fixed
 - AI assistant: when the chosen model has been retired by its service, the error now offers "Choose another model" and takes you to that setting.

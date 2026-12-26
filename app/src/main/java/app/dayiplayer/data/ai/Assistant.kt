@@ -893,6 +893,7 @@ class Assistant internal constructor(
     private suspend fun switchPlaylist(id: Long): String {
         val p = graph.playlists.get(id) ?: return "No playlist $id."
         if (!p.enabled) return "${p.name} is turned off (Settings › Playlists)."
+        if (!graph.player.unlocked.value && app.dayiplayer.data.Parental.playlistLocked(graph.settings.latest, id)) return "${p.name} is locked: the viewer has to switch to it and enter the PIN."
         graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = null) }
         return "Switched to ${p.name}."
     }
@@ -919,7 +920,7 @@ class Assistant internal constructor(
         val r = id.toLongOrNull()?.let { graph.db.recordings().get(it) } ?: return "No recording $id."
         val path = r.path?.takeIf { r.status == app.dayiplayer.data.db.RecordingStatus.DONE || r.status == app.dayiplayer.data.db.RecordingStatus.RECORDING }
             ?: return "\"${r.title}\" has no file to play yet (${r.status})."
-        effects += Effect.Go(Screen.VodPlayer(app.dayiplayer.data.VodPlay(r.playlistId, "recording:${r.id}", "${r.title} · ${r.channelName}", null, java.io.File(path).toURI().toString())))
+        effects += Effect.Go(Screen.VodPlayer(app.dayiplayer.data.VodPlay(r.playlistId, "recording:${r.id}", "${r.title} · ${r.channelName}", null, app.dayiplayer.data.record.Recordings.playUrl(path))))
         return "Playing the recording of \"${r.title}\"."
     }
 

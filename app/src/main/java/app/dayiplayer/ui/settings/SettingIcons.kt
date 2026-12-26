@@ -2,6 +2,7 @@ package app.dayiplayer.ui.settings
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ExitToApp
+import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.automirrored.rounded.Undo
@@ -50,6 +51,9 @@ import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.FormatListNumbered
 import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.NewReleases
+import androidx.compose.material.icons.rounded.StayCurrentPortrait
 import androidx.compose.material.icons.rounded.Grade
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Headphones
@@ -93,6 +97,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.PrivacyTip
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Replay
@@ -198,6 +203,12 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_record_late" to Icons.Rounded.Timer,
     "setting_downloads" to Icons.Rounded.Download,
     "setting_open_recordings" to Icons.Rounded.VideoLibrary,
+    "setting_nas" to Icons.Rounded.Storage,
+    "setting_nas_host" to Icons.Rounded.Storage,
+    "setting_nas_share" to Icons.Rounded.Storage,
+    "setting_nas_folder" to Icons.Rounded.Storage,
+    "setting_nas_user" to Icons.Rounded.Lock,
+    "setting_nas_password" to Icons.Rounded.Lock,
     // Parental control
     "setting_pin_set" to Icons.Rounded.Pin,
     "setting_lock_settings" to Icons.Rounded.Lock,
@@ -228,6 +239,12 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_stream_badges" to Icons.Rounded.HighQuality,
     "setting_one_number_repeats" to Icons.Rounded.Numbers,
     "setting_open_on" to Icons.Rounded.FolderOpen,
+    "setting_trakt" to Icons.Rounded.Link,
+    "setting_trakt_disconnect" to Icons.Rounded.LinkOff,
+    "setting_trakt_client_id" to Icons.Rounded.Edit,
+    "setting_simkl" to Icons.Rounded.Link,
+    "setting_simkl_disconnect" to Icons.Rounded.LinkOff,
+    "setting_simkl_client_id" to Icons.Rounded.Edit,
     "setting_loose_guide" to Icons.Rounded.Link,
     "setting_guide_id_only" to Icons.Rounded.Fingerprint,
     "setting_favorites_sort" to Icons.Rounded.Star,
@@ -254,6 +271,11 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_goal_alerts" to Icons.Rounded.NotificationsActive,
     "setting_goal_alert_test" to Icons.Rounded.NotificationsActive,
     "setting_sports_preview" to Icons.Rounded.SmartDisplay,
+    "setting_sports_mode" to Icons.Rounded.SportsSoccer,
+    "setting_sports_alerts_closed" to Icons.Rounded.NotificationsActive,
+    "setting_sports_record_teams" to Icons.Rounded.FiberManualRecord,
+    "setting_sports_countries" to Icons.Rounded.Public,
+    "setting_sports_playlist" to Icons.AutoMirrored.Rounded.PlaylistPlay,
     // Playback
     "setting_buffer" to Icons.Rounded.Speed,
     "setting_highest_quality" to Icons.Rounded.HighQuality,
@@ -277,6 +299,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_intro_db" to Icons.Rounded.SkipNext,
     "setting_multiview_layout" to Icons.Rounded.GridView,
     "setting_external" to Icons.Rounded.Apps,
+    "setting_fullscreen_upright" to Icons.Rounded.StayCurrentPortrait,
     "setting_pip_home" to Icons.Rounded.PictureInPicture,
     "setting_touch_gestures" to Icons.Rounded.TouchApp,
     "setting_follow_tilt" to Icons.Rounded.ScreenRotation,
@@ -371,6 +394,8 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "about_check_updates" to Icons.Rounded.SystemUpdate,
     "setting_check_updates" to Icons.Rounded.Update,
     "setting_test_builds" to Icons.Rounded.Science,
+    "setting_whats_new" to Icons.Rounded.NewReleases,
+    "setting_assistant_shown" to Icons.Rounded.AutoAwesome,
     "about_send_logs" to Icons.Rounded.BugReport,
     "about_send_report" to Icons.AutoMirrored.Rounded.Send,
     "setting_auto_crash_reports" to Icons.Rounded.ReportProblem,

@@ -107,7 +107,7 @@ def setter(body):
     if body.startswith("{") and body.endswith("}"):
         body = body[1:-1].strip()
     # A switch inside a group of settings: it.copy(group = it.group.copy(field = !it.group.field)).
-    nested = re.fullmatch(r"update\s*\{\s*it\.copy\((\w+) = it\.\1\.copy\((\w+) = !it\.\1\.\2\)\)\s*\}", body)
+    nested = re.fullmatch(r"(?:update|scope\.launch\s*\{\s*graph\.settings\.update)\s*\{\s*it\.copy\((\w+) = it\.\1\.copy\((\w+) = !it\.\1\.\2\)\)\s*\}\s*\}?", body)
     if nested:
         return "%s.%s" % nested.groups(), ("nested", nested.groups())
     m = re.fullmatch(UPDATE, body, re.S)

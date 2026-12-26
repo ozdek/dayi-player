@@ -162,6 +162,9 @@ class PlaylistRepository(
     suspend fun addM3uFile(name: String, uri: String, epgUrl: String?): Long =
         db.playlists().insert(PlaylistEntity(name = name, type = PlaylistType.M3U_FILE, url = uri, epgUrl = epgUrl.blankToNull()))
 
+    /** The demo playlist that ships with the app; pressed twice, the one already there is used. */
+    suspend fun addDemo(name: String): Long = db.playlists().all().firstOrNull { it.url == DEMO_URI }?.id ?: addM3uFile(name, DEMO_URI, null)
+
     /** [backups]: the provider's other addresses, as typed ([app.dayiplayer.core.xtream.XtreamServers.parse]). */
     suspend fun addXtream(name: String, creds: XtreamCredentials, preferHls: Boolean, userAgent: String? = null, backups: String? = null): Long =
         db.playlists().insert(
@@ -493,6 +496,7 @@ class PlaylistRepository(
             db.vod().uncache(LibraryRepository.NEXT_UP, "$playlistId:")
             db.vod().clearPrefs(playlistId)
             db.organise().clearMembersOfPlaylist(playlistId)
+            db.organise().rehomeCustomGroups(playlistId)
             db.organise().clearCustomGroups(playlistId)
             db.organise().clearGroupPrefs(playlistId)
             db.favorites().clear(playlistId)
@@ -517,10 +521,15 @@ class PlaylistRepository(
         panel.count(creds, p.userAgent)
     }
 
-    private companion object {
-        const val PROBE_MS = 6_000L
-        const val CONVERT_PROBE_MS = 15_000L
-        val HLS_OUTPUT = Regex("""[?&]output=(hls|m3u8)(&|$)""", RegexOption.IGNORE_CASE)
+    companion object {
+        /** A file that ships with the app, as a playlist's address. */
+        const val ASSET_PREFIX = "file:///android_asset/"
+
+        /** Open movies (Creative Commons) to try the player with: the first screen's "Try free demo channels". */
+        const val DEMO_URI = ASSET_PREFIX + "demo.m3u"
+        private const val PROBE_MS = 6_000L
+        private const val CONVERT_PROBE_MS = 15_000L
+        private val HLS_OUTPUT = Regex("""[?&]output=(hls|m3u8)(&|$)""", RegexOption.IGNORE_CASE)
     }
 
     private fun String?.blankToNull() = this?.trim()?.takeIf { it.isNotEmpty() }

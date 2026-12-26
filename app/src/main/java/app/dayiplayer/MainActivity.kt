@@ -56,10 +56,12 @@ class DayiPlayerActivity : ComponentActivity() {
             requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         } else {
             app.dayiplayer.ui.phone.Rotation.free(this)
+            if (savedInstanceState == null) app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value = false
             // "Turn with the device, even with auto-rotate off" (discussion #69), applied as soon as it changes.
             lifecycleScope.launch {
                 graph.settings.settings.map { it.followTilt }.distinctUntilChanged().collect { app.dayiplayer.ui.phone.Rotation.setFollowTilt(this@DayiPlayerActivity, it) }
             }
+            lifecycleScope.launch { graph.settings.settings.collect { app.dayiplayer.ui.phone.Rotation.keepUpright = it.menu.fullscreenUpright } }
             // The theme's fullscreen flag (for TVs) hid the status bar on phones too (GitHub #73). AppRoot shows or hides it,
             // following "Show the status bar when the phone is upright": the old flag lost to AppRoot after fullscreen video.
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN)
@@ -89,6 +91,8 @@ class DayiPlayerActivity : ComponentActivity() {
         if (savedInstanceState == null && intent.flags and android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
             backupIn(intent)?.let { graph.restoreRequest.value = it }
             app.dayiplayer.data.backup.SyncCode.parse(intent.dataString)?.let { graph.pairRequest.value = it }
+            // A sports notification tapped: Sports opens on its game (AppRoot's start reads it).
+            intent?.getStringExtra(app.dayiplayer.data.SportsAlertWorker.EXTRA_GAME)?.let { app.dayiplayer.ui.search.SportsMode.pendingGame = it }
         }
         lifecycleScope.launch { lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { graph.deviceSync.watch() } }
         HomeChannels.start(this, graph)
@@ -102,6 +106,17 @@ class DayiPlayerActivity : ComponentActivity() {
         }
         lifecycleScope.launch(Dispatchers.IO) {
             graph.settings.settings.first().let { SyncScheduler.schedulePeriodic(this@DayiPlayerActivity, it.updateIntervalHours, it.playlistUpdate.hours) }
+            if (app.dayiplayer.data.Follows.decode(graph.settings.settings.first().menu.followedSeries).isNotEmpty()) app.dayiplayer.data.Follows.schedule(this@DayiPlayerActivity, true)
+        }
+        // Trakt or Simkl connected: their lists are fetched once a day.
+        lifecycleScope.launch(Dispatchers.IO) {
+            graph.trackers.connected.map { it.isNotEmpty() }.distinctUntilChanged().collect { app.dayiplayer.data.TrackerWorker.schedule(this@DayiPlayerActivity, it) }
+        }
+        // Settings → Sports → Sports alerts when Dayı Player is closed: the 15-minute look runs while it, the scores and a followed
+        // team are on, and stops when any of them goes (also after a restore, a synced setup or an update).
+        lifecycleScope.launch(Dispatchers.IO) {
+            graph.settings.settings.map(app.dayiplayer.data.SportsAlertWorker::wanted).distinctUntilChanged()
+                .collect { app.dayiplayer.data.SportsAlertWorker.schedule(this@DayiPlayerActivity, it) }
         }
         // Sleep timer fired: playback has stopped; leave the app so the TV can go to sleep.
         lifecycleScope.launch {
@@ -189,6 +204,10 @@ class DayiPlayerActivity : ComponentActivity() {
         HomeChannels.parseTitle(intent.dataString)?.let { graph.openTitle.value = it }
         app.dayiplayer.data.backup.SyncCode.parse(intent.dataString)?.let { graph.pairRequest.value = it }
         backupIn(intent)?.let { graph.restoreRequest.value = it }
+        intent.getStringExtra(app.dayiplayer.data.SportsAlertWorker.EXTRA_GAME)?.let {
+            app.dayiplayer.ui.search.SportsMode.pendingGame = it
+            graph.openScreen.tryEmit(app.dayiplayer.ui.Screen.Sports)
+        }
     }
 
     /** "Keep playing in the background" took over when Dayi Player left the screen (see [onPause]). */

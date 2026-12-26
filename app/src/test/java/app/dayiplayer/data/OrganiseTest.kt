@@ -112,17 +112,38 @@ class OrganiseTest {
     fun customGroupHoldsChosenChannelsInOrder() = runBlocking {
         val pid = seed()
         val id = repo.createCustomGroup(pid, "  Mine  ")!!
-        assertEquals("Mine", repo.customGroups(pid).first().single().name)
-        repo.addToCustomGroup(id, listOf("C", "A"))
+        assertEquals("Mine", repo.customGroupsIn(pid).first().single().name)
+        repo.addToCustomGroup(id, pid, listOf("C", "A"))
         val group = Category.Custom(id, "Mine")
         assertEquals(listOf("C", "A"), keys(pid, group))
-        repo.reorder(pid, group, listOf("A", "C"))
+        repo.reorderCustomGroup(id, listOf(pid to "A", pid to "C"))
         assertEquals(listOf("A", "C"), keys(pid, group))
-        repo.removeFromCustomGroup(id, listOf("A"))
-        assertEquals(setOf("C"), repo.customGroupKeys(id))
+        repo.removeFromCustomGroup(id, pid, listOf("A"))
+        assertEquals(listOf("C"), repo.customGroupMembers(id).map { it.stableKey })
         repo.deleteCustomGroup(id)
-        assertTrue(repo.customGroups(pid).first().isEmpty())
-        assertTrue(repo.customGroupKeys(id).isEmpty())
+        assertTrue(repo.customGroups().first().isEmpty())
+        assertTrue(repo.customGroupMembers(id).isEmpty())
+    }
+
+    @Test
+    fun aPlaylistShowsItsOwnGroupsTheOnesWithItsChannelsAndMixedOnes() = runBlocking {
+        val first = seed()
+        val second = seed()
+        val third = seed()
+        val firstsOwn = repo.createCustomGroup(first, "Sports")!!
+        repo.addToCustomGroup(firstsOwn, first, listOf("A"))
+        val secondsOwn = repo.createCustomGroup(second, "Sports")!!
+        repo.addToCustomGroup(secondsOwn, second, listOf("B"))
+        val mixed = repo.createCustomGroup(first, "Mix")!!
+        repo.addToCustomGroup(mixed, first, listOf("C"))
+        repo.addToCustomGroup(mixed, second, listOf("D"))
+        suspend fun shown(pid: Long) = repo.customGroupsIn(pid).first().map { it.id }.toSet()
+        assertEquals(setOf(firstsOwn, mixed), shown(first))
+        assertEquals(setOf(secondsOwn, mixed), shown(second))
+        assertEquals(setOf(mixed), shown(third))
+        assertEquals("the pickers offer all of them", 3, repo.customGroups().first().size)
+        val empty = repo.createCustomGroup(third, "New")!!
+        assertEquals("an empty group shows where it was made", setOf(mixed, empty), shown(third))
     }
 
     @Test

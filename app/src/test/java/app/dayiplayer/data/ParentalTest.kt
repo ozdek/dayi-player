@@ -16,6 +16,19 @@ class ParentalTest {
 
     /** A grown-up profile can ask for the PIN; leaving a kids profile always does. */
     @Test
+    fun aLockedPlaylistLocksItsChannelsAndFilms() {
+        val s = AppSettings(pinHash = Parental.hash("1234"), pin = PinExtras(lockedPlaylists = setOf("3")))
+        assertTrue(Parental.playlistLocked(s, 3))
+        assertFalse("another playlist", Parental.playlistLocked(s, 4))
+        assertTrue("any of its channels", Parental.locked(s, channel("a", "News")))
+        assertTrue("one without a group too", Parental.locked(s, channel("b", null)))
+        assertFalse("another playlist's channel", Parental.locked(s, channel("a", "News").copy(playlistId = 4)))
+        assertTrue("its films", Parental.libraryLocked(s, 3, series = false, "Action"))
+        assertFalse("no PIN, no lock", Parental.playlistLocked(s.copy(pinHash = null), 3))
+        assertFalse(Parental.locked(s.copy(pinHash = null), channel("a", "News")))
+    }
+
+    @Test
     fun aLockedProfileAsksForThePinToSwitchToIt() {
         val me = app.dayiplayer.data.db.ProfileEntity(id = 1, name = "Me")
         val dad = app.dayiplayer.data.db.ProfileEntity(id = 2, name = "Dad")

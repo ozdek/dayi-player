@@ -23,8 +23,8 @@ android {
         applicationId = if (play) "com.amitdevstudio.couchwave" else "app.dayiplayer"
         minSdk = if (legacy) 22 else 24
         targetSdk = if (play) 36 else 35
-        versionCode = 143
-        versionName = if (play) "1.2.4" else "0.9.82.5"
+        versionCode = 144
+        versionName = if (play) "1.2.4" else "0.9.83"
         resValue("string", "app_name", if (play) "TVphile" else "Dayı Player")
         testInstrumentationRunner = "app.dayiplayer.DayiPlayerTestRunner"
         // Each instrumented test runs in a fresh process with cleared app data.
@@ -212,6 +212,8 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.coil.svg)
+    // Recordings on a network folder (SMB 2/3).
+    implementation(libs.smbj)
 
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)

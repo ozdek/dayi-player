@@ -230,10 +230,22 @@ class PlayerController(
     }
     /** A locked channel is waiting for the PIN; runs once the PIN is right. */
     val pinRequest = MutableStateFlow<(() -> Unit)?>(null)
+    /** What waits for the PIN is a playlist, not a channel (the PIN pad's title says which). */
+    var pinForPlaylist = false
+        private set
 
     /** True when [channel] needs the PIN first (the request is then shown and replayed after it). */
     private fun needsPin(channel: ChannelEntity, retry: () -> Unit): Boolean {
         if (unlocked.value || !app.dayiplayer.data.Parental.locked(settings, channel)) return false
+        pinForPlaylist = false
+        pinRequest.value = retry
+        return true
+    }
+
+    /** True when switching to [playlistId] needs the PIN first (the PIN pad is then shown, and [retry] runs once it is right). */
+    fun needsPlaylistPin(playlistId: Long, retry: () -> Unit): Boolean {
+        if (unlocked.value || !app.dayiplayer.data.Parental.playlistLocked(settings, playlistId)) return false
+        pinForPlaylist = true
         pinRequest.value = retry
         return true
     }
@@ -248,6 +260,9 @@ class PlayerController(
     val sleepDue: StateFlow<Boolean> = _sleepDue
     private var sleepJob: Job? = null
     private var rowJob: Job? = null
+
+    /** What plays now, without creating the player: [VOD_KEY] and its item for a film, an episode or a recording. */
+    val playingKey: String? get() = engineOrNull?.state?.value?.channelKey
 
     /**
      * Created on first use so app start doesn't pay for codec/player setup. ExoPlayer must be

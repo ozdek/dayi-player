@@ -27,6 +27,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -66,16 +67,19 @@ fun DialogFrame(title: String, tag: String, width: Int = 620, onDismiss: (() -> 
     }
 }
 
-/** A name to type (rename a channel or group, create a group). */
+/** A name to type (rename a channel or group, create a group), or a [password] shown as dots. */
 @Composable
-fun TextInputDialog(title: String, label: String, initial: String, onSave: (String) -> Unit, onCancel: () -> Unit, tag: String = "text_dialog") {
+fun TextInputDialog(
+    title: String, label: String, initial: String, onSave: (String) -> Unit, onCancel: () -> Unit, tag: String = "text_dialog",
+    password: Boolean = false, keyboardType: KeyboardType = if (password) KeyboardType.Password else KeyboardType.Uri, clearable: Boolean = false,
+) {
     var value by remember { mutableStateOf(initial) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
     // Back cancels (on a TV it went to the screen behind and left it, the dialog still open).
     androidx.activity.compose.BackHandler(onBack = onCancel)
     DialogFrame(title, tag, onDismiss = onCancel) {
-        TvTextField(label, value, { value = it }, Modifier.focusRequester(first), tag = "${tag}_field")
+        TvTextField(label, value, { value = it }, Modifier.focusRequester(first), tag = "${tag}_field", keyboardType = keyboardType, password = password, clearable = clearable)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ActionButton(t("Save"), { onSave(value) }, primary = true, tag = "${tag}_save")
             ActionButton(t("Cancel"), onCancel)
@@ -122,12 +126,12 @@ fun AssignGuideDialog(channel: ChannelEntity, onDismiss: (() -> Unit)? = null, o
     }
 }
 
-/** Add channels to one of the viewer's own groups, or make a new one. */
+/** Add channels of [playlistId] to one of the viewer's own groups (whatever playlist it was made in), or make a new one. */
 @Composable
 fun AddToGroupDialog(playlistId: Long, keys: List<String>, onDismiss: (() -> Unit)? = null, onDone: (String?) -> Unit) {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
-    val groups by graph.channels.customGroups(playlistId).collectAsState(initial = emptyList<CustomGroupEntity>())
+    val groups by graph.channels.customGroups().collectAsState(initial = emptyList<CustomGroupEntity>())
     var creating by remember { mutableStateOf(false) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
@@ -135,7 +139,7 @@ fun AddToGroupDialog(playlistId: Long, keys: List<String>, onDismiss: (() -> Uni
         TextInputDialog(t("New group"), t("Group name"), "", onSave = { name ->
             scope.launch {
                 val id = graph.channels.createCustomGroup(playlistId, name)
-                if (id != null) graph.channels.addToCustomGroup(id, keys)
+                if (id != null) graph.channels.addToCustomGroup(id, playlistId, keys)
                 onDone(name.trim().takeIf { id != null })
             }
         }, onCancel = { creating = false }, tag = "new_group_dialog")
@@ -145,7 +149,7 @@ fun AddToGroupDialog(playlistId: Long, keys: List<String>, onDismiss: (() -> Uni
         LazyColumn(Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
             item(key = "new") { Row(t("New group…"), false, Modifier.focusRequester(first)) { creating = true } }
             items(groups, key = { it.id }) { g ->
-                Row(g.name, false) { scope.launch { graph.channels.addToCustomGroup(g.id, keys); onDone(g.name) } }
+                Row(g.name, false) { scope.launch { graph.channels.addToCustomGroup(g.id, playlistId, keys); onDone(g.name) } }
             }
         }
     }

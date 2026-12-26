@@ -23,11 +23,16 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.core.xtream.XtreamUrls
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.GuideHighlight
+import app.dayiplayer.data.NasPrefs
 import app.dayiplayer.data.db.EpgOrigin
+import app.dayiplayer.data.record.NasConfig
+import app.dayiplayer.data.record.NetworkFolder
 import app.dayiplayer.data.sync.SyncScheduler
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
@@ -39,6 +44,7 @@ import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.ToggleRow
 import app.dayiplayer.ui.components.TvTextField
+import app.dayiplayer.ui.organise.TextInputDialog
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
@@ -66,6 +72,9 @@ internal fun RecordingSection() {
     val folders = remember { app.dayiplayer.data.record.Recordings.folders(context) }
     val current = app.dayiplayer.data.record.Recordings.folder(context, settings.recordingFolder)
     val index = folders.indexOfFirst { it.path == current.path }.coerceAtLeast(0)
+    var nasField by remember { mutableStateOf<NasField?>(null) }
+    var nasResult by remember { mutableStateOf<String?>(null) }
+    var nasTesting by remember { mutableStateOf(false) }
     SectionColumn {
         Caption(t("Record the channel you are watching from the options, or a programme from the TV guide (long-press OK on it). While it records, a recording uses one of your provider's connections."))
         ToggleRow(t("Allow recording"), settings.recordingAllowed, { scope.launch { graph.settings.update { it.copy(recordingAllowed = !it.recordingAllowed) } } }, tag = "setting_recording_allowed", caption = t("Off: Record disappears from the player options and the TV guide, so nobody fills the storage by mistake. Recordings already made or booked stay."))
@@ -90,6 +99,64 @@ internal fun RecordingSection() {
         Caption(t("Guides are often a few minutes off: a programme recorded from the TV guide starts this much earlier and ends this much later."))
         ToggleRow(t("Download films and episodes"), settings.downloads, { scope.launch { graph.settings.update { it.copy(downloads = !it.downloads) } } }, tag = "setting_downloads", caption = t("A Download button on films, and hold OK on an episode. Downloads are kept, played and deleted with the recordings; while one downloads it uses one of your provider's connections."))
         NavRow(t("Open recordings"), { nav.push(Screen.Recordings) }, tag = "setting_open_recordings")
+        val nas = settings.nas
+        Heading(t("Network folder"))
+        ToggleRow(t("Save recordings to a network folder"), settings.nas.nasEnabled, { scope.launch { graph.settings.update { it.copy(nas = it.nas.copy(nasEnabled = !it.nas.nasEnabled)) } } }, tag = "setting_nas", caption = t("Recordings are made on this device; when one ends, it is copied to a shared folder on your network (SMB: a NAS, a router's drive or a computer) over Wi-Fi or Ethernet, and leaves the device once the copy is checked. It plays from there. Downloads stay on the device."))
+        if (nas.nasEnabled) {
+            ValueRow(t("Server"), nas.nasHost ?: t("Not set"), "setting_nas_host") { nasField = NasField.HOST }
+            ValueRow(t("Shared folder"), nas.nasShare ?: t("Not set"), "setting_nas_share") { nasField = NasField.SHARE }
+            ValueRow(t("Folder in it"), nas.nasFolder ?: t("None"), "setting_nas_folder") { nasField = NasField.FOLDER }
+            ValueRow(t("Username"), nas.nasUser ?: t("Guest"), "setting_nas_user") { nasField = NasField.USER }
+            ValueRow(t("Password"), if (nas.nasPass.isNullOrEmpty()) t("None") else "••••••", "setting_nas_password") { nasField = NasField.PASSWORD }
+            ActionButton(if (nasTesting) t("Testing…") else t("Test"), {
+                val config = NasConfig.from(settings)
+                if (config == null) { nasResult = t("Set the server and the shared folder first."); return@ActionButton }
+                if (nasTesting) return@ActionButton
+                nasTesting = true
+                nasResult = null
+                scope.launch {
+                    nasResult = NetworkFolder.test(config)?.let { tf("Couldn't use the folder: %s", it) } ?: t("Works: Dayı Player can write to the folder.")
+                    nasTesting = false
+                }
+            }, tag = "setting_nas_test")
+            nasResult?.let { Caption(it) }
+        }
+    }
+    nasField?.let { field ->
+        NasFieldDialog(field, settings.nas, onCancel = { nasField = null }) { change ->
+            nasField = null
+            nasResult = null
+            scope.launch { graph.settings.update { it.copy(nas = change(it.nas)) } }
+        }
+    }
+}
+
+private enum class NasField { HOST, SHARE, FOLDER, USER, PASSWORD }
+
+/** Types one of the network folder's fields; [onSave] gets what it changes. */
+@Composable
+private fun NasFieldDialog(field: NasField, nas: NasPrefs, onCancel: () -> Unit, onSave: ((NasPrefs) -> NasPrefs) -> Unit) {
+    val (title, hint, initial) = when (field) {
+        NasField.HOST -> Triple(t("Server"), t("Name or address, like nas.local or 192.168.1.20"), nas.nasHost)
+        NasField.SHARE -> Triple(t("Shared folder"), t("Its name on the server, like Recordings"), nas.nasShare)
+        NasField.FOLDER -> Triple(t("Folder in it"), t("Like TV/Recordings (empty: the shared folder itself)"), nas.nasFolder)
+        NasField.USER -> Triple(t("Username"), t("Empty for guest access"), nas.nasUser)
+        NasField.PASSWORD -> Triple(t("Password"), t("Password"), nas.nasPass)
+    }
+    // In a window of its own: the remote's focus then comes back to the row.
+    Dialog(onCancel, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        TextInputDialog(title, hint, initial.orEmpty(), onSave = { typed ->
+            val value = (if (field == NasField.PASSWORD) typed else typed.trim()).ifEmpty { null }
+            onSave {
+                when (field) {
+                    NasField.HOST -> it.copy(nasHost = value)
+                    NasField.SHARE -> it.copy(nasShare = value)
+                    NasField.FOLDER -> it.copy(nasFolder = value)
+                    NasField.USER -> it.copy(nasUser = value)
+                    NasField.PASSWORD -> it.copy(nasPass = value)
+                }
+            }
+        }, onCancel = onCancel, tag = "setting_nas_dialog", password = field == NasField.PASSWORD)
     }
 }
 
@@ -282,6 +349,53 @@ internal fun SportsSection() {
             ActionButton(t("Show a test goal alert"), { graph.goals.test() }, tag = "setting_goal_alert_test")
             Caption(t("A made-up goal, to see what an alert looks like. Nothing is asked from the internet."))
             ToggleRow(t("Preview a game while choosing"), settings.sports.preview, { update { it.copy(sports = it.sports.copy(preview = !it.sports.preview)) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
+            ToggleRow(t("Open Dayı Player in Sports Mode"), settings.sports.mode, { update { it.copy(sports = it.sports.copy(mode = !it.sports.mode)) } }, tag = "setting_sports_mode", caption = t("Dayı Player starts on Sports: your leagues and teams on the left, the day's games, and the game you pick playing beside them. Live TV is one step away."))
+            // Notifications as reminders post them (a Fire TV shows them too). The look starts and stops with this, the scores
+            // and the teams followed (MainActivity); Android 13 and later ask for notifications first.
+            val alertContext = androidx.compose.ui.platform.LocalContext.current
+            val askAlerts = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+            ToggleRow(t("Sports alerts when Dayı Player is closed"), settings.sports.alertsClosed, {
+                val on = !settings.sports.alertsClosed
+                update { it.copy(sports = it.sports.copy(alertsClosed = on)) }
+                if (on && android.os.Build.VERSION.SDK_INT >= 33 &&
+                    alertContext.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                ) askAlerts.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }, tag = "setting_sports_alerts_closed", caption = t("Kick-offs, goals and final scores of the teams you follow, as notifications. Android lets Dayı Player look only every 15 minutes, so an alert can come up to 15 minutes late; each look uses a little battery and data."))
+            if (settings.recordingAllowed) ToggleRow(t("Record my teams' games"), settings.sports.recordTeams, { update { it.copy(sports = it.sports.copy(recordTeams = !it.sports.recordTeams)) } }, tag = "setting_sports_record_teams", caption = t("A game of a team you follow is recorded from kick-off when one of your channels shows it."))
+            Heading(t("Channels for games"))
+            var countriesOpen by remember { mutableStateOf(false) }
+            ValueRow(
+                t("Countries first"), settings.sports.countries.sorted().joinToString(", ").ifEmpty { t("None") }, "setting_sports_countries",
+                caption = t("A game's channels from these countries come first, as their names or groups say (US |, UK:, CA)."),
+            ) { countriesOpen = true }
+            val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
+            val enabled = playlists.filter { it.enabled }
+            if (enabled.size > 1) {
+                val chosen = enabled.firstOrNull { it.id == settings.sports.playlistId }
+                ValueRow(t("Look for games in"), chosen?.name ?: t("The playlist in use"), "setting_sports_playlist") {
+                    update { s -> s.copy(sports = s.sports.copy(playlistId = (listOf<Long?>(null) + enabled.map { it.id }).after(enabled.firstOrNull { it.id == s.sports.playlistId }?.id))) }
+                }
+            }
+            if (countriesOpen) {
+                // The countries the playlists' groups are tagged with.
+                val found by androidx.compose.runtime.produceState<List<String>?>(null) {
+                    value = enabled.flatMap { graph.channels.groups(it.id).first() }.mapNotNull { app.dayiplayer.core.match.ChannelCountry.of("", it.name) }.distinct().sorted()
+                }
+                found?.let { codes ->
+                    app.dayiplayer.ui.player.ChoiceDialog(
+                        t("Countries first"),
+                        (codes + settings.sports.countries).distinct().map { code ->
+                            val name = java.util.Locale("", code).displayCountry.takeIf { it.isNotBlank() && it != code }
+                            app.dayiplayer.ui.player.Choice(listOfNotNull(code, name).joinToString(" · "), code in settings.sports.countries) {
+                                update { s -> s.copy(sports = s.sports.copy(countries = if (code in s.sports.countries) s.sports.countries - code else s.sports.countries + code)) }
+                            }
+                        },
+                        empty = t("Your playlists' groups name no countries."), tag = "sports_countries_dialog",
+                        message = t("OK adds or removes a country. Back when done."), onDismiss = { countriesOpen = false },
+                    )
+                    androidx.activity.compose.BackHandler { countriesOpen = false }
+                }
+            }
             Heading(t("Leagues"))
             val nav = LocalNavigator.current
             NavRow(t("Order of the leagues"), { nav.push(Screen.LeagueOrder) }, tag = "setting_league_order", caption = t("Leagues with a game on now still come first."))

@@ -5,7 +5,7 @@ Dayı Player is maintained by **ozdek** ([@ozdek](https://github.com/ozdek)). Or
 
 ## Ground rules
 
-- **Player only.** Dayı Player never ships, links to or hosts channels, playlists, streams or credentials.
+- **Player only.** Dayı Player never ships, links to or hosts channels, playlists, streams or credentials. The one exception is the opt-in demo on the first screen: a few open movies of the Blender Foundation (CC BY), at public addresses that serve them freely.
   Please don't add any — not in code, tests, issues or screenshots. Test with the built-in fixture playlist
   (`app/src/androidTest/java/app/dayiplayer/FixtureServer.kt`) or your own subscription, kept private.
 - **Original work only.** Don't copy code, images, icons, texts, colours or measurements from TiviMate or

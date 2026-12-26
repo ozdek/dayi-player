@@ -90,7 +90,7 @@ fun PlayerScreen() {
     // (Tablets held sideways work like a TV, unless Dayi Player's fullscreen button turned the screen.)
     val formFactor = app.dayiplayer.ui.LocalFormFactor.current
     val phoneFullscreen = (formFactor == app.dayiplayer.ui.FormFactor.PHONE ||
-        (formFactor == app.dayiplayer.ui.FormFactor.TABLET && app.dayiplayer.ui.phone.Rotation.buttonFullscreen)) &&
+        (formFactor == app.dayiplayer.ui.FormFactor.TABLET && (app.dayiplayer.ui.phone.Rotation.buttonFullscreen || app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value))) &&
         app.dayiplayer.ui.phone.Rotation.canTurnUpright(context) // a car screen (GitHub #155) gets the TV's fullscreen
     fun leaveFullscreen() { (context as? Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = false) } }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -229,6 +229,10 @@ fun PlayerScreen() {
 
     val libraryCount by remember(playlist?.id) { graph.library.shownCount(playlist?.id) }.collectAsStateWithLifecycle(0)
     val libraryKinds by remember(playlist?.id) { graph.library.shownKinds(playlist?.id) }.collectAsStateWithLifecycle(app.dayiplayer.data.LibraryKinds())
+    // A game on the playing channel: the options show "This game" with its other channels (looked up while they're open).
+    val game by produceState<ThisGame?>(null, current?.stableKey, overlay == Overlay.Options) {
+        if (overlay == Overlay.Options) value = current?.let { c -> runCatching { thisGame(graph, c) }.getOrNull() }
+    }
     val hasRecordings by remember { graph.db.recordings().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val kidsOn by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
 
@@ -318,6 +322,7 @@ fun PlayerScreen() {
                 "option_quality", t("Quality"),
                 if (playback.videoHeight > 0) "${playback.videoWidth} × ${playback.videoHeight}" else t("Automatic"),
             ) { pick("option_quality", PickerKind.QUALITY) },
+            game?.takeIf { catchup == null }?.let { g -> OptionItem("option_this_game", t("This game"), g.title) { pick("option_this_game", PickerKind.THIS_GAME) } },
             if (catchup == null && (settings.repeatsAsSources || settings.mergeQualities || playlists.count { it.enabled } > 1)) OptionItem("option_sources", t("Sources"), sourceCount.takeIf { it > 1 }?.let { tf("Link %d / %d", vm.currentLine(), it) } ?: tf("Link %d", vm.currentLine())) {
                 pick("option_sources", PickerKind.SOURCES)
             } else null,
@@ -362,7 +367,7 @@ fun PlayerScreen() {
             },
             ch?.let { OptionItem("option_channel", t("Channel options"), null) { vm.lastOptionTag = "option_channel"; vm.close(); sheet = SheetTarget(it.playlistId, it, category, vm.nowNext[it.epgRef]?.now?.title) } },
             OptionItem("option_search", t("Search"), null) { vm.close(); nav.push(Screen.Search) },
-            if (!kidsOn && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) OptionItem("option_assistant", t("Ask Dayı Player"), null) { vm.close(); nav.push(Screen.Assistant) } else null,
+            if (!kidsOn && settings.aiService != app.dayiplayer.data.ai.AiService.OFF && settings.menu.assistant) OptionItem("option_assistant", t("Ask Dayı Player"), null) { vm.close(); nav.push(Screen.Assistant) } else null,
             OptionItem("option_settings", t("Settings"), null) { vm.close(); nav.push(Screen.Settings) },
         )
     }
@@ -577,6 +582,8 @@ fun PlayerScreen() {
             !inFullscreen -> vm.close()
             overlay == Overlay.Banner -> vm.close()
             phoneFullscreen -> leaveFullscreen()
+            // Sports Mode: Sports is the home Back returns to.
+            app.dayiplayer.ui.search.SportsMode.on -> nav.push(Screen.Sports)
             else -> { app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = false; nav.push(Screen.Guide) }
         }
     }
@@ -838,6 +845,16 @@ fun PlayerScreen() {
                     PickerKind.AUDIO -> {
                         val tracks = remember(o, playback.channelKey) { engine.audioTracks() }
                         val forAll = settings.preferredAudioLanguage != null
+                        // The stream may have more tracks than the usual HLS player shows, and the setting that finds them is
+                        // easily missed: offered right here. Playing the channel again puts it to work.
+                        val hls = current?.let { ".m3u8" in it.streamUrl.lowercase() || it.manifestType?.contains("hls", ignoreCase = true) == true } == true
+                        val lookForMore = if (hls && tracks.size <= 1 && !settings.playback.hlsAllAudio) listOf(
+                            Choice(t("Look for more sound tracks"), false) {
+                                save { it.copy(playback = it.playback.copy(hlsAllAudio = true)) }
+                                vm.showToast(t("Every sound track on HLS channels") + ": " + t("On"))
+                                done()
+                            },
+                        ) else emptyList()
                         ChoiceDialog(
                             title = t("Audio"),
                             choices = tracks.map { t ->
@@ -846,7 +863,7 @@ fun PlayerScreen() {
                                     if (forAll && t.language != null) save { it.withAudioLanguage(0, t.language) }
                                     done()
                                 }
-                            },
+                            } + lookForMore,
                             toggle = ToggleChoice(t("Use this language for all channels"), forAll) { on ->
                                 val lang = tracks.firstOrNull { it.selected }?.language
                                 when {
@@ -1004,6 +1021,18 @@ fun PlayerScreen() {
                         choices = app.dayiplayer.ui.library.SPEEDS.map { v -> Choice(app.dayiplayer.ui.library.speedLabel(v), v == engine.speed) { engine.setSpeed(v); done() } },
                         tag = "speed_dialog", onDismiss = { done() },
                     )
+                    PickerKind.THIS_GAME -> {
+                        val ch = current
+                        val game = produceState<ThisGame?>(null, o) { value = ch?.let { runCatching { thisGame(graph, it) }.getOrNull() } ?: ThisGame("", emptyList()) }
+                        game.value?.let { g ->
+                            ChoiceDialog(
+                                title = g.title.ifEmpty { t("This game") },
+                                choices = g.channels.map { (c, why) -> Choice(c.name, c.stableKey == ch?.stableKey, detail = why) { if (c.stableKey != ch?.stableKey) vm.tune(c); done() } },
+                                empty = t("No other channel shows this game."),
+                                tag = "this_game_dialog", onDismiss = { done() },
+                            )
+                        }
+                    }
                     PickerKind.SLEEP -> ChoiceDialog(
                         title = t("Sleep timer"),
                         choices = listOf(Choice(t("Off"), sleepMinutes == null) { graph.player.setSleepTimer(null); done() }) +

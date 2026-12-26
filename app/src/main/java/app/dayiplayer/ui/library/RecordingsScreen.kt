@@ -3,6 +3,7 @@ package app.dayiplayer.ui.library
 import androidx.activity.compose.BackHandler
 import app.dayiplayer.data.ProgrammeHit
 import app.dayiplayer.data.record.KeywordRecordings
+import app.dayiplayer.data.record.NetworkFolder
 import app.dayiplayer.data.record.SeriesRecordings
 import app.dayiplayer.ui.components.ListFocusRoom
 import app.dayiplayer.ui.guide.dayLabel
@@ -12,7 +13,6 @@ import app.dayiplayer.ui.player.ChoiceDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,7 +25,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -36,6 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.VodPlay
 import app.dayiplayer.data.db.RecordingEntity
@@ -50,7 +51,6 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -72,6 +72,11 @@ fun RecordingsScreen() {
     // Android 9 and older: Download needs the storage permission, asked as Back up now asks it; OK again saves.
     val writePermission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    // Settings → Recording → network folder: where each recording is, and its copy on the way there.
+    val copies by remember { WorkManager.getInstance(context).getWorkInfosByTagFlow(NetworkFolder.TAG) }.collectAsStateWithLifecycle(emptyList())
+    val copyState = remember(copies) {
+        copies.mapNotNull { w -> w.tags.firstNotNullOfOrNull(NetworkFolder::recordingOf)?.let { it to w.state } }.toMap()
+    }
     // Record by keyword: typing the words, then what they find, then the rule; null: the list.
     var asking by remember { mutableStateOf<Asking?>(null) }
     val add = remember { FocusRequester() }
@@ -82,7 +87,7 @@ fun RecordingsScreen() {
 
     fun play(r: RecordingEntity) {
         val path = r.path ?: return
-        nav.push(Screen.VodPlayer(VodPlay(r.playlistId, "recording:${r.id}", "${r.title} · ${r.channelName}", null, File(path).toURI().toString())))
+        nav.push(Screen.VodPlayer(VodPlay(r.playlistId, "recording:${r.id}", "${r.title} · ${r.channelName}", null, Recordings.playUrl(path))))
     }
 
     asking?.let { KeywordDialogs(it, onAsk = { next -> asking = next }); return }
@@ -109,8 +114,9 @@ fun RecordingsScreen() {
                         android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(r.startMs))
                     val size = if (r.bytes > 0) "  ·  " + android.text.format.Formatter.formatShortFileSize(context, r.bytes) else ""
                     Text("${r.channelName}  ·  $time${if (r.url == null) "  ·  " + clock(r.stopMs - r.startMs) else ""}$size", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
-                    Text(statusLabel(r), style = TextStyle(color = if (r.status == RecordingStatus.FAILED) Tokens.Danger else Tokens.Cyan, fontSize = Tokens.CaptionSize))
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val where = whereLabel(r, copyState[r.id], settings.nas.nasEnabled)
+                    Text(statusLabel(r) + where?.let { "  ·  $it" }.orEmpty(), style = TextStyle(color = if (r.status == RecordingStatus.FAILED) Tokens.Danger else Tokens.Cyan, fontSize = Tokens.CaptionSize))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         val firstModifier = if (i == 0) Modifier.focusRequester(first) else Modifier
                         when (r.status) {
                             RecordingStatus.DONE -> ActionButton(t("Play"), { play(r) }, firstModifier, primary = true, tag = "recording_play_$i")
@@ -132,6 +138,9 @@ fun RecordingsScreen() {
                                     }
                                 }
                             }, tag = "recording_save_$i")
+                        }
+                        if (copyState[r.id] == WorkInfo.State.FAILED && !NetworkFolder.isRemote(r.path)) {
+                            ActionButton(t("Copy again"), { graph.appScope.launch { NetworkFolder.queueIfOn(context, r.id) } }, tag = "recording_copy_$i")
                         }
                         val busy = r.id in deleting
                         ActionButton(if (busy) t("Deleting…") else t("Delete"), {
@@ -217,6 +226,18 @@ private fun found(hits: List<ProgrammeHit>): String {
         "$at  ·  ${h.channel.name}  ·  ${h.programme.title}"
     }
     return (listOf(tf("In the next two days: %d", hits.size)) + lines + listOfNotNull("…".takeIf { hits.size > 4 })).joinToString("\n")
+}
+
+/** Where a finished recording is: on the network folder, on its way there, or on this device (said only while the network folder is on). */
+@Composable
+private fun whereLabel(r: RecordingEntity, copy: WorkInfo.State?, nasOn: Boolean): String? = when {
+    NetworkFolder.isRemote(r.path) -> t("On the network folder")
+    r.status != RecordingStatus.DONE -> null
+    copy == WorkInfo.State.RUNNING -> t("Copying to the network folder…")
+    copy == WorkInfo.State.ENQUEUED || copy == WorkInfo.State.BLOCKED -> t("On this device until it's copied to the network folder (on Wi-Fi or Ethernet)")
+    copy == WorkInfo.State.FAILED -> t("On this device: it couldn't be copied to the network folder")
+    nasOn -> t("On this device")
+    else -> null
 }
 
 @Composable

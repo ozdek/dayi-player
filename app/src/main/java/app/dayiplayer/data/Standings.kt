@@ -18,6 +18,10 @@ data class Standings(val groups: List<Group> = emptyList()) {
         val losses: String, val difference: String, val points: String, val percent: String, val logo: String = "",
     )
 
+    /** A team's group and its row there (null: not in the table). */
+    fun find(teamId: String): Pair<Group, Int>? =
+        groups.firstNotNullOfOrNull { g -> g.rows.indexOfFirst { it.teamId == teamId }.takeIf { it >= 0 }?.let { g to it } }
+
     companion object {
         /** Throws on an answer that isn't JSON, so a broken one is never kept as "no table". */
         fun parse(json: String): Standings {

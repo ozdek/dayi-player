@@ -15,5 +15,5 @@ class MenuShown(settings: AppSettings, hasGuide: Boolean, library: Boolean, kids
     val radio = settings.showRadio && !kids
     val library = settings.showLibrary && library && !kids
     val recordings = settings.showRecordings && !kids
-    val assistant = settings.aiService != AiService.OFF && !kids
+    val assistant = settings.aiService != AiService.OFF && settings.menu.assistant && !kids
 }

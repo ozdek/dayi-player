@@ -33,7 +33,7 @@ class SettingsSearchTest {
         for (tv in listOf(true, false)) {
             val found = CATALOGUE.filter { info -> searchSettings(info.label.replace("%s", ""), tv).any { it.row == info.id } }.map { it.id }
             val left = CATALOGUE.map { it.id } - found.toSet()
-            assertTrue("not found: $left", left.all { it in setOf("setting_touch_gestures", "setting_follow_tilt", "setting_status_bar", "setting_resume_phone", "setting_phone_guide_minutes", "setting_background_playback", "setting_programmes_beside_list", "setting_details_beside_list") })
+            assertTrue("not found: $left", left.all { it in setOf("setting_touch_gestures", "setting_follow_tilt", "setting_fullscreen_upright", "setting_status_bar", "setting_resume_phone", "setting_phone_guide_minutes", "setting_background_playback", "setting_programmes_beside_list", "setting_details_beside_list") })
         }
     }
 
@@ -76,7 +76,7 @@ class SettingsSearchTest {
 
     @Test
     fun theCardsWordsAreTranslated() {
-        val names = setOf("TMDB", "OMDb", "OpenSubtitles")
+        val names = setOf("TMDB", "OMDb", "OpenSubtitles", "Trakt", "Simkl")
         for (language in listOf("tr", "de", "ar", "zh")) {
             val table = JSONObject(File("src/main/assets/i18n/$language.json").readText())
             val words = Category.entries.map { it.english } + Section.entries.flatMap { listOf(it.english) + it.hints }

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Router
 import androidx.compose.runtime.Composable
@@ -130,6 +131,15 @@ fun WelcomeScreen() {
             }
         }
     }
+    // Nothing to type yet? Openly licensed films show what the player does; the playlist goes like any other.
+    val demo: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            ActionButton(t("Try free demo channels"), {
+                scope.launch { nav.push(Screen.Syncing(graph.playlists.addDemo(t("Demo: free open movies")))) }
+            }, tag = "welcome_demo", icon = Icons.Rounded.PlayCircle)
+            Text(t("Open movies from the Blender Foundation (CC BY). Delete the Demo playlist like any other."), Modifier.padding(start = 4.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.5.sp, lineHeight = 18.sp))
+        }
+    }
     // Scrolls when the screen is short (a phone held sideways); otherwise fills it.
     BoxWithConstraints(Modifier.fillMaxHeight().fillMaxWidth().testTag("welcome_screen")) {
         val minHeight = maxHeight
@@ -145,6 +155,7 @@ fun WelcomeScreen() {
                     Text(t("Add the playlist from your TV provider to start watching. Dayı Player is a player only and includes no channels."), Modifier.padding(top = 14.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 14.5.sp, lineHeight = 21.sp))
                     Text(t("Add your playlist"), Modifier.padding(top = 28.dp, bottom = 10.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium))
                     sources(136.dp, true)
+                    Box(Modifier.padding(top = 16.dp)) { demo() }
                 }
                 Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     restore()
@@ -165,7 +176,10 @@ fun WelcomeScreen() {
                     FlowRow(Modifier.padding(top = 28.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { restore() }
                     Text(caption, Modifier.padding(top = 10.dp, start = 4.dp).widthIn(max = 320.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.5.sp, lineHeight = 18.sp))
                 }
-                Box(Modifier.weight(1.3f)) { sources(160.dp, false) }
+                Column(Modifier.weight(1.3f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    sources(160.dp, false)
+                    demo()
+                }
             }
         }
     }
