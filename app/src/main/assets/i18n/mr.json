@@ -1359,5 +1359,11 @@
 "Show table": "तालिका दाखवा",
 "Scores are hidden, and the table tells them.": "स्कोअर लपवलेले आहेत आणि तालिका ते उघड करते.",
 "The table couldn't be loaded.": "तालिका लोड करता आली नाही.",
-"This competition has no table right now.": "या स्पर्धेची सध्या तालिका नाही."
+"This competition has no table right now.": "या स्पर्धेची सध्या तालिका नाही.",
+"Lock with the PIN": "PIN ने लॉक करा",
+"This playlist is locked. Enter the PIN": "ही प्लेलिस्ट लॉक आहे. PIN एंटर करा",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "आधी तुम्ही एक PIN निवडता. मग या प्लेलिस्टवर जाणे, तिचे चॅनल चालवणे आणि इथे ती बदलणे यासाठी PIN विचारला जाईल.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "या प्लेलिस्टवर जाणे, तिचे चॅनल चालवणे आणि इथे ती बदलणे यासाठी PIN विचारला जातो.",
+"More choices": "आणखी पर्याय",
+"Fewer choices": "कमी पर्याय"
 }

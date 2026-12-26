@@ -755,6 +755,7 @@ class Assistant internal constructor(
     private suspend fun switchPlaylist(id: Long): String {
         val p = graph.playlists.get(id) ?: return "No playlist $id."
         if (!p.enabled) return "${p.name} is turned off (Settings › Playlists)."
+        if (!graph.player.unlocked.value && app.dayiplayer.data.Parental.playlistLocked(graph.settings.latest, id)) return "${p.name} is locked: the viewer has to switch to it and enter the PIN."
         graph.settings.update { it.copy(activePlaylistId = id, lastChannelKey = null, lastGroup = null) }
         return "Switched to ${p.name}."
     }

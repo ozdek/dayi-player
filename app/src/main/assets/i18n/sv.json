@@ -1356,5 +1356,11 @@
 "Show table": "Visa tabellen",
 "Scores are hidden, and the table tells them.": "Resultaten är dolda och tabellen avslöjar dem.",
 "The table couldn't be loaded.": "Tabellen kunde inte läsas in.",
-"This competition has no table right now.": "Den här tävlingen har ingen tabell just nu."
+"This competition has no table right now.": "Den här tävlingen har ingen tabell just nu.",
+"Lock with the PIN": "Lås med PIN-koden",
+"This playlist is locked. Enter the PIN": "Den här spellistan är låst. Ange PIN-koden",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Du väljer en PIN-kod först. Sedan frågar byte till den här spellistan, uppspelning av dess kanaler och ändringar här efter PIN-koden.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Byte till den här spellistan, uppspelning av dess kanaler och ändringar här frågar efter PIN-koden.",
+"More choices": "Fler val",
+"Fewer choices": "Färre val"
 }

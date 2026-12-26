@@ -1359,5 +1359,11 @@
 "Show table": "പട്ടിക കാണിക്കുക",
 "Scores are hidden, and the table tells them.": "സ്കോറുകൾ മറച്ചിരിക്കുന്നു, പട്ടിക അവ വെളിപ്പെടുത്തും.",
 "The table couldn't be loaded.": "പട്ടിക ലോഡ് ചെയ്യാനായില്ല.",
-"This competition has no table right now.": "ഈ മത്സരത്തിന് ഇപ്പോൾ പട്ടികയില്ല."
+"This competition has no table right now.": "ഈ മത്സരത്തിന് ഇപ്പോൾ പട്ടികയില്ല.",
+"Lock with the PIN": "PIN ഉപയോഗിച്ച് ലോക്ക് ചെയ്യുക",
+"This playlist is locked. Enter the PIN": "ഈ പ്ലേലിസ്റ്റ് ലോക്ക് ചെയ്തിരിക്കുന്നു. PIN നൽകുക",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ആദ്യം നിങ്ങൾ ഒരു PIN തിരഞ്ഞെടുക്കുന്നു. പിന്നീട് ഈ പ്ലേലിസ്റ്റിലേക്ക് മാറാനും അതിലെ ചാനലുകൾ പ്ലേ ചെയ്യാനും ഇവിടെ അത് മാറ്റാനും PIN ചോദിക്കും.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ഈ പ്ലേലിസ്റ്റിലേക്ക് മാറാനും അതിലെ ചാനലുകൾ പ്ലേ ചെയ്യാനും ഇവിടെ അത് മാറ്റാനും PIN ചോദിക്കും.",
+"More choices": "കൂടുതൽ ഓപ്ഷനുകൾ",
+"Fewer choices": "കുറച്ച് ഓപ്ഷനുകൾ"
 }

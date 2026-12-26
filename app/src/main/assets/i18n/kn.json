@@ -1359,5 +1359,11 @@
 "Show table": "ಪಟ್ಟಿ ತೋರಿಸಿ",
 "Scores are hidden, and the table tells them.": "ಸ್ಕೋರ್‌ಗಳನ್ನು ಮರೆಮಾಡಲಾಗಿದೆ, ಪಟ್ಟಿ ಅವುಗಳನ್ನು ತಿಳಿಸುತ್ತದೆ.",
 "The table couldn't be loaded.": "ಪಟ್ಟಿಯನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.",
-"This competition has no table right now.": "ಈ ಸ್ಪರ್ಧೆಗೆ ಸದ್ಯ ಯಾವುದೇ ಪಟ್ಟಿ ಇಲ್ಲ."
+"This competition has no table right now.": "ಈ ಸ್ಪರ್ಧೆಗೆ ಸದ್ಯ ಯಾವುದೇ ಪಟ್ಟಿ ಇಲ್ಲ.",
+"Lock with the PIN": "PIN ನಿಂದ ಲಾಕ್ ಮಾಡಿ",
+"This playlist is locked. Enter the PIN": "ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಲಾಕ್ ಆಗಿದೆ. PIN ನಮೂದಿಸಿ",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ಮೊದಲು ನೀವು ಒಂದು PIN ಆಯ್ಕೆಮಾಡುತ್ತೀರಿ. ನಂತರ ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಬದಲಾಯಿಸಲು, ಅದರ ಚಾನಲ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಲು ಮತ್ತು ಇಲ್ಲಿ ಅದನ್ನು ಬದಲಿಸಲು PIN ಕೇಳಲಾಗುತ್ತದೆ.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಬದಲಾಯಿಸಲು, ಅದರ ಚಾನಲ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಲು ಮತ್ತು ಇಲ್ಲಿ ಅದನ್ನು ಬದಲಿಸಲು PIN ಕೇಳಲಾಗುತ್ತದೆ.",
+"More choices": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
+"Fewer choices": "ಕಡಿಮೆ ಆಯ್ಕೆಗಳು"
 }

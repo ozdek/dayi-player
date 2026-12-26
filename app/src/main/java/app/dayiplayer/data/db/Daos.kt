@@ -59,7 +59,7 @@ interface ChannelDao {
     suspend fun rekeyHistory(playlistId: Long, from: String, to: String)
     @Query("UPDATE recording SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
     suspend fun rekeyRecording(playlistId: Long, from: String, to: String)
-    @Query("UPDATE custom_group_member SET stableKey = :to WHERE stableKey = :from AND groupId IN (SELECT id FROM custom_group WHERE playlistId = :playlistId)")
+    @Query("UPDATE custom_group_member SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
     suspend fun rekeyGroupMember(playlistId: Long, from: String, to: String)
 
     @Query(
@@ -360,8 +360,17 @@ interface OrganiseDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putGroupPref(p: GroupPrefEntity)
 
-    @Query("SELECT * FROM custom_group WHERE playlistId = :playlistId ORDER BY position, id")
-    fun customGroups(playlistId: Long): Flow<List<CustomGroupEntity>>
+    @Query("SELECT * FROM custom_group ORDER BY position, id")
+    fun customGroups(): Flow<List<CustomGroupEntity>>
+
+    /** The groups [playlistId]'s list shows: made there, holding a channel of it, or mixing several playlists. */
+    @Query(
+        """SELECT * FROM custom_group WHERE playlistId = :playlistId
+           OR id IN (SELECT groupId FROM custom_group_member WHERE playlistId = :playlistId)
+           OR id IN (SELECT groupId FROM custom_group_member GROUP BY groupId HAVING COUNT(DISTINCT playlistId) > 1)
+           ORDER BY position, id""",
+    )
+    fun customGroupsIn(playlistId: Long): Flow<List<CustomGroupEntity>>
 
     @Insert suspend fun insertCustomGroup(g: CustomGroupEntity): Long
     @Update suspend fun updateCustomGroup(g: CustomGroupEntity)
@@ -372,20 +381,26 @@ interface OrganiseDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun addMembers(members: List<CustomGroupMemberEntity>)
 
-    @Query("DELETE FROM custom_group_member WHERE groupId = :groupId AND stableKey IN (:keys)")
-    suspend fun removeMembers(groupId: Long, keys: List<String>)
+    @Query("DELETE FROM custom_group_member WHERE groupId = :groupId AND playlistId = :playlistId AND stableKey IN (:keys)")
+    suspend fun removeMembers(groupId: Long, playlistId: Long, keys: List<String>)
 
     @Query("SELECT COALESCE(MAX(position), -1) FROM custom_group_member WHERE groupId = :groupId")
     suspend fun lastMemberPosition(groupId: Long): Int
 
-    @Query("UPDATE custom_group_member SET position = :position WHERE groupId = :groupId AND stableKey = :key")
-    suspend fun setMemberPosition(groupId: Long, key: String, position: Int)
+    @Query("UPDATE custom_group_member SET position = :position WHERE groupId = :groupId AND playlistId = :playlistId AND stableKey = :key")
+    suspend fun setMemberPosition(groupId: Long, playlistId: Long, key: String, position: Int)
 
-    @Query("SELECT stableKey FROM custom_group_member WHERE groupId = :groupId")
-    suspend fun memberKeys(groupId: Long): List<String>
+    @Query("SELECT * FROM custom_group_member WHERE groupId = :groupId ORDER BY position")
+    suspend fun members(groupId: Long): List<CustomGroupMemberEntity>
 
-    @Query("DELETE FROM custom_group_member WHERE groupId IN (SELECT id FROM custom_group WHERE playlistId = :playlistId)")
+    @Query("DELETE FROM custom_group_member WHERE playlistId = :playlistId")
     suspend fun clearMembersOfPlaylist(playlistId: Long)
+    /** [playlistId] goes: its groups that also hold other playlists' channels stay, as one of those playlists' (once [clearMembersOfPlaylist] ran). */
+    @Query(
+        """UPDATE custom_group SET playlistId = (SELECT MIN(m.playlistId) FROM custom_group_member m WHERE m.groupId = custom_group.id)
+           WHERE playlistId = :playlistId AND id IN (SELECT groupId FROM custom_group_member)""",
+    )
+    suspend fun rehomeCustomGroups(playlistId: Long)
     @Query("DELETE FROM custom_group WHERE playlistId = :playlistId") suspend fun clearCustomGroups(playlistId: Long)
     @Query("DELETE FROM group_pref WHERE playlistId = :playlistId") suspend fun clearGroupPrefs(playlistId: Long)
 }

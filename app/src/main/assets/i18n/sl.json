@@ -1359,5 +1359,11 @@
 "Show table": "Pokaži lestvico",
 "Scores are hidden, and the table tells them.": "Izidi so skriti, lestvica pa jih razkrije.",
 "The table couldn't be loaded.": "Lestvice ni bilo mogoče naložiti.",
-"This competition has no table right now.": "To tekmovanje trenutno nima lestvice."
+"This competition has no table right now.": "To tekmovanje trenutno nima lestvice.",
+"Lock with the PIN": "Zakleni s PIN-om",
+"This playlist is locked. Enter the PIN": "Ta seznam predvajanja je zaklenjen. Vnesite PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Najprej izberete PIN. Nato preklop na ta seznam predvajanja, predvajanje njegovih kanalov in spreminjanje tukaj zahtevajo PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Preklop na ta seznam predvajanja, predvajanje njegovih kanalov in spreminjanje tukaj zahtevajo PIN.",
+"More choices": "Več možnosti",
+"Fewer choices": "Manj možnosti"
 }

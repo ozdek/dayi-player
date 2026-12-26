@@ -3,6 +3,16 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **Your own groups can hold channels of any playlist.** Long-press a channel in any list, choose "Add to group", and pick one of your groups: the group plays them all, whichever playlist they came from. Groups you already have stay as they are.
+- **Lock a playlist with the PIN.** Settings > Content > Playlists > More choices > "Lock with the PIN". Switching to that playlist, playing its channels, films and series, and changing it in Settings then ask for the PIN.
+
+### Changed
+- Playlists in Settings are tidier: "Use this playlist" and "Update now" are always there, and the rest opens with "More choices".
+- If you sync several devices, update all of them: an older version doesn't know groups with channels of several playlists, and can lose some of their channels.
+
 ## 0.9.82.5 — 2026-12-24
 
 ### Changed

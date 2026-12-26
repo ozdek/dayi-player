@@ -1452,5 +1452,11 @@
 "Show table": "Tabloyu göster",
 "Scores are hidden, and the table tells them.": "Skorlar gizli, tablo ise onları belli eder.",
 "The table couldn't be loaded.": "Puan durumu yüklenemedi.",
-"This competition has no table right now.": "Bu turnuvanın şu anda puan tablosu yok."
+"This competition has no table right now.": "Bu turnuvanın şu anda puan tablosu yok.",
+"Lock with the PIN": "PIN ile kilitle",
+"This playlist is locked. Enter the PIN": "Bu oynatma listesi kilitli. PIN'i girin",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Önce bir PIN seçersiniz. Sonra bu listeye geçmek, kanallarını oynatmak ve burada değiştirmek PIN ister.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Bu listeye geçmek, kanallarını oynatmak ve burada değiştirmek PIN ister.",
+"More choices": "Daha fazla seçenek",
+"Fewer choices": "Daha az seçenek"
 }

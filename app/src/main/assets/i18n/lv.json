@@ -1358,5 +1358,11 @@
 "Show table": "Rādīt tabulu",
 "Scores are hidden, and the table tells them.": "Rezultāti ir paslēpti, un tabula tos atklāj.",
 "The table couldn't be loaded.": "Tabulu neizdevās ielādēt.",
-"This competition has no table right now.": "Šīm sacensībām pašlaik nav tabulas."
+"This competition has no table right now.": "Šīm sacensībām pašlaik nav tabulas.",
+"Lock with the PIN": "Bloķēt ar PIN",
+"This playlist is locked. Enter the PIN": "Šis atskaņošanas saraksts ir bloķēts. Ievadiet PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Vispirms izvēlaties PIN. Pēc tam pārslēgšanās uz šo sarakstu, tā kanālu atskaņošana un tā mainīšana šeit prasīs PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Pārslēgšanās uz šo sarakstu, tā kanālu atskaņošana un tā mainīšana šeit prasa PIN.",
+"More choices": "Vairāk iespēju",
+"Fewer choices": "Mazāk iespēju"
 }

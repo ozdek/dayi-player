@@ -17,6 +17,9 @@ internal object SyncMerge {
         // Profiles turned on on one device: what the others have without profiles is that first profile's.
         (r.mainProfile() ?: l.mainProfile())?.let { main -> for (s in listOf(l, r, bl, br)) if (!s.hasProfiles) s.giveMainTo(main) }
 
+        nameGuessed(r, l, bl, br)
+        dropGuessed(l, r, bl, br)
+
         val outL = l.copy(); val outR = r.copy()
         for ((table, column) in OWNERS) {
             mergeTable(table, l, r, bl, br, outL, outR)
@@ -40,6 +43,44 @@ internal object SyncMerge {
         }
         return Result(outL, outR)
     }
+
+    /**
+     * An older version writes own groups without the playlist of each channel: a member of [r] that only seems to be of the
+     * group's own playlist, and is known to be of another one, is that one (not a channel removed there and a new one here).
+     */
+    private fun nameGuessed(r: SyncSetup, vararg known: SyncSetup) {
+        if (r.guessed.isEmpty()) return
+        fun same(m: JSONObject) = m.getLong("groupId") to m.getString("stableKey")
+        val members = known.flatMap { s -> s.table(MEMBERS).filterKeys { it !in s.guessed }.entries }.associate { it.key to it.value }
+        val named = members.values.groupBy(::same)
+        val table = r.table(MEMBERS)
+        for (k in r.guessed) {
+            if (k in members) continue
+            val row = table[k] ?: continue
+            val real = named[same(row)]?.singleOrNull() ?: continue
+            table.remove(k)
+            val fixed = JSONObject(row.toString()).put("playlistId", real.getLong("playlistId"))
+            table[SyncSetup.key(MEMBERS, fixed)] = fixed
+        }
+    }
+
+    /**
+     * This device was on an older version at the last sync: a member of [l] that was only taken to be of the group's own
+     * playlist, and is another one's in [r], goes, and [r]'s is new here.
+     */
+    private fun dropGuessed(l: SyncSetup, r: SyncSetup, bl: SyncSetup, br: SyncSetup) {
+        val theirs = r.table(MEMBERS)
+        for (k in l.guessed + bl.guessed) {
+            if (k in theirs) continue
+            val row = l.table(MEMBERS)[k] ?: continue
+            val real = theirs.filter { (_, m) -> m.getLong("groupId") == row.getLong("groupId") && m.getString("stableKey") == row.getString("stableKey") }.keys
+            if (real.isEmpty()) continue
+            l.table(MEMBERS).remove(k); bl.table(MEMBERS).remove(k)
+            for (x in real) if (x !in l.table(MEMBERS)) br.table(MEMBERS).remove(x)
+        }
+    }
+
+    private const val MEMBERS = "custom_group_member"
 
     /** The tables others hang on, first, with the column that names them. */
     private val OWNERS = linkedMapOf("playlist" to "playlistId", "custom_group" to "groupId", "profile" to SyncSetup.OWNER)

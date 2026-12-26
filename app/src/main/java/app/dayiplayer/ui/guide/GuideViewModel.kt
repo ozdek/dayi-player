@@ -56,7 +56,7 @@ class GuideViewModel(private val graph: AppGraph) : ViewModel() {
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val customGroups: StateFlow<List<app.dayiplayer.data.db.CustomGroupEntity>> = _playlist.filterNotNull()
-        .flatMapLatest { repo.customGroups(it.id) }
+        .flatMapLatest { repo.customGroupsIn(it.id) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val groups: StateFlow<List<CategoryRow>> = _playlist.filterNotNull()
@@ -168,6 +168,7 @@ class GuideViewModel(private val graph: AppGraph) : ViewModel() {
 
     /** Shows another playlist: the old channel keeps playing and nothing of the new list starts until the viewer picks a channel. */
     fun switchPlaylist(id: Long) {
+        if (graph.player.needsPlaylistPin(id) { switchPlaylist(id) }) return
         app.dayiplayer.data.EventLog.note("Guide", "switching to playlist $id")
         // At once, before anything can save the old playlist's group for the new one.
         _category.value = Category.All

@@ -1360,5 +1360,11 @@
 "Show table": "Zobraziť tabuľku",
 "Scores are hidden, and the table tells them.": "Výsledky sú skryté a tabuľka ich prezradí.",
 "The table couldn't be loaded.": "Tabuľku sa nepodarilo načítať.",
-"This competition has no table right now.": "Táto súťaž teraz tabuľku nemá."
+"This competition has no table right now.": "Táto súťaž teraz tabuľku nemá.",
+"Lock with the PIN": "Zamknúť PIN-om",
+"This playlist is locked. Enter the PIN": "Tento playlist je zamknutý. Zadajte PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Najprv zvolíte PIN. Potom prepnutie na tento playlist, prehrávanie jeho kanálov a zmeny tu vyžadujú PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Prepnutie na tento playlist, prehrávanie jeho kanálov a zmeny tu vyžadujú PIN.",
+"More choices": "Viac možností",
+"Fewer choices": "Menej možností"
 }

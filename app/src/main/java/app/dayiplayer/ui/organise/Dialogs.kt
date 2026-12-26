@@ -122,12 +122,12 @@ fun AssignGuideDialog(channel: ChannelEntity, onDismiss: (() -> Unit)? = null, o
     }
 }
 
-/** Add channels to one of the viewer's own groups, or make a new one. */
+/** Add channels of [playlistId] to one of the viewer's own groups (whatever playlist it was made in), or make a new one. */
 @Composable
 fun AddToGroupDialog(playlistId: Long, keys: List<String>, onDismiss: (() -> Unit)? = null, onDone: (String?) -> Unit) {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
-    val groups by graph.channels.customGroups(playlistId).collectAsState(initial = emptyList<CustomGroupEntity>())
+    val groups by graph.channels.customGroups().collectAsState(initial = emptyList<CustomGroupEntity>())
     var creating by remember { mutableStateOf(false) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
@@ -135,7 +135,7 @@ fun AddToGroupDialog(playlistId: Long, keys: List<String>, onDismiss: (() -> Uni
         TextInputDialog(t("New group"), t("Group name"), "", onSave = { name ->
             scope.launch {
                 val id = graph.channels.createCustomGroup(playlistId, name)
-                if (id != null) graph.channels.addToCustomGroup(id, keys)
+                if (id != null) graph.channels.addToCustomGroup(id, playlistId, keys)
                 onDone(name.trim().takeIf { id != null })
             }
         }, onCancel = { creating = false }, tag = "new_group_dialog")
@@ -145,7 +145,7 @@ fun AddToGroupDialog(playlistId: Long, keys: List<String>, onDismiss: (() -> Uni
         LazyColumn(Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
             item(key = "new") { Row(t("New group…"), false, Modifier.focusRequester(first)) { creating = true } }
             items(groups, key = { it.id }) { g ->
-                Row(g.name, false) { scope.launch { graph.channels.addToCustomGroup(g.id, keys); onDone(g.name) } }
+                Row(g.name, false) { scope.launch { graph.channels.addToCustomGroup(g.id, playlistId, keys); onDone(g.name) } }
             }
         }
     }

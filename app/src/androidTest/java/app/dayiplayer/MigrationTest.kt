@@ -20,6 +20,21 @@ class MigrationTest {
     @get:Rule
     val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), DayiPlayerDatabase::class.java)
 
+    /** v14: the viewer's own groups hold channels of any playlist; those already in one are of the group's playlist. */
+    @Test
+    fun ownGroupsKeepTheirChannels() {
+        val v13 = "migration-v13-test.db"
+        helper.createDatabase(v13, 13).apply {
+            execSQL("INSERT INTO custom_group (id, playlistId, name) VALUES (4, 2, 'Mine')")
+            execSQL("INSERT INTO custom_group_member (groupId, stableKey, position) VALUES (4, 'b', 0), (4, 'a', 1)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(v13, 14, true, Migrations.MIGRATION_13_14)
+        db.query("SELECT playlistId, stableKey FROM custom_group_member WHERE groupId = 4 ORDER BY position").use { c ->
+            assertEquals(listOf(2L to "b", 2L to "a"), generateSequence { if (c.moveToNext()) c.getLong(0) to c.getString(1) else null }.toList())
+        }
+    }
+
     /** v13 (0.9.80): a table for films' genres. */
     @Test
     fun filmGenresGetATable() {
@@ -191,7 +206,7 @@ class MigrationTest {
         // The new organising tables are there and usable.
         db.execSQL("INSERT INTO group_pref (playlistId, name, hidden) VALUES (1, 'News', 1)")
         db.execSQL("INSERT INTO custom_group (playlistId, name) VALUES (1, 'Mine')")
-        db.execSQL("INSERT INTO custom_group_member (groupId, stableKey) VALUES (1, 'k7')")
+        db.execSQL("INSERT INTO custom_group_member (groupId, playlistId, stableKey) VALUES (1, 1, 'k7')")
         db.query("SELECT COUNT(*) FROM custom_group_member").use { c -> c.moveToFirst(); assertEquals(1, c.getInt(0)) }
         // v3: catch-up columns start empty.
         db.query("SELECT catchupType, catchupSource FROM channel WHERE id = 7").use { c -> assertTrue(c.moveToFirst() && c.isNull(0) && c.isNull(1)) }

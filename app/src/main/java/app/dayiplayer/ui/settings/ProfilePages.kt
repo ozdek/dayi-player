@@ -216,7 +216,7 @@ internal fun ParentalSection() {
                 if (step == PinStep.CHECK_THEN_NEW) {
                     step = PinStep.NEW
                 } else {
-                    scope.launch { graph.settings.update { it.copy(pinHash = null, pinRecoveryHash = null, lockedChannels = emptySet(), lockedGroups = emptySet(), lockSettings = false) } }
+                    scope.launch { graph.settings.update { it.copy(pinHash = null, pinRecoveryHash = null, lockedChannels = emptySet(), lockedGroups = emptySet(), lockSettings = false, pin = it.pin.copy(lockedPlaylists = emptySet())) } }
                     note = t("Parental control is off")
                     step = null
                 }

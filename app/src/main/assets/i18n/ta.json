@@ -1359,5 +1359,11 @@
 "Show table": "பட்டியலைக் காட்டு",
 "Scores are hidden, and the table tells them.": "ஸ்கோர்கள் மறைக்கப்பட்டுள்ளன, பட்டியல் அவற்றைக் காட்டிவிடும்.",
 "The table couldn't be loaded.": "பட்டியலை ஏற்ற முடியவில்லை.",
-"This competition has no table right now.": "இந்தப் போட்டிக்கு இப்போது பட்டியல் இல்லை."
+"This competition has no table right now.": "இந்தப் போட்டிக்கு இப்போது பட்டியல் இல்லை.",
+"Lock with the PIN": "PIN மூலம் பூட்டு",
+"This playlist is locked. Enter the PIN": "இந்த பிளேலிஸ்ட் பூட்டப்பட்டுள்ளது. PIN-ஐ உள்ளிடவும்",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "முதலில் நீங்கள் ஒரு PIN-ஐத் தேர்வு செய்கிறீர்கள். பிறகு இந்த பிளேலிஸ்டுக்கு மாறவும், அதன் சேனல்களை இயக்கவும், இங்கே அதை மாற்றவும் PIN கேட்கப்படும்.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "இந்த பிளேலிஸ்டுக்கு மாறவும், அதன் சேனல்களை இயக்கவும், இங்கே அதை மாற்றவும் PIN கேட்கப்படும்.",
+"More choices": "மேலும் தேர்வுகள்",
+"Fewer choices": "குறைவான தேர்வுகள்"
 }

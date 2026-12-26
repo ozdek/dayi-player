@@ -162,5 +162,21 @@ object Migrations {
         }
     }
 
-    val ALL = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13)
+    /** v14: the viewer's own groups can hold channels of any playlist; those there now are of their group's playlist. */
+    val MIGRATION_13_14 = object : Migration(13, 14) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `custom_group_member_new` (`groupId` INTEGER NOT NULL, `playlistId` INTEGER NOT NULL, " +
+                    "`stableKey` TEXT NOT NULL, `position` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`groupId`, `playlistId`, `stableKey`))",
+            )
+            db.execSQL(
+                "INSERT INTO `custom_group_member_new` (`groupId`, `playlistId`, `stableKey`, `position`) " +
+                    "SELECT m.`groupId`, g.`playlistId`, m.`stableKey`, m.`position` FROM `custom_group_member` m JOIN `custom_group` g ON g.`id` = m.`groupId`",
+            )
+            db.execSQL("DROP TABLE `custom_group_member`")
+            db.execSQL("ALTER TABLE `custom_group_member_new` RENAME TO `custom_group_member`")
+        }
+    }
+
+    val ALL = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14)
 }

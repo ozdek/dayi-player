@@ -1367,5 +1367,11 @@
 "Show table": "إظهار الجدول",
 "Scores are hidden, and the table tells them.": "النتائج مخفية، والجدول يكشفها.",
 "The table couldn't be loaded.": "تعذّر تحميل الجدول.",
-"This competition has no table right now.": "لا يوجد جدول لهذه البطولة حاليًا."
+"This competition has no table right now.": "لا يوجد جدول لهذه البطولة حاليًا.",
+"Lock with the PIN": "قفل برمز PIN",
+"This playlist is locked. Enter the PIN": "قائمة التشغيل هذه مقفلة. أدخل رمز PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "تختار رمز PIN أولًا. بعد ذلك يطلب التبديل إلى قائمة التشغيل هذه وتشغيل قنواتها وتغييرها هنا رمز PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "يطلب التبديل إلى قائمة التشغيل هذه وتشغيل قنواتها وتغييرها هنا رمز PIN.",
+"More choices": "خيارات أكثر",
+"Fewer choices": "خيارات أقل"
 }

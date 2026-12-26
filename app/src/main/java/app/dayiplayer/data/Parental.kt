@@ -39,14 +39,17 @@ object Parental {
         return age >= settings.pin.ageLimit
     }
 
-    /** A film or series of a locked group (and a PIN is set): its details and playing ask for the PIN. */
-    fun libraryLocked(settings: AppSettings, playlistId: Long, series: Boolean, group: String?): Boolean =
-        settings.pinHash != null && libraryGroupKey(playlistId, series, group) in settings.lockedGroups
+    /** The whole playlist is locked (and a PIN is set). */
+    fun playlistLocked(settings: AppSettings, playlistId: Long): Boolean = settings.pinHash != null && playlistId.toString() in settings.pin.lockedPlaylists
 
-    /** The channel, or its group, is locked (and a PIN is set). */
+    /** A film or series of a locked playlist or group (and a PIN is set): its details and playing ask for the PIN. */
+    fun libraryLocked(settings: AppSettings, playlistId: Long, series: Boolean, group: String?): Boolean =
+        settings.pinHash != null && (playlistLocked(settings, playlistId) || libraryGroupKey(playlistId, series, group) in settings.lockedGroups)
+
+    /** The channel, its group or its playlist is locked (and a PIN is set). */
     fun locked(settings: AppSettings, channel: ChannelEntity): Boolean {
         if (settings.pinHash == null) return false
-        return channelKey(channel) in settings.lockedChannels ||
+        return playlistLocked(settings, channel.playlistId) || channelKey(channel) in settings.lockedChannels ||
             (channel.groupName != null && groupKey(channel.playlistId, channel.groupName) in settings.lockedGroups)
     }
 }

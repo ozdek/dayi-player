@@ -493,6 +493,7 @@ class PlaylistRepository(
             db.vod().uncache(LibraryRepository.NEXT_UP, "$playlistId:")
             db.vod().clearPrefs(playlistId)
             db.organise().clearMembersOfPlaylist(playlistId)
+            db.organise().rehomeCustomGroups(playlistId)
             db.organise().clearCustomGroups(playlistId)
             db.organise().clearGroupPrefs(playlistId)
             db.favorites().clear(playlistId)

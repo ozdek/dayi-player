@@ -1360,5 +1360,11 @@
 "Show table": "ცხრილის ჩვენება",
 "Scores are hidden, and the table tells them.": "ანგარიშები დამალულია, ცხრილი კი მათ ამხელს.",
 "The table couldn't be loaded.": "ცხრილი ვერ ჩაიტვირთა.",
-"This competition has no table right now.": "ამ შეჯიბრს ახლა ცხრილი არ აქვს."
+"This competition has no table right now.": "ამ შეჯიბრს ახლა ცხრილი არ აქვს.",
+"Lock with the PIN": "PIN-ით დაბლოკვა",
+"This playlist is locked. Enter the PIN": "ეს პლეილისტი დაბლოკილია. შეიყვანეთ PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ჯერ PIN-ს ირჩევთ. შემდეგ ამ პლეილისტზე გადართვა, მისი არხების დაკვრა და აქ მისი შეცვლა PIN-ს მოითხოვს.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ამ პლეილისტზე გადართვა, მისი არხების დაკვრა და აქ მისი შეცვლა PIN-ს მოითხოვს.",
+"More choices": "მეტი არჩევანი",
+"Fewer choices": "ნაკლები არჩევანი"
 }

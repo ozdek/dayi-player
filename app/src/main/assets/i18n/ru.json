@@ -1367,5 +1367,11 @@
 "Show table": "Показать таблицу",
 "Scores are hidden, and the table tells them.": "Счёт скрыт, а таблица его раскрывает.",
 "The table couldn't be loaded.": "Не удалось загрузить таблицу.",
-"This competition has no table right now.": "У этого турнира сейчас нет таблицы."
+"This competition has no table right now.": "У этого турнира сейчас нет таблицы.",
+"Lock with the PIN": "Заблокировать PIN-кодом",
+"This playlist is locked. Enter the PIN": "Этот плейлист заблокирован. Введите PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Сначала вы выбираете PIN. Затем переключение на этот плейлист, просмотр его каналов и изменения здесь будут запрашивать PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Переключение на этот плейлист, просмотр его каналов и изменения здесь запрашивают PIN.",
+"More choices": "Больше вариантов",
+"Fewer choices": "Меньше вариантов"
 }

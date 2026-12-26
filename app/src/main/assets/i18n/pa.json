@@ -1359,5 +1359,11 @@
 "Show table": "ਸੂਚੀ ਦਿਖਾਓ",
 "Scores are hidden, and the table tells them.": "ਸਕੋਰ ਲੁਕੇ ਹੋਏ ਹਨ, ਅਤੇ ਸੂਚੀ ਉਨ੍ਹਾਂ ਨੂੰ ਦੱਸ ਦਿੰਦੀ ਹੈ।",
 "The table couldn't be loaded.": "ਸੂਚੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ।",
-"This competition has no table right now.": "ਇਸ ਮੁਕਾਬਲੇ ਦੀ ਹੁਣ ਕੋਈ ਸੂਚੀ ਨਹੀਂ ਹੈ।"
+"This competition has no table right now.": "ਇਸ ਮੁਕਾਬਲੇ ਦੀ ਹੁਣ ਕੋਈ ਸੂਚੀ ਨਹੀਂ ਹੈ।",
+"Lock with the PIN": "PIN ਨਾਲ ਲਾਕ ਕਰੋ",
+"This playlist is locked. Enter the PIN": "ਇਹ ਪਲੇਲਿਸਟ ਲਾਕ ਹੈ। PIN ਦਾਖਲ ਕਰੋ",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ਪਹਿਲਾਂ ਤੁਸੀਂ ਇੱਕ PIN ਚੁਣਦੇ ਹੋ। ਫਿਰ ਇਸ ਪਲੇਲਿਸਟ 'ਤੇ ਜਾਣ, ਇਸਦੇ ਚੈਨਲ ਚਲਾਉਣ ਅਤੇ ਇੱਥੇ ਇਸਨੂੰ ਬਦਲਣ ਲਈ PIN ਮੰਗਿਆ ਜਾਵੇਗਾ।",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ਇਸ ਪਲੇਲਿਸਟ 'ਤੇ ਜਾਣ, ਇਸਦੇ ਚੈਨਲ ਚਲਾਉਣ ਅਤੇ ਇੱਥੇ ਇਸਨੂੰ ਬਦਲਣ ਲਈ PIN ਮੰਗਿਆ ਜਾਂਦਾ ਹੈ।",
+"More choices": "ਹੋਰ ਵਿਕਲਪ",
+"Fewer choices": "ਘੱਟ ਵਿਕਲਪ"
 }

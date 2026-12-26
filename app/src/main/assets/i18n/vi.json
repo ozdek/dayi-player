@@ -1360,5 +1360,11 @@
 "Show table": "Hiện bảng",
 "Scores are hidden, and the table tells them.": "Tỷ số đang ẩn, còn bảng xếp hạng sẽ tiết lộ.",
 "The table couldn't be loaded.": "Không tải được bảng xếp hạng.",
-"This competition has no table right now.": "Giải này hiện chưa có bảng xếp hạng."
+"This competition has no table right now.": "Giải này hiện chưa có bảng xếp hạng.",
+"Lock with the PIN": "Khóa bằng mã PIN",
+"This playlist is locked. Enter the PIN": "Danh sách phát này đã bị khóa. Nhập mã PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Trước tiên bạn chọn một mã PIN. Sau đó, chuyển sang danh sách phát này, phát các kênh của nó và thay đổi nó ở đây đều cần mã PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Chuyển sang danh sách phát này, phát các kênh của nó và thay đổi nó ở đây đều cần mã PIN.",
+"More choices": "Thêm lựa chọn",
+"Fewer choices": "Ít lựa chọn hơn"
 }

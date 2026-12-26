@@ -1360,5 +1360,11 @@
 "Show table": "Покажи таблицата",
 "Scores are hidden, and the table tells them.": "Резултатите са скрити, а таблицата ги издава.",
 "The table couldn't be loaded.": "Таблицата не можа да се зареди.",
-"This competition has no table right now.": "Това състезание няма таблица в момента."
+"This competition has no table right now.": "Това състезание няма таблица в момента.",
+"Lock with the PIN": "Заключване с PIN",
+"This playlist is locked. Enter the PIN": "Този плейлист е заключен. Въведете PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Първо избирате PIN. След това превключването към този плейлист, пускането на каналите му и промените тук искат PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Превключването към този плейлист, пускането на каналите му и промените тук искат PIN.",
+"More choices": "Още опции",
+"Fewer choices": "По-малко опции"
 }

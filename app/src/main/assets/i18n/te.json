@@ -1359,5 +1359,11 @@
 "Show table": "పట్టికను చూపు",
 "Scores are hidden, and the table tells them.": "స్కోర్‌లు దాచబడ్డాయి, పట్టిక వాటిని తెలియజేస్తుంది.",
 "The table couldn't be loaded.": "పట్టికను లోడ్ చేయలేకపోయాం.",
-"This competition has no table right now.": "ఈ పోటీకి ప్రస్తుతం పట్టిక లేదు."
+"This competition has no table right now.": "ఈ పోటీకి ప్రస్తుతం పట్టిక లేదు.",
+"Lock with the PIN": "PIN తో లాక్ చేయి",
+"This playlist is locked. Enter the PIN": "ఈ ప్లేలిస్ట్ లాక్ అయింది. PIN ఎంటర్ చేయండి",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ముందుగా మీరు ఒక PIN ఎంచుకుంటారు. తర్వాత ఈ ప్లేలిస్ట్‌కు మారడానికి, దాని ఛానెల్స్ ప్లే చేయడానికి, ఇక్కడ దాన్ని మార్చడానికి PIN అడుగుతుంది.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ఈ ప్లేలిస్ట్‌కు మారడానికి, దాని ఛానెల్స్ ప్లే చేయడానికి, ఇక్కడ దాన్ని మార్చడానికి PIN అడుగుతుంది.",
+"More choices": "మరిన్ని ఎంపికలు",
+"Fewer choices": "తక్కువ ఎంపికలు"
 }

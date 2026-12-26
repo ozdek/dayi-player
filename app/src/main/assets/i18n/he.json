@@ -1360,5 +1360,11 @@
 "Show table": "הצגת הטבלה",
 "Scores are hidden, and the table tells them.": "התוצאות מוסתרות, והטבלה חושפת אותן.",
 "The table couldn't be loaded.": "לא ניתן לטעון את הטבלה.",
-"This competition has no table right now.": "לתחרות הזו אין כרגע טבלה."
+"This competition has no table right now.": "לתחרות הזו אין כרגע טבלה.",
+"Lock with the PIN": "נעילה עם ה-PIN",
+"This playlist is locked. Enter the PIN": "רשימת ההשמעה הזו נעולה. יש להזין את קוד ה-PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "קודם בוחרים PIN. אחר כך מעבר לרשימת ההשמעה הזו, ניגון הערוצים שלה ושינוי שלה כאן מבקשים את ה-PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "מעבר לרשימת ההשמעה הזו, ניגון הערוצים שלה ושינוי שלה כאן מבקשים את ה-PIN.",
+"More choices": "עוד אפשרויות",
+"Fewer choices": "פחות אפשרויות"
 }

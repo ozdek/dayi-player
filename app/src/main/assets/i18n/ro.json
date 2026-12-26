@@ -1354,5 +1354,11 @@
 "Show table": "Arată clasamentul",
 "Scores are hidden, and the table tells them.": "Scorurile sunt ascunse, iar clasamentul le dezvăluie.",
 "The table couldn't be loaded.": "Clasamentul nu a putut fi încărcat.",
-"This competition has no table right now.": "Această competiție nu are clasament acum."
+"This competition has no table right now.": "Această competiție nu are clasament acum.",
+"Lock with the PIN": "Blochează cu PIN-ul",
+"This playlist is locked. Enter the PIN": "Această listă este blocată. Introdu PIN-ul",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Mai întâi alegi un PIN. Apoi trecerea la această listă, redarea canalelor ei și modificarea ei aici cer PIN-ul.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Trecerea la această listă, redarea canalelor ei și modificarea ei aici cer PIN-ul.",
+"More choices": "Mai multe opțiuni",
+"Fewer choices": "Mai puține opțiuni"
 }

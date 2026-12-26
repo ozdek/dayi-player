@@ -1360,5 +1360,11 @@
 "Show table": "Εμφάνιση πίνακα",
 "Scores are hidden, and the table tells them.": "Τα σκορ είναι κρυμμένα και ο πίνακας τα αποκαλύπτει.",
 "The table couldn't be loaded.": "Δεν ήταν δυνατή η φόρτωση του πίνακα.",
-"This competition has no table right now.": "Αυτή η διοργάνωση δεν έχει πίνακα τώρα."
+"This competition has no table right now.": "Αυτή η διοργάνωση δεν έχει πίνακα τώρα.",
+"Lock with the PIN": "Κλείδωμα με το PIN",
+"This playlist is locked. Enter the PIN": "Αυτή η λίστα είναι κλειδωμένη. Εισαγάγετε το PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Πρώτα επιλέγετε ένα PIN. Μετά, η μετάβαση σε αυτή τη λίστα, η αναπαραγωγή των καναλιών της και οι αλλαγές εδώ ζητούν το PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Η μετάβαση σε αυτή τη λίστα, η αναπαραγωγή των καναλιών της και οι αλλαγές εδώ ζητούν το PIN.",
+"More choices": "Περισσότερες επιλογές",
+"Fewer choices": "Λιγότερες επιλογές"
 }

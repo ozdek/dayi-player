@@ -1359,5 +1359,11 @@
 "Show table": "তালিকা দেখান",
 "Scores are hidden, and the table tells them.": "স্কোর লুকানো আছে, আর তালিকা তা প্রকাশ করে।",
 "The table couldn't be loaded.": "তালিকা লোড করা যায়নি।",
-"This competition has no table right now.": "এই প্রতিযোগিতার এখন কোনো তালিকা নেই।"
+"This competition has no table right now.": "এই প্রতিযোগিতার এখন কোনো তালিকা নেই।",
+"Lock with the PIN": "PIN দিয়ে লক করুন",
+"This playlist is locked. Enter the PIN": "এই প্লেলিস্ট লক করা আছে। PIN লিখুন",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "আগে আপনি একটি PIN বেছে নেন। তারপর এই প্লেলিস্টে যাওয়া, এর চ্যানেল চালানো আর এখানে এটি বদলাতে PIN চাওয়া হবে।",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "এই প্লেলিস্টে যাওয়া, এর চ্যানেল চালানো আর এখানে এটি বদলাতে PIN চাওয়া হয়।",
+"More choices": "আরও বিকল্প",
+"Fewer choices": "কম বিকল্প"
 }

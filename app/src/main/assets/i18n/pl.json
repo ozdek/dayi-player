@@ -1367,5 +1367,11 @@
 "Show table": "Pokaż tabelę",
 "Scores are hidden, and the table tells them.": "Wyniki są ukryte, a tabela je zdradza.",
 "The table couldn't be loaded.": "Nie udało się wczytać tabeli.",
-"This competition has no table right now.": "Te rozgrywki nie mają teraz tabeli."
+"This competition has no table right now.": "Te rozgrywki nie mają teraz tabeli.",
+"Lock with the PIN": "Zablokuj PIN-em",
+"This playlist is locked. Enter the PIN": "Ta playlista jest zablokowana. Wpisz PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Najpierw wybierasz PIN. Potem przełączenie na tę playlistę, odtwarzanie jej kanałów i zmiany tutaj wymagają PIN-u.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Przełączenie na tę playlistę, odtwarzanie jej kanałów i zmiany tutaj wymagają PIN-u.",
+"More choices": "Więcej opcji",
+"Fewer choices": "Mniej opcji"
 }
