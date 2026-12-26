@@ -1556,6 +1556,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "సెట్టింగ్‌లు → సింక్: పేరు పెట్టడానికి పరికరంపై OK నొక్కండి, దాని యాప్ వెర్షన్ చూడండి.",
 "Picture freezes": "చిత్రం ఆగిపోవడం",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "చిత్రం అడ్డుపడుతూ వచ్చినా లేదా ఆగిపోయినా, ప్లేయర్ ఇప్పుడు తనంతట తానే సరిచేసుకుంటుంది.",
+"Add a channel": "ఛానెల్‌ను జోడించు",
+"For a channel with another name in your other playlists": "మీ ఇతర ప్లేజాబితాల్లో వేరే పేరు ఉన్న ఛానెల్ కోసం",
+"Remove an added channel": "జోడించిన ఛానెల్‌ను తీసివేయి",
+"It only leaves Sources and stays in its playlist.": "ఇది మూలాల నుండి మాత్రమే తొలగుతుంది, దాని ప్లేజాబితాలో ఉంటుంది.",
+"Added by you": "మీరు జోడించారు",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” లాంటి అదే ఛానెల్‌ను ఎంచుకోండి. తర్వాత అది మూలాల్లో ఉంటుంది.",
 "Looking for your channels…": "మీ ఛానెల్‌ల కోసం వెతుకుతోంది…",
 "%s: next %s, %s": "%s: తదుపరి %s, %s",
 "%s: nothing in these days": "%s: ఈ రోజుల్లో ఏమీ లేదు"

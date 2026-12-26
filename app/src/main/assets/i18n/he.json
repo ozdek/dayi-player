@@ -1557,6 +1557,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "הגדרות → סנכרון: לחצו OK על מכשיר כדי לתת לו שם, וראו את גרסת האפליקציה שלו.",
 "Picture freezes": "תמונה קפואה",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "אם התמונה מקוטעת או קופאת, הנגן מתאושש עכשיו בעצמו.",
+"Add a channel": "הוספת ערוץ",
+"For a channel with another name in your other playlists": "לערוץ ששמו שונה ברשימות האחרות שלכם",
+"Remove an added channel": "הסרת ערוץ שנוסף",
+"It only leaves Sources and stays in its playlist.": "הוא יוסר רק מהמקורות ויישאר ברשימה שלו.",
+"Added by you": "נוסף על ידכם",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "בחרו את הערוץ הזהה ל-“%s”. לאחר מכן הוא יישאר במקורות.",
 "Looking for your channels…": "מחפש את הערוצים שלך…",
 "%s: next %s, %s": "%s: הבא %s, %s",
 "%s: nothing in these days": "%s: אין כלום בימים אלה"

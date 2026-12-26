@@ -4,6 +4,7 @@ import app.dayiplayer.core.xmltv.XmltvChannel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NameNormalizerTest {
@@ -67,6 +68,32 @@ class ChannelMatchTest {
         assertNull(ChannelMatch.rank(ids(null, null, "BBC One"), ids(null, null, "BBC One +1")))
         assertNull(ChannelMatch.usable("  "))
         assertEquals("bbc1.uk", ChannelMatch.usable(" BBC1.uk "))
+    }
+
+    @Test
+    fun copyMarksDontMakeAnotherChannel() {
+        for (copy in listOf(
+            "BBC Earth (Raw)", "bbc earth - full hd", "BBC Earth ᴿᴬᵂ", "UK: BBC Earth FullHD RAW", "BBC Earth Ultra HD", "BBC EARTH [VIP] HD", "VIP | BBC Earth",
+            "BBC Earth yedek", "BBC Earth HD Yedek 2", "BBC Earth (Backup)", "BBC Earth 50 fps", "BBC Earth H.265",
+        )) {
+            assertEquals(copy, 2, ChannelMatch.rank(ids(null, null, "BBC Earth"), ids(null, null, copy)))
+            assertEquals(copy, listOf("bbc", "earth"), ChannelMatch.words(copy).filterNot { it.equals("vip", true) }.map(String::lowercase))
+        }
+        assertEquals(2, ChannelMatch.rank(ids(null, null, "TR: BBC Earth"), ids(null, null, "VIP: BBC Earth")))
+    }
+
+    @Test
+    fun otherChannelsWithSuchWordsStayApart() {
+        fun apart(a: String, b: String) = assertNull("$a / $b", ChannelMatch.rank(ids(null, null, a), ids(null, null, b)))
+        apart("BBC Earth", "BBC Earth +1")
+        apart("BBC Earth", "BBC Earth yedek +1")
+        apart("BBC Earth", "BBC Earth 2 Raw")
+        apart("WWE", "WWE Raw")
+        apart("Sport", "Sport VIP 2")
+        apart("Alpha", "Alpha Full Moon")
+        assertEquals("raw", ChannelMatch.plainName("RAW"))
+        assertEquals("vip", ChannelMatch.plainName("VIP HD"))
+        assertTrue(ChannelMatch.plainName("Full HD").isNotEmpty())
     }
 }
 

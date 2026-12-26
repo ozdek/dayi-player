@@ -1557,6 +1557,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Cài đặt → Đồng bộ: nhấn OK trên một thiết bị để đặt tên và xem phiên bản ứng dụng.",
 "Picture freezes": "Hình bị đứng",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Nếu hình bị giật hoặc đứng, trình phát giờ đây tự khôi phục.",
+"Add a channel": "Thêm kênh",
+"For a channel with another name in your other playlists": "Cho kênh có tên khác trong các danh sách khác của bạn",
+"Remove an added channel": "Xóa kênh đã thêm",
+"It only leaves Sources and stays in its playlist.": "Kênh chỉ rời khỏi Nguồn và vẫn ở trong danh sách của nó.",
+"Added by you": "Bạn đã thêm",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Chọn kênh trùng với “%s”. Sau đó kênh sẽ ở lại trong Nguồn.",
 "Looking for your channels…": "Đang tìm kênh của bạn…",
 "%s: next %s, %s": "%s: tiếp theo %s, %s",
 "%s: nothing in these days": "%s: không có gì trong những ngày này"

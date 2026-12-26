@@ -1556,6 +1556,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಿಂಕ್: ಹೆಸರಿಡಲು ಸಾಧನದ ಮೇಲೆ OK ಒತ್ತಿ, ಮತ್ತು ಅದರ ಆ್ಯಪ್ ಆವೃತ್ತಿ ನೋಡಿ.",
 "Picture freezes": "ಚಿತ್ರ ನಿಲ್ಲುವುದು",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "ಚಿತ್ರ ತಡೆತಡೆದು ಬಂದರೆ ಅಥವಾ ನಿಂತರೆ, ಪ್ಲೇಯರ್ ಈಗ ತಾನಾಗಿಯೇ ಸರಿಹೋಗುತ್ತದೆ.",
+"Add a channel": "ಚಾನಲ್ ಸೇರಿಸಿ",
+"For a channel with another name in your other playlists": "ನಿಮ್ಮ ಇತರ ಪ್ಲೇಪಟ್ಟಿಗಳಲ್ಲಿ ಬೇರೆ ಹೆಸರಿರುವ ಚಾನಲ್‌ಗಾಗಿ",
+"Remove an added channel": "ಸೇರಿಸಿದ ಚಾನಲ್ ತೆಗೆದುಹಾಕಿ",
+"It only leaves Sources and stays in its playlist.": "ಅದು ಮೂಲಗಳಿಂದ ಮಾತ್ರ ಹೋಗುತ್ತದೆ, ತನ್ನ ಪ್ಲೇಪಟ್ಟಿಯಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
+"Added by you": "ನೀವು ಸೇರಿಸಿದ್ದು",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "“%s” ಗೆ ಸಮಾನವಾದ ಚಾನಲ್ ಆರಿಸಿ. ನಂತರ ಅದು ಮೂಲಗಳಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
 "Looking for your channels…": "ನಿಮ್ಮ ಚಾನಲ್‌ಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
 "%s: next %s, %s": "%s: ಮುಂದಿನದು %s, %s",
 "%s: nothing in these days": "%s: ಈ ದಿನಗಳಲ್ಲಿ ಏನೂ ಇಲ್ಲ"

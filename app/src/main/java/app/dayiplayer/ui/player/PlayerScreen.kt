@@ -63,7 +63,6 @@ import app.dayiplayer.data.withAudioLanguage
 import app.dayiplayer.data.withSubtitleLanguage
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.DisplayMode
-import app.dayiplayer.data.PlaylistChannel
 import app.dayiplayer.data.UpDownMode
 import app.dayiplayer.ui.organise.ChannelSheet
 import app.dayiplayer.ui.organise.SheetTarget
@@ -990,31 +989,13 @@ fun PlayerScreen() {
                             onDismiss = { done() },
                         )
                     }
-                    PickerKind.SOURCES -> {
-                        val ch = current
-                        val sources = produceState<List<PlaylistChannel>?>(null, o, playback.channelKey) {
-                            value = ch?.let { vm.sources(it) }
-                        }
-                        // Nothing until the links are looked up (closing here would shut the list before it opens).
-                        sources.value?.let { list ->
-                            ChoiceDialog(
-                                title = t("Sources"),
-                                // Discussion #167 (puxxi2003): "Link 1…4" alone said nothing; each source shows its name, playlist and the
-                                // size it played at (once played this session), as "Other versions" does.
-                                choices = list.mapIndexed { i, src ->
-                                    val height = vm.seenHeights[src.channel.stableKey] ?: vm.seenHeights["${src.channel.playlistId}:${src.channel.stableKey}"]
-                                    Choice(
-                                        src.channel.name.ifBlank { tf("Link %d", i + 1) },
-                                        // A bare key means the channel's own playlist: another playlist's same channel has the same key.
-                                        (src.channel.playlistId == ch?.playlistId && playback.channelKey == src.channel.stableKey) ||
-                                            playback.channelKey == "${src.channel.playlistId}:${src.channel.stableKey}",
-                                        detail = listOfNotNull(tf("Link %d", i + 1), src.playlist.name, height?.let(::resolutionLabel)).joinToString("  ·  "),
-                                    ) { vm.playSource(src); done() }
-                                },
-                                empty = t("This channel has only one link."),
-                                tag = "sources_dialog", onDismiss = { done() },
-                            )
-                        }
+                    PickerKind.SOURCES -> current?.let { ch ->
+                        SourcesPicker(
+                            ch, playback.channelKey, canAdd = playlists.any { it.enabled && it.id != ch.playlistId },
+                            load = { vm.sources(ch) },
+                            heightOf = { vm.seenHeights[it.channel.stableKey] ?: vm.seenHeights["${it.channel.playlistId}:${it.channel.stableKey}"] },
+                            allowed = vm::allowed, onPlay = vm::playSource, onClose = { done() },
+                        )
                     }
                     PickerKind.SPEED -> ChoiceDialog(
                         title = t("Speed"),

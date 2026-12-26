@@ -440,4 +440,25 @@ class SyncEngineTest {
             assertEquals(SyncResult.IN_SYNC, engine.sync(s))
         }
     }
+
+    /** Channels linked by hand: they follow their playlists' numbers, and one taken out is taken out everywhere. */
+    @Test
+    fun channelLinksFollowTheirPlaylistsAndGoWhenTakenOut() = runBlocking {
+        fun links(json: String): List<JSONObject> = JSONObject(json).optJSONArray("channelLinks").let { a -> (0 until (a?.length() ?: 0)).map { a!!.getJSONObject(it) } }
+        val p = Pair2()
+        p.phone.edit { add("playlist", one({ playlist(2, "http://phone") }, "playlist")) }
+        p.tv.edit {
+            add("playlist", one({ playlist(2, "http://tv") }, "playlist"))
+            put("channelLinks", JSONArray(listOf(row("playlistId" to 1, "stableKey" to "a", "linkKey" to "k"), row("playlistId" to 2, "stableKey" to "b", "linkKey" to "k"))))
+        }
+        p.settle()
+        p.both { json ->
+            val urls = rows(json, "playlist").associate { it.getLong("id") to it.getString("url") }
+            assertEquals(setOf("http://p/1 a k", "http://tv b k"), links(json).map { "${urls[it.getLong("playlistId")]} ${it.getString("stableKey")} ${it.getString("linkKey")}" }.toSet())
+        }
+        p.phone.edit { put("channelLinks", JSONArray()) }
+        p.phoneSyncs()
+        p.settle()
+        p.both { json -> assertEquals(0, links(json).size) }
+    }
 }

@@ -1564,6 +1564,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Einstellungen → Synchronisieren: OK auf einem Gerät drücken, um es zu benennen, und seine App-Version sehen.",
 "Picture freezes": "Bild friert ein",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Wenn das Bild ruckelt oder einfriert, erholt sich der Player jetzt von selbst.",
+"Add a channel": "Sender hinzufügen",
+"For a channel with another name in your other playlists": "Für einen Sender, der in deinen anderen Playlists anders heißt",
+"Remove an added channel": "Hinzugefügten Sender entfernen",
+"It only leaves Sources and stays in its playlist.": "Er verschwindet nur aus den Quellen und bleibt in seiner Playlist.",
+"Added by you": "Von dir hinzugefügt",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Wähle den Sender, der derselbe ist wie „%s“. Er bleibt dann in den Quellen.",
 "Looking for your channels…": "Deine Sender werden gesucht…",
 "%s: next %s, %s": "%s: als Nächstes %s, %s",
 "%s: nothing in these days": "%s: nichts an diesen Tagen"

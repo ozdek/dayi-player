@@ -1564,6 +1564,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Ajustes → Sincronizar: pulsa OK sobre un dispositivo para ponerle nombre y ver su versión de la aplicación.",
 "Picture freezes": "Imagen congelada",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Si la imagen va a tirones o se congela, el reproductor ahora se recupera solo.",
+"Add a channel": "Añadir un canal",
+"For a channel with another name in your other playlists": "Para un canal con otro nombre en tus otras listas",
+"Remove an added channel": "Quitar un canal añadido",
+"It only leaves Sources and stays in its playlist.": "Solo sale de Fuentes y sigue en su lista.",
+"Added by you": "Añadido por ti",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Elige el canal que es el mismo que “%s”. Después se queda en Fuentes.",
 "Looking for your channels…": "Buscando tus canales…",
 "%s: next %s, %s": "%s: próximo %s, %s",
 "%s: nothing in these days": "%s: nada en estos días"

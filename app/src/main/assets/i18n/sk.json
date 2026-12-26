@@ -1557,6 +1557,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavenia → Synchronizácia: stlačením OK na zariadení ho pomenujete a uvidíte verziu aplikácie.",
 "Picture freezes": "Zamŕzanie obrazu",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Keď sa obraz seká alebo zamrzne, prehrávač sa teraz zotaví sám.",
+"Add a channel": "Pridať kanál",
+"For a channel with another name in your other playlists": "Pre kanál, ktorý má v iných playlistoch iný názov",
+"Remove an added channel": "Odstrániť pridaný kanál",
+"It only leaves Sources and stays in its playlist.": "Zmizne len zo Zdrojov a vo svojom playliste zostane.",
+"Added by you": "Pridané vami",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Vyberte kanál, ktorý je rovnaký ako „%s“. Potom zostane v Zdrojoch.",
 "Looking for your channels…": "Hľadajú sa vaše kanály…",
 "%s: next %s, %s": "%s: ďalej %s, %s",
 "%s: nothing in these days": "%s: v týchto dňoch nič"

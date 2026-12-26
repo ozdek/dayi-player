@@ -1551,6 +1551,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Setări → Sincronizare: apasă OK pe un dispozitiv ca să-i dai un nume și vezi versiunea aplicației.",
 "Picture freezes": "Imagine înghețată",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Dacă imaginea sacadează sau îngheață, playerul își revine acum singur.",
+"Add a channel": "Adaugă un canal",
+"For a channel with another name in your other playlists": "Pentru un canal cu alt nume în celelalte liste ale tale",
+"Remove an added channel": "Elimină un canal adăugat",
+"It only leaves Sources and stays in its playlist.": "Dispare doar din Surse și rămâne în lista lui.",
+"Added by you": "Adăugat de tine",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Alege canalul care este același cu „%s”. Apoi rămâne în Surse.",
 "Looking for your channels…": "Se caută canalele tale…",
 "%s: next %s, %s": "%s: urmează %s, %s",
 "%s: nothing in these days": "%s: nimic în aceste zile"

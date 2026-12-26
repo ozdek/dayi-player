@@ -1556,6 +1556,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Nustatymai → Sinchronizavimas: paspauskite OK ant įrenginio, kad jį pavadintumėte, ir pamatykite programėlės versiją.",
 "Picture freezes": "Vaizdo strigimas",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Jei vaizdas trūkčioja ar sustingsta, leistuvas dabar atsigauna pats.",
+"Add a channel": "Pridėti kanalą",
+"For a channel with another name in your other playlists": "Kanalui, kuris kituose jūsų sąrašuose vadinasi kitaip",
+"Remove an added channel": "Pašalinti pridėtą kanalą",
+"It only leaves Sources and stays in its playlist.": "Jis dings tik iš Šaltinių ir liks savo sąraše.",
+"Added by you": "Pridėjote jūs",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Pasirinkite kanalą, kuris yra tas pats kaip „%s“. Tada jis liks Šaltiniuose.",
 "Looking for your channels…": "Ieškoma jūsų kanalų…",
 "%s: next %s, %s": "%s: kitas %s, %s",
 "%s: nothing in these days": "%s: šiomis dienomis nieko nėra"

@@ -95,7 +95,7 @@ internal object SyncMerge {
     private fun mergeTable(table: String, l: SyncSetup, r: SyncSetup, bl: SyncSetup, br: SyncSetup, outL: SyncSetup, outR: SyncSetup) =
         mergeMaps(
             l.table(table), r.table(table), bl.table(table), br.table(table), outL.table(table), outR.table(table),
-            keepTrying = table == SyncSetup.CHANNELS,
+            keepTrying = table == SyncSetup.CHANNELS || table == SyncSetup.LINKS,
         ) { a, b, ba, bb -> both(table, a, b, ba, bb) }
 
     /** [keepTrying]: what the other side has and this one couldn't take over yet is offered again. */

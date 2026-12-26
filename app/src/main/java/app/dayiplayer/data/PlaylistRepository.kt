@@ -127,6 +127,7 @@ class PlaylistRepository(
                 db.channels().rekeyHistory(id, from, to)
                 db.channels().rekeyRecording(id, from, to)
                 db.channels().rekeyGroupMember(id, from, to)
+                db.channels().rekeyLink(id, from, to)
             }
             edit(id) {
                 it.copy(
@@ -499,6 +500,8 @@ class PlaylistRepository(
             db.organise().rehomeCustomGroups(playlistId)
             db.organise().clearCustomGroups(playlistId)
             db.organise().clearGroupPrefs(playlistId)
+            db.organise().clearLinksOfPlaylist(playlistId)
+            db.organise().clearLoneLinks()
             db.favorites().clear(playlistId)
             db.history().clear(playlistId)
             db.playlists().delete(playlistId)

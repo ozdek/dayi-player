@@ -1557,6 +1557,12 @@
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Instellingen → Synchroniseren: druk op OK op een apparaat om het een naam te geven, en bekijk de appversie.",
 "Picture freezes": "Beeld blijft hangen",
 "If the picture turns choppy or freezes, the player now recovers by itself.": "Als het beeld hapert of vastloopt, herstelt de speler zich nu vanzelf.",
+"Add a channel": "Zender toevoegen",
+"For a channel with another name in your other playlists": "Voor een zender die in je andere afspeellijsten anders heet",
+"Remove an added channel": "Toegevoegde zender verwijderen",
+"It only leaves Sources and stays in its playlist.": "Hij verdwijnt alleen uit Bronnen en blijft in zijn afspeellijst.",
+"Added by you": "Door jou toegevoegd",
+"Pick the channel that is the same as “%s”. It then stays in Sources.": "Kies de zender die dezelfde is als “%s”. Die blijft daarna in Bronnen.",
 "Looking for your channels…": "Je zenders worden gezocht…",
 "%s: next %s, %s": "%s: volgende %s, %s",
 "%s: nothing in these days": "%s: niets in deze dagen"
