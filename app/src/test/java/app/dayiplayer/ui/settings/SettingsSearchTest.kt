@@ -60,6 +60,20 @@ class SettingsSearchTest {
         assertEquals("Açık", searchSettings("saati goster", true).first { it.row == "setting_show_clock" }.value(AppSettings(showClock = true)))
     }
 
+    /** The subtitle delay and skipping intros, in English and Turkish, on the TV and on a phone. */
+    @Test
+    fun subtitleSyncAndSkipIntroAreFound() {
+        for (tv in listOf(true, false)) {
+            assertTrue("Subtitle sync" in labels("subtitle sync", tv))
+            assertTrue(searchSettings("skip intro", tv).any { it.row == "setting_intro_db" })
+        }
+        I18n.use(RuntimeEnvironment.getApplication(), "tr")
+        for (tv in listOf(true, false)) {
+            assertTrue(searchSettings("altyazi senkron", tv).any { it.row == "setting_subtitle_sync" })
+            assertTrue(searchSettings("intro", tv).any { it.row == "setting_intro_db" })
+        }
+    }
+
     @Test
     fun theCardsWordsAreTranslated() {
         val names = setOf("TMDB", "OMDb", "OpenSubtitles")

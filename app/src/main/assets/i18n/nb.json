@@ -1410,5 +1410,17 @@
 "Add a team": "Legg til et lag",
 "at %s": "borte mot %s",
 "No games for this team yet.": "Ingen kamper for dette laget ennå.",
-"OK on a team follows it, or stops.": "OK på et lag følger det eller slutter å følge det."
+"OK on a team follows it, or stops.": "OK på et lag følger det eller slutter å følge det.",
+"Subtitle sync": "Tekstesynkronisering",
+"Subtitles %d ms later": "Undertekster %d ms senere",
+"Subtitles %d ms earlier": "Undertekster %d ms tidligere",
+"Subtitles %s s later": "Undertekster %s s senere",
+"Subtitles %s s earlier": "Undertekster %s s tidligere",
+"Apply to all": "Bruk for alle",
+"Reset": "Tilbakestill",
+"Choose another model": "Velg en annen modell",
+"Skip recap": "Hopp over sammendrag",
+"Skip intro times from IntroDB": "Hopp over intro med tider fra IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Episoder tilbyr Hopp over intro, Hopp over sammendrag og, ved rulleteksten, Neste episode, ut fra tider seere deler på introdb.app. For å finne serien får IntroDB IMDb-ID-en (slått opp med TMDB-nøkkelen din), sesong og episode. Din egen \"Introen slutter her\" kommer først.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Enheten har lite minne (%d MB til apper). Dayı Player har frigjort det den kunne. Færre guidekilder eller en kortere guide (Innstillinger → TV-guide) hjelper."
 }

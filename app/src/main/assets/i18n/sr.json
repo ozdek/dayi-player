@@ -1415,5 +1415,17 @@
 "Add a team": "Додај тим",
 "at %s": "у гостима код %s",
 "No games for this team yet.": "Овај тим још нема утакмица.",
-"OK on a team follows it, or stops.": "OK na timu počinje ili prestaje da ga prati."
+"OK on a team follows it, or stops.": "OK na timu počinje ili prestaje da ga prati.",
+"Subtitle sync": "Синхронизација титлова",
+"Subtitles %d ms later": "Титлови %d мс касније",
+"Subtitles %d ms earlier": "Титлови %d мс раније",
+"Subtitles %s s later": "Титлови %s с касније",
+"Subtitles %s s earlier": "Титлови %s с раније",
+"Apply to all": "Примени на све",
+"Reset": "Ресетуј",
+"Choose another model": "Изаберите други модел",
+"Skip recap": "Прескочи резиме",
+"Skip intro times from IntroDB": "Прескакање увода према временима из IntroDB-а",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Епизоде нуде Прескочи увод, Прескочи резиме и, на одјавној шпици, Следећа епизода, према временима која гледаоци деле на introdb.app. Да би пронашао серију, IntroDB добија њен IMDb ID (пронађен вашим TMDB кључем), сезону и епизоду. Ваше сопствено „Овде се увод завршава” има предност.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Овај уређај има мало меморије (%d MB за апликације). Dayı Player је ослободио шта је могао. Помаже мање извора водича или краћи водич (Подешавања → ТВ водич)."
 }

@@ -1415,5 +1415,17 @@
 "Add a team": "Team toevoegen",
 "at %s": "bij %s",
 "No games for this team yet.": "Nog geen wedstrijden voor dit team.",
-"OK on a team follows it, or stops.": "OK op een team volgt het of stopt ermee."
+"OK on a team follows it, or stops.": "OK op een team volgt het of stopt ermee.",
+"Subtitle sync": "Ondertitelsynchronisatie",
+"Subtitles %d ms later": "Ondertitels %d ms later",
+"Subtitles %d ms earlier": "Ondertitels %d ms eerder",
+"Subtitles %s s later": "Ondertitels %s s later",
+"Subtitles %s s earlier": "Ondertitels %s s eerder",
+"Apply to all": "Toepassen op alles",
+"Reset": "Herstellen",
+"Choose another model": "Kies een ander model",
+"Skip recap": "Samenvatting overslaan",
+"Skip intro times from IntroDB": "Introtijden van IntroDB overslaan",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Afleveringen bieden Intro overslaan, Samenvatting overslaan en, bij de aftiteling, Volgende aflevering, op basis van tijden die kijkers delen op introdb.app. Om de serie te vinden, krijgt IntroDB de IMDb-id (opgezocht met je TMDB-sleutel), het seizoen en de aflevering. Je eigen \"Intro eindigt hier\" gaat voor.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Dit apparaat heeft weinig geheugen (%d MB voor apps). Dayı Player heeft vrijgemaakt wat kon. Minder gidsbronnen of een kortere gids (Instellingen → Tv-gids) helpt."
 }

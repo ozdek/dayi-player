@@ -66,6 +66,7 @@ class SwitchableEngine(private val context: Context, http: OkHttpClient, private
         }.getOrNull()?.also {
             it.onEnded = onEnded; it.onGiveUp = onGiveUp; it.onArchiveIgnored = onArchiveIgnored
             it.archiveSpan = media3.archiveSpan; it.archiveLive = media3.archiveLive
+            it.setSubtitleOffsetMs(media3.subtitleOffsetMs)
             vlcOrNull = it
         }
     }
@@ -149,6 +150,11 @@ class SwitchableEngine(private val context: Context, http: OkHttpClient, private
     override fun seekBy(deltaMs: Long) = active.value.seekBy(deltaMs)
     override fun setSpeed(speed: Float) = active.value.setSpeed(speed)
     override val speed: Float get() = active.value.speed
+    override fun setSubtitleOffsetMs(offsetMs: Int) {
+        media3.setSubtitleOffsetMs(offsetMs)
+        vlcOrNull?.setSubtitleOffsetMs(offsetMs)
+    }
+    override val subtitleOffsetMs: Int get() = media3.subtitleOffsetMs
 
     // What the controller and the screens use beyond the interface.
     var archiveSpan: Pair<Long, Long>?

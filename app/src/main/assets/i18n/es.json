@@ -1422,5 +1422,17 @@
 "Add a team": "Añadir un equipo",
 "at %s": "en %s",
 "No games for this team yet.": "Aún no hay partidos de este equipo.",
-"OK on a team follows it, or stops.": "OK en un equipo lo sigue o deja de seguirlo."
+"OK on a team follows it, or stops.": "OK en un equipo lo sigue o deja de seguirlo.",
+"Subtitle sync": "Sincronización de subtítulos",
+"Subtitles %d ms later": "Subtítulos %d ms más tarde",
+"Subtitles %d ms earlier": "Subtítulos %d ms antes",
+"Subtitles %s s later": "Subtítulos %s s más tarde",
+"Subtitles %s s earlier": "Subtítulos %s s antes",
+"Apply to all": "Aplicar a todos",
+"Reset": "Restablecer",
+"Choose another model": "Elegir otro modelo",
+"Skip recap": "Saltar resumen",
+"Skip intro times from IntroDB": "Saltar intro con los tiempos de IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Los episodios ofrecen Saltar intro, Saltar resumen y, en los créditos, Siguiente episodio, con los tiempos que comparten los espectadores en introdb.app. Para encontrar la serie, IntroDB recibe su ID de IMDb (buscado con tu clave de TMDB), la temporada y el episodio. Tu propio «La intro termina aquí» va primero.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Este dispositivo tiene poca memoria (%d MB para apps). Dayı Player ha liberado lo que ha podido. Ayuda tener menos fuentes de guía o una guía más corta (Ajustes → Guía de TV)."
 }

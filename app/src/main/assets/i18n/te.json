@@ -1414,5 +1414,17 @@
 "Add a team": "జట్టును జోడించు",
 "at %s": "%s మైదానంలో",
 "No games for this team yet.": "ఈ జట్టుకు ఇంకా మ్యాచ్‌లు లేవు.",
-"OK on a team follows it, or stops.": "జట్టుపై OK నొక్కితే అనుసరిస్తుంది లేదా ఆపుతుంది."
+"OK on a team follows it, or stops.": "జట్టుపై OK నొక్కితే అనుసరిస్తుంది లేదా ఆపుతుంది.",
+"Subtitle sync": "ఉపశీర్షికల సింక్",
+"Subtitles %d ms later": "ఉపశీర్షికలు %d ms ఆలస్యంగా",
+"Subtitles %d ms earlier": "ఉపశీర్షికలు %d ms ముందుగా",
+"Subtitles %s s later": "ఉపశీర్షికలు %s సె ఆలస్యంగా",
+"Subtitles %s s earlier": "ఉపశీర్షికలు %s సె ముందుగా",
+"Apply to all": "అన్నింటికీ వర్తింపజేయి",
+"Reset": "రీసెట్ చేయి",
+"Choose another model": "వేరే మోడల్ ఎంచుకోండి",
+"Skip recap": "రీక్యాప్ దాటవేయి",
+"Skip intro times from IntroDB": "IntroDB సమయాలతో ఇంట్రో దాటవేయి",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "వీక్షకులు introdb.app లో పంచుకునే సమయాల ఆధారంగా ఎపిసోడ్‌లు ఇంట్రో దాటవేయి, రీక్యాప్ దాటవేయి, క్రెడిట్స్ వద్ద తర్వాతి ఎపిసోడ్ అందిస్తాయి. సిరీస్‌ను కనుగొనడానికి IntroDB కి దాని IMDb id (మీ TMDB key తో వెతికినది), సీజన్, ఎపిసోడ్ అందుతాయి. మీ సొంత \"ఇంట్రో ఇక్కడ ముగుస్తుంది\" ముందు వస్తుంది.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "ఈ పరికరంలో మెమరీ తక్కువగా ఉంది (యాప్‌లకు %d MB). Dayı Player వీలైనంత ఖాళీ చేసింది. తక్కువ గైడ్ మూలాలు లేదా చిన్న గైడ్ (సెట్టింగ్‌లు → టీవీ గైడ్) సహాయపడుతుంది."
 }

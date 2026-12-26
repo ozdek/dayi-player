@@ -104,6 +104,8 @@ class Media3Engine(
 
     /** Sound against picture, µs (+ = sound later); read by the audio sink on the playback thread. */
     @Volatile private var audioOffsetUs: Long = settings.audioOffsetMs * 1_000L
+    /** Subtitles against picture, µs (+ = subtitles later); read by the subtitle stream wrapper on the playback thread. */
+    @Volatile private var subtitleOffsetUs: Long = settings.subtitleOffsetMs * 1_000L
     @Volatile private var rearSpeakerPercent = settings.rearSpeakerPercent
     private var surroundChecked = false
     private var subtitlesChecked = false
@@ -318,6 +320,7 @@ class Media3Engine(
                             if (allAudioPath) "every sound track" else null,
                             if (settings.playback.volumeBoostDb > 0) "volume boost +${settings.playback.volumeBoostDb} dB" else null,
                             if (settings.playback.nightMode) "night mode" else null,
+                            if (subtitleOffsetMs != 0) "subtitle sync ${if (subtitleOffsetMs > 0) "+" else ""}${subtitleOffsetMs} ms" else null,
                         ).joinToString(", ")
                         app.dayiplayer.data.EventLog.note("Player", "Playing ${app.dayiplayer.data.Logs.archiveForm(it.url)}" + if (how.isEmpty()) "" else " ($how)")
                         app.dayiplayer.data.EventLog.note("Player", "Started in ${"%.1f".format(Locale.US, (SystemClock.elapsedRealtime() - startedAtMs) / 1000.0)} s")
@@ -604,7 +607,8 @@ class Media3Engine(
             newSettings.stereoUpmixMode != settings.stereoUpmixMode ||
             newSettings.tunneling != settings.tunneling ||
             newSettings.videoTextureView != settings.videoTextureView ||
-            newSettings.playback != settings.playback || // the sound chain, or how the stream is opened
+            // The sound chain, or how the stream is opened (subtitle sync moves live, and skip times are the film screen's).
+            newSettings.playback.forEngine() != settings.playback.forEngine() ||
             (newSettings.aiLiveSubtitles && newSettings.aiService != app.dayiplayer.data.ai.AiService.OFF) !=
             (settings.aiLiveSubtitles && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) ||
             newSettings.compatVideo != settings.compatVideo
@@ -614,6 +618,7 @@ class Media3Engine(
             newSettings.highestQuality != settings.highestQuality
         val subtitlesForAllChanged = newSettings.subtitlesForAll != settings.subtitlesForAll
         audioOffsetUs = newSettings.audioOffsetMs * 1_000L
+        if (newSettings.subtitleOffsetMs != settings.subtitleOffsetMs) subtitleOffsetUs = newSettings.subtitleOffsetMs * 1_000L
         watchdog.bufferingLimitMs = newSettings.stuckRestartSec * 1_000L
         rearSpeakerPercent = newSettings.rearSpeakerPercent
         settings = newSettings
@@ -752,7 +757,7 @@ class Media3Engine(
         val factory = DefaultMediaSourceFactory(if (live) androidx.media3.datasource.DataSource.Factory { LengthUnknown(dataSource.createDataSource()) } else dataSource, extractors)
         r.drm?.let { spec -> val manager = DrmSupport.sessionManager(spec, network); factory.setDrmSessionManagerProvider { manager } }
         // A kind of link this build has no player part for (rtsp://, Smooth Streaming): the error card, not a crash (report #132).
-        val source = try {
+        val rawSource = try {
             val plainHls = r.drm == null && item.localConfiguration?.mimeType == androidx.media3.common.MimeTypes.APPLICATION_M3U8
             // A live HLS channel read as one TS stream (setting, off by default), so every sound PID is a track. Not archives,
             // films, DRM or the rewind buffer; a channel that failed so before it played goes back to the HLS player.
@@ -774,6 +779,7 @@ class Media3Engine(
             showIssue(PlaybackIssue.UNSUPPORTED_FORMAT, "$kind://")
             return
         }
+        val source = SubtitleOffsetMediaSource(rawSource) { subtitleOffsetUs }
         if (place != null) player.setMediaSource(source, place) else player.setMediaSource(source, /* resetPosition = */ true)
         player.prepare()
         if (pausedAtMs == null) player.play() else player.pause()
@@ -1325,6 +1331,12 @@ class Media3Engine(
     override fun setSpeed(speed: Float) = player.setPlaybackSpeed(speed)
 
     override val speed: Float get() = player.playbackParameters.speed
+
+    override fun setSubtitleOffsetMs(offsetMs: Int) {
+        subtitleOffsetUs = offsetMs * 1_000L
+    }
+
+    override val subtitleOffsetMs: Int get() = (subtitleOffsetUs / 1_000L).toInt()
 
     override fun stop() {
         // Callers may arrive from a background coroutine (e.g. after a playlist sync): the player only runs on its own thread.

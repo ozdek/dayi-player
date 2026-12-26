@@ -1414,5 +1414,17 @@
 "Add a team": "संघ जोडा",
 "at %s": "%s च्या मैदानावर",
 "No games for this team yet.": "या संघाचे अजून सामने नाहीत.",
-"OK on a team follows it, or stops.": "संघावर OK दाबल्यास तो फॉलो होतो किंवा थांबतो."
+"OK on a team follows it, or stops.": "संघावर OK दाबल्यास तो फॉलो होतो किंवा थांबतो.",
+"Subtitle sync": "सबटायटल सिंक",
+"Subtitles %d ms later": "सबटायटल %d ms नंतर",
+"Subtitles %d ms earlier": "सबटायटल %d ms आधी",
+"Subtitles %s s later": "सबटायटल %s से नंतर",
+"Subtitles %s s earlier": "सबटायटल %s से आधी",
+"Apply to all": "सर्वांवर लागू करा",
+"Reset": "रीसेट करा",
+"Choose another model": "दुसरे मॉडेल निवडा",
+"Skip recap": "रीकॅप वगळा",
+"Skip intro times from IntroDB": "IntroDB च्या वेळांनी इंट्रो वगळा",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "भागांमध्ये इंट्रो वगळा, रीकॅप वगळा आणि क्रेडिट्सवर पुढचा भाग मिळतो, प्रेक्षक introdb.app वर शेअर करतात त्या वेळांवरून. मालिका शोधण्यासाठी IntroDB ला तिचा IMDb id (तुमच्या TMDB key ने शोधलेला), सीझन आणि भाग मिळतो. तुमचे स्वतःचे \"इंट्रो येथे संपतो\" आधी येते.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "या डिव्हाइसवर मेमरी कमी आहे (अ‍ॅप्ससाठी %d MB). Dayı Player ने शक्य तेवढी मोकळी केली. कमी गाइड स्रोत किंवा लहान गाइड (सेटिंग्ज → टीव्ही गाइड) मदत करते."
 }

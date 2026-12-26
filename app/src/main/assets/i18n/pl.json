@@ -1422,5 +1422,17 @@
 "Add a team": "Dodaj drużynę",
 "at %s": "u %s",
 "No games for this team yet.": "Brak jeszcze meczów tej drużyny.",
-"OK on a team follows it, or stops.": "OK na drużynie zaczyna lub przestaje ją obserwować."
+"OK on a team follows it, or stops.": "OK na drużynie zaczyna lub przestaje ją obserwować.",
+"Subtitle sync": "Synchronizacja napisów",
+"Subtitles %d ms later": "Napisy %d ms później",
+"Subtitles %d ms earlier": "Napisy %d ms wcześniej",
+"Subtitles %s s later": "Napisy %s s później",
+"Subtitles %s s earlier": "Napisy %s s wcześniej",
+"Apply to all": "Zastosuj do wszystkich",
+"Reset": "Resetuj",
+"Choose another model": "Wybierz inny model",
+"Skip recap": "Pomiń streszczenie",
+"Skip intro times from IntroDB": "Pomijaj czołówki według czasów z IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Odcinki oferują Pomiń czołówkę, Pomiń streszczenie i, przy napisach końcowych, Następny odcinek, według czasów, które widzowie udostępniają na introdb.app. Aby znaleźć serial, IntroDB dostaje jego identyfikator IMDb (ustalony Twoim kluczem TMDB), sezon i odcinek. Twoje własne „Tu kończy się czołówka” ma pierwszeństwo.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "To urządzenie ma mało pamięci (%d MB dla aplikacji). Dayı Player zwolnił tyle, ile mógł. Pomoże mniej źródeł programu lub krótszy program (Ustawienia → Przewodnik TV)."
 }
