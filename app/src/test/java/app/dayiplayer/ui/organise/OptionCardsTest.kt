@@ -1,6 +1,8 @@
 package app.dayiplayer.ui.organise
 
 import app.dayiplayer.data.DEFAULT_OPTION_CARDS
+import app.dayiplayer.data.hiddenCards
+import app.dayiplayer.data.savedCardOrder
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -16,8 +18,8 @@ class OptionCardsTest {
     fun everyCardThePlayerShowsIsInTheList() {
         val player = java.io.File("src/main/java/app/dayiplayer/ui/player/PlayerScreen.kt").readText()
         val shown = Regex("""OptionItem\(\s*"(option_\w+)"""").findAll(player).map { it.groupValues[1] }.toSet()
-        // Back to live and Exit fullscreen take the place of Pause and TV guide (optionOrder), not their own.
-        assertEquals(emptySet<String>(), shown - DEFAULT_OPTION_CARDS.toSet() - setOf("option_live", "option_exit_fullscreen"))
+        // Back to live and Exit fullscreen take the place of Pause and TV guide (optionOrder), not their own; More is always last.
+        assertEquals(emptySet<String>(), shown - DEFAULT_OPTION_CARDS.toSet() - setOf("option_live", "option_exit_fullscreen", "option_more"))
     }
 
     /** Reddit (dberthia): "Previous" read as the channel above in the list; it is the one watched last. */
@@ -31,5 +33,34 @@ class OptionCardsTest {
     fun aNewerCardJoinsASavedOrder() {
         val saved = DEFAULT_OPTION_CARDS - "option_this_game"
         assertEquals(DEFAULT_OPTION_CARDS, app.dayiplayer.data.mergeCardOrder(saved, DEFAULT_OPTION_CARDS))
+    }
+
+    /** From before the short bar: what the viewer had moved to the front stays there, the rest gets today's order. */
+    @Test
+    fun anOrderFromTheLongRowKeepsWhatWasMovedToTheFront() {
+        val long = listOf(
+            "option_channels", "option_guide", "option_exit", "option_library", "option_series", "option_recordings", "option_archive", "option_playpause", "option_from_start", "option_reload",
+            "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom", "option_quality", "option_audio_sync", "option_subtitle_sync", "option_stats",
+            "option_sleep", "option_screen_off", "option_record", "option_multiview", "option_favorite", "option_channel", "option_pip", "option_external", "option_search", "option_assistant",
+            "option_settings", "option_sources", "option_this_game",
+        )
+        assertEquals(DEFAULT_OPTION_CARDS, savedCardOrder(long))
+        val moved = savedCardOrder(listOf("option_subtitles", "option_sleep") + (long - "option_subtitles" - "option_sleep"))
+        assertEquals(listOf("option_sound", "option_sleep"), moved.take(2))
+        assertEquals(DEFAULT_OPTION_CARDS.toSet(), moved.toSet())
+        assertEquals(DEFAULT_OPTION_CARDS.size, moved.size)
+    }
+
+    @Test
+    fun anOrderSavedSinceStaysAsItIs() {
+        val saved = DEFAULT_OPTION_CARDS.reversed()
+        assertEquals(saved, savedCardOrder(saved))
+    }
+
+    @Test
+    fun theSoundPanelIsHiddenOnlyWhenBothItsMainCardsWere() {
+        assertEquals(setOf("option_stats"), hiddenCards(setOf("option_stats", "option_audio", "option_audio_sync")))
+        assertEquals(setOf("option_sound"), hiddenCards(setOf("option_audio", "option_subtitles")))
+        assertEquals(setOf("option_sound"), hiddenCards(setOf("option_sound")))
     }
 }

@@ -96,7 +96,6 @@
 "Moving ↕": "Se mută ↕",
 "Option cards": "Carduri de opțiuni",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK alege un card; Sus/Jos îl mută; Stânga/Dreapta îl trimit la început sau la sfârșit; încă un OK îl fixează.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK afișează sau ascunde un card în opțiunile pe ecran complet (Jos / Meniu).",
 "Show or hide cards": "Afișați sau ascundeți carduri",
 "Change the order": "Schimbați ordinea",
 "No channels here yet": "Încă nu există canale aici",
@@ -1568,5 +1567,14 @@
 "OK: full screen": "OK: Ecran complet",
 "A new one-page design, a page for every game, and faster loading.": "Design nou pe o singură pagină, o pagină pentru fiecare meci și încărcare mai rapidă.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Alt nume în altă listă? Leagă canalul o dată cu „Adaugă un canal” în Surse.",
-"Back from a game now returns to Sports, not to the channel list.": "Înapoi dintr-un meci revine acum la Sport, nu la lista de canale."
+"Back from a game now returns to Sports, not to the channel list.": "Înapoi dintr-un meci revine acum la Sport, nu la lista de canale.",
+"Audio & subtitles": "Sunet și subtitrări",
+"Channel": "Canal",
+"Picture": "Imagine",
+"Time": "Timp",
+"Go to": "Mergi la",
+"%d min behind": "%d min în urmă",
+"Archive · %d min behind": "Arhivă · %d min în urmă",
+"Left and right change the delay, OK sets it back to 0.": "Stânga și dreapta schimbă întârzierea, OK o readuce la 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK arată sau ascunde un card. Primele carduri sunt în bara de peste imagine (Jos / Meniu), celelalte la „Mai multe”."
 }

@@ -96,7 +96,6 @@
 "Moving ↕": "Перемещение ↕",
 "Option cards": "Карточки опций",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK выбирает карточку; Вверх/Вниз двигают её; Влево/Вправо отправляют в начало или конец; ещё раз OK отпускает.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK показывает или скрывает карточку в полноэкранных опциях (Вниз / Меню).",
 "Show or hide cards": "Показать или скрыть карточки",
 "Change the order": "Изменить порядок",
 "No channels here yet": "Здесь пока нет каналов",
@@ -1581,5 +1580,14 @@
 "OK: full screen": "OK: Во весь экран",
 "A new one-page design, a page for every game, and faster loading.": "Новый дизайн на одной странице, страница каждого матча и быстрая загрузка.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "В другом плейлисте другое название? Свяжите канал один раз: «Добавить канал» в Источниках.",
-"Back from a game now returns to Sports, not to the channel list.": "«Назад» из матча теперь возвращает в раздел «Спорт», а не в список каналов."
+"Back from a game now returns to Sports, not to the channel list.": "«Назад» из матча теперь возвращает в раздел «Спорт», а не в список каналов.",
+"Audio & subtitles": "Звук и субтитры",
+"Channel": "Канал",
+"Picture": "Изображение",
+"Time": "Время",
+"Go to": "Перейти",
+"%d min behind": "Отставание %d мин",
+"Archive · %d min behind": "Архив · Отставание %d мин",
+"Left and right change the delay, OK sets it back to 0.": "Влево и вправо меняют задержку, OK возвращает 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK показывает или скрывает карточку. Первые карточки находятся на панели поверх изображения (Вниз / Меню), остальные в разделе «Ещё»."
 }

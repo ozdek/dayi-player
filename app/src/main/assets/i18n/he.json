@@ -96,7 +96,6 @@
 "Moving ↕": "בהזזה ↕",
 "Option cards": "כרטיסי אפשרויות",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK בוחר כרטיס; למעלה/למטה מזיזים אותו; שמאלה/ימינה שולחים אותו להתחלה או לסוף; OK נוסף מניח אותו.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK מציג או מסתיר כרטיס באפשרויות של מסך מלא (למטה / תפריט).",
 "Show or hide cards": "הצגה או הסתרה של כרטיסים",
 "Change the order": "שינוי הסדר",
 "No channels here yet": "אין כאן ערוצים עדיין",
@@ -1574,5 +1573,14 @@
 "OK: full screen": "OK: מסך מלא",
 "A new one-page design, a page for every game, and faster loading.": "עיצוב חדש בעמוד אחד, עמוד לכל משחק וטעינה מהירה יותר.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "שם אחר ברשימה אחרת? קשרו את הערוץ פעם אחת עם „הוספת ערוץ” במקורות.",
-"Back from a game now returns to Sports, not to the channel list.": "חזרה ממשחק מובילה כעת לספורט ולא לרשימת הערוצים."
+"Back from a game now returns to Sports, not to the channel list.": "חזרה ממשחק מובילה כעת לספורט ולא לרשימת הערוצים.",
+"Audio & subtitles": "שמע וכתוביות",
+"Channel": "ערוץ",
+"Picture": "תמונה",
+"Time": "זמן",
+"Go to": "מעבר אל",
+"%d min behind": "%d דק׳ מאחור",
+"Archive · %d min behind": "ארכיון · %d דק׳ מאחור",
+"Left and right change the delay, OK sets it back to 0.": "שמאלה וימינה משנים את ההשהיה, OK מחזיר אותה ל-0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK מציג או מסתיר כרטיס. הכרטיסים הראשונים נמצאים בסרגל שעל התמונה (למטה / תפריט), והשאר תחת \"עוד\"."
 }

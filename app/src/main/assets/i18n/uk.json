@@ -96,7 +96,6 @@
 "Moving ↕": "Переміщення ↕",
 "Option cards": "Картки опцій",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK вибирає картку; Вгору/Вниз переміщують її; Ліворуч/Праворуч відправляють на початок або в кінець; ще раз OK відпускає.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK показує або приховує картку в повноекранних опціях (Вниз / Меню).",
 "Show or hide cards": "Показати або сховати картки",
 "Change the order": "Змінити порядок",
 "No channels here yet": "Тут поки немає каналів",
@@ -1574,5 +1573,14 @@
 "OK: full screen": "OK: На весь екран",
 "A new one-page design, a page for every game, and faster loading.": "Новий дизайн на одній сторінці, сторінка кожного матчу та швидше завантаження.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "В іншому плейлисті інша назва? Зв’яжіть канал один раз: «Додати канал» у Джерелах.",
-"Back from a game now returns to Sports, not to the channel list.": "«Назад» з матчу тепер повертає до розділу «Спорт», а не до списку каналів."
+"Back from a game now returns to Sports, not to the channel list.": "«Назад» з матчу тепер повертає до розділу «Спорт», а не до списку каналів.",
+"Audio & subtitles": "Звук і субтитри",
+"Channel": "Канал",
+"Picture": "Зображення",
+"Time": "Час",
+"Go to": "Перейти",
+"%d min behind": "Відставання %d хв",
+"Archive · %d min behind": "Архів · Відставання %d хв",
+"Left and right change the delay, OK sets it back to 0.": "Вліво і вправо змінюють затримку, OK повертає 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK показує або приховує картку. Перші картки на панелі поверх зображення (Вниз / Меню), решта в розділі «Більше»."
 }

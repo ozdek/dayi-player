@@ -21,6 +21,27 @@ fun SemanticsNodeInteractionsProvider.textExists(text: String): Boolean =
 /** TV devices have no touchscreen: activate a control through its click action instead of a tap. */
 fun SemanticsNodeInteraction.activate(): SemanticsNodeInteraction = performSemanticsAction(SemanticsActions.OnClick)
 
+/**
+ * Moves the focus to one of the player's options, once they are open. One that isn't in the short bar is under "More",
+ * which this opens with the remote.
+ */
+fun androidx.compose.ui.test.junit4.ComposeTestRule.focusOption(tag: String) {
+    fun focused(t: String) = runCatching { onNodeWithTag(t).assertIsFocused() }.isSuccess
+    waitUntil(5_000) { onAllNodesWithTagExists("options_panel") || onAllNodesWithTagExists("more_panel") }
+    waitForIdle()
+    if (!onAllNodesWithTagExists(tag)) {
+        repeat(10) { if (!focused("option_more")) { Remote.right(); waitForIdle() } }
+        onNodeWithTag("option_more").assertIsFocused()
+        Remote.ok()
+        waitUntil(5_000) { onAllNodesWithTagExists("more_panel") && onAllNodesWithTagExists(tag) }
+        waitForIdle()
+        onNodeWithTag(tag).performSemanticsAction(SemanticsActions.RequestFocus)
+    } else {
+        repeat(10) { if (!focused(tag)) { Remote.right(); waitForIdle() } }
+    }
+    waitUntil(3_000) { focused(tag) }
+}
+
 /** Remote-control key presses, injected like a real TV remote. */
 object Remote {
     private val device get() = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())

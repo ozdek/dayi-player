@@ -42,13 +42,20 @@ sealed interface Overlay {
     data object None : Overlay
     data object Banner : Overlay
     data class Panel(val categoriesFocused: Boolean) : Overlay
-    /** Fullscreen options: info plus a row of picture/sound cards (Down, Menu or long OK). */
+    /** Fullscreen options: what's on, the time line and a short bar of the cards used most (Down, Menu or long OK). */
     data object Options : Overlay
-    /** A choice list opened from an options card; closing it returns to the options. */
+    /** The other option cards, in groups, on the right. */
+    data object More : Overlay
+    /** Sound tracks, subtitles and their timing in one panel on the right, starting on [part]. */
+    data class Sound(val part: SoundPart = SoundPart.AUDIO) : Overlay
+    /** A choice list opened from an options card; closing it returns to where the card was. */
     data class Picker(val kind: PickerKind) : Overlay
 }
 
-enum class PickerKind { AUDIO, SUBTITLES, DISPLAY, ZOOM, QUALITY, SLEEP, AUDIO_SYNC, SUBTITLE_SYNC, SOURCES, SPEED, THIS_GAME }
+enum class PickerKind { DISPLAY, ZOOM, QUALITY, SLEEP, SOURCES, SPEED, THIS_GAME }
+
+/** The parts of the Audio & subtitles panel. */
+enum class SoundPart { AUDIO, SUBTITLES, AUDIO_SYNC, SUBTITLE_SYNC }
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
@@ -62,8 +69,10 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
 
     /** The options card used last; the panel reopens with it focused. */
     var lastOptionTag: String = "option_playpause"
-    /** The options row's scroll when it last closed: (first visible card, offset). */
-    var optionsScroll: Pair<Int, Int>? = null
+    /** Where a picker or the sound panel returns to: the bar or the More panel, whichever was open last. */
+    private var menu: Overlay = Overlay.Options
+    /** Closes a picker or the sound panel. */
+    fun backToMenu() = open(menu)
     private val repo = graph.channels
 
     private val _playlist = MutableStateFlow<PlaylistEntity?>(null)
@@ -412,12 +421,14 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
     fun open(overlay: Overlay) {
         bannerJob?.cancel()
         canPeek = false
+        if (overlay == Overlay.Options || overlay == Overlay.More) menu = overlay
         _overlay.value = overlay
     }
 
     fun close() {
         if (peeking) { peeking = false; _pending.value = null }
         canPeek = false
+        menu = Overlay.Options
         _overlay.value = Overlay.None
         rememberGroup() // a group browsed to in the channel list is kept
     }

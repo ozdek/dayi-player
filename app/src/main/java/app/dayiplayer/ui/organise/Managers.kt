@@ -450,11 +450,11 @@ fun ReorderList(items: SnapshotStateList<Pair<String, String>>, onDrop: (List<Pa
 /** Names of the fullscreen option cards, for the "Option cards" setting. */
 val OPTION_CARD_TITLES = mapOf(
     "option_channels" to "Channels", "option_guide" to "TV guide", "option_library" to "Movies", "option_series" to "Series", "option_recordings" to "Recordings", "option_exit" to "Exit Dayı Player", "option_archive" to "Archive", "option_playpause" to "Pause / Back to live", "option_from_start" to "Watch from start", "option_previous" to "Last channel",
-    "option_audio" to "Audio", "option_speed" to "Speed", "option_subtitles" to "Subtitles", "option_subtitle_sync" to "Subtitle sync", "option_display" to "Display", "option_zoom" to "Zoom",
-    "option_quality" to "Quality", "option_audio_sync" to "Audio sync", "option_stats" to "Stats", "option_sleep" to "Sleep timer", "option_screen_off" to "Screen off",
+    "option_speed" to "Speed", "option_display" to "Display", "option_zoom" to "Zoom",
+    "option_quality" to "Quality", "option_stats" to "Stats", "option_sleep" to "Sleep timer", "option_screen_off" to "Screen off",
     "option_record" to "Record", "option_multiview" to "Multi-view", "option_favorite" to "Favorite", "option_channel" to "Channel options", "option_pip" to "Picture-in-picture",
     "option_external" to "Other player", "option_search" to "Search", "option_assistant" to "Ask Dayı Player", "option_settings" to "Settings", "option_reload" to "Reload", "option_sources" to "Sources",
-    "option_this_game" to "This game",
+    "option_this_game" to "This game", "option_sound" to "Audio & subtitles",
 )
 
 /** A card's name; with Movies & Series in one entry, that one's. */
@@ -474,7 +474,7 @@ fun OptionCardsScreen() {
     LaunchedEffect(reorder) { if (!reorder) focusSoon(first) }
     ManagerFrame(
         t("Option cards"),
-        if (reorder) t("OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.") else t("OK shows or hides a card in the fullscreen options (Down / Menu)."),
+        if (reorder) t("OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.") else t("OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More."),
         "option_cards",
         actions = { ActionButton(if (reorder) t("Show or hide cards") else t("Change the order"), { reorder = !reorder }, tag = "cards_mode") },
     ) {

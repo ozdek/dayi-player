@@ -124,8 +124,15 @@ enum class ClockCorner(override val english: String) : Labelled { OFF("Off"), TO
 
 enum class LogoStyle(override val english: String) : Labelled { ROUNDED("Rounded"), SQUARE("Square"), CIRCLE("Circle") }
 
-/** The fullscreen options cards, in their default order. */
+/** The options over the picture, in their default order: the first ones that a channel has are in the bar, the others under "More". */
 val DEFAULT_OPTION_CARDS = listOf(
+    "option_playpause", "option_from_start", "option_speed", "option_sources", "option_sound", "option_record", "option_multiview", "option_this_game", "option_previous", "option_favorite",
+    "option_archive", "option_channel", "option_reload", "option_external", "option_display", "option_zoom", "option_quality", "option_pip", "option_stats", "option_sleep", "option_screen_off",
+    "option_channels", "option_guide", "option_library", "option_series", "option_recordings", "option_search", "option_assistant", "option_settings", "option_exit",
+)
+
+/** The order until 0.9.83, when all options were in one long row: tells which of a saved order the viewer had chosen. */
+private val LONG_ROW_CARDS = listOf(
     "option_channels", "option_guide", "option_exit", "option_library", "option_series", "option_recordings", "option_archive", "option_playpause", "option_from_start", "option_reload", "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom",
     "option_quality", "option_audio_sync", "option_subtitle_sync", "option_stats", "option_sleep", "option_screen_off", "option_record", "option_multiview", "option_favorite", "option_channel", "option_pip",
     "option_external", "option_search", "option_assistant", "option_settings", "option_sources", "option_this_game",
@@ -1187,10 +1194,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         listPreview = p[LIST_PREVIEW] ?: false,
         stayOnList = p[STAY_ON_LIST] ?: false,
         autoplayDelaySec = p[AUTOPLAY] ?: 0,
-        optionCards = p[OPTION_CARDS]?.split(',')?.filter { it.isNotBlank() }?.let { saved ->
-            mergeCardOrder(saved, DEFAULT_OPTION_CARDS) // new cards appear where they sit by default
-        } ?: DEFAULT_OPTION_CARDS,
-        hiddenOptionCards = p[HIDDEN_CARDS] ?: emptySet(),
+        optionCards = p[OPTION_CARDS]?.split(',')?.filter { it.isNotBlank() }?.let(::savedCardOrder) ?: DEFAULT_OPTION_CARDS,
+        hiddenOptionCards = hiddenCards(p[HIDDEN_CARDS] ?: emptySet()),
         settingsSectionOrder = p[SETTINGS_SECTION_ORDER]?.split(',')?.filter { it.isNotBlank() } ?: emptyList(),
         railOrder = p[RAIL_ORDER]?.split(',')?.filter { it.isNotBlank() } ?: emptyList(),
         preferSurround = p[PREFER_SURROUND] ?: false,
@@ -1715,3 +1720,20 @@ fun mergeCardOrder(saved: List<String>, defaults: List<String>): List<String> {
     defaults.forEachIndexed { i, card -> if (card !in out) out.add(i.coerceAtMost(out.size), card) }
     return out
 }
+
+/** Sound track, subtitles and their sync were four cards before they became one panel. */
+private val SOUND_CARDS = setOf("option_audio", "option_subtitles", "option_audio_sync", "option_subtitle_sync")
+
+/**
+ * The viewer's card order as saved. One from before the short bar keeps what the viewer had moved to the front (the default
+ * order was saved with any other setting, so the rest of it says nothing), followed by the default order of today.
+ */
+internal fun savedCardOrder(saved: List<String>): List<String> {
+    if ("option_sound" in saved) return mergeCardOrder(saved, DEFAULT_OPTION_CARDS) // new cards appear where they sit by default
+    val chosen = mergeCardOrder(saved, LONG_ROW_CARDS).take(7) - LONG_ROW_CARDS.take(7).toSet()
+    return (chosen.map { if (it in SOUND_CARDS) "option_sound" else it } + DEFAULT_OPTION_CARDS).distinct()
+}
+
+/** The hidden cards as saved: the sound panel is hidden when both the sound track and the subtitles were. */
+internal fun hiddenCards(saved: Set<String>): Set<String> =
+    saved - SOUND_CARDS + (if ("option_audio" in saved && "option_subtitles" in saved) setOf("option_sound") else emptySet())

@@ -96,7 +96,6 @@
 "Moving ↕": "हलवत आहे ↕",
 "Option cards": "पर्याय कार्ड",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ने कार्ड निवडा; वर/खाली ने हलवा; डावे/उजवे ने सुरुवातीला किंवा शेवटी पाठवा; पुन्हा OK ने ठेवा.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK दाबल्यावर कार्ड फुलस्क्रीन पर्यायांमध्ये (खाली / मेनू) दिसते किंवा लपते.",
 "Show or hide cards": "कार्ड दाखवा किंवा लपवा",
 "Change the order": "क्रम बदला",
 "No channels here yet": "येथे अजून कोणतेही चॅनेल नाहीत",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: पूर्ण स्क्रीन",
 "A new one-page design, a page for every game, and faster loading.": "एका पानाची नवी रचना, प्रत्येक सामन्यासाठी पान आणि जलद लोडिंग.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "दुसऱ्या प्लेलिस्टमध्ये नाव वेगळे आहे? स्रोतमध्ये चॅनेल जोडा वापरून चॅनेल एकदा जोडा.",
-"Back from a game now returns to Sports, not to the channel list.": "सामन्यातून मागे आल्यावर आता चॅनेल यादीऐवजी क्रीडा विभाग उघडतो."
+"Back from a game now returns to Sports, not to the channel list.": "सामन्यातून मागे आल्यावर आता चॅनेल यादीऐवजी क्रीडा विभाग उघडतो.",
+"Audio & subtitles": "ऑडिओ आणि सबटायटल",
+"Channel": "चॅनेल",
+"Picture": "चित्र",
+"Time": "वेळ",
+"Go to": "येथे जा",
+"%d min behind": "%d मिनिटे मागे",
+"Archive · %d min behind": "संग्रह · %d मिनिटे मागे",
+"Left and right change the delay, OK sets it back to 0.": "डावीकडे व उजवीकडे विलंब बदलतो, OK तो पुन्हा 0 करतो.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK कार्ड दाखवते किंवा लपवते. पहिली कार्डे चित्रावरील पट्टीत आहेत (खाली / मेनू), बाकीची “अधिक” मध्ये."
 }

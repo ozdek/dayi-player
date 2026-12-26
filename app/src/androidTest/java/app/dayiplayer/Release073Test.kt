@@ -67,9 +67,8 @@ class Release073Test {
         rule.waitUntil(5_000) { graph.player.current.value?.name == "News One" }
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        // The card is far along the row: move to it with the remote, as a viewer does.
-        repeat(20) { if (!rule.onAllNodesWithTagExists("option_sources")) { Remote.right(); rule.waitForIdle() } }
-        rule.onNodeWithTag("option_sources").activate()
+        rule.focusOption("option_sources")
+        Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sources_dialog") && rule.textExists("Link 2") }
         rule.onNode(hasText("Link 2")).activate()
         rule.waitUntil(15_000) { graph.player.engine.currentUrl.orEmpty().endsWith("src=2") && graph.player.engine.state.value.isPlaying }

@@ -116,8 +116,9 @@ class PlayerNavigationTest {
         // channel list, but Android TV and Google TV keep that key for the system's own live TV app, so a test can't press it.)
         assertTrue(!rule.onAllNodesWithTagExists("guide_screen"))
         Remote.down()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") && rule.onAllNodesWithTagExists("option_guide") }
-        rule.onNodeWithTag("option_guide").activate()
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
+        rule.focusOption("option_guide")
+        Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         Remote.back()
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("guide_screen") }
@@ -149,17 +150,17 @@ class PlayerNavigationTest {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
         rule.onNodeWithTag("option_playpause").assertIsFocused()
-        rule.onNodeWithTag("option_channels").assertExistsCompat()
+        rule.onNodeWithTag("option_more").assertExistsCompat()
         Remote.back()
         rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("options_panel") }
     }
 
     @Test
     fun okOpensPanelAndOkTunesFocused() {
-        Remote.ok() // options; "Channels" is the first tile
+        Remote.ok() // options; "Channels" is under More
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_panel") }
         Remote.down(2)
@@ -208,8 +209,7 @@ class PlayerNavigationTest {
         Remote.menu()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        // Reload sits early among the cards since 0.9.1 (GitHub #84): Favorite is further along.
-        repeat(25) { if (runCatching { rule.onNodeWithTag("option_favorite").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption("option_favorite")
         rule.onNodeWithTag("option_favorite").assertIsFocused()
         Remote.ok()
         rule.waitUntil(3_000) { runBlocking { graph.channels.favoriteKeys(graph.player.current.value!!.playlistId).first().isNotEmpty() } }
@@ -220,7 +220,7 @@ class PlayerNavigationTest {
         rule.waitUntil(10_000) { graph.player.engine.audioTracksOnMain().size == 2 }
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        rule.onNodeWithTag("option_audio").activate()
+        rule.onNodeWithTag("option_sound").activate()
         rule.waitUntil(3_000) { rule.textExists("English") && rule.textExists("Deutsch") }
     }
 
@@ -228,8 +228,8 @@ class PlayerNavigationTest {
     fun subtitleDialogHasOffOption() {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        rule.onNodeWithTag("option_subtitles").activate()
-        rule.waitUntil(3_000) { rule.textExists("Off") }
+        rule.onNodeWithTag("option_sound").activate()
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("sound_panel") && rule.textExists("Off") }
     }
 
     @Test
@@ -330,7 +330,7 @@ class PlayerNavigationTest {
         Remote.ok() // options; "Channels" is the first tile
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_panel") }
         // Effect delays run on the test clock, which only moves with frames: move it past the 10 s.

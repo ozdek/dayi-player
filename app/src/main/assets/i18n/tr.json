@@ -100,7 +100,6 @@
 "Moving ↕": "Taşınıyor ↕",
 "Option cards": "Seçenek kartları",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK bir kart seçer; Yukarı/Aşağı onu taşır; Sol/Sağ onu başa veya sona gönderir; tekrar OK onu bırakır.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK, tam ekran seçeneklerinde (Aşağı / Menü) bir kartı gösterir veya gizler.",
 "Show or hide cards": "Kartları göster veya gizle",
 "Change the order": "Sırayı değiştir",
 "No channels here yet": "Burada henüz kanal yok",
@@ -1664,5 +1663,14 @@
 "OK: full screen": "OK: Tam ekran",
 "A new one-page design, a page for every game, and faster loading.": "Tek sayfalık yeni tasarım, her maça ayrı sayfa ve daha hızlı yükleme.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Başka listede adı farklı mı? Kaynaklar'da Kanal ekle ile kanalı bir kez bağlayın.",
-"Back from a game now returns to Sports, not to the channel list.": "Maçtan Geri dönünce artık kanal listesine değil, Spor'a dönülüyor."
+"Back from a game now returns to Sports, not to the channel list.": "Maçtan Geri dönünce artık kanal listesine değil, Spor'a dönülüyor.",
+"Audio & subtitles": "Ses ve altyazı",
+"Channel": "Kanal",
+"Picture": "Görüntü",
+"Time": "Zaman",
+"Go to": "Git",
+"%d min behind": "%d dk geride",
+"Archive · %d min behind": "Arşiv · %d dk geride",
+"Left and right change the delay, OK sets it back to 0.": "Sol ve sağ gecikmeyi değiştirir, OK yeniden 0 yapar.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK kartı gösterir ya da gizler. İlk kartlar görüntünün üstündeki çubukta (Aşağı / Menü), diğerleri \"Daha fazla\" altındadır."
 }

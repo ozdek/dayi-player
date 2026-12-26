@@ -96,7 +96,6 @@
 "Moving ↕": "გადაადგილება ↕",
 "Option cards": "ოფციების ბარათები",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ირჩევს ბარათს; ზემოთ/ქვემოთ გადააადგილებს მას; მარცხნივ/მარჯვნივ გადააქვს დასაწყისში ან ბოლოში; ხელახლა OK ათავსებს მას.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK აჩენს ან მალავს ბარათს სრული ეკრანის ოფციებში (ქვემოთ / მენიუ).",
 "Show or hide cards": "ბარათების ჩვენება ან დამალვა",
 "Change the order": "რიგის შეცვლა",
 "No channels here yet": "აქ ჯერ არხები არ არის",
@@ -1574,5 +1573,14 @@
 "OK: full screen": "OK: სრული ეკრანი",
 "A new one-page design, a page for every game, and faster loading.": "ახალი ერთგვერდიანი დიზაინი, გვერდი ყველა მატჩისთვის და სწრაფი ჩატვირთვა.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "სხვა სიაში სხვა სახელი აქვს? დააკავშირეთ არხი ერთხელ: არხის დამატება (წყაროები).",
-"Back from a game now returns to Sports, not to the channel list.": "მატჩიდან უკან დაბრუნება ახლა სპორტში გაბრუნებთ და არა არხების სიაში."
+"Back from a game now returns to Sports, not to the channel list.": "მატჩიდან უკან დაბრუნება ახლა სპორტში გაბრუნებთ და არა არხების სიაში.",
+"Audio & subtitles": "ხმა და სუბტიტრები",
+"Channel": "არხი",
+"Picture": "სურათი",
+"Time": "დრო",
+"Go to": "გადასვლა",
+"%d min behind": "%d წთ უკან",
+"Archive · %d min behind": "არქივი · %d წთ უკან",
+"Left and right change the delay, OK sets it back to 0.": "მარცხნივ და მარჯვნივ ცვლის დაყოვნებას, OK აბრუნებს 0-ზე.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK აჩვენებს ან მალავს ბარათს. პირველი ბარათები სურათის ზემოთ ზოლშია (ქვემოთ / მენიუ), დანარჩენი — „მეტი“-ში."
 }

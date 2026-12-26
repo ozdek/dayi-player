@@ -67,16 +67,8 @@ class PlayerOptionsTest {
             rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
             rule.waitForIdle()
         }
-        // Cards left of the starting card (e.g. Pause) are reached by going to the start first.
-        repeat(14) { i ->
-            if (runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isSuccess) {
-                Remote.ok()
-                return
-            }
-            if (i == 0) Remote.left(4) else Remote.right()
-            rule.waitForIdle()
-        }
-        throw AssertionError("could not reach $tag")
+        rule.focusOption(tag)
+        Remote.ok()
     }
 
     private fun openOption(tag: String, dialog: String) {
@@ -88,19 +80,19 @@ class PlayerOptionsTest {
     @Test
     fun audioLanguageForAllChannelsIsSavedAndFollowsTheChoice() {
         rule.waitUntil(10_000) { graph.player.engine.audioTracksOnMain().size == 2 }
-        openOption("option_audio", "track_dialog")
+        openOption("option_sound", "sound_panel")
         // Remote only: English (playing, focused) → Deutsch → the "all channels" switch.
         Remote.down(2)
-        rule.onNodeWithTag("picker_toggle").assertIsFocused()
+        rule.onNodeWithTag("audio_for_all").assertIsFocused()
         Remote.ok()
         rule.waitUntil(3_000) { settings().preferredAudioLanguage == "en" } // the language playing now
-        // Up re-enters the list on the row used last (English); move on to Deutsch.
         Remote.up()
-        repeat(3) { if (!focusedText().contains("Deutsch")) Remote.down() }
+        repeat(3) { if (!focusedText().contains("Deutsch")) Remote.up() }
         Remote.ok()
         rule.waitUntil(5_000) { settings().preferredAudioLanguage == "de" }
+        Remote.back()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") } // back to the options
-        rule.onNodeWithTag("option_audio").assertIsFocused()
+        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("option_sound").assertIsFocused() }.isSuccess }
     }
 
     /** Reddit (AXO831): the channels watched before the previous one get cards of their own, right after it. */
@@ -113,7 +105,7 @@ class PlayerOptionsTest {
         openOption("option_recent_1", "player_screen")
         rule.waitUntil(10_000) { graph.player.current.value?.name == "Beacon Sports" }
         Remote.down()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
+        rule.focusOption("option_recent_1") // under More
         rule.waitUntil(3_000) { rule.textExists("Aurora News") } // the channel just left is now among them
     }
 
@@ -122,42 +114,40 @@ class PlayerOptionsTest {
         openOption("option_display", "display_dialog")
         rule.onNodeWithTag("choice_16:9").activate()
         rule.waitUntil(3_000) { settings().displayMode == DisplayMode.RATIO_16_9 }
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") && rule.textExists("16:9") }
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
+        rule.focusOption("option_display")
+        rule.waitUntil(3_000) { rule.textExists("16:9") }
+        Remote.back()
         pressOption("option_zoom")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("zoom_dialog") }
         rule.onNodeWithTag("choice_120%").activate()
         rule.waitUntil(3_000) { settings().zoomPercent == 120 }
     }
 
-    /** GitHub #48 on TV: OK opens the options with Channels, TV guide and Exit in view, in that order, before Pause. */
+    /** OK opens the short bar: all of it in view, from Pause to More. */
     @Test
-    fun okOpensTheOptionsWithChannelsGuideAndExitInView() {
+    fun okOpensTheShortBarWithAllOfItInView() {
         Remote.ok()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        val lefts = listOf("option_channels", "option_guide", "option_exit", "option_playpause")
+        val lefts = listOf("option_playpause", "option_sound", "option_more")
             .map { rule.onNodeWithTag(it).assertIsDisplayed().fetchSemanticsNode().boundsInRoot.left }
         assertEquals(lefts.sorted(), lefts)
         assertTrue("the row starts at the screen's edge", lefts[0] < 200f)
     }
 
-    /** Reddit report: after a picker closed, the cards row jumped (the card used moved to third place). */
+    /** Reddit report: after a picker closed, the cards row jumped. The focus comes back to More, where the picker was. */
     @Test
-    fun theCardsRowStaysPutAfterAPickerCloses() {
+    fun theBarStaysPutAfterAPickerCloses() {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(16) { if (runCatching { rule.onNodeWithTag("option_sleep").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
-        rule.onNodeWithTag("option_sleep").assertIsFocused()
-        val before = rule.onNodeWithTag("option_sleep").fetchSemanticsNode().boundsInRoot.left
-        Remote.ok()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("sleep_dialog") }
-        rule.waitForIdle()
+        val before = rule.onNodeWithTag("option_more").fetchSemanticsNode().boundsInRoot.left
+        openOption("option_sleep", "sleep_dialog")
         Remote.back()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        rule.waitForIdle()
-        rule.onNodeWithTag("option_sleep").assertIsFocused()
-        assertEquals(before, rule.onNodeWithTag("option_sleep").fetchSemanticsNode().boundsInRoot.left, 2f)
+        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("option_more").assertIsFocused() }.isSuccess }
+        assertEquals(before, rule.onNodeWithTag("option_more").fetchSemanticsNode().boundsInRoot.left, 2f)
     }
 
     @Test
@@ -173,7 +163,9 @@ class PlayerOptionsTest {
         openOption("option_sleep", "sleep_dialog")
         rule.onNodeWithTag("choice_30 min").activate()
         rule.waitUntil(3_000) { graph.player.sleepMinutes.value == 30 }
+        rule.focusOption("option_sleep")
         rule.waitUntil(3_000) { rule.textExists("30 min left") }
+        Remote.back()
         pressOption("option_sleep")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("sleep_dialog") }
         rule.onNodeWithTag("choice_Off").activate()

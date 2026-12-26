@@ -4,17 +4,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -26,9 +27,7 @@ import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.player.PlaybackState
 import app.dayiplayer.ui.components.ChannelLogo
 import app.dayiplayer.ui.components.Clock
-import app.dayiplayer.ui.components.ProgressLine
 import app.dayiplayer.ui.components.formatTime
-import app.dayiplayer.ui.components.progressOf
 import app.dayiplayer.ui.components.minutesLeft
 import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.theme.Tokens
@@ -51,9 +50,9 @@ fun ZapBanner(
     /** Settings: the real size (1920×1080) in the badge; the network speed text, when shown. */
     pixels: Boolean = false,
     speed: String? = null,
-    /** The seek bar, drawn right above the channel info inside the fade: above the whole banner it floated over the
-     *  fade's empty top, mid-screen on a phone held sideways (owner, 3 Dec). */
-    above: @Composable () -> Unit = {},
+    /** The one line of the banner, under the channel's details as in the options, so opening them moves nothing. */
+    line: @Composable () -> Unit = {},
+    state: LiveState = LiveState(),
 ) {
     LaunchedEffect(channel.epgRef) { channel.epgRef?.let(requestInfo) }
     val now = rememberNow()
@@ -66,56 +65,62 @@ fun ZapBanner(
             .testTag("zap_banner"),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            above()
-            ChannelInfo(channel, info, playback, showNumber, now, source, catchup, number, pixels, speed)
+            ChannelInfo(channel, info, playback, showNumber, now, source, catchup, number, pixels, speed, state)
+            line()
         }
     }
 }
 
-/** Logo, number and name, stream badges, programme on now with progress, next programme and the clock. */
+/** Narrower than this, the badges would leave the channel's name no room. */
+private const val BADGES_FROM_DP = 600
+
+/**
+ * Logo, number and name, whether it is live, stream badges, the programme and the one after it, and the clock with what is left
+ * of the programme. When it starts and ends is on the line under it.
+ */
 @Composable
-fun ChannelInfo(channel: ChannelEntity, info: NowNext?, playback: PlaybackState, showNumber: Boolean, now: Long, source: String? = null, catchup: app.dayiplayer.player.PlayerController.CatchupPlay? = null, number: Int? = null, pixels: Boolean = false, speed: String? = null) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-        ChannelLogo(channel, 88.dp)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+fun ChannelInfo(
+    channel: ChannelEntity, info: NowNext?, playback: PlaybackState, showNumber: Boolean, now: Long, source: String? = null,
+    catchup: app.dayiplayer.player.PlayerController.CatchupPlay? = null, number: Int? = null, pixels: Boolean = false, speed: String? = null,
+    state: LiveState = LiveState(),
+) {
+    val wide = LocalConfiguration.current.screenWidthDp >= BADGES_FROM_DP
+    val current = info?.now
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        ChannelLogo(channel, 64.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             // "Show playlist and group name"
             source?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (showNumber) Text("${number ?: channel.number}", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
-                Text(channel.name, style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (app.dayiplayer.ui.theme.ThemeState.showStreamBadges) Badges(playback, pixels, speed)
+                Text(channel.name, Modifier.weight(1.2f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                LiveStateLabel(state)
+                if (wide && app.dayiplayer.ui.theme.ThemeState.showStreamBadges) Badges(playback, pixels, speed, modifier = Modifier.weight(1f, fill = false))
             }
-            val current = info?.now
-            if (catchup != null) {
-                // GitHub #229 (upstream): from the archive, the programme being watched, not the one on air now.
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${formatTime(catchup.startMs)} – ${formatTime(catchup.stopMs)}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-                    Text(catchup.title ?: t("Catch-up"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            } else if (current != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${formatTime(current.startMs)} – ${formatTime(current.stopMs)}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-                    Text(current.title, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    // GitHub #150: a fixed 520 dp left the text no room on a phone held sideways; squeezed to one letter a line, it
-                    // stretched the bar over the whole screen. The line takes up to 520 dp of what the text leaves.
-                    ProgressLine(progressOf(current.startMs, current.stopMs, now), Modifier.widthIn(max = 520.dp).weight(1f, fill = false))
-                    Text(tf("%d min left", minutesLeft(current.stopMs, now)), maxLines = 1, softWrap = false, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
-                }
-                info.next?.let { next ->
-                    Text(tf("Next: %s  %s", formatTime(next.startMs), next.title), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            } else {
-                Text(t("No programme information"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
+            val title = if (catchup != null) catchup.title ?: t("Catch-up") else current?.title
+            // GitHub #229 (upstream): from the archive, the programme being watched, not the one on air now.
+            Text(
+                title ?: t("No programme information"),
+                style = TextStyle(color = if (title != null) Tokens.Text else Tokens.TextSecondary, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium),
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            info?.next?.takeIf { catchup == null }?.let { next ->
+                Text(tf("Next: %s  %s", formatTime(next.startMs), next.title), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium))
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium))
+            if (catchup == null && current != null) {
+                Text(tf("%d min left", minutesLeft(current.stopMs, now)), maxLines = 1, softWrap = false, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+            }
+        }
     }
 }
 
+/** What the stream is like. Badges that don't fit one line are left out, the last ones first. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?, sound: List<String> = emptyList(), text: List<String> = emptyList()) {
+internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?, sound: List<String> = emptyList(), text: List<String> = emptyList(), modifier: Modifier = Modifier) {
     val labels = buildList {
         if (p.videoHeight > 0) add(if (pixels && p.videoWidth > 0) "${p.videoWidth}×${p.videoHeight}" else resolutionLabel(p.videoHeight))
         p.frameRate?.let { add("${"%.0f".format(it)} fps") }
@@ -125,10 +130,10 @@ internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?, sound: Li
         if (p.audioLanguages.size >= 2) add("${t("Audio")}: ${languagesBadge(ofLanguages(p.audioLanguages, sound) { it }.ifEmpty { p.audioLanguages })}")
         if (p.subtitleLanguages.isNotEmpty()) add("${t("Subtitles")}: ${languagesBadge(ofLanguages(p.subtitleLanguages, text) { it }.ifEmpty { p.subtitleLanguages })}")
     }
-    Row(Modifier.testTag("stream_badges"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(modifier.testTag("stream_badges"), horizontalArrangement = Arrangement.spacedBy(6.dp), maxLines = 1) {
         labels.forEach {
             Text(
-                it,
+                it, maxLines = 1,
                 style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium),
                 modifier = Modifier.background(Tokens.Raised, Tokens.SmallShape).padding(horizontal = 8.dp, vertical = 2.dp),
             )

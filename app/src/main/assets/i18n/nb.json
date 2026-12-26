@@ -95,7 +95,6 @@
 "Moving ↕": "Flytter ↕",
 "Option cards": "Valgkort",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK velger et kort; Opp/Ned flytter det; Venstre/Høyre sender det til starten eller slutten; OK igjen setter det på plass.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK viser eller skjuler et kort i valgene i fullskjerm (Ned / Meny).",
 "Show or hide cards": "Vis eller skjul kort",
 "Change the order": "Endre rekkefølgen",
 "No channels here yet": "Ingen kanaler her ennå",
@@ -1569,5 +1568,14 @@
 "OK: full screen": "OK: Fullskjerm",
 "A new one-page design, a page for every game, and faster loading.": "Nytt design på én side, en side for hver kamp og raskere lasting.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Et annet navn i en annen spilleliste? Koble kanalen én gang med Legg til en kanal under Kilder.",
-"Back from a game now returns to Sports, not to the channel list.": "Tilbake fra en kamp går nå til Sport, ikke til kanallisten."
+"Back from a game now returns to Sports, not to the channel list.": "Tilbake fra en kamp går nå til Sport, ikke til kanallisten.",
+"Audio & subtitles": "Lyd og undertekster",
+"Channel": "Kanal",
+"Picture": "Bilde",
+"Time": "Tid",
+"Go to": "Gå til",
+"%d min behind": "%d min bak",
+"Archive · %d min behind": "Arkiv · %d min bak",
+"Left and right change the delay, OK sets it back to 0.": "Venstre og høyre endrer forsinkelsen, OK setter den tilbake til 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK viser eller skjuler et kort. De første kortene er i linjen over bildet (Ned / Meny), de andre under Mer."
 }

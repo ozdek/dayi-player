@@ -96,7 +96,6 @@
 "Moving ↕": "Perkeliama ↕",
 "Option cards": "Parinkčių kortelės",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK pasirenka kortelę; Aukštyn/Žemyn ją perkelia; Kairėn/Dešinėn nusiunčia į pradžią ar pabaigą; dar kartą OK ją padeda.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK parodo arba paslepia kortelę viso ekrano parinktyse (Žemyn / Meniu).",
 "Show or hide cards": "Rodyti arba slėpti korteles",
 "Change the order": "Keisti tvarką",
 "No channels here yet": "Čia dar nėra kanalų",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: Visas ekranas",
 "A new one-page design, a page for every game, and faster loading.": "Naujas vieno puslapio dizainas, puslapis kiekvienoms rungtynėms ir greitesnis įkėlimas.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Kitame grojaraštyje kitas pavadinimas? Susiekite kanalą vieną kartą: Pridėti kanalą (Šaltiniai).",
-"Back from a game now returns to Sports, not to the channel list.": "Grįžus iš rungtynių dabar atsiduriama skiltyje „Sportas“, o ne kanalų sąraše."
+"Back from a game now returns to Sports, not to the channel list.": "Grįžus iš rungtynių dabar atsiduriama skiltyje „Sportas“, o ne kanalų sąraše.",
+"Audio & subtitles": "Garsas ir subtitrai",
+"Channel": "Kanalas",
+"Picture": "Vaizdas",
+"Time": "Laikas",
+"Go to": "Eiti į",
+"%d min behind": "Atsilieka %d min.",
+"Archive · %d min behind": "Archyvas · Atsilieka %d min.",
+"Left and right change the delay, OK sets it back to 0.": "Kairėn ir dešinėn keičia vėlavimą, OK grąžina jį į 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK parodo arba paslepia kortelę. Pirmosios kortelės yra juostoje virš vaizdo (Žemyn / Meniu), kitos – „Daugiau“."
 }
