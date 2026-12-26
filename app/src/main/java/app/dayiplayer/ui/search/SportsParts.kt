@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.SportsMotorsports
 import androidx.compose.material.icons.rounded.SportsRugby
 import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.SportsTennis
+import androidx.compose.material.icons.rounded.SportsVolleyball
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -85,6 +86,9 @@ internal fun sportOf(league: String): String = when (league.substringBefore('/')
     "mma" -> "Fighting"
     "tennis" -> "Tennis"
     "golf" -> "Golf"
+    "volleyball" -> "Volleyball"
+    "lacrosse" -> "Lacrosse"
+    "australian-football" -> "Australian football"
     else -> "Rugby"
 }
 
@@ -99,6 +103,10 @@ internal fun sportIcon(sport: String): ImageVector = when (sport) {
     "Fighting" -> Icons.Rounded.SportsMma
     "Tennis" -> Icons.Rounded.SportsTennis
     "Golf" -> Icons.Rounded.SportsGolf
+    "Volleyball" -> Icons.Rounded.SportsVolleyball
+    // The set has no lacrosse stick or Australian ball: hockey's stick, and the oval ball.
+    "Lacrosse" -> Icons.Rounded.SportsHockey
+    "Australian football" -> Icons.Rounded.SportsFootball
     else -> Icons.Rounded.SportsRugby
 }
 

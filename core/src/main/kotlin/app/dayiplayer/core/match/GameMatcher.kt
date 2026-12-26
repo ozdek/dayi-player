@@ -105,6 +105,9 @@ object GameMatcher {
         "baseball" to words("baseball", "beisbol", "mlb"),
         "cricket" to words("cricket"),
         "rugby" to words("rugby"),
+        "volleyball" to words("volleyball", "voleibol", "voleybol", "volley"),
+        "lacrosse" to words("lacrosse"),
+        "australian-football" to words("afl", "football", "footy"),
         "handball" to words("handball", "balonmano"),
     )
     /** Not part of an event's own name ("Etihad Airways Abu Dhabi Grand Prix" → etihad, dhabi). */

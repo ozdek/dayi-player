@@ -11,7 +11,7 @@ class LeaguesTest {
 
     @Test
     fun everyLeagueHasAUniqueIdAndAGroup() {
-        val groups = setOf("Football", "US sports", "Cricket", "Motorsport", "Fighting", "Tennis", "Rugby", "Golf")
+        val groups = setOf("Football", "US sports", "Cricket", "Motorsport", "Fighting", "Tennis", "Rugby", "Golf", "Women's football", "Basketball", "Baseball", "Australian football", "Lacrosse", "Volleyball")
         assertEquals(Leagues.ALL.size, Leagues.ALL.map { it.id }.toSet().size)
         for (league in Leagues.ALL) {
             assertTrue(league.id, league.group in groups)
@@ -36,7 +36,7 @@ class LeaguesTest {
         assertTrue("soccer/eng.2" in gb)
         assertFalse("football/nfl" in gb)
         assertEquals(
-            setOf("soccer/eng.1", "soccer/uefa.champions", "racing/f1", "mma/ufc", "tennis/atp", "tennis/wta"),
+            setOf("soccer/eng.1", "soccer/uefa.champions", "racing/f1", "racing/motogp", "mma/ufc", "tennis/atp", "tennis/wta"),
             Leagues.defaults(""),
         )
         assertFalse("1.5 MB a day: on nowhere", "basketball/mens-college-basketball" in us)
@@ -52,6 +52,15 @@ class LeaguesTest {
         for (country in listOf("", "GB", "IE", "FR", "AU", "NZ", "ZA", "US")) {
             assertTrue(country, added.none { it.id in Leagues.defaults(country) })
         }
+    }
+
+    @Test
+    fun aCountrysLeagueIsOnAtHomeOnly() {
+        assertTrue("soccer/jpn.1" in Leagues.defaults("JP"))
+        assertFalse("soccer/jpn.1" in Leagues.defaults("TR"))
+        val picked = Leagues.ALL.filter { it.group in setOf("Women's football", "Lacrosse", "Volleyball", "Baseball") }
+        assertTrue(picked.isNotEmpty())
+        for (country in listOf("", "US", "GB", "AU")) assertTrue(country, picked.none { it.id in Leagues.defaults(country) })
     }
 
     @Test

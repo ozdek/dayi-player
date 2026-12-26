@@ -26,7 +26,7 @@ KEEP = 0.7
 def leagues():
     """(id, query) of every league in Leagues.kt that can have a team list."""
     text = LEAGUES.read_text(encoding="utf-8")
-    ids = re.findall(r'"((?:soccer|football|basketball|hockey|baseball|rugby|rugby-league)/[\w.-]+)"', text)
+    ids = re.findall(r'"((?:soccer|football|basketball|hockey|baseball|rugby|rugby-league|volleyball|lacrosse|australian-football)/[\w.-]+)"', text)
     queries = dict(re.findall(r'"([\w-]+/[\w.-]+)",[^\n]*(?:\n[^\n]*?)??query = "([^"]*)"', text))
     return [(i, queries.get(i, "")) for i in dict.fromkeys(ids)]
 

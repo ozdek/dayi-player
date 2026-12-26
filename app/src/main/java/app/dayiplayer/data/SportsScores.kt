@@ -14,6 +14,7 @@ import app.dayiplayer.core.sports.GameState
 import app.dayiplayer.core.sports.League
 import app.dayiplayer.core.sports.Leagues
 import app.dayiplayer.core.sports.Networks
+import app.dayiplayer.core.sports.RaceCalendar
 import app.dayiplayer.core.sports.Side
 import app.dayiplayer.core.sports.Team
 import app.dayiplayer.core.sports.TeamLists
@@ -52,6 +53,8 @@ object SportsEndpoints {
     /** League tables live beside the scoreboards, under another path. */
     @Volatile var standings = "https://site.api.espn.com/apis/v2/sports"
     @Volatile var cricket = "https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel"
+    /** The motor racing calendars ([RaceCalendar]). */
+    @Volatile var calendar = "https://raw.githubusercontent.com/sportstimes/f1/main/_db"
     @Volatile var teams: (league: String) -> List<Team> = TeamLists::of
 }
 
@@ -220,7 +223,7 @@ class SportsScores(
         val starts = (SCHEDULE_DAYS.first..SCHEDULE_DAYS.last + 1).map { midnight(now, tz, it) }
         val dates = SCHEDULE_DAYS.indices().associateWith { EspnDays.covering(starts[it], starts[it + 1]) }
         fun keys(league: String, days: List<String>) =
-            days.map { "$league|" + if (league.substringBefore('/') in BY_MONTH) it.take(6) else it }.distinct()
+            days.map { if (league.substringBefore('/') in BY_MONTH && !RaceCalendar.has(league)) "$league|${it.take(6)}" else key(league, it) }.distinct()
         // Today, then what is coming, then yesterday.
         val order = dates.keys.sortedBy { (it + SCHEDULE_DAYS.first).let { offset -> if (offset < 0) Int.MAX_VALUE else offset } }
         val all = order.flatMap { i -> leagues.flatMap { keys(it.id, dates.getValue(i)) } }.distinct()
@@ -234,7 +237,7 @@ class SportsScores(
 
         suspend fun snapshot(finished: Boolean, look: Boolean = false): SportsSchedule {
             val byLeague = leagues.map { l ->
-                l to keys(l.id, allDates).mapNotNull { fetched[it] }.sortedByDescending { it.atMs }.flatMap { it.games }.distinctBy { it.id }
+                l to games(keys(l.id, allDates), now)
                     .filter { l.id in pickedIds || followedIn(it).isNotEmpty() }
             }
             val days = SCHEDULE_DAYS.mapIndexed { i, offset ->
@@ -349,7 +352,7 @@ class SportsScores(
 
     /** A game's page (hold OK → Game details, an imd-tv idea): ESPN's summary, asked only now; null while scores are off or when it can't be had. */
     suspend fun details(game: Game): GameDetails? = withContext(Dispatchers.IO) {
-        if (!settings.settings.first().sportsScores || game.league == Leagues.CRICKET_INTL) return@withContext null
+        if (!settings.settings.first().sportsScores || game.league == Leagues.CRICKET_INTL || RaceCalendar.has(game.league)) return@withContext null
         runCatching {
             http.newCall(Request.Builder().url("${SportsEndpoints.espn}/${game.league}/summary?event=${game.id}").build()).execute().use { r ->
                 check(r.isSuccessful) { "HTTP ${r.code}" }
@@ -455,12 +458,20 @@ class SportsScores(
         settings.update { it.copy(sports = it.sports.copy(picks = SportsPicks.remember(it.sports.picks, game, teamId, channel, clock()))) }
     }
 
+    /** What [fetched] keeps [league]'s [date] under: the calendars hold a whole year. */
+    private fun key(league: String, date: String) = "$league|" + if (RaceCalendar.has(league)) date.take(4) else date
+
+    /** The games of [keys] so far. A Test or a race weekend comes back for every date it spans: once, as last told. */
+    private fun games(keys: List<String>, now: Long): List<Game> =
+        keys.distinct().mapNotNull { fetched[it] }.sortedByDescending { it.atMs }.flatMap { it.games }.distinctBy { it.id }
+            .map { if (RaceCalendar.has(it.league)) RaceCalendar.at(it, now) else it }
+
     /** What [day]'s board asks for: the leagues picked, then the followed teams' from yesterday to tomorrow. */
     private fun boardKeys(s: AppSettings, day: SportsDay, now: Long): List<String> {
         val tz = zone()
         val dayDates = EspnDays.covering(midnight(now, tz, day.offset), midnight(now, tz, day.offset + 1))
         val allDates = EspnDays.covering(midnight(now, tz, -1), midnight(now, tz, 2))
-        return (orderedLeagues(s, country()).flatMap { l -> dayDates.map { "${l.id}|$it" } } + followLeagues(followed(s)).flatMap { l -> allDates.map { "$l|$it" } }).distinct()
+        return (orderedLeagues(s, country()).flatMap { l -> dayDates.map { key(l.id, it) } } + followLeagues(followed(s)).flatMap { l -> allDates.map { "$l|$it" } }).distinct()
     }
 
     /** The board from what ESPN has answered so far. Without [look], only the channels already found are shown. */
@@ -478,9 +489,7 @@ class SportsScores(
         // A game with no set time, or a tournament, is dated midnight in New York: its day is that date wherever the viewer is.
         fun dayOf(g: Game) = if (g.timeValid && !g.allDay) local.format(Date(g.startMs)) else EspnDays.covering(g.startMs, g.startMs + 1).first()
         fun on(g: Game, d: SportsDay) = dayOf(g) == days[d] || (d == SportsDay.TODAY && g.state == GameState.LIVE)
-        // A Test or a race weekend comes back for every date it spans: once, as last told.
-        fun games(league: String, dates: List<String>) =
-            dates.mapNotNull { fetched["$league|$it"] }.sortedByDescending { it.atMs }.flatMap { it.games }.distinctBy { it.id }
+        fun games(league: String, dates: List<String>) = games(dates.map { key(league, it) }, now)
 
         val followedIds = follows.mapTo(HashSet()) { Leagues.family(it.league) to it.teamId }
         fun followedIn(g: Game) = listOfNotNull(g.home?.id, g.away?.id).filterTo(LinkedHashSet()) { (Leagues.family(g.league) to it) in followedIds }
@@ -584,6 +593,7 @@ class SportsScores(
     private fun fetch(key: String, now: Long): List<Game> {
         val league = key.substringBefore('|')
         val date = key.substringAfter('|')
+        if (RaceCalendar.has(league)) return calendar(league, date)
         val panel = league == Leagues.CRICKET_INTL
         // limit=1000 cuts a college football day to 25 games; 300 keeps them all.
         val url = if (panel) "${SportsEndpoints.cricket}?dates=$date"
@@ -593,6 +603,14 @@ class SportsScores(
             EspnJson.games(r.body.source(), league, now, if (panel) Leagues.CRICKET_CLASSES else null)
         }
     }
+
+    /** A series' year; until the calendars have it, the dates the app knows. */
+    private fun calendar(league: String, year: String): List<Game> =
+        http.newCall(Request.Builder().url("${SportsEndpoints.calendar}/${RaceCalendar.path(league, year)}").build()).execute().use { r ->
+            if (r.code == 404) return RaceCalendar.announced(league, year)
+            check(r.isSuccessful) { "HTTP ${r.code}" }
+            RaceCalendar.games(r.body.source(), league, year)
+        }
 
     /** [match]; without [look], what it found before (a game it hasn't looked for yet: [NoChannel.LOOKING]). */
     private suspend fun channels(playlistId: Long, games: List<Game>, now: Long, s: AppSettings, look: Boolean): Map<String, Matched> {
@@ -796,14 +814,17 @@ class SportsScores(
 
         /**
          * A club is fetched in its league, its country's cups and Europe (ESPN keeps its id in all of them); another team in its league.
+         * A women's club has its own competitions, and a country's team the ones between countries.
          * shortcut: a club followed from a European game is fetched in Europe (and the leagues picked) only, as its own league isn't
          * known; keep the club's home league with the follow if viewers miss its league games.
          */
         private fun followLeagues(follows: List<FollowedTeam>): List<String> = follows.flatMap { f ->
             val country = f.league.substringAfter('/').substringBefore('.')
-            listOf(f.league) + if (Leagues.family(f.league) != "soccer") emptyList() else Leagues.ALL.map { it.id }.filter { id ->
-                id.startsWith("soccer/uefa.") || (id.startsWith("soccer/$country.") && !id.last().isDigit())
-            }
+            val women = Leagues.byId(f.league)?.women
+            listOf(f.league) + if (Leagues.family(f.league) != "soccer") emptyList() else Leagues.ALL.filter {
+                it.women == women && Leagues.isForCountries(it.id) == Leagues.isForCountries(f.league) &&
+                    (it.id.startsWith("soccer/uefa.") || it.id.startsWith("soccer/fifa.") || (it.id.startsWith("soccer/$country.") && !it.id.last().isDigit()))
+            }.map { it.id }
         }.distinct().filter { Leagues.byId(it) != null }
     }
 }

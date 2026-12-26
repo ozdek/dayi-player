@@ -12,13 +12,16 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -71,6 +74,7 @@ class SportsPageTest {
     private val server = MockWebServer()
     private val espn = SportsEndpoints.espn
     private val standings = SportsEndpoints.standings
+    private val calendar = SportsEndpoints.calendar
     private val nav = Navigator(Screen.Sports)
     private val today = LocalDate.now()
 
@@ -103,11 +107,19 @@ class SportsPageTest {
         return """{"events":[${events.joinToString(",")}]}"""
     }
 
+    /** A year of the MotoGP calendar: a sprint today, the race tomorrow. */
+    private fun raceYear(path: String): String {
+        fun at(days: Long) = today.plusDays(days).atTime(23, 30).atZone(ZoneId.systemDefault()).toInstant()
+        val sessions = listOf("sprint" to at(0), "race" to at(1)).filter { "/motogp/${it.second.toString().take(4)}.json" in path }
+        return """{"races":[{"name":"Italy","sessions":{${sessions.joinToString(",") { (k, v) -> "\"$k\":\"$v\"" }}}}]}"""
+    }
+
     @Before
     fun setUp() {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val url = request.requestUrl!!
+                if ("/calendar/" in url.encodedPath) return MockResponse().setBody(raceYear(url.encodedPath))
                 return MockResponse().setBody(scoreboard(url.encodedPath, url.queryParameter("dates").orEmpty()))
             }
         }
@@ -115,6 +127,7 @@ class SportsPageTest {
         val url = server.url("/").toString().removeSuffix("/")
         SportsEndpoints.espn = url
         SportsEndpoints.standings = url
+        SportsEndpoints.calendar = "$url/calendar"
         runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/tur.1", "basketball/nba"), sportsTeams = setOf("soccer/tur.1\u001F3\u001FTest Club 3")) } }
         runBlocking { graph.settings.settings.first() }
     }
@@ -124,6 +137,7 @@ class SportsPageTest {
         SportsMode.on = false
         SportsEndpoints.espn = espn
         SportsEndpoints.standings = standings
+        SportsEndpoints.calendar = calendar
         server.shutdown()
     }
 
@@ -223,6 +237,33 @@ class SportsPageTest {
     @Test
     @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
     fun andOnAPhone() = aSportBetweenSeasons(FormFactor.PHONE, "phone-games-quiet")
+
+    /** MotoGP, which ESPN lacks, is on the page like any sport, and its session has a page. */
+    private fun motoGp(device: FormFactor, name: String) {
+        runBlocking { graph.settings.update { it.copy(sportsLeagues = it.sportsLeagues.orEmpty() + "racing/motogp") } }
+        show(device)
+        waitFor { exists("schedule_sport_Motorsport") && exists("schedule_game_13") }
+        rule.onNodeWithTag("schedule_sport_Motorsport").performClick()
+        waitFor { !exists("schedule_game_13") && says("Grand Prix of Italy") }
+        shot(name)
+        // Held: OK on a coming session sets a reminder.
+        rule.onNodeWithText("Grand Prix of Italy", substring = true).performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor { says("Game details") }
+        rule.onNodeWithText("Game details").performClick()
+        waitFor { exists("game_details") }
+        shot("$name-page")
+    }
+
+    @Test
+    fun motoGpOnTv() = motoGp(FormFactor.TV, "tv-motogp")
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun motoGpOnAPhone() = motoGp(FormFactor.PHONE, "phone-motogp")
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun motoGpOnATablet() = motoGp(FormFactor.TABLET, "tablet-motogp")
 
     /** A finished game opens its own page over the list; Back returns to the game. */
     private fun aGameHasItsPage(device: FormFactor, name: String) {
