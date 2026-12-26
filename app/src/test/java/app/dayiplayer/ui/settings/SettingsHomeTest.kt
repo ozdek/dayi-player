@@ -319,8 +319,9 @@ class SettingsHomeTest {
         rule.onNodeWithTag("setting_simkl_client_id").performScrollTo().assertIsDisplayed()
         rule.waitForIdle()
         shot("$name-trackers")
-        listOf("trakt", "simkl").forEach { tracker ->
-            rule.onNodeWithTag("setting_$tracker").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        // Trakt needs the viewer's client ID first; Simkl has Dayı Player's, so its dialog comes only from its own row.
+        listOf("trakt" to "setting_trakt", "simkl" to "setting_simkl_client_id").forEach { (tracker, row) ->
+            rule.onNodeWithTag(row).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             waitFor { exists("tracker_client_id_dialog") }
             shot("$name-$tracker-client-id")
             back()

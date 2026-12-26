@@ -10,7 +10,8 @@ backdrops, trailers, episodes). With your own **free** keys, it adds more:
 | **OpenSubtitles** (opensubtitles.com) | **Subtitles → Search online…** in the film player | A few downloads a day |
 | **Trakt** (trakt.tv) and **Simkl** (simkl.com) | What you watch is marked watched there, what you watched elsewhere is ticked here, and your watchlist shows in Movies & Series | Free |
 
-Dayı Player ships no keys: each person uses their own, so nobody runs into someone else's limits.
+Dayı Player ships no keys: each person uses their own, so nobody runs into someone else's limits. (Simkl is the
+exception: Dayı Player is registered there, so you only need your account.)
 
 ## Where to enter them
 
@@ -39,15 +40,17 @@ Use a phone or a computer for the websites.
 3. A free key allows a few subtitle downloads a day; the player says when today's are used up.
 
 ### Trakt and Simkl
-These two need no key but a **client ID**, and then your own account. The client secret isn't needed.
+**Simkl** needs only a free account. **Trakt** also needs a **client ID** of your own for now (not the client secret).
 
 1. **Trakt**: create a free account, open [developer.trakt.tv/apps](https://developer.trakt.tv/apps) (it asks you to
    connect a GitHub account once), create an app and copy its **Client ID**.
-2. **Simkl**: create a free account, open
-   [simkl.com/settings/developer/new](https://simkl.com/settings/developer/new/), create an app of the type
-   **TV, devices & command line** and copy its **Client ID**.
-3. In the app: *Settings → API keys → Trakt and Simkl*, press **Connect Trakt** or **Connect Simkl** and enter the
-   Client ID. Then open the address shown on your phone or computer and enter the code.
+2. **Simkl**: create a free account on [simkl.com](https://simkl.com/).
+3. In the app: *Settings → API keys → Trakt and Simkl*, press **Connect Trakt** (and enter the Client ID) or
+   **Connect Simkl**. Then open the address shown on your phone or computer and enter the code.
+
+To use a Simkl client ID of your own instead, create an app of the type **TV, devices & command line** at
+[simkl.com/settings/developer/new](https://simkl.com/settings/developer/new/) and enter its Client ID under
+**Use my own Simkl client ID**.
 
 You can use one of them or both. Dayı Player uses Trakt but isn't endorsed or certified by Trakt.
 

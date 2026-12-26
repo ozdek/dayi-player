@@ -50,7 +50,7 @@ class TrackersTest {
         server.start()
         base = server.url("/").toString().trimEnd('/')
         trackers = newTrackers()
-        // Dayı Player has no client IDs of its own yet: the viewer's.
+        // The viewer's own client IDs, for both.
         runBlocking { settings.update { Tracker.SIMKL.withClientId(Tracker.TRAKT.withClientId(it, traktId), simklId) } }
     }
 
@@ -178,6 +178,16 @@ class TrackersTest {
         settings.update { Tracker.TRAKT.withClientId(it, "another") }
         assertNull("made with another client ID", account(Tracker.TRAKT))
         assertEquals(emptySet<Tracker>(), trackers.connected.first())
+    }
+
+    @Test
+    fun simklConnectsWithDayiPlayersOwnClientId() = runBlocking {
+        settings.update { Tracker.SIMKL.withClientId(it, null) }
+        val id = Tracker.SIMKL.clientId(settings.settings.first())!!
+        assertTrue(Tracker.SIMKL.hasBuiltInId)
+        routes["/simkl/oauth2/device"] = answer("""{"device_code":"d","user_code":"X","verification_uri":"https://simkl.com/pin","expires_in":900,"interval":5}""")
+        trackers.start(Tracker.SIMKL)
+        assertEquals(id, requests("/simkl/oauth2/device").single().form()["client_id"])
     }
 
     @Test

@@ -6,7 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
-- **Trakt and Simkl**: connect your account with a code (*Settings → API keys → Trakt and Simkl*). Films and episodes you watch are marked watched there, what you watched elsewhere is ticked here, and your watchlist is a row in Movies & Series. Off until you connect. For now you need your own free client ID; the page says how to get it.
+- **Trakt and Simkl**: connect your account with a code (*Settings → API keys → Trakt and Simkl*). Films and episodes you watch are marked watched there, what you watched elsewhere is ticked here, and your watchlist is a row in Movies & Series. Off until you connect. Simkl needs nothing but your account. For Trakt you need your own free client ID for now; the page says how to get it.
 - **Mark watched** and **Mark unwatched** on a film's page.
 - **Subtitles out of step with the sound?** "Subtitle sync" shifts them earlier or later, in live TV, films and series, on TV, phone and tablet. It is in the Subtitles list while something plays, can be put on a remote button, and is remembered for each channel, film and series. A starting value for everything is in Settings > Viewing > Subtitles.
 - **Skip intro, Skip recap and Next episode at the credits** for well-known series, with times from IntroDB (introdb.app). Off by default: turn it on in Settings > Viewing > Rewind, films and series. It needs a TMDB key. An intro you marked yourself always comes first.
