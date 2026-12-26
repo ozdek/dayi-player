@@ -1359,5 +1359,17 @@
 "Show table": "പട്ടിക കാണിക്കുക",
 "Scores are hidden, and the table tells them.": "സ്കോറുകൾ മറച്ചിരിക്കുന്നു, പട്ടിക അവ വെളിപ്പെടുത്തും.",
 "The table couldn't be loaded.": "പട്ടിക ലോഡ് ചെയ്യാനായില്ല.",
-"This competition has no table right now.": "ഈ മത്സരത്തിന് ഇപ്പോൾ പട്ടികയില്ല."
+"This competition has no table right now.": "ഈ മത്സരത്തിന് ഇപ്പോൾ പട്ടികയില്ല.",
+"Subtitle sync": "സബ്ടൈറ്റിൽ സിങ്ക്",
+"Subtitles %d ms later": "സബ്ടൈറ്റിലുകൾ %d ms വൈകി",
+"Subtitles %d ms earlier": "സബ്ടൈറ്റിലുകൾ %d ms നേരത്തെ",
+"Subtitles %s s later": "സബ്ടൈറ്റിലുകൾ %s സെ വൈകി",
+"Subtitles %s s earlier": "സബ്ടൈറ്റിലുകൾ %s സെ നേരത്തെ",
+"Apply to all": "എല്ലാത്തിനും ബാധകമാക്കുക",
+"Reset": "പുനഃസജ്ജമാക്കുക",
+"Choose another model": "മറ്റൊരു മോഡൽ തിരഞ്ഞെടുക്കുക",
+"Skip recap": "റീക്യാപ് ഒഴിവാക്കുക",
+"Skip intro times from IntroDB": "IntroDB സമയങ്ങൾ ഉപയോഗിച്ച് ഇൻട്രോ ഒഴിവാക്കുക",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "കാഴ്ചക്കാർ introdb.app-ൽ പങ്കിടുന്ന സമയങ്ങളിൽ നിന്ന് എപ്പിസോഡുകൾ ഇൻട്രോ ഒഴിവാക്കുക, റീക്യാപ് ഒഴിവാക്കുക, ക്രെഡിറ്റുകളിൽ അടുത്ത എപ്പിസോഡ് എന്നിവ നൽകുന്നു. പരമ്പര കണ്ടെത്താൻ IntroDB-ക്ക് അതിന്റെ IMDb id (നിങ്ങളുടെ TMDB key ഉപയോഗിച്ച് കണ്ടെത്തിയത്), സീസൺ, എപ്പിസോഡ് എന്നിവ ലഭിക്കും. നിങ്ങളുടെ സ്വന്തം \"ഇൻട്രോ ഇവിടെ അവസാനിക്കുന്നു\" ആദ്യം വരും.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "ഈ ഉപകരണത്തിൽ മെമ്മറി കുറവാണ് (ആപ്പുകൾക്ക് %d MB). Dayı Player കഴിയുന്നത്ര ഒഴിവാക്കി. കുറച്ച് ഗൈഡ് ഉറവിടങ്ങളോ ചെറിയ ഗൈഡോ (ക്രമീകരണം → ടിവി ഗൈഡ്) സഹായിക്കും."
 }

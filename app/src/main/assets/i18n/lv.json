@@ -1358,5 +1358,17 @@
 "Show table": "Rādīt tabulu",
 "Scores are hidden, and the table tells them.": "Rezultāti ir paslēpti, un tabula tos atklāj.",
 "The table couldn't be loaded.": "Tabulu neizdevās ielādēt.",
-"This competition has no table right now.": "Šīm sacensībām pašlaik nav tabulas."
+"This competition has no table right now.": "Šīm sacensībām pašlaik nav tabulas.",
+"Subtitle sync": "Subtitru sinhronizācija",
+"Subtitles %d ms later": "Subtitri par %d ms vēlāk",
+"Subtitles %d ms earlier": "Subtitri par %d ms agrāk",
+"Subtitles %s s later": "Subtitri par %s s vēlāk",
+"Subtitles %s s earlier": "Subtitri par %s s agrāk",
+"Apply to all": "Lietot visiem",
+"Reset": "Atiestatīt",
+"Choose another model": "Izvēlēties citu modeli",
+"Skip recap": "Izlaist kopsavilkumu",
+"Skip intro times from IntroDB": "Izlaist ievadus pēc IntroDB laikiem",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Sērijās ir Izlaist ievadu, Izlaist kopsavilkumu un titros Nākamā sērija pēc laikiem, ko skatītāji kopīgo introdb.app. Lai atrastu seriālu, IntroDB saņem tā IMDb ID (atrastu ar jūsu TMDB atslēgu), sezonu un sēriju. Jūsu pašu „Šeit beidzas ievads” ir svarīgāks.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Šajā ierīcē ir maz atmiņas (%d MB lietotnēm). Dayı Player atbrīvoja, ko varēja. Palīdz mazāk programmas avotu vai īsāka programma (Iestatījumi → TV programma)."
 }

@@ -1365,5 +1365,17 @@
 "Show table": "Mostrar a tabela",
 "Scores are hidden, and the table tells them.": "Os placares estão ocultos, e a tabela os revela.",
 "The table couldn't be loaded.": "Não foi possível carregar a tabela.",
-"This competition has no table right now.": "Esta competição não tem tabela agora."
+"This competition has no table right now.": "Esta competição não tem tabela agora.",
+"Subtitle sync": "Sincronia das legendas",
+"Subtitles %d ms later": "Legendas %d ms depois",
+"Subtitles %d ms earlier": "Legendas %d ms antes",
+"Subtitles %s s later": "Legendas %s s depois",
+"Subtitles %s s earlier": "Legendas %s s antes",
+"Apply to all": "Aplicar a todos",
+"Reset": "Redefinir",
+"Choose another model": "Escolher outro modelo",
+"Skip recap": "Pular recapitulação",
+"Skip intro times from IntroDB": "Pular abertura com os tempos do IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Os episódios oferecem Pular abertura, Pular recapitulação e, nos créditos, Próximo episódio, com tempos que os espectadores compartilham no introdb.app. Para achar a série, o IntroDB recebe o ID do IMDb (buscado com sua chave do TMDB), a temporada e o episódio. Seu próprio \"A abertura termina aqui\" vem primeiro.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Este dispositivo está com pouca memória (%d MB para apps). O Dayı Player liberou o que pôde. Menos fontes de guia ou um guia mais curto (Configurações → Guia de TV) ajudam."
 }

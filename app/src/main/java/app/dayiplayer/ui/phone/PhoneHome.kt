@@ -100,7 +100,7 @@ fun PhoneHome() {
     val favorites by vm.favoriteKeys.collectAsStateWithLifecycle()
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
     val toast by vm.toast.collectAsStateWithLifecycle()
-    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
     val showCatchup = app.dayiplayer.ui.guide.rememberShowCatchup(playlist?.id, settings.showCatchupGroup)
     FollowCustomGroup(category, customGroups) { vm.selectCategory(it) }
     val channels = vm.channels.collectAsLazyPagingItems()

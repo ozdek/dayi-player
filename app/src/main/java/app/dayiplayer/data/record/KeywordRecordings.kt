@@ -84,13 +84,14 @@ object KeywordRecordings {
     suspend fun find(context: Context, s: AppSettings, keywords: Collection<String>, now: Long = System.currentTimeMillis()): List<ProgrammeHit> {
         val graph = (context.applicationContext as DayiPlayerApp).graph
         val db = graph.db
+        val playlists = db.playlists().all().filter { it.enabled }.sortedBy { it.id != s.activePlaylistId }
+        if (playlists.isEmpty()) return emptyList()
         val programmes = keywords.flatMap { k ->
             // The guide is asked for the longest word only; the rest is looked at here.
             val longest = k.split(NON_WORD).maxByOrNull { it.length }?.takeIf { it.isNotEmpty() } ?: return@flatMap emptyList()
-            db.epg().searchProgrammes(SearchText.glob(longest), now, now + SeriesRecordings.AHEAD_MS, now, limit = 2000).filter { it.startMs > now && matches(k, it.title) }
+            db.epg().searchProgrammes(playlists.map { it.id }, SearchText.glob(longest), now, now + SeriesRecordings.AHEAD_MS, now, limit = 2000).filter { it.startMs > now && matches(k, it.title) }
         }.distinctBy { it.epgRef to it.startMs }
         if (programmes.isEmpty()) return emptyList()
-        val playlists = db.playlists().all().filter { it.enabled }.sortedBy { it.id != s.activePlaylistId }
         val refs = programmes.map { it.epgRef }.distinct()
         val channels = playlists.flatMap { p ->
             val favorites = db.favorites().observeKeys(p.id).first().toSet()

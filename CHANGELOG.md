@@ -3,6 +3,22 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **Subtitles out of step with the sound?** "Subtitle sync" shifts them earlier or later, in live TV, films and series, on TV, phone and tablet. It is in the Subtitles list while something plays, can be put on a remote button, and is remembered for each channel, film and series. A starting value for everything is in Settings > Viewing > Subtitles.
+- **Skip intro, Skip recap and Next episode at the credits** for well-known series, with times from IntroDB (introdb.app). Off by default: turn it on in Settings > Viewing > Rewind, films and series. It needs a TMDB key. An intro you marked yourself always comes first.
+- The **Sources** card of the player options can be hidden and moved like the others: Settings > System > Remote control > Option cards.
+
+### Fixed
+- AI assistant: when the chosen model has been retired by its service, the error now offers "Choose another model" and takes you to that setting.
+- Playlists and guides on servers that ask for a "Digest" login (Tvheadend's default) now load.
+- A link that is a single stream (.m3u8), added as a playlist, becomes one channel instead of a list of pieces that don't play.
+- Searching programmes is faster with many guide sources.
+- The channel list over the picture opens on the channel that is playing, also in long groups that are slow to load.
+- "Save to Downloads" is no longer offered for recordings kept in many pieces, where it only saved a small list.
+- TV sticks with little memory: pictures take less of it, and Dayı Player says so in plain words when memory stays nearly full.
+
 ## 0.9.82.5 — 2026-12-24
 
 ### Changed

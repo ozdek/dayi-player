@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material.icons.rounded.AspectRatio
 import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import androidx.compose.material.icons.rounded.AvTimer
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.SkipPrevious
@@ -233,6 +234,7 @@ fun optionIcon(tag: String): ImageVector = when (tag) {
     "option_audio" -> Icons.Rounded.Audiotrack
     "option_speed" -> Icons.Rounded.Speed
     "option_subtitles" -> Icons.Rounded.Subtitles
+    "option_subtitle_sync" -> Icons.Rounded.Timer
     "option_audio_sync" -> Icons.Rounded.AvTimer
     "option_pip" -> Icons.Rounded.PictureInPictureAlt
     "option_display" -> Icons.Rounded.AspectRatio

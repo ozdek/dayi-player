@@ -1360,5 +1360,17 @@
 "Show table": "Εμφάνιση πίνακα",
 "Scores are hidden, and the table tells them.": "Τα σκορ είναι κρυμμένα και ο πίνακας τα αποκαλύπτει.",
 "The table couldn't be loaded.": "Δεν ήταν δυνατή η φόρτωση του πίνακα.",
-"This competition has no table right now.": "Αυτή η διοργάνωση δεν έχει πίνακα τώρα."
+"This competition has no table right now.": "Αυτή η διοργάνωση δεν έχει πίνακα τώρα.",
+"Subtitle sync": "Συγχρονισμός υποτίτλων",
+"Subtitles %d ms later": "Υπότιτλοι %d ms αργότερα",
+"Subtitles %d ms earlier": "Υπότιτλοι %d ms νωρίτερα",
+"Subtitles %s s later": "Υπότιτλοι %s δ αργότερα",
+"Subtitles %s s earlier": "Υπότιτλοι %s δ νωρίτερα",
+"Apply to all": "Εφαρμογή σε όλα",
+"Reset": "Επαναφορά",
+"Choose another model": "Επιλέξτε άλλο μοντέλο",
+"Skip recap": "Παράλειψη ανακεφαλαίωσης",
+"Skip intro times from IntroDB": "Παράλειψη εισαγωγής με χρόνους από το IntroDB",
+"Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.": "Τα επεισόδια προσφέρουν Παράλειψη εισαγωγής, Παράλειψη ανακεφαλαίωσης και, στους τίτλους τέλους, Επόμενο επεισόδιο, από χρόνους που μοιράζονται οι θεατές στο introdb.app. Για να βρει τη σειρά, το IntroDB λαμβάνει το IMDb ID της (που βρέθηκε με το κλειδί TMDB σας), τη σεζόν και το επεισόδιο. Το δικό σας \"Η εισαγωγή τελειώνει εδώ\" έχει προτεραιότητα.",
+"This device is low on memory (%d MB for apps). Dayı Player freed what it could. Fewer guide sources or a shorter guide (Settings → TV guide) help.": "Η συσκευή έχει λίγη μνήμη (%d MB για εφαρμογές). Το Dayı Player ελευθέρωσε ό,τι μπορούσε. Βοηθούν λιγότερες πηγές οδηγού ή συντομότερος οδηγός (Ρυθμίσεις → Οδηγός TV)."
 }
