@@ -1556,6 +1556,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Premi «Abbina» nella sua pagina quando Trakt o Simkl non trovano un titolo tradotto.",
 "Name your devices": "Dai un nome ai dispositivi",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Impostazioni → Sincronizza: premi OK su un dispositivo per dargli un nome e vedere la versione dell’app.",
+"Picture freezes": "Immagine bloccata",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Se l'immagine va a scatti o si blocca, ora il lettore si riprende da solo.",
 "Looking for your channels…": "Ricerca dei tuoi canali…",
 "%s: next %s, %s": "%s: prossimo %s, %s",
 "%s: nothing in these days": "%s: niente in questi giorni"

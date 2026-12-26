@@ -1555,6 +1555,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Druk op de pagina op ‘Koppelen’ als Trakt of Simkl een vertaalde naam niet vindt.",
 "Name your devices": "Geef je apparaten een naam",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Instellingen → Synchroniseren: druk op OK op een apparaat om het een naam te geven, en bekijk de appversie.",
+"Picture freezes": "Beeld blijft hangen",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Als het beeld hapert of vastloopt, herstelt de speler zich nu vanzelf.",
 "Looking for your channels…": "Je zenders worden gezocht…",
 "%s: next %s, %s": "%s: volgende %s, %s",
 "%s: nothing in these days": "%s: niets in deze dagen"

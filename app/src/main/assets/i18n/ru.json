@@ -1562,6 +1562,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Нажмите «Сопоставить» на его странице, если Trakt или Simkl не находят переведённое название.",
 "Name your devices": "Назовите свои устройства",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Настройки → Синхронизация: нажмите OK на устройстве, чтобы назвать его, и посмотрите версию приложения.",
+"Picture freezes": "Зависание картинки",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Если картинка идёт рывками или застывает, плеер теперь восстанавливается сам.",
 "Looking for your channels…": "Ищем ваши каналы…",
 "%s: next %s, %s": "%s: далее %s, %s",
 "%s: nothing in these days": "%s: в эти дни ничего нет"

@@ -1554,6 +1554,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Trakt કે Simkl ને અનુવાદિત નામ ન મળે ત્યારે તેના પેજ પર “મેળવો” દબાવો.",
 "Name your devices": "તમારા ડિવાઇસને નામ આપો",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "સેટિંગ → સિંક: ડિવાઇસને નામ આપવા તેના પર OK દબાવો, અને તેનું ઍપ વર્ઝન જુઓ.",
+"Picture freezes": "ચિત્ર અટકી જવું",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "ચિત્ર અટકી-અટકીને ચાલે કે થંભી જાય તો પ્લેયર હવે જાતે જ સુધરી જાય છે.",
 "Looking for your channels…": "તમારી ચેનલો શોધી રહ્યાં છીએ…",
 "%s: next %s, %s": "%s: આગામી %s, %s",
 "%s: nothing in these days": "%s: આ દિવસોમાં કંઈ નથી"
