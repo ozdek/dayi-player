@@ -37,7 +37,7 @@ To add a device, the app can make a 10-character **one-time code** instead. The 
 for at most 10 minutes, encrypted with a key made from the one-time code, and is deleted as soon as one device fetches it.
 The one-time code itself is never sent.
 
-Your devices show each other in a list: the device's name, a random number the app made for it, and when it last synced.
+Your devices show each other in a list: the device's name (or the name you gave it), a random number the app made for it, the app's version, and when it last synced.
 The list is part of the encrypted setup, so the server can't read it. Removing a device there makes the app on it (0.9.83
 or newer) stop syncing; it keeps what it already has, and somebody who wrote down the 16-character code could still use it. For a
 lost device or a code that got out, **Change the code** moves the setup to a new code and deletes the old one.

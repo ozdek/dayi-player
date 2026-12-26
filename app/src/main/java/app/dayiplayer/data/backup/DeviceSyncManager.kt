@@ -120,7 +120,7 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
         val model = android.os.Build.MODEL.orEmpty()
         val maker = android.os.Build.MANUFACTURER.orEmpty().replaceFirstChar { it.uppercase() }
         val name = given?.takeIf { it.isNotBlank() } ?: if (model.startsWith(maker, ignoreCase = true)) model else "$maker $model"
-        return CloudDevice(deviceId, name.trim().take(40), System.currentTimeMillis())
+        return CloudDevice(deviceId, name.trim().take(CloudDevices.NAME_LENGTH), System.currentTimeMillis(), app.dayiplayer.BuildConfig.VERSION_NAME)
     }
 
     private val _devices = MutableStateFlow(emptyList<CloudDevice>())
@@ -137,9 +137,15 @@ class DeviceSyncManager(private val graph: AppGraph, private val context: Contex
     }
 
     /** That device stops syncing the next time it would; it keeps what it has. False when the server can't be reached. */
-    suspend fun removeDevice(id: String): Boolean = lock.withLock {
+    suspend fun removeDevice(id: String): Boolean = changeDevices { it.remove(id, forGood = true) }
+
+    /** The name all devices show for that one; empty: what it calls itself. False when the server can't be reached. */
+    suspend fun renameDevice(id: String, name: String): Boolean =
+        changeDevices { it.rename(id, name.trim().take(CloudDevices.NAME_LENGTH).trim().ifEmpty { null }) }
+
+    private suspend fun changeDevices(how: suspend (CloudStore) -> Unit): Boolean = lock.withLock {
         val store = cloudOf(graph.settings.settings.first()) ?: return false
-        val ok = runCatching { store.remove(id, forGood = true) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.isSuccess
+        val ok = runCatching { how(store) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.isSuccess
         _devices.value = store.devices
         ok
     }

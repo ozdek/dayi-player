@@ -3,6 +3,12 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **Name your synced devices.** In Settings > Sync, press OK on a device in the list and give it a name, such as "Living room TV". You can do it from any of your devices, and all of them show the new name.
+- **See each device's version.** The same list shows which version of Dayı Player each device has. If you use your own sync server, it needs no new setup for this.
+
 ## 0.9.83 — 2026-12-26
 
 ### Before you update

@@ -212,6 +212,47 @@ class CloudDevicesTest {
         assertNotNull("it can come back", sync.joinCloud(address, code))
     }
 
+    @Test
+    fun aGivenNameIsShownOnAllDevicesAndStays() = runBlocking {
+        sync.startCloud(address)
+        val code = settings().syncCloudCode!!
+        val phone = phone(code)
+        phone.read()
+        phone.checkIn()
+        val self = sync.devices.value.first { it.id == sync.deviceId }
+        assertEquals(app.dayiplayer.BuildConfig.VERSION_NAME, self.version)
+        assertTrue(sync.renameDevice("phone", "  Kitchen  "))
+        assertEquals("Kitchen", sync.devices.value.first { it.id == "phone" }.shown)
+        // The phone comes by again later, updated: it doesn't put its own name back.
+        CloudStore(http, address, code, me = { CloudDevice("phone", "Phone", System.currentTimeMillis(), "9.9.9") }).let { it.read(); it.checkIn() }
+        // And it names this device.
+        phone(code).rename(sync.deviceId, "Living room")
+        assertEquals(SyncResult.IN_SYNC, sync.syncNow())
+        assertEquals(listOf("Kitchen", "Living room"), sync.devices.value.map { it.shown })
+        assertEquals("9.9.9", sync.devices.value.first().version)
+        // Something to send, too.
+        graph.settings.update { it.copy(startFullscreen = !it.startFullscreen) }
+        assertEquals(SyncResult.SENT, sync.syncNow())
+        assertEquals(listOf("Kitchen", "Living room"), phone(code).let { it.read(); it.devices.map { d -> d.shown } })
+        assertTrue(sync.renameDevice("phone", " "))
+        assertEquals("empty: its own name again", "Phone", sync.devices.value.first { it.id == "phone" }.shown)
+        for (word in listOf("Kitchen", "9.9.9")) assertFalse("the server can't read it", relay.sent.contains(word))
+        relay.down = { true }
+        assertFalse(sync.renameDevice("phone", "Hall"))
+        assertEquals("Phone", sync.devices.value.first { it.id == "phone" }.shown)
+    }
+
+    /** 0.9.83 writes the list with what it knows of it only: id, name and time. */
+    @Test
+    fun namesAndVersionsSurviveADeviceOnTheFirstVersionWithAList() {
+        val setup = JSONObject(CloudDevices(listOf(CloudDevice("a", "TV", 1, "1.0", "Bedroom"), CloudDevice("b", "Phone", 1)), emptyList()).into(SETUP))
+        val devices = setup.getJSONArray("cloudDevices")
+        assertEquals(setOf("id", "name", "seen"), devices.getJSONObject(0).keys().asSequence().toSet())
+        devices.getJSONObject(1).put("name", "New phone")
+        val read = CloudDevices.of(setup.toString()).listed
+        assertEquals(listOf(CloudDevice("a", "TV", 1, "1.0", "Bedroom"), CloudDevice("b", "New phone", 1)), read)
+    }
+
     /** Versions that don't know the list pass it on, and it isn't taken for a change of the setup. */
     @Test
     fun theListSurvivesASync() {

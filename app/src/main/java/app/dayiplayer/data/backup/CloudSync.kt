@@ -117,11 +117,17 @@ class CloudStore(
     }
 
     /** Takes the device [device] off the list; [forGood]: it stops syncing. */
-    suspend fun remove(device: String, forGood: Boolean) {
+    suspend fun remove(device: String, forGood: Boolean) = change { it.without(device, forGood) }
+
+    /** Calls the device [device] [given] in the list, on all devices; null: what it calls itself. */
+    suspend fun rename(device: String, given: String?) = change { it.renamed(device, given) }
+
+    /** Changes the list on the server, also when another device writes there meanwhile. */
+    private suspend fun change(how: (CloudDevices) -> CloudDevices) {
         var tries = 0
         while (true) {
             val setup = read() ?: return
-            try { return CloudDevices.of(setup).without(device, forGood).let { put(it.into(setup), it) } } catch (e: SyncStoreChanged) { if (++tries >= 4) throw e }
+            try { return how(CloudDevices.of(setup)).let { put(it.into(setup), it) } } catch (e: SyncStoreChanged) { if (++tries >= 4) throw e }
         }
     }
 
