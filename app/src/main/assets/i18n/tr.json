@@ -1613,5 +1613,11 @@
 "A group you make can now hold channels from any of your playlists.": "Oluşturduğunuz bir grup artık oynatma listelerinizin herhangi birinden kanal tutabilir.",
 "Lock a playlist": "Bir oynatma listesini kilitle",
 "Recordings to a network folder": "Kayıtlar ağ klasörüne",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Ayarlar → Kayıt: biten kayıtlar ağınızdaki paylaşılan bir klasöre, örneğin bir NAS'a gider."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Ayarlar → Kayıt: biten kayıtlar ağınızdaki paylaşılan bir klasöre, örneğin bir NAS'a gider.",
+"Lock with the PIN": "PIN ile kilitle",
+"This playlist is locked. Enter the PIN": "Bu oynatma listesi kilitli. PIN'i girin",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Önce bir PIN seçersiniz. Sonra bu listeye geçmek, kanallarını oynatmak ve burada değiştirmek PIN ister.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Bu listeye geçmek, kanallarını oynatmak ve burada değiştirmek PIN ister.",
+"More choices": "Daha fazla seçenek",
+"Fewer choices": "Daha az seçenek"
 }

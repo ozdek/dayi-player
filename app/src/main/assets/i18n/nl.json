@@ -1523,5 +1523,11 @@
 "A group you make can now hold channels from any of your playlists.": "Een groep die je maakt kan nu zenders uit al je afspeellijsten bevatten.",
 "Lock a playlist": "Een afspeellijst vergrendelen",
 "Recordings to a network folder": "Opnamen naar een netwerkmap",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Instellingen → Opname: afgeronde opnamen gaan naar een gedeelde map op je netwerk, zoals een NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Instellingen → Opname: afgeronde opnamen gaan naar een gedeelde map op je netwerk, zoals een NAS.",
+"Lock with the PIN": "Vergrendelen met de PIN",
+"This playlist is locked. Enter the PIN": "Deze afspeellijst is vergrendeld. Voer de PIN in",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Je kiest eerst een PIN. Daarna vragen overschakelen naar deze afspeellijst, de zenders ervan afspelen en hem hier wijzigen om de PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Overschakelen naar deze afspeellijst, de zenders ervan afspelen en hem hier wijzigen vragen om de PIN.",
+"More choices": "Meer keuzes",
+"Fewer choices": "Minder keuzes"
 }

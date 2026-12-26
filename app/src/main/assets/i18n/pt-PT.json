@@ -1528,5 +1528,11 @@
 "A group you make can now hold channels from any of your playlists.": "Um grupo que criar pode agora ter canais de qualquer uma das suas listas.",
 "Lock a playlist": "Bloquear uma lista",
 "Recordings to a network folder": "Gravações para uma pasta de rede",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Definições → Gravação: as gravações terminadas vão para uma pasta partilhada da sua rede, como um NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Definições → Gravação: as gravações terminadas vão para uma pasta partilhada da sua rede, como um NAS.",
+"Lock with the PIN": "Bloquear com o PIN",
+"This playlist is locked. Enter the PIN": "Esta lista está bloqueada. Introduza o PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Primeiro escolhe um PIN. Depois, mudar para esta lista, reproduzir os seus canais e alterá-la aqui pedem o PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Mudar para esta lista, reproduzir os seus canais e alterá-la aqui pedem o PIN.",
+"More choices": "Mais opções",
+"Fewer choices": "Menos opções"
 }

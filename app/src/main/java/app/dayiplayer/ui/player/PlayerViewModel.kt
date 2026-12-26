@@ -137,7 +137,7 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
     val customGroups: StateFlow<List<app.dayiplayer.data.db.CustomGroupEntity>> = _playlist.filterNotNull()
-        .flatMapLatest { repo.customGroups(it.id) }
+        .flatMapLatest { repo.customGroupsIn(it.id) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val groups: StateFlow<List<CategoryRow>> = _playlist.filterNotNull()
@@ -271,6 +271,7 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
 
     /** [onReady] runs once the new playlist, its group and its list of groups are in place (or after two seconds, on a slow box). */
     fun switchPlaylist(id: Long, onReady: suspend () -> Unit = {}) {
+        if (graph.player.needsPlaylistPin(id) { switchPlaylist(id, onReady) }) return
         viewModelScope.launch {
             // Opens on the new playlist's first group, not on "All channels" (a list of 100,000 channels in some playlists).
             val first = repo.firstGroup(id)

@@ -1523,5 +1523,11 @@
 "A group you make can now hold channels from any of your playlists.": "आपका बनाया ग्रुप अब आपकी किसी भी प्लेलिस्ट के चैनल रख सकता है।",
 "Lock a playlist": "प्लेलिस्ट लॉक करें",
 "Recordings to a network folder": "रिकॉर्डिंग नेटवर्क फ़ोल्डर में",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "सेटिंग्स → रिकॉर्डिंग: पूरी हुई रिकॉर्डिंग आपके नेटवर्क के शेयर्ड फ़ोल्डर में जाती है, जैसे कोई NAS।"
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "सेटिंग्स → रिकॉर्डिंग: पूरी हुई रिकॉर्डिंग आपके नेटवर्क के शेयर्ड फ़ोल्डर में जाती है, जैसे कोई NAS।",
+"Lock with the PIN": "PIN से लॉक करें",
+"This playlist is locked. Enter the PIN": "यह प्लेलिस्ट लॉक है। PIN डालें",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "पहले आप एक PIN चुनते हैं। फिर इस प्लेलिस्ट पर जाने, इसके चैनल चलाने और यहाँ इसे बदलने के लिए PIN माँगा जाएगा।",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "इस प्लेलिस्ट पर जाने, इसके चैनल चलाने और यहाँ इसे बदलने के लिए PIN माँगा जाता है।",
+"More choices": "और विकल्प",
+"Fewer choices": "कम विकल्प"
 }

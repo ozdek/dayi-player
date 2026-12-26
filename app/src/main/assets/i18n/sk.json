@@ -1523,5 +1523,11 @@
 "A group you make can now hold channels from any of your playlists.": "Skupina, ktorú vytvoríte, teraz môže obsahovať kanály z ktoréhokoľvek vášho playlistu.",
 "Lock a playlist": "Zamknúť playlist",
 "Recordings to a network folder": "Nahrávky do sieťového priečinka",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nastavenia → Nahrávanie: hotové nahrávky idú do zdieľaného priečinka vo vašej sieti, napríklad na NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nastavenia → Nahrávanie: hotové nahrávky idú do zdieľaného priečinka vo vašej sieti, napríklad na NAS.",
+"Lock with the PIN": "Zamknúť PIN-om",
+"This playlist is locked. Enter the PIN": "Tento playlist je zamknutý. Zadajte PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Najprv zvolíte PIN. Potom prepnutie na tento playlist, prehrávanie jeho kanálov a zmeny tu vyžadujú PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Prepnutie na tento playlist, prehrávanie jeho kanálov a zmeny tu vyžadujú PIN.",
+"More choices": "Viac možností",
+"Fewer choices": "Menej možností"
 }

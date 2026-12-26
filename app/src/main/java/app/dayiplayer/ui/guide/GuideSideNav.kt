@@ -138,8 +138,9 @@ fun groupEntries(
     playlists.filter { it.id != activeId && it.enabled }.forEach { add(GroupEntry.SwitchPlaylist(it)) }
 }
 
-/** The lists every enabled playlist shares, at the top of [groupTree] under "All playlists". */
-internal fun isAllPlaylists(c: Category) = c == Category.AllFavorites || c == Category.AllRecent || c == Category.AllChannels
+/** The lists that gather every enabled playlist, and the viewer's own groups, which can: at the top of [groupTree] under "All playlists". */
+internal fun isAllPlaylists(c: Category) =
+    c == Category.AllFavorites || c == Category.AllRecent || c == Category.AllChannels || c is Category.Custom
 
 /**
  * Several playlists (Reddit, LAUNCHdano; owner 11 Dec): "All playlists" with their favourites and recents, then each

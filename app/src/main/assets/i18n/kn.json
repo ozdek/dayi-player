@@ -1522,5 +1522,11 @@
 "A group you make can now hold channels from any of your playlists.": "ನೀವು ಮಾಡುವ ಗುಂಪು ಈಗ ನಿಮ್ಮ ಯಾವುದೇ ಪ್ಲೇಲಿಸ್ಟ್‌ನ ಚಾನಲ್‌ಗಳನ್ನು ಹೊಂದಬಹುದು.",
 "Lock a playlist": "ಪ್ಲೇಲಿಸ್ಟ್ ಲಾಕ್ ಮಾಡಿ",
 "Recordings to a network folder": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನೆಟ್‌ವರ್ಕ್ ಫೋಲ್ಡರ್‌ಗೆ",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ರೆಕಾರ್ಡಿಂಗ್: ಮುಗಿದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್‌ನ ಹಂಚಿದ ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗುತ್ತವೆ, ಉದಾ. NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ರೆಕಾರ್ಡಿಂಗ್: ಮುಗಿದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್‌ನ ಹಂಚಿದ ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗುತ್ತವೆ, ಉದಾ. NAS.",
+"Lock with the PIN": "PIN ನಿಂದ ಲಾಕ್ ಮಾಡಿ",
+"This playlist is locked. Enter the PIN": "ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಲಾಕ್ ಆಗಿದೆ. PIN ನಮೂದಿಸಿ",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ಮೊದಲು ನೀವು ಒಂದು PIN ಆಯ್ಕೆಮಾಡುತ್ತೀರಿ. ನಂತರ ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಬದಲಾಯಿಸಲು, ಅದರ ಚಾನಲ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಲು ಮತ್ತು ಇಲ್ಲಿ ಅದನ್ನು ಬದಲಿಸಲು PIN ಕೇಳಲಾಗುತ್ತದೆ.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ಈ ಪ್ಲೇಲಿಸ್ಟ್‌ಗೆ ಬದಲಾಯಿಸಲು, ಅದರ ಚಾನಲ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡಲು ಮತ್ತು ಇಲ್ಲಿ ಅದನ್ನು ಬದಲಿಸಲು PIN ಕೇಳಲಾಗುತ್ತದೆ.",
+"More choices": "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು",
+"Fewer choices": "ಕಡಿಮೆ ಆಯ್ಕೆಗಳು"
 }

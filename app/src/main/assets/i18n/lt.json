@@ -1522,5 +1522,11 @@
 "A group you make can now hold channels from any of your playlists.": "Jūsų sukurta grupė dabar gali turėti kanalų iš bet kurio jūsų grojaraščio.",
 "Lock a playlist": "Užrakinti grojaraštį",
 "Recordings to a network folder": "Įrašai į tinklo aplanką",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nustatymai → Įrašymas: baigti įrašai keliauja į bendrinamą aplanką jūsų tinkle, pvz., NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nustatymai → Įrašymas: baigti įrašai keliauja į bendrinamą aplanką jūsų tinkle, pvz., NAS.",
+"Lock with the PIN": "Užrakinti PIN kodu",
+"This playlist is locked. Enter the PIN": "Šis grojaraštis užrakintas. Įveskite PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Pirmiausia pasirenkate PIN. Tada perjungiant į šį grojaraštį, leidžiant jo kanalus ir keičiant jį čia bus prašoma PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Perjungiant į šį grojaraštį, leidžiant jo kanalus ir keičiant jį čia prašoma PIN.",
+"More choices": "Daugiau parinkčių",
+"Fewer choices": "Mažiau parinkčių"
 }

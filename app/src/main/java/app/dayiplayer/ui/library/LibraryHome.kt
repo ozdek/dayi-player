@@ -282,7 +282,8 @@ fun LibraryScreen() {
                     val has = p.id in withFilms
                     Choice(if (has) p.name else "${p.name} (0)", p.id == pid) {
                         pickList = false
-                        if (has) graph.appScope.launch { graph.settings.update { it.copy(activePlaylistId = p.id, lastChannelKey = null, lastGroup = null) } }
+                        val use: () -> Unit = { graph.appScope.launch { graph.settings.update { it.copy(activePlaylistId = p.id, lastChannelKey = null, lastGroup = null) } } }
+                        if (has && !graph.player.needsPlaylistPin(p.id, use)) use()
                     }
                 },
                 tag = "library_playlist_dialog", onDismiss = { pickList = false },

@@ -1523,5 +1523,11 @@
 "A group you make can now hold channels from any of your playlists.": "Група коју направите сада може да садржи канале из било које ваше плејлисте.",
 "Lock a playlist": "Закључај плејлисту",
 "Recordings to a network folder": "Снимци у мрежну фасциклу",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Подешавања → Снимање: готови снимци иду у дељену фасциклу на вашој мрежи, нпр. NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Подешавања → Снимање: готови снимци иду у дељену фасциклу на вашој мрежи, нпр. NAS.",
+"Lock with the PIN": "Закључај PIN-ом",
+"This playlist is locked. Enter the PIN": "Ова плејлиста је закључана. Унесите PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Прво изаберете PIN. Затим прелазак на ову плејлисту, репродукција њених канала и измене овде траже PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Прелазак на ову плејлисту, репродукција њених канала и измене овде траже PIN.",
+"More choices": "Више избора",
+"Fewer choices": "Мање избора"
 }

@@ -1522,5 +1522,11 @@
 "A group you make can now hold channels from any of your playlists.": "நீங்கள் உருவாக்கும் குழுவில் இப்போது உங்கள் எந்த பிளேலிஸ்ட்டின் சேனல்களும் இருக்கலாம்.",
 "Lock a playlist": "பிளேலிஸ்ட்டைப் பூட்டு",
 "Recordings to a network folder": "பதிவுகள் நெட்வொர்க் கோப்புறைக்கு",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "அமைப்புகள் → பதிவு: முடிந்த பதிவுகள் உங்கள் நெட்வொர்க்கில் உள்ள பகிரப்பட்ட கோப்புறைக்குச் செல்லும், எ.கா. ஒரு NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "அமைப்புகள் → பதிவு: முடிந்த பதிவுகள் உங்கள் நெட்வொர்க்கில் உள்ள பகிரப்பட்ட கோப்புறைக்குச் செல்லும், எ.கா. ஒரு NAS.",
+"Lock with the PIN": "PIN மூலம் பூட்டு",
+"This playlist is locked. Enter the PIN": "இந்த பிளேலிஸ்ட் பூட்டப்பட்டுள்ளது. PIN-ஐ உள்ளிடவும்",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "முதலில் நீங்கள் ஒரு PIN-ஐத் தேர்வு செய்கிறீர்கள். பிறகு இந்த பிளேலிஸ்டுக்கு மாறவும், அதன் சேனல்களை இயக்கவும், இங்கே அதை மாற்றவும் PIN கேட்கப்படும்.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "இந்த பிளேலிஸ்டுக்கு மாறவும், அதன் சேனல்களை இயக்கவும், இங்கே அதை மாற்றவும் PIN கேட்கப்படும்.",
+"More choices": "மேலும் தேர்வுகள்",
+"Fewer choices": "குறைவான தேர்வுகள்"
 }

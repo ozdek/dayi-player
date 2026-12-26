@@ -1517,5 +1517,11 @@
 "A group you make can now hold channels from any of your playlists.": "En gruppe, du laver, kan nu rumme kanaler fra alle dine playlister.",
 "Lock a playlist": "Lås en playliste",
 "Recordings to a network folder": "Optagelser til en netværksmappe",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Indstillinger → Optagelse: færdige optagelser kommer i en delt mappe på dit netværk, som en NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Indstillinger → Optagelse: færdige optagelser kommer i en delt mappe på dit netværk, som en NAS.",
+"Lock with the PIN": "Lås med PIN",
+"This playlist is locked. Enter the PIN": "Denne playliste er låst. Indtast PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Du vælger først en PIN. Derefter beder skift til denne playliste, afspilning af dens kanaler og ændringer her om PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Skift til denne playliste, afspilning af dens kanaler og ændringer her beder om PIN.",
+"More choices": "Flere valg",
+"Fewer choices": "Færre valg"
 }

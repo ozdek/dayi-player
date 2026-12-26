@@ -1523,5 +1523,11 @@
 "A group you make can now hold channels from any of your playlists.": "Egy saját csoport mostantól bármelyik lejátszási listájából tartalmazhat csatornákat.",
 "Lock a playlist": "Lejátszási lista zárolása",
 "Recordings to a network folder": "Felvételek hálózati mappába",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Beállítások → Felvétel: a kész felvételek a hálózata egy megosztott mappájába kerülnek, például egy NAS-ra."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Beállítások → Felvétel: a kész felvételek a hálózata egy megosztott mappájába kerülnek, például egy NAS-ra.",
+"Lock with the PIN": "Zárolás a PIN-nel",
+"This playlist is locked. Enter the PIN": "Ez a lejátszási lista zárolva van. Adja meg a PIN-t",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Először választ egy PIN-t. Ezután az erre a listára váltás, a csatornái lejátszása és az itteni módosítás kéri a PIN-t.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Az erre a listára váltás, a csatornái lejátszása és az itteni módosítás kéri a PIN-t.",
+"More choices": "Több lehetőség",
+"Fewer choices": "Kevesebb lehetőség"
 }

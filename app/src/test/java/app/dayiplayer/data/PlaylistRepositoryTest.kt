@@ -347,7 +347,7 @@ class PlaylistRepositoryTest {
         h.db.history().put(app.dayiplayer.data.db.HistoryEntity(id, twoKey, 5L, 60))
         h.db.openHelper.writableDatabase.execSQL("UPDATE channel SET hidden = 1, customSort = 7 WHERE id = ${before.getValue("One").id}")
         val group = h.db.organise().insertCustomGroup(app.dayiplayer.data.db.CustomGroupEntity(playlistId = id, name = "Mine"))
-        h.db.organise().addMembers(listOf(app.dayiplayer.data.db.CustomGroupMemberEntity(group, twoKey)))
+        h.db.organise().addMembers(listOf(app.dayiplayer.data.db.CustomGroupMemberEntity(group, id, twoKey)))
         val moved = HashMap<String, String>()
         val repo = PlaylistRepository(h.db, h.http, h.playlistSyncer(), h.epgSyncer(), clock = { h.now }, onRekeyed = { _, keys -> moved.putAll(keys) })
 
@@ -496,6 +496,23 @@ class PlaylistRepositoryTest {
     }
 
     /** GitHub #164: Delete hides the playlist at once, even while it waits for a load; a second tap starts no second delete. */
+    /** The viewer's own groups: one that also holds another playlist's channels stays, one with only the deleted playlist's goes. */
+    @Test
+    fun aGroupOfSeveralPlaylistsOutlivesTheOneItWasMadeIn() = runBlocking {
+        suspend fun playlist(name: String) = h.db.playlists().insert(app.dayiplayer.data.db.PlaylistEntity(name = name, type = PlaylistType.M3U_FILE, url = "content://$name"))
+        val a = playlist("a")
+        val b = playlist("b")
+        val organise = h.db.organise()
+        val mixed = organise.insertCustomGroup(app.dayiplayer.data.db.CustomGroupEntity(playlistId = a, name = "Mix"))
+        val own = organise.insertCustomGroup(app.dayiplayer.data.db.CustomGroupEntity(playlistId = a, name = "Own"))
+        organise.addMembers(listOf(a to mixed, b to mixed, a to own).map { (pid, group) -> app.dayiplayer.data.db.CustomGroupMemberEntity(group, pid, "k") })
+
+        repo().delete(a)
+
+        assertEquals(listOf(mixed to b), organise.customGroups().first().map { it.id to it.playlistId })
+        assertEquals(listOf(b), organise.members(mixed).map { it.playlistId })
+    }
+
     @Test
     fun aDeletedPlaylistLeavesTheListAtOnce() = runBlocking {
         val gate = java.util.concurrent.CountDownLatch(1)

@@ -355,6 +355,8 @@ class SettingsTest {
     fun deletePlaylistReturnsToWelcomeWhenNoneLeft() {
         launchWith(xtream = false)
         rule.openSettingsPage("section_playlists")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("playlist_more_0") }
+        rule.onNodeWithTag("playlist_more_0").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("playlist_delete_0") }
         rule.onNodeWithTag("playlist_delete_0").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("confirm_delete") }
@@ -367,6 +369,8 @@ class SettingsTest {
     fun editPlaylistSavesNewDetailsAndReloads() {
         launchWith(xtream = true)
         rule.openSettingsPage("section_playlists")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("playlist_more_0") }
+        rule.onNodeWithTag("playlist_more_0").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("playlist_edit_0") }
         rule.onNodeWithTag("playlist_edit_0").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("add_playlist_screen") }

@@ -260,6 +260,8 @@ data class PinExtras(
     val lockout: Boolean = true,
     /** With a PIN: films and series TMDB rates for this age or older ask for it; 0 = off. */
     val ageLimit: Int = 0,
+    /** Playlists (ids) that ask for the PIN: switching to them, playing their channels and films, and changing them in Settings. */
+    val lockedPlaylists: Set<String> = emptySet(),
 )
 
 /** What [AppSettings.nas] holds, the network folder finished recordings are copied to: its own class for the same limit as [MenuSections]. */
@@ -1002,6 +1004,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[UNLOCK_MINUTES] = next.unlockMinutes
             p[PIN_LOCKOUT] = next.pin.lockout
             p[PIN_AGE_LIMIT] = next.pin.ageLimit
+            p[LOCKED_PLAYLISTS] = next.pin.lockedPlaylists
             p.setOrRemove(UDP_PROXY, next.udpProxy)
             p[AUDIO_PASSTHROUGH] = next.audioPassthrough
             p[STEREO_UPMIX_MODE] = next.stereoUpmixMode.name
@@ -1276,7 +1279,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         searchDetails = p[SEARCH_DETAILS] ?: false,
         seriesRecentDays = p[SERIES_RECENT_DAYS] ?: 0,
         unlockMinutes = p[UNLOCK_MINUTES] ?: 0,
-        pin = PinExtras(p[PIN_LOCKOUT] ?: true, p[PIN_AGE_LIMIT] ?: 0),
+        pin = PinExtras(p[PIN_LOCKOUT] ?: true, p[PIN_AGE_LIMIT] ?: 0, p[LOCKED_PLAYLISTS] ?: emptySet()),
         udpProxy = p[UDP_PROXY],
         audioPassthrough = p[AUDIO_PASSTHROUGH] ?: true,
         // Older installations and backups only have the on/off switch.
@@ -1479,6 +1482,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val PIN_RECOVERY = stringPreferencesKey("parental_recovery_hash")
         private val LOCKED_CHANNELS = stringSetPreferencesKey("locked_channels")
         private val LOCKED_GROUPS = stringSetPreferencesKey("locked_groups")
+        private val LOCKED_PLAYLISTS = stringSetPreferencesKey("locked_playlists")
         private val LOCKED_PROFILES = stringSetPreferencesKey("locked_profiles")
         private val SERIES_RECORDINGS = stringSetPreferencesKey("series_recordings")
         private val RECORD_KEYWORDS = stringSetPreferencesKey("record_keywords")

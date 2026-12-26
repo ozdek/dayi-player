@@ -137,7 +137,7 @@ data class GroupPrefEntity(
     val displayName: String? = null,
 )
 
-/** A group the viewer made ("Create group"); channels are added by stable key. */
+/** A group the viewer made ("Create group") while watching [playlistId]; its channels ([CustomGroupMemberEntity]) can come from any playlist. */
 @Entity(tableName = "custom_group", indices = [Index(value = ["playlistId"])])
 data class CustomGroupEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -146,8 +146,9 @@ data class CustomGroupEntity(
     @ColumnInfo(defaultValue = "0") val position: Int = 0,
 )
 
-@Entity(tableName = "custom_group_member", primaryKeys = ["groupId", "stableKey"])
-data class CustomGroupMemberEntity(val groupId: Long, val stableKey: String, @ColumnInfo(defaultValue = "0") val position: Int = 0)
+/** A channel of [playlistId] in one of the viewer's own groups. */
+@Entity(tableName = "custom_group_member", primaryKeys = ["groupId", "playlistId", "stableKey"])
+data class CustomGroupMemberEntity(val groupId: Long, val playlistId: Long, val stableKey: String, @ColumnInfo(defaultValue = "0") val position: Int = 0)
 
 @Entity(tableName = "history", primaryKeys = ["playlistId", "stableKey"])
 data class HistoryEntity(val playlistId: Long, val stableKey: String, val lastWatchedAt: Long, val totalWatchSec: Int)

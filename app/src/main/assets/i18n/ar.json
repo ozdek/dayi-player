@@ -1530,5 +1530,11 @@
 "A group you make can now hold channels from any of your playlists.": "يمكن لمجموعة تنشئها الآن أن تضم قنوات من أي من قوائم التشغيل لديك.",
 "Lock a playlist": "قفل قائمة تشغيل",
 "Recordings to a network folder": "التسجيلات إلى مجلد على الشبكة",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "الإعدادات → التسجيل: تذهب التسجيلات المكتملة إلى مجلد مشترك على شبكتك، مثل جهاز NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "الإعدادات → التسجيل: تذهب التسجيلات المكتملة إلى مجلد مشترك على شبكتك، مثل جهاز NAS.",
+"Lock with the PIN": "قفل برمز PIN",
+"This playlist is locked. Enter the PIN": "قائمة التشغيل هذه مقفلة. أدخل رمز PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "تختار رمز PIN أولًا. بعد ذلك يطلب التبديل إلى قائمة التشغيل هذه وتشغيل قنواتها وتغييرها هنا رمز PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "يطلب التبديل إلى قائمة التشغيل هذه وتشغيل قنواتها وتغييرها هنا رمز PIN.",
+"More choices": "خيارات أكثر",
+"Fewer choices": "خيارات أقل"
 }

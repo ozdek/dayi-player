@@ -1527,5 +1527,11 @@
 "A group you make can now hold channels from any of your playlists.": "你创建的分组现在可以包含任意播放列表中的频道。",
 "Lock a playlist": "锁定播放列表",
 "Recordings to a network folder": "录像保存到网络文件夹",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "设置 → 录制：录好的录像会保存到你网络中的共享文件夹，例如 NAS。"
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "设置 → 录制：录好的录像会保存到你网络中的共享文件夹，例如 NAS。",
+"Lock with the PIN": "用 PIN 锁定",
+"This playlist is locked. Enter the PIN": "此播放列表已锁定。请输入 PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "你需要先设置 PIN。之后切换到此播放列表、播放其中频道以及在此修改它时都会要求输入 PIN。",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "切换到此播放列表、播放其中频道以及在此修改它时都会要求输入 PIN。",
+"More choices": "更多选项",
+"Fewer choices": "收起选项"
 }

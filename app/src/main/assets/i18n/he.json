@@ -1523,5 +1523,11 @@
 "A group you make can now hold channels from any of your playlists.": "קבוצה שאתם יוצרים יכולה עכשיו להכיל ערוצים מכל אחת מרשימות ההשמעה שלכם.",
 "Lock a playlist": "נעילת רשימת השמעה",
 "Recordings to a network folder": "הקלטות לתיקיית רשת",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "הגדרות → הקלטה: הקלטות שהסתיימו עוברות לתיקייה משותפת ברשת שלכם, כמו NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "הגדרות → הקלטה: הקלטות שהסתיימו עוברות לתיקייה משותפת ברשת שלכם, כמו NAS.",
+"Lock with the PIN": "נעילה עם ה-PIN",
+"This playlist is locked. Enter the PIN": "רשימת ההשמעה הזו נעולה. יש להזין את קוד ה-PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "קודם בוחרים PIN. אחר כך מעבר לרשימת ההשמעה הזו, ניגון הערוצים שלה ושינוי שלה כאן מבקשים את ה-PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "מעבר לרשימת ההשמעה הזו, ניגון הערוצים שלה ושינוי שלה כאן מבקשים את ה-PIN.",
+"More choices": "עוד אפשרויות",
+"Fewer choices": "פחות אפשרויות"
 }

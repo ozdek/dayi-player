@@ -1522,5 +1522,11 @@
 "A group you make can now hold channels from any of your playlists.": "మీరు చేసే గ్రూప్ ఇప్పుడు మీ ఏ ప్లేలిస్ట్ ఛానెల్స్‌నైనా ఉంచుకోగలదు.",
 "Lock a playlist": "ప్లేలిస్ట్‌ను లాక్ చేయి",
 "Recordings to a network folder": "రికార్డింగ్‌లు నెట్‌వర్క్ ఫోల్డర్‌కు",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "సెట్టింగ్‌లు → రికార్డింగ్: పూర్తయిన రికార్డింగ్‌లు మీ నెట్‌వర్క్‌లోని షేర్ చేసిన ఫోల్డర్‌కు వెళ్తాయి, ఉదా. ఒక NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "సెట్టింగ్‌లు → రికార్డింగ్: పూర్తయిన రికార్డింగ్‌లు మీ నెట్‌వర్క్‌లోని షేర్ చేసిన ఫోల్డర్‌కు వెళ్తాయి, ఉదా. ఒక NAS.",
+"Lock with the PIN": "PIN తో లాక్ చేయి",
+"This playlist is locked. Enter the PIN": "ఈ ప్లేలిస్ట్ లాక్ అయింది. PIN ఎంటర్ చేయండి",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ముందుగా మీరు ఒక PIN ఎంచుకుంటారు. తర్వాత ఈ ప్లేలిస్ట్‌కు మారడానికి, దాని ఛానెల్స్ ప్లే చేయడానికి, ఇక్కడ దాన్ని మార్చడానికి PIN అడుగుతుంది.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ఈ ప్లేలిస్ట్‌కు మారడానికి, దాని ఛానెల్స్ ప్లే చేయడానికి, ఇక్కడ దాన్ని మార్చడానికి PIN అడుగుతుంది.",
+"More choices": "మరిన్ని ఎంపికలు",
+"Fewer choices": "తక్కువ ఎంపికలు"
 }

@@ -217,7 +217,7 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
                 for (table in CLEAR_ORDER) sql.execSQL("DELETE FROM `$table`")
                 // A restored playlist counts as not loaded until its reload finishes: a restore cut short (GitHub #45)
                 // then loads it at the next start, instead of it looking loaded with no channels.
-                for (table in tables) insertAll(sql, table, t.optJSONArray(table)) { if (table == "playlist") it.putNull("lastSyncAt") }
+                for (table in tables) insertAll(sql, table, if (table == "custom_group_member") groupMembers(t) else t.optJSONArray(table)) { if (table == "playlist") it.putNull("lastSyncAt") }
                 insertAll(sql, "epg_source", t.optJSONArray("epg_source")) { it.put("activeGeneration", 0); it.putNull("lastSyncAt") }
                 sql.setTransactionSuccessful()
             } finally {
@@ -305,6 +305,19 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
                 sql.insert(table, android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE, cv)
             }
         }
+
+        /** The own groups' members in a setup's [tables], each with its playlist: older versions' groups held their own playlist's channels only. */
+        internal fun groupMembers(tables: JSONObject): JSONArray {
+            fun rows(t: String) = tables.optJSONArray(t).let { a -> (0 until (a?.length() ?: 0)).map { a!!.getJSONObject(it) } }
+            val homes = rows("custom_group").associate { it.getLong("id") to it.getLong("playlistId") }
+            return JSONArray(rows("custom_group_member").mapNotNull { m ->
+                if (!m.isNull("playlistId")) m
+                else homes[m.getLong("groupId")]?.let { JSONObject(m.toString()).put("playlistId", it).put(GUESSED, true) }
+            })
+        }
+
+        /** Marks a member whose playlist [groupMembers] filled in; never written anywhere. */
+        internal const val GUESSED = "playlistGuessed"
 
         private fun values(o: JSONObject, columns: Collection<String>): ContentValues {
             val cv = ContentValues()

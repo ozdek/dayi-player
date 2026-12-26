@@ -1523,5 +1523,11 @@
 "A group you make can now hold channels from any of your playlists.": "Група, която създадете, вече може да съдържа канали от всеки ваш плейлист.",
 "Lock a playlist": "Заключване на плейлист",
 "Recordings to a network folder": "Записи в мрежова папка",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Настройки → Записване: готовите записи отиват в споделена папка във вашата мрежа, например NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Настройки → Записване: готовите записи отиват в споделена папка във вашата мрежа, например NAS.",
+"Lock with the PIN": "Заключване с PIN",
+"This playlist is locked. Enter the PIN": "Този плейлист е заключен. Въведете PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Първо избирате PIN. След това превключването към този плейлист, пускането на каналите му и промените тук искат PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Превключването към този плейлист, пускането на каналите му и промените тук искат PIN.",
+"More choices": "Още опции",
+"Fewer choices": "По-малко опции"
 }

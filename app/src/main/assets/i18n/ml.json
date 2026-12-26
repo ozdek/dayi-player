@@ -1522,5 +1522,11 @@
 "A group you make can now hold channels from any of your playlists.": "നിങ്ങൾ ഉണ്ടാക്കുന്ന ഗ്രൂപ്പിൽ ഇപ്പോൾ നിങ്ങളുടെ ഏത് പ്ലേലിസ്റ്റിലെയും ചാനലുകൾ ഉൾപ്പെടുത്താം.",
 "Lock a playlist": "ഒരു പ്ലേലിസ്റ്റ് ലോക്ക് ചെയ്യുക",
 "Recordings to a network folder": "റെക്കോർഡിംഗുകൾ നെറ്റ്‌വർക്ക് ഫോൾഡറിലേക്ക്",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "ക്രമീകരണം → റെക്കോർഡിംഗ്: പൂർത്തിയായ റെക്കോർഡിംഗുകൾ നിങ്ങളുടെ നെറ്റ്‌വർക്കിലെ പങ്കിട്ട ഫോൾഡറിലേക്ക് പോകുന്നു, ഉദാ. ഒരു NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "ക്രമീകരണം → റെക്കോർഡിംഗ്: പൂർത്തിയായ റെക്കോർഡിംഗുകൾ നിങ്ങളുടെ നെറ്റ്‌വർക്കിലെ പങ്കിട്ട ഫോൾഡറിലേക്ക് പോകുന്നു, ഉദാ. ഒരു NAS.",
+"Lock with the PIN": "PIN ഉപയോഗിച്ച് ലോക്ക് ചെയ്യുക",
+"This playlist is locked. Enter the PIN": "ഈ പ്ലേലിസ്റ്റ് ലോക്ക് ചെയ്തിരിക്കുന്നു. PIN നൽകുക",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ആദ്യം നിങ്ങൾ ഒരു PIN തിരഞ്ഞെടുക്കുന്നു. പിന്നീട് ഈ പ്ലേലിസ്റ്റിലേക്ക് മാറാനും അതിലെ ചാനലുകൾ പ്ലേ ചെയ്യാനും ഇവിടെ അത് മാറ്റാനും PIN ചോദിക്കും.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ഈ പ്ലേലിസ്റ്റിലേക്ക് മാറാനും അതിലെ ചാനലുകൾ പ്ലേ ചെയ്യാനും ഇവിടെ അത് മാറ്റാനും PIN ചോദിക്കും.",
+"More choices": "കൂടുതൽ ഓപ്ഷനുകൾ",
+"Fewer choices": "കുറച്ച് ഓപ്ഷനുകൾ"
 }

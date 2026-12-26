@@ -30,9 +30,13 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Fullscreen stays upright** (phones and tablets). A new switch in Settings → Phone: the fullscreen button fills the upright screen instead of turning it sideways.
 - **Hide the assistant's buttons.** "Show Ask Dayı Player" in Settings → AI assistant. Your key stays.
 - **Look for more sound tracks.** When an HLS channel shows only one sound track, the player's Audio list offers to look for more.
+- **Your own groups can hold channels of any playlist.** Long-press a channel in any list, choose "Add to group", and pick one of your groups: the group plays them all, whichever playlist they came from. Groups you already have stay as they are.
+- **Lock a playlist with the PIN.** Settings > Content > Playlists > More choices > "Lock with the PIN". Switching to that playlist, playing its channels, films and series, and changing it in Settings then ask for the PIN.
 
 ### Changed
 - A game's reminder now opens the best channel for that game.
+- Playlists in Settings are tidier: "Use this playlist" and "Update now" are always there, and the rest opens with "More choices".
+- If you sync several devices, update all of them: an older version doesn't know groups with channels of several playlists, and can lose some of their channels.
 
 ### Fixed
 - AI assistant: when the chosen model has been retired by its service, the error now offers "Choose another model" and takes you to that setting.

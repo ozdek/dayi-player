@@ -180,6 +180,7 @@ fun AppRoot() {
                 key.startsWith("series:") -> key.removePrefix("series:").toLongOrNull()?.let { Screen.SeriesDetails(playlistId, it) }
                 else -> graph.library.progress(playlistId, key)?.seriesId?.let { Screen.SeriesDetails(playlistId, it) }
             } ?: return@collect
+            if (graph.player.needsPlaylistPin(playlistId) { graph.openTitle.value = pick }) return@collect
             if (graph.settings.settings.first().activePlaylistId != playlistId) graph.settings.update { it.copy(activePlaylistId = playlistId) }
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) { nav.push(screen) }
         }
@@ -192,6 +193,7 @@ fun AppRoot() {
             graph.openChannel.value = null
             val channel = graph.db.channels().byKey(playlistId, key) ?: return@collect
             val playlist = graph.playlists.get(playlistId) ?: return@collect
+            if (graph.player.needsPlaylistPin(playlistId) { graph.openChannel.value = pick }) return@collect
             if (graph.settings.settings.first().activePlaylistId != playlistId) graph.settings.update { it.copy(activePlaylistId = playlistId) }
             // The player lives on the main thread; the lookups above may have resumed elsewhere.
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
@@ -446,7 +448,7 @@ fun AppRoot() {
             }
             when {
                 pinRequest != null -> app.dayiplayer.ui.components.PinDialog(
-                    t("This channel is locked. Enter the PIN"),
+                    if (graph.player.pinForPlaylist) t("This playlist is locked. Enter the PIN") else t("This channel is locked. Enter the PIN"),
                     onPin = { pin -> unlock(pin).also { ok -> if (ok) { val retry = pinRequest; graph.player.pinRequest.value = null; retry?.invoke() } } },
                     onCancel = { graph.player.pinRequest.value = null },
                 )

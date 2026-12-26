@@ -1522,5 +1522,11 @@
 "A group you make can now hold channels from any of your playlists.": "Tekemäsi ryhmä voi nyt sisältää kanavia mistä tahansa soittolistastasi.",
 "Lock a playlist": "Lukitse soittolista",
 "Recordings to a network folder": "Tallenteet verkkokansioon",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Asetukset → Tallennus: valmiit tallenteet menevät verkkosi jaettuun kansioon, kuten NAS-laitteeseen."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Asetukset → Tallennus: valmiit tallenteet menevät verkkosi jaettuun kansioon, kuten NAS-laitteeseen.",
+"Lock with the PIN": "Lukitse PIN-koodilla",
+"This playlist is locked. Enter the PIN": "Tämä soittolista on lukittu. Anna PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Valitset ensin PIN-koodin. Sen jälkeen tähän soittolistaan vaihtaminen, sen kanavien toistaminen ja sen muuttaminen täällä kysyvät PIN-koodia.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Tähän soittolistaan vaihtaminen, sen kanavien toistaminen ja sen muuttaminen täällä kysyvät PIN-koodia.",
+"More choices": "Lisää valintoja",
+"Fewer choices": "Vähemmän valintoja"
 }

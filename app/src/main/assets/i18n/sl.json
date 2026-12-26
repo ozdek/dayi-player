@@ -1522,5 +1522,11 @@
 "A group you make can now hold channels from any of your playlists.": "Skupina, ki jo ustvarite, lahko zdaj vsebuje kanale s katerega koli vašega seznama predvajanja.",
 "Lock a playlist": "Zakleni seznam predvajanja",
 "Recordings to a network folder": "Posnetki v omrežno mapo",
-"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nastavitve → Snemanje: dokončani posnetki gredo v skupno mapo v vašem omrežju, na primer na NAS."
+"Settings → Recording: finished recordings go to a shared folder on your network, like a NAS.": "Nastavitve → Snemanje: dokončani posnetki gredo v skupno mapo v vašem omrežju, na primer na NAS.",
+"Lock with the PIN": "Zakleni s PIN-om",
+"This playlist is locked. Enter the PIN": "Ta seznam predvajanja je zaklenjen. Vnesite PIN",
+"You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Najprej izberete PIN. Nato preklop na ta seznam predvajanja, predvajanje njegovih kanalov in spreminjanje tukaj zahtevajo PIN.",
+"Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Preklop na ta seznam predvajanja, predvajanje njegovih kanalov in spreminjanje tukaj zahtevajo PIN.",
+"More choices": "Več možnosti",
+"Fewer choices": "Manj možnosti"
 }
