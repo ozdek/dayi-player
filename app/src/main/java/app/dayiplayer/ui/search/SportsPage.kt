@@ -1,6 +1,7 @@
 package app.dayiplayer.ui.search
 
 import android.app.Activity
+import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -49,6 +50,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
@@ -116,6 +118,9 @@ internal class SportsView(
     /** What had the focus last: a dialog's close gives it back. */
     val focused: Array<FocusRequester?>,
     val teams: TeamsState,
+    /** The game the viewer left the page at ([gameKey]), and its row's focus. */
+    val backTo: String?,
+    val back: FocusRequester,
 ) {
     /** A sport's games of a day, by league. */
     fun leagues(d: ScheduleDay) = d.leagues.filter { sport == null || sportOf(it.first.id) == sport }
@@ -127,13 +132,15 @@ internal class SportsView(
     val score: String? @Composable get() = playing?.takeUnless(hidden)?.let { g -> shortScore(g)?.let { it + "  " + statusText(g, mine = false, hideScore = false).orEmpty() } }
 }
 
+private fun SportsSchedule.game(key: String): BoardGame? = days.firstNotNullOfOrNull { d -> d.leagues.firstNotNullOfOrNull { (_, games) -> games.firstOrNull { gameKey(it) == key } } }
+
 /** A game's row that remembers it had the focus. */
 @Composable
 internal fun ViewRow(view: SportsView, g: BoardGame, narrow: Boolean, first: FocusRequester? = null) {
     val own = remember { FocusRequester() }
     MatchRow(
         g, view.hidden(g), view.notes, view.settings,
-        Modifier.focusRequester(own).then(if (first != null) Modifier.focusRequester(first) else Modifier).onFocusChanged { if (it.hasFocus) { view.focused[0] = own; view.rest(g) } },
+        Modifier.focusRequester(own).then(if (view.backTo == gameKey(g)) Modifier.focusRequester(view.back) else Modifier).then(if (first != null) Modifier.focusRequester(first) else Modifier).onFocusChanged { if (it.hasFocus) { view.focused[0] = own; view.rest(g) } },
         narrow, onClick = { view.open(g) }, onHold = { view.hold(g) },
     )
 }
@@ -152,12 +159,13 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     val scope = rememberCoroutineScope()
     val active = LocalScreenActive.current
     val phone = usesBottomSheets()
+    val upright = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
     val current by graph.player.current.collectAsStateWithLifecycle()
     val recordings by remember { graph.db.recordings().observeActive() }.collectAsStateWithLifecycle(emptyList())
     val playlistId = settings.activePlaylistId
 
-    var schedule by remember { mutableStateOf<SportsSchedule?>(null) }
+    var schedule by remember { mutableStateOf(graph.scores.schedulePeek(playlistId)) }
     var now by remember { mutableStateOf(playlistId?.let { graph.channels.sportsPeek(it) }) }
     var reload by remember { mutableIntStateOf(0) }
     val force = remember { booleanArrayOf(false) }
@@ -170,12 +178,16 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     var toast by remember { mutableStateOf<String?>(null) }
     var choosing by remember { mutableStateOf<SportsGame?>(null) }
     var resting by remember { mutableStateOf<BoardGame?>(null) }
-    val gameState = remember { GameActionsState() }
+    val gameState = rememberSaveable(saver = GameActionsState.saver { key -> schedule?.game(key) }) { GameActionsState() }
     val teams = remember { TeamsState() }
     val videoRect = remember { mutableStateOf(Rect.Zero) }
     // Where the focus starts, and falls back to: the day, the tab, or the first button.
     val home = remember { FocusRequester() }
     val focused = remember { arrayOfNulls<FocusRequester>(1) }
+    // The game last stood on or opened; back from the video, the focus returns to it.
+    var place by rememberSaveable { mutableStateOf<String?>(null) }
+    val backTo = remember { place }
+    val back = remember { FocusRequester() }
     // The viewer took the remote in hand: the focus is theirs from then on.
     val moved = remember { booleanArrayOf(false) }
 
@@ -205,11 +217,13 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     val covered = gameState.detailsFor != null
     val dialog = gameState.choosing != null || gameState.menu != null || covered || choosing != null || teams.open
 
-    fun refocus() { scope.launch { focusFirst(*listOfNotNull(focused[0], home).toTypedArray()) } }
+    fun refocus() { scope.launch { focusFirst(*listOfNotNull(focused[0], back, home).toTypedArray()) } }
 
     fun fullscreen() {
-        nav.replaceAll(Screen.Player)
-        if (phone && SportsMode.on) (context as? Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
+        // Over this page: Back in the video returns here.
+        nav.playOver()
+        // Held sideways already, there is nothing to turn (nor to turn back afterwards).
+        if (phone && upright && SportsMode.on) (context as? Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
     }
 
     // OK plays in the picture, OK again goes fullscreen; a phone has no picture outside Sports Mode and goes there at once.
@@ -265,8 +279,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     // A notification's game: its page, once the games are here.
     val wanted = SportsMode.pendingGame
     LaunchedEffect(wanted, schedule) {
-        val games = schedule?.takeIf { wanted != null }?.days?.flatMap { d -> d.leagues.flatMap { it.second } } ?: return@LaunchedEffect
-        val g = games.firstOrNull { "${it.game.league}|${it.game.id}" == wanted }
+        val g = (schedule ?: return@LaunchedEffect).game(wanted ?: return@LaunchedEffect)
         val loading = schedule?.days?.all { it.loaded } != true
         if (g == null && loading || g?.noChannel == NoChannel.LOOKING) return@LaunchedEffect
         SportsMode.pendingGame = null
@@ -280,11 +293,11 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     val view = SportsView(
         settings, schedule, now, current, phone, sports, sport?.takeIf { it in sports }, { sport = it; focused[0] = null },
         RowNotes(current, reminders, recordings), ::hidden,
-        open = { g -> if (playsOn(g, current)) fullscreen() else withChannels(g, actions::open) },
+        open = { g -> place = gameKey(g); if (playsOn(g, current)) fullscreen() else withChannels(g, actions::open) },
         hold = { g -> withChannels(g) { gameState.menu = it } },
         ::play, ::fullscreen,
         watch = { if (it.channels.size == 1) play(it.channels.first()) else choosing = it },
-        ::remind, rest = { resting = it }, focused, teams,
+        ::remind, rest = { resting = it; place = gameKey(it) }, focused, teams, backTo, back,
     )
 
     BackHandler(enabled = active && !dialog) {
@@ -322,8 +335,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     }
     // The page of a game keeps up with the loading: its score and channels.
     GameDialogs(actions, current, ::hidden, picture = !phone || mode) { g ->
-        schedule?.days?.firstNotNullOfOrNull { d -> d.leagues.firstNotNullOfOrNull { (_, games) -> games.firstOrNull { it.game.id == g.game.id && it.game.league == g.game.league } } }
-            ?.takeIf { it.channels.isNotEmpty() || g.channels.isEmpty() } ?: g
+        schedule?.game(gameKey(g))?.takeIf { it.channels.isNotEmpty() || g.channels.isEmpty() } ?: g
     }
     TeamsDialogs(teams, settings.sportsHideScores != ScoreSpoilers.OFF, ::refocus)
     choosing?.let { game ->
@@ -368,14 +380,12 @@ private fun WholePage(
         Segment(t("My teams"), Icons.Rounded.Star.takeIf { !phone }, "sports_tab_teams"),
         Segment(t("Standings"), Icons.Rounded.EmojiEvents.takeIf { !phone }, "sports_tab_tables"),
     )
-    // The first thing to stand on; then the day's first game, unless the viewer went somewhere already.
-    LaunchedEffect(Unit) {
-        val first = if (scores && tab != SportsTab.GAMES) chosenTab else home
-        focusFirst(first)
-    }
+    // The first thing to stand on (the day, or the tab where there are no days); then the game the viewer left the page at
+    // or the day's first, unless the viewer went somewhere already.
+    LaunchedEffect(Unit) { focusFirst(home) }
     val listed = view.now?.let { it.onNow.isNotEmpty() || it.events.isNotEmpty() || (it.later.isNotEmpty() && !view.settings.sportsLiveOnly) } == true
     val ready = if (!scores) listed else tab == SportsTab.GAMES && (view.schedule?.days?.firstOrNull { it.offset == offset }?.let { d -> d.loaded && view.leagues(d).isNotEmpty() } == true)
-    LaunchedEffect(ready) { if (ready && !phone && !moved()) { delay(50); if (!moved()) focusFirst(firstGame) } }
+    LaunchedEffect(ready) { if (ready && !phone && !moved()) { delay(50); if (!moved()) focusFirst(view.back, firstGame) } }
 
     val refresh: @Composable () -> Unit = { RoundButton(Icons.Rounded.Refresh, t("Refresh"), "schedule_refresh", if (!scores) Modifier.focusRequester(home) else Modifier, onClick = onRefresh) }
     Column(Modifier.fillMaxSize().padding(start = Tokens.SafeMargin - 4.dp, end = Tokens.SafeMargin - 4.dp, top = if (phone) 12.dp else 18.dp).testTag("sports_schedule"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -390,7 +400,7 @@ private fun WholePage(
                 }
                 if (phone && view.sports.size > 1) SportChips(view, Modifier.fillMaxWidth(), end = false)
                 if (scores || !phone) Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (scores) Segments(segments, tab.ordinal, chosenTab, if (phone) Modifier.weight(1f) else Modifier, fill = phone) { onTab(SportsTab.entries[it]) }
+                    if (scores) Segments(segments, tab.ordinal, if (tab == SportsTab.GAMES) chosenTab else home, if (phone) Modifier.weight(1f) else Modifier, fill = phone) { onTab(SportsTab.entries[it]) }
                     if (!phone) {
                         Box(Modifier.weight(1f))
                         ActionButton(t("Sports Mode"), onMode, tag = "sports_mode_toggle", icon = Icons.Rounded.Tv)

@@ -205,6 +205,11 @@ class SportsScores(
             emit(null)
             return@flow
         }
+        val shownFor = scheduleKey(s, playlistId)
+        suspend fun tell(schedule: SportsSchedule) {
+            lastSchedule = shownFor to schedule
+            emit(schedule)
+        }
         val pid = playlistToLookIn(s, playlistId)
         val now = clock()
         val tz = zone()
@@ -268,16 +273,28 @@ class SportsScores(
             )
         }
 
-        refreshing(all, now) { asked -> emit(snapshot(asked)) }
+        refreshing(all, now) { asked -> tell(snapshot(asked)) }
         // A season that is over (or not begun): when does it go on? This year's list first, then next year's.
         for (y in years(starts.last(), tz)) {
             val without = snapshot(true).quiet.filter { it.next == null }.map { "${it.league.id}|$y" }
             if (without.isEmpty()) break
             refresh(without, now)
         }
-        emit(snapshot(true))
-        if (pid != null) emit(snapshot(true, look = true))
+        tell(snapshot(true))
+        if (pid != null) tell(snapshot(true, look = true))
     }.flowOn(Dispatchers.IO)
+
+    @Volatile private var lastSchedule: Pair<List<Any?>, SportsSchedule>? = null
+
+    /** What a schedule depends on: another profile, playlist or day has its own. */
+    private fun scheduleKey(s: AppSettings, playlistId: Long?): List<Any?> =
+        listOf(playlistId, s.activeProfileId, s.sports.playlistId, s.sports.leagueOrder, s.sportsLeagues, s.sportsTeams, midnight(clock(), zone(), 0))
+
+    /** The schedule as it was last told, at once: a page that comes back finds its place in it. Null when there is none for today. */
+    fun schedulePeek(playlistId: Long?): SportsSchedule? {
+        val s = settings.latest
+        return lastSchedule?.takeIf { s.sportsScores && it.first == scheduleKey(s, playlistId) }?.second
+    }
 
     /** [league]'s first event from [from] on, of those already asked for by the year. */
     private fun next(league: String, from: Long, tz: TimeZone): Game? =

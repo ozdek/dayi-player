@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Back from a game returns to Sports.** A game started in Sports Mode or on the Sports page and opened fullscreen now goes back to Sports, on the same game, day and tab, instead of to the channel list. On TV, phones and tablets.
+
 ## 0.9.83.3 — 2026-12-26
 
 ### Added

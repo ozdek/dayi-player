@@ -373,7 +373,8 @@ fun AppRoot() {
                     Screen.Home -> app.dayiplayer.ui.home.HomeScreen()
                     Screen.Search -> SearchScreen()
                     Screen.Assistant -> app.dayiplayer.ui.assistant.AssistantScreen()
-                    Screen.Sports -> app.dayiplayer.ui.search.SportsScreen()
+                    // Back from a game: the same tab, day and place as before.
+                    Screen.Sports -> Kept(screen) { app.dayiplayer.ui.search.SportsScreen() }
                     Screen.Radar -> SearchScreen(radar = true)
                     Screen.Radio -> app.dayiplayer.ui.radio.RadioScreen()
                     is Screen.ManageChannels -> app.dayiplayer.ui.organise.ManageChannelsScreen(screen.playlistId, screen.category, screen.reorder)

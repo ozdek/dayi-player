@@ -35,7 +35,18 @@ internal class GameActionsState {
     /** A game's page (OK on a finished game, or hold OK → Game details), and its first button. */
     var detailsFor by mutableStateOf<BoardGame?>(null)
     val pageFocus = androidx.compose.ui.focus.FocusRequester()
+
+    companion object {
+        /** Keeps the open page and the scores shown while a game plays fullscreen; [find] a game by its [gameKey]. */
+        fun saver(find: (String) -> BoardGame?) = androidx.compose.runtime.saveable.listSaver<GameActionsState, String>(
+            save = { listOf(it.detailsFor?.let(::gameKey).orEmpty()) + it.revealed },
+            restore = { saved -> GameActionsState().apply { detailsFor = find(saved.first()); revealed = saved.drop(1).toSet() } },
+        )
+    }
 }
+
+/** A game's own name in lists, reminders and what is saved. */
+internal fun gameKey(g: BoardGame) = "${g.game.league}|${g.game.id}"
 
 /**
  * OK and held OK on a game, the same on the Sports page and under the phone's empty search. [play] a channel, [toast] a line,
