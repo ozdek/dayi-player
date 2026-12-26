@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 238 rows, 146 of them it can change. */
+/** Every Settings row the assistant knows: 241 rows, 149 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -11,6 +11,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_ai_service", "AI service", "AI assistant", null, null),
     SettingInfo("setting_ai_model", "Model", "AI assistant", null, null),
     SettingInfo("setting_ai_changes", "Let the assistant change settings", "AI assistant", null, "Each change shows Undo. Off: it only says where a setting is."),
+    SettingInfo("setting_assistant_shown", "Show Ask Dayı Player", "AI assistant", null, "Off hides its buttons in the side menu, the options, Search and the phone's bar. Your key stays."),
     SettingInfo("setting_ai_open", "Talk to Dayı Player now", "AI assistant", null, null),
     SettingInfo("setting_trakt", "Connect Trakt", "API keys", "Trakt and Simkl", null),
     SettingInfo("setting_trakt_disconnect", "Disconnect Trakt", "API keys", "Trakt and Simkl", null),
@@ -43,7 +44,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_record_late", "End recordings late", "Recording and downloads", null, null, Change.Choice(listOf("0", "2", "5", "10", "15", "30", "45", "60", "90").map { it to it }, { it.recordLateMin.toString() }, { s, v -> s.copy(recordLateMin = v.toInt()) })),
     SettingInfo("setting_downloads", "Download films and episodes", "Recording and downloads", null, "A Download button on films, and hold OK on an episode. Downloads are kept, played and deleted with the recordings; while one downloads it uses one of your provider's connections.", Change.Switch({ it.downloads }, { s, v -> s.copy(downloads = v) })),
     SettingInfo("setting_open_recordings", "Open recordings", "Recording and downloads", null, null),
-    SettingInfo("setting_nas", "Save recordings to a network folder", "Recording and downloads", "Network folder", "Recordings are made on this device; when one ends, it is copied to a shared folder on your network (SMB: a NAS, a router's drive or a computer) over Wi-Fi or Ethernet, and leaves the device once the copy is checked. It plays from there. Downloads stay on the device."),
+    SettingInfo("setting_nas", "Save recordings to a network folder", "Recording and downloads", "Network folder", "Recordings are made on this device; when one ends, it is copied to a shared folder on your network (SMB: a NAS, a router's drive or a computer) over Wi-Fi or Ethernet, and leaves the device once the copy is checked. It plays from there. Downloads stay on the device.", Change.Switch({ it.nas.nasEnabled }, { s, v -> s.copy(nas = s.nas.copy(nasEnabled = v)) })),
     SettingInfo("setting_nas_host", "Server", "Recording and downloads", "Network folder", null),
     SettingInfo("setting_nas_share", "Shared folder", "Recording and downloads", "Network folder", null),
     SettingInfo("setting_nas_folder", "Folder in it", "Recording and downloads", "Network folder", null),
@@ -159,6 +160,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_player_engine", "Player engine", "Advanced", null, null, Change.Choice(choices(PlayerEngineChoice.entries), { it.playerEngine.name }, { s, v -> s.copy(playerEngine = PlayerEngineChoice.valueOf(v)) })),
     SettingInfo("setting_touch_gestures", "Brightness and volume gestures", "Phone", null, "Phones and tablets: swipe up/down in the left quarter of the screen to change brightness and in the right quarter for volume; the middle of the screen still changes channels.", Change.Switch({ it.touchSideGestures }, { s, v -> s.copy(touchSideGestures = v) })),
     SettingInfo("setting_follow_tilt", "Turn with the device, even with auto-rotate off", "Phone", null, "Sideways goes fullscreen and upright brings back the list and the TV guide, whatever the rotation lock says.", Change.Switch({ it.followTilt }, { s, v -> s.copy(followTilt = v) })),
+    SettingInfo("setting_fullscreen_upright", "Fullscreen stays upright", "Phone", null, "The fullscreen button fills the upright screen instead of turning it sideways. Back returns to the list.", Change.Switch({ it.menu.fullscreenUpright }, { s, v -> s.copy(menu = s.menu.copy(fullscreenUpright = v)) })),
     SettingInfo("setting_status_bar", "Show the status bar when the phone is upright", "Phone", null, null, Change.Switch({ it.statusBarUpright }, { s, v -> s.copy(statusBarUpright = v) })),
     SettingInfo("setting_theme", "Theme", "Theme and colours", null, null, Change.Choice(choices(AppTheme.entries), { it.theme.name }, { s, v -> s.withTheme(AppTheme.valueOf(v)) })),
     SettingInfo("setting_accent", "Accent colour", "Theme and colours", null, null, Change.Choice(choices(AccentColor.entries), { it.accent.name }, { s, v -> s.copy(accent = AccentColor.valueOf(v)) })),
@@ -238,6 +240,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("about_privacy_open", "Privacy policy", "About and help", null, null),
     SettingInfo("setting_check_updates", "Check for updates automatically", "About and help", null, null, Change.Switch({ it.checkUpdates }, { s, v -> s.copy(checkUpdates = v) })),
     SettingInfo("setting_test_builds", "Test builds", "About and help", null, "Early versions with the newest fixes, before the release. They can have new bugs; the next release replaces them.", Change.Switch({ it.testBuilds }, { s, v -> s.copy(testBuilds = v) })),
+    SettingInfo("setting_whats_new", "Show what's new after an update", "About and help", null, "A few lines about the new version, once, the first time it opens.", Change.Switch({ it.menu.whatsNew }, { s, v -> s.copy(menu = s.menu.copy(whatsNew = v)) })),
     SettingInfo("backup_now", "Back up now", "Backup", "Backup", null),
     SettingInfo("backup_pick", "Restore a backup", "Backup", "Backup", "Choose a file…"),
     SettingInfo("backup_move", "Move everything to %s", "Backup", "Backup", "Sends your playlists, favourites, channel changes, film progress and settings straight to %s. Recordings stay here."),

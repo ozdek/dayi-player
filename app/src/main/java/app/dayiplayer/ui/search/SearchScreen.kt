@@ -240,7 +240,7 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     var titles by remember { mutableStateOf<List<Triple<String, String, Screen>>>(emptyList()) }
     // A kids profile (Settings → Profiles): channels of its groups only, no films or series.
     // "Ask Dayi Player" beside the search, once an AI service is chosen in Settings (not in a kids profile).
-    val assistant = !kids && searchSettings.aiService != app.dayiplayer.data.ai.AiService.OFF
+    val assistant = !kids && searchSettings.aiService != app.dayiplayer.data.ai.AiService.OFF && searchSettings.menu.assistant
     LaunchedEffect(text, searchSettings.searchFavoritesFirst, searchSettings.searchLibrary, searchSettings.searchDetails, kids) {
         searching = text.isNotBlank()
         delay(300) // debounce typing

@@ -33,6 +33,7 @@ import androidx.tv.material3.Icon
 import app.dayiplayer.data.update.DownloadProblem
 import app.dayiplayer.data.update.Release
 import app.dayiplayer.data.update.UpdateChecker
+import app.dayiplayer.data.update.WhatsNew
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
@@ -46,6 +47,8 @@ object UpdatePrompt {
     var release by mutableStateOf<Release?>(null)
     /** TV, after an update: the Telegram channel invitation with its QR code. */
     var telegramInvite by mutableStateOf(false)
+    /** After an update: what the new version brings ("What's new"), shown before the invitation. */
+    var whatsNew by mutableStateOf<List<WhatsNew.Item>>(emptyList())
 }
 
 const val TELEGRAM_URL = "https://t.me/firetvturk"

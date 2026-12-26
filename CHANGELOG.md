@@ -24,6 +24,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Sports alerts when Dayı Player is closed** (Settings → Content → Sports, off by default): notifications for your teams' kick-offs, goals and results. Android lets the app look every 15 minutes, so they can come up to 15 minutes late.
 - **Sports Mode** (Settings → Content → Sports, off by default): Dayı Player opens on a simple page with today's games and your sports channels.
 - EuroLeague, EuroCup and Liga ACB games from your TV guide, and scores for the WNBA, the CFL and the PWHL.
+- **Notify me on a series.** A button on a series' page (TV, phone and tablet). The app looks once a day, also while it is closed, and tells you when a new episode is added. The series gets the "New episodes" tag too, now also in Continue watching. Needs a playlist with series information.
+- **What's new after an update.** The first time a new version opens, a short window says what it brings. It can be turned off there, or in Settings → About and help.
+- **Try it without a playlist.** The first screen has "Try free demo channels": five open movies of the Blender Foundation. Delete the Demo playlist like any other.
+- **Fullscreen stays upright** (phones and tablets). A new switch in Settings → Phone: the fullscreen button fills the upright screen instead of turning it sideways.
+- **Hide the assistant's buttons.** "Show Ask Dayı Player" in Settings → AI assistant. Your key stays.
+- **Look for more sound tracks.** When an HLS channel shows only one sound track, the player's Audio list offers to look for more.
 
 ### Changed
 - A game's reminder now opens the best channel for that game.

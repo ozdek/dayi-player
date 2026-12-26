@@ -20,6 +20,12 @@ object Rotation {
     @Volatile var followTilt = false
         private set
 
+    /** "Fullscreen stays upright" (Settings): the fullscreen button leaves the screen as it is held. */
+    @Volatile var keepUpright = false
+
+    /** Fullscreen in the upright screen: AppRoot shows the player instead of the list. */
+    val uprightFullscreen = androidx.compose.runtime.mutableStateOf(false)
+
     /** The screen turns as it may: with the device (followTilt), else as the phone's own rotation setting says. */
     fun free(activity: Activity) {
         activity.requestedOrientation = if (followTilt) ActivityInfo.SCREEN_ORIENTATION_SENSOR else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
@@ -33,6 +39,12 @@ object Rotation {
     }
 
     fun fullscreen(activity: Activity, on: Boolean) {
+        val portrait = activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
+        if (on && keepUpright && portrait) { uprightFullscreen.value = true; return }
+        if (!on && uprightFullscreen.value) {
+            uprightFullscreen.value = false
+            if (portrait) return // sideways meanwhile: turned back upright, as usual
+        }
         release()
         buttonFullscreen = on
         activity.requestedOrientation =

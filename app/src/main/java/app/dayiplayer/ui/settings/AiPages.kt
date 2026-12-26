@@ -126,6 +126,11 @@ internal fun AiSection() {
                 { scope.launch { graph.settings.update { it.copy(aiChangesSettings = !it.aiChangesSettings) } } },
                 tag = "setting_ai_changes", caption = t("Each change shows Undo. Off: it only says where a setting is."),
             )
+            ToggleRow(
+                t("Show Ask Dayı Player"), settings.menu.assistant,
+                { scope.launch { graph.settings.update { it.copy(menu = it.menu.copy(assistant = !it.menu.assistant)) } } },
+                tag = "setting_assistant_shown", caption = t("Off hides its buttons in the side menu, the options, Search and the phone's bar. Your key stays."),
+            )
             NavRow(t("Talk to Dayı Player now"), { scope.launch { save(); nav.push(Screen.Assistant) } }, tag = "setting_ai_open")
             Caption(t("What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayı Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups."))
         }

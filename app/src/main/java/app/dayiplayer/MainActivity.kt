@@ -56,10 +56,12 @@ class DayiPlayerActivity : ComponentActivity() {
             requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         } else {
             app.dayiplayer.ui.phone.Rotation.free(this)
+            if (savedInstanceState == null) app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value = false
             // "Turn with the device, even with auto-rotate off" (discussion #69), applied as soon as it changes.
             lifecycleScope.launch {
                 graph.settings.settings.map { it.followTilt }.distinctUntilChanged().collect { app.dayiplayer.ui.phone.Rotation.setFollowTilt(this@DayiPlayerActivity, it) }
             }
+            lifecycleScope.launch { graph.settings.settings.collect { app.dayiplayer.ui.phone.Rotation.keepUpright = it.menu.fullscreenUpright } }
             // The theme's fullscreen flag (for TVs) hid the status bar on phones too (GitHub #73). AppRoot shows or hides it,
             // following "Show the status bar when the phone is upright": the old flag lost to AppRoot after fullscreen video.
             window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN)
@@ -104,6 +106,7 @@ class DayiPlayerActivity : ComponentActivity() {
         }
         lifecycleScope.launch(Dispatchers.IO) {
             graph.settings.settings.first().let { SyncScheduler.schedulePeriodic(this@DayiPlayerActivity, it.updateIntervalHours, it.playlistUpdate.hours) }
+            if (app.dayiplayer.data.Follows.decode(graph.settings.settings.first().menu.followedSeries).isNotEmpty()) app.dayiplayer.data.Follows.schedule(this@DayiPlayerActivity, true)
         }
         // Trakt or Simkl connected: their lists are fetched once a day.
         lifecycleScope.launch(Dispatchers.IO) {

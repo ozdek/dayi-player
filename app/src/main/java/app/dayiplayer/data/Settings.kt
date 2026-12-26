@@ -284,6 +284,14 @@ data class MenuSections(
     val recordings: Boolean = true,
     /** Ask the provider for films' genres, film by film, in the background (off: many requests). */
     val filmGenres: Boolean = false,
+    /** The assistant's buttons (side menus, options, Search, the phone's bar), once an AI service is chosen. */
+    val assistant: Boolean = true,
+    /** A few lines about the new version, once, the first time it opens (WhatsNew). */
+    val whatsNew: Boolean = true,
+    /** Phones and tablets: the fullscreen button fills the upright screen instead of turning it. */
+    val fullscreenUpright: Boolean = false,
+    /** Series with "Notify me" on, as [Follows.encode] writes them (JSON). Each device keeps its own: they name its playlists. */
+    val followedSeries: String? = null,
 )
 
 /** How many preferred languages there are, for sound and for subtitles. */
@@ -1037,6 +1045,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SHOW_LIBRARY] = next.menu.library
             p[SHOW_RECORDINGS] = next.menu.recordings
             p[FILM_GENRES] = next.menu.filmGenres
+            p[ASSISTANT_SHOWN] = next.menu.assistant
+            p[WHATS_NEW] = next.menu.whatsNew
+            p[FULLSCREEN_UPRIGHT] = next.menu.fullscreenUpright
+            p.setOrRemove(FOLLOWED_SERIES, next.menu.followedSeries)
             p[SHOW_HOME] = next.showHome
             p[LIBRARY_TOGETHER] = next.libraryTogether
             p[START_ON_HOME] = next.startOnHome
@@ -1311,7 +1323,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
         watchSync = WatchSync(p[TRAKT_CLIENT_ID], p[TRAKT_ACCOUNT], p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
-        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false),
+        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[FOLLOWED_SERIES]),
         showHome = p[SHOW_HOME] ?: true,
         libraryTogether = p[LIBRARY_TOGETHER] ?: false,
         startOnHome = p[START_ON_HOME] ?: false,
@@ -1517,7 +1529,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SYNC_LOCAL = setOf(
             "last_channel_key", "last_channel_playlist", "last_group", "active_profile", "recording_folder", "logo_folder",
             "nas_enabled", "nas_host", "nas_share", "nas_folder", "nas_user",
-            "defaults_version", "skipped_update",
+            "defaults_version", "skipped_update", "followed_series",
             "buffer_preset", "prefer_software_decoder", "prefer_software_audio", "player_engine", "tunneling", "match_refresh_rate",
             "video_texture_view", "compat_video", "audio_passthrough", "prefer_surround", "stereo_upmix", "stereo_upmix_mode",
             "rear_speaker_percent", "audio_offset_ms", "volume_boost_db", "night_mode", "font_size", "guide_font_size", "auto_start_on_boot",
@@ -1598,6 +1610,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SHOW_HOME = booleanPreferencesKey("show_home")
         private val LIBRARY_TOGETHER = booleanPreferencesKey("library_together")
         private val FILM_GENRES = booleanPreferencesKey("film_genres")
+        private val ASSISTANT_SHOWN = booleanPreferencesKey("assistant_shown")
+        private val WHATS_NEW = booleanPreferencesKey("whats_new")
+        private val FULLSCREEN_UPRIGHT = booleanPreferencesKey("fullscreen_upright")
+        private val FOLLOWED_SERIES = stringPreferencesKey("followed_series")
         private val START_ON_HOME = booleanPreferencesKey("start_on_home")
         private val SHOW_RADAR = booleanPreferencesKey("show_radar")
         private val SHOW_RECORDINGS = booleanPreferencesKey("show_recordings")
