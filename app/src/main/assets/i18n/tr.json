@@ -1619,5 +1619,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Önce bir PIN seçersiniz. Sonra bu listeye geçmek, kanallarını oynatmak ve burada değiştirmek PIN ister.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Bu listeye geçmek, kanallarını oynatmak ve burada değiştirmek PIN ister.",
 "More choices": "Daha fazla seçenek",
-"Fewer choices": "Daha az seçenek"
+"Fewer choices": "Daha az seçenek",
+"Match schedule": "Maç programı",
+"Refresh": "Yenile",
+"Football": "Futbol",
+"American football": "Amerikan futbolu",
+"Basketball": "Basketbol",
+"Ice hockey": "Buz hokeyi",
+"Baseball": "Beyzbol",
+"Cricket": "Kriket",
+"Motorsport": "Motor sporları",
+"Fighting": "Dövüş sporları",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Spor → Maç programı: takip ettiğin liglerin sekiz günlük maçları ve onları veren kanallar."
 }

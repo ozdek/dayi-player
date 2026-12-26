@@ -1529,5 +1529,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "קודם בוחרים PIN. אחר כך מעבר לרשימת ההשמעה הזו, ניגון הערוצים שלה ושינוי שלה כאן מבקשים את ה-PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "מעבר לרשימת ההשמעה הזו, ניגון הערוצים שלה ושינוי שלה כאן מבקשים את ה-PIN.",
 "More choices": "עוד אפשרויות",
-"Fewer choices": "פחות אפשרויות"
+"Fewer choices": "פחות אפשרויות",
+"Match schedule": "לוח משחקים",
+"Refresh": "רענון",
+"Football": "כדורגל",
+"American football": "פוטבול אמריקאי",
+"Basketball": "כדורסל",
+"Ice hockey": "הוקי קרח",
+"Baseball": "בייסבול",
+"Cricket": "קריקט",
+"Motorsport": "ספורט מוטורי",
+"Fighting": "ספורט לחימה",
+"Tennis": "טניס",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "ספורט ← לוח משחקים: שמונה ימים של משחקים בליגות שלך, והערוצים שמשדרים אותם."
 }

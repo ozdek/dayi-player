@@ -3,6 +3,11 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **Match schedule.** Sports has a new page with every game of the leagues you follow, from yesterday to six days ahead: each day shows how many games it has, a game shows the channels that have it, and OK and held OK work as they do on the Sports screen (watch, set a reminder, record, follow a team). Filter by sport, and open the standings from the same page. TV, phone and tablet.
+
 ## 0.9.83 — 2026-12-26
 
 ### Before you update

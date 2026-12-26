@@ -1528,5 +1528,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "আগে আপনি একটি PIN বেছে নেন। তারপর এই প্লেলিস্টে যাওয়া, এর চ্যানেল চালানো আর এখানে এটি বদলাতে PIN চাওয়া হবে।",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "এই প্লেলিস্টে যাওয়া, এর চ্যানেল চালানো আর এখানে এটি বদলাতে PIN চাওয়া হয়।",
 "More choices": "আরও বিকল্প",
-"Fewer choices": "কম বিকল্প"
+"Fewer choices": "কম বিকল্প",
+"Match schedule": "ম্যাচের সূচি",
+"Refresh": "রিফ্রেশ",
+"Football": "ফুটবল",
+"American football": "আমেরিকান ফুটবল",
+"Basketball": "বাস্কেটবল",
+"Ice hockey": "আইস হকি",
+"Baseball": "বেসবল",
+"Cricket": "ক্রিকেট",
+"Motorsport": "মোটরস্পোর্ট",
+"Fighting": "কমব্যাট স্পোর্টস",
+"Tennis": "টেনিস",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "স্পোর্টস → ম্যাচের সূচি: আপনার লিগগুলোর আট দিনের ম্যাচ এবং যেসব চ্যানেলে দেখা যাবে।"
 }

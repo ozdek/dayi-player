@@ -1528,5 +1528,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Nejprve zvolíte PIN. Potom přepnutí na tento playlist, přehrávání jeho kanálů a změny zde vyžadují PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Přepnutí na tento playlist, přehrávání jeho kanálů a změny zde vyžadují PIN.",
 "More choices": "Více možností",
-"Fewer choices": "Méně možností"
+"Fewer choices": "Méně možností",
+"Match schedule": "Program zápasů",
+"Refresh": "Obnovit",
+"Football": "Fotbal",
+"American football": "Americký fotbal",
+"Basketball": "Basketbal",
+"Ice hockey": "Lední hokej",
+"Baseball": "Baseball",
+"Cricket": "Kriket",
+"Motorsport": "Motorsport",
+"Fighting": "Bojové sporty",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Program zápasů: zápasy vašich lig na osm dní a kanály, které je vysílají."
 }

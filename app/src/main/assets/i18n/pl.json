@@ -1536,5 +1536,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Najpierw wybierasz PIN. Potem przełączenie na tę playlistę, odtwarzanie jej kanałów i zmiany tutaj wymagają PIN-u.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Przełączenie na tę playlistę, odtwarzanie jej kanałów i zmiany tutaj wymagają PIN-u.",
 "More choices": "Więcej opcji",
-"Fewer choices": "Mniej opcji"
+"Fewer choices": "Mniej opcji",
+"Match schedule": "Terminarz meczów",
+"Refresh": "Odśwież",
+"Football": "Piłka nożna",
+"American football": "Futbol amerykański",
+"Basketball": "Koszykówka",
+"Ice hockey": "Hokej na lodzie",
+"Baseball": "Baseball",
+"Cricket": "Krykiet",
+"Motorsport": "Sporty motorowe",
+"Fighting": "Sporty walki",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Terminarz meczów: osiem dni meczów Twoich lig i kanały, które je pokazują."
 }

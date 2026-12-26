@@ -1529,5 +1529,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "ჯერ PIN-ს ირჩევთ. შემდეგ ამ პლეილისტზე გადართვა, მისი არხების დაკვრა და აქ მისი შეცვლა PIN-ს მოითხოვს.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "ამ პლეილისტზე გადართვა, მისი არხების დაკვრა და აქ მისი შეცვლა PIN-ს მოითხოვს.",
 "More choices": "მეტი არჩევანი",
-"Fewer choices": "ნაკლები არჩევანი"
+"Fewer choices": "ნაკლები არჩევანი",
+"Match schedule": "მატჩების განრიგი",
+"Refresh": "განახლება",
+"Football": "ფეხბურთი",
+"American football": "ამერიკული ფეხბურთი",
+"Basketball": "კალათბურთი",
+"Ice hockey": "ყინულის ჰოკეი",
+"Baseball": "ბეისბოლი",
+"Cricket": "კრიკეტი",
+"Motorsport": "მოტოსპორტი",
+"Fighting": "საბრძოლო სპორტი",
+"Tennis": "ჩოგბურთი",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "სპორტი → მატჩების განრიგი: თქვენი ლიგების რვა დღის მატჩები და არხები, რომლებიც მათ აჩვენებენ."
 }

@@ -1536,5 +1536,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "تختار رمز PIN أولًا. بعد ذلك يطلب التبديل إلى قائمة التشغيل هذه وتشغيل قنواتها وتغييرها هنا رمز PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "يطلب التبديل إلى قائمة التشغيل هذه وتشغيل قنواتها وتغييرها هنا رمز PIN.",
 "More choices": "خيارات أكثر",
-"Fewer choices": "خيارات أقل"
+"Fewer choices": "خيارات أقل",
+"Match schedule": "جدول المباريات",
+"Refresh": "تحديث",
+"Football": "كرة القدم",
+"American football": "كرة القدم الأمريكية",
+"Basketball": "كرة السلة",
+"Ice hockey": "هوكي الجليد",
+"Baseball": "البيسبول",
+"Cricket": "الكريكيت",
+"Motorsport": "رياضة المحركات",
+"Fighting": "الرياضات القتالية",
+"Tennis": "التنس",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "الرياضة ← جدول المباريات: مباريات دورياتك لثمانية أيام، والقنوات التي تنقلها."
 }

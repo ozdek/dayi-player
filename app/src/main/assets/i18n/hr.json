@@ -1528,5 +1528,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Najprije odaberete PIN. Zatim prebacivanje na ovu playlistu, reprodukcija njezinih kanala i izmjene ovdje traže PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Prebacivanje na ovu playlistu, reprodukcija njezinih kanala i izmjene ovdje traže PIN.",
 "More choices": "Više izbora",
-"Fewer choices": "Manje izbora"
+"Fewer choices": "Manje izbora",
+"Match schedule": "Raspored utakmica",
+"Refresh": "Osvježi",
+"Football": "Nogomet",
+"American football": "Američki nogomet",
+"Basketball": "Košarka",
+"Ice hockey": "Hokej na ledu",
+"Baseball": "Bejzbol",
+"Cricket": "Kriket",
+"Motorsport": "Automoto sport",
+"Fighting": "Borilački sportovi",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Raspored utakmica: osam dana utakmica vaših liga i kanali koji ih prenose."
 }

@@ -1528,5 +1528,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Najprej izberete PIN. Nato preklop na ta seznam predvajanja, predvajanje njegovih kanalov in spreminjanje tukaj zahtevajo PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Preklop na ta seznam predvajanja, predvajanje njegovih kanalov in spreminjanje tukaj zahtevajo PIN.",
 "More choices": "Več možnosti",
-"Fewer choices": "Manj možnosti"
+"Fewer choices": "Manj možnosti",
+"Match schedule": "Spored tekem",
+"Refresh": "Osveži",
+"Football": "Nogomet",
+"American football": "Ameriški nogomet",
+"Basketball": "Košarka",
+"Ice hockey": "Hokej na ledu",
+"Baseball": "Bejzbol",
+"Cricket": "Kriket",
+"Motorsport": "Avto-moto šport",
+"Fighting": "Borilni športi",
+"Tennis": "Tenis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Šport → Spored tekem: osem dni tekem vaših lig in kanali, ki jih predvajajo."
 }

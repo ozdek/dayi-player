@@ -1533,5 +1533,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "你需要先设置 PIN。之后切换到此播放列表、播放其中频道以及在此修改它时都会要求输入 PIN。",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "切换到此播放列表、播放其中频道以及在此修改它时都会要求输入 PIN。",
 "More choices": "更多选项",
-"Fewer choices": "收起选项"
+"Fewer choices": "收起选项",
+"Match schedule": "赛程表",
+"Refresh": "刷新",
+"Football": "足球",
+"American football": "美式橄榄球",
+"Basketball": "篮球",
+"Ice hockey": "冰球",
+"Baseball": "棒球",
+"Cricket": "板球",
+"Motorsport": "赛车",
+"Fighting": "格斗",
+"Tennis": "网球",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "体育 → 赛程表：你关注联赛八天的比赛，以及播出它们的频道。"
 }

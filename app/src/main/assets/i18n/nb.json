@@ -1524,5 +1524,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Du velger først en PIN. Deretter ber bytte til denne spillelisten, avspilling av kanalene og endringer her om PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Bytte til denne spillelisten, avspilling av kanalene og endringer her ber om PIN.",
 "More choices": "Flere valg",
-"Fewer choices": "Færre valg"
+"Fewer choices": "Færre valg",
+"Match schedule": "Kampoppsett",
+"Refresh": "Oppdater",
+"Football": "Fotball",
+"American football": "Amerikansk fotball",
+"Basketball": "Basketball",
+"Ice hockey": "Ishockey",
+"Baseball": "Baseball",
+"Cricket": "Cricket",
+"Motorsport": "Motorsport",
+"Fighting": "Kampsport",
+"Tennis": "Tennis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Kampoppsett: åtte dager med kamper i ligaene dine, og kanalene som viser dem."
 }

@@ -1529,5 +1529,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Първо избирате PIN. След това превключването към този плейлист, пускането на каналите му и промените тук искат PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Превключването към този плейлист, пускането на каналите му и промените тук искат PIN.",
 "More choices": "Още опции",
-"Fewer choices": "По-малко опции"
+"Fewer choices": "По-малко опции",
+"Match schedule": "Програма на мачовете",
+"Refresh": "Опресняване",
+"Football": "Футбол",
+"American football": "Американски футбол",
+"Basketball": "Баскетбол",
+"Ice hockey": "Хокей на лед",
+"Baseball": "Бейзбол",
+"Cricket": "Крикет",
+"Motorsport": "Моторни спортове",
+"Fighting": "Бойни спортове",
+"Tennis": "Тенис",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Спорт → Програма на мачовете: мачовете от вашите лиги за осем дни и каналите, които ги дават."
 }

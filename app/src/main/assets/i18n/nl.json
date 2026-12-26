@@ -1529,5 +1529,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Je kiest eerst een PIN. Daarna vragen overschakelen naar deze afspeellijst, de zenders ervan afspelen en hem hier wijzigen om de PIN.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Overschakelen naar deze afspeellijst, de zenders ervan afspelen en hem hier wijzigen vragen om de PIN.",
 "More choices": "Meer keuzes",
-"Fewer choices": "Minder keuzes"
+"Fewer choices": "Minder keuzes",
+"Match schedule": "Wedstrijdschema",
+"Refresh": "Vernieuwen",
+"Football": "Voetbal",
+"American football": "American football",
+"Basketball": "Basketbal",
+"Ice hockey": "IJshockey",
+"Baseball": "Honkbal",
+"Cricket": "Cricket",
+"Motorsport": "Motorsport",
+"Fighting": "Vechtsport",
+"Tennis": "Tennis",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Wedstrijdschema: acht dagen wedstrijden van jouw competities en de zenders die ze uitzenden."
 }

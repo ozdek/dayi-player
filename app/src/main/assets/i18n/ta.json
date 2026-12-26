@@ -1528,5 +1528,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "முதலில் நீங்கள் ஒரு PIN-ஐத் தேர்வு செய்கிறீர்கள். பிறகு இந்த பிளேலிஸ்டுக்கு மாறவும், அதன் சேனல்களை இயக்கவும், இங்கே அதை மாற்றவும் PIN கேட்கப்படும்.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "இந்த பிளேலிஸ்டுக்கு மாறவும், அதன் சேனல்களை இயக்கவும், இங்கே அதை மாற்றவும் PIN கேட்கப்படும்.",
 "More choices": "மேலும் தேர்வுகள்",
-"Fewer choices": "குறைவான தேர்வுகள்"
+"Fewer choices": "குறைவான தேர்வுகள்",
+"Match schedule": "போட்டி அட்டவணை",
+"Refresh": "புதுப்பி",
+"Football": "கால்பந்து",
+"American football": "அமெரிக்கக் கால்பந்து",
+"Basketball": "கூடைப்பந்து",
+"Ice hockey": "ஐஸ் ஹாக்கி",
+"Baseball": "பேஸ்பால்",
+"Cricket": "கிரிக்கெட்",
+"Motorsport": "மோட்டார் விளையாட்டு",
+"Fighting": "சண்டை விளையாட்டுகள்",
+"Tennis": "டென்னிஸ்",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "விளையாட்டு → போட்டி அட்டவணை: உங்கள் லீக்குகளின் எட்டு நாள் போட்டிகளும் அவற்றைக் காட்டும் சேனல்களும்."
 }

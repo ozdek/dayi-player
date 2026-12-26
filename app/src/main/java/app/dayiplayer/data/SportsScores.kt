@@ -34,7 +34,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -82,6 +85,12 @@ data class SportsBoard(
     /** Why, when [failed]. */
     val problem: Throwable? = null,
 )
+
+/** One day of the schedule page ([offset] days from today); [loaded] false while some of its leagues are still being asked. */
+data class ScheduleDay(val offset: Int, val dayMs: Long, val leagues: List<Pair<League, List<BoardGame>>>, val loaded: Boolean)
+
+/** The schedule page: yesterday to six days ahead. [failed]: something couldn't be updated and shows what it had. */
+data class SportsSchedule(val days: List<ScheduleDay>, val failed: Boolean, val problem: Throwable? = null)
 
 data class FollowedTeam(val league: String, val teamId: String, val name: String) {
     /** As [AppSettings.sportsTeams] keeps it. */
@@ -148,6 +157,109 @@ class SportsScores(
         // Settings → Sports → the playlist to look in, while it is there and on.
         val pid = playlistId?.let { s.sports.playlistId?.takeIf { id -> db.playlists().get(id)?.enabled == true } ?: it }
         lock.withLock { build(s, pid, day) }
+    }
+
+    /**
+     * The picked leagues' games (of another competition a followed team plays in, only the team's), yesterday to six days
+     * ahead, told as they come in: today first. Null while scores are off. [again]: ask ESPN even for what is still fresh.
+     * Football is asked a month at a time (a month is small), the others a day at a time (an NBA month is several MB).
+     */
+    fun schedule(playlistId: Long?, again: Boolean = false): Flow<SportsSchedule?> = flow {
+        val s = settings.settings.first()
+        if (!s.sportsScores) {
+            emit(null)
+            return@flow
+        }
+        val pid = playlistId?.let { s.sports.playlistId?.takeIf { id -> db.playlists().get(id)?.enabled == true } ?: it }
+        val now = clock()
+        val tz = zone()
+        val picked = orderedLeagues(s, country())
+        val follows = followed(s)
+        val leagues = (picked + followLeagues(follows).mapNotNull(Leagues::byId)).distinctBy { it.id }
+        val pickedIds = picked.mapTo(HashSet()) { it.id }
+        val starts = (SCHEDULE_DAYS.first..SCHEDULE_DAYS.last + 1).map { midnight(now, tz, it) }
+        val dates = SCHEDULE_DAYS.indices().associateWith { EspnDays.covering(starts[it], starts[it + 1]) }
+        fun keys(league: String, days: List<String>) =
+            days.map { "$league|" + if (league.startsWith("soccer/")) it.take(6) else it }.distinct()
+        // Today, then what is coming, then yesterday.
+        val order = dates.keys.sortedBy { (it + SCHEDULE_DAYS.first).let { offset -> if (offset < 0) Int.MAX_VALUE else offset } }
+        val all = order.flatMap { i -> leagues.flatMap { keys(it.id, dates.getValue(i)) } }.distinct()
+        if (again) all.forEach { k -> fetched[k]?.let { fetched[k] = Fetched(0, it.games, it.error) } }
+
+        val local = SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = tz }
+        fun dayOf(g: Game) = if (g.timeValid && !g.allDay) local.format(Date(g.startMs)) else EspnDays.covering(g.startMs, g.startMs + 1).first()
+        val followedIds = follows.mapTo(HashSet()) { Leagues.family(it.league) to it.teamId }
+        fun followedIn(g: Game) = listOfNotNull(g.home?.id, g.away?.id).filterTo(LinkedHashSet()) { (Leagues.family(g.league) to it) in followedIds }
+        val allDates = dates.values.flatten().distinct()
+
+        suspend fun snapshot(finished: Boolean): SportsSchedule = lock.withLock {
+            val byLeague = leagues.map { l ->
+                l to keys(l.id, allDates).mapNotNull { fetched[it] }.sortedByDescending { it.atMs }.flatMap { it.games }.distinctBy { it.id }
+                    .filter { l.id in pickedIds || followedIn(it).isNotEmpty() }
+            }
+            val days = SCHEDULE_DAYS.mapIndexed { i, offset ->
+                val date = local.format(Date(starts[i]))
+                Triple(
+                    offset,
+                    byLeague.mapNotNull { (l, games) ->
+                        games.filter { dayOf(it) == date || (offset == 0 && it.state == GameState.LIVE) }.sortedWith(ORDER).takeIf { it.isNotEmpty() }?.let { l to it }
+                    },
+                    finished || leagues.all { l -> keys(l.id, dates.getValue(i)).all { fetched[it] != null } },
+                )
+            }
+            val shown = days.flatMap { d -> d.second.flatMap { it.second } }.distinctBy { it.id }
+            val channels = pid?.let { match(it, shown.filter { g -> matchable(g, now) }, now, s) }.orEmpty()
+            val picks = HashMap<String, List<GameChannel>>()
+            if (pid != null) for (g in shown) if (g.state != GameState.POST) withPick(s, g, channels[g.id]?.channels.orEmpty())?.let { picks[g.id] = it }
+            SportsSchedule(
+                days.mapIndexed { i, (offset, rows, loaded) ->
+                    ScheduleDay(
+                        offset, starts[i] + 12 * HOUR,
+                        rows.map { (l, games) ->
+                            l to games.map { g ->
+                                val found = channels[g.id]
+                                val list = picks[g.id] ?: found?.channels.orEmpty()
+                                BoardGame(g, league(g), list, followedIn(g), local.parse(dayOf(g))!!.time + 12 * HOUR, found?.none?.takeIf { list.isEmpty() })
+                            }
+                        },
+                        loaded,
+                    )
+                },
+                failed = all.any { fetched[it]?.error != null },
+                problem = all.firstNotNullOfOrNull { fetched[it]?.error },
+            )
+        }
+
+        emit(snapshot(false))
+        for (batch in all.chunked(8)) {
+            lock.withLock { refresh(batch, now) }
+            emit(snapshot(false))
+            // Unreachable (offline, blocked): the rest would each wait for their timeout too.
+            if (batch.any { fetched[it]?.error is IOException }) break
+        }
+        emit(snapshot(true))
+    }.flowOn(Dispatchers.IO)
+
+    /** [g] with its channels looked up: the schedule does that by itself only for games within two days. */
+    suspend fun withChannels(playlistId: Long?, g: BoardGame): BoardGame = withContext(Dispatchers.IO) {
+        val s = settings.settings.first()
+        if (playlistId == null || !s.sportsScores) return@withContext g
+        val pid = s.sports.playlistId?.takeIf { db.playlists().get(it)?.enabled == true } ?: playlistId
+        lock.withLock {
+            val found = match(pid, listOf(g.game), clock(), s)[g.game.id]
+            val list = withPick(s, g.game, found?.channels.orEmpty()) ?: found?.channels.orEmpty()
+            g.copy(channels = list, noChannel = found?.none?.takeIf { list.isEmpty() })
+        }
+    }
+
+    private fun midnight(now: Long, tz: TimeZone, days: Int) = Calendar.getInstance(tz).run {
+        timeInMillis = now
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+        add(Calendar.DAY_OF_MONTH, days)
+        timeInMillis
     }
 
     private val seasons = ConcurrentHashMap<String, Pair<Long, TeamSeason>>()
@@ -287,23 +399,14 @@ class SportsScores(
         val tz = zone()
         val picked = orderedLeagues(s, country())
         val follows = followed(s)
-        fun midnight(days: Int) = Calendar.getInstance(tz).run {
-            timeInMillis = now
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-            add(Calendar.DAY_OF_MONTH, days)
-            timeInMillis
-        }
-        val dayDates = EspnDays.covering(midnight(day.offset), midnight(day.offset + 1))
-        val allDates = EspnDays.covering(midnight(-1), midnight(2)) // My teams: yesterday to tomorrow
+        val dayDates = EspnDays.covering(midnight(now, tz, day.offset), midnight(now, tz, day.offset + 1))
+        val allDates = EspnDays.covering(midnight(now, tz, -1), midnight(now, tz, 2)) // My teams: yesterday to tomorrow
         val followLeagues = followLeagues(follows)
         val keys = (picked.flatMap { l -> dayDates.map { "${l.id}|$it" } } + followLeagues.flatMap { l -> allDates.map { "$l|$it" } }).distinct()
         val failed = refresh(keys, now)
 
         val local = SimpleDateFormat("yyyyMMdd", Locale.US).apply { timeZone = tz }
-        val days = SportsDay.entries.associateWith { local.format(Date(midnight(it.offset))) }
+        val days = SportsDay.entries.associateWith { local.format(Date(midnight(now, tz, it.offset))) }
         // A game with no set time, or a tournament, is dated midnight in New York: its day is that date wherever the viewer is.
         fun dayOf(g: Game) = if (g.timeValid && !g.allDay) local.format(Date(g.startMs)) else EspnDays.covering(g.startMs, g.startMs + 1).first()
         fun on(g: Game, d: SportsDay) = dayOf(g) == days[d] || (d == SportsDay.TODAY && g.state == GameState.LIVE)
@@ -368,7 +471,7 @@ class SportsScores(
     private fun ttl(f: Fetched, date: String, today: String, now: Long): Long = when {
         !f.ok -> MIN
         f.games.any { (it.state == GameState.LIVE && !it.allDay) || (it.state == GameState.PRE && it.timeValid && it.startMs - now <= 15 * MIN) } -> MIN
-        date < today -> 6 * HOUR
+        date < today.take(date.length) -> 6 * HOUR
         else -> 15 * MIN
     }
 
@@ -525,6 +628,9 @@ class SportsScores(
             val firsts = list.distinctBy { NameNormalizer.guideKey(it.channel.name) }.take(first)
             return firsts + (list - firsts.toSet()).take(copies)
         }
+        /** The schedule page's days, from today. */
+        private val SCHEDULE_DAYS = -1..6
+        private fun IntRange.indices() = 0 until count()
         private const val MIN = 60_000L
         private const val HOUR = 3_600_000L
         /** Live, then coming up, then finished; each by start. */

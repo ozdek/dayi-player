@@ -1529,5 +1529,17 @@
 "You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.": "Először választ egy PIN-t. Ezután az erre a listára váltás, a csatornái lejátszása és az itteni módosítás kéri a PIN-t.",
 "Switching to this playlist, playing its channels and changing it here ask for the PIN.": "Az erre a listára váltás, a csatornái lejátszása és az itteni módosítás kéri a PIN-t.",
 "More choices": "Több lehetőség",
-"Fewer choices": "Kevesebb lehetőség"
+"Fewer choices": "Kevesebb lehetőség",
+"Match schedule": "Meccsnaptár",
+"Refresh": "Frissítés",
+"Football": "Labdarúgás",
+"American football": "Amerikai futball",
+"Basketball": "Kosárlabda",
+"Ice hockey": "Jégkorong",
+"Baseball": "Baseball",
+"Cricket": "Krikett",
+"Motorsport": "Motorsport",
+"Fighting": "Küzdősportok",
+"Tennis": "Tenisz",
+"Sports → Match schedule: eight days of your leagues' games, and the channels that have them.": "Sport → Meccsnaptár: ligáid meccsei nyolc napra, és a csatornák, amelyek adják őket."
 }
