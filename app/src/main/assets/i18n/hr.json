@@ -1572,5 +1572,6 @@
 "OK: watch": "OK: Gledaj",
 "OK: full screen": "OK: Cijeli zaslon",
 "A new one-page design, a page for every game, and faster loading.": "Novi dizajn na jednoj stranici, stranica za svaku utakmicu i brže učitavanje.",
-"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Drugi naziv na drugom popisu? Povežite kanal jednom uz „Dodaj kanal” u Izvorima."
+"Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Drugi naziv na drugom popisu? Povežite kanal jednom uz „Dodaj kanal” u Izvorima.",
+"Back from a game now returns to Sports, not to the channel list.": "Povratak iz utakmice sada vodi u Sport, a ne na popis kanala."
 }
