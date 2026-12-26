@@ -135,6 +135,7 @@ internal fun PhonePage() {
         ToggleRow(t("Brightness and volume gestures"), settings.touchSideGestures, { update { it.copy(touchSideGestures = !it.touchSideGestures) } }, tag = "setting_touch_gestures", caption = t("Phones and tablets: swipe up/down in the left quarter of the screen to change brightness and in the right quarter for volume; the middle of the screen still changes channels."))
         // Discussion #69 (AlexYangYH): turning the phone works also with its rotation lock on.
         ToggleRow(t("Turn with the device, even with auto-rotate off"), settings.followTilt, { update { it.copy(followTilt = !it.followTilt) } }, tag = "setting_follow_tilt", caption = t("Sideways goes fullscreen and upright brings back the list and the TV guide, whatever the rotation lock says."))
+        ToggleRow(t("Fullscreen stays upright"), settings.menu.fullscreenUpright, { update { it.copy(menu = it.menu.copy(fullscreenUpright = !it.menu.fullscreenUpright)) } }, tag = "setting_fullscreen_upright", caption = t("The fullscreen button fills the upright screen instead of turning it sideways. Back returns to the list."))
         // GitHub #73: the clock and battery stay in view; fullscreen video still hides them.
         ToggleRow(t("Show the status bar when the phone is upright"), settings.statusBarUpright, { update { it.copy(statusBarUpright = !it.statusBarUpright) } }, tag = "setting_status_bar")
     }

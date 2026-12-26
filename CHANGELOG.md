@@ -3,6 +3,16 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **Notify me on a series.** A button on a series' page (TV, phone and tablet). The app looks once a day, also while it is closed, and tells you when a new episode is added. The series gets the "New episodes" tag too, now also in Continue watching. Needs a playlist with series information.
+- **What's new after an update.** The first time a new version opens, a short window says what it brings. It can be turned off there, or in Settings → About and help.
+- **Try it without a playlist.** The first screen has "Try free demo channels": five open movies of the Blender Foundation. Delete the Demo playlist like any other.
+- **Fullscreen stays upright** (phones and tablets). A new switch in Settings → Phone: the fullscreen button fills the upright screen instead of turning it sideways.
+- **Hide the assistant's buttons.** "Show Ask Dayı Player" in Settings → AI assistant. Your key stays.
+- **Look for more sound tracks.** When an HLS channel shows only one sound track, the player's Audio list offers to look for more.
+
 ## 0.9.82.5 — 2026-12-24
 
 ### Changed

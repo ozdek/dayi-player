@@ -196,7 +196,8 @@ fun HomeScreen() {
             }
             val filmsOf = libraryPid
             if (showFilms && filmsOf != null) item(key = "films") {
-                ResumeRow(filmsOf, films, card) { r ->
+                val newEpisodes by remember(filmsOf) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmsOf) }.collectAsStateWithLifecycle(emptyList())
+                ResumeRow(filmsOf, films, card, newEpisodes) { r ->
                     val p = r.progress
                     val series = p.seriesId
                     nav.push(if (series != null) Screen.SeriesDetails(filmsOf, series) else Screen.MovieDetails(filmsOf, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@ResumeRow))

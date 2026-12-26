@@ -35,4 +35,21 @@ class RotationTest {
         Rotation.free(activity) // the film closes
         assertEquals(ActivityInfo.SCREEN_ORIENTATION_SENSOR, activity.requestedOrientation)
     }
+
+    @Test
+    @org.robolectric.annotation.Config(qualifiers = "port")
+    fun fullscreenStaysUprightWhenAsked() {
+        activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        Rotation.keepUpright = true
+        try {
+            Rotation.fullscreen(activity, true)
+            assertEquals(true, Rotation.uprightFullscreen.value)
+            assertEquals("the screen is not turned", ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED, activity.requestedOrientation)
+            Rotation.fullscreen(activity, false)
+            assertEquals(false, Rotation.uprightFullscreen.value)
+        } finally {
+            Rotation.keepUpright = false
+            Rotation.uprightFullscreen.value = false
+        }
+    }
 }

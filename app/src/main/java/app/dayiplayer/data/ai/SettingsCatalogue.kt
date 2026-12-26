@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 219 rows, 143 of them it can change. */
+/** Every Settings row the assistant knows: 222 rows, 145 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -11,6 +11,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_ai_service", "AI service", "AI assistant", null, null),
     SettingInfo("setting_ai_model", "Model", "AI assistant", null, null),
     SettingInfo("setting_ai_changes", "Let the assistant change settings", "AI assistant", null, "Each change shows Undo. Off: it only says where a setting is."),
+    SettingInfo("setting_assistant_shown", "Show Ask Dayı Player", "AI assistant", null, "Off hides its buttons in the side menu, the options, Search and the phone's bar. Your key stays."),
     SettingInfo("setting_ai_open", "Talk to Dayı Player now", "AI assistant", null, null),
     SettingInfo("setting_language", "Language", "Language and start-up", null, null),
     SettingInfo("setting_start_fullscreen", "Open last channel fullscreen on start", "Language and start-up", "When Dayı Player starts", "When off, Dayı Player starts on the TV guide; OK on a channel plays it.", Change.Switch({ it.startFullscreen }, { s, v -> s.copy(startFullscreen = v) })),
@@ -140,6 +141,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_player_engine", "Player engine", "Advanced", null, null, Change.Choice(choices(PlayerEngineChoice.entries), { it.playerEngine.name }, { s, v -> s.copy(playerEngine = PlayerEngineChoice.valueOf(v)) })),
     SettingInfo("setting_touch_gestures", "Brightness and volume gestures", "Phone", null, "Phones and tablets: swipe up/down in the left quarter of the screen to change brightness and in the right quarter for volume; the middle of the screen still changes channels.", Change.Switch({ it.touchSideGestures }, { s, v -> s.copy(touchSideGestures = v) })),
     SettingInfo("setting_follow_tilt", "Turn with the device, even with auto-rotate off", "Phone", null, "Sideways goes fullscreen and upright brings back the list and the TV guide, whatever the rotation lock says.", Change.Switch({ it.followTilt }, { s, v -> s.copy(followTilt = v) })),
+    SettingInfo("setting_fullscreen_upright", "Fullscreen stays upright", "Phone", null, "The fullscreen button fills the upright screen instead of turning it sideways. Back returns to the list.", Change.Switch({ it.menu.fullscreenUpright }, { s, v -> s.copy(menu = s.menu.copy(fullscreenUpright = v)) })),
     SettingInfo("setting_status_bar", "Show the status bar when the phone is upright", "Phone", null, null, Change.Switch({ it.statusBarUpright }, { s, v -> s.copy(statusBarUpright = v) })),
     SettingInfo("setting_theme", "Theme", "Theme and colours", null, null, Change.Choice(choices(AppTheme.entries), { it.theme.name }, { s, v -> s.withTheme(AppTheme.valueOf(v)) })),
     SettingInfo("setting_accent", "Accent colour", "Theme and colours", null, null, Change.Choice(choices(AccentColor.entries), { it.accent.name }, { s, v -> s.copy(accent = AccentColor.valueOf(v)) })),
@@ -219,6 +221,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("about_privacy_open", "Privacy policy", "About and help", null, null),
     SettingInfo("setting_check_updates", "Check for updates automatically", "About and help", null, null, Change.Switch({ it.checkUpdates }, { s, v -> s.copy(checkUpdates = v) })),
     SettingInfo("setting_test_builds", "Test builds", "About and help", null, "Early versions with the newest fixes, before the release. They can have new bugs; the next release replaces them.", Change.Switch({ it.testBuilds }, { s, v -> s.copy(testBuilds = v) })),
+    SettingInfo("setting_whats_new", "Show what's new after an update", "About and help", null, "A few lines about the new version, once, the first time it opens.", Change.Switch({ it.menu.whatsNew }, { s, v -> s.copy(menu = s.menu.copy(whatsNew = v)) })),
     SettingInfo("backup_now", "Back up now", "Backup", "Backup", null),
     SettingInfo("backup_pick", "Restore a backup", "Backup", "Backup", "Choose a file…"),
     SettingInfo("backup_move", "Move everything to %s", "Backup", "Backup", "Sends your playlists, favourites, channel changes, film progress and settings straight to %s. Recordings stay here."),

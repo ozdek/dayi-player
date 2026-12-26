@@ -38,6 +38,8 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Search
@@ -77,6 +79,7 @@ import app.dayiplayer.core.meta.TmdbDetails
 import app.dayiplayer.core.xtream.XtreamDetails
 import app.dayiplayer.core.xtream.XtreamEpisode
 import app.dayiplayer.core.xtream.XtreamSeriesInfo
+import app.dayiplayer.data.Follows
 import app.dayiplayer.data.LibraryRepository
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
@@ -213,7 +216,10 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
         try { info = graph.library.seriesInfo(p, seriesId) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Dayi Player", "Series $seriesId: episodes not loaded", e); failed = true }
     }
     // Opening the page counts as having seen what's new ("New episodes" goes away).
-    LaunchedEffect(seriesId) { graph.library.markSeen(playlistId, seriesId) }
+    LaunchedEffect(seriesId) { graph.library.markSeen(playlistId, seriesId); Follows.seen(graph.settings, playlistId, seriesId) }
+    val context = LocalContext.current
+    val following by remember(playlistId, seriesId) { graph.settings.screenSettings.map { Follows.following(it, playlistId, seriesId) } }.collectAsStateWithLifecycle(false)
+    val askNotifications = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) {}
     val episodes = info?.episodes.orEmpty()
     val keys = remember(episodes) { episodes.map { LibraryRepository.episodeKey(it.id) } }
     val progress by remember(playlistId, keys) { graph.library.progressFor(playlistId, keys) }.collectAsStateWithLifecycle(emptyList())
@@ -265,7 +271,12 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
                 }
             }
             // No episodes listed (no Play): the first focus goes to My list.
-            ExtraButtons(playlistId, LibraryRepository.seriesKey(seriesId), d.trailer, s.name, null, if (info != null && start == null) first else Modifier)
+            ExtraButtons(playlistId, LibraryRepository.seriesKey(seriesId), d.trailer, s.name, null, if (info != null && start == null) first else Modifier, notify = following to {
+                if (!following && android.os.Build.VERSION.SDK_INT >= 33 &&
+                    context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                ) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                graph.appScope.launch { Follows.toggle(context, graph.settings, playlistId, seriesId, s.name, info?.episodes) }
+            })
         },
         below = if (info == null || episodes.isEmpty()) null else ({ Episodes(p, s, episodes, seasons, progress) }),
         more = alike.filter { it.seriesId != seriesId }.take(20),
@@ -353,9 +364,12 @@ private fun MoreRow(titles: List<Any>, onOpen: (Any) -> Unit) {
     }
 }
 
-/** Trailer (when the provider has one), My list, Favorite and Download (when Settings → Recording allows it). */
+/**
+ * Trailer (when the provider has one), My list, Favorite, Download (when Settings → Recording allows it) and, for a
+ * series, Notify me ([notify]: on or off, and its toggle).
+ */
 @Composable
-private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, title: String, download: (() -> Unit)?, first: Modifier = Modifier) {
+private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, title: String, download: (() -> Unit)?, first: Modifier = Modifier, notify: Pair<Boolean, () -> Unit>? = null) {
     val graph = LocalGraph.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -372,6 +386,7 @@ private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, ti
                 scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.FAVORITE) }
             }
             if (download != null) IconAction(Icons.Rounded.Download, t("Download"), "movie_download", download)
+            notify?.let { (on, toggle) -> IconAction(if (on) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone, if (on) t("Notifications on") else t("Notify me"), "details_notify", toggle) }
         }
         return
     }
@@ -390,6 +405,9 @@ private fun ExtraButtons(playlistId: Long, itemKey: String, trailer: String?, ti
             )
         }
         if (download != null) item { ActionButton(t("Download"), download, tag = "movie_download", icon = Icons.Rounded.Download) }
+        notify?.let { (on, toggle) ->
+            item { ActionButton(if (on) t("Notifications on") else t("Notify me"), toggle, tag = "details_notify", icon = if (on) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone) }
+        }
     }
 }
 

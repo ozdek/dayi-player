@@ -50,6 +50,9 @@ import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.FormatListNumbered
 import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.NewReleases
+import androidx.compose.material.icons.rounded.StayCurrentPortrait
 import androidx.compose.material.icons.rounded.Grade
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Headphones
@@ -275,6 +278,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_auto_next" to Icons.Rounded.SkipNext,
     "setting_multiview_layout" to Icons.Rounded.GridView,
     "setting_external" to Icons.Rounded.Apps,
+    "setting_fullscreen_upright" to Icons.Rounded.StayCurrentPortrait,
     "setting_pip_home" to Icons.Rounded.PictureInPicture,
     "setting_touch_gestures" to Icons.Rounded.TouchApp,
     "setting_follow_tilt" to Icons.Rounded.ScreenRotation,
@@ -369,6 +373,8 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "about_check_updates" to Icons.Rounded.SystemUpdate,
     "setting_check_updates" to Icons.Rounded.Update,
     "setting_test_builds" to Icons.Rounded.Science,
+    "setting_whats_new" to Icons.Rounded.NewReleases,
+    "setting_assistant_shown" to Icons.Rounded.AutoAwesome,
     "about_send_logs" to Icons.Rounded.BugReport,
     "about_send_report" to Icons.AutoMirrored.Rounded.Send,
     "setting_auto_crash_reports" to Icons.Rounded.ReportProblem,

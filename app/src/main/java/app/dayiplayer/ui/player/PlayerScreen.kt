@@ -90,7 +90,7 @@ fun PlayerScreen() {
     // (Tablets held sideways work like a TV, unless Dayi Player's fullscreen button turned the screen.)
     val formFactor = app.dayiplayer.ui.LocalFormFactor.current
     val phoneFullscreen = (formFactor == app.dayiplayer.ui.FormFactor.PHONE ||
-        (formFactor == app.dayiplayer.ui.FormFactor.TABLET && app.dayiplayer.ui.phone.Rotation.buttonFullscreen)) &&
+        (formFactor == app.dayiplayer.ui.FormFactor.TABLET && (app.dayiplayer.ui.phone.Rotation.buttonFullscreen || app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value))) &&
         app.dayiplayer.ui.phone.Rotation.canTurnUpright(context) // a car screen (GitHub #155) gets the TV's fullscreen
     fun leaveFullscreen() { (context as? Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = false) } }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -360,7 +360,7 @@ fun PlayerScreen() {
             },
             ch?.let { OptionItem("option_channel", t("Channel options"), null) { vm.lastOptionTag = "option_channel"; vm.close(); sheet = SheetTarget(it.playlistId, it, category, vm.nowNext[it.epgRef]?.now?.title) } },
             OptionItem("option_search", t("Search"), null) { vm.close(); nav.push(Screen.Search) },
-            if (!kidsOn && settings.aiService != app.dayiplayer.data.ai.AiService.OFF) OptionItem("option_assistant", t("Ask Dayı Player"), null) { vm.close(); nav.push(Screen.Assistant) } else null,
+            if (!kidsOn && settings.aiService != app.dayiplayer.data.ai.AiService.OFF && settings.menu.assistant) OptionItem("option_assistant", t("Ask Dayı Player"), null) { vm.close(); nav.push(Screen.Assistant) } else null,
             OptionItem("option_settings", t("Settings"), null) { vm.close(); nav.push(Screen.Settings) },
         )
     }
@@ -836,6 +836,16 @@ fun PlayerScreen() {
                     PickerKind.AUDIO -> {
                         val tracks = remember(o, playback.channelKey) { engine.audioTracks() }
                         val forAll = settings.preferredAudioLanguage != null
+                        // The stream may have more tracks than the usual HLS player shows, and the setting that finds them is
+                        // easily missed: offered right here. Playing the channel again puts it to work.
+                        val hls = current?.let { ".m3u8" in it.streamUrl.lowercase() || it.manifestType?.contains("hls", ignoreCase = true) == true } == true
+                        val lookForMore = if (hls && tracks.size <= 1 && !settings.playback.hlsAllAudio) listOf(
+                            Choice(t("Look for more sound tracks"), false) {
+                                save { it.copy(playback = it.playback.copy(hlsAllAudio = true)) }
+                                vm.showToast(t("Every sound track on HLS channels") + ": " + t("On"))
+                                done()
+                            },
+                        ) else emptyList()
                         ChoiceDialog(
                             title = t("Audio"),
                             choices = tracks.map { t ->
@@ -844,7 +854,7 @@ fun PlayerScreen() {
                                     if (forAll && t.language != null) save { it.withAudioLanguage(0, t.language) }
                                     done()
                                 }
-                            },
+                            } + lookForMore,
                             toggle = ToggleChoice(t("Use this language for all channels"), forAll) { on ->
                                 val lang = tracks.firstOrNull { it.selected }?.language
                                 when {

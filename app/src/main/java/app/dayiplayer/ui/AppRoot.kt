@@ -57,11 +57,13 @@ fun AppRoot() {
     val formFactor = forcedFormFactor ?: remember(config.smallestScreenWidthDp) { formFactorOf(isTvDevice(context), config.smallestScreenWidthDp) }
     val portrait = config.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
     val phoneLayout = usesPhoneLayout(formFactor, portrait)
+    // Live TV as the phone's upright screen with the list; "Fullscreen stays upright" fills that screen with the video.
+    val liveWithList = phoneLayout && portrait && !app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value
     // Seen upright once: this device can leave fullscreen by turning (a car's screen never does, GitHub #155).
     LaunchedEffect(portrait) { if (portrait) app.dayiplayer.ui.phone.Rotation.markUpright(context) }
     // Fullscreen video on a phone or tablet (the Live screen held sideways): no system bars.
     val immersive = formFactor != FormFactor.TV &&
-        ((nav.current == Screen.Player && !(phoneLayout && portrait)) || nav.current is Screen.VodPlayer || nav.current == Screen.MultiView)
+        ((nav.current == Screen.Player && !liveWithList) || nav.current is Screen.VodPlayer || nav.current == Screen.MultiView)
     // "Show the status bar when the phone is upright" off (GitHub #73, Sofiane by email): hidden on every screen, kept hidden
     // after fullscreen video too (showing all bars on the way back brought it back).
     val statusBar by remember { graph.settings.settings.map { it.statusBarUpright } }.collectAsState(true)
@@ -114,6 +116,7 @@ fun AppRoot() {
         // it remembered), and "Open last channel fullscreen on start" really turns to fullscreen.
         if (!opening && phoneLayout) {
             if (!settings.guideScreen) app.dayiplayer.ui.phone.PhoneHomeView.current = app.dayiplayer.ui.phone.PhoneView.CHANNELS
+            app.dayiplayer.ui.phone.Rotation.keepUpright = settings.menu.fullscreenUpright
             if (settings.startFullscreen && !(settings.startOnHome && settings.showHome)) (context as? android.app.Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
         }
         // Over the guide or the player: Back goes there.
@@ -124,7 +127,7 @@ fun AppRoot() {
         }
     }
 
-    // TV: after an update (not a first install), invite the viewer to the Telegram channel once.
+    // After an update (not a first install), once: what's new, and on a TV the invitation to the Telegram channel.
     LaunchedEffect(Unit) {
         val version = app.dayiplayer.BuildConfig.VERSION_NAME
         val seen = graph.settings.settings.first().seenVersion
@@ -132,6 +135,9 @@ fun AppRoot() {
             graph.settings.update { it.copy(seenVersion = version) }
             // A build from before this setting existed has no seen_version, but it has playlists (or "set up later"): that is an update too.
             val used = seen != null || graph.db.playlists().all().isNotEmpty() || graph.settings.settings.first().setupSkipped
+            if (used && graph.settings.settings.first().menu.whatsNew) {
+                app.dayiplayer.ui.components.UpdatePrompt.whatsNew = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { app.dayiplayer.data.update.WhatsNew.of(context, version) }
+            }
             if (used && formFactor == FormFactor.TV) app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = true
         }
     }
@@ -165,6 +171,8 @@ fun AppRoot() {
             graph.openTitle.value = null
             val screen = when {
                 key.startsWith("movie:") -> key.removePrefix("movie:").toLongOrNull()?.let { Screen.MovieDetails(playlistId, it) }
+                // From a "new episode" notification (Follows).
+                key.startsWith("series:") -> key.removePrefix("series:").toLongOrNull()?.let { Screen.SeriesDetails(playlistId, it) }
                 else -> graph.library.progress(playlistId, key)?.seriesId?.let { Screen.SeriesDetails(playlistId, it) }
             } ?: return@collect
             if (graph.settings.settings.first().activePlaylistId != playlistId) graph.settings.update { it.copy(activePlaylistId = playlistId) }
@@ -292,7 +300,7 @@ fun AppRoot() {
                     graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { app.dayiplayer.data.Reports.send(appContext, graph.http, "crash", "") } }
                 }
             }
-            val dialogOpen = app.dayiplayer.ui.components.UpdatePrompt.release != null || app.dayiplayer.ui.components.UpdatePrompt.telegramInvite || pinRequest != null || settingsLocked || reminderDue != null || askProfile || crashOffer || restoreUri != null
+            val dialogOpen = app.dayiplayer.ui.components.UpdatePrompt.release != null || app.dayiplayer.ui.components.UpdatePrompt.telegramInvite || app.dayiplayer.ui.components.UpdatePrompt.whatsNew.isNotEmpty() || pinRequest != null || settingsLocked || reminderDue != null || askProfile || crashOffer || restoreUri != null
             // The dialog kept the focus away from the screen; when it closes, hand the focus back
             // (otherwise nothing is focused and the first key press is lost).
             val screensFocus = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -350,7 +358,7 @@ fun AppRoot() {
                     Screen.NoPlaylist -> app.dayiplayer.ui.welcome.NoPlaylistScreen()
                     is Screen.AddPlaylist -> AddPlaylistScreen(screen.type, screen.editId)
                     is Screen.Syncing -> SyncingScreen(screen.playlistId, screen.isEdit)
-                    Screen.Player -> if (phoneLayout && portrait) app.dayiplayer.ui.phone.PhoneHome() else PlayerScreen()
+                    Screen.Player -> if (liveWithList) app.dayiplayer.ui.phone.PhoneHome() else PlayerScreen()
                     Screen.Guide -> if (phoneLayout) app.dayiplayer.ui.phone.PhoneGuide() else GuideScreen()
                     Screen.Home -> app.dayiplayer.ui.home.HomeScreen()
                     Screen.Search -> SearchScreen()
@@ -410,7 +418,14 @@ fun AppRoot() {
                 onStopOrDispose { job.cancel() }
             }
             app.dayiplayer.ui.components.GoalToast(graph.goals)
-            if (app.dayiplayer.ui.components.UpdatePrompt.telegramInvite && app.dayiplayer.ui.components.UpdatePrompt.release == null) {
+            val whatsNew = app.dayiplayer.ui.components.UpdatePrompt.whatsNew
+            if (whatsNew.isNotEmpty() && app.dayiplayer.ui.components.UpdatePrompt.release == null) {
+                app.dayiplayer.ui.components.WhatsNewDialog(app.dayiplayer.BuildConfig.VERSION_NAME, whatsNew, onClose = { app.dayiplayer.ui.components.UpdatePrompt.whatsNew = emptyList() }) {
+                    app.dayiplayer.ui.components.UpdatePrompt.whatsNew = emptyList()
+                    graph.appScope.launch { graph.settings.update { it.copy(menu = it.menu.copy(whatsNew = false)) } }
+                }
+            }
+            if (app.dayiplayer.ui.components.UpdatePrompt.telegramInvite && whatsNew.isEmpty() && app.dayiplayer.ui.components.UpdatePrompt.release == null) {
                 app.dayiplayer.ui.components.TelegramInviteDialog { app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = false }
             }
             app.dayiplayer.ui.components.UpdatePrompt.release?.let { r -> app.dayiplayer.ui.components.UpdateDialog(r) { app.dayiplayer.ui.components.UpdatePrompt.release = null } }
