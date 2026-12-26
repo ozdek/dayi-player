@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Problem reports say more about a freeze.** When the app stops answering, it now notes where it is stuck twice, a second apart, so the cause is easier to find.
+
 ## 0.9.83.4 — 2026-12-26
 
 ### Fixed

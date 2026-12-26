@@ -9,6 +9,9 @@ import android.os.SystemClock
  * the app only went unresponsive: no crash, so no report said why). A background thread asks the main thread to answer once
  * a second; when it has not for [stallMs], the stacks of the main thread and of the threads doing database or background
  * work go into the diary (and, with automatic reports on, to the developer). One entry per stall, one more if it lasts.
+ *
+ * The first entry holds the main thread twice, a second apart (report 106: a single look caught it just entering a harmless
+ * function): the same place both times is where it hangs, two places mean it is busy or starved and not stuck in one call.
  */
 class MainThreadWatchdog(
     private val stallMs: Long = 5_000L,
@@ -47,7 +50,15 @@ class MainThreadWatchdog(
             if (reported == 0 || (reported < 3 && now - reportedAt >= 20_000L)) {
                 reported++
                 reportedAt = now
-                runCatching { note("main thread has not answered for ${silent / 1000}s (dump $reported)\n" + dump()) }
+                runCatching {
+                    var stacks = dump()
+                    if (reported == 1) {
+                        // Both looks go in one entry: the automatic report reads the diary as soon as the entry is written.
+                        Thread.sleep(SECOND_LOOK_MS)
+                        stacks = withSecondLook(stacks, mainStack(), answered = lastAnswer > turn)
+                    }
+                    note("main thread has not answered for ${silent / 1000}s (dump $reported)\n" + stacks)
+                }
             }
         }
     }
@@ -56,17 +67,30 @@ class MainThreadWatchdog(
         private const val MAX_FRAMES = 30
         private const val OVERSLEEP_MS = 4_000L
         private const val MAX_CHARS = 8_000
+        private const val SECOND_LOOK_MS = 1_000L
+
+        /** The second look goes right under the first: a report's note keeps only the start of an entry. */
+        internal fun withSecondLook(first: String, main: String, answered: Boolean): String {
+            val head = first.substringBefore('\n') + "\n"
+            val state = if (answered) "answering again" else "still not answering"
+            return (head + "1 s later, $state: " + main + first.substringAfter('\n', "")).take(MAX_CHARS)
+        }
+
+        private fun line(t: Thread, frames: Array<StackTraceElement>): String = buildString {
+            append("[${t.name} ${t.state}]")
+            frames.take(MAX_FRAMES).forEach { append(" < ").append(it.className.substringAfterLast('.')).append('.').append(it.methodName).append(':').append(it.lineNumber) }
+            append('\n')
+        }
+
+        private fun mainStack(): String = Looper.getMainLooper().thread.let { line(it, it.stackTrace) }
 
         fun dump(): String {
             val all = Thread.getAllStackTraces()
             val mainThread = Looper.getMainLooper().thread
             val sb = StringBuilder()
-            fun add(t: Thread, frames: Array<StackTraceElement>) {
-                sb.append("[${t.name} ${t.state}]")
-                frames.take(MAX_FRAMES).forEach { sb.append(" < ").append(it.className.substringAfterLast('.')).append('.').append(it.methodName).append(':').append(it.lineNumber) }
-                sb.append('\n')
-            }
-            all[mainThread]?.let { add(mainThread, it) }
+            fun add(t: Thread, frames: Array<StackTraceElement>) { sb.append(line(t, frames)) }
+            // The main thread is always the first line, even an empty one: [withSecondLook] puts the second look under it.
+            add(mainThread, all[mainThread] ?: emptyArray())
             // Threads that are working or waiting on the database come next; idle pool threads are left out.
             for ((t, frames) in all) {
                 if (t === mainThread || t.name == "dayi-watchdog" || frames.isEmpty()) continue
