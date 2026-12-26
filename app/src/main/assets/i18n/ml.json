@@ -96,7 +96,6 @@
 "Moving ↕": "നീക്കുന്നു ↕",
 "Option cards": "ഓപ്ഷൻ കാർഡുകൾ",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ഉപയോഗിച്ച് കാർഡ് തിരഞ്ഞെടുക്കുക; മുകളിലേക്ക്/താഴേക്ക് ഉപയോഗിച്ച് നീക്കുക; ഇടത്/വലത് ഉപയോഗിച്ച് തുടക്കത്തിലേക്കോ അവസാനത്തിലേക്കോ അയയ്ക്കുക; വീണ്ടും OK അമർത്തി വയ്ക്കുക.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK അമർത്തിയാൽ ഫുൾസ്ക്രീൻ ഓപ്ഷനുകളിൽ (താഴേക്ക് / മെനു) കാർഡ് കാണിക്കുകയോ മറയ്ക്കുകയോ ചെയ്യും.",
 "Show or hide cards": "കാർഡുകൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക",
 "Change the order": "ക്രമം മാറ്റുക",
 "No channels here yet": "ഇവിടെ ഇതുവരെ ചാനലുകളൊന്നുമില്ല",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: പൂർണ്ണ സ്ക്രീൻ",
 "A new one-page design, a page for every game, and faster loading.": "ഒറ്റ പേജിലുള്ള പുതിയ രൂപകൽപ്പന, ഓരോ മത്സരത്തിനും ഒരു പേജ്, വേഗത്തിലുള്ള ലോഡിംഗ്.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "മറ്റൊരു പ്ലേലിസ്റ്റിൽ പേര് വേറെയാണോ? ഉറവിടങ്ങളിൽ ചാനൽ ചേർക്കുക വഴി ചാനൽ ഒരിക്കൽ ബന്ധിപ്പിക്കുക.",
-"Back from a game now returns to Sports, not to the channel list.": "മത്സരത്തിൽ നിന്ന് തിരികെ പോയാൽ ഇനി ചാനൽ പട്ടികയിലേക്കല്ല, സ്പോർട്സിലേക്കാണ് എത്തുക."
+"Back from a game now returns to Sports, not to the channel list.": "മത്സരത്തിൽ നിന്ന് തിരികെ പോയാൽ ഇനി ചാനൽ പട്ടികയിലേക്കല്ല, സ്പോർട്സിലേക്കാണ് എത്തുക.",
+"Audio & subtitles": "ഓഡിയോയും സബ്ടൈറ്റിലും",
+"Channel": "ചാനൽ",
+"Picture": "ചിത്രം",
+"Time": "സമയം",
+"Go to": "ഇവിടേക്ക് പോകുക",
+"%d min behind": "%d മിനിറ്റ് പിന്നിൽ",
+"Archive · %d min behind": "ആർക്കൈവ് · %d മിനിറ്റ് പിന്നിൽ",
+"Left and right change the delay, OK sets it back to 0.": "ഇടത്തും വലത്തും താമസം മാറ്റുന്നു, OK അത് വീണ്ടും 0 ആക്കുന്നു.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK ഒരു കാർഡ് കാണിക്കുകയോ മറയ്ക്കുകയോ ചെയ്യുന്നു. ആദ്യ കാർഡുകൾ ചിത്രത്തിന് മുകളിലെ ബാറിലാണ് (താഴേക്ക് / മെനു), ബാക്കിയുള്ളവ “കൂടുതൽ” എന്നതിൽ."
 }

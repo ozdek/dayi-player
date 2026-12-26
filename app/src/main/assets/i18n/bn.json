@@ -96,7 +96,6 @@
 "Moving ↕": "সরানো হচ্ছে ↕",
 "Option cards": "অপশন কার্ড",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK দিয়ে কার্ড বাছুন; উপর/নিচ দিয়ে সরান; বাঁ/ডান দিয়ে শুরুতে বা শেষে পাঠান; আবার OK দিয়ে রাখুন।",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK টিপলে কার্ড ফুলস্ক্রিন অপশনে (নিচে / মেনু) দেখা যায় বা লুকিয়ে যায়।",
 "Show or hide cards": "কার্ড দেখান বা লুকান",
 "Change the order": "ক্রম বদলান",
 "No channels here yet": "এখানে এখনও কোনো চ্যানেল নেই",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: পূর্ণ পর্দা",
 "A new one-page design, a page for every game, and faster loading.": "এক পাতার নতুন নকশা, প্রতিটি ম্যাচের জন্য আলাদা পাতা এবং দ্রুত লোডিং।",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "অন্য প্লেলিস্টে নাম আলাদা? উৎস-এ চ্যানেল যোগ করুন দিয়ে চ্যানেলটি একবার যুক্ত করুন।",
-"Back from a game now returns to Sports, not to the channel list.": "ম্যাচ থেকে পিছনে গেলে এখন চ্যানেল তালিকায় নয়, খেলাধুলা বিভাগে ফেরা যায়।"
+"Back from a game now returns to Sports, not to the channel list.": "ম্যাচ থেকে পিছনে গেলে এখন চ্যানেল তালিকায় নয়, খেলাধুলা বিভাগে ফেরা যায়।",
+"Audio & subtitles": "অডিও ও সাবটাইটেল",
+"Channel": "চ্যানেল",
+"Picture": "ছবি",
+"Time": "সময়",
+"Go to": "যান",
+"%d min behind": "%d মিনিট পিছিয়ে",
+"Archive · %d min behind": "আর্কাইভ · %d মিনিট পিছিয়ে",
+"Left and right change the delay, OK sets it back to 0.": "বাম ও ডান বিলম্ব বদলায়, OK তা আবার 0 করে।",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK কার্ড দেখায় বা লুকায়। প্রথম কার্ডগুলো ছবির ওপরের বারে থাকে (নিচে / মেনু), বাকিগুলো “আরও”-এ।"
 }

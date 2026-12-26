@@ -56,7 +56,7 @@ class DeepListTest {
         Remote.ok() // options; "Channels" is the first tile
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_panel") }
         focusedOn("Big 350")
@@ -71,7 +71,7 @@ class DeepListTest {
         Remote.ok() // options; "Channels" is the first tile
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_panel") }
         focusedOn("Big 350")

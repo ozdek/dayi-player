@@ -96,7 +96,6 @@
 "Moving ↕": "Premještanje ↕",
 "Option cards": "Kartice opcija",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK odabire karticu; Gore/Dolje je pomiču; Lijevo/Desno je šalju na početak ili kraj; ponovni OK je spušta.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK prikazuje ili skriva karticu u opcijama preko cijelog zaslona (Dolje / Izbornik).",
 "Show or hide cards": "Prikaži ili sakrij kartice",
 "Change the order": "Promijeni redoslijed",
 "No channels here yet": "Ovdje još nema kanala",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: Cijeli zaslon",
 "A new one-page design, a page for every game, and faster loading.": "Novi dizajn na jednoj stranici, stranica za svaku utakmicu i brže učitavanje.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Drugi naziv na drugom popisu? Povežite kanal jednom uz „Dodaj kanal” u Izvorima.",
-"Back from a game now returns to Sports, not to the channel list.": "Povratak iz utakmice sada vodi u Sport, a ne na popis kanala."
+"Back from a game now returns to Sports, not to the channel list.": "Povratak iz utakmice sada vodi u Sport, a ne na popis kanala.",
+"Audio & subtitles": "Zvuk i titlovi",
+"Channel": "Kanal",
+"Picture": "Slika",
+"Time": "Vrijeme",
+"Go to": "Idi na",
+"%d min behind": "%d min zaostatka",
+"Archive · %d min behind": "Arhiva · %d min zaostatka",
+"Left and right change the delay, OK sets it back to 0.": "Lijevo i desno mijenjaju kašnjenje, OK ga vraća na 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK prikazuje ili skriva karticu. Prve su kartice u traci preko slike (Dolje / Izbornik), ostale pod „Više“."
 }

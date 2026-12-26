@@ -94,7 +94,6 @@
 "Moving ↕": "Wird verschoben ↕",
 "Option cards": "Optionskarten",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK wählt eine Karte; Hoch/Runter verschieben sie; Links/Rechts setzen sie an Anfang oder Ende; erneut OK legt sie ab.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK blendet eine Karte in den Vollbild-Optionen (Runter / Menü) ein oder aus.",
 "Show or hide cards": "Karten ein- oder ausblenden",
 "Change the order": "Reihenfolge ändern",
 "No channels here yet": "Hier gibt es noch keine Sender",
@@ -1581,5 +1580,14 @@
 "OK: full screen": "OK: Vollbild",
 "A new one-page design, a page for every game, and faster loading.": "Neues Design auf einer Seite, eine Seite für jedes Spiel und schnelleres Laden.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "In einer anderen Playlist anders benannt? Verknüpfe den Sender einmal mit „Sender hinzufügen“ unter Quellen.",
-"Back from a game now returns to Sports, not to the channel list.": "Zurück aus einem Spiel führt jetzt wieder zu Sport, nicht zur Senderliste."
+"Back from a game now returns to Sports, not to the channel list.": "Zurück aus einem Spiel führt jetzt wieder zu Sport, nicht zur Senderliste.",
+"Audio & subtitles": "Ton & Untertitel",
+"Channel": "Sender",
+"Picture": "Bild",
+"Time": "Zeit",
+"Go to": "Gehe zu",
+"%d min behind": "%d Min. zurück",
+"Archive · %d min behind": "Archiv · %d Min. zurück",
+"Left and right change the delay, OK sets it back to 0.": "Links und rechts ändern die Verzögerung, OK setzt sie auf 0 zurück.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK blendet eine Karte ein oder aus. Die ersten Karten stehen in der Leiste über dem Bild (Unten / Menü), die übrigen unter „Mehr“."
 }

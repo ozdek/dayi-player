@@ -164,7 +164,8 @@ class FeatureSprintTest {
         rule.waitUntil(5_000) { graph.player.current.value?.name == "Aurora News" } // the fixture's channel with an archive
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        rule.onNodeWithTag("option_archive").activate()
+        rule.focusOption("option_archive")
+        Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_channel_programmes") && rule.onAllNodesWithTagExists("guide_programme_selected") }
         rule.onNodeWithTag("guide_programme_selected", useUnmergedTree = true).assert(hasAnyDescendant(hasText("Aurora News Show 2", substring = true))) // the row's texts are its children (a clickable row merges them)
     }

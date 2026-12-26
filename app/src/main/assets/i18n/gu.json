@@ -96,7 +96,6 @@
 "Moving ↕": "ખસેડી રહ્યા છીએ ↕",
 "Option cards": "વિકલ્પ કાર્ડ",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OKથી કાર્ડ પસંદ કરો; ઉપર/નીચેથી ખસેડો; ડાબે/જમણેથી શરૂઆતમાં કે અંતમાં મોકલો; ફરી OKથી મૂકી દો.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK દબાવવાથી કાર્ડ ફુલસ્ક્રીન વિકલ્પો (નીચે / મેનૂ)માં દેખાય છે અથવા છુપાય છે.",
 "Show or hide cards": "કાર્ડ બતાવો કે છુપાવો",
 "Change the order": "ક્રમ બદલો",
 "No channels here yet": "અહીં હજી કોઈ ચૅનલ નથી",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: પૂર્ણ સ્ક્રીન",
 "A new one-page design, a page for every game, and faster loading.": "એક પાનાની નવી ડિઝાઇન, દરેક મેચ માટે અલગ પાનું અને ઝડપી લોડિંગ.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "બીજી પ્લેલિસ્ટમાં નામ અલગ છે? સ્રોતમાં ચૅનલ ઉમેરો વડે ચૅનલને એક વાર જોડો.",
-"Back from a game now returns to Sports, not to the channel list.": "મેચમાંથી પાછા જતાં હવે ચેનલ સૂચિને બદલે રમતગમત વિભાગ ખૂલે છે."
+"Back from a game now returns to Sports, not to the channel list.": "મેચમાંથી પાછા જતાં હવે ચેનલ સૂચિને બદલે રમતગમત વિભાગ ખૂલે છે.",
+"Audio & subtitles": "ઑડિયો અને સબટાઇટલ",
+"Channel": "ચેનલ",
+"Picture": "ચિત્ર",
+"Time": "સમય",
+"Go to": "અહીં જાઓ",
+"%d min behind": "%d મિનિટ પાછળ",
+"Archive · %d min behind": "આર્કાઇવ · %d મિનિટ પાછળ",
+"Left and right change the delay, OK sets it back to 0.": "ડાબે અને જમણે વિલંબ બદલે છે, OK તેને ફરી 0 કરે છે.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK કાર્ડ બતાવે કે છુપાવે છે. પહેલાં કાર્ડ ચિત્ર ઉપરની પટ્ટીમાં છે (નીચે / મેનુ), બાકીનાં “વધુ” માં."
 }

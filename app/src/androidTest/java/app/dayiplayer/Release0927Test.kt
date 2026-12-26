@@ -59,28 +59,22 @@ class Release0927Test {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(40) { i ->
-            if (runCatching { rule.onNodeWithTag("option_subtitle_sync").assertIsFocused() }.isSuccess) {
-                Remote.ok()
-                rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("subtitle_sync_dialog_plus") }
-                rule.waitForIdle()
-                return
-            }
-            if (i == 0) Remote.left(4) else Remote.right()
-            rule.waitForIdle()
-        }
-        throw AssertionError("could not reach the Subtitle sync card")
+        rule.focusOption("option_sound")
+        Remote.ok()
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("sound_panel") }
+        rule.waitForIdle()
+        repeat(10) { if (runCatching { rule.onNodeWithTag("subtitle_sync_row").assertIsFocused() }.isFailure) { Remote.down(); rule.waitForIdle() } }
     }
 
-    /** Each step moves the subtitles at once; the value is saved once, when the dialog closes (not at every step). */
+    /** Each step moves the subtitles at once; the value is saved once, when the panel closes (not at every step). */
     @Test
     fun subtitleSyncMovesTheSubtitlesAndSavesOnClose() {
         play()
         openSubtitleSync()
-        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("subtitle_sync_dialog_plus").assertIsFocused() }.isSuccess }
-        repeat(3) { Remote.ok(); rule.waitForIdle() }
+        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("subtitle_sync_row").assertIsFocused() }.isSuccess }
+        repeat(3) { Remote.right(); rule.waitForIdle() }
         rule.waitUntil(3_000) { graph.player.engine.subtitleOffsetMs == 300 }
-        assertEquals("not saved while the dialog is open", 0, settingsNow().subtitleOffsetFor(key))
+        assertEquals("not saved while the panel is open", 0, settingsNow().subtitleOffsetFor(key))
         InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/dayiplayer-tv/subtitle_sync_tv.png").close()
         Thread.sleep(800)
         // A settings change meanwhile (any, from anywhere) doesn't put the old value back.
@@ -93,7 +87,7 @@ class Release0927Test {
         assertEquals(300, graph.player.engine.subtitleOffsetMs)
     }
 
-    /** Up to a minute either way, whatever asks for more (the dialog, the assistant, a saved value). */
+    /** Up to a minute either way, whatever asks for more (the panel, the assistant, a saved value). */
     @Test
     fun theDelayStopsAtAMinute() {
         play { it.withSubtitleOffsets(999_000) }

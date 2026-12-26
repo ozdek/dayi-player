@@ -143,7 +143,7 @@ class OtherPlaylistsTest {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_multiview").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption("option_multiview")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("multiview_screen") }
         rule.waitUntil(15_000) { tilePlaying(0) }
@@ -173,7 +173,7 @@ class OtherPlaylistsTest {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_multiview").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption("option_multiview")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("multiview_screen") }
         rule.waitUntil(15_000) { tilePlaying(0) }

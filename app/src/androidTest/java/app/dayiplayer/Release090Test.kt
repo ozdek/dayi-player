@@ -74,7 +74,7 @@ class Release090Test {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_reload").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption("option_reload")
         Remote.ok()
         rule.waitUntil(15_000) { graph.player.engine.startCount > starts && graph.player.engine.state.value.isPlaying }
         assertEquals("the same channel", channel?.id, graph.player.current.value?.id)

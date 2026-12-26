@@ -1,12 +1,13 @@
 package app.dayiplayer.ui.player
 
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Speed
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.VideoLibrary
@@ -26,10 +27,7 @@ import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material.icons.rounded.AspectRatio
 import androidx.compose.material.icons.rounded.PictureInPictureAlt
-import androidx.compose.material.icons.rounded.AvTimer
-import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Subtitles
-import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Replay
@@ -42,7 +40,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.tv.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,25 +48,24 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -89,13 +85,25 @@ import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.theme.Tokens
 
-/** One card in the options row: what it is, and its current value (e.g. "Audio" · "Hindi · Stereo"). */
-data class OptionItem(val tag: String, val title: String, val value: String?, val onClick: () -> Unit)
+/** One option: what it is, and its current value (e.g. "Speed" · "1x"). [icon] and [tint] where the usual ones ([optionIcon]) don't say its state. */
+data class OptionItem(val tag: String, val title: String, val value: String?, val icon: ImageVector? = null, val tint: Color? = null, val onClick: () -> Unit)
+
+/** The tiles beside "More". */
+internal const val BAR_SLOTS = 7
 
 /**
- * Fullscreen options (Down, Menu or long-press OK): what's on now, then a row of cards for the
- * picture and sound choices. Focus starts on [focusTag] — the card used last, so a picker that
- * closes hands focus back to the card that opened it.
+ * The options in the bar and those behind "More": the first [slots] in the viewer's order. "Back to live" is always in the bar,
+ * and the last channels never are, as one of them ("Last channel") already can be.
+ */
+internal fun splitOptions(options: List<OptionItem>, slots: Int = BAR_SLOTS): Pair<List<OptionItem>, List<OptionItem>> {
+    val bar = options.filterNot { it.tag.startsWith("option_recent_") }.sortedBy { it.tag != "option_live" }.take(slots).map { it.tag }.toSet()
+    return options.partition { it.tag in bar }
+}
+
+/**
+ * Fullscreen options (Down, Menu or long-press OK): the channel and what's on, one line for how far it is, and a short bar of
+ * the options used most; the others are behind "More". Focus starts on [focusTag], the option used last, so a panel that
+ * closes hands focus back to the tile that opened it.
  */
 @Composable
 fun OptionsPanel(
@@ -107,102 +115,100 @@ fun OptionsPanel(
     pixels: Boolean = false,
     speed: String? = null,
     requestInfo: (String) -> Unit,
+    /** What the bar holds, "More" included. */
     options: List<OptionItem>,
     focusTag: String,
     /** Shown between the channel details and the tiles (the seek bar). */
-    top: @Composable () -> Unit = {},
+    line: @Composable () -> Unit = {},
     /** Watching a catch-up: the details show that programme, not the one on air now. */
     catchup: app.dayiplayer.player.PlayerController.CatchupPlay? = null,
     /** The channel's place in a group that counts from 1 (discussion #56); null shows its own number. */
     number: Int? = null,
-    /** Where the row was scrolled when the panel last closed (first card, offset), so it reopens unmoved. */
-    savedScroll: Pair<Int, Int>? = null,
-    onLeave: (scroll: Pair<Int, Int>) -> Unit = {},
-    /** A card was used (before its own action). */
+    /** A tile was used (before its own action). */
     onUse: (tag: String) -> Unit = {},
-    /** "Loop lists": Right on the last card goes to the first, Left on the first to the last (Reddit). */
+    /** "Loop lists": Right on the last tile goes to the first, Left on the first to the last (Reddit). */
     wrap: Boolean = false,
-    /** "Show playlist and group name" (Settings): the line under the channel, also here, since phones open the options on a tap (Reddit). */
+    /** "Show playlist and group name" (Settings): the line over the channel (Reddit). */
     source: String? = null,
+    state: LiveState = LiveState(),
 ) {
     val now = rememberNow()
-    val focus = remember { FocusRequester() }
-    val cardFocus = remember(options.map { it.tag }) { options.associate { it.tag to FocusRequester() } }
-    var focusedCard by remember { mutableStateOf(-1) }
-    var focusedTag by remember { mutableStateOf<String?>(null) }
-    val wrapScope = rememberCoroutineScope()
-    val start = options.indexOfFirst { it.tag == focusTag }.coerceAtLeast(0)
-    // Back from a picker: the row as it was (only if the focused card is still in that view).
-    val saved = savedScroll?.takeIf { start - it.first in 0..9 }
-    val rowState = rememberLazyListState(saved?.first ?: firstCardShown(start), saved?.second ?: 0)
-    DisposableEffect(Unit) { onDispose { onLeave(rowState.firstVisibleItemIndex to rowState.firstVisibleItemScrollOffset) } }
     LaunchedEffect(channel?.epgRef) { channel?.epgRef?.let(requestInfo) }
-    LaunchedEffect(Unit) { focusSoon(focus) }
-    // GitHub #82: "Back to live" removes its own card; the focus would stay on nothing and the remote do nothing.
-    LaunchedEffect(cardFocus) { if (focusedTag != null && focusedTag !in cardFocus) focusSoon(focus) }
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(0f to Color.Transparent, 0.35f to Color.Transparent, 1f to Tokens.Scrim))
+            .background(Brush.verticalGradient(0f to Color.Transparent, 0.4f to Color.Transparent, 0.62f to Tokens.ScrimSoft, 1f to Tokens.Scrim))
             .testTag("options_panel"),
         contentAlignment = Alignment.BottomStart,
     ) {
-        Column(Modifier.fillMaxWidth().padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-            channel?.let { ChannelInfo(it, info, playback, showNumber, now, source = source, catchup = catchup, number = number, pixels = pixels, speed = speed) }
-            top()
-            // Tiles are sized so a whole number fits the width: no tile is cut at the screen edge.
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val gap = 8.dp
-            val perRow = 10
-            val tileWidth = (maxWidth - gap * (perRow - 1) - 12.dp) / perRow
-            // GitHub #155 (car screen): a tap that moved a little scrolled the row instead of opening the tile, as the
-            // tile then left the finger. While touched, the row needs three times the usual movement to count as a swipe.
-            val config = androidx.compose.ui.platform.LocalViewConfiguration.current
-            val touch = androidx.compose.ui.platform.LocalInputModeManager.current.inputMode == androidx.compose.ui.input.InputMode.Touch
-            val steadyTaps = remember(config, touch) { if (touch) SteadyTapConfiguration(config) else config }
-            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalViewConfiguration provides steadyTaps) {
-            LazyRow(
-                state = rowState,
-                horizontalArrangement = Arrangement.spacedBy(gap),
-                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 6.dp),
-                modifier = Modifier.fillMaxWidth().onPreviewKeyEvent { e ->
-                    val last = options.lastIndex
-                    val target = when {
-                        !wrap || last < 1 || e.type != KeyEventType.KeyDown || e.nativeKeyEvent.repeatCount != 0 -> null
-                        e.key == Key.DirectionRight && focusedCard == last -> 0
-                        e.key == Key.DirectionLeft && focusedCard == 0 -> last
-                        else -> null
-                    } ?: return@onPreviewKeyEvent false
-                    wrapScope.launch {
-                        rowState.scrollToItem(target)
-                        repeat(20) { if (runCatching { cardFocus.getValue(options[target].tag).requestFocus() }.isSuccess) return@launch; kotlinx.coroutines.delay(16) }
-                    }
-                    true
-                },
-            ) {
-                itemsIndexed(options, key = { _, o -> o.tag }) { i, o ->
-                    FocusSurface(
-                        onClick = { onUse(o.tag); o.onClick() },
-                        modifier = (if (o.tag == options[start].tag) Modifier.focusRequester(focus) else Modifier).focusRequester(cardFocus.getValue(o.tag))
-                            .onFocusChanged { if (it.isFocused) { focusedCard = i; focusedTag = o.tag } }
-                            .width(tileWidth).height(76.dp).testTag(o.tag),
-                        container = Tokens.Raised.copy(alpha = 0.85f),
-                        shape = Tokens.SmallShape,
-                    ) {
-                        Column(
-                            Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
-                        ) {
-                            Icon(optionIcon(o.tag), contentDescription = null, tint = Tokens.Text, modifier = Modifier.size(22.dp))
-                            Text(o.title, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
-                            o.value?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, style = TextStyle(color = Tokens.TextSecondary, fontSize = 11.sp)) }
-                        }
-                    }
-                }
+        Column(Modifier.fillMaxWidth().padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            channel?.let { ChannelInfo(it, info, playback, showNumber, now, source = source, catchup = catchup, number = number, pixels = pixels, speed = speed, state = state) }
+            line()
+            OptionTiles(options, focusTag, onUse, wrap)
+        }
+    }
+}
+
+/** The bar's tiles, all of one width, with the focus on [focusTag] when they appear ([takeFocus]). */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+internal fun OptionTiles(options: List<OptionItem>, focusTag: String, onUse: (String) -> Unit, wrap: Boolean = false, takeFocus: Boolean = true) {
+    val tags = options.map { it.tag }
+    val focuses = remember(tags) { tags.associateWith { FocusRequester() } }
+    // An option that is behind "More" leaves the focus there.
+    val start = focusTag.takeIf { it in tags } ?: "option_more".takeIf { it in tags } ?: tags.firstOrNull()
+    var focusedTag by remember { mutableStateOf<String?>(null) }
+    // Also when the focused tile goes away (GitHub #82: "Back to live" removes itself): the remote would do nothing.
+    LaunchedEffect(focuses) {
+        if (takeFocus && (focusedTag == null || focusedTag !in focuses)) focuses[start]?.let { focusSoon(it) }
+    }
+    Row(
+        Modifier.fillMaxWidth()
+            .onPreviewKeyEvent { e ->
+                val target = when {
+                    !wrap || tags.size < 2 || e.type != KeyEventType.KeyDown || e.nativeKeyEvent.repeatCount != 0 -> null
+                    e.key == Key.DirectionRight && focusedTag == tags.last() -> tags.first()
+                    e.key == Key.DirectionLeft && focusedTag == tags.first() -> tags.last()
+                    else -> null
+                } ?: return@onPreviewKeyEvent false
+                focuses.getValue(target).tryFocus()
+                true
             }
-            }
-            }
+            // Down from the line comes back to the tile it was left from, not to the one under the line's middle.
+            .focusProperties { onEnter = { if (requestedFocusDirection != FocusDirection.Enter) focuses[focusedTag ?: start]?.tryFocus() } }
+            .focusGroup()
+            .testTag("options_bar"),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        options.forEach { o ->
+            OptionTile(
+                o, onUse,
+                Modifier.weight(1f).height(76.dp).focusRequester(focuses.getValue(o.tag)).onFocusChanged { if (it.isFocused) focusedTag = o.tag },
+            )
+        }
+        // Fewer options keep the width they always have.
+        if (options.size <= BAR_SLOTS) Spacer(Modifier.weight((BAR_SLOTS + 1 - options.size).toFloat()))
+    }
+}
+
+/** One option: its icon, name and current value. */
+@Composable
+internal fun OptionTile(option: OptionItem, onUse: (String) -> Unit, modifier: Modifier = Modifier) {
+    FocusSurface(
+        onClick = { onUse(option.tag); option.onClick() },
+        modifier = modifier.testTag(option.tag),
+        container = Tokens.Raised.copy(alpha = 0.85f),
+        shape = Tokens.SmallShape,
+    ) {
+        Column(
+            Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+        ) {
+            Icon(option.icon ?: optionIcon(option.tag), contentDescription = null, tint = option.tint ?: Tokens.Text, modifier = Modifier.size(22.dp))
+            // A long name (other languages, the Teletext letters) goes on in a second line.
+            Text(option.title, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold, lineHeight = 14.sp))
+            option.value?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, style = TextStyle(color = Tokens.TextSecondary, fontSize = 11.sp)) }
         }
     }
 }
@@ -211,10 +217,6 @@ fun OptionsPanel(
 internal class SteadyTapConfiguration(private val base: androidx.compose.ui.platform.ViewConfiguration) : androidx.compose.ui.platform.ViewConfiguration by base {
     override val touchSlop: Float get() = base.touchSlop * 3
 }
-
-/** The first card in view when the options open: the row's start while the focused card is still on screen there (GitHub #48). */
-// Ten cards fit the row: up to the eighth, the start stays in view with a card to spare after the focused one.
-internal fun firstCardShown(focused: Int): Int = if (focused < 8) 0 else focused - 2
 
 /** The icon for an options tile, by its tag. */
 fun optionIcon(tag: String): ImageVector = when (tag) {
@@ -231,11 +233,10 @@ fun optionIcon(tag: String): ImageVector = when (tag) {
     "option_live" -> Icons.Rounded.LiveTv
     "option_reload" -> Icons.Rounded.Refresh
     "option_previous", "option_recent_1", "option_recent_2", "option_recent_3" -> Icons.Rounded.SkipPrevious
-    "option_audio" -> Icons.Rounded.Audiotrack
+    "option_sound" -> Icons.Rounded.Subtitles
+    "option_sources" -> Icons.Rounded.Layers
+    "option_this_game" -> Icons.Rounded.SportsSoccer
     "option_speed" -> Icons.Rounded.Speed
-    "option_subtitles" -> Icons.Rounded.Subtitles
-    "option_subtitle_sync" -> Icons.Rounded.Timer
-    "option_audio_sync" -> Icons.Rounded.AvTimer
     "option_pip" -> Icons.Rounded.PictureInPictureAlt
     "option_display" -> Icons.Rounded.AspectRatio
     "option_zoom" -> Icons.Rounded.ZoomIn

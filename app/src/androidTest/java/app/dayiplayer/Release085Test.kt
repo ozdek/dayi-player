@@ -62,7 +62,7 @@ class Release085Test {
     /** Options → Channels: the channel list on the playing channel. */
     private fun openChannelList() {
         openOptions()
-        repeat(30) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_panel") }
         rule.waitForIdle()
@@ -111,12 +111,11 @@ class Release085Test {
     fun leftOnTheFirstOptionCardGoesToTheLast() {
         start()
         openOptions()
-        repeat(30) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
-        rule.onNodeWithTag("option_channels").assertIsFocused()
+        rule.focusOption("option_playpause")
         Remote.left()
-        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("option_settings").assertIsFocused() }.isSuccess }
+        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("option_more").assertIsFocused() }.isSuccess }
         Remote.right()
-        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isSuccess }
+        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("option_playpause").assertIsFocused() }.isSuccess }
     }
 
     /** Reddit (LAUNCHdano): the TV guide opened from the player's options sometimes had no rows. */
@@ -125,7 +124,7 @@ class Release085Test {
         start()
         repeat(4) {
             openOptions()
-            repeat(30) { if (runCatching { rule.onNodeWithTag("option_guide").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+            rule.focusOption("option_guide")
             Remote.ok()
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_selected_row") }
@@ -149,7 +148,7 @@ class Release085Test {
     fun screenOffLastsUntilAKeyAndThatKeyDoesNothingElse() {
         start()
         openOptions()
-        repeat(30) { if (runCatching { rule.onNodeWithTag("option_screen_off").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption("option_screen_off")
         Remote.ok()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("screen_off") }
         assertTrue("still playing", graph.player.engine.state.value.isPlaying)

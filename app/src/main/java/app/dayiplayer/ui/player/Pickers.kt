@@ -110,18 +110,7 @@ fun ChoiceDialog(
                 }
             }
             toggle?.let { t ->
-                var checked by remember(t.checked) { mutableStateOf(t.checked) }
-                FocusSurface(
-                    onClick = { checked = !checked; t.onToggle(checked) },
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp).then(if (choices.isEmpty()) Modifier.focusRequester(first) else Modifier).testTag("picker_toggle"),
-                    container = Tokens.Raised,
-                    scale = 1.02f,
-                ) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(t.label, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
-                        Text(if (checked) t("On") else t("Off"), style = TextStyle(color = if (checked) Tokens.Cyan else Tokens.TextSecondary, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
-                    }
-                }
+                ToggleRow(t, Modifier.padding(top = 6.dp).then(if (choices.isEmpty()) Modifier.focusRequester(first) else Modifier).testTag("picker_toggle"))
             }
     }
     if (app.dayiplayer.ui.components.usesBottomSheets()) {
@@ -159,8 +148,26 @@ fun ChoiceDialog(
     }
 }
 
+/** A [ToggleChoice] as a row: its name, and On or Off. */
 @Composable
-private fun ChoiceRow(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit, detail: String? = null) {
+internal fun ToggleRow(toggle: ToggleChoice, modifier: Modifier = Modifier, compact: Boolean = false) {
+    var checked by remember(toggle.checked) { mutableStateOf(toggle.checked) }
+    val size = if (compact) Tokens.CaptionSize else Tokens.BodySize
+    FocusSurface(
+        onClick = { checked = !checked; toggle.onToggle(checked) },
+        modifier = modifier.fillMaxWidth(),
+        container = Tokens.Raised,
+        scale = 1.02f,
+    ) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(toggle.label, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = size))
+            Text(if (checked) t("On") else t("Off"), style = TextStyle(color = if (checked) Tokens.Cyan else Tokens.TextSecondary, fontSize = size, fontWeight = FontWeight.SemiBold))
+        }
+    }
+}
+
+@Composable
+internal fun ChoiceRow(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit, detail: String? = null) {
     FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth(), scale = 1.02f) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
@@ -367,7 +374,7 @@ fun SubtitleSyncDialog(
  * and accelerates from 100 ms to 500 ms after 1.2 s, working smoothly on both touch and TV remote.
  */
 @Composable
-private fun SyncStepButton(
+internal fun SyncStepButton(
     icon: ImageVector,
     contentDescription: String,
     tag: String,

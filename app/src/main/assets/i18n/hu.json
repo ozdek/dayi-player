@@ -96,7 +96,6 @@
 "Moving ↕": "Áthelyezés ↕",
 "Option cards": "Opciókártyák",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "Az OK kiválaszt egy kártyát; a Fel/Le mozgatja; a Balra/Jobbra az elejére vagy a végére teszi; az újabb OK lerakja.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "Az OK megjeleníti vagy elrejti a kártyát a teljes képernyős opciókban (Le / Menü).",
 "Show or hide cards": "Kártyák megjelenítése vagy elrejtése",
 "Change the order": "Sorrend módosítása",
 "No channels here yet": "Itt még nincsenek csatornák",
@@ -1574,5 +1573,14 @@
 "OK: full screen": "OK: Teljes képernyő",
 "A new one-page design, a page for every game, and faster loading.": "Új, egyoldalas elrendezés, külön oldal minden meccsnek és gyorsabb betöltés.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Más a neve egy másik listán? Kapcsold össze egyszer a Forrásokban: Csatorna hozzáadása.",
-"Back from a game now returns to Sports, not to the channel list.": "A meccsről visszalépve mostantól a Sport nyílik meg, nem a csatornalista."
+"Back from a game now returns to Sports, not to the channel list.": "A meccsről visszalépve mostantól a Sport nyílik meg, nem a csatornalista.",
+"Audio & subtitles": "Hang és felirat",
+"Channel": "Csatorna",
+"Picture": "Kép",
+"Time": "Idő",
+"Go to": "Ugrás",
+"%d min behind": "%d perccel lemaradva",
+"Archive · %d min behind": "Archívum · %d perccel lemaradva",
+"Left and right change the delay, OK sets it back to 0.": "A bal és jobb gomb módosítja a késleltetést, az OK visszaállítja 0-ra.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "Az OK megjelenít vagy elrejt egy kártyát. Az első kártyák a kép feletti sávban vannak (Le / Menü), a többi a „Továbbiak” alatt."
 }

@@ -83,10 +83,9 @@ class ArchiveTest {
         rule.waitUntil(20_000) { graph.player.catchup.value != null && graph.player.engine.state.value.isPlaying }
         rule.waitForIdle()
         Remote.down()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("option_channels") }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        // Focus starts on Play/Pause, after it.
-        repeat(12) { if (runCatching { rule.onNode(hasTestTag("option_channels")).assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_programme_about") }
         rule.waitUntil(5_000) {

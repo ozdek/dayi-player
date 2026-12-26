@@ -5,6 +5,8 @@ import android.app.Activity
 import android.os.Build
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.focusable
@@ -12,7 +14,6 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,10 +58,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
 import app.dayiplayer.data.AppSettings
-import app.dayiplayer.data.preferredAudioLanguage
-import app.dayiplayer.data.preferredTextLanguage
-import app.dayiplayer.data.withAudioLanguage
-import app.dayiplayer.data.withSubtitleLanguage
 import app.dayiplayer.data.Category
 import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.data.UpDownMode
@@ -181,10 +178,11 @@ fun PlayerScreen() {
         onDispose { graph.player.fullscreenVisible = false }
     }
     var lastInputAt by remember { mutableLongStateOf(SystemClock.uptimeMillis()) }
+    val menuOpen = overlay == Overlay.Options || overlay == Overlay.More
     // "Close the channel list and options after N s": an idle panel closes by itself.
     LaunchedEffect(overlay, settings.panelTimeoutSec, lastInputAt, playback.isPaused) {
         val seconds = settings.panelTimeoutSec
-        if (seconds > 0 && (overlay is Overlay.Panel || overlay == Overlay.Options)) {
+        if (seconds > 0 && (overlay is Overlay.Panel || menuOpen)) {
             delay(seconds * 1_000L)
             vm.close()
         }
@@ -222,15 +220,15 @@ fun PlayerScreen() {
 
     // The player options: the cards in the options row, and the actions remote buttons can be given (Settings → Remote buttons).
     // Reddit (AXO831): the channels watched before the previous one, as cards after it (shown and hidden with it).
-    val earlier by androidx.compose.runtime.produceState(emptyList<app.dayiplayer.data.db.ChannelEntity>(), current?.id, overlay == Overlay.Options) {
+    val earlier by androidx.compose.runtime.produceState(emptyList<app.dayiplayer.data.db.ChannelEntity>(), current?.id, menuOpen) {
         value = vm.earlierChannels(setOfNotNull(current?.id, graph.player.previous.value?.id))
     }
 
     val libraryCount by remember(playlist?.id) { graph.library.shownCount(playlist?.id) }.collectAsStateWithLifecycle(0)
     val libraryKinds by remember(playlist?.id) { graph.library.shownKinds(playlist?.id) }.collectAsStateWithLifecycle(app.dayiplayer.data.LibraryKinds())
     // A game on the playing channel: the options show "This game" with its other channels (looked up while they're open).
-    val game by produceState<ThisGame?>(null, current?.stableKey, overlay == Overlay.Options) {
-        if (overlay == Overlay.Options) value = current?.let { c -> runCatching { thisGame(graph, c) }.getOrNull() }
+    val game by produceState<ThisGame?>(null, current?.stableKey, menuOpen) {
+        if (menuOpen) value = current?.let { c -> runCatching { thisGame(graph, c) }.getOrNull() }
     }
     val hasRecordings by remember { graph.db.recordings().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val kidsOn by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
@@ -242,18 +240,22 @@ fun PlayerScreen() {
         return c.epgRef?.let(vm.nowNext::get)?.now?.takeIf { graph.player.canGoBack(c, it.startMs, it.stopMs) }
     }
 
-    /** Live TV into the archive of [p]: from its beginning, or [backMs] back from now (the rewind key). */
-    fun intoArchive(p: app.dayiplayer.data.db.ProgrammeEntity, backMs: Long? = null) {
+    /** Live TV into the archive of [p]: from its beginning, or [backMs] back from now (the rewind key). [banner]: the info bar tells where it is. */
+    fun intoArchive(p: app.dayiplayer.data.db.ProgrammeEntity, backMs: Long? = null, banner: Boolean = true) {
         val c = current ?: return
         graph.appScope.launch {
             val pl = graph.playlists.get(c.playlistId)
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                 if (backMs == null) graph.player.playCatchup(c, pl, p.title, p.startMs, p.stopMs)
                 else graph.player.rewindFromLive(c, pl, p.title, p.startMs, p.stopMs, backMs)
-                vm.showBanner()
+                if (banner) vm.showBanner()
             }
         }
     }
+
+    // How far behind the live picture is, for the info bar and the options.
+    val liveState = if (overlay == Overlay.Banner || menuOpen) rememberLiveState(engine, catchup) else LiveState()
+    fun timeOf(ms: Long): String = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(ms))
 
     fun optionItems(subtitle: String): List<OptionItem> {
         fun pick(tag: String, kind: PickerKind) { vm.lastOptionTag = tag; vm.open(Overlay.Picker(kind)) }
@@ -286,20 +288,27 @@ fun PlayerScreen() {
                     else { app.dayiplayer.ui.guide.GuideLaunch.archiveOf = c.stableKey; app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) }
                 }
             },
-            OptionItem("option_playpause", if (playback.isPaused) t("Play") else t("Pause"), if (playback.isPaused) t("Paused") else if (catchup != null) t("Catch-up") else t("Live")) {
+            OptionItem(
+                "option_playpause", if (playback.isPaused) t("Play") else t("Pause"), if (playback.isPaused) t("Paused") else null,
+                icon = if (playback.isPaused) Icons.Rounded.PlayArrow else null,
+            ) {
                 vm.lastOptionTag = "option_playpause"
                 vm.togglePause()
             },
             // Also after rewinding live TV and playing on (Sofiane: back to live from the timeline).
-            if (playback.isPaused || catchup != null || behindLive(engine.seekInfo(), archive = false)) OptionItem("option_live", t("Back to live"), null) {
+            if (playback.isPaused || catchup != null || behindLive(engine.seekInfo(), archive = false)) OptionItem("option_live", t("Back to live"), liveState.behindMin?.let { tf("%d min behind", it) }, tint = Tokens.Live) {
                 vm.lastOptionTag = "option_playpause"
                 // From an archived programme: the channel live again; after a pause: the live edge.
                 if (catchup != null) ch?.let { graph.player.tune(it, playlist?.userAgent) } else engine.goLive()
             } else null,
-            fromStartProgramme()?.let { p -> OptionItem("option_from_start", t("Watch from start"), p.title) { vm.close(); intoArchive(p) } },
+            fromStartProgramme()?.let { p -> OptionItem("option_from_start", t("Watch from start"), timeOf(p.startMs)) { vm.close(); intoArchive(p) } }
+                ?: catchup?.let { c -> OptionItem("option_from_start", t("Watch from start"), timeOf(c.startMs)) { vm.lastOptionTag = "option_from_start"; engine.seekTo(0) } },
             // GitHub #87: a stream that froze starts again from here, without zapping away and back.
             if (ch != null) OptionItem("option_reload", t("Reload"), null) { vm.lastOptionTag = "option_reload"; vm.close(); graph.player.retry() } else null,
-            OptionItem("option_audio", t("Audio"), playback.audioLabel ?: t("Default")) { pick("option_audio", PickerKind.AUDIO) },
+            // The first part of the track's name is enough here ("Turkish · Stereo").
+            OptionItem("option_sound", t("Audio & subtitles"), (playback.audioLabel ?: t("Default")).substringBefore(" · ") + " · " + subtitle.substringBefore(" · ")) {
+                vm.lastOptionTag = "option_sound"; vm.open(Overlay.Sound())
+            },
             if (catchup != null) OptionItem("option_speed", t("Speed"), app.dayiplayer.ui.library.speedLabel(engine.speed)) { pick("option_speed", PickerKind.SPEED) } else null,
             graph.player.previous.value?.let { prev ->
                 OptionItem("option_previous", t("Last channel"), prev.name) { vm.lastOptionTag = "option_previous"; vm.close(); vm.previousChannel() }
@@ -307,9 +316,6 @@ fun PlayerScreen() {
             *earlier.mapIndexed { i, c ->
                 OptionItem("option_recent_${i + 1}", t("Recent"), c.name) { vm.lastOptionTag = "option_recent_${i + 1}"; vm.close(); vm.playEarlier(c) }
             }.toTypedArray(),
-            OptionItem("option_subtitles", t("Subtitles"), subtitle) { pick("option_subtitles", PickerKind.SUBTITLES) },
-            OptionItem("option_subtitle_sync", t("Subtitle sync"), subtitleSyncDeltaLabel(settings.subtitleOffsetFor(chKey))) { pick("option_subtitle_sync", PickerKind.SUBTITLE_SYNC) },
-            OptionItem("option_audio_sync", t("Audio sync"), audioSyncLabel(settings.audioOffsetMs)) { pick("option_audio_sync", PickerKind.AUDIO_SYNC) },
             OptionItem("option_pip", t("Picture-in-picture"), null) {
                 vm.lastOptionTag = "option_pip"
                 vm.close()
@@ -322,7 +328,7 @@ fun PlayerScreen() {
                 if (playback.videoHeight > 0) "${playback.videoWidth} × ${playback.videoHeight}" else t("Automatic"),
             ) { pick("option_quality", PickerKind.QUALITY) },
             game?.takeIf { catchup == null }?.let { g -> OptionItem("option_this_game", t("This game"), g.title) { pick("option_this_game", PickerKind.THIS_GAME) } },
-            if (catchup == null && (settings.repeatsAsSources || settings.mergeQualities || playlists.count { it.enabled } > 1)) OptionItem("option_sources", t("Sources"), sourceCount.takeIf { it > 1 }?.let { tf("Link %d / %d", vm.currentLine(), it) } ?: tf("Link %d", vm.currentLine())) {
+            if (catchup == null && (settings.repeatsAsSources || settings.mergeQualities || playlists.count { it.enabled } > 1)) OptionItem("option_sources", t("Sources"), sourceCount.takeIf { it > 1 }?.let { "${vm.currentLine()} / $it" }) {
                 pick("option_sources", PickerKind.SOURCES)
             } else null,
             OptionItem("option_stats", t("Stats"), if (showStats) t("On") else t("Off")) { vm.lastOptionTag = "option_stats"; vm.toggleStats() },
@@ -337,7 +343,7 @@ fun PlayerScreen() {
                 }
             },
             ch?.takeIf { settings.recordingAllowed && (catchup == null || recordingNow != null) }?.let { c ->
-                OptionItem("option_record", if (recordingNow != null) t("Stop recording") else t("Record"), if (recordingNow != null) "REC" else null) {
+                OptionItem("option_record", if (recordingNow != null) t("Stop recording") else t("Record"), if (recordingNow != null) "REC" else null, tint = Tokens.Danger.takeIf { recordingNow != null }) {
                     vm.lastOptionTag = "option_record"
                     val running = recordingNow
                     if (running != null) {
@@ -354,7 +360,7 @@ fun PlayerScreen() {
                 }
             },
             ch?.let {
-                OptionItem("option_favorite", t("Favorite"), if (it.stableKey in favorites) t("Added") else t("Not added")) {
+                OptionItem("option_favorite", t("Favorite"), if (it.stableKey in favorites) t("Added") else t("Not added"), tint = Tokens.Time.takeIf { _ -> it.stableKey in favorites }) {
                     vm.lastOptionTag = "option_favorite"
                     vm.toggleFavorite(it)
                 }
@@ -394,6 +400,11 @@ fun PlayerScreen() {
                     ?.let { id -> switchPlaylist(id); enabled.firstOrNull { it.id == id }?.let { vm.showToast(it.name) } }
                     ?: vm.showToast(t("There is no other playlist"))
             }
+            // One panel since the short bar; each button goes to its own part of it.
+            "option_audio" -> vm.open(Overlay.Sound(SoundPart.AUDIO))
+            "option_subtitles" -> vm.open(Overlay.Sound(SoundPart.SUBTITLES))
+            "option_audio_sync" -> vm.open(Overlay.Sound(SoundPart.AUDIO_SYNC))
+            "option_subtitle_sync" -> vm.open(Overlay.Sound(SoundPart.SUBTITLE_SYNC))
             "option_guide" -> openGuide() // the channel list when the guide is turned off
             else -> optionItems(subtitle = "").firstOrNull { it.tag == action }?.onClick?.invoke()
         }
@@ -572,15 +583,10 @@ fun PlayerScreen() {
     var lastBackAt by remember { mutableLongStateOf(0L) }
     // The home screen is the guide's side menu: Left and Back walk video → channels → groups → home without ever asking to exit.
     fun goHome() { vm.close(); app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = true; nav.push(Screen.Guide) }
-    BackHandler(enabled = LocalScreenActive.current) {
+    /** Back from the video itself. */
+    fun leaveVideo() {
         val turned = app.dayiplayer.ui.phone.Rotation.buttonFullscreen || app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value
         when {
-            programmeDetails != null -> programmeDetails = null
-            sheet != null -> sheet = null
-            overlay is Overlay.Picker -> vm.open(Overlay.Options)
-            overlay is Overlay.Panel && !phoneFullscreen -> if ((overlay as Overlay.Panel).categoriesFocused) goHome() else vm.open(Overlay.Panel(categoriesFocused = true))
-            !inFullscreen -> vm.close()
-            overlay == Overlay.Banner -> vm.close()
             // A game started in Sports: back to where it was started. Outside Sports Mode a phone that Dayi Player turned
             // sideways goes to its upright Live screen first (its fullscreen button was pressed there), then to Sports.
             nav.previous == Screen.Sports && (!phoneFullscreen || !turned || app.dayiplayer.ui.search.SportsMode.on) -> {
@@ -591,6 +597,19 @@ fun PlayerScreen() {
             // Sports Mode: Sports is the home Back returns to.
             app.dayiplayer.ui.search.SportsMode.on -> nav.push(Screen.Sports)
             else -> { app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = false; nav.push(Screen.Guide) }
+        }
+    }
+    fun closeMore() { vm.lastOptionTag = "option_more"; vm.open(Overlay.Options) }
+    BackHandler(enabled = LocalScreenActive.current) {
+        when {
+            programmeDetails != null -> programmeDetails = null
+            sheet != null -> sheet = null
+            overlay is Overlay.Picker || overlay is Overlay.Sound -> vm.backToMenu()
+            overlay == Overlay.More -> closeMore()
+            overlay is Overlay.Panel && !phoneFullscreen -> if ((overlay as Overlay.Panel).categoriesFocused) goHome() else vm.open(Overlay.Panel(categoriesFocused = true))
+            !inFullscreen -> vm.close()
+            overlay == Overlay.Banner -> vm.close()
+            else -> leaveVideo()
         }
     }
 
@@ -688,6 +707,8 @@ fun PlayerScreen() {
         // Measured only while an info line is on screen (the banner or the options), so the player isn't redrawn
         // every second for nothing; the first reading comes a moment after it opens.
         val bannerSpeed = rememberNetSpeed(engine, settings.showNetworkSpeed && (overlay == Overlay.Banner || overlay == Overlay.Options))
+        // The programme on air of a channel, for the line that shows how far it is.
+        fun onAir(c: app.dayiplayer.data.db.ChannelEntity?): Pair<Long, Long>? = c?.epgRef?.let(vm.nowNext::get)?.now?.let { it.startMs to it.stopMs }
         when (val o = overlay) {
             Overlay.None -> Unit
             Overlay.Banner -> bannerChannel?.let {
@@ -700,7 +721,12 @@ fun PlayerScreen() {
                             else tf("Playing from %s", from.playlist.name)
                         }
                             ?: if (settings.showPlaylistAndGroup) listOfNotNull(playlist?.name, it.groupName).joinToString("  ·  ") else null,
-                        above = { SeekBar(engine, interactive = false, span = catchup?.let { it.startMs to it.stopMs }) },
+                        line = {
+                            // While zapping the engine still plays the channel before.
+                            if (pending != null) onAir(it)?.let { p -> ProgrammeLine(p) }
+                            else SeekBar(engine, interactive = false, span = catchup?.let { c -> c.startMs to c.stopMs }, programme = onAir(it))
+                        },
+                        state = if (pending != null) LiveState() else liveState,
                         catchup = catchup,
                         number = bannerPlace,
                         pixels = settings.showPixelResolution,
@@ -814,106 +840,57 @@ fun PlayerScreen() {
                     },
                 )
             }
-            Overlay.Options -> {
+            Overlay.Options, Overlay.More -> {
                 val ch = current
                 val subtitle = remember(playback.channelKey, overlay, playback.tracksVersion) { engine.textTracks().firstOrNull { it.selected }?.label ?: t("Off") }
-                OptionsPanel(
-                    channel = ch,
-                    info = ch?.epgRef?.let(vm.nowNext::get),
-                    playback = playback,
-                    showNumber = settings.showChannelNumbers,
-                    pixels = settings.showPixelResolution,
-                    speed = bannerSpeed,
-                    requestInfo = { ref -> vm.loadNowNext(listOf(ref)) },
-                    focusTag = vm.lastOptionTag,
-                    savedScroll = vm.optionsScroll,
-                    onLeave = { vm.optionsScroll = it },
-                    onUse = { vm.lastOptionTag = it },
-                    top = {
+                val items = optionItems(subtitle)
+                val shown = items.filter { (if (it.tag.startsWith("option_recent_")) "option_previous" else it.tag) !in settings.hiddenOptionCards }
+                    .sortedBy { optionOrder(settings.optionCards, it.tag) }
+                // A finger opened the options: its own layout. A remote on a box that counts as a tablet gets the TV's.
+                val inputMode = androidx.compose.ui.platform.LocalInputModeManager.current
+                val touch = remember { formFactor != app.dayiplayer.ui.FormFactor.TV && inputMode.inputMode == androidx.compose.ui.input.InputMode.Touch }
+                val (inBar, rest) = if (touch) splitTouchOptions(shown, touchPills(), wideScreen()) else splitOptions(shown)
+                if (o == Overlay.More) {
+                    MorePanel(rest, vm.lastOptionTag, onUse = { vm.lastOptionTag = it }, onDismiss = { closeMore() })
+                } else {
+                    val bar = if (rest.isEmpty()) inBar else inBar + OptionItem("option_more", t("More"), null) { vm.open(Overlay.More) }
+                    val info = ch?.epgRef?.let(vm.nowNext::get)
+                    val requestInfo: (String) -> Unit = { ref -> vm.loadNowNext(listOf(ref)) }
+                    val number = bannerPlace.takeIf { ch?.id == bannerChannel?.id }
+                    val source = if (settings.showPlaylistAndGroup) listOfNotNull(playlist?.name, ch?.groupName).joinToString("  ·  ").ifEmpty { null } else null
+                    val line: @Composable () -> Unit = {
                         SeekBar(
                             engine, onUse = { lastInputAt = SystemClock.uptimeMillis() }, span = catchup?.let { it.startMs to it.stopMs },
                             archiveSkipSec = settings.archiveSkipSec,
                             onLive = { vm.close(); ch?.let { graph.player.tune(it, playlist?.userAgent) } },
+                            stepButtons = false, programme = onAir(ch), keys = !touch,
                         )
-                    },
-                    catchup = catchup,
-                    number = bannerPlace.takeIf { ch?.id == bannerChannel?.id },
-                    options = optionItems(subtitle).filter { (if (it.tag.startsWith("option_recent_")) "option_previous" else it.tag) !in settings.hiddenOptionCards }
-                        .sortedBy { optionOrder(settings.optionCards, it.tag) },
-                    wrap = settings.wrapLists,
-                    source = if (settings.showPlaylistAndGroup) listOfNotNull(playlist?.name, ch?.groupName).joinToString("  ·  ").ifEmpty { null } else null,
-                )
+                    }
+                    if (touch) {
+                        val movable = engine.seekInfo() != null
+                        TouchControls(
+                            channel = ch, info = info, playback = playback, showNumber = settings.showChannelNumbers, number = number,
+                            catchup = catchup, state = liveState, options = shown, bar = bar, pixels = settings.showPixelResolution, speed = bannerSpeed, source = source,
+                            requestInfo = requestInfo, onUse = { vm.lastOptionTag = it },
+                            onBack = { vm.close(); leaveVideo() }, onPlayPause = { vm.togglePause() },
+                            onRewind = if (movable) ({ engine.seekBy(-10_000) }) else fromStartProgramme()?.let { p -> { intoArchive(p, 10_000, banner = false) } },
+                            onForward = if (movable && !liveState.live) ({ engine.seekBy(10_000) }) else null,
+                            line = line,
+                        )
+                    } else {
+                        OptionsPanel(
+                            channel = ch, info = info, playback = playback, showNumber = settings.showChannelNumbers, pixels = settings.showPixelResolution, speed = bannerSpeed,
+                            requestInfo = requestInfo, options = bar, focusTag = vm.lastOptionTag, line = line, catchup = catchup, number = number,
+                            onUse = { vm.lastOptionTag = it }, wrap = settings.wrapLists, source = source, state = liveState,
+                        )
+                    }
+                }
             }
+            is Overlay.Sound -> SoundPanel(o.part, engine, current, settings, onToast = vm::showToast, onDismiss = { vm.backToMenu() })
             is Overlay.Picker -> {
-                fun done() = vm.open(Overlay.Options)
+                fun done() = vm.backToMenu()
                 fun save(change: (AppSettings) -> AppSettings) { graph.appScope.launch { graph.settings.update(change) } }
                 when (o.kind) {
-                    PickerKind.AUDIO -> {
-                        val tracks = remember(o, playback.channelKey) { engine.audioTracks() }
-                        val forAll = settings.preferredAudioLanguage != null
-                        // The stream may have more tracks than the usual HLS player shows, and the setting that finds them is
-                        // easily missed: offered right here. Playing the channel again puts it to work.
-                        val hls = current?.let { ".m3u8" in it.streamUrl.lowercase() || it.manifestType?.contains("hls", ignoreCase = true) == true } == true
-                        val lookForMore = if (hls && tracks.size <= 1 && !settings.playback.hlsAllAudio) listOf(
-                            Choice(t("Look for more sound tracks"), false) {
-                                save { it.copy(playback = it.playback.copy(hlsAllAudio = true)) }
-                                vm.showToast(t("Every sound track on HLS channels") + ": " + t("On"))
-                                done()
-                            },
-                        ) else emptyList()
-                        ChoiceDialog(
-                            title = t("Audio"),
-                            choices = tracks.map { t ->
-                                Choice(t.label, t.selected) {
-                                    engine.selectAudio(t)
-                                    if (forAll && t.language != null) save { it.withAudioLanguage(0, t.language) }
-                                    done()
-                                }
-                            } + lookForMore,
-                            toggle = ToggleChoice(t("Use this language for all channels"), forAll) { on ->
-                                val lang = tracks.firstOrNull { it.selected }?.language
-                                when {
-                                    !on -> save { it.withAudioLanguage(0, null) }
-                                    lang != null -> save { it.withAudioLanguage(0, lang) }
-                                    else -> vm.showToast(t("This track has no language set"))
-                                }
-                            },
-                            empty = t("This channel has only one audio track."),
-                            tag = "track_dialog", onDismiss = { done() },
-                        )
-                    }
-                    PickerKind.SUBTITLES -> {
-                        val tracks = remember(o, playback.channelKey, playback.tracksVersion) { engine.textTracks() }
-                        ChoiceDialog(
-                            title = t("Subtitles"),
-                            // No tracks: say so, rather than a lone "Off" that can't be changed (Reddit, 5 Dec 2026).
-                            choices = if (tracks.isEmpty()) emptyList() else listOf(
-                                Choice(t("Off"), tracks.none { it.selected }) {
-                                    engine.selectText(null)
-                                    if (settings.subtitlesForAll) save { it.copy(subtitlesForAll = false) }
-                                    done()
-                                },
-                            ) + tracks.map { t ->
-                                Choice(t.label, t.selected) {
-                                    engine.selectText(t)
-                                    if (settings.subtitlesForAll) save { it.withSubtitleLanguage(0, t.language) }
-                                    done()
-                                }
-                            },
-                            toggle = ToggleChoice(t("Turn on for all channels"), settings.subtitlesForAll) { on ->
-                                // No track chosen yet and no language saved: use the first track with a language (or the
-                                // first undetermined track, which selectUndeterminedTextLanguage picks), so switching on
-                                // actually selects a subtitle track instead of only enabling the track type.
-                                val selected = tracks.firstOrNull { it.selected }
-                                val lang = if (selected != null) selected.language
-                                    else settings.preferredTextLanguage
-                                        ?: tracks.firstOrNull { it.language != null }?.language
-                                save { (if (on) it.withSubtitleLanguage(0, lang) else it).copy(subtitlesForAll = on) }
-                            },
-                            empty = t("This channel sends no subtitles."),
-                            tag = "track_dialog", onDismiss = { done() },
-                        )
-                    }
                     PickerKind.DISPLAY -> {
                         val key = current?.let { "${it.playlistId}:${it.stableKey}" }
                         var applyAll by remember(o) { mutableStateOf(key == null || key !in settings.channelDisplayModes) }
@@ -951,49 +928,6 @@ fun PlayerScreen() {
                             choices = listOf(Choice(t("Automatic"), auto) { engine.selectVideo(null); done() }) +
                                 tracks.map { t -> Choice(t.label, !auto && t.selected) { engine.selectVideo(t); done() } },
                             tag = "quality_dialog", onDismiss = { done() },
-                        )
-                    }
-                    PickerKind.AUDIO_SYNC -> ChoiceDialog(
-                        title = t("Audio sync (all channels)"),
-                        choices = AUDIO_SYNC_STEPS.map { ms -> Choice(audioSyncLabel(ms), ms == settings.audioOffsetMs) { save { it.copy(audioOffsetMs = ms) }; done() } },
-                        tag = "audio_sync_dialog", onDismiss = { done() },
-                    )
-                    PickerKind.SUBTITLE_SYNC -> {
-                        val key = current?.let { "${it.playlistId}:${it.stableKey}" }
-                        var applyAll by remember(o) { mutableStateOf(key == null || (key !in settings.channelSubtitleOffsets && settings.subtitleOffsetMs != 0)) }
-                        val effective = settings.subtitleOffsetFor(key)
-                        // Each step only moves the subtitles; the value is saved once, when the dialog closes (a write per 110 ms step
-                        // was slow on Fire TVs), and the player keeps the tried value until then.
-                        var pending by remember(o) { mutableStateOf<Int?>(null) }
-                        val all by rememberUpdatedState(applyAll)
-                        DisposableEffect(o) {
-                            onDispose {
-                                val ms = pending
-                                graph.appScope.launch {
-                                    if (ms != null) graph.settings.update { s ->
-                                        if (all || key == null) s.withSubtitleOffsets(ms, s.channelSubtitleOffsets - (key ?: ""))
-                                        else s.withSubtitleOffsets(channels = if (ms == s.subtitleOffsetMs) s.channelSubtitleOffsets - key else s.channelSubtitleOffsets + (key to ms))
-                                    }
-                                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { graph.player.trySubtitleOffset(null) }
-                                }
-                            }
-                        }
-                        SubtitleSyncDialog(
-                            offsetMs = effective,
-                            onOffsetChange = { ms -> pending = ms; graph.player.trySubtitleOffset(ms) },
-                            toggle = key?.let {
-                                ToggleChoice(t("Apply to all channels"), applyAll) { on ->
-                                    applyAll = on
-                                    // On: the value shown now goes for every channel (this channel's own isn't thrown away).
-                                    if (on) {
-                                        val now = pending ?: effective
-                                        pending = null
-                                        save { s -> s.withSubtitleOffsets(now, s.channelSubtitleOffsets - it) }
-                                    }
-                                }
-                            },
-                            tag = "subtitle_sync_dialog",
-                            onDismiss = { done() },
                         )
                     }
                     PickerKind.SOURCES -> current?.let { ch ->
@@ -1190,7 +1124,7 @@ private fun formatSubtitleOffsetSeconds(absMs: Long): String {
  */
 internal fun optionOrder(order: List<String>, tag: String): Double {
     val recent = tag.removePrefix("option_recent_").toIntOrNull() // the earlier channels follow "Previous channel"
-    val after = if (recent != null) "option_previous" else mapOf("option_live" to "option_playpause", "option_from_start" to "option_playpause", "option_exit_fullscreen" to "option_guide")[tag]
+    val after = if (recent != null) "option_previous" else mapOf("option_live" to "option_playpause", "option_exit_fullscreen" to "option_guide")[tag]
     val i = order.indexOf(after ?: tag)
     return if (i < 0) Double.MAX_VALUE else i + if (after != null) 0.5 + (recent ?: 0) / 10.0 else 0.0
 }

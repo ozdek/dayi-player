@@ -95,7 +95,6 @@
 "Moving ↕": "Presúvanie ↕",
 "Option cards": "Karty možností",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK vyberie kartu; Hore/Dole ju posúva; Vľavo/Vpravo ju pošle na začiatok alebo koniec; ďalšie OK ju položí.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK zobrazí alebo skryje kartu v možnostiach na celej obrazovke (Dole / Menu).",
 "Show or hide cards": "Zobraziť alebo skryť karty",
 "Change the order": "Zmeniť poradie",
 "No channels here yet": "Zatiaľ tu nie sú žiadne kanály",
@@ -1574,5 +1573,14 @@
 "OK: full screen": "OK: Celá obrazovka",
 "A new one-page design, a page for every game, and faster loading.": "Nový vzhľad na jednej stránke, stránka pre každý zápas a rýchlejšie načítanie.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "V inom playliste iný názov? Prepojte kanál raz cez „Pridať kanál“ v Zdrojoch.",
-"Back from a game now returns to Sports, not to the channel list.": "Späť zo zápasu sa teraz vracia do Športu, nie na zoznam kanálov."
+"Back from a game now returns to Sports, not to the channel list.": "Späť zo zápasu sa teraz vracia do Športu, nie na zoznam kanálov.",
+"Audio & subtitles": "Zvuk a titulky",
+"Channel": "Kanál",
+"Picture": "Obraz",
+"Time": "Čas",
+"Go to": "Prejsť na",
+"%d min behind": "%d min pozadu",
+"Archive · %d min behind": "Archív · %d min pozadu",
+"Left and right change the delay, OK sets it back to 0.": "Vľavo a vpravo menia oneskorenie, OK ho vráti na 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK kartu zobrazí alebo skryje. Prvé karty sú v lište cez obraz (Dole / Menu), ostatné pod položkou Ďalšie."
 }
