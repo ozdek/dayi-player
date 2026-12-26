@@ -92,10 +92,9 @@ class LibraryTest {
         try {
             rule.waitForIdle()
             Remote.down()
-            rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("options_panel") && rule.onAllNodesWithTagExists("option_library") }
+            rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("options_panel") }
             rule.waitForIdle()
-            // Focus starts on Play/Pause, after it.
-            repeat(12) { if (runCatching { rule.onNodeWithTag("option_library").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+            rule.focusOption("option_library")
             rule.onNodeWithTag("option_library").assertIsFocused()
             Remote.ok()
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_screen") }

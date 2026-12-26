@@ -96,7 +96,6 @@
 "Moving ↕": "Siirretään ↕",
 "Option cards": "Valintakortit",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK valitsee kortin; Ylös/Alas siirtää sitä; Vasen/Oikea siirtää sen alkuun tai loppuun; OK uudelleen jättää sen paikalleen.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK näyttää tai piilottaa kortin koko näytön valinnoissa (Alas / Valikko).",
 "Show or hide cards": "Näytä tai piilota kortteja",
 "Change the order": "Muuta järjestystä",
 "No channels here yet": "Täällä ei ole vielä kanavia",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: Koko näyttö",
 "A new one-page design, a page for every game, and faster loading.": "Uusi yhden sivun ulkoasu, oma sivu joka ottelulle ja nopeampi lataus.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Eri nimi toisessa soittolistassa? Yhdistä kanava kerran: Lisää kanava kohdassa Lähteet.",
-"Back from a game now returns to Sports, not to the channel list.": "Takaisin ottelusta palaa nyt Urheiluun eikä kanavaluetteloon."
+"Back from a game now returns to Sports, not to the channel list.": "Takaisin ottelusta palaa nyt Urheiluun eikä kanavaluetteloon.",
+"Audio & subtitles": "Ääni ja tekstitys",
+"Channel": "Kanava",
+"Picture": "Kuva",
+"Time": "Aika",
+"Go to": "Siirry",
+"%d min behind": "%d min jäljessä",
+"Archive · %d min behind": "Arkisto · %d min jäljessä",
+"Left and right change the delay, OK sets it back to 0.": "Vasen ja oikea muuttavat viivettä, OK palauttaa sen nollaan.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK näyttää tai piilottaa kortin. Ensimmäiset kortit ovat kuvan päällä olevassa palkissa (Alas / Valikko), muut kohdassa Lisää."
 }

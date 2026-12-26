@@ -96,7 +96,6 @@
 "Moving ↕": "Pārvietošana ↕",
 "Option cards": "Opciju kartītes",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK izvēlas kartīti; Augšup/Lejup to pārvieto; Pa kreisi/Pa labi to nosūta uz sākumu vai beigām; vēlreiz OK to novieto.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK parāda vai paslēpj kartīti pilnekrāna opcijās (Lejup / Izvēlne).",
 "Show or hide cards": "Rādīt vai paslēpt kartītes",
 "Change the order": "Mainīt secību",
 "No channels here yet": "Šeit vēl nav kanālu",
@@ -1572,5 +1571,14 @@
 "OK: full screen": "OK: Pilnekrāns",
 "A new one-page design, a page for every game, and faster loading.": "Jauns vienas lapas dizains, lapa katrai spēlei un ātrāka ielāde.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Citā atskaņošanas sarakstā cits nosaukums? Sasaistiet kanālu vienreiz: Pievienot kanālu (Avoti).",
-"Back from a game now returns to Sports, not to the channel list.": "Atgriežoties no spēles, tagad nonākat sadaļā Sports, nevis kanālu sarakstā."
+"Back from a game now returns to Sports, not to the channel list.": "Atgriežoties no spēles, tagad nonākat sadaļā Sports, nevis kanālu sarakstā.",
+"Audio & subtitles": "Skaņa un subtitri",
+"Channel": "Kanāls",
+"Picture": "Attēls",
+"Time": "Laiks",
+"Go to": "Doties uz",
+"%d min behind": "%d min aizkavē",
+"Archive · %d min behind": "Arhīvs · %d min aizkavē",
+"Left and right change the delay, OK sets it back to 0.": "Pa kreisi un pa labi maina aizkavi, OK to atiestata uz 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK parāda vai paslēpj kartīti. Pirmās kartītes ir joslā virs attēla (Lejup / Izvēlne), pārējās zem “Vairāk”."
 }

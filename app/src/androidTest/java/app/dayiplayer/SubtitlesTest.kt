@@ -68,9 +68,9 @@ class SubtitlesTest {
         assertTrue("the test stream has no subtitles: ${texts.map { it.label }}", texts.isEmpty())
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        rule.onNodeWithTag("option_subtitles").activate()
+        rule.onNodeWithTag("option_sound").activate()
         rule.waitUntil(3_000) { rule.textExists("This channel sends no subtitles.") }
-        // The remote stays in the dialog: on its switch, not on the options card behind it.
-        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("picker_toggle").assertIsFocused() }.isSuccess }
+        // The remote stays in the panel, not on the options behind it.
+        rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("audio_for_all").assertIsFocused() }.isSuccess }
     }
 }

@@ -58,7 +58,7 @@ class Release087Test {
     private fun openChannelList() {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        repeat(30) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_panel") }
     }

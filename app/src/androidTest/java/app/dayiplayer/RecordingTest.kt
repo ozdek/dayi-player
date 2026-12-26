@@ -76,7 +76,7 @@ class RecordingTest {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_record").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption("option_record")
         Remote.ok()
 
         // The test channel is a 12-second clip: the recording finishes on its own.

@@ -188,8 +188,7 @@ class GuideTest {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("option_live") }
         rule.waitForIdle()
-        Remote.left(6)
-        repeat(12) { if (runCatching { rule.onNodeWithTag("option_live").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption("option_live")
         Remote.ok()
         rule.waitUntil(5_000) { graph.player.catchup.value == null && graph.player.engine.currentUrl == graph.player.current.value?.streamUrl }
     }

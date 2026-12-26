@@ -95,7 +95,6 @@
 "Moving ↕": "Spostamento ↕",
 "Option cards": "Schede delle opzioni",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK sceglie una scheda; Su/Giù la spostano; Sinistra/Destra la portano all'inizio o alla fine; di nuovo OK la lascia.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK mostra o nasconde una scheda nelle opzioni a schermo intero (Giù / Menu).",
 "Show or hide cards": "Mostra o nascondi schede",
 "Change the order": "Cambia l'ordine",
 "No channels here yet": "Ancora nessun canale qui",
@@ -1575,5 +1574,14 @@
 "OK: full screen": "OK: Schermo intero",
 "A new one-page design, a page for every game, and faster loading.": "Nuovo design in una sola pagina, una pagina per ogni partita e caricamento più veloce.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Un altro nome in un’altra playlist? Collega il canale una volta con «Aggiungi un canale» in Fonti.",
-"Back from a game now returns to Sports, not to the channel list.": "Tornando indietro da una partita ora si torna a Sport, non all'elenco dei canali."
+"Back from a game now returns to Sports, not to the channel list.": "Tornando indietro da una partita ora si torna a Sport, non all'elenco dei canali.",
+"Audio & subtitles": "Audio e sottotitoli",
+"Channel": "Canale",
+"Picture": "Immagine",
+"Time": "Tempo",
+"Go to": "Vai a",
+"%d min behind": "%d min indietro",
+"Archive · %d min behind": "Archivio · %d min indietro",
+"Left and right change the delay, OK sets it back to 0.": "Sinistra e destra cambiano il ritardo, OK lo riporta a 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK mostra o nasconde una scheda. Le prime sono nella barra sopra l'immagine (Giù / Menu), le altre in «Altro»."
 }

@@ -108,7 +108,7 @@ class Release089Test {
         launch(addM3u("/list.m3u", "Fixture"))
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        repeat(30) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_panel") && rule.onAllNodesWithTagExists("channel_programmes") }
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_programme_now") }
@@ -131,7 +131,7 @@ class Release089Test {
         launch(addM3u("/list.m3u", "Fixture"))
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        repeat(30) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_programme_now") }
         Remote.right()

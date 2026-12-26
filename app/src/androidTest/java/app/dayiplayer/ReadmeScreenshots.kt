@@ -117,7 +117,7 @@ class ReadmeScreenshots {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         shot("06-player-options")
 
-        repeat(4) { Remote.left() } // from Pause to the first card (one more would wrap to the last)
+        rule.focusOption("option_channels") // under More
         Remote.ok() // "Channels"
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_panel") }
         shot("07-channel-list")

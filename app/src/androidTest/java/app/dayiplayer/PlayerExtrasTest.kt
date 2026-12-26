@@ -79,7 +79,7 @@ class PlayerExtrasTest {
         Remote.ok() // options
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(30) { if (runCatching { rule.onNodeWithTag("option_channel").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption("option_channel")
         Remote.ok()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_sheet") }
         rule.waitForIdle()
@@ -156,7 +156,7 @@ class PlayerExtrasTest {
         Remote.ok() // options; "Channels" is the first tile
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_panel") }
         rule.waitForIdle()
@@ -176,7 +176,7 @@ class PlayerExtrasTest {
         Remote.ok()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         rule.waitForIdle()
-        repeat(20) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_panel") }
         rule.waitForIdle()

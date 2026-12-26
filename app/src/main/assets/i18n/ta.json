@@ -96,7 +96,6 @@
 "Moving ↕": "நகர்த்துகிறது ↕",
 "Option cards": "விருப்பக் கார்டுகள்",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK மூலம் கார்டைத் தேர்ந்தெடுக்கவும்; மேல்/கீழ் மூலம் நகர்த்தவும்; இடது/வலது மூலம் தொடக்கத்துக்கு அல்லது முடிவுக்கு அனுப்பவும்; மீண்டும் OK அழுத்தி வைக்கவும்.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK அழுத்தினால் முழுத்திரை விருப்பங்களில் (கீழ் / மெனு) கார்டு காட்டப்படும் அல்லது மறைக்கப்படும்.",
 "Show or hide cards": "கார்டுகளைக் காட்டு அல்லது மறை",
 "Change the order": "வரிசையை மாற்று",
 "No channels here yet": "இங்கு இன்னும் சேனல்கள் இல்லை",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: முழுத்திரை",
 "A new one-page design, a page for every game, and faster loading.": "ஒரே பக்கப் புதிய வடிவமைப்பு, ஒவ்வொரு போட்டிக்கும் ஒரு பக்கம், வேகமான ஏற்றம்.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "வேறு பட்டியலில் பெயர் வேறா? மூலங்களில் சேனலைச் சேர் மூலம் சேனலை ஒருமுறை இணைக்கவும்.",
-"Back from a game now returns to Sports, not to the channel list.": "போட்டியிலிருந்து பின்செல்லும்போது இப்போது சேனல் பட்டியலுக்கு அல்ல, விளையாட்டுப் பகுதிக்கே திரும்பும்."
+"Back from a game now returns to Sports, not to the channel list.": "போட்டியிலிருந்து பின்செல்லும்போது இப்போது சேனல் பட்டியலுக்கு அல்ல, விளையாட்டுப் பகுதிக்கே திரும்பும்.",
+"Audio & subtitles": "ஆடியோ மற்றும் வசனங்கள்",
+"Channel": "சேனல்",
+"Picture": "படம்",
+"Time": "நேரம்",
+"Go to": "செல்",
+"%d min behind": "%d நிமிடம் பின்னால்",
+"Archive · %d min behind": "காப்பகம் · %d நிமிடம் பின்னால்",
+"Left and right change the delay, OK sets it back to 0.": "இடது, வலது தாமதத்தை மாற்றும், OK அதை மீண்டும் 0 ஆக்கும்.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK ஒரு அட்டையைக் காட்டும் அல்லது மறைக்கும். முதல் அட்டைகள் படத்தின் மேலுள்ள பட்டையில் இருக்கும் (கீழ் / மெனு), மற்றவை “மேலும்” என்பதில்."
 }

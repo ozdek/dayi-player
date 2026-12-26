@@ -96,7 +96,6 @@
 "Moving ↕": "జరుపుతోంది ↕",
 "Option cards": "ఎంపిక కార్డ్‌లు",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OKతో కార్డ్‌ను ఎంచుకోండి; పైకి/కిందికి బటన్‌లతో జరపండి; ఎడమ/కుడితో ప్రారంభానికి లేదా చివరికి పంపండి; మళ్లీ OKతో ఉంచండి.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "OK నొక్కితే ఫుల్‌స్క్రీన్ ఎంపికలలో (కిందికి / మెనూ) కార్డ్ కనిపిస్తుంది లేదా దాగుతుంది.",
 "Show or hide cards": "కార్డ్‌లను చూపు లేదా దాచు",
 "Change the order": "క్రమాన్ని మార్చు",
 "No channels here yet": "ఇక్కడ ఇంకా ఛానెల్స్ లేవు",
@@ -1573,5 +1572,14 @@
 "OK: full screen": "OK: పూర్తి స్క్రీన్",
 "A new one-page design, a page for every game, and faster loading.": "ఒకే పేజీలో కొత్త డిజైన్, ప్రతి మ్యాచ్‌కు ఒక పేజీ, వేగవంతమైన లోడింగ్.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "మరో ప్లేలిస్ట్‌లో పేరు వేరా? మూలాలలో ఛానెల్‌ను జోడించు ద్వారా ఛానెల్‌ను ఒకసారి కలపండి.",
-"Back from a game now returns to Sports, not to the channel list.": "మ్యాచ్ నుండి వెనక్కి వెళ్తే ఇప్పుడు ఛానెల్ జాబితాకు కాకుండా క్రీడల విభాగానికి తిరిగి వస్తుంది."
+"Back from a game now returns to Sports, not to the channel list.": "మ్యాచ్ నుండి వెనక్కి వెళ్తే ఇప్పుడు ఛానెల్ జాబితాకు కాకుండా క్రీడల విభాగానికి తిరిగి వస్తుంది.",
+"Audio & subtitles": "ఆడియో మరియు సబ్‌టైటిల్స్",
+"Channel": "ఛానెల్",
+"Picture": "చిత్రం",
+"Time": "సమయం",
+"Go to": "ఇక్కడికి వెళ్లు",
+"%d min behind": "%d నిమిషాలు వెనుక",
+"Archive · %d min behind": "ఆర్కైవ్ · %d నిమిషాలు వెనుక",
+"Left and right change the delay, OK sets it back to 0.": "ఎడమ, కుడి ఆలస్యాన్ని మారుస్తాయి, OK దాన్ని మళ్లీ 0 చేస్తుంది.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK కార్డును చూపుతుంది లేదా దాచుతుంది. మొదటి కార్డులు చిత్రంపై ఉన్న పట్టీలో ఉంటాయి (కిందికి / మెనూ), మిగతావి “మరిన్ని”లో."
 }

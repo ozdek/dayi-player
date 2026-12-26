@@ -1,14 +1,12 @@
 package app.dayiplayer
 
 import androidx.compose.ui.test.click
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToKey
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -61,14 +59,14 @@ class PhoneRelease0927Test {
         val key = graph.player.current.value!!.let { "${it.playlistId}:${it.stableKey}" }
         rule.onRoot().performTouchInput { click(center) }
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("options_panel") }
-        rule.onNode(hasScrollToKeyAction() and hasAnyAncestor(hasTestTag("options_panel"))).performScrollToKey("option_subtitle_sync")
-        rule.onNodeWithTag("option_subtitle_sync").performClick()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("subtitle_sync_dialog_plus") }
-        repeat(3) { rule.onNodeWithTag("subtitle_sync_dialog_plus").performClick(); rule.waitForIdle() }
+        rule.onNodeWithTag("option_sound").performScrollTo().performClick()
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("subtitle_sync_plus") }
+        rule.onNodeWithTag("subtitle_sync_plus").performScrollTo()
+        repeat(3) { rule.onNodeWithTag("subtitle_sync_plus").performClick(); rule.waitForIdle() }
         rule.waitUntil(3_000) { graph.player.engine.subtitleOffsetMs == 300 }
         InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/dayiplayer-tv/subtitle_sync_phone.png").close()
         Thread.sleep(800)
-        assertEquals("not saved while the dialog is open", 0, runBlocking { graph.settings.settings.first() }.subtitleOffsetFor(key))
+        assertEquals("not saved while the panel is open", 0, runBlocking { graph.settings.settings.first() }.subtitleOffsetFor(key))
         InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4").close()
         rule.waitUntil(5_000) { runBlocking { graph.settings.settings.first() }.channelSubtitleOffsets[key] == 300 }
         assertEquals(300, graph.player.engine.subtitleOffsetMs)

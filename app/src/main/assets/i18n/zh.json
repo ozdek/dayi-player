@@ -96,7 +96,6 @@
 "Moving ↕": "正在移动 ↕",
 "Option cards": "选项卡片",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "按 OK 选中卡片；按上/下移动；按左/右移到开头或末尾；再按 OK 放下。",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "按 OK 显示或隐藏全屏选项（下 / 菜单）中的卡片。",
 "Show or hide cards": "显示或隐藏卡片",
 "Change the order": "更改顺序",
 "No channels here yet": "这里还没有频道",
@@ -1578,5 +1577,14 @@
 "OK: full screen": "OK: 全屏",
 "A new one-page design, a page for every game, and faster loading.": "全新单页设计、每场比赛都有独立页面，加载更快。",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "其他播放列表里名称不同？在“线路”中用“添加频道”关联一次即可。",
-"Back from a game now returns to Sports, not to the channel list.": "从比赛返回时，现在会回到体育页面，而不是频道列表。"
+"Back from a game now returns to Sports, not to the channel list.": "从比赛返回时，现在会回到体育页面，而不是频道列表。",
+"Audio & subtitles": "音轨与字幕",
+"Channel": "频道",
+"Picture": "画面",
+"Time": "时间",
+"Go to": "前往",
+"%d min behind": "落后 %d 分钟",
+"Archive · %d min behind": "回看 · 落后 %d 分钟",
+"Left and right change the delay, OK sets it back to 0.": "左右键调整延迟，OK 键恢复为 0。",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "OK 键显示或隐藏卡片。前几张卡片在画面上的操作栏中（下键 / 菜单键），其余在“更多”中。"
 }

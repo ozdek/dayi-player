@@ -96,7 +96,6 @@
 "Moving ↕": "Μετακίνηση ↕",
 "Option cards": "Κάρτες επιλογών",
 "OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "Το OK επιλέγει μια κάρτα. Πάνω/Κάτω: μετακίνηση. Αριστερά/Δεξιά: στην αρχή ή στο τέλος. Ξανά OK: απόθεση.",
-"OK shows or hides a card in the fullscreen options (Down / Menu).": "Το OK εμφανίζει ή αποκρύπτει μια κάρτα στις επιλογές πλήρους οθόνης (Κάτω / Μενού).",
 "Show or hide cards": "Εμφάνιση ή απόκρυψη καρτών",
 "Change the order": "Αλλαγή σειράς",
 "No channels here yet": "Δεν υπάρχουν ακόμη κανάλια εδώ",
@@ -1574,5 +1573,14 @@
 "OK: full screen": "OK: Πλήρης οθόνη",
 "A new one-page design, a page for every game, and faster loading.": "Νέα σχεδίαση σε μία σελίδα, σελίδα για κάθε αγώνα και ταχύτερη φόρτωση.",
 "Another name in another playlist? Link the channel once with Add a channel, in Sources.": "Άλλο όνομα σε άλλη λίστα; Συνδέστε το κανάλι μία φορά με «Προσθήκη καναλιού» στις Πηγές.",
-"Back from a game now returns to Sports, not to the channel list.": "Το «Πίσω» από έναν αγώνα επιστρέφει πλέον στα Αθλητικά και όχι στη λίστα καναλιών."
+"Back from a game now returns to Sports, not to the channel list.": "Το «Πίσω» από έναν αγώνα επιστρέφει πλέον στα Αθλητικά και όχι στη λίστα καναλιών.",
+"Audio & subtitles": "Ήχος και υπότιτλοι",
+"Channel": "Κανάλι",
+"Picture": "Εικόνα",
+"Time": "Χρόνος",
+"Go to": "Μετάβαση σε",
+"%d min behind": "%d λεπτά πίσω",
+"Archive · %d min behind": "Αρχείο · %d λεπτά πίσω",
+"Left and right change the delay, OK sets it back to 0.": "Αριστερά και δεξιά αλλάζουν την καθυστέρηση, το OK την επαναφέρει στο 0.",
+"OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More.": "Το OK εμφανίζει ή κρύβει μια κάρτα. Οι πρώτες κάρτες είναι στη γραμμή πάνω από την εικόνα (Κάτω / Μενού), οι υπόλοιπες στο «Περισσότερα»."
 }

@@ -62,6 +62,9 @@ object RemoteButtons {
     const val NEXT_PLAYLIST = "next_playlist"
     const val PREVIOUS_PLAYLIST = "previous_playlist"
 
+    /** The parts of the "Audio & subtitles" panel, each of which a button can open. */
+    private val SOUND_PARTS = mapOf("option_audio" to "Audio", "option_subtitles" to "Subtitles", "option_subtitle_sync" to "Subtitle sync", "option_audio_sync" to "Audio sync")
+
     /** The actions: a few of the player's own, then its option cards (by tag), which run exactly as the card does. */
     val ACTIONS: List<Pair<String, String>> = listOf(
         NOTHING to "Nothing", OPTIONS to "Player options", INFO to "Info bar", PROGRAMME_DETAILS to "Programme details", GROUPS to "Groups", LIBRARY to "Movies & Series", EXIT to "Exit Dayı Player",
@@ -71,7 +74,7 @@ object RemoteButtons {
             "option_channels", "option_guide", "option_archive", "option_from_start", "option_previous", "option_playpause", "option_audio", "option_subtitles", "option_subtitle_sync", "option_audio_sync",
             "option_display", "option_zoom", "option_quality", "option_stats", "option_sleep", "option_screen_off", "option_multiview", "option_record",
             "option_favorite", "option_pip", "option_external", "option_channel", "option_search", "option_assistant", "option_settings", "option_reload",
-        ).map { it to (OPTION_CARD_TITLES[it] ?: it) }
+        ).map { it to (OPTION_CARD_TITLES[it] ?: SOUND_PARTS[it] ?: it) }
 
     /** The English label of [action] (the caller translates it). */
     fun label(action: String?): String = ACTIONS.firstOrNull { it.first == action }?.second ?: "Default"

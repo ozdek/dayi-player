@@ -46,14 +46,14 @@ class Release088Test {
 
     private fun focusCard(tag: String) {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        repeat(30) { if (runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() } }
+        rule.focusOption(tag)
         rule.onNodeWithTag(tag).assertIsFocused()
     }
 
     private fun openChannelList() {
         Remote.down()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
-        repeat(30) { if (runCatching { rule.onNodeWithTag("option_channels").assertIsFocused() }.isFailure) { Remote.left(); rule.waitForIdle() } }
+        rule.focusOption("option_channels")
         Remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("channel_panel") }
         rule.waitForIdle()
