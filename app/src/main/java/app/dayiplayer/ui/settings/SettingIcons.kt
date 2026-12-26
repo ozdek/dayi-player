@@ -2,6 +2,7 @@ package app.dayiplayer.ui.settings
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ExitToApp
+import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.automirrored.rounded.Undo
@@ -93,6 +94,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.PrivacyTip
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Replay
@@ -254,6 +256,11 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_goal_alerts" to Icons.Rounded.NotificationsActive,
     "setting_goal_alert_test" to Icons.Rounded.NotificationsActive,
     "setting_sports_preview" to Icons.Rounded.SmartDisplay,
+    "setting_sports_mode" to Icons.Rounded.SportsSoccer,
+    "setting_sports_alerts_closed" to Icons.Rounded.NotificationsActive,
+    "setting_sports_record_teams" to Icons.Rounded.FiberManualRecord,
+    "setting_sports_countries" to Icons.Rounded.Public,
+    "setting_sports_playlist" to Icons.AutoMirrored.Rounded.PlaylistPlay,
     // Playback
     "setting_buffer" to Icons.Rounded.Speed,
     "setting_highest_quality" to Icons.Rounded.HighQuality,

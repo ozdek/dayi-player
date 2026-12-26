@@ -128,7 +128,7 @@ enum class LogoStyle(override val english: String) : Labelled { ROUNDED("Rounded
 val DEFAULT_OPTION_CARDS = listOf(
     "option_channels", "option_guide", "option_exit", "option_library", "option_series", "option_recordings", "option_archive", "option_playpause", "option_from_start", "option_reload", "option_previous", "option_audio", "option_speed", "option_subtitles", "option_display", "option_zoom",
     "option_quality", "option_audio_sync", "option_stats", "option_sleep", "option_screen_off", "option_record", "option_multiview", "option_favorite", "option_channel", "option_pip",
-    "option_external", "option_search", "option_assistant", "option_settings",
+    "option_external", "option_search", "option_assistant", "option_settings", "option_this_game",
 )
 
 /** How the TV guide marks programmes on air. */
@@ -229,6 +229,20 @@ data class SportsExtras(
     val preview: Boolean = false,
     /** The leagues in the viewer's order (live ones still come first); the rest after, as listed. */
     val leagueOrder: List<String> = emptyList(),
+    /** Choose a channel's remembered picks, each as [SportsPicks] keeps it. */
+    val picks: Set<String> = emptySet(),
+    /** Countries ("US", "GB") whose channels a game's list puts first; empty: none. */
+    val countries: Set<String> = emptySet(),
+    /** The playlist games are looked for in; null: the one in use. */
+    val playlistId: Long? = null,
+    /** Followed teams' games are recorded when a channel is found for them (off by default). */
+    val recordTeams: Boolean = false,
+    /** Dayı Player opens on Sports (off by default). */
+    val mode: Boolean = false,
+    /** Kick-offs, goals and results of followed teams as notifications while Dayı Player is closed (off by default). */
+    val alertsClosed: Boolean = false,
+    /** What those notifications last told, as [app.dayiplayer.core.sports.SportsAlerts] keeps it. */
+    val alertState: String = "",
 )
 
 /** What [AppSettings.pin] holds: its own class for the same limit as [MenuSections]. */
@@ -991,6 +1005,13 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SPORTS_LEAGUE_ORDER] = next.sports.leagueOrder.joinToString(",")
             p[SPORTS_LIVE_ONLY] = next.sportsLiveOnly
             p[GOAL_ALERTS] = next.goalAlerts
+            p[SPORTS_PICKS] = next.sports.picks
+            p[SPORTS_COUNTRIES] = next.sports.countries
+            p.setOrRemove(SPORTS_PLAYLIST, next.sports.playlistId)
+            p[SPORTS_RECORD_TEAMS] = next.sports.recordTeams
+            p[SPORTS_MODE] = next.sports.mode
+            p[SPORTS_ALERTS_CLOSED] = next.sports.alertsClosed
+            p[SPORTS_ALERT_STATE] = next.sports.alertState
             p[ACCENT] = next.accent.name
             p[THEME] = next.theme.name
             p[FONT_SIZE] = next.fontSize.name
@@ -1239,7 +1260,17 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsTeams = p[SPORTS_TEAMS] ?: emptySet(),
         sportsBestQuality = p[SPORTS_BEST_QUALITY] ?: true,
         sportsHideScores = enumOr(p[SPORTS_HIDE_SCORES], ScoreSpoilers.OFF),
-        sports = SportsExtras(p[SPORTS_PREVIEW] ?: false, p[SPORTS_LEAGUE_ORDER]?.split(',')?.filter { it.isNotBlank() } ?: emptyList()),
+        sports = SportsExtras(
+            preview = p[SPORTS_PREVIEW] ?: false,
+            leagueOrder = p[SPORTS_LEAGUE_ORDER]?.split(',')?.filter { it.isNotBlank() } ?: emptyList(),
+            picks = p[SPORTS_PICKS] ?: emptySet(),
+            countries = p[SPORTS_COUNTRIES] ?: emptySet(),
+            playlistId = p[SPORTS_PLAYLIST],
+            recordTeams = p[SPORTS_RECORD_TEAMS] ?: false,
+            mode = p[SPORTS_MODE] ?: false,
+            alertsClosed = p[SPORTS_ALERTS_CLOSED] ?: false,
+            alertState = p[SPORTS_ALERT_STATE] ?: "",
+        ),
         sportsLiveOnly = p[SPORTS_LIVE_ONLY] ?: false,
         goalAlerts = p[GOAL_ALERTS] ?: true,
         accent = enumOr(p[ACCENT], AccentColor.THEME),
@@ -1401,6 +1432,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         /** Settings this device keeps to itself: never in a backup or a synced setup. */
         fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version" ||
             key == "background_photo" || // names a file of this device
+            key == "sports_alert_state" || // what this device's sports notifications already told
             key == "ai_key" // the AI key costs money if it leaks
         /**
          * Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade
@@ -1413,6 +1445,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             "buffer_preset", "prefer_software_decoder", "prefer_software_audio", "player_engine", "tunneling", "match_refresh_rate",
             "video_texture_view", "compat_video", "audio_passthrough", "prefer_surround", "stereo_upmix", "stereo_upmix_mode",
             "rear_speaker_percent", "audio_offset_ms", "volume_boost_db", "night_mode", "font_size", "guide_font_size", "auto_start_on_boot",
+            // Notifications while closed are each device's own choice (a phone wants them, the TV it syncs with may not).
+            "sports_alerts_closed",
         )
         private val SKIPPED_UPDATE = stringPreferencesKey("skipped_update")
         private val SEEN_VERSION = stringPreferencesKey("seen_version")
@@ -1523,6 +1557,13 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SPORTS_LEAGUE_ORDER = stringPreferencesKey("sports_league_order")
         private val SPORTS_LIVE_ONLY = booleanPreferencesKey("sports_live_only")
         private val GOAL_ALERTS = booleanPreferencesKey("goal_alerts")
+        private val SPORTS_PICKS = stringSetPreferencesKey("sports_picks")
+        private val SPORTS_COUNTRIES = stringSetPreferencesKey("sports_countries")
+        private val SPORTS_PLAYLIST = longPreferencesKey("sports_playlist")
+        private val SPORTS_RECORD_TEAMS = booleanPreferencesKey("sports_record_teams")
+        private val SPORTS_MODE = booleanPreferencesKey("sports_mode")
+        private val SPORTS_ALERTS_CLOSED = booleanPreferencesKey("sports_alerts_closed")
+        private val SPORTS_ALERT_STATE = stringPreferencesKey("sports_alert_state")
         private val ACCENT = stringPreferencesKey("accent")
         private val BACKGROUND_KIND = stringPreferencesKey("background_kind")
         private val BACKGROUND_COLOUR = intPreferencesKey("background_colour")

@@ -89,6 +89,8 @@ class DayiPlayerActivity : ComponentActivity() {
         if (savedInstanceState == null && intent.flags and android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
             backupIn(intent)?.let { graph.restoreRequest.value = it }
             app.dayiplayer.data.backup.SyncCode.parse(intent.dataString)?.let { graph.pairRequest.value = it }
+            // A sports notification tapped: Sports opens on its game (AppRoot's start reads it).
+            intent?.getStringExtra(app.dayiplayer.data.SportsAlertWorker.EXTRA_GAME)?.let { app.dayiplayer.ui.search.SportsMode.pendingGame = it }
         }
         lifecycleScope.launch { lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { graph.deviceSync.watch() } }
         HomeChannels.start(this, graph)
@@ -102,6 +104,12 @@ class DayiPlayerActivity : ComponentActivity() {
         }
         lifecycleScope.launch(Dispatchers.IO) {
             graph.settings.settings.first().let { SyncScheduler.schedulePeriodic(this@DayiPlayerActivity, it.updateIntervalHours, it.playlistUpdate.hours) }
+        }
+        // Settings → Sports → Sports alerts when Dayı Player is closed: the 15-minute look runs while it, the scores and a followed
+        // team are on, and stops when any of them goes (also after a restore, a synced setup or an update).
+        lifecycleScope.launch(Dispatchers.IO) {
+            graph.settings.settings.map(app.dayiplayer.data.SportsAlertWorker::wanted).distinctUntilChanged()
+                .collect { app.dayiplayer.data.SportsAlertWorker.schedule(this@DayiPlayerActivity, it) }
         }
         // Sleep timer fired: playback has stopped; leave the app so the TV can go to sleep.
         lifecycleScope.launch {
@@ -189,6 +197,10 @@ class DayiPlayerActivity : ComponentActivity() {
         HomeChannels.parseTitle(intent.dataString)?.let { graph.openTitle.value = it }
         app.dayiplayer.data.backup.SyncCode.parse(intent.dataString)?.let { graph.pairRequest.value = it }
         backupIn(intent)?.let { graph.restoreRequest.value = it }
+        intent.getStringExtra(app.dayiplayer.data.SportsAlertWorker.EXTRA_GAME)?.let {
+            app.dayiplayer.ui.search.SportsMode.pendingGame = it
+            graph.openScreen.tryEmit(app.dayiplayer.ui.Screen.Sports)
+        }
     }
 
     /** "Keep playing in the background" took over when Dayi Player left the screen (see [onPause]). */

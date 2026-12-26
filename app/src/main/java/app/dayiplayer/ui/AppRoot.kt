@@ -109,7 +109,12 @@ fun AppRoot() {
         if (settings.activePlaylistId != active.id) graph.settings.update { it.copy(activePlaylistId = active.id) }
         nav.replaceAll(Screen.Player)
         // TV: start on the guide (Back goes fullscreen). Phones open on their Live screen (video and list).
-        if (!opening && !settings.startFullscreen && settings.guideScreen && !phoneLayout) nav.push(Screen.Guide)
+        // Settings → Sports → Open Dayı Player in Sports Mode: Sports is the home (Back from it leaves for the usual start).
+        val sportsMode = !opening && settings.sports.mode && settings.showSports
+        if (!opening && !sportsMode && !settings.startFullscreen && settings.guideScreen && !phoneLayout) nav.push(Screen.Guide)
+        app.dayiplayer.ui.search.SportsMode.on = sportsMode
+        // A sports notification tapped: Sports, on its game (over the usual start screen).
+        if (sportsMode || (!opening && app.dayiplayer.ui.search.SportsMode.pendingGame != null)) nav.push(Screen.Sports)
         // Phones and tablets: "Show the TV guide" off starts the Live screen on the channels (not the guide
         // it remembered), and "Open last channel fullscreen on start" really turns to fullscreen.
         if (!opening && phoneLayout) {
@@ -117,7 +122,7 @@ fun AppRoot() {
             if (settings.startFullscreen && !(settings.startOnHome && settings.showHome)) (context as? android.app.Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
         }
         // Over the guide or the player: Back goes there.
-        if (!opening && settings.startOnHome && settings.showHome) nav.push(Screen.Home)
+        if (!opening && !sportsMode && app.dayiplayer.ui.search.SportsMode.pendingGame == null && settings.startOnHome && settings.showHome) nav.push(Screen.Home)
         if (graph.playlists.needsStartSync(settings.playlistUpdate, settings.updateOnStart)) {
             // A playlist that never loaded goes now; a routine refresh waits until the viewer has settled in.
             SyncScheduler.syncNow(context, atStart = true, delaySec = if (playlists.any { it.lastSyncAt == null }) 0 else 45)
@@ -211,6 +216,9 @@ fun AppRoot() {
     }
     LaunchedEffect(Unit) {
         graph.longBack.collect { if (nav.current != Screen.Player && nav.current !is Screen.Welcome && nav.current != Screen.NoPlaylist && nav.current !is Screen.AddPlaylist) nav.replaceAll(Screen.Player) }
+    }
+    LaunchedEffect(Unit) {
+        graph.openScreen.collect { screen -> if (nav.current != screen) nav.push(screen) }
     }
 
     val videoLayout = remember { app.dayiplayer.ui.player.VideoLayout() }
@@ -357,6 +365,7 @@ fun AppRoot() {
                     Screen.Assistant -> app.dayiplayer.ui.assistant.AssistantScreen()
                     Screen.Sports -> SearchScreen(sports = true)
                     Screen.Radar -> SearchScreen(radar = true)
+                    Screen.MyTeams -> app.dayiplayer.ui.search.MyTeamsScreen()
                     Screen.Radio -> app.dayiplayer.ui.radio.RadioScreen()
                     is Screen.ManageChannels -> app.dayiplayer.ui.organise.ManageChannelsScreen(screen.playlistId, screen.category, screen.reorder)
                     is Screen.ManageGroups -> app.dayiplayer.ui.organise.ManageGroupsScreen(screen.playlistId)
@@ -399,6 +408,7 @@ fun AppRoot() {
                 val job = graph.appScope.launch {
                     while (true) {
                         runCatching { app.dayiplayer.data.record.SeriesRecordings.bookDue(context) }
+                        runCatching { app.dayiplayer.data.record.SportsRecordings.bookDue(context) }
                         kotlinx.coroutines.delay(3_600_000L)
                     }
                 }
@@ -463,7 +473,11 @@ fun AppRoot() {
                 reminderDue != null -> reminderDue?.let { r ->
                     app.dayiplayer.ui.components.ReminderPrompt(r, onWatch = {
                         graph.reminderDue.value = null
-                        graph.openChannel.value = r.playlistId to r.stableKey // plays it fullscreen (locked channels ask for the PIN)
+                        // A game: the best channel found for it now (the viewer's pick first), else the one it was set on.
+                        graph.appScope.launch {
+                            val best = r.game?.let { runCatching { graph.scores.bestChannel(appSettings.activePlaylistId, it) }.getOrNull() }
+                            graph.openChannel.value = best?.let { it.playlistId to it.stableKey } ?: (r.playlistId to r.stableKey) // plays it fullscreen (locked channels ask for the PIN)
+                        }
                     }, onDismiss = { graph.reminderDue.value = null }, autoSwitch = appSettings.reminderAutoSwitch)
                 }
             }

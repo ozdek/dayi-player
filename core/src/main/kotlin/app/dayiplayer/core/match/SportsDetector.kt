@@ -22,11 +22,13 @@ object SportsDetector {
     private val LEAGUES = words(
         "nfl", "nba", "nhl", "mlb", "ufc", "f1", "formula 1", "motogp", "darts", "premier league", "laliga", "la liga",
         "serie a", "bundesliga", "ligue 1", "champions league", "ipl",
+        // GitHub #205 (Romerski): European basketball, which ESPN's scoreboards don't have, from the guide alone.
+        "euroleague", "euroliga", "eurocup", "liga endesa", "acb",
     )
     private val FILMS = words("film", "films", "movie", "movies", "cinema", "serie", "series")
     private val SERIE_A = fold("serie a")
     // "Sky Sports", "BT Sport", "TNT Sports", "Fox Sports"… are found by "sport(s)".
-    private val SPORTS_CHANNELS = words("sport", "sports", "espn", "bein", "dazn", "eurosport", "tsn", "supersport")
+    private val SPORTS_CHANNELS = words("sport", "sports", "deportes", "espn", "bein", "dazn", "eurosport", "tsn", "supersport")
     private val FILLERS = words("no event", "no events", "off air", "tba", "to be announced", "check back", "coming up")
 
     private val VERSUS = Regex("""\S\s+(?:vs?\.?|@|at|x)\s+\S""", RegexOption.IGNORE_CASE)

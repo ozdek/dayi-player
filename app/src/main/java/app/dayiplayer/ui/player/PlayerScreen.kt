@@ -229,6 +229,10 @@ fun PlayerScreen() {
 
     val libraryCount by remember(playlist?.id) { graph.library.shownCount(playlist?.id) }.collectAsStateWithLifecycle(0)
     val libraryKinds by remember(playlist?.id) { graph.library.shownKinds(playlist?.id) }.collectAsStateWithLifecycle(app.dayiplayer.data.LibraryKinds())
+    // A game on the playing channel: the options show "This game" with its other channels (looked up while they're open).
+    val game by produceState<ThisGame?>(null, current?.stableKey, overlay == Overlay.Options) {
+        if (overlay == Overlay.Options) value = current?.let { c -> runCatching { thisGame(graph, c) }.getOrNull() }
+    }
     val hasRecordings by remember { graph.db.recordings().observeAll() }.collectAsStateWithLifecycle(emptyList())
     val kidsOn by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
 
@@ -316,6 +320,7 @@ fun PlayerScreen() {
                 "option_quality", t("Quality"),
                 if (playback.videoHeight > 0) "${playback.videoWidth} × ${playback.videoHeight}" else t("Automatic"),
             ) { pick("option_quality", PickerKind.QUALITY) },
+            game?.takeIf { catchup == null }?.let { g -> OptionItem("option_this_game", t("This game"), g.title) { pick("option_this_game", PickerKind.THIS_GAME) } },
             if (catchup == null && (settings.repeatsAsSources || settings.mergeQualities || playlists.count { it.enabled } > 1)) OptionItem("option_sources", t("Sources"), sourceCount.takeIf { it > 1 }?.let { tf("Link %d / %d", vm.currentLine(), it) } ?: tf("Link %d", vm.currentLine())) {
                 pick("option_sources", PickerKind.SOURCES)
             } else null,
@@ -575,6 +580,8 @@ fun PlayerScreen() {
             !inFullscreen -> vm.close()
             overlay == Overlay.Banner -> vm.close()
             phoneFullscreen -> leaveFullscreen()
+            // Sports Mode: Sports is the home Back returns to.
+            app.dayiplayer.ui.search.SportsMode.on -> nav.push(Screen.Sports)
             else -> { app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = false; nav.push(Screen.Guide) }
         }
     }
@@ -964,6 +971,18 @@ fun PlayerScreen() {
                         choices = app.dayiplayer.ui.library.SPEEDS.map { v -> Choice(app.dayiplayer.ui.library.speedLabel(v), v == engine.speed) { engine.setSpeed(v); done() } },
                         tag = "speed_dialog", onDismiss = { done() },
                     )
+                    PickerKind.THIS_GAME -> {
+                        val ch = current
+                        val game = produceState<ThisGame?>(null, o) { value = ch?.let { runCatching { thisGame(graph, it) }.getOrNull() } ?: ThisGame("", emptyList()) }
+                        game.value?.let { g ->
+                            ChoiceDialog(
+                                title = g.title.ifEmpty { t("This game") },
+                                choices = g.channels.map { (c, why) -> Choice(c.name, c.stableKey == ch?.stableKey, detail = why) { if (c.stableKey != ch?.stableKey) vm.tune(c); done() } },
+                                empty = t("No other channel shows this game."),
+                                tag = "this_game_dialog", onDismiss = { done() },
+                            )
+                        }
+                    }
                     PickerKind.SLEEP -> ChoiceDialog(
                         title = t("Sleep timer"),
                         choices = listOf(Choice(t("Off"), sleepMinutes == null) { graph.player.setSleepTimer(null); done() }) +

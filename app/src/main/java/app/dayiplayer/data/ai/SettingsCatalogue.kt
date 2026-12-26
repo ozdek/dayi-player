@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 219 rows, 143 of them it can change. */
+/** Every Settings row the assistant knows: 224 rows, 145 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -83,6 +83,11 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_sports_hide_scores", "Hide scores", "Sports", null, "Spoiler-free: scores stay hidden until you ask. OK on a finished game, or hold OK on any game, shows its score.", Change.Choice(choices(ScoreSpoilers.entries), { it.sportsHideScores.name }, { s, v -> s.copy(sportsHideScores = ScoreSpoilers.valueOf(v)) })),
     SettingInfo("setting_goal_alerts", "Goal alerts for my teams", "Sports", null, "While Dayı Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen.", Change.Switch({ it.goalAlerts }, { s, v -> s.copy(goalAlerts = v) })),
     SettingInfo("setting_sports_preview", "Preview a game while choosing", "Sports", null, "Resting on a live game for a moment plays its channel beside the scores.", Change.Switch({ it.sports.preview }, { s, v -> s.copy(sports = s.sports.copy(preview = v)) })),
+    SettingInfo("setting_sports_mode", "Open Dayı Player in Sports Mode", "Sports", null, "Dayı Player starts on Sports: your leagues and teams on the left, the day's games, and the game you pick playing beside them. Live TV is one step away.", Change.Switch({ it.sports.mode }, { s, v -> s.copy(sports = s.sports.copy(mode = v)) })),
+    SettingInfo("setting_sports_alerts_closed", "Sports alerts when Dayı Player is closed", "Sports", null, "Kick-offs, goals and final scores of the teams you follow, as notifications. Android lets Dayı Player look only every 15 minutes, so an alert can come up to 15 minutes late; each look uses a little battery and data."),
+    SettingInfo("setting_sports_record_teams", "Record my teams' games", "Sports", null, "A game of a team you follow is recorded from kick-off when one of your channels shows it.", Change.Switch({ it.sports.recordTeams }, { s, v -> s.copy(sports = s.sports.copy(recordTeams = v)) })),
+    SettingInfo("setting_sports_countries", "Countries first", "Sports", "Channels for games", "A game's channels from these countries come first, as their names or groups say (US |, UK:, CA)."),
+    SettingInfo("setting_sports_playlist", "Look for games in", "Sports", "Channels for games", null),
     SettingInfo("setting_league_order", "Order of the leagues", "Sports", "Leagues", "Leagues with a game on now still come first."),
     SettingInfo("setting_find_team", "Find a team", "Sports", "Teams you follow", "Search by name or browse a league, to follow a team or stop."),
     SettingInfo("setting_highest_quality", "Always highest quality", "Player", null, "Off: automatic — the quality follows your connection.", Change.Switch({ it.highestQuality }, { s, v -> s.copy(highestQuality = v) })),

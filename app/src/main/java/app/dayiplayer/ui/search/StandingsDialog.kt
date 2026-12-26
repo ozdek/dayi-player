@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.dayiplayer.core.sports.League
 import app.dayiplayer.core.sports.Leagues
+import app.dayiplayer.data.FollowedTeam
 import app.dayiplayer.data.SportsScores
 import app.dayiplayer.data.Standings
 import app.dayiplayer.ui.LocalGraph
@@ -47,11 +49,14 @@ import app.dayiplayer.ui.library.Chip
 import app.dayiplayer.ui.organise.DialogFrame
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
+import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import kotlinx.coroutines.launch
 
 /**
  * The tables of [leagues] (Sports → Standings), one at a time, [start]'s first; the followed teams stand out. With
- * [spoilers] (scores are hidden) the table is shown only when asked for, as it tells the results.
+ * [spoilers] (scores are hidden) the table is shown only when asked for, as it tells the results. OK on a team follows it
+ * or stops.
  */
 @Composable
 internal fun StandingsDialog(leagues: List<League>, start: String?, followed: Set<Pair<String, String>>, spoilers: Boolean, onClose: () -> Unit) {
@@ -59,6 +64,8 @@ internal fun StandingsDialog(leagues: List<League>, start: String?, followed: Se
     var picked by remember { mutableStateOf(leagues.firstOrNull { it.id == start } ?: leagues.first()) }
     var shown by remember { mutableStateOf(!spoilers) }
     var attempt by remember { mutableStateOf(0) }
+    var said by remember(picked.id) { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
     // null: loading; a failed Result's value is null too, told apart by [Loaded].
     val loaded by produceState<Loaded?>(null, picked.id, shown, attempt) {
         value = null
@@ -89,7 +96,13 @@ internal fun StandingsDialog(leagues: List<League>, start: String?, followed: Se
                 ActionButton(t("Try again"), { attempt++ }, tag = "standings_retry")
             }
             table.groups.isEmpty() -> Text(t("This competition has no table right now."), modifier = Modifier.testTag("standings_empty"), style = note)
-            else -> StandingsTable(table, Leagues.family(picked.id), followed)
+            else -> {
+                Text(said ?: t("OK on a team follows it, or stops."), modifier = Modifier.testTag("standings_note"), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (said == null) Tokens.TextSecondary else Tokens.Cyan, fontSize = Tokens.CaptionSize))
+                StandingsTable(table, Leagues.family(picked.id), followed) { row ->
+                    val team = FollowedTeam(picked.id, row.teamId, row.team)
+                    scope.launch { said = if (graph.scores.toggleFollow(team)) tf("Following %s", row.team) else tf("No longer following %s", row.team) }
+                }
+            }
         }
     }
 }
@@ -98,7 +111,7 @@ private class Loaded(val table: Standings?)
 
 /** The rows take the focus, so a remote scrolls them. A narrow screen (a phone) keeps fewer columns. */
 @Composable
-private fun StandingsTable(table: Standings, family: String, followed: Set<Pair<String, String>>) {
+private fun StandingsTable(table: Standings, family: String, followed: Set<Pair<String, String>>, onTeam: (Standings.Row) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val narrow = maxWidth < 520.dp
         // A heading per group (only when there are several), a line naming the columns, then the teams.
@@ -113,7 +126,7 @@ private fun StandingsTable(table: Standings, family: String, followed: Set<Pair<
         LazyColumn(Modifier.heightIn(max = 400.dp).testTag("standings_table"), verticalArrangement = Arrangement.spacedBy(2.dp), contentPadding = ListFocusRoom) {
             itemsIndexed(lines) { i, (group, row) ->
                 val mine = row != null && (family to row.teamId) in followed
-                FocusSurface(onClick = {}, modifier = Modifier.fillMaxWidth().testTag("standings_row_$i"), shape = Tokens.SmallShape, scale = 1.0f) {
+                FocusSurface(onClick = { row?.let(onTeam) }, modifier = Modifier.fillMaxWidth().testTag("standings_row_$i"), shape = Tokens.SmallShape, scale = 1.0f) {
                     androidx.compose.foundation.layout.Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (row == null && table.groups.size > 1) Text(group.name, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
                         val color = if (row == null) Tokens.TextSecondary else if (mine) Tokens.Cyan else Tokens.Text

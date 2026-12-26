@@ -67,4 +67,11 @@ class SportsDetectorTest {
         assertFalse("a live game", SportsDetector.isReplay("Arsenal v Chelsea", "Live"))
         assertFalse("a word inside another word doesn't count", SportsDetector.isReplay("Repeaters FC v United", null))
     }
+
+    /** EuroLeague and Liga ACB games in a Spanish guide, on Movistar's and DAZN's channels. */
+    @Test
+    fun europeanBasketballInTheGuide() {
+        assertTrue(sport("Euroliga: Real Madrid - Barcelona", channel = "Movistar Liga de Campeones", group = "ES | DEPORTES"))
+        assertTrue(sport("Liga Endesa: Unicaja - Valencia Basket", channel = "DAZN 1"))
+    }
 }
