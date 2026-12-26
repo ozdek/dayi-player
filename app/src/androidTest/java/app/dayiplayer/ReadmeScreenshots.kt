@@ -10,6 +10,7 @@ import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
@@ -242,6 +243,7 @@ class ReadmeScreenshots {
         rule.onNodeWithTag("schedule_game_9001").requestFocusOnNode()
         // The test's clock stands still while the thread sleeps: move it on, so the "Following" note leaves and the page scrolls to the game.
         rule.mainClock.advanceTimeBy(4_000)
+        rule.onNodeWithTag("sports_games").performScrollToIndex(0) // the followed game moved up, into My teams
         rule.waitForIdle()
         shot("18-sports")
 
