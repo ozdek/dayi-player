@@ -1554,5 +1554,8 @@
 "Match a film or series by hand": "Зіставте фільм або серіал вручну",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Натисніть «Зіставити» на його сторінці, якщо Trakt чи Simkl не знаходять перекладену назву.",
 "Name your devices": "Назвіть свої пристрої",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Налаштування → Синхронізація: натисніть OK на пристрої, щоб назвати його, і перегляньте версію застосунку."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Налаштування → Синхронізація: натисніть OK на пристрої, щоб назвати його, і перегляньте версію застосунку.",
+"Looking for your channels…": "Шукаємо ваші канали…",
+"%s: next %s, %s": "%s: далі %s, %s",
+"%s: nothing in these days": "%s: у ці дні нічого немає"
 }

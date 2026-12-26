@@ -1553,5 +1553,8 @@
 "Match a film or series by hand": "হাতে করে সিনেমা বা সিরিজ মেলান",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "অনূদিত নাম Trakt বা Simkl খুঁজে না পেলে তার পাতায় “মেলান” চাপুন।",
 "Name your devices": "আপনার ডিভাইসের নাম দিন",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "সেটিংস → সিঙ্ক: নাম দিতে কোনো ডিভাইসে OK চাপুন, আর তার অ্যাপ সংস্করণ দেখুন।"
+"Settings → Sync: press OK on a device to name it, and see its app version.": "সেটিংস → সিঙ্ক: নাম দিতে কোনো ডিভাইসে OK চাপুন, আর তার অ্যাপ সংস্করণ দেখুন।",
+"Looking for your channels…": "আপনার চ্যানেল খোঁজা হচ্ছে…",
+"%s: next %s, %s": "%s: পরবর্তী %s, %s",
+"%s: nothing in these days": "%s: এই দিনগুলোতে কিছু নেই"
 }

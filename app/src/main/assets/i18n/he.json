@@ -1554,5 +1554,8 @@
 "Match a film or series by hand": "התאמה ידנית של סרט או סדרה",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "כש-Trakt או Simkl לא מוצאים שם מתורגם, לחצו על „התאמה” בדף שלו.",
 "Name your devices": "תנו שמות למכשירים",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "הגדרות → סנכרון: לחצו OK על מכשיר כדי לתת לו שם, וראו את גרסת האפליקציה שלו."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "הגדרות → סנכרון: לחצו OK על מכשיר כדי לתת לו שם, וראו את גרסת האפליקציה שלו.",
+"Looking for your channels…": "מחפש את הערוצים שלך…",
+"%s: next %s, %s": "%s: הבא %s, %s",
+"%s: nothing in these days": "%s: אין כלום בימים אלה"
 }

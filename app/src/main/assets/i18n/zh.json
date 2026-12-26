@@ -1558,5 +1558,8 @@
 "Match a film or series by hand": "手动匹配电影或剧集",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "当 Trakt 或 Simkl 找不到译名时，在其页面上按“匹配”。",
 "Name your devices": "给设备命名",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "设置 → 同步：在设备上按 OK 为它命名，并查看其应用版本。"
+"Settings → Sync: press OK on a device to name it, and see its app version.": "设置 → 同步：在设备上按 OK 为它命名，并查看其应用版本。",
+"Looking for your channels…": "正在查找你的频道…",
+"%s: next %s, %s": "%s：下一场 %s，%s",
+"%s: nothing in these days": "%s：这几天没有赛事"
 }

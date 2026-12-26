@@ -1553,5 +1553,8 @@
 "Match a film or series by hand": "సినిమా లేదా సిరీస్‌ను మీరే జత చేయండి",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "అనువదించిన పేరు Trakt లేదా Simklకు దొరకనప్పుడు దాని పేజీలో “జత చేయి” నొక్కండి.",
 "Name your devices": "మీ పరికరాలకు పేరు పెట్టండి",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "సెట్టింగ్‌లు → సింక్: పేరు పెట్టడానికి పరికరంపై OK నొక్కండి, దాని యాప్ వెర్షన్ చూడండి."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "సెట్టింగ్‌లు → సింక్: పేరు పెట్టడానికి పరికరంపై OK నొక్కండి, దాని యాప్ వెర్షన్ చూడండి.",
+"Looking for your channels…": "మీ ఛానెల్‌ల కోసం వెతుకుతోంది…",
+"%s: next %s, %s": "%s: తదుపరి %s, %s",
+"%s: nothing in these days": "%s: ఈ రోజుల్లో ఏమీ లేదు"
 }

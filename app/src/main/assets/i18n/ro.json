@@ -1548,5 +1548,8 @@
 "Match a film or series by hand": "Asociază manual un film sau un serial",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Apasă „Asociază” pe pagina lui când Trakt sau Simkl nu găsesc un nume tradus.",
 "Name your devices": "Dă nume dispozitivelor",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Setări → Sincronizare: apasă OK pe un dispozitiv ca să-i dai un nume și vezi versiunea aplicației."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Setări → Sincronizare: apasă OK pe un dispozitiv ca să-i dai un nume și vezi versiunea aplicației.",
+"Looking for your channels…": "Se caută canalele tale…",
+"%s: next %s, %s": "%s: urmează %s, %s",
+"%s: nothing in these days": "%s: nimic în aceste zile"
 }

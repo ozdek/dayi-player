@@ -1644,5 +1644,8 @@
 "Match a film or series by hand": "Filmi veya diziyi elle eşleştir",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Trakt ya da Simkl çevrilmiş bir adı bulamazsa sayfasında Eşleştir'e bas.",
 "Name your devices": "Cihazlarına ad ver",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Ayarlar → Eşitleme: ad vermek için cihazda OK'e bas; uygulama sürümünü de gör."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Ayarlar → Eşitleme: ad vermek için cihazda OK'e bas; uygulama sürümünü de gör.",
+"Looking for your channels…": "Kanalların aranıyor…",
+"%s: next %s, %s": "%s: sıradaki %s, %s",
+"%s: nothing in these days": "%s: bu günlerde bir şey yok"
 }

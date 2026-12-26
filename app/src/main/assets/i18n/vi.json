@@ -1554,5 +1554,8 @@
 "Match a film or series by hand": "Tự ghép phim hoặc phim bộ",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Nhấn “Ghép” trên trang của phim khi Trakt hoặc Simkl không tìm thấy tên đã dịch.",
 "Name your devices": "Đặt tên cho thiết bị",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Cài đặt → Đồng bộ: nhấn OK trên một thiết bị để đặt tên và xem phiên bản ứng dụng."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Cài đặt → Đồng bộ: nhấn OK trên một thiết bị để đặt tên và xem phiên bản ứng dụng.",
+"Looking for your channels…": "Đang tìm kênh của bạn…",
+"%s: next %s, %s": "%s: tiếp theo %s, %s",
+"%s: nothing in these days": "%s: không có gì trong những ngày này"
 }

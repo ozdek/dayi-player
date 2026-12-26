@@ -1561,5 +1561,8 @@
 "Match a film or series by hand": "مطابقة فيلم أو مسلسل يدويًا",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "اضغط «مطابقة» في صفحته عندما لا يعثر Trakt أو Simkl على اسم مترجم.",
 "Name your devices": "سمِّ أجهزتك",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "الإعدادات → المزامنة: اضغط OK على جهاز لتسميته، واطّلع على إصدار التطبيق فيه."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "الإعدادات → المزامنة: اضغط OK على جهاز لتسميته، واطّلع على إصدار التطبيق فيه.",
+"Looking for your channels…": "جارٍ البحث عن قنواتك…",
+"%s: next %s, %s": "%s: التالي %s، %s",
+"%s: nothing in these days": "%s: لا شيء في هذه الأيام"
 }

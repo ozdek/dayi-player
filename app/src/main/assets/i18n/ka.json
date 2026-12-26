@@ -1554,5 +1554,8 @@
 "Match a film or series by hand": "ფილმის ან სერიალის ხელით დაკავშირება",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "როცა Trakt ან Simkl ნათარგმნ სახელს ვერ პოულობს, მის გვერდზე დააჭირეთ „დაკავშირებას“.",
 "Name your devices": "დაარქვით სახელი მოწყობილობებს",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "პარამეტრები → სინქრონიზაცია: სახელის დასარქმევად დააჭირეთ OK-ს მოწყობილობაზე და ნახეთ აპის ვერსია."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "პარამეტრები → სინქრონიზაცია: სახელის დასარქმევად დააჭირეთ OK-ს მოწყობილობაზე და ნახეთ აპის ვერსია.",
+"Looking for your channels…": "თქვენი არხების ძიება…",
+"%s: next %s, %s": "%s: შემდეგი %s, %s",
+"%s: nothing in these days": "%s: ამ დღეებში არაფერია"
 }

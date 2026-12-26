@@ -1553,5 +1553,8 @@
 "Match a film or series by hand": "Ročno povežite film ali serijo",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Ko Trakt ali Simkl ne najdeta prevedenega imena, na njegovi strani pritisnite »Poveži«.",
 "Name your devices": "Poimenujte svoje naprave",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavitve → Sinhronizacija: pritisnite OK na napravi, da jo poimenujete, in preverite različico aplikacije."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavitve → Sinhronizacija: pritisnite OK na napravi, da jo poimenujete, in preverite različico aplikacije.",
+"Looking for your channels…": "Iskanje vaših kanalov…",
+"%s: next %s, %s": "%s: naslednje %s, %s",
+"%s: nothing in these days": "%s: v teh dneh ni ničesar"
 }

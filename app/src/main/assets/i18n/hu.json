@@ -1554,5 +1554,8 @@
 "Match a film or series by hand": "Film vagy sorozat kézi párosítása",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Ha a Trakt vagy a Simkl nem talál egy lefordított címet, nyomja meg az oldalán a „Párosítás” gombot.",
 "Name your devices": "Nevezze el eszközeit",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Beállítások → Szinkronizálás: nyomjon OK-t egy eszközön az elnevezéséhez, és lássa az alkalmazás verzióját."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Beállítások → Szinkronizálás: nyomjon OK-t egy eszközön az elnevezéséhez, és lássa az alkalmazás verzióját.",
+"Looking for your channels…": "Csatornák keresése…",
+"%s: next %s, %s": "%s: következő %s, %s",
+"%s: nothing in these days": "%s: ezeken a napokon semmi"
 }

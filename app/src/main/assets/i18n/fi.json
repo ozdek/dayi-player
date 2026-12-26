@@ -1553,5 +1553,8 @@
 "Match a film or series by hand": "Yhdistä elokuva tai sarja käsin",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Paina sen sivulla ”Yhdistä”, kun Trakt tai Simkl ei löydä käännettyä nimeä.",
 "Name your devices": "Nimeä laitteesi",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Asetukset → Synkronointi: nimeä laite painamalla OK sen kohdalla ja näe sen sovellusversio."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Asetukset → Synkronointi: nimeä laite painamalla OK sen kohdalla ja näe sen sovellusversio.",
+"Looking for your channels…": "Etsitään kanaviasi…",
+"%s: next %s, %s": "%s: seuraavaksi %s, %s",
+"%s: nothing in these days": "%s: ei mitään näinä päivinä"
 }

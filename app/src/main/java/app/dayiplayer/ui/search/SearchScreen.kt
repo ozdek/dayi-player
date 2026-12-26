@@ -416,7 +416,8 @@ fun SearchScreen(sports: Boolean = false, radar: Boolean = false) {
     // distance alone, Right from the column found the preview on top instead of the games, and Left led back.
     val preview = remember { FocusRequester() }
     fun Modifier.sportsSide() = focusProperties {
-        onExit = { if (requestedFocusDirection == FocusDirection.Right && body.tryFocus()) cancelFocusChange() }
+        // Games still on their way: wait here, the preview is not where Right was meant to go.
+        onExit = { if (requestedFocusDirection == FocusDirection.Right && (body.tryFocus() || (scoresOn == true && board?.loading != false))) cancelFocusChange() }
     }.focusGroup()
     fun Modifier.sportsGames() = focusProperties {
         onExit = {

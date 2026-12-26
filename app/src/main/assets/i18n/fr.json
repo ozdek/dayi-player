@@ -1556,5 +1556,8 @@
 "Match a film or series by hand": "Associer un film ou une série à la main",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Appuyez sur « Associer » sur sa page quand Trakt ou Simkl ne trouvent pas un titre traduit.",
 "Name your devices": "Nommez vos appareils",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Paramètres → Synchronisation : appuyez sur OK sur un appareil pour le nommer et voir sa version de l’application."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Paramètres → Synchronisation : appuyez sur OK sur un appareil pour le nommer et voir sa version de l’application.",
+"Looking for your channels…": "Recherche de vos chaînes…",
+"%s: next %s, %s": "%s : prochain %s, %s",
+"%s: nothing in these days": "%s : rien ces jours-ci"
 }

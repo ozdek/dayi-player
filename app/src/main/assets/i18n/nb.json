@@ -1549,5 +1549,8 @@
 "Match a film or series by hand": "Koble en film eller serie for hånd",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Trykk «Koble» på siden når Trakt eller Simkl ikke finner et oversatt navn.",
 "Name your devices": "Gi enhetene navn",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Innstillinger → Synkronisering: trykk OK på en enhet for å gi den navn, og se appversjonen."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Innstillinger → Synkronisering: trykk OK på en enhet for å gi den navn, og se appversjonen.",
+"Looking for your channels…": "Leter etter kanalene dine…",
+"%s: next %s, %s": "%s: neste %s, %s",
+"%s: nothing in these days": "%s: ingenting disse dagene"
 }
