@@ -1,4 +1,7 @@
 {
+  "0.9.83.2": [
+    {"title": "Picture freezes", "text": "If the picture turns choppy or freezes, the player now recovers by itself."}
+  ],
   "0.9.83.1": [
     {"title": "Match schedule", "text": "Sports → Match schedule: eight days of your leagues' games, and the channels that have them."},
     {"title": "Match a film or series by hand", "text": "Press Match on its page when Trakt or Simkl don't find a translated name."},

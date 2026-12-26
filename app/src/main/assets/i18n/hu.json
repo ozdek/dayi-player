@@ -1555,6 +1555,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Ha a Trakt vagy a Simkl nem talál egy lefordított címet, nyomja meg az oldalán a „Párosítás” gombot.",
 "Name your devices": "Nevezze el eszközeit",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Beállítások → Szinkronizálás: nyomjon OK-t egy eszközön az elnevezéséhez, és lássa az alkalmazás verzióját.",
+"Picture freezes": "Lefagyó kép",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Ha a kép akadozik vagy lefagy, a lejátszó most magától helyreáll.",
 "Add a channel": "Csatorna hozzáadása",
 "For a channel with another name in your other playlists": "Olyan csatornához, amelynek más a neve a többi listádban",
 "Remove an added channel": "Hozzáadott csatorna eltávolítása",

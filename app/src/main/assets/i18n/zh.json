@@ -1559,6 +1559,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "当 Trakt 或 Simkl 找不到译名时，在其页面上按“匹配”。",
 "Name your devices": "给设备命名",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "设置 → 同步：在设备上按 OK 为它命名，并查看其应用版本。",
+"Picture freezes": "画面卡住",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "如果画面卡顿或静止，播放器现在会自行恢复。",
 "Add a channel": "添加频道",
 "For a channel with another name in your other playlists": "用于在其他播放列表中名称不同的频道",
 "Remove an added channel": "移除已添加的频道",

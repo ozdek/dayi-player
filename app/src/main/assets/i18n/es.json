@@ -1562,6 +1562,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Pulsa «Asociar» en su página cuando Trakt o Simkl no encuentren un nombre traducido.",
 "Name your devices": "Pon nombre a tus dispositivos",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Ajustes → Sincronizar: pulsa OK sobre un dispositivo para ponerle nombre y ver su versión de la aplicación.",
+"Picture freezes": "Imagen congelada",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Si la imagen va a tirones o se congela, el reproductor ahora se recupera solo.",
 "Add a channel": "Añadir un canal",
 "For a channel with another name in your other playlists": "Para un canal con otro nombre en tus otras listas",
 "Remove an added channel": "Quitar un canal añadido",

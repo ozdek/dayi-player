@@ -1554,6 +1554,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Paina sen sivulla ”Yhdistä”, kun Trakt tai Simkl ei löydä käännettyä nimeä.",
 "Name your devices": "Nimeä laitteesi",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Asetukset → Synkronointi: nimeä laite painamalla OK sen kohdalla ja näe sen sovellusversio.",
+"Picture freezes": "Kuvan jähmettyminen",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Jos kuva nykii tai jähmettyy, soitin toipuu nyt itsestään.",
 "Add a channel": "Lisää kanava",
 "For a channel with another name in your other playlists": "Kanavalle, jolla on eri nimi muissa soittolistoissasi",
 "Remove an added channel": "Poista lisätty kanava",

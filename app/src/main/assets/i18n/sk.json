@@ -1555,6 +1555,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Keď Trakt alebo Simkl nenájdu preložený názov, stlačte na jeho stránke „Priradiť“.",
 "Name your devices": "Pomenujte svoje zariadenia",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavenia → Synchronizácia: stlačením OK na zariadení ho pomenujete a uvidíte verziu aplikácie.",
+"Picture freezes": "Zamŕzanie obrazu",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Keď sa obraz seká alebo zamrzne, prehrávač sa teraz zotaví sám.",
 "Add a channel": "Pridať kanál",
 "For a channel with another name in your other playlists": "Pre kanál, ktorý má v iných playlistoch iný názov",
 "Remove an added channel": "Odstrániť pridaný kanál",

@@ -1554,6 +1554,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "అనువదించిన పేరు Trakt లేదా Simklకు దొరకనప్పుడు దాని పేజీలో “జత చేయి” నొక్కండి.",
 "Name your devices": "మీ పరికరాలకు పేరు పెట్టండి",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "సెట్టింగ్‌లు → సింక్: పేరు పెట్టడానికి పరికరంపై OK నొక్కండి, దాని యాప్ వెర్షన్ చూడండి.",
+"Picture freezes": "చిత్రం ఆగిపోవడం",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "చిత్రం అడ్డుపడుతూ వచ్చినా లేదా ఆగిపోయినా, ప్లేయర్ ఇప్పుడు తనంతట తానే సరిచేసుకుంటుంది.",
 "Add a channel": "ఛానెల్‌ను జోడించు",
 "For a channel with another name in your other playlists": "మీ ఇతర ప్లేజాబితాల్లో వేరే పేరు ఉన్న ఛానెల్ కోసం",
 "Remove an added channel": "జోడించిన ఛానెల్‌ను తీసివేయి",

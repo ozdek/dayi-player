@@ -1555,6 +1555,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "כש-Trakt או Simkl לא מוצאים שם מתורגם, לחצו על „התאמה” בדף שלו.",
 "Name your devices": "תנו שמות למכשירים",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "הגדרות → סנכרון: לחצו OK על מכשיר כדי לתת לו שם, וראו את גרסת האפליקציה שלו.",
+"Picture freezes": "תמונה קפואה",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "אם התמונה מקוטעת או קופאת, הנגן מתאושש עכשיו בעצמו.",
 "Add a channel": "הוספת ערוץ",
 "For a channel with another name in your other playlists": "לערוץ ששמו שונה ברשימות האחרות שלכם",
 "Remove an added channel": "הסרת ערוץ שנוסף",

@@ -11,6 +11,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Improved
 - **Sources finds more copies of a channel.** Endings such as "(Raw)", "Full HD", "Ultra HD", "Backup", "Yedek" and "VIP" no longer hide the same channel in your other playlists. "+1" channels stay separate.
 
+## 0.9.83.2 — 2026-12-26
+
 ### Fixed
 - **Choppy picture until the app was restarted.** On some Fire TV devices the picture could drop to about 10 frames a second and stay so on every channel, though the connection was fine. The app now notices this after about 10 seconds and restarts its player by itself.
 - **Picture stopping when the guide opens.** On the same devices the picture could freeze as the guide opened, and the channel then moved to the software decoder. The app now starts the channel again on the device's own decoder, and uses the software one only if the picture keeps freezing.

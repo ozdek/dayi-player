@@ -1645,6 +1645,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Trakt ya da Simkl çevrilmiş bir adı bulamazsa sayfasında Eşleştir'e bas.",
 "Name your devices": "Cihazlarına ad ver",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Ayarlar → Eşitleme: ad vermek için cihazda OK'e bas; uygulama sürümünü de gör.",
+"Picture freezes": "Görüntü takılması",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Görüntü takılır ya da donarsa oynatıcı artık kendi kendine toparlanıyor.",
 "Add a channel": "Kanal ekle",
 "For a channel with another name in your other playlists": "Diğer listelerinde adı farklı olan kanal için",
 "Remove an added channel": "Eklenen kanalı kaldır",

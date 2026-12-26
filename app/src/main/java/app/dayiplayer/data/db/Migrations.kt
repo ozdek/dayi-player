@@ -185,7 +185,7 @@ object Migrations {
         }
     }
 
-    /** v16 (0.9.84): channels the viewer linked by hand as one ("Add a channel" in Sources). */
+    /** v16 (0.9.83.3): channels the viewer linked by hand as one ("Add a channel" in Sources). */
     val MIGRATION_15_16 = object : Migration(15, 16) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("CREATE TABLE IF NOT EXISTS `channel_link` (`playlistId` INTEGER NOT NULL, `stableKey` TEXT NOT NULL, `linkKey` TEXT NOT NULL, PRIMARY KEY(`playlistId`, `stableKey`))")

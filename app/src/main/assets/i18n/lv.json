@@ -1553,6 +1553,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Ja Trakt vai Simkl neatrod tulkotu nosaukumu, tā lapā nospiediet “Saistīt”.",
 "Name your devices": "Nosauciet savas ierīces",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Iestatījumi → Sinhronizācija: nospiediet OK uz ierīces, lai to nosauktu, un apskatiet lietotnes versiju.",
+"Picture freezes": "Attēla sastingšana",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Ja attēls raustās vai sastingst, atskaņotājs tagad atjaunojas pats.",
 "Add a channel": "Pievienot kanālu",
 "For a channel with another name in your other playlists": "Kanālam, kuram citos jūsu sarakstos ir cits nosaukums",
 "Remove an added channel": "Noņemt pievienotu kanālu",

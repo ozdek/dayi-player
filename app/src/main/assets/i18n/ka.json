@@ -1555,6 +1555,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "როცა Trakt ან Simkl ნათარგმნ სახელს ვერ პოულობს, მის გვერდზე დააჭირეთ „დაკავშირებას“.",
 "Name your devices": "დაარქვით სახელი მოწყობილობებს",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "პარამეტრები → სინქრონიზაცია: სახელის დასარქმევად დააჭირეთ OK-ს მოწყობილობაზე და ნახეთ აპის ვერსია.",
+"Picture freezes": "გამოსახულების გაყინვა",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "თუ გამოსახულება იჭედება ან იყინება, ფლეერი ახლა თავად აღდგება.",
 "Add a channel": "არხის დამატება",
 "For a channel with another name in your other playlists": "არხისთვის, რომელსაც სხვა სიებში სხვა სახელი აქვს",
 "Remove an added channel": "დამატებული არხის წაშლა",
