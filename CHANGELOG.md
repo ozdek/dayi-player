@@ -3,6 +3,11 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **Recordings on a network folder.** Finished recordings can go to a shared folder on your network (SMB: a NAS, a router's drive or a computer) and play from there, so they don't fill the device. Turn it on in Settings > Content > Recording and downloads > Network folder, and check it with **Test**. A recording leaves the device only once its copy is checked, and Recordings says where each one is. Downloaded films and episodes stay on the device.
+
 ## 0.9.82.5 — 2026-12-24
 
 ### Changed

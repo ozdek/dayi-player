@@ -12,3 +12,11 @@
 # libVLC (the optional VLC player engine): its native code calls back into these classes by name.
 -keep class org.videolan.libvlc.** { *; }
 -dontwarn org.videolan.**
+
+# smbj (network folders): its event bus (mbassador) finds handlers by annotation, and it names optional parts
+# (Kerberos, a logging backend, EL) that Android doesn't have and Dayı Player doesn't use.
+-keep class com.hierynomus.** { *; }
+-keep class net.engio.mbassy.** { *; }
+-dontwarn javax.el.**
+-dontwarn org.ietf.jgss.**
+-dontwarn org.slf4j.impl.**

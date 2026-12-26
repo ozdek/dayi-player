@@ -170,7 +170,7 @@ object StreamType {
         return name.substringAfterLast('.', "").lowercase() !in FILE_CONTAINERS
     }
 
-    private val LOCAL_SCHEMES = setOf("file", "content", "asset", "android.resource")
+    private val LOCAL_SCHEMES = setOf("file", "content", "asset", "android.resource", "smb")
     private val FILE_CONTAINERS = setOf("mp4", "m4v", "mkv", "webm", "mov", "avi", "wmv", "3gp")
 
     /** True when the first bytes of a response are an HLS playlist (used when a URL has no extension). */

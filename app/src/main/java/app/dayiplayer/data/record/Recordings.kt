@@ -226,6 +226,9 @@ object Recordings {
     /** True when [r] can be saved with [saveToDownloads]: finished and kept as one file. */
     fun savable(r: RecordingEntity): Boolean = r.status == RecordingStatus.DONE && r.path?.let { File(it).isFile } == true
 
+    /** The link the player opens for a recording's [path]: a file here, or its smb:// link on the network folder. */
+    fun playUrl(path: String): String = if (NetworkFolder.isRemote(path)) path else File(path).toURI().toString()
+
     /** Removes a recording and its file (a running one is stopped first). */
     suspend fun delete(context: Context, id: Long) {
         val graph = (context.applicationContext as DayiPlayerApp).graph
@@ -233,6 +236,12 @@ object Recordings {
         stopping += id
         active[id]?.abort()
         WorkManager.getInstance(context).cancelUniqueWork(workName(id))
+        WorkManager.getInstance(context).cancelUniqueWork(NetworkFolder.workName(id))
+        if (NetworkFolder.isRemote(r.path)) {
+            NetworkFolder.delete(context, r)
+            graph.db.recordings().delete(id)
+            return
+        }
         // Callers run on the main thread, and a big file or a folder of segments on a USB drive takes seconds (upstream #191).
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             r.path?.let { path ->
@@ -312,6 +321,7 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
             return record(id)
         } finally {
             Recordings.running -= id
+            withContext(NonCancellable) { runCatching { NetworkFolder.queueIfOn(applicationContext, id) } }
         }
     }
 
@@ -447,22 +457,26 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
         return listOf("ts", "mp4").map { File(dir, "${Recordings.fileName(r)}.$it") }.firstOrNull { it.isFile }
     }
 
-    private fun foregroundInfo(r: RecordingEntity): ForegroundInfo {
-        val manager = androidx.core.content.ContextCompat.getSystemService(applicationContext, NotificationManager::class.java)
-        if (Build.VERSION.SDK_INT >= 26) manager?.createNotificationChannel(NotificationChannel(CHANNEL, t("Recordings"), NotificationManager.IMPORTANCE_LOW))
-        val note = NotificationCompat.Builder(applicationContext, CHANNEL)
-            .setSmallIcon(R.mipmap.ic_launcher_foreground)
-            .setContentTitle(if (r.url != null) tf("Downloading %s", r.title) else tf("Recording %s", r.title))
-            .setContentText(r.channelName)
-            .setOngoing(true)
-            .build()
-        val notificationId = 40_000 + (r.id % 10_000).toInt()
-        return if (Build.VERSION.SDK_INT >= 29) ForegroundInfo(notificationId, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC) else ForegroundInfo(notificationId, note)
-    }
+    private fun foregroundInfo(r: RecordingEntity) =
+        notice(applicationContext, r, if (r.url != null) tf("Downloading %s", r.title) else tf("Recording %s", r.title), r.channelName, 40_000)
 
     companion object {
         const val KEY_ID = "recording_id"
         const val TAG = "dayiplayer-recording"
         private const val CHANNEL = "recordings"
+
+        /** The notification of a job about [r] that the system leaves running; [ids] keeps each kind of job's apart. */
+        internal fun notice(context: Context, r: RecordingEntity, title: String, text: String, ids: Int): ForegroundInfo {
+            val manager = androidx.core.content.ContextCompat.getSystemService(context, NotificationManager::class.java)
+            if (Build.VERSION.SDK_INT >= 26) manager?.createNotificationChannel(NotificationChannel(CHANNEL, t("Recordings"), NotificationManager.IMPORTANCE_LOW))
+            val note = NotificationCompat.Builder(context, CHANNEL)
+                .setSmallIcon(R.mipmap.ic_launcher_foreground)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setOngoing(true)
+                .build()
+            val notificationId = ids + (r.id % 10_000).toInt()
+            return if (Build.VERSION.SDK_INT >= 29) ForegroundInfo(notificationId, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC) else ForegroundInfo(notificationId, note)
+        }
     }
 }

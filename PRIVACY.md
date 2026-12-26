@@ -2,7 +2,7 @@
 
 Dayı Player has no accounts and no ads, and does not follow what you watch. Your playlists, logins and settings stay on your device. The one thing it counts is how many installs are in use each day (see below).
 
-Dayı Player only connects to the servers you add (your playlists and TV guides), to GitHub to check for updates, and to the
+Dayı Player only connects to the servers you add (your playlists and TV guides, a network folder for recordings), to GitHub to check for updates, and to the
 services you turn on yourself (film details, subtitles, sports scores, an AI assistant, sync between devices).
 
 ## Daily user count

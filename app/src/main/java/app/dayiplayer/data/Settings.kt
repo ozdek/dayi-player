@@ -239,6 +239,18 @@ data class PinExtras(
     val ageLimit: Int = 0,
 )
 
+/** What [AppSettings.nas] holds, the network folder finished recordings are copied to: its own class for the same limit as [MenuSections]. */
+data class NasPrefs(
+    /** Finished recordings are copied to a network folder (SMB) and leave the device ([app.dayiplayer.data.record.NasConfig]). */
+    val nasEnabled: Boolean = false,
+    val nasHost: String? = null,
+    val nasShare: String? = null,
+    val nasFolder: String? = null,
+    val nasUser: String? = null,
+    /** Kept on this device only (never in a backup or a synced setup). */
+    val nasPass: String? = null,
+)
+
 /** What [AppSettings.menu] shows. Its own class because AppSettings is at the JVM's limit of 255 constructor arguments. */
 data class MenuSections(
     /** Radar in the side menus, and its button in a phone's Search (Reddit, WillingObscurity: some never use it). */
@@ -423,6 +435,8 @@ data class AppSettings(
     val reminders: Set<String> = emptySet(),
     /** Where recordings go (a folder from [app.dayiplayer.data.record.Recordings.folders]); null = the device. */
     val recordingFolder: String? = null,
+    /** The network folder finished recordings go to. */
+    val nas: NasPrefs = NasPrefs(),
     val lastUpdateCheck: Long = 0,
     // Sync between devices (Settings → Sync). Kept on this device only: never in backups or synced setups ("sync_" keys).
     /** off, cloud, wifi, drive, webdav or folder. */
@@ -867,6 +881,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LOCK_SETTINGS] = next.lockSettings
             p[REMINDERS] = next.reminders
             p.setOrRemove(RECORDING_FOLDER, next.recordingFolder)
+            p[NAS_ENABLED] = next.nas.nasEnabled
+            p.setOrRemove(NAS_HOST, next.nas.nasHost)
+            p.setOrRemove(NAS_SHARE, next.nas.nasShare)
+            p.setOrRemove(NAS_FOLDER, next.nas.nasFolder)
+            p.setOrRemove(NAS_USER, next.nas.nasUser)
+            p.setOrRemove(NAS_PASS, next.nas.nasPass)
             p[LAST_UPDATE_CHECK] = next.lastUpdateCheck
             p[SYNC_MODE] = next.syncMode
             p[SYNC_AUTO] = next.syncAuto
@@ -1126,6 +1146,14 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         lockSettings = p[LOCK_SETTINGS] ?: false,
         reminders = p[REMINDERS] ?: emptySet(),
         recordingFolder = p[RECORDING_FOLDER],
+        nas = NasPrefs(
+            nasEnabled = p[NAS_ENABLED] ?: false,
+            nasHost = p[NAS_HOST],
+            nasShare = p[NAS_SHARE],
+            nasFolder = p[NAS_FOLDER],
+            nasUser = p[NAS_USER],
+            nasPass = p[NAS_PASS],
+        ),
         lastUpdateCheck = p[LAST_UPDATE_CHECK] ?: 0L,
         syncMode = p[SYNC_MODE] ?: "off",
         syncAuto = p[SYNC_AUTO] ?: true,
@@ -1380,6 +1408,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LOCK_SETTINGS = booleanPreferencesKey("lock_settings")
         private val REMINDERS = stringSetPreferencesKey("reminders")
         private val RECORDING_FOLDER = stringPreferencesKey("recording_folder")
+        private val NAS_ENABLED = booleanPreferencesKey("nas_enabled")
+        private val NAS_HOST = stringPreferencesKey("nas_host")
+        private val NAS_SHARE = stringPreferencesKey("nas_share")
+        private val NAS_FOLDER = stringPreferencesKey("nas_folder")
+        private val NAS_USER = stringPreferencesKey("nas_user")
+        private val NAS_PASS = stringPreferencesKey("nas_pass")
         private val LAST_UPDATE_CHECK = longPreferencesKey("last_update_check")
         private val SYNC_MODE = stringPreferencesKey("sync_mode")
         private val SYNC_AUTO = booleanPreferencesKey("sync_auto")
@@ -1401,7 +1435,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         /** Settings this device keeps to itself: never in a backup or a synced setup. */
         fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version" ||
             key == "background_photo" || // names a file of this device
-            key == "ai_key" // the AI key costs money if it leaks
+            key == "ai_key" || // the AI key costs money if it leaks
+            key == "nas_pass" // the login of the viewer's network folder
         /**
          * Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade
          * step, and what suits its hardware and screen (a TV box's decoder is no use to a phone).
@@ -1409,6 +1444,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         fun syncLocal(key: String) = deviceOnly(key) || key in SYNC_LOCAL
         private val SYNC_LOCAL = setOf(
             "last_channel_key", "last_channel_playlist", "last_group", "active_profile", "recording_folder", "logo_folder",
+            "nas_enabled", "nas_host", "nas_share", "nas_folder", "nas_user",
             "defaults_version", "skipped_update",
             "buffer_preset", "prefer_software_decoder", "prefer_software_audio", "player_engine", "tunneling", "match_refresh_rate",
             "video_texture_view", "compat_video", "audio_passthrough", "prefer_surround", "stereo_upmix", "stereo_upmix_mode",
