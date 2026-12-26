@@ -13,6 +13,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Subtitles out of step with the sound?** "Subtitle sync" shifts them earlier or later, in live TV, films and series, on TV, phone and tablet. It is in the Subtitles list while something plays, can be put on a remote button, and is remembered for each channel, film and series. A starting value for everything is in Settings > Viewing > Subtitles.
 - **Skip intro, Skip recap and Next episode at the credits** for well-known series, with times from IntroDB (introdb.app). Off by default: turn it on in Settings > Viewing > Rewind, films and series. It needs a TMDB key. An intro you marked yourself always comes first.
 - The **Sources** card of the player options can be hidden and moved like the others: Settings > System > Remote control > Option cards.
+- **Recordings on a network folder.** Finished recordings can go to a shared folder on your network (SMB: a NAS, a router's drive or a computer) and play from there, so they don't fill the device. Turn it on in Settings > Content > Recording and downloads > Network folder, and check it with **Test**. A recording leaves the device only once its copy is checked, and Recordings says where each one is. Downloaded films and episodes stay on the device.
 
 ### Fixed
 - AI assistant: when the chosen model has been retired by its service, the error now offers "Choose another model" and takes you to that setting.

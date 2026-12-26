@@ -27,6 +27,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -66,16 +67,16 @@ fun DialogFrame(title: String, tag: String, width: Int = 620, onDismiss: (() -> 
     }
 }
 
-/** A name to type (rename a channel or group, create a group). */
+/** A name to type (rename a channel or group, create a group), or a [password] shown as dots. */
 @Composable
-fun TextInputDialog(title: String, label: String, initial: String, onSave: (String) -> Unit, onCancel: () -> Unit, tag: String = "text_dialog") {
+fun TextInputDialog(title: String, label: String, initial: String, onSave: (String) -> Unit, onCancel: () -> Unit, tag: String = "text_dialog", password: Boolean = false) {
     var value by remember { mutableStateOf(initial) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(first) }
     // Back cancels (on a TV it went to the screen behind and left it, the dialog still open).
     androidx.activity.compose.BackHandler(onBack = onCancel)
     DialogFrame(title, tag, onDismiss = onCancel) {
-        TvTextField(label, value, { value = it }, Modifier.focusRequester(first), tag = "${tag}_field")
+        TvTextField(label, value, { value = it }, Modifier.focusRequester(first), tag = "${tag}_field", keyboardType = if (password) KeyboardType.Password else KeyboardType.Uri, password = password)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ActionButton(t("Save"), { onSave(value) }, primary = true, tag = "${tag}_save")
             ActionButton(t("Cancel"), onCancel)

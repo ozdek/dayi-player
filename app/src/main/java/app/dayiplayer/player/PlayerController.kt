@@ -249,6 +249,9 @@ class PlayerController(
     private var sleepJob: Job? = null
     private var rowJob: Job? = null
 
+    /** What plays now, without creating the player: [VOD_KEY] and its item for a film, an episode or a recording. */
+    val playingKey: String? get() = engineOrNull?.state?.value?.channelKey
+
     /**
      * Created on first use so app start doesn't pay for codec/player setup. ExoPlayer must be
      * created on the main thread, so creation is always marshalled there.

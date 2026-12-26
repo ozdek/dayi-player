@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 221 rows, 144 of them it can change. */
+/** Every Settings row the assistant knows: 227 rows, 144 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -37,6 +37,12 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_record_late", "End recordings late", "Recording and downloads", null, null, Change.Choice(listOf("0", "2", "5", "10", "15", "30", "45", "60", "90").map { it to it }, { it.recordLateMin.toString() }, { s, v -> s.copy(recordLateMin = v.toInt()) })),
     SettingInfo("setting_downloads", "Download films and episodes", "Recording and downloads", null, "A Download button on films, and hold OK on an episode. Downloads are kept, played and deleted with the recordings; while one downloads it uses one of your provider's connections.", Change.Switch({ it.downloads }, { s, v -> s.copy(downloads = v) })),
     SettingInfo("setting_open_recordings", "Open recordings", "Recording and downloads", null, null),
+    SettingInfo("setting_nas", "Save recordings to a network folder", "Recording and downloads", "Network folder", "Recordings are made on this device; when one ends, it is copied to a shared folder on your network (SMB: a NAS, a router's drive or a computer) over Wi-Fi or Ethernet, and leaves the device once the copy is checked. It plays from there. Downloads stay on the device."),
+    SettingInfo("setting_nas_host", "Server", "Recording and downloads", "Network folder", null),
+    SettingInfo("setting_nas_share", "Shared folder", "Recording and downloads", "Network folder", null),
+    SettingInfo("setting_nas_folder", "Folder in it", "Recording and downloads", "Network folder", null),
+    SettingInfo("setting_nas_user", "Username", "Recording and downloads", "Network folder", null),
+    SettingInfo("setting_nas_password", "Password", "Recording and downloads", "Network folder", null),
     SettingInfo("setting_pin_set", "Set a PIN", "Parental control", null, null),
     SettingInfo("setting_lock_settings", "Lock Settings too", "Parental control", null, null),
     SettingInfo("setting_unlock_minutes", "Stay unlocked", "Parental control", null, null),

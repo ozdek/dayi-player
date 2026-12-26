@@ -195,6 +195,32 @@ class SettingsHomeTest {
         shot("tv-search")
     }
 
+    /** The network folder's rows come with its switch; each is typed in a dialog, and the password never shows. */
+    @Test
+    fun theNetworkFolderIsSetWithARemote() {
+        show(language = "tr")
+        rule.runOnUiThread { SettingsPlace.open(Section.RECORDING, "setting_nas") }
+        waitFor { focused("setting_nas") }
+        assertTrue(!exists("setting_nas_host"))
+        press(Key.DirectionCenter)
+        waitFor { settings.nas.nasEnabled && exists("setting_nas_host") }
+        press(Key.DirectionDown, 6)
+        assertTrue(focused("setting_nas_test"))
+        press(Key.DirectionCenter)
+        rule.onNodeWithText("Önce sunucuyu ve paylaşılan klasörü ayarlayın.").assertExists()
+        press(Key.DirectionUp)
+        assertTrue(focused("setting_nas_password"))
+        press(Key.DirectionCenter)
+        waitFor { exists("setting_nas_dialog") }
+        shot("tv-network-folder-behind")
+        rule.onNodeWithText("İptal").performClick()
+        waitFor { focused("setting_nas_password") }
+        runBlocking { graph.settings.update { it.copy(nas = it.nas.copy(nasHost = "nas.local", nasShare = "Kayıtlar", nasFolder = "TV", nasUser = "viewer", nasPass = "hidden-1")) } }
+        rule.waitForIdle()
+        assertTrue(rule.onAllNodes(androidx.compose.ui.test.hasText("hidden-1", substring = true)).fetchSemanticsNodes().isEmpty())
+        shot("tv-network-folder")
+    }
+
     /** A cloud backup's code shows while the server has it; another device's is typed in a dialog, and asked about first. */
     @Test
     fun aCloudBackupShowsItsCodeAndTakesAnother() {

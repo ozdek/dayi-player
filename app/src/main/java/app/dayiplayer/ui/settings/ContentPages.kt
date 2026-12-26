@@ -23,11 +23,16 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.core.xtream.XtreamUrls
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.GuideHighlight
+import app.dayiplayer.data.NasPrefs
 import app.dayiplayer.data.db.EpgOrigin
+import app.dayiplayer.data.record.NasConfig
+import app.dayiplayer.data.record.NetworkFolder
 import app.dayiplayer.data.sync.SyncScheduler
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
@@ -39,6 +44,7 @@ import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.ToggleRow
 import app.dayiplayer.ui.components.TvTextField
+import app.dayiplayer.ui.organise.TextInputDialog
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
@@ -66,6 +72,9 @@ internal fun RecordingSection() {
     val folders = remember { app.dayiplayer.data.record.Recordings.folders(context) }
     val current = app.dayiplayer.data.record.Recordings.folder(context, settings.recordingFolder)
     val index = folders.indexOfFirst { it.path == current.path }.coerceAtLeast(0)
+    var nasField by remember { mutableStateOf<NasField?>(null) }
+    var nasResult by remember { mutableStateOf<String?>(null) }
+    var nasTesting by remember { mutableStateOf(false) }
     SectionColumn {
         Caption(t("Record the channel you are watching from the options, or a programme from the TV guide (long-press OK on it). While it records, a recording uses one of your provider's connections."))
         ToggleRow(t("Allow recording"), settings.recordingAllowed, { scope.launch { graph.settings.update { it.copy(recordingAllowed = !it.recordingAllowed) } } }, tag = "setting_recording_allowed", caption = t("Off: Record disappears from the player options and the TV guide, so nobody fills the storage by mistake. Recordings already made or booked stay."))
@@ -90,6 +99,64 @@ internal fun RecordingSection() {
         Caption(t("Guides are often a few minutes off: a programme recorded from the TV guide starts this much earlier and ends this much later."))
         ToggleRow(t("Download films and episodes"), settings.downloads, { scope.launch { graph.settings.update { it.copy(downloads = !it.downloads) } } }, tag = "setting_downloads", caption = t("A Download button on films, and hold OK on an episode. Downloads are kept, played and deleted with the recordings; while one downloads it uses one of your provider's connections."))
         NavRow(t("Open recordings"), { nav.push(Screen.Recordings) }, tag = "setting_open_recordings")
+        val nas = settings.nas
+        Heading(t("Network folder"))
+        ToggleRow(t("Save recordings to a network folder"), settings.nas.nasEnabled, { scope.launch { graph.settings.update { it.copy(nas = it.nas.copy(nasEnabled = !it.nas.nasEnabled)) } } }, tag = "setting_nas", caption = t("Recordings are made on this device; when one ends, it is copied to a shared folder on your network (SMB: a NAS, a router's drive or a computer) over Wi-Fi or Ethernet, and leaves the device once the copy is checked. It plays from there. Downloads stay on the device."))
+        if (nas.nasEnabled) {
+            ValueRow(t("Server"), nas.nasHost ?: t("Not set"), "setting_nas_host") { nasField = NasField.HOST }
+            ValueRow(t("Shared folder"), nas.nasShare ?: t("Not set"), "setting_nas_share") { nasField = NasField.SHARE }
+            ValueRow(t("Folder in it"), nas.nasFolder ?: t("None"), "setting_nas_folder") { nasField = NasField.FOLDER }
+            ValueRow(t("Username"), nas.nasUser ?: t("Guest"), "setting_nas_user") { nasField = NasField.USER }
+            ValueRow(t("Password"), if (nas.nasPass.isNullOrEmpty()) t("None") else "••••••", "setting_nas_password") { nasField = NasField.PASSWORD }
+            ActionButton(if (nasTesting) t("Testing…") else t("Test"), {
+                val config = NasConfig.from(settings)
+                if (config == null) { nasResult = t("Set the server and the shared folder first."); return@ActionButton }
+                if (nasTesting) return@ActionButton
+                nasTesting = true
+                nasResult = null
+                scope.launch {
+                    nasResult = NetworkFolder.test(config)?.let { tf("Couldn't use the folder: %s", it) } ?: t("Works: Dayı Player can write to the folder.")
+                    nasTesting = false
+                }
+            }, tag = "setting_nas_test")
+            nasResult?.let { Caption(it) }
+        }
+    }
+    nasField?.let { field ->
+        NasFieldDialog(field, settings.nas, onCancel = { nasField = null }) { change ->
+            nasField = null
+            nasResult = null
+            scope.launch { graph.settings.update { it.copy(nas = change(it.nas)) } }
+        }
+    }
+}
+
+private enum class NasField { HOST, SHARE, FOLDER, USER, PASSWORD }
+
+/** Types one of the network folder's fields; [onSave] gets what it changes. */
+@Composable
+private fun NasFieldDialog(field: NasField, nas: NasPrefs, onCancel: () -> Unit, onSave: ((NasPrefs) -> NasPrefs) -> Unit) {
+    val (title, hint, initial) = when (field) {
+        NasField.HOST -> Triple(t("Server"), t("Name or address, like nas.local or 192.168.1.20"), nas.nasHost)
+        NasField.SHARE -> Triple(t("Shared folder"), t("Its name on the server, like Recordings"), nas.nasShare)
+        NasField.FOLDER -> Triple(t("Folder in it"), t("Like TV/Recordings (empty: the shared folder itself)"), nas.nasFolder)
+        NasField.USER -> Triple(t("Username"), t("Empty for guest access"), nas.nasUser)
+        NasField.PASSWORD -> Triple(t("Password"), t("Password"), nas.nasPass)
+    }
+    // In a window of its own: the remote's focus then comes back to the row.
+    Dialog(onCancel, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        TextInputDialog(title, hint, initial.orEmpty(), onSave = { typed ->
+            val value = (if (field == NasField.PASSWORD) typed else typed.trim()).ifEmpty { null }
+            onSave {
+                when (field) {
+                    NasField.HOST -> it.copy(nasHost = value)
+                    NasField.SHARE -> it.copy(nasShare = value)
+                    NasField.FOLDER -> it.copy(nasFolder = value)
+                    NasField.USER -> it.copy(nasUser = value)
+                    NasField.PASSWORD -> it.copy(nasPass = value)
+                }
+            }
+        }, onCancel = onCancel, tag = "setting_nas_dialog", password = field == NasField.PASSWORD)
     }
 }
 

@@ -716,9 +716,10 @@ class Media3Engine(
             // Radios send the song only to a client that asks for it: DefaultHttpDataSource does, OkHttpDataSource does not.
             .setDefaultRequestProperties(if (r.headers.keys.any { it.equals("Icy-MetaData", ignoreCase = true) }) r.headers else r.headers + ("Icy-MetaData" to "1"))
             .setTransferListener(byteCounter)
-        // Links go over the network; recordings (file://) and picked files (content://) are read locally.
+        // Links go over the network; recordings (file://) and picked files (content://) are read locally, recordings on a
+        // network folder (smb://) from there.
         // Stalker portal channels are stored as stalker:// links: each connect (and reconnect) asks the portal for a fresh one.
-        val dataSource = androidx.media3.datasource.ResolvingDataSource.Factory(androidx.media3.datasource.DefaultDataSource.Factory(context, network)) { spec ->
+        val dataSource = androidx.media3.datasource.ResolvingDataSource.Factory(androidx.media3.datasource.DefaultDataSource.Factory(context) { SmbOrOther(network.createDataSource()) { app.dayiplayer.data.record.NasConfig.from(settings) } }) { spec ->
             val proxied = UdpProxy.rewrite(spec.uri.toString(), settings.udpProxy)
             if (proxied != spec.uri.toString()) spec.withUri(android.net.Uri.parse(proxied))
             else if (spec.uri.scheme != app.dayiplayer.data.stalker.StalkerLinks.SCHEME) {
