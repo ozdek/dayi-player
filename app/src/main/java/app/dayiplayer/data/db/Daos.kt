@@ -61,6 +61,8 @@ interface ChannelDao {
     suspend fun rekeyRecording(playlistId: Long, from: String, to: String)
     @Query("UPDATE custom_group_member SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
     suspend fun rekeyGroupMember(playlistId: Long, from: String, to: String)
+    @Query("UPDATE channel_link SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
+    suspend fun rekeyLink(playlistId: Long, from: String, to: String)
 
     @Query(
         """SELECT id, stableKey, epgRef, logoFallback, name, hidden, customSort, addedAt, epgOverride, renamed, ownNumber
@@ -335,6 +337,15 @@ interface ChannelDao {
     )
     suspend fun sameChannelCandidates(playlistIds: List<Long>, ids: List<String>, namePattern: String?): List<ChannelEntity>
 
+    /** The channels of [playlistIds] the viewer linked by hand to this one; one they hid from the lists counts too, as they chose it. */
+    @Query(
+        """SELECT c.* FROM channel_link me JOIN channel_link l ON l.linkKey = me.linkKey
+             JOIN channel c ON c.playlistId = l.playlistId AND c.stableKey = l.stableKey
+           WHERE me.playlistId = :playlistId AND me.stableKey = :key AND c.playlistId IN (:playlistIds) AND ${ChannelQuery.KIDS_OK}
+           ORDER BY c.playlistId, c.sortIndex""",
+    )
+    suspend fun linked(playlistId: Long, key: String, playlistIds: List<Long>): List<ChannelEntity>
+
     /** The same channel's other rows inside its own playlist (multi-source lists): visible ones only, list order. */
     @Query(
         """SELECT c.* FROM channel c LEFT JOIN group_pref gp ON gp.playlistId = c.playlistId AND gp.name = c.groupName
@@ -392,6 +403,19 @@ interface OrganiseDao {
 
     @Query("SELECT * FROM custom_group_member WHERE groupId = :groupId ORDER BY position")
     suspend fun members(groupId: Long): List<CustomGroupMemberEntity>
+
+    @Query("SELECT linkKey FROM channel_link WHERE playlistId = :playlistId AND stableKey = :key")
+    suspend fun linkKey(playlistId: Long, key: String): String?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putLinks(rows: List<ChannelLinkEntity>)
+    @Query("UPDATE channel_link SET linkKey = :to WHERE linkKey = :from")
+    suspend fun joinLinks(from: String, to: String)
+    @Query("DELETE FROM channel_link WHERE playlistId = :playlistId AND stableKey = :key")
+    suspend fun removeLink(playlistId: Long, key: String)
+    @Query("DELETE FROM channel_link WHERE playlistId = :playlistId")
+    suspend fun clearLinksOfPlaylist(playlistId: Long)
+    /** Links with one channel left link nothing. */
+    @Query("DELETE FROM channel_link WHERE linkKey IN (SELECT linkKey FROM channel_link GROUP BY linkKey HAVING COUNT(*) < 2)")
+    suspend fun clearLoneLinks()
 
     @Query("DELETE FROM custom_group_member WHERE playlistId = :playlistId")
     suspend fun clearMembersOfPlaylist(playlistId: Long)

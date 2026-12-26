@@ -885,4 +885,53 @@ class ChannelRepositoryTest {
         assertEquals(listOf("E", "F"), repo.list(pid, Category.CatchUp).map { it.name })
         assertEquals(Category.CatchUp, Category.restore(Category.remember(Category.CatchUp)))
     }
+
+    /** Project request: "News One" stood alone when another playlist calls it "News One (Raw)" or "News One - Full HD". */
+    @Test
+    fun elsewhereKnowsTheEndingsProvidersAddToAName() = runBlocking {
+        val viewer = channel(playlist("Own"), "News One")
+        for ((i, name) in listOf("News One (Raw)", "news one - full hd", "News One Yedek", "News One VIP").withIndex()) channel(playlist("P$i"), name)
+        channel(playlist("Later"), "News One +1")
+        channel(playlist("Other"), "News Two Raw")
+        assertEquals(setOf("News One (Raw)", "news one - full hd", "News One Yedek", "News One VIP"), repo.elsewhere(viewer).map { it.channel.name }.toSet())
+    }
+
+    @Test
+    fun aChannelLinkedByHandIsASourceBothWaysUntilItIsTakenOut() = runBlocking {
+        val viewer = channel(playlist("Own"), "News One")
+        val named = channel(playlist("Named"), "News One HD")
+        val b = playlist("B")
+        val other = channel(b, "Haber Bir", hidden = true)
+        val third = channel(playlist("C"), "Uno")
+        assertEquals(listOf(named.id), repo.elsewhere(viewer).map { it.channel.id })
+        assertEquals(listOf("C/Uno"), repo.linkChoices(viewer, "uno").map { "${it.playlist.name}/${it.channel.name}" })
+        assertEquals("not the channel's own playlist", listOf(named.id), repo.linkChoices(viewer, "news").map { it.channel.id })
+
+        repo.link(viewer, other)
+        assertEquals("the viewer's own choice first", listOf(other.id to true, named.id to false), repo.elsewhere(viewer).map { it.channel.id to it.linked })
+        assertEquals(viewer.id, repo.elsewhere(other).first().channel.id)
+
+        // Two that were linked on their own become one with a link between them.
+        val fourth = channel(playlist("D"), "Eins")
+        repo.link(third, fourth)
+        repo.link(other, third)
+        assertEquals(setOf(other.id, third.id, fourth.id), repo.elsewhere(viewer).filter { it.linked }.map { it.channel.id }.toSet())
+
+        repo.unlink(third)
+        assertEquals(setOf(other.id, fourth.id), repo.elsewhere(viewer).filter { it.linked }.map { it.channel.id }.toSet())
+        repo.unlink(fourth)
+        repo.unlink(other)
+        assertEquals(listOf(named.id to false), repo.elsewhere(viewer).map { it.channel.id to it.linked })
+        assertEquals("one left alone is no link", null, db.organise().linkKey(viewer.playlistId, viewer.stableKey))
+    }
+
+    @Test
+    fun aLinkedChannelThatAlsoMatchesIsListedOnceAndNotFromASwitchedOffPlaylist() = runBlocking {
+        val viewer = channel(playlist("Own"), "News One")
+        val named = channel(playlist("Named"), "News One HD")
+        val off = channel(playlist("Off", enabled = false), "Haber Bir")
+        repo.link(viewer, named)
+        repo.link(viewer, off)
+        assertEquals(listOf(named.id to true), repo.elsewhere(viewer).map { it.channel.id to it.linked })
+    }
 }

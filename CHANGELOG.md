@@ -5,6 +5,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Link a channel by hand in Sources.** When another playlist has the same channel under a different name, open Sources while you watch and choose **Add a channel**: search for it, pick it once, and it stays in Sources from then on, in both directions. The app also moves to it when the channel stops working. "Remove an added channel" undoes it, and your links go along with backup and sync. TV, phone and tablet.
+
+### Improved
+- **Sources finds more copies of a channel.** Endings such as "(Raw)", "Full HD", "Ultra HD", "Backup", "Yedek" and "VIP" no longer hide the same channel in your other playlists. "+1" channels stay separate.
+
 ### Fixed
 - **Sports and the match schedule load faster.** Games now appear league by league as they arrive, instead of all together once the slowest league has answered. A game shows at once and its channels follow.
 - **Moving around Sports with the small player open.** Right from the days and leagues now goes to the games instead of jumping between the small player and the left column. Up from the games reaches the small player, and Down goes back.

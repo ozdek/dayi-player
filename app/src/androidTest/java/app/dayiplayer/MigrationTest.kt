@@ -20,6 +20,21 @@ class MigrationTest {
     @get:Rule
     val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), DayiPlayerDatabase::class.java)
 
+    /** v16: a table for channels linked by hand; the viewer's groups stay. */
+    @Test
+    fun channelLinksGetATable() {
+        val v15 = "migration-v15-test.db"
+        helper.createDatabase(v15, 15).apply {
+            execSQL("INSERT INTO custom_group (id, playlistId, name) VALUES (4, 2, 'Mine')")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(v15, 16, true, Migrations.MIGRATION_15_16)
+        db.query("SELECT (SELECT COUNT(*) FROM custom_group), (SELECT COUNT(*) FROM channel_link)").use { c ->
+            c.moveToFirst()
+            assertEquals(1 to 0, c.getInt(0) to c.getInt(1))
+        }
+    }
+
     /** v15: the viewer's own groups hold channels of any playlist; those already in one are of the group's playlist. */
     @Test
     fun ownGroupsKeepTheirChannels() {
@@ -204,7 +219,7 @@ class MigrationTest {
             close()
         }
 
-        val db = helper.runMigrationsAndValidate(name, 6, true, *Migrations.ALL)
+        val db = helper.runMigrationsAndValidate(name, 16, true, *Migrations.ALL)
 
         db.query("SELECT name, originalName, hidden, customSort, addedAt, epgOverride, renamed FROM channel WHERE id = 7").use { c ->
             assertTrue(c.moveToFirst())
