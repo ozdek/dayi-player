@@ -47,6 +47,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,7 +74,11 @@ import app.dayiplayer.data.textLanguages
 import app.dayiplayer.data.LibraryRepository
 import app.dayiplayer.data.MetaRepository
 import app.dayiplayer.data.SubQuery
+import app.dayiplayer.core.meta.EpisodeSegments
+import app.dayiplayer.core.meta.SkipKind
+import app.dayiplayer.core.meta.SkipOffer
 import app.dayiplayer.core.meta.SubHit
+import app.dayiplayer.core.meta.skipOffer
 import app.dayiplayer.player.ExternalSubtitle
 import app.dayiplayer.player.TrackOption
 import androidx.compose.runtime.rememberCoroutineScope
@@ -100,6 +105,8 @@ import app.dayiplayer.ui.player.AUDIO_SYNC_STEPS
 import app.dayiplayer.ui.player.audioSyncLabel
 import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.player.ExternalPlayer
+import app.dayiplayer.ui.player.SubtitleSyncDialog
+import app.dayiplayer.ui.player.ToggleChoice
 import app.dayiplayer.ui.player.VideoSlot
 import app.dayiplayer.ui.player.sideSwipes
 import app.dayiplayer.ui.player.focusSoon
@@ -125,7 +132,7 @@ fun VodPlayerScreen(item: VodPlay) {
     val engine = graph.player.engine
     val context = LocalContext.current
     val touch = LocalFormFactor.current != FormFactor.TV
-    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
     val playback by engine.state.collectAsStateWithLifecycle()
     val ended by graph.player.vodEnded.collectAsState()
     var controls by remember { mutableStateOf(true) }
@@ -161,11 +168,21 @@ fun VodPlayerScreen(item: VodPlay) {
         graph.appScope.launch { graph.library.saveProgress(item, info.positionMs, info.durationMs) }
     }
     // The player lives on the main thread; the lookup below may resume elsewhere (it did in tests).
+    val remembers = !item.itemKey.startsWith("recording:")
+    val titleKey = LibraryRepository.titleKey(item)
+    var titleSubtitleOffset by remember(item) { mutableStateOf<Int?>(null) }
     LaunchedEffect(item) { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
-        // A subtitle chosen from the internet for this title comes back with it.
-        val saved = if (item.itemKey.startsWith("recording:")) null
-            else graph.library.pref(item.playlistId, LibraryRepository.titleKey(item))?.subtitlePath?.let(::File)?.takeIf { it.exists() }
-        graph.player.playVod(item.url, item.itemKey, item.startAtMs, item.userAgent, saved?.let { ExternalSubtitle(it.path, null, ONLINE_LABEL) })
+        // A subtitle chosen from the internet (and any subtitle sync) for this title comes back with it.
+        val pref = if (remembers) graph.library.pref(item.playlistId, titleKey) else null
+        val saved = pref?.subtitlePath?.let(::File)?.takeIf { it.exists() }
+        val offset = titleSubtitleOffset ?: pref?.subtitleOffsetMs
+        titleSubtitleOffset = offset
+        graph.player.playVod(
+            item.url, item.itemKey, item.startAtMs, item.userAgent,
+            saved?.let { ExternalSubtitle(it.path, null, ONLINE_LABEL) },
+            subtitleOffsetMs = offset,
+            titleRef = if (remembers) item.playlistId to titleKey else null,
+        )
         while (true) { delay(10_000); save() }
     } }
     DisposableEffect(item) {
@@ -185,8 +202,6 @@ fun VodPlayerScreen(item: VodPlay) {
         }
     } }
     // Per film or series (episodes share it): the sound and subtitles chosen last time, and where the intro ends.
-    val remembers = !item.itemKey.startsWith("recording:")
-    val titleKey = LibraryRepository.titleKey(item)
     fun rememberChoice(change: (TitlePrefEntity) -> TitlePrefEntity) {
         if (remembers) graph.appScope.launch { graph.library.updatePref(item.playlistId, titleKey, change) }
     }
@@ -209,21 +224,34 @@ fun VodPlayerScreen(item: VodPlay) {
             else -> engine.textTracks().firstOrNull { it.language == lang && !it.selected }?.let(engine::selectText)
         }
     } }
-    // Skip intro: shown while an episode is still before where its series' intro ends.
-    var inIntro by remember(item) { mutableStateOf(false) }
+    // IntroDB's times for this episode (Settings → Viewing, off by default).
+    var segments by remember(item) { mutableStateOf<EpisodeSegments?>(null) }
+    LaunchedEffect(item, settings.playback.introDb) {
+        val seriesId = item.seriesId
+        val name = item.seriesName
+        if (!settings.playback.introDb || seriesId == null || name == null || item.season == null || item.episode == null) return@LaunchedEffect
+        val year = graph.db.vod().seriesItem(item.playlistId, seriesId)?.year?.toIntOrNull()
+        segments = graph.meta.episodeSegments(name, year, item.season, item.episode)
+    }
+    // Skip intro / Skip recap while they play (the viewer's own intro end first), Next episode at the credits.
+    var offer by remember(item) { mutableStateOf<SkipOffer?>(null) }
     var hadSkip by remember(item) { mutableStateOf(false) }
     val skip = remember { FocusRequester() }
-    LaunchedEffect(introEnd) { onMain {
-        val end = introEnd ?: return@onMain
+    LaunchedEffect(item, introEnd, segments) { onMain {
+        offer = null
+        if (introEnd == null && segments == null) return@onMain
         while (true) {
-            val at = engine.seekInfo()?.positionMs
-            inIntro = at != null && at < end - 1_000
-            if (at != null && at >= end - 1_000) break
+            offer = engine.seekInfo()?.positionMs?.let { skipOffer(it, introEnd, segments) }
             delay(500)
         }
     } }
-    LaunchedEffect(inIntro) {
-        if (inIntro) { hadSkip = true; focusSoon(skip) } else if (hadSkip) { hadSkip = false; focusSoon(root) }
+    var nextUp by remember(item) { mutableStateOf<VodPlay?>(null) }
+    val atCredits = offer?.kind == SkipKind.CREDITS
+    LaunchedEffect(atCredits) { if (atCredits && nextUp == null) nextUp = runCatching { graph.library.nextEpisode(item) }.getOrNull() }
+    // The credits offer Next episode only when there is one.
+    val shown = offer?.takeIf { it.kind != SkipKind.CREDITS || nextUp != null }
+    LaunchedEffect(shown?.kind) {
+        if (shown != null) { hadSkip = true; focusSoon(skip) } else if (hadSkip) { hadSkip = false; focusSoon(root) }
     }
     LaunchedEffect(controls, touchedAt, picker) {
         if (controls && picker == null) { delay(4_000); controls = false }
@@ -285,7 +313,7 @@ fun VodPlayerScreen(item: VodPlay) {
             }
         }
         if (showStats) StatsOverlay(engine, netSpeed, Modifier.fillMaxSize().testTag("vod_stats"))
-        if (controls) {
+        if (controls && picker != "subtitle_sync") {
             // Modern icon controls: a soft gradient instead of a solid band; the name of the focused (or long-pressed) icon shows above the row.
             Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -331,11 +359,16 @@ fun VodPlayerScreen(item: VodPlay) {
                 }
             }
         }
-        if (inIntro) {
+        shown?.let { o ->
             ActionButton(
-                t("Skip intro"), { introEnd?.let { engine.seekTo(it) }; inIntro = false },
+                when (o.kind) { SkipKind.INTRO -> t("Skip intro"); SkipKind.RECAP -> t("Skip recap"); SkipKind.CREDITS -> t("Next episode") },
+                {
+                    val next = nextUp
+                    if (o.kind == SkipKind.CREDITS && next != null) { nav.back(); nav.push(Screen.VodPlayer(next.copy(autoPlays = 0))) } else engine.seekTo(o.toMs)
+                    offer = null
+                },
                 Modifier.align(Alignment.BottomEnd).padding(end = Tokens.SafeMargin, bottom = if (controls) 198.dp else Tokens.SafeMargin).focusRequester(skip),
-                primary = true, tag = "vod_skip_intro",
+                primary = true, tag = when (o.kind) { SkipKind.INTRO -> "vod_skip_intro"; SkipKind.RECAP -> "vod_skip_recap"; SkipKind.CREDITS -> "vod_next_episode" },
             )
         }
         stillWatching?.let { next -> StillWatchingDialog(onNext = { nav.back(); nav.push(Screen.VodPlayer(next.copy(autoPlays = 0))) }, onClose = { nav.back() }) }
@@ -347,6 +380,7 @@ fun VodPlayerScreen(item: VodPlay) {
                     Choice(t("Display"), false) { picker = "display" },
                     Choice(t("Zoom"), false) { picker = "zoom" },
                     Choice(t("Audio sync"), false) { picker = "audio_sync" },
+                    Choice((titleSubtitleOffset ?: settings.subtitleOffsetMs).let { ms -> if (ms == 0) t("Subtitle sync") else "${t("Subtitle sync")}  ·  ${app.dayiplayer.ui.player.subtitleSyncDeltaLabel(ms)}" }, false) { picker = "subtitle_sync" },
                     Choice(t("Stats"), showStats) { showStats = !showStats; picker = null; touched() },
                     Choice(t("Decoder"), false) { picker = "decoder" },
                     Choice(t("Sleep timer"), sleepMinutes != null) { picker = "sleep" },
@@ -361,7 +395,12 @@ fun VodPlayerScreen(item: VodPlay) {
             "online" -> OnlineSubtitles(item, onDone = { picker = null }) { file, hit ->
                 rememberChoice { it.copy(subtitlePath = file.path) }
                 val at = engine.seekInfo()?.positionMs ?: 0
-                graph.player.playVod(item.url, item.itemKey, at, item.userAgent, ExternalSubtitle(file.path, hit.language, ONLINE_LABEL))
+                graph.player.playVod(
+                    item.url, item.itemKey, at, item.userAgent,
+                    ExternalSubtitle(file.path, hit.language, ONLINE_LABEL),
+                    subtitleOffsetMs = titleSubtitleOffset,
+                    titleRef = if (remembers) item.playlistId to titleKey else null,
+                )
                 // Shown as soon as the player knows it.
                 graph.appScope.launch {
                     withTimeoutOrNull(15_000) { while (engine.textTracks().none { it.label.contains(ONLINE_LABEL) }) delay(300) }
@@ -453,6 +492,53 @@ fun VodPlayerScreen(item: VodPlay) {
                     onDismiss = { picker = null },
                 )
             }
+            "subtitle_sync" -> {
+                var applyAll by remember(picker) { mutableStateOf(titleSubtitleOffset == null && settings.subtitleOffsetMs != 0) }
+                val effective = titleSubtitleOffset ?: settings.subtitleOffsetMs
+                // Each step only moves the subtitles; saved once when the dialog closes (as on live channels).
+                var pending by remember(picker) { mutableStateOf<Int?>(null) }
+                val all by rememberUpdatedState(applyAll)
+                DisposableEffect(picker) {
+                    onDispose {
+                        val ms = pending
+                        if (ms != null && all) {
+                            titleSubtitleOffset = null
+                            graph.player.setVodSubtitleOffset(null)
+                            rememberChoice { it.copy(subtitleOffsetMs = null) }
+                        } else if (ms != null) {
+                            titleSubtitleOffset = ms
+                            graph.player.setVodSubtitleOffset(ms)
+                            rememberChoice { it.copy(subtitleOffsetMs = ms) }
+                        }
+                        graph.appScope.launch {
+                            if (ms != null && all) graph.settings.update { it.withSubtitleOffsets(ms) }
+                            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { graph.player.trySubtitleOffset(null) }
+                        }
+                    }
+                }
+                SubtitleSyncDialog(
+                    offsetMs = effective,
+                    onOffsetChange = { ms ->
+                        pending = ms
+                        graph.player.trySubtitleOffset(ms)
+                        touched()
+                    },
+                    toggle = ToggleChoice(t("Apply to all"), applyAll) { on ->
+                        applyAll = on
+                        // On: the value shown now goes for every title (this one's own isn't thrown away).
+                        if (on) {
+                            val now = pending ?: titleSubtitleOffset ?: settings.subtitleOffsetMs
+                            pending = null
+                            titleSubtitleOffset = null
+                            graph.player.setVodSubtitleOffset(null)
+                            rememberChoice { it.copy(subtitleOffsetMs = null) }
+                            graph.appScope.launch { graph.settings.update { it.withSubtitleOffsets(now) } }
+                        }
+                    },
+                    tag = "vod_subtitle_sync_picker",
+                    onDismiss = { picker = null; touched(); if (controls) toButtons++ },
+                )
+            }
         }
         if (picker != null) BackHandler { picker = null }
     }
@@ -507,7 +593,7 @@ private fun OnlineSubtitles(item: VodPlay, onDone: () -> Unit, onChosen: (File, 
     val graph = LocalGraph.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
     var hits by remember { mutableStateOf<List<SubHit>?>(null) }
     var problem by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(item) {

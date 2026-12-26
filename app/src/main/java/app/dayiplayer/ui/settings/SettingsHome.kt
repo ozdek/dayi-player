@@ -169,6 +169,9 @@ fun settingsOpenSection(english: String, id: String? = null) {
     }
 }
 
+/** Settings opens on the assistant's model row: "Choose another model" on an answer whose model is gone. */
+fun settingsPickModel() = settingsOpenSection(Section.AI.english, "setting_ai_model")
+
 /** Opens another page from inside one ("Choose an AI service first"). */
 internal val LocalOpenSection = staticCompositionLocalOf<(Section) -> Unit> { {} }
 

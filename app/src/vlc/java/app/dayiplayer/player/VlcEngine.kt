@@ -201,6 +201,7 @@ class VlcEngine(
             if (isPortal(r.url)) app.dayiplayer.data.stalker.StalkerLinks.played(r.url)
         }
         if (rate != 1f) ctl.post { player.setRate(rate) }
+        if (subtitleOffsetMs != 0) ctl.post { player.setSpuDelay(subtitleOffsetMs * 1_000L) }
         _state.update { it.copy(isPlaying = true, isBuffering = false, error = null, issue = null, retrying = 0, notice = null) }
         describeStreams()
         checkArchiveWindow()
@@ -399,6 +400,15 @@ class VlcEngine(
     override fun setSpeed(speed: Float) {
         rate = speed
         ctl.post { player.setRate(speed) }
+    }
+
+    @Volatile override var subtitleOffsetMs: Int = 0
+        private set
+
+    override fun setSubtitleOffsetMs(offsetMs: Int) {
+        if (offsetMs == subtitleOffsetMs) return
+        subtitleOffsetMs = offsetMs
+        ctl.post { player.setSpuDelay(offsetMs * 1_000L) }
     }
 
     override val speed: Float get() = rate

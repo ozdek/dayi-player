@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 219 rows, 143 of them it can change. */
+/** Every Settings row the assistant knows: 221 rows, 144 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -116,6 +116,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_subtitle_size", "Subtitle size", "Subtitles", null, null, Change.Choice(choices(SubtitleSize.entries), { it.subtitleSize.name }, { s, v -> s.copy(subtitleSize = SubtitleSize.valueOf(v)) })),
     SettingInfo("setting_subtitle_position", "Subtitle position", "Subtitles", null, null, Change.Choice(choices(SubtitlePosition.entries), { it.subtitlePosition.name }, { s, v -> s.copy(subtitlePosition = SubtitlePosition.valueOf(v)) })),
     SettingInfo("setting_subtitle_background", "Subtitle background", "Subtitles", null, "Subtitles sent as pictures keep their own look.", Change.Choice(choices(SubtitleBackground.entries), { it.subtitleBackground.name }, { s, v -> s.copy(subtitleBackground = SubtitleBackground.valueOf(v)) })),
+    SettingInfo("setting_subtitle_sync", "Subtitle sync", "Subtitles", null, null),
     SettingInfo("setting_caption_style", "Subtitle style (TV settings)", "Subtitles", null, "Subtitles use the size, colour and background chosen in the TV's caption settings."),
     SettingInfo("setting_ai_subtitles", "Translate subtitles with AI", "Subtitles", "AI assistant", "Subtitles that are on are translated as they appear. Each new line is one short question to the AI service, so a quick, cheap model is best. Subtitles sent as pictures stay as they are."),
     SettingInfo("setting_ai_subtitles_bilingual", "Show the original above the translation", "Subtitles", "AI assistant", null),
@@ -127,6 +128,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_catchup_badge", "Show \"Catch-up\" in the corner while the archive plays", "Rewind, films and series", "Live TV and the archive", null, Change.Switch({ it.catchupBadge }, { s, v -> s.copy(catchupBadge = v) })),
     SettingInfo("setting_catchup_guess", "Try catch-up even when the playlist says nothing about it", "Rewind, films and series", "Live TV and the archive", null, Change.Switch({ it.catchupGuess }, { s, v -> s.copy(catchupGuess = v) })),
     SettingInfo("setting_auto_next", "Play the next episode automatically", "Rewind, films and series", "Films and series", null, Change.Switch({ it.autoNextEpisode }, { s, v -> s.copy(autoNextEpisode = v) })),
+    SettingInfo("setting_intro_db", "Skip intro times from IntroDB", "Rewind, films and series", "Films and series", "Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.", Change.Switch({ it.playback.introDb }, { s, v -> s.copy(playback = s.playback.copy(introDb = v)) })),
     SettingInfo("setting_film_speed", "Speed button for films and episodes", "Rewind, films and series", "Films and series", "Play films and episodes from 0.5× to 2×. Live channels always play at normal speed.", Change.Switch({ it.filmSpeed }, { s, v -> s.copy(filmSpeed = v) })),
     SettingInfo("setting_film_genres", "Collect film genres", "Rewind, films and series", "Films and series", "Most providers give a film's genre only film by film. Dayi Player asks for them slowly in the background, which can take hours for a big list. Genres appear on the Movies page as they arrive.", Change.Switch({ it.menu.filmGenres }, { s, v -> s.copy(menu = s.menu.copy(filmGenres = v)) })),
     SettingInfo("setting_series_recent_days", "Series: Recently added shows updates from", "Rewind, films and series", "Films and series", null, Change.Choice(listOf("0", "7", "30", "90").map { it to it }, { it.seriesRecentDays.toString() }, { s, v -> s.copy(seriesRecentDays = v.toInt()) })),
