@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.83.6 — 2026-12-26
+
 ### Added
 - **"New version" in the menu.** While there is a version you haven't installed, the menu shows it, on TV, phones and tablets. Press it to install.
 
