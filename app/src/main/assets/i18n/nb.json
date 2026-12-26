@@ -1550,6 +1550,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Trykk «Koble» på siden når Trakt eller Simkl ikke finner et oversatt navn.",
 "Name your devices": "Gi enhetene navn",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Innstillinger → Synkronisering: trykk OK på en enhet for å gi den navn, og se appversjonen.",
+"Picture freezes": "Bildet fryser",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Hvis bildet hakker eller fryser, henter spilleren seg nå inn av seg selv.",
 "Looking for your channels…": "Leter etter kanalene dine…",
 "%s: next %s, %s": "%s: neste %s, %s",
 "%s: nothing in these days": "%s: ingenting disse dagene"

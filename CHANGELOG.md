@@ -6,11 +6,15 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Fixed
-- **Choppy picture until the app was restarted.** On some Fire TV devices the picture could drop to about 10 frames a second and stay so on every channel, though the connection was fine. The app now notices this after about 10 seconds and restarts its player by itself.
-- **Picture stopping when the guide opens.** On the same devices the picture could freeze as the guide opened, and the channel then moved to the software decoder. The app now starts the channel again on the device's own decoder, and uses the software one only if the picture keeps freezing.
 - **Sports and the match schedule load faster.** Games now appear league by league as they arrive, instead of all together once the slowest league has answered. A game shows at once and its channels follow.
 - **Moving around Sports with the small player open.** Right from the days and leagues now goes to the games instead of jumping between the small player and the left column. Up from the games reaches the small player, and Down goes back.
 - **Formula 1 and other sports between seasons.** A sport you follow no longer disappears from the match schedule when it has nothing these days: it stays in the list with its next event and date.
+
+## 0.9.83.2 — 2026-12-26
+
+### Fixed
+- **Choppy picture until the app was restarted.** On some Fire TV devices the picture could drop to about 10 frames a second and stay so on every channel, though the connection was fine. The app now notices this after about 10 seconds and restarts its player by itself.
+- **Picture stopping when the guide opens.** On the same devices the picture could freeze as the guide opened, and the channel then moved to the software decoder. The app now starts the channel again on the device's own decoder, and uses the software one only if the picture keeps freezing.
 
 ## 0.9.83.1 — 2026-12-26
 

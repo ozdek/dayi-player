@@ -1554,6 +1554,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Kai Trakt ar Simkl neranda išversto pavadinimo, jo puslapyje paspauskite „Susieti“.",
 "Name your devices": "Pavadinkite savo įrenginius",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Nustatymai → Sinchronizavimas: paspauskite OK ant įrenginio, kad jį pavadintumėte, ir pamatykite programėlės versiją.",
+"Picture freezes": "Vaizdo strigimas",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Jei vaizdas trūkčioja ar sustingsta, leistuvas dabar atsigauna pats.",
 "Looking for your channels…": "Ieškoma jūsų kanalų…",
 "%s: next %s, %s": "%s: kitas %s, %s",
 "%s: nothing in these days": "%s: šiomis dienomis nieko nėra"

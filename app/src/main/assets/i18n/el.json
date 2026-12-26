@@ -1555,6 +1555,8 @@
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Πατήστε «Αντιστοίχιση» στη σελίδα της όταν το Trakt ή το Simkl δεν βρίσκουν ένα μεταφρασμένο όνομα.",
 "Name your devices": "Δώστε όνομα στις συσκευές σας",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Ρυθμίσεις → Συγχρονισμός: πατήστε OK σε μια συσκευή για να της δώσετε όνομα και δείτε την έκδοση της εφαρμογής.",
+"Picture freezes": "Πάγωμα εικόνας",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Αν η εικόνα κολλάει ή παγώνει, η αναπαραγωγή πλέον επανέρχεται μόνη της.",
 "Looking for your channels…": "Αναζήτηση των καναλιών σου…",
 "%s: next %s, %s": "%s: επόμενο %s, %s",
 "%s: nothing in these days": "%s: τίποτα αυτές τις ημέρες"
