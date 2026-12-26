@@ -1556,5 +1556,8 @@
 "Name your devices": "Именујте своје уређаје",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Подешавања → Синхронизација: притисните OK на уређају да га именујете и видите верзију апликације.",
 "Picture freezes": "Замрзавање слике",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Ако слика штуца или се замрзне, плејер се сада опоравља сам."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Ако слика штуца или се замрзне, плејер се сада опоравља сам.",
+"Looking for your channels…": "Траже се ваши канали…",
+"%s: next %s, %s": "%s: следеће %s, %s",
+"%s: nothing in these days": "%s: ништа у овим данима"
 }

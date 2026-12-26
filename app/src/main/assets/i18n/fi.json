@@ -1555,5 +1555,8 @@
 "Name your devices": "Nimeä laitteesi",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Asetukset → Synkronointi: nimeä laite painamalla OK sen kohdalla ja näe sen sovellusversio.",
 "Picture freezes": "Kuvan jähmettyminen",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Jos kuva nykii tai jähmettyy, soitin toipuu nyt itsestään."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Jos kuva nykii tai jähmettyy, soitin toipuu nyt itsestään.",
+"Looking for your channels…": "Etsitään kanaviasi…",
+"%s: next %s, %s": "%s: seuraavaksi %s, %s",
+"%s: nothing in these days": "%s: ei mitään näinä päivinä"
 }

@@ -1563,5 +1563,8 @@
 "Name your devices": "Pon nombre a tus dispositivos",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Ajustes → Sincronizar: pulsa OK sobre un dispositivo para ponerle nombre y ver su versión de la aplicación.",
 "Picture freezes": "Imagen congelada",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Si la imagen va a tirones o se congela, el reproductor ahora se recupera solo."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Si la imagen va a tirones o se congela, el reproductor ahora se recupera solo.",
+"Looking for your channels…": "Buscando tus canales…",
+"%s: next %s, %s": "%s: próximo %s, %s",
+"%s: nothing in these days": "%s: nada en estos días"
 }

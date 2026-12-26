@@ -1561,5 +1561,8 @@
 "Name your devices": "Dê nome aos seus dispositivos",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Definições → Sincronizar: prima OK num dispositivo para lhe dar um nome e veja a versão da aplicação.",
 "Picture freezes": "Imagem bloqueada",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Se a imagem engasgar ou bloquear, o leitor agora recupera sozinho."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Se a imagem engasgar ou bloquear, o leitor agora recupera sozinho.",
+"Looking for your channels…": "A procurar os seus canais…",
+"%s: next %s, %s": "%s: próximo %s, %s",
+"%s: nothing in these days": "%s: nada nestes dias"
 }

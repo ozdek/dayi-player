@@ -1556,5 +1556,8 @@
 "Name your devices": "Pomenujte svoje zariadenia",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavenia → Synchronizácia: stlačením OK na zariadení ho pomenujete a uvidíte verziu aplikácie.",
 "Picture freezes": "Zamŕzanie obrazu",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Keď sa obraz seká alebo zamrzne, prehrávač sa teraz zotaví sám."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Keď sa obraz seká alebo zamrzne, prehrávač sa teraz zotaví sám.",
+"Looking for your channels…": "Hľadajú sa vaše kanály…",
+"%s: next %s, %s": "%s: ďalej %s, %s",
+"%s: nothing in these days": "%s: v týchto dňoch nič"
 }

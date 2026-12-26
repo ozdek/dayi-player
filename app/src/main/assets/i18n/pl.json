@@ -1563,5 +1563,8 @@
 "Name your devices": "Nazwij swoje urządzenia",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Ustawienia → Synchronizacja: naciśnij OK na urządzeniu, aby je nazwać, i sprawdź wersję aplikacji.",
 "Picture freezes": "Zacinający się obraz",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Gdy obraz klatkuje lub zamarza, odtwarzacz sam teraz wraca do normy."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Gdy obraz klatkuje lub zamarza, odtwarzacz sam teraz wraca do normy.",
+"Looking for your channels…": "Szukanie Twoich kanałów…",
+"%s: next %s, %s": "%s: następne %s, %s",
+"%s: nothing in these days": "%s: nic w tych dniach"
 }

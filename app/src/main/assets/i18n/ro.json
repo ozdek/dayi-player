@@ -1550,5 +1550,8 @@
 "Name your devices": "Dă nume dispozitivelor",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Setări → Sincronizare: apasă OK pe un dispozitiv ca să-i dai un nume și vezi versiunea aplicației.",
 "Picture freezes": "Imagine înghețată",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Dacă imaginea sacadează sau îngheață, playerul își revine acum singur."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Dacă imaginea sacadează sau îngheață, playerul își revine acum singur.",
+"Looking for your channels…": "Se caută canalele tale…",
+"%s: next %s, %s": "%s: urmează %s, %s",
+"%s: nothing in these days": "%s: nimic în aceste zile"
 }

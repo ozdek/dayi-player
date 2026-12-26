@@ -1556,5 +1556,8 @@
 "Name your devices": "תנו שמות למכשירים",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "הגדרות → סנכרון: לחצו OK על מכשיר כדי לתת לו שם, וראו את גרסת האפליקציה שלו.",
 "Picture freezes": "תמונה קפואה",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "אם התמונה מקוטעת או קופאת, הנגן מתאושש עכשיו בעצמו."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "אם התמונה מקוטעת או קופאת, הנגן מתאושש עכשיו בעצמו.",
+"Looking for your channels…": "מחפש את הערוצים שלך…",
+"%s: next %s, %s": "%s: הבא %s, %s",
+"%s: nothing in these days": "%s: אין כלום בימים אלה"
 }

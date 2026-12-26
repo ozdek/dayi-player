@@ -1556,5 +1556,8 @@
 "Name your devices": "Назвіть свої пристрої",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Налаштування → Синхронізація: натисніть OK на пристрої, щоб назвати його, і перегляньте версію застосунку.",
 "Picture freezes": "Зависання зображення",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Якщо зображення смикається або завмирає, плеєр тепер відновлюється сам."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Якщо зображення смикається або завмирає, плеєр тепер відновлюється сам.",
+"Looking for your channels…": "Шукаємо ваші канали…",
+"%s: next %s, %s": "%s: далі %s, %s",
+"%s: nothing in these days": "%s: у ці дні нічого немає"
 }

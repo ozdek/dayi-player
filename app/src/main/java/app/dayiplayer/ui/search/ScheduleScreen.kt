@@ -57,6 +57,8 @@ import app.dayiplayer.data.BoardGame
 import app.dayiplayer.data.ScheduleDay
 import app.dayiplayer.data.ScoreSpoilers
 import app.dayiplayer.core.match.Seen
+import app.dayiplayer.data.NoChannel
+import app.dayiplayer.data.QuietLeague
 import app.dayiplayer.data.SportsSchedule
 import app.dayiplayer.data.SportsScores
 import app.dayiplayer.data.db.ChannelEntity
@@ -71,6 +73,7 @@ import app.dayiplayer.ui.theme.pageBackground
 import app.dayiplayer.ui.library.Chip
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
+import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -158,13 +161,14 @@ fun ScheduleScreen() {
 
     // Channels are looked up ahead only for the next two days: a later game's when it is pressed.
     fun withChannels(g: BoardGame, then: (BoardGame) -> Unit) {
-        if (g.channels.isNotEmpty() || g.game.state != GameState.PRE) then(g)
+        if (g.channels.isNotEmpty() || (g.game.state != GameState.PRE && g.noChannel != NoChannel.LOOKING)) then(g)
         else scope.launch { then(graph.scores.withChannels(settings.activePlaylistId, g)) }
     }
 
     val days = schedule?.days.orEmpty()
     val day = days.firstOrNull { it.offset == offset }
-    val sports = days.flatMap { it.leagues }.map { sportOf(it.first.id) }.distinct()
+    // Every sport picked, with games in these days or not: a missing one looks like a fault.
+    val sports = (schedule?.picked.orEmpty() + days.flatMap { it.leagues }.map { it.first }).map { sportOf(it.id) }.distinct()
     val chosen = sport?.takeIf { it in sports }
     fun shown(d: ScheduleDay): List<Pair<League, List<BoardGame>>> = d.leagues.filter { chosen == null || sportOf(it.first.id) == chosen }
     val standingsLeagues = remember(settings) { SportsScores.standingsLeagues(settings, Locale.getDefault().country) }
@@ -217,6 +221,13 @@ fun ScheduleScreen() {
                 }
             }
             schedule?.problem?.let { Text(sportsProblem(it), maxLines = 3, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
+            // A race series between seasons: when it goes on, instead of nothing at all.
+            schedule?.quiet.orEmpty().filter { chosen == null || sportOf(it.league.id) == chosen }.takeIf { it.isNotEmpty() }?.let { quiet ->
+                Text(
+                    quiet.joinToString(if (chosen == null) "   ·   " else "\n") { quietText(it) }, modifier = Modifier.testTag("schedule_quiet"),
+                    maxLines = if (chosen == null) 2 else 6, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
+                )
+            }
             val leagues = day?.let(::shown).orEmpty()
             if (leagues.isEmpty()) {
                 Text(
@@ -268,6 +279,11 @@ fun ScheduleScreen() {
         BackHandler { close() }
     }
 }
+
+/** "Formula 1: next Bahrain Grand Prix, 12 Mar". */
+private fun quietText(q: QuietLeague): String = q.next?.let {
+    tf("%s: next %s, %s", t(q.league.name), eventName(it), SimpleDateFormat("d MMM", Locale.getDefault()).format(Date(it.startMs)))
+} ?: tf("%s: nothing in these days", t(q.league.name))
 
 /** A day of the strip: its name over its date and number of games. */
 @Composable

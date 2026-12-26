@@ -1554,5 +1554,8 @@
 "Name your devices": "Nosauciet savas ierīces",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Iestatījumi → Sinhronizācija: nospiediet OK uz ierīces, lai to nosauktu, un apskatiet lietotnes versiju.",
 "Picture freezes": "Attēla sastingšana",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Ja attēls raustās vai sastingst, atskaņotājs tagad atjaunojas pats."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Ja attēls raustās vai sastingst, atskaņotājs tagad atjaunojas pats.",
+"Looking for your channels…": "Meklē jūsu kanālus…",
+"%s: next %s, %s": "%s: nākamais %s, %s",
+"%s: nothing in these days": "%s: šajās dienās nekā nav"
 }

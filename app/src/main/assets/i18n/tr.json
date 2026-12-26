@@ -1646,5 +1646,8 @@
 "Name your devices": "Cihazlarına ad ver",
 "Settings → Sync: press OK on a device to name it, and see its app version.": "Ayarlar → Eşitleme: ad vermek için cihazda OK'e bas; uygulama sürümünü de gör.",
 "Picture freezes": "Görüntü takılması",
-"If the picture turns choppy or freezes, the player now recovers by itself.": "Görüntü takılır ya da donarsa oynatıcı artık kendi kendine toparlanıyor."
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Görüntü takılır ya da donarsa oynatıcı artık kendi kendine toparlanıyor.",
+"Looking for your channels…": "Kanalların aranıyor…",
+"%s: next %s, %s": "%s: sıradaki %s, %s",
+"%s: nothing in these days": "%s: bu günlerde bir şey yok"
 }
