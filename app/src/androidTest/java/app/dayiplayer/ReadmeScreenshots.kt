@@ -3,12 +3,14 @@ package app.dayiplayer
 import android.app.UiAutomation
 import android.view.KeyEvent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
@@ -117,7 +119,16 @@ class ReadmeScreenshots {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("options_panel") }
         shot("06-player-options")
 
-        rule.focusOption("option_channels") // under More
+        // "More": everything that isn't in the short bar.
+        repeat(10) {
+            if (runCatching { rule.onNodeWithTag("option_more").assertIsFocused() }.isFailure) { Remote.right(); rule.waitForIdle() }
+        }
+        Remote.ok()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("more_panel") && rule.onAllNodesWithTagExists("option_channels") }
+        shot("21-player-more")
+
+        rule.onNodeWithTag("option_channels").requestFocusOnNode()
+        rule.waitForIdle()
         Remote.ok() // "Channels"
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("channel_panel") }
         shot("07-channel-list")
@@ -230,9 +241,27 @@ class ReadmeScreenshots {
         Remote.ok() // Follow Arsenal
         rule.waitUntil(10_000) { !rule.onAllNodesWithTagExists("sports_game_menu") }
         rule.onNodeWithTag("schedule_game_9001").requestFocusOnNode()
-        Thread.sleep(1_500)
+        // The test's clock stands still while the thread sleeps: move it on, so the "Following" note leaves and the page scrolls to the game.
+        rule.mainClock.advanceTimeBy(4_000)
+        rule.onNodeWithTag("sports_games").performScrollToIndex(0) // the followed game moved up, into My teams
+        rule.waitForIdle()
         shot("18-sports")
+
+        // The game's page, and the league's table.
+        rule.onNodeWithTag("schedule_game_9001").requestFocusOnNode()
+        Remote.longOk()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_game_menu") && rule.textExists("Game details") }
+        rule.onNodeWithTag("choice_Game details", useUnmergedTree = true).activate()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("game_part_line_ups") }
+        Thread.sleep(1_500)
+        shot("22-game-page")
         Remote.back()
+        rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("game_details") }
+        rule.onNodeWithTag("sports_tab_tables").activate()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("standings_table") }
+        rule.onNodeWithTag("standings_row_0").requestFocusOnNode()
+        shot("23-standings")
+        repeat(3) { if (!rule.onAllNodesWithTagExists("guide_screen")) { Remote.back(); rule.waitForIdle() } }
 
         // Settings → Theme and colours → App icon.
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
@@ -331,6 +360,7 @@ class ReadmeScreenshots {
         app.dayiplayer.data.MetaEndpoints.tmdbImages = fixtures.url("/img").trimEnd('/')
         app.dayiplayer.data.MetaEndpoints.omdb = fixtures.url("/omdb").trimEnd('/')
         app.dayiplayer.data.SportsEndpoints.espn = fixtures.url("/espn")
+        app.dayiplayer.data.SportsEndpoints.standings = fixtures.url("/espn")
         app.dayiplayer.data.SportsEndpoints.cricket = fixtures.url("/espn/cricket/scorepanel")
         val pid = runBlocking {
             val id = graph.playlists.addXtream("My IPTV", app.dayiplayer.core.xtream.XtreamCredentials(fixtures.url("/").trimEnd('/'), "u", "p"), preferHls = true)

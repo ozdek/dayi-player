@@ -52,11 +52,15 @@ Used on thousands of TVs and phones. If Dayı Player is useful to you, **[give i
 Tüm ekran görüntüleri, Dayı Player'ın **test oynatma listesi** ile bir Android TV emülatöründe alınmıştır: uydurma kanallar
 ("Aurora News", "Beacon Sports"…), projenin kendi test videosu ve oluşturulmuş bir rehber. Gerçek yayıncı
 içeriği gösterilmemektedir. Film ve Diziler, Blender Foundation'ın açık filmlerini (CC-BY) çizilmiş afişlerle,
-Sporlar ise uydurma bir skor tablosu göstermektedir.
+Sporlar ise uydurma kulüplerle uydurma bir skor tablosu göstermektedir.
 
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/18-sports.png" alt="Skorlu Sporlar"><br><sub><b>Sporlar</b> — canlı skorlar, takımlarınız önce, her maçı gösteren kanallar</sub></td>
+    <td align="center"><img src="docs/screenshots/22-game-page.png" alt="Maç sayfası"><br><sub><b>Maç sayfası</b> — özet, istatistikler, kadrolar, puan durumu</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/23-standings.png" alt="Puan durumu"><br><sub><b>Puan durumu</b> — liglerinizin tabloları</sub></td>
     <td align="center"><img src="docs/screenshots/20-settings-sports.png" alt="Ayarlar, Sporlar"><br><sub><b>Ayarlar → Sporlar</b> — skorlar açık/kapalı, ligleriniz ve takımlarınız</sub></td>
   </tr>
   <tr>
@@ -68,14 +72,15 @@ Sporlar ise uydurma bir skor tablosu göstermektedir.
     <td align="center"><img src="docs/screenshots/17-library-groups.png" alt="Grupları yönet"><br><sub><b>Grupları yönet</b> — istemediğiniz film ve dizi gruplarını gizleyin</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/screenshots/19-app-icon.png" width="50%" alt="Uygulama simgesi"><br><sub><b>Uygulama simgesi</b> — seçebileceğiniz sekiz stil</sub></td>
+    <td align="center"><img src="docs/screenshots/19-app-icon.png" alt="Uygulama simgesi"><br><sub><b>Uygulama simgesi</b> — seçebileceğiniz sekiz stil</sub></td>
+    <td align="center"><img src="docs/screenshots/21-player-more.png" alt="Oynatıcıda Daha fazla"><br><sub><b>Daha fazla</b> — tüm oynatıcı seçenekleri, gruplar halinde</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/02-tv-guide.png" alt="Canlı önizlemeli TV rehberi"><br><sub><b>TV rehberi</b> — canlı önizleme, kalan dakikalar, oynayan kanal yeşil işaretli</sub></td>
-    <td align="center"><img src="docs/screenshots/06-player-options.png" alt="Oynatıcı seçenekleri"><br><sub><b>Oynatıcı seçenekleri</b> (OK) — her kutucuğun altında mevcut değer</sub></td>
+    <td align="center"><img src="docs/screenshots/06-player-options.png" alt="Oynatıcı seçenekleri"><br><sub><b>Canlı oynatıcı</b> (OK) — sık kullanılanlar kısa bir çubukta, kalanı “Daha fazla”da</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/03-groups.png" alt="Gruplar"><br><sub><b>Gruplar</b> (Sol) — simgeler ve kanal sayıları</sub></td>
@@ -412,11 +417,15 @@ ses kod çözücüsü içerdiğinden GPL-3.0'dır.)
 All screenshots were taken on an Android TV emulator with Dayı Player's **test playlist**: made-up channels
 ("Aurora News", "Beacon Sports"…), the project's own test video and a generated guide. No real broadcaster
 content is shown. Movies & Series shows the Blender Foundation's open films (CC-BY) with drawn posters, and
-Sports a made-up scoreboard.
+Sports a made-up scoreboard with made-up clubs.
 
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/18-sports.png" alt="Sports with scores"><br><sub><b>Sports</b> — live scores, your teams first, the channels that show each game</sub></td>
+    <td align="center"><img src="docs/screenshots/22-game-page.png" alt="A game's page"><br><sub><b>Game page</b> — summary, statistics, line-ups, table</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/23-standings.png" alt="Standings"><br><sub><b>Standings</b> — the tables of your leagues</sub></td>
     <td align="center"><img src="docs/screenshots/20-settings-sports.png" alt="Settings, Sports"><br><sub><b>Settings → Sports</b> — scores on or off, your leagues and teams</sub></td>
   </tr>
   <tr>
@@ -428,14 +437,15 @@ Sports a made-up scoreboard.
     <td align="center"><img src="docs/screenshots/17-library-groups.png" alt="Manage groups"><br><sub><b>Manage groups</b> — hide the films and series groups you don't want</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/screenshots/19-app-icon.png" width="50%" alt="App icon"><br><sub><b>App icon</b> — eight to choose from</sub></td>
+    <td align="center"><img src="docs/screenshots/19-app-icon.png" alt="App icon"><br><sub><b>App icon</b> — eight to choose from</sub></td>
+    <td align="center"><img src="docs/screenshots/21-player-more.png" alt="More in the player"><br><sub><b>More</b> — every player option, in groups</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/02-tv-guide.png" alt="TV guide with live preview"><br><sub><b>TV guide</b> — live preview, minutes left, playing channel marked in green</sub></td>
-    <td align="center"><img src="docs/screenshots/06-player-options.png" alt="Player options"><br><sub><b>Player options</b> (OK) — current value under every tile</sub></td>
+    <td align="center"><img src="docs/screenshots/06-player-options.png" alt="Player options"><br><sub><b>Live player</b> (OK) — the usual options in a short bar, the rest under More</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/03-groups.png" alt="Groups"><br><sub><b>Groups</b> (Left) — icons and channel counts</sub></td>

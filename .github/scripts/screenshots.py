@@ -11,7 +11,10 @@ TV = {
     "10-settings-appearance": "settings-appearance", "11-settings-playback": "settings-playback",
     "12-about": "about",
 }
-OTHER = ["13-movies-series", "15-film-page", "16-series-page", "17-library-groups", "18-sports", "19-app-icon", "20-settings-sports"]
+OTHER = ["13-movies-series", "15-film-page", "16-series-page", "17-library-groups", "18-sports", "19-app-icon", "20-settings-sports",
+         "21-player-more", "22-game-page", "23-standings"]
+# Those of OTHER that the website shows too.
+SITE = {"13-movies-series": "movies", "15-film-page": "film", "18-sports": "sports", "21-player-more": "more", "22-game-page": "game", "23-standings": "standings"}
 HANDHELD = {
     "phone-home": (449, 1000), "phone-guide": (449, 1000), "phone-programme": (449, 1000),
     "phone-library": (449, 1000), "phone-sports": (449, 1000), "phone-settings": (449, 1000),
@@ -29,7 +32,7 @@ def webp(name, target, size):
 for name in [*TV, *OTHER]:
     if name in shots:
         Image.open(shots[name]).convert("RGB").save(f"docs/screenshots/{name}.png", optimize=True)
-for name, target in TV.items():
+for name, target in {**TV, **SITE}.items():
     if name in shots:
         webp(name, target, (1280, 720))
 for name, size in HANDHELD.items():

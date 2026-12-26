@@ -355,6 +355,7 @@ class FixtureServer {
     /** ESPN's scoreboards: Arsenal 1–0 Chelsea in the Premier League since this half-hour, listed on Aurora News; no other games. */
     private fun espn(path: String): MockResponse {
         espnRequests.incrementAndGet()
+        if (pretty) return madeUpEspn(path)
         // A game's page (0.7.4): line-ups and the table for Arsenal v Chelsea.
         if (path == "/espn/soccer/eng.1/summary") return MockResponse().setBody(
             """{"rosters":[{"team":{"displayName":"Arsenal"},"roster":[{"starter":true,"athlete":{"displayName":"David Raya"}}]},""" +
@@ -370,6 +371,59 @@ class FixtureServer {
         return MockResponse().setBody(
             """{"events":[{"id":"9001","date":"$kickoff","name":"Chelsea at Arsenal","competitions":[{"status":{"type":{"state":"in","shortDetail":"12'"}},""" +
                 """"competitors":[${team("home", "359", "Arsenal")},${team("away", "363", "Chelsea")}],"broadcasts":[{"market":"national","names":["Aurora News"]}]}]}]}""",
+        )
+    }
+
+    /** README screenshots: made-up clubs only, several games so the Sports page has something on it, and a table. */
+    private fun madeUpEspn(path: String): MockResponse {
+        val clubs = listOf("Harbor City", "Northfield United", "Redwood Rovers", "Lakeside Athletic", "Summit Town",
+            "Kestrel Wanderers", "Ironbridge", "Maple Valley", "Foxglove County", "Silverpeak")
+        fun answer(body: String) = MockResponse().setBody(body)
+        fun abbreviation(i: Int) = clubs[i].split(' ').let { w -> if (w.size > 1) "${w[0].take(2)}${w[1].take(1)}" else w[0].take(3) }.uppercase()
+        if (path == "/espn/soccer/eng.1/standings") return answer(
+            clubs.indices.joinToString(",", """{"children":[{"name":"2026-27","standings":{"entries":[""", "]}}]}") { i ->
+                val wins = 11 - i
+                val ties = 2 + i % 3
+                val losses = 16 - wins - ties
+                val stats = listOf("rank" to "${i + 1}", "gamesPlayed" to "16", "wins" to "$wins", "ties" to "$ties", "losses" to "$losses",
+                    "pointsFor" to "${31 - 2 * i}", "pointsAgainst" to "${10 + 2 * i}", "pointDifferential" to "${21 - 4 * i}", "points" to "${wins * 3 + ties}")
+                    .joinToString(",") { (n, v) -> """{"name":"$n","displayValue":"$v"}""" }
+                """{"team":{"id":"${359 + i}","displayName":"${clubs[i]}"},"stats":[$stats]}"""
+            },
+        )
+        if (path == "/espn/soccer/eng.1/summary") {
+            fun players(team: Int, names: String) = names.split(", ").joinToString(",", """{"team":{"displayName":"${clubs[team]}"},"roster":[""", "]}") {
+                """{"starter":true,"athlete":{"displayName":"$it"}}"""
+            }
+            fun moment(clock: String, kind: String, text: String) = """{"type":{"text":"$kind"},"clock":{"displayValue":"$clock"},"text":"$text"}"""
+            fun stats(team: Int, vararg values: String) = listOf("Possession", "Shots", "Shots on target", "Corners", "Fouls").zip(values)
+                .joinToString(",", """{"team":{"displayName":"${clubs[team]}"},"statistics":[""", "]}") { (l, v) -> """{"label":"$l","displayValue":"$v"}""" }
+            fun form(team: Int, results: String) = results.split(' ').joinToString(",", """{"team":{"displayName":"${clubs[team]}"},"events":[""", "]}") { """{"gameResult":"$it"}""" }
+            return answer(
+                """{"keyEvents":[${moment("9'", "Goal", "Goal! Harbor City 1, Northfield United 0. Sam Carter.")},${moment("11'", "Yellow Card", "Leo Brandt (Northfield United) is shown the yellow card.")}],""" +
+                    """"rosters":[${players(0, "Ben Hale, Tom Reyes, Sam Carter, Ivo Marsh, Noah Pike")},${players(1, "Max Orwell, Leo Brandt, Finn Ash, Theo Vale, Jon Keel")}],""" +
+                    """"boxscore":{"teams":[${stats(0, "58%", "4", "2", "1", "2")},${stats(1, "42%", "1", "0", "0", "3")}]},""" +
+                    """"lastFiveGames":[${form(0, "W W D W L")},${form(1, "L D W L W")}]}""",
+            )
+        }
+        if (path != "/espn/soccer/eng.1/scoreboard") return answer("""{"events":[]}""")
+        val half = System.currentTimeMillis().let { it - it % (30 * 60_000L) }
+        fun game(id: String, hours: Int, state: String, detail: String, home: Int, away: Int, score: Pair<Int, Int>?, channel: String): String {
+            val date = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm'Z'", java.util.Locale.US)
+                .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date(half + hours * 3_600_000L))
+            fun team(at: String, i: Int, goals: Int?) =
+                """{"homeAway":"$at",${if (goals == null) "" else """"score":"$goals","""}"team":{"id":"${359 + i}","displayName":"${clubs[i]}",""" +
+                    """"shortDisplayName":"${clubs[i]}","name":"${clubs[i]}","abbreviation":"${abbreviation(i)}"}}"""
+            return """{"id":"$id","date":"$date","name":"${clubs[away]} at ${clubs[home]}","competitions":[{"status":{"type":{"state":"$state","shortDetail":"$detail"}},""" +
+                """"competitors":[${team("home", home, score?.first)},${team("away", away, score?.second)}],"broadcasts":[{"market":"national","names":["$channel"]}]}]}"""
+        }
+        return answer(
+            listOf(
+                game("9001", 0, "in", "12'", 0, 1, 1 to 0, "Aurora News"),
+                game("9002", -1, "in", "67'", 2, 3, 2 to 2, "Cobalt Movies"),
+                game("9003", 1, "pre", "", 4, 5, null, "Aurora News"),
+                game("9004", -3, "post", "FT", 6, 7, 3 to 1, "Ember Music"),
+            ).joinToString(",", """{"events":[""", "]}"),
         )
     }
 
@@ -555,7 +609,7 @@ class FixtureServer {
                 for (k in 0 until programmes) {
                     val s = start + k * slot
                     // The scores tests' live game: on Beacon Sports now and for at least the next hour.
-                    val sub = if (name == "Beacon Sports" && k in 1..4) "<sub-title>Arsenal v Chelsea</sub-title>" else ""
+                    val sub = if (name == "Beacon Sports" && k in 1..4) "<sub-title>${if (pretty) "Harbor City v Northfield United" else "Arsenal v Chelsea"}</sub-title>" else ""
                     // Aurora News' show on now is a first showing (the guide's "New").
                     val isNew = if (name == "Aurora News" && k == 2) "<new/>" else ""
                     // GitHub #102: Aurora News' programmes have a picture.
