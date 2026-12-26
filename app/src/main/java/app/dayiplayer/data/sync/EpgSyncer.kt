@@ -348,9 +348,11 @@ class EpgLinker(
     private val idOnly: Boolean = false,
 ) {
 
-    suspend fun relink(playlistId: Long) {
+    // All of it off the main thread: Settings relinks from it, matching a big playlist takes seconds (a freeze, reports
+    // 87 and 96) and the transaction blocks (a crash, GitHub discussion #50).
+    suspend fun relink(playlistId: Long): Unit = withContext(Dispatchers.IO) {
         val sources = db.epg().sourcesFor(playlistId)
-        if (sources.isEmpty()) return
+        if (sources.isEmpty()) return@withContext
         // A guide with programmes for a channel wins over one that only names it (GitHub issue #9: a playlist's
         // own guides come first, and one of them knowing the name took channels from the guide the viewer added).
         val listed = db.epg().refsWithProgrammesAfter(clock()).toHashSet()
@@ -379,9 +381,8 @@ class EpgLinker(
             val icon = ref?.let(icons::get)
             if (ref == row.epgRef && icon == row.logoFallback) null else Triple(row.id, ref, icon)
         }
-        if (updates.isEmpty()) return
-        // Off the main thread: Settings relinks from it, and this transaction blocks (a crash, GitHub discussion #50).
-        withContext(Dispatchers.IO) { db.runInTransaction { for ((id, ref, icon) in updates) db.channels().setEpgBlocking(id, ref, icon) } }
+        if (updates.isEmpty()) return@withContext
+        db.runInTransaction { for ((id, ref, icon) in updates) db.channels().setEpgBlocking(id, ref, icon) }
     }
 
     companion object {
