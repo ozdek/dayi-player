@@ -1561,5 +1561,7 @@
 "Match a film or series by hand": "Ręczne dopasowanie filmu lub serialu",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Gdy Trakt lub Simkl nie znajdują przetłumaczonej nazwy, naciśnij „Dopasuj” na jego stronie.",
 "Name your devices": "Nazwij swoje urządzenia",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Ustawienia → Synchronizacja: naciśnij OK na urządzeniu, aby je nazwać, i sprawdź wersję aplikacji."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Ustawienia → Synchronizacja: naciśnij OK na urządzeniu, aby je nazwać, i sprawdź wersję aplikacji.",
+"Picture freezes": "Zacinający się obraz",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Gdy obraz klatkuje lub zamarza, odtwarzacz sam teraz wraca do normy."
 }

@@ -1559,5 +1559,7 @@
 "Match a film or series by hand": "Associe um filme ou série à mão",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Prima “Associar” na página quando o Trakt ou o Simkl não encontrarem um nome traduzido.",
 "Name your devices": "Dê nome aos seus dispositivos",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Definições → Sincronizar: prima OK num dispositivo para lhe dar um nome e veja a versão da aplicação."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Definições → Sincronizar: prima OK num dispositivo para lhe dar um nome e veja a versão da aplicação.",
+"Picture freezes": "Imagem bloqueada",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Se a imagem engasgar ou bloquear, o leitor agora recupera sozinho."
 }

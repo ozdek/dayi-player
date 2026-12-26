@@ -1553,5 +1553,7 @@
 "Match a film or series by hand": "Ruční přiřazení filmu nebo seriálu",
 "Press Match on its page when Trakt or Simkl don't find a translated name.": "Když Trakt nebo Simkl nenajdou přeložený název, stiskněte na jeho stránce „Přiřadit“.",
 "Name your devices": "Pojmenujte si zařízení",
-"Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavení → Synchronizace: stisknutím OK na zařízení ho pojmenujete a uvidíte verzi aplikace."
+"Settings → Sync: press OK on a device to name it, and see its app version.": "Nastavení → Synchronizace: stisknutím OK na zařízení ho pojmenujete a uvidíte verzi aplikace.",
+"Picture freezes": "Zamrzání obrazu",
+"If the picture turns choppy or freezes, the player now recovers by itself.": "Když se obraz seká nebo zamrzne, přehrávač se teď zotaví sám."
 }
