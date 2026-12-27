@@ -226,6 +226,7 @@ internal fun LibraryGrid(
     }
     val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
     val back = remember { FocusRequester() }
+    val there = remember { booleanArrayOf(false) } // the poster asked for has the focus
     val loaded = if (series) shows.itemSnapshotList.items.size else movies.itemSnapshotList.items.size
     LaunchedEffect(backTo, if (series) shows.itemCount else movies.itemCount, loaded) {
         val want = backTo ?: return@LaunchedEffect
@@ -233,13 +234,15 @@ internal fun LibraryGrid(
         else movies.itemSnapshotList.indexOfFirst { it != null && "m${it.streamId}" == want }
         if (at < 0) return@LaunchedEffect // not loaded (yet)
         if (gridState.layoutInfo.visibleItemsInfo.none { it.index == at }) gridState.scrollToItem(at)
-        focusSoon(back)
+        there[0] = false
+        app.dayiplayer.ui.focusUntilHeld(back) { there[0] }
         onRestored()
     }
     LaunchedEffect(enter, pid, all, category, genre, loaded > 0) {
         if (!enter || loaded == 0) return@LaunchedEffect
         gridState.scrollToItem(0)
-        focusSoon(back)
+        there[0] = false
+        app.dayiplayer.ui.focusUntilHeld(back) { there[0] }
         onEntered()
     }
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
@@ -254,6 +257,8 @@ internal fun LibraryGrid(
         .focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Left) { cancelFocusChange(); onLeft(highlightedKey()) } } }
         .focusGroup()
     fun focusOn(item: Any?) = { focused: Boolean -> if (focused) highlighted = item else if (highlighted == item) highlighted = null }
+    // [wanted]: the poster [back] is on, so whether it has the focus is noted.
+    fun focusOn(item: Any?, wanted: Boolean) = { focused: Boolean -> if (wanted) there[0] = focused; focusOn(item)(focused) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         val count = if (series) shows.itemCount else movies.itemCount
         // A new search, nothing found yet: still looking, not yet "no titles" (the field shows its spinner). Only with
@@ -278,15 +283,17 @@ internal fun LibraryGrid(
                 if (series) {
                     items(shows.itemCount, key = shows.itemKey { "s${it.seriesId}" }) { i ->
                         val s = shows[i]
-                        PosterCard(s?.name.orEmpty(), s?.cover, "library_item_$i", focusOn(s), newTag = s?.seriesId?.takeIf { it in newEpisodes }?.let { "library_new_$it" },
-                            focusRequester = back.takeIf { s != null && (backTo == "s${s.seriesId}" || (enter && i == 0)) }) {
+                        val wanted = s != null && (backTo == "s${s.seriesId}" || (enter && i == 0))
+                        PosterCard(s?.name.orEmpty(), s?.cover, "library_item_$i", focusOn(s, wanted), newTag = s?.seriesId?.takeIf { it in newEpisodes }?.let { "library_new_$it" },
+                            focusRequester = back.takeIf { wanted }) {
                             s?.let { onOpen("s${it.seriesId}"); nav.push(Screen.SeriesDetails(pid, it.seriesId)) }
                         }
                     }
                 } else {
                     items(movies.itemCount, key = movies.itemKey { "m${it.streamId}" }) { i ->
                         val m = movies[i]
-                        PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m), focusRequester = back.takeIf { m != null && (backTo == "m${m.streamId}" || (enter && i == 0)) }) {
+                        val wanted = m != null && (backTo == "m${m.streamId}" || (enter && i == 0))
+                        PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m, wanted), focusRequester = back.takeIf { wanted }) {
                             m?.let { onOpen("m${it.streamId}"); nav.push(Screen.MovieDetails(pid, it.streamId)) }
                         }
                     }
