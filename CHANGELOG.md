@@ -8,6 +8,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Added
 - **24/7 channels without a logo now show a poster.** When such a channel is named after a series or a film in your account's Movies & Series, that title's picture stands in for the missing logo. It also replaces a stock picture your provider repeats on many such channels.
 
+### Fixed
+- Channel logos and posters that some providers refused to send to the app: a refused picture is now asked for once more in a second way.
+
 ## 0.9.83.10 — 2026-12-27
 
 ### Fixed

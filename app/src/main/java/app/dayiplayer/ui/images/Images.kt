@@ -2,14 +2,19 @@ package app.dayiplayer.ui.images
 
 import android.content.Context
 import android.os.Build
+import app.dayiplayer.data.EventLog
 import coil3.ImageLoader
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.crossfade
 import coil3.svg.SvgDecoder
+import java.util.concurrent.atomic.AtomicInteger
 import okhttp3.Dispatcher
+import okhttp3.HttpUrl
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
+import okhttp3.Response
 import okio.Path.Companion.toOkioPath
 
 /** Some logo/CDN hosts reject non-browser clients, so images are fetched with a browser-like User-Agent. */
@@ -24,8 +29,37 @@ fun imageHttpClient(http: OkHttpClient): OkHttpClient = http.newBuilder()
     .dispatcher(Dispatcher())
     .connectTimeout(3, java.util.concurrent.TimeUnit.SECONDS)
     .readTimeout(8, java.util.concurrent.TimeUnit.SECONDS)
-    .addInterceptor { chain -> chain.proceed(chain.request().newBuilder().header("User-Agent", IMAGE_USER_AGENT).build()) }
+    .addInterceptor(::fetchImage)
     .build()
+
+/**
+ * Asks for a picture as a browser; a server that refuses that (an error, or a web page instead of the picture) is asked
+ * once more as the app itself. Some providers' logo servers turn away anything that only claims to be a browser.
+ */
+private fun fetchImage(chain: Interceptor.Chain): Response {
+    val asApp = chain.request()
+    var response = chain.proceed(asApp.newBuilder().header("User-Agent", IMAGE_USER_AGENT).build())
+    if (refused(response)) {
+        response.close()
+        response = chain.proceed(asApp)
+    }
+    if (!response.isSuccessful || isWebPage(response)) noteFailure(asApp.url, response.code)
+    return response
+}
+
+/** Missing (404, 410) and "too many requests" answers would be the same for anyone. */
+private fun refused(response: Response): Boolean =
+    isWebPage(response) || (response.code >= 400 && response.code !in setOf(404, 410, 429))
+
+private fun isWebPage(response: Response): Boolean =
+    response.isSuccessful && response.body.contentType()?.subtype == "html"
+
+private val failures = AtomicInteger()
+
+/** The first few pictures that fail go into the app's diary (server and answer only), so "Send logs" can tell why. */
+private fun noteFailure(url: HttpUrl, code: Int) {
+    if (failures.incrementAndGet() <= 10) EventLog.note("images", "${url.scheme}://${url.host}:${url.port} answered $code")
+}
 
 /** A device that gives apps 256 MB or less (most TV sticks and boxes). */
 fun lowMemory(context: Context): Boolean {

@@ -8,6 +8,7 @@ import okhttp3.Request
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertSame
 import org.junit.Test
@@ -29,6 +30,30 @@ class ImageClientTest {
             assertEquals("png", response.body.string())
             assertEquals(IMAGE_USER_AGENT, server.takeRequest().getHeader("User-Agent"))
             assertEquals(IMAGE_USER_AGENT, server.takeRequest().getHeader("User-Agent"))
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    fun aServerThatRefusesTheBrowserIsAskedAgainAsTheApp() {
+        val server = MockWebServer()
+        server.enqueue(MockResponse().setResponseCode(403))
+        server.enqueue(MockResponse().setHeader("Content-Type", "image/png").setBody("png"))
+        server.enqueue(MockResponse().setHeader("Content-Type", "text/html").setBody("<html>"))
+        server.enqueue(MockResponse().setHeader("Content-Type", "image/png").setBody("png"))
+        server.enqueue(MockResponse().setResponseCode(404))
+        server.start()
+        try {
+            val client = imageHttpClient(HttpClients.create())
+            fun get() = client.newCall(Request.Builder().url(server.url("/logo")).build()).execute().use { it.code to it.body.string() }
+            repeat(2) {
+                assertEquals(200 to "png", get())
+                assertEquals(IMAGE_USER_AGENT, server.takeRequest().getHeader("User-Agent"))
+                assertNotEquals(IMAGE_USER_AGENT, server.takeRequest().getHeader("User-Agent"))
+            }
+            assertEquals(404, get().first)
+            assertEquals("a missing picture isn't asked for twice", 5, server.requestCount)
         } finally {
             server.shutdown()
         }
