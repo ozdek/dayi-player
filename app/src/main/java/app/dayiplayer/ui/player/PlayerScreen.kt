@@ -583,6 +583,9 @@ fun PlayerScreen() {
     var lastBackAt by remember { mutableLongStateOf(0L) }
     // The home screen is the guide's side menu: Left and Back walk video → channels → groups → home without ever asking to exit.
     fun goHome() { vm.close(); app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = true; nav.push(Screen.Guide) }
+    // One step past the groups, by Left or a swipe: a phone turns upright to the Live screen with its menu, anything
+    // that works like a TV opens the home screen.
+    fun toMainScreen() { if (phoneFullscreen) { vm.close(); leaveFullscreen() } else goHome() }
     /** Back from the video itself. */
     fun leaveVideo() {
         val turned = app.dayiplayer.ui.phone.Rotation.buttonFullscreen || app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value
@@ -645,7 +648,7 @@ fun PlayerScreen() {
                 detectTapGestures(onTap = { if (overlay == Overlay.None || overlay == Overlay.Banner) vm.open(Overlay.Options) else vm.close() })
             }
             // Sideways swipes work as Left does on the remote: from the video the channel list, from the list its
-            // groups. A swipe back steps out again.
+            // groups, from the groups the main screen. A swipe back steps out again.
             .onSwipe(
                 enabled = !screenOff && sheet == null && programmeDetails == null && (inFullscreen || overlay is Overlay.Panel),
                 onSwipeBack = {
@@ -653,7 +656,11 @@ fun PlayerScreen() {
                 },
             ) {
                 val panel = overlay as? Overlay.Panel
-                if (panel == null) openPanel(categories = false) else if (!panel.categoriesFocused) vm.open(Overlay.Panel(categoriesFocused = true))
+                when {
+                    panel == null -> openPanel(categories = false)
+                    panel.categoriesFocused -> toMainScreen()
+                    else -> vm.open(Overlay.Panel(categoriesFocused = true))
+                }
             }
             .sideSwipes(settings.touchSideGestures, onLevel = { sideLevel = it }) { forward ->
                 haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.GestureThresholdActivate)
@@ -789,7 +796,7 @@ fun PlayerScreen() {
                         }
                     },
                     onOpenRail = { vm.open(Overlay.Panel(categoriesFocused = true)) },
-                    onHome = { if (phoneFullscreen) vm.close() else goHome() },
+                    onHome = ::toMainScreen,
                     onCloseRail = {
                         // Right straight after moving to a group: show that group (the debounce hadn't fired yet).
                         val c = browsing
