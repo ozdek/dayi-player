@@ -293,7 +293,7 @@ fun ChannelPanel(
         if (categoriesFocused) CategoriesRail(railEntries, category, onRail, onCloseRail, onHome, onBrowse, onGroupMenu)
         Column(
             Modifier
-                .width(if (descriptionUnderVideo) screenWidth * PreviewLayout.CHANNELS else 400.dp)
+                .width(if (descriptionUnderVideo) PreviewLayout.channelsWidth(screenWidth) else 400.dp)
                 .fillMaxHeight()
                 .background(panelBackground())
                 .padding(top = 24.dp, start = 16.dp, end = 12.dp)
@@ -437,6 +437,12 @@ private object WholeScreen : androidx.compose.ui.window.PopupPositionProvider {
 internal object PreviewLayout {
     const val CHANNELS = 0.31f
     const val PROGRAMMES = 0.28f
+
+    /**
+     * The channels' share of the screen, but never too narrow to read a name: a phone held sideways (640 dp) gave the
+     * list 198 dp, 90 of them left for the name. A 960 dp TV's share is about this much already.
+     */
+    fun channelsWidth(screenWidth: androidx.compose.ui.unit.Dp) = maxOf(screenWidth * CHANNELS, 296.dp)
 
     /** The video window (16:9) and the description under it: the third column less a margin each side. */
     fun videoWidth(screenWidth: androidx.compose.ui.unit.Dp) = screenWidth * (1f - CHANNELS - PROGRAMMES) - Tokens.SafeMargin * 2
