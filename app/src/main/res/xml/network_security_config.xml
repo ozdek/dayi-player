@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- IPTV providers commonly serve playlists, EPG, logos and streams over plain HTTP. -->
 <network-security-config>
+    <!-- Let's Encrypt's ISRG roots are trusted beside the system's for every host: Android has X1 only from 7.1.1 on and X2 only
+         in recent versions, so on Android 7.0 logos, playlists and the app's own updates from such servers all failed. Both
+         roots expire after 2034. Checking stays on. -->
     <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
+            <certificates src="@raw/isrg_root_x2" />
         </trust-anchors>
     </base-config>
     <!-- Radio background video (experimental): Apple's aerial videos on sylvan.apple.com are signed by Apple's own roots, which
@@ -16,28 +21,6 @@
             <certificates src="@raw/apple_root_ca" />
             <certificates src="@raw/apple_root_ca_g2" />
             <certificates src="@raw/apple_root_ca_g3" />
-        </trust-anchors>
-    </domain-config>
-    <!-- The app's own updates: GitHub's servers are partly signed under Let's Encrypt's ISRG roots: the release files
-         (githubusercontent.com) and, since late 2026, api.github.com, which answers the update check. Android has X1 only from
-         7.1.1 on and X2 only in recent versions, so Android 7.0 needs them from here. Which of GitHub's hosts use whom changes,
-         so all of them are covered. Both roots expire after 2034. Checking stays on. -->
-    <domain-config>
-        <domain includeSubdomains="true">github.com</domain>
-        <domain includeSubdomains="true">githubusercontent.com</domain>
-        <trust-anchors>
-            <certificates src="system" />
-            <certificates src="@raw/isrg_root_x1" />
-            <certificates src="@raw/isrg_root_x2" />
-        </trust-anchors>
-    </domain-config>
-    <!-- Sports: ESPN's servers are signed under Let's Encrypt's ISRG roots too, which Android before 7.1.1 lacks. -->
-    <domain-config>
-        <domain includeSubdomains="true">espn.com</domain>
-        <trust-anchors>
-            <certificates src="system" />
-            <certificates src="@raw/isrg_root_x1" />
-            <certificates src="@raw/isrg_root_x2" />
         </trust-anchors>
     </domain-config>
 </network-security-config>
