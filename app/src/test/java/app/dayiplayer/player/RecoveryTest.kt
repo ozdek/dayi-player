@@ -232,6 +232,23 @@ class ReconnectorTest {
         }
     }
 
+    /** Report #113: a stuck decoder is replaced before the reconnect, another link or giving up reaches the player. */
+    @Test
+    fun aStallIsToldBeforeAnythingElseTouchesThePlayer() {
+        val order = mutableListOf<String>()
+        val watched = Reconnector(StallWatchdog(bufferingLimitMs = 1_000), { _, _ -> order += "retry" }, { _, _ -> order += "give up" })
+        watched.quick = true
+        for (s in 0..1) watched.onSample(s * 1_000L, isPlaying = false, isBuffering = true, positionMs = 0) { order += "stall" }
+        assertEquals(listOf("stall", "give up"), order)
+    }
+
+    @Test
+    fun aDecoderThatShowsLittleOfWhatItTookIsStuck() {
+        assertTrue("report #113", pictureDecoderStuck(taken = 364, shown = 26))
+        assertFalse("the stream stopped: the decoder showed what it had", pictureDecoderStuck(taken = 364, shown = 340))
+        assertFalse("barely started", pictureDecoderStuck(taken = 20, shown = 0))
+    }
+
     @Test
     fun aStreamThatNeverSendsDataEndsInTheErrorCard() {
         bufferFor(seconds = 300)
