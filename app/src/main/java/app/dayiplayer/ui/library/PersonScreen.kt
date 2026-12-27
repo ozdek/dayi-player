@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.library
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.components.FocusRoom
 import androidx.compose.foundation.background
@@ -37,6 +38,7 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.RemoteImage
 import app.dayiplayer.ui.player.focusSoon
+import app.dayiplayer.ui.rememberReturnTo
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 
@@ -49,7 +51,16 @@ fun PersonScreen(playlistId: Long, personId: Long) {
     val person by produceState<TmdbPerson?>(null, personId) { value = graph.meta.person(personId) }
     val inPlaylist by produceState(emptyList<Any>(), person) { person?.let { value = graph.library.findInLibrary(playlistId, it.credits) } }
     val first = remember { FocusRequester() }
-    LaunchedEffect(inPlaylist.isNotEmpty()) { if (inPlaylist.isNotEmpty()) focusSoon(first) }
+    val returnTo = rememberReturnTo()
+    val row = rememberLazyListState()
+    fun key(item: Any) = if (item is MovieEntity) "m${item.streamId}" else "s${(item as SeriesEntity).seriesId}"
+    LaunchedEffect(inPlaylist.isNotEmpty()) {
+        if (inPlaylist.isEmpty()) return@LaunchedEffect
+        val at = inPlaylist.indexOfFirst { key(it) == returnTo.pending }
+        if (at < 0) { focusSoon(first); return@LaunchedEffect }
+        if (row.layoutInfo.visibleItemsInfo.none { it.index == at }) row.scrollToItem(at)
+        returnTo.focus(first)
+    }
     val p = person
     Column(Modifier.fillMaxSize().padding(Tokens.SafeMargin).testTag("person_screen"), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (p == null) {
@@ -69,13 +80,13 @@ fun PersonScreen(playlistId: Long, personId: Long) {
         if (inPlaylist.isEmpty()) {
             Text(t("None of their films or series are in this playlist."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
         }
-        LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyRow(Modifier.roomForFocus(), state = row, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             itemsIndexed(inPlaylist) { i, item ->
                 val modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
-                Box(modifier) {
+                Box(modifier.then(returnTo.on(key(item)))) {
                     when (item) {
-                        is MovieEntity -> PosterCard(item.name, item.poster, "person_item_$i", width = 110.dp) { nav.push(Screen.MovieDetails(playlistId, item.streamId)) }
-                        is SeriesEntity -> PosterCard(item.name, item.cover, "person_item_$i", width = 110.dp) { nav.push(Screen.SeriesDetails(playlistId, item.seriesId)) }
+                        is MovieEntity -> PosterCard(item.name, item.poster, "person_item_$i", width = 110.dp) { returnTo.opened(key(item)); nav.push(Screen.MovieDetails(playlistId, item.streamId)) }
+                        is SeriesEntity -> PosterCard(item.name, item.cover, "person_item_$i", width = 110.dp) { returnTo.opened(key(item)); nav.push(Screen.SeriesDetails(playlistId, item.seriesId)) }
                     }
                 }
             }
