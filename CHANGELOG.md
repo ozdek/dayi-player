@@ -5,6 +5,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.83.12 — 2026-12-27
+
+### Fixed
+- **Android 7.0: checking for updates works again.** GitHub changed the certificate of the server that answers the check, and Android 7.0 does not know it by itself. Such a device has to install this version once with a browser or Downloader.
+
 ## 0.9.83.11 — 2026-12-27
 
 ### Added

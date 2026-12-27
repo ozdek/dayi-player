@@ -1712,5 +1712,7 @@
 "Stuck picture": "Takılan görüntü",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "Bazı TV kutularında görüntü yüklenmeyi bırakınca uygulama artık donmamalı.",
 "Missing channel logos": "Eksik kanal logoları",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Artık daha çok kanal logosu yüklenmeli; logosu olmayan 7/24 kanallar da afiş gösterebilir."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Artık daha çok kanal logosu yüklenmeli; logosu olmayan 7/24 kanallar da afiş gösterebilir.",
+"Updates on Android 7.0": "Android 7.0'da güncellemeler",
+"Checking for updates works again on older devices.": "Eski cihazlarda güncelleme denetimi yeniden çalışıyor."
 }

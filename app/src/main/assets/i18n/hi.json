@@ -1622,5 +1622,7 @@
 "Stuck picture": "अटकी हुई तस्वीर",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "कुछ टीवी बॉक्स पर तस्वीर लोड होना रुकने पर अब ऐप अटकना नहीं चाहिए।",
 "Missing channel logos": "गायब चैनल लोगो",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "अब ज़्यादा चैनल लोगो लोड होने चाहिए, और बिना लोगो वाले 24/7 चैनल पोस्टर दिखा सकते हैं।"
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "अब ज़्यादा चैनल लोगो लोड होने चाहिए, और बिना लोगो वाले 24/7 चैनल पोस्टर दिखा सकते हैं।",
+"Updates on Android 7.0": "Android 7.0 पर अपडेट",
+"Checking for updates works again on older devices.": "पुराने डिवाइस पर अपडेट की जाँच फिर से काम करती है।"
 }

@@ -1626,5 +1626,7 @@
 "Stuck picture": "画面卡住",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "在某些电视盒子上，画面停止加载后应用应该不会再卡死了。",
 "Missing channel logos": "缺失的频道台标",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "现在应能加载更多台标，没有台标的 24/7 频道可显示海报。"
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "现在应能加载更多台标，没有台标的 24/7 频道可显示海报。",
+"Updates on Android 7.0": "Android 7.0 上的更新",
+"Checking for updates works again on older devices.": "旧设备上现在可以重新检查更新了。"
 }

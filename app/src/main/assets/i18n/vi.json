@@ -1622,5 +1622,7 @@
 "Stuck picture": "Hình bị kẹt",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "Trên một số TV box, hình ngừng tải sẽ không còn làm ứng dụng bị treo nữa.",
 "Missing channel logos": "Logo kênh bị thiếu",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Giờ đây sẽ tải được nhiều logo kênh hơn, và kênh 24/7 không có logo có thể hiện áp phích."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Giờ đây sẽ tải được nhiều logo kênh hơn, và kênh 24/7 không có logo có thể hiện áp phích.",
+"Updates on Android 7.0": "Cập nhật trên Android 7.0",
+"Checking for updates works again on older devices.": "Tính năng kiểm tra bản cập nhật đã hoạt động lại trên thiết bị cũ."
 }

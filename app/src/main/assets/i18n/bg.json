@@ -1622,5 +1622,7 @@
 "Stuck picture": "Заседнала картина",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "На някои ТВ боксове спряла картина вече не би трябвало да замразява приложението.",
 "Missing channel logos": "Липсващи лога на канали",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Вече би трябвало да се зареждат повече лога, а 24/7 каналите без лого могат да показват постер."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Вече би трябвало да се зареждат повече лога, а 24/7 каналите без лого могат да показват постер.",
+"Updates on Android 7.0": "Актуализации на Android 7.0",
+"Checking for updates works again on older devices.": "Проверката за актуализации отново работи на по-стари устройства."
 }

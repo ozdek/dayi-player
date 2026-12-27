@@ -18,10 +18,12 @@
             <certificates src="@raw/apple_root_ca_g3" />
         </trust-anchors>
     </domain-config>
-    <!-- The app's own updates: GitHub hands out release files from release-assets.githubusercontent.com, signed under Let's
-         Encrypt's ISRG roots. Android has X1 only from 7.1.1 on and X2 only in recent versions, so Android 7.0 found the update
-         (api.github.com has another issuer) but couldn't download it. Both roots expire after 2034. Checking stays on. -->
+    <!-- The app's own updates: GitHub's servers are partly signed under Let's Encrypt's ISRG roots: the release files
+         (githubusercontent.com) and, since late 2026, api.github.com, which answers the update check. Android has X1 only from
+         7.1.1 on and X2 only in recent versions, so Android 7.0 needs them from here. Which of GitHub's hosts use whom changes,
+         so all of them are covered. Both roots expire after 2034. Checking stays on. -->
     <domain-config>
+        <domain includeSubdomains="true">github.com</domain>
         <domain includeSubdomains="true">githubusercontent.com</domain>
         <trust-anchors>
             <certificates src="system" />
