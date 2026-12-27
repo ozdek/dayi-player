@@ -1620,5 +1620,7 @@
 "Channel names on phones": "Tên kênh trên điện thoại",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "Trong danh sách kênh có cửa sổ video nhỏ, tên kênh lại đọc được khi cầm điện thoại nằm ngang.",
 "Stuck picture": "Hình bị kẹt",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Trên một số TV box, hình ngừng tải sẽ không còn làm ứng dụng bị treo nữa."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Trên một số TV box, hình ngừng tải sẽ không còn làm ứng dụng bị treo nữa.",
+"Missing channel logos": "Logo kênh bị thiếu",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Giờ đây sẽ tải được nhiều logo kênh hơn, và kênh 24/7 không có logo có thể hiện áp phích."
 }

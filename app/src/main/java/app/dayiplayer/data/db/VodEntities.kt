@@ -137,8 +137,22 @@ object VodSort {
     const val RATING = 3
 }
 
+/** A film's or series' name and picture, for the logos of 24/7 channels. */
+data class TitlePoster(val rid: Long, val playlistId: Long, val name: String, val poster: String)
+
 @Dao
 interface VodDao {
+    /** Changes whenever films or series are loaded or removed. */
+    @Query(
+        """SELECT (SELECT COUNT(*) || ':' || IFNULL(MAX(syncStamp), 0) FROM series) || ':' ||
+           (SELECT COUNT(*) || ':' || IFNULL(MAX(syncStamp), 0) FROM movie)""",
+    )
+    fun titlesStamp(): Flow<String>
+    @Query("SELECT rowid AS rid, playlistId, name, cover AS poster FROM series WHERE rowid > :after AND cover != '' ORDER BY rowid LIMIT :limit")
+    suspend fun seriesPosters(after: Long, limit: Int): List<TitlePoster>
+    @Query("SELECT rowid AS rid, playlistId, name, poster FROM movie WHERE rowid > :after AND poster != '' ORDER BY rowid LIMIT :limit")
+    suspend fun moviePosters(after: Long, limit: Int): List<TitlePoster>
+
     @Upsert fun upsertMoviesBlocking(rows: List<MovieEntity>)
     @Upsert fun upsertSeriesBlocking(rows: List<SeriesEntity>)
     @Upsert fun upsertFilmGenresBlocking(rows: List<FilmGenreEntity>)

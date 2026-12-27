@@ -1619,5 +1619,7 @@
 "Channel names on phones": "Kanavien nimet puhelimissa",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "Pienen videoikkunan kanavaluettelossa nimet näkyvät taas, kun puhelin on vaakasuunnassa.",
 "Stuck picture": "Jumittunut kuva",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Joissakin TV-bokseissa latautumasta lakkaavan kuvan ei pitäisi enää jumittaa sovellusta."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Joissakin TV-bokseissa latautumasta lakkaavan kuvan ei pitäisi enää jumittaa sovellusta.",
+"Missing channel logos": "Puuttuvat kanavalogot",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Useampien kanavalogojen pitäisi nyt latautua, ja logottomat 24/7-kanavat voivat näyttää julisteen."
 }

@@ -1625,5 +1625,7 @@
 "Channel names on phones": "Nomes dos canais no telemóvel",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "Na lista de canais com a pequena janela de vídeo, os nomes voltam a ler-se com o telemóvel na horizontal.",
 "Stuck picture": "Imagem bloqueada",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Em algumas TV boxes, uma imagem que deixa de carregar já não deve bloquear a aplicação."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Em algumas TV boxes, uma imagem que deixa de carregar já não deve bloquear a aplicação.",
+"Missing channel logos": "Logótipos de canais em falta",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Agora devem carregar mais logótipos, e os canais 24/7 sem logótipo podem mostrar um cartaz."
 }

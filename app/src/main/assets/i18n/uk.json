@@ -1620,5 +1620,7 @@
 "Channel names on phones": "Назви каналів на телефонах",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "У списку каналів із малим вікном відео назви знову читаються, коли телефон розташовано горизонтально.",
 "Stuck picture": "Зависле зображення",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "На деяких ТВ-приставках зображення, що перестало завантажуватися, більше не має заморожувати застосунок."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "На деяких ТВ-приставках зображення, що перестало завантажуватися, більше не має заморожувати застосунок.",
+"Missing channel logos": "Відсутні логотипи каналів",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Тепер має завантажуватися більше логотипів, а канали 24/7 без логотипа можуть показувати постер."
 }
