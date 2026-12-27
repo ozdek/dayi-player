@@ -7,6 +7,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Fixed
 - **Back returns to where you were.** After opening a film, a series, an episode or a recording from a list and pressing Back, the list is at the same place, on the one you opened: recently added and the other rows, search results, Continue watching, "More like this", the cast, a person's titles, recordings and Radar.
+- **Films and series are matched even when the name says how the copy sounds**, such as "(TR Dublaj)" or "(Altyazılı)" in brackets.
 
 ## 0.9.83.7 — 2026-12-26
 
