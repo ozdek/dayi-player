@@ -1618,5 +1618,7 @@
 "Better film matching": "Films beter herkend",
 "Films and series with a dubbing or subtitle note in brackets are matched too.": "Ook films en series met een vermelding van nasynchronisatie of ondertitels tussen haakjes worden herkend.",
 "Channel names on phones": "Zendernamen op telefoons",
-"In the channel list with the small video window, names can be read again when the phone is held sideways.": "In de zenderlijst met het kleine videovenster zijn de namen weer leesbaar als je de telefoon liggend houdt."
+"In the channel list with the small video window, names can be read again when the phone is held sideways.": "In de zenderlijst met het kleine videovenster zijn de namen weer leesbaar als je de telefoon liggend houdt.",
+"Stuck picture": "Vastgelopen beeld",
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Op sommige tv-boxen zou beeld dat niet meer laadt de app niet meer moeten laten vastlopen."
 }

@@ -1618,5 +1618,7 @@
 "Better film matching": "फ़िल्मों का बेहतर मिलान",
 "Films and series with a dubbing or subtitle note in brackets are matched too.": "कोष्ठक में डबिंग या सबटाइटल के नोट वाली फ़िल्में और सीरीज़ भी अब मिल जाती हैं।",
 "Channel names on phones": "फ़ोन पर चैनल के नाम",
-"In the channel list with the small video window, names can be read again when the phone is held sideways.": "छोटी वीडियो विंडो वाली चैनल सूची में, फ़ोन आड़ा पकड़ने पर नाम फिर से पढ़े जा सकते हैं।"
+"In the channel list with the small video window, names can be read again when the phone is held sideways.": "छोटी वीडियो विंडो वाली चैनल सूची में, फ़ोन आड़ा पकड़ने पर नाम फिर से पढ़े जा सकते हैं।",
+"Stuck picture": "अटकी हुई तस्वीर",
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "कुछ टीवी बॉक्स पर तस्वीर लोड होना रुकने पर अब ऐप अटकना नहीं चाहिए।"
 }
