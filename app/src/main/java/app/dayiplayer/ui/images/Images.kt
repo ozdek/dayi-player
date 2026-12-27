@@ -2,16 +2,19 @@ package app.dayiplayer.ui.images
 
 import android.content.Context
 import android.os.Build
-import app.dayiplayer.data.EventLog
+import app.dayiplayer.data.PictureLog
+import coil3.EventListener
 import coil3.ImageLoader
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
+import coil3.network.HttpException
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.ErrorResult
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
 import coil3.request.crossfade
 import coil3.svg.SvgDecoder
-import java.util.concurrent.atomic.AtomicInteger
 import okhttp3.Dispatcher
-import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -43,7 +46,6 @@ private fun fetchImage(chain: Interceptor.Chain): Response {
         response.close()
         response = chain.proceed(asApp)
     }
-    if (!response.isSuccessful || isWebPage(response)) noteFailure(asApp.url, response.code)
     return response
 }
 
@@ -53,13 +55,6 @@ private fun refused(response: Response): Boolean =
 
 private fun isWebPage(response: Response): Boolean =
     response.isSuccessful && response.body.contentType()?.subtype == "html"
-
-private val failures = AtomicInteger()
-
-/** The first few pictures that fail go into the app's diary (server and answer only), so "Send logs" can tell why. */
-private fun noteFailure(url: HttpUrl, code: Int) {
-    if (failures.incrementAndGet() <= 10) EventLog.note("images", "${url.scheme}://${url.host}:${url.port} answered $code")
-}
 
 /** A device that gives apps 256 MB or less (most TV sticks and boxes). */
 fun lowMemory(context: Context): Boolean {
@@ -83,6 +78,17 @@ fun buildImageLoader(context: Context, http: OkHttpClient): ImageLoader {
                 .build()
         }
         .crossfade(false)
+        .eventListener(PictureCounts)
         .apply { if (app.dayiplayer.BuildConfig.DEBUG) logger(coil3.util.DebugLogger()) }
         .build()
+}
+
+/** What loaded and what didn't, for "Send logs". */
+private object PictureCounts : EventListener() {
+    override fun onSuccess(request: ImageRequest, result: SuccessResult) = PictureLog.loaded(request.data.toString())
+
+    override fun onError(request: ImageRequest, result: ErrorResult) {
+        val e = result.throwable
+        PictureLog.failed(request.data.toString(), if (e is HttpException) "answered ${e.response.code}" else e.javaClass.simpleName)
+    }
 }
