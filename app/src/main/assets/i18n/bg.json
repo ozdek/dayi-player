@@ -1610,5 +1610,11 @@
 "Updates reach you sooner": "Актуализациите идват по-бързо",
 "Fewer freezes": "По-малко забивания",
 "With very big playlists, changing guide settings or opening Radio no longer freezes the app.": "При много големи плейлисти приложението вече не забива, когато променяте настройките на програмата или отваряте Радио.",
-"The app checks when you come back to it and downloads the update ahead. A new version also shows in the menu.": "Приложението проверява, когато се върнете в него, и изтегля актуализацията предварително. Новата версия се показва и в менюто."
+"The app checks when you come back to it and downloads the update ahead. A new version also shows in the menu.": "Приложението проверява, когато се върнете в него, и изтегля актуализацията предварително. Новата версия се показва и в менюто.",
+"Back remembers your place": "„Назад“ помни мястото ви",
+"After a film, a series or a channel, Back returns to where you were in the list.": "След филм, сериал или канал „Назад“ ви връща там, където бяхте в списъка.",
+"Swipe to the main screen": "Плъзнете до главния екран",
+"On phones and tablets, keep swiping right from full-screen video to reach the main screen.": "На телефони и таблети продължете да плъзгате надясно от видео на цял екран, за да стигнете до главния екран.",
+"Better film matching": "По-добро разпознаване на филми",
+"Films and series with a dubbing or subtitle note in brackets are matched too.": "Разпознават се и филми и сериали с бележка за дублаж или субтитри в скоби."
 }

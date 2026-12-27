@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.83.8 — 2026-12-27
+
 ### Changed
 - **Swipe all the way to the main screen** on phones and tablets: from full-screen video, one swipe to the right opens the channel list, the next its groups, and one more now takes you to the main screen.
 

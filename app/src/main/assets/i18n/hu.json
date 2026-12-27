@@ -1610,5 +1610,11 @@
 "Updates reach you sooner": "A frissítések hamarabb megérkeznek",
 "Fewer freezes": "Kevesebb lefagyás",
 "With very big playlists, changing guide settings or opening Radio no longer freezes the app.": "Nagyon nagy lejátszási listákkal az alkalmazás már nem fagy le a műsorújság beállításainak módosításakor vagy a Rádió megnyitásakor.",
-"The app checks when you come back to it and downloads the update ahead. A new version also shows in the menu.": "Az alkalmazás ellenőriz, amikor visszatér hozzá, és előre letölti a frissítést. Az új verzió a menüben is megjelenik."
+"The app checks when you come back to it and downloads the update ahead. A new version also shows in the menu.": "Az alkalmazás ellenőriz, amikor visszatér hozzá, és előre letölti a frissítést. Az új verzió a menüben is megjelenik.",
+"Back remembers your place": "A Vissza megjegyzi, hol tartottál",
+"After a film, a series or a channel, Back returns to where you were in the list.": "Film, sorozat vagy csatorna után a Vissza a lista ugyanazon helyére visz.",
+"Swipe to the main screen": "Húzás a főképernyőre",
+"On phones and tablets, keep swiping right from full-screen video to reach the main screen.": "Telefonon és táblagépen a teljes képernyős videóról húzz jobbra újra meg újra, és eljutsz a főképernyőre.",
+"Better film matching": "Jobb filmfelismerés",
+"Films and series with a dubbing or subtitle note in brackets are matched too.": "A zárójeles szinkron- vagy feliratmegjegyzést tartalmazó filmeket és sorozatokat is felismeri."
 }
