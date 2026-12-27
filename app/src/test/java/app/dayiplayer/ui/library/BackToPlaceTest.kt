@@ -138,7 +138,7 @@ class BackToPlaceTest {
         rule.waitForIdle()
         assertEquals(film.toLong(), (nav.current as Screen.MovieDetails).streamId)
         rule.runOnUiThread { nav.back() }
-        rule.waitUntil(10_000) { focused(item) }
+        awaitFocus(item)
         rule.waitForIdle()
         Thread.sleep(500)
         rule.waitForIdle()
@@ -165,7 +165,7 @@ class BackToPlaceTest {
         rule.waitForIdle()
         assertEquals(film.toLong(), (nav.current as Screen.MovieDetails).streamId)
         rule.runOnUiThread { nav.back() }
-        rule.waitUntil(10_000) { focused(item) }
+        awaitFocus(item)
         rule.waitForIdle()
         Thread.sleep(500)
         rule.waitForIdle()
@@ -186,13 +186,18 @@ class BackToPlaceTest {
         rule.waitForIdle()
         settle()
         rule.runOnUiThread { nav.back() }
-        runCatching { rule.waitUntil(10_000) { focused(item) } }.onFailure {
-            val now = rule.onAllNodes(isFocused()).fetchSemanticsNodes().map { n -> n.config.getOrNull(SemanticsProperties.TestTag) }
-            throw AssertionError("$item not focused after Back: on ${nav.current}, focused $now, there: ${exists(item)}")
-        }
+        awaitFocus(item)
         settle()
         assertEquals(words, text(item))
         assertEquals(before, top(item))
+    }
+
+    /** Waits for the highlight on [item], and says where it is instead if it never comes. */
+    private fun awaitFocus(item: String) {
+        runCatching { rule.waitUntil(10_000) { focused(item) } }.onFailure {
+            val now = rule.onAllNodes(isFocused()).fetchSemanticsNodes().map { n -> n.config.getOrNull(SemanticsProperties.TestTag) }
+            throw AssertionError("$item not focused after Back: on ${nav.current}, focused $now, there: ${exists(item)}", it)
+        }
     }
 
     private fun settle() {

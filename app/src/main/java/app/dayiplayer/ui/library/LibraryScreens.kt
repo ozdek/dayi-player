@@ -225,6 +225,8 @@ internal fun LibraryGrid(
         filmDetails[id] = graph.library.movieDetails(playlist, id)
     }
     val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
+    // The poster that has the focus, by its key.
+    fun highlightedKey() = (highlighted as? MovieEntity)?.let { "m${it.streamId}" } ?: (highlighted as? app.dayiplayer.data.db.SeriesEntity)?.let { "s${it.seriesId}" }
     val back = remember { FocusRequester() }
     val loaded = if (series) shows.itemSnapshotList.items.size else movies.itemSnapshotList.items.size
     LaunchedEffect(backTo, if (series) shows.itemCount else movies.itemCount, loaded) {
@@ -233,17 +235,16 @@ internal fun LibraryGrid(
         else movies.itemSnapshotList.indexOfFirst { it != null && "m${it.streamId}" == want }
         if (at < 0) return@LaunchedEffect // not loaded (yet)
         if (gridState.layoutInfo.visibleItemsInfo.none { it.index == at }) gridState.scrollToItem(at)
-        focusSoon(back)
+        app.dayiplayer.ui.focusUntilHeld(back) { highlightedKey() == want }
         onRestored()
     }
     LaunchedEffect(enter, pid, all, category, genre, loaded > 0) {
         if (!enter || loaded == 0) return@LaunchedEffect
         gridState.scrollToItem(0)
-        focusSoon(back)
+        app.dayiplayer.ui.focusUntilHeld(back) { highlightedKey() != null }
         onEntered()
     }
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
-    fun highlightedKey() = (highlighted as? MovieEntity)?.let { "m${it.streamId}" } ?: (highlighted as? app.dayiplayer.data.db.SeriesEntity)?.let { "s${it.seriesId}" }
     val leftOpens = if (onLeft == null) Modifier else Modifier
         // Left with nothing further left: no focus change happens at all, so onExit below never hears of it.
         .onPreviewKeyEvent { e ->
@@ -278,15 +279,17 @@ internal fun LibraryGrid(
                 if (series) {
                     items(shows.itemCount, key = shows.itemKey { "s${it.seriesId}" }) { i ->
                         val s = shows[i]
+                        val wanted = s != null && (backTo == "s${s.seriesId}" || (enter && i == 0))
                         PosterCard(s?.name.orEmpty(), s?.cover, "library_item_$i", focusOn(s), newTag = s?.seriesId?.takeIf { it in newEpisodes }?.let { "library_new_$it" },
-                            focusRequester = back.takeIf { s != null && (backTo == "s${s.seriesId}" || (enter && i == 0)) }) {
+                            focusRequester = back.takeIf { wanted }) {
                             s?.let { onOpen("s${it.seriesId}"); nav.push(Screen.SeriesDetails(pid, it.seriesId)) }
                         }
                     }
                 } else {
                     items(movies.itemCount, key = movies.itemKey { "m${it.streamId}" }) { i ->
                         val m = movies[i]
-                        PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m), focusRequester = back.takeIf { m != null && (backTo == "m${m.streamId}" || (enter && i == 0)) }) {
+                        val wanted = m != null && (backTo == "m${m.streamId}" || (enter && i == 0))
+                        PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m), focusRequester = back.takeIf { wanted }) {
                             m?.let { onOpen("m${it.streamId}"); nav.push(Screen.MovieDetails(pid, it.streamId)) }
                         }
                     }
