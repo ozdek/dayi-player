@@ -1,6 +1,7 @@
 package app.dayiplayer.ui.player
 
 import android.app.Application
+import android.content.pm.ActivityInfo
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
@@ -20,10 +21,13 @@ import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.guide.GuideLaunch
+import app.dayiplayer.ui.phone.Rotation
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -43,7 +47,9 @@ class PlayerSwipeTest {
 
     private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
 
-    private fun show() {
+    private val nav = Navigator(Screen.Player)
+
+    private fun show(device: FormFactor = FormFactor.PHONE) {
         runBlocking(Dispatchers.IO) {
             val pid = graph.db.playlists().insert(PlaylistEntity(name = "Example", type = PlaylistType.M3U_FILE))
             graph.db.channels().insertAll(
@@ -60,7 +66,7 @@ class PlayerSwipeTest {
         val s = runBlocking { graph.settings.settings.first() }
         rule.setContent {
             DayiPlayerTheme(s) {
-                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides Navigator(Screen.Player), LocalFormFactor provides FormFactor.PHONE) {
+                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
                     PlayerScreen()
                 }
             }
@@ -96,5 +102,37 @@ class PlayerSwipeTest {
         await { !shown("categories_rail") && shown("channel_panel") }
         swipeAcross(0.9f, 0.4f)
         await { !shown("channel_panel") }
+    }
+
+    private fun swipeToTheGroups() {
+        swipeAcross(0.1f, 0.5f)
+        await { shown("channel_panel") }
+        swipeAcross(0.1f, 0.4f)
+        await { shown("categories_rail") }
+    }
+
+    /** A phone held sideways: one more swipe turns it upright, to the Live screen with its menu. */
+    @Test
+    fun aSwipeOnTheGroupsTurnsAPhoneToItsMainScreen() {
+        Rotation.markUpright(RuntimeEnvironment.getApplication())
+        show()
+        swipeToTheGroups()
+        swipeAcross(0.1f, 0.5f)
+        await { !shown("channel_panel") && !shown("categories_rail") }
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT, rule.activity.requestedOrientation)
+        assertEquals(Screen.Player, nav.current)
+        Rotation.release()
+    }
+
+    /** A tablet held sideways works as a TV does: one more swipe opens the home screen. */
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aSwipeOnTheGroupsOpensATabletsHomeScreen() {
+        show(FormFactor.TABLET)
+        swipeToTheGroups()
+        swipeAcross(0.1f, 0.5f)
+        await { nav.current == Screen.Guide }
+        assertEquals(true, GuideLaunch.menuFromVideo)
+        GuideLaunch.menuFromVideo = false
     }
 }

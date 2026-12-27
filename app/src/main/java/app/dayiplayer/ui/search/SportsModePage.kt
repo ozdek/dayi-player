@@ -49,6 +49,8 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
 
+private const val LIVE_PLACE = "live:"
+
 /**
  * Sports Mode's page: the game playing in a big picture, today's games beside it (under it on an upright phone), and the
  * last moments of that game. [home]: where the focus starts, unless the viewer [moved] already.
@@ -67,7 +69,8 @@ internal fun SportsModePage(
     val next = games.filter { it.game.state == GameState.PRE }.sortedWith(order)
 
     LaunchedEffect(liveTv) { focusFirst(home) }
-    val ready = !liveTv && today?.loaded == true && (live.isNotEmpty() || next.isNotEmpty())
+    // Live TV has nothing to wait for but the channel the focus was left on.
+    val ready = if (liveTv) view.backTo?.startsWith(LIVE_PLACE) == true else today?.loaded == true && (live.isNotEmpty() || next.isNotEmpty())
     LaunchedEffect(ready) { if (ready && !view.phone && !moved()) { delay(50); if (!moved()) focusFirst(view.back, firstGame) } }
 
     BoxWithConstraints(Modifier.fillMaxSize().padding(start = Tokens.SafeMargin - 4.dp, end = Tokens.SafeMargin - 4.dp, top = if (view.phone) 12.dp else 18.dp).testTag("sports_mode")) {
@@ -80,7 +83,7 @@ internal fun SportsModePage(
             }
         }
         val list: @Composable (Modifier) -> Unit = { m ->
-            if (liveTv) SportsLiveTv(playlistId, view.current, view.play, m, onGames = { onLiveTv(false) }) else ModeGames(view, live, next, today?.loaded == true, firstGame, m)
+            if (liveTv) SportsLiveTv(playlistId, view.current, view.play, m, onGames = { onLiveTv(false) }, each = { Modifier.remembersPlace(view, LIVE_PLACE + it.id) }) else ModeGames(view, live, next, today?.loaded == true, firstGame, m)
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -127,7 +130,7 @@ private fun ModeGames(view: SportsView, live: List<BoardGame>, next: List<BoardG
     fun LazyListScope.guide(id: String, name: String, list: List<SportsGame>, onClick: (SportsGame) -> Unit) {
         if (list.isEmpty()) return
         item(key = "header|$id") { GamesHeader(name, list.size, star = false) }
-        items(list.size, key = { "$id|${list[it].programme.id}" }) { i -> GuideRow(list[i], "${id}_$i") { onClick(list[i]) } }
+        items(list.size, key = { "$id|${list[it].programme.id}" }) { i -> GuideRow(list[i], "${id}_$i", Modifier.remembersPlace(view, "guide:$id:${list[i].programme.id}")) { onClick(list[i]) } }
     }
     LazyColumn(modifier.testTag("sports_mode_games"), verticalArrangement = Arrangement.spacedBy(7.dp), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 2.dp, bottom = Tokens.SafeMargin)) {
         games("live", t("Live now"), live, leads = true)
@@ -144,8 +147,8 @@ private fun ModeGames(view: SportsView, live: List<BoardGame>, next: List<BoardG
 }
 
 @Composable
-private fun GuideRow(g: SportsGame, tag: String, onClick: () -> Unit) {
-    FocusSurface(onClick = onClick, modifier = Modifier.fillMaxWidth().testTag(tag), shape = Tokens.corners(RoundedCornerShape(16.dp)), scale = 1.02f) {
+private fun GuideRow(g: SportsGame, tag: String, modifier: Modifier, onClick: () -> Unit) {
+    FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), shape = Tokens.corners(RoundedCornerShape(16.dp)), scale = 1.02f) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(g.programme.title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

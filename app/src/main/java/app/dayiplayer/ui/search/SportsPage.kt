@@ -115,6 +115,8 @@ internal class SportsView(
     val remind: (ProgrammeHit) -> Unit,
     /** The game the focus rests on. */
     val rest: (BoardGame) -> Unit,
+    /** The focus is on something else that plays: the guide's card or a Live TV channel ([remembersPlace]). */
+    val stand: (String) -> Unit,
     /** What had the focus last: a dialog's close gives it back. */
     val focused: Array<FocusRequester?>,
     val teams: TeamsState,
@@ -143,6 +145,14 @@ internal fun ViewRow(view: SportsView, g: BoardGame, narrow: Boolean, first: Foc
         Modifier.focusRequester(own).then(if (view.backTo == gameKey(g)) Modifier.focusRequester(view.back) else Modifier).then(if (first != null) Modifier.focusRequester(first) else Modifier).onFocusChanged { if (it.hasFocus) { view.focused[0] = own; view.rest(g) } },
         narrow, onClick = { view.open(g) }, onHold = { view.hold(g) },
     )
+}
+
+/** Anything that plays besides the games' rows: it remembers it had the focus, so Back from the video returns to it. */
+@Composable
+internal fun Modifier.remembersPlace(view: SportsView, key: String): Modifier {
+    val own = remember { FocusRequester() }
+    return focusRequester(own).then(if (view.backTo == key) Modifier.focusRequester(view.back) else Modifier)
+        .onFocusChanged { if (it.hasFocus) { view.focused[0] = own; view.stand(key) } }
 }
 
 /**
@@ -184,7 +194,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     // Where the focus starts, and falls back to: the day, the tab, or the first button.
     val home = remember { FocusRequester() }
     val focused = remember { arrayOfNulls<FocusRequester>(1) }
-    // The game last stood on or opened; back from the video, the focus returns to it.
+    // What was last stood on or opened (a game, a guide card, a Live TV channel); back from the video, the focus returns to it.
     var place by rememberSaveable { mutableStateOf<String?>(null) }
     val backTo = remember { place }
     val back = remember { FocusRequester() }
@@ -222,8 +232,9 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     fun fullscreen() {
         // Over this page: Back in the video returns here.
         nav.playOver()
+        // Turned, in Sports Mode or not: upright, the video would sit over the channel list, not over Sports.
         // Held sideways already, there is nothing to turn (nor to turn back afterwards).
-        if (phone && upright && SportsMode.on) (context as? Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
+        if (phone && upright) (context as? Activity)?.let { app.dayiplayer.ui.phone.Rotation.fullscreen(it, on = true) }
     }
 
     // OK plays in the picture, OK again goes fullscreen; a phone has no picture outside Sports Mode and goes there at once.
@@ -297,7 +308,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
         hold = { g -> withChannels(g) { gameState.menu = it } },
         ::play, ::fullscreen,
         watch = { if (it.channels.size == 1) play(it.channels.first()) else choosing = it },
-        ::remind, rest = { resting = it; place = gameKey(it) }, focused, teams, backTo, back,
+        ::remind, rest = { resting = it; place = gameKey(it) }, stand = { resting = null; place = it }, focused, teams, backTo, back,
     )
 
     BackHandler(enabled = active && !dialog) {
@@ -385,7 +396,9 @@ private fun WholePage(
     LaunchedEffect(Unit) { focusFirst(home) }
     val listed = view.now?.let { it.onNow.isNotEmpty() || it.events.isNotEmpty() || (it.later.isNotEmpty() && !view.settings.sportsLiveOnly) } == true
     val ready = if (!scores) listed else tab == SportsTab.GAMES && (view.schedule?.days?.firstOrNull { it.offset == offset }?.let { d -> d.loaded && view.leagues(d).isNotEmpty() } == true)
-    LaunchedEffect(ready) { if (ready && !phone && !moved()) { delay(50); if (!moved()) focusFirst(view.back, firstGame) } }
+    // Back at a card of the guide on a day without games: there is nothing else to wait for.
+    val atGuide = tab == SportsTab.GAMES && listed && view.backTo?.startsWith(GUIDE_PLACE) == true
+    LaunchedEffect(ready || atGuide) { if ((ready || atGuide) && !phone && !moved()) { delay(50); if (!moved()) focusFirst(view.back, firstGame) } }
 
     val refresh: @Composable () -> Unit = { RoundButton(Icons.Rounded.Refresh, t("Refresh"), "schedule_refresh", if (!scores) Modifier.focusRequester(home) else Modifier, onClick = onRefresh) }
     Column(Modifier.fillMaxSize().padding(start = Tokens.SafeMargin - 4.dp, end = Tokens.SafeMargin - 4.dp, top = if (phone) 12.dp else 18.dp).testTag("sports_schedule"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -481,6 +494,8 @@ private fun GamesTab(view: SportsView, offset: Int, first: FocusRequester, onLiv
     }
 }
 
+private const val GUIDE_PLACE = "guide:"
+
 /** What the TV guide lists as sport beyond the leagues followed: on now, the provider's event channels, later today. */
 @Composable
 private fun GuideGames(view: SportsView, seen: Set<Long>, first: FocusRequester?, onLiveOnly: () -> Unit) {
@@ -502,9 +517,9 @@ private fun GuideGames(view: SportsView, seen: Set<Long>, first: FocusRequester?
     Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // The choice is kept: it leaves out what starts later.
         Chip(t("Live events only") + ": " + (if (liveOnly) t("On") else t("Off")), liveOnly, "sports_live_only", onClick = onLiveOnly)
-        ProgrammeSection(t("Sports on now"), hits(onNow), "sports_now", withDay = false, first = first) { hit -> view.watch(onNow.first { it.programme.id == hit.programme.id }) }
-        EventRow(found.events, first.takeIf { onNow.isEmpty() }, onPlay = view.play)
-        if (!liveOnly) ProgrammeSection(t("Sports later today"), hits(later), "sports_later", withDay = false, dayAfterMidnight = true, first = first.takeIf { onNow.isEmpty() && found.events.isEmpty() }, reminds = true) { hit ->
+        ProgrammeSection(t("Sports on now"), hits(onNow), "sports_now", withDay = false, first = first, each = { Modifier.remembersPlace(view, GUIDE_PLACE + "now:" + it.programme.id) }) { hit -> view.watch(onNow.first { it.programme.id == hit.programme.id }) }
+        EventRow(found.events, first.takeIf { onNow.isEmpty() }, each = { Modifier.remembersPlace(view, GUIDE_PLACE + "event:" + it.id) }, onPlay = view.play)
+        if (!liveOnly) ProgrammeSection(t("Sports later today"), hits(later), "sports_later", withDay = false, dayAfterMidnight = true, first = first.takeIf { onNow.isEmpty() && found.events.isEmpty() }, reminds = true, each = { Modifier.remembersPlace(view, GUIDE_PLACE + "later:" + it.programme.id) }) { hit ->
             val game = later.first { it.programme.id == hit.programme.id }
             // Started since the list was made: it plays (a reminder now would go off at once).
             if (game.programme.startMs <= System.currentTimeMillis()) view.watch(game) else view.remind(hit)

@@ -1,5 +1,7 @@
 package app.dayiplayer.ui.search
 
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,7 +63,7 @@ object SportsMode {
  * back to the games first.
  */
 @Composable
-internal fun SportsLiveTv(playlistId: Long?, current: ChannelEntity?, onPlay: (ChannelEntity) -> Unit, modifier: Modifier = Modifier, onGames: (() -> Unit)? = null) {
+internal fun SportsLiveTv(playlistId: Long?, current: ChannelEntity?, onPlay: (ChannelEntity) -> Unit, modifier: Modifier = Modifier, onGames: (() -> Unit)? = null, each: @Composable (ChannelEntity) -> Modifier = { Modifier }) {
     val graph = LocalGraph.current
     if (playlistId == null) return
     val groups by remember(playlistId) { graph.channels.groups(playlistId) }.collectAsStateWithLifecycle(emptyList())
@@ -71,23 +73,28 @@ internal fun SportsLiveTv(playlistId: Long?, current: ChannelEntity?, onPlay: (C
     }
     // The group the guide had last, as the guide itself opens.
     var selected by remember(playlistId) { mutableStateOf<Category?>(null) }
+    // The one chosen here is kept: back from the video, the list is the same again.
+    var picked by rememberSaveable(playlistId) { mutableStateOf<String?>(null) }
     LaunchedEffect(playlistId) {
-        if (selected == null) selected = graph.channels.restoreGroup(playlistId, graph.settings.settings.first().lastGroup)
+        if (selected == null && picked == null) selected = graph.channels.restoreGroup(playlistId, graph.settings.settings.first().lastGroup)
     }
-    val shown = selected
+    val shown = picks.firstOrNull { it.category.toString() == picked }?.category ?: selected
+    val grid = rememberLazyGridState()
     val channels = remember(playlistId, shown) { shown?.let { graph.channels.page(playlistId, it) } ?: flowOf<androidx.paging.PagingData<ChannelEntity>>() }.collectAsLazyPagingItems()
     Column(modifier.testTag("sports_live_tv"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         LazyRow(Modifier.roomForFocus().testTag("sports_live_tv_groups"), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (onGames != null) item { Chip(t("Games"), false, "sports_live_tv_games", onClick = onGames) }
             itemsIndexed(picks, key = { _, p -> p.category.toString() }) { i, p ->
-                Chip(p.label, p.category == shown, "sports_live_tv_group_$i") { selected = p.category }
+                Chip(p.label, p.category == shown, "sports_live_tv_group_$i") { selected = p.category; picked = p.category.toString() }
             }
         }
         if (shown != null && channels.itemCount == 0 && channels.loadState.refresh !is androidx.paging.LoadState.Loading) {
             Text(t("No channels in this group."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
         }
-        LazyVerticalGrid(
+        // Not before the channels are there: an empty grid would forget how far it was scrolled.
+        if (channels.itemCount > 0) LazyVerticalGrid(
             columns = GridCells.Adaptive(250.dp),
+            state = grid,
             modifier = Modifier.weight(1f).fillMaxWidth().focusRestorer().testTag("sports_live_tv_channels"),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -96,7 +103,7 @@ internal fun SportsLiveTv(playlistId: Long?, current: ChannelEntity?, onPlay: (C
         ) {
             items(channels.itemCount, key = channels.itemKey { it.id }) { i ->
                 val c = channels[i]
-                FocusSurface(onClick = { c?.let(onPlay) }, modifier = Modifier.fillMaxWidth().testTag("sports_live_tv_channel_$i"), shape = Tokens.RowShape) {
+                FocusSurface(onClick = { c?.let(onPlay) }, modifier = (c?.let { each(it) } ?: Modifier).fillMaxWidth().testTag("sports_live_tv_channel_$i"), shape = Tokens.RowShape) {
                     Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         c?.let { ChannelLogo(it, 36.dp) }
                         app.dayiplayer.ui.components.NameText(
