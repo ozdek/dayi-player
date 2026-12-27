@@ -5,7 +5,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-## 0.9.83.12 — 2026-12-27
+## 0.9.84 — 2026-12-27
 
 ### Fixed
 - **Android 7.0: channel logos and checking for updates work again.** Android 7.0 does not know Let's Encrypt's certificates by itself, so logos, playlists and the update check failed on servers that use them, GitHub's among them. Such a device has to install this version once with a browser or Downloader.
