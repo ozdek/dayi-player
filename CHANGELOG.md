@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Films and series are matched even when the name says how the copy sounds**, such as "(TR Dublaj)" or "(Altyazılı)" in brackets.
+
 ## 0.9.83.7 — 2026-12-26
 
 ### Fixed

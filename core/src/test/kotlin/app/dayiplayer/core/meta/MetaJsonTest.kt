@@ -74,6 +74,21 @@ class MetaJsonTest {
 
     /** Review Focus 4: with a known year, a hit from another year is not taken (no ratings rather than wrong ones). */
     @Test
+    fun subtitleAndDubNotesInBracketsDontCount() {
+        for (name in listOf(
+            "Carrie (TR Dublaj)", "Carrie (Türkçe Dublaj & Altyazılı)", "Carrie (TÜRKÇE ALTYAZILI)", "Carrie (Alt Yazılı)",
+            "Carrie (Dublajlı) [TR]", "Carrie {Eng Sub}", "Carrie (Dual) (1080p)", "Carrie Altyazılı",
+        )) assertEquals(name, "Carrie", TitleCleaner.clean(name))
+        assertEquals("Carrie", TitleCleaner.clean("Carrie (2013) (TR Dublaj)"))
+        assertEquals(2013, TitleCleaner.year("Carrie (2013 Dublaj)"))
+        assertEquals("Carrie", TitleCleaner.clean("Carrie (2013 Dublaj)"))
+        // Brackets that belong to the title, or tell two series apart, stay.
+        assertEquals("(500) Days of Summer", TitleCleaner.clean("(500) Days of Summer"))
+        assertEquals("The Office (US)", TitleCleaner.clean("The Office (US) (Altyazılı)"))
+        assertTrue(TitleCleaner.same("Kurtlar Vadisi (Yerli Dizi Dublaj)", "Kurtlar Vadisi"))
+    }
+
+    @Test
     fun theBestHitMatchesNameAndYear() {
         val hits = TmdbJson.search(
             src(
