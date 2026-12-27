@@ -1710,5 +1710,7 @@
 "Channel names on phones": "Telefonlarda kanal adları",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "Küçük video pencereli kanal listesinde, telefon yan tutulunca adlar yeniden okunuyor.",
 "Stuck picture": "Takılan görüntü",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Bazı TV kutularında görüntü yüklenmeyi bırakınca uygulama artık donmamalı."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Bazı TV kutularında görüntü yüklenmeyi bırakınca uygulama artık donmamalı.",
+"Missing channel logos": "Eksik kanal logoları",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Artık daha çok kanal logosu yüklenmeli; logosu olmayan 7/24 kanallar da afiş gösterebilir."
 }

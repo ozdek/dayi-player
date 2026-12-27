@@ -64,6 +64,10 @@ interface ChannelDao {
     @Query("UPDATE channel_link SET stableKey = :to WHERE playlistId = :playlistId AND stableKey = :from")
     suspend fun rekeyLink(playlistId: Long, from: String, to: String)
 
+    /** Channels that may be 24/7 ones (see AlwaysOn.isAlwaysOn), by their name as the provider wrote it. */
+    @Query("SELECT playlistId, COALESCE(originalName, name) AS name, groupName, logoUrl, logoFallback FROM channel WHERE name LIKE '%24%' OR originalName LIKE '%24%' OR groupName LIKE '%24%'")
+    fun alwaysOnRows(): Flow<List<AlwaysOnRow>>
+
     @Query(
         """SELECT id, stableKey, epgRef, logoFallback, name, hidden, customSort, addedAt, epgOverride, renamed, ownNumber
            FROM channel WHERE playlistId = :playlistId AND stableKey IN (:keys)""",

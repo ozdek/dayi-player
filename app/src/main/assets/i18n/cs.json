@@ -1619,5 +1619,7 @@
 "Channel names on phones": "Názvy kanálů na telefonech",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "V seznamu kanálů s malým oknem videa jsou názvy při držení telefonu na šířku opět čitelné.",
 "Stuck picture": "Zaseknutý obraz",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Na některých TV boxech by obraz, který se přestane načítat, už neměl zmrazit aplikaci."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Na některých TV boxech by obraz, který se přestane načítat, už neměl zmrazit aplikaci.",
+"Missing channel logos": "Chybějící loga kanálů",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Nyní by se mělo načíst více log kanálů a 24/7 kanály bez loga mohou ukázat plakát."
 }

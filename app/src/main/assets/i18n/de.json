@@ -1627,5 +1627,7 @@
 "Channel names on phones": "Sendernamen auf Handys",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "In der Senderliste mit dem kleinen Videofenster sind die Namen im Querformat wieder lesbar.",
 "Stuck picture": "Hängendes Bild",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Auf manchen TV-Boxen sollte ein Bild, das nicht mehr lädt, die App nicht mehr einfrieren."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Auf manchen TV-Boxen sollte ein Bild, das nicht mehr lädt, die App nicht mehr einfrieren.",
+"Missing channel logos": "Fehlende Senderlogos",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Jetzt sollten mehr Senderlogos geladen werden, und 24/7-Sender ohne Logo können ein Poster zeigen."
 }

@@ -76,6 +76,7 @@ object Logs {
         }.getOrDefault("")
         "${app.dayiplayer.APP_NAME} ${BuildConfig.VERSION_NAME} · Android ${Build.VERSION.RELEASE} · ${Build.MANUFACTURER} ${Build.MODEL}\n${resources(context)}\n\n" +
             (crash?.let { "Last crash:\n$it\n\n" } ?: "") +
+            "Pictures since the app started:\n${PictureLog.text()}\n" +
             "Network:\n${PhoneLink.networkDiagnostics(context)}\n" +
             "${app.dayiplayer.APP_NAME} events:\n${EventLog.text()}\n\nSystem log:\n" + clean(log).takeLast(maxSystemLog)
     }
