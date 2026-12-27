@@ -1621,5 +1621,7 @@
 "Stuck picture": "Jumittunut kuva",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "Joissakin TV-bokseissa latautumasta lakkaavan kuvan ei pitäisi enää jumittaa sovellusta.",
 "Missing channel logos": "Puuttuvat kanavalogot",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Useampien kanavalogojen pitäisi nyt latautua, ja logottomat 24/7-kanavat voivat näyttää julisteen."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Useampien kanavalogojen pitäisi nyt latautua, ja logottomat 24/7-kanavat voivat näyttää julisteen.",
+"Updates on Android 7.0": "Päivitykset Android 7.0:ssa",
+"Checking for updates works again on older devices.": "Päivitysten tarkistus toimii taas vanhemmissa laitteissa."
 }

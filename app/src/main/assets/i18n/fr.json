@@ -1624,5 +1624,7 @@
 "Stuck picture": "Image bloquée",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "Sur certaines box TV, une image qui cesse de se charger ne devrait plus figer l’application.",
 "Missing channel logos": "Logos de chaînes manquants",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Davantage de logos devraient s’afficher, et les chaînes 24/7 sans logo peuvent montrer une affiche."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Davantage de logos devraient s’afficher, et les chaînes 24/7 sans logo peuvent montrer une affiche.",
+"Updates on Android 7.0": "Mises à jour sous Android 7.0",
+"Checking for updates works again on older devices.": "La recherche de mises à jour fonctionne à nouveau sur les anciens appareils."
 }

@@ -1621,5 +1621,7 @@
 "Stuck picture": "Zaseknutý obraz",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "Na některých TV boxech by obraz, který se přestane načítat, už neměl zmrazit aplikaci.",
 "Missing channel logos": "Chybějící loga kanálů",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Nyní by se mělo načíst více log kanálů a 24/7 kanály bez loga mohou ukázat plakát."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Nyní by se mělo načíst více log kanálů a 24/7 kanály bez loga mohou ukázat plakát.",
+"Updates on Android 7.0": "Aktualizace v Androidu 7.0",
+"Checking for updates works again on older devices.": "Vyhledávání aktualizací na starších zařízeních opět funguje."
 }

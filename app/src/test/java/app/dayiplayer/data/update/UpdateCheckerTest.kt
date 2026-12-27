@@ -137,6 +137,16 @@ class UpdateCheckerTest {
         assertEquals("0.8.9", UpdateChecker.parseNewest(list, testBuilds = false)!!.version)
     }
 
+    /** GitHub's order as seen on 2026-12-27: 0.9.83.9 and .8 came before .11 and .10, so "Test builds" never saw .11. */
+    @Test
+    fun theNewestVersionWinsWhereverGitHubListsIt() {
+        val list = listOf("0.9.83.9", "0.9.83.8", "0.9.83.11", "0.9.83.10").joinToString(",", "[", "]") {
+            """{"tag_name":"v$it","prerelease":${it == "0.9.83.11"},"assets":[{"name":"Dayi-Player.apk","browser_download_url":"https://x/$it.apk","size":5}]}"""
+        }
+        assertEquals("0.9.83.11", UpdateChecker.parseNewest(list, testBuilds = true)!!.version)
+        assertEquals("0.9.83.10", UpdateChecker.parseNewest(list, testBuilds = false)!!.version)
+    }
+
     @Test
     fun releaseNotesShowAsPlainText() {
         val md = "Made by **ozdek** ([@ozdek](https://github.com/ozdek)).\n\n> **Player only.** No channels.\n\n## Install\n- `adb install`"

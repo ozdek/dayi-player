@@ -1622,5 +1622,7 @@
 "Stuck picture": "Заглављена слика",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "На неким ТВ боксовима слика која престане да се учитава више не би требало да замрзне апликацију.",
 "Missing channel logos": "Логотипи канала који недостају",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Сада би требало да се учита више логотипа, а 24/7 канали без логотипа могу да прикажу постер."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Сада би требало да се учита више логотипа, а 24/7 канали без логотипа могу да прикажу постер.",
+"Updates on Android 7.0": "Ажурирања на Android 7.0",
+"Checking for updates works again on older devices.": "Провера ажурирања поново ради на старијим уређајима."
 }

@@ -1622,5 +1622,7 @@
 "Stuck picture": "Κολλημένη εικόνα",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "Σε ορισμένα TV box, μια εικόνα που σταματά να φορτώνει δεν θα πρέπει πλέον να παγώνει την εφαρμογή.",
 "Missing channel logos": "Λογότυπα καναλιών που λείπουν",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Τώρα θα πρέπει να φορτώνουν περισσότερα λογότυπα, και τα κανάλια 24/7 χωρίς λογότυπο μπορούν να δείχνουν αφίσα."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Τώρα θα πρέπει να φορτώνουν περισσότερα λογότυπα, και τα κανάλια 24/7 χωρίς λογότυπο μπορούν να δείχνουν αφίσα.",
+"Updates on Android 7.0": "Ενημερώσεις σε Android 7.0",
+"Checking for updates works again on older devices.": "Ο έλεγχος για ενημερώσεις λειτουργεί ξανά σε παλαιότερες συσκευές."
 }

@@ -1617,5 +1617,7 @@
 "Stuck picture": "Bilde som henger",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "På noen TV-bokser skal et bilde som slutter å laste, ikke lenger fryse appen.",
 "Missing channel logos": "Manglende kanallogoer",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Flere kanallogoer skal nå lastes, og 24/7-kanaler uten logo kan vise en plakat."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Flere kanallogoer skal nå lastes, og 24/7-kanaler uten logo kan vise en plakat.",
+"Updates on Android 7.0": "Oppdateringer på Android 7.0",
+"Checking for updates works again on older devices.": "Søk etter oppdateringer virker igjen på eldre enheter."
 }

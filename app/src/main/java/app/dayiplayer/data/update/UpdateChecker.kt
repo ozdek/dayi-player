@@ -42,7 +42,7 @@ object UpdateChecker {
     private const val CHECK_EVERY_MS = 3 * 3_600_000L
     private const val LATER_MS = 24 * 3_600_000L
 
-    const val RELEASES_URL = "https://api.github.com/repos/ozdek/dayi-player/releases?per_page=10"
+    const val RELEASES_URL = "https://api.github.com/repos/ozdek/dayi-player/releases?per_page=30"
 
     /**
      * True when [remote] is newer than [current]. Releases are x.y.z; test builds x.y.z-test.N (GitHub pre-releases), offered
@@ -84,10 +84,15 @@ object UpdateChecker {
     fun parseLatest(json: String, lite: Boolean = !app.dayiplayer.BuildConfig.VLC, legacy: Boolean = app.dayiplayer.BuildConfig.LEGACY): Release? =
         runCatching { release(JSONObject(json), testBuilds = false, lite, legacy) }.getOrNull()
 
-    /** The newest release in GitHub's list (newest first); with [testBuilds], pre-releases count too. */
+    /**
+     * The highest version in GitHub's list; with [testBuilds], pre-releases count too. The list's own order can't be trusted:
+     * GitHub put 0.9.83.9 and .8 before .11 and .10.
+     */
     fun parseNewest(json: String, testBuilds: Boolean, lite: Boolean = !app.dayiplayer.BuildConfig.VLC, legacy: Boolean = app.dayiplayer.BuildConfig.LEGACY): Release? = runCatching {
         val list = org.json.JSONArray(json)
-        (0 until list.length()).firstNotNullOfOrNull { release(list.getJSONObject(it), testBuilds, lite, legacy) }
+        (0 until list.length()).mapNotNull { release(list.getJSONObject(it), testBuilds, lite, legacy) }
+            .filter { parts(it.version) != null }
+            .reduceOrNull { best, r -> if (isNewer(r.version, best.version, testBuilds = true)) r else best }
     }.getOrNull()
 
     private fun release(o: JSONObject, testBuilds: Boolean, lite: Boolean, legacy: Boolean): Release? {

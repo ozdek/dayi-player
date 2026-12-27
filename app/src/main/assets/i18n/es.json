@@ -1629,5 +1629,7 @@
 "Stuck picture": "Imagen atascada",
 "On some TV boxes, a picture that stops loading should no longer freeze the app.": "En algunos TV box, una imagen que deja de cargarse ya no debería congelar la app.",
 "Missing channel logos": "Logos de canales que faltaban",
-"More channel logos should load now, and 24/7 channels without one can show a poster.": "Ahora deberían cargarse más logos, y los canales 24/7 sin logo pueden mostrar un póster."
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Ahora deberían cargarse más logos, y los canales 24/7 sin logo pueden mostrar un póster.",
+"Updates on Android 7.0": "Actualizaciones en Android 7.0",
+"Checking for updates works again on older devices.": "La búsqueda de actualizaciones vuelve a funcionar en dispositivos antiguos."
 }

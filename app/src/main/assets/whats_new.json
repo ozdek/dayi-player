@@ -1,4 +1,7 @@
 {
+  "0.9.84": [
+    {"title": "Updates on Android 7.0", "text": "Checking for updates works again on older devices."}
+  ],
   "0.9.83.11": [
     {"title": "Missing channel logos", "text": "More channel logos should load now, and 24/7 channels without one can show a poster."}
   ],
