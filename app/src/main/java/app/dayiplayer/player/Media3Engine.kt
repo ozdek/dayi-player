@@ -100,7 +100,8 @@ class Media3Engine(
 
     // Before [player], whose first build reads both.
     private val decoderChoice = PictureDecoderChoice()
-    private val amlogicBox by lazy { runCatching { MediaCodecUtil.getDecoderInfo(MimeTypes.VIDEO_H264, false, false)?.name }.getOrNull().let(::isAmlogicDecoder) }
+    /** Set by [buildPlayer], one per player: its picture decoder is stuck and is to be closed without a flush. */
+    private var decoderStuck = java.util.concurrent.atomic.AtomicBoolean()
 
     /** Sound against picture, µs (+ = sound later); read by the audio sink on the playback thread. */
     @Volatile private var audioOffsetUs: Long = settings.audioOffsetMs * 1_000L
@@ -224,7 +225,8 @@ class Media3Engine(
             if (request != null && pausedAtMs == null) {
                 val buffering = p.playbackState == Player.STATE_BUFFERING
                 // Logged: these restarts were silent, and a loop of them (report #234) left nothing to go on.
-                if (reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, buffering, p.currentPosition)) {
+                val picture = p.videoDecoderCounters
+                if (reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, buffering, p.currentPosition) { replaceStuckDecoder(picture) }) {
                     val r = request
                     if (r != null && leaveAllAudioPath(r, "stuck loading for ${settings.stuckRestartSec} s")) Unit
                     else if (r != null && archiveSpan != null && !r.played && r.alternatives.isNotEmpty()) {
@@ -478,18 +480,18 @@ class Media3Engine(
 
     private fun buildPlayer(s: AppSettings): ExoPlayer {
         softwareVideo = request?.let { decoderChoice.softwareFor(it.channelKey) } == true
+        val stuck = java.util.concurrent.atomic.AtomicBoolean().also { decoderStuck = it }
         val renderers = object : DefaultRenderersFactory(context) {
-            // Amlogic boxes only: a new decoder for every channel (see FreshDecoderRenderer).
+            // Our own picture renderer, for decoders that are stuck or can't be trusted (see FreshDecoderRenderer).
             override fun buildVideoRenderers(
                 context: Context, extensionRendererMode: Int, mediaCodecSelector: MediaCodecSelector, enableDecoderFallback: Boolean,
                 eventHandler: Handler, eventListener: androidx.media3.exoplayer.video.VideoRendererEventListener, allowedVideoJoiningTimeMs: Long,
                 out: ArrayList<androidx.media3.exoplayer.Renderer>,
             ) {
                 super.buildVideoRenderers(context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs, out)
-                if (!amlogicBox) return
                 val at = out.indexOfFirst { it is androidx.media3.exoplayer.video.MediaCodecVideoRenderer }
                 if (at < 0) return
-                freshDecoderRenderer(context, getCodecAdapterFactory(), mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs)
+                freshDecoderRenderer(context, getCodecAdapterFactory(), mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs, stuck::get)
                     ?.let { out[at] = it }
             }
 
@@ -926,15 +928,43 @@ class Media3Engine(
         return of("picture", p.videoDecoderCounters) + ", " + of("sound", p.audioDecoderCounters)
     }
 
-    /** A new player with the decoders chosen now, carrying on where the stream was. */
-    private fun rebuildAndResume() {
+    /**
+     * A stall with the picture decoder stuck (report #113). Asking it to flush for the reconnect hung the player's thread,
+     * and leaving the video then froze the app. So a new player, which closes that decoder without flushing it, and a new
+     * surface, as a decoder that doesn't even close still holds the old one. It plays nothing until the reconnect.
+     */
+    private fun replaceStuckDecoder(picture: androidx.media3.exoplayer.DecoderCounters?) {
+        // Tunnelled frames aren't counted as shown.
+        if (picture == null || settings.useTunneling) return
+        picture.ensureUpdated()
+        if (!pictureDecoderStuck(picture.queuedInputBufferCount, picture.renderedOutputBufferCount)) return
+        app.dayiplayer.data.EventLog.note("Player", "The picture decoder is stuck (${picture.queuedInputBufferCount} in, ${picture.renderedOutputBufferCount} shown): a new player")
         val place = player.currentPosition.takeIf { isFilm() && player.playbackState != Player.STATE_ENDED }
+        decoderStuck.set(true)
         rebuildPlayer()
-        // The new player lists no tracks yet: the channel's own sound and subtitle picks go back as they arrive.
+        boundView?.videoSurfaceView?.let { surface ->
+            if (surface is android.view.SurfaceView && surface.visibility == android.view.View.VISIBLE) {
+                surface.visibility = android.view.View.GONE
+                surface.visibility = android.view.View.VISIBLE
+            }
+        }
+        forgetTracks()
+        if (place != null) player.seekTo(place)
+    }
+
+    /** A new player lists no tracks yet: the channel's own sound and subtitle picks go back as they arrive. */
+    private fun forgetTracks() {
         audioChecked = false
         surroundChecked = false
         subtitlesChecked = false
         tracksNoted = null
+    }
+
+    /** A new player with the decoders chosen now, carrying on where the stream was. */
+    private fun rebuildAndResume() {
+        val place = player.currentPosition.takeIf { isFilm() && player.playbackState != Player.STATE_ENDED }
+        rebuildPlayer()
+        forgetTracks()
         if (place != null) player.seekTo(place) // startCurrent reads a film's place from the player, and the new one knows none
         startCurrent(keepPlace = true)
     }

@@ -14,5 +14,5 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener
 @Suppress("UNUSED_PARAMETER")
 internal fun freshDecoderRenderer(
     context: Context, codecs: MediaCodecAdapter.Factory, selector: MediaCodecSelector, decoderFallback: Boolean,
-    handler: Handler, listener: VideoRendererEventListener, joiningTimeMs: Long,
+    handler: Handler, listener: VideoRendererEventListener, joiningTimeMs: Long, stuck: () -> Boolean = { false },
 ): Renderer? = null

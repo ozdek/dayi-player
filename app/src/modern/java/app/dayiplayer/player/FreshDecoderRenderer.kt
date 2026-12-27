@@ -26,9 +26,24 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener
  * #62, #65) refuse it when the video leaves the screen. Media3 then never tells the app's main thread, which waits for the
  * whole detach timeout (8 s): the app froze and playback ended with "Detaching surface timed out". Such a decoder is now
  * closed and, once there is a screen again, opened anew; from then on it is not asked to move again.
+ *
+ * The renderer is used on every box, because a decoder of any make can get stuck: see [onDisabled]. The two cases above
+ * only touch the decoders they name.
  */
 @OptIn(UnstableApi::class)
-private class FreshDecoderRenderer(builder: Builder) : MediaCodecVideoRenderer(builder) {
+private class FreshDecoderRenderer(builder: Builder, private val stuck: () -> Boolean) : MediaCodecVideoRenderer(builder) {
+    // A stuck decoder can hang in flush() for good (report #113). Media3 flushes when the player lets go of the picture
+    // or jumps, so the decoder is closed first and there is nothing left to flush.
+    override fun onDisabled() {
+        if (stuck()) releaseCodec()
+        super.onDisabled()
+    }
+
+    override fun onPositionReset(positionUs: Long, joining: Boolean, sampleStreamIsResetToKeyFrame: Boolean) {
+        if (stuck()) releaseCodec()
+        super.onPositionReset(positionUs, joining, sampleStreamIsResetToKeyFrame)
+    }
+
     override fun codecNeedsSetOutputSurfaceWorkaround(name: String): Boolean =
         name in REFUSED_SURFACE || super.codecNeedsSetOutputSurfaceWorkaround(name)
 
@@ -60,11 +75,11 @@ private class FreshDecoderRenderer(builder: Builder) : MediaCodecVideoRenderer(b
     }
 }
 
-/** The picture renderer for Amlogic boxes, set up as [DefaultRenderersFactory] does its own; null leaves that one in place. */
+/** The app's picture renderer, set up as [DefaultRenderersFactory] does its own; null leaves that one in place. */
 @OptIn(UnstableApi::class)
 internal fun freshDecoderRenderer(
     context: Context, codecs: MediaCodecAdapter.Factory, selector: MediaCodecSelector, decoderFallback: Boolean,
-    handler: Handler, listener: VideoRendererEventListener, joiningTimeMs: Long,
+    handler: Handler, listener: VideoRendererEventListener, joiningTimeMs: Long, stuck: () -> Boolean = { false },
 ): Renderer? = FreshDecoderRenderer(
     MediaCodecVideoRenderer.Builder(context)
         .setCodecAdapterFactory(codecs)
@@ -74,4 +89,5 @@ internal fun freshDecoderRenderer(
         .setEventHandler(handler)
         .setEventListener(listener)
         .setMaxDroppedFramesToNotify(DefaultRenderersFactory.MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY),
+    stuck,
 )

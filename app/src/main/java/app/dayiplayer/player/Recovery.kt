@@ -84,6 +84,12 @@ enum class PlaybackIssue(val title: String, val body: String, val retry: RetryPo
 }
 
 /**
+ * The picture decoder took frames in and showed less than half of them: it, not the stream, is what stalled. Report #113
+ * (Realtek box: 364 in, 26 shown) then hung for good when the reconnect asked that decoder to flush.
+ */
+internal fun pictureDecoderStuck(taken: Int, shown: Int): Boolean = taken >= 60 && shown < taken / 2
+
+/**
  * Detects streams that are stuck: buffering for longer than [bufferingLimitMs], or "playing" while the
  * position hasn't moved for [frozenLimitMs] (a frozen picture). Fed once per second by the engine.
  */
@@ -260,8 +266,9 @@ class Reconnector(
     }
 
     /** True when the stream was found stuck (it reconnects, or gives up when the retries are spent). */
-    fun onSample(nowMs: Long, isPlaying: Boolean, isBuffering: Boolean, positionMs: Long): Boolean {
+    fun onSample(nowMs: Long, isPlaying: Boolean, isBuffering: Boolean, positionMs: Long, beforeRecovery: () -> Unit = {}): Boolean {
         if (waiting || !watchdog.onSample(nowMs, isPlaying, isBuffering, positionMs)) return false
+        beforeRecovery() // before anything touches the player again: the reconnect, another link or giving up
         onIssue(PlaybackIssue.NO_CONNECTION, STALL_DETAIL)
         return true
     }
