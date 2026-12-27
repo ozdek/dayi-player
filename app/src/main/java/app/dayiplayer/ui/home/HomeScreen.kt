@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Home
@@ -78,6 +79,9 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
+/** In where the focus goes back to: a Continue watching card, not a show's. */
+private const val FILM = "resume:"
+
 /** What the page showed last: opened again it is there at once, and brought up to date. Not with profiles on (as Sports and Radar). */
 private object LastHome {
     var of: Pair<Long, LiveHome>? = null
@@ -135,7 +139,10 @@ fun HomeScreen() {
     val shown = home
     val showFilms = !kids && films.isNotEmpty() && libraryPid != null
     val empty = shown != null && shown.isEmpty && sports.isEmpty() && !showFilms
-    LaunchedEffect(shown != null, empty) { if (shown != null) focusSoon(first) }
+    // Gone to a Continue watching card: its row puts the focus back, not the first show.
+    val onFilm = focusedTag?.startsWith(FILM) == true
+    LaunchedEffect(shown != null, empty) { if (shown != null && !onFilm) focusSoon(first) }
+    LaunchedEffect(Unit) { if (onFilm) { delay(3_000); if (focusedTag?.startsWith(FILM) == true) { focusedTag = null; delay(50); focusSoon(first) } } } // it is gone
     LaunchedEffect(upcoming) { if (upcoming == null && shown != null) focusSoon(first) }
 
     val reminders = remember(settings.reminders) { Reminders.keys(settings) }
@@ -155,11 +162,17 @@ fun HomeScreen() {
     // A show that began (or ended) leaves its row, and with it went the focus: to the card in its place. A remote's only: a finger scrolls.
     var focusInside by remember { mutableStateOf(false) }
     val tv = LocalFormFactor.current == FormFactor.TV
-    LaunchedEffect(tags.size, home, sports) { if (tv && shown != null && upcoming == null) { delay(100); if (!focusInside) focusSoon(first) } }
+    LaunchedEffect(tags.size, home, sports) { if (tv && shown != null && upcoming == null && !onFilm) { delay(100); if (!focusInside) focusSoon(first) } }
 
     Column(Modifier.fillMaxSize().onFocusChanged { focusInside = it.hasFocus }.testTag("home_screen")) {
+        val list = rememberLazyListState()
+        // The films' row is the last one and loads after the shows: down to it again.
+        LaunchedEffect(showFilms, rows.size) {
+            if (onFilm && showFilms && list.layoutInfo.visibleItemsInfo.none { it.key == "films" }) list.scrollToItem(rows.size + 1)
+        }
         LazyColumn(
-            Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (phone) 18.dp else 22.dp),
+            state = list,
+            modifier = Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (phone) 18.dp else 22.dp),
             contentPadding = PaddingValues(start = side, end = side, top = side, bottom = side),
         ) {
             item(key = "title") {
@@ -197,11 +210,17 @@ fun HomeScreen() {
             val filmsOf = libraryPid
             if (showFilms && filmsOf != null) item(key = "films") {
                 val newEpisodes by remember(filmsOf) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmsOf) }.collectAsStateWithLifecycle(emptyList())
-                ResumeRow(filmsOf, films, card, newEpisodes) { r ->
+                ResumeRow(
+                    filmsOf, films, card, newEpisodes,
+                    backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
+                    onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
+                    onHold = onHold@{ r ->
                     val p = r.progress
                     val series = p.seriesId
-                    nav.push(if (series != null) Screen.SeriesDetails(filmsOf, series) else Screen.MovieDetails(filmsOf, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@ResumeRow))
-                }
+                    focusedTag = FILM + app.dayiplayer.ui.library.resumeId(p)
+                    nav.push(if (series != null) Screen.SeriesDetails(filmsOf, series) else Screen.MovieDetails(filmsOf, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
+                    },
+                )
             }
         }
     }

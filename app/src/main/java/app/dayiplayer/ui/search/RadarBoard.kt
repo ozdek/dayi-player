@@ -125,6 +125,8 @@ private val TIME_COLUMN = 74.dp
 internal fun RadarTimeline(
     found: RadarNow?, now: Long, state: LazyListState, target: FocusRequester, reminders: Set<String>, modifier: Modifier,
     onFocus: (ProgrammeHit) -> Unit, onOk: (ProgrammeHit) -> Unit,
+    /** A row's own modifier: the show played from here takes the focus again. */
+    mark: (ProgrammeHit) -> Modifier = { Modifier },
 ) {
     when {
         // Loading: rows of placeholders with a shimmer, where the shows will be.
@@ -150,7 +152,7 @@ internal fun RadarTimeline(
                     val newest = started.size - 1 - i
                     RadarRow(
                         hit, i == 0 || started[i - 1].programme.startMs != hit.programme.startMs, now, "radar_started_$newest", false,
-                        if (newest == 0) Modifier.focusRequester(target) else Modifier, onFocus, onOk,
+                        (if (newest == 0) Modifier.focusRequester(target) else Modifier).then(mark(hit)), onFocus, onOk,
                     )
                 }
                 item(key = "now") { NowMarker(now) }
@@ -159,7 +161,7 @@ internal fun RadarTimeline(
                     RadarRow(
                         hit, i == 0 || found.soon[i - 1].programme.startMs != p.startMs, now, "radar_soon_$i",
                         app.dayiplayer.data.Reminders.key(hit.channel.playlistId, hit.channel.stableKey, p.startMs) in reminders,
-                        if (i == 0 && started.isEmpty()) Modifier.focusRequester(target) else Modifier, onFocus, onOk,
+                        (if (i == 0 && started.isEmpty()) Modifier.focusRequester(target) else Modifier).then(mark(hit)), onFocus, onOk,
                     )
                 }
             }

@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.search
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import app.dayiplayer.ui.player.tryFocus
 import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.components.FocusRoom
@@ -78,6 +79,7 @@ import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.TvTextField
 import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.player.focusSoon
+import app.dayiplayer.ui.rememberReturnTo
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.pageBackground
 import androidx.compose.foundation.verticalScroll
@@ -122,13 +124,15 @@ fun SearchScreen(radar: Boolean = false) {
     val foundFor = graph.settings.latest.let { s -> s.activePlaylistId.takeUnless { s.profiles } }
     var games by remember { mutableStateOf(foundFor?.let { graph.channels.sportsPeek(it) }) }
     // Radar (GitHub #77): what just started and what starts soon, every kind; the screen shows one (null: all).
-    var radarKind by remember { mutableStateOf<app.dayiplayer.core.match.ProgrammeKind?>(null) }
+    var radarKind by rememberSaveable { mutableStateOf<app.dayiplayer.core.match.ProgrammeKind?>(null) }
     var radarNow by remember { mutableStateOf(if (radar) foundFor?.let { graph.channels.radarPeek(it) } else null) }
     val radarShown = remember(radarNow, radarKind) { radarNow?.of(radarKind) }
     val radarFirst = remember { FocusRequester() }
     val radarRow = remember { FocusRequester() } // the newest show that started: the list opens there
     val radarBody = remember { FocusRequester() }
     val radarList = androidx.compose.foundation.lazy.rememberLazyListState()
+    // The show played from Radar: Back comes to it again.
+    val radarBack = rememberReturnTo()
     // OK on a show still to come: the guide's choices (remind, record, watch the channel now).
     var upcoming by remember { mutableStateOf<app.dayiplayer.data.ProgrammeHit?>(null) }
     // "Choose a channel": each row's label and channel, for a game in the guide or on the board alike.
@@ -169,12 +173,25 @@ fun SearchScreen(radar: Boolean = false) {
     }
     val reopen = remember { FocusRequester() }
     val returning = remember { !radar && lastOpened != null && lastSearch.isNotBlank() }
-    LaunchedEffect(Unit) { if (radar) focusSoon(radarFirst) else if (!returning) focusSoon(field) }
+    LaunchedEffect(Unit) { if (radar) { if (radarBack.pending == null) focusSoon(radarFirst) } else if (!returning) focusSoon(field) }
     // Radar opens on the Now line: the newest show that started just above it. A kind's list does too; the focus moves
     // to the list the first time only, unless a key was pressed meanwhile.
     LaunchedEffect(radarKind, radarShown != null) {
         val shown = radarShown ?: return@LaunchedEffect
         if (shown.started.isEmpty() && shown.soon.isEmpty()) return@LaunchedEffect
+        val back = radarBack.pending
+        if (back != null) {
+            // Where it is in the list: what started, newest last; the Now line; what comes next.
+            val began = shown.started.indexOfFirst { it.programme.id.toString() == back }
+            val coming = shown.soon.indexOfFirst { it.programme.id.toString() == back }
+            val at = if (began >= 0) shown.started.lastIndex - began else if (coming >= 0) shown.started.size + 1 + coming else -1
+            if (at >= 0) {
+                if (radarList.layoutInfo.visibleItemsInfo.none { it.index == at }) radarList.scrollToItem(at)
+                placed = true
+                radarBack.focus(radarRow)
+                return@LaunchedEffect
+            }
+        }
         radarList.scrollToItem((shown.started.size - 3).coerceAtLeast(0))
         if (!placed) { placed = true; if (!moved) focusSoon(radarRow) }
     }
@@ -589,12 +606,12 @@ fun SearchScreen(radar: Boolean = false) {
     val reminders = remember(searchSettings) { app.dayiplayer.data.Reminders.keys(searchSettings) }
     fun radarOk(hit: app.dayiplayer.data.ProgrammeHit) {
         // Started since the list was made: it plays.
-        if (hit.programme.startMs <= System.currentTimeMillis()) play(hit.channel) else upcoming = hit
+        if (hit.programme.startMs <= System.currentTimeMillis()) { radarBack.opened(hit.programme.id.toString()); play(hit.channel) } else upcoming = hit
     }
     val timeline: @Composable (Modifier) -> Unit = { m ->
         // Back to the row it left; after another kind, whose list hasn't that row, to the newest show that started.
         val enterAt = if (radarShown?.started?.isNotEmpty() == true) radarRow else FocusRequester.Default
-        RadarTimeline(radarShown, nowMs, radarList, radarRow, reminders, m.focusRequester(radarBody).focusRestorer(enterAt), { focusedHit = it }, ::radarOk)
+        RadarTimeline(radarShown, nowMs, radarList, radarRow, reminders, m.focusRequester(radarBody).focusRestorer(enterAt), { focusedHit = it }, ::radarOk) { radarBack.on(it.programme.id.toString()) }
     }
     when {
         tvRadar -> Row(Modifier.weight(1f).fillMaxWidth()) {

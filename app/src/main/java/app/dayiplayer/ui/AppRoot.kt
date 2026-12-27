@@ -342,20 +342,10 @@ fun AppRoot() {
             ) {
             // The restore question takes Back over the screens behind it (GitHub #45): theirs give way while it is up.
             androidx.compose.runtime.CompositionLocalProvider(LocalScreenActive provides (restoreUri == null)) {
-            // Movies & Series come back from a film as they were, sort and place in the grid included (Reddit, dberthia);
-            // opened again later they start fresh.
-            val libraryStates = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
-            val keptStates = remember { mutableSetOf<String>() }
-            val openKeys = nav.entries.map { it.toString() }
-            LaunchedEffect(openKeys) { keptStates.filter { it !in openKeys }.forEach { libraryStates.removeState(it); keptStates.remove(it) } }
-            @Composable
-            fun Kept(screen: Screen, content: @Composable () -> Unit) {
-                val key = screen.toString()
-                keptStates += key
-                libraryStates.SaveableStateProvider(key, content)
-            }
+            val places = rememberKeptPlaces(nav)
             app.dayiplayer.ui.phone.BottomMenu(upright = phoneLayout && portrait, video = immersive) {
-                when (val screen = nav.current) {
+                val screen = nav.current
+                places.Keep(screen) { when (screen) {
                     Screen.Loading -> Unit
                     Screen.Welcome -> WelcomeScreen()
                     Screen.NoPlaylist -> app.dayiplayer.ui.welcome.NoPlaylistScreen()
@@ -367,7 +357,7 @@ fun AppRoot() {
                     Screen.Search -> SearchScreen()
                     Screen.Assistant -> app.dayiplayer.ui.assistant.AssistantScreen()
                     // Back from a game: the same tab, day and place as before.
-                    Screen.Sports -> Kept(screen) { app.dayiplayer.ui.search.SportsScreen() }
+                    Screen.Sports -> app.dayiplayer.ui.search.SportsScreen()
                     Screen.Radar -> SearchScreen(radar = true)
                     Screen.Radio -> app.dayiplayer.ui.radio.RadioScreen()
                     is Screen.ManageChannels -> app.dayiplayer.ui.organise.ManageChannelsScreen(screen.playlistId, screen.category, screen.reorder)
@@ -380,15 +370,15 @@ fun AppRoot() {
                     Screen.RailOrder -> app.dayiplayer.ui.settings.RailOrderScreen()
                     Screen.RemoteButtonSettings -> app.dayiplayer.ui.organise.RemoteButtonsScreen()
                     Screen.Settings -> SettingsScreen(playInSettings)
-                    Screen.Library -> Kept(screen) { app.dayiplayer.ui.library.LibraryScreen() }
+                    Screen.Library -> app.dayiplayer.ui.library.LibraryScreen()
                     is Screen.Person -> app.dayiplayer.ui.library.PersonScreen(screen.playlistId, screen.personId)
-                    is Screen.LibraryAll -> Kept(screen) { app.dayiplayer.ui.library.LibraryAllScreen(screen.series, screen.category, screen.all, screen.newest, screen.genre) }
+                    is Screen.LibraryAll -> app.dayiplayer.ui.library.LibraryAllScreen(screen.series, screen.category, screen.all, screen.newest, screen.genre)
                     is Screen.MovieDetails -> app.dayiplayer.ui.library.MovieDetailsScreen(screen.playlistId, screen.streamId)
                     is Screen.SeriesDetails -> app.dayiplayer.ui.library.SeriesDetailsScreen(screen.playlistId, screen.seriesId)
                     is Screen.VodPlayer -> app.dayiplayer.ui.library.VodPlayerScreen(screen.item)
                     Screen.Recordings -> app.dayiplayer.ui.library.RecordingsScreen()
                     Screen.MultiView -> app.dayiplayer.ui.player.MultiViewScreen()
-                }
+                } }
             }
             }
             }

@@ -1,6 +1,7 @@
 package app.dayiplayer.ui.library
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.lazy.rememberLazyListState
 import app.dayiplayer.data.ProgrammeHit
 import app.dayiplayer.data.record.KeywordRecordings
 import app.dayiplayer.data.record.NetworkFolder
@@ -48,6 +49,7 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.player.clock
 import app.dayiplayer.ui.player.focusSoon
+import app.dayiplayer.ui.rememberReturnTo
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
@@ -81,12 +83,22 @@ fun RecordingsScreen() {
     var asking by remember { mutableStateOf<Asking?>(null) }
     val add = remember { FocusRequester() }
     var asked by remember { mutableStateOf(false) }
-    LaunchedEffect(recordings.isNotEmpty()) { if (asking == null && (!asked || recordings.isEmpty())) focusSoon(first) } // not onto what a keyword just booked
+    // Back from playing one: the list is at that recording again.
+    val returnTo = rememberReturnTo()
+    val list = rememberLazyListState()
+    LaunchedEffect(recordings.isNotEmpty()) {
+        if (asking != null || (asked && recordings.isNotEmpty())) return@LaunchedEffect // not onto what a keyword just booked
+        val at = recordings.indexOfFirst { it.id.toString() == returnTo.pending }
+        if (at < 0) { focusSoon(first); return@LaunchedEffect }
+        if (list.layoutInfo.visibleItemsInfo.none { it.index == at }) list.scrollToItem(at)
+        returnTo.focus(first)
+    }
     LaunchedEffect(asking) { if (asking != null) asked = true else if (asked) focusSoon(add) }
     LaunchedEffect(Unit) { runCatching { Recordings.reconcile(context) } } // entries left "recording" by a killed app
 
     fun play(r: RecordingEntity) {
         val path = r.path ?: return
+        returnTo.opened(r.id.toString())
         nav.push(Screen.VodPlayer(VodPlay(r.playlistId, "recording:${r.id}", "${r.title} · ${r.channelName}", null, Recordings.playUrl(path))))
     }
 
@@ -106,7 +118,7 @@ fun RecordingsScreen() {
             )
             ActionButton(t("Back"), { nav.back() }, Modifier.focusRequester(first))
         }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = ListFocusRoom) {
+        LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = ListFocusRoom) {
             itemsIndexed(recordings, key = { _, r -> r.id }) { i, r ->
                 Column(Modifier.fillMaxWidth().testTag("recording_$i"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(r.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))
@@ -119,7 +131,7 @@ fun RecordingsScreen() {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         val firstModifier = if (i == 0) Modifier.focusRequester(first) else Modifier
                         when (r.status) {
-                            RecordingStatus.DONE -> ActionButton(t("Play"), { play(r) }, firstModifier, primary = true, tag = "recording_play_$i")
+                            RecordingStatus.DONE -> ActionButton(t("Play"), { play(r) }, firstModifier.then(returnTo.on(r.id.toString())), primary = true, tag = "recording_play_$i")
                             RecordingStatus.RECORDING -> ActionButton(if (r.url != null) t("Stop download") else t("Stop recording"), { graph.appScope.launch { Recordings.stop(context, r.id) } }, firstModifier, tag = "recording_stop_$i")
                             RecordingStatus.SCHEDULED -> ActionButton(t("Cancel"), { graph.appScope.launch { Recordings.stop(context, r.id) } }, firstModifier, tag = "recording_cancel_$i")
                         }

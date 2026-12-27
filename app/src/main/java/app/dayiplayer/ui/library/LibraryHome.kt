@@ -175,9 +175,11 @@ fun LibraryScreen() {
     var backTo by rememberSaveable { mutableStateOf<String?>(null) }
     // Trakt and Simkl: their watchlists and what was watched elsewhere, looked at again (one small call when unchanged).
     LaunchedEffect(Unit) { graph.appScope.launch { graph.trackers.pull() } }
+    // The same for a title opened from the search's results.
+    var found by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
-        if (backTo == null) focusSoon(first)
-        else { kotlinx.coroutines.delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the card is gone: the tabs
+        if (backTo == null && found == null) focusSoon(first)
+        else { kotlinx.coroutines.delay(3_000); if (backTo != null || found != null) { backTo = null; found = null; focusSoon(first) } } // the card is gone: the tabs
     }
     // TV: Left from the rows or the Movies tab opens the groups beside the menu (like Live TV); closing it goes back there.
     // Phones and tablets: a swipe to the right, or the Groups button.
@@ -241,12 +243,13 @@ fun LibraryScreen() {
                     }
                     if (!phone) {
                         Box(Modifier.weight(1f))
-                        Box(Modifier.width(340.dp)) { SearchField(query, searchBusy && search.isNotEmpty()) { query = it } }
+                        Box(Modifier.width(340.dp)) { SearchField(query, searchBusy && search.isNotEmpty()) { query = it; found = null } }
                     }
                 }
-                if (phone) SearchField(query, searchBusy && search.isNotEmpty()) { query = it }
+                if (phone) SearchField(query, searchBusy && search.isNotEmpty()) { query = it; found = null }
                 if (search.isNotEmpty()) {
-                    LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it })
+                    LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it },
+                        backTo = found, onOpen = { found = it }, onRestored = { found = null })
                 } else {
                     // The genres right here; a tap shows that genre's films or series.
                     val genres = if (!savedTab) libraryGenres(pid, seriesTab) else emptyList()
@@ -556,9 +559,21 @@ private fun HomeRows(
         if (categories?.isEmpty() == true) add("empty")
         categories.orEmpty().forEach { add("c:" + it.name) }
     }
+    // Where the list stood when a title was opened. The rows come back one by one, so it is put back by its top row's
+    // name once that row and the opened one are there.
+    var topKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var topOffset by rememberSaveable { mutableIntStateOf(0) }
+    fun opened(what: String) {
+        topKey = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == listState.firstVisibleItemIndex }?.key as? String
+        topOffset = listState.firstVisibleItemScrollOffset
+        onOpen(what)
+    }
     LaunchedEffect(backTo, rowKeys) {
         val at = rowKeys.indexOf(backTo?.substringBefore(BACK_SEP) ?: return@LaunchedEffect)
-        if (at >= 0 && listState.layoutInfo.visibleItemsInfo.none { it.index == at }) listState.scrollToItem(at)
+        if (at < 0) return@LaunchedEffect
+        val top = topKey?.let { rowKeys.indexOf(it) } ?: -1
+        if (top >= 0) listState.scrollToItem(top, topOffset)
+        else if (listState.layoutInfo.visibleItemsInfo.none { it.index == at }) listState.scrollToItem(at)
     }
     BoxWithConstraints(modifier) {
         // Rows stay one poster row high at least; the hero takes what is left (and drops its description first).
@@ -612,29 +627,37 @@ private fun HomeRows(
                     .focusGroup(),
                 verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)) {
                 if (phone && shown != null) item(key = "hero") { Hero(pid, shown, filmDetails, Modifier.fillMaxWidth(), full = true) }
-                if (resumeHere.isNotEmpty()) item(key = "resume") { Box(Modifier.homeRow("resume")) { ResumeRow(pid, resumeHere, if (phone) 200.dp else card * 2.2f, newEpisodes, onResumeHold) } }
+                if (resumeHere.isNotEmpty()) item(key = "resume") {
+                    Box(Modifier.homeRow("resume")) {
+                        ResumeRow(
+                            pid, resumeHere, if (phone) 200.dp else card * 2.2f, newEpisodes, onResumeHold,
+                            backTo = backTo?.takeIf { it.substringBefore(BACK_SEP) == "resume" }?.substringAfter(BACK_SEP),
+                            onOpen = { opened("resume$BACK_SEP$it") }, onRestored = onRestored,
+                        )
+                    }
+                }
                 if (saved) {
-                    if (savedMovies.isNotEmpty()) item(key = "mylist_movies") { Box(Modifier.homeRow("mylist_movies")) { TitleRow(pid, t("Movies"), "mylist_movies", savedMovies, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
-                    if (savedSeries.isNotEmpty()) item(key = "mylist_series") { Box(Modifier.homeRow("mylist_series")) { TitleRow(pid, t("Series"), "mylist_series", savedSeries, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
+                    if (savedMovies.isNotEmpty()) item(key = "mylist_movies") { Box(Modifier.homeRow("mylist_movies")) { TitleRow(pid, t("Movies"), "mylist_movies", savedMovies, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                    if (savedSeries.isNotEmpty()) item(key = "mylist_series") { Box(Modifier.homeRow("mylist_series")) { TitleRow(pid, t("Series"), "mylist_series", savedSeries, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                     return@LazyColumn
                 }
-                if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(pid, t("Top 10 today"), "top10", top10, card, newEpisodes, highlight, ranked = true, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
+                if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(pid, t("Top 10 today"), "top10", top10, card, newEpisodes, highlight, ranked = true, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 because?.let { (name, titles) ->
-                    item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(pid, tf("Because you watched %s", name), "because", titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
+                    item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(pid, tf("Because you watched %s", name), "because", titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 }
                 watchlists.forEach { (tracker, titles) ->
                     val key = watchlistKey(tracker)
                     val name = if (tracker == Tracker.TRAKT) t("Trakt watchlist") else t("Simkl watchlist")
-                    item(key = key) { Box(Modifier.homeRow(key)) { TitleRow(pid, name, key, titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
+                    item(key = key) { Box(Modifier.homeRow(key)) { TitleRow(pid, name, key, titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 }
                 if (recent.isNotEmpty()) item(key = "recent") {
                     Box(Modifier.homeRow("recent")) {
-                        TitleRow(pid, t("Recently added"), "recent", recent, card, newEpisodes, highlight, backTo = backTo, onOpen = onOpen, onRestored = onRestored) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
+                        TitleRow(pid, t("Recently added"), "recent", recent, card, newEpisodes, highlight, backTo = backTo, onOpen = ::opened, onRestored = onRestored) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
                     }
                 }
-                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(pid, t("Top rated"), "toprated", topRated, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
-                if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(pid, t("My list"), "mylist", myList, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
-                if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(pid, t("Favorites"), "favorites", favorites, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = onOpen, onRestored = onRestored) } }
+                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(pid, t("Top rated"), "toprated", topRated, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(pid, t("My list"), "mylist", myList, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(pid, t("Favorites"), "favorites", favorites, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 if (categories?.isEmpty() == true) item(key = "empty") { EmptyLibrary(pid, series) }
                 items(categories.orEmpty(), key = { "c:" + it.name }) { c ->
                     // Each group's row asks for its own first posters only when it comes into view.
@@ -643,7 +666,7 @@ private fun HomeRows(
                     Box(Modifier.homeRow("c:" + c.name)) {
                         when {
                             titles == null -> Box(Modifier.fillMaxWidth().height(card * 1.5f + 100.dp)) // loading: the row's room
-                            titles!!.isNotEmpty() -> TitleRow(pid, c.name ?: t("Other"), c.name ?: "other", titles!!, card, newEpisodes, highlight, id = "c:" + c.name, backTo = backTo, onOpen = onOpen, onRestored = onRestored) {
+                            titles!!.isNotEmpty() -> TitleRow(pid, c.name ?: t("Other"), c.name ?: "other", titles!!, card, newEpisodes, highlight, id = "c:" + c.name, backTo = backTo, onOpen = ::opened, onRestored = onRestored) {
                                 nav.push(Screen.LibraryAll(series = series, category = c.name, all = false))
                             }
                         }
@@ -794,7 +817,9 @@ private fun TitleRow(
     }
     LaunchedEffect(wantAt) {
         if (wantAt < 0) return@LaunchedEffect
-        if (wantAt < titles.size || titles.size >= 20) rowState.scrollToItem(wantAt)
+        // The row comes back where it was scrolled to: only a card that is out of sight is scrolled to.
+        kotlinx.coroutines.withTimeoutOrNull(500) { while (rowState.layoutInfo.visibleItemsInfo.isEmpty()) withFrameNanos { } }
+        if ((wantAt < titles.size || titles.size >= 20) && rowState.layoutInfo.visibleItemsInfo.none { it.index == wantAt }) rowState.scrollToItem(wantAt)
         focusSoon(back)
         onRestored()
     }
@@ -844,25 +869,41 @@ private fun TitleRow(
 
 /** Continue watching: wide cards with the picture, the title and how much is left, or a series' next episode. Hold OK: [onHold]. */
 @Composable
-internal fun ResumeRow(pid: Long, resume: List<Resume>, cardWidth: Dp, newEpisodes: List<Long>, onHold: (Resume) -> Unit) {
+internal fun ResumeRow(
+    pid: Long, resume: List<Resume>, cardWidth: Dp, newEpisodes: List<Long>, onHold: (Resume) -> Unit,
+    /** The card opened last ([resumeId]), while its page or player is open; [onOpen] says which, [onRestored] that the focus is back. */
+    backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
+) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val phone = LocalFormFactor.current == FormFactor.PHONE
     fun open(p: WatchProgressEntity) {
-        if (p.seriesId != null) { nav.push(Screen.SeriesDetails(pid, p.seriesId)); return }
+        if (p.seriesId != null) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(pid, p.seriesId)); return }
         val streamId = p.itemKey.removePrefix("movie:").toLongOrNull() ?: return
         scope.launch {
             val playlist = graph.playlists.get(pid) ?: return@launch
             val movie = graph.db.vod().movie(pid, streamId) ?: return@launch
             // A locked group's film goes by its details, which ask for the PIN; with an age limit every film does.
-            if (!graph.player.unlocked.value && (app.dayiplayer.data.Parental.ageGated(graph.settings.latest) || app.dayiplayer.data.Parental.libraryLocked(graph.settings.latest, pid, false, movie.category))) { nav.push(Screen.MovieDetails(pid, streamId)); return@launch }
+            if (!graph.player.unlocked.value && (app.dayiplayer.data.Parental.ageGated(graph.settings.latest) || app.dayiplayer.data.Parental.libraryLocked(graph.settings.latest, pid, false, movie.category))) { onOpen(resumeId(p)); nav.push(Screen.MovieDetails(pid, streamId)); return@launch }
+            onOpen(resumeId(p))
             nav.push(Screen.VodPlayer(graph.library.moviePlay(playlist, movie, p.positionMs)))
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(t("Continue watching"), style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
-        LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val rowState = rememberLazyListState()
+        val back = remember { FocusRequester() }
+        // What was just watched moves to the front: the focus goes with it.
+        val wantAt = if (backTo == null) -1 else resume.indexOfFirst { resumeId(it.progress) == backTo }
+        LaunchedEffect(wantAt) {
+            if (wantAt < 0) return@LaunchedEffect
+            kotlinx.coroutines.withTimeoutOrNull(500) { while (rowState.layoutInfo.visibleItemsInfo.isEmpty()) withFrameNanos { } }
+            if (rowState.layoutInfo.visibleItemsInfo.none { it.index == wantAt }) rowState.scrollToItem(wantAt)
+            focusSoon(back)
+            onRestored()
+        }
+        LazyRow(Modifier.roomForFocus(), state = rowState, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             itemsIndexed(resume, key = { _, r -> r.progress.itemKey }) { i, r ->
                 val p = r.progress
                 val next = r.next
@@ -870,10 +911,10 @@ internal fun ResumeRow(pid: Long, resume: List<Resume>, cardWidth: Dp, newEpisod
                     onClick = {
                         val series = p.seriesId
                         if (next == null) open(p)
-                        else if (series != null && !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) nav.push(Screen.SeriesDetails(pid, series))
-                        else nav.push(Screen.VodPlayer(next))
+                        else if (series != null && !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(pid, series)) }
+                        else { onOpen(resumeId(p)); nav.push(Screen.VodPlayer(next)) }
                     },
-                    modifier = Modifier.width(cardWidth).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
+                    modifier = Modifier.width(cardWidth).then(if (i == wantAt) Modifier.focusRequester(back) else Modifier).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
                     onLongClick = { onHold(r) },
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
                 ) {
@@ -898,6 +939,9 @@ internal fun ResumeRow(pid: Long, resume: List<Resume>, cardWidth: Dp, newEpisod
         }
     }
 }
+
+/** A Continue watching card: a series' stays the same from one episode to the next. */
+internal fun resumeId(p: WatchProgressEntity) = p.seriesId?.let { "s$it" } ?: p.itemKey
 
 /** Between a row's id and the card in it, in where the focus goes back to. */
 private const val BACK_SEP = '\u001F'

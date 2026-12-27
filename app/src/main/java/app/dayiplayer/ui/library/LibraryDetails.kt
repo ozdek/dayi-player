@@ -1,9 +1,12 @@
 package app.dayiplayer.ui.library
 
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.height
+import app.dayiplayer.ui.ReturnTo
 import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.components.FocusRoom
 import androidx.compose.foundation.background
@@ -102,11 +105,13 @@ import app.dayiplayer.ui.components.RemoteImage
 import app.dayiplayer.ui.organise.TextInputDialog
 import app.dayiplayer.ui.player.clock
 import app.dayiplayer.ui.player.focusSoon
+import app.dayiplayer.ui.rememberReturnTo
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.fadeIntoPage
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
@@ -327,7 +332,7 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
                 graph.appScope.launch { Follows.toggle(context, graph.settings, playlistId, seriesId, s.name, info?.episodes) }
             }, matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton)
         },
-        below = if (info == null || episodes.isEmpty()) null else ({ Episodes(p, s, episodes, seasons, progress, watchedThere, show) }),
+        below = if (info == null || episodes.isEmpty()) null else ({ returnTo -> Episodes(p, s, episodes, seasons, progress, watchedThere, show, returnTo) }),
         more = alike.filter { it.seriesId != seriesId }.take(20),
         onMore = { nav.push(if (it is SeriesEntity) Screen.SeriesDetails(playlistId, it.seriesId) else Screen.MovieDetails(playlistId, (it as MovieEntity).streamId)) },
     )
@@ -376,13 +381,13 @@ private fun SectionTitle(text: String) {
 
 /** The cast: portrait photos with the name and the part; OK opens a person's page. */
 @Composable
-private fun CastRow(cast: List<TmdbCast>, onPerson: (Long) -> Unit) {
+private fun CastRow(cast: List<TmdbCast>, returnTo: ReturnTo, onPerson: (Long) -> Unit) {
     val graph = LocalGraph.current
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionTitle(t("Cast"))
         LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             itemsIndexed(cast.take(15), key = { _, c -> c.id }) { i, c ->
-                FocusSurface(onClick = { onPerson(c.id) }, modifier = Modifier.width(112.dp).testTag("details_cast_$i"), shape = RoundedCornerShape(14.dp), scale = 1.05f) {
+                FocusSurface(onClick = { onPerson(c.id) }, modifier = Modifier.width(112.dp).then(returnTo.on("cast:${c.id}")).testTag("details_cast_$i"), shape = RoundedCornerShape(14.dp), scale = 1.05f) {
                     Column {
                         Box(Modifier.fillMaxWidth().aspectRatio(2f / 3f).background(Tokens.Raised), contentAlignment = Alignment.Center) {
                             Text(c.name.take(1), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.TitleSize))
@@ -401,14 +406,15 @@ private fun CastRow(cast: List<TmdbCast>, onPerson: (Long) -> Unit) {
 
 /** More of the same group: posters, OK opens one's page. */
 @Composable
-private fun MoreRow(titles: List<Any>, onOpen: (Any) -> Unit) {
+private fun MoreRow(titles: List<Any>, returnTo: ReturnTo, onOpen: (String, Any) -> Unit) {
     if (titles.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionTitle(t("More like this"))
         LazyRow(Modifier.roomForFocus().testTag("details_more"), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             itemsIndexed(titles, key = { _, it -> if (it is MovieEntity) "m${it.streamId}" else "s${(it as SeriesEntity).seriesId}" }) { i, item ->
                 val (name, art) = if (item is MovieEntity) item.name to item.poster else (item as SeriesEntity).name to item.cover
-                PosterCard(name, art, "details_more_$i", width = 112.dp) { onOpen(item) }
+                val key = if (item is MovieEntity) "more:m${item.streamId}" else "more:s${(item as SeriesEntity).seriesId}"
+                Box(returnTo.on(key)) { PosterCard(name, art, "details_more_$i", width = 112.dp) { onOpen(key, item) } }
             }
         }
     }
@@ -487,7 +493,7 @@ private fun IconAction(icon: androidx.compose.ui.graphics.vector.ImageVector, la
  * [elsewhere]: the episodes (season, number) watched according to Trakt or Simkl; [show]: the series as they take it, null when not connected.
  */
 @Composable
-private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEpisode>, seasons: List<Int>, progress: List<WatchProgressEntity>, elsewhere: Set<Pair<Int, Int>>, show: Media?) {
+private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEpisode>, seasons: List<Int>, progress: List<WatchProgressEntity>, elsewhere: Set<Pair<Int, Int>>, show: Media?, returnTo: ReturnTo) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val tv = LocalFormFactor.current == FormFactor.TV
@@ -511,6 +517,14 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
     val inSeason = remember(episodes, season) { episodes.filter { it.season == season } }
     val requesters = remember(inSeason) { List(inSeason.size) { FocusRequester() } }
     val row = rememberLazyListState()
+    // Back from an episode: its season, and its card in view for the focus.
+    LaunchedEffect(returnTo.pending, inSeason) {
+        val id = returnTo.pending?.removePrefix("episode:")?.takeIf { it != returnTo.pending } ?: return@LaunchedEffect
+        val e = episodes.firstOrNull { it.id.toString() == id } ?: return@LaunchedEffect
+        if (season != e.season) { season = e.season; return@LaunchedEffect }
+        val at = inSeason.indexOf(e)
+        if (tv && row.layoutInfo.visibleItemsInfo.none { it.index == at }) row.scrollToItem(at)
+    }
     var asking by remember { mutableStateOf(false) }
     var target by remember { mutableStateOf<Int?>(null) }
     LaunchedEffect(target) {
@@ -523,7 +537,10 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
     }
     val scope = rememberCoroutineScope()
     var downloadAsk by remember { mutableStateOf(false) }
-    fun play(e: XtreamEpisode, at: Long) = nav.push(Screen.VodPlayer(graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, at)))
+    fun play(e: XtreamEpisode, at: Long) {
+        returnTo.opened("episode:${e.id}")
+        nav.push(Screen.VodPlayer(graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, at)))
+    }
     // Hold OK (a long press on phones) downloads one, when Settings → Recording allows downloads.
     val canDownload = downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER
     // Hold OK (a long press on phones) opens a menu: watched / not watched, the season or series, download. It no longer downloads at once.
@@ -581,7 +598,7 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
                 itemsIndexed(inSeason, key = { _, e -> e.id }) { i, e ->
                     val prog = byKey[LibraryRepository.episodeKey(e.id)]
                     val at = prog?.takeIf { !it.finished && it.positionMs > 0 }?.positionMs ?: 0
-                    EpisodeCard(e, prog, done(e), at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
+                    EpisodeCard(e, prog, done(e), at, s.cover, Modifier.focusRequester(requesters[i]).then(returnTo.on("episode:${e.id}")).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
                 }
             }
         }
@@ -598,7 +615,7 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
                 val prog = byKey[LibraryRepository.episodeKey(e.id)]
                 val at = prog?.takeIf { !it.finished && it.positionMs > 0 }?.positionMs ?: 0
                 Box {
-                    EpisodeRow(e, prog, done(e), at, s.cover, Modifier.focusRequester(requesters[i]).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
+                    EpisodeRow(e, prog, done(e), at, s.cover, Modifier.focusRequester(requesters[i]).then(returnTo.on("episode:${e.id}")).testTag("series_episode_$i"), downloadOf(e)) { play(e, at) }
                     if (menuFor == e) androidx.compose.ui.window.Popup(alignment = Alignment.TopEnd, onDismissRequest = { menuFor = null }, properties = androidx.compose.ui.window.PopupProperties(focusable = true)) {
                         Column(
                             Modifier.width(260.dp).background(Tokens.Surface, Tokens.Shape).padding(8.dp).testTag("series_episode_menu"),
@@ -752,7 +769,7 @@ private fun DetailsLayout(
     title: String, kicker: String?, poster: String?, backdrop: String?, parts: List<String>, rating: String?, plot: String?,
     director: String?, castNames: String?,
     actions: @Composable (Modifier) -> Unit,
-    below: (@Composable () -> Unit)? = null,
+    below: (@Composable (ReturnTo) -> Unit)? = null,
     badges: List<Pair<String, String>> = emptyList(),
     cast: List<TmdbCast> = emptyList(),
     onPerson: (Long) -> Unit = {},
@@ -762,7 +779,10 @@ private fun DetailsLayout(
     onMore: (Any) -> Unit = {},
 ) {
     val first = remember { FocusRequester() }
-    LaunchedEffect(focusKey) { if (focusKey) focusSoon(first) }
+    // Back from a title, a person or an episode opened here: the page is where it was, not up at Play again.
+    val returnTo = rememberReturnTo()
+    LaunchedEffect(focusKey) { if (focusKey) { if (returnTo.pending != null) returnTo.focus(first) else focusSoon(first) } }
+    var scrolledTo by rememberSaveable { mutableIntStateOf(0) }
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val noTmdb by remember { graph.settings.screenSettings.map { it.tmdbKey.isNullOrBlank() } }.collectAsStateWithLifecycle(false)
@@ -802,15 +822,23 @@ private fun DetailsLayout(
             }
         }
         val text = @Composable { heading(); body() }
+        val phoneScroll = rememberScrollState()
         val extras = @Composable {
-            below?.invoke()
-            if (cast.isNotEmpty()) CastRow(cast, onPerson)
-            MoreRow(more, onMore)
+            below?.invoke(returnTo)
+            if (cast.isNotEmpty()) CastRow(cast, returnTo) { scrolledTo = phoneScroll.value; returnTo.opened("cast:$it"); onPerson(it) }
+            MoreRow(more, returnTo) { key, item -> scrolledTo = phoneScroll.value; returnTo.opened(key); onMore(item) }
         }
         if (narrow) {
             // Phones: the picture across the top fading into the page, Back on it, the poster over its foot beside the name;
             // then Play across the width, the actions, the story and the rest.
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            // By touch there is no focus to bring it back: the place itself, once the page is as long again.
+            val back = remember { scrolledTo.takeIf { returnTo.pending != null } }
+            LaunchedEffect(Unit) {
+                if (back == null || back == 0) return@LaunchedEffect
+                kotlinx.coroutines.withTimeoutOrNull(3_000) { snapshotFlow { phoneScroll.maxValue }.first { it != Int.MAX_VALUE && it >= back } }
+                phoneScroll.scrollTo(back)
+            }
+            Column(Modifier.fillMaxSize().verticalScroll(phoneScroll)) {
                 Box(Modifier.fillMaxWidth().height(312.dp)) {
                     Box(Modifier.fillMaxWidth().height(230.dp).fadeIntoPage(0.3f)) {
                         RemoteImage(backdrop ?: poster, Modifier.fillMaxSize().then(if (backdrop != null) Modifier.testTag("details_backdrop") else Modifier))
@@ -843,6 +871,8 @@ private fun DetailsLayout(
         val side = (maxWidth * 0.2f).coerceIn(150.dp, 230.dp)
         val listState = rememberLazyListState()
         val scope = rememberCoroutineScope()
+        // The rows below the head load again: there first, or the card to focus isn't laid out.
+        LaunchedEffect(Unit) { if (returnTo.pending != null) listState.scrollToItem(1) }
         LazyColumn(
             Modifier.fillMaxSize(),
             state = listState,
