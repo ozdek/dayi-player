@@ -587,9 +587,8 @@ fun PlayerScreen() {
     fun leaveVideo() {
         val turned = app.dayiplayer.ui.phone.Rotation.buttonFullscreen || app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value
         when {
-            // A game started in Sports: back to where it was started. Outside Sports Mode a phone that Dayi Player turned
-            // sideways goes to its upright Live screen first (its fullscreen button was pressed there), then to Sports.
-            nav.previous == Screen.Sports && (!phoneFullscreen || !turned || app.dayiplayer.ui.search.SportsMode.on) -> {
+            // A game or channel started in Sports: back to where it was started, turning an upright phone back on the way.
+            nav.previous == Screen.Sports -> {
                 if (phoneFullscreen && turned) leaveFullscreen()
                 nav.back()
             }

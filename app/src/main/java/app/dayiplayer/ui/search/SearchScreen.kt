@@ -662,6 +662,8 @@ internal fun ProgrammeSection(
     reopen: FocusRequester? = null,
     /** The card the focus rests on (Sports shows its details beside the preview). */
     onFocus: (app.dayiplayer.data.ProgrammeHit) -> Unit = {},
+    /** What else goes on a card (Sports remembers the one stood on). */
+    each: @Composable (app.dayiplayer.data.ProgrammeHit) -> Modifier = { Modifier },
     onClick: (app.dayiplayer.data.ProgrammeHit) -> Unit,
 ) {
     if (hits.isEmpty()) return
@@ -680,7 +682,7 @@ internal fun ProgrammeSection(
                 }
                 ProgrammeCard(
                     hit.channel, hit.channel.name, p.title, whenText, "${tag}_$i",
-                    modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier).reopenAt("${tag}_$i", reopen).onFocusChanged { if (it.isFocused) onFocus(hit) },
+                    modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier).reopenAt("${tag}_$i", reopen).then(each(hit)).onFocusChanged { if (it.isFocused) onFocus(hit) },
                     played = if (live) ((now - p.startMs).toFloat() / (p.stopMs - p.startMs).coerceAtLeast(1)).coerceIn(0f, 1f) else null,
                     bell = reminds && p.startMs > now,
                 ) { lastOpened = "${tag}_$i"; onClick(hit) }
@@ -727,12 +729,12 @@ private fun ProgrammeCard(
 
 /** The provider's event channels: the game is in the channel's name, mostly without a guide. */
 @Composable
-internal fun EventRow(events: List<ChannelEntity>, first: FocusRequester? = null, onPlay: (ChannelEntity) -> Unit) {
+internal fun EventRow(events: List<ChannelEntity>, first: FocusRequester? = null, each: @Composable (ChannelEntity) -> Modifier = { Modifier }, onPlay: (ChannelEntity) -> Unit) {
     if (events.isEmpty()) return
     Section(t("Events")) {
         LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             itemsIndexed(events, key = { _, c -> c.id }) { i, c ->
-                FocusSurface(onClick = { onPlay(c) }, modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier).width(300.dp).testTag("sports_event_$i")) {
+                FocusSurface(onClick = { onPlay(c) }, modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier).then(each(c)).width(300.dp).testTag("sports_event_$i")) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         ChannelLogo(c, 32.dp)
                         Text(c.name, maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))

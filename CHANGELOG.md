@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Back from a channel returns to Sports**, on upright phones and tablets too: the video now fills the screen, and Back takes you to Sports instead of the channel list.
+- **Sports remembers where you were** when you come back from a channel you picked in the TV guide's sport, among the event channels or in Sports Mode's Live TV.
+
 ## 0.9.83.7 — 2026-12-26
 
 ### Fixed
