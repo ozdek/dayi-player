@@ -1609,5 +1609,11 @@
 "Updates reach you sooner": "Päivitykset saapuvat nopeammin",
 "Fewer freezes": "Vähemmän jumittumisia",
 "With very big playlists, changing guide settings or opening Radio no longer freezes the app.": "Hyvin suurilla soittolistoilla sovellus ei enää jumitu, kun muutat ohjelmaoppaan asetuksia tai avaat Radion.",
-"The app checks when you come back to it and downloads the update ahead. A new version also shows in the menu.": "Sovellus tarkistaa päivitykset, kun palaat siihen, ja lataa päivityksen valmiiksi. Uusi versio näkyy myös valikossa."
+"The app checks when you come back to it and downloads the update ahead. A new version also shows in the menu.": "Sovellus tarkistaa päivitykset, kun palaat siihen, ja lataa päivityksen valmiiksi. Uusi versio näkyy myös valikossa.",
+"Back remembers your place": "Takaisin muistaa paikkasi",
+"After a film, a series or a channel, Back returns to where you were in the list.": "Elokuvan, sarjan tai kanavan jälkeen Takaisin palauttaa sinut samaan kohtaan luettelossa.",
+"Swipe to the main screen": "Pyyhkäise päänäkymään",
+"On phones and tablets, keep swiping right from full-screen video to reach the main screen.": "Puhelimilla ja tableteilla pyyhkäise koko näytön videosta oikealle yhä uudelleen, niin pääset päänäkymään.",
+"Better film matching": "Parempi elokuvien tunnistus",
+"Films and series with a dubbing or subtitle note in brackets are matched too.": "Myös elokuvat ja sarjat, joiden nimessä on suluissa maininta dubbauksesta tai tekstityksestä, tunnistetaan."
 }

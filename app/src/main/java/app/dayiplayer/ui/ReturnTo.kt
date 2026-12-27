@@ -33,13 +33,19 @@ class ReturnTo(private val saved: MutableState<String?>) {
     /** Puts the focus back once the thing is there; [fallback] takes it if it doesn't come. */
     suspend fun focus(fallback: FocusRequester? = null) {
         // What the page shows loads again, some of it from the internet.
-        // Asked until it really has it: a card not yet placed takes the request and does nothing.
-        val done = withTimeoutOrNull(3_000) { while (!there) { runCatching { requester.requestFocus() }; delay(16) }; true }
+        val done = focusUntilHeld(requester) { there }
         pending = null
         saved.value = null
-        if (done == null && fallback != null) focusSoon(fallback)
+        if (!done && fallback != null) focusSoon(fallback)
     }
 }
+
+/**
+ * Asks for the focus until [held] says it is there, for three seconds at most; false if it never came. One request is not
+ * enough: a card not yet placed takes it and does nothing.
+ */
+internal suspend fun focusUntilHeld(requester: FocusRequester, held: () -> Boolean): Boolean =
+    withTimeoutOrNull(3_000) { while (!held()) { runCatching { requester.requestFocus() }; delay(16) }; true } != null
 
 @Composable
 fun rememberReturnTo(): ReturnTo {
