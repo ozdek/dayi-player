@@ -42,6 +42,23 @@ class LibraryLogosTest {
         db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, id, name, null, poster, null, "mp4", null, 0, 1)))
 
     @Test
+    fun aStockPictureGivesWayToThePoster() = runBlocking {
+        val pid = playlist()
+        val stock = "http://pictures/m"
+        val rows = listOf("7/24 Alpha", "7/24 Alpha HD", "7/24 Beta", "7/24 Gamma").map { channel(pid, it, logo = stock) }
+        db.channels().insertAll(rows + channel(pid, "7/24 Delta", logo = "https://pictures/delta"))
+        series(pid, 1, "Alpha", "https://pictures/alpha")
+        series(pid, 2, "Delta", "https://pictures/series-delta")
+
+        val posters = LibraryLogos.read(db, LibraryLogos.wanted(db.channels().alwaysOnRows().first()))
+
+        assertEquals(listOf("https://pictures/alpha", "https://pictures/m", stock), logoCandidates(rows[0], false, emptyMap(), posters))
+        assertEquals("no poster: the stock picture stays", listOf("https://pictures/m", stock), logoCandidates(rows[2], false, emptyMap(), posters))
+        assertEquals("its own logo stays first", "https://pictures/delta", logoCandidates(channel(pid, "7/24 Delta", logo = "https://pictures/delta"), false, emptyMap(), posters).first())
+        assertEquals("two titles are not enough", emptySet<String>(), LibraryLogos.wanted(db.channels().alwaysOnRows().first().filter { "Gamma" !in it.name }).stock)
+    }
+
+    @Test
     fun aChannelTakesThePictureOfItsTitle() = runBlocking {
         val live = playlist()
         val account = playlist()
@@ -52,8 +69,7 @@ class LibraryLogosTest {
         movie(account, 4, "Gamma", "https://pictures/film-gamma")
         movie(live, 5, "Beta", null)
 
-        val keys = db.channels().alwaysOnRows().first().map { app.dayiplayer.core.match.AlwaysOn.titleKey(it.name) }.toSet()
-        val posters = LibraryLogos.read(db, keys + "beta")
+        val posters = LibraryLogos.read(db, LibraryLogos.wanted(db.channels().alwaysOnRows().first()))
 
         assertEquals("the series before the film", "https://pictures/series-alpha", posters.find(channel(live, "7/24 Alpha HD")))
         assertEquals("https://pictures/film-beta", posters.find(channel(live, "Beta", group = "24/7 Films")))

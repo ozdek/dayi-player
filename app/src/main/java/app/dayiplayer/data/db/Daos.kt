@@ -65,7 +65,7 @@ interface ChannelDao {
     suspend fun rekeyLink(playlistId: Long, from: String, to: String)
 
     /** Channels that may be 24/7 ones (see AlwaysOn.isAlwaysOn), by their name as the provider wrote it. */
-    @Query("SELECT playlistId, COALESCE(originalName, name) AS name, groupName FROM channel WHERE name LIKE '%24%' OR originalName LIKE '%24%' OR groupName LIKE '%24%'")
+    @Query("SELECT playlistId, COALESCE(originalName, name) AS name, groupName, logoUrl, logoFallback FROM channel WHERE name LIKE '%24%' OR originalName LIKE '%24%' OR groupName LIKE '%24%'")
     fun alwaysOnRows(): Flow<List<AlwaysOnRow>>
 
     @Query(

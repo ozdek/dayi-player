@@ -44,7 +44,11 @@ class HomeCards : ContentProvider() {
             try {
                 ParcelFileDescriptor.AutoCloseOutputStream(output).use { stream ->
                     val channel = runBlocking { graph.db.channels().byKey(playlistId, key) }
-                    val logoUrl = channel?.let { it.logoUrl ?: it.logoFallback ?: app.dayiplayer.ui.components.LibraryLogos.posters.find(it) }?.takeIf { it.startsWith("http") }
+                    val logoUrl = channel?.let {
+            val posters = app.dayiplayer.ui.components.LibraryLogos.posters
+            val own = it.logoUrl ?: it.logoFallback
+            if (own == null || own in posters.stock) posters.find(it) ?: own else own
+        }?.takeIf { it.startsWith("http") }
                     val logo = logoUrl?.let { link ->
                         runCatching {
                             runBlocking { SingletonImageLoader.get(context).execute(ImageRequest.Builder(context).data(link).allowHardware(false).build()) }.image?.toBitmap()

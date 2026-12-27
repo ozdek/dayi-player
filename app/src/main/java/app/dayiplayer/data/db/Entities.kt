@@ -223,7 +223,7 @@ data class CategoryRow(
 /** A channel whose copies were never looked for. */
 data class CopyRow(val id: Long, val originalName: String?, val name: String, val groupName: String?)
 
-data class AlwaysOnRow(val playlistId: Long, val name: String, val groupName: String?)
+data class AlwaysOnRow(val playlistId: Long, val name: String, val groupName: String?, val logoUrl: String?, val logoFallback: String?)
 
 data class NameRow(val id: Long, val originalName: String?, val name: String, val renamed: Boolean)
 

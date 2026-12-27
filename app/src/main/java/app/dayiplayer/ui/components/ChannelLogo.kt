@@ -33,7 +33,7 @@ import coil3.compose.AsyncImage
 
 /**
  * Logo URLs to try, in order: playlist logo, then the guide's channel icon, then for a 24/7 channel the picture of the
- * film or series it is named after. Plain-http URLs are tried
+ * film or series it is named after (which goes before a stock picture). Plain-http URLs are tried
  * over https first, because some networks/ISP proxies stall plain http to image CDNs.
  */
 fun logoCandidates(
@@ -41,11 +41,16 @@ fun logoCandidates(
     guideFirst: Boolean = app.dayiplayer.ui.theme.ThemeState.guideLogosFirst,
     local: Map<String, String> = LocalLogos.byName,
     posters: LibraryLogos.Posters = LibraryLogos.posters,
-): List<String> = (listOfNotNull(LocalLogos.find(channel, local)) + // a picture from the logos folder comes first
-    if (!guideFirst) LogoUrls.order(imageCandidates(channel.logoUrl, channel.logoFallback))
+): List<String> {
     // "Prefer the guide's channel logos": each source in turn, so a playlist logo that loaded before doesn't hide the guide's.
+    val given = if (!guideFirst) LogoUrls.order(imageCandidates(channel.logoUrl, channel.logoFallback))
     else (LogoUrls.order(imageCandidates(channel.logoFallback)) + LogoUrls.order(imageCandidates(channel.logoUrl))).distinct()
-    ) + LogoUrls.order(imageCandidates(posters.find(channel)))
+    val poster = posters.find(channel)
+    // A stock picture still shows when there is no poster, or the poster doesn't load.
+    val (stock, real) = if (poster == null) emptyList<String>() to given else given.partition { it in posters.stock }
+    // A picture from the logos folder comes first.
+    return listOfNotNull(LocalLogos.find(channel, local)) + real + LogoUrls.order(imageCandidates(poster)) + stock
+}
 
 /**
  * Which logo links work, for this run of the app: the one that loaded is tried first next time and
