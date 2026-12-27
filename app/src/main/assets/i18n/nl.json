@@ -1620,5 +1620,7 @@
 "Channel names on phones": "Zendernamen op telefoons",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "In de zenderlijst met het kleine videovenster zijn de namen weer leesbaar als je de telefoon liggend houdt.",
 "Stuck picture": "Vastgelopen beeld",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Op sommige tv-boxen zou beeld dat niet meer laadt de app niet meer moeten laten vastlopen."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "Op sommige tv-boxen zou beeld dat niet meer laadt de app niet meer moeten laten vastlopen.",
+"Missing channel logos": "Ontbrekende zenderlogo’s",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Er zouden nu meer zenderlogo’s moeten laden, en 24/7-zenders zonder logo kunnen een poster tonen."
 }

@@ -1619,5 +1619,7 @@
 "Channel names on phones": "ഫോണുകളിലെ ചാനൽ പേരുകൾ",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "ചെറിയ വീഡിയോ വിൻഡോയുള്ള ചാനൽ പട്ടികയിൽ, ഫോൺ വശത്തേക്ക് പിടിക്കുമ്പോൾ പേരുകൾ വീണ്ടും വായിക്കാം.",
 "Stuck picture": "കുടുങ്ങിയ ചിത്രം",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "ചില ടിവി ബോക്സുകളിൽ ചിത്രം ലോഡ് ആകുന്നത് നിന്നാൽ ഇനി ആപ്പ് സ്തംഭിക്കരുത്."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "ചില ടിവി ബോക്സുകളിൽ ചിത്രം ലോഡ് ആകുന്നത് നിന്നാൽ ഇനി ആപ്പ് സ്തംഭിക്കരുത്.",
+"Missing channel logos": "കാണാതിരുന്ന ചാനൽ ലോഗോകൾ",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "ഇനി കൂടുതൽ ചാനൽ ലോഗോകൾ ലോഡ് ആകണം, ലോഗോ ഇല്ലാത്ത 24/7 ചാനലുകൾക്ക് പോസ്റ്റർ കാണിക്കാം."
 }

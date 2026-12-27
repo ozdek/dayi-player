@@ -1620,5 +1620,7 @@
 "Channel names on phones": "Називи канала на телефонима",
 "In the channel list with the small video window, names can be read again when the phone is held sideways.": "На листи канала са малим видео прозором називи су поново читљиви када је телефон водоравно.",
 "Stuck picture": "Заглављена слика",
-"On some TV boxes, a picture that stops loading should no longer freeze the app.": "На неким ТВ боксовима слика која престане да се учитава више не би требало да замрзне апликацију."
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "На неким ТВ боксовима слика која престане да се учитава више не би требало да замрзне апликацију.",
+"Missing channel logos": "Логотипи канала који недостају",
+"More channel logos should load now, and 24/7 channels without one can show a poster.": "Сада би требало да се учита више логотипа, а 24/7 канали без логотипа могу да прикажу постер."
 }
