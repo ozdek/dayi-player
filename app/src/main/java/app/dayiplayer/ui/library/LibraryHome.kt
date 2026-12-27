@@ -809,6 +809,7 @@ private fun TitleRow(
     val nav = LocalNavigator.current
     val rowState = rememberLazyListState()
     val back = remember { FocusRequester() }
+    val there = remember { booleanArrayOf(false) } // the card gone back to has the focus
     val want = backTo?.takeIf { it.substringBefore(BACK_SEP) == id }?.substringAfter(BACK_SEP)
     val wantAt = when {
         want == null -> -1
@@ -820,9 +821,10 @@ private fun TitleRow(
         // The row comes back where it was scrolled to: only a card that is out of sight is scrolled to.
         kotlinx.coroutines.withTimeoutOrNull(500) { while (rowState.layoutInfo.visibleItemsInfo.isEmpty()) withFrameNanos { } }
         if ((wantAt < titles.size || titles.size >= 20) && rowState.layoutInfo.visibleItemsInfo.none { it.index == wantAt }) rowState.scrollToItem(wantAt)
-        focusSoon(back)
+        app.dayiplayer.ui.focusUntilHeld(back) { there[0] }
         onRestored()
     }
+    val allBack = if (wantAt == titles.size) Modifier.focusRequester(back).onFocusChanged { there[0] = it.hasFocus } else Modifier
     fun opened(what: String) = onOpen(id + BACK_SEP + what)
     // Phones: "Show all ›" at the end of the row's name, as phone apps have it; a pill under every short row left the page
     // full of gaps and repeated buttons (TV keeps the pill: Up and Down go through it).
@@ -830,7 +832,7 @@ private fun TitleRow(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
-            if (phone && showAll != null) FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.testTag("library_all_$key").then(if (wantAt == titles.size) Modifier.focusRequester(back) else Modifier), container = Color.Transparent, shape = Tokens.PillShape, scale = 1f) {
+            if (phone && showAll != null) FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.testTag("library_all_$key").then(allBack), container = Color.Transparent, shape = Tokens.PillShape, scale = 1f) {
                 Text(t("Show all") + "  ›", Modifier.padding(horizontal = 10.dp, vertical = 8.dp), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
             }
         }
@@ -838,11 +840,11 @@ private fun TitleRow(
             itemsIndexed(titles, key = { _, it -> if (it is MovieEntity) "m${it.streamId}" else "s${(it as SeriesEntity).seriesId}" }) { i, item ->
                 val tag = "library_row_${key}_item_$i"
                 when (item) {
-                    is MovieEntity -> PosterCard(item.name, item.poster, tag, { if (it) onHighlight(item) }, width = card, rank = if (ranked) i + 1 else null, focusRequester = back.takeIf { i == wantAt }) {
+                    is MovieEntity -> PosterCard(item.name, item.poster, tag, { if (i == wantAt) there[0] = it; if (it) onHighlight(item) }, width = card, rank = if (ranked) i + 1 else null, focusRequester = back.takeIf { i == wantAt }) {
                         opened(titleId(item)); nav.push(Screen.MovieDetails(pid, item.streamId))
                     }
                     is SeriesEntity -> PosterCard(
-                        item.name, item.cover, tag, { if (it) onHighlight(item) },
+                        item.name, item.cover, tag, { if (i == wantAt) there[0] = it; if (it) onHighlight(item) },
                         newTag = item.seriesId.takeIf { it in newEpisodes }?.let { "library_new_$it" }
                             ?: item.seriesId.takeIf { key == "recent" && (item.lastModified ?: 0L) >= System.currentTimeMillis() - 7 * 86_400_000L }?.let { "library_fresh_$it" },
                         newLabel = if (item.seriesId in newEpisodes) null else t("New"), width = card, rank = if (ranked) i + 1 else null,
@@ -851,7 +853,7 @@ private fun TitleRow(
                 }
             }
             if (!phone && showAll != null && titles.size >= 20) item(key = "all") {
-                FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.width(card).aspectRatio(2f / 3f).testTag("library_all_$key").then(if (wantAt == titles.size) Modifier.focusRequester(back) else Modifier), shape = Tokens.SmallShape, scale = 1.05f) {
+                FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.width(card).aspectRatio(2f / 3f).testTag("library_all_$key").then(allBack), shape = Tokens.SmallShape, scale = 1.05f) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(t("Show all"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
                     }
@@ -860,7 +862,7 @@ private fun TitleRow(
         }
         if (!phone && showAll != null && titles.size < 20) {
             // Few titles: the row shows them all, so "Show all" is only the group's grid (with its chips).
-            FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.testTag("library_all_$key").then(if (wantAt == titles.size) Modifier.focusRequester(back) else Modifier), shape = Tokens.PillShape, scale = 1.04f) {
+            FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.testTag("library_all_$key").then(allBack), shape = Tokens.PillShape, scale = 1.04f) {
                 Text(t("Show all"), Modifier.padding(horizontal = 14.dp, vertical = 6.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             }
         }
@@ -894,13 +896,14 @@ internal fun ResumeRow(
         Text(t("Continue watching"), style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
         val rowState = rememberLazyListState()
         val back = remember { FocusRequester() }
+        val there = remember { booleanArrayOf(false) }
         // What was just watched moves to the front: the focus goes with it.
         val wantAt = if (backTo == null) -1 else resume.indexOfFirst { resumeId(it.progress) == backTo }
         LaunchedEffect(wantAt) {
             if (wantAt < 0) return@LaunchedEffect
             kotlinx.coroutines.withTimeoutOrNull(500) { while (rowState.layoutInfo.visibleItemsInfo.isEmpty()) withFrameNanos { } }
             if (rowState.layoutInfo.visibleItemsInfo.none { it.index == wantAt }) rowState.scrollToItem(wantAt)
-            focusSoon(back)
+            app.dayiplayer.ui.focusUntilHeld(back) { there[0] }
             onRestored()
         }
         LazyRow(Modifier.roomForFocus(), state = rowState, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -914,7 +917,7 @@ internal fun ResumeRow(
                         else if (series != null && !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(pid, series)) }
                         else { onOpen(resumeId(p)); nav.push(Screen.VodPlayer(next)) }
                     },
-                    modifier = Modifier.width(cardWidth).then(if (i == wantAt) Modifier.focusRequester(back) else Modifier).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
+                    modifier = Modifier.width(cardWidth).then(if (i == wantAt) Modifier.focusRequester(back).onFocusChanged { there[0] = it.hasFocus } else Modifier).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
                     onLongClick = { onHold(r) },
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
                 ) {

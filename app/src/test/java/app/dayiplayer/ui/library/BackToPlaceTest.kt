@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isFocused
 import androidx.work.Configuration
@@ -202,12 +203,18 @@ class BackToPlaceTest {
 
     /** Waits for [item], scrolling each of [lists] (tag to index) towards it. */
     private fun reach(item: String, vararg lists: Pair<String, Int>) {
-        rule.waitUntil(20_000) {
-            lists.forEach { (tag, index) ->
-                runCatching { rule.onNodeWithTag(tag).performScrollToIndex(index) }
-                rule.waitForIdle()
+        runCatching {
+            rule.waitUntil(20_000) {
+                lists.forEach { (tag, index) ->
+                    runCatching { rule.onNodeWithTag(tag).performScrollToIndex(index) }
+                    rule.waitForIdle()
+                }
+                exists(item)
             }
-            exists(item)
+        }.onFailure {
+            val tags = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.TestTag)).fetchSemanticsNodes()
+                .map { n -> n.config.getOrNull(SemanticsProperties.TestTag) }
+            throw AssertionError("$item never appeared on ${nav.current}; there: $tags", it)
         }
         settle()
     }
