@@ -14,6 +14,8 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -30,6 +32,10 @@ import app.dayiplayer.data.SportsEndpoints
 import app.dayiplayer.data.SportsPick
 import app.dayiplayer.data.SportsPicks
 import app.dayiplayer.data.db.ChannelEntity
+import app.dayiplayer.data.db.EpgChannelEntity
+import app.dayiplayer.data.db.EpgOrigin
+import app.dayiplayer.data.db.EpgSourceEntity
+import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.ui.AppRoot
@@ -55,6 +61,7 @@ import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -116,7 +123,7 @@ class BackToSportsTest {
     }
 
     /** Dayi Player started, with a channel for each game; it opens in Sports Mode or, without [mode], as usual and then Sports. */
-    private fun start(device: FormFactor, mode: Boolean) {
+    private fun start(device: FormFactor, mode: Boolean, guide: Boolean = false) {
         forcedFormFactor = device
         WorkManagerTestInitHelper.initializeTestWorkManager(RuntimeEnvironment.getApplication(), Configuration.Builder().build())
         runBlocking(Dispatchers.IO) {
@@ -129,6 +136,21 @@ class BackToSportsTest {
                     )
                 },
             )
+            if (guide) {
+                // A sport on now in the TV guide, on a channel of its own.
+                val source = graph.db.epg().insertSource(EpgSourceEntity(url = "e", name = "E", origin = EpgOrigin.MANUAL))
+                graph.db.channels().insertAll(
+                    listOf(
+                        ChannelEntity(
+                            playlistId = list, stableKey = "g", number = 20, name = "Test Sports", groupName = "G", logoUrl = null, streamUrl = "file:///nothing/g", tvgId = "a", tvgName = null,
+                            userAgent = null, referrer = null, epgRef = "$source:a", logoFallback = null, catchupDays = null, sortIndex = 20, syncStamp = 1,
+                        ),
+                    ),
+                )
+                graph.db.epg().insertChannels(listOf(EpgChannelEntity(source, "a", "Test Sports", null)))
+                val now = System.currentTimeMillis()
+                graph.db.epg().insertProgrammes(listOf(ProgrammeEntity(sourceId = source, epgRef = "$source:a", startMs = now - 1_800_000, stopMs = now + 5_400_000, title = "Test Team v Test Side", description = null, category = "Sports", generation = 0)))
+            }
             val until = System.currentTimeMillis() + 86_400_000
             graph.settings.update { s ->
                 s.copy(
@@ -229,17 +251,17 @@ class BackToSportsTest {
         // An upright phone has no picture on the usual page: the first tap leads to the video.
         if (exists("schedule_game_13")) rule.onNodeWithTag("schedule_game_13").performClick()
         waitFor("the video") { !exists("schedule_game_13") }
+        // Upright, the screen turns: the video would else sit over the channel list.
+        val upright = rule.activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
+        if (upright) assertTrue("turned sideways", Rotation.buttonFullscreen)
         if (Rotation.buttonFullscreen) { // the screen turns, as Dayi Player asked
             sideways = true
             waitFor("the video sideways") { exists("player_screen") }
         }
-        var times = 0
-        while (!exists("schedule_game_13") && times++ < 3) {
-            back()
-            if (!Rotation.buttonFullscreen) sideways = false
-            rule.waitForIdle()
-            if (mode) waitFor("no channel list on the way") { exists("schedule_game_13") || exists("player_screen") }
-        }
+        back()
+        if (exists("player_screen") && Rotation.buttonFullscreen) back() // the banner goes first
+        if (!Rotation.buttonFullscreen) sideways = false
+        rule.waitForIdle()
         waitFor("the games again") { exists("schedule_game_13") }
         assertEquals(mode, exists("sports_mode_all"))
         assertFalse("still held sideways", Rotation.buttonFullscreen || Rotation.uprightFullscreen.value)
@@ -264,6 +286,40 @@ class BackToSportsTest {
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
     fun theSportsPageOnATablet() = byTouch(FormFactor.TABLET, mode = false)
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi")
+    fun theSportsPageOnAnUprightTablet() = byTouch(FormFactor.TABLET, mode = false)
+
+    /** A sport channel of the TV guide: Back returns to its card, not to the games above. */
+    private fun fromTheGuide(mode: Boolean) {
+        start(FormFactor.TV, mode, guide = true)
+        val card = if (mode) "sports_mode_live_tv" else "sports_now_0"
+        if (mode) {
+            rule.onNodeWithTag(card).performSemanticsAction(SemanticsActions.OnClick)
+            waitFor("the channels") { exists("sports_live_tv_channel_2") }
+        } else {
+            rule.onNodeWithTag("sports_games").performScrollToNode(hasTestTag(card))
+            waitFor("the guide's card") { exists(card) }
+        }
+        val target = if (mode) "sports_live_tv_channel_2" else card
+        rule.onNodeWithTag(target).performSemanticsAction(SemanticsActions.RequestFocus)
+        rule.waitForIdle()
+        waitFor("its focus") { focused(target) }
+        press(Key.DirectionCenter)
+        waitFor("the channel") { playing() != null }
+        rule.waitForIdle()
+        if (!exists("player_screen") || exists("sports_screen")) press(Key.DirectionCenter)
+        waitFor("fullscreen") { exists("player_screen") && !exists("sports_screen") }
+        repeat(3) { if (exists("player_screen") && !exists("sports_screen")) back() }
+        waitFor("the same place again") { focused(target) }
+    }
+
+    @Test
+    fun theGuidesCardOnATv() = fromTheGuide(mode = false)
+
+    @Test
+    fun sportsModesLiveTvOnATv() = fromTheGuide(mode = true)
 
     @Test
     fun aScreenPlayedOverTimeAndAgainIsOpenOnlyOnce() {
