@@ -1,4 +1,7 @@
 {
+  "0.9.83.9": [
+    {"title": "Channel names on phones", "text": "In the channel list with the small video window, names can be read again when the phone is held sideways."}
+  ],
   "0.9.83.8": [
     {"title": "Back remembers your place", "text": "After a film, a series or a channel, Back returns to where you were in the list."},
     {"title": "Swipe to the main screen", "text": "On phones and tablets, keep swiping right from full-screen video to reach the main screen."},

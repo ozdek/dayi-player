@@ -5,6 +5,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.83.9 — 2026-12-27
+
+### Fixed
+- **Phones: channel names can be read again in the list with the small video window.** Held sideways, the list was so narrow that only the first few letters of a name showed; it is wider now.
+
 ## 0.9.83.8 — 2026-12-27
 
 ### Changed
