@@ -32,17 +32,20 @@ import app.dayiplayer.ui.theme.Tokens
 import coil3.compose.AsyncImage
 
 /**
- * Logo URLs to try, in order: playlist logo, then the guide's channel icon. Plain-http URLs are tried
+ * Logo URLs to try, in order: playlist logo, then the guide's channel icon, then for a 24/7 channel the picture of the
+ * film or series it is named after. Plain-http URLs are tried
  * over https first, because some networks/ISP proxies stall plain http to image CDNs.
  */
 fun logoCandidates(
     channel: ChannelEntity,
     guideFirst: Boolean = app.dayiplayer.ui.theme.ThemeState.guideLogosFirst,
     local: Map<String, String> = LocalLogos.byName,
-): List<String> = listOfNotNull(LocalLogos.find(channel, local)) + // a picture from the logos folder comes first
+    posters: LibraryLogos.Posters = LibraryLogos.posters,
+): List<String> = (listOfNotNull(LocalLogos.find(channel, local)) + // a picture from the logos folder comes first
     if (!guideFirst) LogoUrls.order(imageCandidates(channel.logoUrl, channel.logoFallback))
     // "Prefer the guide's channel logos": each source in turn, so a playlist logo that loaded before doesn't hide the guide's.
     else (LogoUrls.order(imageCandidates(channel.logoFallback)) + LogoUrls.order(imageCandidates(channel.logoUrl))).distinct()
+    ) + LogoUrls.order(imageCandidates(posters.find(channel)))
 
 /**
  * Which logo links work, for this run of the app: the one that loaded is tried first next time and
@@ -167,7 +170,8 @@ fun ChannelLogo(channel: ChannelEntity, baseSize: Dp, modifier: Modifier = Modif
     val size = if (app.dayiplayer.ui.theme.ThemeState.bigLogos) baseSize * 1.2f else baseSize // still fits the 58-64 dp rows
     val guideFirst = app.dayiplayer.ui.theme.ThemeState.guideLogosFirst
     val local = LocalLogos.byName
-    val candidates = remember(channel.logoUrl, channel.logoFallback, guideFirst, local) { logoCandidates(channel, guideFirst, local) }
+    val posters = LibraryLogos.posters
+    val candidates = remember(channel.logoUrl, channel.logoFallback, channel.name, guideFirst, local, posters) { logoCandidates(channel, guideFirst, local, posters) }
     var index by remember(candidates) { mutableIntStateOf(0) }
     val url = candidates.getOrNull(index)
     var loaded by remember(url) { mutableStateOf(false) }

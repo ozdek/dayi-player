@@ -49,6 +49,8 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
                     if (want != has) runCatching { graph.library.hideAdult(want) }.onFailure { app.dayiplayer.data.EventLog.note("Library", "adult titles not marked: ${it.message}") }
                 }
         }
+        // 24/7 channels without a logo show the picture of the film or series they are named after.
+        graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { app.dayiplayer.ui.components.LibraryLogos.follow(graph.db) }
         // "Logos folder": its pictures are read at start and whenever another folder is picked.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             graph.settings.settings.map { it.logoFolder }.distinctUntilChanged().collect { app.dayiplayer.ui.components.LocalLogos.index(this@DayiPlayerApp, it) }
