@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Swipe all the way to the main screen** on phones and tablets: from full-screen video, one swipe to the right opens the channel list, the next its groups, and one more now takes you to the main screen.
+
 ### Fixed
 - **Back from a channel returns to Sports**, on upright phones and tablets too: the video now fills the screen, and Back takes you to Sports instead of the channel list.
 - **Sports remembers where you were** when you come back from a channel you picked in the TV guide's sport, among the event channels or in Sports Mode's Live TV.
