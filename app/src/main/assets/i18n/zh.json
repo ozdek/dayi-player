@@ -1622,5 +1622,7 @@
 "Better film matching": "影片匹配更准确",
 "Films and series with a dubbing or subtitle note in brackets are matched too.": "名称括号中带配音或字幕说明的电影和剧集现在也能匹配。",
 "Channel names on phones": "手机上的频道名称",
-"In the channel list with the small video window, names can be read again when the phone is held sideways.": "在带小视频窗口的频道列表中，手机横放时频道名称重新清晰可读。"
+"In the channel list with the small video window, names can be read again when the phone is held sideways.": "在带小视频窗口的频道列表中，手机横放时频道名称重新清晰可读。",
+"Stuck picture": "画面卡住",
+"On some TV boxes, a picture that stops loading should no longer freeze the app.": "在某些电视盒子上，画面停止加载后应用应该不会再卡死了。"
 }

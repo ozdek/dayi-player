@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.83.10 — 2026-12-27
+
 ### Fixed
 - **A picture decoder that gets stuck no longer has to take the app with it.** On some TV boxes the picture stopped loading, and leaving the channel then froze the app for several seconds. A stuck decoder is now closed and a new one opened when the channel reconnects.
 
