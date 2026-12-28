@@ -1681,5 +1681,14 @@
 "Search groups": "البحث في المجموعات",
 "Opens with the PIN": "يُفتح برمز PIN",
 "Playlists for Live TV": "قوائم التشغيل للبث المباشر",
-"The one in use is always shown. Tick others to show beside it.": "القائمة المستخدمة تظهر دائمًا. حدد القوائم الأخرى لعرضها بجانبها."
+"The one in use is always shown. Tick others to show beside it.": "القائمة المستخدمة تظهر دائمًا. حدد القوائم الأخرى لعرضها بجانبها.",
+"All groups at once": "كل المجموعات معًا",
+"Live TV can show the groups of several playlists: press the button above the groups.": "يمكن للتلفزيون المباشر عرض مجموعات عدة قوائم تشغيل: اضغط الزر أعلى المجموعات.",
+"A new home page": "صفحة رئيسية جديدة",
+"New films and series in a large banner, your account details and the weather.": "أفلام ومسلسلات جديدة في لافتة كبيرة، وتفاصيل حسابك، وحالة الطقس.",
+"They can come from several playlists, and Sources picks another quality.": "يمكن أن تأتي من عدة قوائم تشغيل، ويتيح زر «المصادر» اختيار جودة أخرى.",
+"Your username and password are enough now.": "يكفي الآن اسم المستخدم وكلمة المرور.",
+"A calmer channel list": "قائمة قنوات أكثر هدوءًا",
+"Settings → Appearance can hide the buttons above the channels.": "من الإعدادات ← المظهر يمكنك إخفاء الأزرار أعلى القنوات.",
+"OpenSubtitles": "OpenSubtitles"
 }

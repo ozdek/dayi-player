@@ -1673,5 +1673,14 @@
 "Search groups": "Pretraži grupe",
 "Opens with the PIN": "Otvara se PIN-om",
 "Playlists for Live TV": "Popisi za TV uživo",
-"The one in use is always shown. Tick others to show beside it.": "Popis u upotrebi uvijek se prikazuje. Označite druge da se prikazuju uz njega."
+"The one in use is always shown. Tick others to show beside it.": "Popis u upotrebi uvijek se prikazuje. Označite druge da se prikazuju uz njega.",
+"All groups at once": "Sve grupe odjednom",
+"Live TV can show the groups of several playlists: press the button above the groups.": "TV uživo može prikazati grupe iz više popisa: pritisnite gumb iznad grupa.",
+"A new home page": "Nova početna stranica",
+"New films and series in a large banner, your account details and the weather.": "Novi filmovi i serije u velikom banneru, podaci o računu i vrijeme.",
+"They can come from several playlists, and Sources picks another quality.": "Mogu dolaziti s više popisa, a Izvori biraju drugu kvalitetu.",
+"Your username and password are enough now.": "Sada su dovoljni korisničko ime i lozinka.",
+"A calmer channel list": "Mirniji popis kanala",
+"Settings → Appearance can hide the buttons above the channels.": "U Postavke → Izgled možete sakriti gumbe iznad kanala.",
+"OpenSubtitles": "OpenSubtitles"
 }
