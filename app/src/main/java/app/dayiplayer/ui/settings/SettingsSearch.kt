@@ -77,6 +77,10 @@ internal fun searchSettings(query: String, tv: Boolean): List<SettingHit> {
             val label = t(info.label).replace("%s", "…")
             rank(label, around)?.let { it to SettingHit(section, label, info.id, info) }
         } +
-        MORE_ROWS.mapNotNull { (section, tag, english) -> rank(t(english), section.label)?.let { it to SettingHit(section, t(english), tag) } }
+        MORE_ROWS.mapNotNull { (section, tag, english) ->
+            // With the app's own key, OpenSubtitles isn't on the API keys page.
+            if (section == Section.API_KEYS && english == "OpenSubtitles" && app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey.isNotEmpty()) return@mapNotNull null
+            rank(t(english), section.label)?.let { it to SettingHit(section, t(english), tag) }
+        }
     return hits.sortedBy { it.first }.map { it.second }.distinctBy { it.key }
 }

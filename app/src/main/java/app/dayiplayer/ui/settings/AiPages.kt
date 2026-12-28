@@ -181,12 +181,14 @@ internal fun aiProblem(e: app.dayiplayer.data.ai.AiException): String = when (e.
 /**
  * The viewer's own free keys for Movies & Series extras: TMDB, OMDb, OpenSubtitles. Saved as typed, shown as dots,
  * checked with a request that costs nothing; a guide says how to get each one.
+ * OpenSubtitles is left out where the app has its own key: the sign-in is on the Subtitles page.
  */
 @Composable
 internal fun ApiKeysSection() {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val appKey = app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey.isNotEmpty()
     var tmdb by remember(settings.tmdbKey) { mutableStateOf(settings.tmdbKey.orEmpty()) }
     var omdb by remember(settings.omdbKey) { mutableStateOf(settings.omdbKey.orEmpty()) }
     var openSubtitles by remember(settings.openSubtitles.key) { mutableStateOf(settings.openSubtitles.key.orEmpty()) }
@@ -196,9 +198,9 @@ internal fun ApiKeysSection() {
     var connecting by remember { mutableStateOf<Tracker?>(null) }
     var ownId by remember { mutableStateOf<Tracker?>(null) }
     SectionColumn {
-        Caption(t("Optional. With your own free keys, Movies & Series add IMDb and Rotten Tomatoes ratings, cast, Top 10 today, Because you watched and subtitles from the internet. Without keys, Dayı Player shows what your provider sends."))
+        Caption(if (appKey) t("Optional. With your own free keys, Movies & Series add IMDb and Rotten Tomatoes ratings, cast, Top 10 today and Because you watched. Without keys, Dayı Player shows what your provider sends.") else t("Optional. With your own free keys, Movies & Series add IMDb and Rotten Tomatoes ratings, cast, Top 10 today, Because you watched and subtitles from the internet. Without keys, Dayı Player shows what your provider sends."))
         NavRow(if (guide) t("Hide the guide") else t("How to get the keys"), { guide = !guide }, tag = "apikeys_guide")
-        if (guide) ApiKeysGuide()
+        if (guide) ApiKeysGuide(appKey)
         // Long keys are easier to paste on a phone.
         if (LocalFormFactor.current == FormFactor.TV) {
             app.dayiplayer.ui.components.PhonePanel(app.dayiplayer.data.PhoneLink.Form.KEYS, { f ->
@@ -216,7 +218,7 @@ internal fun ApiKeysSection() {
             Triple("TMDB", t("Descriptions, pictures, cast, Top 10 and recommendations"), tmdb to { v: String -> tmdb = v }),
             Triple("OMDb", t("IMDb and Rotten Tomatoes ratings (with TMDB)"), omdb to { v: String -> omdb = v }),
             Triple("OpenSubtitles", t("Subtitles from the internet in the film player"), openSubtitles to { v: String -> openSubtitles = v }),
-        ).forEachIndexed { i, (name, what, field) ->
+        ).take(if (appKey) 2 else 3).forEachIndexed { i, (name, what, field) ->
             val service = services[i]
             // Design A: one panel per key: what it adds and its state on top, the field under them.
             Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -294,7 +296,7 @@ private fun TrackerRows(settings: AppSettings, onConnect: (Tracker) -> Unit, onO
 
 /** How to get each key, step by step (also in docs/API_KEYS.md). */
 @Composable
-private fun ApiKeysGuide() {
+private fun ApiKeysGuide(appKey: Boolean) {
     val step = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize)
     Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(20.dp).testTag("apikeys_guide_text"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Caption(t("Use a phone or a computer for the websites; then type each key here once, or paste it on a phone."))
@@ -305,10 +307,12 @@ private fun ApiKeysGuide() {
         Text("OMDb", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
         Text(t("1. Open omdbapi.com/apikey.aspx, choose FREE (1,000 lookups a day) and enter your email."), style = step)
         Text(t("2. Open the link in the email to turn the key on, then copy the key into OMDb here."), style = step)
-        Text("OpenSubtitles", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
-        Text(t("1. Create a free account on opensubtitles.com."), style = step)
-        Text(t("2. Open opensubtitles.com/consumers, add a consumer (any name) and copy its API key into OpenSubtitles here."), style = step)
-        Text(t("3. A free key allows a few subtitle downloads a day."), style = step)
+        if (!appKey) {
+            Text("OpenSubtitles", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+            Text(t("1. Create a free account on opensubtitles.com."), style = step)
+            Text(t("2. Open opensubtitles.com/consumers, add a consumer (any name) and copy its API key into OpenSubtitles here."), style = step)
+            Text(t("3. A free key allows a few subtitle downloads a day."), style = step)
+        }
         // Only where the viewer needs a client ID of their own to connect.
         if (!Tracker.TRAKT.hasBuiltInId) {
             Text("Trakt", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))

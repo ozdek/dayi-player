@@ -84,7 +84,8 @@ internal enum class Section(val category: Category, val tag: String, val english
 
     /** Looked up each time, so a language change shows at once. */
     val label: String get() = t(english)
-    val hint: String get() = hints.joinToString(" · ") { t(it) }
+    val hint: String get() = hints.filterNot { this == API_KEYS && it == "OpenSubtitles" && app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey.isNotEmpty() }
+        .joinToString(" · ") { t(it) }
 
     companion object {
         /** The pages in the viewer's saved order (within their category); one added by a later version sits where it does by default. */
