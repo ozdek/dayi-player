@@ -1715,5 +1715,11 @@
 "Resolution": "રિઝોલ્યુશન",
 "Frame rate (fps)": "ફ્રેમ રેટ (fps)",
 "Video codec": "વિડિયો કોડેક",
-"Audio codec": "ઑડિયો કોડેક"
+"Audio codec": "ઑડિયો કોડેક",
+"Added as Xtream: your provider accepted this login.": "Xtream તરીકે ઉમેરાયું: પ્રોવાઇડરે આ લૉગિન સ્વીકાર્યું.",
+"Added as M3U: this link has no Xtream login.": "M3U તરીકે ઉમેરાયું: આ લિંકમાં Xtream લૉગિન નથી.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "તમે ટીવી ગાઇડનું સરનામું લખ્યું હોવાથી M3U તરીકે ઉમેરાયું. પ્લેલિસ્ટના ફેરફાર પેજ પરથી તેને Xtream માં બદલી શકો છો.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "M3U તરીકે ઉમેરાયું: પ્રોવાઇડરે Xtream લૉગિન સ્વીકાર્યું નહીં અથવા સમયસર જવાબ આપ્યો નહીં. પ્લેલિસ્ટના ફેરફાર પેજ પરથી ફરી પ્રયાસ કરી શકો છો.",
+"Xtream or M3U": "Xtream કે M3U",
+"When you add an M3U link, a notice says which of the two it became.": "M3U લિંક ઉમેરો ત્યારે એક સૂચના કહે છે કે તે બેમાંથી કયા તરીકે ઉમેરાઈ."
 }

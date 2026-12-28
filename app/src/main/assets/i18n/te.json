@@ -1715,5 +1715,11 @@
 "Resolution": "రిజల్యూషన్",
 "Frame rate (fps)": "ఫ్రేమ్ రేట్ (fps)",
 "Video codec": "వీడియో కోడెక్",
-"Audio codec": "ఆడియో కోడెక్"
+"Audio codec": "ఆడియో కోడెక్",
+"Added as Xtream: your provider accepted this login.": "Xtream గా జోడించబడింది: ప్రొవైడర్ ఈ లాగిన్‌ను అంగీకరించారు.",
+"Added as M3U: this link has no Xtream login.": "M3U గా జోడించబడింది: ఈ లింక్‌లో Xtream లాగిన్ లేదు.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "మీరు టీవీ గైడ్ చిరునామా ఇచ్చినందున M3U గా జోడించబడింది. ప్లేలిస్ట్ సవరించు పేజీలో దీన్ని Xtream గా మార్చవచ్చు.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "M3U గా జోడించబడింది: ప్రొవైడర్ Xtream లాగిన్‌ను అంగీకరించలేదు లేదా సమయానికి స్పందించలేదు. ప్లేలిస్ట్ సవరించు పేజీలో మళ్లీ ప్రయత్నించవచ్చు.",
+"Xtream or M3U": "Xtream లేదా M3U",
+"When you add an M3U link, a notice says which of the two it became.": "M3U లింక్ జోడించినప్పుడు, అది రెండింటిలో ఏదిగా చేరిందో ఒక సందేశం చెబుతుంది."
 }

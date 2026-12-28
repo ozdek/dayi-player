@@ -395,6 +395,11 @@ fun AppRoot() {
             }
             LaunchedEffect(toast) { if (toast != null) { kotlinx.coroutines.delay(3_000); toast = null } }
             toast?.let { app.dayiplayer.ui.player.Toast(it) }
+            // An M3U link just added: Xtream or M3U, and why. Stays while the channels load, then a few seconds more.
+            val added = app.dayiplayer.ui.welcome.AddedNotice.text
+            val loading = nav.current is Screen.Syncing
+            LaunchedEffect(added, loading) { if (added != null && !loading) { kotlinx.coroutines.delay(8_000); app.dayiplayer.ui.welcome.AddedNotice.text = null } }
+            added?.let { app.dayiplayer.ui.player.Toast(it, top = true) }
             HdrNotice(playing)
             // Record series: what the next two days bring is booked when Dayi Player opens and every hour while it is open
             // (and by each background update, SyncWorker, while it is closed).

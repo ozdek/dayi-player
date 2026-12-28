@@ -88,15 +88,27 @@ class PlaylistRepository(
      * Adding an M3U link: when it is an Xtream panel's get.php link and the panel's player_api accepts that login, the
      * playlist is saved as an Xtream one (groups in the provider's order, catch-up, films and series, account details,
      * backup servers). Any failure, a slow panel or a link with its own guide address or a path in front of get.php
-     * keeps the plain M3U playlist, silently. The name, User-Agent and HLS choice (output=hls) carry over.
+     * keeps the plain M3U playlist. The name, User-Agent and HLS choice (output=hls) carry over. [added] is told which of
+     * the two it became, and why it stayed M3U, for the notice the viewer sees.
      */
-    suspend fun addM3uUrlOrXtream(name: String, url: String, epgUrl: String?, userAgent: String?): Long {
-        val creds = xtreamCredentialsFromM3uUrl(url).takeIf { epgUrl.blankToNull() == null && it != null && it.server == XtreamUrls.normalizeServer(it.server) }
-        if (creds != null && panelAccepts(creds, userAgent.blankToNull(), PROBE_MS)) {
-            return addXtream(name, creds, preferHls = HLS_OUTPUT.containsMatchIn(url), userAgent = userAgent)
+    suspend fun addM3uUrlOrXtream(name: String, url: String, epgUrl: String?, userAgent: String?, added: (M3uAdded) -> Unit = {}): Long {
+        val creds = xtreamCredentialsFromM3uUrl(url)?.takeIf { it.server == XtreamUrls.normalizeServer(it.server) }
+        val outcome = when {
+            creds == null -> M3uAdded.NOT_A_PANEL_LINK
+            epgUrl.blankToNull() != null -> M3uAdded.OWN_GUIDE
+            !panelAccepts(creds, userAgent.blankToNull(), PROBE_MS) -> M3uAdded.PANEL_REFUSED
+            else -> M3uAdded.XTREAM
         }
-        return addM3uUrl(name, url, epgUrl, userAgent)
+        val id = if (outcome == M3uAdded.XTREAM) {
+            addXtream(name, creds!!, preferHls = HLS_OUTPUT.containsMatchIn(url), userAgent = userAgent)
+        } else {
+            addM3uUrl(name, url, epgUrl, userAgent)
+        }
+        added(outcome)
+        return id
     }
+
+    enum class M3uAdded { XTREAM, NOT_A_PANEL_LINK, OWN_GUIDE, PANEL_REFUSED }
 
     enum class ConvertResult { DONE, NOT_A_PANEL_LINK, PANEL_REFUSED }
 

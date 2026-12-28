@@ -1710,5 +1710,11 @@
 "Resolution": "Opløsning",
 "Frame rate (fps)": "Billedhastighed (fps)",
 "Video codec": "Videocodec",
-"Audio codec": "Lydcodec"
+"Audio codec": "Lydcodec",
+"Added as Xtream: your provider accepted this login.": "Tilføjet som Xtream: udbyderen accepterede dette login.",
+"Added as M3U: this link has no Xtream login.": "Tilføjet som M3U: dette link har intet Xtream-login.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Tilføjet som M3U, fordi du angav en adresse til tv-guiden. Du kan konvertere den til Xtream på playlistens side Rediger.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Tilføjet som M3U: udbyderen accepterede ikke et Xtream-login eller svarede ikke i tide. Du kan prøve igen på playlistens side Rediger.",
+"Xtream or M3U": "Xtream eller M3U",
+"When you add an M3U link, a notice says which of the two it became.": "Når du tilføjer et M3U-link, fortæller en besked, hvilken af de to det blev."
 }

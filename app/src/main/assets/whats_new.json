@@ -1,4 +1,7 @@
 {
+  "0.9.85.2": [
+    {"title": "Xtream or M3U", "text": "When you add an M3U link, a notice says which of the two it became."}
+  ],
   "0.9.85.1": [
     {"title": "Recently watched on a button", "text": "In Settings → Remote buttons, a button can now open your recently watched channels."}
   ],

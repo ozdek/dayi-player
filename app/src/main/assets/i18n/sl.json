@@ -1715,5 +1715,11 @@
 "Resolution": "Ločljivost",
 "Frame rate (fps)": "Hitrost sličic (fps)",
 "Video codec": "Video kodek",
-"Audio codec": "Zvočni kodek"
+"Audio codec": "Zvočni kodek",
+"Added as Xtream: your provider accepted this login.": "Dodano kot Xtream: ponudnik je sprejel to prijavo.",
+"Added as M3U: this link has no Xtream login.": "Dodano kot M3U: ta povezava nima prijave Xtream.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Dodano kot M3U, ker ste vnesli naslov TV-vodnika. V Xtream ga lahko pretvorite na strani Uredi pri seznamu.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Dodano kot M3U: ponudnik ni sprejel prijave Xtream ali ni pravočasno odgovoril. Znova lahko poskusite na strani Uredi pri seznamu.",
+"Xtream or M3U": "Xtream ali M3U",
+"When you add an M3U link, a notice says which of the two it became.": "Ko dodate povezavo M3U, obvestilo pove, kot kaj od tega je bila dodana."
 }

@@ -1715,5 +1715,11 @@
 "Resolution": "റെസല്യൂഷൻ",
 "Frame rate (fps)": "ഫ്രെയിം റേറ്റ് (fps)",
 "Video codec": "വീഡിയോ കോഡെക്",
-"Audio codec": "ഓഡിയോ കോഡെക്"
+"Audio codec": "ഓഡിയോ കോഡെക്",
+"Added as Xtream: your provider accepted this login.": "Xtream ആയി ചേർത്തു: പ്രൊവൈഡർ ഈ ലോഗിൻ സ്വീകരിച്ചു.",
+"Added as M3U: this link has no Xtream login.": "M3U ആയി ചേർത്തു: ഈ ലിങ്കിൽ Xtream ലോഗിൻ ഇല്ല.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "നിങ്ങൾ ടിവി ഗൈഡ് വിലാസം നൽകിയതിനാൽ M3U ആയി ചേർത്തു. പ്ലേലിസ്റ്റിന്റെ എഡിറ്റ് പേജിൽ ഇത് Xtream ആക്കി മാറ്റാം.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "M3U ആയി ചേർത്തു: പ്രൊവൈഡർ Xtream ലോഗിൻ സ്വീകരിച്ചില്ല അല്ലെങ്കിൽ സമയത്ത് മറുപടി നൽകിയില്ല. പ്ലേലിസ്റ്റിന്റെ എഡിറ്റ് പേജിൽ വീണ്ടും ശ്രമിക്കാം.",
+"Xtream or M3U": "Xtream അതോ M3U",
+"When you add an M3U link, a notice says which of the two it became.": "M3U ലിങ്ക് ചേർക്കുമ്പോൾ, രണ്ടിൽ ഏതായി ചേർന്നു എന്ന് ഒരു അറിയിപ്പ് പറയും."
 }

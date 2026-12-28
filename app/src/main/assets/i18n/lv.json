@@ -1714,5 +1714,11 @@
 "Resolution": "Izšķirtspēja",
 "Frame rate (fps)": "Kadru ātrums (fps)",
 "Video codec": "Video kodeks",
-"Audio codec": "Audio kodeks"
+"Audio codec": "Audio kodeks",
+"Added as Xtream: your provider accepted this login.": "Pievienots kā Xtream: nodrošinātājs pieņēma šo pieteikšanos.",
+"Added as M3U: this link has no Xtream login.": "Pievienots kā M3U: šajā saitē nav Xtream pieteikšanās datu.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Pievienots kā M3U, jo ievadījāt TV programmas adresi. Par Xtream to var pārveidot atskaņošanas saraksta lapā “Rediģēt”.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Pievienots kā M3U: nodrošinātājs nepieņēma Xtream pieteikšanos vai neatbildēja laikā. Varat mēģināt vēlreiz saraksta lapā “Rediģēt”.",
+"Xtream or M3U": "Xtream vai M3U",
+"When you add an M3U link, a notice says which of the two it became.": "Pievienojot M3U saiti, paziņojums pasaka, par kuru no abiem tā kļuva."
 }

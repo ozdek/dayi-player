@@ -1723,5 +1723,11 @@
 "Resolution": "Rozdzielczość",
 "Frame rate (fps)": "Liczba klatek (fps)",
 "Video codec": "Kodek wideo",
-"Audio codec": "Kodek dźwięku"
+"Audio codec": "Kodek dźwięku",
+"Added as Xtream: your provider accepted this login.": "Dodano jako Xtream: dostawca przyjął to logowanie.",
+"Added as M3U: this link has no Xtream login.": "Dodano jako M3U: ten link nie zawiera logowania Xtream.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Dodano jako M3U, bo podano adres przewodnika TV. Na stronie Edytuj tej listy możesz zamienić ją na Xtream.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Dodano jako M3U: dostawca nie przyjął logowania Xtream albo nie odpowiedział na czas. Możesz spróbować ponownie na stronie Edytuj tej listy.",
+"Xtream or M3U": "Xtream czy M3U",
+"When you add an M3U link, a notice says which of the two it became.": "Po dodaniu linku M3U komunikat mówi, jako który z tych dwóch został dodany."
 }

@@ -1716,5 +1716,11 @@
 "Resolution": "Ανάλυση",
 "Frame rate (fps)": "Ρυθμός καρέ (fps)",
 "Video codec": "Κωδικοποιητής βίντεο",
-"Audio codec": "Κωδικοποιητής ήχου"
+"Audio codec": "Κωδικοποιητής ήχου",
+"Added as Xtream: your provider accepted this login.": "Προστέθηκε ως Xtream: ο πάροχος δέχτηκε αυτά τα στοιχεία σύνδεσης.",
+"Added as M3U: this link has no Xtream login.": "Προστέθηκε ως M3U: αυτός ο σύνδεσμος δεν έχει στοιχεία σύνδεσης Xtream.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Προστέθηκε ως M3U επειδή δώσατε διεύθυνση οδηγού TV. Μπορείτε να τη μετατρέψετε σε Xtream από τη σελίδα «Επεξεργασία» της λίστας.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Προστέθηκε ως M3U: ο πάροχος δεν δέχτηκε σύνδεση Xtream ή δεν απάντησε εγκαίρως. Μπορείτε να δοκιμάσετε ξανά από τη σελίδα «Επεξεργασία» της λίστας.",
+"Xtream or M3U": "Xtream ή M3U",
+"When you add an M3U link, a notice says which of the two it became.": "Όταν προσθέτετε σύνδεσμο M3U, ένα μήνυμα λέει ως ποιο από τα δύο προστέθηκε."
 }

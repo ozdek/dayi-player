@@ -10,6 +10,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Added
 - **Turn the big banner yourself.** On the home page and the Movies and Series pages, swipe it left or right on phones and tablets; with a TV remote, press Right past "More info" or Left past "Watch now". Left or a right swipe on the first title still opens the menu (the groups on Movies and Series), and dots show where you are.
+- **What your M3U link was added as.** When you add one, a short notice says whether it became an Xtream playlist or stayed M3U, and why. TV, phones and tablets.
 - **The menu at the top of the home page on TV.** Home, Live, TV guide, Movies, Series and the other sections you have turned on now sit in a bar between the app name and the buttons; with many of them on, they show as icons. Back takes you to it from anywhere on the page, and Back again leaves the page. The weather there is beside the time, without the town's name.
 - **The side menu on the home page.** Press Left on the first item of a row or of the top menu, or swipe right on phones and tablets, and the main menu slides in.
 - **Recently watched on a remote button.** Under Settings > Remote buttons you can give a button the "Recent" action: it opens your recently watched channels in fullscreen.

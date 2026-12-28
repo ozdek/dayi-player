@@ -1710,5 +1710,11 @@
 "Resolution": "Rezoluție",
 "Frame rate (fps)": "Cadre pe secundă (fps)",
 "Video codec": "Codec video",
-"Audio codec": "Codec audio"
+"Audio codec": "Codec audio",
+"Added as Xtream: your provider accepted this login.": "Adăugată ca Xtream: furnizorul a acceptat aceste date de conectare.",
+"Added as M3U: this link has no Xtream login.": "Adăugată ca M3U: acest link nu are date de conectare Xtream.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Adăugată ca M3U deoarece ați introdus o adresă de ghid TV. O puteți converti în Xtream din pagina Editați a listei.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Adăugată ca M3U: furnizorul nu a acceptat o conectare Xtream sau nu a răspuns la timp. Puteți încerca din nou din pagina Editați a listei.",
+"Xtream or M3U": "Xtream sau M3U",
+"When you add an M3U link, a notice says which of the two it became.": "Când adăugați un link M3U, un mesaj spune ce a devenit dintre cele două."
 }

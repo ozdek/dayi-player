@@ -1720,5 +1720,11 @@
 "Resolution": "分辨率",
 "Frame rate (fps)": "帧率 (fps)",
 "Video codec": "视频编码",
-"Audio codec": "音频编码"
+"Audio codec": "音频编码",
+"Added as Xtream: your provider accepted this login.": "已添加为 Xtream：服务商接受了此登录信息。",
+"Added as M3U: this link has no Xtream login.": "已添加为 M3U：此链接不含 Xtream 登录信息。",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "因为您填写了电视节目指南地址，已添加为 M3U。可在该播放列表的“编辑”页面转换为 Xtream。",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "已添加为 M3U：服务商未接受 Xtream 登录，或未及时响应。可在该播放列表的“编辑”页面重试。",
+"Xtream or M3U": "Xtream 还是 M3U",
+"When you add an M3U link, a notice says which of the two it became.": "添加 M3U 链接时，会提示它被添加为哪一种。"
 }

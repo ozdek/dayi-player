@@ -1716,5 +1716,11 @@
 "Resolution": "Разделителна способност",
 "Frame rate (fps)": "Кадрова честота (fps)",
 "Video codec": "Видео кодек",
-"Audio codec": "Аудио кодек"
+"Audio codec": "Аудио кодек",
+"Added as Xtream: your provider accepted this login.": "Добавен като Xtream: доставчикът прие тези данни за вход.",
+"Added as M3U: this link has no Xtream login.": "Добавен като M3U: в този линк няма данни за вход в Xtream.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Добавен като M3U, защото въведохте адрес на ТВ програма. Можете да го превърнете в Xtream от страницата за редактиране на списъка.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Добавен като M3U: доставчикът не прие вход в Xtream или не отговори навреме. Можете да опитате отново от страницата за редактиране на списъка.",
+"Xtream or M3U": "Xtream или M3U",
+"When you add an M3U link, a notice says which of the two it became.": "Когато добавите M3U линк, съобщение казва като кое от двете е добавен."
 }

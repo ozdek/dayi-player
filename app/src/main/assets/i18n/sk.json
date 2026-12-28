@@ -1716,5 +1716,11 @@
 "Resolution": "Rozlíšenie",
 "Frame rate (fps)": "Snímková frekvencia (fps)",
 "Video codec": "Video kodek",
-"Audio codec": "Zvukový kodek"
+"Audio codec": "Zvukový kodek",
+"Added as Xtream: your provider accepted this login.": "Pridané ako Xtream: poskytovateľ tieto prihlasovacie údaje prijal.",
+"Added as M3U: this link has no Xtream login.": "Pridané ako M3U: tento odkaz neobsahuje prihlásenie Xtream.",
+"Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Pridané ako M3U, pretože ste zadali adresu TV sprievodcu. Na Xtream ho môžete previesť na stránke Upraviť pri playliste.",
+"Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Pridané ako M3U: poskytovateľ prihlásenie Xtream neprijal alebo neodpovedal včas. Skúsiť to znova môžete na stránke Upraviť pri playliste.",
+"Xtream or M3U": "Xtream alebo M3U",
+"When you add an M3U link, a notice says which of the two it became.": "Keď pridáte odkaz M3U, správa povie, ako čo z toho bol pridaný."
 }
