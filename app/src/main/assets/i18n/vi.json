@@ -1650,5 +1650,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Nhập tên người dùng (không phải email) và mật khẩu ở đây, rồi nhấn Kiểm tra.",
 "Buttons above the channel list": "Các nút phía trên danh sách kênh",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Thẻ \"Lịch phát sóng\" và \"Kênh này\" phía trên lịch phát sóng. Giữ OK trên một kênh để xem chương trình của kênh đó.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Danh sách phát, chế độ xem, tìm kiếm và nhóm dưới video. Khi tắt, chỉ còn các nút nhỏ \"Nhóm\" và \"Tìm kiếm\" bên cạnh tên kênh."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Danh sách phát, chế độ xem, tìm kiếm và nhóm dưới video. Khi tắt, chỉ còn các nút nhỏ \"Nhóm\" và \"Tìm kiếm\" bên cạnh tên kênh.",
+"All lists": "Tất cả danh sách",
+"Search groups": "Tìm nhóm",
+"Opens with the PIN": "Mở bằng mã PIN",
+"Playlists for Live TV": "Danh sách phát cho TV trực tiếp",
+"The one in use is always shown. Tick others to show beside it.": "Danh sách đang dùng luôn được hiển thị. Đánh dấu danh sách khác để hiển thị cùng."
 }

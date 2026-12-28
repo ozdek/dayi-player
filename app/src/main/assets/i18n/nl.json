@@ -1650,5 +1650,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Vul hier je gebruikersnaam (niet het e-mailadres) en wachtwoord in en druk op Testen.",
 "Buttons above the channel list": "Knoppen boven de zenderlijst",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "De tabbladen \"Tv-gids\" en \"Deze zender\" boven de gids. Houd OK ingedrukt op een zender voor de programma's.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "De afspeellijst, weergaven, zoeken en groepen onder de video. Uit blijven er kleine knoppen \"Groepen\" en \"Zoeken\" naast de zendernaam."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "De afspeellijst, weergaven, zoeken en groepen onder de video. Uit blijven er kleine knoppen \"Groepen\" en \"Zoeken\" naast de zendernaam.",
+"All lists": "Alle lijsten",
+"Search groups": "Groepen zoeken",
+"Opens with the PIN": "Opent met de pincode",
+"Playlists for Live TV": "Afspeellijsten voor live tv",
+"The one in use is always shown. Tick others to show beside it.": "De lijst in gebruik wordt altijd getoond. Vink andere aan om ze ernaast te tonen."
 }

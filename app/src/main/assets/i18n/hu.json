@@ -1650,5 +1650,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Add meg itt a felhasználónevedet (nem az e-mail-címet) és a jelszavadat, majd nyomd meg a Teszt gombot.",
 "Buttons above the channel list": "Gombok a csatornalista felett",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "A műsorújság feletti „Műsorújság” és „Ez a csatorna” fülek. Egy csatorna műsoraihoz tartsd nyomva rajta az OK gombot.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "A lejátszási lista, a nézetek, a keresés és a csoportok a videó alatt. Kikapcsolva a csatorna neve mellett kis „Csoportok” és „Keresés” gomb marad."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "A lejátszási lista, a nézetek, a keresés és a csoportok a videó alatt. Kikapcsolva a csatorna neve mellett kis „Csoportok” és „Keresés” gomb marad.",
+"All lists": "Minden lista",
+"Search groups": "Csoportok keresése",
+"Opens with the PIN": "PIN-kóddal nyílik",
+"Playlists for Live TV": "Lejátszási listák az élő adáshoz",
+"The one in use is always shown. Tick others to show beside it.": "A használt lista mindig látszik. Jelöld be a többit, hogy mellette megjelenjenek."
 }

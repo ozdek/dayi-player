@@ -182,7 +182,8 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
             _playlist.value = playlist
             // The group last chosen anywhere (guide or channel list), so CH+/CH- zap through what the viewer
             // picked, also after switching playlist in the guide.
-            _category.value = if (settings.favoritesOnly) Category.Favorites else repo.restoreGroup(pid, settings.lastGroup)
+            val shown = app.dayiplayer.data.openListIds(settings, graph.playlists.playlists.first(), pid) { graph.player.unlocked.value }
+            _category.value = if (settings.favoritesOnly) Category.Favorites else repo.restoreGroup(pid, settings.lastGroup, shown)
             savedGroup = settings.lastGroup
             // Back from VLC, MX… with "Always open channels in another player": the channel plays there, so Tiviate's own player
             // doesn't start one (Reddit, Sir-3842: after a hiccup in VLC it "switched back to the built-in player").
@@ -381,7 +382,7 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
             // "Number favorites" / "Number every group" (r/Dayi Player, discussion #56): a number picks that place in the group.
             val s = graph.settings.settings.first()
             val byPlace = app.dayiplayer.data.numbersFromOne(_category.value, s.numberEachGroup, s.numberFavorites)
-            val channel = number?.let { if (byPlace) repo.channelAt(pid, _category.value, it) else repo.byNumber(pid, it) }
+            val channel = number?.let { if (byPlace) repo.channelAt(pid, _category.value, it) else repo.byNumber(repo.playlistOf(_category.value, pid), it) }
             if (channel != null) {
                 tune(channel)
                 showBanner()

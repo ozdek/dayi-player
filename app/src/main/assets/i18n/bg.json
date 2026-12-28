@@ -1650,5 +1650,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Въведете тук потребителско име (не имейл адреса) и парола, после натиснете „Тест“.",
 "Buttons above the channel list": "Бутони над списъка с канали",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Разделите „ТВ програма“ и „Този канал“ над програмата. Задръжте OK върху канал, за да видите предаванията му.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плейлистът, изгледите, търсенето и групите под видеото. Когато е изключено, остават малки бутони „Групи“ и „Търсене“ до името на канала."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плейлистът, изгледите, търсенето и групите под видеото. Когато е изключено, остават малки бутони „Групи“ и „Търсене“ до името на канала.",
+"All lists": "Всички списъци",
+"Search groups": "Търсене на групи",
+"Opens with the PIN": "Отваря се с PIN",
+"Playlists for Live TV": "Списъци за телевизия на живо",
+"The one in use is always shown. Tick others to show beside it.": "Използваният списък винаги се показва. Отметнете други, за да се показват до него."
 }

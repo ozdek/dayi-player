@@ -1657,5 +1657,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Gib hier deinen Benutzernamen (nicht die E-Mail-Adresse) und dein Passwort ein und drücke dann auf Testen.",
 "Buttons above the channel list": "Schaltflächen über der Senderliste",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Die Reiter „TV-Programm“ und „Dieser Sender“ über dem Programmführer. Halte OK auf einem Sender für seine Sendungen gedrückt.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Playlist, Ansichten, Suche und Gruppen unter dem Video. Aus lässt kleine Schaltflächen „Gruppen“ und „Suchen“ neben dem Sendernamen."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Playlist, Ansichten, Suche und Gruppen unter dem Video. Aus lässt kleine Schaltflächen „Gruppen“ und „Suchen“ neben dem Sendernamen.",
+"All lists": "Alle Listen",
+"Search groups": "Gruppen suchen",
+"Opens with the PIN": "Öffnet mit der PIN",
+"Playlists for Live TV": "Playlists für Live-TV",
+"The one in use is always shown. Tick others to show beside it.": "Die aktuelle Playlist wird immer angezeigt. Weitere ankreuzen, um sie daneben anzuzeigen."
 }

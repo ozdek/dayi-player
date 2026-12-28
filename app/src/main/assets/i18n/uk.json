@@ -1650,5 +1650,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Введіть тут ім'я користувача (не адресу пошти) і пароль, потім натисніть «Перевірити».",
 "Buttons above the channel list": "Кнопки над списком каналів",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Вкладки «Телегід» і «Цей канал» над телепрограмою. Утримуйте OK на каналі, щоб побачити його передачі.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плейлист, види, пошук і групи під відео. Якщо вимкнути, біля назви каналу залишаться маленькі кнопки «Групи» і «Пошук»."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плейлист, види, пошук і групи під відео. Якщо вимкнути, біля назви каналу залишаться маленькі кнопки «Групи» і «Пошук».",
+"All lists": "Усі списки",
+"Search groups": "Пошук груп",
+"Opens with the PIN": "Відкривається PIN-кодом",
+"Playlists for Live TV": "Плейлисти для прямого ефіру",
+"The one in use is always shown. Tick others to show beside it.": "Поточний плейлист показується завжди. Позначте інші, щоб показувати їх поруч."
 }

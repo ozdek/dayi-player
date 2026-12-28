@@ -1650,5 +1650,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Овде унесите корисничко име (не имејл адресу) и лозинку, па притисните „Тест“.",
 "Buttons above the channel list": "Дугмад изнад листе канала",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Картице „ТВ водич“ и „Овај канал“ изнад водича. Држите OK на каналу за његове емисије.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плејлиста, прикази, претрага и групе испод видеа. Кад је искључено, поред назива канала остају мала дугмад „Групе“ и „Претрага“."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плејлиста, прикази, претрага и групе испод видеа. Кад је искључено, поред назива канала остају мала дугмад „Групе“ и „Претрага“.",
+"All lists": "Све листе",
+"Search groups": "Претрага група",
+"Opens with the PIN": "Отвара се PIN-ом",
+"Playlists for Live TV": "Листе за ТВ уживо",
+"The one in use is always shown. Tick others to show beside it.": "Листа у употреби увек се приказује. Означите друге да се приказују уз њу."
 }

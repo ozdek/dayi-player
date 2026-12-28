@@ -1649,5 +1649,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. உங்கள் பயனர்பெயரையும் (மின்னஞ்சல் முகவரி அல்ல) கடவுச்சொல்லையும் இங்கே உள்ளிட்டு, சோதனை என்பதை அழுத்தவும்.",
 "Buttons above the channel list": "சேனல் பட்டியலுக்கு மேலுள்ள பொத்தான்கள்",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "வழிகாட்டிக்கு மேலுள்ள \"டிவி வழிகாட்டி\", \"இந்த சேனல்\" தாவல்கள். ஒரு சேனலின் நிகழ்ச்சிகளைப் பார்க்க அதன்மீது OK ஐ அழுத்திப் பிடிக்கவும்.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "வீடியோவுக்குக் கீழே பிளேலிஸ்ட், காட்சிகள், தேடல், குழுக்கள். அணைத்தால் சேனல் பெயருக்கு அருகே சிறிய \"குழுக்கள்\", \"தேடு\" பொத்தான்கள் இருக்கும்."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "வீடியோவுக்குக் கீழே பிளேலிஸ்ட், காட்சிகள், தேடல், குழுக்கள். அணைத்தால் சேனல் பெயருக்கு அருகே சிறிய \"குழுக்கள்\", \"தேடு\" பொத்தான்கள் இருக்கும்.",
+"All lists": "எல்லாப் பட்டியல்களும்",
+"Search groups": "குழுக்களைத் தேடு",
+"Opens with the PIN": "PIN மூலம் திறக்கும்",
+"Playlists for Live TV": "நேரலை டிவிக்கான பிளேலிஸ்ட்கள்",
+"The one in use is always shown. Tick others to show beside it.": "பயன்பாட்டில் உள்ள பட்டியல் எப்போதும் காட்டப்படும். உடன் காட்ட மற்றவற்றைத் தேர்ந்தெடுக்கவும்."
 }

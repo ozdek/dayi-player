@@ -1650,5 +1650,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Zadajte sem používateľské meno (nie e-mail) a heslo a stlačte Otestovať.",
 "Buttons above the channel list": "Tlačidlá nad zoznamom kanálov",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Karty „TV sprievodca“ a „Tento kanál“ nad programom. Podržaním OK na kanáli zobrazíte jeho relácie.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Playlist, zobrazenia, vyhľadávanie a skupiny pod videom. Po vypnutí zostanú pri názve kanála malé tlačidlá „Skupiny“ a „Hľadať“."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Playlist, zobrazenia, vyhľadávanie a skupiny pod videom. Po vypnutí zostanú pri názve kanála malé tlačidlá „Skupiny“ a „Hľadať“.",
+"All lists": "Všetky zoznamy",
+"Search groups": "Hľadať skupiny",
+"Opens with the PIN": "Otvorí sa kódom PIN",
+"Playlists for Live TV": "Playlisty pre živé vysielanie",
+"The one in use is always shown. Tick others to show beside it.": "Používaný playlist sa zobrazuje vždy. Označte ďalšie, ktoré sa majú zobraziť vedľa neho."
 }

@@ -1652,5 +1652,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Saisissez ici votre nom d'utilisateur (pas l'adresse e-mail) et votre mot de passe, puis appuyez sur Tester.",
 "Buttons above the channel list": "Boutons au-dessus de la liste des chaînes",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Les onglets « Guide TV » et « Cette chaîne » au-dessus du guide. Maintenez OK sur une chaîne pour voir ses programmes.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "La liste de lecture, les vues, la recherche et les groupes sous la vidéo. Désactivé, il reste de petits boutons « Groupes » et « Rechercher » à côté du nom de la chaîne."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "La liste de lecture, les vues, la recherche et les groupes sous la vidéo. Désactivé, il reste de petits boutons « Groupes » et « Rechercher » à côté du nom de la chaîne.",
+"All lists": "Toutes les listes",
+"Search groups": "Rechercher des groupes",
+"Opens with the PIN": "S'ouvre avec le code PIN",
+"Playlists for Live TV": "Listes pour la TV en direct",
+"The one in use is always shown. Tick others to show beside it.": "La liste utilisée est toujours affichée. Cochez-en d'autres pour les afficher à côté."
 }

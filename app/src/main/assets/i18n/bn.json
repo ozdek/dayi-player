@@ -1649,5 +1649,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. এখানে আপনার ব্যবহারকারীর নাম (ইমেল ঠিকানা নয়) ও পাসওয়ার্ড দিন, তারপর পরীক্ষা চাপুন।",
 "Buttons above the channel list": "চ্যানেল তালিকার উপরের বোতাম",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "গাইডের উপরে \"টিভি গাইড\" ও \"এই চ্যানেল\" ট্যাব। কোনো চ্যানেলের অনুষ্ঠান দেখতে সেটিতে OK চেপে ধরুন।",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "ভিডিওর নিচে প্লেলিস্ট, ভিউ, অনুসন্ধান ও গ্রুপ। বন্ধ করলে চ্যানেলের নামের পাশে ছোট \"গ্রুপ\" ও \"খুঁজুন\" বোতাম থাকে।"
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "ভিডিওর নিচে প্লেলিস্ট, ভিউ, অনুসন্ধান ও গ্রুপ। বন্ধ করলে চ্যানেলের নামের পাশে ছোট \"গ্রুপ\" ও \"খুঁজুন\" বোতাম থাকে।",
+"All lists": "সব তালিকা",
+"Search groups": "গ্রুপ খুঁজুন",
+"Opens with the PIN": "PIN দিয়ে খোলে",
+"Playlists for Live TV": "লাইভ টিভির প্লেলিস্ট",
+"The one in use is always shown. Tick others to show beside it.": "ব্যবহৃত তালিকাটি সবসময় দেখানো হয়। পাশে দেখাতে অন্যগুলোতে টিক দিন।"
 }

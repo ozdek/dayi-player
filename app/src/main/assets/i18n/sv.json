@@ -1646,5 +1646,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Ange användarnamnet (inte e-postadressen) och lösenordet här och tryck på Testa.",
 "Buttons above the channel list": "Knappar ovanför kanallistan",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Flikarna ”TV-guide” och ”Den här kanalen” ovanför guiden. Håll in OK på en kanal för att se dess program.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Spellistan, vyerna, sökningen och grupperna under videon. Avstängt finns små knappar ”Grupper” och ”Sök” bredvid kanalens namn."
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Spellistan, vyerna, sökningen och grupperna under videon. Avstängt finns små knappar ”Grupper” och ”Sök” bredvid kanalens namn.",
+"All lists": "Alla listor",
+"Search groups": "Sök grupper",
+"Opens with the PIN": "Öppnas med PIN-koden",
+"Playlists for Live TV": "Spellistor för direktsänd tv",
+"The one in use is always shown. Tick others to show beside it.": "Spellistan som används visas alltid. Markera andra för att visa dem bredvid."
 }

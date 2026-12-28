@@ -1654,5 +1654,10 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. 在这里输入用户名（不是邮箱地址）和密码，然后按测试。",
 "Buttons above the channel list": "频道列表上方的按钮",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "节目指南上方的“电视节目指南”和“此频道”标签。在频道上长按 OK 查看其节目。",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "视频下方的播放列表、视图、搜索和分组。关闭后，频道名称旁保留小的“分组”和“搜索”按钮。"
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "视频下方的播放列表、视图、搜索和分组。关闭后，频道名称旁保留小的“分组”和“搜索”按钮。",
+"All lists": "所有列表",
+"Search groups": "搜索分组",
+"Opens with the PIN": "输入 PIN 后打开",
+"Playlists for Live TV": "直播播放列表",
+"The one in use is always shown. Tick others to show beside it.": "正在使用的列表始终显示。勾选其他列表可一并显示。"
 }
