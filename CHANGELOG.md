@@ -5,22 +5,34 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.86 — 2026-12-29
+
+Everything since 0.9.85.
+
+### Added
+- **Lay out the player your way.** Settings → Info bar and clock → "Player layout" places every item of the info bar on its own line and side, or turns it off: logo, playlist, group, channel, "Live", picture and sound details, video codec, network speed, programmes, clock and progress bar. "Films and series" does the same for their player. TV, phones and tablets.
+- **Which playlist a channel is from.** With two or more playlists, a short mark in the playlist's colour sits beside each channel name. Turn it off in Settings → Appearance → Logos and names.
+- **Turn a playlist off without deleting it**, with the “Playlist on” switch in Settings → Playlists.
+- **Turn the big banner yourself**: swipe it on phones and tablets, or use left and right on the TV remote.
+- **More accent colours, White among them**, picked from a list with a sample of each.
+- **Recently watched on a remote button.** Settings → Remote buttons can give a button the "Recent" action.
+- **What your M3U link was added as**: a short notice says whether it became an Xtream playlist or stayed M3U.
+
 ### Changed
 - **The home page's top bar on every page, and no side menu.** On TVs and tablets the bar with Home, Live TV, Movies, Series and the other sections stays at the top of every page, with Search, Settings and your account beside it. Sections you turn off in Settings are left out. On a TV, press Back, or Up from the top of a page, to reach it; Down returns to the page. Back on the bar goes to Home, and Back there leaves the app, asking first unless you turned that off. In the TV guide the bar makes room for the channels while you browse them. Full screen video is as before, and phones keep their bottom bar.
 - **Profile, playlist and app update are in the account window**, which opens from the account button in the top bar.
-- **No frame around the home page's banner.** Its picture now runs across the page, under the header, and fades into the background like on the Movies and Series pages. TV, phone and tablet.
-- **A shorter banner on the home page of phones and upright tablets.** It no longer fills the screen: the whole Continue watching row is in sight under it as soon as the page opens.
-- **No big banner on the Movies and Series pages of phones.** The rows start right under the search and the genres. TVs and tablets keep it.
-- **More accent colours, White among them.** Silver, Sky blue, Lavender, Magenta, Coral and Mint are new too. Settings → Appearance → Theme and colours → Accent colour now opens a list with a sample of each colour, instead of stepping to the next one at every press.
-
-### Added
-- **Playlist abbreviation beside channel names.** With two or more playlists, every channel name now carries a short mark of its playlist, wherever it is listed. Turn it off in Settings → Appearance → Logos and names. TV, phones and tablets.
+- **One big poster instead of the small one** on the home page, the Movies and Series pages and the film and series pages.
+- **A tidier home page**: no frame around the banner, a shorter banner on phones and upright tablets, and smaller Continue watching cards.
+- **No big banner on the Movies and Series pages of phones.**
 
 ### Fixed
-- **Playback error after the picture froze.** On some TV boxes a frozen picture decoder kept hold of the screen, so the app could not start the channel again and showed “UNSUPPORTED_FORMAT”. The app now makes a new video area for the restarted player.
-- **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.
-- **The old picture stayed on screen when going between live TV and a film or episode.** It could be seen for a second or two before the new one started. The screen is now black, with the loading circle, until the new picture plays. Switching channels still keeps the last picture as before. TV, phones and tablets.
-- **Home showed its lower rows first, then jumped to the banner.** When the app opened or you came back to Home, rows such as Watched last and Sports on now could show for a moment before the banner pushed them down. The page now shows once the banner's titles are ready. TV, phones and tablets.
+- Playback error (“UNSUPPORTED_FORMAT”) after the picture froze on some TV boxes.
+- Frame rate missing from the info bar on some devices.
+- The old picture showed for a moment when going between live TV and a film or episode.
+- Home showed its lower rows first, then jumped to the banner.
+- Film and series pages on TV and tablets show all their buttons.
+- Edges of the settings pages in see-through themes.
+- Settings → API keys no longer asks for an OpenSubtitles key.
 
 ## 0.9.85.2 — 2026-12-28
 
