@@ -134,7 +134,7 @@ class Media3Engine(
 
     /** Reddit (Mi Box S): MPEG-TS streams don't state their frame rate, so "Match refresh rate" measures it. */
     private val frameRateMeter = FrameRateMeter()
-    private val tunnelledRate = FrameCountRate()
+    private val countedRate = FrameCountRate()
 
     /** "Select surround audio track by default": once per channel, switch to a 5.1/7.1 track if there is one. */
     private fun preferSurround(tracks: Tracks) {
@@ -278,10 +278,11 @@ class Media3Engine(
                     }
                 }
                 if (p.isPlaying) noteWatch(force = false)
-                // Tunnelled frames never reach frameRateMeter: count them instead, for "Match refresh rate".
-                if (video != null && settings.useTunneling && settings.matchRefreshRate && video.frameRate <= 0 && _state.value.frameRate == null) {
-                    val shown = p.videoDecoderCounters?.let { it.ensureUpdated(); it.renderedOutputBufferCount.toLong() }
-                    if (shown != null) tunnelledRate.onSample(SystemClock.elapsedRealtime(), p.isPlaying, shown)?.let { fps -> _state.update { it.copy(frameRate = fps) } }
+                // frameRateMeter has no answer: tunnelled frames and "Compatible video mode" never reach it, and some decoders'
+                // timestamps fit no rate. Count the frames instead, the dropped ones too, so a slow box doesn't read low.
+                if (video != null && video.frameRate <= 0 && _state.value.frameRate == null) {
+                    val frames = p.videoDecoderCounters?.let { it.ensureUpdated(); it.renderedOutputBufferCount.toLong() + it.droppedBufferCount }
+                    if (frames != null) countedRate.onSample(SystemClock.elapsedRealtime(), p.isPlaying, frames)?.let { fps -> _state.update { it.copy(frameRate = fps) } }
                 }
             }
             main.postDelayed(this, 1_000)
@@ -576,8 +577,8 @@ class Media3Engine(
             .build()
             .apply {
                 videoChangeFrameRateStrategy = frameRateStrategy(s)
-                // shortcut: tunnelled playback reports no frames here, so a TS stream's rate stays unknown with tunnelling on.
-                // Compatible video mode skips it (the picture then reads no rate off a TS stream), unless the refresh rate is matched.
+                // Tunnelled playback reports no frames here: countedRate gets a TS stream's rate then.
+                // Compatible video mode skips it (countedRate gets the rate then), unless the refresh rate is matched.
                 if (!s.compatVideo || s.matchRefreshRate) setVideoFrameMetadataListener { presentationTimeUs, _, format, _ ->
                     watch.onFrame(presentationTimeUs)
                     if (format.frameRate <= 0) frameRateMeter.onFrame(presentationTimeUs)?.let { fps ->
@@ -683,7 +684,7 @@ class Media3Engine(
         tracksNoted = null
         hdrNoted = null
         frameRateMeter.reset()
-        tunnelledRate.reset()
+        countedRate.reset()
         if (player.playbackParameters.speed != 1f) player.setPlaybackSpeed(1f) // a film's speed never carries over
         _state.value = PlaybackState(channelKey = channelKey, isBuffering = true)
         lastError = null

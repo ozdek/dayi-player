@@ -85,18 +85,19 @@ class FrameRateMeter(private val window: Int = 30) {
 }
 
 /**
- * Tunnelled video hands frames straight to the TV chip and tells the app nothing per frame, only how many it showed: the
- * rate from that count over [spanMs] of playing (discussion #121, puxxi2003: "Match refresh rate" never switched with
- * tunneling on). Long enough that a frame or two counted late stays within [FrameRateMeter.snap]'s tolerance.
+ * The rate from the decoder's frame count over [spanMs] of playing, for when [FrameRateMeter] has none: tunnelled video
+ * hands frames straight to the TV chip and tells the app nothing per frame (discussion #121, puxxi2003: "Match refresh
+ * rate" never switched with tunneling on). Long enough that a frame or two counted late stays within
+ * [FrameRateMeter.snap]'s tolerance.
  */
-// shortcut: frames the chip drops lower the count (4 % dropped reads 25 fps as 24); switch to the codec's own rate if a box shows it.
+// shortcut: frames a tunnelling chip drops without counting lower the count (4 % reads 25 fps as 24); switch to the codec's own rate if a box shows it.
 class FrameCountRate(private val spanMs: Long = 6_000) {
     private var startMs = -1L
     private var startCount = 0L
 
     fun reset() { startMs = -1L }
 
-    /** A sample of the frames shown so far; the rate once [spanMs] of playing has passed (null until then, or if unusual). */
+    /** A sample of the frames so far; the rate once [spanMs] of playing has passed (null until then, or if unusual). */
     fun onSample(nowMs: Long, playing: Boolean, shown: Long): Float? {
         if (!playing || startMs < 0 || shown < startCount) {
             startMs = if (playing) nowMs else -1L
