@@ -57,7 +57,7 @@ internal fun searchSettings(query: String, tv: Boolean): List<SettingHit> {
     val words = whole.split(' ', '-', '/').filter { it.isNotEmpty() }
     if (words.isEmpty()) return emptyList()
     val pages = Section.entries.filter { it != Section.PHONE || !tv }
-    val skip = if (tv) TOUCH_ROWS else TV_ROWS
+    val skip = (if (tv) TOUCH_ROWS else TV_ROWS) + listOfNotNull("setting_pip_home".takeIf { !app.dayiplayer.pipSupported })
 
     fun rank(name: String, around: String): Int? {
         val n = SearchText.fold(name)

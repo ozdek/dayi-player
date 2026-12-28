@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Android 7: no more picture-in-picture button that only showed a message.** It needs Android 8, so the button and its setting are now hidden on older devices.
+
 ## 0.9.84 — 2026-12-27
 
 ### Fixed

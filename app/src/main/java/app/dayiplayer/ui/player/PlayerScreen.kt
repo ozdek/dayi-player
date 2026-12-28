@@ -316,11 +316,11 @@ fun PlayerScreen() {
             *earlier.mapIndexed { i, c ->
                 OptionItem("option_recent_${i + 1}", t("Recent"), c.name) { vm.lastOptionTag = "option_recent_${i + 1}"; vm.close(); vm.playEarlier(c) }
             }.toTypedArray(),
-            OptionItem("option_pip", t("Picture-in-picture"), null) {
+            if (app.dayiplayer.pipSupported) OptionItem("option_pip", t("Picture-in-picture"), null) {
                 vm.lastOptionTag = "option_pip"
                 vm.close()
                 if ((context as? app.dayiplayer.MainActivity)?.enterPip() != true) vm.showToast(t("This TV doesn't support picture-in-picture"))
-            },
+            } else null,
             OptionItem("option_display", t("Display"), settings.displayModeFor(chKey).label) { pick("option_display", PickerKind.DISPLAY) },
             OptionItem("option_zoom", t("Zoom"), "${settings.zoomPercent}%") { pick("option_zoom", PickerKind.ZOOM) },
             OptionItem(

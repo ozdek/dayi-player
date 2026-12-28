@@ -631,7 +631,7 @@ class Assistant internal constructor(
                     else { e.setSpeed(x); "Speed ${x}×." }
                 }
                 "reload" -> { graph.player.retry(); "Reloading ${c?.name}." }
-                "pip" -> { effects += Effect.Pip; "Picture-in-picture." }
+                "pip" -> if (app.dayiplayer.pipSupported) { effects += Effect.Pip; "Picture-in-picture." } else "This device has no picture-in-picture."
                 "other_player" -> {
                     val served = graph.player.playingFrom.value?.channel ?: c!!
                     if (app.dayiplayer.player.ExternalPlayer.open(context, served.streamUrl, served.name)) "Opened ${served.name} in the other player." else "No other video player is installed."

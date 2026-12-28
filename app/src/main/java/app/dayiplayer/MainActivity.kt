@@ -30,6 +30,9 @@ import app.dayiplayer.ui.theme.DayiPlayerTheme
 /** Older code and the tests know the activity by this name (it is also the default launcher entry, an alias). */
 typealias MainActivity = DayiPlayerActivity
 
+/** Android 7 has picture-in-picture on some TVs only and not this call for it: what offers it is hidden there. */
+internal val pipSupported: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+
 class DayiPlayerActivity : ComponentActivity() {
 
     private val graph get() = (application as DayiPlayerApp).graph
@@ -162,9 +165,9 @@ class DayiPlayerActivity : ComponentActivity() {
         if (changed) android.widget.Toast.makeText(this@DayiPlayerActivity, app.dayiplayer.ui.t("The remote's normal keys are back"), android.widget.Toast.LENGTH_LONG).show()
     }
 
-    /** Picture-in-picture (16:9); Android 8+. */
+    /** Picture-in-picture (16:9); Android 8+, see [pipSupported]. */
     fun enterPip(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+        if (!pipSupported) return false
         return runCatching {
             enterPictureInPictureMode(PictureInPictureParams.Builder().setAspectRatio(Rational(16, 9)).build())
         }.getOrDefault(false)
