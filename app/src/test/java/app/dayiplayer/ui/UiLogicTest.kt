@@ -210,7 +210,7 @@ class UiLogicTest {
         val flat = app.dayiplayer.ui.guide.groupEntries(groups, playlists, activeId = 1)
         val tree = app.dayiplayer.ui.guide.groupTree(flat, playlists, activeId = 1)
         assertEquals(
-            listOf("[All]", "AllFavorites", "AllRecent", ">Zero", "[One]", "Favorites", "All", "Recent", "Group(name=News)", ">Two"),
+            listOf("[All]", "AllFavorites", "AllRecent", ">Zero", "[One]", "Favorites", "All", "Recent", "Group(name=News, playlistId=null)", ">Two"),
             tree.map(::describe),
         )
         // OK on the open playlist closes it: its groups go, the other playlists stay.
