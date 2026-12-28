@@ -9,6 +9,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **A shorter banner on the home page of phones and upright tablets.** It no longer fills the screen: the whole Continue watching row is in sight under it as soon as the page opens.
 - **No big banner on the Movies and Series pages of phones.** The rows start right under the search and the genres. TVs and tablets keep it.
 
+### Fixed
+- **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.
+
 ## 0.9.85.2 — 2026-12-28
 
 ### Changed
