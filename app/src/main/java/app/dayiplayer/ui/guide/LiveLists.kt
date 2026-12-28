@@ -39,6 +39,7 @@ import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.liveListIds
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.components.FocusSurface
+import app.dayiplayer.ui.components.listColor
 import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.player.Choice
@@ -49,7 +50,7 @@ import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.launch
 
 /** One playlist's part of the combined group list on Live TV. A [locked] one shows its title only, until the PIN. */
-data class LiveList(val playlist: PlaylistEntity, val groups: List<CategoryRow>, val locked: Boolean)
+data class LiveList(val playlist: PlaylistEntity, val groups: List<CategoryRow>, val locked: Boolean, val place: Int? = null)
 
 /** The playlists Live TV lists the groups of; empty: the one in use alone, as always. */
 @Composable
@@ -61,15 +62,12 @@ fun rememberLiveLists(settings: AppSettings, playlists: List<PlaylistEntity>, ac
         key(id) {
             val groups by remember(id) { graph.channels.groups(id) }.collectAsStateWithLifecycle(emptyList<CategoryRow>())
             playlists.firstOrNull { it.id == id }?.let { p ->
-                LiveList(p, groups, locked = id != activeId && !unlocked && Parental.playlistLocked(settings, id))
+                LiveList(p, groups, locked = id != activeId && !unlocked && Parental.playlistLocked(settings, id), place = playlists.filter { it.enabled }.indexOf(p))
             }
         }
     }
     return remember(lists) { lists }
 }
-
-/** The colour a playlist's title is marked with, by its place in the list. */
-private fun listColor(index: Int): Color = listOf(Color(0xFF2EC4B6), Color(0xFFF4A62A), Color(0xFFEC6A9C), Color(0xFF7C9CFF), Color(0xFF8FD16A))[index.mod(5)]
 
 /** What the button above the groups says: which playlists they come from. */
 fun liveChipLabel(lists: List<LiveList>, settings: AppSettings, activeName: String?): String = when {

@@ -130,6 +130,7 @@ private fun GuideScreenBody() {
     LaunchedEffect(side) { if (side == SideNav.GRID) railStart = RailItem.TV }
     val playlists by vm.playlists.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
+    val tags = remember(category, playlists) { rowTags(category, playlists) }
     val showCatchup = rememberShowCatchup(playlist?.id, settings.showCatchupGroup)
     val lists = rememberLiveLists(settings, playlists, playlist?.id)
     // A group of a playlist that is no longer listed: back to All channels.
@@ -719,6 +720,7 @@ private fun GuideScreenBody() {
                             ) {
                             GuideRow(
                                 channel = channel,
+                                listTag = channel?.let { tags[it.playlistId] },
                                 programmes = rowList,
                                 emptyBlocks = empty,
                                 viewStartMs = viewStart,
