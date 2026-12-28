@@ -220,7 +220,8 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
                         }
                         PhoneTab.HOME -> Item(tab, Icons.Rounded.Home, labelOf(tab), "tab_home") { open(Screen.Home) }
                         PhoneTab.GUIDE -> Item(tab, Icons.Rounded.CalendarMonth, labelOf(tab), "tab_guide") {
-                            PhoneHomeView.current = PhoneView.GUIDE
+                            // Which view the phone's Live screen shows: the TV has no such screen.
+                            if (!tv) PhoneHomeView.current = PhoneView.GUIDE
                             if (tv) open(Screen.Guide) else if (!onHome && nav.current != Screen.Guide) {
                                 toRoot()
                                 // Held sideways the Live screen is the video alone: the guide is a screen of its own.
