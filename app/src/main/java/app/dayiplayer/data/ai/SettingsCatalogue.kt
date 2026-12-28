@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 249 rows, 151 of them it can change. */
+/** Every Settings row the assistant knows: 249 rows, 150 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -168,7 +168,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_fullscreen_upright", "Fullscreen stays upright", "Phone", null, "The fullscreen button fills the upright screen instead of turning it sideways. Back returns to the list.", Change.Switch({ it.menu.fullscreenUpright }, { s, v -> s.copy(menu = s.menu.copy(fullscreenUpright = v)) })),
     SettingInfo("setting_status_bar", "Show the status bar when the phone is upright", "Phone", null, null, Change.Switch({ it.statusBarUpright }, { s, v -> s.copy(statusBarUpright = v) })),
     SettingInfo("setting_theme", "Theme", "Theme and colours", null, null, Change.Choice(choices(AppTheme.entries), { it.theme.name }, { s, v -> s.withTheme(AppTheme.valueOf(v)) })),
-    SettingInfo("setting_accent", "Accent colour", "Theme and colours", null, null, Change.Choice(choices(AccentColor.entries), { it.accent.name }, { s, v -> s.copy(accent = AccentColor.valueOf(v)) })),
+    SettingInfo("setting_accent", "Accent colour", "Theme and colours", null, null),
     SettingInfo("setting_font_size", "Font size", "Theme and colours", null, null, Change.Choice(choices(FontSize.entries), { it.fontSize.name }, { s, v -> s.copy(fontSize = FontSize.valueOf(v)) })),
     SettingInfo("setting_animations", "Animations", "Theme and colours", null, null, Change.Switch({ it.animations }, { s, v -> s.copy(animations = v) })),
     SettingInfo("setting_loading_spinner", "Loading spinner", "Theme and colours", null, "The spinning wheel while a channel opens or changes.", Change.Switch({ it.loadingSpinner }, { s, v -> s.copy(loadingSpinner = v) })),
