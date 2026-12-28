@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "Χρόνος που εμφανίζεται στον οδηγό",
 "Two pictures side by side": "Δύο εικόνες δίπλα δίπλα",
 "Show video and sound details": "Εμφάνιση στοιχείων εικόνας και ήχου",
-"The resolution, frame rate and sound format beside the channel's name.": "Η ανάλυση, ο ρυθμός καρέ και η μορφή ήχου δίπλα στο όνομα του καναλιού.",
 "Episode %d": "Επεισόδιο %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Αλλάζει την τηλεόραση στον ρυθμό καρέ κάθε καναλιού (50 Hz για 25 ή 50 fps, 60 Hz για 30 ή 60 fps), κάτι που εξαλείφει το τρεμόπαιγμα· η οθόνη μπορεί να αναβοσβήσει κατά την αλλαγή.",
 "Solid black info bar": "Συμπαγής μαύρη γραμμή πληροφοριών",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "Λίστες εντός ή εκτός",
 "Settings → Playlists can hide a playlist without deleting it.": "Ρυθμίσεις → Λίστες αναπαραγωγής: κρύψτε μια λίστα χωρίς να τη διαγράψετε.",
 "Turn the banner yourself": "Γυρίστε το banner μόνοι σας",
-"Swipe the big banner, or use the arrows of the remote.": "Σαρώστε το μεγάλο banner ή χρησιμοποιήστε τα βέλη του τηλεχειριστηρίου."
+"Swipe the big banner, or use the arrows of the remote.": "Σαρώστε το μεγάλο banner ή χρησιμοποιήστε τα βέλη του τηλεχειριστηρίου.",
+"Channel numbers are turned off in Settings.": "Οι αριθμοί καναλιών είναι απενεργοποιημένοι στις Ρυθμίσεις.",
+"Left edge": "Αριστερή άκρη",
+"Line %d": "Γραμμή %d",
+"Middle": "Μέση",
+"Move earlier": "Πιο μπροστά",
+"Move later": "Πιο πίσω",
+"OK on an item sets its line, side and order, or turns it off.": "Το OK σε ένα στοιχείο ορίζει γραμμή, πλευρά και σειρά ή το απενεργοποιεί.",
+"Right edge": "Δεξιά άκρη",
+"Shows when the network speed is turned on in Settings.": "Εμφανίζεται όταν η ταχύτητα δικτύου είναι ενεργή στις Ρυθμίσεις.",
+"Side": "Πλευρά",
+"Three lines": "Τρεις γραμμές",
+"Two lines": "Δύο γραμμές",
+"Where": "Πού",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Η ανάλυση, ο ρυθμός καρέ, οι κωδικοποιητές και η μορφή ήχου στη γραμμή πληροφοριών."
 }

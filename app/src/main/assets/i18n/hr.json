@@ -1119,7 +1119,6 @@
 "Time shown in the guide": "Vrijeme prikazano u vodiču",
 "Two pictures side by side": "Dvije slike jedna uz drugu",
 "Show video and sound details": "Prikaži podatke o slici i zvuku",
-"The resolution, frame rate and sound format beside the channel's name.": "Razlučivost, broj sličica u sekundi i format zvuka uz naziv kanala.",
 "Episode %d": "Epizoda %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Prebacuje televizor na brzinu sličica svakog kanala (50 Hz za 25 ili 50 fps, 60 Hz za 30 ili 60 fps), što uklanja trzanje; zaslon može trepnuti pri prebacivanju.",
 "Solid black info bar": "Potpuno crna informacijska traka",
@@ -1733,5 +1732,19 @@
 "Playlists on or off": "Uključivanje i isključivanje popisa",
 "Settings → Playlists can hide a playlist without deleting it.": "Postavke → Playliste može sakriti popis bez brisanja.",
 "Turn the banner yourself": "Sami listajte banner",
-"Swipe the big banner, or use the arrows of the remote.": "Povucite veliki banner ili koristite strelice daljinskog upravljača."
+"Swipe the big banner, or use the arrows of the remote.": "Povucite veliki banner ili koristite strelice daljinskog upravljača.",
+"Channel numbers are turned off in Settings.": "Brojevi kanala isključeni su u Postavkama.",
+"Left edge": "Lijevi rub",
+"Line %d": "Redak %d",
+"Middle": "Sredina",
+"Move earlier": "Pomakni ranije",
+"Move later": "Pomakni kasnije",
+"OK on an item sets its line, side and order, or turns it off.": "OK na stavci određuje njezin redak, stranu i redoslijed ili je isključuje.",
+"Right edge": "Desni rub",
+"Shows when the network speed is turned on in Settings.": "Prikazuje se kad je brzina mreže uključena u Postavkama.",
+"Side": "Strana",
+"Three lines": "Tri retka",
+"Two lines": "Dva retka",
+"Where": "Gdje",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Razlučivost, broj sličica, kodeci i format zvuka u informacijskoj traci."
 }

@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "Thời gian hiển thị trong lịch",
 "Two pictures side by side": "Hai hình cạnh nhau",
 "Show video and sound details": "Hiện thông tin hình và âm thanh",
-"The resolution, frame rate and sound format beside the channel's name.": "Độ phân giải, số khung hình và định dạng âm thanh cạnh tên kênh.",
 "Episode %d": "Tập %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Chuyển TV sang tần số khung hình của từng kênh (50 Hz cho 25 hoặc 50 fps, 60 Hz cho 30 hoặc 60 fps), giúp hết giật hình; màn hình có thể nháy khi chuyển.",
 "Solid black info bar": "Thanh thông tin đen hoàn toàn",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "Bật hoặc tắt danh sách",
 "Settings → Playlists can hide a playlist without deleting it.": "Cài đặt → Danh sách phát có thể ẩn một danh sách mà không xoá.",
 "Turn the banner yourself": "Tự chuyển biểu ngữ",
-"Swipe the big banner, or use the arrows of the remote.": "Vuốt biểu ngữ lớn hoặc dùng các phím mũi tên trên điều khiển."
+"Swipe the big banner, or use the arrows of the remote.": "Vuốt biểu ngữ lớn hoặc dùng các phím mũi tên trên điều khiển.",
+"Channel numbers are turned off in Settings.": "Số kênh đã bị tắt trong Cài đặt.",
+"Left edge": "Mép trái",
+"Line %d": "Dòng %d",
+"Middle": "Ở giữa",
+"Move earlier": "Chuyển lên trước",
+"Move later": "Chuyển ra sau",
+"OK on an item sets its line, side and order, or turns it off.": "Nhấn OK trên một mục để chọn dòng, bên và thứ tự, hoặc tắt nó.",
+"Right edge": "Mép phải",
+"Shows when the network speed is turned on in Settings.": "Hiển thị khi tốc độ mạng được bật trong Cài đặt.",
+"Side": "Bên",
+"Three lines": "Ba dòng",
+"Two lines": "Hai dòng",
+"Where": "Vị trí",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Độ phân giải, tốc độ khung hình, codec và định dạng âm thanh trên thanh thông tin."
 }

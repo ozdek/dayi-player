@@ -1118,7 +1118,6 @@
 "Time shown in the guide": "Ceļvedī rādītais laiks",
 "Two pictures side by side": "Divi attēli blakus",
 "Show video and sound details": "Rādīt attēla un skaņas datus",
-"The resolution, frame rate and sound format beside the channel's name.": "Izšķirtspēja, kadru nomaiņas ātrums un skaņas formāts blakus kanāla nosaukumam.",
 "Episode %d": "%d. sērija",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Pārslēdz televizoru uz katra kanāla kadru frekvenci (50 Hz pie 25 vai 50 fps, 60 Hz pie 30 vai 60 fps), kas novērš raustīšanos; pārslēdzot ekrāns var nomirgot.",
 "Solid black info bar": "Pilnīgi melna informācijas josla",
@@ -1732,5 +1731,19 @@
 "Playlists on or off": "Saraksti ieslēgti vai izslēgti",
 "Settings → Playlists can hide a playlist without deleting it.": "Iestatījumi → Atskaņošanas saraksti var paslēpt sarakstu, to nedzēšot.",
 "Turn the banner yourself": "Šķirstiet reklāmkarogu paši",
-"Swipe the big banner, or use the arrows of the remote.": "Velciet lielo reklāmkarogu vai izmantojiet pults bultiņas."
+"Swipe the big banner, or use the arrows of the remote.": "Velciet lielo reklāmkarogu vai izmantojiet pults bultiņas.",
+"Channel numbers are turned off in Settings.": "Kanālu numuri ir izslēgti iestatījumos.",
+"Left edge": "Kreisā mala",
+"Line %d": "%d. rinda",
+"Middle": "Vidū",
+"Move earlier": "Pārvietot agrāk",
+"Move later": "Pārvietot vēlāk",
+"OK on an item sets its line, side and order, or turns it off.": "OK uz vienuma nosaka tā rindu, pusi un secību vai to izslēdz.",
+"Right edge": "Labā mala",
+"Shows when the network speed is turned on in Settings.": "Redzams, kad iestatījumos ir ieslēgts tīkla ātrums.",
+"Side": "Puse",
+"Three lines": "Trīs rindas",
+"Two lines": "Divas rindas",
+"Where": "Kur",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Izšķirtspēja, kadru ātrums, kodeki un skaņas formāts informācijas joslā."
 }

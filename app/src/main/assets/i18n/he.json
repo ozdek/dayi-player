@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "הזמן שמוצג במדריך",
 "Two pictures side by side": "שתי תמונות זו לצד זו",
 "Show video and sound details": "הצגת פרטי תמונה וקול",
-"The resolution, frame rate and sound format beside the channel's name.": "הרזולוציה, קצב הפריימים ותבנית הקול ליד שם הערוץ.",
 "Episode %d": "פרק %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "מעביר את הטלוויזיה לקצב הפריימים של כל ערוץ (50 הרץ ל-25 או 50 fps, ‏60 הרץ ל-30 או 60 fps), וכך מעלים קפיצות; המסך עשוי להבהב בעת המעבר.",
 "Solid black info bar": "פס מידע שחור אטום",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "הפעלה וכיבוי של רשימות",
 "Settings → Playlists can hide a playlist without deleting it.": "הגדרות ← רשימות השמעה מאפשר להסתיר רשימה בלי למחוק אותה.",
 "Turn the banner yourself": "להחליף את הבאנר בעצמך",
-"Swipe the big banner, or use the arrows of the remote.": "החליקו על הבאנר הגדול או השתמשו בחצים שבשלט."
+"Swipe the big banner, or use the arrows of the remote.": "החליקו על הבאנר הגדול או השתמשו בחצים שבשלט.",
+"Channel numbers are turned off in Settings.": "מספרי הערוצים כבויים בהגדרות.",
+"Left edge": "קצה שמאלי",
+"Line %d": "שורה %d",
+"Middle": "אמצע",
+"Move earlier": "הזזה קדימה",
+"Move later": "הזזה אחורה",
+"OK on an item sets its line, side and order, or turns it off.": "OK על פריט קובע את השורה, הצד והסדר שלו, או מכבה אותו.",
+"Right edge": "קצה ימני",
+"Shows when the network speed is turned on in Settings.": "מוצג כשמהירות הרשת מופעלת בהגדרות.",
+"Side": "צד",
+"Three lines": "שלוש שורות",
+"Two lines": "שתי שורות",
+"Where": "מיקום",
+"The resolution, frame rate, codecs and sound format in the info bar.": "הרזולוציה, קצב הפריימים, המקודדים ופורמט השמע בסרגל המידע."
 }

@@ -1119,7 +1119,6 @@
 "Time shown in the guide": "Čas, prikazan v vodiču",
 "Two pictures side by side": "Dve sliki druga ob drugi",
 "Show video and sound details": "Prikaži podatke o sliki in zvoku",
-"The resolution, frame rate and sound format beside the channel's name.": "Ločljivost, hitrost sličic in oblika zvoka ob imenu kanala.",
 "Episode %d": "Epizoda %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Preklopi televizor na hitrost sličic vsakega kanala (50 Hz za 25 ali 50 fps, 60 Hz za 30 ali 60 fps), kar odpravi zatikanje; zaslon lahko ob preklopu utripne.",
 "Solid black info bar": "Povsem črna informacijska vrstica",
@@ -1733,5 +1732,19 @@
 "Playlists on or off": "Seznami vklopljeni ali izklopljeni",
 "Settings → Playlists can hide a playlist without deleting it.": "Nastavitve → Seznami predvajanja lahko skrije seznam, ne da bi ga izbrisal.",
 "Turn the banner yourself": "Sami listajte pasico",
-"Swipe the big banner, or use the arrows of the remote.": "Povlecite po veliki pasici ali uporabite puščice daljinca."
+"Swipe the big banner, or use the arrows of the remote.": "Povlecite po veliki pasici ali uporabite puščice daljinca.",
+"Channel numbers are turned off in Settings.": "Številke kanalov so v Nastavitvah izklopljene.",
+"Left edge": "Levi rob",
+"Line %d": "Vrstica %d",
+"Middle": "Sredina",
+"Move earlier": "Premakni naprej",
+"Move later": "Premakni nazaj",
+"OK on an item sets its line, side and order, or turns it off.": "OK na elementu določi njegovo vrstico, stran in vrstni red ali ga izklopi.",
+"Right edge": "Desni rob",
+"Shows when the network speed is turned on in Settings.": "Prikazano, ko je v Nastavitvah vklopljena hitrost omrežja.",
+"Side": "Stran",
+"Three lines": "Tri vrstice",
+"Two lines": "Dve vrstici",
+"Where": "Kje",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Ločljivost, hitrost sličic, kodeki in zvočni format v informacijski vrstici."
 }

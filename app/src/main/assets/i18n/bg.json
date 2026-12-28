@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "Време, показвано в програмата",
 "Two pictures side by side": "Две картини една до друга",
 "Show video and sound details": "Показване на данни за картина и звук",
-"The resolution, frame rate and sound format beside the channel's name.": "Резолюцията, кадрите в секунда и форматът на звука до името на канала.",
 "Episode %d": "Епизод %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Превключва телевизора към кадровата честота на всеки канал (50 Hz за 25 или 50 fps, 60 Hz за 30 или 60 fps), което премахва накъсването; екранът може да премигне при превключване.",
 "Solid black info bar": "Плътна черна информационна лента",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "Включване и изключване на плейлисти",
 "Settings → Playlists can hide a playlist without deleting it.": "Настройки → Плейлисти може да скрие плейлист, без да го изтрива.",
 "Turn the banner yourself": "Прелиствайте банера сами",
-"Swipe the big banner, or use the arrows of the remote.": "Плъзнете големия банер или използвайте стрелките на дистанционното."
+"Swipe the big banner, or use the arrows of the remote.": "Плъзнете големия банер или използвайте стрелките на дистанционното.",
+"Channel numbers are turned off in Settings.": "Номерата на каналите са изключени в настройките.",
+"Left edge": "Ляв край",
+"Line %d": "Ред %d",
+"Middle": "Среда",
+"Move earlier": "По-напред",
+"Move later": "По-назад",
+"OK on an item sets its line, side and order, or turns it off.": "OK върху елемент задава неговия ред, страна и подредба или го изключва.",
+"Right edge": "Десен край",
+"Shows when the network speed is turned on in Settings.": "Показва се, когато скоростта на мрежата е включена в настройките.",
+"Side": "Страна",
+"Three lines": "Три реда",
+"Two lines": "Два реда",
+"Where": "Къде",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Разделителната способност, кадровата честота, кодеците и форматът на звука в инфолентата."
 }

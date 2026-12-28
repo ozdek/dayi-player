@@ -1127,7 +1127,6 @@
 "Time shown in the guide": "Время на экране в телегиде",
 "Two pictures side by side": "Две картинки рядом",
 "Show video and sound details": "Показывать данные изображения и звука",
-"The resolution, frame rate and sound format beside the channel's name.": "Разрешение, частота кадров и формат звука рядом с названием канала.",
 "Episode %d": "Серия %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Переключает телевизор на частоту кадров каждого канала (50 Гц для 25 или 50 кадр/с, 60 Гц для 30 или 60 кадр/с), что убирает рывки; при переключении экран может мигнуть.",
 "Solid black info bar": "Сплошная чёрная инфопанель",
@@ -1741,5 +1740,19 @@
 "Playlists on or off": "Включение и выключение плейлистов",
 "Settings → Playlists can hide a playlist without deleting it.": "Настройки → Плейлисты позволяет скрыть плейлист, не удаляя его.",
 "Turn the banner yourself": "Листайте баннер сами",
-"Swipe the big banner, or use the arrows of the remote.": "Проведите по большому баннеру или используйте стрелки пульта."
+"Swipe the big banner, or use the arrows of the remote.": "Проведите по большому баннеру или используйте стрелки пульта.",
+"Channel numbers are turned off in Settings.": "Номера каналов отключены в настройках.",
+"Left edge": "Левый край",
+"Line %d": "Строка %d",
+"Middle": "Посередине",
+"Move earlier": "Переместить раньше",
+"Move later": "Переместить позже",
+"OK on an item sets its line, side and order, or turns it off.": "OK на элементе задаёт его строку, сторону и порядок или отключает его.",
+"Right edge": "Правый край",
+"Shows when the network speed is turned on in Settings.": "Отображается, когда в настройках включена скорость сети.",
+"Side": "Сторона",
+"Three lines": "Три строки",
+"Two lines": "Две строки",
+"Where": "Где",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Разрешение, частота кадров, кодеки и формат звука на информационной панели."
 }

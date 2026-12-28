@@ -1119,7 +1119,6 @@
 "Time shown in the guide": "Gide rodomas laikas",
 "Two pictures side by side": "Du vaizdai šalia vienas kito",
 "Show video and sound details": "Rodyti vaizdo ir garso duomenis",
-"The resolution, frame rate and sound format beside the channel's name.": "Raiška, kadrų dažnis ir garso formatas šalia kanalo pavadinimo.",
 "Episode %d": "%d serija",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Perjungia televizorių į kiekvieno kanalo kadrų dažnį (50 Hz – 25 ar 50 kadr./s, 60 Hz – 30 ar 60 kadr./s), tai pašalina trūkčiojimą; perjungiant ekranas gali mirktelėti.",
 "Solid black info bar": "Visiškai juoda informacijos juosta",
@@ -1733,5 +1732,19 @@
 "Playlists on or off": "Grojaraščiai įjungti ar išjungti",
 "Settings → Playlists can hide a playlist without deleting it.": "Nustatymai → Grojaraščiai gali paslėpti grojaraštį jo neištrinant.",
 "Turn the banner yourself": "Sukite reklamjuostę patys",
-"Swipe the big banner, or use the arrows of the remote.": "Braukite per didelę reklamjuostę arba naudokite pultelio rodykles."
+"Swipe the big banner, or use the arrows of the remote.": "Braukite per didelę reklamjuostę arba naudokite pultelio rodykles.",
+"Channel numbers are turned off in Settings.": "Kanalų numeriai išjungti nustatymuose.",
+"Left edge": "Kairysis kraštas",
+"Line %d": "Eilutė %d",
+"Middle": "Vidurys",
+"Move earlier": "Perkelti anksčiau",
+"Move later": "Perkelti vėliau",
+"OK on an item sets its line, side and order, or turns it off.": "OK ant elemento nustato jo eilutę, pusę ir tvarką arba jį išjungia.",
+"Right edge": "Dešinysis kraštas",
+"Shows when the network speed is turned on in Settings.": "Rodoma, kai nustatymuose įjungtas tinklo greitis.",
+"Side": "Pusė",
+"Three lines": "Trys eilutės",
+"Two lines": "Dvi eilutės",
+"Where": "Kur",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Raiška, kadrų dažnis, kodekai ir garso formatas informacijos juostoje."
 }

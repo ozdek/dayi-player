@@ -1116,7 +1116,6 @@
 "Time shown in the guide": "Tid som visas i guiden",
 "Two pictures side by side": "Två bilder bredvid varandra",
 "Show video and sound details": "Visa bild- och ljuddetaljer",
-"The resolution, frame rate and sound format beside the channel's name.": "Upplösning, bildfrekvens och ljudformat bredvid kanalens namn.",
 "Episode %d": "Avsnitt %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Byter tv:n till varje kanals bildfrekvens (50 Hz för 25 eller 50 fps, 60 Hz för 30 eller 60 fps), vilket tar bort hackighet; skärmen kan blinka när den byter.",
 "Solid black info bar": "Helt svart informationsfält",
@@ -1730,5 +1729,19 @@
 "Playlists on or off": "Spellistor av eller på",
 "Settings → Playlists can hide a playlist without deleting it.": "Inställningar → Spellistor kan dölja en spellista utan att ta bort den.",
 "Turn the banner yourself": "Bläddra i bannern själv",
-"Swipe the big banner, or use the arrows of the remote.": "Svep på den stora bannern eller använd fjärrkontrollens pilar."
+"Swipe the big banner, or use the arrows of the remote.": "Svep på den stora bannern eller använd fjärrkontrollens pilar.",
+"Channel numbers are turned off in Settings.": "Kanalnummer är avstängda i Inställningar.",
+"Left edge": "Vänsterkant",
+"Line %d": "Rad %d",
+"Middle": "Mitten",
+"Move earlier": "Flytta framåt",
+"Move later": "Flytta bakåt",
+"OK on an item sets its line, side and order, or turns it off.": "OK på ett objekt väljer rad, sida och ordning, eller stänger av det.",
+"Right edge": "Högerkant",
+"Shows when the network speed is turned on in Settings.": "Visas när nätverkshastigheten är påslagen i Inställningar.",
+"Side": "Sida",
+"Three lines": "Tre rader",
+"Two lines": "Två rader",
+"Where": "Var",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Upplösning, bildfrekvens, kodekar och ljudformat i informationsfältet."
 }

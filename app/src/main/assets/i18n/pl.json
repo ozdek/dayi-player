@@ -1127,7 +1127,6 @@
 "Time shown in the guide": "Czas widoczny w przewodniku",
 "Two pictures side by side": "Dwa obrazy obok siebie",
 "Show video and sound details": "Pokazuj dane obrazu i dźwięku",
-"The resolution, frame rate and sound format beside the channel's name.": "Rozdzielczość, liczba klatek i format dźwięku obok nazwy kanału.",
 "Episode %d": "Odcinek %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Przełącza telewizor na częstotliwość każdego kanału (50 Hz dla 25 lub 50 kl./s, 60 Hz dla 30 lub 60 kl./s), co usuwa przycięcia; przy przełączaniu ekran może mrugnąć.",
 "Solid black info bar": "Pełny czarny pasek informacji",
@@ -1741,5 +1740,19 @@
 "Playlists on or off": "Listy włączone lub wyłączone",
 "Settings → Playlists can hide a playlist without deleting it.": "Ustawienia → Playlisty pozwala ukryć listę bez jej usuwania.",
 "Turn the banner yourself": "Przewijaj baner samodzielnie",
-"Swipe the big banner, or use the arrows of the remote.": "Przesuń duży baner lub użyj strzałek pilota."
+"Swipe the big banner, or use the arrows of the remote.": "Przesuń duży baner lub użyj strzałek pilota.",
+"Channel numbers are turned off in Settings.": "Numery kanałów są wyłączone w Ustawieniach.",
+"Left edge": "Lewa krawędź",
+"Line %d": "Wiersz %d",
+"Middle": "Środek",
+"Move earlier": "Przesuń wcześniej",
+"Move later": "Przesuń dalej",
+"OK on an item sets its line, side and order, or turns it off.": "OK na elemencie ustawia jego wiersz, stronę i kolejność albo go wyłącza.",
+"Right edge": "Prawa krawędź",
+"Shows when the network speed is turned on in Settings.": "Widoczne, gdy prędkość sieci jest włączona w Ustawieniach.",
+"Side": "Strona",
+"Three lines": "Trzy wiersze",
+"Two lines": "Dwa wiersze",
+"Where": "Gdzie",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Rozdzielczość, liczba klatek, kodeki i format dźwięku na pasku informacji."
 }

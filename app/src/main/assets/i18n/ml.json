@@ -1119,7 +1119,6 @@
 "Time shown in the guide": "ഗൈഡിൽ കാണിക്കുന്ന സമയം",
 "Two pictures side by side": "അടുത്തടുത്ത് രണ്ട് ചിത്രങ്ങൾ",
 "Show video and sound details": "വീഡിയോയുടെയും ശബ്ദത്തിന്റെയും വിവരങ്ങൾ കാണിക്കുക",
-"The resolution, frame rate and sound format beside the channel's name.": "ചാനലിന്റെ പേരിനടുത്ത് റെസല്യൂഷൻ, ഫ്രെയിം റേറ്റ്, ശബ്ദ ഫോർമാറ്റ്.",
 "Episode %d": "എപ്പിസോഡ് %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "ഓരോ ചാനലിന്റെയും ഫ്രെയിം റേറ്റിലേക്ക് ടിവിയെ മാറ്റുന്നു (25 അല്ലെങ്കിൽ 50 fps-ന് 50 Hz, 30 അല്ലെങ്കിൽ 60 fps-ന് 60 Hz), ഇത് ഇടർച്ച ഒഴിവാക്കുന്നു; മാറുമ്പോൾ സ്ക്രീൻ മിന്നിയേക്കാം.",
 "Solid black info bar": "പൂർണ്ണമായും കറുത്ത വിവര ബാർ",
@@ -1733,5 +1732,19 @@
 "Playlists on or off": "പ്ലേലിസ്റ്റ് ഓണോ ഓഫോ",
 "Settings → Playlists can hide a playlist without deleting it.": "ക്രമീകരണം → പ്ലേലിസ്റ്റുകൾ വഴി ഇല്ലാതാക്കാതെ പ്ലേലിസ്റ്റ് മറയ്ക്കാം.",
 "Turn the banner yourself": "ബാനർ സ്വയം മാറ്റാം",
-"Swipe the big banner, or use the arrows of the remote.": "വലിയ ബാനർ സ്വൈപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ റിമോട്ടിലെ അമ്പടയാളങ്ങൾ ഉപയോഗിക്കുക."
+"Swipe the big banner, or use the arrows of the remote.": "വലിയ ബാനർ സ്വൈപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ റിമോട്ടിലെ അമ്പടയാളങ്ങൾ ഉപയോഗിക്കുക.",
+"Channel numbers are turned off in Settings.": "ചാനൽ നമ്പറുകൾ ക്രമീകരണങ്ങളിൽ ഓഫാണ്.",
+"Left edge": "ഇടത് അരിക്",
+"Line %d": "വരി %d",
+"Middle": "നടുവിൽ",
+"Move earlier": "മുന്നോട്ട് നീക്കുക",
+"Move later": "പിന്നോട്ട് നീക്കുക",
+"OK on an item sets its line, side and order, or turns it off.": "ഒരു ഇനത്തിൽ OK അമർത്തിയാൽ അതിന്റെ വരി, വശം, ക്രമം എന്നിവ നിശ്ചയിക്കാം, അല്ലെങ്കിൽ ഓഫാക്കാം.",
+"Right edge": "വലത് അരിക്",
+"Shows when the network speed is turned on in Settings.": "ക്രമീകരണങ്ങളിൽ നെറ്റ്‌വർക്ക് വേഗം ഓണാക്കുമ്പോൾ കാണിക്കും.",
+"Side": "വശം",
+"Three lines": "മൂന്ന് വരികൾ",
+"Two lines": "രണ്ട് വരികൾ",
+"Where": "എവിടെ",
+"The resolution, frame rate, codecs and sound format in the info bar.": "വിവര ബാറിലെ റെസല്യൂഷൻ, ഫ്രെയിം നിരക്ക്, കോഡെക്കുകൾ, ശബ്ദ ഫോർമാറ്റ്."
 }

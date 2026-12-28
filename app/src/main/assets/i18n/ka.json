@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "გიდში ნაჩვენები დრო",
 "Two pictures side by side": "ორი სურათი გვერდიგვერდ",
 "Show video and sound details": "ვიდეოსა და ხმის დეტალების ჩვენება",
-"The resolution, frame rate and sound format beside the channel's name.": "გარჩევადობა, კადრების სიხშირე და ხმის ფორმატი არხის სახელთან.",
 "Episode %d": "ეპიზოდი %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "ტელევიზორს თითოეული არხის კადრების სიხშირეზე გადართავს (50 ჰც 25 ან 50 კადრ/წმ-ისთვის, 60 ჰც 30 ან 60 კადრ/წმ-ისთვის), რაც ხტუნვას აშორებს; გადართვისას ეკრანი შეიძლება ციმციმებდეს.",
 "Solid black info bar": "სრულად შავი ინფორმაციის ზოლი",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "ფლეილისტების ჩართვა და გამორთვა",
 "Settings → Playlists can hide a playlist without deleting it.": "პარამეტრები → პლეილისტები ფლეილისტს წაშლის გარეშე მალავს.",
 "Turn the banner yourself": "თავად გადაფურცლეთ ბანერი",
-"Swipe the big banner, or use the arrows of the remote.": "გადაუსვით დიდ ბანერს ან გამოიყენეთ პულტის ისრები."
+"Swipe the big banner, or use the arrows of the remote.": "გადაუსვით დიდ ბანერს ან გამოიყენეთ პულტის ისრები.",
+"Channel numbers are turned off in Settings.": "არხების ნომრები გამორთულია პარამეტრებში.",
+"Left edge": "მარცხენა კიდე",
+"Line %d": "ხაზი %d",
+"Middle": "შუა",
+"Move earlier": "წინ გადატანა",
+"Move later": "უკან გადატანა",
+"OK on an item sets its line, side and order, or turns it off.": "ელემენტზე OK ირჩევს მის ხაზს, მხარეს და რიგს ან თიშავს მას.",
+"Right edge": "მარჯვენა კიდე",
+"Shows when the network speed is turned on in Settings.": "ჩანს, როცა ქსელის სიჩქარე ჩართულია პარამეტრებში.",
+"Side": "მხარე",
+"Three lines": "სამი ხაზი",
+"Two lines": "ორი ხაზი",
+"Where": "სად",
+"The resolution, frame rate, codecs and sound format in the info bar.": "გარჩევადობა, კადრების სიხშირე, კოდეკები და ხმის ფორმატი საინფორმაციო ზოლში."
 }

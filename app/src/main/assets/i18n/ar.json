@@ -1127,7 +1127,6 @@
 "Time shown in the guide": "المدة المعروضة في الدليل",
 "Two pictures side by side": "صورتان جنبًا إلى جنب",
 "Show video and sound details": "إظهار تفاصيل الصورة والصوت",
-"The resolution, frame rate and sound format beside the channel's name.": "الدقة ومعدل الإطارات وصيغة الصوت بجانب اسم القناة.",
 "Episode %d": "الحلقة %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "يبدّل التلفاز إلى معدل إطارات كل قناة (50 هرتز لـ 25 أو 50 إطارًا/ث، و60 هرتز لـ 30 أو 60 إطارًا/ث)، ما يزيل التقطّع؛ قد تومض الشاشة عند التبديل.",
 "Solid black info bar": "شريط معلومات أسود بالكامل",
@@ -1741,5 +1740,19 @@
 "Playlists on or off": "تشغيل قوائم التشغيل أو إيقافها",
 "Settings → Playlists can hide a playlist without deleting it.": "الإعدادات ← قوائم التشغيل: يمكنك إخفاء قائمة تشغيل دون حذفها.",
 "Turn the banner yourself": "قلّب اللافتة بنفسك",
-"Swipe the big banner, or use the arrows of the remote.": "اسحب اللافتة الكبيرة أو استخدم أسهم جهاز التحكم."
+"Swipe the big banner, or use the arrows of the remote.": "اسحب اللافتة الكبيرة أو استخدم أسهم جهاز التحكم.",
+"Channel numbers are turned off in Settings.": "أرقام القنوات متوقفة من الإعدادات.",
+"Left edge": "الحافة اليسرى",
+"Line %d": "السطر %d",
+"Middle": "الوسط",
+"Move earlier": "تقديم",
+"Move later": "تأخير",
+"OK on an item sets its line, side and order, or turns it off.": "اضغط OK على عنصر لتحديد سطره وجانبه وترتيبه، أو لإيقافه.",
+"Right edge": "الحافة اليمنى",
+"Shows when the network speed is turned on in Settings.": "يظهر عند تشغيل سرعة الشبكة في الإعدادات.",
+"Side": "الجانب",
+"Three lines": "ثلاثة أسطر",
+"Two lines": "سطران",
+"Where": "المكان",
+"The resolution, frame rate, codecs and sound format in the info bar.": "الدقة ومعدل الإطارات وبرامج الترميز وصيغة الصوت في شريط المعلومات."
 }
