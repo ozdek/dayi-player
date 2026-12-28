@@ -80,7 +80,9 @@ internal fun PlayerPage() {
         ValueRow(t("Multi-view"), layoutName, "setting_multiview_layout") {
             update { s -> s.withMultiLayout(app.dayiplayer.ui.player.MultiLayout.entries.after(layout)) }
         }
-        ToggleRow(t("Picture-in-picture when Home is pressed"), settings.pipOnHome, { update { it.copy(pipOnHome = !it.pipOnHome) } }, tag = "setting_pip_home")
+        if (app.dayiplayer.pipSupported) {
+            ToggleRow(t("Picture-in-picture when Home is pressed"), settings.pipOnHome, { update { it.copy(pipOnHome = !it.pipOnHome) } }, tag = "setting_pip_home")
+        }
         // Phones and tablets only: on TVs it would lag and fail.
         if (app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV) {
             val bgContext = androidx.compose.ui.platform.LocalContext.current
