@@ -74,7 +74,6 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -105,9 +104,11 @@ fun HomeScreen() {
     val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(true) // until it is known, no films
     var home by remember { mutableStateOf(LastHome.of?.takeIf { it.first == graph.settings.latest.activePlaylistId && !graph.settings.latest.profiles }?.second) }
     var sports by remember { mutableStateOf<List<ProgrammeHit>>(emptyList()) }
-    val libraryPid by remember(pid) { graph.library.libraryPlaylist(pid) }.collectAsStateWithLifecycle(null)
-    val films by remember(pid) { graph.library.libraryPlaylist(pid).flatMapLatest { it?.let { id -> graph.library.continueWatching(id) } ?: flowOf(emptyList()) } }
+    // The playlists Movies & Series show; null while looking.
+    val unlocked by graph.player.unlocked.collectAsStateWithLifecycle()
+    val filmLists by remember(settings.activePlaylistId, settings.library, settings.pin.lockedPlaylists, unlocked) { graph.library.libraryLists(settings, unlocked) }
         .collectAsStateWithLifecycle(emptyList())
+    val films by remember(filmLists) { if (filmLists.isEmpty()) flowOf(emptyList()) else graph.library.continueWatching(filmLists) }.collectAsStateWithLifecycle(emptyList())
     val now = rememberNow()
     var upcoming by remember { mutableStateOf<ProgrammeHit?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
@@ -137,7 +138,7 @@ fun HomeScreen() {
     val first = remember { FocusRequester() }
     var focusedTag by rememberSaveable { mutableStateOf<String?>(null) }
     val shown = home
-    val showFilms = !kids && films.isNotEmpty() && libraryPid != null
+    val showFilms = !kids && films.isNotEmpty() && filmLists.isNotEmpty()
     val empty = shown != null && shown.isEmpty && sports.isEmpty() && !showFilms
     // Gone to a Continue watching card: its row puts the focus back, not the first show.
     val onFilm = focusedTag?.startsWith(FILM) == true
@@ -207,18 +208,17 @@ fun HomeScreen() {
                     }
                 }
             }
-            val filmsOf = libraryPid
-            if (showFilms && filmsOf != null) item(key = "films") {
-                val newEpisodes by remember(filmsOf) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmsOf) }.collectAsStateWithLifecycle(emptyList())
+            if (showFilms) item(key = "films") {
+                val newEpisodes by remember(filmLists) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmLists) }.collectAsStateWithLifecycle(emptySet())
                 ResumeRow(
-                    filmsOf, films, card, newEpisodes,
+                    films, card, newEpisodes,
                     backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
                     onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
                     onHold = onHold@{ r ->
                     val p = r.progress
                     val series = p.seriesId
                     focusedTag = FILM + app.dayiplayer.ui.library.resumeId(p)
-                    nav.push(if (series != null) Screen.SeriesDetails(filmsOf, series) else Screen.MovieDetails(filmsOf, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
+                    nav.push(if (series != null) Screen.SeriesDetails(p.playlistId, series) else Screen.MovieDetails(p.playlistId, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
                     },
                 )
             }

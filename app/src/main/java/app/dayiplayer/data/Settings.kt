@@ -283,6 +283,18 @@ data class NasPrefs(
     val nasPass: String? = null,
 )
 
+/** What [AppSettings.library] holds, how Movies & Series are put together: its own class for the same limit as [MenuSections]. */
+data class LibraryPrefs(
+    /** Movies and Series share one menu entry, with a tab for each. */
+    val together: Boolean = false,
+    /** Movies & Series show every enabled playlist's titles together. */
+    val allPlaylists: Boolean = false,
+    /** Or these playlists' (ids); none = one playlist at a time, the one in use. */
+    val playlists: Set<String> = emptySet(),
+    /** Copies of a film or series (4K and normal, several playlists) are one card. */
+    val mergeCopies: Boolean = false,
+)
+
 /** What [AppSettings.openSubtitles] holds: the viewer's own API key and their opensubtitles.com sign-in. */
 data class OpenSubtitlesPrefs(
     val key: String? = null,
@@ -670,8 +682,8 @@ data class AppSettings(
     val watchSync: WatchSync = WatchSync(),
     /** Settings → General: the home page (what's on now, soon and tonight on the viewer's channels) in the menus, and Dayi Player opening on it. */
     val showHome: Boolean = true,
-    /** TV and tablets: Movies & Series as one menu entry with a tab for each; off: an entry and a page of its own for each. */
-    val libraryTogether: Boolean = false,
+    /** Movies & Series: one entry or two, whose titles they show, copies merged. */
+    val library: LibraryPrefs = LibraryPrefs(),
     val startOnHome: Boolean = false,
     /** A channel still loading after this long starts again (Reddit, azione1992: 5–30 s like another player); 20 s before. */
     val stuckRestartSec: Int = 20,
@@ -757,6 +769,8 @@ data class AppSettings(
     val stereoUpmixMode: StereoUpmixMode = StereoUpmixMode.OFF,
     val rearSpeakerPercent: Int = DEFAULT_REAR_PERCENT,
 ) {
+    val libraryTogether: Boolean get() = library.together
+
     val showRadar: Boolean get() = menu.radar
     val showRadio: Boolean get() = menu.radio
     val showLibrary: Boolean get() = menu.library
@@ -1075,7 +1089,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[FULLSCREEN_UPRIGHT] = next.menu.fullscreenUpright
             p.setOrRemove(FOLLOWED_SERIES, next.menu.followedSeries)
             p[SHOW_HOME] = next.showHome
-            p[LIBRARY_TOGETHER] = next.libraryTogether
+            p[LIBRARY_TOGETHER] = next.library.together
+            p[LIBRARY_ALL] = next.library.allPlaylists
+            p[LIBRARY_LISTS] = next.library.playlists
+            p[LIBRARY_MERGE] = next.library.mergeCopies
             p[START_ON_HOME] = next.startOnHome
             p[STUCK_RESTART] = next.stuckRestartSec
             p[GROUP_COUNTS] = next.groupCounts
@@ -1347,7 +1364,12 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         watchSync = WatchSync(p[TRAKT_CLIENT_ID], p[TRAKT_ACCOUNT], p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
         menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES]),
         showHome = p[SHOW_HOME] ?: true,
-        libraryTogether = p[LIBRARY_TOGETHER] ?: false,
+        library = LibraryPrefs(
+            together = p[LIBRARY_TOGETHER] ?: false,
+            allPlaylists = p[LIBRARY_ALL] ?: false,
+            playlists = p[LIBRARY_LISTS].orEmpty(),
+            mergeCopies = p[LIBRARY_MERGE] ?: false,
+        ),
         startOnHome = p[START_ON_HOME] ?: false,
         stuckRestartSec = p[STUCK_RESTART] ?: 20,
         groupCounts = p[GROUP_COUNTS] ?: true,
@@ -1636,6 +1658,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SHOW_SPORTS = booleanPreferencesKey("show_sports")
         private val SHOW_HOME = booleanPreferencesKey("show_home")
         private val LIBRARY_TOGETHER = booleanPreferencesKey("library_together")
+        private val LIBRARY_ALL = booleanPreferencesKey("library_all_playlists")
+        private val LIBRARY_LISTS = stringSetPreferencesKey("library_playlists")
+        private val LIBRARY_MERGE = booleanPreferencesKey("library_merge_copies")
         private val FILM_GENRES = booleanPreferencesKey("film_genres")
         private val ASSISTANT_SHOWN = booleanPreferencesKey("assistant_shown")
         private val WHATS_NEW = booleanPreferencesKey("whats_new")

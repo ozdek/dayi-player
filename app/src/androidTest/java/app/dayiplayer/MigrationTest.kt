@@ -20,6 +20,14 @@ class MigrationTest {
     @get:Rule
     val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), DayiPlayerDatabase::class.java)
 
+    /** v17: a table for the copies of films and series. */
+    @Test
+    fun sixteenToSeventeenAddsTheCopies() {
+        val name = "migration-17"
+        helper.createDatabase(name, 16).close()
+        helper.runMigrationsAndValidate(name, 17, true, Migrations.MIGRATION_16_17).close()
+    }
+
     /** v16: a table for channels linked by hand; the viewer's groups stay. */
     @Test
     fun channelLinksGetATable() {

@@ -298,7 +298,7 @@ internal class SyncIds(private val maps: Map<Kind, Map<Long, Long>>) {
     fun entry(setting: String, e: String): String = when (setting) {
         "locked_channels" -> leading(e, ":")
         "locked_groups" -> leading(e, if (e.takeWhile(Char::isDigit).let { e.startsWith("$it#") }) "#" else "|")
-        "locked_playlists" -> changed(e, Kind.PLAYLIST)
+        "locked_playlists", "library_playlists" -> changed(e, Kind.PLAYLIST)
         "locked_profiles" -> changed(e, Kind.PROFILE)
         "channel_display_modes" -> e.indexOf('=').let { if (it < 0) e else e.substring(0, it + 1) + leading(e.substring(it + 1), ":") }
         "reminders" -> field(e, "\u001F", 1)

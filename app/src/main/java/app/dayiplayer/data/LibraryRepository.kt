@@ -70,6 +70,25 @@ class LibraryRepository(
     private val stalker: app.dayiplayer.data.stalker.StalkerPortal = app.dayiplayer.data.stalker.StalkerPortal(http),
 ) {
 
+    val copies = LibraryCopies(db)
+
+    /**
+     * The playlists Movies & Series put together: every one with titles, or those the viewer picked, or else the one
+     * [libraryPlaylist] names. A locked playlist joins the others only once the PIN was entered ([open]). Empty: none has any.
+     */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    fun libraryLists(settings: AppSettings, open: Boolean): Flow<List<Long>> {
+        val one = libraryPlaylist(settings.activePlaylistId).map { listOfNotNull(it) }
+        if (!settings.library.allPlaylists && settings.library.playlists.isEmpty()) return one
+        return db.vod().libraryPlaylists().flatMapLatest { all ->
+            val picked = all.filter { id ->
+                (settings.library.allPlaylists || id.toString() in settings.library.playlists) &&
+                    (open || id == settings.activePlaylistId || !Parental.playlistLocked(settings, id))
+            }
+            if (picked.isEmpty()) one else flowOf(picked)
+        }.distinctUntilChanged()
+    }
+
     fun count(playlistId: Long) = db.vod().libraryCount(playlistId)
     fun seriesCount(playlistId: Long) = db.vod().seriesCount(playlistId)
 
@@ -241,6 +260,10 @@ class LibraryRepository(
 
     suspend fun progress(playlistId: Long, key: String): WatchProgressEntity? = db.vod().progress(playlistId, key)
     /** In parts: Android 9's SQLite takes at most 999 values in one query, and a long series has more episodes. */
+    /** When a film, or any episode of a series, was last watched. */
+    suspend fun lastWatched(playlistId: Long, series: Boolean, id: Long): Long? =
+        db.vod().lastWatched(playlistId, if (series) "" else movieKey(id), id.takeIf { series })
+
     fun progressFor(playlistId: Long, keys: List<String>): kotlinx.coroutines.flow.Flow<List<app.dayiplayer.data.db.WatchProgressEntity>> =
         if (keys.size <= 900) db.vod().progressFor(playlistId, keys)
         else kotlinx.coroutines.flow.combine(keys.chunked(900).map { db.vod().progressFor(playlistId, it) }) { parts -> parts.flatMap { it } }
@@ -317,6 +340,15 @@ class LibraryRepository(
      * not answering: a card that opens the series). With [early], what is known at once (titles in progress, next
      * episodes found before, also before a restart) shows first, the rest once looked up.
      */
+    /** [continueWatching] of several playlists, the latest first. */
+    fun continueWatching(lists: List<Long>, early: Boolean = true): Flow<List<Resume>> = when (lists.size) {
+        0 -> flowOf(emptyList())
+        1 -> continueWatching(lists[0], early = early)
+        else -> kotlinx.coroutines.flow.combine(lists.map { continueWatching(it, early = early) }) { each ->
+            each.flatMap { it }.sortedByDescending { it.progress.updatedAt }.take(RESUME_CARDS)
+        }
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     fun continueWatching(playlistId: Long, now: Long = System.currentTimeMillis(), early: Boolean = true): Flow<List<Resume>> =
         watched(playlistId, now - NEXT_UP_MS).transformLatest { rows ->
@@ -395,17 +427,19 @@ class LibraryRepository(
         db.vod().addMark(VodMarkEntity(p.playlistId, p.seriesId?.let { seriesKey(it) } ?: p.itemKey, REMOVED_FROM_RESUME, now))
 
     /** The TMDB titles (Top 10, recommendations, a person's films, a watchlist) that this playlist has, in their order. */
-    suspend fun findInLibrary(playlistId: Long, titles: List<TmdbTitle>, limit: Int = 40): List<Any> {
+    suspend fun findInLibrary(playlistId: Long, titles: List<TmdbTitle>, limit: Int = 40): List<Any> = findInLibrary(listOf(playlistId), titles, limit)
+
+    suspend fun findInLibrary(lists: List<Long>, titles: List<TmdbTitle>, limit: Int = 40): List<Any> {
         fun yearFits(a: Int?, b: Int?) = a == null || b == null || abs(a - b) <= 1
         val found = LinkedHashMap<String, Any>()
         for (t in titles.take(limit)) {
             when (t.kind) {
-                Kind.MOVIE -> db.vod().moviesNamedLike(playlistId, SearchText.glob(t.title))
+                Kind.MOVIE -> db.vod().moviesNamedLike(lists, SearchText.glob(t.title))
                     .firstOrNull { TitleCleaner.same(it.name, t.title) && yearFits(TitleCleaner.year(it.name), t.year) }
-                    ?.let { found.getOrPut("m${it.streamId}") { it } }
-                Kind.TV -> db.vod().seriesNamedLike(playlistId, SearchText.glob(t.title))
+                    ?.let { found.getOrPut("m${it.playlistId}:${it.streamId}") { it } }
+                Kind.TV -> db.vod().seriesNamedLike(lists, SearchText.glob(t.title))
                     .firstOrNull { TitleCleaner.same(it.name, t.title) && yearFits(it.year?.toIntOrNull() ?: TitleCleaner.year(it.name), t.year) }
-                    ?.let { found.getOrPut("s${it.seriesId}") { it } }
+                    ?.let { found.getOrPut("s${it.playlistId}:${it.seriesId}") { it } }
             }
         }
         return found.values.toList()
@@ -428,6 +462,15 @@ class LibraryRepository(
         if (seriesId != null) runCatching { seriesInfo(p, seriesId) }
         // Kept for when the provider is away; a provider that doesn't answer now mustn't undo the mark or close Dayi Player.
         if (streamId != null) runCatching { movieDetails(p, streamId) }
+    }
+
+    /**
+     * Takes a title off My list or Favorites ([kind]) in every one of its [copies] (playlist, item key), or marks the
+     * one the viewer is at: with copies shown as one, a mark on any of them is the title's mark.
+     */
+    suspend fun toggleMark(playlistId: Long, itemKey: String, kind: Int, copies: List<Pair<Long, String>>) {
+        val marked = copies.filter { db.vod().isMarked(it.first, it.second, kind).first() }
+        if (marked.isEmpty()) toggleMark(playlistId, itemKey, kind) else marked.forEach { toggleMark(it.first, it.second, kind) }
     }
 
     // --- A title matched by hand ("Match" on its page): its TMDB number, for the details and for Trakt and Simkl

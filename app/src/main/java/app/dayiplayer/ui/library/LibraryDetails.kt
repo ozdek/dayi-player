@@ -41,6 +41,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.NotificationsActive
@@ -51,6 +52,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -119,6 +121,13 @@ import kotlinx.coroutines.launch
 /** A film: backdrop and poster, its facts and story, Play / Resume, Trailer, My list and Favorite, the cast and more like it. */
 @Composable
 fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
+    val sources = rememberSources(series = false, playlistId, streamId) ?: return
+    // Another source is another title: everything on the page is loaded for it.
+    key(sources.shown.key) { MovieDetails(sources.shown.playlistId, sources.shown.id, sources) }
+}
+
+@Composable
+private fun MovieDetails(playlistId: Long, streamId: Long, sources: Sources) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val playlist by produceState<PlaylistEntity?>(null, playlistId) { value = graph.playlists.get(playlistId) }
@@ -195,13 +204,14 @@ fun MovieDetailsScreen(playlistId: Long, streamId: Long) {
                         }
                     }
                 },
-                matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton,
+                matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton, sources = sources,
             )
         },
         more = alike.filter { it.streamId != streamId }.take(20),
         onMore = { nav.push(if (it is MovieEntity) Screen.MovieDetails(playlistId, it.streamId) else Screen.SeriesDetails(playlistId, (it as SeriesEntity).seriesId)) },
     )
     Matching(matching, matchButton, playlistId, key, m.name, own.originalName, Kind.MOVIE, current = tmdbId, byHand = (match ?: 0) > 0) { matching = false }
+    SourcesDialog(sources)
 }
 
 /** A title of a locked group (Settings → Parental control; Reddit, WillingObscurity): the PIN first, Cancel goes back. */
@@ -241,6 +251,12 @@ internal fun seriesStart(episodes: List<XtreamEpisode>, progress: List<WatchProg
 /** A series: backdrop and poster, its facts, Play (where the viewer goes on), Trailer / My list / Favorite, its seasons and episodes, more like it. */
 @Composable
 fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
+    val sources = rememberSources(series = true, playlistId, seriesId) ?: return
+    key(sources.shown.key) { SeriesDetails(sources.shown.playlistId, sources.shown.id, sources) }
+}
+
+@Composable
+private fun SeriesDetails(playlistId: Long, seriesId: Long, sources: Sources) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val playlist by produceState<PlaylistEntity?>(null, playlistId) { value = graph.playlists.get(playlistId) }
@@ -330,13 +346,14 @@ fun SeriesDetailsScreen(playlistId: Long, seriesId: Long) {
                     context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
                 ) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                 graph.appScope.launch { Follows.toggle(context, graph.settings, playlistId, seriesId, s.name, info?.episodes) }
-            }, matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton)
+            }, matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton, sources = sources, series = true)
         },
         below = if (info == null || episodes.isEmpty()) null else ({ returnTo -> Episodes(p, s, episodes, seasons, progress, watchedThere, show, returnTo) }),
         more = alike.filter { it.seriesId != seriesId }.take(20),
         onMore = { nav.push(if (it is SeriesEntity) Screen.SeriesDetails(playlistId, it.seriesId) else Screen.MovieDetails(playlistId, (it as MovieEntity).streamId)) },
     )
     Matching(matching, matchButton, playlistId, seriesKey, s.name, provider.originalName, Kind.TV, current = tmdbId, byHand = (match ?: 0) > 0) { matching = false }
+    SourcesDialog(sources)
 }
 
 /** TMDB's page for the title and its ratings (OMDb); both null without keys. The last one: TMDB has been asked. */
@@ -429,22 +446,25 @@ private fun MoreRow(titles: List<Any>, returnTo: ReturnTo, onOpen: (String, Any)
 @Composable
 private fun ExtraButtons(
     playlistId: Long, itemKey: String, trailer: String?, title: String, download: (() -> Unit)?, first: Modifier = Modifier, watched: Boolean = false,
-    toggleWatched: (() -> Unit)? = null, notify: Pair<Boolean, () -> Unit>? = null, matched: Boolean, match: () -> Unit, matchButton: FocusRequester,
+    toggleWatched: (() -> Unit)? = null, notify: Pair<Boolean, () -> Unit>? = null, matched: Boolean, match: () -> Unit, matchButton: FocusRequester, sources: Sources, series: Boolean = false,
 ) {
     val graph = LocalGraph.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val onList by remember(playlistId, itemKey) { graph.library.isMarked(playlistId, itemKey, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(false)
-    val favorite by remember(playlistId, itemKey) { graph.library.isMarked(playlistId, itemKey, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(false)
+    // Marked in any copy counts: the button then takes the mark off all of them.
+    val marks = sources.marks(series)
+    val onList by remember(marks) { markedAny(graph.library, marks, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(false)
+    val favorite by remember(marks) { markedAny(graph.library, marks, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(false)
     if (LocalFormFactor.current == FormFactor.PHONE) {
         // Phones: icons with their names under them, side by side, as video apps on phones have them; a second line when they don't fit.
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            if (sources.all.size > 1) IconAction(Icons.Rounded.Layers, tf("Sources (%s)", sources.all.size), "details_sources") { sources.open = true }
             if (trailer != null) IconAction(Icons.Rounded.Movie, t("Trailer"), "details_trailer") { Trailer.open(context, trailer, title) }
             IconAction(if (onList) Icons.Rounded.Check else Icons.Rounded.Add, if (onList) t("On my list") else t("My list"), "details_mylist") {
-                scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.MY_LIST) }
+                scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.MY_LIST, sources.marks(series)) }
             }
             IconAction(if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, if (favorite) t("In favorites") else t("Favorite"), "details_favorite") {
-                scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.FAVORITE) }
+                scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.FAVORITE, sources.marks(series)) }
             }
             if (download != null) IconAction(Icons.Rounded.Download, t("Download"), "movie_download", download)
             if (toggleWatched != null) IconAction(Icons.Rounded.CheckCircle, if (watched) t("Mark unwatched") else t("Mark watched"), "movie_mark_watched", toggleWatched)
@@ -454,16 +474,19 @@ private fun ExtraButtons(
         return
     }
     LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (sources.all.size > 1) item {
+            ActionButton(tf("Sources (%s)", sources.all.size), { sources.open = true }, Modifier.focusRequester(sources.button), tag = "details_sources", icon = Icons.Rounded.Layers)
+        }
         if (trailer != null) item { ActionButton(t("Trailer"), { Trailer.open(context, trailer, title) }, tag = "details_trailer", icon = Icons.Rounded.Movie) }
         item {
             ActionButton(
-                if (onList) t("On my list") else t("My list"), { scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.MY_LIST) } }, first,
+                if (onList) t("On my list") else t("My list"), { scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.MY_LIST, sources.marks(series)) } }, first,
                 tag = "details_mylist", icon = if (onList) Icons.Rounded.Check else Icons.Rounded.Add,
             )
         }
         item {
             ActionButton(
-                if (favorite) t("In favorites") else t("Favorite"), { scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.FAVORITE) } },
+                if (favorite) t("In favorites") else t("Favorite"), { scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.FAVORITE, sources.marks(series)) } },
                 tag = "details_favorite", icon = if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
             )
         }
@@ -475,6 +498,9 @@ private fun ExtraButtons(
         item { ActionButton(if (matched) t("Matched") else t("Match"), match, Modifier.focusRequester(matchButton), tag = "details_match", icon = Icons.Rounded.Link) }
     }
 }
+
+private fun markedAny(library: LibraryRepository, marks: List<Pair<Long, String>>, kind: Int) =
+    kotlinx.coroutines.flow.combine(marks.map { library.isMarked(it.first, it.second, kind) }) { marked -> marked.any { it } }
 
 /** A phone's action: its icon over its name, a wide touch target. */
 @Composable

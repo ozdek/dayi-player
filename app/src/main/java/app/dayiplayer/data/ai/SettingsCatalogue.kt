@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 245 rows, 150 of them it can change. */
+/** Every Settings row the assistant knows: 247 rows, 151 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -148,6 +148,8 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_archive_skip", "Skip with Left/Right in the archive", "Rewind, films and series", "Live TV and the archive", null, Change.Choice(listOf("5", "10", "15", "30", "60", "120", "300").map { it to it }, { it.archiveSkipSec.toString() }, { s, v -> s.copy(archiveSkipSec = v.toInt()) })),
     SettingInfo("setting_catchup_badge", "Show \"Catch-up\" in the corner while the archive plays", "Rewind, films and series", "Live TV and the archive", null, Change.Switch({ it.catchupBadge }, { s, v -> s.copy(catchupBadge = v) })),
     SettingInfo("setting_catchup_guess", "Try catch-up even when the playlist says nothing about it", "Rewind, films and series", "Live TV and the archive", null, Change.Switch({ it.catchupGuess }, { s, v -> s.copy(catchupGuess = v) })),
+    SettingInfo("setting_library_playlists", "Playlists for films and series", "Rewind, films and series", "Films and series", "Films and series from one, several or all of your playlists, and sources to choose from."),
+    SettingInfo("setting_library_merge", "Merge copies of a film or series", "Rewind, films and series", "Films and series", "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.", Change.Switch({ it.library.mergeCopies }, { s, v -> s.copy(library = s.library.copy(mergeCopies = v)) })),
     SettingInfo("setting_auto_next", "Play the next episode automatically", "Rewind, films and series", "Films and series", null, Change.Switch({ it.autoNextEpisode }, { s, v -> s.copy(autoNextEpisode = v) })),
     SettingInfo("setting_intro_db", "Skip intro times from IntroDB", "Rewind, films and series", "Films and series", "Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.", Change.Switch({ it.playback.introDb }, { s, v -> s.copy(playback = s.playback.copy(introDb = v)) })),
     SettingInfo("setting_film_speed", "Speed button for films and episodes", "Rewind, films and series", "Films and series", "Play films and episodes from 0.5× to 2×. Live channels always play at normal speed.", Change.Switch({ it.filmSpeed }, { s, v -> s.copy(filmSpeed = v) })),
@@ -224,7 +226,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_show_radio", "Show Radio", "Menus and groups", "Sections in the menu", null, Change.Switch({ it.menu.radio }, { s, v -> s.copy(menu = s.menu.copy(radio = v)) })),
     SettingInfo("setting_show_library", "Show Movies & Series", "Menus and groups", "Sections in the menu", null, Change.Switch({ it.menu.library }, { s, v -> s.copy(menu = s.menu.copy(library = v)) })),
     SettingInfo("setting_show_recordings", "Show Recordings", "Menus and groups", "Sections in the menu", null, Change.Switch({ it.menu.recordings }, { s, v -> s.copy(menu = s.menu.copy(recordings = v)) })),
-    SettingInfo("setting_library_together", "Movies and series in one entry", "Menus and groups", "Menu", "One entry in the menu, with a tab for each. When off, Movies and Series each have their own.", Change.Switch({ it.libraryTogether }, { s, v -> s.copy(libraryTogether = v) })),
+    SettingInfo("setting_library_together", "Movies and series in one entry", "Menus and groups", "Menu", "One entry in the menu, with a tab for each. When off, Movies and Series each have their own.", Change.Switch({ it.library.together }, { s, v -> s.copy(library = s.library.copy(together = v)) })),
     SettingInfo("setting_home_watch_next", "Continue watching on the TV's home screen", "Menus and groups", "Menu", "Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV).", Change.Switch({ it.homeWatchNext }, { s, v -> s.copy(homeWatchNext = v) })),
     SettingInfo("setting_order_rail", "Order of the home screen menu", "Menus and groups", "Menu", null),
     SettingInfo("setting_order_sections", "Order of the settings menu", "Menus and groups", "Menu", null),

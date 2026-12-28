@@ -281,7 +281,7 @@ internal fun MenusPage() {
         Heading(t("Menu"))
         // Phones have Movies and Series in the bottom bar, each its own tab.
         if (LocalFormFactor.current != FormFactor.PHONE) {
-            ToggleRow(t("Movies and series in one entry"), settings.libraryTogether, { update { it.copy(libraryTogether = !it.libraryTogether) } }, tag = "setting_library_together", caption = t("One entry in the menu, with a tab for each. When off, Movies and Series each have their own."))
+            ToggleRow(t("Movies and series in one entry"), settings.libraryTogether, { update { it.copy(library = it.library.copy(together = !it.library.together)) } }, tag = "setting_library_together", caption = t("One entry in the menu, with a tab for each. When off, Movies and Series each have their own."))
         }
         ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
         NavRow(t("Order of the home screen menu"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")

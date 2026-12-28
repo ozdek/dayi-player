@@ -1,0 +1,80 @@
+package app.dayiplayer.data
+
+import androidx.room.withTransaction
+import app.dayiplayer.core.match.QualityTag
+import app.dayiplayer.core.meta.TitleCleaner
+import app.dayiplayer.data.db.DayiPlayerDatabase
+import app.dayiplayer.data.db.MetaCacheEntity
+import app.dayiplayer.data.db.TitleName
+import app.dayiplayer.data.db.VodCopyEntity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+/**
+ * Which films and series of the playlists on show are copies of one title: the same name once tags like "4K" or "TR |"
+ * are gone ([TitleCleaner.matchKey]), and no different years. Kept in vod_copy, only titles with more than one.
+ */
+class LibraryCopies(private val db: DayiPlayerDatabase) {
+    private val mutex = Mutex()
+
+    /** Looks again when the playlists on show, their films or their series have changed since last time. */
+    suspend fun refresh(lists: List<Long>) = withContext(Dispatchers.Default) {
+        mutex.withLock {
+            val stamp = "${lists.sorted().joinToString(",")}|${db.vod().titlesStamp().first()}"
+            if (db.vod().cached(KIND, STAMP)?.json == stamp) return@withLock
+            val rows = copies(lists, series = false) + copies(lists, series = true)
+            db.withTransaction {
+                db.vod().clearCopies()
+                rows.chunked(500).forEach { db.vod().addCopies(it) }
+                db.vod().cache(MetaCacheEntity(KIND, STAMP, stamp, System.currentTimeMillis()))
+            }
+        }
+    }
+
+    private class Title(val playlistId: Long, val id: Long, val year: Int?)
+
+    private fun copies(lists: List<Long>, series: Boolean): List<VodCopyEntity> {
+        val byName = HashMap<String, MutableList<Title>>()
+        for (playlist in lists) {
+            var after = Long.MIN_VALUE
+            while (true) {
+                val some: List<TitleName> = if (series) db.vod().seriesNamesBlocking(playlist, after, PAGE) else db.vod().movieNamesBlocking(playlist, after, PAGE)
+                for (t in some) {
+                    val key = TitleCleaner.matchKey(t.name)
+                    if (key.isNotEmpty()) byName.getOrPut(key) { ArrayList(1) } += Title(playlist, t.id, TitleCleaner.year(t.name))
+                }
+                if (some.size < PAGE) break
+                after = some.last().id
+            }
+        }
+        val out = ArrayList<VodCopyEntity>()
+        for ((name, titles) in byName) {
+            if (titles.size < 2) continue
+            // A name without a year joins the only year there is; with two or more years it could be either.
+            val years = titles.mapNotNullTo(HashSet()) { it.year }
+            val groups = if (years.size <= 1) mapOf(years.firstOrNull() to titles) else titles.filter { it.year != null }.groupBy { it.year }
+            for ((year, group) in groups) {
+                if (group.size > 1) group.forEach { out += VodCopyEntity(series, it.playlistId, it.id, "$name|${year ?: ""}") }
+            }
+        }
+        return out
+    }
+
+    companion object {
+        private const val KIND = "vod_copy"
+        private const val STAMP = "stamp"
+        private const val PAGE = 2000
+
+        /** Which copy to start with: a normal one before 4K, which not every device plays; SD last. */
+        fun preference(name: String): Int = when (QualityTag.rank(name)) {
+            3 -> 4
+            2 -> 3
+            1 -> 2
+            4 -> 1
+            else -> 0
+        }
+    }
+}
