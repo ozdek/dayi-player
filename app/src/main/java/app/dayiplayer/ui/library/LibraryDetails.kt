@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.height
 import app.dayiplayer.ui.ReturnTo
+import app.dayiplayer.ui.components.BalancedRow
 import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.components.FocusRoom
 import androidx.compose.foundation.background
@@ -178,10 +179,9 @@ private fun MovieDetails(playlistId: Long, streamId: Long, sources: Sources) {
         onPerson = { nav.push(Screen.Person(playlistId, it)) },
         watched = stopped?.let { (it.positionMs.toFloat() / it.durationMs.coerceAtLeast(1)).coerceIn(0f, 1f) to tf("%s left", clock(it.durationMs - it.positionMs)) },
         actions = { first ->
-            // Phones: Play across the width, in the thumb's reach.
+            // Phones: Play across the width, in the thumb's reach. TV and tablets: it leads the other buttons.
             val phone = LocalFormFactor.current == FormFactor.PHONE
-            Row(if (phone) Modifier.fillMaxWidth() else Modifier, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                val share = if (phone) Modifier.weight(1f) else Modifier
+            val plays = @Composable { share: Modifier ->
                 if (resumeAt != null) {
                     ActionButton(tf("Resume from %s", clock(resumeAt)), { nav.push(Screen.VodPlayer(graph.library.moviePlay(p, m, resumeAt))) }, first.then(share), primary = true, tag = "movie_resume", icon = Icons.Rounded.PlayArrow)
                     ActionButton(t("From the start"), { nav.push(Screen.VodPlayer(graph.library.moviePlay(p, m, 0))) }, share, tag = "movie_play", icon = Icons.Rounded.Replay)
@@ -189,6 +189,7 @@ private fun MovieDetails(playlistId: Long, streamId: Long, sources: Sources) {
                     ActionButton(t("Play"), { nav.push(Screen.VodPlayer(graph.library.moviePlay(p, m, 0))) }, first.then(share), primary = true, tag = "movie_play", icon = Icons.Rounded.PlayArrow)
                 }
             }
+            if (phone) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) { plays(Modifier.weight(1f)) }
             // A portal's link is made at play time (and expires): no download for its films.
             ExtraButtons(playlistId, key, d.trailer, m.name, if (downloads && p.type != app.dayiplayer.data.db.PlaylistType.STALKER) ({ startDownload(context, graph, graph.library.moviePlay(p, m, 0)) }) else null, watched = seen,
                 toggleWatched = {
@@ -205,6 +206,7 @@ private fun MovieDetails(playlistId: Long, streamId: Long, sources: Sources) {
                     }
                 },
                 matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton, sources = sources,
+                lead = { if (!phone) plays(Modifier) },
             )
         },
         more = alike.filter { it.streamId != streamId }.take(20),
@@ -323,10 +325,12 @@ private fun SeriesDetails(playlistId: Long, seriesId: Long, sources: Sources) {
         // The focus waits for the episodes: Play goes where the viewer stopped.
         focusKey = info != null || failed,
         actions = { first ->
+            val phone = LocalFormFactor.current == FormFactor.PHONE
+            var play: (@Composable (Modifier) -> Unit)? = null
             when {
                 failed -> {
                     Text(t("The episodes couldn't be loaded."), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.BodySize))
-                    ActionButton(t("Try again"), { attempt++ }, first, tag = "series_retry")
+                    play = { ActionButton(t("Try again"), { attempt++ }, first.then(it), tag = "series_retry") }
                 }
                 info == null -> Text(t("Loading episodes…"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
                 start != null -> {
@@ -336,17 +340,21 @@ private fun SeriesDetails(playlistId: Long, seriesId: Long, sources: Sources) {
                         start.next -> t("Next episode")
                         else -> t("Play")
                     } + " · S${e.season} E${e.episode}"
-                    val wide = if (LocalFormFactor.current == FormFactor.PHONE) Modifier.fillMaxWidth() else Modifier
-                    ActionButton(label, { nav.push(Screen.VodPlayer(graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, start.atMs))) }, first.then(wide), primary = true, tag = "series_play", icon = Icons.Rounded.PlayArrow)
+                    play = {
+                        val wide = if (phone) Modifier.fillMaxWidth() else Modifier
+                        ActionButton(label, { nav.push(Screen.VodPlayer(graph.library.episodePlay(p, s.seriesId, s.name, e, s.cover, start.atMs))) }, first.then(it).then(wide), primary = true, tag = "series_play", icon = Icons.Rounded.PlayArrow)
+                    }
                 }
             }
+            if (phone) play?.invoke(Modifier)
             // No episodes listed (no Play): the first focus goes to My list.
             ExtraButtons(playlistId, seriesKey, d.trailer, s.name, null, if (info != null && start == null) first else Modifier, notify = following to {
                 if (!following && android.os.Build.VERSION.SDK_INT >= 33 &&
                     context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
                 ) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                 graph.appScope.launch { Follows.toggle(context, graph.settings, playlistId, seriesId, s.name, info?.episodes) }
-            }, matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton, sources = sources, series = true)
+            }, matched = (match ?: 0) > 0, match = { matching = true }, matchButton = matchButton, sources = sources, series = true,
+                lead = { if (!phone) play?.invoke(Modifier) })
         },
         below = if (info == null || episodes.isEmpty()) null else ({ returnTo -> Episodes(p, s, episodes, seasons, progress, watchedThere, show, returnTo) }),
         more = alike.filter { it.seriesId != seriesId }.take(20),
@@ -447,6 +455,7 @@ private fun MoreRow(titles: List<Any>, returnTo: ReturnTo, onOpen: (String, Any)
 private fun ExtraButtons(
     playlistId: Long, itemKey: String, trailer: String?, title: String, download: (() -> Unit)?, first: Modifier = Modifier, watched: Boolean = false,
     toggleWatched: (() -> Unit)? = null, notify: Pair<Boolean, () -> Unit>? = null, matched: Boolean, match: () -> Unit, matchButton: FocusRequester, sources: Sources, series: Boolean = false,
+    lead: @Composable () -> Unit = {},
 ) {
     val graph = LocalGraph.current
     val context = LocalContext.current
@@ -473,29 +482,27 @@ private fun ExtraButtons(
         }
         return
     }
-    LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (sources.all.size > 1) item {
+    // TV and tablets: every button in sight, on two lines of about the same length when one isn't enough.
+    BalancedRow(10.dp) {
+        lead()
+        if (sources.all.size > 1) {
             ActionButton(tf("Sources (%s)", sources.all.size), { sources.open = true }, Modifier.focusRequester(sources.button), tag = "details_sources", icon = Icons.Rounded.Layers)
         }
-        if (trailer != null) item { ActionButton(t("Trailer"), { Trailer.open(context, trailer, title) }, tag = "details_trailer", icon = Icons.Rounded.Movie) }
-        item {
-            ActionButton(
-                if (onList) t("On my list") else t("My list"), { scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.MY_LIST, sources.marks(series)) } }, first,
-                tag = "details_mylist", icon = if (onList) Icons.Rounded.Check else Icons.Rounded.Add,
-            )
-        }
-        item {
-            ActionButton(
-                if (favorite) t("In favorites") else t("Favorite"), { scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.FAVORITE, sources.marks(series)) } },
-                tag = "details_favorite", icon = if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-            )
-        }
-        if (download != null) item { ActionButton(t("Download"), download, tag = "movie_download", icon = Icons.Rounded.Download) }
-        if (toggleWatched != null) item { ActionButton(if (watched) t("Mark unwatched") else t("Mark watched"), toggleWatched, tag = "movie_mark_watched", icon = Icons.Rounded.CheckCircle) }
+        if (trailer != null) ActionButton(t("Trailer"), { Trailer.open(context, trailer, title) }, tag = "details_trailer", icon = Icons.Rounded.Movie)
+        ActionButton(
+            if (onList) t("On my list") else t("My list"), { scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.MY_LIST, sources.marks(series)) } }, first,
+            tag = "details_mylist", icon = if (onList) Icons.Rounded.Check else Icons.Rounded.Add,
+        )
+        ActionButton(
+            if (favorite) t("In favorites") else t("Favorite"), { scope.launch { graph.library.toggleMark(playlistId, itemKey, LibraryRepository.FAVORITE, sources.marks(series)) } },
+            tag = "details_favorite", icon = if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+        )
+        if (download != null) ActionButton(t("Download"), download, tag = "movie_download", icon = Icons.Rounded.Download)
+        if (toggleWatched != null) ActionButton(if (watched) t("Mark unwatched") else t("Mark watched"), toggleWatched, tag = "movie_mark_watched", icon = Icons.Rounded.CheckCircle)
         notify?.let { (on, toggle) ->
-            item { ActionButton(if (on) t("Notifications on") else t("Notify me"), toggle, tag = "details_notify", icon = if (on) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone) }
+            ActionButton(if (on) t("Notifications on") else t("Notify me"), toggle, tag = "details_notify", icon = if (on) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone)
         }
-        item { ActionButton(if (matched) t("Matched") else t("Match"), match, Modifier.focusRequester(matchButton), tag = "details_match", icon = Icons.Rounded.Link) }
+        ActionButton(if (matched) t("Matched") else t("Match"), match, Modifier.focusRequester(matchButton), tag = "details_match", icon = Icons.Rounded.Link)
     }
 }
 

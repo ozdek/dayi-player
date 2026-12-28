@@ -10,10 +10,15 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Edges on the settings pages.** In see-through themes such as Liquid glass, the title, the section buttons and the help box now line up with the cards, and the help box no longer looks as if it runs off the screen.
 
 ### Added
+- **The menu at the top of the home page on TV.** Home, Live, TV guide, Movies, Series and the other sections you have turned on now sit in a bar between the app name and the buttons; with many of them on, they show as icons. Back takes you to it from anywhere on the page, and Back again leaves the page. The weather there is beside the time, without the town's name.
+- **The side menu on the home page.** Press Left on the first item of a row or of the top menu, or swipe right on phones and tablets, and the main menu slides in.
 - **Turn a playlist off without deleting it.** Settings → Playlists has a “Playlist on” switch on each playlist. While it is off, its channels, movies, series and guide are hidden and not updated, and its details stay saved.
 - **Recently watched on a remote button.** Under Settings > Remote buttons you can give a button the "Recent" action: it opens your recently watched channels in fullscreen.
 - **Arrange the info bar your way.** Settings → Info bar and clock → "Info bar layout" sets the order of the playlist, channel name, video and sound details, programme and next programme, and where the logo, clock, channel number, "Live" label and progress bar go (or turns them off). A preview shows the result, on TV, phones and tablets.
 - **Which playlist a channel is from.** Where channels from several playlists are together (the home page, recently watched and favourites from all lists, all channels, your own groups), a short mark in the playlist's colour sits beside each one.
+
+### Fixed
+- **Film and series pages show all their buttons.** On TV and tablets the buttons under the story no longer run off the right edge: they are shared between two lines. On TV, Down from Play now goes to the buttons instead of skipping past them.
 
 ## 0.9.85 — 2026-12-28
 

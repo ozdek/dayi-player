@@ -892,6 +892,8 @@ internal fun ResumeRow(
     resume: List<Resume>, cardWidth: Dp, newEpisodes: Set<Pair<Long, Long>>, onHold: (Resume) -> Unit,
     /** The card opened last ([resumeId]), while its page or player is open; [onOpen] says which, [onRestored] that the focus is back. */
     backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
+    /** Added to the first card. */
+    firstCard: Modifier = Modifier,
 ) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
@@ -934,7 +936,7 @@ internal fun ResumeRow(
                         else if (series != null && !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(p.playlistId, series)) }
                         else { onOpen(resumeId(p)); nav.push(Screen.VodPlayer(next)) }
                     },
-                    modifier = Modifier.width(cardWidth).then(if (i == wantAt) Modifier.focusRequester(back).onFocusChanged { there[0] = it.hasFocus } else Modifier).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
+                    modifier = Modifier.width(cardWidth).then(if (i == 0) firstCard else Modifier).then(if (i == wantAt) Modifier.focusRequester(back).onFocusChanged { there[0] = it.hasFocus } else Modifier).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
                     onLongClick = { onHold(r) },
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
                 ) {

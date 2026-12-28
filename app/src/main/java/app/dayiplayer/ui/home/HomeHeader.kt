@@ -75,12 +75,14 @@ internal fun weatherNow(place: WeatherPlace?): WeatherNow? {
 /**
  * The top of the home page: the app's name on the left; settings, search, the accounts, the weather and the clock on the right.
  * A phone has Settings and Search in its bottom bar and a clock in its status bar: only the accounts, the weather and the date.
- * [button] gives each button its tag and focus.
+ * [button] gives each button its tag and focus. On a TV the [menu] of sections sits between the name and the buttons,
+ * and the weather (without the town) goes beside the time to leave it room.
  */
 @Composable
 internal fun HomeHeader(
     phone: Boolean, weather: WeatherNow?, town: String?, accounts: Boolean,
     onSettings: () -> Unit, onSearch: () -> Unit, onAccounts: () -> Unit, button: (String) -> Modifier,
+    menu: (@Composable () -> Unit)? = null,
 ) {
     val now = rememberNow(15_000)
     val date = SimpleDateFormat("EEE d MMMM", Locale.getDefault()).format(Date(now))
@@ -88,18 +90,22 @@ internal fun HomeHeader(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (phone) 10.dp else 14.dp)) {
             Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(if (phone) 36.dp else 42.dp))
             Text(
-                app.dayiplayer.branded("Dayı Player"), modifier = Modifier.weight(1f), maxLines = 1,
+                app.dayiplayer.branded("Dayı Player"), modifier = if (menu == null) Modifier.weight(1f) else Modifier, maxLines = 1,
                 style = TextStyle(color = Tokens.Text, fontSize = if (phone) 22.sp else 24.sp, fontWeight = FontWeight.ExtraBold),
             )
+            if (menu != null) Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { menu() }
             if (!phone) {
                 RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings)
                 RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch)
             }
             if (accounts) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts)
             if (!phone) {
-                weather?.let { WeatherLine(it, town) }
+                if (menu == null) weather?.let { WeatherLine(it, town) }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(formatTime(now), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (menu != null) weather?.let { WeatherLine(it, null) }
+                        Text(formatTime(now), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
+                    }
                     Text(date, maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
                 }
             }
