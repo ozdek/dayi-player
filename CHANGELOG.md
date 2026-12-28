@@ -11,6 +11,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Weather on the home page.** Choose your city under Settings > Menus and groups; only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).
 - **A calmer channel list.** Turn off Settings > Appearance > Channel list > "Buttons above the channel list" to hide the playlist, view and group buttons on phones and upright tablets (small Groups and Search buttons stay beside the channel's name), and the two tabs above the guide on TV.
 - **Subtitles from OpenSubtitles are easier to set up.** Settings → Viewing → Subtitles now takes your OpenSubtitles username and password, with a Test button and a short guide; you no longer need an API key of your own. With your account signed in, downloads count on your account. "Search online…" now always shows in the subtitle list of films and series.
+- Films and series can now come from several of your playlists, or all of them (Settings → Viewing → Rewind, films and series, or the playlist button on the Movies and Series screens).
+- New "Sources" button on a film's or series' page and in its player: pick the same title in another quality or from another playlist.
+- New setting "Merge copies of a film or series": a title you have in 4K and HD, or in two playlists, shows once.
 
 ### Fixed
 - **Android 7: no more picture-in-picture button that only showed a message.** It needs Android 8, so the button and its setting are now hidden on older devices.

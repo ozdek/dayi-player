@@ -146,20 +146,20 @@ fun LibraryScreen() {
     val tv = LocalFormFactor.current == FormFactor.TV
     val phone = !tv && LocalFormFactor.current == FormFactor.PHONE
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
-    // The playlist in use, or the one beside it with the films (Reddit, n8th8n).
-    val shownPid by remember(settings.activePlaylistId) { graph.library.libraryPlaylist(settings.activePlaylistId) }.collectAsStateWithLifecycle(-1L)
-    // -1: not looked up yet; null: no playlist has films, so the one in use (its tabs say they're empty, and why).
-    val pid = (if (shownPid == -1L) return else shownPid) ?: settings.activePlaylistId ?: return
+    // The playlist in use (or the one beside it with the films, Reddit, n8th8n), or the ones picked for films and series.
+    val looked = rememberLibraryLists(settings) ?: return
+    // None has films: the one in use (its tabs say they're empty, and why).
+    val lists = looked.ifEmpty { listOfNotNull(settings.activePlaylistId) }
+    val pid = lists.firstOrNull() ?: return
     var seriesTab by LibraryTab::series
-    // More than one playlist has films: a chip names the one shown and switches to another.
-    val withFilms by remember { graph.db.vod().libraryPlaylists() }.collectAsStateWithLifecycle(emptyList())
+    // More than one playlist has films: a chip names what is shown and switches.
     val allPlaylists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
     // The picker lists every enabled playlist, also one whose films have not loaded (it is marked (0)), so it does not vanish.
     val pickable = remember(allPlaylists) { allPlaylists.filter { it.enabled } }
     // TV, tablets: My list's own tab, once it has titles: them and Continue watching only, nothing asked of the provider.
     // (Phones pick Movies or Series in the bottom bar, each with its My list row.)
-    val listed = remember(pid) {
-        combine(graph.db.vod().markedMovies(pid, LibraryRepository.MY_LIST), graph.db.vod().markedSeries(pid, LibraryRepository.MY_LIST)) { m, s -> m.isNotEmpty() to s.isNotEmpty() }
+    val listed = remember(lists) {
+        combine(graph.db.vod().markedMovies(lists, LibraryRepository.MY_LIST), graph.db.vod().markedSeries(lists, LibraryRepository.MY_LIST)) { m, s -> m.isNotEmpty() to s.isNotEmpty() }
     }.collectAsStateWithLifecycle(null).value?.let { (m, s) -> if (settings.libraryTogether) m || s else if (seriesTab) s else m }
     var savedChoice by LibraryTab::saved
     // Movies and Series each on a page of its own (the menu switches), or together with a tab for each.
@@ -238,7 +238,7 @@ fun LibraryScreen() {
                     // The same groups on every screen; a TV's Left opens them too.
                     GroupsButton(Modifier.focusRequester(if (phone) first else groupsFocus)) { openDrawer(if (phone) first else groupsFocus) }
                     if (pickable.size > 1) {
-                        val shownName = allPlaylists.firstOrNull { it.id == pid }?.name.orEmpty()
+                        val shownName = libraryListsLabel(settings, lists, allPlaylists.associate { it.id to it.name })
                         Chip(shownName, false, "library_playlist_picker") { pickList = true }
                     }
                     if (!phone) {
@@ -248,11 +248,11 @@ fun LibraryScreen() {
                 }
                 if (phone) SearchField(query, searchBusy && search.isNotEmpty()) { query = it; found = null }
                 if (search.isNotEmpty()) {
-                    LibraryGrid(pid, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it },
+                    LibraryGrid(lists, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it },
                         backTo = found, onOpen = { found = it }, onRestored = { found = null })
                 } else {
                     // The genres right here; a tap shows that genre's films or series.
-                    val genres = if (!savedTab) libraryGenres(pid, seriesTab) else emptyList()
+                    val genres = if (!savedTab) libraryGenres(lists, seriesTab) else emptyList()
                     if (genres.isNotEmpty()) {
                         // As wide as the page, and one group: Down from anywhere above reaches it instead of the posters below.
                         LazyRow(Modifier.roomForFocus().fillMaxWidth().focusGroup().testTag("library_genres"), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -264,7 +264,7 @@ fun LibraryScreen() {
                         }
                     }
                     HomeRows(
-                        pid, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
+                        lists, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
                         onLeft = if (tv) ({ openDrawer(rowsFocus) }) else null,
                         onResumeHold = { holding = it; held = true },
                         removing = removing, onRemoved = { removing = null },
@@ -274,24 +274,10 @@ fun LibraryScreen() {
             }
         }
         if (drawer) LibraryDrawer(
-            pid, seriesTab, menu = !phone,
+            lists, seriesTab, menu = !phone,
             onPick = { category, all -> nav.push(Screen.LibraryAll(series = seriesTab, category = category, all = all, newest = all)) },
         ) { drawer = false }
-        if (pickList) {
-            androidx.activity.compose.BackHandler { pickList = false }
-            ChoiceDialog(
-                t("Playlist"),
-                pickable.map { p ->
-                    val has = p.id in withFilms
-                    Choice(if (has) p.name else "${p.name} (0)", p.id == pid) {
-                        pickList = false
-                        val use: () -> Unit = { graph.appScope.launch { graph.settings.update { it.copy(activePlaylistId = p.id, lastChannelKey = null, lastGroup = null) } } }
-                        if (has && !graph.player.needsPlaylistPin(p.id, use)) use()
-                    }
-                },
-                tag = "library_playlist_dialog", onDismiss = { pickList = false },
-            )
-        }
+        if (pickList) LibraryPlaylistDialog(settings) { pickList = false }
         holding?.let { ResumeMenu(it, onRemove = { removing = it.progress.itemKey }) { holding = null } }
     }
 }
@@ -318,7 +304,7 @@ private fun ResumeMenu(card: Resume, onRemove: () -> Unit, onClose: () -> Unit) 
 /** The groups of the Movies or the Series tab, from the left edge; OK or a tap opens one. */
 @Composable
 internal fun LibraryDrawer(
-    pid: Long, series: Boolean,
+    lists: List<Long>, series: Boolean,
     /** The app's menu beside the groups (not on phones: they have the bottom bar). */
     menu: Boolean,
     /** The group shown now, marked and brought into view: its name, and whether one is shown at all. */
@@ -330,7 +316,11 @@ internal fun LibraryDrawer(
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val vod = graph.db.vod()
-    val categories by remember(pid, series) { if (series) vod.seriesCategories(pid) else vod.movieCategories(pid) }.collectAsStateWithLifecycle(emptyList())
+    val pid = lists.first()
+    val categories by remember(lists, series) { if (series) vod.seriesCategories(lists) else vod.movieCategories(lists) }.collectAsStateWithLifecycle(emptyList())
+    // Groups are managed one playlist at a time: with several, which one is asked first.
+    var manage by remember { mutableStateOf(false) }
+    val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
     val first = remember { FocusRequester() }
     val list = rememberLazyListState()
     val tv = LocalFormFactor.current == FormFactor.TV
@@ -412,7 +402,9 @@ internal fun LibraryDrawer(
             Text(if (series) t("Series") else t("Movies"), modifier = Modifier.padding(horizontal = 14.dp), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
                 item(key = "manage") {
-                    Entry(t("Manage groups"), null, "library_drawer_manage") { onClose(); nav.push(Screen.ManageLibraryGroups(pid, series)) }
+                    Entry(t("Manage groups"), null, "library_drawer_manage") {
+                        if (lists.size > 1) manage = true else { onClose(); nav.push(Screen.ManageLibraryGroups(pid, series)) }
+                    }
                 }
                 item(key = "recent") {
                     Entry(t("Recently added"), null, "library_drawer_recent", if (shownAt < 0) Modifier.focusRequester(first) else Modifier) {
@@ -428,6 +420,14 @@ internal fun LibraryDrawer(
         }
         }
     }
+    if (manage) {
+        androidx.activity.compose.BackHandler { manage = false }
+        ChoiceDialog(
+            t("Manage groups"),
+            playlists.filter { it.id in lists }.map { p -> Choice(p.name, false) { manage = false; onClose(); nav.push(Screen.ManageLibraryGroups(p.id, series)) } },
+            tag = "library_drawer_manage_dialog", onDismiss = { manage = false },
+        )
+    }
 }
 
 /** A watchlist's titles looked up in the playlist: one small database question each. */
@@ -438,7 +438,7 @@ private fun watchlistKey(tracker: Tracker) = "watchlist_" + tracker.name.lowerca
 /** The hero and the rows of the Movies or the Series tab. */
 @Composable
 private fun HomeRows(
-    pid: Long, series: Boolean, onHeroImage: (String?) -> Unit, modifier: Modifier,
+    lists: List<Long>, series: Boolean, onHeroImage: (String?) -> Unit, modifier: Modifier,
     /** The My list tab: Continue watching and My list's films and series, from the database only. */
     saved: Boolean = false,
     /** With [saved]: films and series both, or only this page's kind. */
@@ -457,62 +457,79 @@ private fun HomeRows(
     val nav = LocalNavigator.current
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val vod = graph.db.vod()
-    val resume by remember(pid) { graph.library.continueWatching(pid) }.collectAsStateWithLifecycle(emptyList())
+    val pid = lists.first()
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
+    // With "Merge copies", a film in two qualities or two playlists is one card in every row.
+    val copies = rememberCopyKeys(settings)
+    fun same(item: Any): Any = when (item) {
+        is MovieEntity -> copies.of(false, item.playlistId, item.streamId)
+        is SeriesEntity -> copies.of(true, item.playlistId, item.seriesId)
+        else -> item
+    }
+    val watched by remember(lists) { graph.library.continueWatching(lists) }.collectAsStateWithLifecycle(emptyList())
+    val resume = remember(watched, copies) {
+        watched.distinctBy { r ->
+            val p = r.progress
+            val show = p.seriesId
+            if (show != null) copies.of(true, p.playlistId, show)
+            else p.itemKey.removePrefix("movie:").toLongOrNull()?.let { copies.of(false, p.playlistId, it) } ?: r
+        }
+    }
     val recentDays by remember { graph.settings.settings.map { it.seriesRecentDays }.distinctUntilChanged() }.collectAsStateWithLifecycle(graph.settings.latest.seriesRecentDays)
-    val recent by remember(pid, series, saved, recentDays) { if (saved) flowOf(emptyList()) else if (series) vod.recentSeries(pid, 20, if (recentDays > 0) System.currentTimeMillis() - recentDays * 86_400_000L else 0L) else vod.recentMovies(pid, 20) }.collectAsStateWithLifecycle(emptyList())
-    val topRated by remember(pid, series, saved) { if (series && !saved) vod.topRatedSeries(pid, 20) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
-    val myList by remember(pid, series) { if (series) vod.markedSeries(pid, LibraryRepository.MY_LIST) else vod.markedMovies(pid, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(emptyList())
+    val recent by remember(lists, series, saved, recentDays) { if (saved) flowOf(emptyList()) else if (series) vod.recentSeries(lists, 20, if (recentDays > 0) System.currentTimeMillis() - recentDays * 86_400_000L else 0L) else vod.recentMovies(lists, 20) }.collectAsStateWithLifecycle(emptyList())
+    val topRated by remember(lists, series, saved) { if (series && !saved) vod.topRatedSeries(lists, 20) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val myList by remember(lists, series) { if (series) vod.markedSeries(lists, LibraryRepository.MY_LIST) else vod.markedMovies(lists, LibraryRepository.MY_LIST) }.collectAsStateWithLifecycle(emptyList())
     // The My list tab: its films and its series, each in a row.
-    val savedMovies by remember(pid, saved, series, together) { if (saved && (together || !series)) vod.markedMovies(pid, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
-    val savedSeries by remember(pid, saved, series, together) { if (saved && (together || series)) vod.markedSeries(pid, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
-    val favorites by remember(pid, series, saved) { if (saved) flowOf(emptyList()) else if (series) vod.markedSeries(pid, LibraryRepository.FAVORITE) else vod.markedMovies(pid, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(emptyList())
-    val categories by remember(pid, series) { if (series) vod.seriesCategories(pid) else vod.movieCategories(pid) }.collectAsStateWithLifecycle(null)
-    val heroSeries by remember(pid, series, saved) { if (series && !saved) vod.heroSeries(pid, 6) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
-    val newEpisodes by remember(pid) { newEpisodesOf(graph, pid) }.collectAsStateWithLifecycle(emptyList())
+    val savedMovies by remember(lists, saved, series, together) { if (saved && (together || !series)) vod.markedMovies(lists, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val savedSeries by remember(lists, saved, series, together) { if (saved && (together || series)) vod.markedSeries(lists, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val favorites by remember(lists, series, saved) { if (saved) flowOf(emptyList()) else if (series) vod.markedSeries(lists, LibraryRepository.FAVORITE) else vod.markedMovies(lists, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(emptyList())
+    val categories by remember(lists, series) { if (series) vod.seriesCategories(lists) else vod.movieCategories(lists) }.collectAsStateWithLifecycle(null)
+    val heroSeries by remember(lists, series, saved) { if (series && !saved) vod.heroSeries(lists, 6) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val newEpisodes by remember(lists) { newEpisodesOf(graph, lists) }.collectAsStateWithLifecycle(emptySet())
     val resumeHere = remember(resume, series, saved, together) { if (saved && together) resume else resume.filter { (it.progress.seriesId != null) == series } }
     // With a TMDB key: today's most watched that this playlist has, and more like the title watched last (not on My list's tab).
     val services by remember { graph.meta.services }.collectAsStateWithLifecycle(emptySet())
     val online = !saved && MetaRepository.Service.TMDB in services
     val kind = if (series) Kind.TV else Kind.MOVIE
-    val top10 by produceState(emptyList<Any>(), pid, series, online) {
-        value = if (online) graph.library.findInLibrary(pid, graph.meta.trending().filter { it.kind == kind }).take(10) else emptyList()
+    val top10 by produceState(emptyList<Any>(), lists, series, online) {
+        value = if (online) graph.library.findInLibrary(lists, graph.meta.trending().filter { it.kind == kind }).take(10) else emptyList()
     }
     val lastWatched = resumeHere.firstOrNull()?.progress
-    val because by produceState<Pair<String, List<Any>>?>(null, pid, series, online, lastWatched?.itemKey) {
+    val because by produceState<Pair<String, List<Any>>?>(null, lists, series, online, lastWatched?.itemKey) {
         value = null
         val w = lastWatched ?: return@produceState
         if (!online) return@produceState
-        val name = if (w.seriesId != null) vod.seriesItem(pid, w.seriesId)?.name else w.title
+        val name = if (w.seriesId != null) vod.seriesItem(w.playlistId, w.seriesId)?.name else w.title
         val info = name?.let { graph.meta.titleInfo(kind, it, null) } ?: return@produceState
-        val found = graph.library.findInLibrary(pid, info.recommendations)
+        val found = graph.library.findInLibrary(lists, info.recommendations)
         if (found.isNotEmpty()) value = name to found
     }
     // A connected Trakt or Simkl account: its watchlist's titles that this playlist has (not on My list's tab).
     val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
-    val watchlists by produceState(emptyList<Pair<Tracker, List<Any>>>(), pid, series, saved, trackerStates) {
+    val watchlists by produceState(emptyList<Pair<Tracker, List<Any>>>(), lists, series, saved, trackerStates) {
         value = if (saved) emptyList() else trackerStates.entries.sortedBy { it.key }.mapNotNull { (tracker, state) ->
             val wanted = state.watchlist.filter { it.show == series }.map { TmdbTitle(it.tmdb ?: 0, kind, it.title, it.year) }
-            graph.library.findInLibrary(pid, wanted, limit = WATCHLIST_LOOKUPS).takeIf { it.isNotEmpty() }?.let { tracker to it }
+            graph.library.findInLibrary(lists, wanted, limit = WATCHLIST_LOOKUPS).takeIf { it.isNotEmpty() }?.let { tracker to it }
         }
     }
 
     // The hero: the highlighted title; until one is highlighted, recent titles in turn (every 8 s, not without animations).
     var highlighted by remember(series, saved) { mutableStateOf<Any?>(null) }
-    val pool: List<Any> = if (saved) (savedSeries.filter { it.backdrop != null } + savedMovies).take(6) else if (series) heroSeries else recent.take(6)
+    val pool: List<Any> = if (saved) (savedSeries.filter { it.backdrop != null } + savedMovies).distinctBy(::same).take(6) else if (series) heroSeries.distinctBy(::same) else recent.distinctBy(::same).take(6)
     var turn by remember(series, saved) { mutableIntStateOf(0) }
     LaunchedEffect(pool.size, highlighted == null, ThemeState.animations) {
         if (highlighted != null || pool.size < 2 || !ThemeState.animations) return@LaunchedEffect
         while (true) { delay(8_000); turn++ }
     }
     val shown = highlighted ?: pool.getOrNull(turn % pool.size.coerceAtLeast(1))
-    val filmDetails = remember(pid, saved) { mutableStateMapOf<Long, XtreamDetails>() }
-    val shownFilm = (shown as? MovieEntity)?.streamId
+    val filmDetails = remember(lists, saved) { mutableStateMapOf<Pair<Long, Long>, XtreamDetails>() }
+    val shownFilm = (shown as? MovieEntity)?.let { it.playlistId to it.streamId }
     LaunchedEffect(shownFilm, saved) {
         val id = shownFilm ?: return@LaunchedEffect
         if (id in filmDetails) return@LaunchedEffect
         delay(300) // only the title the viewer stops on
-        val playlist = graph.playlists.get(pid) ?: return@LaunchedEffect
-        filmDetails[id] = graph.library.movieDetails(playlist, id, offline = saved)
+        val playlist = graph.playlists.get(id.first) ?: return@LaunchedEffect
+        filmDetails[id] = graph.library.movieDetails(playlist, id.second, offline = saved)
     }
     val image = shownInfo(shown, shownFilm?.let { filmDetails[it] }).details.backdrop
     LaunchedEffect(image) { onHeroImage(image) }
@@ -583,7 +600,7 @@ private fun HomeRows(
         val rowHeight = card * 1.5f + 88.dp
         val heroHeight = if (phone) 0.dp else (maxHeight - rowHeight - 12.dp).coerceIn(0.dp, 300.dp)
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (!phone && shown != null && heroHeight >= 110.dp) Hero(pid, shown, filmDetails, Modifier.height(heroHeight), full = heroHeight >= 190.dp)
+            if (!phone && shown != null && heroHeight >= 110.dp) Hero(shown, filmDetails, Modifier.height(heroHeight), full = heroHeight >= 190.dp)
             // Two focus groups: this outer one handles leaving the rows (its exit rules would be replaced by the
             // focusRestorer's if both sat on the list); the list inside remembers the poster for coming back.
             val leftOpens = onLeft != null && categories?.isNotEmpty() == true
@@ -626,47 +643,47 @@ private fun HomeRows(
                     .focusRestorer()
                     .focusGroup(),
                 verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)) {
-                if (phone && shown != null) item(key = "hero") { Hero(pid, shown, filmDetails, Modifier.fillMaxWidth(), full = true) }
+                if (phone && shown != null) item(key = "hero") { Hero(shown, filmDetails, Modifier.fillMaxWidth(), full = true) }
                 if (resumeHere.isNotEmpty()) item(key = "resume") {
                     Box(Modifier.homeRow("resume")) {
                         ResumeRow(
-                            pid, resumeHere, if (phone) 200.dp else card * 2.2f, newEpisodes, onResumeHold,
+                            resumeHere, if (phone) 200.dp else card * 2.2f, newEpisodes, onResumeHold,
                             backTo = backTo?.takeIf { it.substringBefore(BACK_SEP) == "resume" }?.substringAfter(BACK_SEP),
                             onOpen = { opened("resume$BACK_SEP$it") }, onRestored = onRestored,
                         )
                     }
                 }
                 if (saved) {
-                    if (savedMovies.isNotEmpty()) item(key = "mylist_movies") { Box(Modifier.homeRow("mylist_movies")) { TitleRow(pid, t("Movies"), "mylist_movies", savedMovies, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
-                    if (savedSeries.isNotEmpty()) item(key = "mylist_series") { Box(Modifier.homeRow("mylist_series")) { TitleRow(pid, t("Series"), "mylist_series", savedSeries, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                    if (savedMovies.isNotEmpty()) item(key = "mylist_movies") { Box(Modifier.homeRow("mylist_movies")) { TitleRow(t("Movies"), "mylist_movies", savedMovies.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                    if (savedSeries.isNotEmpty()) item(key = "mylist_series") { Box(Modifier.homeRow("mylist_series")) { TitleRow(t("Series"), "mylist_series", savedSeries.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                     return@LazyColumn
                 }
-                if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(pid, t("Top 10 today"), "top10", top10, card, newEpisodes, highlight, ranked = true, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(t("Top 10 today"), "top10", top10.distinctBy(::same), card, newEpisodes, highlight, ranked = true, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 because?.let { (name, titles) ->
-                    item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(pid, tf("Because you watched %s", name), "because", titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                    item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(tf("Because you watched %s", name), "because", titles.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 }
                 watchlists.forEach { (tracker, titles) ->
                     val key = watchlistKey(tracker)
                     val name = if (tracker == Tracker.TRAKT) t("Trakt watchlist") else t("Simkl watchlist")
-                    item(key = key) { Box(Modifier.homeRow(key)) { TitleRow(pid, name, key, titles, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                    item(key = key) { Box(Modifier.homeRow(key)) { TitleRow(name, key, titles.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 }
                 if (recent.isNotEmpty()) item(key = "recent") {
                     Box(Modifier.homeRow("recent")) {
-                        TitleRow(pid, t("Recently added"), "recent", recent, card, newEpisodes, highlight, backTo = backTo, onOpen = ::opened, onRestored = onRestored) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
+                        TitleRow(t("Recently added"), "recent", recent.distinctBy(::same), card, newEpisodes, highlight, backTo = backTo, onOpen = ::opened, onRestored = onRestored) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
                     }
                 }
-                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(pid, t("Top rated"), "toprated", topRated, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
-                if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(pid, t("My list"), "mylist", myList, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
-                if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(pid, t("Favorites"), "favorites", favorites, card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(t("Top rated"), "toprated", topRated.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(t("My list"), "mylist", myList.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(t("Favorites"), "favorites", favorites.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 if (categories?.isEmpty() == true) item(key = "empty") { EmptyLibrary(pid, series) }
                 items(categories.orEmpty(), key = { "c:" + it.name }) { c ->
                     // Each group's row asks for its own first posters only when it comes into view.
-                    val titles by remember(pid, series, c.name) { if (series) vod.seriesIn(pid, c.name, 20) else vod.moviesIn(pid, c.name, 20) }
+                    val titles by remember(lists, series, c.name) { if (series) vod.seriesIn(lists, c.name, 20) else vod.moviesIn(lists, c.name, 20) }
                         .collectAsStateWithLifecycle(null)
                     Box(Modifier.homeRow("c:" + c.name)) {
                         when {
                             titles == null -> Box(Modifier.fillMaxWidth().height(card * 1.5f + 100.dp)) // loading: the row's room
-                            titles!!.isNotEmpty() -> TitleRow(pid, c.name ?: t("Other"), c.name ?: "other", titles!!, card, newEpisodes, highlight, id = "c:" + c.name, backTo = backTo, onOpen = ::opened, onRestored = onRestored) {
+                            titles!!.isNotEmpty() -> TitleRow(c.name ?: t("Other"), c.name ?: "other", titles!!.distinctBy(::same), card, newEpisodes, highlight, id = "c:" + c.name, backTo = backTo, onOpen = ::opened, onRestored = onRestored) {
                                 nav.push(Screen.LibraryAll(series = series, category = c.name, all = false))
                             }
                         }
@@ -714,14 +731,14 @@ private fun EmptyLibrary(pid: Long, series: Boolean) {
 
 /** One title large: its name, facts, rating, description (when there is room) and Watch now / More info. */
 @Composable
-private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, modifier: Modifier, full: Boolean) {
+private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, modifier: Modifier, full: Boolean) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val phone = LocalFormFactor.current == FormFactor.PHONE
     fun details() = when (shown) {
-        is MovieEntity -> nav.push(Screen.MovieDetails(pid, shown.streamId))
-        is SeriesEntity -> nav.push(Screen.SeriesDetails(pid, shown.seriesId))
+        is MovieEntity -> nav.push(Screen.MovieDetails(shown.playlistId, shown.streamId))
+        is SeriesEntity -> nav.push(Screen.SeriesDetails(shown.playlistId, shown.seriesId))
         else -> Unit
     }
     fun watch() {
@@ -729,7 +746,7 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
         if (!graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) { details(); return }
         if (shown is SeriesEntity) {
             scope.launch {
-                val playlist = graph.playlists.get(pid) ?: return@launch
+                val playlist = graph.playlists.get(shown.playlistId) ?: return@launch
                 val play = runCatching { graph.library.seriesPlay(playlist, shown) }.getOrNull()
                 if (play != null) nav.push(Screen.VodPlayer(play)) else details()
             }
@@ -737,8 +754,8 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
         }
         val film = shown as? MovieEntity ?: return
         scope.launch {
-            val playlist = graph.playlists.get(pid) ?: return@launch
-            val at = graph.db.vod().progress(pid, LibraryRepository.movieKey(film.streamId))?.takeIf { !it.finished }?.positionMs ?: 0
+            val playlist = graph.playlists.get(film.playlistId) ?: return@launch
+            val at = graph.db.vod().progress(film.playlistId, LibraryRepository.movieKey(film.streamId))?.takeIf { !it.finished }?.positionMs ?: 0
             nav.push(Screen.VodPlayer(graph.library.moviePlay(playlist, film, at)))
         }
     }
@@ -748,7 +765,7 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
         // card cut posters off), the same picture darkened behind for atmosphere.
         Box(modifier.fillMaxWidth().height(300.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).background(Tokens.Surface).testTag("library_hero")) {
             Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "hero card") { item ->
-                val info = shownInfo(item, (item as? MovieEntity)?.let { filmDetails[it.streamId] })
+                val info = shownInfo(item, (item as? MovieEntity)?.let { filmDetails[it.playlistId to it.streamId] })
                 val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
                 val parts = if (item is SeriesEntity) listOfNotNull(info.details.year, info.details.genre) else filmParts(info.details)
                 val rating = info.details.rating
@@ -786,7 +803,7 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
         return
     }
     Column(modifier.fillMaxWidth(0.58f).testTag("library_hero"), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
-        val d = shownInfo(shown, (shown as? MovieEntity)?.let { filmDetails[it.streamId] }).details
+        val d = shownInfo(shown, (shown as? MovieEntity)?.let { filmDetails[it.playlistId to it.streamId] }).details
         when (shown) {
             is MovieEntity -> TitleInfo(shown.name, filmParts(d), d.rating, if (full) d.plot else null, 2, big = true)
             is SeriesEntity -> TitleInfo(shown.name, listOfNotNull(d.year, d.genre), d.rating, if (full) d.plot else null, 2, big = true)
@@ -801,7 +818,7 @@ private fun Hero(pid: Long, shown: Any, filmDetails: Map<Long, XtreamDetails>, m
 /** A row of posters with its name; the last card opens all of them ([showAll], when there are more). */
 @Composable
 private fun TitleRow(
-    pid: Long, name: String, key: String, titles: List<Any>, card: Dp, newEpisodes: List<Long>, onHighlight: (Any) -> Unit, ranked: Boolean = false,
+    name: String, key: String, titles: List<Any>, card: Dp, newEpisodes: Set<Pair<Long, Long>>, onHighlight: (Any) -> Unit, ranked: Boolean = false,
     /** What the focus returns to when coming back: [id] is this row in the list, [backTo] the row and card opened last. */
     id: String = key, backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
     showAll: (() -> Unit)?,
@@ -837,19 +854,19 @@ private fun TitleRow(
             }
         }
         LazyRow(Modifier.roomForFocus().testTag("library_row_$key"), state = rowState, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            itemsIndexed(titles, key = { _, it -> if (it is MovieEntity) "m${it.streamId}" else "s${(it as SeriesEntity).seriesId}" }) { i, item ->
+            itemsIndexed(titles, key = { _, it -> titleId(it) }) { i, item ->
                 val tag = "library_row_${key}_item_$i"
                 when (item) {
                     is MovieEntity -> PosterCard(item.name, item.poster, tag, { if (i == wantAt) there[0] = it; if (it) onHighlight(item) }, width = card, rank = if (ranked) i + 1 else null, focusRequester = back.takeIf { i == wantAt }) {
-                        opened(titleId(item)); nav.push(Screen.MovieDetails(pid, item.streamId))
+                        opened(titleId(item)); nav.push(Screen.MovieDetails(item.playlistId, item.streamId))
                     }
                     is SeriesEntity -> PosterCard(
                         item.name, item.cover, tag, { if (i == wantAt) there[0] = it; if (it) onHighlight(item) },
-                        newTag = item.seriesId.takeIf { it in newEpisodes }?.let { "library_new_$it" }
+                        newTag = item.seriesId.takeIf { (item.playlistId to it) in newEpisodes }?.let { "library_new_$it" }
                             ?: item.seriesId.takeIf { key == "recent" && (item.lastModified ?: 0L) >= System.currentTimeMillis() - 7 * 86_400_000L }?.let { "library_fresh_$it" },
-                        newLabel = if (item.seriesId in newEpisodes) null else t("New"), width = card, rank = if (ranked) i + 1 else null,
+                        newLabel = if ((item.playlistId to item.seriesId) in newEpisodes) null else t("New"), width = card, rank = if (ranked) i + 1 else null,
                         focusRequester = back.takeIf { i == wantAt },
-                    ) { opened(titleId(item)); nav.push(Screen.SeriesDetails(pid, item.seriesId)) }
+                    ) { opened(titleId(item)); nav.push(Screen.SeriesDetails(item.playlistId, item.seriesId)) }
                 }
             }
             if (!phone && showAll != null && titles.size >= 20) item(key = "all") {
@@ -872,7 +889,7 @@ private fun TitleRow(
 /** Continue watching: wide cards with the picture, the title and how much is left, or a series' next episode. Hold OK: [onHold]. */
 @Composable
 internal fun ResumeRow(
-    pid: Long, resume: List<Resume>, cardWidth: Dp, newEpisodes: List<Long>, onHold: (Resume) -> Unit,
+    resume: List<Resume>, cardWidth: Dp, newEpisodes: Set<Pair<Long, Long>>, onHold: (Resume) -> Unit,
     /** The card opened last ([resumeId]), while its page or player is open; [onOpen] says which, [onRestored] that the focus is back. */
     backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
 ) {
@@ -881,13 +898,13 @@ internal fun ResumeRow(
     val scope = rememberCoroutineScope()
     val phone = LocalFormFactor.current == FormFactor.PHONE
     fun open(p: WatchProgressEntity) {
-        if (p.seriesId != null) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(pid, p.seriesId)); return }
+        if (p.seriesId != null) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(p.playlistId, p.seriesId)); return }
         val streamId = p.itemKey.removePrefix("movie:").toLongOrNull() ?: return
         scope.launch {
-            val playlist = graph.playlists.get(pid) ?: return@launch
-            val movie = graph.db.vod().movie(pid, streamId) ?: return@launch
+            val playlist = graph.playlists.get(p.playlistId) ?: return@launch
+            val movie = graph.db.vod().movie(p.playlistId, streamId) ?: return@launch
             // A locked group's film goes by its details, which ask for the PIN; with an age limit every film does.
-            if (!graph.player.unlocked.value && (app.dayiplayer.data.Parental.ageGated(graph.settings.latest) || app.dayiplayer.data.Parental.libraryLocked(graph.settings.latest, pid, false, movie.category))) { onOpen(resumeId(p)); nav.push(Screen.MovieDetails(pid, streamId)); return@launch }
+            if (!graph.player.unlocked.value && (app.dayiplayer.data.Parental.ageGated(graph.settings.latest) || app.dayiplayer.data.Parental.libraryLocked(graph.settings.latest, p.playlistId, false, movie.category))) { onOpen(resumeId(p)); nav.push(Screen.MovieDetails(p.playlistId, streamId)); return@launch }
             onOpen(resumeId(p))
             nav.push(Screen.VodPlayer(graph.library.moviePlay(playlist, movie, p.positionMs)))
         }
@@ -907,14 +924,14 @@ internal fun ResumeRow(
             onRestored()
         }
         LazyRow(Modifier.roomForFocus(), state = rowState, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            itemsIndexed(resume, key = { _, r -> r.progress.itemKey }) { i, r ->
+            itemsIndexed(resume, key = { _, r -> "${r.progress.playlistId}|${r.progress.itemKey}" }) { i, r ->
                 val p = r.progress
                 val next = r.next
                 FocusSurface(
                     onClick = {
                         val series = p.seriesId
                         if (next == null) open(p)
-                        else if (series != null && !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(pid, series)) }
+                        else if (series != null && !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(p.playlistId, series)) }
                         else { onOpen(resumeId(p)); nav.push(Screen.VodPlayer(next)) }
                     },
                     modifier = Modifier.width(cardWidth).then(if (i == wantAt) Modifier.focusRequester(back).onFocusChanged { there[0] = it.hasFocus } else Modifier).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
@@ -924,7 +941,7 @@ internal fun ResumeRow(
                     Column {
                         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Tokens.Raised)) {
                             RemoteImage(next?.poster ?: p.poster, Modifier.fillMaxSize())
-                            if (p.seriesId != null && p.seriesId in newEpisodes) NewEpisodesTag("library_resume_new_${p.seriesId}", Modifier.align(Alignment.TopStart))
+                            if (p.seriesId != null && (p.playlistId to p.seriesId) in newEpisodes) NewEpisodesTag("library_resume_new_${p.seriesId}", Modifier.align(Alignment.TopStart))
                         }
                         // Finished, next episode not known (provider didn't answer): the card opens the series.
                         if (next == null && !p.finished) ProgressLine((p.positionMs.toFloat() / p.durationMs.coerceAtLeast(1)).coerceIn(0f, 1f))
@@ -944,9 +961,9 @@ internal fun ResumeRow(
 }
 
 /** A Continue watching card: a series' stays the same from one episode to the next. */
-internal fun resumeId(p: WatchProgressEntity) = p.seriesId?.let { "s$it" } ?: p.itemKey
+internal fun resumeId(p: WatchProgressEntity) = "${p.playlistId}:" + (p.seriesId?.let { "s$it" } ?: p.itemKey)
 
 /** Between a row's id and the card in it, in where the focus goes back to. */
 private const val BACK_SEP = '\u001F'
 
-private fun titleId(item: Any) = if (item is MovieEntity) "m${item.streamId}" else "s${(item as SeriesEntity).seriesId}"
+private fun titleId(item: Any) = if (item is MovieEntity) "m${item.playlistId}:${item.streamId}" else "s${(item as SeriesEntity).playlistId}:${item.seriesId}"

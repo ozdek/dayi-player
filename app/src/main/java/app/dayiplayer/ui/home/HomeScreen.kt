@@ -72,6 +72,8 @@ import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.guide.UpcomingChoices
 import app.dayiplayer.ui.library.PosterCard
 import app.dayiplayer.ui.library.ResumeRow
+import app.dayiplayer.ui.library.rememberCopyKeys
+import app.dayiplayer.ui.library.rememberLibraryLists
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
@@ -80,7 +82,6 @@ import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -89,7 +90,7 @@ import kotlinx.coroutines.launch
 private const val FILM = "resume:"
 
 /** The newest films and series of the films' playlist [pid]; empty without one. */
-private class NewTitles(val pid: Long?, val films: List<MovieEntity>, val series: List<SeriesEntity>)
+private class NewTitles(val films: List<MovieEntity>, val series: List<SeriesEntity>)
 
 /** What the page showed last: opened again it is there at once, and brought up to date. Not with profiles on (as Sports and Radar). */
 private object LastHome {
@@ -116,15 +117,21 @@ fun HomeScreen() {
     val kids = kidsKnown != false // until it is known, no films
     var home by remember { mutableStateOf(LastHome.of?.takeIf { it.first == graph.settings.latest.activePlaylistId && !graph.settings.latest.profiles }?.second) }
     var sports by remember { mutableStateOf<List<ProgrammeHit>>(emptyList()) }
-    val libraryPid by remember(pid) { graph.library.libraryPlaylist(pid) }.collectAsStateWithLifecycle(null)
-    val films by remember(pid) { graph.library.libraryPlaylist(pid).flatMapLatest { it?.let { id -> graph.library.continueWatching(id) } ?: flowOf(emptyList()) } }
-        .collectAsStateWithLifecycle(emptyList())
-    val fresh by remember(pid) {
-        graph.library.libraryPlaylist(pid).flatMapLatest { id ->
-            if (id == null) flowOf(NewTitles(null, emptyList(), emptyList()))
-            else combine(graph.db.vod().recentMovies(id, 20), graph.db.vod().recentSeries(id, 20)) { f, s -> NewTitles(id, f, s) }
+    // The playlists Movies & Series show; null while looking.
+    val lists = rememberLibraryLists(settings)
+    val filmLists = lists.orEmpty()
+    val films by remember(filmLists) { if (filmLists.isEmpty()) flowOf(emptyList()) else graph.library.continueWatching(filmLists) }.collectAsStateWithLifecycle(emptyList())
+    val fresh by remember(lists) {
+        val ids = lists
+        when {
+            ids == null -> flowOf(null)
+            ids.isEmpty() -> flowOf(NewTitles(emptyList(), emptyList()))
+            // Twice as many as shown: copies of a title count as one.
+            else -> combine(graph.db.vod().recentMovies(ids, 40), graph.db.vod().recentSeries(ids, 40), ::NewTitles)
         }
     }.collectAsStateWithLifecycle(null)
+    // With "Merge copies", a title in two qualities or two playlists is one card.
+    val copies = rememberCopyKeys(settings)
     val now = rememberNow()
     var accounts by rememberSaveable { mutableStateOf(false) }
     val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
@@ -157,11 +164,14 @@ fun HomeScreen() {
     val first = remember { FocusRequester() }
     var focusedTag by rememberSaveable { mutableStateOf<String?>(null) }
     val shown = home
-    val showFilms = !kids && films.isNotEmpty() && libraryPid != null
+    val showFilms = !kids && films.isNotEmpty() && filmLists.isNotEmpty()
     val library = !kids && settings.menu.library
-    val newOf = fresh?.takeIf { library }?.pid
-    val newFilms = if (newOf == null) emptyList() else fresh?.films.orEmpty()
-    val newSeries = if (newOf == null) emptyList() else fresh?.series.orEmpty()
+    val newFilms = remember(fresh, copies, library) {
+        if (!library) emptyList() else fresh?.films.orEmpty().distinctBy { copies.of(false, it.playlistId, it.streamId) }.take(20)
+    }
+    val newSeries = remember(fresh, copies, library) {
+        if (!library) emptyList() else fresh?.series.orEmpty().distinctBy { copies.of(true, it.playlistId, it.seriesId) }.take(20)
+    }
     val banner = remember(newFilms, newSeries) { HomeFeed.banner<Any>(newFilms, newSeries) }
     // The page's parts load one by one: the focus waits for the banner's titles, which take it first.
     val ready = shown != null && kidsKnown != null && (!library || fresh != null)
@@ -219,7 +229,7 @@ fun HomeScreen() {
                         onSettings = { nav.push(Screen.Settings) }, onSearch = { nav.push(Screen.Search) }, onAccounts = { accounts = true },
                         button = { held(it).testTag(it) },
                     )
-                    if (newOf != null && banner.isNotEmpty()) HomeHero(newOf, banner, phone, play = held("hero_play"), info = held("hero_info"))
+                    if (banner.isNotEmpty()) HomeHero(banner, phone, play = held("hero_play"), info = held("hero_info"))
                 }
             }
             if (empty) item(key = "empty") {
@@ -228,18 +238,17 @@ fun HomeScreen() {
                     ActionButton(t("Back"), { nav.back() }, Modifier.focusRequester(first))
                 }
             }
-            val filmsOf = libraryPid
-            if (showFilms && filmsOf != null) item(key = "films") {
-                val newEpisodes by remember(filmsOf) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmsOf) }.collectAsStateWithLifecycle(emptyList())
+            if (showFilms) item(key = "films") {
+                val newEpisodes by remember(filmLists) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmLists) }.collectAsStateWithLifecycle(emptySet())
                 ResumeRow(
-                    filmsOf, films, card, newEpisodes,
+                    films, card, newEpisodes,
                     backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
                     onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
                     onHold = onHold@{ r ->
                         val p = r.progress
                         val series = p.seriesId
                         focusedTag = FILM + app.dayiplayer.ui.library.resumeId(p)
-                        nav.push(if (series != null) Screen.SeriesDetails(filmsOf, series) else Screen.MovieDetails(filmsOf, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
+                        nav.push(if (series != null) Screen.SeriesDetails(p.playlistId, series) else Screen.MovieDetails(p.playlistId, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
                     },
                 )
             }
@@ -260,30 +269,30 @@ fun HomeScreen() {
             }
             if (favorites.cells.isNotEmpty()) channelRow(favorites)
             val poster = if (phone) 108.dp else 136.dp
-            if (newOf != null && newFilms.isNotEmpty()) item(key = "new_films") {
+            if (newFilms.isNotEmpty()) item(key = "new_films") {
                 Column(Modifier.testTag("home_new_films"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     RowTitle(t("Newly added films"))
                     LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        itemsIndexed(newFilms, key = { _, m -> m.streamId }) { i, m ->
+                        itemsIndexed(newFilms, key = { _, m -> "${m.playlistId}:${m.streamId}" }) { i, m ->
                             val tag = "home_new_films_$i"
                             PosterCard(
                                 m.name, m.poster, tag, { if (it) focusedTag = tag }, width = poster,
                                 focusRequester = first.takeIf { tag == target }, caption = added(m.addedAt, now),
-                            ) { nav.push(Screen.MovieDetails(newOf, m.streamId)) }
+                            ) { nav.push(Screen.MovieDetails(m.playlistId, m.streamId)) }
                         }
                     }
                 }
             }
-            if (newOf != null && newSeries.isNotEmpty()) item(key = "new_series") {
+            if (newSeries.isNotEmpty()) item(key = "new_series") {
                 Column(Modifier.testTag("home_new_series"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     RowTitle(t("Newly added series"))
                     LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        itemsIndexed(newSeries, key = { _, s -> s.seriesId }) { i, s ->
+                        itemsIndexed(newSeries, key = { _, s -> "${s.playlistId}:${s.seriesId}" }) { i, s ->
                             val tag = "home_new_series_$i"
                             PosterCard(
                                 s.name, s.cover, tag, { if (it) focusedTag = tag }, width = poster,
                                 focusRequester = first.takeIf { tag == target }, caption = added(s.lastModified, now),
-                            ) { nav.push(Screen.SeriesDetails(newOf, s.seriesId)) }
+                            ) { nav.push(Screen.SeriesDetails(s.playlistId, s.seriesId)) }
                         }
                     }
                 }

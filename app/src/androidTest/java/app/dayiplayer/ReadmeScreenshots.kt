@@ -86,7 +86,7 @@ class ReadmeScreenshots {
         runBlocking {
             val id = graph.playlists.addM3uUrl("My IPTV", fixtures.url("/list.m3u"), null, null)
             graph.playlists.sync(id).first { it is SyncProgress.Done || it is SyncProgress.Failed }
-            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = false, libraryTogether = true) }
+            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = false, library = it.library.copy(together = true)) }
         }
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(15_000) { rule.onAllNodesWithTagExists("guide_screen") }
@@ -158,7 +158,7 @@ class ReadmeScreenshots {
         assumeTrue(InstrumentationRegistry.getArguments().getString("screenshots") == "true")
         assumeTrue(InstrumentationRegistry.getArguments().getString("phone") != "true")
         xtreamLibrary()
-        runBlocking { graph.settings.update { it.copy(libraryTogether = true) } } // one page with Movies and Series tabs
+        runBlocking { graph.settings.update { it.copy(library = it.library.copy(together = true)) } } // one page with Movies and Series tabs
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(15_000) { graph.player.engine.state.value.isPlaying }
         rule.waitForIdle()

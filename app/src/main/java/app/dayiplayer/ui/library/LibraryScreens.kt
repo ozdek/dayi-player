@@ -90,16 +90,17 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     val nav = LocalNavigator.current
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
-    val shownPid by remember(settings.activePlaylistId) { graph.library.libraryPlaylist(settings.activePlaylistId) }.collectAsStateWithLifecycle(-1L)
-    // -1: not looked up yet; null: no playlist has films, so the one in use (its tabs say they're empty, and why).
-    val pid = (if (shownPid == -1L) return else shownPid) ?: settings.activePlaylistId ?: return
+    val looked = rememberLibraryLists(settings) ?: return
+    // None has films: the one in use (its tabs say they're empty, and why).
+    val lists = looked.ifEmpty { listOfNotNull(settings.activePlaylistId) }
+    if (lists.isEmpty()) return
     var chosen by rememberSaveable { mutableStateOf(category) }
     var everything by rememberSaveable { mutableStateOf(all) }
     var sort by rememberSaveable { mutableStateOf(if (newestFirst) VodSort.NEWEST else VodSort.PROVIDER) }
     var genre by rememberSaveable { mutableStateOf(onlyGenre) }
-    val categories by remember(pid, series) { if (series) graph.db.vod().seriesCategories(pid) else graph.db.vod().movieCategories(pid) }
+    val categories by remember(lists, series) { if (series) graph.db.vod().seriesCategories(lists) else graph.db.vod().movieCategories(lists) }
         .collectAsStateWithLifecycle(emptyList())
-    val genres = libraryGenres(pid, series)
+    val genres = libraryGenres(lists, series)
     val sortNames = listOf(t("As listed"), t("Newest"), t("A–Z"), t("Rating"))
     val first = remember { FocusRequester() }
     // The poster opened from here: coming back from its page, the focus returns to it (not to the first chip).
@@ -150,7 +151,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                             everything = true; chosen = null; genre = null; if (sort == VodSort.NEWEST) sort = VodSort.PROVIDER
                         }
                     }
-                    item(key = "manage") { Chip(t("Manage groups"), false, "library_manage_groups") { nav.push(Screen.ManageLibraryGroups(pid, series)) } }
+                    if (lists.size == 1) item(key = "manage") { Chip(t("Manage groups"), false, "library_manage_groups") { nav.push(Screen.ManageLibraryGroups(lists[0], series)) } }
                     item(key = "recent") { Chip(t("Recently added"), everything && sort == VodSort.NEWEST, "library_cat_recent") { everything = true; chosen = null; sort = VodSort.NEWEST } }
                     items(categories, key = { "c:" + it.name }) { c ->
                         Chip("${c.name ?: t("Other")}  ${c.count}", !everything && chosen == c.name, "library_cat_${c.name}") { everything = false; chosen = c.name }
@@ -166,12 +167,12 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                     items(genres, key = { "g:$it" }) { g -> Chip(g, genre == g, "library_genre_$g") { genre = if (genre == g) null else g } }
                 }
             }
-            LibraryGrid(pid, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
+            LibraryGrid(lists, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
                 enter = enter, onEntered = { enter = false }, onLeft = if (touch) null else ({ openDrawer(it) }))
         }
     }
     if (drawer) LibraryDrawer(
-        pid, series, menu = !phone, shown = chosen, showsGroup = !everything,
+        lists, series, menu = !phone, shown = chosen, showsGroup = !everything,
         onPick = { category, all ->
             leftFrom = null; enter = !touch
             everything = all; chosen = category
@@ -183,11 +184,11 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     }
 }
 
-/** The film or series genres of a playlist, most common first ("Drama, Crime" counts for both). */
+/** The film or series genres of these playlists, most common first ("Drama, Crime" counts for both). */
 @Composable
-internal fun libraryGenres(pid: Long, series: Boolean): List<String> {
+internal fun libraryGenres(lists: List<Long>, series: Boolean): List<String> {
     val graph = LocalGraph.current
-    val values by remember(pid, series) { if (series) graph.db.vod().seriesGenreValues(pid) else graph.db.vod().movieGenreValues(pid) }.collectAsStateWithLifecycle(emptyList())
+    val values by remember(lists, series) { if (series) graph.db.vod().seriesGenreValues(lists) else graph.db.vod().movieGenreValues(lists) }.collectAsStateWithLifecycle(emptyList())
     return remember(values) {
         values.flatMap { it.split(',', '/', '|') }.map { it.trim() }.filter { it.isNotEmpty() }
             .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(20).map { it.key }
@@ -197,7 +198,7 @@ internal fun libraryGenres(pid: Long, series: Boolean): List<String> {
 /** Posters of films or series (a group, all, a search), paged; on the TV with the highlighted title's details beside them. */
 @Composable
 internal fun LibraryGrid(
-    pid: Long, series: Boolean, all: Boolean, category: String?, search: String, sort: Int, genre: String? = null, modifier: Modifier = Modifier,
+    lists: List<Long>, series: Boolean, all: Boolean, category: String?, search: String, sort: Int, genre: String? = null, modifier: Modifier = Modifier,
     /** The poster ("m<id>" / "s<id>") opened last: [backTo] is it while its page is open, and the focus goes back to it ([onRestored] once it has). */
     backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
     onSearching: (Boolean) -> Unit = {},
@@ -210,35 +211,36 @@ internal fun LibraryGrid(
     val nav = LocalNavigator.current
     val tv = LocalFormFactor.current == FormFactor.TV
     val phone = LocalFormFactor.current == FormFactor.PHONE
-    val movies = remember(pid, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().movies(pid, all, category, SearchText.glob(search), sort, genre) }.flow }.collectAsLazyPagingItems()
-    val shows = remember(pid, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { graph.db.vod().series(pid, all, category, SearchText.glob(search), sort, genre) }.flow }.collectAsLazyPagingItems()
-    val newEpisodes by remember(pid) { newEpisodesOf(graph, pid) }.collectAsStateWithLifecycle(emptyList())
+    val merge = graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest).value.library.mergeCopies
+    val movies = remember(lists, merge, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); val glob = SearchText.glob(search); if (merge) vod.moviesMerged(lists, all, category, glob, sort, genre) else vod.movies(lists, all, category, glob, sort, genre) }.flow }.collectAsLazyPagingItems()
+    val shows = remember(lists, merge, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); val glob = SearchText.glob(search); if (merge) vod.seriesMerged(lists, all, category, glob, sort, genre) else vod.series(lists, all, category, glob, sort, genre) }.flow }.collectAsLazyPagingItems()
+    val newEpisodes by remember(lists) { newEpisodesOf(graph, lists) }.collectAsStateWithLifecycle(emptySet())
     // The highlighted poster (a film or a series) and the films' details, fetched once each.
     var highlighted by remember { mutableStateOf<Any?>(null) }
-    val filmDetails = remember(pid) { mutableStateMapOf<Long, XtreamDetails>() }
-    val highlightedFilm = (highlighted as? MovieEntity)?.streamId
+    val filmDetails = remember(lists) { mutableStateMapOf<Pair<Long, Long>, XtreamDetails>() }
+    val highlightedFilm = (highlighted as? MovieEntity)?.let { it.playlistId to it.streamId }
     LaunchedEffect(highlightedFilm) {
         val id = highlightedFilm ?: return@LaunchedEffect
         if (!tv || id in filmDetails) return@LaunchedEffect
         delay(300) // only the title the viewer stops on, not each one passed
-        val playlist = graph.playlists.get(pid) ?: return@LaunchedEffect
-        filmDetails[id] = graph.library.movieDetails(playlist, id)
+        val playlist = graph.playlists.get(id.first) ?: return@LaunchedEffect
+        filmDetails[id] = graph.library.movieDetails(playlist, id.second)
     }
     val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
     // The poster that has the focus, by its key.
-    fun highlightedKey() = (highlighted as? MovieEntity)?.let { "m${it.streamId}" } ?: (highlighted as? app.dayiplayer.data.db.SeriesEntity)?.let { "s${it.seriesId}" }
+    fun highlightedKey() = (highlighted as? MovieEntity)?.let { "m${it.playlistId}:${it.streamId}" } ?: (highlighted as? app.dayiplayer.data.db.SeriesEntity)?.let { "s${it.playlistId}:${it.seriesId}" }
     val back = remember { FocusRequester() }
     val loaded = if (series) shows.itemSnapshotList.items.size else movies.itemSnapshotList.items.size
     LaunchedEffect(backTo, if (series) shows.itemCount else movies.itemCount, loaded) {
         val want = backTo ?: return@LaunchedEffect
-        val at = if (series) shows.itemSnapshotList.indexOfFirst { it != null && "s${it.seriesId}" == want }
-        else movies.itemSnapshotList.indexOfFirst { it != null && "m${it.streamId}" == want }
+        val at = if (series) shows.itemSnapshotList.indexOfFirst { it != null && "s${it.playlistId}:${it.seriesId}" == want }
+        else movies.itemSnapshotList.indexOfFirst { it != null && "m${it.playlistId}:${it.streamId}" == want }
         if (at < 0) return@LaunchedEffect // not loaded (yet)
         if (gridState.layoutInfo.visibleItemsInfo.none { it.index == at }) gridState.scrollToItem(at)
         app.dayiplayer.ui.focusUntilHeld(back) { highlightedKey() == want }
         onRestored()
     }
-    LaunchedEffect(enter, pid, all, category, genre, loaded > 0) {
+    LaunchedEffect(enter, lists, all, category, genre, loaded > 0) {
         if (!enter || loaded == 0) return@LaunchedEffect
         gridState.scrollToItem(0)
         app.dayiplayer.ui.focusUntilHeld(back) { highlightedKey() != null }
@@ -277,25 +279,25 @@ internal fun LibraryGrid(
                 contentPadding = ListFocusRoom,
             ) {
                 if (series) {
-                    items(shows.itemCount, key = shows.itemKey { "s${it.seriesId}" }) { i ->
+                    items(shows.itemCount, key = shows.itemKey { "s${it.playlistId}:${it.seriesId}" }) { i ->
                         val s = shows[i]
-                        val wanted = s != null && (backTo == "s${s.seriesId}" || (enter && i == 0))
-                        PosterCard(s?.name.orEmpty(), s?.cover, "library_item_$i", focusOn(s), newTag = s?.seriesId?.takeIf { it in newEpisodes }?.let { "library_new_$it" },
+                        val wanted = s != null && (backTo == "s${s.playlistId}:${s.seriesId}" || (enter && i == 0))
+                        PosterCard(s?.name.orEmpty(), s?.cover, "library_item_$i", focusOn(s), newTag = s?.takeIf { (it.playlistId to it.seriesId) in newEpisodes }?.let { "library_new_${it.seriesId}" },
                             focusRequester = back.takeIf { wanted }) {
-                            s?.let { onOpen("s${it.seriesId}"); nav.push(Screen.SeriesDetails(pid, it.seriesId)) }
+                            s?.let { onOpen("s${it.playlistId}:${it.seriesId}"); nav.push(Screen.SeriesDetails(it.playlistId, it.seriesId)) }
                         }
                     }
                 } else {
-                    items(movies.itemCount, key = movies.itemKey { "m${it.streamId}" }) { i ->
+                    items(movies.itemCount, key = movies.itemKey { "m${it.playlistId}:${it.streamId}" }) { i ->
                         val m = movies[i]
-                        val wanted = m != null && (backTo == "m${m.streamId}" || (enter && i == 0))
+                        val wanted = m != null && (backTo == "m${m.playlistId}:${m.streamId}" || (enter && i == 0))
                         PosterCard(m?.name.orEmpty(), m?.poster, "library_item_$i", focusOn(m), focusRequester = back.takeIf { wanted }) {
-                            m?.let { onOpen("m${it.streamId}"); nav.push(Screen.MovieDetails(pid, it.streamId)) }
+                            m?.let { onOpen("m${it.playlistId}:${it.streamId}"); nav.push(Screen.MovieDetails(it.playlistId, it.streamId)) }
                         }
                     }
                 }
             }
-            if (tv) InfoPanel(highlighted, (highlighted as? MovieEntity)?.let { filmDetails[it.streamId] })
+            if (tv) InfoPanel(highlighted, (highlighted as? MovieEntity)?.let { filmDetails[it.playlistId to it.streamId] })
         }
     }
 }
@@ -374,8 +376,12 @@ internal fun Chip(label: String, selected: Boolean, tag: String, modifier: Modif
  * Series with episodes added since the viewer last watched or opened them (the provider's dates), and followed series
  * ("Notify me") whose daily check found new ones.
  */
-internal fun newEpisodesOf(graph: app.dayiplayer.AppGraph, pid: Long): kotlinx.coroutines.flow.Flow<List<Long>> =
-    kotlinx.coroutines.flow.combine(graph.db.vod().seriesWithNewEpisodes(pid), app.dayiplayer.data.Follows.newSeries(graph.settings, pid)) { a, b -> (a + b).distinct() }
+internal fun newEpisodesOf(graph: app.dayiplayer.AppGraph, lists: List<Long>): kotlinx.coroutines.flow.Flow<Set<Pair<Long, Long>>> =
+    kotlinx.coroutines.flow.combine(
+        lists.map { pid ->
+            kotlinx.coroutines.flow.combine(graph.db.vod().seriesWithNewEpisodes(pid), app.dayiplayer.data.Follows.newSeries(graph.settings, pid)) { a, b -> (a + b).map { pid to it } }
+        },
+    ) { all -> all.flatMapTo(HashSet()) { it } }
 
 /** The "New episodes" mark on a series' picture ([label]: another text in its place). */
 @Composable

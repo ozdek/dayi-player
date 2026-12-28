@@ -64,25 +64,27 @@ import kotlinx.coroutines.launch
 private const val TURN_MS = 8_000L
 
 /**
- * The banner of the home page: the newest films and series of playlist [pid], one at a time, with Watch now and More info.
+ * The banner of the home page: the newest films and series, one at a time, with Watch now and More info.
  * The buttons stay where they are while the titles change, so the remote's focus stays on them.
  */
 @Composable
-internal fun HomeHero(pid: Long, titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier) {
+internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
     var at by rememberSaveable { mutableIntStateOf(0) }
     val shown = titles[at.mod(titles.size)]
-    val details = remember(pid) { mutableStateMapOf<Long, XtreamDetails>() }
+    // The film or series shown is in this playlist.
+    val pid = when (shown) { is MovieEntity -> shown.playlistId; is SeriesEntity -> shown.playlistId; else -> 0L }
+    val details = remember { mutableStateMapOf<Pair<Long, Long>, XtreamDetails>() }
 
     // A film's list entry has no description: asked once, for the film that stayed a moment.
     LaunchedEffect(shown) {
         val film = shown as? MovieEntity ?: return@LaunchedEffect
-        if (film.streamId in details) return@LaunchedEffect
+        if (pid to film.streamId in details) return@LaunchedEffect
         delay(300)
         val playlist = graph.playlists.get(pid) ?: return@LaunchedEffect
-        runCatching { graph.library.movieDetails(playlist, film.streamId) }.getOrNull()?.let { details[film.streamId] = it }
+        runCatching { graph.library.movieDetails(playlist, film.streamId) }.getOrNull()?.let { details[pid to film.streamId] = it }
     }
     LaunchedEffect(titles.size, at) {
         if (titles.size > 1 && ThemeState.animations) { delay(TURN_MS); at = (at + 1).mod(titles.size) }
@@ -117,7 +119,7 @@ internal fun HomeHero(pid: Long, titles: List<Any>, phone: Boolean, play: Modifi
     val shape = Tokens.corners(RoundedCornerShape(24.dp))
     Box(Modifier.fillMaxWidth().height(if (phone) 320.dp else 300.dp).clip(shape).background(Tokens.Surface).testTag("home_hero")) {
         Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "home banner") { item ->
-            val known = shownInfo(item, (item as? MovieEntity)?.let { details[it.streamId] })
+            val known = shownInfo(item, (item as? MovieEntity)?.let { details[it.playlistId to it.streamId] })
             val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
             val series = item is SeriesEntity
             val parts = if (series) listOfNotNull(known.details.year, known.details.genre) else filmParts(known.details)

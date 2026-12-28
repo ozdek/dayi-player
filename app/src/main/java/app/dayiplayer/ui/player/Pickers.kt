@@ -88,9 +88,13 @@ fun ChoiceDialog(
     onDismiss: (() -> Unit)? = null,
     /** The row focused when none is ticked (multi-view: the first channel, past its layout rows). */
     initial: Int = 0,
+    /** Several can be ticked: ticking one leaves the focus where it is. */
+    keepFocus: Boolean = false,
 ) {
     val first = remember { FocusRequester() }
-    val start = choices.indexOfFirst { it.selected }.takeIf { it >= 0 } ?: initial.coerceIn(0, (choices.size - 1).coerceAtLeast(0))
+    val ticked = choices.indexOfFirst { it.selected }.takeIf { it >= 0 } ?: initial.coerceIn(0, (choices.size - 1).coerceAtLeast(0))
+    val opened = remember(choices.size) { ticked }
+    val start = if (keepFocus) opened else ticked
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     // Focus once the choices are there (multi-view's channels load after the list opens, GitHub #38; an "Empty" row
     // can be there before them), with the ticked row scrolled into the list first: a row far down isn't composed.
