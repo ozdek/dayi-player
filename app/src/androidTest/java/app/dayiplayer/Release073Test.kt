@@ -219,7 +219,7 @@ class Release073Test {
         rule.waitForIdle()
         Remote.hold(KeyEvent.KEYCODE_DPAD_LEFT)
         rule.waitUntil(3_000) { runCatching { rule.onNodeWithTag("group_playlist_$second").assertIsFocused() }.isSuccess }
-        assertFalse("a hold isn't the short Left (side menu)", rule.onAllNodesWithTagExists("rail_settings") && runCatching { rule.onNodeWithTag("rail_settings").assertIsFocused() }.isSuccess)
+        assertFalse("a hold doesn't go to the top bar", app.dayiplayer.ui.TopBarState.focused)
     }
 
     /** Reddit (Mi Box user): Favorites from all playlists lists every enabled playlist's favourites and plays them. */

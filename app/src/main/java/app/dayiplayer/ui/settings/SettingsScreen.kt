@@ -28,13 +28,13 @@ fun SettingsOrderScreen() {
     )
 }
 
-/** Settings → Menus and groups → "Order of the home screen menu": TV, Sports, Radio… in the side menu of the main screen. */
+/** Settings → Menus and groups → "Order of the top bar": Guide, Sports, Radio… in the top bar. */
 @Composable
 fun RailOrderScreen() {
     val graph = LocalGraph.current
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     OrderScreen(
-        t("Order of the home screen menu"), "rail_order", app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder, settings.libraryTogether).map { it.first to it.second },
+        t("Order of the top bar"), "rail_order", app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder, settings.libraryTogether).map { it.first to it.second },
         onSave = { order -> graph.settings.update { it.copy(railOrder = order) } },
     )
 }

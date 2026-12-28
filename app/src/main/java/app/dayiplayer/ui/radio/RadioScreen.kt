@@ -91,7 +91,7 @@ fun RadioScreen() {
     val fullButton = remember { androidx.compose.ui.focus.FocusRequester() }
     // Full-screen Scenery: up/down step through the scenes like Next/Previous.
     val steps = remember { kotlinx.coroutines.flow.MutableSharedFlow<Boolean>(extraBufferCapacity = 1) }
-    BackHandler { if (full) full = false else nav.back() }
+    BackHandler(enabled = full || !app.dayiplayer.ui.TopBarState.present) { if (full) full = false else nav.back() }
     androidx.compose.runtime.DisposableEffect(full) {
         app.dayiplayer.ui.phone.radioFullScreen = full
         onDispose { app.dayiplayer.ui.phone.radioFullScreen = false }

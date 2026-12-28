@@ -41,11 +41,14 @@ import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.TopBarFrame
+import app.dayiplayer.ui.TopBarState
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -123,11 +126,20 @@ class HomePageScreenTest {
             val s by graph.settings.settings.collectAsStateWithLifecycle(start)
             DayiPlayerTheme(s) {
                 CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
-                    Box(Modifier.fillMaxSize().pageBackground({ null })) { HomeScreen() }
+                    Box(Modifier.fillMaxSize().pageBackground({ null })) {
+                        if (device == FormFactor.PHONE) HomeScreen() else TopBarFrame(upright = false, video = false) { HomeScreen() }
+                    }
                 }
             }
         }
         rule.waitForIdle()
+    }
+
+    @After
+    fun reset() {
+        TopBarState.holding = false
+        TopBarState.asked = false
+        TopBarState.focused = false
     }
 
     private fun press(key: Key, times: Int = 1) = repeat(times) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
@@ -178,36 +190,24 @@ class HomePageScreenTest {
     }
 
     @Test
-    fun theTvPageHasItsMenuAtTheTopAndBackBringsTheSideOne() {
+    fun theTvPageHasItsBarAtTheTopAndBackGoesToIt() {
         show(FormFactor.TV)
         waitFor { focused("tab_home") && exists("home_hero") }
         // The sections that are on; Search and Settings are the buttons beside them.
         assertTrue(exists("tab_live") && exists("tab_guide"))
         assertTrue(!exists("tab_settings") && !exists("tab_search"))
         shot("tv-menu")
-        // Left of its first entry: the side menu, as on the rows.
-        press(Key.DirectionLeft)
-        waitFor { focused("rail_home") }
-        press(Key.DirectionRight)
-        waitFor { !exists("guide_rail") && focused("tab_home") }
-        // Back anywhere on the page: the side menu too; Right closes it, back where you were.
         press(Key.DirectionDown)
         waitFor { focused("hero_play") }
         back()
-        waitFor { focused("rail_home") }
-        press(Key.DirectionRight)
-        waitFor { !exists("guide_rail") && focused("hero_play") }
-        press(Key.DirectionUp)
-        repeat(12) { if (!focused("tab_home")) press(Key.DirectionLeft) }
+        waitFor { focused("tab_home") }
         repeat(3) { if (!focused("tab_guide")) press(Key.DirectionRight) }
         press(Key.DirectionCenter)
-        // Pushed on top of the home page, so Back comes back to it.
         rule.waitUntil(10_000) { nav.current == Screen.Guide }
-        assertTrue(nav.entries.contains(Screen.Home))
     }
 
     @Test
-    fun backInTheSideMenuAsksToExit() {
+    fun backOnTheBarAsksToExit() {
         // Behind the page's own handlers: what a Back that leaves reaches.
         var left = false
         rule.runOnUiThread {
@@ -217,16 +217,17 @@ class HomePageScreenTest {
         }
         show(FormFactor.TV)
         waitFor { focused("tab_home") && exists("home_hero") }
-        back()
-        waitFor { focused("rail_home") }
-        // The second Back asks; Back again stays on the page.
+        // On the home page's entry Back asks; Back again stays on the page.
         back()
         waitFor { exists("home_exit") }
         back()
-        waitFor { !exists("home_exit") && !exists("guide_rail") && focused("tab_home") }
-        // From the menu Left opened too, and the question's yes closes the app.
-        press(Key.DirectionLeft)
-        waitFor { focused("rail_home") }
+        waitFor { !exists("home_exit") && focused("tab_home") }
+        // From the page, the first Back goes to the bar, the next one asks, and its yes closes the app.
+        press(Key.DirectionDown)
+        waitFor { focused("hero_play") }
+        back()
+        waitFor { focused("tab_home") }
+        assertTrue(!exists("home_exit"))
         back()
         waitFor { exists("home_exit") && focused("choice_Exit Dayı Player") }
         assertTrue(!left && !rule.activity.isFinishing)
@@ -241,36 +242,7 @@ class HomePageScreenTest {
     }
 
     @Test
-    fun leftPastTheFirstEntryOpensTheSideMenu() {
-        showAtBanner()
-        press(Key.DirectionLeft)
-        waitFor { focused("rail_home") }
-        shot("tv-side")
-        press(Key.DirectionRight)
-        waitFor { !exists("guide_rail") && focused("hero_play") }
-        // From a row's first card too, not from its second.
-        press(Key.DirectionDown)
-        press(Key.DirectionRight)
-        press(Key.DirectionLeft)
-        assertTrue(!exists("guide_rail"))
-        press(Key.DirectionLeft)
-        waitFor { exists("guide_rail") }
-    }
-
-    @Test
-    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
-    fun aSwipeOpensTheSideMenuOnAPhone() {
-        show(FormFactor.PHONE)
-        waitFor { exists("home_hero") && rule.onAllNodesWithText("A Quiet Orchard").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText("A Quiet Orchard").performTouchInput { swipeRight() }
-        waitFor { exists("guide_rail") }
-        shot("phone-side")
-        rule.onNodeWithTag("home_menu_beside").performTouchInput { swipeLeft(startX = right - 5f, endX = left) }
-        waitFor { !exists("guide_rail") }
-    }
-
-    @Test
-    fun aRemoteTurnsTheBannerAndLeftOfTheFirstTitleIsTheMenu() {
+    fun aRemoteTurnsTheBanner() {
         showAtBanner()
         waitFor { exists("hero_dot_on_0") }
         // Right past the last button turns it on, the focus staying put.
@@ -285,9 +257,8 @@ class HomePageScreenTest {
         waitFor { focused("hero_play") && exists("hero_dot_on_1") }
         press(Key.DirectionLeft)
         waitFor { exists("hero_dot_on_0") }
-        assertTrue(!exists("guide_rail"))
         press(Key.DirectionLeft)
-        waitFor { focused("rail_home") }
+        assertTrue(focused("hero_play"))
     }
 
     @Test
@@ -300,9 +271,6 @@ class HomePageScreenTest {
         shot("phone-paged")
         rule.onNodeWithTag("home_hero").performTouchInput { swipeRight() }
         waitFor { exists("hero_dot_on_0") }
-        assertTrue(!exists("guide_rail"))
-        rule.onNodeWithTag("home_hero").performTouchInput { swipeRight() }
-        waitFor { exists("guide_rail") }
     }
 
     @Test
@@ -314,7 +282,8 @@ class HomePageScreenTest {
         val page = rule.onNodeWithTag("home_screen").fetchSemanticsNode().boundsInRoot
         assertEquals(page.left, art.left, 1f)
         assertEquals(page.width, art.width, 1f)
-        assertEquals(page.top, art.top, 1f)
+        // The top bar's header is over the page, and the picture reaches the screen's top behind it.
+        assertEquals(0f, art.top, 1f)
         assertEquals(banner.bottom, art.bottom, 1f)
     }
 

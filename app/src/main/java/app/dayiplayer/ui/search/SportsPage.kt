@@ -311,7 +311,8 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
         ::remind, rest = { resting = it; place = gameKey(it) }, stand = { resting = null; place = it }, focused, teams, backTo, back,
     )
 
-    BackHandler(enabled = active && !dialog) {
+    // Without a mode to leave, Back on a page with the top bar goes to the bar.
+    BackHandler(enabled = active && !dialog && (mode || !app.dayiplayer.ui.TopBarState.present)) {
         when {
             mode && liveTv -> liveTv = false
             mode && wholePage -> wholePage = false

@@ -183,7 +183,7 @@ fun LibraryScreen() {
         if (backTo == null && found == null) focusSoon(first)
         else { kotlinx.coroutines.delay(3_000); if (backTo != null || found != null) { backTo = null; found = null; focusSoon(first) } } // the card is gone: the tabs
     }
-    // TV: Left from the rows or the Movies tab opens the groups beside the menu (like Live TV); closing it goes back there.
+    // TV: Left from the rows or the Movies tab opens the groups (like Live TV); closing it goes back there.
     // Phones and tablets: a swipe to the right, or the Groups button.
     var drawer by remember { mutableStateOf(false) }
     var drawerUsed by remember { mutableStateOf(false) }
@@ -225,7 +225,7 @@ fun LibraryScreen() {
                         }
                         Text(if (together) t("Movies & Series") else if (seriesTab) t("Series") else t("Movies"), modifier = Modifier.padding(start = 4.dp, end = 12.dp), style = TextStyle(color = Tokens.Text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp))
                     }
-                    // Left on the first tab led nowhere (a viewer's email): it opens the groups and the menu too.
+                    // Left on the first tab led nowhere (a viewer's email): it opens the groups too.
                     val leftOpens = if (tv) Modifier.onPreviewKeyEvent { e ->
                         (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer(first) }
                     } else Modifier
@@ -277,7 +277,7 @@ fun LibraryScreen() {
             }
         }
         if (drawer) LibraryDrawer(
-            lists, seriesTab, menu = !phone,
+            lists, seriesTab,
             onPick = { category, all -> nav.push(Screen.LibraryAll(series = seriesTab, category = category, all = all, newest = all)) },
         ) { drawer = false }
         if (pickList) LibraryPlaylistDialog(settings) { pickList = false }
@@ -308,8 +308,6 @@ private fun ResumeMenu(card: Resume, onRemove: () -> Unit, onClose: () -> Unit) 
 @Composable
 internal fun LibraryDrawer(
     lists: List<Long>, series: Boolean,
-    /** The app's menu beside the groups (not on phones: they have the bottom bar). */
-    menu: Boolean,
     /** The group shown now, marked and brought into view: its name, and whether one is shown at all. */
     shown: String? = null, showsGroup: Boolean = false,
     /** A group, or (all) the titles added last. */
@@ -339,11 +337,6 @@ internal fun LibraryDrawer(
     val side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
     androidx.activity.compose.BackHandler(onBack = onClose)
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
-    val hasGuide by remember(pid) { graph.db.channels().hasGuide(pid) }.collectAsStateWithLifecycle(false)
-    val profiles by graph.profiles.observe().collectAsStateWithLifecycle(emptyList())
-    fun go(screen: Screen) { onClose(); nav.push(screen) }
-    val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
-    val shown = app.dayiplayer.ui.MenuShown(settings, hasGuide, library = true, kids = kids)
     val close by rememberUpdatedState(onClose)
     @Composable
     fun Entry(label: String, count: Int?, tag: String, modifier: Modifier = Modifier, selected: Boolean = false, onClick: () -> Unit) {
@@ -361,38 +354,16 @@ internal fun LibraryDrawer(
             .testTag("library_drawer_beside"),
     ) {
         Row(Modifier.fillMaxHeight().graphicsLayer { translationX = side * away.value * size.width }) {
-        // The menu beside the groups, as in the TV guide: TV, Search and Settings are one Left away (a viewer's email).
-        if (menu) app.dayiplayer.ui.guide.NavRail(
-            onSearch = { go(Screen.Search) },
-            onTv = {
-                onClose()
-                app.dayiplayer.ui.guide.GuideLaunch.menuOnLibrary = false // straight to the guide, not to its menu
-                nav.back()
-                if (nav.current != Screen.Guide) nav.push(Screen.Guide)
-            },
-            onSettings = { go(Screen.Settings) },
-            onLibrary = onClose,
-            onRecordings = if (shown.recordings) ({ go(Screen.Recordings) }) else null,
-            onSports = if (shown.sports) ({ go(Screen.Sports) }) else null,
-            onRadar = if (shown.radar) ({ go(Screen.Radar) }) else null,
-            onRadio = if (shown.radio) ({ go(Screen.Radio) }) else null,
-            onHome = if (shown.home) ({ go(Screen.Home) }) else null,
-            onAssistant = if (shown.assistant) ({ go(Screen.Assistant) }) else null,
-            profileName = if (settings.profiles) profiles.firstOrNull { it.id == settings.activeProfileId }?.name ?: t("Profiles") else null,
-            onProfile = { graph.askProfile.value = true },
-            here = app.dayiplayer.ui.guide.RailItem.LIBRARY, focusFirst = null,
-            onRight = { runCatching { first.requestFocus() } },
-        )
         Column(
             // On a narrow screen a strip of the page stays beside it, to tap.
-            Modifier.fillMaxHeight().width(if (menu) 360.dp else minOf(360, LocalConfiguration.current.screenWidthDp * 85 / 100).dp).background(Tokens.Surface)
+            Modifier.fillMaxHeight().width(minOf(360, LocalConfiguration.current.screenWidthDp * 85 / 100).dp).background(Tokens.Surface)
                 .pointerInput(Unit) { detectTapGestures { } } // between the entries: stays open
                 .padding(horizontal = 16.dp, vertical = Tokens.SafeMargin)
-                // Left goes to the menu; Right (or Back) closes; focus stays in here otherwise.
+                // Right (or Back) closes; focus stays in here otherwise.
                 .focusProperties {
                     onExit = {
                         when (requestedFocusDirection) {
-                            FocusDirection.Left -> if (!menu) cancelFocusChange() // nothing there to go to
+                            FocusDirection.Left -> cancelFocusChange() // nothing there to go to
                             FocusDirection.Right -> { cancelFocusChange(); onClose() }
                             else -> cancelFocusChange()
                         }

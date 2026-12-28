@@ -66,14 +66,7 @@ class LibraryTest {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_library") }
-        rule.waitForIdle()
-        rule.downToRail("rail_library") // past Sports when the playlist has a guide
-        Remote.ok()
+        rule.openSection("tab_library")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_screen") && rule.onAllNodesWithTagExists("library_rows") }
     }
 
@@ -216,20 +209,19 @@ class LibraryTest {
         rule.waitUntil(5_000) { shows("library_item_0", "Big Buck Bunny") }
     }
 
-    /** A viewer's email (Harry): Left on the Movies tab did nothing; it opens the menu (Search, TV…) beside the groups. */
+    /** A viewer's email (Harry): Left on the Movies tab did nothing; it opens the groups, and Back reaches the top bar. */
     @Test
-    fun leftOnTheMoviesTabOpensTheMenuBesideTheGroups() {
+    fun leftOnTheMoviesTabOpensTheGroups() {
         openLibrary()
         rule.onNodeWithTag("library_tab_movies").assertIsFocused()
         Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("library_drawer") && rule.onAllNodesWithTagExists("rail_tv") }
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("library_drawer") }
         rule.waitForIdle()
-        Remote.left() // from the groups to the menu
-        rule.waitForIdle()
-        assertTrue("the menu has the focus: ${focusedTag()}", focusedTag().startsWith("rail_"))
-        Remote.up(4) // to the top of the menu, then down to TV
-        rule.downToRail("rail_tv")
-        Remote.ok()
+        Remote.back() // the groups close
+        rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("library_drawer") }
+        Remote.back() // the top bar
+        rule.waitUntil(3_000) { app.dayiplayer.ui.TopBarState.focused }
+        rule.openSection("tab_live")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
     }
 
@@ -242,16 +234,16 @@ class LibraryTest {
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_screen") }
     }
 
-    /** A viewer's email (Harry): Back from Movies & Series went to the TV guide; it goes back to the menu, on Movies & Series. */
+    /** A viewer's email (Harry): Back from Movies & Series went to the TV guide; it goes to the bar, on Movies & Series. */
     @Test
-    fun backFromMoviesAndSeriesReturnsToTheMenu() {
+    fun backFromMoviesAndSeriesGoesToTheBar() {
         openLibrary()
         Remote.back()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_rail") }
+        rule.waitUntil(5_000) { app.dayiplayer.ui.TopBarState.focused }
         rule.waitForIdle()
-        rule.onNodeWithTag("rail_library").assertIsFocused()
-        Remote.ok()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_screen") }
+        rule.onNodeWithTag("tab_library").assertIsFocused()
+        Remote.down()
+        rule.waitUntil(5_000) { !app.dayiplayer.ui.TopBarState.focused && rule.onAllNodesWithTagExists("library_screen") }
     }
 
     /** GitHub #49 (and the owner): with a poster focused, its row's name above it stays in view, not under the hero. */

@@ -89,12 +89,7 @@ class ThemesFlowTest {
         }
         runBlocking { graph.settings.update { it.copy(theme = AppTheme.DARK, accent = AccentColor.CYAN) } }
 
-        Remote.left()
-        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("rail_settings") }
-        rule.onNodeWithTag("rail_settings").activate()
+        rule.openSection("home_settings")
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("settings_screen") }
         rule.openSettingsPage("section_theme")
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("setting_theme") }

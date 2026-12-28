@@ -326,14 +326,7 @@ class GuideTest {
     @Test
     fun leftTwiceReachesSettings() {
         openGuide()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
-        rule.waitForIdle()
-        rule.downToRailSettings()
-        Remote.ok()
+        rule.openSection("home_settings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
     }
 

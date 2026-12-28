@@ -212,12 +212,11 @@ class GroupsByTouchTest {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
-    fun aTabletHasTheMenuBesideTheGroups() {
+    fun aTabletHasTheGroupsDrawer() {
         show(FormFactor.TABLET)
         shot("tablet-home")
         swipe("library_rows", 200)
         rule.waitUntil(5_000) { exists("library_drawer_2") }
-        assertTrue(exists("rail_settings"))
         shot("tablet-groups")
     }
 
@@ -274,7 +273,6 @@ class GroupsByTouchTest {
         press(Key.DirectionCenter)
         rule.waitUntil(5_000) { exists("library_drawer_2") }
         shot("tv-group-page")
-        assertTrue(exists("rail_settings"))
         back()
         assertFalse(exists("library_drawer"))
         rule.waitUntil(5_000) { focused("library_groups") }

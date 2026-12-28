@@ -76,14 +76,7 @@ class MoviesSeriesTest {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_library") }
-        rule.waitForIdle()
-        rule.downToRail("rail_library") // past Sports when the playlist has a guide
-        Remote.ok()
+        rule.openSection("tab_library")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_screen") }
     }
 

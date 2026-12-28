@@ -118,8 +118,8 @@ object PhoneHomeView {
  * which one was pressed.
  */
 @Composable
-internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String) -> Modifier = { Modifier }, onOpen: (String) -> Unit = {}, firstItem: Modifier = Modifier,
-    /** The TV's home page: a rounded bar in its header instead, Home first; icons alone when the names don't fit. */
+internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String) -> Modifier = { Modifier }, onOpen: (String) -> Unit = {},
+    /** TVs and tablets: a rounded bar in the header instead (Search and Settings are its buttons), Home first; icons alone when the names don't fit. */
     top: Boolean = false,
 ) {
     val nav = LocalNavigator.current
@@ -128,7 +128,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     val onHome = upright && nav.current == Screen.Player
     // Without a playlist ("set up later") there is no Live screen to go back to.
     fun toRoot() = nav.replaceAll(if (nav.entries.first() == Screen.NoPlaylist) Screen.NoPlaylist else Screen.Player)
-    fun open(screen: Screen) { if (nav.current != screen) { if (!tv) toRoot(); nav.push(screen) } }
+    fun open(screen: Screen) { if (nav.current != screen) { toRoot(); nav.push(screen) } }
     val graph = app.dayiplayer.ui.LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
     val pid = settings.activePlaylistId
@@ -141,11 +141,11 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     val menu = MenuShown(settings, hasGuide, library, kids)
     val together = settings.libraryTogether
     val current = if (together && selected == PhoneTab.SERIES) PhoneTab.LIBRARY else selected
-    val default = PhoneTab.entries.filter {
+    val default = PhoneTab.entries.filter { !(top && (it == PhoneTab.SEARCH || it == PhoneTab.SETTINGS)) }.filter {
         // Settings → Menus and groups: sections the viewer hides; the one on screen keeps its tab until it is left.
         it == current || when (it) {
             PhoneTab.LIVE -> true
-            PhoneTab.SEARCH, PhoneTab.SETTINGS -> !tv
+            PhoneTab.SEARCH, PhoneTab.SETTINGS -> true
             PhoneTab.HOME -> menu.home
             // The guide opens below the video, which keeps playing; Settings → Language and start-up → Show the TV guide off: no tab (discussion #42).
             PhoneTab.GUIDE -> settings.guideScreen
@@ -158,14 +158,15 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
             PhoneTab.ASSISTANT -> menu.assistant
         }
     }
-    // The viewer's own order of the menu (the TV's side menu has the same), Settings always last.
+    // The viewer's own order of the menu, Settings always last.
     val chosen = if (settings.railOrder.isEmpty()) default else {
         val ordered = app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder, together).flatMap { TABS_OF_RAIL[it.first].orEmpty() }
         default.sortedBy { if (it == PhoneTab.SETTINGS) Int.MAX_VALUE else ordered.indexOf(it) }
     }
     val tabs = if (top) chosen.sortedBy { it != PhoneTab.HOME } else chosen
-    // A newer version to install: before the tabs, where a menu that scrolls shows it too.
-    val update = app.dayiplayer.ui.components.newVersion()
+    // A newer version to install: before the tabs, where a menu that scrolls shows it too. In the header it is in the
+    // accounts panel instead.
+    val update = if (top) null else app.dayiplayer.ui.components.newVersion()
     val before = if (update != null) 1 else 0
     fun labelOf(tab: PhoneTab) = when (tab) {
         PhoneTab.LIVE -> t("Live")
@@ -205,12 +206,12 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
         }
         @Composable
         fun Item(tab: PhoneTab, icon: ImageVector, label: String, tag: String, onClick: () -> Unit) =
-            BarItem(widthOf(before + tabs.indexOf(tab)), icon, label, current == tab, tag, item(tag).then(if (before == 0 && tab == tabs.first()) firstItem else Modifier), names) { onOpen(tag); onClick() }
+            BarItem(widthOf(before + tabs.indexOf(tab)), icon, label, current == tab, tag, item(tag), names) { onOpen(tag); onClick() }
         Row(
             (if (top) Modifier.background(Tokens.Surface, Tokens.PillShape).border(1.dp, Tokens.Raised, Tokens.PillShape) else Modifier)
                 .horizontalScroll(scroll).padding(horizontal = 8.dp, vertical = if (top) 3.dp else 6.dp),
         ) {
-            update?.let { release -> BarItem(widthOf(0), Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update").then(firstItem), names) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
+            update?.let { release -> BarItem(widthOf(0), Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update"), names) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
             tabs.forEach { tab ->
                 androidx.compose.runtime.key(tab) {
                     when (tab) {

@@ -23,7 +23,7 @@ import app.dayiplayer.ui.library.LibraryTab
 internal var radioFullScreen by mutableStateOf(false)
 
 /**
- * A screen with the menu under it on phones and tablets: every screen has it, Settings and the pages under the tabs
+ * A screen with the menu under it on phones (TVs and tablets: [app.dayiplayer.ui.TopBarFrame]): every screen has it, Settings and the pages under the tabs
  * included, except full-screen video ([video]) and setting up. It gives its room to the keyboard. [upright]: the Live
  * screen has its list under the video.
  */
@@ -31,10 +31,10 @@ internal var radioFullScreen by mutableStateOf(false)
 @Composable
 fun BottomMenu(upright: Boolean, video: Boolean, screen: @Composable BoxScope.() -> Unit) {
     val nav = LocalNavigator.current
-    val touch = LocalFormFactor.current != FormFactor.TV
+    if (LocalFormFactor.current != FormFactor.PHONE) return app.dayiplayer.ui.TopBarFrame(upright, video, screen)
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth(), content = screen)
-        if (touch && !video && !(radioFullScreen && nav.current == Screen.Radio) && hasMenu(nav.current, nav.entries.first()) && !WindowInsets.isImeVisible) {
+        if (!video && !(radioFullScreen && nav.current == Screen.Radio) && hasMenu(nav.current, nav.entries.first()) && !WindowInsets.isImeVisible) {
             // A page without a tab of its own (recordings, a person…) keeps the tab it was opened from.
             PhoneBottomBar(nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE, upright)
         }
@@ -42,13 +42,13 @@ fun BottomMenu(upright: Boolean, video: Boolean, screen: @Composable BoxScope.()
 }
 
 /** Not while the app is being set up ([first]: the screen at the bottom of the stack) or a playlist is loading. */
-private fun hasMenu(screen: Screen, first: Screen): Boolean = first != Screen.Welcome && when (screen) {
+internal fun hasMenu(screen: Screen, first: Screen): Boolean = first != Screen.Welcome && when (screen) {
     Screen.Loading, Screen.Welcome, Screen.NoPlaylist, is Screen.Syncing, is Screen.VodPlayer, Screen.MultiView -> false
     is Screen.AddPlaylist -> first == Screen.Player
     else -> true
 }
 
-private fun tabOf(screen: Screen): PhoneTab? = when (screen) {
+internal fun tabOf(screen: Screen): PhoneTab? = when (screen) {
     Screen.Player -> if (PhoneHomeView.current == PhoneView.GUIDE) PhoneTab.GUIDE else PhoneTab.LIVE
     Screen.Guide -> PhoneTab.GUIDE
     Screen.Home -> PhoneTab.HOME

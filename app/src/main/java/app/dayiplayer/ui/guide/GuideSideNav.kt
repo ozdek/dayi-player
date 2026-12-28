@@ -102,8 +102,8 @@ fun FollowCustomGroup(category: Category, customGroups: List<CustomGroupEntity>,
     }
 }
 
-/** Where focus is on the guide screen: the grid, the groups column (Left), or the side menu (Left again). */
-enum class SideNav { GRID, GROUPS, RAIL }
+/** Where focus is on the guide screen: the grid, or the groups column (Left). */
+enum class SideNav { GRID, GROUPS }
 
 sealed interface GroupEntry {
     data class Pick(val category: Category, val label: String, val count: Int?, val locked: Boolean = false) : GroupEntry
@@ -267,7 +267,7 @@ fun GroupsColumn(
     onLeft: () -> Unit,
     onRight: () -> Unit,
     onBrowse: (Category) -> Unit = {},
-    /** False while the side menu (Left again) has the focus; coming back puts it on the current group. */
+    /** False while something over the column has the focus; coming back puts it on the current group. */
     active: Boolean = true,
     /** Hold OK on a group (GitHub #14: its rename / hide / lock menu). */
     onHold: (Category) -> Unit = {},
@@ -304,14 +304,14 @@ fun GroupsColumn(
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = ((if (combined) selectedIndex else openedIndex) - 4).coerceAtLeast(0))
     // Keyed on the index: the groups often arrive after the column opens, which moves the current group.
     // Not keyed on the selection (it trails the focus while browsing, and would pull the focus back).
-    // Coming back from the side menu, the focus returns to the group being shown, not the first one.
+    // Coming back to the column, the focus returns to the group being shown, not the first one.
     LaunchedEffect(openedIndex, active) {
         if (!active) return@LaunchedEffect
         // Folding and searching move the rows: bring the current one into view before asking for it.
         if (combined && listState.layoutInfo.visibleItemsInfo.let { seen -> seen.isNotEmpty() && seen.none { it.index == selectedIndex } }) listState.scrollToItem((selectedIndex - 4).coerceAtLeast(0))
         focusSoon(first)
     }
-    // Reddit (pawdog): a long Left jumps to the top of the list; a short Left still opens the side menu.
+    // Reddit (pawdog): a long Left jumps to the top of the list; a short Left does what [onLeft] says.
     val topAt = shown.indexOfFirst { !(it is GroupEntry.Header && it.playlist == null) }
     val topFocus = remember { FocusRequester() }
     val leftPress = remember { app.dayiplayer.ui.components.LongPressDetector() }
@@ -321,7 +321,7 @@ fun GroupsColumn(
         Modifier
             .width(268.dp)
             .fillMaxHeight()
-            // Full height, with the right-hand corners rounded; a shade lighter than the side menu beside it.
+            // Full height, with the right-hand corners rounded; a shade lighter than the guide beside it.
             .glassPanel(Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)), solid = Tokens.Raised, tint = Tokens.CellRaised)
             .padding(top = 20.dp, start = 12.dp, end = 12.dp)
             .onPreviewKeyEvent { e ->
@@ -480,7 +480,7 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
     }
 }
 
-/** The side menu's entries the viewer can put in order (tag, label), in the default order; Playlists, the profile and Settings keep their places. */
+/** The top bar's entries the viewer can put in order (tag, label), in the default order; Settings and the profile keep their places. */
 private val RAIL_MOVABLE = listOf(
     "rail_search" to "Search", "rail_assistant" to "Ask Dayı Player", "rail_home" to "Home", "rail_tv" to "TV", "rail_sports" to "Sports", "rail_radar" to "Radar", "rail_radio" to "Radio",
     "rail_library" to "Movies", "rail_series" to "Series", "rail_recordings" to "Recordings",
@@ -490,144 +490,4 @@ private val RAIL_MOVABLE = listOf(
 fun orderedRailEntries(saved: List<String>, libraryTogether: Boolean = false): List<Pair<String, String>> {
     val names = if (libraryTogether) RAIL_MOVABLE.toMap() - "rail_series" + ("rail_library" to "Movies & Series") else RAIL_MOVABLE.toMap()
     return app.dayiplayer.data.mergeCardOrder(saved, RAIL_MOVABLE.map { it.first }).filter { it in names }.map { it to t(if (it == "rail_tv") "TV" else names.getValue(it)) }
-}
-
-/** The side menu's entries a screen can be on. */
-enum class RailItem { TV, LIBRARY, HOME }
-
-/** One entry of the side menu. */
-private class RailEntryRow(val icon: ImageVector, val label: String, val tag: String, val onClick: () -> Unit, val selected: Boolean = false)
-
-/**
- * The side menu: the playlist (several of them: OK picks another, GitHub #70), Search, TV (this screen), Sports (with a
- * guide or scores), Radar (with a guide, GitHub #77), Movies and Series (one entry when Settings says so), Recordings, and the profile and Settings at the bottom.
- */
-@Composable
-fun NavRail(
-    onSearch: () -> Unit, onTv: () -> Unit, onSettings: () -> Unit, onLibrary: (() -> Unit)? = null, onRecordings: (() -> Unit)? = null,
-    onSports: (() -> Unit)? = null,
-    onRadar: (() -> Unit)? = null,
-    onRadio: (() -> Unit)? = null,
-    onHome: (() -> Unit)? = null,
-    /** "Ask Dayi Player", the AI assistant (once a service is chosen in Settings, not in a kids profile). */
-    onAssistant: (() -> Unit)? = null,
-    /** Several playlists: the active one's name, and OK to choose another. */
-    playlistName: String? = null, onPlaylists: (() -> Unit)? = null,
-    /** Profiles on: who is watching, to switch. */
-    profileName: String? = null, onProfile: () -> Unit = {},
-    /** The screen the menu is on (marked), and the entry that takes the focus when it opens (none: it doesn't take it). */
-    here: RailItem = RailItem.TV, focusFirst: RailItem? = RailItem.TV,
-    /** Right: by default the groups beside it ([onTv]). */
-    onRight: () -> Unit = onTv,
-) {
-    val graph = app.dayiplayer.ui.LocalGraph.current
-    val railOrder by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
-    val kinds by remember(railOrder.activePlaylistId) { graph.library.shownKinds(railOrder.activePlaylistId, graph.playlists.libraryProblems.map { it.keys }) }
-        .collectAsStateWithLifecycle(app.dayiplayer.data.LibraryKinds())
-    val movable = buildMap<String, RailEntryRow> {
-        put("rail_search", RailEntryRow(Icons.Rounded.Search, t("Search"), "rail_search", onSearch))
-        onAssistant?.let { put("rail_assistant", RailEntryRow(Icons.Rounded.AutoAwesome, t("Ask Dayı Player"), "rail_assistant", it)) }
-        onHome?.let { put("rail_home", RailEntryRow(Icons.Rounded.Home, t("Home"), "rail_home", it, selected = here == RailItem.HOME)) }
-        put("rail_tv", RailEntryRow(Icons.Rounded.LiveTv, "TV", "rail_tv", onTv, selected = here == RailItem.TV))
-        onSports?.let { put("rail_sports", RailEntryRow(Icons.Rounded.SportsSoccer, t("Sports"), "rail_sports", it)) }
-        onRadar?.let { put("rail_radar", RailEntryRow(Icons.Rounded.Radar, t("Radar"), "rail_radar", it)) }
-        onRadio?.let { put("rail_radio", RailEntryRow(Icons.Rounded.Radio, t("Radio"), "rail_radio", it)) }
-        onLibrary?.let { open ->
-            val inLibrary = here == RailItem.LIBRARY
-            if (railOrder.libraryTogether) put("rail_library", RailEntryRow(Icons.Rounded.Movie, t("Movies & Series"), "rail_library", { LibraryTab.pick(null); open() }, selected = inLibrary))
-            else {
-                if (kinds.movies) put("rail_library", RailEntryRow(Icons.Rounded.Movie, t("Movies"), "rail_library", { LibraryTab.pick(false); open() }, selected = inLibrary && !LibraryTab.series))
-                if (kinds.series) put("rail_series", RailEntryRow(Icons.Rounded.Tv, t("Series"), "rail_series", { LibraryTab.pick(true); open() }, selected = inLibrary && LibraryTab.series))
-            }
-        }
-        onRecordings?.let { put("rail_recordings", RailEntryRow(Icons.Rounded.FiberManualRecord, t("Recordings"), "rail_recordings", it)) }
-    }
-    val top = buildList {
-        onPlaylists?.let { add(RailEntryRow(Icons.Rounded.PlaylistPlay, playlistName ?: t("Playlists"), "rail_playlists", it)) }
-        orderedRailEntries(railOrder.railOrder, railOrder.libraryTogether).forEach { (tag, _) -> movable[tag]?.let { add(it) } }
-    }
-    val update = app.dayiplayer.ui.components.newVersion()
-    val bottom = buildList {
-        update?.let { add(RailEntryRow(Icons.Rounded.SystemUpdate, t("New version"), "rail_update", { app.dayiplayer.ui.components.UpdatePrompt.release = it })) }
-        profileName?.let { add(RailEntryRow(Icons.Rounded.Person, it, "rail_profile", onProfile)) }
-        add(RailEntryRow(Icons.Rounded.Settings, t("Settings"), "rail_settings", onSettings))
-    }
-    val all = top + bottom
-    // Up/Down stay inside the menu (the groups column beside it would otherwise be "closer"); entries come and go
-    // (Movies & Series shows once its titles are counted), so each one's neighbours are worked out here.
-    val focus = remember(all.map { it.tag }) { all.associate { it.tag to FocusRequester() } }
-    val tv = focus.getValue("rail_tv")
-    // Back from Series, the focus is on its own entry (when it has one).
-    val library = focus["rail_series"]?.takeIf { LibraryTab.series } ?: focus["rail_library"]
-    LaunchedEffect(Unit) {
-        if (focusFirst != null) focusSoon(when (focusFirst) { RailItem.LIBRARY -> library ?: tv; RailItem.HOME -> focus["rail_home"] ?: tv; RailItem.TV -> tv })
-    }
-    // Movies & Series shows once its titles are counted: the focus moves there when it does.
-    LaunchedEffect(onLibrary != null) { if (focusFirst == RailItem.LIBRARY) library?.let { focusSoon(it) } }
-    @Composable
-    fun Entry(e: RailEntryRow) {
-        val i = all.indexOf(e)
-        RailRow(
-            e.icon, e.label, e.tag, e.onClick,
-            Modifier.focusRequester(focus.getValue(e.tag)).focusProperties {
-                up = all.getOrNull(i - 1)?.let { focus.getValue(it.tag) } ?: FocusRequester.Cancel
-                down = all.getOrNull(i + 1)?.let { focus.getValue(it.tag) } ?: FocusRequester.Cancel
-            },
-            selected = e.selected,
-            // Profiles on: the person's first letter in a round badge, like an account picture.
-            avatar = if (e.tag == "rail_profile") e.label.firstOrNull()?.uppercase() else null,
-            highlight = e.tag == "rail_update",
-        )
-    }
-    // Design 1 ("Expressive rail"): a raised panel, the logo and name on top, every entry with an icon badge.
-    Column(
-        Modifier
-            // With the groups beside it, 212 + 268 dp as the menu and groups took before: the guide keeps its room.
-            .width(212.dp)
-            .fillMaxHeight()
-            .glassPanel(Tokens.corners(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)), solid = Tokens.Surface)
-            .padding(top = 20.dp, bottom = 16.dp, start = 12.dp, end = 12.dp)
-            .leftRight(onLeft = {}, onRight = onRight)
-            .testTag("guide_rail"),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Row(Modifier.padding(start = 2.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            // The round badge with nothing around it (as on the welcome screen); the Play build's resources give TVphile's mark.
-            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(48.dp))
-            Text(t("Dayı Player"), maxLines = 1, style = TextStyle(color = Tokens.Text, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp))
-        }
-        // Scrolls when the entries outgrow a short screen: Settings at the bottom was pushed out of sight (a column without
-        // a scroll clips what does not fit), and only the icons of the entries above it were left.
-        Column(Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            top.forEach { Entry(it) }
-        }
-        Box(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp).height(1.dp).background(Tokens.CellRaised))
-        bottom.forEach { Entry(it) }
-    }
-}
-
-@Composable
-private fun RailRow(icon: ImageVector, label: String, tag: String, onClick: () -> Unit, modifier: Modifier = Modifier, selected: Boolean = false, avatar: String? = null, highlight: Boolean = false) {
-    FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = if (selected) Tokens.Selected else Color.Transparent, shape = Tokens.PillShape, scale = 1.03f) {
-        Row(Modifier.padding(start = 6.dp, end = 12.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (avatar != null) {
-                Box(Modifier.size(32.dp).background(Tokens.BrandGradient, CircleShape), contentAlignment = Alignment.Center) {
-                    Text(avatar, style = TextStyle(color = Tokens.Text, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold))
-                }
-            } else {
-                // The screen it is on: a filled circle; the others: a tonal square badge.
-                Box(
-                    Modifier.size(32.dp).background(
-                        if (selected || highlight) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Cell),
-                        if (selected) CircleShape else Tokens.SmallShape,
-                    ),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(icon, contentDescription = null, tint = if (selected || highlight) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(17.dp)) }
-            }
-            Text(
-                label, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                style = TextStyle(color = if (selected || highlight) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = if (selected || highlight) FontWeight.Bold else FontWeight.Medium),
-            )
-        }
-    }
 }

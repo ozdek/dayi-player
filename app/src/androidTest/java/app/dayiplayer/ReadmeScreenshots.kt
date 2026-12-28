@@ -99,11 +99,11 @@ class ReadmeScreenshots {
         Remote.left()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
         shot("03-groups")
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
+        rule.openBar()
         shot("04-menu")
-        // Right closes the menus: Back in the side menu asks to leave the app.
-        repeat(2) { if (rule.onAllNodesWithTagExists("guide_rail") || rule.onAllNodesWithTagExists("guide_groups")) { Remote.right(); rule.waitForIdle() } }
+        // Down leaves the bar, Right closes the groups.
+        Remote.down()
+        repeat(2) { if (rule.onAllNodesWithTagExists("guide_groups")) { Remote.right(); rule.waitForIdle() } }
         rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("guide_groups") }
         rule.waitForIdle()
 
@@ -167,14 +167,7 @@ class ReadmeScreenshots {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_library") }
-        rule.waitForIdle()
-        rule.downToRail("rail_library")
-        Remote.ok()
+        rule.openSection("tab_library")
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("library_resume_0") && rule.onAllNodesWithTagExists("library_hero_image") }
         Thread.sleep(6_000) // posters and the backdrop load (an http picture is tried over https first)
         shot("13-movies-series")
@@ -225,12 +218,7 @@ class ReadmeScreenshots {
         runBlocking { graph.settings.update { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/eng.1")) } }
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_sports") }
-        rule.onNodeWithTag("rail_sports").activate()
+        rule.openSection("tab_sports")
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("schedule_game_9001") }
         Thread.sleep(1_500)
         rule.waitForIdle()
@@ -266,12 +254,7 @@ class ReadmeScreenshots {
         // Settings → Theme and colours → App icon.
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_settings") }
-        rule.onNodeWithTag("rail_settings").activate()
+        rule.openSection("home_settings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
         rule.openSettingsPage("section_theme")
         rule.waitForIdle()

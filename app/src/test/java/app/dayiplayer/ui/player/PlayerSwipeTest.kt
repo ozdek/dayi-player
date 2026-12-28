@@ -21,7 +21,6 @@ import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
-import app.dayiplayer.ui.guide.GuideLaunch
 import app.dayiplayer.ui.phone.Rotation
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import kotlinx.coroutines.Dispatchers
@@ -124,15 +123,13 @@ class PlayerSwipeTest {
         Rotation.release()
     }
 
-    /** A tablet held sideways works as a TV does: one more swipe opens the home screen. */
+    /** A tablet held sideways works as a TV does: one more swipe opens the guide, under the top bar. */
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
-    fun aSwipeOnTheGroupsOpensATabletsHomeScreen() {
+    fun aSwipeOnTheGroupsOpensATabletsGuide() {
         show(FormFactor.TABLET)
         swipeToTheGroups()
         swipeAcross(0.1f, 0.5f)
         await { nav.current == Screen.Guide }
-        assertEquals(true, GuideLaunch.menuFromVideo)
-        GuideLaunch.menuFromVideo = false
     }
 }

@@ -64,23 +64,18 @@ class ProfilesFlowTest {
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
         assertTrue(rule.textExists("Entertainment") && !rule.textExists("News & Sports"))
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
-        assertTrue("no Movies & Series for kids", !rule.onAllNodesWithTagExists("rail_library"))
-        rule.waitForIdle()
-        rule.downToRailSettings()
-        Remote.ok()
+        rule.openBar()
+        assertTrue("no Movies & Series for kids", !rule.onAllNodesWithTagExists("tab_library"))
+        rule.openSection("home_settings")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("pin_dialog") && rule.textExists("This is for grown-ups") }
         Remote.back()
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("pin_dialog") && !rule.onAllNodesWithTagExists("settings_screen") }
 
-        // Back to "Me" from the side menu (it closed when Settings opened): the PIN first.
+        // Back to "Me" from the account window: the PIN first.
         rule.waitForIdle()
-        repeat(2) { Remote.left(); rule.waitForIdle() }
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_profile") }
-        rule.onNodeWithTag("rail_profile").activate()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("profile_picker") }
-        rule.onNodeWithTag("choice_Me", useUnmergedTree = true).activate()
+        rule.openSection("home_account")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("home_account_profile_$me") }
+        rule.onNodeWithTag("home_account_profile_$me").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("pin_dialog") }
         listOf(KeyEvent.KEYCODE_2, KeyEvent.KEYCODE_4, KeyEvent.KEYCODE_6, KeyEvent.KEYCODE_8).forEach { Remote.press(it) }
         rule.waitUntil(5_000) { runBlocking { graph.settings.settings.first().activeProfileId } == me }

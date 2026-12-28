@@ -56,61 +56,39 @@ class Release086Test {
         rule.onAllNodes(hasTestTag(tag) and (hasText(text, substring = true) or hasAnyDescendant(hasText(text, substring = true))), useUnmergedTree = true)
             .fetchSemanticsNodes().isNotEmpty()
 
-    /** Fullscreen → the guide → its groups → the side menu. */
-    private fun openSideMenu() {
+    /** Fullscreen → the guide → the top bar. */
+    private fun openTopBar() {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") && focused("rail_tv") }
+        rule.openBar()
     }
 
-    /** GitHub #70: the side menu names the playlist; OK lists them all and switches to the one picked. */
+    /** GitHub #70: the account window lists the playlists and switches to the one picked. */
     @Test
-    fun thePlaylistInTheSideMenuSwitchesPlaylists() {
+    fun theAccountWindowSwitchesPlaylists() {
         var second = 0L
         start(before = {
             second = graph.playlists.addM3uUrl("Second list", fixtures.url("/list.m3u"), null, null)
             graph.playlists.sync(second).first { it is SyncProgress.Done || it is SyncProgress.Failed }
         })
-        openSideMenu()
-        org.junit.Assert.assertTrue(shows("rail_playlists", "Fixture"))
-        Remote.up() // Search
-        Remote.up() // the playlist
-        rule.waitUntil(3_000) { focused("rail_playlists") }
-        Remote.ok()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("playlist_picker") && focused("choice_Fixture") }
-        Remote.down()
-        rule.waitUntil(3_000) { focused("choice_Second list") }
-        Remote.ok()
+        openTopBar()
+        rule.openSection("home_account")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("home_account_$second") }
+        rule.onNodeWithTag("home_account_$second").activate()
         rule.waitUntil(5_000) { runBlocking { graph.settings.settings.first().activePlaylistId } == second }
         // The guide shows the other playlist (on a TV nothing starts by itself there: OK plays a channel).
-        rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("playlist_picker") }
+        rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("home_account_dialog") }
         // Its groups are open, so the other groups are in view.
         rule.waitUntil(5_000) { shows("guide_groups", "Second list") }
-    }
-
-    /** One playlist: no playlist entry, and Up from Search stays put. */
-    @Test
-    fun withOnePlaylistTheSideMenuHasNoPlaylistEntry() {
-        start()
-        openSideMenu()
-        org.junit.Assert.assertTrue(!rule.onAllNodesWithTagExists("rail_playlists"))
-        Remote.up()
-        Remote.up()
-        rule.waitUntil(3_000) { focused("rail_search") }
     }
 
     /** GitHub #77: Radar lists what just started and what starts soon; a kind narrows them, OK plays one on now. */
     @Test
     fun radarListsWhatJustStartedAndWhatStartsSoon() {
         start()
-        openSideMenu()
-        rule.downToRail("rail_radar")
-        Remote.ok()
+        openTopBar()
+        rule.openSection("tab_radar")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("radar_screen") && focused("radar_kind_0") }
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("radar_started_0") && rule.onAllNodesWithTagExists("radar_soon_0") }
         Remote.right() // Sports: only Beacon Sports' shows are sport in the fixture guide
@@ -137,9 +115,8 @@ class Release086Test {
                 ),
             )
         })
-        openSideMenu()
-        rule.downToRail("rail_sports")
-        Remote.ok()
+        openTopBar()
+        rule.openSection("tab_sports")
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_screen") && shows("sports_event_0", "Lakers vs Celtics") }
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_later_0") }
         rule.onNodeWithTag("sports_live_only").activate()

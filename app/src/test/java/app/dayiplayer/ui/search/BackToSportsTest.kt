@@ -173,7 +173,7 @@ class BackToSportsTest {
         }
         rule.waitForIdle()
         if (!mode) {
-            waitFor("the start") { exists("player_screen") || exists("phone_bottom_bar") || exists("guide_screen") }
+            waitFor("the start") { exists("player_screen") || exists("phone_bottom_bar") || exists("home_top_menu") || exists("guide_screen") }
             rule.runOnUiThread { runBlocking { graph.openScreen.emit(Screen.Sports) } }
         }
         waitFor("the games") { exists("schedule_game_13") }

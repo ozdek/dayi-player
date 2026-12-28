@@ -103,10 +103,7 @@ class Release087Test {
         start { it.copy(syncMode = "webdav", syncWebdavUrl = fixtures.url("/dav").toString()) }
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
-        Remote.left(); rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        Remote.left(); rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
-        rule.downToRailSettings()
-        Remote.ok()
+        rule.openSection("home_settings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
         rule.openSettingsPage("section_sync")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_sync_now") }

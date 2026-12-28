@@ -75,30 +75,31 @@ internal fun weatherNow(place: WeatherPlace?): WeatherNow? {
 /**
  * The top of the home page: the app's name on the left; settings, search, the accounts, the weather and the clock on the right.
  * A phone has Settings and Search in its bottom bar and a clock in its status bar: only the accounts, the weather and the date.
- * [button] gives each button its tag and focus. On a TV the [menu] of sections sits between the name and the buttons,
- * and the weather (without the town) goes beside the time to leave it room.
+ * [button] gives each button its tag and focus. On a TV or tablet the [menu] of sections sits between the logo and the buttons,
+ * and the weather (without the town) goes beside the time to leave it room; [selected] is the button of the page on view.
  */
 @Composable
 internal fun HomeHeader(
     phone: Boolean, weather: WeatherNow?, town: String?, accounts: Boolean,
     onSettings: () -> Unit, onSearch: () -> Unit, onAccounts: () -> Unit, button: (String) -> Modifier,
-    menu: (@Composable () -> Unit)? = null,
+    menu: (@Composable () -> Unit)? = null, selected: String? = null,
 ) {
     val now = rememberNow(15_000)
     val date = SimpleDateFormat("EEE d MMMM", Locale.getDefault()).format(Date(now))
     Column(Modifier.testTag("home_header"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (phone) 10.dp else 14.dp)) {
             Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(if (phone) 36.dp else 42.dp))
-            Text(
-                app.dayiplayer.branded("Dayı Player"), modifier = if (menu == null) Modifier.weight(1f) else Modifier, maxLines = 1,
+            // With the sections in the header there is no room for the name beside the logo.
+            if (menu == null) Text(
+                app.dayiplayer.branded("Dayı Player"), modifier = Modifier.weight(1f), maxLines = 1,
                 style = TextStyle(color = Tokens.Text, fontSize = if (phone) 22.sp else 24.sp, fontWeight = FontWeight.ExtraBold),
             )
             if (menu != null) Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { menu() }
             if (!phone) {
-                RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings)
-                RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch)
+                RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings, selected == "home_settings")
+                RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
             }
-            if (accounts) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts)
+            if (accounts) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
             if (!phone) {
                 if (menu == null) weather?.let { WeatherLine(it, town) }
                 Column(horizontalAlignment = Alignment.End) {
@@ -118,10 +119,10 @@ internal fun HomeHeader(
 }
 
 @Composable
-private fun RoundButton(icon: ImageVector, name: String, modifier: Modifier, onClick: () -> Unit) {
+private fun RoundButton(icon: ImageVector, name: String, modifier: Modifier, onClick: () -> Unit, lit: Boolean = false) {
     FocusSurface(onClick = onClick, modifier = modifier, shape = CircleShape, scale = 1.08f) {
         Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = name, tint = Tokens.Text, modifier = Modifier.size(22.dp))
+            Icon(icon, contentDescription = name, tint = if (lit) Tokens.Cyan else Tokens.Text, modifier = Modifier.size(22.dp))
         }
     }
 }

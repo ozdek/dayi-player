@@ -597,10 +597,10 @@ fun PlayerScreen() {
     // Back: close the top overlay, otherwise show the TV guide (the channel keeps playing in its preview).
     // Without the guide, Back leaves the app (after a second press, unless that is turned off).
     var lastBackAt by remember { mutableLongStateOf(0L) }
-    // The home screen is the guide's side menu: Left and Back walk video → channels → groups → home without ever asking to exit.
-    fun goHome() { vm.close(); app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = true; nav.push(Screen.Guide) }
+    // Left and Back walk video → channels → groups → the guide with its top bar, without ever asking to exit.
+    fun goHome() { vm.close(); app.dayiplayer.ui.TopBarState.focus(); nav.push(Screen.Guide) }
     // One step past the groups, by Left or a swipe: a phone turns upright to the Live screen with its menu, anything
-    // that works like a TV opens the home screen.
+    // that works like a TV opens the guide with its top bar.
     fun toMainScreen() { if (phoneFullscreen) { vm.close(); leaveFullscreen() } else goHome() }
     /** Back from the video itself. */
     fun leaveVideo() {
@@ -614,7 +614,7 @@ fun PlayerScreen() {
             phoneFullscreen -> leaveFullscreen()
             // Sports Mode: Sports is the home Back returns to.
             app.dayiplayer.ui.search.SportsMode.on -> nav.push(Screen.Sports)
-            else -> { app.dayiplayer.ui.guide.GuideLaunch.menuFromVideo = false; nav.push(Screen.Guide) }
+            else -> nav.push(Screen.Guide)
         }
     }
     fun closeMore() { vm.lastOptionTag = "option_more"; vm.open(Overlay.Options) }

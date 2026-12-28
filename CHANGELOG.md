@@ -6,6 +6,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Changed
+- **The home page's top bar on every page, and no side menu.** On TVs and tablets the bar with Home, Live TV, Movies, Series and the other sections stays at the top of every page, with Search, Settings and your account beside it. Sections you turn off in Settings are left out. On a TV, press Back, or Up from the top of a page, to reach it; Down returns to the page. Back on the bar goes to Home, and Back there leaves the app, asking first unless you turned that off. In the TV guide the bar makes room for the channels while you browse them. Full screen video is as before, and phones keep their bottom bar.
+- **Profile, playlist and app update are in the account window**, which opens from the account button in the top bar.
 - **No frame around the home page's banner.** Its picture now runs across the page, under the header, and fades into the background like on the Movies and Series pages. TV, phone and tablet.
 - **A shorter banner on the home page of phones and upright tablets.** It no longer fills the screen: the whole Continue watching row is in sight under it as soon as the page opens.
 - **No big banner on the Movies and Series pages of phones.** The rows start right under the search and the genres. TVs and tablets keep it.
@@ -15,7 +17,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Playlist abbreviation beside channel names.** With two or more playlists, every channel name now carries a short mark of its playlist, wherever it is listed. Turn it off in Settings → Appearance → Logos and names. TV, phones and tablets.
 
 ### Fixed
-- **Back in the home page's side menu asks whether to exit**, instead of going to live TV. Choose Exit Dayı Player to close the app, or Cancel to stay. TV, phones and tablets.
 - **Playback error after the picture froze.** On some TV boxes a frozen picture decoder kept hold of the screen, so the app could not start the channel again and showed “UNSUPPORTED_FORMAT”. The app now makes a new video area for the restarted player.
 - **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.
 - **The old picture stayed on screen when going between live TV and a film or episode.** It could be seen for a second or two before the new one started. The screen is now black, with the loading circle, until the new picture plays. Switching channels still keeps the last picture as before. TV, phones and tablets.

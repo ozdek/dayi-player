@@ -10,10 +10,14 @@ import kotlinx.coroutines.delay
  * exception stops at its first try. Only for a plain focusable target: a group that hands the focus on (onEnter) may
  * answer false although a child took it.
  */
-fun FocusRequester.tryFocus(): Boolean = runCatching { requestFocus(FocusDirection.Enter) }.getOrDefault(false)
+fun FocusRequester.tryFocus(): Boolean {
+    app.dayiplayer.ui.TopBarState.note(this)
+    return runCatching { requestFocus(FocusDirection.Enter) }.getOrDefault(false)
+}
 
 /** Requests focus once the target is attached (it may take a frame after composition). */
 suspend fun focusSoon(requester: FocusRequester) {
+    app.dayiplayer.ui.TopBarState.note(requester)
     // A panel that slides in can take a few frames longer on slow TV boxes: keep trying for about a second (PR #22).
     repeat(60) {
         if (runCatching { requester.requestFocus() }.isSuccess) return
