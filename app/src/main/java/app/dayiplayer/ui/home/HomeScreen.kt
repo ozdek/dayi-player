@@ -179,8 +179,9 @@ fun HomeScreen() {
     val menu = remember { FocusRequester() }
     var leftBy by rememberSaveable { mutableStateOf<String?>(null) }
     var onMenu by remember { mutableStateOf(false) }
-    fun back() = if (leftBy != null) menu else first
     val tv = LocalFormFactor.current == FormFactor.TV
+    // A TV page opened fresh starts on Home in the menu; coming back, on what had the focus.
+    fun back() = if (leftBy != null || tv && focusedTag == null) menu else first
     var sideMenu by remember { mutableStateOf(false) }
     val startKey = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
     // On the first entry of a row: one press further brings the side menu (not a held key on its way there).
@@ -197,7 +198,7 @@ fun HomeScreen() {
         if (!library) emptyList() else fresh?.series.orEmpty().distinctBy { copies.of(true, it.playlistId, it.seriesId) }.take(20)
     }
     val banner = remember(newFilms, newSeries) { HomeFeed.banner<Any>(newFilms, newSeries) }
-    // The page's parts load one by one: the focus waits for the banner's titles, which take it first.
+    // The page's parts load one by one: the focus waits for the banner's titles.
     val ready = shown != null && kidsKnown != null && (!library || fresh != null)
     val empty = ready && shown?.isEmpty == true && sports.isEmpty() && !showFilms && banner.isEmpty()
     // Gone to a Continue watching card: its row puts the focus back, not the first show.
@@ -208,8 +209,10 @@ fun HomeScreen() {
 
     val reminders = remember(settings.reminders) { Reminders.keys(settings) }
     val card = if (phone) 220.dp else 268.dp
+    // Smaller than the shows' cards: four across a TV, and more of the next row in sight.
+    val resumeCard = if (phone) 180.dp else if (tv) 200.dp else 220.dp
     val side = if (phone) 16.dp else Tokens.SafeMargin
-    // The rows in order. The focus is on what had it, else on the banner, else on the first card.
+    // The rows in order. Down from the menu, or on a phone, the focus is on what had it, else on the banner, else on the first card.
     val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
     val listTags = remember(playlists) { app.dayiplayer.ui.components.listTags(playlists) }
     val favorites = Shelf("home_favorites", t("Favorites on now"), shown?.favorites.orEmpty().map(::Cell))
@@ -288,7 +291,7 @@ fun HomeScreen() {
             if (showFilms) item(key = "films") {
                 val newEpisodes by remember(filmLists) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmLists) }.collectAsStateWithLifecycle(emptySet())
                 ResumeRow(
-                    films, card, newEpisodes, firstCard = toSide,
+                    films, resumeCard, newEpisodes, firstCard = toSide,
                     backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
                     onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
                     onHold = onHold@{ r ->

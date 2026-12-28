@@ -81,6 +81,8 @@ class HomePageTest {
         seed()
         runBlocking { graph.settings.update { it.copy(startOnHome = true) } }
         scenario = ActivityScenario.launch(MainActivity::class.java)
+        rule.waitUntil(60_000) { focused("tab_home") && exists("home_favorites_0") }
+        Remote.down()
         rule.waitUntil(60_000) { focused("home_favorites_0") }
         assertTrue("watched last", exists("home_recent_0"))
         shot("home")
@@ -105,7 +107,7 @@ class HomePageTest {
         seed(favorites = 0)
         runBlocking { graph.settings.update { it.copy(startOnHome = true) } }
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(60_000) { focused("home_recent_0") }
+        rule.waitUntil(60_000) { focused("tab_home") && exists("home_recent_0") }
         Remote.back()
         rule.waitUntil(60_000) { exists("guide_screen") }
         rule.waitForIdle()
@@ -118,7 +120,7 @@ class HomePageTest {
         rule.waitUntil(60_000) { focused("rail_home") }
         shot("home_menu")
         Remote.ok()
-        rule.waitUntil(60_000) { focused("home_recent_0") }
+        rule.waitUntil(60_000) { focused("tab_home") && exists("home_recent_0") }
     }
 
     @Test

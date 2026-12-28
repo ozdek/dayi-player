@@ -143,11 +143,21 @@ class HomePageScreenTest {
         }
     }
 
-    @Test
-    fun aRemoteStartsOnTheBannerAndReachesEveryRow() {
+    /** The TV page opens on Home in the menu; Down is the banner. */
+    private fun showAtBanner() {
         show(FormFactor.TV)
+        waitFor { focused("tab_home") && exists("home_hero") }
+        press(Key.DirectionDown)
         waitFor { focused("hero_play") }
+    }
+
+    @Test
+    fun aRemoteStartsOnHomeInTheMenuAndReachesEveryRow() {
+        show(FormFactor.TV)
+        waitFor { focused("tab_home") && exists("home_hero") }
         shot("tv-home")
+        press(Key.DirectionDown)
+        waitFor { focused("hero_play") }
         press(Key.DirectionDown)
         shot("tv-down-1")
         press(Key.DirectionDown)
@@ -166,12 +176,10 @@ class HomePageScreenTest {
     @Test
     fun theMenuAtTheTopOfTheTvPageIsABackAway() {
         show(FormFactor.TV)
-        waitFor { focused("hero_play") && exists("home_top_menu") }
+        waitFor { focused("tab_home") && exists("home_hero") }
         // The sections that are on; Search and Settings are the buttons beside them.
         assertTrue(exists("tab_live") && exists("tab_guide"))
         assertTrue(!exists("tab_settings") && !exists("tab_search"))
-        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        waitFor { focused("tab_home") }
         shot("tv-menu")
         // Left of its first entry: the side menu, as on the rows.
         press(Key.DirectionLeft)
@@ -194,8 +202,7 @@ class HomePageScreenTest {
 
     @Test
     fun leftPastTheFirstEntryOpensTheSideMenu() {
-        show(FormFactor.TV)
-        waitFor { focused("hero_play") }
+        showAtBanner()
         press(Key.DirectionLeft)
         waitFor { focused("rail_home") }
         shot("tv-side")
@@ -224,8 +231,8 @@ class HomePageScreenTest {
 
     @Test
     fun aRemoteTurnsTheBannerAndLeftOfTheFirstTitleIsTheMenu() {
-        show(FormFactor.TV)
-        waitFor { focused("hero_play") && exists("hero_dot_on_0") }
+        showAtBanner()
+        waitFor { exists("hero_dot_on_0") }
         // Right past the last button turns it on, the focus staying put.
         press(Key.DirectionRight, 2)
         waitFor { focused("hero_info") && exists("hero_dot_on_1") }
@@ -268,8 +275,7 @@ class HomePageScreenTest {
 
     @Test
     fun theAccountWindowOpensAndCloses() {
-        show(FormFactor.TV)
-        waitFor { focused("hero_play") }
+        showAtBanner()
         press(Key.DirectionUp)
         repeat(12) { if (!focused("home_account")) press(Key.DirectionRight) }
         assertTrue(focused("home_account"))
