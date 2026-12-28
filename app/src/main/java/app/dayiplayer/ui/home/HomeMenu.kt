@@ -43,12 +43,13 @@ import app.dayiplayer.ui.theme.ThemeState
 import app.dayiplayer.ui.theme.Tokens
 
 /**
- * The side menu over the home page: Left past the first entry of a row, or a swipe towards the end of the line. There is
- * no channel list here, so it is the main menu at once. Right, Back, a tap beside it or a swipe back closes it.
+ * The side menu over the home page: Left past the first entry of a row, a swipe towards the end of the line, or Back. There
+ * is no channel list here, so it is the main menu at once. Right, a tap beside it or a swipe back closes it; so does Back,
+ * unless Back opened it ([backLeaves]): then the next one goes on to leave the page.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-internal fun HomeMenu(onClose: () -> Unit) {
+internal fun HomeMenu(backLeaves: Boolean = false, onClose: () -> Unit) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val tv = LocalFormFactor.current == FormFactor.TV
@@ -65,7 +66,7 @@ internal fun HomeMenu(onClose: () -> Unit) {
     // By touch it slides in, as the finger does.
     val away = remember { Animatable(if (!tv && ThemeState.animations) 1f else 0f) }
     LaunchedEffect(Unit) { away.animateTo(0f, tween(180)) }
-    androidx.activity.compose.BackHandler(onBack = onClose)
+    androidx.activity.compose.BackHandler(enabled = !backLeaves, onBack = onClose)
     Box(
         Modifier.fillMaxSize().background(Tokens.Scrim)
             .onSwipe(enabled = !tv, towardsStart = true, onSwipe = onClose)

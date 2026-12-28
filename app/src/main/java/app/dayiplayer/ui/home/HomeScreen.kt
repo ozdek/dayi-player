@@ -113,7 +113,7 @@ private object LastHome {
  * series; the films to go on with; what's on now on the favourites; the newest films and series; then the channels watched
  * last, sport on now, what starts soon and tonight. OK plays what is on; a show to come can be reminded, recorded or its
  * channel watched. On the TV the menu of sections stays under the page (phones and tablets have it on every screen).
- * Left past the first entry of a row, or a swipe, brings the side menu ([HomeMenu]).
+ * Left past the first entry of a row, a swipe or Back brings the side menu ([HomeMenu]); Back again leaves the page.
  */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 @Composable
@@ -179,9 +179,11 @@ fun HomeScreen() {
     val menu = remember { FocusRequester() }
     var leftBy by rememberSaveable { mutableStateOf<String?>(null) }
     var onMenu by remember { mutableStateOf(false) }
-    fun back() = if (leftBy != null) menu else first
     val tv = LocalFormFactor.current == FormFactor.TV
+    // A TV page opened fresh starts on Home in the menu; coming back, on what had the focus.
+    fun back() = if (leftBy != null || tv && focusedTag == null) menu else first
     var sideMenu by remember { mutableStateOf(false) }
+    var byBack by remember { mutableStateOf(false) } // then another Back leaves
     val startKey = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
     // On the first entry of a row: one press further brings the side menu (not a held key on its way there).
     val toSide = Modifier.onPreviewKeyEvent {
@@ -197,7 +199,7 @@ fun HomeScreen() {
         if (!library) emptyList() else fresh?.series.orEmpty().distinctBy { copies.of(true, it.playlistId, it.seriesId) }.take(20)
     }
     val banner = remember(newFilms, newSeries) { HomeFeed.banner<Any>(newFilms, newSeries) }
-    // The page's parts load one by one: the focus waits for the banner's titles, which take it first.
+    // The page's parts load one by one: the focus waits for the banner's titles.
     val ready = shown != null && kidsKnown != null && (!library || fresh != null)
     val empty = ready && shown?.isEmpty == true && sports.isEmpty() && !showFilms && banner.isEmpty()
     // Gone to a Continue watching card: its row puts the focus back, not the first show.
@@ -208,8 +210,10 @@ fun HomeScreen() {
 
     val reminders = remember(settings.reminders) { Reminders.keys(settings) }
     val card = if (phone) 220.dp else 268.dp
+    // Smaller than the shows' cards: four across a TV, and more of the next row in sight.
+    val resumeCard = if (phone) 180.dp else if (tv) 200.dp else 220.dp
     val side = if (phone) 16.dp else Tokens.SafeMargin
-    // The rows in order. The focus is on what had it, else on the banner, else on the first card.
+    // The rows in order. Down from the menu, or on a phone, the focus is on what had it, else on the banner, else on the first card.
     val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
     val listTags = remember(playlists) { app.dayiplayer.ui.components.listTags(playlists) }
     val favorites = Shelf("home_favorites", t("Favorites on now"), shown?.favorites.orEmpty().map(::Cell))
@@ -288,7 +292,7 @@ fun HomeScreen() {
             if (showFilms) item(key = "films") {
                 val newEpisodes by remember(filmLists) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmLists) }.collectAsStateWithLifecycle(emptySet())
                 ResumeRow(
-                    films, card, newEpisodes, firstCard = toSide,
+                    films, resumeCard, newEpisodes, firstCard = toSide,
                     backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
                     onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
                     onHold = onHold@{ r ->
@@ -351,11 +355,12 @@ fun HomeScreen() {
             rows.forEach { channelRow(it) }
         }
     }
-    androidx.activity.compose.BackHandler(enabled = tv && LocalScreenActive.current && !onMenu && upcoming == null && !accounts && !sideMenu) {
-        runCatching { menu.requestFocus() }
+    androidx.activity.compose.BackHandler(enabled = LocalScreenActive.current && upcoming == null && !accounts && !sideMenu) {
+        byBack = true
+        sideMenu = true
     }
     if (accounts) HomeAccount(settings) { accounts = false }
-    if (sideMenu) HomeMenu { sideMenu = false }
+    if (sideMenu) HomeMenu(backLeaves = byBack) { sideMenu = false; byBack = false }
     upcoming?.let { hit ->
         androidx.activity.compose.BackHandler { upcoming = null }
         UpcomingChoices(hit.channel, hit.programme, onClose = { upcoming = null }, onMessage = { toast = it }, onWatch = { upcoming = null; play(hit.channel) })
