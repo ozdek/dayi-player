@@ -1663,5 +1663,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Arată vremea în partea de sus a paginii principale. Se trimite doar poziția orașului. Date meteo: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Numele orașului (gol: fără vreme)",
 "No connection": "Fără conexiune",
-"City not found": "Orașul nu a fost găsit"
+"City not found": "Orașul nu a fost găsit",
+"All lists": "Toate listele",
+"Search groups": "Caută grupuri",
+"Opens with the PIN": "Se deschide cu PIN",
+"Playlists for Live TV": "Liste pentru TV în direct",
+"The one in use is always shown. Tick others to show beside it.": "Lista folosită este afișată mereu. Bifați altele pentru a le afișa alături."
 }

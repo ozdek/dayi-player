@@ -1669,5 +1669,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Hiện thời tiết ở đầu trang chủ. Chỉ vị trí của thành phố được gửi đi. Dữ liệu thời tiết: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Tên thành phố (để trống: không có thời tiết)",
 "No connection": "Không có kết nối",
-"City not found": "Không tìm thấy thành phố"
+"City not found": "Không tìm thấy thành phố",
+"All lists": "Tất cả danh sách",
+"Search groups": "Tìm nhóm",
+"Opens with the PIN": "Mở bằng mã PIN",
+"Playlists for Live TV": "Danh sách phát cho TV trực tiếp",
+"The one in use is always shown. Tick others to show beside it.": "Danh sách đang dùng luôn được hiển thị. Đánh dấu danh sách khác để hiển thị cùng."
 }

@@ -1664,5 +1664,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Viser været øverst på startsiden. Bare byens posisjon sendes. Værdata fra Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Bynavn (tomt: ikke noe vær)",
 "No connection": "Ingen tilkobling",
-"City not found": "Fant ikke byen"
+"City not found": "Fant ikke byen",
+"All lists": "Alle lister",
+"Search groups": "Søk i grupper",
+"Opens with the PIN": "Åpnes med PIN-koden",
+"Playlists for Live TV": "Spillelister for direkte-TV",
+"The one in use is always shown. Tick others to show beside it.": "Spillelisten i bruk vises alltid. Kryss av andre for å vise dem ved siden av."
 }

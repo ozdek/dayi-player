@@ -1671,5 +1671,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Affiche la météo en haut de l’accueil. Seule la position de la ville est envoyée. Données météo : Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Nom de la ville (vide : pas de météo)",
 "No connection": "Pas de connexion",
-"City not found": "Ville introuvable"
+"City not found": "Ville introuvable",
+"All lists": "Toutes les listes",
+"Search groups": "Rechercher des groupes",
+"Opens with the PIN": "S'ouvre avec le code PIN",
+"Playlists for Live TV": "Listes pour la TV en direct",
+"The one in use is always shown. Tick others to show beside it.": "La liste utilisée est toujours affichée. Cochez-en d'autres pour les afficher à côté."
 }

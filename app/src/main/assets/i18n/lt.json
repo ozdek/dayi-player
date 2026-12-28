@@ -1668,5 +1668,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Rodo orus pradžios puslapio viršuje. Siunčiama tik miesto vieta. Orų duomenys: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Miesto pavadinimas (tuščia: be orų)",
 "No connection": "Nėra ryšio",
-"City not found": "Miestas nerastas"
+"City not found": "Miestas nerastas",
+"All lists": "Visi sąrašai",
+"Search groups": "Ieškoti grupių",
+"Opens with the PIN": "Atidaroma PIN kodu",
+"Playlists for Live TV": "Grojaraščiai tiesioginei TV",
+"The one in use is always shown. Tick others to show beside it.": "Naudojamas sąrašas rodomas visada. Pažymėkite kitus, kad būtų rodomi šalia."
 }

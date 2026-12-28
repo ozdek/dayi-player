@@ -1669,5 +1669,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Приказује време на врху почетне стране. Шаље се само положај града. Подаци о времену: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Назив града (празно: без времена)",
 "No connection": "Нема везе",
-"City not found": "Град није пронађен"
+"City not found": "Град није пронађен",
+"All lists": "Све листе",
+"Search groups": "Претрага група",
+"Opens with the PIN": "Отвара се PIN-ом",
+"Playlists for Live TV": "Листе за ТВ уживо",
+"The one in use is always shown. Tick others to show beside it.": "Листа у употреби увек се приказује. Означите друге да се приказују уз њу."
 }

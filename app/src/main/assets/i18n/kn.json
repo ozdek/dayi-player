@@ -1668,5 +1668,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "ಮುಖಪುಟದ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಹವಾಮಾನ ತೋರಿಸುತ್ತದೆ. ನಗರದ ಸ್ಥಾನವನ್ನು ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಹವಾಮಾನ ಮಾಹಿತಿ: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "ನಗರದ ಹೆಸರು (ಖಾಲಿ: ಹವಾಮಾನ ಇಲ್ಲ)",
 "No connection": "ಸಂಪರ್ಕವಿಲ್ಲ",
-"City not found": "ನಗರ ಕಂಡುಬಂದಿಲ್ಲ"
+"City not found": "ನಗರ ಕಂಡುಬಂದಿಲ್ಲ",
+"All lists": "ಎಲ್ಲಾ ಪಟ್ಟಿಗಳು",
+"Search groups": "ಗುಂಪುಗಳನ್ನು ಹುಡುಕಿ",
+"Opens with the PIN": "PIN ನಿಂದ ತೆರೆಯುತ್ತದೆ",
+"Playlists for Live TV": "ಲೈವ್ ಟಿವಿಗಾಗಿ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳು",
+"The one in use is always shown. Tick others to show beside it.": "ಬಳಕೆಯಲ್ಲಿರುವ ಪಟ್ಟಿ ಯಾವಾಗಲೂ ಕಾಣುತ್ತದೆ. ಜೊತೆಗೆ ತೋರಿಸಲು ಇತರವನ್ನು ಗುರುತಿಸಿ."
 }

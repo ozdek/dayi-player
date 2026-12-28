@@ -1668,5 +1668,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "முகப்புப் பக்கத்தின் மேலே வானிலையைக் காட்டும். நகரத்தின் இருப்பிடம் மட்டுமே அனுப்பப்படும். வானிலைத் தரவு: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "நகரத்தின் பெயர் (காலி: வானிலை இல்லை)",
 "No connection": "இணைப்பு இல்லை",
-"City not found": "நகரம் கிடைக்கவில்லை"
+"City not found": "நகரம் கிடைக்கவில்லை",
+"All lists": "எல்லாப் பட்டியல்களும்",
+"Search groups": "குழுக்களைத் தேடு",
+"Opens with the PIN": "PIN மூலம் திறக்கும்",
+"Playlists for Live TV": "நேரலை டிவிக்கான பிளேலிஸ்ட்கள்",
+"The one in use is always shown. Tick others to show beside it.": "பயன்பாட்டில் உள்ள பட்டியல் எப்போதும் காட்டப்படும். உடன் காட்ட மற்றவற்றைத் தேர்ந்தெடுக்கவும்."
 }

@@ -1667,5 +1667,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Rāda laikapstākļus sākumlapas augšpusē. Tiek nosūtīta tikai pilsētas atrašanās vieta. Laikapstākļu dati: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Pilsētas nosaukums (tukšs: bez laikapstākļiem)",
 "No connection": "Nav savienojuma",
-"City not found": "Pilsēta nav atrasta"
+"City not found": "Pilsēta nav atrasta",
+"All lists": "Visi saraksti",
+"Search groups": "Meklēt grupas",
+"Opens with the PIN": "Atveras ar PIN",
+"Playlists for Live TV": "Saraksti tiešraides TV",
+"The one in use is always shown. Tick others to show beside it.": "Izmantotais saraksts tiek rādīts vienmēr. Atzīmējiet citus, lai rādītu tos blakus."
 }

@@ -1668,5 +1668,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "హోమ్ పేజీ పైన వాతావరణాన్ని చూపుతుంది. నగరం స్థానం మాత్రమే పంపబడుతుంది. వాతావరణ డేటా: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "నగరం పేరు (ఖాళీ: వాతావరణం లేదు)",
 "No connection": "కనెక్షన్ లేదు",
-"City not found": "నగరం కనబడలేదు"
+"City not found": "నగరం కనబడలేదు",
+"All lists": "అన్ని జాబితాలు",
+"Search groups": "గ్రూపులు వెతకండి",
+"Opens with the PIN": "PIN తో తెరుచుకుంటుంది",
+"Playlists for Live TV": "లైవ్ టీవీ ప్లేలిస్ట్‌లు",
+"The one in use is always shown. Tick others to show beside it.": "వాడుకలో ఉన్న జాబితా ఎప్పుడూ కనిపిస్తుంది. పక్కన చూపడానికి మిగతావాటిని టిక్ చేయండి."
 }

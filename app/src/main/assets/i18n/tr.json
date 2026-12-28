@@ -1759,5 +1759,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Ana sayfanın üstünde hava durumunu gösterir. Yalnızca şehrin konumu gönderilir. Hava verisi: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Şehir adı (boş: hava durumu yok)",
 "No connection": "Bağlantı yok",
-"City not found": "Şehir bulunamadı"
+"City not found": "Şehir bulunamadı",
+"All lists": "Tüm listeler",
+"Search groups": "Grup ara",
+"Opens with the PIN": "PIN ile açılır",
+"Playlists for Live TV": "Canlı kanallar için listeler",
+"The one in use is always shown. Tick others to show beside it.": "Kullanılan liste her zaman gösterilir. Yanında gösterilecek diğerlerini işaretleyin."
 }

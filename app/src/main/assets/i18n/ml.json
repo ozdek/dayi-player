@@ -1668,5 +1668,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "ഹോം പേജിന്റെ മുകളിൽ കാലാവസ്ഥ കാണിക്കുന്നു. നഗരത്തിന്റെ സ്ഥാനം മാത്രമേ അയക്കൂ. കാലാവസ്ഥാ ഡാറ്റ: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "നഗരത്തിന്റെ പേര് (ശൂന്യം: കാലാവസ്ഥ ഇല്ല)",
 "No connection": "കണക്ഷൻ ഇല്ല",
-"City not found": "നഗരം കണ്ടെത്തിയില്ല"
+"City not found": "നഗരം കണ്ടെത്തിയില്ല",
+"All lists": "എല്ലാ ലിസ്റ്റുകളും",
+"Search groups": "ഗ്രൂപ്പുകൾ തിരയുക",
+"Opens with the PIN": "PIN ഉപയോഗിച്ച് തുറക്കും",
+"Playlists for Live TV": "ലൈവ് ടിവിക്കുള്ള പ്ലേലിസ്റ്റുകൾ",
+"The one in use is always shown. Tick others to show beside it.": "ഉപയോഗത്തിലുള്ള ലിസ്റ്റ് എപ്പോഴും കാണിക്കും. ഒപ്പം കാണിക്കാൻ മറ്റുള്ളവ ടിക്ക് ചെയ്യുക."
 }

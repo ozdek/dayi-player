@@ -24,7 +24,7 @@ object ChannelQuery {
         val hiddenOnly = if (includeHidden) "1 = 1" else "c.hidden = 0 AND $KIDS_OK"
         return when (category) {
             Category.All -> Parts(fromFor(sort), "c.playlistId = ? AND $visible", orderFor(sort), listOf(playlistId))
-            is Category.Group -> Parts(fromFor(sort), "c.playlistId = ? AND $hiddenOnly AND c.groupName = ?", orderFor(sort), listOf(playlistId, category.name))
+            is Category.Group -> Parts(fromFor(sort), "c.playlistId = ? AND $hiddenOnly AND c.groupName = ?", orderFor(sort), listOf(category.playlistId ?: playlistId, category.name))
             Category.Favorites -> Parts(
                 "channel c JOIN favorite f ON f.playlistId = c.playlistId AND f.stableKey = c.stableKey",
                 "c.playlistId = ? AND $hiddenOnly", favoritesOrder(sort), listOf(playlistId),

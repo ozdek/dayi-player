@@ -1669,5 +1669,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "מציג את מזג האוויר בראש דף הבית. רק מיקום העיר נשלח. נתוני מזג אוויר: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "שם העיר (ריק: בלי מזג אוויר)",
 "No connection": "אין חיבור",
-"City not found": "העיר לא נמצאה"
+"City not found": "העיר לא נמצאה",
+"All lists": "כל הרשימות",
+"Search groups": "חיפוש קבוצות",
+"Opens with the PIN": "נפתח עם קוד PIN",
+"Playlists for Live TV": "רשימות לשידור חי",
+"The one in use is always shown. Tick others to show beside it.": "הרשימה שבשימוש מוצגת תמיד. סמנו רשימות נוספות כדי להציג אותן לצדה."
 }

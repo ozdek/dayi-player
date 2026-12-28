@@ -38,6 +38,9 @@ import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.Lock
+import kotlinx.coroutines.launch
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Movie
@@ -218,6 +221,11 @@ private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
     }
 }
 
+/** Several playlists on the Live screen: the button's [label] and the folded titles (in [settings]). */
+data class LiveGroups(val label: String, val settings: app.dayiplayer.data.AppSettings) {
+    val closed: Set<String> get() = settings.menu.live.closed
+}
+
 /**
  * The groups as a row of chips to swipe through; the selected one is filled. With several playlists the row starts with
  * the active one's name, a tap lists them all ([onPlaylists], GitHub #70), and the "Playlist: …" chips at the end go.
@@ -234,8 +242,28 @@ fun GroupChips(
     sheetOpen: MutableState<Boolean> = remember { mutableStateOf(false) },
     /** False with "Buttons above the channel list" off: only the sheet, when asked for. */
     row: Boolean = true,
+    /** Several playlists: the sheet's button that chooses whose groups are listed, and the playlists' folded titles. */
+    live: LiveGroups? = null,
 ) {
-    val entries = if (onPlaylists != null || playlistsElsewhere) all.filter { it !is GroupEntry.SwitchPlaylist } else all
+    val graph = app.dayiplayer.ui.LocalGraph.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val closed = live?.closed.orEmpty()
+    // Several playlists listed together (`combinedEntries`): the chips are the open lists' groups, another list's by name.
+    val combined = all.any { it is GroupEntry.ListHeader }
+    fun listOf(e: GroupEntry.Pick) = (e.category as? Category.Group)?.let { it.playlistId ?: activeId }
+    val entries = when {
+        combined -> all.filter { it is GroupEntry.Pick && (it.category == selected || listOf(it)?.toString().let { id -> id == null || id !in closed }) }
+        onPlaylists != null || playlistsElsewhere -> all.filter { it !is GroupEntry.SwitchPlaylist }
+        else -> all
+    }
+    var pickingLists by remember { mutableStateOf(false) }
+    val pin by graph.player.pinRequest.collectAsStateWithLifecycle()
+    // In a window of its own, as the Groups sheet; the PIN pad is drawn under windows, so it waits while that is up.
+    if (pickingLists && live != null && pin == null) {
+        androidx.compose.ui.window.Dialog({ pickingLists = false }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+            app.dayiplayer.ui.guide.LivePlaylistDialog(live.settings) { pickingLists = false }
+        }
+    }
     val sheet = remember(all, sections, playlists, activeId) { if (sections) app.dayiplayer.ui.guide.groupTree(all, playlists, activeId) else all }
     val counts = app.dayiplayer.ui.player.groupCountsShown()
     val state = rememberLazyListState()
@@ -249,6 +277,11 @@ fun GroupChips(
         sheet, selected, counts, { listOpen = false; onPick(it) }, { listOpen = false; onSwitch(it) },
         // Reddit (opolanin26): rearranging them is a tap away (Manage groups → Reorder groups).
         onManage = activeId?.let { id -> { listOpen = false; nav.push(Screen.ManageGroups(id)) } },
+        listsLabel = live?.label,
+        onLists = { listOpen = false; pickingLists = true },
+        closed = closed,
+        onToggleList = { p -> scope.launch { graph.settings.update { it.copy(menu = it.menu.copy(live = it.menu.live.copy(closed = app.dayiplayer.ui.guide.toggledList(it.menu.live.closed, p.id)))) } } },
+        onUnlockList = { p -> listOpen = false; graph.player.needsPlaylistPin(p.id) { listOpen = true } },
     ) { listOpen = false }
     if (!row) return
     Row(Modifier.fillMaxWidth().pageBackground(), verticalAlignment = Alignment.CenterVertically) {
@@ -277,11 +310,15 @@ fun GroupChips(
             itemsIndexed(entries) { i, e ->
                 val isSelected = i == selectedIndex
                 val label = when (e) {
-                    is GroupEntry.Pick -> e.label + (e.count?.takeIf { counts }?.let { "  $it" } ?: "")
+                    is GroupEntry.Pick -> e.label +
+                        (if (combined && listOf(e) != activeId) playlists.firstOrNull { it.id == listOf(e) }?.let { " · ${it.name}" }.orEmpty() else "") +
+                        (e.count?.takeIf { counts }?.let { "  $it" } ?: "")
                     is GroupEntry.SwitchPlaylist -> tf("Playlist: %s", e.playlist.name)
                     is GroupEntry.Header -> e.playlist?.name ?: t("All playlists") // sections are only in the sheet
+                    is GroupEntry.ListHeader -> e.playlist.name // only in the sheet, as is Find
+                    is GroupEntry.Find -> ""
                 }
-                Pill(label, isSelected) { when (e) { is GroupEntry.Pick -> onPick(e.category); is GroupEntry.SwitchPlaylist -> onSwitch(e.playlist); is GroupEntry.Header -> Unit } }
+                Pill(label, isSelected) { when (e) { is GroupEntry.Pick -> onPick(e.category); is GroupEntry.SwitchPlaylist -> onSwitch(e.playlist); else -> Unit } }
             }
         }
     }
@@ -390,7 +427,10 @@ fun ChannelSearchBar(query: String, onQuery: (String) -> Unit, onClose: () -> Un
 @Composable
 private fun GroupsSheet(
     entries: List<GroupEntry>, selected: Category, counts: Boolean,
-    onPick: (Category) -> Unit, onSwitch: (PlaylistEntity) -> Unit, onManage: (() -> Unit)? = null, onDismiss: () -> Unit,
+    onPick: (Category) -> Unit, onSwitch: (PlaylistEntity) -> Unit, onManage: (() -> Unit)? = null,
+    listsLabel: String? = null, onLists: () -> Unit = {}, closed: Set<String> = emptySet(),
+    onToggleList: (PlaylistEntity) -> Unit = {}, onUnlockList: (PlaylistEntity) -> Unit = {},
+    onDismiss: () -> Unit,
 ) {
     var query by remember { mutableStateOf("") }
     // Playlists as sections: a tap on the open one closes it, and opens it again.
@@ -400,10 +440,14 @@ private fun GroupsSheet(
         is GroupEntry.Pick -> e.label
         is GroupEntry.SwitchPlaylist -> if (tree) e.playlist.name else tf("Playlist: %s", e.playlist.name)
         is GroupEntry.Header -> e.playlist?.name ?: t("All playlists")
+        is GroupEntry.ListHeader -> e.playlist.name
+        is GroupEntry.Find -> ""
     }
+    val combined = entries.any { it is GroupEntry.ListHeader }
     // A search looks through every group, without the section titles.
-    val shown = remember(entries, query, open) {
-        if (query.isBlank()) (if (open) entries else app.dayiplayer.ui.guide.closeSection(entries))
+    val shown = remember(entries, query, open, closed) {
+        if (combined) app.dayiplayer.ui.guide.shownEntries(entries, closed, query)
+        else if (query.isBlank()) (if (open) entries else app.dayiplayer.ui.guide.closeSection(entries))
         else entries.filter { it !is GroupEntry.Header && SearchText.contains(label(it), query) }
     }
     // Its own window over the whole screen: drawn in the list below the video, it covered only half the screen.
@@ -418,8 +462,9 @@ private fun GroupsSheet(
                     }
                 }
             }
+            if (listsLabel != null) app.dayiplayer.ui.guide.ListsChip(listsLabel, null, "phone_lists_chip", onClick = onLists)
             app.dayiplayer.ui.components.TvTextField(
-                t("Search"), query, { query = it }, tag = "phone_groups_search",
+                if (combined) t("Search groups") else t("Search"), query, { query = it }, tag = "phone_groups_search",
                 keyboardType = androidx.compose.ui.text.input.KeyboardType.Text, imeAction = androidx.compose.ui.text.input.ImeAction.Search, clearable = true,
             )
             if (shown.isEmpty()) Text(tf("Nothing found for “%s”", query.trim()), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
@@ -434,12 +479,20 @@ private fun GroupsSheet(
                     val isSelected = e is GroupEntry.Pick && e.category == selected
                     val count = (e as? GroupEntry.Pick)?.count?.takeIf { counts }
                     val section = tree && query.isBlank() && e !is GroupEntry.Pick
+                    if (e is GroupEntry.ListHeader) {
+                        FocusSurface(
+                            onClick = { if (e.locked) onUnlockList(e.playlist) else onToggleList(e.playlist) },
+                            modifier = Modifier.fillMaxWidth().testTag("phone_groups_list_${e.playlist.id}"), scale = 1f,
+                        ) { Box(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) { app.dayiplayer.ui.guide.ListHeaderContent(e) } }
+                        return@items
+                    }
                     FocusSurface(
                         onClick = {
                             when (e) {
                                 is GroupEntry.Pick -> onPick(e.category)
                                 is GroupEntry.SwitchPlaylist -> onSwitch(e.playlist)
                                 is GroupEntry.Header -> open = !open
+                                is GroupEntry.ListHeader, is GroupEntry.Find -> Unit
                             }
                         },
                         // A section's groups sit a little in from its title.
@@ -450,6 +503,7 @@ private fun GroupsSheet(
                         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(label(e), modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis,
                                 style = TextStyle(color = if (isSelected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = if (isSelected || section) FontWeight.SemiBold else FontWeight.Normal))
+                            if ((e as? GroupEntry.Pick)?.locked == true) Icon(Icons.Rounded.Lock, contentDescription = null, tint = Tokens.TextSecondary, modifier = Modifier.padding(end = 8.dp).size(16.dp))
                             count?.let { Text("$it", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
                             if (isSelected) Text("  ✓", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.Bold))
                             // ^ open, v closed (the others open by switching to them).
