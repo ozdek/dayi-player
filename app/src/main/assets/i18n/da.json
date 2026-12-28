@@ -1114,7 +1114,6 @@
 "Time shown in the guide": "Tid vist i guiden",
 "Two pictures side by side": "To billeder side om side",
 "Show video and sound details": "Vis oplysninger om billede og lyd",
-"The resolution, frame rate and sound format beside the channel's name.": "Opløsning, billedfrekvens og lydformat ved siden af kanalens navn.",
 "Episode %d": "Afsnit %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Skifter tv'et til hver kanals billedfrekvens (50 Hz ved 25 eller 50 fps, 60 Hz ved 30 eller 60 fps), hvilket fjerner hakken; skærmen kan blinke, når den skifter.",
 "Solid black info bar": "Helt sort infolinje",
@@ -1728,5 +1727,19 @@
 "Playlists on or off": "Playlister til eller fra",
 "Settings → Playlists can hide a playlist without deleting it.": "Indstillinger → Playlister kan skjule en playliste uden at slette den.",
 "Turn the banner yourself": "Skift selv banneret",
-"Swipe the big banner, or use the arrows of the remote.": "Stryg på det store banner, eller brug fjernbetjeningens pile."
+"Swipe the big banner, or use the arrows of the remote.": "Stryg på det store banner, eller brug fjernbetjeningens pile.",
+"Channel numbers are turned off in Settings.": "Kanalnumre er slået fra i Indstillinger.",
+"Left edge": "Venstre kant",
+"Line %d": "Linje %d",
+"Middle": "Midten",
+"Move earlier": "Flyt frem",
+"Move later": "Flyt tilbage",
+"OK on an item sets its line, side and order, or turns it off.": "OK på et element vælger linje, side og rækkefølge eller slår det fra.",
+"Right edge": "Højre kant",
+"Shows when the network speed is turned on in Settings.": "Vises, når netværkshastighed er slået til i Indstillinger.",
+"Side": "Side",
+"Three lines": "Tre linjer",
+"Two lines": "To linjer",
+"Where": "Placering",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Opløsning, billedfrekvens, codecs og lydformat i infobjælken."
 }

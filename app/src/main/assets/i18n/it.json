@@ -1121,7 +1121,6 @@
 "Time shown in the guide": "Tempo mostrato nella guida",
 "Two pictures side by side": "Due immagini affiancate",
 "Show video and sound details": "Mostra dettagli di video e audio",
-"The resolution, frame rate and sound format beside the channel's name.": "Risoluzione, fotogrammi al secondo e formato audio accanto al nome del canale.",
 "Episode %d": "Episodio %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Porta il televisore alla frequenza di ogni canale (50 Hz per 25 o 50 fps, 60 Hz per 30 o 60 fps), eliminando gli scatti; lo schermo può lampeggiare al cambio.",
 "Solid black info bar": "Barra informazioni nera opaca",
@@ -1735,5 +1734,19 @@
 "Playlists on or off": "Playlist attive o no",
 "Settings → Playlists can hide a playlist without deleting it.": "Impostazioni → Playlist può nascondere una playlist senza eliminarla.",
 "Turn the banner yourself": "Scorra il banner da sé",
-"Swipe the big banner, or use the arrows of the remote.": "Scorra il grande banner o usi le frecce del telecomando."
+"Swipe the big banner, or use the arrows of the remote.": "Scorra il grande banner o usi le frecce del telecomando.",
+"Channel numbers are turned off in Settings.": "I numeri dei canali sono disattivati nelle Impostazioni.",
+"Left edge": "Bordo sinistro",
+"Line %d": "Riga %d",
+"Middle": "Centro",
+"Move earlier": "Sposta prima",
+"Move later": "Sposta dopo",
+"OK on an item sets its line, side and order, or turns it off.": "OK su un elemento ne sceglie riga, lato e ordine, o lo disattiva.",
+"Right edge": "Bordo destro",
+"Shows when the network speed is turned on in Settings.": "Appare quando la velocità di rete è attiva nelle Impostazioni.",
+"Side": "Lato",
+"Three lines": "Tre righe",
+"Two lines": "Due righe",
+"Where": "Dove",
+"The resolution, frame rate, codecs and sound format in the info bar.": "La risoluzione, la frequenza dei fotogrammi, i codec e il formato audio nella barra info."
 }

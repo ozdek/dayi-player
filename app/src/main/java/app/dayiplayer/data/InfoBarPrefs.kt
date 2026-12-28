@@ -1,62 +1,165 @@
 package app.dayiplayer.data
 
-/** The rows of the info bar's middle, in their default order; [DETAILS] is a row only with [DetailsPlace.LINE]. */
-enum class InfoBarLine { SOURCE, NAME, DETAILS, NOW, NEXT }
+/** Everything the info bar can show, each with its own place. Their order here is the order of the default bar. */
+enum class InfoBarElement {
+    LOGO, PLAYLIST, GROUP, NUMBER, NAME, LIVE, RESOLUTION, FPS, VIDEO, AUDIO, LANGUAGES, SPEED, NOW, NEXT, CLOCK, TIME_LEFT, PROGRESS;
 
-enum class SidePlace { LEFT, RIGHT, OFF }
-enum class NumberPlace { BEFORE, AFTER, OFF }
-enum class LivePlace { NAME, CLOCK, OFF }
-/** Where the video and sound details go; "off" is [AppSettings.showStreamBadges]. */
-enum class DetailsPlace { NAME, LINE }
-enum class ProgressPlace { BOTTOM, TOP, OFF }
-/** The video and sound details, in their default order. */
-enum class InfoBarDetail { RESOLUTION, FPS, VIDEO, AUDIO }
+    /** The video and sound details: "Show video and sound details" turns them all off. */
+    val isDetail get() = this in DETAILS
+    /** "Show playlist and group name" turns these off. */
+    val isSource get() = this == PLAYLIST || this == GROUP
+
+    /** Where it can go: the progress bar is as wide as the bar, so it has no side columns. */
+    val places: List<InfoBarPlace>
+        get() = InfoBarPlace.entries.filter { if (this == PROGRESS) it != InfoBarPlace.LEFT_EDGE && it != InfoBarPlace.RIGHT_EDGE else it != InfoBarPlace.TOP && it != InfoBarPlace.BOTTOM }
+
+    companion object {
+        private val DETAILS by lazy { listOf(RESOLUTION, FPS, VIDEO, AUDIO, LANGUAGES, SPEED) }
+    }
+}
+
+/** Where an element goes: one of the lines, a column beside all of them (as the logo and the clock), or nowhere. */
+enum class InfoBarPlace {
+    TOP, LEFT_EDGE, LINE1, LINE2, LINE3, LINE4, LINE5, LINE6, RIGHT_EDGE, BOTTOM, OFF;
+
+    val isLine get() = this in LINE1..LINE6
+}
+
+/** The side of its line. */
+enum class InfoBarAlign { LEFT, MIDDLE, RIGHT }
+
+/** The video and sound details that films and series show too. */
+enum class InfoBarDetail(val element: InfoBarElement) {
+    RESOLUTION(InfoBarElement.RESOLUTION), FPS(InfoBarElement.FPS), VIDEO(InfoBarElement.VIDEO), AUDIO(InfoBarElement.AUDIO)
+}
+
+data class InfoBarItem(val element: InfoBarElement, val place: InfoBarPlace, val align: InfoBarAlign = InfoBarAlign.LEFT)
 
 /** What [AppSettings.infoBar] holds, the info bar's layout: its own class for the same limit as [MenuSections]. */
 data class InfoBarPrefs(
     /** "Show playlist and group name in the info bar". */
     val showSource: Boolean = false,
-    /** Empty: the default order. */
-    val order: List<InfoBarLine> = emptyList(),
-    val logo: SidePlace = SidePlace.LEFT,
-    /** The clock and what is left of the programme. */
-    val clock: SidePlace = SidePlace.RIGHT,
-    val number: NumberPlace = NumberPlace.BEFORE,
-    val live: LivePlace = LivePlace.NAME,
-    val details: DetailsPlace = DetailsPlace.NAME,
-    val progress: ProgressPlace = ProgressPlace.BOTTOM,
-    /** Empty: the default order. */
-    val detailOrder: List<InfoBarDetail> = emptyList(),
+    /** Empty: the default places. */
+    val items: List<InfoBarItem> = emptyList(),
 ) {
-    /** Every row once, in the viewer's order. */
-    fun lines(): List<InfoBarLine> = (order + InfoBarLine.entries).distinct()
+    /** Every element once, in the viewer's order. */
+    fun layout(): List<InfoBarItem> = (items + DEFAULT).distinctBy { it.element }
 
-    /** Every detail once, in the viewer's order. */
-    fun details(): List<InfoBarDetail> = (detailOrder + InfoBarDetail.entries).distinct()
+    fun item(element: InfoBarElement): InfoBarItem = layout().first { it.element == element }
+
+    /** [element] in [place]; it comes after what is there already. */
+    fun moved(element: InfoBarElement, place: InfoBarPlace): InfoBarPrefs {
+        val item = item(element)
+        return if (item.place == place) this else copy(items = layout() - item + item.copy(place = place))
+    }
+
+    fun aligned(element: InfoBarElement, align: InfoBarAlign): InfoBarPrefs = copy(items = layout().map { if (it.element == element) it.copy(align = align) else it })
+
+    /** [element] one step before or after ([step] -1 or 1) its neighbour on the same side of the same place. */
+    fun shifted(element: InfoBarElement, step: Int): InfoBarPrefs {
+        val all = layout().toMutableList()
+        val item = item(element)
+        val beside = all.filter { it.place == item.place && (!item.place.isLine || it.align == item.align) }
+        val other = beside.getOrNull(beside.indexOf(item) + step) ?: return this
+        val a = all.indexOf(item)
+        val b = all.indexOf(other)
+        all[a] = other
+        all[b] = item
+        return copy(items = all)
+    }
+
+    /** The resolution, frame rate and codecs that show, in the viewer's order. */
+    fun details(): List<InfoBarDetail> = layout().filter { it.place != InfoBarPlace.OFF }.mapNotNull { i -> InfoBarDetail.entries.firstOrNull { it.element == i.element } }
 
     /** The layout as one stored text; [showSource] has its own key. */
-    fun encodeLayout(): String = listOf(
-        "order=${order.joinToString(",") { it.name }}",
-        "logo=${logo.name}", "clock=${clock.name}", "number=${number.name}",
-        "live=${live.name}", "details=${details.name}", "progress=${progress.name}",
-        "detailOrder=${detailOrder.joinToString(",") { it.name }}",
-    ).joinToString(";")
+    fun encodeLayout(): String = "items=" + items.joinToString(",") { "${it.element.name}:${it.place.name}:${it.align.name}" }
 
     companion object {
+        /** The bar as it has always looked: the logo left, the clock right, the details beside the name. */
+        val DEFAULT: List<InfoBarItem> = InfoBarElement.entries.map { e ->
+            InfoBarItem(
+                e,
+                when (e) {
+                    InfoBarElement.LOGO -> InfoBarPlace.LEFT_EDGE
+                    InfoBarElement.PLAYLIST, InfoBarElement.GROUP -> InfoBarPlace.LINE1
+                    InfoBarElement.NOW -> InfoBarPlace.LINE3
+                    InfoBarElement.NEXT -> InfoBarPlace.LINE4
+                    InfoBarElement.CLOCK, InfoBarElement.TIME_LEFT -> InfoBarPlace.RIGHT_EDGE
+                    InfoBarElement.PROGRESS -> InfoBarPlace.BOTTOM
+                    else -> InfoBarPlace.LINE2
+                },
+            )
+        }
+
+        /** A ready layout: what is on each line, on the left and on the right; the logo, clock and progress bar stay as by default. */
+        private fun ready(vararg lines: Pair<List<InfoBarElement>, List<InfoBarElement>>): List<InfoBarItem> {
+            val placed = lines.flatMapIndexed { n, (left, right) ->
+                val place = InfoBarPlace.entries[InfoBarPlace.LINE1.ordinal + n]
+                left.map { InfoBarItem(it, place) } + right.map { InfoBarItem(it, place, InfoBarAlign.RIGHT) }
+            }
+            return placed + DEFAULT.filter { d -> placed.none { it.element == d.element } }
+        }
+
+        private val TITLE = listOf(InfoBarElement.NUMBER, InfoBarElement.NAME, InfoBarElement.LIVE)
+        private val ABOUT = listOf(
+            InfoBarElement.PLAYLIST, InfoBarElement.GROUP, InfoBarElement.RESOLUTION, InfoBarElement.FPS,
+            InfoBarElement.VIDEO, InfoBarElement.AUDIO, InfoBarElement.LANGUAGES, InfoBarElement.SPEED,
+        )
+        val TWO_LINES: List<InfoBarItem> by lazy { ready(TITLE to ABOUT, listOf(InfoBarElement.NOW) to listOf(InfoBarElement.NEXT)) }
+        val THREE_LINES: List<InfoBarItem> by lazy { ready(TITLE to emptyList(), ABOUT to emptyList(), listOf(InfoBarElement.NOW) to listOf(InfoBarElement.NEXT)) }
+
         fun decode(layout: String?, showSource: Boolean): InfoBarPrefs {
             val parts = layout.orEmpty().split(';').associate { it.substringBefore('=') to it.substringAfter('=', "") }
-            val d = InfoBarPrefs()
-            return InfoBarPrefs(
-                showSource = showSource,
-                order = parts["order"].orEmpty().split(',').mapNotNull { n -> InfoBarLine.entries.firstOrNull { it.name == n } },
-                logo = SidePlace.entries.firstOrNull { it.name == parts["logo"] } ?: d.logo,
-                clock = SidePlace.entries.firstOrNull { it.name == parts["clock"] } ?: d.clock,
-                number = NumberPlace.entries.firstOrNull { it.name == parts["number"] } ?: d.number,
-                live = LivePlace.entries.firstOrNull { it.name == parts["live"] } ?: d.live,
-                details = DetailsPlace.entries.firstOrNull { it.name == parts["details"] } ?: d.details,
-                progress = ProgressPlace.entries.firstOrNull { it.name == parts["progress"] } ?: d.progress,
-                detailOrder = parts["detailOrder"].orEmpty().split(',').mapNotNull { n -> InfoBarDetail.entries.firstOrNull { it.name == n } },
-            )
+            val stored = parts["items"] ?: return InfoBarPrefs(showSource, if (layout.isNullOrEmpty()) emptyList() else fromRows(parts))
+            val items = stored.split(',').mapNotNull { text ->
+                val words = text.split(':')
+                val element = InfoBarElement.entries.firstOrNull { it.name == words[0] } ?: return@mapNotNull null
+                val place = element.places.firstOrNull { it.name == words.getOrNull(1) } ?: return@mapNotNull null
+                InfoBarItem(element, place, InfoBarAlign.entries.firstOrNull { it.name == words.getOrNull(2) } ?: InfoBarAlign.LEFT)
+            }
+            return InfoBarPrefs(showSource, items)
+        }
+
+        /** 0.9.85.1 stored an order of five fixed lines and a place for a few things: the same bar, element by element. */
+        private fun fromRows(parts: Map<String, String>): List<InfoBarItem> {
+            fun names(key: String) = parts[key].orEmpty().split(',')
+            val rows = (names("order") + listOf("SOURCE", "NAME", "DETAILS", "NOW", "NEXT")).filter { it in listOf("SOURCE", "NAME", "DETAILS", "NOW", "NEXT") }.distinct()
+            val detailsByName = parts["details"] != "LINE"
+            val details = (names("detailOrder").mapNotNull { n -> InfoBarDetail.entries.firstOrNull { it.name == n }?.element } +
+                InfoBarDetail.entries.map { it.element } + InfoBarElement.LANGUAGES + InfoBarElement.SPEED).distinct()
+            val logoRight = parts["logo"] == "RIGHT"
+            // The words leaned towards the logo.
+            val align = if (logoRight) InfoBarAlign.RIGHT else InfoBarAlign.LEFT
+            val clock = when (parts["clock"]) { "LEFT" -> InfoBarPlace.LEFT_EDGE; "OFF" -> InfoBarPlace.OFF; else -> InfoBarPlace.RIGHT_EDGE }
+            // "Under the clock" without a clock was beside the name.
+            val liveByName = parts["live"] != "OFF" && (parts["live"] != "CLOCK" || clock == InfoBarPlace.OFF)
+            val number = parts["number"]
+            val items = mutableListOf<InfoBarItem>()
+            fun add(element: InfoBarElement, place: InfoBarPlace) = items.add(InfoBarItem(element, place, if (place.isLine) align else InfoBarAlign.LEFT))
+            var line = InfoBarPlace.LINE1.ordinal
+            rows.filter { it != "DETAILS" || !detailsByName }.forEach { row ->
+                val place = InfoBarPlace.entries[line++]
+                when (row) {
+                    "SOURCE" -> { add(InfoBarElement.PLAYLIST, place); add(InfoBarElement.GROUP, place) }
+                    "NAME" -> {
+                        if (number != "AFTER" && number != "OFF") add(InfoBarElement.NUMBER, place)
+                        add(InfoBarElement.NAME, place)
+                        if (number == "AFTER") add(InfoBarElement.NUMBER, place)
+                        if (liveByName) add(InfoBarElement.LIVE, place)
+                        if (detailsByName) details.forEach { add(it, place) }
+                    }
+                    "DETAILS" -> details.forEach { add(it, place) }
+                    "NOW" -> add(InfoBarElement.NOW, place)
+                    "NEXT" -> add(InfoBarElement.NEXT, place)
+                }
+            }
+            if (number == "OFF") add(InfoBarElement.NUMBER, InfoBarPlace.OFF)
+            add(InfoBarElement.LOGO, when { logoRight -> InfoBarPlace.RIGHT_EDGE; parts["logo"] == "OFF" -> InfoBarPlace.OFF; else -> InfoBarPlace.LEFT_EDGE })
+            add(InfoBarElement.CLOCK, clock)
+            add(InfoBarElement.TIME_LEFT, clock)
+            if (parts["live"] == "OFF") add(InfoBarElement.LIVE, InfoBarPlace.OFF) else if (!liveByName) add(InfoBarElement.LIVE, clock)
+            add(InfoBarElement.PROGRESS, when (parts["progress"]) { "TOP" -> InfoBarPlace.TOP; "OFF" -> InfoBarPlace.OFF; else -> InfoBarPlace.BOTTOM })
+            return items
         }
     }
 }

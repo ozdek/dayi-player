@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "Getoonde tijd in de gids",
 "Two pictures side by side": "Twee beelden naast elkaar",
 "Show video and sound details": "Beeld- en geluidsgegevens tonen",
-"The resolution, frame rate and sound format beside the channel's name.": "De resolutie, beeldsnelheid en het geluidsformaat naast de naam van de zender.",
 "Episode %d": "Aflevering %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Zet de tv op de beeldfrequentie van elk kanaal (50 Hz bij 25 of 50 fps, 60 Hz bij 30 of 60 fps), wat schokken wegneemt; het scherm kan even knipperen bij het wisselen.",
 "Solid black info bar": "Volledig zwarte infobalk",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "Afspeellijsten aan of uit",
 "Settings → Playlists can hide a playlist without deleting it.": "Instellingen → Afspeellijsten kan een lijst verbergen zonder hem te wissen.",
 "Turn the banner yourself": "Blader zelf door de banner",
-"Swipe the big banner, or use the arrows of the remote.": "Veeg over de grote banner of gebruik de pijlen van de afstandsbediening."
+"Swipe the big banner, or use the arrows of the remote.": "Veeg over de grote banner of gebruik de pijlen van de afstandsbediening.",
+"Channel numbers are turned off in Settings.": "Zendernummers staan uit in Instellingen.",
+"Left edge": "Linkerrand",
+"Line %d": "Regel %d",
+"Middle": "Midden",
+"Move earlier": "Naar voren",
+"Move later": "Naar achteren",
+"OK on an item sets its line, side and order, or turns it off.": "OK op een onderdeel kiest de regel, kant en volgorde, of zet het uit.",
+"Right edge": "Rechterrand",
+"Shows when the network speed is turned on in Settings.": "Verschijnt als de netwerksnelheid aanstaat in Instellingen.",
+"Side": "Kant",
+"Three lines": "Drie regels",
+"Two lines": "Twee regels",
+"Where": "Waar",
+"The resolution, frame rate, codecs and sound format in the info bar.": "De resolutie, beeldsnelheid, codecs en geluidsindeling in de infobalk."
 }

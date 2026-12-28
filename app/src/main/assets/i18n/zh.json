@@ -1124,7 +1124,6 @@
 "Time shown in the guide": "节目指南显示的时长",
 "Two pictures side by side": "左右两个画面",
 "Show video and sound details": "显示画面和声音信息",
-"The resolution, frame rate and sound format beside the channel's name.": "频道名称旁显示分辨率、帧率和声音格式。",
 "Episode %d": "第 %d 集",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "将电视切换到每个频道的帧率（25 或 50 fps 用 50 Hz，30 或 60 fps 用 60 Hz），消除卡顿；切换时屏幕可能闪一下。",
 "Solid black info bar": "纯黑信息栏",
@@ -1738,5 +1737,19 @@
 "Playlists on or off": "开启或关闭播放列表",
 "Settings → Playlists can hide a playlist without deleting it.": "在设置 → 播放列表中可隐藏播放列表而不删除。",
 "Turn the banner yourself": "自己翻看横幅",
-"Swipe the big banner, or use the arrows of the remote.": "滑动大横幅，或使用遥控器的方向键。"
+"Swipe the big banner, or use the arrows of the remote.": "滑动大横幅，或使用遥控器的方向键。",
+"Channel numbers are turned off in Settings.": "频道号已在设置中关闭。",
+"Left edge": "左边缘",
+"Line %d": "第 %d 行",
+"Middle": "居中",
+"Move earlier": "前移",
+"Move later": "后移",
+"OK on an item sets its line, side and order, or turns it off.": "在项目上按 OK 可设置其行、位置和顺序，或将其关闭。",
+"Right edge": "右边缘",
+"Shows when the network speed is turned on in Settings.": "在设置中开启网速显示后出现。",
+"Side": "对齐",
+"Three lines": "三行",
+"Two lines": "两行",
+"Where": "位置",
+"The resolution, frame rate, codecs and sound format in the info bar.": "在信息栏中显示分辨率、帧率、编解码器和声音格式。"
 }

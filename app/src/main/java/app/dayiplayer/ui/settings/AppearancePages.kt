@@ -233,7 +233,7 @@ internal fun InfoBarPage() {
         val seconds = settings.bannerTimeoutMs / 1000
         ValueRow(t("Info bar stays for"), "$seconds s", "setting_banner_timeout") { update { it.copy(bannerTimeoutMs = nextBanner(it.bannerTimeoutMs)) } }
         ToggleRow(t("Solid black info bar"), settings.solidInfoBar, { update { it.copy(solidInfoBar = !it.solidInfoBar) } }, tag = "setting_solid_info_bar")
-        ToggleRow(t("Show video and sound details"), settings.showStreamBadges, { update { it.copy(showStreamBadges = !it.showStreamBadges) } }, tag = "setting_stream_badges", caption = t("The resolution, frame rate and sound format beside the channel's name."))
+        ToggleRow(t("Show video and sound details"), settings.showStreamBadges, { update { it.copy(showStreamBadges = !it.showStreamBadges) } }, tag = "setting_stream_badges", caption = t("The resolution, frame rate, codecs and sound format in the info bar."))
         ToggleRow(t("Show playlist and group name in the info bar"), settings.infoBar.showSource, { update { it.copy(infoBar = it.infoBar.copy(showSource = !it.infoBar.showSource)) } }, tag = "setting_show_source")
         ToggleRow(t("Show the real picture size (1920×1080) in the info bar"), settings.showPixelResolution, { update { it.copy(showPixelResolution = !it.showPixelResolution) } }, tag = "setting_pixel_resolution")
         ToggleRow(t("Show network speed (Mb/s) while playing"), settings.showNetworkSpeed, { update { it.copy(showNetworkSpeed = !it.showNetworkSpeed) } }, tag = "setting_network_speed")

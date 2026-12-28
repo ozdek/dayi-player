@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "Време приказано у водичу",
 "Two pictures side by side": "Две слике једна поред друге",
 "Show video and sound details": "Прикажи податке о слици и звуку",
-"The resolution, frame rate and sound format beside the channel's name.": "Резолуција, број слика у секунди и формат звука поред назива канала.",
 "Episode %d": "Епизода %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Пребацује телевизор на брзину сличица сваког канала (50 Hz за 25 или 50 fps, 60 Hz за 30 или 60 fps), што уклања трзање; екран може трепнути при пребацивању.",
 "Solid black info bar": "Потпуно црна трака са информацијама",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "Укључивање и искључивање листа",
 "Settings → Playlists can hide a playlist without deleting it.": "Подешавања → Плејлисте може да сакрије листу без брисања.",
 "Turn the banner yourself": "Сами листајте банер",
-"Swipe the big banner, or use the arrows of the remote.": "Превуците велики банер или користите стрелице даљинског."
+"Swipe the big banner, or use the arrows of the remote.": "Превуците велики банер или користите стрелице даљинског.",
+"Channel numbers are turned off in Settings.": "Бројеви канала су искључени у Подешавањима.",
+"Left edge": "Лева ивица",
+"Line %d": "Ред %d",
+"Middle": "Средина",
+"Move earlier": "Помери раније",
+"Move later": "Помери касније",
+"OK on an item sets its line, side and order, or turns it off.": "OK на ставци одређује њен ред, страну и редослед или је искључује.",
+"Right edge": "Десна ивица",
+"Shows when the network speed is turned on in Settings.": "Приказује се када је брзина мреже укључена у Подешавањима.",
+"Side": "Страна",
+"Three lines": "Три реда",
+"Two lines": "Два реда",
+"Where": "Где",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Резолуција, број кадрова, кодеци и формат звука у информативној траци."
 }

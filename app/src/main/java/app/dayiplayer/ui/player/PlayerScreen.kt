@@ -739,10 +739,13 @@ fun PlayerScreen() {
                         it, it.epgRef?.let(vm.nowNext::get), playback, settings.showChannelNumbers, requestInfo = { ref -> vm.loadNowNext(listOf(ref)) },
                         source = playingFrom?.takeIf { pending == null }?.let { from ->
                             // A link of the same channel (multi-source) shows as a line; another playlist keeps its name.
-                            if (from.playlist.id == current?.playlistId && sourceCount > 1) tf("Link %d", vm.currentLine())
-                            else tf("Playing from %s", from.playlist.name)
+                            SourceNames(
+                                if (from.playlist.id == current?.playlistId && sourceCount > 1) tf("Link %d", vm.currentLine())
+                                else tf("Playing from %s", from.playlist.name),
+                                group = null, note = true,
+                            )
                         }
-                            ?: if (settings.infoBar.showSource) listOfNotNull(playlist?.name, it.groupName).joinToString("  ·  ") else null,
+                            ?: if (settings.infoBar.showSource) SourceNames(playlist?.name, it.groupName) else null,
                         line = {
                             // While zapping the engine still plays the channel before.
                             if (pending != null) onAir(it)?.let { p -> ProgrammeLine(p) }
@@ -895,7 +898,7 @@ fun PlayerScreen() {
                     val info = ch?.epgRef?.let(vm.nowNext::get)
                     val requestInfo: (String) -> Unit = { ref -> vm.loadNowNext(listOf(ref)) }
                     val number = bannerPlace.takeIf { ch?.id == bannerChannel?.id }
-                    val source = if (settings.infoBar.showSource) listOfNotNull(playlist?.name, ch?.groupName).joinToString("  ·  ").ifEmpty { null } else null
+                    val source = if (settings.infoBar.showSource) SourceNames(playlist?.name, ch?.groupName) else null
                     val line: @Composable () -> Unit = {
                         SeekBar(
                             engine, onUse = { lastInputAt = SystemClock.uptimeMillis() }, span = catchup?.let { it.startMs to it.stopMs },

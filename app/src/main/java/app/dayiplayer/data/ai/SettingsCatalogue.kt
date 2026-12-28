@@ -201,7 +201,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_info_bar_layout", "Info bar layout", "Info bar and clock", "Info bar", "The order and place of everything in the info bar."),
     SettingInfo("setting_banner_timeout", "Info bar stays for", "Info bar and clock", "Info bar", null),
     SettingInfo("setting_solid_info_bar", "Solid black info bar", "Info bar and clock", "Info bar", null, Change.Switch({ it.solidInfoBar }, { s, v -> s.copy(solidInfoBar = v) })),
-    SettingInfo("setting_stream_badges", "Show video and sound details", "Info bar and clock", "Info bar", "The resolution, frame rate and sound format beside the channel's name.", Change.Switch({ it.showStreamBadges }, { s, v -> s.copy(showStreamBadges = v) })),
+    SettingInfo("setting_stream_badges", "Show video and sound details", "Info bar and clock", "Info bar", "The resolution, frame rate, codecs and sound format in the info bar.", Change.Switch({ it.showStreamBadges }, { s, v -> s.copy(showStreamBadges = v) })),
     SettingInfo("setting_show_source", "Show playlist and group name in the info bar", "Info bar and clock", "Info bar", null, Change.Switch({ it.infoBar.showSource }, { s, v -> s.copy(infoBar = s.infoBar.copy(showSource = v)) })),
     SettingInfo("setting_pixel_resolution", "Show the real picture size (1920×1080) in the info bar", "Info bar and clock", "Info bar", null, Change.Switch({ it.showPixelResolution }, { s, v -> s.copy(showPixelResolution = v) })),
     SettingInfo("setting_network_speed", "Show network speed (Mb/s) while playing", "Info bar and clock", "Info bar", null, Change.Switch({ it.showNetworkSpeed }, { s, v -> s.copy(showNetworkSpeed = v) })),

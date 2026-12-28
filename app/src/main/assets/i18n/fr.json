@@ -1122,7 +1122,6 @@
 "Time shown in the guide": "Durée affichée dans le guide",
 "Two pictures side by side": "Deux images côte à côte",
 "Show video and sound details": "Afficher les détails image et son",
-"The resolution, frame rate and sound format beside the channel's name.": "La résolution, la fréquence d'images et le format du son à côté du nom de la chaîne.",
 "Episode %d": "Épisode %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Fait passer le téléviseur à la fréquence de chaque chaîne (50 Hz pour 25 ou 50 i/s, 60 Hz pour 30 ou 60 i/s), ce qui supprime les saccades ; l'écran peut clignoter au changement.",
 "Solid black info bar": "Bandeau d'infos noir opaque",
@@ -1736,5 +1735,19 @@
 "Playlists on or off": "Playlists activées ou non",
 "Settings → Playlists can hide a playlist without deleting it.": "Paramètres → Playlists permet de masquer une playlist sans la supprimer.",
 "Turn the banner yourself": "Faites défiler la bannière",
-"Swipe the big banner, or use the arrows of the remote.": "Balayez la grande bannière ou utilisez les flèches de la télécommande."
+"Swipe the big banner, or use the arrows of the remote.": "Balayez la grande bannière ou utilisez les flèches de la télécommande.",
+"Channel numbers are turned off in Settings.": "Les numéros de chaîne sont désactivés dans les Réglages.",
+"Left edge": "Bord gauche",
+"Line %d": "Ligne %d",
+"Middle": "Milieu",
+"Move earlier": "Avancer",
+"Move later": "Reculer",
+"OK on an item sets its line, side and order, or turns it off.": "OK sur un élément choisit sa ligne, son côté et son ordre, ou le masque.",
+"Right edge": "Bord droit",
+"Shows when the network speed is turned on in Settings.": "S'affiche quand la vitesse du réseau est activée dans les Réglages.",
+"Side": "Côté",
+"Three lines": "Trois lignes",
+"Two lines": "Deux lignes",
+"Where": "Emplacement",
+"The resolution, frame rate, codecs and sound format in the info bar.": "La résolution, la fréquence d'images, les codecs et le format audio dans la barre d'infos."
 }

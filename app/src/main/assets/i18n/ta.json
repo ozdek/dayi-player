@@ -1119,7 +1119,6 @@
 "Time shown in the guide": "வழிகாட்டியில் காட்டப்படும் நேரம்",
 "Two pictures side by side": "அருகருகே இரண்டு படங்கள்",
 "Show video and sound details": "வீடியோ, ஒலி விவரங்களைக் காட்டு",
-"The resolution, frame rate and sound format beside the channel's name.": "சேனல் பெயருக்கு அருகில் தெளிவுத்திறன், பிரேம் வீதம், ஒலி வடிவம்.",
 "Episode %d": "அத்தியாயம் %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "ஒவ்வொரு சேனலின் பிரேம் வீதத்துக்கு டிவியை மாற்றுகிறது (25 அல்லது 50 fps-க்கு 50 Hz, 30 அல்லது 60 fps-க்கு 60 Hz), இதனால் தடுமாற்றம் நீங்கும்; மாறும்போது திரை மின்னலாம்.",
 "Solid black info bar": "முழு கருப்பு தகவல் பட்டை",
@@ -1733,5 +1732,19 @@
 "Playlists on or off": "பிளேலிஸ்ட் இயக்கம் அல்லது நிறுத்தம்",
 "Settings → Playlists can hide a playlist without deleting it.": "அமைப்புகள் → பிளேலிஸ்ட்கள் மூலம் பிளேலிஸ்ட்டை நீக்காமல் மறைக்கலாம்.",
 "Turn the banner yourself": "பேனரை நீங்களே மாற்றுங்கள்",
-"Swipe the big banner, or use the arrows of the remote.": "பெரிய பேனரை ஸ்வைப் செய்யுங்கள், அல்லது ரிமோட்டின் அம்புகளைப் பயன்படுத்துங்கள்."
+"Swipe the big banner, or use the arrows of the remote.": "பெரிய பேனரை ஸ்வைப் செய்யுங்கள், அல்லது ரிமோட்டின் அம்புகளைப் பயன்படுத்துங்கள்.",
+"Channel numbers are turned off in Settings.": "சேனல் எண்கள் அமைப்புகளில் அணைக்கப்பட்டுள்ளன.",
+"Left edge": "இடது ஓரம்",
+"Line %d": "வரி %d",
+"Middle": "நடுவில்",
+"Move earlier": "முன்னால் நகர்த்து",
+"Move later": "பின்னால் நகர்த்து",
+"OK on an item sets its line, side and order, or turns it off.": "ஒரு உருப்படியில் OK அழுத்தினால் அதன் வரி, பக்கம், வரிசையை அமைக்கலாம் அல்லது அணைக்கலாம்.",
+"Right edge": "வலது ஓரம்",
+"Shows when the network speed is turned on in Settings.": "அமைப்புகளில் பிணைய வேகம் இயக்கப்பட்டால் தோன்றும்.",
+"Side": "பக்கம்",
+"Three lines": "மூன்று வரிகள்",
+"Two lines": "இரண்டு வரிகள்",
+"Where": "எங்கே",
+"The resolution, frame rate, codecs and sound format in the info bar.": "தகவல் பட்டையில் தெளிவுத்திறன், சட்ட வீதம், கோடெக்குகள் மற்றும் ஒலி வடிவம்."
 }

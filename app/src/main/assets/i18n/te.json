@@ -1119,7 +1119,6 @@
 "Time shown in the guide": "గైడ్‌లో చూపే సమయం",
 "Two pictures side by side": "పక్కపక్కనే రెండు చిత్రాలు",
 "Show video and sound details": "వీడియో, ధ్వని వివరాలు చూపించు",
-"The resolution, frame rate and sound format beside the channel's name.": "ఛానెల్ పేరు పక్కన రిజల్యూషన్, ఫ్రేమ్ రేట్, ధ్వని ఫార్మాట్.",
 "Episode %d": "ఎపిసోడ్ %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "ప్రతి ఛానల్ ఫ్రేమ్ రేట్‌కు టీవీని మారుస్తుంది (25 లేదా 50 fps కి 50 Hz, 30 లేదా 60 fps కి 60 Hz), దీనివల్ల కుదుపులు పోతాయి; మారేటప్పుడు స్క్రీన్ మెరవవచ్చు.",
 "Solid black info bar": "పూర్తి నలుపు సమాచార పట్టీ",
@@ -1733,5 +1732,19 @@
 "Playlists on or off": "ప్లేలిస్ట్ ఆన్ లేదా ఆఫ్",
 "Settings → Playlists can hide a playlist without deleting it.": "సెట్టింగ్‌లు → ప్లేలిస్ట్‌లు ద్వారా తొలగించకుండా ప్లేలిస్ట్‌ను దాచవచ్చు.",
 "Turn the banner yourself": "బ్యానర్‌ను మీరే మార్చండి",
-"Swipe the big banner, or use the arrows of the remote.": "పెద్ద బ్యానర్‌ను స్వైప్ చేయండి, లేదా రిమోట్ బాణాలను వాడండి."
+"Swipe the big banner, or use the arrows of the remote.": "పెద్ద బ్యానర్‌ను స్వైప్ చేయండి, లేదా రిమోట్ బాణాలను వాడండి.",
+"Channel numbers are turned off in Settings.": "ఛానల్ నంబర్లు సెట్టింగ్‌లలో ఆఫ్ చేయబడ్డాయి.",
+"Left edge": "ఎడమ అంచు",
+"Line %d": "వరుస %d",
+"Middle": "మధ్యలో",
+"Move earlier": "ముందుకు జరుపు",
+"Move later": "వెనుకకు జరుపు",
+"OK on an item sets its line, side and order, or turns it off.": "ఒక అంశంపై OK నొక్కితే దాని వరుస, వైపు, క్రమం మార్చవచ్చు లేదా ఆఫ్ చేయవచ్చు.",
+"Right edge": "కుడి అంచు",
+"Shows when the network speed is turned on in Settings.": "సెట్టింగ్‌లలో నెట్‌వర్క్ వేగం ఆన్ చేసినప్పుడు కనిపిస్తుంది.",
+"Side": "వైపు",
+"Three lines": "మూడు వరుసలు",
+"Two lines": "రెండు వరుసలు",
+"Where": "ఎక్కడ",
+"The resolution, frame rate, codecs and sound format in the info bar.": "సమాచార పట్టీలో రిజల్యూషన్, ఫ్రేమ్ రేట్, కోడెక్‌లు మరియు ధ్వని ఫార్మాట్."
 }

@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "गाइड में दिखने वाला समय",
 "Two pictures side by side": "अगल-बगल दो तस्वीरें",
 "Show video and sound details": "वीडियो और आवाज़ की जानकारी दिखाएँ",
-"The resolution, frame rate and sound format beside the channel's name.": "चैनल के नाम के पास रिज़ॉल्यूशन, फ़्रेम रेट और आवाज़ का फ़ॉर्मैट।",
 "Episode %d": "एपिसोड %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "हर चैनल के फ़्रेम रेट के हिसाब से टीवी बदलता है (25 या 50 fps के लिए 50 Hz, 30 या 60 fps के लिए 60 Hz), जिससे झटके दूर होते हैं; बदलते समय स्क्रीन एक बार झपक सकती है।",
 "Solid black info bar": "पूरी काली जानकारी पट्टी",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "प्लेलिस्ट चालू या बंद",
 "Settings → Playlists can hide a playlist without deleting it.": "सेटिंग्स → प्लेलिस्ट से प्लेलिस्ट हटाए बिना छिपाई जा सकती है।",
 "Turn the banner yourself": "बैनर खुद पलटें",
-"Swipe the big banner, or use the arrows of the remote.": "बड़े बैनर को स्वाइप करें, या रिमोट के तीर इस्तेमाल करें।"
+"Swipe the big banner, or use the arrows of the remote.": "बड़े बैनर को स्वाइप करें, या रिमोट के तीर इस्तेमाल करें।",
+"Channel numbers are turned off in Settings.": "चैनल नंबर सेटिंग्स में बंद हैं।",
+"Left edge": "बायां किनारा",
+"Line %d": "पंक्ति %d",
+"Middle": "बीच में",
+"Move earlier": "आगे ले जाएं",
+"Move later": "पीछे ले जाएं",
+"OK on an item sets its line, side and order, or turns it off.": "किसी आइटम पर OK से उसकी पंक्ति, ओर और क्रम तय होते हैं, या वह बंद होता है।",
+"Right edge": "दायां किनारा",
+"Shows when the network speed is turned on in Settings.": "सेटिंग्स में नेटवर्क गति चालू होने पर दिखता है।",
+"Side": "ओर",
+"Three lines": "तीन पंक्तियां",
+"Two lines": "दो पंक्तियां",
+"Where": "कहां",
+"The resolution, frame rate, codecs and sound format in the info bar.": "जानकारी पट्टी में रिज़ॉल्यूशन, फ़्रेम रेट, कोडेक और ध्वनि प्रारूप।"
 }

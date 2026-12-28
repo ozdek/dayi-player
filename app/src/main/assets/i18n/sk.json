@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "Čas zobrazený v sprievodcovi",
 "Two pictures side by side": "Dva obrazy vedľa seba",
 "Show video and sound details": "Zobraziť údaje o obraze a zvuku",
-"The resolution, frame rate and sound format beside the channel's name.": "Rozlíšenie, snímková frekvencia a formát zvuku vedľa názvu kanála.",
 "Episode %d": "Diel %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Prepne televízor na snímkovú frekvenciu každého kanála (50 Hz pre 25 alebo 50 fps, 60 Hz pre 30 alebo 60 fps), čo odstráni trhanie; obrazovka môže pri prepnutí bliknúť.",
 "Solid black info bar": "Plná čierna informačná lišta",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "Zapnutie a vypnutie playlistov",
 "Settings → Playlists can hide a playlist without deleting it.": "Nastavenia → Playlisty dokáže playlist skryť bez vymazania.",
 "Turn the banner yourself": "Listujte bannerom sami",
-"Swipe the big banner, or use the arrows of the remote.": "Potiahnite po veľkom banneri alebo použite šípky ovládača."
+"Swipe the big banner, or use the arrows of the remote.": "Potiahnite po veľkom banneri alebo použite šípky ovládača.",
+"Channel numbers are turned off in Settings.": "Čísla kanálov sú v Nastaveniach vypnuté.",
+"Left edge": "Ľavý okraj",
+"Line %d": "Riadok %d",
+"Middle": "Uprostred",
+"Move earlier": "Posunúť dopredu",
+"Move later": "Posunúť dozadu",
+"OK on an item sets its line, side and order, or turns it off.": "OK na položke nastaví jej riadok, stranu a poradie, alebo ju vypne.",
+"Right edge": "Pravý okraj",
+"Shows when the network speed is turned on in Settings.": "Zobrazí sa, keď je v Nastaveniach zapnutá rýchlosť siete.",
+"Side": "Strana",
+"Three lines": "Tri riadky",
+"Two lines": "Dva riadky",
+"Where": "Kde",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Rozlíšenie, snímková frekvencia, kodeky a formát zvuku na informačnom paneli."
 }

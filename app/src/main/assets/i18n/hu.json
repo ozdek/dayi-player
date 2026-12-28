@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "Az útmutatóban látható idő",
 "Two pictures side by side": "Két kép egymás mellett",
 "Show video and sound details": "Kép- és hangadatok megjelenítése",
-"The resolution, frame rate and sound format beside the channel's name.": "A felbontás, a képkockasebesség és a hangformátum a csatorna neve mellett.",
 "Episode %d": "%d. epizód",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "A tévét minden csatorna képfrissítéséhez igazítja (25 vagy 50 fps-hez 50 Hz, 30 vagy 60 fps-hez 60 Hz), így megszűnik az akadozás; váltáskor a kép felvillanhat.",
 "Solid black info bar": "Teljesen fekete információs sáv",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "Listák be és ki",
 "Settings → Playlists can hide a playlist without deleting it.": "Beállítások → Lejátszási listák: egy lista törlés nélkül is elrejthető.",
 "Turn the banner yourself": "Lapozza maga a bannert",
-"Swipe the big banner, or use the arrows of the remote.": "Húzza el a nagy bannert, vagy használja a távirányító nyilait."
+"Swipe the big banner, or use the arrows of the remote.": "Húzza el a nagy bannert, vagy használja a távirányító nyilait.",
+"Channel numbers are turned off in Settings.": "A csatornaszámok ki vannak kapcsolva a Beállításokban.",
+"Left edge": "Bal szél",
+"Line %d": "%d. sor",
+"Middle": "Közép",
+"Move earlier": "Előrébb",
+"Move later": "Hátrébb",
+"OK on an item sets its line, side and order, or turns it off.": "Egy elemen az OK megadja a sorát, oldalát és sorrendjét, vagy kikapcsolja.",
+"Right edge": "Jobb szél",
+"Shows when the network speed is turned on in Settings.": "Akkor látszik, ha a hálózati sebesség be van kapcsolva a Beállításokban.",
+"Side": "Oldal",
+"Three lines": "Három sor",
+"Two lines": "Két sor",
+"Where": "Hol",
+"The resolution, frame rate, codecs and sound format in the info bar.": "A felbontás, a képkockasebesség, a kodekek és a hangformátum az információs sávban."
 }
