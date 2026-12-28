@@ -83,7 +83,27 @@ internal fun ThemePage() {
         var themesOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         ValueRow(t("Theme"), settings.theme.label, "setting_theme") { themesOpen = !themesOpen }
         if (themesOpen) ThemePicker(settings.theme) { picked -> update { it.withTheme(picked) } }
-        ValueRow(t("Accent colour"), settings.accent.label, "setting_accent", swatch = app.dayiplayer.ui.theme.accentOf(settings.accent, settings.theme)) { update { it.copy(accent = app.dayiplayer.data.AccentColor.entries.after(it.accent)) } }
+        var accentsOpen by remember { mutableStateOf(false) }
+        ValueRow(t("Accent colour"), settings.accent.label, "setting_accent", swatch = app.dayiplayer.ui.theme.accentOf(settings.accent, settings.theme)) { accentsOpen = true }
+        // A drop-down list over the page, in its own window: the settings list scrolls.
+        if (accentsOpen) androidx.compose.ui.window.Dialog(
+            { accentsOpen = false },
+            androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+        ) {
+            androidx.compose.runtime.CompositionLocalProvider(app.dayiplayer.ui.components.LocalRowLeft provides null) {
+                app.dayiplayer.ui.player.ChoiceDialog(
+                    t("Accent colour"),
+                    app.dayiplayer.data.AccentColor.entries.map { colour ->
+                        app.dayiplayer.ui.player.Choice(colour.label, colour == settings.accent, swatch = app.dayiplayer.ui.theme.accentOf(colour, settings.theme)) {
+                            accentsOpen = false
+                            update { it.copy(accent = colour) }
+                        }
+                    },
+                    tag = "accent_dialog",
+                    onDismiss = { accentsOpen = false },
+                )
+            }
+        }
         ValueRow(t("Font size"), settings.fontSize.label, "setting_font_size") { update { it.copy(fontSize = app.dayiplayer.data.FontSize.entries.after(it.fontSize)) } }
         ToggleRow(t("Animations"), settings.animations, { update { it.copy(animations = !it.animations) } }, tag = "setting_animations")
         ToggleRow(t("Loading spinner"), settings.loadingSpinner, { update { it.copy(loadingSpinner = !it.loadingSpinner) } }, tag = "setting_loading_spinner", caption = t("The spinning wheel while a channel opens or changes."))

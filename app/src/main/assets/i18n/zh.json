@@ -1777,5 +1777,12 @@
 "Home page": "主页",
 "TV opens on Home in the top menu, and Back opens the side menu.": "电视打开时停在顶部菜单的“主页”，按返回键打开侧边菜单。",
 "Lay out the player": "自定义播放器布局",
-"Settings → Info bar and clock → Player layout places every item, also for films and series.": "设置 → 信息栏与时钟 → 播放器布局：每一项都可自由摆放，电影和剧集也一样。"
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "设置 → 信息栏与时钟 → 播放器布局：每一项都可自由摆放，电影和剧集也一样。",
+"Silver": "银色",
+"Sky blue": "天蓝",
+"Mint": "薄荷绿",
+"Coral": "珊瑚色",
+"Magenta": "品红",
+"Lavender": "薰衣草紫",
+"White": "白色"
 }

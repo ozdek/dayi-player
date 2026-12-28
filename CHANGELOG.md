@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **More accent colours, White among them.** Silver, Sky blue, Lavender, Magenta, Coral and Mint are new too. Settings → Appearance → Theme and colours → Accent colour now opens a list with a sample of each colour, instead of stepping to the next one at every press.
+
 ### Added
 - **Playlist abbreviation beside channel names.** With two or more playlists, every channel name now carries a short mark of its playlist, wherever it is listed. Turn it off in Settings → Appearance → Logos and names. TV, phones and tablets.
 
