@@ -366,7 +366,7 @@ fun VodPlayerScreen(item: VodPlay) {
             Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
-                    Badges(playback, settings.showPixelResolution, netSpeed?.takeIf { settings.showNetworkSpeed }, settings.soundLanguages, settings.textLanguages)
+                    Badges(playback, settings.showPixelResolution, netSpeed?.takeIf { settings.showNetworkSpeed }, settings.soundLanguages, settings.textLanguages, order = settings.infoBar.details())
                     if (touch) IconControl(Icons.Outlined.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
                 }
             }

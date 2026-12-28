@@ -1709,5 +1709,10 @@
 "Back to the default order": "Atjaunot noklusējuma secību",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK paņem vienumu; Augšup/Lejup to pārvieto; Pa kreisi/Pa labi nosūta uz sākumu vai beigām; vēlreiz OK noliek.",
 "Recently watched on a button": "Nesenie uz pogas",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "Sadaļā Iestatījumi → Pults pogas poga tagad var atvērt nesen skatītos kanālus."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Sadaļā Iestatījumi → Pults pogas poga tagad var atvērt nesen skatītos kanālus.",
+"Order of the video and sound details": "Video un skaņas informācijas secība",
+"Resolution": "Izšķirtspēja",
+"Frame rate (fps)": "Kadru ātrums (fps)",
+"Video codec": "Video kodeks",
+"Audio codec": "Audio kodeks"
 }

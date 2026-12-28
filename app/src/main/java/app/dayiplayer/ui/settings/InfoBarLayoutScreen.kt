@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.DetailsPlace
+import app.dayiplayer.data.InfoBarDetail
 import app.dayiplayer.data.InfoBarLine
 import app.dayiplayer.data.InfoBarPrefs
 import app.dayiplayer.data.LivePlace
@@ -93,11 +94,14 @@ fun InfoBarLayoutScreen() {
             if (wide) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { title() }; reset() }
             else { title(); reset() }
             Preview(settings)
-            val order: @Composable () -> Unit = { LineOrder(settings, generation) { new -> place { it.copy(order = new) } } }
+            val order: @Composable () -> Unit = {
+                LineOrder(settings, generation) { new -> place { it.copy(order = new) } }
+                if (settings.showStreamBadges) DetailOrder(settings.infoBar, generation) { new -> place { it.copy(detailOrder = new) } }
+            }
             val places: @Composable () -> Unit = { Places(settings, ::update, ::place) }
             if (wide) {
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Column(Modifier.weight(1f)) { order() }
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) { order() }
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { places() }
                 }
             } else {
@@ -122,7 +126,7 @@ private fun Preview(settings: AppSettings) {
     val stop = now + 30 * 60_000L
     val info = NowNext(programme(programmeName, start, stop), programme(nextName, stop, stop + 60 * 60_000L))
     val source = if (layout.showSource) "${t("Playlist")}  ·  ${t("Group")}" else null
-    val playback = PlaybackState(videoWidth = 1920, videoHeight = 1080, frameRate = 50f, audioLabel = "AAC 2.0")
+    val playback = PlaybackState(videoWidth = 1920, videoHeight = 1080, frameRate = 50f, audioLabel = "AAC 2.0", videoCodecLabel = "H.264")
     Column(
         Modifier.fillMaxWidth().clip(Tokens.SmallShape).background(Color.Black).background(Tokens.Scrim).padding(horizontal = 16.dp, vertical = 10.dp).testTag("infobar_preview"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -158,6 +162,26 @@ private fun LineOrder(settings: AppSettings, generation: Int, onOrder: (List<Inf
             if (InfoBarLine.DETAILS !in order) order.add(order.indexOf(InfoBarLine.NAME) + 1, InfoBarLine.DETAILS)
             onOrder(order)
         }, tag = "infobar_order")
+    }
+}
+
+/** The order of the resolution, frame rate and codecs among themselves. */
+@Composable
+private fun DetailOrder(layout: InfoBarPrefs, generation: Int, onOrder: (List<InfoBarDetail>) -> Unit) {
+    val labels = mapOf(
+        InfoBarDetail.RESOLUTION to t("Resolution"),
+        InfoBarDetail.FPS to t("Frame rate (fps)"),
+        InfoBarDetail.VIDEO to t("Video codec"),
+        InfoBarDetail.AUDIO to t("Audio codec"),
+    )
+    val list = remember { mutableStateListOf<Pair<String, String>>() }
+    LaunchedEffect(generation) {
+        list.clear()
+        list.addAll(layout.details().map { it.name to labels.getValue(it) })
+    }
+    Heading(t("Order of the video and sound details"))
+    Box(Modifier.heightIn(max = 260.dp)) {
+        ReorderList(list, onDrop = { dropped -> onOrder(dropped.map { InfoBarDetail.valueOf(it.first) }) }, tag = "infobar_detail_order", takeFocus = false)
     }
 }
 

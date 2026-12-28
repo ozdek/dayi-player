@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.DetailsPlace
+import app.dayiplayer.data.InfoBarDetail
 import app.dayiplayer.data.InfoBarLine
 import app.dayiplayer.data.InfoBarPrefs
 import app.dayiplayer.data.LivePlace
@@ -124,14 +125,18 @@ fun ChannelInfo(
                 when (row) {
                     // "Show playlist and group name"
                     InfoBarLine.SOURCE -> source?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
-                    InfoBarLine.NAME -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        if (showNumber && layout.number == NumberPlace.BEFORE) channelNumber()
-                        Text(channel.name, Modifier.weight(1.2f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (showNumber && layout.number == NumberPlace.AFTER) channelNumber()
-                        if (liveByName) LiveStateLabel(state)
-                        if (layout.details == DetailsPlace.NAME && wide && badges) Badges(playback, pixels, speed, modifier = Modifier.weight(1f, fill = false))
+                    InfoBarLine.NAME -> {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            if (showNumber && layout.number == NumberPlace.BEFORE) channelNumber()
+                            Text(channel.name, Modifier.weight(1.2f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (showNumber && layout.number == NumberPlace.AFTER) channelNumber()
+                            if (liveByName) LiveStateLabel(state)
+                            if (layout.details == DetailsPlace.NAME && wide && badges) Badges(playback, pixels, speed, modifier = Modifier.weight(1f, fill = false), order = layout.details())
+                        }
+                        // An upright phone has no room beside the name: the details go under it.
+                        if (layout.details == DetailsPlace.NAME && !wide && badges) Badges(playback, pixels, speed, order = layout.details(), lines = 2)
                     }
-                    InfoBarLine.DETAILS -> if (layout.details == DetailsPlace.LINE && badges) Badges(playback, pixels, speed)
+                    InfoBarLine.DETAILS -> if (layout.details == DetailsPlace.LINE && badges) Badges(playback, pixels, speed, order = layout.details())
                     InfoBarLine.NOW -> {
                         val title = if (catchup != null) catchup.title ?: t("Catch-up") else current?.title
                         // GitHub #229 (upstream): from the archive, the programme being watched, not the one on air now.
@@ -155,17 +160,22 @@ fun ChannelInfo(
 /** What the stream is like. Badges that don't fit one line are left out, the last ones first. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?, sound: List<String> = emptyList(), text: List<String> = emptyList(), modifier: Modifier = Modifier) {
+internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?, sound: List<String> = emptyList(), text: List<String> = emptyList(), modifier: Modifier = Modifier, order: List<InfoBarDetail> = InfoBarDetail.entries, lines: Int = 1) {
     val labels = buildList {
-        if (p.videoHeight > 0) add(if (pixels && p.videoWidth > 0) "${p.videoWidth}×${p.videoHeight}" else resolutionLabel(p.videoHeight))
-        p.frameRate?.let { add("${"%.0f".format(it)} fps") }
-        p.audioLabel?.let { add(it) }
+        order.forEach { detail ->
+            when (detail) {
+                InfoBarDetail.RESOLUTION -> if (p.videoHeight > 0) add(if (pixels && p.videoWidth > 0) "${p.videoWidth}×${p.videoHeight}" else resolutionLabel(p.videoHeight))
+                InfoBarDetail.FPS -> p.frameRate?.let { add("${"%.0f".format(it)} fps") }
+                InfoBarDetail.VIDEO -> p.videoCodecLabel?.let { add(it) }
+                InfoBarDetail.AUDIO -> p.audioLabel?.let { add(it) }
+            }
+        }
         speed?.let { add(it) }
         // Which sound tracks and subtitles the channel has.
         if (p.audioLanguages.size >= 2) add("${t("Audio")}: ${languagesBadge(ofLanguages(p.audioLanguages, sound) { it }.ifEmpty { p.audioLanguages })}")
         if (p.subtitleLanguages.isNotEmpty()) add("${t("Subtitles")}: ${languagesBadge(ofLanguages(p.subtitleLanguages, text) { it }.ifEmpty { p.subtitleLanguages })}")
     }
-    FlowRow(modifier.testTag("stream_badges"), horizontalArrangement = Arrangement.spacedBy(6.dp), maxLines = 1) {
+    FlowRow(modifier.testTag("stream_badges"), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), maxLines = lines) {
         labels.forEach {
             Text(
                 it, maxLines = 1,

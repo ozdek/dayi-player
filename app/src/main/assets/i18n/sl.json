@@ -1710,5 +1710,10 @@
 "Back to the default order": "Nazaj na privzeti vrstni red",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK izbere element; Gor/Dol ga premika; Levo/Desno ga pošlje na začetek ali konec; znova OK ga odloži.",
 "Recently watched on a button": "Nedavno na gumbu",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "V Nastavitve → Gumbi daljinca lahko gumb zdaj odpre nedavno gledane kanale."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "V Nastavitve → Gumbi daljinca lahko gumb zdaj odpre nedavno gledane kanale.",
+"Order of the video and sound details": "Vrstni red podatkov o sliki in zvoku",
+"Resolution": "Ločljivost",
+"Frame rate (fps)": "Hitrost sličic (fps)",
+"Video codec": "Video kodek",
+"Audio codec": "Zvočni kodek"
 }

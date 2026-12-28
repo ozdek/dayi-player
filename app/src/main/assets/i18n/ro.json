@@ -1705,5 +1705,10 @@
 "Back to the default order": "Revino la ordinea implicită",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK prinde un element; Sus/Jos îl mută; Stânga/Dreapta îl trimite la început sau la sfârșit; OK din nou îl așază.",
 "Recently watched on a button": "Recente pe un buton",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "În Setări → Butoanele telecomenzii, un buton poate deschide acum canalele urmărite recent."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "În Setări → Butoanele telecomenzii, un buton poate deschide acum canalele urmărite recent.",
+"Order of the video and sound details": "Ordinea detaliilor video și audio",
+"Resolution": "Rezoluție",
+"Frame rate (fps)": "Cadre pe secundă (fps)",
+"Video codec": "Codec video",
+"Audio codec": "Codec audio"
 }

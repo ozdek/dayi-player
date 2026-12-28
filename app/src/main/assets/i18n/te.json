@@ -1710,5 +1710,10 @@
 "Back to the default order": "డిఫాల్ట్ క్రమానికి తిరిగి వెళ్లండి",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ఒక అంశాన్ని ఎత్తుతుంది; పైకి/కిందికి కదుపుతుంది; ఎడమ/కుడి మొదటికి లేదా చివరికి పంపుతుంది; మళ్లీ OK దాన్ని ఉంచుతుంది.",
 "Recently watched on a button": "బటన్‌పై ఇటీవలివి",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "సెట్టింగ్‌లు → రిమోట్ బటన్‌లలో, ఇప్పుడు ఒక బటన్ మీరు ఇటీవల చూసిన ఛానెల్‌లను తెరవగలదు."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "సెట్టింగ్‌లు → రిమోట్ బటన్‌లలో, ఇప్పుడు ఒక బటన్ మీరు ఇటీవల చూసిన ఛానెల్‌లను తెరవగలదు.",
+"Order of the video and sound details": "వీడియో, ధ్వని వివరాల క్రమం",
+"Resolution": "రిజల్యూషన్",
+"Frame rate (fps)": "ఫ్రేమ్ రేట్ (fps)",
+"Video codec": "వీడియో కోడెక్",
+"Audio codec": "ఆడియో కోడెక్"
 }

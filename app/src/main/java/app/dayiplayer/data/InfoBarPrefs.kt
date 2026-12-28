@@ -9,6 +9,8 @@ enum class LivePlace { NAME, CLOCK, OFF }
 /** Where the video and sound details go; "off" is [AppSettings.showStreamBadges]. */
 enum class DetailsPlace { NAME, LINE }
 enum class ProgressPlace { BOTTOM, TOP, OFF }
+/** The video and sound details, in their default order. */
+enum class InfoBarDetail { RESOLUTION, FPS, VIDEO, AUDIO }
 
 /** What [AppSettings.infoBar] holds, the info bar's layout: its own class for the same limit as [MenuSections]. */
 data class InfoBarPrefs(
@@ -23,15 +25,21 @@ data class InfoBarPrefs(
     val live: LivePlace = LivePlace.NAME,
     val details: DetailsPlace = DetailsPlace.NAME,
     val progress: ProgressPlace = ProgressPlace.BOTTOM,
+    /** Empty: the default order. */
+    val detailOrder: List<InfoBarDetail> = emptyList(),
 ) {
     /** Every row once, in the viewer's order. */
     fun lines(): List<InfoBarLine> = (order + InfoBarLine.entries).distinct()
+
+    /** Every detail once, in the viewer's order. */
+    fun details(): List<InfoBarDetail> = (detailOrder + InfoBarDetail.entries).distinct()
 
     /** The layout as one stored text; [showSource] has its own key. */
     fun encodeLayout(): String = listOf(
         "order=${order.joinToString(",") { it.name }}",
         "logo=${logo.name}", "clock=${clock.name}", "number=${number.name}",
         "live=${live.name}", "details=${details.name}", "progress=${progress.name}",
+        "detailOrder=${detailOrder.joinToString(",") { it.name }}",
     ).joinToString(";")
 
     companion object {
@@ -47,6 +55,7 @@ data class InfoBarPrefs(
                 live = LivePlace.entries.firstOrNull { it.name == parts["live"] } ?: d.live,
                 details = DetailsPlace.entries.firstOrNull { it.name == parts["details"] } ?: d.details,
                 progress = ProgressPlace.entries.firstOrNull { it.name == parts["progress"] } ?: d.progress,
+                detailOrder = parts["detailOrder"].orEmpty().split(',').mapNotNull { n -> InfoBarDetail.entries.firstOrNull { it.name == n } },
             )
         }
     }

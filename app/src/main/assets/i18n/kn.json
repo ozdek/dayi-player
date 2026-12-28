@@ -1710,5 +1710,10 @@
 "Back to the default order": "ಡೀಫಾಲ್ಟ್ ಕ್ರಮಕ್ಕೆ ಹಿಂತಿರುಗಿ",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ಒಂದು ಐಟಂ ಎತ್ತುತ್ತದೆ; ಮೇಲೆ/ಕೆಳಗೆ ಅದನ್ನು ಸರಿಸುತ್ತದೆ; ಎಡ/ಬಲ ಆರಂಭ ಅಥವಾ ಕೊನೆಗೆ ಕಳುಹಿಸುತ್ತದೆ; ಮತ್ತೆ OK ಅದನ್ನು ಇರಿಸುತ್ತದೆ.",
 "Recently watched on a button": "ಬಟನ್‌ನಲ್ಲಿ ಇತ್ತೀಚಿನವು",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ರಿಮೋಟ್ ಬಟನ್‌ಗಳಲ್ಲಿ, ಈಗ ಒಂದು ಬಟನ್ ನೀವು ಇತ್ತೀಚೆಗೆ ನೋಡಿದ ಚಾನಲ್‌ಗಳನ್ನು ತೆರೆಯಬಹುದು."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ರಿಮೋಟ್ ಬಟನ್‌ಗಳಲ್ಲಿ, ಈಗ ಒಂದು ಬಟನ್ ನೀವು ಇತ್ತೀಚೆಗೆ ನೋಡಿದ ಚಾನಲ್‌ಗಳನ್ನು ತೆರೆಯಬಹುದು.",
+"Order of the video and sound details": "ವೀಡಿಯೊ ಮತ್ತು ಧ್ವನಿ ವಿವರಗಳ ಕ್ರಮ",
+"Resolution": "ರೆಸಲ್ಯೂಶನ್",
+"Frame rate (fps)": "ಫ್ರೇಮ್ ದರ (fps)",
+"Video codec": "ವೀಡಿಯೊ ಕೊಡೆಕ್",
+"Audio codec": "ಆಡಿಯೊ ಕೊಡೆಕ್"
 }

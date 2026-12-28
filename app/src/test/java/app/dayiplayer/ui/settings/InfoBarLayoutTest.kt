@@ -7,15 +7,23 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.DetailsPlace
+import app.dayiplayer.data.InfoBarDetail
 import app.dayiplayer.data.InfoBarLine
 import app.dayiplayer.data.InfoBarPrefs
 import app.dayiplayer.data.NumberPlace
@@ -85,10 +93,11 @@ class InfoBarLayoutTest {
 
     @Test
     fun theLayoutSurvivesBeingStored() {
-        val changed = InfoBarPrefs(showSource = true, order = listOf(InfoBarLine.NOW, InfoBarLine.NAME), logo = SidePlace.OFF, progress = ProgressPlace.TOP)
+        val changed = InfoBarPrefs(showSource = true, order = listOf(InfoBarLine.NOW, InfoBarLine.NAME), logo = SidePlace.OFF, progress = ProgressPlace.TOP, detailOrder = listOf(InfoBarDetail.AUDIO, InfoBarDetail.VIDEO))
         assertEquals(changed, InfoBarPrefs.decode(changed.encodeLayout(), true))
         assertEquals(InfoBarPrefs(), InfoBarPrefs.decode(null, false))
         assertEquals(listOf(InfoBarLine.NOW, InfoBarLine.NAME, InfoBarLine.SOURCE, InfoBarLine.DETAILS, InfoBarLine.NEXT), changed.lines())
+        assertEquals(listOf(InfoBarDetail.AUDIO, InfoBarDetail.VIDEO, InfoBarDetail.RESOLUTION, InfoBarDetail.FPS), changed.details())
     }
 
     @Test
@@ -104,6 +113,15 @@ class InfoBarLayoutTest {
         assertEquals(DetailsPlace.LINE, prefs.details)
         assertEquals(ProgressPlace.TOP, prefs.progress)
         picture("infobar-tv-changed")
+        // Pick up the resolution, send it to the end, put it down.
+        val first = rule.onNode(hasTestTag("reorder_0") and hasAnyAncestor(hasTestTag("infobar_detail_order")))
+        first.performScrollTo()
+        first.requestFocus()
+        first.performKeyInput { pressKey(Key.DirectionCenter) }
+        first.performKeyInput { pressKey(Key.DirectionRight) }
+        rule.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionCenter) }
+        rule.waitUntil(5_000) { prefs.detailOrder.lastOrNull() == InfoBarDetail.RESOLUTION }
+        picture("infobar-tv-details")
         press("infobar_reset")
         assertEquals(InfoBarPrefs(), prefs)
     }
@@ -113,6 +131,8 @@ class InfoBarLayoutTest {
     fun aPhoneHasTheSameScreen() {
         show(FormFactor.PHONE)
         picture("infobar-phone")
+        // An upright phone shows the video and sound details too.
+        rule.onNodeWithTag("stream_badges", useUnmergedTree = true).assertExists()
         press("infobar_logo", scroll = true)
         assertEquals(SidePlace.RIGHT, prefs.logo)
     }

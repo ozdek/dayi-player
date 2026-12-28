@@ -375,14 +375,14 @@ fun ManageLibraryGroupsScreen(playlistId: Long, series: Boolean) {
  * the top/bottom, OK again drops it and [onDrop] gets the new order. Items are (key, label).
  */
 @Composable
-fun ReorderList(items: SnapshotStateList<Pair<String, String>>, onDrop: (List<Pair<String, String>>) -> Unit, tag: String = "reorder_list") {
+fun ReorderList(items: SnapshotStateList<Pair<String, String>>, onDrop: (List<Pair<String, String>>) -> Unit, tag: String = "reorder_list", takeFocus: Boolean = true) {
     var picked by remember { mutableStateOf<String?>(null) }
     val first = remember { FocusRequester() }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val scope = rememberCoroutineScope()
     // Phones and tablets have no Up/Down keys: the picked row gets ▲ / ▼ to tap instead.
     val touch = app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV
-    LaunchedEffect(items.isNotEmpty()) { if (items.isNotEmpty()) focusSoon(first) }
+    LaunchedEffect(items.isNotEmpty()) { if (takeFocus && items.isNotEmpty()) focusSoon(first) }
     fun move(from: Int, to: Int) {
         if (from == to || from !in items.indices) return
         val item = items.removeAt(from)

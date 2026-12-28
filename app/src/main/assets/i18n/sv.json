@@ -1707,5 +1707,10 @@
 "Back to the default order": "Tillbaka till standardordningen",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK plockar upp ett objekt; Upp/Ner flyttar det; Vänster/Höger skickar det till början eller slutet; OK igen släpper det.",
 "Recently watched on a button": "Senaste på en knapp",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "Under Inställningar → Fjärrkontrollens knappar kan en knapp nu öppna kanalerna du nyligen tittat på."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Under Inställningar → Fjärrkontrollens knappar kan en knapp nu öppna kanalerna du nyligen tittat på.",
+"Order of the video and sound details": "Ordning för video- och ljuduppgifter",
+"Resolution": "Upplösning",
+"Frame rate (fps)": "Bildfrekvens (fps)",
+"Video codec": "Videokodek",
+"Audio codec": "Ljudkodek"
 }

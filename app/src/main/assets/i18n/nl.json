@@ -1711,5 +1711,10 @@
 "Back to the default order": "Terug naar de standaardvolgorde",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK pakt een item; Omhoog/Omlaag verplaatst het; Links/Rechts stuurt het naar het begin of einde; nogmaals OK zet het neer.",
 "Recently watched on a button": "Recent bekeken op een knop",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "Bij Instellingen → Knoppen van de afstandsbediening kan een knop nu je recent bekeken zenders openen."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Bij Instellingen → Knoppen van de afstandsbediening kan een knop nu je recent bekeken zenders openen.",
+"Order of the video and sound details": "Volgorde van de beeld- en geluidsgegevens",
+"Resolution": "Resolutie",
+"Frame rate (fps)": "Beeldsnelheid (fps)",
+"Video codec": "Videocodec",
+"Audio codec": "Audiocodec"
 }
