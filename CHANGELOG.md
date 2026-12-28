@@ -6,6 +6,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Changed
+- **A shorter banner on the home page of phones and upright tablets.** It no longer fills the screen: the whole Continue watching row is in sight under it as soon as the page opens.
+- **No big banner on the Movies and Series pages of phones.** The rows start right under the search and the genres. TVs and tablets keep it.
 - **More accent colours, White among them.** Silver, Sky blue, Lavender, Magenta, Coral and Mint are new too. Settings → Appearance → Theme and colours → Accent colour now opens a list with a sample of each colour, instead of stepping to the next one at every press.
 
 ### Fixed

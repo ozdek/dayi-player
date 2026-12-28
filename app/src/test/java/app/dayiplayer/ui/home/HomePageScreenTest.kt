@@ -13,6 +13,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -319,6 +320,16 @@ class HomePageScreenTest {
         show(FormFactor.PHONE)
         waitFor { exists("home_hero") && rule.onAllNodesWithText("A Quiet Orchard").fetchSemanticsNodes().isNotEmpty() }
         shot("phone-home")
+    }
+
+    @Test
+    @Config(qualifiers = "w384dp-h740dp-port-xhdpi")
+    fun theContinueWatchingRowIsInSightWhenAPhoneOpensTheHomePage() {
+        show(FormFactor.PHONE)
+        waitFor { exists("home_hero") && exists("library_resume_0") }
+        val card = rule.onNodeWithTag("library_resume_0").getUnclippedBoundsInRoot()
+        val page = rule.onRoot().getUnclippedBoundsInRoot()
+        assertTrue("card ends at ${card.bottom}, page at ${page.bottom}", card.bottom <= page.bottom)
     }
 
     @Test
