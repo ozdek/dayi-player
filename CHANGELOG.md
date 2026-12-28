@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
+- **Arrange the info bar your way.** Settings → Info bar and clock → "Info bar layout" sets the order of the playlist, channel name, video and sound details, programme and next programme, and where the logo, clock, channel number, "Live" label and progress bar go (or turns them off). A preview shows the result, on TV, phones and tablets.
 - **A new home page.** A large banner turns through the newest films and series, with Watch now and More info, and two rows show what was added last. At the top are the app's name, Settings, Search, your account details, the clock and the date. On phones and tablets too.
 - **Account details at a glance.** The new account button shows each playlist's state, expiry date and days left, connections in use and how many channels, films and series it has.
 - **Weather on the home page.** Choose your city under Settings > Menus and groups; only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).
