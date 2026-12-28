@@ -15,6 +15,10 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
@@ -160,11 +164,78 @@ class HomePageScreenTest {
     }
 
     @Test
+    fun theMenuAtTheTopOfTheTvPageIsABackAway() {
+        show(FormFactor.TV)
+        waitFor { focused("hero_play") && exists("home_top_menu") }
+        // The sections that are on; Search and Settings are the buttons beside them.
+        assertTrue(exists("tab_live") && exists("tab_guide"))
+        assertTrue(!exists("tab_settings") && !exists("tab_search"))
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor { focused("tab_home") }
+        shot("tv-menu")
+        // Left of its first entry: the side menu, as on the rows.
+        press(Key.DirectionLeft)
+        waitFor { focused("rail_home") }
+        press(Key.DirectionRight)
+        waitFor { !exists("guide_rail") }
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor { focused("tab_home") }
+        // Down: back where you were.
+        press(Key.DirectionDown)
+        waitFor { focused("hero_play") }
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor { focused("tab_home") }
+        repeat(3) { if (!focused("tab_guide")) press(Key.DirectionRight) }
+        press(Key.DirectionCenter)
+        // Pushed on top of the home page, so Back comes back to it.
+        rule.waitUntil(10_000) { nav.current == Screen.Guide }
+        assertTrue(nav.entries.contains(Screen.Home))
+    }
+
+    @Test
+    fun leftPastTheFirstEntryOpensTheSideMenu() {
+        show(FormFactor.TV)
+        waitFor { focused("hero_play") }
+        press(Key.DirectionLeft)
+        waitFor { focused("rail_home") }
+        shot("tv-side")
+        press(Key.DirectionRight)
+        waitFor { !exists("guide_rail") && focused("hero_play") }
+        // From a row's first card too, not from its second.
+        press(Key.DirectionDown)
+        press(Key.DirectionRight)
+        press(Key.DirectionLeft)
+        assertTrue(!exists("guide_rail"))
+        press(Key.DirectionLeft)
+        waitFor { exists("guide_rail") }
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun aSwipeOpensTheSideMenuOnAPhone() {
+        show(FormFactor.PHONE)
+        waitFor { exists("home_hero") && exists("home_favorites_0") }
+        rule.onNodeWithTag("home_favorites_0").performTouchInput { swipeRight() }
+        waitFor { exists("guide_rail") }
+        shot("phone-side")
+        rule.onNodeWithTag("home_menu_beside").performTouchInput { swipeLeft(startX = right - 5f, endX = left) }
+        waitFor { !exists("guide_rail") }
+    }
+
+    @Test
+    fun aHiddenSectionIsNotInTheMenu() {
+        runBlocking { graph.settings.update { it.copy(showSports = false, guideScreen = false) } }
+        show(FormFactor.TV)
+        waitFor { exists("home_top_menu") && exists("tab_live") }
+        assertTrue(!exists("tab_sports") && !exists("tab_guide"))
+    }
+
+    @Test
     fun theAccountWindowOpensAndCloses() {
         show(FormFactor.TV)
         waitFor { focused("hero_play") }
         press(Key.DirectionUp)
-        repeat(3) { if (!focused("home_account")) press(Key.DirectionRight) }
+        repeat(12) { if (!focused("home_account")) press(Key.DirectionRight) }
         assertTrue(focused("home_account"))
         press(Key.DirectionCenter)
         waitFor { exists("home_account_dialog") }

@@ -495,7 +495,7 @@ fun orderedRailEntries(saved: List<String>, libraryTogether: Boolean = false): L
 }
 
 /** The side menu's entries a screen can be on. */
-enum class RailItem { TV, LIBRARY }
+enum class RailItem { TV, LIBRARY, HOME }
 
 /** One entry of the side menu. */
 private class RailEntryRow(val icon: ImageVector, val label: String, val tag: String, val onClick: () -> Unit, val selected: Boolean = false)
@@ -529,7 +529,7 @@ fun NavRail(
     val movable = buildMap<String, RailEntryRow> {
         put("rail_search", RailEntryRow(Icons.Rounded.Search, t("Search"), "rail_search", onSearch))
         onAssistant?.let { put("rail_assistant", RailEntryRow(Icons.Rounded.AutoAwesome, t("Ask Dayı Player"), "rail_assistant", it)) }
-        onHome?.let { put("rail_home", RailEntryRow(Icons.Rounded.Home, t("Home"), "rail_home", it)) }
+        onHome?.let { put("rail_home", RailEntryRow(Icons.Rounded.Home, t("Home"), "rail_home", it, selected = here == RailItem.HOME)) }
         put("rail_tv", RailEntryRow(Icons.Rounded.LiveTv, "TV", "rail_tv", onTv, selected = here == RailItem.TV))
         onSports?.let { put("rail_sports", RailEntryRow(Icons.Rounded.SportsSoccer, t("Sports"), "rail_sports", it)) }
         onRadar?.let { put("rail_radar", RailEntryRow(Icons.Rounded.Radar, t("Radar"), "rail_radar", it)) }
@@ -561,7 +561,9 @@ fun NavRail(
     val tv = focus.getValue("rail_tv")
     // Back from Series, the focus is on its own entry (when it has one).
     val library = focus["rail_series"]?.takeIf { LibraryTab.series } ?: focus["rail_library"]
-    LaunchedEffect(Unit) { if (focusFirst != null) focusSoon(if (focusFirst == RailItem.LIBRARY) library ?: tv else tv) }
+    LaunchedEffect(Unit) {
+        if (focusFirst != null) focusSoon(when (focusFirst) { RailItem.LIBRARY -> library ?: tv; RailItem.HOME -> focus["rail_home"] ?: tv; RailItem.TV -> tv })
+    }
     // Movies & Series shows once its titles are counted: the focus moves there when it does.
     LaunchedEffect(onLibrary != null) { if (focusFirst == RailItem.LIBRARY) library?.let { focusSoon(it) } }
     @Composable
