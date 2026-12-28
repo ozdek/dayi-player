@@ -719,7 +719,7 @@
 "%d channels have no guide. OK picks one by hand.": "%d kanalın rehberi yok. OK ile elle birini seç.",
 "%d channels so far": "şimdiye kadar %d kanal",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Kapatılan liste kayıtlı kalır: kanalları, filmleri, dizileri ve rehberi siz açana kadar gösterilmez ve güncellenmez.",
-"Playlist on": "Liste açık",
+"Playlist on": "Liste aktif",
 "Turn it off to hide its channels, movies and series without deleting it.": "Silmeden kanallarını, filmlerini ve dizilerini gizlemek için kapatın.",
 "Channels without a guide": "Rehberi olmayan kanallar",
 "Clear guide data": "Rehber verilerini temizle",
