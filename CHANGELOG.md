@@ -11,6 +11,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **No big banner on the Movies and Series pages of phones.** The rows start right under the search and the genres. TVs and tablets keep it.
 - **More accent colours, White among them.** Silver, Sky blue, Lavender, Magenta, Coral and Mint are new too. Settings → Appearance → Theme and colours → Accent colour now opens a list with a sample of each colour, instead of stepping to the next one at every press.
 
+### Added
+- **Playlist abbreviation beside channel names.** With two or more playlists, every channel name now carries a short mark of its playlist, wherever it is listed. Turn it off in Settings → Appearance → Logos and names. TV, phones and tablets.
+
 ### Fixed
 - **Playback error after the picture froze.** On some TV boxes a frozen picture decoder kept hold of the screen, so the app could not start the channel again and showed “UNSUPPORTED_FORMAT”. The app now makes a new video area for the restarted player.
 - **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.

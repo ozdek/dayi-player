@@ -234,7 +234,11 @@ fun AppRoot() {
     LaunchedEffect(shown) {
         fadeInScreen(fade, app.dayiplayer.ui.theme.ThemeState.animations && !(shown == Screen.Settings && graph.settings.latest.playInSettings))
     }
-    CompositionLocalProvider(LocalNavigator provides nav, app.dayiplayer.ui.player.LocalVideoLayout provides videoLayout, LocalFormFactor provides formFactor) {
+    // The playlists' short marks beside channel names, everywhere (Settings → Appearance → Logos and names).
+    val allLists by graph.playlists.playlists.collectAsState(emptyList())
+    val listNames by remember { graph.settings.settings.map { it.menu.listNames } }.collectAsState(graph.settings.latest.menu.listNames)
+    val listTags = remember(allLists, listNames) { if (listNames) app.dayiplayer.ui.components.listTags(allLists) else emptyMap() }
+    CompositionLocalProvider(LocalNavigator provides nav, app.dayiplayer.ui.player.LocalVideoLayout provides videoLayout, LocalFormFactor provides formFactor, app.dayiplayer.ui.components.LocalListTags provides listTags) {
         Box(Modifier.fillMaxSize().pageBackground()) {
             app.dayiplayer.ui.player.VideoHost(graph.player.engine)
             val playing by graph.player.engine.state.collectAsState()

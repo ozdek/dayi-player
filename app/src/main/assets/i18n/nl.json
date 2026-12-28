@@ -225,6 +225,8 @@
 "Panel transparency": "Transparantie van panelen",
 "Logo style": "Logostijl",
 "Two-line channel names": "Zendernamen op twee regels",
+"Playlist abbreviation beside channel names": "Afkorting van de afspeellijst naast zendernamen",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "Een kort merkje toont uit welke afspeellijst een zender komt. Vereist twee of meer afspeellijsten.",
 "Two-line group names": "Groepsnamen op twee regels",
 "Two-line programme titles in the guide": "Programmatitels op twee regels in de gids",
 "Show playlist and group name in the info bar": "Afspeellijst en groep in de infobalk tonen",

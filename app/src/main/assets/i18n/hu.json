@@ -236,6 +236,8 @@
 "Panel transparency": "Panelek átlátszósága",
 "Logo style": "Logóstílus",
 "Two-line channel names": "Kétsoros csatornanevek",
+"Playlist abbreviation beside channel names": "A lista rövidítése a csatornanevek mellett",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "Egy rövid jelölés mutatja, melyik listából való a csatorna. Legalább két lista kell hozzá.",
 "Two-line group names": "Kétsoros csoportnevek",
 "Two-line programme titles in the guide": "Kétsoros műsorcímek a műsorújságban",
 "Show playlist and group name in the info bar": "Lejátszási lista és csoport nevének megjelenítése az infósávon",

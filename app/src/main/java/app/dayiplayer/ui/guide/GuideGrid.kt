@@ -182,7 +182,6 @@ fun GuideRow(
     /** Phones: short shows stay plain tiles and the line under a title says one thing ([ProgrammeBlock]). */
     compact: Boolean = false,
     /** Which playlist the channel is of, where several are listed together. */
-    listTag: app.dayiplayer.ui.components.ListTag? = null,
 ) {
     Row(
         Modifier.fillMaxWidth().height(rowHeight).padding(vertical = 2.dp)
@@ -190,7 +189,7 @@ fun GuideRow(
             // page and glass frame the channel and the programme each, not the row.
             .then(if (focused == null) Modifier else if (!Tokens.RowFrame) Modifier.testTag("guide_selected_row") else Modifier.border(3.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_selected_row")),
     ) {
-        ChannelCell(channel, isPlaying, showNumber, rowFocused = focused != null, width = channelWidth, number = number, listTag = listTag)
+        ChannelCell(channel, isPlaying, showNumber, rowFocused = focused != null, width = channelWidth, number = number)
         Box(Modifier.width(stripWidth).fillMaxHeight().clipToBounds().slide(slide)) {
             val viewEnd = viewStartMs + windowMs
             val edge = if (slide == null) 0L else SLIDE_STEP_MS // sliding brings up to a step either side into view
@@ -360,7 +359,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.dashedOutline(color
 }
 
 @Composable
-private fun ChannelCell(channel: ChannelEntity?, isPlaying: Boolean, showNumber: Boolean, rowFocused: Boolean, width: Dp = GUIDE_CHANNEL_WIDTH, number: Int? = null, listTag: app.dayiplayer.ui.components.ListTag? = null) {
+private fun ChannelCell(channel: ChannelEntity?, isPlaying: Boolean, showNumber: Boolean, rowFocused: Boolean, width: Dp = GUIDE_CHANNEL_WIDTH, number: Int? = null) {
     val logoOnly = width < 120.dp // phones: a narrow column with just the logo
     Row(
         Modifier
@@ -382,7 +381,7 @@ private fun ChannelCell(channel: ChannelEntity?, isPlaying: Boolean, showNumber:
                 ChannelLogo(channel, 40.dp)
                 if (isPlaying) Box(Modifier.offset(x = 6.dp, y = 4.dp)) { PlayingBars() }
                 // Phones have the logo alone: the tag sits on its corner, on a solid backing.
-                listTag?.let { Box(Modifier.align(Alignment.BottomStart).offset(x = (-6).dp, y = 8.dp).background(Tokens.Background, Tokens.SmallShape)) { app.dayiplayer.ui.components.ListTagBadge(it) } }
+                app.dayiplayer.ui.components.LocalListTags.current[channel.playlistId]?.let { Box(Modifier.align(Alignment.BottomStart).offset(x = (-6).dp, y = 8.dp).background(Tokens.Background, Tokens.SmallShape)) { app.dayiplayer.ui.components.ListTagBadge(it) } }
             }
             return@Row
         }
@@ -398,7 +397,7 @@ private fun ChannelCell(channel: ChannelEntity?, isPlaying: Boolean, showNumber:
             ),
         )
         app.dayiplayer.ui.player.ArchiveMark(channel)
-        listTag?.let { app.dayiplayer.ui.components.ListTagBadge(it) }
+        app.dayiplayer.ui.components.ListMark(channel.playlistId)
         if (isPlaying) PlayingBars()
     }
 }

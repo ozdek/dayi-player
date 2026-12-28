@@ -113,7 +113,7 @@ fun ErrorCard(
         ) {
             IssueIcon(issue)
             channel?.let {
-                Text("${it.number}  ·  ${it.name}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
+                Text("${it.number}  ·  ${app.dayiplayer.ui.components.markedName(it.name, app.dayiplayer.ui.components.LocalListTags.current[it.playlistId])}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
             }
             Text(t(issue.title), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center))
             Text(t(issue.body), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize, textAlign = TextAlign.Center))

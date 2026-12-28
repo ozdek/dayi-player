@@ -109,6 +109,7 @@ fun PlayerScreen() {
     val hasGuide by remember(playlist?.id) { playlist?.id?.let { graph.db.channels().hasGuide(it) } ?: kotlinx.coroutines.flow.flowOf(false) }
         .collectAsStateWithLifecycle(false)
     val playlists by vm.playlists.collectAsStateWithLifecycle()
+    val listTags = app.dayiplayer.ui.components.LocalListTags.current
     val groups by vm.groups.collectAsStateWithLifecycle()
     val favorites by vm.favoriteKeys.collectAsStateWithLifecycle()
     val catchup by graph.player.catchup.collectAsStateWithLifecycle()
@@ -325,10 +326,10 @@ fun PlayerScreen() {
             },
             if (catchup != null) OptionItem("option_speed", t("Speed"), app.dayiplayer.ui.library.speedLabel(engine.speed)) { pick("option_speed", PickerKind.SPEED) } else null,
             graph.player.previous.value?.let { prev ->
-                OptionItem("option_previous", t("Last channel"), prev.name) { vm.lastOptionTag = "option_previous"; vm.close(); vm.previousChannel() }
+                OptionItem("option_previous", t("Last channel"), app.dayiplayer.ui.components.markedName(prev.name, listTags[prev.playlistId])) { vm.lastOptionTag = "option_previous"; vm.close(); vm.previousChannel() }
             },
             *earlier.mapIndexed { i, c ->
-                OptionItem("option_recent_${i + 1}", t("Recent"), c.name) { vm.lastOptionTag = "option_recent_${i + 1}"; vm.close(); vm.playEarlier(c) }
+                OptionItem("option_recent_${i + 1}", t("Recent"), app.dayiplayer.ui.components.markedName(c.name, listTags[c.playlistId])) { vm.lastOptionTag = "option_recent_${i + 1}"; vm.close(); vm.playEarlier(c) }
             }.toTypedArray(),
             if (app.dayiplayer.pipSupported) OptionItem("option_pip", t("Picture-in-picture"), null) {
                 vm.lastOptionTag = "option_pip"
@@ -764,7 +765,6 @@ fun PlayerScreen() {
                 val items = vm.channels.collectAsLazyPagingItems()
                 val liveLists = app.dayiplayer.ui.guide.rememberLiveLists(settings, playlists, playlist?.id)
                 ChannelPanel(
-                    tags = remember(category, playlists) { app.dayiplayer.ui.guide.rowTags(category, playlists) },
                     channels = items,
                     category = category,
                     current = current,

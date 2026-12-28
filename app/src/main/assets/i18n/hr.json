@@ -234,6 +234,8 @@
 "Panel transparency": "Prozirnost ploča",
 "Logo style": "Stil logotipa",
 "Two-line channel names": "Nazivi kanala u dva retka",
+"Playlist abbreviation beside channel names": "Kratica popisa uz nazive kanala",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "Kratka oznaka pokazuje s kojeg je popisa kanal. Potrebna su dva ili više popisa.",
 "Two-line group names": "Nazivi grupa u dva retka",
 "Two-line programme titles in the guide": "Naslovi emisija u dva retka u vodiču",
 "Show playlist and group name in the info bar": "Prikaži playlistu i grupu na info traci",

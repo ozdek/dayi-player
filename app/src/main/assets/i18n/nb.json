@@ -229,6 +229,8 @@
 "Panel transparency": "Gjennomsiktighet for paneler",
 "Logo style": "Logostil",
 "Two-line channel names": "Kanalnavn på to linjer",
+"Playlist abbreviation beside channel names": "Forkortelse for spillelisten ved kanalnavn",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "Et kort merke viser hvilken spilleliste en kanal er fra. Krever to eller flere spillelister.",
 "Two-line group names": "Gruppenavn på to linjer",
 "Two-line programme titles in the guide": "Programtitler på to linjer i guiden",
 "Show playlist and group name in the info bar": "Vis spilleliste og gruppenavn i infolinjen",

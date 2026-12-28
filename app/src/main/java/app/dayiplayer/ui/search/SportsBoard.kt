@@ -253,6 +253,7 @@ private fun WhereLine(g: BoardGame) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ChannelLogo(best.channel, 24.dp)
         Text(best.channel.name + if (g.channels.size > 1) " +${g.channels.size - 1}" else "", modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+        app.dayiplayer.ui.components.ListMark(best.channel.playlistId)
         if (sure) Icon(Icons.Rounded.Check, contentDescription = null, tint = Tokens.Live, modifier = Modifier.size(14.dp))
         Text(if (sure) t("Showing it") else t("Maybe"), maxLines = 1, style = TextStyle(color = if (sure) Tokens.Live else Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold))
     }

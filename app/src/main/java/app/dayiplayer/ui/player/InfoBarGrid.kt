@@ -95,7 +95,11 @@ internal fun InfoBarGrid(
                 if (showNumber) "${number ?: channel.number}" else null,
                 TextStyle(color = Tokens.Cyan, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold),
             )
-            InfoBarElement.NAME -> words(channel.name, TextStyle(color = Tokens.Text, fontSize = if (compact) Tokens.HeadingSize else Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
+            InfoBarElement.NAME -> ({
+                app.dayiplayer.ui.components.MarkedName(channel.playlistId) { m ->
+                    Text(channel.name, modifier = m, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = if (compact) Tokens.HeadingSize else Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
+                }
+            })
             InfoBarElement.LIVE -> ({ LiveStateLabel(state) })
             InfoBarElement.NOW -> {
                 // GitHub #229 (upstream): from the archive, the programme being watched, not the one on air now.

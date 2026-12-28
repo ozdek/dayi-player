@@ -1,9 +1,13 @@
 package app.dayiplayer.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -41,6 +45,35 @@ fun listTags(playlists: List<PlaylistEntity>): Map<Long, ListTag> {
         p.id to ListTag(short, place, p.name)
     }.toMap()
 }
+
+/**
+ * The tags to show beside channel names, by playlist id: every playlist's while "Playlist abbreviation beside channel names"
+ * is on and two or more playlists are, else none. Provided by AppRoot, so every list of channels reads the same.
+ */
+val LocalListTags = compositionLocalOf { emptyMap<Long, ListTag>() }
+
+/** The tag of [playlistId], where there is one to show. */
+@Composable
+fun ListMark(playlistId: Long?, modifier: Modifier = Modifier) {
+    LocalListTags.current[playlistId]?.let { ListTagBadge(it, modifier) }
+}
+
+/**
+ * A channel's name with its playlist's tag after it. [name] gets the modifier to use: [modifier] itself without a tag, so
+ * the layout is as before, or its share of the row beside the tag.
+ */
+@Composable
+fun MarkedName(playlistId: Long?, modifier: Modifier = Modifier, name: @Composable (Modifier) -> Unit) {
+    val tag = LocalListTags.current[playlistId]
+    if (tag == null) name(modifier)
+    else Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        name(Modifier.weight(1f, fill = false))
+        ListTagBadge(tag)
+    }
+}
+
+/** For a line of text that only takes words: "Name [EL]". */
+fun markedName(name: String, tag: ListTag?): String = if (tag == null) name else "$name [${tag.short}]"
 
 @Composable
 fun ListTagBadge(tag: ListTag, modifier: Modifier = Modifier) {

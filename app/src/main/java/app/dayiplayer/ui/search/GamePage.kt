@@ -327,7 +327,7 @@ private fun summary(g: BoardGame, d: GameDetails?, scoreHidden: Boolean, current
 private fun ChannelLine(c: GameChannel, plays: Boolean, tag: String, onClick: () -> Unit) = Line(tag, onClick) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(Modifier.weight(1f)) {
-            NameText(c.channel.name, twoLines = false, scroll = false, style = TextStyle(color = if (plays) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+            app.dayiplayer.ui.components.MarkedName(c.channel.playlistId) { m -> NameText(c.channel.name, twoLines = false, scroll = false, modifier = m, style = TextStyle(color = if (plays) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold)) }
             Text(whyText(c), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
         }
         if (plays) app.dayiplayer.ui.guide.PlayingBars("game_channel_playing")

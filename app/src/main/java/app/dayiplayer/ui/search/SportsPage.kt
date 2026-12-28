@@ -352,7 +352,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     choosing?.let { game ->
         fun close() { choosing = null; refocus() }
         ChoiceDialog(
-            game.programme.title, game.channels.map { c -> Choice(c.name, sameChannel(c, current)) { close(); play(c) } },
+            game.programme.title, game.channels.map { c -> Choice(c.name, sameChannel(c, current), playlistId = c.playlistId) { close(); play(c) } },
             tag = "sports_channels", onDismiss = ::close,
         )
         BackHandler { close() }

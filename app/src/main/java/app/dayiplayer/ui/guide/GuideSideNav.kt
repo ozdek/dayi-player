@@ -200,8 +200,6 @@ internal fun isAllPlaylists(c: Category) =
     c == Category.AllFavorites || c == Category.AllRecent || c == Category.AllChannels || c is Category.Custom
 
 /** The playlist tags the channel rows of [category] carry: only where the list can mix several playlists' channels. */
-internal fun rowTags(category: Category, playlists: List<PlaylistEntity>): Map<Long, app.dayiplayer.ui.components.ListTag> =
-    if (isAllPlaylists(category)) app.dayiplayer.ui.components.listTags(playlists) else emptyMap()
 
 /**
  * Several playlists (Reddit, LAUNCHdano; owner 11 Dec): "All playlists" with their favourites and recents, then each

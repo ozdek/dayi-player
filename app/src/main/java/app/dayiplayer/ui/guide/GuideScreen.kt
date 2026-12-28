@@ -130,7 +130,6 @@ private fun GuideScreenBody() {
     LaunchedEffect(side) { if (side == SideNav.GRID) railStart = RailItem.TV }
     val playlists by vm.playlists.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
-    val tags = remember(category, playlists) { rowTags(category, playlists) }
     val showCatchup = rememberShowCatchup(playlist?.id, settings.showCatchupGroup)
     val lists = rememberLiveLists(settings, playlists, playlist?.id)
     // A group of a playlist that is no longer listed: back to All channels.
@@ -720,7 +719,6 @@ private fun GuideScreenBody() {
                             ) {
                             GuideRow(
                                 channel = channel,
-                                listTag = channel?.let { tags[it.playlistId] },
                                 programmes = rowList,
                                 emptyBlocks = empty,
                                 viewStartMs = viewStart,
@@ -850,7 +848,7 @@ private fun FocusDetails(block: FocusBlock?, channel: app.dayiplayer.data.db.Cha
     val card = (block != null || channel != null) && maxWidth - maxHeight * 0.87f - 20.dp >= 240.dp
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            channel?.name?.let { NameText(it, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
+            channel?.let { c -> app.dayiplayer.ui.components.MarkedName(c.playlistId) { m -> NameText(c.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, modifier = m, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) } }
             Text(p?.title ?: t("No programme information"), maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             if (block != null) {
                 // Beside the open groups the header is narrow: the badge shows whole or not at all.

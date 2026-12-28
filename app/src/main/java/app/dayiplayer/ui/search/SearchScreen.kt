@@ -556,6 +556,7 @@ fun SearchScreen(radar: Boolean = false) {
                                             // GitHub #124 (trmdi): the channel playing gets the guide's green bars, and what's on now its progress.
                                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                                 Text(c.name, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+                                                app.dayiplayer.ui.components.ListMark(c.playlistId)
                                                 if (c.stableKey == current?.stableKey && c.playlistId == current?.playlistId) app.dayiplayer.ui.guide.PlayingBars("search_channel_playing")
                                             }
                                             c.epgRef?.let { channelsNow[it]?.now }?.let { p ->
@@ -728,7 +729,7 @@ private fun ProgrammeCard(
         Column(Modifier.padding(horizontal = 15.dp, vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 channel?.let { ChannelLogo(it, 30.dp) }
-                Text(channelName, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+                app.dayiplayer.ui.components.MarkedName(channel?.playlistId) { m -> Text(channelName, modifier = m, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
             }
             Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Bold))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -754,7 +755,7 @@ internal fun EventRow(events: List<ChannelEntity>, first: FocusRequester? = null
                 FocusSurface(onClick = { onPlay(c) }, modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier).then(each(c)).width(300.dp).testTag("sports_event_$i")) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         ChannelLogo(c, 32.dp)
-                        Text(c.name, maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))
+                        app.dayiplayer.ui.components.MarkedName(c.playlistId) { m -> Text(c.name, modifier = m, maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium)) }
                     }
                 }
             }

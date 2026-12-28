@@ -236,6 +236,8 @@
 "Panel transparency": "شفافية اللوحات",
 "Logo style": "نمط الشعار",
 "Two-line channel names": "أسماء القنوات في سطرين",
+"Playlist abbreviation beside channel names": "اختصار قائمة التشغيل بجانب أسماء القنوات",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "علامة قصيرة تبيّن قائمة التشغيل التي تنتمي إليها القناة. تتطلب قائمتين أو أكثر.",
 "Two-line group names": "أسماء المجموعات في سطرين",
 "Two-line programme titles in the guide": "عناوين البرامج في سطرين في الدليل",
 "Show playlist and group name in the info bar": "إظهار اسم قائمة التشغيل والمجموعة في شريط المعلومات",

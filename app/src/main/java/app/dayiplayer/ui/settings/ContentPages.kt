@@ -253,7 +253,7 @@ internal fun GuideSection() {
                 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
                 androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     // shortcut: the first 300 only, so a huge unmatched playlist can't freeze Settings; a paged list if anyone needs more.
-                    list.take(300).forEach { ch -> ActionButton(ch.name, { assigning = ch }, tag = "unguided_${ch.id}") }
+                    list.take(300).forEach { ch -> ActionButton(app.dayiplayer.ui.components.markedName(ch.name, app.dayiplayer.ui.components.LocalListTags.current[ch.playlistId]), { assigning = ch }, tag = "unguided_${ch.id}") }
                 }
             }
         }
@@ -313,7 +313,7 @@ internal fun GuideSection() {
             val dateFormat = android.text.format.DateFormat.getMediumDateFormat(context)
             upcoming.forEach { r ->
                 val day = java.util.Date(r.startMs)
-                ActionButton("${dateFormat.format(day)} ${timeFormat.format(day)}  ·  ${r.channelName}  ·  ${r.title}", {
+                ActionButton("${dateFormat.format(day)} ${timeFormat.format(day)}  ·  ${app.dayiplayer.ui.components.markedName(r.channelName, app.dayiplayer.ui.components.LocalListTags.current[r.playlistId])}  ·  ${r.title}", {
                     scope.launch { app.dayiplayer.data.Reminders.cancel(context, graph.settings, r) }
                 }, tag = "reminder_row_${r.startMs}")
             }

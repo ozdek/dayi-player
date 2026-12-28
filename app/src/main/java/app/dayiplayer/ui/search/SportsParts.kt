@@ -296,7 +296,7 @@ private fun RowChannel(g: BoardGame, notes: RowNotes, settings: AppSettings) {
     }
     val playing = g.channels.firstOrNull { sameChannel(it.channel, notes.current) }
     val shown = playing ?: best
-    NameText(shown.channel.name, twoLines = settings.twoLineNames, scroll = false, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
+    app.dayiplayer.ui.components.MarkedName(shown.channel.playlistId) { m -> NameText(shown.channel.name, twoLines = settings.twoLineNames, scroll = false, modifier = m, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium)) }
     val remote = LocalFormFactor.current == FormFactor.TV
     val soon = g.game.state == GameState.LIVE
     val (icon, text, color) = when {
@@ -322,7 +322,7 @@ internal fun PagePicture(current: ChannelEntity, score: String?, modifier: Modif
     Box(modifier.testTag("sports_picture").pointerInput(onTap) { detectTapGestures { onTap() } }) {
         VideoSlot(DisplayMode.FIT, 100, Modifier.matchParentSize(), onBounds = onBounds)
         score?.let { PicturePill(it, FontWeight.Bold, Modifier.align(Alignment.TopStart)) }
-        PicturePill(current.name, FontWeight.Medium, Modifier.align(Alignment.BottomStart))
+        PicturePill(app.dayiplayer.ui.components.markedName(current.name, app.dayiplayer.ui.components.LocalListTags.current[current.playlistId]), FontWeight.Medium, Modifier.align(Alignment.BottomStart))
     }
 }
 

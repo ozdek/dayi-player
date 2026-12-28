@@ -125,7 +125,7 @@ fun RecordingsScreen() {
                     val time = android.text.format.DateFormat.getMediumDateFormat(context).format(java.util.Date(r.startMs)) + " " +
                         android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(r.startMs))
                     val size = if (r.bytes > 0) "  ·  " + android.text.format.Formatter.formatShortFileSize(context, r.bytes) else ""
-                    Text("${r.channelName}  ·  $time${if (r.url == null) "  ·  " + clock(r.stopMs - r.startMs) else ""}$size", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+                    Text("${app.dayiplayer.ui.components.markedName(r.channelName, app.dayiplayer.ui.components.LocalListTags.current[r.playlistId])}  ·  $time${if (r.url == null) "  ·  " + clock(r.stopMs - r.startMs) else ""}$size", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
                     val where = whereLabel(r, copyState[r.id], settings.nas.nasEnabled)
                     Text(statusLabel(r) + where?.let { "  ·  $it" }.orEmpty(), style = TextStyle(color = if (r.status == RecordingStatus.FAILED) Tokens.Danger else Tokens.Cyan, fontSize = Tokens.CaptionSize))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -233,9 +233,10 @@ private fun found(hits: List<ProgrammeHit>): String {
     if (hits.isEmpty()) return t("Nothing to record in the next two days. What the guide lists later is recorded too.")
     val context = LocalContext.current
     val now = System.currentTimeMillis()
+    val tags = app.dayiplayer.ui.components.LocalListTags.current
     val lines = hits.sortedBy { it.programme.startMs }.take(4).map { h ->
         val at = dayLabel(h.programme.startMs, now) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(h.programme.startMs))
-        "$at  ·  ${h.channel.name}  ·  ${h.programme.title}"
+        "$at  ·  ${app.dayiplayer.ui.components.markedName(h.channel.name, tags[h.channel.playlistId])}  ·  ${h.programme.title}"
     }
     return (listOf(tf("In the next two days: %d", hits.size)) + lines + listOfNotNull("…".takeIf { hits.size > 4 })).joinToString("\n")
 }
