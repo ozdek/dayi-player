@@ -1669,5 +1669,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Az időjárást mutatja a kezdőlap tetején. Csak a város helyzete kerül elküldésre. Időjárási adatok: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Város neve (üres: nincs időjárás)",
 "No connection": "Nincs kapcsolat",
-"City not found": "A város nem található"
+"City not found": "A város nem található",
+"Recently watched on a button": "Legutóbbiak egy gombon",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "A Beállítások → Távirányító gombjai alatt egy gomb már a nemrég nézett csatornákat is megnyithatja."
 }

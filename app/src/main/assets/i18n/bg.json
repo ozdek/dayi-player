@@ -1669,5 +1669,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Показва времето в горната част на началната страница. Изпраща се само местоположението на града. Данни за времето: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Име на град (празно: без време)",
 "No connection": "Няма връзка",
-"City not found": "Градът не е намерен"
+"City not found": "Градът не е намерен",
+"Recently watched on a button": "Скорошни с един бутон",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "В Настройки → Бутони на дистанционното вече бутон може да отваря наскоро гледаните канали."
 }

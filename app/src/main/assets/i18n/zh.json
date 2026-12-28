@@ -1673,5 +1673,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "在主页顶部显示天气。只发送城市的位置。天气数据来自 Open-Meteo.com (CC BY 4.0)。",
 "City name (empty: no weather)": "城市名称（留空：不显示天气）",
 "No connection": "无连接",
-"City not found": "找不到城市"
+"City not found": "找不到城市",
+"Recently watched on a button": "一键打开最近观看",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "在“设置 → 遥控器按键”中，现在可以让某个按键打开最近观看的频道。"
 }

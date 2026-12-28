@@ -1668,5 +1668,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Rodo orus pradžios puslapio viršuje. Siunčiama tik miesto vieta. Orų duomenys: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Miesto pavadinimas (tuščia: be orų)",
 "No connection": "Nėra ryšio",
-"City not found": "Miestas nerastas"
+"City not found": "Miestas nerastas",
+"Recently watched on a button": "Neseniai žiūrėti mygtuku",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Nustatymai → Pulto mygtukai: mygtukas dabar gali atverti neseniai žiūrėtus kanalus."
 }

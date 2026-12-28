@@ -1667,5 +1667,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Rāda laikapstākļus sākumlapas augšpusē. Tiek nosūtīta tikai pilsētas atrašanās vieta. Laikapstākļu dati: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Pilsētas nosaukums (tukšs: bez laikapstākļiem)",
 "No connection": "Nav savienojuma",
-"City not found": "Pilsēta nav atrasta"
+"City not found": "Pilsēta nav atrasta",
+"Recently watched on a button": "Nesenie uz pogas",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Sadaļā Iestatījumi → Pults pogas poga tagad var atvērt nesen skatītos kanālus."
 }

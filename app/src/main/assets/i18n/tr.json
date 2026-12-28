@@ -1759,5 +1759,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Ana sayfanın üstünde hava durumunu gösterir. Yalnızca şehrin konumu gönderilir. Hava verisi: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Şehir adı (boş: hava durumu yok)",
 "No connection": "Bağlantı yok",
-"City not found": "Şehir bulunamadı"
+"City not found": "Şehir bulunamadı",
+"Recently watched on a button": "Son izlenenler bir tuşta",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Ayarlar → Kumanda tuşları'ndan bir tuşa artık son izlediğiniz kanalları açtırabilirsiniz."
 }

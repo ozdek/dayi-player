@@ -1668,5 +1668,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Prikazuje vrijeme na vrhu početne stranice. Šalje se samo položaj grada. Podaci o vremenu: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Naziv grada (prazno: bez vremena)",
 "No connection": "Nema veze",
-"City not found": "Grad nije pronađen"
+"City not found": "Grad nije pronađen",
+"Recently watched on a button": "Nedavno na tipki",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "U Postavke → Tipke daljinskog tipka sada može otvoriti nedavno gledane kanale."
 }

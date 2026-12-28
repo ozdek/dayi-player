@@ -1665,5 +1665,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Visar vädret överst på startsidan. Endast stadens position skickas. Väderdata från Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Stadens namn (tomt: inget väder)",
 "No connection": "Ingen anslutning",
-"City not found": "Staden hittades inte"
+"City not found": "Staden hittades inte",
+"Recently watched on a button": "Senaste på en knapp",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Under Inställningar → Fjärrkontrollens knappar kan en knapp nu öppna kanalerna du nyligen tittat på."
 }

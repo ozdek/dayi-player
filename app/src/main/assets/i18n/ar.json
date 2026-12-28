@@ -1676,5 +1676,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "يعرض الطقس أعلى الصفحة الرئيسية. يُرسل موقع المدينة فقط. بيانات الطقس من Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "اسم المدينة (فارغ: بلا طقس)",
 "No connection": "لا يوجد اتصال",
-"City not found": "لم يتم العثور على المدينة"
+"City not found": "لم يتم العثور على المدينة",
+"Recently watched on a button": "آخر ما شاهدت على زر",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "في الإعدادات ← أزرار جهاز التحكم، يمكن لأي زر الآن فتح القنوات التي شاهدتها مؤخرًا."
 }

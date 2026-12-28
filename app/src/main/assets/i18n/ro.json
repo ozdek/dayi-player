@@ -1663,5 +1663,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Arată vremea în partea de sus a paginii principale. Se trimite doar poziția orașului. Date meteo: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Numele orașului (gol: fără vreme)",
 "No connection": "Fără conexiune",
-"City not found": "Orașul nu a fost găsit"
+"City not found": "Orașul nu a fost găsit",
+"Recently watched on a button": "Recente pe un buton",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "În Setări → Butoanele telecomenzii, un buton poate deschide acum canalele urmărite recent."
 }

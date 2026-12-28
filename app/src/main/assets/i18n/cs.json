@@ -1668,5 +1668,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Zobrazuje počasí nahoře na domovské stránce. Odesílá se jen poloha města. Data o počasí: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Název města (prázdné: bez počasí)",
 "No connection": "Žádné připojení",
-"City not found": "Město nenalezeno"
+"City not found": "Město nenalezeno",
+"Recently watched on a button": "Nedávné na tlačítku",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "V Nastavení → Tlačítka ovladače může tlačítko nyní otevřít nedávno sledované kanály."
 }

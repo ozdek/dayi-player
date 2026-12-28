@@ -1668,5 +1668,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Näyttää sään aloitussivun yläosassa. Vain kaupungin sijainti lähetetään. Säätiedot: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Kaupungin nimi (tyhjä: ei säätä)",
 "No connection": "Ei yhteyttä",
-"City not found": "Kaupunkia ei löytynyt"
+"City not found": "Kaupunkia ei löytynyt",
+"Recently watched on a button": "Viimeisimmät painikkeeseen",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Kohdassa Asetukset → Kaukosäätimen painikkeet painike voi nyt avata viimeksi katsotut kanavat."
 }

@@ -1676,5 +1676,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Pokazuje pogodę u góry strony głównej. Wysyłane jest tylko położenie miasta. Dane pogodowe: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Nazwa miasta (puste: bez pogody)",
 "No connection": "Brak połączenia",
-"City not found": "Nie znaleziono miasta"
+"City not found": "Nie znaleziono miasta",
+"Recently watched on a button": "Ostatnie pod przyciskiem",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "W Ustawienia → Przyciski pilota przycisk może teraz otwierać ostatnio oglądane kanały."
 }

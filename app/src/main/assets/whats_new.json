@@ -1,4 +1,7 @@
 {
+  "0.9.85.1": [
+    {"title": "Recently watched on a button", "text": "In Settings → Remote buttons, a button can now open your recently watched channels."}
+  ],
   "0.9.84": [
     {"title": "Updates on Android 7.0", "text": "Checking for updates works again on older devices."}
   ],

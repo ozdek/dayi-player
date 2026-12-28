@@ -1669,5 +1669,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Toont het weer boven aan de startpagina. Alleen de positie van de plaats wordt verzonden. Weergegevens van Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Plaatsnaam (leeg: geen weer)",
 "No connection": "Geen verbinding",
-"City not found": "Plaats niet gevonden"
+"City not found": "Plaats niet gevonden",
+"Recently watched on a button": "Recent bekeken op een knop",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Bij Instellingen → Knoppen van de afstandsbediening kan een knop nu je recent bekeken zenders openen."
 }

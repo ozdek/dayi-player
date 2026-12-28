@@ -218,6 +218,18 @@ fun PlayerScreen() {
     fun showGuide() { app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) }
     fun openGuide() { if (settings.guideScreen) showGuide() else openPanel(categories = false) }
 
+    // The channel list on what was watched last, as picking "Recent" in the groups does.
+    fun openRecent() {
+        browsing = null
+        vm.selectCategory(app.dayiplayer.data.Category.Recent)
+        val ch = current
+        if (ch == null) { panelIndex = 0; vm.open(Overlay.Panel(categoriesFocused = false)); return }
+        graph.appScope.launch {
+            panelIndex = vm.positionOf(app.dayiplayer.data.Category.Recent, ch)
+            vm.open(Overlay.Panel(categoriesFocused = false))
+        }
+    }
+
     // The player options: the cards in the options row, and the actions remote buttons can be given (Settings → Remote buttons).
     // Reddit (AXO831): the channels watched before the previous one, as cards after it (shown and hidden with it).
     val earlier by androidx.compose.runtime.produceState(emptyList<app.dayiplayer.data.db.ChannelEntity>(), current?.id, menuOpen) {
@@ -390,6 +402,7 @@ fun PlayerScreen() {
                 programmeDetails = app.dayiplayer.ui.guide.FocusBlock(now?.startMs ?: 0L, now?.stopMs ?: 0L, now)
             }
             RemoteButtons.GROUPS -> openPanel(categories = true)
+            RemoteButtons.RECENT -> openRecent()
             RemoteButtons.EXIT -> (context as? Activity)?.finish()
             RemoteButtons.LIBRARY -> if (!kidsProfile) { vm.close(); nav.push(Screen.Library) } // a viewer's email: no key went there
             RemoteButtons.CHANNEL_UP -> vm.zap(forward = true)

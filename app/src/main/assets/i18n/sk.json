@@ -1669,5 +1669,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Zobrazuje počasie hore na domovskej stránke. Odosiela sa len poloha mesta. Údaje o počasí: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Názov mesta (prázdne: bez počasia)",
 "No connection": "Žiadne pripojenie",
-"City not found": "Mesto sa nenašlo"
+"City not found": "Mesto sa nenašlo",
+"Recently watched on a button": "Nedávne na tlačidle",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "V Nastavenia → Tlačidlá ovládača môže tlačidlo teraz otvoriť nedávno sledované kanály."
 }

@@ -1669,5 +1669,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "מציג את מזג האוויר בראש דף הבית. רק מיקום העיר נשלח. נתוני מזג אוויר: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "שם העיר (ריק: בלי מזג אוויר)",
 "No connection": "אין חיבור",
-"City not found": "העיר לא נמצאה"
+"City not found": "העיר לא נמצאה",
+"Recently watched on a button": "נצפו לאחרונה בלחצן",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "בהגדרות → לחצני השלט, לחצן יכול עכשיו לפתוח את הערוצים שנצפו לאחרונה."
 }

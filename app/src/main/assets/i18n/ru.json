@@ -1676,5 +1676,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Показывает погоду вверху главной страницы. Передаётся только положение города. Данные о погоде: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Название города (пусто: без погоды)",
 "No connection": "Нет соединения",
-"City not found": "Город не найден"
+"City not found": "Город не найден",
+"Recently watched on a button": "Недавние на кнопке",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "В «Настройки → Кнопки пульта» кнопка теперь может открывать недавно просмотренные каналы."
 }

@@ -1668,5 +1668,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "முகப்புப் பக்கத்தின் மேலே வானிலையைக் காட்டும். நகரத்தின் இருப்பிடம் மட்டுமே அனுப்பப்படும். வானிலைத் தரவு: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "நகரத்தின் பெயர் (காலி: வானிலை இல்லை)",
 "No connection": "இணைப்பு இல்லை",
-"City not found": "நகரம் கிடைக்கவில்லை"
+"City not found": "நகரம் கிடைக்கவில்லை",
+"Recently watched on a button": "பொத்தானில் சமீபத்தியவை",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "அமைப்புகள் → ரிமோட் பொத்தான்களில், இப்போது ஒரு பொத்தான் நீங்கள் சமீபத்தில் பார்த்த சேனல்களைத் திறக்கலாம்."
 }

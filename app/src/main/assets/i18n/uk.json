@@ -1669,5 +1669,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Показує погоду вгорі головної сторінки. Надсилається лише розташування міста. Дані про погоду: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Назва міста (порожньо: без погоди)",
 "No connection": "Немає з’єднання",
-"City not found": "Місто не знайдено"
+"City not found": "Місто не знайдено",
+"Recently watched on a button": "Нещодавні на кнопці",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "У «Налаштування → Кнопки пульта» кнопка тепер може відкривати нещодавно переглянуті канали."
 }

@@ -1668,5 +1668,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "ਹੋਮ ਪੰਨੇ ਦੇ ਉੱਪਰ ਮੌਸਮ ਦਿਖਾਉਂਦਾ ਹੈ। ਸਿਰਫ਼ ਸ਼ਹਿਰ ਦੀ ਸਥਿਤੀ ਭੇਜੀ ਜਾਂਦੀ ਹੈ। ਮੌਸਮ ਡੇਟਾ: Open-Meteo.com (CC BY 4.0)।",
 "City name (empty: no weather)": "ਸ਼ਹਿਰ ਦਾ ਨਾਂ (ਖਾਲੀ: ਮੌਸਮ ਨਹੀਂ)",
 "No connection": "ਕੋਈ ਕਨੈਕਸ਼ਨ ਨਹੀਂ",
-"City not found": "ਸ਼ਹਿਰ ਨਹੀਂ ਮਿਲਿਆ"
+"City not found": "ਸ਼ਹਿਰ ਨਹੀਂ ਮਿਲਿਆ",
+"Recently watched on a button": "ਬਟਨ 'ਤੇ ਹਾਲੀਆ",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "ਸੈਟਿੰਗਾਂ → ਰਿਮੋਟ ਬਟਨ ਵਿੱਚ ਹੁਣ ਕੋਈ ਬਟਨ ਤੁਹਾਡੇ ਹਾਲ ਵਿੱਚ ਦੇਖੇ ਚੈਨਲ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ।"
 }

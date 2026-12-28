@@ -1664,5 +1664,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Viser været øverst på startsiden. Bare byens posisjon sendes. Værdata fra Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Bynavn (tomt: ikke noe vær)",
 "No connection": "Ingen tilkobling",
-"City not found": "Fant ikke byen"
+"City not found": "Fant ikke byen",
+"Recently watched on a button": "Nylig sett på en knapp",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Under Innstillinger → Fjernkontrollknapper kan en knapp nå åpne kanalene du nylig har sett."
 }

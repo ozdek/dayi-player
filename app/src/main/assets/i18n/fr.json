@@ -1671,5 +1671,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Affiche la météo en haut de l’accueil. Seule la position de la ville est envoyée. Données météo : Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Nom de la ville (vide : pas de météo)",
 "No connection": "Pas de connexion",
-"City not found": "Ville introuvable"
+"City not found": "Ville introuvable",
+"Recently watched on a button": "Récents sur une touche",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Dans Réglages → Boutons de la télécommande, une touche peut désormais ouvrir vos chaînes récemment regardées."
 }

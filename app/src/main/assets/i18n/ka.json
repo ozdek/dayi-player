@@ -1669,5 +1669,7 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "აჩვენებს ამინდს მთავარი გვერდის ზედა ნაწილში. იგზავნება მხოლოდ ქალაქის მდებარეობა. ამინდის მონაცემები: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "ქალაქის სახელი (ცარიელი: ამინდის გარეშე)",
 "No connection": "კავშირი არ არის",
-"City not found": "ქალაქი ვერ მოიძებნა"
+"City not found": "ქალაქი ვერ მოიძებნა",
+"Recently watched on a button": "ბოლოს ნანახი ღილაკზე",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "პარამეტრები → პულტის ღილაკებში ღილაკს ახლა შეუძლია ბოლოს ნანახი არხების გახსნა."
 }
