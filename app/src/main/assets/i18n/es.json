@@ -1127,7 +1127,6 @@
 "Time shown in the guide": "Tiempo mostrado en la guía",
 "Two pictures side by side": "Dos imágenes una al lado de la otra",
 "Show video and sound details": "Mostrar detalles de imagen y sonido",
-"The resolution, frame rate and sound format beside the channel's name.": "La resolución, los fotogramas por segundo y el formato de sonido junto al nombre del canal.",
 "Episode %d": "Episodio %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Cambia el televisor a la frecuencia de cada canal (50 Hz para 25 o 50 fps, 60 Hz para 30 o 60 fps), lo que elimina los tirones; la pantalla puede parpadear al cambiar.",
 "Solid black info bar": "Barra de información negra opaca",
@@ -1741,5 +1740,19 @@
 "Playlists on or off": "Listas activadas o no",
 "Settings → Playlists can hide a playlist without deleting it.": "Ajustes → Listas permite ocultar una lista sin borrarla.",
 "Turn the banner yourself": "Pase el banner a su ritmo",
-"Swipe the big banner, or use the arrows of the remote.": "Deslice el banner grande o use las flechas del mando."
+"Swipe the big banner, or use the arrows of the remote.": "Deslice el banner grande o use las flechas del mando.",
+"Channel numbers are turned off in Settings.": "Los números de canal están desactivados en Ajustes.",
+"Left edge": "Borde izquierdo",
+"Line %d": "Línea %d",
+"Middle": "Centro",
+"Move earlier": "Mover antes",
+"Move later": "Mover después",
+"OK on an item sets its line, side and order, or turns it off.": "OK en un elemento elige su línea, lado y orden, o lo desactiva.",
+"Right edge": "Borde derecho",
+"Shows when the network speed is turned on in Settings.": "Aparece cuando la velocidad de red está activada en Ajustes.",
+"Side": "Lado",
+"Three lines": "Tres líneas",
+"Two lines": "Dos líneas",
+"Where": "Dónde",
+"The resolution, frame rate, codecs and sound format in the info bar.": "La resolución, los fotogramas, los códecs y el formato de sonido en la barra de información."
 }

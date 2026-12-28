@@ -10,25 +10,23 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.AppGraph
-import app.dayiplayer.data.DetailsPlace
+import app.dayiplayer.data.InfoBarAlign
 import app.dayiplayer.data.InfoBarDetail
-import app.dayiplayer.data.InfoBarLine
+import app.dayiplayer.data.InfoBarElement
+import app.dayiplayer.data.InfoBarPlace
 import app.dayiplayer.data.InfoBarPrefs
-import app.dayiplayer.data.NumberPlace
-import app.dayiplayer.data.ProgressPlace
-import app.dayiplayer.data.SidePlace
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
@@ -40,6 +38,7 @@ import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -73,14 +72,34 @@ class InfoBarLayoutTest {
         rule.waitForIdle()
     }
 
-    private fun press(tag: String, scroll: Boolean = false) {
+    private fun rowTagOf(element: InfoBarElement) = "infobar_${element.name.lowercase()}"
+
+    private fun tap(tag: String) {
         val node = rule.onNodeWithTag(tag)
-        if (scroll) node.performScrollTo()
-        val before = prefs
+        // The ready layouts and the rows are in the scrolling list; the dialog's choices are not.
+        runCatching { node.performScrollTo() }
         node.performSemanticsAction(SemanticsActions.OnClick)
-        // The settings are written off the main thread.
-        rule.waitUntil(5_000) { prefs != before }
         rule.waitForIdle()
+    }
+
+    /** A tap that changes a setting: they are written off the main thread. */
+    private fun press(tag: String) {
+        val before = runBlocking { graph.settings.settings.first() }
+        tap(tag)
+        rule.waitUntil(5_000) { runBlocking { graph.settings.settings.first() } != before }
+        rule.waitForIdle()
+    }
+
+    private fun place(element: InfoBarElement) = prefs.item(element).place
+
+    /** OK on the control that has the remote's focus. */
+    private fun key(key: Key) {
+        rule.onNode(isFocused()).performKeyInput { pressKey(key) }
+        rule.waitForIdle()
+    }
+
+    private fun focused(tag: String) {
+        rule.waitUntil(5_000) { runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isSuccess }
     }
 
     private fun picture(name: String) {
@@ -93,37 +112,108 @@ class InfoBarLayoutTest {
 
     @Test
     fun theLayoutSurvivesBeingStored() {
-        val changed = InfoBarPrefs(showSource = true, order = listOf(InfoBarLine.NOW, InfoBarLine.NAME), logo = SidePlace.OFF, progress = ProgressPlace.TOP, detailOrder = listOf(InfoBarDetail.AUDIO, InfoBarDetail.VIDEO))
-        assertEquals(changed, InfoBarPrefs.decode(changed.encodeLayout(), true))
+        val changed = InfoBarPrefs(showSource = true, items = InfoBarPrefs.TWO_LINES)
+            .moved(InfoBarElement.NEXT, InfoBarPlace.LINE3).aligned(InfoBarElement.NEXT, InfoBarAlign.MIDDLE)
+        assertEquals(changed.layout(), InfoBarPrefs.decode(changed.encodeLayout(), true).layout())
         assertEquals(InfoBarPrefs(), InfoBarPrefs.decode(null, false))
-        assertEquals(listOf(InfoBarLine.NOW, InfoBarLine.NAME, InfoBarLine.SOURCE, InfoBarLine.DETAILS, InfoBarLine.NEXT), changed.lines())
-        assertEquals(listOf(InfoBarDetail.AUDIO, InfoBarDetail.VIDEO, InfoBarDetail.RESOLUTION, InfoBarDetail.FPS), changed.details())
+        assertEquals(InfoBarElement.entries.size, changed.layout().map { it.element }.toSet().size)
+        // Ready layouts put every element somewhere.
+        listOf(InfoBarPrefs.DEFAULT, InfoBarPrefs.TWO_LINES, InfoBarPrefs.THREE_LINES).forEach { layout ->
+            assertEquals(InfoBarElement.entries.size, layout.map { it.element }.toSet().size)
+            layout.forEach { assertTrue("${it.element} ${it.place}", it.place in it.element.places) }
+        }
     }
 
     @Test
-    fun thePlacesAreChangedAndPutBackOnTv() {
+    fun theOrderStoredByTheLastReleaseIsKept() {
+        // What 0.9.85.1 wrote: the programme first, the logo on the right, no clock, the details on a line of their own.
+        val old = InfoBarPrefs.decode("order=NOW,NAME,SOURCE,DETAILS,NEXT;logo=RIGHT;clock=OFF;number=AFTER;live=NAME;details=LINE;progress=TOP;detailOrder=AUDIO,VIDEO,RESOLUTION,FPS", true)
+        fun at(element: InfoBarElement) = old.item(element).place
+        assertEquals(InfoBarPlace.LINE1, at(InfoBarElement.NOW))
+        assertEquals(InfoBarPlace.LINE2, at(InfoBarElement.NAME))
+        assertEquals(InfoBarPlace.RIGHT_EDGE, at(InfoBarElement.LOGO))
+        assertEquals(InfoBarPlace.OFF, at(InfoBarElement.CLOCK))
+        assertEquals(InfoBarPlace.TOP, at(InfoBarElement.PROGRESS))
+        assertEquals(listOf(InfoBarDetail.AUDIO, InfoBarDetail.VIDEO, InfoBarDetail.RESOLUTION, InfoBarDetail.FPS), old.details())
+        val line = old.layout().filter { it.place == InfoBarPlace.LINE2 }.map { it.element }
+        assertTrue(line.toString(), line.indexOf(InfoBarElement.NAME) < line.indexOf(InfoBarElement.NUMBER))
+    }
+
+    @Test
+    fun everyElementIsPlacedWithTheRemoteOnTv() {
         show(FormFactor.TV)
         picture("infobar-tv-default")
-        press("infobar_logo")
-        press("infobar_number")
-        press("infobar_details", scroll = true)
-        press("infobar_progress", scroll = true)
-        assertEquals(SidePlace.RIGHT, prefs.logo)
-        assertEquals(NumberPlace.AFTER, prefs.number)
-        assertEquals(DetailsPlace.LINE, prefs.details)
-        assertEquals(ProgressPlace.TOP, prefs.progress)
+        // The logo has the focus: OK opens it, "Where" asks for its place.
+        focused("infobar_logo")
+        key(Key.DirectionCenter)
+        key(Key.DirectionDown)
+        focused("infobar_where")
+        key(Key.DirectionCenter)
+        rule.onNodeWithTag("choice_Left edge").assertIsFocused()
+        picture("infobar-tv-where")
+        // Right edge is after the six lines.
+        repeat(7) { key(Key.DirectionDown) }
+        key(Key.DirectionCenter)
+        rule.waitUntil(5_000) { place(InfoBarElement.LOGO) == InfoBarPlace.RIGHT_EDGE }
+        focused("infobar_where")
+        // The next programme goes beside the programme's name, at the right end of its line.
+        tap("infobar_next")
+        tap("infobar_where")
+        press("choice_Line 3")
+        focused("infobar_where")
+        press("infobar_side")
+        focused("infobar_side")
+        press("infobar_side")
+        focused("infobar_side")
+        assertEquals(InfoBarPlace.LINE3, place(InfoBarElement.NEXT))
+        assertEquals(InfoBarAlign.RIGHT, prefs.item(InfoBarElement.NEXT).align)
         picture("infobar-tv-changed")
-        // Pick up the resolution, send it to the end, put it down.
-        val first = rule.onNode(hasTestTag("reorder_0") and hasAnyAncestor(hasTestTag("infobar_detail_order")))
-        first.performScrollTo()
-        first.requestFocus()
-        first.performKeyInput { pressKey(Key.DirectionCenter) }
-        first.performKeyInput { pressKey(Key.DirectionRight) }
-        rule.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionCenter) }
-        rule.waitUntil(5_000) { prefs.detailOrder.lastOrNull() == InfoBarDetail.RESOLUTION }
-        picture("infobar-tv-details")
+        // Its order in the line: the resolution moves past the frame rate.
+        tap("infobar_resolution")
+        press("infobar_later")
+        focused("infobar_later")
+        assertEquals(listOf(InfoBarDetail.FPS, InfoBarDetail.RESOLUTION, InfoBarDetail.VIDEO, InfoBarDetail.AUDIO), prefs.details())
+        // One detail alone can be turned off.
+        tap("infobar_fps")
+        tap("infobar_where")
+        press("choice_Off")
+        assertEquals(listOf(InfoBarDetail.RESOLUTION, InfoBarDetail.VIDEO, InfoBarDetail.AUDIO), prefs.details())
         press("infobar_reset")
         assertEquals(InfoBarPrefs(), prefs)
+        press("infobar_two_lines")
+        assertEquals(InfoBarPrefs.TWO_LINES, prefs.layout())
+        picture("infobar-tv-two-lines")
+        press("infobar_three_lines")
+        assertEquals(InfoBarPrefs.THREE_LINES, prefs.layout())
+        picture("infobar-tv-three-lines")
+    }
+
+    @Test
+    fun theSourceNamesCanShareALineWithTheDetails() {
+        show(FormFactor.TV)
+        // Off by their setting: placing one turns it on, and leaves the other off.
+        tap("infobar_playlist")
+        tap("infobar_where")
+        press("choice_Line 2")
+        assertEquals(true, prefs.showSource)
+        assertEquals(InfoBarPlace.LINE2, place(InfoBarElement.PLAYLIST))
+        assertEquals(InfoBarPlace.OFF, place(InfoBarElement.GROUP))
+        tap("infobar_group")
+        tap("infobar_where")
+        press("choice_Line 2")
+        // In front of the video and sound details, the playlist first.
+        fun line() = prefs.layout().filter { it.place == InfoBarPlace.LINE2 }.map { it.element }
+        fun before(element: InfoBarElement, other: InfoBarElement) {
+            tap(rowTagOf(element))
+            repeat(12) { if (line().indexOf(element) > line().indexOf(other)) press("infobar_earlier") }
+            tap(rowTagOf(element))
+        }
+        tap("infobar_group")
+        before(InfoBarElement.PLAYLIST, InfoBarElement.RESOLUTION)
+        before(InfoBarElement.GROUP, InfoBarElement.RESOLUTION)
+        assertTrue(line().toString(), line().indexOf(InfoBarElement.PLAYLIST) < line().indexOf(InfoBarElement.GROUP))
+        assertTrue(line().toString(), line().indexOf(InfoBarElement.GROUP) < line().indexOf(InfoBarElement.RESOLUTION))
+        picture("infobar-tv-source")
     }
 
     @Test
@@ -132,15 +222,23 @@ class InfoBarLayoutTest {
         show(FormFactor.PHONE)
         picture("infobar-phone")
         // An upright phone shows the video and sound details too.
-        rule.onNodeWithTag("stream_badges", useUnmergedTree = true).assertExists()
-        press("infobar_logo", scroll = true)
-        assertEquals(SidePlace.RIGHT, prefs.logo)
+        rule.onNodeWithTag("detail_audio", useUnmergedTree = true).assertExists()
+        press("infobar_two_lines")
+        picture("infobar-phone-two-lines")
+        press("infobar_three_lines")
+        picture("infobar-phone-three-lines")
+        tap("infobar_logo")
+        tap("infobar_where")
+        press("choice_Off")
+        assertEquals(InfoBarPlace.OFF, place(InfoBarElement.LOGO))
+        assertTrue(rule.onAllNodesWithTag("infobar_places").fetchSemanticsNodes().isEmpty())
     }
 
     @Test
     @Config(qualifiers = "w800dp-h1100dp-port-xhdpi")
     fun aTabletHasTheSameScreen() {
         show(FormFactor.PHONE)
-        picture("infobar-tablet")
+        press("infobar_two_lines")
+        picture("infobar-tablet-two-lines")
     }
 }

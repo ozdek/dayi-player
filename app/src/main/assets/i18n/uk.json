@@ -1120,7 +1120,6 @@
 "Time shown in the guide": "Час, показаний у телегіді",
 "Two pictures side by side": "Дві картинки поруч",
 "Show video and sound details": "Показувати дані зображення і звуку",
-"The resolution, frame rate and sound format beside the channel's name.": "Роздільність, частота кадрів і формат звуку поруч із назвою каналу.",
 "Episode %d": "Серія %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Перемикає телевізор на частоту кадрів кожного каналу (50 Гц для 25 або 50 кадр/с, 60 Гц для 30 або 60 кадр/с), що прибирає ривки; під час перемикання екран може блимнути.",
 "Solid black info bar": "Суцільна чорна інфопанель",
@@ -1734,5 +1733,19 @@
 "Playlists on or off": "Увімкнення та вимкнення плейлистів",
 "Settings → Playlists can hide a playlist without deleting it.": "Налаштування → Плейлисти дає змогу сховати плейлист, не видаляючи його.",
 "Turn the banner yourself": "Гортайте банер самі",
-"Swipe the big banner, or use the arrows of the remote.": "Проведіть по великому банеру або скористайтеся стрілками пульта."
+"Swipe the big banner, or use the arrows of the remote.": "Проведіть по великому банеру або скористайтеся стрілками пульта.",
+"Channel numbers are turned off in Settings.": "Номери каналів вимкнено в налаштуваннях.",
+"Left edge": "Лівий край",
+"Line %d": "Рядок %d",
+"Middle": "Посередині",
+"Move earlier": "Перемістити раніше",
+"Move later": "Перемістити пізніше",
+"OK on an item sets its line, side and order, or turns it off.": "OK на елементі задає його рядок, бік і порядок або вимикає його.",
+"Right edge": "Правий край",
+"Shows when the network speed is turned on in Settings.": "Показується, коли швидкість мережі увімкнено в налаштуваннях.",
+"Side": "Бік",
+"Three lines": "Три рядки",
+"Two lines": "Два рядки",
+"Where": "Де",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Роздільність, частота кадрів, кодеки та формат звуку на інформаційній панелі."
 }

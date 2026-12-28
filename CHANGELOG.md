@@ -11,6 +11,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Back on the home page opens the side menu**, as Left does. Press Back once more to leave the page. TV, phones and tablets.
 
 ### Added
+- **Put anything anywhere in the info bar.** Settings → Info bar and clock → "Info bar layout" now places every item on its own: logo, playlist, group, channel number and name, "Live", resolution, frame rate, video and audio codec, languages, network speed, programme, next programme, clock, time left and progress bar. Pick its line, its side (left, middle or right) and its order, or turn it off. "Two lines" and "Three lines" make a shorter bar in one press, and an order you had set before is kept. TV, phones and tablets.
 - **What your M3U link was added as.** When you add one, a short notice says whether it became an Xtream playlist or stayed M3U, and why. TV, phones and tablets.
 
 ## 0.9.85.1 — 2026-12-28

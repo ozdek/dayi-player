@@ -129,7 +129,7 @@ fun OptionsPanel(
     /** "Loop lists": Right on the last tile goes to the first, Left on the first to the last (Reddit). */
     wrap: Boolean = false,
     /** "Show playlist and group name" (Settings): the line over the channel (Reddit). */
-    source: String? = null,
+    source: SourceNames? = null,
     state: LiveState = LiveState(),
     layout: app.dayiplayer.data.InfoBarPrefs = app.dayiplayer.data.InfoBarPrefs(),
 ) {
@@ -144,10 +144,12 @@ fun OptionsPanel(
     ) {
         Column(Modifier.fillMaxWidth().padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // The line stays here even when the info bar has it off: it is what rewinds.
-            val top = layout.progress == app.dayiplayer.data.ProgressPlace.TOP
+            val progress = layout.item(app.dayiplayer.data.InfoBarElement.PROGRESS).place
+            val top = progress == app.dayiplayer.data.InfoBarPlace.TOP
+            val between = channel != null && progress.isLine
             if (top) line()
-            channel?.let { ChannelInfo(it, info, playback, showNumber, now, source = source, catchup = catchup, number = number, pixels = pixels, speed = speed, state = state, layout = layout) }
-            if (!top) line()
+            channel?.let { InfoBarGrid(it, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, progress = line.takeIf { between }) }
+            if (!top && !between) line()
             OptionTiles(options, focusTag, onUse, wrap)
         }
     }

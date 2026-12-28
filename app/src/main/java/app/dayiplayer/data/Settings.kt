@@ -742,7 +742,7 @@ data class AppSettings(
     val clockOnVod: Boolean = false,
     val clockTextColor: ClockTextColor = ClockTextColor.DEFAULT,
     val clockBackground: ClockBackground = ClockBackground.DEFAULT,
-    /** The resolution, frame rate and sound format beside the channel's name in the info bar (upstream, Reddit Fickle_Orange_1787). */
+    /** The resolution, frame rate and sound format in the info bar (upstream, Reddit Fickle_Orange_1787). */
     val showStreamBadges: Boolean = true,
     /** The info bar on solid black instead of a fade over the picture (Reddit, Academic-Chance4660). */
     val solidInfoBar: Boolean = false,

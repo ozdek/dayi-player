@@ -1127,7 +1127,6 @@
 "Time shown in the guide": "Angezeigte Zeit im Programm",
 "Two pictures side by side": "Zwei Bilder nebeneinander",
 "Show video and sound details": "Bild- und Tondetails anzeigen",
-"The resolution, frame rate and sound format beside the channel's name.": "Auflösung, Bildrate und Tonformat neben dem Sendernamen.",
 "Episode %d": "Folge %d",
 "Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches.": "Schaltet den Fernseher auf die Bildrate jedes Senders um (50 Hz bei 25 oder 50 fps, 60 Hz bei 30 oder 60 fps) und beseitigt so Ruckeln; das Bild kann beim Umschalten kurz flackern.",
 "Solid black info bar": "Infoleiste ganz schwarz",
@@ -1741,5 +1740,19 @@
 "Playlists on or off": "Playlists ein- oder ausschalten",
 "Settings → Playlists can hide a playlist without deleting it.": "Einstellungen → Playlists kann eine Playlist ausblenden, ohne sie zu löschen.",
 "Turn the banner yourself": "Banner selbst weiterblättern",
-"Swipe the big banner, or use the arrows of the remote.": "Wischen Sie über das große Banner oder nutzen Sie die Pfeiltasten der Fernbedienung."
+"Swipe the big banner, or use the arrows of the remote.": "Wischen Sie über das große Banner oder nutzen Sie die Pfeiltasten der Fernbedienung.",
+"Channel numbers are turned off in Settings.": "Kanalnummern sind in den Einstellungen ausgeschaltet.",
+"Left edge": "Linker Rand",
+"Line %d": "Zeile %d",
+"Middle": "Mitte",
+"Move earlier": "Nach vorn",
+"Move later": "Nach hinten",
+"OK on an item sets its line, side and order, or turns it off.": "OK auf einem Element legt Zeile, Seite und Reihenfolge fest oder blendet es aus.",
+"Right edge": "Rechter Rand",
+"Shows when the network speed is turned on in Settings.": "Erscheint, wenn die Netzwerkgeschwindigkeit in den Einstellungen eingeschaltet ist.",
+"Side": "Seite",
+"Three lines": "Drei Zeilen",
+"Two lines": "Zwei Zeilen",
+"Where": "Wo",
+"The resolution, frame rate, codecs and sound format in the info bar.": "Auflösung, Bildrate, Codecs und Tonformat in der Infoleiste."
 }
