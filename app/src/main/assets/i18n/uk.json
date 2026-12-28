@@ -1708,5 +1708,7 @@
 "Video and sound details": "Відомості про відео та звук",
 "\"Live\" label": "Позначка «Наживо»",
 "Back to the default order": "Повернути типовий порядок",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK бере пункт; Вгору/Вниз переміщує його; Вліво/Вправо надсилає на початок або в кінець; ще раз OK ставить."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK бере пункт; Вгору/Вниз переміщує його; Вліво/Вправо надсилає на початок або в кінець; ще раз OK ставить.",
+"Recently watched on a button": "Нещодавні на кнопці",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "У «Налаштування → Кнопки пульта» кнопка тепер може відкривати нещодавно переглянуті канали."
 }

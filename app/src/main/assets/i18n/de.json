@@ -1715,5 +1715,7 @@
 "Video and sound details": "Bild- und Tondetails",
 "\"Live\" label": "„Live“-Kennzeichen",
 "Back to the default order": "Zur Standardreihenfolge zurück",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK nimmt einen Eintrag; Auf/Ab verschiebt ihn; Links/Rechts schickt ihn an den Anfang oder das Ende; OK legt ihn wieder ab."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK nimmt einen Eintrag; Auf/Ab verschiebt ihn; Links/Rechts schickt ihn an den Anfang oder das Ende; OK legt ihn wieder ab.",
+"Recently watched on a button": "Zuletzt gesehen per Taste",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Unter Einstellungen → Fernbedienungstasten kann eine Taste jetzt die zuletzt gesehenen Sender öffnen."
 }

@@ -1715,5 +1715,7 @@
 "Video and sound details": "تفاصيل الفيديو والصوت",
 "\"Live\" label": "تسمية «مباشر»",
 "Back to the default order": "العودة إلى الترتيب الافتراضي",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "يختار OK عنصرًا، ويحركه أعلى/أسفل، ويرسله يمين/يسار إلى البداية أو النهاية، وOK مرة أخرى يضعه."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "يختار OK عنصرًا، ويحركه أعلى/أسفل، ويرسله يمين/يسار إلى البداية أو النهاية، وOK مرة أخرى يضعه.",
+"Recently watched on a button": "آخر ما شاهدت على زر",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "في الإعدادات ← أزرار جهاز التحكم، يمكن لأي زر الآن فتح القنوات التي شاهدتها مؤخرًا."
 }

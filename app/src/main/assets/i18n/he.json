@@ -1708,5 +1708,7 @@
 "Video and sound details": "פרטי וידאו ושמע",
 "\"Live\" label": "תווית „שידור חי”",
 "Back to the default order": "חזרה לסדר ברירת המחדל",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK מרים פריט; למעלה/למטה מזיז אותו; שמאלה/ימינה שולח אותו להתחלה או לסוף; OK שוב מניח אותו."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK מרים פריט; למעלה/למטה מזיז אותו; שמאלה/ימינה שולח אותו להתחלה או לסוף; OK שוב מניח אותו.",
+"Recently watched on a button": "נצפו לאחרונה בלחצן",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "בהגדרות → לחצני השלט, לחצן יכול עכשיו לפתוח את הערוצים שנצפו לאחרונה."
 }

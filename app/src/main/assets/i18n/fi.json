@@ -1707,5 +1707,7 @@
 "Video and sound details": "Kuvan ja äänen tiedot",
 "\"Live\" label": "”Suora”-merkintä",
 "Back to the default order": "Palauta oletusjärjestys",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK poimii kohteen; Ylös/Alas siirtää sitä; Vasen/Oikea vie sen alkuun tai loppuun; OK uudelleen laskee sen."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK poimii kohteen; Ylös/Alas siirtää sitä; Vasen/Oikea vie sen alkuun tai loppuun; OK uudelleen laskee sen.",
+"Recently watched on a button": "Viimeisimmät painikkeeseen",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Kohdassa Asetukset → Kaukosäätimen painikkeet painike voi nyt avata viimeksi katsotut kanavat."
 }

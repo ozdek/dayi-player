@@ -1715,5 +1715,7 @@
 "Video and sound details": "Detalles de vídeo y sonido",
 "\"Live\" label": "Etiqueta «En directo»",
 "Back to the default order": "Volver al orden predeterminado",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK coge un elemento; Arriba/Abajo lo mueve; Izquierda/Derecha lo envía al principio o al final; OK de nuevo lo suelta."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK coge un elemento; Arriba/Abajo lo mueve; Izquierda/Derecha lo envía al principio o al final; OK de nuevo lo suelta.",
+"Recently watched on a button": "Recientes en un botón",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "En Ajustes → Botones del mando, un botón ahora puede abrir los canales vistos recientemente."
 }

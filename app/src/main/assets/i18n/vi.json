@@ -1708,5 +1708,7 @@
 "Video and sound details": "Thông tin hình và tiếng",
 "\"Live\" label": "Nhãn “Trực tiếp”",
 "Back to the default order": "Trở về thứ tự mặc định",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK nhấc một mục; Lên/Xuống di chuyển; Trái/Phải đưa về đầu hoặc cuối; OK lần nữa để đặt xuống."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK nhấc một mục; Lên/Xuống di chuyển; Trái/Phải đưa về đầu hoặc cuối; OK lần nữa để đặt xuống.",
+"Recently watched on a button": "Gần đây trên một nút",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Trong Cài đặt → Nút điều khiển từ xa, giờ một nút có thể mở các kênh bạn xem gần đây."
 }

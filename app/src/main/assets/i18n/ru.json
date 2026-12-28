@@ -1715,5 +1715,7 @@
 "Video and sound details": "Сведения о видео и звуке",
 "\"Live\" label": "Метка «Прямой эфир»",
 "Back to the default order": "Вернуть порядок по умолчанию",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK берёт пункт; Вверх/Вниз перемещает его; Влево/Вправо отправляет в начало или конец; снова OK ставит."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK берёт пункт; Вверх/Вниз перемещает его; Влево/Вправо отправляет в начало или конец; снова OK ставит.",
+"Recently watched on a button": "Недавние на кнопке",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "В «Настройки → Кнопки пульта» кнопка теперь может открывать недавно просмотренные каналы."
 }

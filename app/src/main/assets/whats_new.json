@@ -1,4 +1,7 @@
 {
+  "0.9.85.1": [
+    {"title": "Recently watched on a button", "text": "In Settings → Remote buttons, a button can now open your recently watched channels."}
+  ],
   "0.9.85": [
     {"title": "All groups at once", "text": "Live TV can show the groups of several playlists: press the button above the groups."},
     {"title": "A new home page", "text": "New films and series in a large banner, your account details and the weather."},

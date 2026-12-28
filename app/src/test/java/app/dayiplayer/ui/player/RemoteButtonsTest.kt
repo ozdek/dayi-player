@@ -35,4 +35,11 @@ class RemoteButtonsTest {
         val map = mapOf(KeyEvent.KEYCODE_CAPTIONS to "option_subtitle_sync")
         assertEquals(map, RemoteButtons.decode(RemoteButtons.encode(map)))
     }
+
+    @Test
+    fun recentChannelsCanBeGivenToAButton() {
+        assertEquals("Recent", RemoteButtons.label(RemoteButtons.RECENT))
+        val map = mapOf(KeyEvent.KEYCODE_PROG_GREEN to RemoteButtons.RECENT)
+        assertEquals(map, RemoteButtons.decode(RemoteButtons.encode(map)))
+    }
 }

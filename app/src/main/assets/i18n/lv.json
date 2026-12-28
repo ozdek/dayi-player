@@ -1706,5 +1706,7 @@
 "Video and sound details": "Attēla un skaņas dati",
 "\"Live\" label": "Uzraksts “Tiešraide”",
 "Back to the default order": "Atjaunot noklusējuma secību",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK paņem vienumu; Augšup/Lejup to pārvieto; Pa kreisi/Pa labi nosūta uz sākumu vai beigām; vēlreiz OK noliek."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK paņem vienumu; Augšup/Lejup to pārvieto; Pa kreisi/Pa labi nosūta uz sākumu vai beigām; vēlreiz OK noliek.",
+"Recently watched on a button": "Nesenie uz pogas",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Sadaļā Iestatījumi → Pults pogas poga tagad var atvērt nesen skatītos kanālus."
 }
