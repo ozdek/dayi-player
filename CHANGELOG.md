@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **The big poster instead of the small one.** The banners on the home page and the Movies and Series pages, and the film and series pages, no longer show a small poster inside a bigger picture. On phones, and on tablets held upright, the poster fills the top. On TVs and screens held sideways the wide picture fills it, or without one the poster stands full height on the right.
+
 ### Added
 - **What your M3U link was added as.** When you add one, a short notice says whether it became an Xtream playlist or stayed M3U, and why. TV, phones and tablets.
 

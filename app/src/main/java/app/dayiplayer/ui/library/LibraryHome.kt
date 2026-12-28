@@ -1,12 +1,13 @@
 package app.dayiplayer.ui.library
 
 import androidx.compose.material.icons.rounded.Tv
-import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.sp
 import app.dayiplayer.ui.components.HeroDots
+import app.dayiplayer.ui.components.PosterCrop
+import app.dayiplayer.ui.components.uprightArtHeight
 import app.dayiplayer.ui.components.heroKeys
 import app.dayiplayer.ui.components.pageKey
 import app.dayiplayer.ui.components.ListFocusRoom
@@ -782,10 +783,10 @@ private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, 
     val playKeys = Modifier.focusRequester(pager.play).pageKey(previousKey) { held -> if (!held || pager.at > 0) pager.previous(); true }
     val infoKeys = Modifier.pageKey(nextKey) { _ -> (pager.count > 1).also { if (it) pager.next() } }
     if (phone) {
-        // Owner, 15 Dec ("when the carousel changes the whole screen shakes"; "the poster is cut"): a card of a fixed height,
-        // titles fading into each other inside it so the rows below never move; the poster whole on the left (filling the
-        // card cut posters off), the same picture darkened behind for atmosphere.
-        Box(modifier.fillMaxWidth().height(300.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).background(Tokens.Surface).then(swipe).testTag("library_hero")) {
+        // A card of a fixed height, titles fading into each other inside it so the rows below never move. Held upright,
+        // the poster fills the card; held sideways, the wide picture does, or else the poster stands whole on the right.
+        val upright = uprightArtHeight()
+        Box(modifier.fillMaxWidth().height(upright ?: 300.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).background(Tokens.Surface).then(swipe).testTag("library_hero")) {
             Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "hero card") { item ->
                 val info = shownInfo(item, (item as? MovieEntity)?.let { filmDetails[it.playlistId to it.streamId] })
                 val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
@@ -795,24 +796,21 @@ private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, 
                 val wide = info.details.backdrop
                 val plot = info.details.plot
                 Box(Modifier.fillMaxSize()) {
-                    RemoteImage(wide ?: poster, Modifier.fillMaxSize())
-                    Box(Modifier.fillMaxSize().background(Tokens.Background.copy(alpha = 0.72f)))
-                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Tokens.Background.copy(alpha = 0.9f))))
-                    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Box(
-                                Modifier.fillMaxHeight().aspectRatio(2f / 3f).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).background(Tokens.Raised)
-                                    .border(1.dp, Tokens.Outline, androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(name.take(1), style = TextStyle(color = Tokens.TextSecondary, fontSize = 40.sp, fontWeight = FontWeight.Bold))
-                                RemoteImage(poster ?: wide, Modifier.fillMaxSize())
-                            }
-                            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom)) {
-                                Text(name, maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp))
-                                MetaLine(parts.take(2), rating)
-                                plot?.takeIf { it.isNotBlank() }?.let { Text(it, maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, lineHeight = 17.sp)) }
-                            }
+                    if (upright != null) {
+                        if (poster == null && wide == null) Text(name.take(1), Modifier.align(Alignment.Center), style = TextStyle(color = Tokens.TextSecondary, fontSize = 72.sp, fontWeight = FontWeight.Bold))
+                        RemoteImage(poster ?: wide, Modifier.fillMaxSize().testTag("hero_art"), alignment = PosterCrop)
+                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 0.72f to Tokens.Background.copy(alpha = 0.82f), 1f to Tokens.Background.copy(alpha = 0.96f))))
+                    } else {
+                        if (wide != null) RemoteImage(wide, Modifier.fillMaxSize())
+                        else RemoteImage(poster, Modifier.align(Alignment.CenterEnd).fillMaxHeight().aspectRatio(2f / 3f))
+                        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.25f to Tokens.Background.copy(alpha = 0.95f), 0.8f to Color.Transparent)))
+                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Tokens.Background.copy(alpha = 0.9f))))
+                    }
+                    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Bottom)) {
+                        Column(Modifier.fillMaxWidth(if (upright != null) 1f else 0.6f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(name, maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp))
+                            MetaLine(parts.take(2), rating)
+                            plot?.takeIf { it.isNotBlank() }?.let { Text(it, maxLines = if (upright != null) 3 else 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, lineHeight = 17.sp)) }
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             ActionButton(t("Watch now"), ::watch, playKeys.weight(1f), primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
