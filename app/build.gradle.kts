@@ -34,6 +34,9 @@ android {
         buildConfigField("boolean", "SELF_UPDATE", (!project.hasProperty("fdroid") && !play).toString())
         buildConfigField("boolean", "PLAY", play.toString())
         buildConfigField("boolean", "LEGACY", legacy.toString())
+        // The app's own OpenSubtitles.com API key: a repository secret, never committed. Without it viewers enter their own.
+        val openSubtitlesKey = providers.environmentVariable("OPENSUBTITLES_API_KEY").getOrElse("").filter { it.isLetterOrDigit() }
+        buildConfigField("String", "OPENSUBTITLES_KEY", "\"$openSubtitlesKey\"")
     }
     // The few spots where media3 1.8 (legacy) and 1.9 differ live in src/modern and src/legacy.
     sourceSets["main"].java.srcDir(if (legacy) "src/legacy/java" else "src/modern/java")

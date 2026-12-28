@@ -189,7 +189,7 @@ internal fun ApiKeysSection() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     var tmdb by remember(settings.tmdbKey) { mutableStateOf(settings.tmdbKey.orEmpty()) }
     var omdb by remember(settings.omdbKey) { mutableStateOf(settings.omdbKey.orEmpty()) }
-    var openSubtitles by remember(settings.openSubtitlesKey) { mutableStateOf(settings.openSubtitlesKey.orEmpty()) }
+    var openSubtitles by remember(settings.openSubtitles.key) { mutableStateOf(settings.openSubtitles.key.orEmpty()) }
     var results by remember { mutableStateOf<Map<app.dayiplayer.data.MetaRepository.Service, app.dayiplayer.data.MetaRepository.KeyCheck>>(emptyMap()) }
     var checking by remember { mutableStateOf(false) }
     var guide by remember { mutableStateOf(false) }
@@ -203,7 +203,7 @@ internal fun ApiKeysSection() {
         if (LocalFormFactor.current == FormFactor.TV) {
             app.dayiplayer.ui.components.PhonePanel(app.dayiplayer.data.PhoneLink.Form.KEYS, { f ->
                 fun given(name: String) = f[name]?.trim()?.ifEmpty { null }
-                graph.settings.update { it.copy(tmdbKey = given("tmdb") ?: it.tmdbKey, omdbKey = given("omdb") ?: it.omdbKey, openSubtitlesKey = given("opensubtitles") ?: it.openSubtitlesKey, aiKey = given("ai") ?: it.aiKey) }
+                graph.settings.update { it.copy(tmdbKey = given("tmdb") ?: it.tmdbKey, omdbKey = given("omdb") ?: it.omdbKey, openSubtitles = it.openSubtitles.copy(key = given("opensubtitles") ?: it.openSubtitles.key), aiKey = given("ai") ?: it.aiKey) }
                 given("trakt_id")?.let { setClientId(graph, Tracker.TRAKT, it) }
                 given("simkl_id")?.let { setClientId(graph, Tracker.SIMKL, it) }
                 checking = true
@@ -240,7 +240,7 @@ internal fun ApiKeysSection() {
             checking = true
             scope.launch {
                 graph.settings.update {
-                    it.copy(tmdbKey = tmdb.trim().ifEmpty { null }, omdbKey = omdb.trim().ifEmpty { null }, openSubtitlesKey = openSubtitles.trim().ifEmpty { null })
+                    it.copy(tmdbKey = tmdb.trim().ifEmpty { null }, omdbKey = omdb.trim().ifEmpty { null }, openSubtitles = it.openSubtitles.copy(key = openSubtitles.trim().ifEmpty { null }))
                 }
                 results = services.associateWith { graph.meta.check(it) }
                 checking = false
