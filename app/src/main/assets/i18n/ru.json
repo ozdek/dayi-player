@@ -1676,5 +1676,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Показывает погоду вверху главной страницы. Передаётся только положение города. Данные о погоде: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Название города (пусто: без погоды)",
 "No connection": "Нет соединения",
-"City not found": "Город не найден"
+"City not found": "Город не найден",
+"All lists": "Все списки",
+"Search groups": "Поиск групп",
+"Opens with the PIN": "Открывается по PIN-коду",
+"Playlists for Live TV": "Плейлисты для прямого эфира",
+"The one in use is always shown. Tick others to show beside it.": "Текущий плейлист показывается всегда. Отметьте другие, чтобы показывать их рядом."
 }

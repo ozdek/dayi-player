@@ -187,7 +187,7 @@ fun PhoneHome() {
 
         // ---- What's on ----
         NowStrip(
-            vm, now, source = if (settings.showPlaylistAndGroup) playlist?.name else null, descriptions = settings.guideDescriptions,
+            vm, now, source = if (settings.showPlaylistAndGroup) (playlists.firstOrNull { it.id == current?.playlistId } ?: playlist)?.name else null, descriptions = settings.guideDescriptions,
             trailing = if (buttons || searching) null else ({
                 RoundIcon(Icons.AutoMirrored.Rounded.List, t("Groups"), "phone_groups_list") { groupsOpen.value = true }
                 RoundIcon(Icons.Rounded.Search, t("Search"), "phone_channel_search") { searching = true }
@@ -205,16 +205,20 @@ fun PhoneHome() {
         androidx.activity.compose.BackHandler(enabled = searching) { closeSearch() }
         val switcher: (@Composable () -> Unit)? = if (playlists.count { it.enabled } > 1) ({ PlaylistSwitcher(playlist?.name ?: t("Playlists")) { pickingPlaylist = true } }) else null
         if (searching) ChannelSearchBar(query, { query = it }, ::closeSearch) else if (buttons) ViewChips(view, guide = settings.guideScreen, leading = switcher) { searching = true }
-        val groupEntries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels) {
+        val lists = app.dayiplayer.ui.guide.rememberLiveLists(settings, playlists, playlist?.id)
+        val groupEntries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels, lists, settings.pinHash, settings.lockedGroups) {
             groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
+                .let { if (lists.isNotEmpty()) app.dayiplayer.ui.guide.combinedEntries(it, lists, playlist?.id, if (settings.pinHash != null) settings.lockedGroups else emptySet()) else it }
         }
+        val live = if (playlists.count { it.enabled } > 1 && !settings.favoritesOnly) LiveGroups(app.dayiplayer.ui.guide.liveChipLabel(lists, settings, playlist?.name), settings) else null
         // With the buttons off the sheet opens from every view, and a pick shows that group's channels.
         @Composable fun groupChips(row: Boolean) = GroupChips(
             all = groupEntries,
             selected = category,
             onPick = { vm.selectCategory(it); PhoneHomeView.current = PhoneView.CHANNELS; closeSearch() },
             onSwitch = { vm.switchPlaylist(it.id); PhoneHomeView.current = PhoneView.CHANNELS; closeSearch() },
-            sections = settings.playlistSections, playlists = playlists, activeId = playlist?.id,
+            sections = settings.playlistSections && lists.isEmpty(), playlists = playlists, activeId = playlist?.id,
+            live = live,
             playlistsElsewhere = buttons,
             sheetOpen = groupsOpen, row = row,
         )

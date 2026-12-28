@@ -1669,5 +1669,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Az időjárást mutatja a kezdőlap tetején. Csak a város helyzete kerül elküldésre. Időjárási adatok: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Város neve (üres: nincs időjárás)",
 "No connection": "Nincs kapcsolat",
-"City not found": "A város nem található"
+"City not found": "A város nem található",
+"All lists": "Minden lista",
+"Search groups": "Csoportok keresése",
+"Opens with the PIN": "PIN-kóddal nyílik",
+"Playlists for Live TV": "Lejátszási listák az élő adáshoz",
+"The one in use is always shown. Tick others to show beside it.": "A használt lista mindig látszik. Jelöld be a többit, hogy mellette megjelenjenek."
 }

@@ -1668,5 +1668,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Zobrazuje počasí nahoře na domovské stránce. Odesílá se jen poloha města. Data o počasí: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Název města (prázdné: bez počasí)",
 "No connection": "Žádné připojení",
-"City not found": "Město nenalezeno"
+"City not found": "Město nenalezeno",
+"All lists": "Všechny seznamy",
+"Search groups": "Hledat skupiny",
+"Opens with the PIN": "Otevře se kódem PIN",
+"Playlists for Live TV": "Playlisty pro živé vysílání",
+"The one in use is always shown. Tick others to show beside it.": "Používaný playlist se zobrazuje vždy. Zaškrtněte další, které se mají zobrazit vedle něj."
 }

@@ -1665,5 +1665,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Visar vädret överst på startsidan. Endast stadens position skickas. Väderdata från Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Stadens namn (tomt: inget väder)",
 "No connection": "Ingen anslutning",
-"City not found": "Staden hittades inte"
+"City not found": "Staden hittades inte",
+"All lists": "Alla listor",
+"Search groups": "Sök grupper",
+"Opens with the PIN": "Öppnas med PIN-koden",
+"Playlists for Live TV": "Spellistor för direktsänd tv",
+"The one in use is always shown. Tick others to show beside it.": "Spellistan som används visas alltid. Markera andra för att visa dem bredvid."
 }

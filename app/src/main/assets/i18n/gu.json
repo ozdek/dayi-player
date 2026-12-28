@@ -1668,5 +1668,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "હોમ પેજની ઉપર હવામાન બતાવે છે. ફક્ત શહેરનું સ્થાન મોકલાય છે. હવામાન ડેટા: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "શહેરનું નામ (ખાલી: હવામાન નહીં)",
 "No connection": "કોઈ કનેક્શન નથી",
-"City not found": "શહેર મળ્યું નહીં"
+"City not found": "શહેર મળ્યું નહીં",
+"All lists": "બધી સૂચિઓ",
+"Search groups": "ગ્રૂપ શોધો",
+"Opens with the PIN": "PIN થી ખૂલે છે",
+"Playlists for Live TV": "લાઇવ ટીવી માટે પ્લેલિસ્ટ",
+"The one in use is always shown. Tick others to show beside it.": "વપરાશમાં હોય તે સૂચિ હંમેશાં દેખાય છે. સાથે બતાવવા માટે બીજી પર ટિક કરો."
 }

@@ -1673,5 +1673,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "在主页顶部显示天气。只发送城市的位置。天气数据来自 Open-Meteo.com (CC BY 4.0)。",
 "City name (empty: no weather)": "城市名称（留空：不显示天气）",
 "No connection": "无连接",
-"City not found": "找不到城市"
+"City not found": "找不到城市",
+"All lists": "所有列表",
+"Search groups": "搜索分组",
+"Opens with the PIN": "输入 PIN 后打开",
+"Playlists for Live TV": "直播播放列表",
+"The one in use is always shown. Tick others to show beside it.": "正在使用的列表始终显示。勾选其他列表可一并显示。"
 }

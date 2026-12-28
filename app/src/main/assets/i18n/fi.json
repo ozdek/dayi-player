@@ -1668,5 +1668,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Näyttää sään aloitussivun yläosassa. Vain kaupungin sijainti lähetetään. Säätiedot: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Kaupungin nimi (tyhjä: ei säätä)",
 "No connection": "Ei yhteyttä",
-"City not found": "Kaupunkia ei löytynyt"
+"City not found": "Kaupunkia ei löytynyt",
+"All lists": "Kaikki listat",
+"Search groups": "Hae ryhmiä",
+"Opens with the PIN": "Avautuu PIN-koodilla",
+"Playlists for Live TV": "Suoran TV:n soittolistat",
+"The one in use is always shown. Tick others to show beside it.": "Käytössä oleva lista näytetään aina. Valitse muut näytettäväksi sen rinnalla."
 }

@@ -1669,5 +1669,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Показує погоду вгорі головної сторінки. Надсилається лише розташування міста. Дані про погоду: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Назва міста (порожньо: без погоди)",
 "No connection": "Немає з’єднання",
-"City not found": "Місто не знайдено"
+"City not found": "Місто не знайдено",
+"All lists": "Усі списки",
+"Search groups": "Пошук груп",
+"Opens with the PIN": "Відкривається PIN-кодом",
+"Playlists for Live TV": "Плейлисти для прямого ефіру",
+"The one in use is always shown. Tick others to show beside it.": "Поточний плейлист показується завжди. Позначте інші, щоб показувати їх поруч."
 }

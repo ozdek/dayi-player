@@ -1676,5 +1676,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "Pokazuje pogodę u góry strony głównej. Wysyłane jest tylko położenie miasta. Dane pogodowe: Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "Nazwa miasta (puste: bez pogody)",
 "No connection": "Brak połączenia",
-"City not found": "Nie znaleziono miasta"
+"City not found": "Nie znaleziono miasta",
+"All lists": "Wszystkie listy",
+"Search groups": "Szukaj grup",
+"Opens with the PIN": "Otwierana kodem PIN",
+"Playlists for Live TV": "Listy dla telewizji na żywo",
+"The one in use is always shown. Tick others to show beside it.": "Używana lista jest zawsze widoczna. Zaznacz inne, aby pokazać je obok."
 }

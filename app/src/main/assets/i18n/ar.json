@@ -1676,5 +1676,10 @@
 "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).": "يعرض الطقس أعلى الصفحة الرئيسية. يُرسل موقع المدينة فقط. بيانات الطقس من Open-Meteo.com (CC BY 4.0).",
 "City name (empty: no weather)": "اسم المدينة (فارغ: بلا طقس)",
 "No connection": "لا يوجد اتصال",
-"City not found": "لم يتم العثور على المدينة"
+"City not found": "لم يتم العثور على المدينة",
+"All lists": "كل القوائم",
+"Search groups": "البحث في المجموعات",
+"Opens with the PIN": "يُفتح برمز PIN",
+"Playlists for Live TV": "قوائم التشغيل للبث المباشر",
+"The one in use is always shown. Tick others to show beside it.": "القائمة المستخدمة تظهر دائمًا. حدد القوائم الأخرى لعرضها بجانبها."
 }
