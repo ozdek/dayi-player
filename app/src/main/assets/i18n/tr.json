@@ -1806,5 +1806,15 @@
 "Resolution": "Çözünürlük",
 "Frame rate (fps)": "Kare hızı (fps)",
 "Video codec": "Video codec",
-"Audio codec": "Ses codec"
+"Audio codec": "Ses codec",
+"Info bar your way": "Bilgi çubuğu size göre",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Ayarlar → Bilgi çubuğu ve saat → Bilgi çubuğu düzeni ile neyin nerede görüneceğini seçin.",
+"Which playlist?": "Hangi liste?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Listelerin karıştığı yerlerde, her kanalın listesini kısa renkli bir işaret gösterir.",
+"A new menu on the home page": "Ana sayfada yeni menü",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Televizyonda menü artık üstte. Sol tuş ya da kaydırma yan menüyü açar.",
+"Playlists on or off": "Listeleri açıp kapatın",
+"Settings → Playlists can hide a playlist without deleting it.": "Ayarlar → Oynatma listeleri bölümünden bir listeyi silmeden gizleyebilirsiniz.",
+"Turn the banner yourself": "Büyük görseli siz çevirin",
+"Swipe the big banner, or use the arrows of the remote.": "Büyük görseli parmağınızla kaydırın ya da kumandanın oklarını kullanın."
 }

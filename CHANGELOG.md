@@ -3,11 +3,7 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
-## Unreleased
-
-### Fixed
-- **OpenSubtitles under API keys.** Settings → API keys no longer asks for an OpenSubtitles key: your username and password under Settings → Subtitles are enough.
-- **Edges on the settings pages.** In see-through themes such as Liquid glass, the title, the section buttons and the help box now line up with the cards, and the help box no longer looks as if it runs off the screen.
+## 0.9.85.1 — 2026-12-28
 
 ### Added
 - **Turn the big banner yourself.** On the home page and the Movies and Series pages, swipe it left or right on phones and tablets; with a TV remote, press Right past "More info" or Left past "Watch now". Left or a right swipe on the first title still opens the menu (the groups on Movies and Series), and dots show where you are.
@@ -20,6 +16,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Which playlist a channel is from.** Where channels from several playlists are together (the home page, recently watched and favourites from all lists, all channels, your own groups), a short mark in the playlist's colour sits beside each one.
 
 ### Fixed
+- **OpenSubtitles under API keys.** Settings → API keys no longer asks for an OpenSubtitles key: your username and password under Settings → Subtitles are enough.
+- **Edges on the settings pages.** In see-through themes such as Liquid glass, the title, the section buttons and the help box now line up with the cards, and the help box no longer looks as if it runs off the screen.
 - **Film and series pages show all their buttons.** On TV and tablets the buttons under the story no longer run off the right edge: they are shared between two lines. On TV, Down from Play now goes to the buttons instead of skipping past them.
 
 ## 0.9.85 — 2026-12-28

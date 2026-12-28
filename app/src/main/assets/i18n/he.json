@@ -1718,5 +1718,15 @@
 "Resolution": "רזולוציה",
 "Frame rate (fps)": "קצב פריימים (fps)",
 "Video codec": "מקודד וידאו",
-"Audio codec": "מקודד שמע"
+"Audio codec": "מקודד שמע",
+"Info bar your way": "סרגל המידע בדרך שלך",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "הגדרות ← סרגל מידע ושעון ← פריסת סרגל המידע קובע מה מוצג ואיפה.",
+"Which playlist?": "איזו רשימה?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "כשרשימות מעורבבות, סימן צבעוני קצר מציג את הרשימה של כל ערוץ.",
+"A new menu on the home page": "תפריט חדש בדף הבית",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "בטלוויזיה התפריט נמצא עכשיו למעלה. שמאלה או החלקה פותחים את תפריט הצד.",
+"Playlists on or off": "הפעלה וכיבוי של רשימות",
+"Settings → Playlists can hide a playlist without deleting it.": "הגדרות ← רשימות השמעה מאפשר להסתיר רשימה בלי למחוק אותה.",
+"Turn the banner yourself": "להחליף את הבאנר בעצמך",
+"Swipe the big banner, or use the arrows of the remote.": "החליקו על הבאנר הגדול או השתמשו בחצים שבשלט."
 }

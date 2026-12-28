@@ -1718,5 +1718,15 @@
 "Resolution": "Felbontás",
 "Frame rate (fps)": "Képkockasebesség (fps)",
 "Video codec": "Videokodek",
-"Audio codec": "Hangkodek"
+"Audio codec": "Hangkodek",
+"Info bar your way": "Az információs sáv az ön módján",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Beállítások → Infósáv és óra → Infósáv elrendezése: itt dönthető el, mi hol jelenjen meg.",
+"Which playlist?": "Melyik lista?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Ahol a listák keverednek, egy rövid színes jel mutatja minden csatorna listáját.",
+"A new menu on the home page": "Új menü a kezdőlapon",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Tévén a menü most felül van. A balra gomb vagy egy húzás nyitja az oldalmenüt.",
+"Playlists on or off": "Listák be és ki",
+"Settings → Playlists can hide a playlist without deleting it.": "Beállítások → Lejátszási listák: egy lista törlés nélkül is elrejthető.",
+"Turn the banner yourself": "Lapozza maga a bannert",
+"Swipe the big banner, or use the arrows of the remote.": "Húzza el a nagy bannert, vagy használja a távirányító nyilait."
 }

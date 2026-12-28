@@ -1712,5 +1712,15 @@
 "Resolution": "Opløsning",
 "Frame rate (fps)": "Billedhastighed (fps)",
 "Video codec": "Videocodec",
-"Audio codec": "Lydcodec"
+"Audio codec": "Lydcodec",
+"Info bar your way": "Infobjælken på din måde",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Indstillinger → Infolinje og ur → Layout for infolinjen bestemmer, hvad der vises hvor.",
+"Which playlist?": "Hvilken playliste?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Hvor playlister er blandet, viser et kort farvet mærke hver kanals playliste.",
+"A new menu on the home page": "Ny menu på startsiden",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "På tv ligger menuen nu øverst. Venstre eller et stryg åbner sidemenuen.",
+"Playlists on or off": "Playlister til eller fra",
+"Settings → Playlists can hide a playlist without deleting it.": "Indstillinger → Playlister kan skjule en playliste uden at slette den.",
+"Turn the banner yourself": "Skift selv banneret",
+"Swipe the big banner, or use the arrows of the remote.": "Stryg på det store banner, eller brug fjernbetjeningens pile."
 }

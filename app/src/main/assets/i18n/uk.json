@@ -1718,5 +1718,15 @@
 "Resolution": "Роздільна здатність",
 "Frame rate (fps)": "Частота кадрів (fps)",
 "Video codec": "Відеокодек",
-"Audio codec": "Аудіокодек"
+"Audio codec": "Аудіокодек",
+"Info bar your way": "Інфопанель по-вашому",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Налаштування → Інфопанель і годинник → Вигляд інформаційної панелі: що і де показувати.",
+"Which playlist?": "Який плейлист?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Там, де плейлисти змішані, коротка кольорова позначка показує плейлист кожного каналу.",
+"A new menu on the home page": "Нове меню на головній сторінці",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "На телевізорі меню тепер угорі. Кнопка ліворуч або свайп відкриває бічне меню.",
+"Playlists on or off": "Увімкнення та вимкнення плейлистів",
+"Settings → Playlists can hide a playlist without deleting it.": "Налаштування → Плейлисти дає змогу сховати плейлист, не видаляючи його.",
+"Turn the banner yourself": "Гортайте банер самі",
+"Swipe the big banner, or use the arrows of the remote.": "Проведіть по великому банеру або скористайтеся стрілками пульта."
 }

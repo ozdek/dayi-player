@@ -1,6 +1,11 @@
 {
   "0.9.85.1": [
-    {"title": "Recently watched on a button", "text": "In Settings → Remote buttons, a button can now open your recently watched channels."}
+    {"title": "Recently watched on a button", "text": "In Settings → Remote buttons, a button can now open your recently watched channels."},
+    {"title": "Info bar your way", "text": "Settings → Info bar and clock → Info bar layout sets what shows where."},
+    {"title": "Which playlist?", "text": "Where playlists are mixed, a short coloured mark shows each channel's playlist."},
+    {"title": "A new menu on the home page", "text": "On TV the menu is now at the top. Left, or a swipe, opens the side menu."},
+    {"title": "Playlists on or off", "text": "Settings → Playlists can hide a playlist without deleting it."},
+    {"title": "Turn the banner yourself", "text": "Swipe the big banner, or use the arrows of the remote."}
   ],
   "0.9.85": [
     {"title": "All groups at once", "text": "Live TV can show the groups of several playlists: press the button above the groups."},

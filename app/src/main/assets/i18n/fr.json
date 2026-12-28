@@ -1720,5 +1720,15 @@
 "Resolution": "Résolution",
 "Frame rate (fps)": "Images par seconde (fps)",
 "Video codec": "Codec vidéo",
-"Audio codec": "Codec audio"
+"Audio codec": "Codec audio",
+"Info bar your way": "La barre d'infos à votre façon",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Paramètres → Barre d'infos et horloge → Disposition du bandeau d'informations définit ce qui s'affiche et où.",
+"Which playlist?": "Quelle playlist ?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Quand les playlists sont mélangées, un petit repère coloré indique celle de chaque chaîne.",
+"A new menu on the home page": "Nouveau menu sur la page d'accueil",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Sur téléviseur, le menu est désormais en haut. Gauche ou un balayage ouvre le menu latéral.",
+"Playlists on or off": "Playlists activées ou non",
+"Settings → Playlists can hide a playlist without deleting it.": "Paramètres → Playlists permet de masquer une playlist sans la supprimer.",
+"Turn the banner yourself": "Faites défiler la bannière",
+"Swipe the big banner, or use the arrows of the remote.": "Balayez la grande bannière ou utilisez les flèches de la télécommande."
 }

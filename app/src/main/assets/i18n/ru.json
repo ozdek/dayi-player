@@ -1725,5 +1725,15 @@
 "Resolution": "Разрешение",
 "Frame rate (fps)": "Частота кадров (fps)",
 "Video codec": "Видеокодек",
-"Audio codec": "Аудиокодек"
+"Audio codec": "Аудиокодек",
+"Info bar your way": "Инфопанель по-вашему",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Настройки → Инфопанель и часы → Вид информационной панели: что и где показывать.",
+"Which playlist?": "Какой плейлист?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Там, где плейлисты смешаны, короткая цветная метка показывает плейлист каждого канала.",
+"A new menu on the home page": "Новое меню на главной странице",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "На телевизоре меню теперь вверху. Кнопка влево или свайп открывает боковое меню.",
+"Playlists on or off": "Включение и выключение плейлистов",
+"Settings → Playlists can hide a playlist without deleting it.": "Настройки → Плейлисты позволяет скрыть плейлист, не удаляя его.",
+"Turn the banner yourself": "Листайте баннер сами",
+"Swipe the big banner, or use the arrows of the remote.": "Проведите по большому баннеру или используйте стрелки пульта."
 }

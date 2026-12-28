@@ -1717,5 +1717,15 @@
 "Resolution": "Raiška",
 "Frame rate (fps)": "Kadrų dažnis (fps)",
 "Video codec": "Vaizdo kodekas",
-"Audio codec": "Garso kodekas"
+"Audio codec": "Garso kodekas",
+"Info bar your way": "Informacijos juosta pagal jus",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Nustatymai → Informacijos juosta ir laikrodis → Informacijos juostos išdėstymas nustato, kas kur rodoma.",
+"Which playlist?": "Kuris grojaraštis?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Kur grojaraščiai sumaišyti, trumpa spalvota žyma rodo kiekvieno kanalo grojaraštį.",
+"A new menu on the home page": "Naujas meniu pradžios puslapyje",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Televizoriuje meniu dabar viršuje. Kairėn arba braukimas atveria šoninį meniu.",
+"Playlists on or off": "Grojaraščiai įjungti ar išjungti",
+"Settings → Playlists can hide a playlist without deleting it.": "Nustatymai → Grojaraščiai gali paslėpti grojaraštį jo neištrinant.",
+"Turn the banner yourself": "Sukite reklamjuostę patys",
+"Swipe the big banner, or use the arrows of the remote.": "Braukite per didelę reklamjuostę arba naudokite pultelio rodykles."
 }

@@ -1717,5 +1717,15 @@
 "Resolution": "రిజల్యూషన్",
 "Frame rate (fps)": "ఫ్రేమ్ రేట్ (fps)",
 "Video codec": "వీడియో కోడెక్",
-"Audio codec": "ఆడియో కోడెక్"
+"Audio codec": "ఆడియో కోడెక్",
+"Info bar your way": "మీకు నచ్చినట్లు సమాచార పట్టీ",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "సెట్టింగ్‌లు → సమాచార పట్టీ మరియు గడియారం → సమాచార పట్టీ అమరిక ద్వారా ఎక్కడ ఏమి కనిపించాలో నిర్ణయించండి.",
+"Which playlist?": "ఏ ప్లేలిస్ట్?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "ప్లేలిస్ట్‌లు కలిసిన చోట, చిన్న రంగు గుర్తు ప్రతి ఛానెల్ ప్లేలిస్ట్‌ను చూపుతుంది.",
+"A new menu on the home page": "హోమ్ పేజీలో కొత్త మెనూ",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "టీవీలో మెనూ ఇప్పుడు పైన ఉంది. ఎడమ బటన్ లేదా స్వైప్ పక్క మెనూను తెరుస్తుంది.",
+"Playlists on or off": "ప్లేలిస్ట్ ఆన్ లేదా ఆఫ్",
+"Settings → Playlists can hide a playlist without deleting it.": "సెట్టింగ్‌లు → ప్లేలిస్ట్‌లు ద్వారా తొలగించకుండా ప్లేలిస్ట్‌ను దాచవచ్చు.",
+"Turn the banner yourself": "బ్యానర్‌ను మీరే మార్చండి",
+"Swipe the big banner, or use the arrows of the remote.": "పెద్ద బ్యానర్‌ను స్వైప్ చేయండి, లేదా రిమోట్ బాణాలను వాడండి."
 }

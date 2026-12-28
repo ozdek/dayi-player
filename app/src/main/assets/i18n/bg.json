@@ -1718,5 +1718,15 @@
 "Resolution": "Разделителна способност",
 "Frame rate (fps)": "Кадрова честота (fps)",
 "Video codec": "Видео кодек",
-"Audio codec": "Аудио кодек"
+"Audio codec": "Аудио кодек",
+"Info bar your way": "Инфолентата по ваш вкус",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Настройки → Инфолента и часовник → Оформление на информационната лента определя какво къде да се показва.",
+"Which playlist?": "Кой плейлист?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Където плейлистите са смесени, кратък цветен знак показва плейлиста на всеки канал.",
+"A new menu on the home page": "Ново меню на началната страница",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "На телевизора менюто вече е горе. Наляво или плъзгане отваря страничното меню.",
+"Playlists on or off": "Включване и изключване на плейлисти",
+"Settings → Playlists can hide a playlist without deleting it.": "Настройки → Плейлисти може да скрие плейлист, без да го изтрива.",
+"Turn the banner yourself": "Прелиствайте банера сами",
+"Swipe the big banner, or use the arrows of the remote.": "Плъзнете големия банер или използвайте стрелките на дистанционното."
 }

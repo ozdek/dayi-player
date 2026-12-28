@@ -1718,5 +1718,15 @@
 "Resolution": "Rozlíšenie",
 "Frame rate (fps)": "Snímková frekvencia (fps)",
 "Video codec": "Video kodek",
-"Audio codec": "Zvukový kodek"
+"Audio codec": "Zvukový kodek",
+"Info bar your way": "Informačná lišta po svojom",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Nastavenia → Informačná lišta a hodiny → Rozloženie informačného panela určuje, čo sa kde zobrazí.",
+"Which playlist?": "Ktorý playlist?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Kde sa playlisty miešajú, krátka farebná značka ukazuje playlist každého kanála.",
+"A new menu on the home page": "Nové menu na domovskej stránke",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Na televízore je menu teraz hore. Šípka vľavo alebo potiahnutie otvorí bočné menu.",
+"Playlists on or off": "Zapnutie a vypnutie playlistov",
+"Settings → Playlists can hide a playlist without deleting it.": "Nastavenia → Playlisty dokáže playlist skryť bez vymazania.",
+"Turn the banner yourself": "Listujte bannerom sami",
+"Swipe the big banner, or use the arrows of the remote.": "Potiahnite po veľkom banneri alebo použite šípky ovládača."
 }

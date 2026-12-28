@@ -1718,5 +1718,15 @@
 "Resolution": "Độ phân giải",
 "Frame rate (fps)": "Tốc độ khung hình (fps)",
 "Video codec": "Codec video",
-"Audio codec": "Codec âm thanh"
+"Audio codec": "Codec âm thanh",
+"Info bar your way": "Thanh thông tin theo ý bạn",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Cài đặt → Thanh thông tin và đồng hồ → Bố cục thanh thông tin quyết định nội dung nào hiện ở đâu.",
+"Which playlist?": "Danh sách nào?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Ở nơi các danh sách trộn lẫn, một dấu màu ngắn cho biết danh sách của mỗi kênh.",
+"A new menu on the home page": "Menu mới ở trang chủ",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Trên TV, menu giờ nằm ở trên cùng. Nút trái hoặc vuốt sẽ mở menu bên.",
+"Playlists on or off": "Bật hoặc tắt danh sách",
+"Settings → Playlists can hide a playlist without deleting it.": "Cài đặt → Danh sách phát có thể ẩn một danh sách mà không xoá.",
+"Turn the banner yourself": "Tự chuyển biểu ngữ",
+"Swipe the big banner, or use the arrows of the remote.": "Vuốt biểu ngữ lớn hoặc dùng các phím mũi tên trên điều khiển."
 }
