@@ -108,7 +108,9 @@ class HomePageTest {
         runBlocking { graph.settings.update { it.copy(startOnHome = true) } }
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(60_000) { focused("tab_home") && exists("home_recent_0") }
-        Remote.back()
+        Remote.back() // the side menu
+        rule.waitUntil(60_000) { focused("rail_home") }
+        Remote.back() // leaves the page
         rule.waitUntil(60_000) { exists("guide_screen") }
         rule.waitForIdle()
         Remote.left()

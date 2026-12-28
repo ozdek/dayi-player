@@ -113,7 +113,7 @@ private object LastHome {
  * series; the films to go on with; what's on now on the favourites; the newest films and series; then the channels watched
  * last, sport on now, what starts soon and tonight. OK plays what is on; a show to come can be reminded, recorded or its
  * channel watched. On the TV the menu of sections stays under the page (phones and tablets have it on every screen).
- * Left past the first entry of a row, or a swipe, brings the side menu ([HomeMenu]).
+ * Left past the first entry of a row, a swipe or Back brings the side menu ([HomeMenu]); Back again leaves the page.
  */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 @Composable
@@ -183,6 +183,7 @@ fun HomeScreen() {
     // A TV page opened fresh starts on Home in the menu; coming back, on what had the focus.
     fun back() = if (leftBy != null || tv && focusedTag == null) menu else first
     var sideMenu by remember { mutableStateOf(false) }
+    var byBack by remember { mutableStateOf(false) } // then another Back leaves
     val startKey = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
     // On the first entry of a row: one press further brings the side menu (not a held key on its way there).
     val toSide = Modifier.onPreviewKeyEvent {
@@ -354,11 +355,12 @@ fun HomeScreen() {
             rows.forEach { channelRow(it) }
         }
     }
-    androidx.activity.compose.BackHandler(enabled = tv && LocalScreenActive.current && !onMenu && upcoming == null && !accounts && !sideMenu) {
-        runCatching { menu.requestFocus() }
+    androidx.activity.compose.BackHandler(enabled = LocalScreenActive.current && upcoming == null && !accounts && !sideMenu) {
+        byBack = true
+        sideMenu = true
     }
     if (accounts) HomeAccount(settings) { accounts = false }
-    if (sideMenu) HomeMenu { sideMenu = false }
+    if (sideMenu) HomeMenu(backLeaves = byBack) { sideMenu = false; byBack = false }
     upcoming?.let { hit ->
         androidx.activity.compose.BackHandler { upcoming = null }
         UpcomingChoices(hit.channel, hit.programme, onClose = { upcoming = null }, onMessage = { toast = it }, onWatch = { upcoming = null; play(hit.channel) })

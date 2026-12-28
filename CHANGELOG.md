@@ -8,6 +8,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - **The TV opens on Home in the top menu**, not on the big banner's Watch now. Press Down for the banner. Coming back from a film or a channel still returns to where you were.
 - **Smaller Continue watching cards on the home page**, so more of the page is in sight. TV, phones and tablets.
+- **Back on the home page opens the side menu**, as Left does. Press Back once more to leave the page. TV, phones and tablets.
 
 ### Added
 - **What your M3U link was added as.** When you add one, a short notice says whether it became an Xtream playlist or stayed M3U, and why. TV, phones and tablets.

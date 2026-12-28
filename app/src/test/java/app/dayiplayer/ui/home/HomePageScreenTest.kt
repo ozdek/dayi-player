@@ -174,7 +174,7 @@ class HomePageScreenTest {
     }
 
     @Test
-    fun theMenuAtTheTopOfTheTvPageIsABackAway() {
+    fun theTvPageHasItsMenuAtTheTopAndBackBringsTheSideOne() {
         show(FormFactor.TV)
         waitFor { focused("tab_home") && exists("home_hero") }
         // The sections that are on; Search and Settings are the buttons beside them.
@@ -185,19 +185,44 @@ class HomePageScreenTest {
         press(Key.DirectionLeft)
         waitFor { focused("rail_home") }
         press(Key.DirectionRight)
-        waitFor { !exists("guide_rail") }
-        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        waitFor { focused("tab_home") }
-        // Down: back where you were.
+        waitFor { !exists("guide_rail") && focused("tab_home") }
+        // Back anywhere on the page: the side menu too; Right closes it, back where you were.
         press(Key.DirectionDown)
         waitFor { focused("hero_play") }
-        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        waitFor { focused("tab_home") }
+        back()
+        waitFor { focused("rail_home") }
+        press(Key.DirectionRight)
+        waitFor { !exists("guide_rail") && focused("hero_play") }
+        press(Key.DirectionUp)
+        repeat(12) { if (!focused("tab_home")) press(Key.DirectionLeft) }
         repeat(3) { if (!focused("tab_guide")) press(Key.DirectionRight) }
         press(Key.DirectionCenter)
         // Pushed on top of the home page, so Back comes back to it.
         rule.waitUntil(10_000) { nav.current == Screen.Guide }
         assertTrue(nav.entries.contains(Screen.Home))
+    }
+
+    @Test
+    fun aSecondBackLeavesTheHomePage() {
+        // Behind the page's own handlers: what a Back that leaves reaches.
+        var left = false
+        rule.runOnUiThread {
+            rule.activity.onBackPressedDispatcher.addCallback(object : androidx.activity.OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() { left = true }
+            })
+        }
+        show(FormFactor.TV)
+        waitFor { focused("tab_home") && exists("home_hero") }
+        back()
+        waitFor { focused("rail_home") }
+        assertTrue(!left)
+        back()
+        assertTrue(left)
+    }
+
+    private fun back() {
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
     }
 
     @Test
