@@ -1674,5 +1674,14 @@
 "Search groups": "Претрага група",
 "Opens with the PIN": "Отвара се PIN-ом",
 "Playlists for Live TV": "Листе за ТВ уживо",
-"The one in use is always shown. Tick others to show beside it.": "Листа у употреби увек се приказује. Означите друге да се приказују уз њу."
+"The one in use is always shown. Tick others to show beside it.": "Листа у употреби увек се приказује. Означите друге да се приказују уз њу.",
+"All groups at once": "Све групе одједном",
+"Live TV can show the groups of several playlists: press the button above the groups.": "ТВ уживо може да прикаже групе са више плејлиста: притисните дугме изнад група.",
+"A new home page": "Нова почетна страница",
+"New films and series in a large banner, your account details and the weather.": "Нови филмови и серије на великом банеру, подаци о налогу и време.",
+"They can come from several playlists, and Sources picks another quality.": "Могу долазити са више плејлиста, а «Извори» бирају други квалитет.",
+"Your username and password are enough now.": "Сада су довољни корисничко име и лозинка.",
+"A calmer channel list": "Мирнија листа канала",
+"Settings → Appearance can hide the buttons above the channels.": "У Подешавања → Изглед можете сакрити дугмад изнад канала.",
+"OpenSubtitles": "OpenSubtitles"
 }

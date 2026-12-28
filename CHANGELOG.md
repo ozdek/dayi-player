@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.85 — 2026-12-28
+
 ### Added
 - **All your playlists' groups on Live TV at once.** Press the button above the groups and choose all playlists, or tick some. Each playlist's groups sit under its own name, which folds them away. On TV, phones, tablets and in the player's list.
 - **Which playlist a channel is from.** Where channels from several playlists are together (the home page, recently watched and favourites from all lists, all channels, your own groups), a short mark in the playlist's colour sits beside each one.

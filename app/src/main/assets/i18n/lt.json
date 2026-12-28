@@ -1673,5 +1673,14 @@
 "Search groups": "Ieškoti grupių",
 "Opens with the PIN": "Atidaroma PIN kodu",
 "Playlists for Live TV": "Grojaraščiai tiesioginei TV",
-"The one in use is always shown. Tick others to show beside it.": "Naudojamas sąrašas rodomas visada. Pažymėkite kitus, kad būtų rodomi šalia."
+"The one in use is always shown. Tick others to show beside it.": "Naudojamas sąrašas rodomas visada. Pažymėkite kitus, kad būtų rodomi šalia.",
+"All groups at once": "Visos grupės iš karto",
+"Live TV can show the groups of several playlists: press the button above the groups.": "Tiesioginė TV gali rodyti kelių grojaraščių grupes: paspauskite mygtuką virš grupių.",
+"A new home page": "Naujas pradžios puslapis",
+"New films and series in a large banner, your account details and the weather.": "Nauji filmai ir serialai dideliame skydelyje, jūsų paskyros duomenys ir orai.",
+"They can come from several playlists, and Sources picks another quality.": "Jie gali būti iš kelių grojaraščių, o „Šaltiniai“ leidžia pasirinkti kitą kokybę.",
+"Your username and password are enough now.": "Dabar pakanka naudotojo vardo ir slaptažodžio.",
+"A calmer channel list": "Ramesnis kanalų sąrašas",
+"Settings → Appearance can hide the buttons above the channels.": "Nustatymai → Išvaizda galima paslėpti mygtukus virš kanalų.",
+"OpenSubtitles": "OpenSubtitles"
 }

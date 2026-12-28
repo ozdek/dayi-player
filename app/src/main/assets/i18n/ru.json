@@ -1681,5 +1681,14 @@
 "Search groups": "Поиск групп",
 "Opens with the PIN": "Открывается по PIN-коду",
 "Playlists for Live TV": "Плейлисты для прямого эфира",
-"The one in use is always shown. Tick others to show beside it.": "Текущий плейлист показывается всегда. Отметьте другие, чтобы показывать их рядом."
+"The one in use is always shown. Tick others to show beside it.": "Текущий плейлист показывается всегда. Отметьте другие, чтобы показывать их рядом.",
+"All groups at once": "Все группы сразу",
+"Live TV can show the groups of several playlists: press the button above the groups.": "Прямой эфир может показывать группы из нескольких плейлистов: нажмите кнопку над группами.",
+"A new home page": "Новая главная страница",
+"New films and series in a large banner, your account details and the weather.": "Новые фильмы и сериалы в большом баннере, данные вашей учётной записи и погода.",
+"They can come from several playlists, and Sources picks another quality.": "Они могут браться из нескольких плейлистов, а «Источники» позволяют выбрать другое качество.",
+"Your username and password are enough now.": "Теперь достаточно имени пользователя и пароля.",
+"A calmer channel list": "Более спокойный список каналов",
+"Settings → Appearance can hide the buttons above the channels.": "В «Настройки → Внешний вид» можно скрыть кнопки над каналами.",
+"OpenSubtitles": "OpenSubtitles"
 }

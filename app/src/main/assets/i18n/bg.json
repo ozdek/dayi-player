@@ -1674,5 +1674,14 @@
 "Search groups": "Търсене на групи",
 "Opens with the PIN": "Отваря се с PIN",
 "Playlists for Live TV": "Списъци за телевизия на живо",
-"The one in use is always shown. Tick others to show beside it.": "Използваният списък винаги се показва. Отметнете други, за да се показват до него."
+"The one in use is always shown. Tick others to show beside it.": "Използваният списък винаги се показва. Отметнете други, за да се показват до него.",
+"All groups at once": "Всички групи наведнъж",
+"Live TV can show the groups of several playlists: press the button above the groups.": "Телевизията на живо може да показва групите на няколко плейлиста: натиснете бутона над групите.",
+"A new home page": "Нова начална страница",
+"New films and series in a large banner, your account details and the weather.": "Нови филми и сериали в голям банер, данни за акаунта и времето.",
+"They can come from several playlists, and Sources picks another quality.": "Може да идват от няколко плейлиста, а „Източници“ избира друго качество.",
+"Your username and password are enough now.": "Вече са достатъчни потребителско име и парола.",
+"A calmer channel list": "По-спокоен списък с канали",
+"Settings → Appearance can hide the buttons above the channels.": "Настройки → Външен вид може да скрие бутоните над каналите.",
+"OpenSubtitles": "OpenSubtitles"
 }

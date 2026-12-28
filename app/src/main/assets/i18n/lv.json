@@ -1672,5 +1672,14 @@
 "Search groups": "Meklēt grupas",
 "Opens with the PIN": "Atveras ar PIN",
 "Playlists for Live TV": "Saraksti tiešraides TV",
-"The one in use is always shown. Tick others to show beside it.": "Izmantotais saraksts tiek rādīts vienmēr. Atzīmējiet citus, lai rādītu tos blakus."
+"The one in use is always shown. Tick others to show beside it.": "Izmantotais saraksts tiek rādīts vienmēr. Atzīmējiet citus, lai rādītu tos blakus.",
+"All groups at once": "Visas grupas uzreiz",
+"Live TV can show the groups of several playlists: press the button above the groups.": "Tiešraides TV var rādīt vairāku atskaņošanas sarakstu grupas: nospiediet pogu virs grupām.",
+"A new home page": "Jauna sākumlapa",
+"New films and series in a large banner, your account details and the weather.": "Jaunas filmas un seriāli lielā reklāmkarogā, jūsu konta dati un laikapstākļi.",
+"They can come from several playlists, and Sources picks another quality.": "Tie var būt no vairākiem sarakstiem, un “Avoti” ļauj izvēlēties citu kvalitāti.",
+"Your username and password are enough now.": "Tagad pietiek ar lietotājvārdu un paroli.",
+"A calmer channel list": "Mierīgāks kanālu saraksts",
+"Settings → Appearance can hide the buttons above the channels.": "Iestatījumi → Izskats var paslēpt pogas virs kanāliem.",
+"OpenSubtitles": "OpenSubtitles"
 }
