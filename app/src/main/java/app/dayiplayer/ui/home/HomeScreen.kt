@@ -1,5 +1,9 @@
 package app.dayiplayer.ui.home
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.layout.BoxWithConstraints
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -268,91 +272,100 @@ fun HomeScreen() {
         LaunchedEffect(showFilms, ready) {
             if (onFilm && showFilms && list.layoutInfo.visibleItemsInfo.none { it.key == "films" }) list.scrollToItem(1)
         }
-        LazyColumn(
-            state = list,
-            modifier = Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (phone) 18.dp else 22.dp),
-            contentPadding = PaddingValues(start = side, end = side, top = if (tv) 12.dp else side, bottom = side),
-        ) {
-            item(key = "top") {
-                // Up to the banner or the buttons: the whole top of the page shows.
-                Column(
-                    Modifier.onFocusChanged { if (it.hasFocus && tv) scope.launch { list.animateScrollToItem(0) } },
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    if (!tv) header(null)
-                    if (banner.isNotEmpty()) HomeHero(banner, phone, play = held("hero_play"), info = held("hero_info"), onBeforeFirst = { sideMenu = true })
-                }
-            }
-            if (empty) item(key = "empty") {
-                Column(Modifier.testTag("home_empty"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(t("Your favourites and the channels you watched last show here, with what's on now and later today. Hold OK on a channel to add it to Favorites."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-                    ActionButton(t("Back"), { nav.back() }, toSide.focusRequester(first))
-                }
-            }
-            if (showFilms) item(key = "films") {
-                val newEpisodes by remember(filmLists) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmLists) }.collectAsStateWithLifecycle(emptySet())
-                ResumeRow(
-                    films, resumeCard, newEpisodes, firstCard = toSide,
-                    backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
-                    onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
-                    onHold = onHold@{ r ->
-                        val p = r.progress
-                        val series = p.seriesId
-                        focusedTag = FILM + app.dayiplayer.ui.library.resumeId(p)
-                        nav.push(if (series != null) Screen.SeriesDetails(p.playlistId, series) else Screen.MovieDetails(p.playlistId, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
-                    },
-                )
-            }
-            fun channelRow(row: Shelf) = item(key = row.tag) {
-                Column(Modifier.testTag(row.tag), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RowTitle(row.title)
-                    LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        itemsIndexed(row.cells, key = { _, c -> if (row.tag == "home_favorites" || row.tag == "home_recent") c.channel.id else "${c.channel.id}|${c.programme?.id}" }) { i, c ->
-                            val tag = "${row.tag}_$i"
-                            val later = c.upcoming(now)
-                            ShowCard(
-                                c, now, later && c.programme?.let { Reminders.key(c.channel.playlistId, c.channel.stableKey, it.startMs) } in reminders,
-                                Modifier.width(card).then(held(tag)).testTag(tag), listTag = listTags[c.channel.playlistId],
-                            ) { if (later) upcoming = ProgrammeHit(c.programme!!, c.channel) else play(c.channel) }
-                        }
+        // On a phone or tablet held upright the banner leaves room for the header over it and the whole Continue watching
+        // row under it: title, the card's picture and its two lines.
+        var headerHeight by remember { mutableIntStateOf(0) }
+        val density = LocalDensity.current
+        val rowHeight = resumeCard * 9 / 16 + 100.dp * density.fontScale.coerceAtLeast(1f)
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val above = side + with(density) { headerHeight.toDp() } + 14.dp
+            val room = maxHeight - above - (if (phone) 18.dp else 22.dp) - rowHeight
+            LazyColumn(
+                state = list,
+                modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(if (phone) 18.dp else 22.dp),
+                contentPadding = PaddingValues(start = side, end = side, top = if (tv) 12.dp else side, bottom = side),
+            ) {
+                item(key = "top") {
+                    // Up to the banner or the buttons: the whole top of the page shows.
+                    Column(
+                        Modifier.onFocusChanged { if (it.hasFocus && tv) scope.launch { list.animateScrollToItem(0) } },
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        if (!tv) Box(Modifier.onSizeChanged { headerHeight = it.height }) { header(null) }
+                        if (banner.isNotEmpty()) HomeHero(banner, phone, play = held("hero_play"), info = held("hero_info"), onBeforeFirst = { sideMenu = true }, room = room)
                     }
                 }
-            }
-            if (favorites.cells.isNotEmpty()) channelRow(favorites)
-            val poster = if (phone) 108.dp else 136.dp
-            if (newFilms.isNotEmpty()) item(key = "new_films") {
-                Column(Modifier.testTag("home_new_films"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RowTitle(t("Newly added films"))
-                    LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        itemsIndexed(newFilms, key = { _, m -> "${m.playlistId}:${m.streamId}" }) { i, m ->
-                            val tag = "home_new_films_$i"
-                            Box(if (i == 0) toSide else Modifier) {
-                                PosterCard(
-                                    m.name, m.poster, tag, { if (it) { focusedTag = tag; leftBy = null } }, width = poster,
-                                    focusRequester = first.takeIf { tag == target }, caption = added(m.addedAt, now),
-                                ) { nav.push(Screen.MovieDetails(m.playlistId, m.streamId)) }
+                if (empty) item(key = "empty") {
+                    Column(Modifier.testTag("home_empty"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Text(t("Your favourites and the channels you watched last show here, with what's on now and later today. Hold OK on a channel to add it to Favorites."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
+                        ActionButton(t("Back"), { nav.back() }, toSide.focusRequester(first))
+                    }
+                }
+                if (showFilms) item(key = "films") {
+                    val newEpisodes by remember(filmLists) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmLists) }.collectAsStateWithLifecycle(emptySet())
+                    ResumeRow(
+                        films, resumeCard, newEpisodes, firstCard = toSide,
+                        backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
+                        onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
+                        onHold = onHold@{ r ->
+                            val p = r.progress
+                            val series = p.seriesId
+                            focusedTag = FILM + app.dayiplayer.ui.library.resumeId(p)
+                            nav.push(if (series != null) Screen.SeriesDetails(p.playlistId, series) else Screen.MovieDetails(p.playlistId, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
+                        },
+                    )
+                }
+                fun channelRow(row: Shelf) = item(key = row.tag) {
+                    Column(Modifier.testTag(row.tag), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        RowTitle(row.title)
+                        LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            itemsIndexed(row.cells, key = { _, c -> if (row.tag == "home_favorites" || row.tag == "home_recent") c.channel.id else "${c.channel.id}|${c.programme?.id}" }) { i, c ->
+                                val tag = "${row.tag}_$i"
+                                val later = c.upcoming(now)
+                                ShowCard(
+                                    c, now, later && c.programme?.let { Reminders.key(c.channel.playlistId, c.channel.stableKey, it.startMs) } in reminders,
+                                    Modifier.width(card).then(held(tag)).testTag(tag), listTag = listTags[c.channel.playlistId],
+                                ) { if (later) upcoming = ProgrammeHit(c.programme!!, c.channel) else play(c.channel) }
                             }
                         }
                     }
                 }
-            }
-            if (newSeries.isNotEmpty()) item(key = "new_series") {
-                Column(Modifier.testTag("home_new_series"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RowTitle(t("Newly added series"))
-                    LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        itemsIndexed(newSeries, key = { _, s -> "${s.playlistId}:${s.seriesId}" }) { i, s ->
-                            val tag = "home_new_series_$i"
-                            Box(if (i == 0) toSide else Modifier) {
-                                PosterCard(
-                                    s.name, s.cover, tag, { if (it) { focusedTag = tag; leftBy = null } }, width = poster,
-                                    focusRequester = first.takeIf { tag == target }, caption = added(s.lastModified, now),
-                                ) { nav.push(Screen.SeriesDetails(s.playlistId, s.seriesId)) }
+                if (favorites.cells.isNotEmpty()) channelRow(favorites)
+                val poster = if (phone) 108.dp else 136.dp
+                if (newFilms.isNotEmpty()) item(key = "new_films") {
+                    Column(Modifier.testTag("home_new_films"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        RowTitle(t("Newly added films"))
+                        LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            itemsIndexed(newFilms, key = { _, m -> "${m.playlistId}:${m.streamId}" }) { i, m ->
+                                val tag = "home_new_films_$i"
+                                Box(if (i == 0) toSide else Modifier) {
+                                    PosterCard(
+                                        m.name, m.poster, tag, { if (it) { focusedTag = tag; leftBy = null } }, width = poster,
+                                        focusRequester = first.takeIf { tag == target }, caption = added(m.addedAt, now),
+                                    ) { nav.push(Screen.MovieDetails(m.playlistId, m.streamId)) }
+                                }
                             }
                         }
                     }
                 }
+                if (newSeries.isNotEmpty()) item(key = "new_series") {
+                    Column(Modifier.testTag("home_new_series"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        RowTitle(t("Newly added series"))
+                        LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            itemsIndexed(newSeries, key = { _, s -> "${s.playlistId}:${s.seriesId}" }) { i, s ->
+                                val tag = "home_new_series_$i"
+                                Box(if (i == 0) toSide else Modifier) {
+                                    PosterCard(
+                                        s.name, s.cover, tag, { if (it) { focusedTag = tag; leftBy = null } }, width = poster,
+                                        focusRequester = first.takeIf { tag == target }, caption = added(s.lastModified, now),
+                                    ) { nav.push(Screen.SeriesDetails(s.playlistId, s.seriesId)) }
+                                }
+                            }
+                        }
+                    }
+                }
+                rows.forEach { channelRow(it) }
             }
-            rows.forEach { channelRow(it) }
         }
     }
     androidx.activity.compose.BackHandler(enabled = LocalScreenActive.current && upcoming == null && !accounts && !sideMenu) {
