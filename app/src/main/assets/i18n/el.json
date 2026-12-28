@@ -1718,5 +1718,15 @@
 "Resolution": "Ανάλυση",
 "Frame rate (fps)": "Ρυθμός καρέ (fps)",
 "Video codec": "Κωδικοποιητής βίντεο",
-"Audio codec": "Κωδικοποιητής ήχου"
+"Audio codec": "Κωδικοποιητής ήχου",
+"Info bar your way": "Η μπάρα πληροφοριών όπως θέλετε",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Ρυθμίσεις → Γραμμή πληροφοριών και ρολόι → Διάταξη γραμμής πληροφοριών: ορίστε τι εμφανίζεται και πού.",
+"Which playlist?": "Ποια λίστα;",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Όπου αναμειγνύονται λίστες, ένα μικρό χρωματιστό σημάδι δείχνει τη λίστα κάθε καναλιού.",
+"A new menu on the home page": "Νέο μενού στην αρχική σελίδα",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Στην τηλεόραση το μενού είναι πλέον πάνω. Αριστερά ή σάρωση ανοίγει το πλαϊνό μενού.",
+"Playlists on or off": "Λίστες εντός ή εκτός",
+"Settings → Playlists can hide a playlist without deleting it.": "Ρυθμίσεις → Λίστες αναπαραγωγής: κρύψτε μια λίστα χωρίς να τη διαγράψετε.",
+"Turn the banner yourself": "Γυρίστε το banner μόνοι σας",
+"Swipe the big banner, or use the arrows of the remote.": "Σαρώστε το μεγάλο banner ή χρησιμοποιήστε τα βέλη του τηλεχειριστηρίου."
 }

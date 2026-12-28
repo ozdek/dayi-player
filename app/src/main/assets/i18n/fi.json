@@ -1717,5 +1717,15 @@
 "Resolution": "Tarkkuus",
 "Frame rate (fps)": "Kuvataajuus (fps)",
 "Video codec": "Videokoodekki",
-"Audio codec": "Äänikoodekki"
+"Audio codec": "Äänikoodekki",
+"Info bar your way": "Tietopalkki omalla tavalla",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Asetukset → Tietopalkki ja kello → Tietopalkin asettelu määrää, mitä näkyy ja missä.",
+"Which playlist?": "Mikä soittolista?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Kun soittolistat ovat sekaisin, lyhyt värillinen merkki kertoo kunkin kanavan listan.",
+"A new menu on the home page": "Uusi valikko etusivulla",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Televisiossa valikko on nyt ylhäällä. Vasen tai pyyhkäisy avaa sivuvalikon.",
+"Playlists on or off": "Soittolistat päälle tai pois",
+"Settings → Playlists can hide a playlist without deleting it.": "Asetukset → Soittolistat voi piilottaa soittolistan poistamatta sitä.",
+"Turn the banner yourself": "Selaa banneria itse",
+"Swipe the big banner, or use the arrows of the remote.": "Pyyhkäise isoa banneria tai käytä kaukosäätimen nuolia."
 }

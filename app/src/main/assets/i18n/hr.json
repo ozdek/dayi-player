@@ -1717,5 +1717,15 @@
 "Resolution": "Razlučivost",
 "Frame rate (fps)": "Broj sličica (fps)",
 "Video codec": "Video kodek",
-"Audio codec": "Audio kodek"
+"Audio codec": "Audio kodek",
+"Info bar your way": "Info traka po vašem",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Postavke → Informacijska traka i sat → Raspored informacijske trake određuje što se gdje prikazuje.",
+"Which playlist?": "Koji popis?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Gdje su popisi pomiješani, kratka oznaka u boji pokazuje popis svakog kanala.",
+"A new menu on the home page": "Novi izbornik na početnoj stranici",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Na televizoru je izbornik sada na vrhu. Lijevo ili povlačenje otvara bočni izbornik.",
+"Playlists on or off": "Uključivanje i isključivanje popisa",
+"Settings → Playlists can hide a playlist without deleting it.": "Postavke → Playliste može sakriti popis bez brisanja.",
+"Turn the banner yourself": "Sami listajte banner",
+"Swipe the big banner, or use the arrows of the remote.": "Povucite veliki banner ili koristite strelice daljinskog upravljača."
 }

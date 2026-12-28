@@ -1718,5 +1718,15 @@
 "Resolution": "Резолуција",
 "Frame rate (fps)": "Број слика у секунди (fps)",
 "Video codec": "Видео кодек",
-"Audio codec": "Аудио кодек"
+"Audio codec": "Аудио кодек",
+"Info bar your way": "Инфо трака по вашем",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Подешавања → Инфо трака и сат → Распоред инфо траке одређује шта се где приказује.",
+"Which playlist?": "Која листа?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Где су листе помешане, кратка ознака у боји показује листу сваког канала.",
+"A new menu on the home page": "Нови мени на почетној страни",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "На телевизору је мени сада на врху. Лево или превлачење отвара бочни мени.",
+"Playlists on or off": "Укључивање и искључивање листа",
+"Settings → Playlists can hide a playlist without deleting it.": "Подешавања → Плејлисте може да сакрије листу без брисања.",
+"Turn the banner yourself": "Сами листајте банер",
+"Swipe the big banner, or use the arrows of the remote.": "Превуците велики банер или користите стрелице даљинског."
 }

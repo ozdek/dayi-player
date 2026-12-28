@@ -1718,5 +1718,15 @@
 "Resolution": "Resolutie",
 "Frame rate (fps)": "Beeldsnelheid (fps)",
 "Video codec": "Videocodec",
-"Audio codec": "Audiocodec"
+"Audio codec": "Audiocodec",
+"Info bar your way": "De infobalk zoals u wilt",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Instellingen → Infobalk en klok → Indeling van de infobalk bepaalt wat waar verschijnt.",
+"Which playlist?": "Welke afspeellijst?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Waar lijsten door elkaar staan, toont een kort gekleurd teken de lijst van elke zender.",
+"A new menu on the home page": "Nieuw menu op de startpagina",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Op tv staat het menu nu bovenaan. Links of vegen opent het zijmenu.",
+"Playlists on or off": "Afspeellijsten aan of uit",
+"Settings → Playlists can hide a playlist without deleting it.": "Instellingen → Afspeellijsten kan een lijst verbergen zonder hem te wissen.",
+"Turn the banner yourself": "Blader zelf door de banner",
+"Swipe the big banner, or use the arrows of the remote.": "Veeg over de grote banner of gebruik de pijlen van de afstandsbediening."
 }

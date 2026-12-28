@@ -1717,5 +1717,15 @@
 "Resolution": "தெளிவுத்திறன்",
 "Frame rate (fps)": "பிரேம் வீதம் (fps)",
 "Video codec": "வீடியோ கோடெக்",
-"Audio codec": "ஆடியோ கோடெக்"
+"Audio codec": "ஆடியோ கோடெக்",
+"Info bar your way": "உங்கள் விருப்பப்படி தகவல் பட்டை",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "அமைப்புகள் → தகவல் பட்டை மற்றும் கடிகாரம் → தகவல் பட்டையின் அமைப்பு மூலம் எங்கே எது தெரிய வேண்டும் என அமைக்கலாம்.",
+"Which playlist?": "எந்தப் பிளேலிஸ்ட்?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "பிளேலிஸ்ட்கள் கலந்துள்ள இடங்களில், சிறிய வண்ணக் குறி ஒவ்வொரு சேனலின் பிளேலிஸ்ட்டையும் காட்டும்.",
+"A new menu on the home page": "முகப்புப் பக்கத்தில் புதிய மெனு",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "டிவியில் மெனு இப்போது மேலே உள்ளது. இடது பொத்தான் அல்லது ஸ்வைப் பக்க மெனுவைத் திறக்கும்.",
+"Playlists on or off": "பிளேலிஸ்ட் இயக்கம் அல்லது நிறுத்தம்",
+"Settings → Playlists can hide a playlist without deleting it.": "அமைப்புகள் → பிளேலிஸ்ட்கள் மூலம் பிளேலிஸ்ட்டை நீக்காமல் மறைக்கலாம்.",
+"Turn the banner yourself": "பேனரை நீங்களே மாற்றுங்கள்",
+"Swipe the big banner, or use the arrows of the remote.": "பெரிய பேனரை ஸ்வைப் செய்யுங்கள், அல்லது ரிமோட்டின் அம்புகளைப் பயன்படுத்துங்கள்."
 }

@@ -1718,5 +1718,15 @@
 "Resolution": "გარჩევადობა",
 "Frame rate (fps)": "კადრების სიხშირე (fps)",
 "Video codec": "ვიდეოკოდეკი",
-"Audio codec": "აუდიოკოდეკი"
+"Audio codec": "აუდიოკოდეკი",
+"Info bar your way": "ინფო ზოლი თქვენებურად",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "პარამეტრები → საინფორმაციო ზოლი და საათი → საინფორმაციო ზოლის განლაგება განსაზღვრავს, რა სად გამოჩნდეს.",
+"Which playlist?": "რომელი ფლეილისტი?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "სადაც ფლეილისტები შერეულია, მოკლე ფერადი ნიშანი აჩვენებს თითოეული არხის ფლეილისტს.",
+"A new menu on the home page": "ახალი მენიუ მთავარ გვერდზე",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "ტელევიზორზე მენიუ ახლა ზემოთაა. მარცხნივ ან გადასმა ხსნის გვერდით მენიუს.",
+"Playlists on or off": "ფლეილისტების ჩართვა და გამორთვა",
+"Settings → Playlists can hide a playlist without deleting it.": "პარამეტრები → პლეილისტები ფლეილისტს წაშლის გარეშე მალავს.",
+"Turn the banner yourself": "თავად გადაფურცლეთ ბანერი",
+"Swipe the big banner, or use the arrows of the remote.": "გადაუსვით დიდ ბანერს ან გამოიყენეთ პულტის ისრები."
 }

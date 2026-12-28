@@ -1718,5 +1718,15 @@
 "Resolution": "रिज़ॉल्यूशन",
 "Frame rate (fps)": "फ़्रेम दर (fps)",
 "Video codec": "वीडियो कोडेक",
-"Audio codec": "ऑडियो कोडेक"
+"Audio codec": "ऑडियो कोडेक",
+"Info bar your way": "अपनी पसंद का जानकारी बार",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "सेटिंग्स → जानकारी पट्टी और घड़ी → सूचना पट्टी का लेआउट से तय करें कि कहाँ क्या दिखे।",
+"Which playlist?": "कौन-सी प्लेलिस्ट?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "जहाँ प्लेलिस्ट मिली हों, वहाँ छोटा रंगीन निशान हर चैनल की प्लेलिस्ट बताता है।",
+"A new menu on the home page": "होम पेज पर नया मेनू",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "टीवी पर मेनू अब ऊपर है। बायाँ बटन या स्वाइप साइड मेनू खोलता है।",
+"Playlists on or off": "प्लेलिस्ट चालू या बंद",
+"Settings → Playlists can hide a playlist without deleting it.": "सेटिंग्स → प्लेलिस्ट से प्लेलिस्ट हटाए बिना छिपाई जा सकती है।",
+"Turn the banner yourself": "बैनर खुद पलटें",
+"Swipe the big banner, or use the arrows of the remote.": "बड़े बैनर को स्वाइप करें, या रिमोट के तीर इस्तेमाल करें।"
 }

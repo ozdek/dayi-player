@@ -1725,5 +1725,15 @@
 "Resolution": "Rozdzielczość",
 "Frame rate (fps)": "Liczba klatek (fps)",
 "Video codec": "Kodek wideo",
-"Audio codec": "Kodek dźwięku"
+"Audio codec": "Kodek dźwięku",
+"Info bar your way": "Pasek informacji po swojemu",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Ustawienia → Pasek informacji i zegar → Układ paska informacji określa, co i gdzie się wyświetla.",
+"Which playlist?": "Która lista?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Gdy listy są wymieszane, krótki kolorowy znacznik pokazuje listę każdego kanału.",
+"A new menu on the home page": "Nowe menu na stronie głównej",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Na telewizorze menu jest teraz na górze. W lewo lub przesunięcie otwiera menu boczne.",
+"Playlists on or off": "Listy włączone lub wyłączone",
+"Settings → Playlists can hide a playlist without deleting it.": "Ustawienia → Playlisty pozwala ukryć listę bez jej usuwania.",
+"Turn the banner yourself": "Przewijaj baner samodzielnie",
+"Swipe the big banner, or use the arrows of the remote.": "Przesuń duży baner lub użyj strzałek pilota."
 }

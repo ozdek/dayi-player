@@ -1712,5 +1712,15 @@
 "Resolution": "Rezoluție",
 "Frame rate (fps)": "Cadre pe secundă (fps)",
 "Video codec": "Codec video",
-"Audio codec": "Codec audio"
+"Audio codec": "Codec audio",
+"Info bar your way": "Bara de informații cum doriți",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Setări → Bara de informații și ceasul → Aspectul barei de informații stabilește ce apare și unde.",
+"Which playlist?": "Ce listă?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Unde listele sunt amestecate, un mic semn colorat arată lista fiecărui canal.",
+"A new menu on the home page": "Meniu nou pe pagina principală",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Pe televizor meniul este acum sus. Stânga sau o glisare deschide meniul lateral.",
+"Playlists on or off": "Liste pornite sau oprite",
+"Settings → Playlists can hide a playlist without deleting it.": "Setări → Liste de redare poate ascunde o listă fără a o șterge.",
+"Turn the banner yourself": "Derulați singur bannerul",
+"Swipe the big banner, or use the arrows of the remote.": "Glisați bannerul mare sau folosiți săgețile telecomenzii."
 }

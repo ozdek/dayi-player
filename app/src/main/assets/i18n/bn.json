@@ -1717,5 +1717,15 @@
 "Resolution": "রেজোলিউশন",
 "Frame rate (fps)": "ফ্রেম রেট (fps)",
 "Video codec": "ভিডিও কোডেক",
-"Audio codec": "অডিও কোডেক"
+"Audio codec": "অডিও কোডেক",
+"Info bar your way": "আপনার মতো তথ্য বার",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "সেটিংস → তথ্য বার ও ঘড়ি → তথ্য বারের বিন্যাস থেকে ঠিক করুন কোথায় কী দেখাবে।",
+"Which playlist?": "কোন প্লেলিস্ট?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "যেখানে প্লেলিস্টগুলো মিশে থাকে, ছোট রঙিন চিহ্ন প্রতিটি চ্যানেলের প্লেলিস্ট দেখায়।",
+"A new menu on the home page": "হোম পেজে নতুন মেনু",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "টিভিতে মেনু এখন উপরে। বাম বোতাম বা সোয়াইপ পাশের মেনু খোলে।",
+"Playlists on or off": "প্লেলিস্ট চালু বা বন্ধ",
+"Settings → Playlists can hide a playlist without deleting it.": "সেটিংস → প্লেলিস্ট থেকে প্লেলিস্ট না মুছেই লুকানো যায়।",
+"Turn the banner yourself": "ব্যানার নিজেই ঘোরান",
+"Swipe the big banner, or use the arrows of the remote.": "বড় ব্যানারটি সোয়াইপ করুন, বা রিমোটের তীর ব্যবহার করুন।"
 }

@@ -1722,5 +1722,15 @@
 "Resolution": "分辨率",
 "Frame rate (fps)": "帧率 (fps)",
 "Video codec": "视频编码",
-"Audio codec": "音频编码"
+"Audio codec": "音频编码",
+"Info bar your way": "按您的方式排列信息栏",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "在设置 → 信息栏与时钟 → 信息栏布局中设置显示内容和位置。",
+"Which playlist?": "哪个播放列表？",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "多个播放列表混合显示时，彩色短标记会标明每个频道所属的列表。",
+"A new menu on the home page": "主页新菜单",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "电视上的菜单现在位于顶部。按左键或滑动可打开侧边菜单。",
+"Playlists on or off": "开启或关闭播放列表",
+"Settings → Playlists can hide a playlist without deleting it.": "在设置 → 播放列表中可隐藏播放列表而不删除。",
+"Turn the banner yourself": "自己翻看横幅",
+"Swipe the big banner, or use the arrows of the remote.": "滑动大横幅，或使用遥控器的方向键。"
 }

@@ -1716,5 +1716,15 @@
 "Resolution": "Izšķirtspēja",
 "Frame rate (fps)": "Kadru ātrums (fps)",
 "Video codec": "Video kodeks",
-"Audio codec": "Audio kodeks"
+"Audio codec": "Audio kodeks",
+"Info bar your way": "Informācijas josla pēc jūsu prāta",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Iestatījumi → Informācijas josla un pulkstenis → Informācijas joslas izkārtojums nosaka, kas kur parādās.",
+"Which playlist?": "Kurš atskaņošanas saraksts?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Kur saraksti ir sajaukti, īsa krāsaina atzīme parāda katra kanāla sarakstu.",
+"A new menu on the home page": "Jauna izvēlne sākumlapā",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Televizorā izvēlne tagad ir augšā. Poga pa kreisi vai vilkšana atver sānu izvēlni.",
+"Playlists on or off": "Saraksti ieslēgti vai izslēgti",
+"Settings → Playlists can hide a playlist without deleting it.": "Iestatījumi → Atskaņošanas saraksti var paslēpt sarakstu, to nedzēšot.",
+"Turn the banner yourself": "Šķirstiet reklāmkarogu paši",
+"Swipe the big banner, or use the arrows of the remote.": "Velciet lielo reklāmkarogu vai izmantojiet pults bultiņas."
 }

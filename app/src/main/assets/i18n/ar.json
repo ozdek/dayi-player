@@ -1725,5 +1725,15 @@
 "Resolution": "الدقة",
 "Frame rate (fps)": "معدل الإطارات (fps)",
 "Video codec": "ترميز الفيديو",
-"Audio codec": "ترميز الصوت"
+"Audio codec": "ترميز الصوت",
+"Info bar your way": "شريط المعلومات كما تريد",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "الإعدادات ← شريط المعلومات والساعة ← تخطيط شريط المعلومات: حدّد ما يظهر وأين.",
+"Which playlist?": "أي قائمة تشغيل؟",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "حيث تختلط قوائم التشغيل، تظهر علامة ملونة قصيرة لقائمة كل قناة.",
+"A new menu on the home page": "قائمة جديدة في الصفحة الرئيسية",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "على التلفزيون أصبحت القائمة في الأعلى. زر اليسار أو السحب يفتح القائمة الجانبية.",
+"Playlists on or off": "تشغيل قوائم التشغيل أو إيقافها",
+"Settings → Playlists can hide a playlist without deleting it.": "الإعدادات ← قوائم التشغيل: يمكنك إخفاء قائمة تشغيل دون حذفها.",
+"Turn the banner yourself": "قلّب اللافتة بنفسك",
+"Swipe the big banner, or use the arrows of the remote.": "اسحب اللافتة الكبيرة أو استخدم أسهم جهاز التحكم."
 }
