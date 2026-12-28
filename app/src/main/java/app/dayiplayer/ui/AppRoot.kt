@@ -368,6 +368,7 @@ fun AppRoot() {
                 Screen.TeamSearch -> app.dayiplayer.ui.organise.TeamSearchScreen()
                     Screen.SettingsOrder -> app.dayiplayer.ui.settings.SettingsOrderScreen()
                     Screen.RailOrder -> app.dayiplayer.ui.settings.RailOrderScreen()
+                    Screen.InfoBarLayout -> app.dayiplayer.ui.settings.InfoBarLayoutScreen()
                     Screen.RemoteButtonSettings -> app.dayiplayer.ui.organise.RemoteButtonsScreen()
                     Screen.Settings -> SettingsScreen(playInSettings)
                     Screen.Library -> app.dayiplayer.ui.library.LibraryScreen()

@@ -38,6 +38,7 @@ sealed interface Screen {
     /** Settings → Sports → Find a team. */
     data object TeamSearch : Screen
     data object RailOrder : Screen
+    data object InfoBarLayout : Screen
     /** Settings → Remote buttons. */
     data object RemoteButtonSettings : Screen
     /** Movies & Series (Xtream accounts). */
@@ -102,5 +103,5 @@ val LocalNavigator = staticCompositionLocalOf<Navigator> { error("Navigator not 
 val LocalScreenActive = androidx.compose.runtime.compositionLocalOf { true }
 
 /** Settings and the screens it opens (Remote buttons, Option cards, the group and channel managers). */
-fun Screen.isPartOfSettings(): Boolean = this == Screen.Settings || this == Screen.RemoteButtonSettings || this == Screen.OptionCards || this == Screen.LeagueOrder || this == Screen.TeamSearch || this == Screen.SettingsOrder || this == Screen.RailOrder ||
+fun Screen.isPartOfSettings(): Boolean = this == Screen.Settings || this == Screen.RemoteButtonSettings || this == Screen.OptionCards || this == Screen.LeagueOrder || this == Screen.TeamSearch || this == Screen.SettingsOrder || this == Screen.RailOrder || this == Screen.InfoBarLayout ||
     this is Screen.ManageGroups || this is Screen.ManageChannels || this is Screen.ManageLibraryGroups

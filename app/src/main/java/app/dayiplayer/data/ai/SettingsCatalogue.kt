@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 248 rows, 151 of them it can change. */
+/** Every Settings row the assistant knows: 249 rows, 151 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -198,10 +198,11 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_show_numbers", "Show channel numbers", "Logos and names", null, null, Change.Switch({ it.showChannelNumbers }, { s, v -> s.copy(showChannelNumbers = v) })),
     SettingInfo("setting_guide_logos_first", "Prefer the guide's channel logos", "Logos and names", null, "Off: the playlist's logo comes first and the guide's icon fills in where it has none.", Change.Switch({ it.guideLogosFirst }, { s, v -> s.copy(guideLogosFirst = v) })),
     SettingInfo("setting_logo_folder_off", "Stop using the folder", "Logos and names", null, null),
+    SettingInfo("setting_info_bar_layout", "Info bar layout", "Info bar and clock", "Info bar", "The order and place of everything in the info bar."),
     SettingInfo("setting_banner_timeout", "Info bar stays for", "Info bar and clock", "Info bar", null),
     SettingInfo("setting_solid_info_bar", "Solid black info bar", "Info bar and clock", "Info bar", null, Change.Switch({ it.solidInfoBar }, { s, v -> s.copy(solidInfoBar = v) })),
     SettingInfo("setting_stream_badges", "Show video and sound details", "Info bar and clock", "Info bar", "The resolution, frame rate and sound format beside the channel's name.", Change.Switch({ it.showStreamBadges }, { s, v -> s.copy(showStreamBadges = v) })),
-    SettingInfo("setting_show_source", "Show playlist and group name in the info bar", "Info bar and clock", "Info bar", null, Change.Switch({ it.showPlaylistAndGroup }, { s, v -> s.copy(showPlaylistAndGroup = v) })),
+    SettingInfo("setting_show_source", "Show playlist and group name in the info bar", "Info bar and clock", "Info bar", null, Change.Switch({ it.infoBar.showSource }, { s, v -> s.copy(infoBar = s.infoBar.copy(showSource = v)) })),
     SettingInfo("setting_pixel_resolution", "Show the real picture size (1920×1080) in the info bar", "Info bar and clock", "Info bar", null, Change.Switch({ it.showPixelResolution }, { s, v -> s.copy(showPixelResolution = v) })),
     SettingInfo("setting_network_speed", "Show network speed (Mb/s) while playing", "Info bar and clock", "Info bar", null, Change.Switch({ it.showNetworkSpeed }, { s, v -> s.copy(showNetworkSpeed = v) })),
     SettingInfo("setting_show_clock", "Show clock", "Info bar and clock", "Clock", null, Change.Switch({ it.showClock }, { s, v -> s.copy(showClock = v) })),
