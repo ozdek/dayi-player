@@ -7,11 +7,13 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Fixed
 - **OpenSubtitles under API keys.** Settings → API keys no longer asks for an OpenSubtitles key: your username and password under Settings → Subtitles are enough.
+- **Edges on the settings pages.** In see-through themes such as Liquid glass, the title, the section buttons and the help box now line up with the cards, and the help box no longer looks as if it runs off the screen.
 
 ### Added
 - **Turn the big banner yourself.** On the home page and the Movies and Series pages, swipe it left or right on phones and tablets; with a TV remote, press Right past "More info" or Left past "Watch now". Left or a right swipe on the first title still opens the menu (the groups on Movies and Series), and dots show where you are.
 - **The menu at the top of the home page on TV.** Home, Live, TV guide, Movies, Series and the other sections you have turned on now sit in a bar between the app name and the buttons; with many of them on, they show as icons. Back takes you to it from anywhere on the page, and Back again leaves the page. The weather there is beside the time, without the town's name.
 - **The side menu on the home page.** Press Left on the first item of a row or of the top menu, or swipe right on phones and tablets, and the main menu slides in.
+- **Turn a playlist off without deleting it.** Settings → Playlists has a “Playlist on” switch on each playlist. While it is off, its channels, movies, series and guide are hidden and not updated, and its details stay saved.
 - **Recently watched on a remote button.** Under Settings > Remote buttons you can give a button the "Recent" action: it opens your recently watched channels in fullscreen.
 - **Arrange the info bar your way.** Settings → Info bar and clock → "Info bar layout" sets the order of the playlist, channel name, video and sound details, programme and next programme, and where the logo, clock, channel number, "Live" label and progress bar go (or turns them off). A preview shows the result, on TV, phones and tablets.
 - **Video codec in the info bar.** The details now name the picture's codec (H.264, H.265…) beside the resolution, frame rate and sound, and you can put these four in your own order. On upright phones, where there is no room beside the name, they now show under it.
