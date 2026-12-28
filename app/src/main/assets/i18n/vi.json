@@ -1624,5 +1624,20 @@
 "Missing channel logos": "Logo kênh bị thiếu",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Giờ đây sẽ tải được nhiều logo kênh hơn, và kênh 24/7 không có logo có thể hiện áp phích.",
 "Updates on Android 7.0": "Cập nhật trên Android 7.0",
-"Checking for updates works again on older devices.": "Tính năng kiểm tra bản cập nhật đã hoạt động lại trên thiết bị cũ."
+"Checking for updates works again on older devices.": "Tính năng kiểm tra bản cập nhật đã hoạt động lại trên thiết bị cũ.",
+"API key": "Khóa API",
+"How to set it up": "Cách thiết lập",
+"Subtitles from the internet (OpenSubtitles)": "Phụ đề từ internet (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Với phim và phim bộ: mở Phụ đề trong trình phát rồi chọn “Tìm trực tuyến…”.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Khi đã đăng nhập trên trang, mở opensubtitles.com/consumers, thêm một consumer (tên bất kỳ, bật tải ẩn danh) và nhập khóa API của nó vào “Khóa API” ở đây.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Nhập tên người dùng (không phải email) và mật khẩu ở đây, rồi nhấn Kiểm tra.",
+"Downloads count on your account and are limited per day.": "Lượt tải được tính vào tài khoản của bạn và có giới hạn mỗi ngày.",
+"Signed in: subtitles can be downloaded.": "Đã đăng nhập: có thể tải phụ đề.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Thiết lập OpenSubtitles trong Cài đặt → Xem → Phụ đề.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles không chấp nhận khóa API",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles không chấp nhận tên người dùng hoặc mật khẩu",
+"Enter your API key first": "Hãy nhập khóa API trước",
+"Enter your username and password first": "Hãy nhập tên người dùng và mật khẩu trước",
+"Paste the details and send them. They fill the fields on this screen.": "Dán thông tin rồi gửi. Thông tin sẽ được điền vào các ô trên màn hình này.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Nhập tên người dùng (không phải email) và mật khẩu ở đây, rồi nhấn Kiểm tra."
 }

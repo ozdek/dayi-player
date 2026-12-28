@@ -1623,5 +1623,20 @@
 "Missing channel logos": "ಕಾಣೆಯಾದ ಚಾನಲ್ ಲೋಗೋಗಳು",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "ಈಗ ಹೆಚ್ಚಿನ ಚಾನಲ್ ಲೋಗೋಗಳು ಲೋಡ್ ಆಗಬೇಕು, ಮತ್ತು ಲೋಗೋ ಇಲ್ಲದ 24/7 ಚಾನಲ್‌ಗಳು ಪೋಸ್ಟರ್ ತೋರಿಸಬಹುದು.",
 "Updates on Android 7.0": "Android 7.0 ನಲ್ಲಿ ನವೀಕರಣಗಳು",
-"Checking for updates works again on older devices.": "ಹಳೆಯ ಸಾಧನಗಳಲ್ಲಿ ನವೀಕರಣ ಪರಿಶೀಲನೆ ಮತ್ತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ."
+"Checking for updates works again on older devices.": "ಹಳೆಯ ಸಾಧನಗಳಲ್ಲಿ ನವೀಕರಣ ಪರಿಶೀಲನೆ ಮತ್ತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
+"API key": "API ಕೀ",
+"How to set it up": "ಹೇಗೆ ಹೊಂದಿಸುವುದು",
+"Subtitles from the internet (OpenSubtitles)": "ಇಂಟರ್ನೆಟ್‌ನಿಂದ ಉಪಶೀರ್ಷಿಕೆಗಳು (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳಿಗೆ: ಪ್ಲೇಯರ್‌ನಲ್ಲಿ ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ತೆರೆದು “ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಹುಡುಕಿ…” ಆಯ್ಕೆಮಾಡಿ.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. ಸೈಟ್‌ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗಿರುವಾಗ opensubtitles.com/consumers ತೆರೆದು, ಒಂದು consumer ಸೇರಿಸಿ (ಯಾವುದೇ ಹೆಸರು, ಅನಾಮಧೇಯ ಡೌನ್‌ಲೋಡ್ ಆನ್) ಮತ್ತು ಅದರ API ಕೀಯನ್ನು ಇಲ್ಲಿ “API ಕೀ”ಯಲ್ಲಿ ಬರೆಯಿರಿ.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. ನಿಮ್ಮ ಬಳಕೆದಾರಹೆಸರು (ಇಮೇಲ್ ವಿಳಾಸವಲ್ಲ) ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲಿ ನಮೂದಿಸಿ, ನಂತರ ಪರೀಕ್ಷಿಸಿ ಒತ್ತಿ.",
+"Downloads count on your account and are limited per day.": "ಡೌನ್‌ಲೋಡ್‌ಗಳು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಎಣಿಕೆಯಾಗುತ್ತವೆ ಮತ್ತು ದಿನಕ್ಕೆ ಮಿತಿಯಿದೆ.",
+"Signed in: subtitles can be downloaded.": "ಸೈನ್ ಇನ್ ಆಗಿದೆ: ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "OpenSubtitles ಅನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ವೀಕ್ಷಣೆ → ಉಪಶೀರ್ಷಿಕೆಗಳಲ್ಲಿ ಹೊಂದಿಸಿ.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles API ಕೀಯನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles ಬಳಕೆದಾರಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಸ್ವೀಕರಿಸಲಿಲ್ಲ",
+"Enter your API key first": "ಮೊದಲು ನಿಮ್ಮ API ಕೀ ನಮೂದಿಸಿ",
+"Enter your username and password first": "ಮೊದಲು ಬಳಕೆದಾರಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+"Paste the details and send them. They fill the fields on this screen.": "ವಿವರಗಳನ್ನು ಅಂಟಿಸಿ ಕಳುಹಿಸಿ. ಅವು ಈ ಪರದೆಯಲ್ಲಿರುವ ಕ್ಷೇತ್ರಗಳನ್ನು ತುಂಬುತ್ತವೆ.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. ನಿಮ್ಮ ಬಳಕೆದಾರಹೆಸರು (ಇಮೇಲ್ ವಿಳಾಸವಲ್ಲ) ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲಿ ನಮೂದಿಸಿ, ನಂತರ ಪರೀಕ್ಷಿಸಿ ಒತ್ತಿ."
 }

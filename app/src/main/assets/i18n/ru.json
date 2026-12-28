@@ -1631,5 +1631,20 @@
 "Missing channel logos": "Пропавшие логотипы каналов",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Теперь должно загружаться больше логотипов, а каналы 24/7 без логотипа могут показывать постер.",
 "Updates on Android 7.0": "Обновления на Android 7.0",
-"Checking for updates works again on older devices.": "Проверка обновлений снова работает на старых устройствах."
+"Checking for updates works again on older devices.": "Проверка обновлений снова работает на старых устройствах.",
+"API key": "Ключ API",
+"How to set it up": "Как настроить",
+"Subtitles from the internet (OpenSubtitles)": "Субтитры из интернета (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Для фильмов и сериалов: откройте в плеере «Субтитры» и выберите «Искать в интернете…».",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Войдя на сайт, откройте opensubtitles.com/consumers, добавьте consumer (любое имя, анонимные загрузки включены) и впишите его ключ API сюда в поле «Ключ API».",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Введите здесь имя пользователя (не адрес почты) и пароль, затем нажмите «Проверить».",
+"Downloads count on your account and are limited per day.": "Загрузки учитываются в вашем аккаунте и ограничены в день.",
+"Signed in: subtitles can be downloaded.": "Вход выполнен: субтитры можно скачивать.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Настройте OpenSubtitles в разделе Настройки → Просмотр → Субтитры.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles не принял ключ API",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles не принял имя пользователя или пароль",
+"Enter your API key first": "Сначала введите ключ API",
+"Enter your username and password first": "Сначала введите имя пользователя и пароль",
+"Paste the details and send them. They fill the fields on this screen.": "Вставьте данные и отправьте их. Они заполнят поля на этом экране.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Введите здесь имя пользователя (не адрес почты) и пароль, затем нажмите «Проверить»."
 }

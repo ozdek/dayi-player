@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Subtitles from OpenSubtitles are easier to set up.** Settings → Viewing → Subtitles now takes your OpenSubtitles username and password, with a Test button and a short guide; you no longer need an API key of your own. With your account signed in, downloads count on your account. "Search online…" now always shows in the subtitle list of films and series.
+
 ### Fixed
 - **Android 7: no more picture-in-picture button that only showed a message.** It needs Android 8, so the button and its setting are now hidden on older devices.
 

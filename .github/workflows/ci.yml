@@ -47,6 +47,8 @@ jobs:
         run: command -v sdkmanager >/dev/null && yes | sdkmanager --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
       - name: Build and weigh the APK
+        env:
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
         run: |
           # Lint has its own job.
           ./gradlew :app:assembleLiteRelease -x lintVitalLiteRelease --no-daemon

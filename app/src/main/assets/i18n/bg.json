@@ -1624,5 +1624,20 @@
 "Missing channel logos": "Липсващи лога на канали",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Вече би трябвало да се зареждат повече лога, а 24/7 каналите без лого могат да показват постер.",
 "Updates on Android 7.0": "Актуализации на Android 7.0",
-"Checking for updates works again on older devices.": "Проверката за актуализации отново работи на по-стари устройства."
+"Checking for updates works again on older devices.": "Проверката за актуализации отново работи на по-стари устройства.",
+"API key": "API ключ",
+"How to set it up": "Как се настройва",
+"Subtitles from the internet (OpenSubtitles)": "Субтитри от интернет (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "За филми и сериали: отворете „Субтитри“ в плейъра и изберете „Търсене онлайн…“.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Влезли в сайта, отворете opensubtitles.com/consumers, добавете consumer (произволно име, анонимни изтегляния включени) и въведете неговия API ключ тук в „API ключ“.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Въведете тук потребителско име (не имейл адреса) и парола, после натиснете „Тест“.",
+"Downloads count on your account and are limited per day.": "Изтеглянията се броят към акаунта ви и имат дневен лимит.",
+"Signed in: subtitles can be downloaded.": "Влезли сте: субтитрите могат да се изтеглят.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Настройте OpenSubtitles в Настройки → Гледане → Субтитри.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles не прие API ключа",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles не прие потребителското име или паролата",
+"Enter your API key first": "Първо въведете API ключа",
+"Enter your username and password first": "Първо въведете потребителско име и парола",
+"Paste the details and send them. They fill the fields on this screen.": "Поставете данните и ги изпратете. Те попълват полетата на този екран.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Въведете тук потребителско име (не имейл адреса) и парола, после натиснете „Тест“."
 }
