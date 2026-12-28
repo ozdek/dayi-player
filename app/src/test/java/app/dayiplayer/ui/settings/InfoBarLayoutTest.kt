@@ -27,6 +27,8 @@ import app.dayiplayer.data.InfoBarDetail
 import app.dayiplayer.data.InfoBarElement
 import app.dayiplayer.data.InfoBarPlace
 import app.dayiplayer.data.InfoBarPrefs
+import app.dayiplayer.data.VodElement
+import app.dayiplayer.data.VodLayouts
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
@@ -214,6 +216,57 @@ class InfoBarLayoutTest {
         assertTrue(line().toString(), line().indexOf(InfoBarElement.PLAYLIST) < line().indexOf(InfoBarElement.GROUP))
         assertTrue(line().toString(), line().indexOf(InfoBarElement.GROUP) < line().indexOf(InfoBarElement.RESOLUTION))
         picture("infobar-tv-source")
+    }
+
+    @Test
+    fun theFilmPlayerHasItsOwnTab() {
+        show(FormFactor.TV)
+        tap("layout_vod")
+        picture("vodbar-tv-default")
+        fun place(element: VodElement) = prefs.vodItem(element).place
+        tap("vodbar_title")
+        tap("infobar_where")
+        press("choice_Top of the screen")
+        assertEquals(InfoBarPlace.SCREEN, place(VodElement.TITLE))
+        press("infobar_side")
+        picture("vodbar-tv-changed")
+        // The live bar is left as it was.
+        assertEquals(InfoBarPrefs().layout(), prefs.layout())
+        press("vodbar_classic")
+        assertEquals(VodLayouts.CLASSIC, prefs.vodLayout())
+        press("vodbar_with_poster")
+        assertEquals(VodLayouts.POSTER, prefs.vodLayout())
+        picture("vodbar-tv-poster")
+        press("vodbar_default")
+        assertEquals(InfoBarPrefs(), prefs)
+    }
+
+    @Test
+    fun theFilmLayoutSurvivesBeingStored() {
+        val changed = InfoBarPrefs(vodItems = VodLayouts.POSTER).let { it.copy(vodItems = it.vodLayout().reversed()) }
+        assertEquals(changed.vodLayout(), InfoBarPrefs.decode(null, false, changed.encodeVodLayout()).vodLayout())
+        listOf(VodLayouts.DEFAULT, VodLayouts.CLASSIC, VodLayouts.ALL_BELOW, VodLayouts.POSTER, VodLayouts.SIMPLE).forEach { layout ->
+            assertEquals(VodElement.entries.size, layout.map { it.element }.toSet().size)
+            layout.forEach { assertTrue("${it.element} ${it.place}", it.place in it.element.places) }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun aPhoneHasTheFilmTab() {
+        show(FormFactor.PHONE)
+        tap("layout_vod")
+        picture("vodbar-phone")
+        press("vodbar_simple")
+        assertEquals(VodLayouts.SIMPLE, prefs.vodLayout())
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h1100dp-port-xhdpi")
+    fun aTabletHasTheFilmTab() {
+        show(FormFactor.PHONE)
+        tap("layout_vod")
+        picture("vodbar-tablet")
     }
 
     @Test

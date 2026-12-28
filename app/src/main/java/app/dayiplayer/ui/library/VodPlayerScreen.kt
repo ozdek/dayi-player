@@ -62,7 +62,9 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -74,6 +76,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.InfoBarPlace
 import app.dayiplayer.data.soundLanguages
 import app.dayiplayer.data.textLanguages
 import app.dayiplayer.data.LibraryRepository
@@ -92,6 +95,7 @@ import java.io.File
 import java.util.Locale
 import app.dayiplayer.data.db.TitlePrefEntity
 import app.dayiplayer.data.VodPlay
+import app.dayiplayer.data.VodElement
 import app.dayiplayer.data.mediaOf
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
@@ -103,7 +107,6 @@ import app.dayiplayer.ui.components.Spinner
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.player.SeekBar
-import app.dayiplayer.ui.player.Badges
 import app.dayiplayer.ui.player.ofLanguages
 import app.dayiplayer.ui.player.StatsOverlay
 import app.dayiplayer.ui.player.ZOOM_STEPS
@@ -152,6 +155,9 @@ fun VodPlayerScreen(item: VodPlay) {
     val netSpeed = rememberNetSpeed(engine, settings.showNetworkSpeed || showStats)
     val sleepMinutes by graph.player.sleepMinutes.collectAsStateWithLifecycle()
     fun saveSettings(change: (AppSettings) -> AppSettings) { graph.appScope.launch { graph.settings.update(change) } }
+    val facts = rememberVodFacts(item, settings.infoBar.vodItem(VodElement.NEXT_EPISODE).place != InfoBarPlace.OFF)
+    // The controls' height, for the Skip button to stand above them.
+    var barHeight by remember { mutableIntStateOf(0) }
     val root = remember { FocusRequester() }
     val pause = remember { FocusRequester() }
     fun touched() { touchedAt = android.os.SystemClock.uptimeMillis() }
@@ -362,21 +368,39 @@ fun VodPlayerScreen(item: VodPlay) {
         }
         if (showStats) StatsOverlay(engine, netSpeed, Modifier.fillMaxSize().testTag("vod_stats"))
         if (controls && picker != "subtitle_sync") {
+            // Where the layout (Settings → "Player layout") puts each thing; when it ends is counted from where it is.
+            val times by produceState<Pair<Long, Int>?>(null, item, playback.isPaused) { onMain {
+                while (true) {
+                    val speed = engine.speed.takeIf { it > 0f } ?: 1f
+                    value = engine.seekInfo()?.takeIf { it.durationMs > 0 }?.let {
+                        val left = ((it.durationMs - it.positionMs).coerceAtLeast(0) / speed).toLong()
+                        System.currentTimeMillis() + left to ((left + 59_999) / 60_000).toInt()
+                    }
+                    delay(1_000)
+                }
+            } }
+            val model = VodBarModel(
+                facts, playback, settings, netSpeed?.takeIf { settings.showNetworkSpeed },
+                times?.first, times?.second, compact = touch,
+            )
+            val topLine = vodTopLine(model)
             // Modern icon controls: a soft gradient instead of a solid band; the name of the focused (or long-pressed) icon shows above the row.
-            Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
-                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
-                    Badges(playback, settings.showPixelResolution, netSpeed?.takeIf { settings.showNetworkSpeed }, settings.soundLanguages, settings.textLanguages, order = settings.infoBar.details())
-                    if (touch) IconControl(Icons.Outlined.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
+            if (topLine != null || touch) {
+                Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
+                    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Box(Modifier.weight(1f).testTag("vod_top_line")) { topLine?.invoke() }
+                        if (touch) IconControl(Icons.Outlined.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
+                    }
                 }
             }
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .onSizeChanged { barHeight = it.height }
                     .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.82f))))
                     .padding(horizontal = Tokens.SafeMargin).padding(top = 28.dp, bottom = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                SeekBar(engine, onUse = ::touched, stepButtons = false)
+                VodBarGrid(model) { SeekBar(engine, onUse = ::touched, stepButtons = false) }
                 Text(hint, modifier = Modifier.fillMaxWidth().height(18.dp).testTag("vod_hint"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center))
                 // Box instead of SpaceBetween: the transport row stays at the exact horizontal centre whatever the side groups' widths.
                 Box(Modifier.fillMaxWidth()) {
@@ -416,7 +440,7 @@ fun VodPlayerScreen(item: VodPlay) {
                     if (o.kind == SkipKind.CREDITS && next != null) { nav.back(); nav.push(Screen.VodPlayer(next.copy(autoPlays = 0))) } else engine.seekTo(o.toMs)
                     offer = null
                 },
-                Modifier.align(Alignment.BottomEnd).padding(end = Tokens.SafeMargin, bottom = if (controls) 198.dp else Tokens.SafeMargin).focusRequester(skip),
+                Modifier.align(Alignment.BottomEnd).padding(end = Tokens.SafeMargin, bottom = if (controls && picker != "subtitle_sync") with(LocalDensity.current) { barHeight.toDp() } else Tokens.SafeMargin).focusRequester(skip),
                 primary = true, tag = when (o.kind) { SkipKind.INTRO -> "vod_skip_intro"; SkipKind.RECAP -> "vod_skip_recap"; SkipKind.CREDITS -> "vod_next_episode" },
             )
         }

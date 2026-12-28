@@ -290,6 +290,7 @@ interface VodDao {
     @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND name GLOB :name AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT LIMIT 20")
     suspend fun seriesNamedLike(lists: List<Long>, name: String): List<SeriesEntity>
 
+    @Query("SELECT genre FROM film_genre WHERE playlistId = :playlistId AND streamId = :streamId") suspend fun genreOfFilm(playlistId: Long, streamId: Long): String?
     @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND streamId = :streamId") suspend fun movie(playlistId: Long, streamId: Long): MovieEntity?
     @Query("SELECT * FROM series WHERE playlistId = :playlistId AND seriesId = :seriesId") suspend fun seriesItem(playlistId: Long, seriesId: Long): SeriesEntity?
 
