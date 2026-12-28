@@ -6,6 +6,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.sp
+import app.dayiplayer.ui.components.HeroDots
+import app.dayiplayer.ui.components.heroKeys
+import app.dayiplayer.ui.components.pageKey
 import app.dayiplayer.ui.components.ListFocusRoom
 import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.components.FocusRoom
@@ -266,6 +269,7 @@ fun LibraryScreen() {
                     HomeRows(
                         lists, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
                         onLeft = if (tv) ({ openDrawer(rowsFocus) }) else null,
+                        onHeroBack = { openDrawer(it) },
                         onResumeHold = { holding = it; held = true },
                         removing = removing, onRemoved = { removing = null },
                         backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
@@ -444,6 +448,8 @@ private fun HomeRows(
     /** With [saved]: films and series both, or only this page's kind. */
     together: Boolean = true,
     rowsFocus: FocusRequester = remember { FocusRequester() },
+    /** Back past the banner's first title: the groups and the menu; the focus returns there on closing. */
+    onHeroBack: (FocusRequester) -> Unit,
     /** Left past the first poster of a row (TV: opens the groups). */
     onLeft: (() -> Unit)? = null,
     onResumeHold: (Resume) -> Unit,
@@ -517,11 +523,21 @@ private fun HomeRows(
     var highlighted by remember(series, saved) { mutableStateOf<Any?>(null) }
     val pool: List<Any> = if (saved) (savedSeries.filter { it.backdrop != null } + savedMovies).distinctBy(::same).take(6) else if (series) heroSeries.distinctBy(::same) else recent.distinctBy(::same).take(6)
     var turn by remember(series, saved) { mutableIntStateOf(0) }
-    LaunchedEffect(pool.size, highlighted == null, ThemeState.animations) {
+    LaunchedEffect(pool.size, highlighted == null, ThemeState.animations, turn) {
         if (highlighted != null || pool.size < 2 || !ThemeState.animations) return@LaunchedEffect
-        while (true) { delay(8_000); turn++ }
+        delay(8_000); turn = (turn + 1).mod(pool.size)
     }
-    val shown = highlighted ?: pool.getOrNull(turn % pool.size.coerceAtLeast(1))
+    val shown = highlighted ?: pool.getOrNull(turn.mod(pool.size.coerceAtLeast(1)))
+    // Where the banner stands among those titles; -1 while it follows a poster that isn't one of them.
+    val heroAt = if (shown == null) -1 else pool.indexOfFirst { same(it) == same(shown) }
+    val heroPlay = remember { FocusRequester() }
+    // The viewer's own turn (a swipe, the remote): from the first title, back goes on to the groups.
+    val pager = HeroPager(
+        count = pool.size, at = heroAt,
+        previous = { if (heroAt > 0) { turn = heroAt - 1; highlighted = null } else onHeroBack(heroPlay) },
+        next = { if (pool.isNotEmpty()) { turn = (heroAt + 1).mod(pool.size); highlighted = null } },
+        play = heroPlay,
+    )
     val filmDetails = remember(lists, saved) { mutableStateMapOf<Pair<Long, Long>, XtreamDetails>() }
     val shownFilm = (shown as? MovieEntity)?.let { it.playlistId to it.streamId }
     LaunchedEffect(shownFilm, saved) {
@@ -600,7 +616,7 @@ private fun HomeRows(
         val rowHeight = card * 1.5f + 88.dp
         val heroHeight = if (phone) 0.dp else (maxHeight - rowHeight - 12.dp).coerceIn(0.dp, 300.dp)
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (!phone && shown != null && heroHeight >= 110.dp) Hero(shown, filmDetails, Modifier.height(heroHeight), full = heroHeight >= 190.dp)
+            if (!phone && shown != null && heroHeight >= 110.dp) Hero(shown, filmDetails, pager, Modifier.height(heroHeight), full = heroHeight >= 190.dp)
             // Two focus groups: this outer one handles leaving the rows (its exit rules would be replaced by the
             // focusRestorer's if both sat on the list); the list inside remembers the poster for coming back.
             val leftOpens = onLeft != null && categories?.isNotEmpty() == true
@@ -643,7 +659,7 @@ private fun HomeRows(
                     .focusRestorer()
                     .focusGroup(),
                 verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)) {
-                if (phone && shown != null) item(key = "hero") { Hero(shown, filmDetails, Modifier.fillMaxWidth(), full = true) }
+                if (phone && shown != null) item(key = "hero") { Hero(shown, filmDetails, pager, Modifier.fillMaxWidth(), full = true) }
                 if (resumeHere.isNotEmpty()) item(key = "resume") {
                     Box(Modifier.homeRow("resume")) {
                         ResumeRow(
@@ -731,7 +747,7 @@ private fun EmptyLibrary(pid: Long, series: Boolean) {
 
 /** One title large: its name, facts, rating, description (when there is room) and Watch now / More info. */
 @Composable
-private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, modifier: Modifier, full: Boolean) {
+private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, pager: HeroPager, modifier: Modifier, full: Boolean) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -759,11 +775,17 @@ private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, 
             nav.push(Screen.VodPlayer(graph.library.moviePlay(playlist, film, at)))
         }
     }
+    val (previousKey, nextKey) = heroKeys()
+    val touch = LocalFormFactor.current != FormFactor.TV
+    val swipe = Modifier.onSwipe(enabled = touch, onSwipeBack = { if (pager.count > 1) pager.next() }) { pager.previous() }
+    // Left on the first button and Right on the last turn the banner; a held key stops at the first title.
+    val playKeys = Modifier.focusRequester(pager.play).pageKey(previousKey) { held -> if (!held || pager.at > 0) pager.previous(); true }
+    val infoKeys = Modifier.pageKey(nextKey) { _ -> (pager.count > 1).also { if (it) pager.next() } }
     if (phone) {
         // Owner, 15 Dec ("when the carousel changes the whole screen shakes"; "the poster is cut"): a card of a fixed height,
         // titles fading into each other inside it so the rows below never move; the poster whole on the left (filling the
         // card cut posters off), the same picture darkened behind for atmosphere.
-        Box(modifier.fillMaxWidth().height(300.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).background(Tokens.Surface).testTag("library_hero")) {
+        Box(modifier.fillMaxWidth().height(300.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).background(Tokens.Surface).then(swipe).testTag("library_hero")) {
             Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "hero card") { item ->
                 val info = shownInfo(item, (item as? MovieEntity)?.let { filmDetails[it.playlistId to it.streamId] })
                 val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
@@ -793,27 +815,35 @@ private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, 
                             }
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            ActionButton(t("Watch now"), ::watch, Modifier.weight(1f), primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
-                            ActionButton(t("More info"), ::details, Modifier.weight(1f), tag = "hero_info", icon = Icons.Rounded.Info)
+                            ActionButton(t("Watch now"), ::watch, playKeys.weight(1f), primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
+                            ActionButton(t("More info"), ::details, infoKeys.weight(1f), tag = "hero_info", icon = Icons.Rounded.Info)
                         }
                     }
                 }
             }
+            if (pager.count > 1 && pager.at >= 0) HeroDots(pager.count, pager.at, Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp))
         }
         return
     }
-    Column(modifier.fillMaxWidth(0.58f).testTag("library_hero"), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
+    // The swipe takes the banner's whole width, not only the text's.
+    Box(modifier.fillMaxWidth().then(swipe).testTag("library_hero")) {
+    Column(Modifier.fillMaxWidth(0.58f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
         val d = shownInfo(shown, (shown as? MovieEntity)?.let { filmDetails[it.playlistId to it.streamId] }).details
         when (shown) {
             is MovieEntity -> TitleInfo(shown.name, filmParts(d), d.rating, if (full) d.plot else null, 2, big = true)
             is SeriesEntity -> TitleInfo(shown.name, listOfNotNull(d.year, d.genre), d.rating, if (full) d.plot else null, 2, big = true)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ActionButton(t("Watch now"), ::watch, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
-            ActionButton(t("More info"), ::details, tag = "hero_info", icon = Icons.Rounded.Info)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            ActionButton(t("Watch now"), ::watch, playKeys, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
+            ActionButton(t("More info"), ::details, infoKeys, tag = "hero_info", icon = Icons.Rounded.Info)
+            if (pager.count > 1 && pager.at >= 0) HeroDots(pager.count, pager.at, Modifier.padding(start = 8.dp))
         }
     }
+    }
 }
+
+/** The titles the banner turns through and how a viewer turns it; [play] is its first button. */
+private class HeroPager(val count: Int, val at: Int, val previous: () -> Unit, val next: () -> Unit, val play: FocusRequester)
 
 /** A row of posters with its name; the last card opens all of them ([showAll], when there are more). */
 @Composable
