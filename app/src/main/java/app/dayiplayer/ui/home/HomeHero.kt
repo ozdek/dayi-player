@@ -14,12 +14,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -29,9 +29,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -64,10 +67,47 @@ import app.dayiplayer.ui.library.shownInfo
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.ThemeState
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.fadeIntoPage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val TURN_MS = 8_000L
+
+/** The pictures of the title the banner shows. They lie behind the page, not in a frame of the banner's own. */
+internal data class HeroArt(val name: String, val poster: String?, val wide: String?)
+
+/**
+ * The banner's picture, as wide as the page and from its top down to the banner's foot, fading into the background
+ * like the pictures of the Movies and Series pages. Held upright it is the poster.
+ */
+@Composable
+internal fun HomeHeroArt(art: HeroArt, phone: Boolean, modifier: Modifier) {
+    val upright = uprightArtHeight() != null
+    val page = Tokens.Background
+    val clear = page.copy(alpha = 0f)
+    Crossfade(art, modifier.testTag("home_hero_art"), animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "home banner art") { shown ->
+        Box(Modifier.fillMaxSize().fadeIntoPage(0.45f)) {
+            if (upright) {
+                if (shown.poster == null && shown.wide == null) Text(shown.name.take(1), Modifier.align(Alignment.Center), style = TextStyle(color = Tokens.TextSecondary, fontSize = 72.sp, fontWeight = FontWeight.Bold))
+                RemoteImage(shown.poster ?: shown.wide, Modifier.fillMaxSize().testTag("hero_art"), alignment = PosterCrop)
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to clear, 0.72f to page.copy(alpha = 0.82f), 1f to page)))
+            } else {
+                // A wide picture fills the space; without one the poster stands on the right, its left side fading out.
+                if (shown.wide != null) RemoteImage(shown.wide, Modifier.fillMaxSize())
+                else RemoteImage(
+                    shown.poster,
+                    Modifier.align(Alignment.CenterEnd).fillMaxHeight().aspectRatio(2f / 3f)
+                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                        .drawWithContent { drawContent(); drawRect(Brush.horizontalGradient(0f to Color.Transparent, 0.5f to Color.Black), blendMode = BlendMode.DstIn) },
+                )
+                Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to page, 0.38f to page.copy(alpha = 0.85f), 1f to page.copy(alpha = 0.15f))))
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to clear, 1f to page)))
+            }
+            // The page's header lies over the picture's top.
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to page.copy(alpha = 0.65f), 0.3f to clear)))
+        }
+    }
+}
 
 /**
  * The banner of the home page: the newest films and series, one at a time, with Watch now and More info.
@@ -80,6 +120,9 @@ internal fun HomeHero(
     titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier, onBeforeFirst: () -> Unit = {},
     /** Held upright: the most the banner may take, so that the row under it is in sight. */
     room: Dp = Dp.Infinity,
+    modifier: Modifier = Modifier,
+    /** The pictures to draw behind the page ([HomeHeroArt]). */
+    onArt: (HeroArt) -> Unit,
 ) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
@@ -133,11 +176,16 @@ internal fun HomeHero(
     val (previousKey, nextKey) = heroKeys()
     val touch = LocalFormFactor.current != FormFactor.TV
 
-    val shape = Tokens.corners(RoundedCornerShape(24.dp))
+    val known = shownInfo(shown, (shown as? MovieEntity)?.let { details[it.playlistId to it.streamId] })
+    val art = HeroArt(
+        when (shown) { is MovieEntity -> shown.name; is SeriesEntity -> shown.name; else -> "" },
+        known.poster, known.details.backdrop,
+    )
+    SideEffect { onArt(art) }
     // Never so short that the words have no picture above them.
     val upright = uprightArtHeight()?.let { minOf(it, maxOf(room, 300.dp)) }
     Box(
-        Modifier.fillMaxWidth().height(upright ?: if (phone) 320.dp else 300.dp).clip(shape).background(Tokens.Surface)
+        modifier.fillMaxWidth().height(upright ?: if (phone) 320.dp else 300.dp)
             .onSwipe(enabled = touch, onSwipeBack = { if (titles.size > 1) turn(1) }) { if (at.mod(titles.size) > 0) turn(-1) else onBeforeFirst() }
             .testTag("home_hero"),
     ) {
@@ -146,22 +194,9 @@ internal fun HomeHero(
             val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
             val series = item is SeriesEntity
             val parts = if (series) listOfNotNull(known.details.year, known.details.genre) else filmParts(known.details)
-            val wide = known.details.backdrop
             Box(Modifier.fillMaxSize()) {
-                if (upright != null) {
-                    // Held upright, the poster is the banner; the words lie over its foot.
-                    if (known.poster == null && wide == null) Text(name.take(1), Modifier.align(Alignment.Center), style = TextStyle(color = Tokens.TextSecondary, fontSize = 72.sp, fontWeight = FontWeight.Bold))
-                    RemoteImage(known.poster ?: wide, Modifier.fillMaxSize().testTag("hero_art"), alignment = PosterCrop)
-                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 0.72f to Tokens.Background.copy(alpha = 0.82f), 1f to Tokens.Background.copy(alpha = 0.96f))))
-                } else {
-                    // A wide picture fills the banner; without one the poster stands whole on the right.
-                    if (wide != null) RemoteImage(wide, Modifier.fillMaxSize())
-                    else RemoteImage(known.poster, Modifier.align(Alignment.CenterEnd).padding(end = if (phone) 0.dp else 48.dp).fillMaxHeight().aspectRatio(2f / 3f))
-                    Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.25f to Tokens.Background.copy(alpha = 0.95f), 0.8f to Color.Transparent)))
-                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Tokens.Background.copy(alpha = 0.9f))))
-                }
                 Column(
-                    Modifier.fillMaxSize().padding(start = if (phone) 16.dp else 28.dp, end = if (phone) 16.dp else 28.dp, top = 16.dp, bottom = 76.dp),
+                    Modifier.fillMaxSize().padding(top = 16.dp, bottom = 76.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom),
                 ) {
                     Column(Modifier.fillMaxWidth(if (upright != null) 1f else 0.6f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -182,7 +217,7 @@ internal fun HomeHero(
             }
         }
         Row(
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = if (phone) 16.dp else 28.dp, end = if (phone) 16.dp else 28.dp, bottom = 18.dp),
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = 18.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             val back = Modifier.pageKey(previousKey) { _ -> (at.mod(titles.size) > 0).also { if (it) turn(-1) } }.then(play)
