@@ -386,6 +386,25 @@ class SettingsHomeTest {
         shot("wide-subtitles")
     }
 
+    @Test
+    fun withTheAppsOwnKeyTheApiKeysPageLeavesOpenSubtitlesOut() {
+        val before = app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey
+        app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey = "app-key"
+        try {
+            show(FormFactor.TV, language = "tr")
+            rule.runOnUiThread { SettingsPlace.open(Section.API_KEYS) }
+            waitFor { exists("apikeys_guide") }
+            assertTrue(exists("apikeys_omdb"))
+            org.junit.Assert.assertFalse(exists("apikeys_opensubtitles"))
+            org.junit.Assert.assertFalse("OpenSubtitles" in Section.API_KEYS.hint)
+            org.junit.Assert.assertTrue(searchSettings("opensubtitles", true).none { it.section == Section.API_KEYS })
+            rule.waitForIdle()
+            shot("tv-apikeys-app-key")
+        } finally {
+            app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey = before
+        }
+    }
+
     /** Trakt and Simkl sit at the end of the API keys page. Without a client ID, connecting asks for the viewer's own first. */
     private fun trackerRows(device: FormFactor, name: String) {
         show(device, "tr")
