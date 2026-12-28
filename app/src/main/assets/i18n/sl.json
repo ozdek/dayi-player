@@ -1764,5 +1764,11 @@
 "Episode name": "Ime epizode",
 "Year, genre and rating": "Leto, žanr in ocena",
 "End time": "Čas konca",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Vklopljeno je „Also show the clock on movies and series“: ura je v svojem kotu."
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Vklopljeno je „Also show the clock on movies and series“: ura je v svojem kotu.",
+"Big posters": "Veliki plakati",
+"The banners and the film and series pages now show one big poster instead of a small one.": "Pasice ter strani filmov in serij zdaj namesto majhnega kažejo en velik plakat.",
+"Home page": "Domača stran",
+"TV opens on Home in the top menu, and Back opens the side menu.": "Televizor se odpre na Domov v zgornjem meniju, Nazaj pa odpre stranski meni.",
+"Lay out the player": "Uredite predvajalnik",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Nastavitve → Informacijska vrstica in ura → Postavitev predvajalnika: postavite vsak element, tudi pri filmih in serijah."
 }

@@ -1765,5 +1765,11 @@
 "Episode name": "Názov dielu",
 "Year, genre and rating": "Rok, žáner a hodnotenie",
 "End time": "Čas konca",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Je zapnuté „Also show the clock on movies and series“: hodiny sú vo vlastnom rohu."
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Je zapnuté „Also show the clock on movies and series“: hodiny sú vo vlastnom rohu.",
+"Big posters": "Veľké plagáty",
+"The banners and the film and series pages now show one big poster instead of a small one.": "Bannery a stránky filmov a seriálov teraz namiesto malého plagátu ukazujú jeden veľký.",
+"Home page": "Domovská stránka",
+"TV opens on Home in the top menu, and Back opens the side menu.": "Televízor sa otvorí na položke Domov v hornej ponuke a tlačidlo Späť otvorí bočnú ponuku.",
+"Lay out the player": "Usporiadajte prehrávač",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Nastavenia → Informačná lišta a hodiny → Rozloženie prehrávača umiestni každú položku, aj pri filmoch a seriáloch."
 }

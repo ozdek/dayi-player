@@ -1765,5 +1765,11 @@
 "Episode name": "Име на епизода",
 "Year, genre and rating": "Година, жанр и оценка",
 "End time": "Краен час",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "„Also show the clock on movies and series“ е включено: часовникът е в своя ъгъл."
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "„Also show the clock on movies and series“ е включено: часовникът е в своя ъгъл.",
+"Big posters": "Големи плакати",
+"The banners and the film and series pages now show one big poster instead of a small one.": "Банерите и страниците на филми и сериали вече показват един голям плакат вместо малък.",
+"Home page": "Начална страница",
+"TV opens on Home in the top menu, and Back opens the side menu.": "Телевизорът се отваря на „Начало“ в горното меню, а „Назад“ отваря страничното меню.",
+"Lay out the player": "Подредете плейъра",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Настройки → Инфолента и часовник → Оформление на плейъра поставя всеки елемент, и при филми и сериали."
 }

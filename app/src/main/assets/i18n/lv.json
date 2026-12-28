@@ -1763,5 +1763,11 @@
 "Episode name": "Sērijas nosaukums",
 "Year, genre and rating": "Gads, žanrs un vērtējums",
 "End time": "Beigu laiks",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Ir ieslēgts „Also show the clock on movies and series“: pulkstenis ir savā stūrī."
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Ir ieslēgts „Also show the clock on movies and series“: pulkstenis ir savā stūrī.",
+"Big posters": "Lieli plakāti",
+"The banners and the film and series pages now show one big poster instead of a small one.": "Reklāmkarogos un filmu un seriālu lapās mazā vietā tagad rāda vienu lielu plakātu.",
+"Home page": "Sākumlapa",
+"TV opens on Home in the top menu, and Back opens the side menu.": "Televizorā atveras augšējās izvēlnes “Sākums”, un “Atpakaļ” atver sānu izvēlni.",
+"Lay out the player": "Iekārtojiet atskaņotāju",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Iestatījumi → Informācijas josla un pulkstenis → Atskaņotāja izkārtojums: novietojiet katru elementu, arī filmām un seriāliem."
 }

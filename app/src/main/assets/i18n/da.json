@@ -1759,5 +1759,11 @@
 "Episode name": "Afsnittets navn",
 "Year, genre and rating": "År, genre og bedømmelse",
 "End time": "Sluttidspunkt",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "„Also show the clock on movies and series“ er slået til: uret er i sit eget hjørne."
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "„Also show the clock on movies and series“ er slået til: uret er i sit eget hjørne.",
+"Big posters": "Store plakater",
+"The banners and the film and series pages now show one big poster instead of a small one.": "Bannerne og siderne for film og serier viser nu én stor plakat i stedet for en lille.",
+"Home page": "Startsiden",
+"TV opens on Home in the top menu, and Back opens the side menu.": "TV'et åbner på Hjem i topmenuen, og Tilbage åbner sidemenuen.",
+"Lay out the player": "Indret afspilleren",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Indstillinger → Infolinje og ur → Afspillerens layout placerer hvert element, også for film og serier."
 }
