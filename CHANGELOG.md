@@ -5,11 +5,13 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Which playlist a channel is from.** Where channels from several playlists are together (the home page, recently watched and favourites from all lists, all channels, your own groups), a short mark in the playlist's colour sits beside each one.
+
 ## 0.9.85 — 2026-12-28
 
 ### Added
 - **All your playlists' groups on Live TV at once.** Press the button above the groups and choose all playlists, or tick some. Each playlist's groups sit under its own name, which folds them away. On TV, phones, tablets and in the player's list.
-- **Which playlist a channel is from.** Where channels from several playlists are together (the home page, recently watched and favourites from all lists, all channels, your own groups), a short mark in the playlist's colour sits beside each one.
 - **A new home page.** A large banner turns through the newest films and series, with Watch now and More info, and two rows show what was added last. At the top are the app's name, Settings, Search, your account details, the clock and the date. On phones and tablets too.
 - **Account details at a glance.** The new account button shows each playlist's state, expiry date and days left, connections in use and how many channels, films and series it has.
 - **Weather on the home page.** Choose your city under Settings > Menus and groups; only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).
