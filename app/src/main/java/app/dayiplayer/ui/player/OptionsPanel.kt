@@ -131,6 +131,7 @@ fun OptionsPanel(
     /** "Show playlist and group name" (Settings): the line over the channel (Reddit). */
     source: String? = null,
     state: LiveState = LiveState(),
+    layout: app.dayiplayer.data.InfoBarPrefs = app.dayiplayer.data.InfoBarPrefs(),
 ) {
     val now = rememberNow()
     LaunchedEffect(channel?.epgRef) { channel?.epgRef?.let(requestInfo) }
@@ -142,8 +143,11 @@ fun OptionsPanel(
         contentAlignment = Alignment.BottomStart,
     ) {
         Column(Modifier.fillMaxWidth().padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            channel?.let { ChannelInfo(it, info, playback, showNumber, now, source = source, catchup = catchup, number = number, pixels = pixels, speed = speed, state = state) }
-            line()
+            // The line stays here even when the info bar has it off: it is what rewinds.
+            val top = layout.progress == app.dayiplayer.data.ProgressPlace.TOP
+            if (top) line()
+            channel?.let { ChannelInfo(it, info, playback, showNumber, now, source = source, catchup = catchup, number = number, pixels = pixels, speed = speed, state = state, layout = layout) }
+            if (!top) line()
             OptionTiles(options, focusTag, onUse, wrap)
         }
     }

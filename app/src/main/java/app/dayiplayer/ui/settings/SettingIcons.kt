@@ -384,6 +384,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_search_library" to Icons.Rounded.Movie,
     "setting_programme_history" to Icons.Rounded.History,
     "setting_show_source" to Icons.Rounded.Info,
+    "setting_info_bar_layout" to Icons.Rounded.SwapVert,
     "setting_banner_timeout" to Icons.Rounded.Timer,
     "setting_clock_size" to Icons.Rounded.Schedule,
     "setting_clock_date" to Icons.Rounded.Today,

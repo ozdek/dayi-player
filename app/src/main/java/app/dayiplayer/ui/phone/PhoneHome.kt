@@ -188,7 +188,7 @@ fun PhoneHome() {
 
         // ---- What's on ----
         NowStrip(
-            vm, now, source = if (settings.showPlaylistAndGroup) (playlists.firstOrNull { it.id == current?.playlistId } ?: playlist)?.name else null, descriptions = settings.guideDescriptions,
+            vm, now, source = if (settings.infoBar.showSource) (playlists.firstOrNull { it.id == current?.playlistId } ?: playlist)?.name else null, descriptions = settings.guideDescriptions,
             trailing = if (buttons || searching) null else ({
                 RoundIcon(Icons.AutoMirrored.Rounded.List, t("Groups"), "phone_groups_list") { groupsOpen.value = true }
                 RoundIcon(Icons.Rounded.Search, t("Search"), "phone_channel_search") { searching = true }

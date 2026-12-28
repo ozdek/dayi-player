@@ -729,7 +729,7 @@ fun PlayerScreen() {
                             if (from.playlist.id == current?.playlistId && sourceCount > 1) tf("Link %d", vm.currentLine())
                             else tf("Playing from %s", from.playlist.name)
                         }
-                            ?: if (settings.showPlaylistAndGroup) listOfNotNull(playlist?.name, it.groupName).joinToString("  ·  ") else null,
+                            ?: if (settings.infoBar.showSource) listOfNotNull(playlist?.name, it.groupName).joinToString("  ·  ") else null,
                         line = {
                             // While zapping the engine still plays the channel before.
                             if (pending != null) onAir(it)?.let { p -> ProgrammeLine(p) }
@@ -740,6 +740,7 @@ fun PlayerScreen() {
                         number = bannerPlace,
                         pixels = settings.showPixelResolution,
                         speed = bannerSpeed,
+                        layout = settings.infoBar,
                     )
                 }
             }
@@ -881,7 +882,7 @@ fun PlayerScreen() {
                     val info = ch?.epgRef?.let(vm.nowNext::get)
                     val requestInfo: (String) -> Unit = { ref -> vm.loadNowNext(listOf(ref)) }
                     val number = bannerPlace.takeIf { ch?.id == bannerChannel?.id }
-                    val source = if (settings.showPlaylistAndGroup) listOfNotNull(playlist?.name, ch?.groupName).joinToString("  ·  ").ifEmpty { null } else null
+                    val source = if (settings.infoBar.showSource) listOfNotNull(playlist?.name, ch?.groupName).joinToString("  ·  ").ifEmpty { null } else null
                     val line: @Composable () -> Unit = {
                         SeekBar(
                             engine, onUse = { lastInputAt = SystemClock.uptimeMillis() }, span = catchup?.let { it.startMs to it.stopMs },
@@ -899,13 +900,13 @@ fun PlayerScreen() {
                             onBack = { vm.close(); leaveVideo() }, onPlayPause = { vm.togglePause() },
                             onRewind = if (movable) ({ engine.seekBy(-10_000) }) else fromStartProgramme()?.let { p -> { intoArchive(p, 10_000, banner = false) } },
                             onForward = if (movable && !liveState.live) ({ engine.seekBy(10_000) }) else null,
-                            line = line,
+                            line = line, layout = settings.infoBar,
                         )
                     } else {
                         OptionsPanel(
                             channel = ch, info = info, playback = playback, showNumber = settings.showChannelNumbers, pixels = settings.showPixelResolution, speed = bannerSpeed,
                             requestInfo = requestInfo, options = bar, focusTag = vm.lastOptionTag, line = line, catchup = catchup, number = number,
-                            onUse = { vm.lastOptionTag = it }, wrap = settings.wrapLists, source = source, state = liveState,
+                            onUse = { vm.lastOptionTag = it }, wrap = settings.wrapLists, source = source, state = liveState, layout = settings.infoBar,
                         )
                     }
                 }

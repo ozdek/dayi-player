@@ -39,6 +39,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
+import app.dayiplayer.data.DetailsPlace
+import app.dayiplayer.data.InfoBarLine
+import app.dayiplayer.data.InfoBarPrefs
+import app.dayiplayer.data.LivePlace
+import app.dayiplayer.data.NumberPlace
+import app.dayiplayer.data.SidePlace
+import app.dayiplayer.ui.theme.ThemeState
+import app.dayiplayer.ui.tf
+import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.data.NowNext
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.player.PlaybackState
@@ -96,6 +105,7 @@ internal fun TouchControls(
     /** Null at the live picture. */
     onForward: (() -> Unit)?,
     line: @Composable () -> Unit,
+    layout: InfoBarPrefs = InfoBarPrefs(),
 ) {
     LaunchedEffect(channel?.epgRef) { channel?.epgRef?.let(requestInfo) }
     val pills = touchPills()
@@ -109,23 +119,39 @@ internal fun TouchControls(
     ) {
         Row(Modifier.align(Alignment.TopStart).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, t("Back"), "touch_back", onClick = onBack)
+            val badges = ThemeState.showStreamBadges
             channel?.let { c ->
-                ChannelLogo(c, 40.dp)
-                Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        NameText(
-                            (if (showNumber) "${number ?: c.number}  " else "") + c.name,
-                            twoLines = false, scroll = false, modifier = Modifier.weight(1f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold),
-                        )
-                        LiveStateLabel(state)
+                if (layout.logo == SidePlace.LEFT) ChannelLogo(c, 40.dp)
+                // The info bar's order and places ("Info bar layout"); there is no clock here, so "Live" stays by the name.
+                Column(Modifier.weight(1f), horizontalAlignment = if (layout.logo == SidePlace.RIGHT) Alignment.End else Alignment.Start) {
+                    layout.lines().forEach { row ->
+                        when (row) {
+                            InfoBarLine.NAME -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                val n = "${number ?: c.number}"
+                                NameText(
+                                    when {
+                                        !showNumber || layout.number == NumberPlace.OFF -> c.name
+                                        layout.number == NumberPlace.AFTER -> "${c.name}  $n"
+                                        else -> "$n  ${c.name}"
+                                    },
+                                    twoLines = false, scroll = false, modifier = Modifier.weight(1f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold),
+                                )
+                                if (layout.live != LivePlace.OFF) LiveStateLabel(state)
+                            }
+                            InfoBarLine.NOW -> (catchup?.title ?: info?.now?.title)?.let {
+                                Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
+                            }
+                            InfoBarLine.NEXT -> info?.next?.takeIf { catchup == null }?.let {
+                                Text(tf("Next: %s  %s", formatTime(it.startMs), it.title), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+                            }
+                            InfoBarLine.SOURCE -> source?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
+                            InfoBarLine.DETAILS -> if (layout.details == DetailsPlace.LINE && badges) Badges(playback, pixels, speed)
+                        }
                     }
-                    (catchup?.title ?: info?.now?.title)?.let {
-                        Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize))
-                    }
-                    if (wide) source?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
                 }
+                if (layout.logo == SidePlace.RIGHT) ChannelLogo(c, 40.dp)
             } ?: Box(Modifier.weight(1f))
-            if (wide) Badges(playback, pixels, speed, modifier = Modifier.widthIn(max = 260.dp))
+            if (wide && badges && layout.details == DetailsPlace.NAME) Badges(playback, pixels, speed, modifier = Modifier.widthIn(max = 260.dp))
             cornerOptions(wide).forEach { tag ->
                 options.firstOrNull { it.tag == tag }?.let { o ->
                     RoundButton(o.icon ?: optionIcon(tag), o.title, tag, tint = o.tint ?: Tokens.Text) { onUse(tag); o.onClick() }

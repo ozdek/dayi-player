@@ -22,6 +22,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.dayiplayer.ui.components.Text
+import app.dayiplayer.data.DetailsPlace
+import app.dayiplayer.data.InfoBarLine
+import app.dayiplayer.data.InfoBarPrefs
+import app.dayiplayer.data.LivePlace
+import app.dayiplayer.data.NumberPlace
+import app.dayiplayer.data.ProgressPlace
+import app.dayiplayer.data.SidePlace
 import app.dayiplayer.data.NowNext
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.player.PlaybackState
@@ -53,6 +60,7 @@ fun ZapBanner(
     /** The one line of the banner, under the channel's details as in the options, so opening them moves nothing. */
     line: @Composable () -> Unit = {},
     state: LiveState = LiveState(),
+    layout: InfoBarPrefs = InfoBarPrefs(),
 ) {
     LaunchedEffect(channel.epgRef) { channel.epgRef?.let(requestInfo) }
     val now = rememberNow()
@@ -65,8 +73,9 @@ fun ZapBanner(
             .testTag("zap_banner"),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ChannelInfo(channel, info, playback, showNumber, now, source, catchup, number, pixels, speed, state)
-            line()
+            if (layout.progress == ProgressPlace.TOP) line()
+            ChannelInfo(channel, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout)
+            if (layout.progress == ProgressPlace.BOTTOM) line()
         }
     }
 }
@@ -76,44 +85,70 @@ private const val BADGES_FROM_DP = 600
 
 /**
  * Logo, number and name, whether it is live, stream badges, the programme and the one after it, and the clock with what is left
- * of the programme. When it starts and ends is on the line under it.
+ * of the programme, each where [layout] puts it. When it starts and ends is on the line under or over it.
  */
 @Composable
 fun ChannelInfo(
     channel: ChannelEntity, info: NowNext?, playback: PlaybackState, showNumber: Boolean, now: Long, source: String? = null,
     catchup: app.dayiplayer.player.PlayerController.CatchupPlay? = null, number: Int? = null, pixels: Boolean = false, speed: String? = null,
-    state: LiveState = LiveState(),
+    state: LiveState = LiveState(), layout: InfoBarPrefs = InfoBarPrefs(),
 ) {
     val wide = LocalConfiguration.current.screenWidthDp >= BADGES_FROM_DP
+    val badges = app.dayiplayer.ui.theme.ThemeState.showStreamBadges
     val current = info?.now
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        ChannelLogo(channel, 64.dp)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            // "Show playlist and group name"
-            source?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (showNumber) Text("${number ?: channel.number}", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
-                Text(channel.name, Modifier.weight(1.2f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                LiveStateLabel(state)
-                if (wide && app.dayiplayer.ui.theme.ThemeState.showStreamBadges) Badges(playback, pixels, speed, modifier = Modifier.weight(1f, fill = false))
-            }
-            val title = if (catchup != null) catchup.title ?: t("Catch-up") else current?.title
-            // GitHub #229 (upstream): from the archive, the programme being watched, not the one on air now.
-            Text(
-                title ?: t("No programme information"),
-                style = TextStyle(color = if (title != null) Tokens.Text else Tokens.TextSecondary, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium),
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
-            )
-            info?.next?.takeIf { catchup == null }?.let { next ->
-                Text(tf("Next: %s  %s", formatTime(next.startMs), next.title), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
-        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    // "Under the clock" without a clock is beside the name.
+    val liveByName = layout.live == LivePlace.NAME || layout.live == LivePlace.CLOCK && layout.clock == SidePlace.OFF
+
+    @Composable
+    fun clockColumn(end: Boolean) {
+        Column(horizontalAlignment = if (end) Alignment.End else Alignment.Start, verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium))
             if (catchup == null && current != null) {
                 Text(tf("%d min left", minutesLeft(current.stopMs, now)), maxLines = 1, softWrap = false, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             }
+            if (layout.live == LivePlace.CLOCK) LiveStateLabel(state)
         }
+    }
+
+    @Composable
+    fun channelNumber() {
+        Text("${number ?: channel.number}", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
+    }
+
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (layout.logo == SidePlace.LEFT) ChannelLogo(channel, 64.dp)
+        if (layout.clock == SidePlace.LEFT) clockColumn(end = false)
+        // The words lean towards the logo.
+        Column(Modifier.weight(1f), horizontalAlignment = if (layout.logo == SidePlace.RIGHT) Alignment.End else Alignment.Start, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            layout.lines().forEach { row ->
+                when (row) {
+                    // "Show playlist and group name"
+                    InfoBarLine.SOURCE -> source?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
+                    InfoBarLine.NAME -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        if (showNumber && layout.number == NumberPlace.BEFORE) channelNumber()
+                        Text(channel.name, Modifier.weight(1.2f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (showNumber && layout.number == NumberPlace.AFTER) channelNumber()
+                        if (liveByName) LiveStateLabel(state)
+                        if (layout.details == DetailsPlace.NAME && wide && badges) Badges(playback, pixels, speed, modifier = Modifier.weight(1f, fill = false))
+                    }
+                    InfoBarLine.DETAILS -> if (layout.details == DetailsPlace.LINE && badges) Badges(playback, pixels, speed)
+                    InfoBarLine.NOW -> {
+                        val title = if (catchup != null) catchup.title ?: t("Catch-up") else current?.title
+                        // GitHub #229 (upstream): from the archive, the programme being watched, not the one on air now.
+                        Text(
+                            title ?: t("No programme information"),
+                            style = TextStyle(color = if (title != null) Tokens.Text else Tokens.TextSecondary, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium),
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    InfoBarLine.NEXT -> info?.next?.takeIf { catchup == null }?.let { next ->
+                        Text(tf("Next: %s  %s", formatTime(next.startMs), next.title), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        }
+        if (layout.clock == SidePlace.RIGHT) clockColumn(end = true)
+        if (layout.logo == SidePlace.RIGHT) ChannelLogo(channel, 64.dp)
     }
 }
 
