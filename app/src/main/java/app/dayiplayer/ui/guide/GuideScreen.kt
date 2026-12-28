@@ -363,7 +363,7 @@ private fun GuideScreenBody() {
         when (code) {
             AndroidKeyEvent.KEYCODE_DPAD_UP -> when {
                 tabsFocused -> Unit
-                listIndex <= 0 -> tabsFocused = true
+                listIndex <= 0 -> tabsFocused = settings.menu.listButtons
                 else -> listIndex--
             }
             AndroidKeyEvent.KEYCODE_DPAD_DOWN -> when {
@@ -428,7 +428,7 @@ private fun GuideScreenBody() {
         when (native.keyCode) {
             // Up on the top row: the tabs above the guide.
             // Up on the top row: the tabs above the guide (GitHub #5); a hold that reaches the top just stops there.
-            AndroidKeyEvent.KEYCODE_DPAD_UP -> if (native.repeatCount == 0) { if (state.row == 0) tabsFocused = true else guideHold.start(-1, scope) }
+            AndroidKeyEvent.KEYCODE_DPAD_UP -> if (native.repeatCount == 0) { if (state.row == 0) tabsFocused = settings.menu.listButtons else guideHold.start(-1, scope) }
             AndroidKeyEvent.KEYCODE_DPAD_DOWN -> if (native.repeatCount == 0) {
                 // "Loop lists": Down on the last row goes back to the first (Up on the first stays the tabs' key, GitHub #5).
                 if (settings.wrapLists && rows > 1 && state.row == rows - 1) {
@@ -623,7 +623,7 @@ private fun GuideScreenBody() {
             val viewStart = withTick(tick) { state.viewStartMs }
             Column(Modifier.fillMaxSize()) {
                 // Clicks (an air mouse, a tablet): a tab does what Left and Right do on the tabs; a programme is picked, a second click is OK.
-                GuideTabs(listView, tabsFocused) { list ->
+                if (settings.menu.listButtons) GuideTabs(listView, tabsFocused) { list ->
                     if (!list) listView = false else if (!listView) openList(current ?: channelAt(state.row))
                     tabsFocused = false
                     tick++

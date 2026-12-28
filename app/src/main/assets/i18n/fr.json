@@ -1641,5 +1641,8 @@
 "Enter your API key first": "Saisissez d'abord votre clé API",
 "Enter your username and password first": "Saisissez d'abord votre nom d'utilisateur et votre mot de passe",
 "Paste the details and send them. They fill the fields on this screen.": "Collez les informations et envoyez-les. Elles remplissent les champs de cet écran.",
-"2. Enter your username (not the email address) and password here, then press Test.": "2. Saisissez ici votre nom d'utilisateur (pas l'adresse e-mail) et votre mot de passe, puis appuyez sur Tester."
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Saisissez ici votre nom d'utilisateur (pas l'adresse e-mail) et votre mot de passe, puis appuyez sur Tester.",
+"Buttons above the channel list": "Boutons au-dessus de la liste des chaînes",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Les onglets « Guide TV » et « Cette chaîne » au-dessus du guide. Maintenez OK sur une chaîne pour voir ses programmes.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "La liste de lecture, les vues, la recherche et les groupes sous la vidéo. Désactivé, il reste de petits boutons « Groupes » et « Rechercher » à côté du nom de la chaîne."
 }

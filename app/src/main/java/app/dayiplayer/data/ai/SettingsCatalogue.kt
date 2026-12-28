@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 244 rows, 149 of them it can change. */
+/** Every Settings row the assistant knows: 245 rows, 150 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -180,6 +180,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_background_remove", "Remove your photo", "Background and transparency", null, null),
     SettingInfo("setting_card_transparency", "Card transparency", "Background and transparency", "Transparency", "Cards and rows on the pages, over a background of yours or a glass theme.", Change.Choice(listOf("-1", "0", "20", "40", "60", "80", "100").map { it to it }, { it.cardTransparency.toString() }, { s, v -> s.copy(cardTransparency = v.toInt()) })),
     SettingInfo("setting_transparency", "Panel transparency", "Background and transparency", "Transparency", "The lists and menus over the video.", Change.Choice(listOf("0", "20", "40", "60").map { it to it }, { it.panelTransparency.toString() }, { s, v -> s.copy(panelTransparency = v.toInt()) })),
+    SettingInfo("setting_list_buttons", "Buttons above the channel list", "Channel list", null, null, Change.Switch({ it.menu.listButtons }, { s, v -> s.copy(menu = s.menu.copy(listButtons = v)) })),
     SettingInfo("setting_list_preview", "Channel list with a small video window", "Channel list", null, null, Change.Switch({ it.listPreview }, { s, v -> s.copy(listPreview = v) })),
     SettingInfo("setting_stay_on_list", "Stay on the channel list after switching", "Channel list", null, null, Change.Switch({ it.stayOnList }, { s, v -> s.copy(stayOnList = v) })),
     SettingInfo("setting_autoplay", "Play the channel you stop on in the list", "Channel list", null, null, Change.Choice(listOf("0", "1", "2", "3").map { it to it }, { it.autoplayDelaySec.toString() }, { s, v -> s.copy(autoplayDelaySec = v.toInt()) })),

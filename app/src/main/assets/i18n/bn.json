@@ -1638,5 +1638,8 @@
 "Enter your API key first": "আগে আপনার API কী দিন",
 "Enter your username and password first": "আগে ব্যবহারকারীর নাম ও পাসওয়ার্ড দিন",
 "Paste the details and send them. They fill the fields on this screen.": "তথ্যগুলো পেস্ট করে পাঠান। সেগুলো এই স্ক্রিনের ঘরগুলো পূরণ করবে।",
-"2. Enter your username (not the email address) and password here, then press Test.": "2. এখানে আপনার ব্যবহারকারীর নাম (ইমেল ঠিকানা নয়) ও পাসওয়ার্ড দিন, তারপর পরীক্ষা চাপুন।"
+"2. Enter your username (not the email address) and password here, then press Test.": "2. এখানে আপনার ব্যবহারকারীর নাম (ইমেল ঠিকানা নয়) ও পাসওয়ার্ড দিন, তারপর পরীক্ষা চাপুন।",
+"Buttons above the channel list": "চ্যানেল তালিকার উপরের বোতাম",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "গাইডের উপরে \"টিভি গাইড\" ও \"এই চ্যানেল\" ট্যাব। কোনো চ্যানেলের অনুষ্ঠান দেখতে সেটিতে OK চেপে ধরুন।",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "ভিডিওর নিচে প্লেলিস্ট, ভিউ, অনুসন্ধান ও গ্রুপ। বন্ধ করলে চ্যানেলের নামের পাশে ছোট \"গ্রুপ\" ও \"খুঁজুন\" বোতাম থাকে।"
 }

@@ -1638,5 +1638,8 @@
 "Enter your API key first": "आधी तुमची API की टाका",
 "Enter your username and password first": "आधी युजरनेम आणि पासवर्ड टाका",
 "Paste the details and send them. They fill the fields on this screen.": "तपशील पेस्ट करून पाठवा. ते या स्क्रीनवरील रकाने भरतात.",
-"2. Enter your username (not the email address) and password here, then press Test.": "2. येथे तुमचे युजरनेम (ईमेल पत्ता नाही) आणि पासवर्ड टाका, मग चाचणी दाबा."
+"2. Enter your username (not the email address) and password here, then press Test.": "2. येथे तुमचे युजरनेम (ईमेल पत्ता नाही) आणि पासवर्ड टाका, मग चाचणी दाबा.",
+"Buttons above the channel list": "चॅनेल यादीवरील बटणे",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "गाइडच्या वरील \"टीव्ही गाइड\" आणि \"हे चॅनेल\" टॅब. चॅनेलचे कार्यक्रम पाहण्यासाठी त्यावर OK दाबून धरा.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "व्हिडिओखालील प्लेलिस्ट, दृश्ये, शोध आणि गट. बंद केल्यास चॅनेलच्या नावाशेजारी लहान \"गट\" आणि \"शोधा\" बटणे राहतात."
 }

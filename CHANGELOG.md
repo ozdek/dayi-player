@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
+- **A calmer channel list.** Turn off Settings > Appearance > Channel list > "Buttons above the channel list" to hide the playlist, view and group buttons on phones and upright tablets (small Groups and Search buttons stay beside the channel's name), and the two tabs above the guide on TV.
 - **Subtitles from OpenSubtitles are easier to set up.** Settings → Viewing → Subtitles now takes your OpenSubtitles username and password, with a Test button and a short guide; you no longer need an API key of your own. With your account signed in, downloads count on your account. "Search online…" now always shows in the subtitle list of films and series.
 
 ### Fixed

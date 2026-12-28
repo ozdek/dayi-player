@@ -1639,5 +1639,8 @@
 "Enter your API key first": "Спочатку введіть ключ API",
 "Enter your username and password first": "Спочатку введіть ім'я користувача та пароль",
 "Paste the details and send them. They fill the fields on this screen.": "Вставте дані та надішліть їх. Вони заповнять поля на цьому екрані.",
-"2. Enter your username (not the email address) and password here, then press Test.": "2. Введіть тут ім'я користувача (не адресу пошти) і пароль, потім натисніть «Перевірити»."
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Введіть тут ім'я користувача (не адресу пошти) і пароль, потім натисніть «Перевірити».",
+"Buttons above the channel list": "Кнопки над списком каналів",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Вкладки «Телегід» і «Цей канал» над телепрограмою. Утримуйте OK на каналі, щоб побачити його передачі.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плейлист, види, пошук і групи під відео. Якщо вимкнути, біля назви каналу залишаться маленькі кнопки «Групи» і «Пошук»."
 }

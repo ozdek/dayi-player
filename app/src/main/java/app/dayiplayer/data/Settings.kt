@@ -307,6 +307,8 @@ data class MenuSections(
     val whatsNew: Boolean = true,
     /** Phones and tablets: the fullscreen button fills the upright screen instead of turning it. */
     val fullscreenUpright: Boolean = false,
+    /** The rows of buttons above the Live screen's channel list, and the guide's "TV guide · This channel" tabs. */
+    val listButtons: Boolean = true,
     /** Series with "Notify me" on, as [Follows.encode] writes them (JSON). Each device keeps its own: they name its playlists. */
     val followedSeries: String? = null,
 )
@@ -1069,6 +1071,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[FILM_GENRES] = next.menu.filmGenres
             p[ASSISTANT_SHOWN] = next.menu.assistant
             p[WHATS_NEW] = next.menu.whatsNew
+            p[LIST_BUTTONS] = next.menu.listButtons
             p[FULLSCREEN_UPRIGHT] = next.menu.fullscreenUpright
             p.setOrRemove(FOLLOWED_SERIES, next.menu.followedSeries)
             p[SHOW_HOME] = next.showHome
@@ -1342,7 +1345,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
         watchSync = WatchSync(p[TRAKT_CLIENT_ID], p[TRAKT_ACCOUNT], p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
-        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[FOLLOWED_SERIES]),
+        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES]),
         showHome = p[SHOW_HOME] ?: true,
         libraryTogether = p[LIBRARY_TOGETHER] ?: false,
         startOnHome = p[START_ON_HOME] ?: false,
@@ -1636,6 +1639,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val FILM_GENRES = booleanPreferencesKey("film_genres")
         private val ASSISTANT_SHOWN = booleanPreferencesKey("assistant_shown")
         private val WHATS_NEW = booleanPreferencesKey("whats_new")
+        private val LIST_BUTTONS = booleanPreferencesKey("list_buttons")
         private val FULLSCREEN_UPRIGHT = booleanPreferencesKey("fullscreen_upright")
         private val FOLLOWED_SERIES = stringPreferencesKey("followed_series")
         private val START_ON_HOME = booleanPreferencesKey("start_on_home")

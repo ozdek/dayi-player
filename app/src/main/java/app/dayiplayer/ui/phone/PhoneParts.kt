@@ -48,6 +48,7 @@ import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -229,6 +230,10 @@ fun GroupChips(
     sections: Boolean = false, playlists: List<PlaylistEntity> = emptyList(), activeId: Long? = null,
     /** The playlists are switched above (the Live screen's [PlaylistSwitcher]): no playlist chips in this row. */
     playlistsElsewhere: Boolean = false,
+    /** The Groups sheet, open or not; hoisted for a button outside the row. */
+    sheetOpen: MutableState<Boolean> = remember { mutableStateOf(false) },
+    /** False with "Buttons above the channel list" off: only the sheet, when asked for. */
+    row: Boolean = true,
 ) {
     val entries = if (onPlaylists != null || playlistsElsewhere) all.filter { it !is GroupEntry.SwitchPlaylist } else all
     val sheet = remember(all, sections, playlists, activeId) { if (sections) app.dayiplayer.ui.guide.groupTree(all, playlists, activeId) else all }
@@ -237,7 +242,7 @@ fun GroupChips(
     val selectedIndex = entries.indexOfFirst { it is GroupEntry.Pick && it.category == selected }
     // Report #156: Compose can throw "entered drag with non-zero pending scroll" here; the row just stays where it is.
     LaunchedEffect(selectedIndex) { if (selectedIndex > 0) runCatching { state.animateScrollToItem((selectedIndex - 1).coerceAtLeast(0)) } }
-    var listOpen by remember { mutableStateOf(false) }
+    var listOpen by sheetOpen
     // Beside the row, not in it: the phone's sheet is drawn in the layout, and inside the row it would be squeezed to nothing.
     val nav = LocalNavigator.current
     if (listOpen) GroupsSheet(
@@ -245,6 +250,7 @@ fun GroupChips(
         // Reddit (opolanin26): rearranging them is a tap away (Manage groups → Reorder groups).
         onManage = activeId?.let { id -> { listOpen = false; nav.push(Screen.ManageGroups(id)) } },
     ) { listOpen = false }
+    if (!row) return
     Row(Modifier.fillMaxWidth().pageBackground(), verticalAlignment = Alignment.CenterVertically) {
         // Pinned before the groups: scrolling them to the open group never hides it.
         if (onPlaylists != null) {
@@ -357,7 +363,7 @@ fun ViewChips(selected: PhoneView, guide: Boolean = true, leading: (@Composable 
 
 /** A round 48 dp button with an icon (the touch-target minimum), outlined like the chips beside it. */
 @Composable
-private fun RoundIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String, onClick: () -> Unit) {
+internal fun RoundIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String, onClick: () -> Unit) {
     FocusSurface(
         onClick = onClick, modifier = Modifier.size(48.dp).border(1.dp, Tokens.Raised, CircleShape).testTag(tag),
         container = Color.Transparent, shape = CircleShape, scale = 1f,
