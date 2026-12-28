@@ -13,6 +13,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Arrange the info bar your way.** Settings → Info bar and clock → "Info bar layout" sets the order of the playlist, channel name, video and sound details, programme and next programme, and where the logo, clock, channel number, "Live" label and progress bar go (or turns them off). A preview shows the result, on TV, phones and tablets.
 - **Which playlist a channel is from.** Where channels from several playlists are together (the home page, recently watched and favourites from all lists, all channels, your own groups), a short mark in the playlist's colour sits beside each one.
 
+### Fixed
+- **Film and series pages show all their buttons.** On TV and tablets the buttons under the story no longer run off the right edge: they are shared between two lines. On TV, Down from Play now goes to the buttons instead of skipping past them.
+
 ## 0.9.85 — 2026-12-28
 
 ### Added
