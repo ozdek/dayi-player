@@ -1647,5 +1647,8 @@
 "Enter your API key first": "Hãy nhập khóa API trước",
 "Enter your username and password first": "Hãy nhập tên người dùng và mật khẩu trước",
 "Paste the details and send them. They fill the fields on this screen.": "Dán thông tin rồi gửi. Thông tin sẽ được điền vào các ô trên màn hình này.",
-"2. Enter your username (not the email address) and password here, then press Test.": "2. Nhập tên người dùng (không phải email) và mật khẩu ở đây, rồi nhấn Kiểm tra."
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Nhập tên người dùng (không phải email) và mật khẩu ở đây, rồi nhấn Kiểm tra.",
+"Buttons above the channel list": "Các nút phía trên danh sách kênh",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Thẻ \"Lịch phát sóng\" và \"Kênh này\" phía trên lịch phát sóng. Giữ OK trên một kênh để xem chương trình của kênh đó.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Danh sách phát, chế độ xem, tìm kiếm và nhóm dưới video. Khi tắt, chỉ còn các nút nhỏ \"Nhóm\" và \"Tìm kiếm\" bên cạnh tên kênh."
 }

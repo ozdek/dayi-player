@@ -1646,5 +1646,8 @@
 "Enter your API key first": "ആദ്യം നിങ്ങളുടെ API കീ നൽകുക",
 "Enter your username and password first": "ആദ്യം യൂസർനെയിമും പാസ്‌വേഡും നൽകുക",
 "Paste the details and send them. They fill the fields on this screen.": "വിവരങ്ങൾ പേസ്റ്റ് ചെയ്ത് അയയ്ക്കുക. അവ ഈ സ്ക്രീനിലെ കള്ളികൾ പൂരിപ്പിക്കും.",
-"2. Enter your username (not the email address) and password here, then press Test.": "2. നിങ്ങളുടെ യൂസർനെയിമും (ഇമെയിൽ വിലാസമല്ല) പാസ്‌വേഡും ഇവിടെ നൽകി, ടെസ്റ്റ് അമർത്തുക."
+"2. Enter your username (not the email address) and password here, then press Test.": "2. നിങ്ങളുടെ യൂസർനെയിമും (ഇമെയിൽ വിലാസമല്ല) പാസ്‌വേഡും ഇവിടെ നൽകി, ടെസ്റ്റ് അമർത്തുക.",
+"Buttons above the channel list": "ചാനൽ പട്ടികയ്ക്ക് മുകളിലെ ബട്ടണുകൾ",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "ഗൈഡിന് മുകളിലെ \"ടിവി ഗൈഡ്\", \"ഈ ചാനൽ\" ടാബുകൾ. ചാനലിന്റെ പരിപാടികൾ കാണാൻ അതിൽ OK അമർത്തിപ്പിടിക്കുക.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "വീഡിയോയ്ക്ക് താഴെയുള്ള പ്ലേലിസ്റ്റ്, കാഴ്ചകൾ, തിരയൽ, ഗ്രൂപ്പുകൾ. ഓഫാക്കിയാൽ ചാനൽ പേരിനരികിൽ ചെറിയ \"ഗ്രൂപ്പുകൾ\", \"തിരയുക\" ബട്ടണുകൾ ശേഷിക്കും."
 }

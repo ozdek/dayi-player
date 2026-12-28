@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.List
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -175,8 +177,22 @@ fun PhoneHome() {
             }
         }
 
+        // Channel search in place (the search icon at the end of the row): results replace the list, the video plays on.
+        var searching by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+        var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+        fun closeSearch() { searching = false; query = "" }
+        // "Buttons above the channel list" off: Groups and Search sit beside the channel's name instead.
+        val buttons = settings.menu.listButtons
+        val groupsOpen = remember { mutableStateOf(false) }
+
         // ---- What's on ----
-        NowStrip(vm, now, source = if (settings.showPlaylistAndGroup) playlist?.name else null, descriptions = settings.guideDescriptions)
+        NowStrip(
+            vm, now, source = if (settings.showPlaylistAndGroup) playlist?.name else null, descriptions = settings.guideDescriptions,
+            trailing = if (buttons || searching) null else ({
+                RoundIcon(Icons.AutoMirrored.Rounded.List, t("Groups"), "phone_groups_list") { groupsOpen.value = true }
+                RoundIcon(Icons.Rounded.Search, t("Search"), "phone_channel_search") { searching = true }
+            }),
+        )
 
         // ---- Below the video: the channels, this channel's programmes or the guide (the video keeps playing) ----
         val view = PhoneHomeView.current
@@ -184,13 +200,25 @@ fun PhoneHome() {
         var pickingPlaylist by remember { mutableStateOf(false) }
         if (pickingPlaylist) PlaylistPicker(playlists, playlist?.id, { vm.switchPlaylist(it.id) }) { pickingPlaylist = false }
 
-        // Channel search in place (the search icon at the end of the row): results replace the list, the video plays on.
-        var searching by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-        var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
-        fun closeSearch() { searching = false; query = "" }
+        // Without the chips, Back is the way from This channel and the guide to the channels.
+        androidx.activity.compose.BackHandler(enabled = !buttons && view != PhoneView.CHANNELS) { PhoneHomeView.current = PhoneView.CHANNELS }
         androidx.activity.compose.BackHandler(enabled = searching) { closeSearch() }
         val switcher: (@Composable () -> Unit)? = if (playlists.count { it.enabled } > 1) ({ PlaylistSwitcher(playlist?.name ?: t("Playlists")) { pickingPlaylist = true } }) else null
-        if (searching) ChannelSearchBar(query, { query = it }, ::closeSearch) else ViewChips(view, guide = settings.guideScreen, leading = switcher) { searching = true }
+        if (searching) ChannelSearchBar(query, { query = it }, ::closeSearch) else if (buttons) ViewChips(view, guide = settings.guideScreen, leading = switcher) { searching = true }
+        val groupEntries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels) {
+            groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
+        }
+        // With the buttons off the sheet opens from every view, and a pick shows that group's channels.
+        @Composable fun groupChips(row: Boolean) = GroupChips(
+            all = groupEntries,
+            selected = category,
+            onPick = { vm.selectCategory(it); PhoneHomeView.current = PhoneView.CHANNELS; closeSearch() },
+            onSwitch = { vm.switchPlaylist(it.id); PhoneHomeView.current = PhoneView.CHANNELS; closeSearch() },
+            sections = settings.playlistSections, playlists = playlists, activeId = playlist?.id,
+            playlistsElsewhere = buttons,
+            sheetOpen = groupsOpen, row = row,
+        )
+        if (!buttons) groupChips(row = false)
         if (searching) {
             val q = query.trim()
             val found by androidx.compose.runtime.produceState(emptyList<app.dayiplayer.data.db.ChannelEntity>(), q, playlist?.id) {
@@ -222,16 +250,7 @@ fun PhoneHome() {
         } else if (view == PhoneView.PROGRAMMES) {
             ThisChannel(vm, PhoneHomeView.programmesOf ?: current, current, playlist, settings, now, Modifier.weight(1f).fillMaxWidth())
         } else {
-        GroupChips(
-            all = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels) {
-                groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
-            },
-            selected = category,
-            onPick = { vm.selectCategory(it) },
-            onSwitch = { vm.switchPlaylist(it.id) },
-            sections = settings.playlistSections, playlists = playlists, activeId = playlist?.id,
-            playlistsElsewhere = true,
-        )
+        if (buttons) groupChips(row = true)
         val listState = rememberLazyListState()
         LaunchedEffect(listState, channels) {
             snapshotFlow { listState.layoutInfo.visibleItemsInfo.map { it.index } }
@@ -356,21 +375,30 @@ private fun ThisChannel(
  * on (Reddit: phones never showed that line); the group follows.
  */
 @Composable
-private fun NowStrip(vm: PlayerViewModel, now: Long, source: String? = null, descriptions: Boolean = false) {
+private fun NowStrip(vm: PlayerViewModel, now: Long, source: String? = null, descriptions: Boolean = false, trailing: (@Composable () -> Unit)? = null) {
     val current by vm.current.collectAsStateWithLifecycle()
     val ch = current
     LaunchedEffect(ch?.epgRef) { ch?.epgRef?.let { vm.loadNowNext(listOf(it)) } }
     Column(Modifier.fillMaxWidth().pageBackground().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        // The name (and the playlist's line) with [trailing] at its end.
+        @Composable fun head(lines: @Composable () -> Unit) {
+            if (trailing == null) lines() else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) { lines() }
+                trailing()
+            }
+        }
         if (ch == null) {
-            Text(t("Tap a channel to start watching"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
+            head { Text(t("Tap a channel to start watching"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize)) }
             return@Column
         }
         val p = ch.epgRef?.let { vm.nowNext[it] }?.now
         // GitHub #229: from the archive, the programme being watched, not the one on air now.
         val archived by LocalGraph.current.player.catchup.collectAsStateWithLifecycle()
-        NameText(ch.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
-        source?.let { listOfNotNull(it, ch.groupName).joinToString("  ·  ") }?.let {
-            Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("phone_now_source"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+        head {
+            NameText(ch.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+            source?.let { listOfNotNull(it, ch.groupName).joinToString("  ·  ") }?.let {
+                Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("phone_now_source"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+            }
         }
         archived?.let { a ->
             Text(a.title ?: t("Catch-up"), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))

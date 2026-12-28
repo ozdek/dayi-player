@@ -1641,5 +1641,8 @@
 "Enter your API key first": "Skriv først din API-nøgle",
 "Enter your username and password first": "Skriv først brugernavn og adgangskode",
 "Paste the details and send them. They fill the fields on this screen.": "Indsæt oplysningerne, og send dem. De udfylder felterne på denne skærm.",
-"2. Enter your username (not the email address) and password here, then press Test.": "2. Skriv dit brugernavn (ikke e-mailadressen) og din adgangskode her, og tryk på Test."
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Skriv dit brugernavn (ikke e-mailadressen) og din adgangskode her, og tryk på Test.",
+"Buttons above the channel list": "Knapper over kanallisten",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Fanerne \"TV-guide\" og \"Denne kanal\" over guiden. Hold OK på en kanal for at se dens programmer.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Afspilningsliste, visninger, søgning og grupper under videoen. Slået fra står der små knapper \"Grupper\" og \"Søg\" ved kanalens navn."
 }

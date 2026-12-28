@@ -1,6 +1,7 @@
 // Settings pages: Theme, Background, Channel list, Logos and names, Info bar and clock, Menus and groups.
 package app.dayiplayer.ui.settings
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +37,7 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.ToggleRow
+import app.dayiplayer.ui.usesPhoneLayout
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.flow.first
@@ -149,7 +152,15 @@ internal fun ChannelListPage() {
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    // Where the Live screen is the guide (TV, tablet held sideways), the buttons are its two tabs.
+    val portrait = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
+    val phoneLayout = usesPhoneLayout(LocalFormFactor.current, portrait)
     SectionColumn {
+        ToggleRow(
+            t("Buttons above the channel list"), settings.menu.listButtons, { update { it.copy(menu = it.menu.copy(listButtons = !it.menu.listButtons)) } }, tag = "setting_list_buttons",
+            caption = if (!phoneLayout) t("The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.")
+            else t("The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name."),
+        )
         ToggleRow(t("Channel list with a small video window"), settings.listPreview, { update { it.copy(listPreview = !it.listPreview) } }, tag = "setting_list_preview")
         ToggleRow(t("Stay on the channel list after switching"), settings.stayOnList, { update { it.copy(stayOnList = !it.stayOnList) } }, tag = "setting_stay_on_list")
         ValueRow(t("Play the channel you stop on in the list"), if (settings.autoplayDelaySec == 0) t("Off") else "after ${settings.autoplayDelaySec} s", "setting_autoplay") {
