@@ -223,6 +223,42 @@ class HomePageScreenTest {
     }
 
     @Test
+    fun aRemoteTurnsTheBannerAndLeftOfTheFirstTitleIsTheMenu() {
+        show(FormFactor.TV)
+        waitFor { focused("hero_play") && exists("hero_dot_on_0") }
+        // Right past the last button turns it on, the focus staying put.
+        press(Key.DirectionRight, 2)
+        waitFor { focused("hero_info") && exists("hero_dot_on_1") }
+        press(Key.DirectionRight)
+        waitFor { focused("hero_info") && exists("hero_dot_on_2") }
+        shot("tv-paged")
+        press(Key.DirectionLeft)
+        waitFor { focused("hero_play") && exists("hero_dot_on_2") }
+        press(Key.DirectionLeft)
+        waitFor { focused("hero_play") && exists("hero_dot_on_1") }
+        press(Key.DirectionLeft)
+        waitFor { exists("hero_dot_on_0") }
+        assertTrue(!exists("guide_rail"))
+        press(Key.DirectionLeft)
+        waitFor { focused("rail_home") }
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun aSwipeTurnsTheBannerOnAPhone() {
+        show(FormFactor.PHONE)
+        waitFor { exists("hero_dot_on_0") }
+        rule.onNodeWithTag("home_hero").performTouchInput { swipeLeft() }
+        waitFor { exists("hero_dot_on_1") }
+        shot("phone-paged")
+        rule.onNodeWithTag("home_hero").performTouchInput { swipeRight() }
+        waitFor { exists("hero_dot_on_0") }
+        assertTrue(!exists("guide_rail"))
+        rule.onNodeWithTag("home_hero").performTouchInput { swipeRight() }
+        waitFor { exists("guide_rail") }
+    }
+
+    @Test
     fun aHiddenSectionIsNotInTheMenu() {
         runBlocking { graph.settings.update { it.copy(showSports = false, guideScreen = false) } }
         show(FormFactor.TV)

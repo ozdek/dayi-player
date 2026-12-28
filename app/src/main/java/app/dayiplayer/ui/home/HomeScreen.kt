@@ -276,7 +276,7 @@ fun HomeScreen() {
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     if (!tv) header(null)
-                    if (banner.isNotEmpty()) HomeHero(banner, phone, play = held("hero_play"), info = held("hero_info"))
+                    if (banner.isNotEmpty()) HomeHero(banner, phone, play = held("hero_play"), info = held("hero_info"), onBeforeFirst = { sideMenu = true })
                 }
             }
             if (empty) item(key = "empty") {

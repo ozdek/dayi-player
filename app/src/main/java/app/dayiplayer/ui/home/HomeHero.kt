@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
@@ -46,6 +44,12 @@ import app.dayiplayer.data.LibraryRepository
 import app.dayiplayer.data.Parental
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.SeriesEntity
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.components.HeroDots
+import app.dayiplayer.ui.components.heroKeys
+import app.dayiplayer.ui.components.pageKey
+import app.dayiplayer.ui.library.onSwipe
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
@@ -66,9 +70,11 @@ private const val TURN_MS = 8_000L
 /**
  * The banner of the home page: the newest films and series, one at a time, with Watch now and More info.
  * The buttons stay where they are while the titles change, so the remote's focus stays on them.
+ * A viewer turns it too: a swipe, or a remote's Left on the first button and Right on the last one. Back from the
+ * first title goes on to what lies there (the side menu): a swipe calls [onBeforeFirst], a key is left to [play].
  */
 @Composable
-internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier) {
+internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier, onBeforeFirst: () -> Unit = {}) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -116,8 +122,17 @@ internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: M
         }
     }
 
+    fun turn(step: Int) { at = (at + step).mod(titles.size) }
+    val index = at.mod(titles.size)
+    val (previousKey, nextKey) = heroKeys()
+    val touch = LocalFormFactor.current != FormFactor.TV
+
     val shape = Tokens.corners(RoundedCornerShape(24.dp))
-    Box(Modifier.fillMaxWidth().height(if (phone) 320.dp else 300.dp).clip(shape).background(Tokens.Surface).testTag("home_hero")) {
+    Box(
+        Modifier.fillMaxWidth().height(if (phone) 320.dp else 300.dp).clip(shape).background(Tokens.Surface)
+            .onSwipe(enabled = touch, onSwipeBack = { if (titles.size > 1) turn(1) }) { if (at.mod(titles.size) > 0) turn(-1) else onBeforeFirst() }
+            .testTag("home_hero"),
+    ) {
         Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "home banner") { item ->
             val known = shownInfo(item, (item as? MovieEntity)?.let { details[it.playlistId to it.streamId] })
             val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
@@ -167,14 +182,16 @@ internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: M
             Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = if (phone) 16.dp else 28.dp, end = if (phone) 16.dp else 28.dp, bottom = 18.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            ActionButton(t("Watch now"), ::watch, if (phone) play.weight(1f) else play, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
-            ActionButton(t("More info"), { open() }, if (phone) info.weight(1f) else info, tag = "hero_info", icon = Icons.Rounded.Info)
+            val back = Modifier.pageKey(previousKey) { _ -> (at.mod(titles.size) > 0).also { if (it) turn(-1) } }.then(play)
+            val on = Modifier.pageKey(nextKey) { _ -> (titles.size > 1).also { if (it) turn(1) } }.then(info)
+            ActionButton(t("Watch now"), ::watch, if (phone) back.weight(1f) else back, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
+            ActionButton(t("More info"), { open() }, if (phone) on.weight(1f) else on, tag = "hero_info", icon = Icons.Rounded.Info)
             if (!phone) {
                 Box(Modifier.weight(1f))
-                repeat(titles.size) { i ->
-                    Box(Modifier.size(8.dp).background(if (i == at.mod(titles.size)) Tokens.Cyan else Tokens.TextSecondary.copy(alpha = 0.45f), CircleShape))
-                }
+                HeroDots(titles.size, index)
             }
         }
+        // A phone's buttons fill their row: the dots go under them.
+        if (phone && titles.size > 1) HeroDots(titles.size, index, Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp))
     }
 }
