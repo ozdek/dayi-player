@@ -10,6 +10,7 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.Category
+import app.dayiplayer.data.openListIds
 import app.dayiplayer.data.db.CategoryRow
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.PlaylistEntity
@@ -79,16 +80,18 @@ class GuideViewModel(private val graph: AppGraph) : ViewModel() {
             val settings = graph.settings.settings.first()
             val pid = settings.activePlaylistId ?: return@launch
             val p = graph.playlists.get(pid) ?: return@launch
-            _category.value = if (settings.favoritesOnly) Category.Favorites else repo.restoreGroup(pid, settings.lastGroup)
+            val shown = openListIds(settings, graph.playlists.playlists.first(), pid) { graph.player.unlocked.value }
+            _category.value = if (settings.favoritesOnly) Category.Favorites else repo.restoreGroup(pid, settings.lastGroup, shown)
             savedGroup = settings.lastGroup
             _playlist.value = p
             // Nothing starts by itself: the guide opens on the playing channel, or the last watched one; OK plays it.
             // A channel still playing from another playlist (kept while browsing this one) isn't in this list.
-            val focusOn = graph.player.current.value?.takeIf { it.playlistId == pid } ?: settings.lastChannelKey?.let { repo.byKey(pid, it) }
+            val listPid = repo.playlistOf(_category.value, pid)
+            val focusOn = graph.player.current.value?.takeIf { it.playlistId == listPid || it.playlistId in shown } ?: settings.lastChannelKey?.let { repo.byKey(listPid, it) }
             // Played from Search or Sports, the channel can be in another group than the one the guide reopens on (owner,
             // 15 Dec: Back from a news channel showed Movies' first row): the guide opens on its own group then, else on All.
-            if (focusOn != null && focusOn.playlistId == pid && !settings.favoritesOnly && !repo.contains(pid, _category.value, focusOn)) {
-                val own = focusOn.groupName?.takeIf { it.isNotBlank() }?.let { Category.Group(it) }
+            if (focusOn != null && (focusOn.playlistId == pid || focusOn.playlistId in shown) && !settings.favoritesOnly && !repo.contains(pid, _category.value, focusOn)) {
+                val own = focusOn.groupName?.takeIf { it.isNotBlank() }?.let { Category.Group(it, focusOn.playlistId.takeIf { id -> id != pid }) }
                 listOfNotNull(own, Category.All).firstOrNull { repo.contains(pid, it, focusOn) }?.let { _category.value = it }
             }
             initialRow = focusOn?.let { repo.positionOf(pid, _category.value, it) } ?: 0

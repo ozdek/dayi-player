@@ -122,6 +122,8 @@ fun PlayerScreen() {
     var programmeDetails by remember { mutableStateOf<app.dayiplayer.ui.guide.FocusBlock?>(null) }
     // The channel menu closed over the channel list: focus goes back to the row it was opened on (it was lost).
     var listRefocus by remember { mutableStateOf(0) }
+    var pickingLists by remember { mutableStateOf(false) }
+    var railRefocus by remember { mutableStateOf(0) }
     var sheetWasOpen by remember { mutableStateOf(false) }
     LaunchedEffect(sheet == null) {
         if (sheet != null) sheetWasOpen = true
@@ -539,7 +541,7 @@ fun PlayerScreen() {
         val code = native.keyCode
         // A dialog is up (channel sheet, picker): nothing here may zap behind it. The zapping keys stop here; every other
         // key (arrows, OK) goes on to the dialog's rows, as the focus moves only after this handler lets a key go.
-        if (sheet != null || programmeDetails != null || overlay is Overlay.Picker) {
+        if (sheet != null || programmeDetails != null || pickingLists || overlay is Overlay.Picker) {
             return when (code) {
                 AndroidKeyEvent.KEYCODE_CHANNEL_UP, AndroidKeyEvent.KEYCODE_PAGE_UP,
                 AndroidKeyEvent.KEYCODE_CHANNEL_DOWN, AndroidKeyEvent.KEYCODE_PAGE_DOWN,
@@ -606,6 +608,7 @@ fun PlayerScreen() {
         when {
             programmeDetails != null -> programmeDetails = null
             sheet != null -> sheet = null
+            pickingLists -> { pickingLists = false; railRefocus++ }
             overlay is Overlay.Picker || overlay is Overlay.Sound -> vm.backToMenu()
             overlay == Overlay.More -> closeMore()
             overlay is Overlay.Panel && !phoneFullscreen -> if ((overlay as Overlay.Panel).categoriesFocused) goHome() else vm.open(Overlay.Panel(categoriesFocused = true))
@@ -743,20 +746,28 @@ fun PlayerScreen() {
             }
             is Overlay.Panel -> {
                 val items = vm.channels.collectAsLazyPagingItems()
+                val liveLists = app.dayiplayer.ui.guide.rememberLiveLists(settings, playlists, playlist?.id)
                 ChannelPanel(
                     channels = items,
                     category = category,
                     current = current,
                     categoriesFocused = o.categoriesFocused,
-                    railEntries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, hasGuide, settings.sportsScores, settings.showSports, settings.favoritesOnly, showCatchup, settings.playlistSections, settings.allPlaylistsChannels) {
-                        railEntries(
+                    railEntries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, hasGuide, settings.sportsScores, settings.showSports, settings.favoritesOnly, showCatchup, settings.playlistSections, settings.allPlaylistsChannels, liveLists, settings.pinHash, settings.lockedGroups, settings.menu.live) {
+                        val flat = railEntries(
                             groups, playlists, playlist?.id, customGroups,
                             settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, sports = settings.showSports && (hasGuide || settings.sportsScores), favoritesOnly = settings.favoritesOnly, showCatchup = showCatchup,
                             allPlaylistsChannels = settings.allPlaylistsChannels,
-                        ).let { if (settings.playlistSections) railTree(it, playlists, playlist?.id) else it }
+                        )
+                        val listed = when {
+                            liveLists.isNotEmpty() -> shownRail(railCombined(flat, liveLists, playlist?.id, if (settings.pinHash != null) settings.lockedGroups else emptySet()), settings.menu.live.closed)
+                            settings.playlistSections -> railTree(flat, playlists, playlist?.id)
+                            else -> flat
+                        }
+                        if (playlists.count { it.enabled } > 1 && !settings.favoritesOnly) listOf(RailEntry.Lists(app.dayiplayer.ui.guide.liveChipLabel(liveLists, settings, playlist?.name))) + listed else listed
                     },
+                    railRefocus = railRefocus,
                     onRowMenu = { ch -> sheet = SheetTarget(ch.playlistId, ch, category) },
-                    onGroupMenu = { c -> playlist?.id?.let { sheet = SheetTarget(it, null, c) } },
+                    onGroupMenu = { c -> playlist?.id?.let { sheet = SheetTarget(graph.channels.playlistOf(c, it), null, c) } },
                     refocus = listRefocus,
                     wrap = settings.wrapLists,
                     favorites = favorites,
@@ -783,6 +794,12 @@ fun PlayerScreen() {
                             RailEntry.Settings -> { vm.close(); nav.push(Screen.Settings) }
                             is RailEntry.SwitchPlaylist -> switchPlaylist(entry.playlist.id)
                             is RailEntry.Header -> Unit // the list opens and closes its section itself
+                            is RailEntry.Lists -> pickingLists = true
+                            is RailEntry.ListHeader -> {
+                                val id = entry.header.playlist.id
+                                if (entry.header.locked) graph.player.needsPlaylistPin(id) { railRefocus++ }
+                                else graph.appScope.launch { graph.settings.update { it.copy(menu = it.menu.copy(live = it.menu.live.copy(closed = app.dayiplayer.ui.guide.toggledList(it.menu.live.closed, id)))) } }
+                            }
                             is RailEntry.Pick -> {
                                 browsing = null
                                 vm.selectCategory(entry.category)
@@ -984,6 +1001,7 @@ fun PlayerScreen() {
         }
         programmeDetails?.let { app.dayiplayer.ui.guide.ProgrammeDetailsDialog(it) { programmeDetails = null } }
         sheet?.let { t -> ChannelSheet(t, onClose = { sheet = null }, onMessage = vm::showToast) }
+        if (pickingLists) app.dayiplayer.ui.guide.LivePlaylistDialog(settings) { pickingLists = false; railRefocus++ }
         // "Clock on the video": always visible in fullscreen at the chosen corner.
         if (inFullscreen && settings.clockCorner != app.dayiplayer.data.ClockCorner.OFF && !inPip) {
             val align = when (settings.clockCorner) {

@@ -92,7 +92,11 @@ import app.dayiplayer.ui.tf
 sealed interface RailEntry {
     data object Search : RailEntry
     data object Sports : RailEntry
-    data class Pick(val category: Category, val label: String, val count: Int?) : RailEntry
+    data class Pick(val category: Category, val label: String, val count: Int?, val locked: Boolean = false) : RailEntry
+    /** The button on top that chooses whose playlists' groups are listed. */
+    data class Lists(val label: String) : RailEntry
+    /** A playlist's title among several listed together ([railCombined]): OK folds it, or asks for the PIN. */
+    data class ListHeader(val header: app.dayiplayer.ui.guide.GroupEntry.ListHeader) : RailEntry
     data class SwitchPlaylist(val playlist: PlaylistEntity) : RailEntry
     /** A section's title in [railTree]: "All playlists" (null), or the playlist in use, which OK closes and opens again. */
     data class Header(val playlist: PlaylistEntity?) : RailEntry
@@ -141,6 +145,34 @@ fun railTree(flat: List<RailEntry>, playlists: List<PlaylistEntity>, activeId: L
     )
     if (sections === middle) return flat
     return flat.filter { it == RailEntry.Search || it == RailEntry.Sports } + sections + flat.filter { it == RailEntry.Settings }
+}
+
+/** Several playlists' groups in one list, as [app.dayiplayer.ui.guide.combinedEntries] makes it for the guide. */
+fun railCombined(flat: List<RailEntry>, lists: List<app.dayiplayer.ui.guide.LiveList>, activeId: Long?, lockedGroups: Set<String> = emptySet()): List<RailEntry> {
+    val groups = app.dayiplayer.ui.guide.combinedEntries(emptyList(), lists, activeId, lockedGroups).map { e ->
+        when (e) {
+            is app.dayiplayer.ui.guide.GroupEntry.ListHeader -> RailEntry.ListHeader(e)
+            else -> (e as app.dayiplayer.ui.guide.GroupEntry.Pick).let { RailEntry.Pick(it.category, it.label, it.count, it.locked) }
+        }
+    }
+    val own = flat.filter { it != RailEntry.Settings && it !is RailEntry.SwitchPlaylist && !(it is RailEntry.Pick && it.category is Category.Group) }
+    val others = flat.filter { e -> e is RailEntry.SwitchPlaylist && lists.none { it.playlist.id == e.playlist.id } }
+    return own + groups + others + flat.filter { it == RailEntry.Settings }
+}
+
+/** [entries] as listed: a closed playlist's groups are left out, and each title says whether it is open. */
+fun shownRail(entries: List<RailEntry>, closed: Set<String>): List<RailEntry> {
+    var open = true
+    return entries.mapNotNull { e ->
+        when {
+            e is RailEntry.ListHeader -> {
+                open = !e.header.locked && e.header.playlist.id.toString() !in closed
+                RailEntry.ListHeader(e.header.copy(open = open))
+            }
+            e is RailEntry.Pick && e.category is Category.Group -> e.takeIf { open }
+            else -> { open = true; e }
+        }
+    }
 }
 
 fun closeRailSection(entries: List<RailEntry>): List<RailEntry> =
@@ -193,6 +225,8 @@ fun ChannelPanel(
     onBrowse: (Category) -> Unit = {},
     /** Raised by one when the channel menu closes: the row highlighted last (the one held) gets the focus back. */
     refocus: Int = 0,
+    /** Raised by one when the playlists' choice closes: the categories' top button gets the focus back. */
+    railRefocus: Int = 0,
     /** "Loop lists": a single Down on the last row goes to the first, Up on the first to the last. */
     wrap: Boolean = false,
     /** "Left goes back to aired programmes": on such a channel Left opens [onArchive], a held Left the groups. */
@@ -290,7 +324,7 @@ fun ChannelPanel(
 
     val screenWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
     Row(Modifier.fillMaxSize()) {
-        if (categoriesFocused) CategoriesRail(railEntries, category, onRail, onCloseRail, onHome, onBrowse, onGroupMenu)
+        if (categoriesFocused) CategoriesRail(railEntries, category, onRail, onCloseRail, onHome, onBrowse, onGroupMenu, railRefocus)
         Column(
             Modifier
                 .width(if (descriptionUnderVideo) PreviewLayout.channelsWidth(screenWidth) else 400.dp)
@@ -736,6 +770,7 @@ internal fun rememberSettledBrowse(onBrowse: (Category) -> Unit): SettledBrowse 
 private fun CategoriesRail(
     entries: List<RailEntry>, selected: Category, onRail: (RailEntry) -> Unit, onClose: () -> Unit, onHome: () -> Unit, onBrowse: (Category) -> Unit,
     onHold: (Category) -> Unit,
+    refocus: Int = 0,
 ) {
     val counts = groupCountsShown()
     // Playlists as sections ([railTree]): OK on the open one closes it, and opens it again.
@@ -760,6 +795,9 @@ private fun CategoriesRail(
             if (runCatching { first.requestFocus() }.isSuccess) return@LaunchedEffect
             delay(16)
         }
+    }
+    LaunchedEffect(refocus) {
+        if (refocus > 0 && topAt >= 0) { state.scrollToItem(0); focusSoon(topFocus) }
     }
     LazyColumn(
         state = state,
@@ -790,7 +828,21 @@ private fun CategoriesRail(
         verticalArrangement = Arrangement.spacedBy(3.dp),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 24.dp, bottom = 8.dp),
     ) {
-        itemsIndexed(shown, key = { i, e -> "$i-${e.hashCode()}" }) { i, entry ->
+        // A playlist's title keeps its key as it folds, so the focus stays on it.
+        itemsIndexed(shown, key = { i, e -> if (e is RailEntry.ListHeader) "list-${e.header.playlist.id}" else "$i-${e.hashCode()}" }) { i, entry ->
+            if (entry is RailEntry.Lists || entry is RailEntry.ListHeader) {
+                val modifier = (if (i == topAt) Modifier.focusRequester(topFocus) else Modifier).fillMaxWidth()
+                if (entry is RailEntry.Lists) {
+                    app.dayiplayer.ui.guide.ListsChip(entry.label, null, "rail_lists_chip", modifier) { browse.flush(); onRail(entry) }
+                } else if (entry is RailEntry.ListHeader) {
+                    FocusSurface(
+                        onClick = { browse.flush(); onRail(entry) },
+                        modifier = modifier.testTag("rail_list_${entry.header.playlist.id}"),
+                        shape = Tokens.PillShape, scale = 1.02f,
+                    ) { app.dayiplayer.ui.guide.ListHeaderContent(entry.header) }
+                }
+                return@itemsIndexed
+            }
             if (entry is RailEntry.Header && entry.playlist == null) {
                 Text(
                     t("All playlists"), modifier = Modifier.padding(start = 12.dp, top = 4.dp).testTag("rail_header_all"),
@@ -805,6 +857,7 @@ private fun CategoriesRail(
                 is RailEntry.SwitchPlaylist -> if (tree) entry.playlist.name else tf("Playlist: %s", entry.playlist.name)
                 is RailEntry.Header -> entry.playlist!!.name
                 is RailEntry.Pick -> entry.label
+                is RailEntry.Lists, is RailEntry.ListHeader -> "" // drawn above
             }
             val icon = when (entry) {
                 RailEntry.Search -> androidx.compose.material.icons.Icons.Rounded.Search
@@ -812,6 +865,7 @@ private fun CategoriesRail(
                 RailEntry.Settings -> androidx.compose.material.icons.Icons.Rounded.Settings
                 is RailEntry.SwitchPlaylist, is RailEntry.Header -> androidx.compose.material.icons.Icons.Rounded.PlaylistPlay
                 is RailEntry.Pick -> app.dayiplayer.ui.guide.groupIcon(entry.category)
+                is RailEntry.Lists, is RailEntry.ListHeader -> androidx.compose.material.icons.Icons.Rounded.PlaylistPlay
             }
             val highlight = entry is RailEntry.Pick && entry.category == selected
             val count = (entry as? RailEntry.Pick)?.count?.takeIf { counts }
@@ -840,7 +894,7 @@ private fun CategoriesRail(
                 shape = Tokens.PillShape,
                 scale = 1.02f,
             ) {
-                app.dayiplayer.ui.guide.GroupRowContent(icon, label, highlight, count, expand)
+                app.dayiplayer.ui.guide.GroupRowContent(icon, label, highlight, count, expand, locked = (entry as? RailEntry.Pick)?.locked == true)
             }
         }
         item { Spacer(Modifier.height(40.dp)) }
