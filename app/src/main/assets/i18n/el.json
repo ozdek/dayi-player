@@ -1624,5 +1624,8 @@
 "Missing channel logos": "Λογότυπα καναλιών που λείπουν",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Τώρα θα πρέπει να φορτώνουν περισσότερα λογότυπα, και τα κανάλια 24/7 χωρίς λογότυπο μπορούν να δείχνουν αφίσα.",
 "Updates on Android 7.0": "Ενημερώσεις σε Android 7.0",
-"Checking for updates works again on older devices.": "Ο έλεγχος για ενημερώσεις λειτουργεί ξανά σε παλαιότερες συσκευές."
+"Checking for updates works again on older devices.": "Ο έλεγχος για ενημερώσεις λειτουργεί ξανά σε παλαιότερες συσκευές.",
+"Buttons above the channel list": "Κουμπιά πάνω από τη λίστα καναλιών",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Οι καρτέλες «Οδηγός TV» και «Αυτό το κανάλι» πάνω από τον οδηγό. Κρατήστε πατημένο το OK σε ένα κανάλι για τα προγράμματά του.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Η λίστα αναπαραγωγής, οι προβολές, η αναζήτηση και οι ομάδες κάτω από το βίντεο. Όταν είναι ανενεργό, μένουν μικρά κουμπιά «Ομάδες» και «Αναζήτηση» δίπλα στο όνομα του καναλιού."
 }

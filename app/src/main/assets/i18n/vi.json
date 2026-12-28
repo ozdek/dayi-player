@@ -1624,5 +1624,8 @@
 "Missing channel logos": "Logo kênh bị thiếu",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Giờ đây sẽ tải được nhiều logo kênh hơn, và kênh 24/7 không có logo có thể hiện áp phích.",
 "Updates on Android 7.0": "Cập nhật trên Android 7.0",
-"Checking for updates works again on older devices.": "Tính năng kiểm tra bản cập nhật đã hoạt động lại trên thiết bị cũ."
+"Checking for updates works again on older devices.": "Tính năng kiểm tra bản cập nhật đã hoạt động lại trên thiết bị cũ.",
+"Buttons above the channel list": "Các nút phía trên danh sách kênh",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Thẻ \"Lịch phát sóng\" và \"Kênh này\" phía trên lịch phát sóng. Giữ OK trên một kênh để xem chương trình của kênh đó.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Danh sách phát, chế độ xem, tìm kiếm và nhóm dưới video. Khi tắt, chỉ còn các nút nhỏ \"Nhóm\" và \"Tìm kiếm\" bên cạnh tên kênh."
 }

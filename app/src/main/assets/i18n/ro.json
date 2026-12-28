@@ -1618,5 +1618,8 @@
 "Missing channel logos": "Sigle de canale lipsă",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Acum ar trebui să se încarce mai multe sigle, iar canalele 24/7 fără siglă pot afișa un poster.",
 "Updates on Android 7.0": "Actualizări pe Android 7.0",
-"Checking for updates works again on older devices.": "Căutarea actualizărilor funcționează din nou pe dispozitivele mai vechi."
+"Checking for updates works again on older devices.": "Căutarea actualizărilor funcționează din nou pe dispozitivele mai vechi.",
+"Buttons above the channel list": "Butoanele de deasupra listei de canale",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Filele „Ghid TV” și „Acest canal” de deasupra ghidului. Țineți apăsat OK pe un canal pentru programele lui.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Lista de redare, vizualizările, căutarea și grupurile de sub video. Dezactivat, rămân butoane mici „Grupuri” și „Căutați” lângă numele canalului."
 }

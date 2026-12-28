@@ -1623,5 +1623,8 @@
 "Missing channel logos": "অনুপস্থিত চ্যানেল লোগো",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "এখন আরও চ্যানেল লোগো লোড হওয়ার কথা, আর লোগো ছাড়া 24/7 চ্যানেলে পোস্টার দেখা যেতে পারে।",
 "Updates on Android 7.0": "Android 7.0-এ আপডেট",
-"Checking for updates works again on older devices.": "পুরোনো ডিভাইসে আবার আপডেট খোঁজা যাচ্ছে।"
+"Checking for updates works again on older devices.": "পুরোনো ডিভাইসে আবার আপডেট খোঁজা যাচ্ছে।",
+"Buttons above the channel list": "চ্যানেল তালিকার উপরের বোতাম",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "গাইডের উপরে \"টিভি গাইড\" ও \"এই চ্যানেল\" ট্যাব। কোনো চ্যানেলের অনুষ্ঠান দেখতে সেটিতে OK চেপে ধরুন।",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "ভিডিওর নিচে প্লেলিস্ট, ভিউ, অনুসন্ধান ও গ্রুপ। বন্ধ করলে চ্যানেলের নামের পাশে ছোট \"গ্রুপ\" ও \"খুঁজুন\" বোতাম থাকে।"
 }

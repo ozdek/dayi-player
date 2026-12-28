@@ -1623,5 +1623,8 @@
 "Missing channel logos": "गहाळ चॅनल लोगो",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "आता अधिक चॅनल लोगो लोड व्हायला हवेत, आणि लोगो नसलेली 24/7 चॅनल पोस्टर दाखवू शकतात.",
 "Updates on Android 7.0": "Android 7.0 वर अपडेट",
-"Checking for updates works again on older devices.": "जुन्या डिव्हाइसवर अपडेट तपासणे पुन्हा काम करते."
+"Checking for updates works again on older devices.": "जुन्या डिव्हाइसवर अपडेट तपासणे पुन्हा काम करते.",
+"Buttons above the channel list": "चॅनेल यादीवरील बटणे",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "गाइडच्या वरील \"टीव्ही गाइड\" आणि \"हे चॅनेल\" टॅब. चॅनेलचे कार्यक्रम पाहण्यासाठी त्यावर OK दाबून धरा.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "व्हिडिओखालील प्लेलिस्ट, दृश्ये, शोध आणि गट. बंद केल्यास चॅनेलच्या नावाशेजारी लहान \"गट\" आणि \"शोधा\" बटणे राहतात."
 }

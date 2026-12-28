@@ -1624,5 +1624,8 @@
 "Missing channel logos": "Chýbajúce logá kanálov",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Teraz by sa malo načítať viac lôg a 24/7 kanály bez loga môžu ukázať plagát.",
 "Updates on Android 7.0": "Aktualizácie v Androide 7.0",
-"Checking for updates works again on older devices.": "Vyhľadávanie aktualizácií na starších zariadeniach opäť funguje."
+"Checking for updates works again on older devices.": "Vyhľadávanie aktualizácií na starších zariadeniach opäť funguje.",
+"Buttons above the channel list": "Tlačidlá nad zoznamom kanálov",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Karty „TV sprievodca“ a „Tento kanál“ nad programom. Podržaním OK na kanáli zobrazíte jeho relácie.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Playlist, zobrazenia, vyhľadávanie a skupiny pod videom. Po vypnutí zostanú pri názve kanála malé tlačidlá „Skupiny“ a „Hľadať“."
 }

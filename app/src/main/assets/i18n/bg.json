@@ -1624,5 +1624,8 @@
 "Missing channel logos": "Липсващи лога на канали",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Вече би трябвало да се зареждат повече лога, а 24/7 каналите без лого могат да показват постер.",
 "Updates on Android 7.0": "Актуализации на Android 7.0",
-"Checking for updates works again on older devices.": "Проверката за актуализации отново работи на по-стари устройства."
+"Checking for updates works again on older devices.": "Проверката за актуализации отново работи на по-стари устройства.",
+"Buttons above the channel list": "Бутони над списъка с канали",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Разделите „ТВ програма“ и „Този канал“ над програмата. Задръжте OK върху канал, за да видите предаванията му.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плейлистът, изгледите, търсенето и групите под видеото. Когато е изключено, остават малки бутони „Групи“ и „Търсене“ до името на канала."
 }

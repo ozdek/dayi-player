@@ -1623,5 +1623,8 @@
 "Missing channel logos": "Trūkstami kanalų logotipai",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Dabar turėtų būti įkeliama daugiau logotipų, o 24/7 kanalai be logotipo gali rodyti plakatą.",
 "Updates on Android 7.0": "Naujinimai „Android 7.0“",
-"Checking for updates works again on older devices.": "Senesniuose įrenginiuose vėl veikia naujinimų tikrinimas."
+"Checking for updates works again on older devices.": "Senesniuose įrenginiuose vėl veikia naujinimų tikrinimas.",
+"Buttons above the channel list": "Mygtukai virš kanalų sąrašo",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Kortelės „TV programa“ ir „Šis kanalas“ virš programos vadovo. Palaikykite OK ant kanalo, kad pamatytumėte jo laidas.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Grojaraštis, rodiniai, paieška ir grupės po vaizdo įrašu. Išjungus prie kanalo pavadinimo lieka maži mygtukai „Grupės“ ir „Paieška“."
 }

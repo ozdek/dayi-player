@@ -172,6 +172,73 @@ class BottomMenuTest {
         assertTrue("$width dp", width <= 360f)
     }
 
+    private fun text(value: String) = rule.onAllNodesWithText(value).fetchSemanticsNodes().isNotEmpty()
+
+    private fun noListButtons(s: AppSettings) = s.copy(menu = s.menu.copy(listButtons = false))
+
+    @Test
+    fun aPhoneShowsTheButtonsAboveTheChannelList() {
+        show(FormFactor.PHONE)
+        rule.waitUntil(15_000) { exists("phone_channel_0") }
+        assertTrue(exists("phone_view_guide") && exists("phone_group_chips"))
+        shot("list-buttons-phone-on")
+    }
+
+    @Test
+    fun aPhoneCanHideTheButtonsAndKeepsGroupsAndSearch() {
+        show(FormFactor.PHONE, ::noListButtons)
+        rule.waitUntil(15_000) { exists("phone_channel_0") && exists("phone_groups_list") }
+        assertTrue(!exists("phone_view_guide") && !exists("phone_group_chips") && !exists("phone_playlist_chip"))
+        shot("list-buttons-phone-off")
+        rule.onNodeWithTag("phone_groups_list").performClick()
+        rule.waitUntil(10_000) { exists("phone_groups_dialog") }
+        rule.onNodeWithTag("phone_groups_search").assertExists()
+    }
+
+    @Test
+    fun theSearchButtonStillSearchesWithoutTheButtons() {
+        show(FormFactor.PHONE, ::noListButtons)
+        rule.waitUntil(15_000) { exists("phone_channel_search") }
+        rule.onNodeWithTag("phone_channel_search").performClick()
+        rule.waitUntil(10_000) { exists("phone_channel_search_field") }
+    }
+
+    /** The guide tab of the bottom menu shows the guide; Back returns to the channels, as their button is gone. */
+    @Test
+    fun theGuideIsStillReachedFromTheMenuWithoutTheButtons() {
+        show(FormFactor.PHONE, ::noListButtons)
+        tab("tab_guide")
+        rule.waitUntil(10_000) { !exists("phone_channel_list") }
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitUntil(10_000) { exists("phone_channel_list") }
+    }
+
+    @Test
+    @Config(qualifiers = "w600dp-h960dp-port-xhdpi")
+    fun anUprightTabletCanHideTheButtons() {
+        show(FormFactor.TABLET, ::noListButtons)
+        rule.waitUntil(15_000) { exists("phone_channel_0") && exists("phone_groups_list") }
+        assertTrue(!exists("phone_view_guide") && !exists("phone_group_chips"))
+        shot("list-buttons-tablet-off")
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
+    fun theTvGuideShowsItsTabs() {
+        show(FormFactor.TV)
+        rule.waitUntil(15_000) { exists("guide_screen") && text(app.dayiplayer.ui.t("This channel")) }
+        shot("list-buttons-tv-on")
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
+    fun theTvGuideCanHideItsTabs() {
+        show(FormFactor.TV, ::noListButtons)
+        rule.waitUntil(15_000) { exists("guide_screen") && text("Channel One") }
+        assertTrue(!text(app.dayiplayer.ui.t("This channel")))
+        shot("list-buttons-tv-off")
+    }
+
     private fun hidden(s: AppSettings) = s.copy(showHome = false, showSports = false, menu = MenuSections(radar = false, radio = false, library = false, recordings = false))
 
     @Test

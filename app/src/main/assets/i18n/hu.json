@@ -1624,5 +1624,8 @@
 "Missing channel logos": "Hiányzó csatornalogók",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Mostantól több csatornalogónak kell betöltődnie, a logó nélküli 24/7 csatornák pedig posztert mutathatnak.",
 "Updates on Android 7.0": "Frissítések Android 7.0-n",
-"Checking for updates works again on older devices.": "A frissítések keresése újra működik a régebbi eszközökön."
+"Checking for updates works again on older devices.": "A frissítések keresése újra működik a régebbi eszközökön.",
+"Buttons above the channel list": "Gombok a csatornalista felett",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "A műsorújság feletti „Műsorújság” és „Ez a csatorna” fülek. Egy csatorna műsoraihoz tartsd nyomva rajta az OK gombot.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "A lejátszási lista, a nézetek, a keresés és a csoportok a videó alatt. Kikapcsolva a csatorna neve mellett kis „Csoportok” és „Keresés” gomb marad."
 }

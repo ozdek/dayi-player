@@ -1623,5 +1623,8 @@
 "Missing channel logos": "Manjkajoči logotipi kanalov",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Zdaj bi se moralo naložiti več logotipov, kanali 24/7 brez logotipa pa lahko prikažejo plakat.",
 "Updates on Android 7.0": "Posodobitve v Androidu 7.0",
-"Checking for updates works again on older devices.": "Preverjanje posodobitev na starejših napravah spet deluje."
+"Checking for updates works again on older devices.": "Preverjanje posodobitev na starejših napravah spet deluje.",
+"Buttons above the channel list": "Gumbi nad seznamom kanalov",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Zavihka »TV-vodnik« in »Ta kanal« nad sporedom. Za oddaje kanala na njem pridržite OK.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Seznam predvajanja, pogledi, iskanje in skupine pod videom. Ko je izklopljeno, ob imenu kanala ostaneta majhna gumba »Skupine« in »Iskanje«."
 }

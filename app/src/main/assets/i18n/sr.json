@@ -1624,5 +1624,8 @@
 "Missing channel logos": "Логотипи канала који недостају",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Сада би требало да се учита више логотипа, а 24/7 канали без логотипа могу да прикажу постер.",
 "Updates on Android 7.0": "Ажурирања на Android 7.0",
-"Checking for updates works again on older devices.": "Провера ажурирања поново ради на старијим уређајима."
+"Checking for updates works again on older devices.": "Провера ажурирања поново ради на старијим уређајима.",
+"Buttons above the channel list": "Дугмад изнад листе канала",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Картице „ТВ водич“ и „Овај канал“ изнад водича. Држите OK на каналу за његове емисије.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плејлиста, прикази, претрага и групе испод видеа. Кад је искључено, поред назива канала остају мала дугмад „Групе“ и „Претрага“."
 }

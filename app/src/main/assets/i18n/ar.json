@@ -1631,5 +1631,8 @@
 "Missing channel logos": "شعارات القنوات المفقودة",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "يُفترض أن تظهر الآن شعارات قنوات أكثر، ويمكن لقنوات 24/7 التي لا شعار لها أن تعرض ملصقًا.",
 "Updates on Android 7.0": "التحديثات على Android 7.0",
-"Checking for updates works again on older devices.": "أصبح البحث عن التحديثات يعمل من جديد على الأجهزة القديمة."
+"Checking for updates works again on older devices.": "أصبح البحث عن التحديثات يعمل من جديد على الأجهزة القديمة.",
+"Buttons above the channel list": "الأزرار أعلى قائمة القنوات",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "علامتا التبويب \"دليل التلفزيون\" و\"هذه القناة\" أعلى الدليل. اضغط مطولاً على OK فوق قناة لعرض برامجها.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "قائمة التشغيل والعروض والبحث والمجموعات أسفل الفيديو. عند الإيقاف يبقى زران صغيران «المجموعات» و«بحث» بجانب اسم القناة."
 }

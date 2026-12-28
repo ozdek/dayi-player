@@ -1624,5 +1624,8 @@
 "Missing channel logos": "Відсутні логотипи каналів",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Тепер має завантажуватися більше логотипів, а канали 24/7 без логотипа можуть показувати постер.",
 "Updates on Android 7.0": "Оновлення на Android 7.0",
-"Checking for updates works again on older devices.": "Перевірка оновлень знову працює на старіших пристроях."
+"Checking for updates works again on older devices.": "Перевірка оновлень знову працює на старіших пристроях.",
+"Buttons above the channel list": "Кнопки над списком каналів",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Вкладки «Телегід» і «Цей канал» над телепрограмою. Утримуйте OK на каналі, щоб побачити його передачі.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плейлист, види, пошук і групи під відео. Якщо вимкнути, біля назви каналу залишаться маленькі кнопки «Групи» і «Пошук»."
 }

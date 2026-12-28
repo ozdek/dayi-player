@@ -1631,5 +1631,8 @@
 "Missing channel logos": "Logos de canales que faltaban",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Ahora deberían cargarse más logos, y los canales 24/7 sin logo pueden mostrar un póster.",
 "Updates on Android 7.0": "Actualizaciones en Android 7.0",
-"Checking for updates works again on older devices.": "La búsqueda de actualizaciones vuelve a funcionar en dispositivos antiguos."
+"Checking for updates works again on older devices.": "La búsqueda de actualizaciones vuelve a funcionar en dispositivos antiguos.",
+"Buttons above the channel list": "Botones sobre la lista de canales",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Las pestañas «Guía de TV» y «Este canal» sobre la guía. Mantén OK sobre un canal para ver sus programas.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "La lista de reproducción, las vistas, la búsqueda y los grupos bajo el vídeo. Si se desactiva, quedan pequeños botones «Grupos» y «Buscar» junto al nombre del canal."
 }

@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **A calmer channel list.** Turn off Settings > Appearance > Channel list > "Buttons above the channel list" to hide the playlist, view and group buttons on phones and upright tablets (small Groups and Search buttons stay beside the channel's name), and the two tabs above the guide on TV.
+
 ### Fixed
 - **Android 7: no more picture-in-picture button that only showed a message.** It needs Android 8, so the button and its setting are now hidden on older devices.
 

@@ -1624,5 +1624,8 @@
 "Missing channel logos": "არხების დაკარგული ლოგოები",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "ახლა მეტი ლოგო უნდა ჩაიტვირთოს, ხოლო ლოგოს გარეშე 24/7 არხებს შეუძლიათ პოსტერის ჩვენება.",
 "Updates on Android 7.0": "განახლებები Android 7.0-ზე",
-"Checking for updates works again on older devices.": "განახლებების შემოწმება ძველ მოწყობილობებზე ისევ მუშაობს."
+"Checking for updates works again on older devices.": "განახლებების შემოწმება ძველ მოწყობილობებზე ისევ მუშაობს.",
+"Buttons above the channel list": "ღილაკები არხების სიის ზემოთ",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "ჩანართები „ტელეგიდი“ და „ეს არხი“ გიდის ზემოთ. არხის გადაცემების სანახავად მასზე OK ხანგრძლივად დააჭირეთ.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "დასაკრავი სია, ხედები, ძებნა და ჯგუფები ვიდეოს ქვემოთ. გამორთვისას არხის სახელის გვერდით რჩება პატარა ღილაკები „ჯგუფები“ და „ძიება“."
 }

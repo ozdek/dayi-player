@@ -1619,5 +1619,8 @@
 "Missing channel logos": "Manglende kanallogoer",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Flere kanallogoer skal nå lastes, og 24/7-kanaler uten logo kan vise en plakat.",
 "Updates on Android 7.0": "Oppdateringer på Android 7.0",
-"Checking for updates works again on older devices.": "Søk etter oppdateringer virker igjen på eldre enheter."
+"Checking for updates works again on older devices.": "Søk etter oppdateringer virker igjen på eldre enheter.",
+"Buttons above the channel list": "Knapper over kanallisten",
+"The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Fanene «TV-guide» og «Denne kanalen» over guiden. Hold OK på en kanal for å se programmene.",
+"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Spillelisten, visningene, søket og gruppene under videoen. Når det er av, står små knapper «Grupper» og «Søk» ved kanalnavnet."
 }
