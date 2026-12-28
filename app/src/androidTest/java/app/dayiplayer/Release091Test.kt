@@ -53,22 +53,18 @@ class Release091Test {
         Thread.sleep(600)
     }
 
-    /** Reddit (WillingObscurity): "Show Radar" off takes Radar out of the guide's side menu; Settings stays. */
+    /** Reddit (WillingObscurity): "Show Radar" off takes Radar out of the top bar; Settings stays. */
     @Test
-    fun radarLeavesTheSideMenuWhenTurnedOff() {
+    fun radarLeavesTheTopBarWhenTurnedOff() {
         start()
         runBlocking { graph.settings.update { it.copy(menu = it.menu.copy(radar = false)) } }
         try {
             Remote.right()
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
             rule.waitForIdle()
-            Remote.left()
-            rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-            rule.waitForIdle()
-            Remote.left()
-            rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
-            org.junit.Assert.assertFalse("no Radar", rule.onAllNodesWithTagExists("rail_radar"))
-            org.junit.Assert.assertTrue("Settings is still there", rule.onAllNodesWithTagExists("rail_settings"))
+            rule.openBar()
+            org.junit.Assert.assertFalse("no Radar", rule.onAllNodesWithTagExists("tab_radar"))
+            org.junit.Assert.assertTrue("Settings is still there", rule.onAllNodesWithTagExists("home_settings"))
         } finally {
             runBlocking { graph.settings.update { it.copy(menu = it.menu.copy(radar = true)) } }
         }
@@ -81,13 +77,7 @@ class Release091Test {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") && focused("rail_tv") }
-        rule.downToRail("rail_radar")
-        Remote.ok()
+        rule.openSection("tab_radar")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("radar_screen") && focused("radar_kind_0") }
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("radar_started_0") }
         rule.waitForIdle()

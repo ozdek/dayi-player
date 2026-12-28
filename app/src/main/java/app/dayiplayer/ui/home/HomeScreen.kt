@@ -36,18 +36,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -68,10 +62,8 @@ import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
-import app.dayiplayer.ui.LocalScreenActive
-import app.dayiplayer.ui.phone.PhoneBottomBar
-import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.TopBarState
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.ChannelLogo
 import app.dayiplayer.ui.components.FocusRoom
@@ -86,7 +78,6 @@ import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.guide.UpcomingChoices
 import app.dayiplayer.ui.library.PosterCard
 import app.dayiplayer.ui.library.ResumeRow
-import app.dayiplayer.ui.library.onSwipe
 import app.dayiplayer.ui.library.rememberCopyKeys
 import app.dayiplayer.ui.library.rememberLibraryLists
 import app.dayiplayer.ui.player.focusSoon
@@ -122,8 +113,7 @@ private object LastHome {
  * The home page: the app's name with settings, search, accounts, weather and clock; a banner of newly added films and
  * series; the films to go on with; what's on now on the favourites; the newest films and series; then the channels watched
  * last, sport on now, what starts soon and tonight. OK plays what is on; a show to come can be reminded, recorded or its
- * channel watched. On the TV the menu of sections stays under the page (phones and tablets have it on every screen).
- * Left past the first entry of a row, a swipe or Back brings the side menu ([HomeMenu]); Back there asks to exit the app.
+ * channel watched. On a TV or tablet the header is the top bar's ([app.dayiplayer.ui.TopBarFrame]).
  */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 @Composable
@@ -188,19 +178,9 @@ fun HomeScreen() {
     // Coming back from a film's page or a dialog, the focus is where it was.
     val first = remember { FocusRequester() }
     var focusedTag by rememberSaveable { mutableStateOf<String?>(null) }
-    // The TV's menu under the page: the entry that opened the screen we are coming back from has the focus again.
-    val menu = remember { FocusRequester() }
-    var leftBy by rememberSaveable { mutableStateOf<String?>(null) }
-    var onMenu by remember { mutableStateOf(false) }
     val tv = LocalFormFactor.current == FormFactor.TV
-    // A TV page opened fresh starts on Home in the menu; coming back, on what had the focus.
-    fun back() = if (leftBy != null || tv && focusedTag == null) menu else first
-    var sideMenu by remember { mutableStateOf(false) }
-    val startKey = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
-    // On the first entry of a row: one press further brings the side menu (not a held key on its way there).
-    val toSide = Modifier.onPreviewKeyEvent {
-        if (it.key != startKey || it.type != KeyEventType.KeyDown || it.nativeKeyEvent.repeatCount > 0) false else { sideMenu = true; true }
-    }
+    // A TV page opened fresh starts on Home in the top bar (ui/TopBar.kt); coming back, on what had the focus.
+    LaunchedEffect(Unit) { if (tv && focusedTag == null) TopBarState.focus() }
     val library = !kids && settings.menu.library
     // Nothing of the page before the banner's titles are there: its rows would show first, then move down for the banner.
     val shown = home.takeIf { kidsKnown != null && (!library || fresh != null) }
@@ -216,9 +196,9 @@ fun HomeScreen() {
     val empty = ready && shown?.isEmpty == true && sports.isEmpty() && !showFilms && banner.isEmpty()
     // Gone to a Continue watching card: its row puts the focus back, not the first show.
     val onFilm = focusedTag?.startsWith(FILM) == true
-    LaunchedEffect(ready, empty) { if (ready && !onFilm) focusSoon(back()) }
+    LaunchedEffect(ready, empty) { if (ready && !onFilm) focusSoon(first) }
     LaunchedEffect(Unit) { if (onFilm) { delay(3_000); if (focusedTag?.startsWith(FILM) == true) { focusedTag = null; delay(50); focusSoon(first) } } } // it is gone
-    LaunchedEffect(upcoming, accounts, sideMenu) { if (upcoming == null && !accounts && !sideMenu && ready && !onFilm) focusSoon(back()) }
+    LaunchedEffect(upcoming, accounts) { if (upcoming == null && !accounts && ready && !onFilm) focusSoon(first) }
 
     val reminders = remember(settings.reminders) { Reminders.keys(settings) }
     val card = if (phone) 220.dp else 268.dp
@@ -234,19 +214,20 @@ fun HomeScreen() {
         Shelf("home_soon", t("Starting soon"), shown.soon.map(::Cell)),
         Shelf("home_tonight", t("Tonight"), shown.tonight.map(::Cell)),
     ).filter { it.cells.isNotEmpty() }
-    val headerTags = if (phone) listOf("home_account") else listOf("home_settings", "home_search", "home_account")
+    // A TV's and a tablet's header is the top bar's, over every page.
+    val headerTags = if (phone) listOf("home_account") else emptyList()
     val bannerTags = if (banner.isEmpty()) emptyList() else listOf("hero_play", "hero_info")
     val cardTags = (listOf(favorites) + rows).flatMap { r -> r.cells.indices.map { "${r.tag}_$it" } }
     val tags = headerTags + bannerTags + cardTags +
         List(newFilms.size) { "home_new_films_$it" } + List(newSeries.size) { "home_new_series_$it" }
     val target = focusedTag?.takeIf { it in tags } ?: bannerTags.firstOrNull() ?: cardTags.firstOrNull()
         ?: "home_new_films_0".takeIf { newFilms.isNotEmpty() } ?: "home_new_series_0".takeIf { newSeries.isNotEmpty() }
-    fun held(tag: String): Modifier = (if (tag == "home_settings" && !tv || tag == "hero_play" || tag.endsWith("_0")) toSide else Modifier)
-        .then(if (tag == target) Modifier.focusRequester(first) else Modifier).onFocusChanged { if (it.isFocused) { focusedTag = tag; leftBy = null } }
+    fun held(tag: String): Modifier =
+        (if (tag == target) Modifier.focusRequester(first) else Modifier).onFocusChanged { if (it.isFocused) focusedTag = tag }
 
     // A show that began (or ended) leaves its row, and with it went the focus: to the card in its place. A remote's only: a finger scrolls.
     var focusInside by remember { mutableStateOf(false) }
-    LaunchedEffect(tags.size, home, sports) { if (tv && ready && upcoming == null && !accounts && !sideMenu && !onFilm) { delay(100); if (!focusInside) focusSoon(back()) } }
+    LaunchedEffect(tags.size, home, sports) { if (tv && ready && upcoming == null && !accounts && !onFilm) { delay(100); if (!focusInside && !TopBarState.focused) focusSoon(first) } }
 
     val list = rememberLazyListState()
     // The banner's picture lies behind the page, header and all: from the page's top to the banner's foot, and it
@@ -256,40 +237,21 @@ fun HomeScreen() {
     var artFoot by remember { mutableIntStateOf(0) }
     Box(Modifier.fillMaxSize().onGloballyPositioned { pageTop = it.positionInRoot().y }) {
     art?.takeIf { banner.isNotEmpty() && artFoot > 0 }?.let { shownArt ->
+        // On a TV and a tablet the top bar's header is above the page: the picture reaches up behind it.
+        val over = if (phone) 0 else TopBarState.height
         HomeHeroArt(
             shownArt, phone,
-            Modifier.fillMaxWidth().height(with(LocalDensity.current) { artFoot.toDp() }).graphicsLayer {
+            Modifier.fillMaxWidth().layout { measurable, constraints ->
+                val picture = measurable.measure(constraints.copy(minHeight = artFoot + over, maxHeight = artFoot + over))
+                layout(picture.width, artFoot) { picture.place(0, -over) }
+            }.graphicsLayer {
                 val gone = if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset.toFloat() else artFoot.toFloat()
                 translationY = -gone
                 alpha = (1f - gone / artFoot).coerceIn(0f, 1f)
             },
         )
     }
-    Column(Modifier.fillMaxSize().onFocusChanged { focusInside = it.hasFocus }.onSwipe(enabled = !tv) { sideMenu = true }.testTag("home_screen")) {
-        val header: @Composable ((@Composable () -> Unit)?) -> Unit = { menu ->
-            HomeHeader(
-                phone, weather, place?.name, accounts = !kids,
-                onSettings = { nav.push(Screen.Settings) }, onSearch = { nav.push(Screen.Search) }, onAccounts = { accounts = true },
-                button = { held(it).testTag(it) }, menu = menu,
-            )
-        }
-        // The TV's header stays in sight with the sections in it. Down returns to where you were.
-        if (tv) Box(Modifier.padding(start = side, end = side, top = side)) {
-            header {
-                Box(
-                    Modifier.onFocusChanged { onMenu = it.hasFocus }.onPreviewKeyEvent {
-                        if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionDown) false
-                        else { runCatching { first.requestFocus() }; !onMenu }
-                    },
-                ) {
-                    PhoneBottomBar(
-                        PhoneTab.HOME, upright = false,
-                        item = { tag -> if (tag == (leftBy ?: "tab_home")) Modifier.focusRequester(menu) else Modifier },
-                        onOpen = { leftBy = it }, firstItem = toSide, top = true,
-                    )
-                }
-            }
-        }
+    Column(Modifier.fillMaxSize().onFocusChanged { focusInside = it.hasFocus }.testTag("home_screen")) {
         // The films' row loads after the shows: back to it.
         LaunchedEffect(showFilms, ready) {
             if (onFilm && showFilms && list.layoutInfo.visibleItemsInfo.none { it.key == "films" }) list.scrollToItem(1)
@@ -300,7 +262,7 @@ fun HomeScreen() {
         val density = LocalDensity.current
         val rowHeight = resumeCard * 9 / 16 + 100.dp * density.fontScale.coerceAtLeast(1f)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val above = side + with(density) { headerHeight.toDp() } + 14.dp
+            val above = side + if (phone) with(density) { headerHeight.toDp() } + 14.dp else 0.dp
             val room = maxHeight - above - (if (phone) 18.dp else 22.dp) - rowHeight
             LazyColumn(
                 state = list,
@@ -313,9 +275,15 @@ fun HomeScreen() {
                         Modifier.onFocusChanged { if (it.hasFocus && tv) scope.launch { list.animateScrollToItem(0) } },
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        if (!tv) Box(Modifier.onSizeChanged { headerHeight = it.height }) { header(null) }
+                        if (phone) Box(Modifier.onSizeChanged { headerHeight = it.height }) {
+                            HomeHeader(
+                                phone, weather, place?.name, accounts = !kids || settings.profiles,
+                                onSettings = { nav.push(Screen.Settings) }, onSearch = { nav.push(Screen.Search) }, onAccounts = { accounts = true },
+                                button = { held(it).testTag(it) },
+                            )
+                        }
                         if (banner.isNotEmpty()) HomeHero(
-                            banner, phone, play = held("hero_play"), info = held("hero_info"), onBeforeFirst = { sideMenu = true }, room = room,
+                            banner, phone, play = held("hero_play"), info = held("hero_info"), room = room,
                             modifier = Modifier.onGloballyPositioned {
                                 if (list.firstVisibleItemIndex == 0) artFoot = (it.positionInRoot().y - pageTop).toInt() + it.size.height + list.firstVisibleItemScrollOffset
                             },
@@ -326,13 +294,13 @@ fun HomeScreen() {
                 if (empty) item(key = "empty") {
                     Column(Modifier.testTag("home_empty"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Text(t("Your favourites and the channels you watched last show here, with what's on now and later today. Hold OK on a channel to add it to Favorites."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-                        ActionButton(t("Back"), { nav.back() }, toSide.focusRequester(first))
+                        ActionButton(t("Back"), { nav.back() }, Modifier.focusRequester(first))
                     }
                 }
                 if (showFilms) item(key = "films") {
                     val newEpisodes by remember(filmLists) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmLists) }.collectAsStateWithLifecycle(emptySet())
                     ResumeRow(
-                        films, resumeCard, newEpisodes, firstCard = toSide,
+                        films, resumeCard, newEpisodes, 
                         backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
                         onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
                         onHold = onHold@{ r ->
@@ -366,9 +334,9 @@ fun HomeScreen() {
                         LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             itemsIndexed(newFilms, key = { _, m -> "${m.playlistId}:${m.streamId}" }) { i, m ->
                                 val tag = "home_new_films_$i"
-                                Box(if (i == 0) toSide else Modifier) {
+                                Box {
                                     PosterCard(
-                                        m.name, m.poster, tag, { if (it) { focusedTag = tag; leftBy = null } }, width = poster,
+                                        m.name, m.poster, tag, { if (it) focusedTag = tag }, width = poster,
                                         focusRequester = first.takeIf { tag == target }, caption = added(m.addedAt, now),
                                     ) { nav.push(Screen.MovieDetails(m.playlistId, m.streamId)) }
                                 }
@@ -382,9 +350,9 @@ fun HomeScreen() {
                         LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             itemsIndexed(newSeries, key = { _, s -> "${s.playlistId}:${s.seriesId}" }) { i, s ->
                                 val tag = "home_new_series_$i"
-                                Box(if (i == 0) toSide else Modifier) {
+                                Box {
                                     PosterCard(
-                                        s.name, s.cover, tag, { if (it) { focusedTag = tag; leftBy = null } }, width = poster,
+                                        s.name, s.cover, tag, { if (it) focusedTag = tag }, width = poster,
                                         focusRequester = first.takeIf { tag == target }, caption = added(s.lastModified, now),
                                     ) { nav.push(Screen.SeriesDetails(s.playlistId, s.seriesId)) }
                                 }
@@ -397,11 +365,7 @@ fun HomeScreen() {
         }
     }
     }
-    androidx.activity.compose.BackHandler(enabled = LocalScreenActive.current && upcoming == null && !accounts && !sideMenu) {
-        sideMenu = true
-    }
     if (accounts) HomeAccount(settings) { accounts = false }
-    if (sideMenu) HomeMenu { sideMenu = false }
     upcoming?.let { hit ->
         androidx.activity.compose.BackHandler { upcoming = null }
         UpcomingChoices(hit.channel, hit.programme, onClose = { upcoming = null }, onMessage = { toast = it }, onWatch = { upcoming = null; play(hit.channel) })

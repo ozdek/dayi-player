@@ -103,30 +103,21 @@ class HomePageTest {
     }
 
     @Test
-    fun backOnTheHomePageAsksToExitAndTheGuideMenuLeadsBackToIt() {
+    fun backOnTheHomePageAsksToExitAndTheGuidesBarLeadsBackToIt() {
         seed(favorites = 0)
         runBlocking { graph.settings.update { it.copy(startOnHome = true) } }
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(60_000) { focused("tab_home") && exists("home_recent_0") }
-        Remote.back() // the side menu
-        rule.waitUntil(60_000) { focused("rail_home") }
-        Remote.back() // asks to exit
+        Remote.back() // asks to exit: the focus is on the bar already
         rule.waitUntil(60_000) { exists("home_exit") }
         Remote.back() // no: the page again
         rule.waitUntil(60_000) { !exists("home_exit") && focused("tab_home") }
         rule.onNodeWithTag("tab_guide").activate()
         rule.waitUntil(60_000) { exists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(60_000) { exists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(60_000) { exists("guide_rail") && focused("rail_tv") }
-        Remote.up()
-        rule.waitUntil(60_000) { focused("rail_home") }
+        rule.openSection("tab_home")
+        rule.waitUntil(60_000) { exists("home_recent_0") }
         shot("home_menu")
-        Remote.ok()
-        rule.waitUntil(60_000) { focused("tab_home") && exists("home_recent_0") }
     }
 
     @Test
@@ -135,12 +126,7 @@ class HomePageTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(60_000) { exists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(60_000) { exists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(60_000) { exists("rail_recordings") }
-        rule.onNodeWithTag("rail_recordings").activate()
+        rule.openSection("tab_recordings")
         rule.waitUntil(60_000) { exists("record_keyword_add") }
         rule.onNodeWithTag("record_keyword_add").activate()
         rule.waitUntil(60_000) { exists("record_keyword_dialog_field") }

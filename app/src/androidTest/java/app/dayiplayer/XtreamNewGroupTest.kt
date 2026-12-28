@@ -93,12 +93,8 @@ class XtreamNewGroupTest {
         assertTrue(groupShown("News & Sports"))
         assertFalse("not turned on at the provider yet", groupShown("Late Additions"))
 
-        // Left again: the side menu, then Settings, the playlist's card, "Update now".
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
-        rule.waitForIdle()
-        rule.downToRailSettings()
-        Remote.ok()
+        // Settings in the top bar, the playlist's card, "Update now".
+        rule.openSection("home_settings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
         rule.openSettingsPage("section_playlists")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("playlist_refresh_0") }

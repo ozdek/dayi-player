@@ -183,11 +183,7 @@ class Release089Test {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_settings") }
-        rule.onNodeWithTag("rail_settings").activate()
+        rule.openSection("home_settings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
         rule.openSettingsPage("section_player")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_buffer") }

@@ -92,14 +92,7 @@ class ParentalControlTest {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_rail") }
-        rule.waitForIdle()
-        rule.downToRailSettings()
-        Remote.ok()
+        rule.openSection("home_settings")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("pin_dialog") }
         listOf(KeyEvent.KEYCODE_2, KeyEvent.KEYCODE_4, KeyEvent.KEYCODE_6, KeyEvent.KEYCODE_8).forEach { Remote.press(it) }
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("pin_dialog") && rule.onAllNodesWithTagExists("settings_screen") }

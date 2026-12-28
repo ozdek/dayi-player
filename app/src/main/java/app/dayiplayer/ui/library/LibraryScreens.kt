@@ -172,7 +172,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
         }
     }
     if (drawer) LibraryDrawer(
-        lists, series, menu = !phone, shown = chosen, showsGroup = !everything,
+        lists, series, shown = chosen, showsGroup = !everything,
         onPick = { category, all ->
             leftFrom = null; enter = !touch
             everything = all; chosen = category

@@ -60,13 +60,7 @@ class RecordingTest {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_recordings") }
-        rule.waitForIdle()
-        rule.onNodeWithTag("rail_recordings").activate()
+        rule.openSection("tab_recordings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("recordings_screen") }
     }
 
@@ -129,12 +123,7 @@ class RecordingTest {
         rule.waitForIdle()
         Remote.left() // back from the later programme to the one on air
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_recordings") }
-        rule.onNodeWithTag("rail_recordings").activate()
+        rule.openSection("tab_recordings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("recording_cancel_0") }
         rule.onNodeWithTag("recording_cancel_0").activate()
         rule.waitUntil(5_000) { recordings().single().status == RecordingStatus.CANCELLED }

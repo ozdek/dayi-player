@@ -57,12 +57,7 @@ class LibraryMenuTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(60_000) { exists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(60_000) { exists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(60_000) { exists("rail_library") }
-        rule.waitForIdle()
+        rule.openBar()
     }
 
     private fun exists(tag: String) = rule.onAllNodesWithTagExists(tag)
@@ -80,34 +75,29 @@ class LibraryMenuTest {
     @Test
     fun moviesAndSeriesEachHaveTheirOwnEntryAndPage() {
         start(together = false)
-        rule.downToRail("rail_series")
         shot("menu_apart")
-        Remote.ok()
+        rule.openSection("tab_series")
         rule.waitUntil(60_000) { exists("library_rows") && focused("library_tab_all") }
         assertTrue("on Series", LibraryTab.series)
         assertFalse("no tab for the other", exists("library_tab_movies") || exists("library_tab_series"))
         shot("series_page")
 
-        // Left: the menu beside the groups; Movies there switches the page.
-        Remote.left()
-        rule.waitUntil(60_000) { exists("library_drawer") }
-        rule.waitForIdle()
-        rule.onNodeWithTag("rail_library").activate()
-        rule.waitUntil(60_000) { !exists("library_drawer") && !LibraryTab.series }
+        // Movies in the bar switches the page.
+        rule.openSection("tab_library")
+        rule.waitUntil(60_000) { !LibraryTab.series }
         shot("movies_page")
 
-        // Back: the guide's menu, on the entry of the page just left.
+        // Back: the top bar, on the entry of the page.
         Remote.back()
-        rule.waitUntil(60_000) { exists("guide_rail") && focused("rail_library") }
+        rule.waitUntil(60_000) { focused("tab_library") }
     }
 
     @Test
     fun oneEntryWithATabForEachWhenTheSettingIsOn() {
         start(together = true)
-        assertFalse(exists("rail_series"))
-        rule.downToRail("rail_library")
+        assertFalse(exists("tab_series"))
         shot("menu_together")
-        Remote.ok()
+        rule.openSection("tab_library")
         rule.waitUntil(60_000) { exists("library_tab_movies") && focused("library_tab_movies") }
         Remote.right()
         rule.waitForIdle()

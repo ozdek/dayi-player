@@ -112,12 +112,11 @@ internal fun HomeHeroArt(art: HeroArt, phone: Boolean, modifier: Modifier) {
 /**
  * The banner of the home page: the newest films and series, one at a time, with Watch now and More info.
  * The buttons stay where they are while the titles change, so the remote's focus stays on them.
- * A viewer turns it too: a swipe, or a remote's Left on the first button and Right on the last one. Back from the
- * first title goes on to what lies there (the side menu): a swipe calls [onBeforeFirst], a key is left to [play].
+ * A viewer turns it too: a swipe, or a remote's Left on the first button and Right on the last one.
  */
 @Composable
 internal fun HomeHero(
-    titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier, onBeforeFirst: () -> Unit = {},
+    titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier,
     /** Held upright: the most the banner may take, so that the row under it is in sight. */
     room: Dp = Dp.Infinity,
     modifier: Modifier = Modifier,
@@ -186,7 +185,7 @@ internal fun HomeHero(
     val upright = uprightArtHeight()?.let { minOf(it, maxOf(room, 300.dp)) }
     Box(
         modifier.fillMaxWidth().height(upright ?: if (phone) 320.dp else 300.dp)
-            .onSwipe(enabled = touch, onSwipeBack = { if (titles.size > 1) turn(1) }) { if (at.mod(titles.size) > 0) turn(-1) else onBeforeFirst() }
+            .onSwipe(enabled = touch, onSwipeBack = { if (titles.size > 1) turn(1) }) { if (at.mod(titles.size) > 0) turn(-1) }
             .testTag("home_hero"),
     ) {
         Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "home banner") { item ->

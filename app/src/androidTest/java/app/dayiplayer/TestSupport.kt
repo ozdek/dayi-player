@@ -126,6 +126,12 @@ fun androidx.compose.ui.test.junit4.ComposeTestRule.openSettingsPage(tag: String
     }
     onNodeWithTag(tag).activate()
     waitForIdle()
+    if (tag == "home_account") return
+    // The page's focus waits while the bar has it: go down to it, as a viewer does (unless a dialog took it).
+    Thread.sleep(500)
+    waitForIdle()
+    if (app.dayiplayer.ui.TopBarState.focused) Remote.down()
+    waitForIdle()
 }
 
 /** Settings reopens where the viewer left it, also from one test to the next: this one needs its first screen. */
@@ -135,11 +141,23 @@ fun settingsFromTheStart() = InstrumentationRegistry.getInstrumentation().runOnM
     app.dayiplayer.ui.settings.SettingsPlace.query = ""
 }
 
-/** In the guide's side menu: Down until Settings (Sports, Movies & Series and Recordings sit above it). */
-fun androidx.compose.ui.test.junit4.ComposeTestRule.downToRailSettings() = downToRail("rail_settings")
+/** TV and tablet: the top bar takes the focus, on the page's own entry (in the guide it first comes back into view). */
+fun androidx.compose.ui.test.junit4.ComposeTestRule.openBar() {
+    InstrumentationRegistry.getInstrumentation().runOnMainSync { app.dayiplayer.ui.TopBarState.focus() }
+    waitUntil(10_000) { onAllNodesWithTagExists("home_top_menu") && app.dayiplayer.ui.TopBarState.focused }
+    waitForIdle()
+}
+
+/** Opens a section from the top bar: a tab ("tab_…") or one of its buttons ("home_search", "home_settings", "home_account"). */
+fun androidx.compose.ui.test.junit4.ComposeTestRule.openSection(tag: String) {
+    openBar()
+    waitUntil(5_000) { onAllNodesWithTagExists(tag) }
+    onNodeWithTag(tag).activate()
+    waitForIdle()
+}
 
 /**
- * In a list or side menu: Down until the entry showing [text] has the focus (the entries above it depend on the
+ * In a list: Down until the entry showing [text] has the focus (the entries above it depend on the
  * playlist and on what is turned on, e.g. the Catch-up group).
  */
 fun androidx.compose.ui.test.junit4.ComposeTestRule.downUntilFocused(text: String, tries: Int = 12) {
@@ -151,15 +169,6 @@ fun androidx.compose.ui.test.junit4.ComposeTestRule.downUntilFocused(text: Strin
         waitForIdle()
     }
     throw AssertionError("never reached \"$text\"")
-}
-
-/** In the guide's side menu: Down until [tag] has the focus (which entries sit above it depends on the playlist). */
-fun androidx.compose.ui.test.junit4.ComposeTestRule.downToRail(tag: String) {
-    repeat(9) {
-        if (runCatching { onNodeWithTag(tag).assertIsFocused() }.isSuccess) return
-        Remote.down()
-        waitForIdle()
-    }
 }
 
 /**

@@ -60,26 +60,17 @@ class SportsTest {
         fixtures.shutdown()
     }
 
-    /** Fullscreen → the guide → its side menu → Sports. */
+    /** Fullscreen → the guide → the top bar → Sports. */
     private fun openSports() {
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_sports") }
-        rule.waitForIdle()
-        Remote.down() // TV → Sports
-        rule.waitForIdle()
-        rule.onNodeWithTag("rail_sports").assertIsFocused()
-        Remote.ok()
+        rule.openSection("tab_sports")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_screen") }
     }
 
     @Test
-    fun theSideMenuOpensSportsWhereOkPlaysTheGameOnNow() {
+    fun theTopBarOpensSportsWhereOkPlaysTheGameOnNow() {
         openSports()
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_now_0") && rule.textExists("Beacon Sports Show") }
         assertTrue("the video keeps playing beside it", rule.onAllNodesWithTagExists("sports_picture"))
@@ -88,25 +79,22 @@ class SportsTest {
         Remote.ok()
         rule.waitUntil(5_000) { graph.player.current.value?.name == "Beacon Sports" }
         assertTrue("Sports stays open", rule.onAllNodesWithTagExists("sports_screen"))
-        Remote.back()
+        Remote.back() // the top bar
+        rule.waitUntil(5_000) { app.dayiplayer.ui.TopBarState.focused }
+        rule.openSection("tab_guide")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") && !rule.onAllNodesWithTagExists("sports_screen") }
     }
 
-    /** A viewer kept asking for a way to turn Sports off: off, the side menu and the empty Search leave it out. */
+    /** A viewer kept asking for a way to turn Sports off: off, the top bar and the empty Search leave it out. */
     @Test
-    fun withSportsOffTheSideMenuAndTheEmptySearchLeaveItOut() {
+    fun withSportsOffTheTopBarAndTheEmptySearchLeaveItOut() {
         runBlocking { graph.settings.update { it.copy(showSports = false) } }
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_search") }
-        rule.waitForIdle()
-        assertFalse("no Sports in the side menu", rule.onAllNodesWithTagExists("rail_sports"))
-        rule.onNodeWithTag("rail_search").performClick()
+        rule.openBar()
+        assertFalse("no Sports in the bar", rule.onAllNodesWithTagExists("tab_sports"))
+        rule.openSection("home_search")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("search_screen") }
         Thread.sleep(3_000) // the guide's games load at once when shown
         rule.waitForIdle()

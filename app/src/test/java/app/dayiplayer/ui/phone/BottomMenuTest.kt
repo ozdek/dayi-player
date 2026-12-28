@@ -90,8 +90,12 @@ class BottomMenuTest {
         rule.waitUntil(15_000) { exists(tag) }
         rule.onNodeWithTag(tag).performScrollTo().performClick()
         rule.waitForIdle()
-        assertTrue("menu after $tag", exists("phone_bottom_bar"))
+        assertTrue("menu after $tag", exists(menuTag()))
     }
+
+    /** Phones have the menu at the foot, tablets in the top bar. */
+    private fun menuTag() = if (forcedFormFactor == FormFactor.PHONE) "phone_bottom_bar" else "home_top_menu"
+
 
     private fun shot(name: String) {
         val folder = System.getenv("SETTINGS_SHOTS") ?: return
@@ -106,8 +110,15 @@ class BottomMenuTest {
     }
 
     private fun everyTab(prefix: String) {
-        for (name in listOf("tab_series", "tab_library", "tab_home", "tab_radio", "tab_sports", "tab_radar", "tab_recordings", "tab_search", "tab_settings", "tab_guide")) {
-            tab(name)
+        // In the top bar Search and Settings are the header's buttons.
+        val top = forcedFormFactor == FormFactor.TABLET
+        val names = listOf("tab_series", "tab_library", "tab_home", "tab_radio", "tab_sports", "tab_radar", "tab_recordings", if (top) "home_search" else "tab_search", if (top) "home_settings" else "tab_settings", "tab_guide")
+        for (name in names) {
+            if (top && (name == "home_search" || name == "home_settings")) {
+                rule.onNodeWithTag(name).performClick()
+                rule.waitForIdle()
+                assertTrue("menu after $name", exists(menuTag()))
+            } else tab(name)
             shot("$prefix-${name.removePrefix("tab_")}")
         }
     }
@@ -144,7 +155,7 @@ class BottomMenuTest {
         rule.onNodeWithTag("library_genre_Comedy").performClick()
         rule.waitUntil(10_000) { exists("library_all_screen") && rule.onAllNodesWithText("Show 2").fetchSemanticsNodes().isNotEmpty() }
         assertTrue(rule.onAllNodesWithText("Show 1").fetchSemanticsNodes().isEmpty())
-        assertTrue(exists("phone_bottom_bar"))
+        assertTrue(exists(menuTag()))
         shot("genres-$prefix-picked")
     }
 
@@ -257,9 +268,9 @@ class BottomMenuTest {
         rule.waitUntil(10_000) { exists("tab_radio") && exists("tab_library") && exists("tab_series") && exists("tab_home") && exists("search_radar") && exists("tab_radar") && exists("tab_recordings") && exists("tab_sports") }
     }
 
-    /** The phone's bottom menu has every section the TV's side menu has: one added to the TV's alone fails here. */
+    /** The menu has every section the order in Settings lists: one added to the order alone fails here. */
     @Test
-    fun everySectionOfTheSideMenuHasATab() {
+    fun everySectionOfTheOrderHasATab() {
         show(FormFactor.PHONE) { it.copy(aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
         val tabs = listOf("tab_live", "tab_home", "tab_guide", "tab_search", "tab_sports", "tab_radar", "tab_radio", "tab_library", "tab_series", "tab_recordings", "tab_assistant", "tab_settings")
         rule.waitUntil(15_000) { tabs.all(::exists) }
@@ -337,36 +348,50 @@ class BottomMenuTest {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
-    fun aTabletsMenuShowsTheNewVersion() {
+    fun aTabletsAccountButtonShowsTheNewVersion() {
         show(FormFactor.TABLET, ::postponed)
-        theMarkOpensTheUpdate("tab_update", "tablet")
+        theAccountWindowOpensTheUpdate("tablet")
     }
 
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
-    fun aTvsSideMenuShowsTheNewVersion() {
+    fun aTvsAccountButtonShowsTheNewVersion() {
         show(FormFactor.TV, ::postponed)
-        backToTheSideMenu()
-        theMarkOpensTheUpdate("rail_update", "tv")
+        backToTheTopBar()
+        theAccountWindowOpensTheUpdate("tv")
     }
 
-    /** Back walks from the guide's channels to its groups, then to the side menu. */
-    private fun backToTheSideMenu() = repeat(4) {
+    /** The account button opens its window, which has the new version on it. */
+    private fun theAccountWindowOpensTheUpdate(prefix: String) {
+        rule.waitUntil(15_000) { exists("home_account") }
+        assertTrue("not asked by itself", !exists("update_dialog"))
+        rule.onNodeWithTag("home_account").performClick()
+        rule.waitUntil(10_000) { exists("home_account_update") }
+        shot("update-$prefix-menu")
+        rule.onNodeWithTag("home_account_update").performClick()
+        rule.waitUntil(10_000) { exists("update_dialog") && exists("update_ready") }
+        shot("update-$prefix-ready")
+        rule.onNodeWithTag("update_later").performClick()
+        rule.waitUntil(10_000) { !exists("update_dialog") }
+    }
+
+    /** Back walks from the guide's channels to its groups, then to the top bar. */
+    private fun backToTheTopBar() = repeat(4) {
         Thread.sleep(1000)
         rule.waitForIdle()
-        if (!exists("rail_tv")) rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        if (!exists("home_top_menu")) rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
     }
 
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
-    fun hiddenSectionsLeaveATvsSideMenu() {
+    fun hiddenSectionsLeaveATvsTopBar() {
         show(FormFactor.TV) { it.copy(startFullscreen = false) }
-        backToTheSideMenu()
-        rule.waitUntil(15_000) { exists("rail_recordings") && exists("rail_radio") && exists("rail_library") && exists("rail_home") }
+        backToTheTopBar()
+        rule.waitUntil(15_000) { exists("tab_recordings") && exists("tab_radio") && exists("tab_library") && exists("tab_home") }
         shot("sections-tv")
         runBlocking(Dispatchers.IO) { graph.settings.update(::hidden) }
-        rule.waitUntil(10_000) { !exists("rail_recordings") && !exists("rail_radio") && !exists("rail_library") && !exists("rail_home") }
-        assertTrue(exists("rail_settings") && exists("rail_tv"))
+        rule.waitUntil(10_000) { !exists("tab_recordings") && !exists("tab_radio") && !exists("tab_library") && !exists("tab_home") }
+        assertTrue(exists("home_settings") && exists("tab_live"))
         shot("sections-tv-hidden")
     }
 

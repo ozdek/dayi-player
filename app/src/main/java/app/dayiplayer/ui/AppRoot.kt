@@ -288,7 +288,7 @@ fun AppRoot() {
             val settingsLocked = grownUpsOnly || (nav.current == Screen.Settings && appSettings.lockSettings && appSettings.pinHash != null && !unlocked)
             val reminderDue by graph.reminderDue.collectAsState()
             val restoreUri by graph.restoreRequest.collectAsState()
-            // Profiles: "Who's watching?" once when the player first shows (with two or more), and from the side menu.
+            // Profiles: "Who's watching?" once when the player first shows (with two or more), and from the account button.
             val askProfile by graph.askProfile.collectAsState()
             var askedAtStart by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
             LaunchedEffect(appSettings.profiles, nav.current) {

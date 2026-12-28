@@ -269,7 +269,7 @@ internal fun InfoBarPage() {
     }
 }
 
-/** Appearance → Menus and groups: the groups list, the home screen menu and the order of these pages. */
+/** Appearance → Menus and groups: the groups list, the top bar and the order of these pages. */
 @Composable
 internal fun MenusPage() {
     val graph = LocalGraph.current
@@ -308,7 +308,7 @@ internal fun MenusPage() {
             ToggleRow(t("Movies and series in one entry"), settings.libraryTogether, { update { it.copy(library = it.library.copy(together = !it.library.together)) } }, tag = "setting_library_together", caption = t("One entry in the menu, with a tab for each. When off, Movies and Series each have their own."))
         }
         ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
-        NavRow(t("Order of the home screen menu"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
+        NavRow(t("Order of the top bar"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
         NavRow(t("Order of the settings menu"), { nav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
     }
 }

@@ -66,6 +66,7 @@ import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.LocalScreenActive
 import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.TopBarState
 import app.dayiplayer.ui.components.KeyAction
 import app.dayiplayer.ui.components.HoldStepper
 import app.dayiplayer.ui.organise.ChannelSheet
@@ -123,11 +124,7 @@ private fun GuideScreenBody() {
     // Opened from the playing video: Back returns to it instead of asking to exit (GitHub #63).
     val backToVideo = remember { GuideLaunch.fromVideo }
     LaunchedEffect(Unit) { GuideLaunch.fromVideo = false }
-    // Back from Movies & Series (opened from the menu) comes back to the menu, on Movies & Series (a viewer's email).
-    var side by remember { mutableStateOf(if (GuideLaunch.menuOnLibrary || GuideLaunch.menuFromVideo) SideNav.RAIL else SideNav.GRID) }
-    var railStart by remember { mutableStateOf(if (GuideLaunch.menuOnLibrary) RailItem.LIBRARY else RailItem.TV) }
-    LaunchedEffect(Unit) { GuideLaunch.menuOnLibrary = false; GuideLaunch.menuFromVideo = false }
-    LaunchedEffect(side) { if (side == SideNav.GRID) railStart = RailItem.TV }
+    var side by remember { mutableStateOf(SideNav.GRID) }
     val playlists by vm.playlists.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
     val showCatchup = rememberShowCatchup(playlist?.id, settings.showCatchupGroup)
@@ -143,12 +140,8 @@ private fun GuideScreenBody() {
     val archiveDays by remember(playlist?.id) { playlist?.id?.let { graph.db.channels().archiveDays(it) } ?: kotlinx.coroutines.flow.flowOf(0) }
         .collectAsStateWithLifecycle(0)
     LaunchedEffect(settings.epgPastDays, archiveDays) { state.pastDays = maxOf(settings.epgPastDays, archiveDays) }
-    val libraryShown by remember(playlist?.id) { graph.library.showsEntry(playlist?.id) }
-        .collectAsStateWithLifecycle(false)
-    // Profiles: a kids profile has no Movies & Series here; the side menu names who is watching.
+    // A kids profile has no Radar.
     val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
-    val profileList by graph.profiles.observe().collectAsStateWithLifecycle(emptyList())
-    val activeProfile = profileList.firstOrNull { it.id == settings.activeProfileId }
     val hasGuide by remember(playlist?.id) { playlist?.id?.let { graph.db.channels().hasGuide(it) } ?: kotlinx.coroutines.flow.flowOf(false) }
         .collectAsStateWithLifecycle(false)
     val leftPress = remember { LongPressDetector() }
@@ -161,8 +154,6 @@ private fun GuideScreenBody() {
     var archiveStart by remember { mutableStateOf(false) }
     val programmeList = rememberLazyListState()
     var sheet by remember { mutableStateOf<SheetTarget?>(null) }
-    // GitHub #70: the side menu's playlist entry opens the playlists to choose from.
-    var pickingPlaylist by remember { mutableStateOf(false) }
     // Which playlists' groups the groups column lists, and its search when it lists several.
     var pickingLists by remember { mutableStateOf(false) }
     var findingGroup by remember { mutableStateOf(false) }
@@ -361,6 +352,16 @@ private fun GuideScreenBody() {
         sheet = SheetTarget(ch.playlistId, ch, category, p?.title, p?.startMs, p?.stopMs)
     }
 
+    /** Up past the top of the guide, and Back from the groups: the focus goes to the top bar. */
+    androidx.compose.runtime.DisposableEffect(vm) {
+        TopBarState.onPlaylist = { id -> browsing = null; side = SideNav.GROUPS; vm.switchPlaylist(id) }
+        onDispose { TopBarState.onPlaylist = null }
+    }
+    fun toBar() {
+        tabsFocused = false
+        TopBarState.focus()
+    }
+
     // The tabs above the guide and "This channel": Up and Down move, OK plays (what aired from the archive), long OK: menu.
     fun handleListKey(native: AndroidKeyEvent): Boolean {
         val code = native.keyCode
@@ -375,8 +376,9 @@ private fun GuideScreenBody() {
         if (native.action != AndroidKeyEvent.ACTION_DOWN) return false
         when (code) {
             AndroidKeyEvent.KEYCODE_DPAD_UP -> when {
-                tabsFocused -> Unit
-                listIndex <= 0 -> tabsFocused = settings.menu.listButtons
+                tabsFocused -> toBar()
+                listIndex <= 0 && settings.menu.listButtons -> tabsFocused = true
+                listIndex <= 0 -> toBar()
                 else -> listIndex--
             }
             AndroidKeyEvent.KEYCODE_DPAD_DOWN -> when {
@@ -441,7 +443,11 @@ private fun GuideScreenBody() {
         when (native.keyCode) {
             // Up on the top row: the tabs above the guide.
             // Up on the top row: the tabs above the guide (GitHub #5); a hold that reaches the top just stops there.
-            AndroidKeyEvent.KEYCODE_DPAD_UP -> if (native.repeatCount == 0) { if (state.row == 0) tabsFocused = settings.menu.listButtons else guideHold.start(-1, scope) }
+            AndroidKeyEvent.KEYCODE_DPAD_UP -> if (native.repeatCount == 0) { when {
+                state.row > 0 -> guideHold.start(-1, scope)
+                settings.menu.listButtons -> tabsFocused = true
+                else -> toBar()
+            } }
             AndroidKeyEvent.KEYCODE_DPAD_DOWN -> if (native.repeatCount == 0) {
                 // "Loop lists": Down on the last row goes back to the first (Up on the first stays the tabs' key, GitHub #5).
                 if (settings.wrapLists && rows > 1 && state.row == rows - 1) {
@@ -474,22 +480,29 @@ private fun GuideScreenBody() {
         when {
             upcoming != null -> upcoming = null
             sheet != null -> sheet = null
-            pickingPlaylist -> pickingPlaylist = false
             findingGroup -> findingGroup = false
             pickingLists -> pickingLists = false
             side == SideNav.GROUPS && groupQuery.isNotBlank() -> groupQuery = ""
             details != null -> details = null
-            // The side menu is the home screen: Back there is the only place that asks to exit (a second Back leaves).
-            side == SideNav.RAIL -> if (!settings.confirmExit || System.currentTimeMillis() - lastBackAt < 2_000) activity?.finish() else { lastBackAt = System.currentTimeMillis(); toast = t("Press Back again to exit") }
-            // Back walks the way Left does: guide → groups → side menu (home).
-            side == SideNav.GROUPS -> { commitBrowse(); side = SideNav.RAIL }
+            // Back walks: guide → groups → top bar (a phone has no top bar: the home page, else out).
+            side == SideNav.GROUPS -> {
+                commitBrowse()
+                side = SideNav.GRID
+                when {
+                    TopBarState.present -> toBar()
+                    settings.showHome -> { nav.replaceAll(app.dayiplayer.ui.Screen.Player); nav.push(app.dayiplayer.ui.Screen.Home) }
+                    !settings.confirmExit -> activity?.finish()
+                    else -> { lastBackAt = System.currentTimeMillis(); toast = t("Press Back again to exit") }
+                }
+            }
+            !TopBarState.present && System.currentTimeMillis() - lastBackAt < 2_000 -> activity?.finish()
             listView || tabsFocused -> { listView = false; tabsFocused = false; tick++ }
             // Moved back (or ahead) in time: Back returns to what is on now first.
             !state.followsNow -> { state.backToNow(System.currentTimeMillis(), rowProgrammes(state.row)); tick++ }
             backToVideo -> nav.back()
             // "Back in the TV guide returns to the channel" (Settings, GitHub #63): Back goes between the video and the guide.
             settings.guideBackToVideo && current != null -> nav.replaceAll(app.dayiplayer.ui.Screen.Player)
-            // Back on the bare guide opens the groups, then the side menu (home); exiting is asked only there.
+            // Back on the bare guide opens the groups, then the top bar.
             else -> side = SideNav.GROUPS
         }
     }
@@ -515,33 +528,13 @@ private fun GuideScreenBody() {
             tick++
         }
     }
-    // The side menu and groups sit beside the guide and push it right, so the channels stay in view.
-    LaunchedEffect(side == SideNav.RAIL || side == SideNav.GROUPS) {
+    // The groups sit beside the guide and push it right, so the channels stay in view.
+    LaunchedEffect(side == SideNav.GROUPS) {
         if (side != SideNav.GRID) playlist?.id?.let { pid -> graph.channels.warmSportsAndRadar(pid, settings.showSports && hasGuide, settings.showRadar && hasGuide && !kids) }
     }
     Row(Modifier.fillMaxSize()) {
     if (side != SideNav.GRID) {
         Row(Modifier.fillMaxHeight().pageBackground()) {
-            if (side == SideNav.RAIL) {
-                val menu = app.dayiplayer.ui.MenuShown(settings, hasGuide, libraryShown, kids)
-                NavRail(
-                    onSearch = { side = SideNav.GRID; nav.push(Screen.Search) },
-                    onTv = { side = SideNav.GROUPS },
-                    onSettings = { side = SideNav.GRID; nav.push(Screen.Settings) },
-                    onLibrary = if (menu.library) ({ side = SideNav.GRID; GuideLaunch.menuOnLibrary = true; nav.push(Screen.Library) }) else null,
-                    onRecordings = if (menu.recordings) ({ side = SideNav.GRID; nav.push(Screen.Recordings) }) else null,
-                    onSports = if (menu.sports) ({ side = SideNav.GRID; nav.push(Screen.Sports) }) else null,
-                    onRadar = if (menu.radar) ({ side = SideNav.GRID; nav.push(Screen.Radar) }) else null,
-                    onRadio = if (menu.radio) ({ side = SideNav.GRID; nav.push(Screen.Radio) }) else null,
-                    onHome = if (menu.home) ({ side = SideNav.GRID; nav.push(Screen.Home) }) else null,
-                    onAssistant = if (menu.assistant) ({ side = SideNav.GRID; nav.push(Screen.Assistant) }) else null,
-                    playlistName = playlist?.name,
-                    onPlaylists = if (playlists.count { it.enabled } > 1) ({ pickingPlaylist = true }) else null,
-                    profileName = if (settings.profiles) activeProfile?.name ?: t("Profiles") else null,
-                    onProfile = { graph.askProfile.value = true },
-                    focusFirst = railStart,
-                )
-            }
             val entries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels, settings.playlistSections, lists, settings.pinHash, settings.lockedGroups) {
                 groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
                     .let {
@@ -577,7 +570,7 @@ private fun GuideScreenBody() {
                         }
                     },
                     onSwitch = { p -> browsing = null; side = SideNav.GROUPS; vm.switchPlaylist(p.id) },
-                    onLeft = { side = SideNav.RAIL },
+                    onLeft = {},
                     onRight = { commitBrowse(); side = SideNav.GRID },
                     // Not while a playlist is loading, and not a group of the playlist just left.
                     onBrowse = { c -> if (ready && entries.any { it is GroupEntry.Pick && it.category == c }) browsing = c },
@@ -760,19 +753,6 @@ private fun GuideScreenBody() {
         t("Search groups"), t("Search"), groupQuery, { groupQuery = it.trim(); findingGroup = false }, { findingGroup = false },
         tag = "group_search", keyboardType = androidx.compose.ui.text.input.KeyboardType.Text, clearable = true,
     )
-    if (pickingPlaylist) {
-        app.dayiplayer.ui.player.ChoiceDialog(
-            t("Playlists"),
-            playlists.filter { it.enabled }.map { p ->
-                app.dayiplayer.ui.player.Choice(p.name, p.id == playlist?.id) {
-                    pickingPlaylist = false
-                    side = if (p.id != playlist?.id) SideNav.GROUPS else SideNav.GRID
-                    if (p.id != playlist?.id) { browsing = null; vm.switchPlaylist(p.id) }
-                }
-            },
-            tag = "playlist_picker", onDismiss = { pickingPlaylist = false },
-        )
-    }
     sheet?.let { t ->
         ChannelSheet(
             t, onClose = { sheet = null }, onDescription = state.focused?.let { b -> { details = b } }, onMessage = { toast = it },
@@ -959,10 +939,4 @@ object GuideLaunch {
     var archiveOf: String? = null
     /** The guide was opened from the playing video (not by backing out of it): Back returns there. */
     var fromVideo = false
-
-    /** Movies & Series was opened from the side menu: coming back opens the menu on it. */
-    var menuOnLibrary = false
-
-    /** Left/Back from the player's group list: the guide opens straight on its side menu (the home screen). */
-    var menuFromVideo = false
 }

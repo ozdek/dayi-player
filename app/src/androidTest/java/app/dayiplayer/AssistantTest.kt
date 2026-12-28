@@ -53,22 +53,16 @@ class AssistantTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(15_000) { graph.player.engine.state.value.isPlaying }
         rule.waitForIdle()
-        // Fullscreen → guide → groups → side menu.
+        // Fullscreen → guide → the top bar.
         Remote.right()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
         rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("guide_groups") }
-        rule.waitForIdle()
-        Remote.left()
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_search") }
-        rule.waitForIdle()
+        rule.openBar()
     }
 
     private fun start(service: AiService = AiService.OTHER) {
         openMenu(service)
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("rail_assistant") }
-        rule.onNodeWithTag("rail_assistant").performClick()
+        rule.openSection("tab_assistant")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("assistant_screen") }
         rule.waitForIdle()
     }
@@ -161,6 +155,6 @@ class AssistantTest {
     @Test
     fun withoutAServiceTheMenuDoesNotShowIt() {
         openMenu(AiService.OFF)
-        assertTrue(!rule.onAllNodesWithTagExists("rail_assistant"))
+        assertTrue(!rule.onAllNodesWithTagExists("tab_assistant"))
     }
 }
