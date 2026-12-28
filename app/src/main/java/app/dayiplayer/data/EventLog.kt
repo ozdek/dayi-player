@@ -51,8 +51,13 @@ class EventLog(private val dir: File, private val maxBytes: Long = 300_000L) {
 
         /** The diary, after the lines still waiting to be written (at most a moment). */
         fun text(): String {
-            runCatching { writer.submit {}.get(2, java.util.concurrent.TimeUnit.SECONDS) }
+            flush()
             return current?.text().orEmpty()
+        }
+
+        /** Waits (at most a moment) for the lines still waiting to be written: for a line a crash may follow at once. */
+        fun flush() {
+            runCatching { writer.submit {}.get(2, java.util.concurrent.TimeUnit.SECONDS) }
         }
 
         /** Where [problem] reports go (set at start: sent when the viewer turned automatic reports on). */
