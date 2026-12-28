@@ -98,6 +98,7 @@ fun PhoneHome() {
     val category by vm.category.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
     val playlists by vm.playlists.collectAsStateWithLifecycle()
+    val tags = remember(category, playlists) { app.dayiplayer.ui.guide.rowTags(category, playlists) }
     val groups by vm.groups.collectAsStateWithLifecycle()
     val favorites by vm.favoriteKeys.collectAsStateWithLifecycle()
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
@@ -295,6 +296,7 @@ fun PhoneHome() {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ChannelRow(
                             channel = ch,
+                            listTag = ch?.let { tags[it.playlistId] },
                             isPlaying = ch != null && ch.stableKey == current?.stableKey && ch.playlistId == current?.playlistId,
                             isFavorite = ch != null && ch.stableKey in favorites,
                             info = info,

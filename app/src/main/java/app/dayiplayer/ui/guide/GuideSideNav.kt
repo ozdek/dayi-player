@@ -153,7 +153,7 @@ fun combinedEntries(flat: List<GroupEntry>, lists: List<LiveList>, activeId: Lon
     lists.forEachIndexed { index, list ->
         val id = list.playlist.id
         val named = list.groups.filter { it.name != null }
-        add(GroupEntry.ListHeader(list.playlist, index, named.size, list.locked))
+        add(GroupEntry.ListHeader(list.playlist, list.place ?: index, named.size, list.locked))
         if (!list.locked) named.forEach { g ->
             val name = g.name!!
             add(GroupEntry.Pick(Category.Group(name, id.takeIf { it != activeId }), g.shownName ?: name, g.count, locked = app.dayiplayer.data.Parental.groupKey(id, name) in lockedGroups))
@@ -198,6 +198,10 @@ fun toggledList(closed: Set<String>, playlistId: Long): Set<String> =
 /** The lists that gather every enabled playlist, and the viewer's own groups, which can: at the top of [groupTree] under "All playlists". */
 internal fun isAllPlaylists(c: Category) =
     c == Category.AllFavorites || c == Category.AllRecent || c == Category.AllChannels || c is Category.Custom
+
+/** The playlist tags the channel rows of [category] carry: only where the list can mix several playlists' channels. */
+internal fun rowTags(category: Category, playlists: List<PlaylistEntity>): Map<Long, app.dayiplayer.ui.components.ListTag> =
+    if (isAllPlaylists(category)) app.dayiplayer.ui.components.listTags(playlists) else emptyMap()
 
 /**
  * Several playlists (Reddit, LAUNCHdano; owner 11 Dec): "All playlists" with their favourites and recents, then each

@@ -241,6 +241,8 @@ fun ChannelPanel(
     onProgramme: (ChannelEntity, app.dayiplayer.data.db.ProgrammeEntity) -> Unit = { _, _ -> },
     /** "Preview in the channel list" (the video in a window at the top right): the programme's description goes under it. */
     descriptionUnderVideo: Boolean = false,
+    /** Playlist id → its tag, in lists that mix playlists. */
+    tags: Map<Long, app.dayiplayer.ui.components.ListTag> = emptyMap(),
 ) {
     val programmeFocus = remember { FocusRequester() }
     // The programme the programmes column describes, for the space under the video window (discussion #121).
@@ -437,6 +439,7 @@ fun ChannelPanel(
                             .onFocusChanged { if (it.isFocused && channel != null) { focused = channel; focusedIndex = index } },
                         onClick = { channel?.let(onTune) },
                         onLongClick = { channel?.let(onRowMenu) },
+                        listTag = channel?.let { tags[it.playlistId] },
                     )
                 }
             }
@@ -637,6 +640,8 @@ internal fun ChannelRow(
     onLongClick: () -> Unit = {},
     /** Touch screens: a tap on the logo (instead of the row) shows the channel's programmes. */
     onLogoClick: (() -> Unit)? = null,
+    /** Which playlist the channel is of, where several are listed together. */
+    listTag: app.dayiplayer.ui.components.ListTag? = null,
 ) {
     // Phones and tablets (GitHub #145, trmdi): the playing row is tinted instead of outlined, other rows' progress is grey,
     // and a › at the end opens the programmes as the logo does.
@@ -670,6 +675,7 @@ internal fun ChannelRow(
                         style = TextStyle(color = if (isPlaying) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold),
                     )
                     ArchiveMark(channel)
+                    listTag?.let { app.dayiplayer.ui.components.ListTagBadge(it) }
                     if (isPlaying) app.dayiplayer.ui.guide.PlayingBars("channel_playing")
                 }
                 val p = info?.now

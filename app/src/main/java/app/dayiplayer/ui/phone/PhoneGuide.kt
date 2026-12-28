@@ -89,6 +89,7 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
     val category by vm.category.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
     val playlists by vm.playlists.collectAsStateWithLifecycle()
+    val tags = remember(category, playlists) { app.dayiplayer.ui.guide.rowTags(category, playlists) }
     val groups by vm.groups.collectAsStateWithLifecycle()
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
@@ -230,6 +231,7 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
                             ) {
                                 GuideRow(
                                     channel = channel,
+                                    listTag = channel?.let { tags[it.playlistId] },
                                     programmes = rowList,
                                     emptyBlocks = empty,
                                     viewStartMs = viewStart,
