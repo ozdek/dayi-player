@@ -1,5 +1,10 @@
 package app.dayiplayer.ui.components
 
+import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.FormFactor
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,3 +43,17 @@ internal fun HeroDots(count: Int, at: Int, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/**
+ * How tall a banner or a page's head is on a phone or tablet held upright: tall enough for the upright poster to fill it,
+ * leaving room below for what comes next. Null on a TV and on a screen that is wider than it is tall.
+ */
+@Composable
+internal fun uprightArtHeight(): Dp? {
+    val screen = LocalConfiguration.current
+    if (LocalFormFactor.current == FormFactor.TV || screen.screenHeightDp <= screen.screenWidthDp) return null
+    return minOf((screen.screenWidthDp - 32) * 1.5f, screen.screenHeightDp * 0.68f).dp
+}
+
+/** A poster cut to a shorter box keeps its top, where the faces and often the title are; the words cover its foot anyway. */
+internal val PosterCrop: Alignment = Alignment.TopCenter

@@ -4,7 +4,6 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,6 +46,8 @@ import app.dayiplayer.data.db.SeriesEntity
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.components.HeroDots
+import app.dayiplayer.ui.components.PosterCrop
+import app.dayiplayer.ui.components.uprightArtHeight
 import app.dayiplayer.ui.components.heroKeys
 import app.dayiplayer.ui.components.pageKey
 import app.dayiplayer.ui.library.onSwipe
@@ -128,8 +129,9 @@ internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: M
     val touch = LocalFormFactor.current != FormFactor.TV
 
     val shape = Tokens.corners(RoundedCornerShape(24.dp))
+    val upright = uprightArtHeight()
     Box(
-        Modifier.fillMaxWidth().height(if (phone) 320.dp else 300.dp).clip(shape).background(Tokens.Surface)
+        Modifier.fillMaxWidth().height(upright ?: if (phone) 320.dp else 300.dp).clip(shape).background(Tokens.Surface)
             .onSwipe(enabled = touch, onSwipeBack = { if (titles.size > 1) turn(1) }) { if (at.mod(titles.size) > 0) turn(-1) else onBeforeFirst() }
             .testTag("home_hero"),
     ) {
@@ -140,28 +142,23 @@ internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: M
             val parts = if (series) listOfNotNull(known.details.year, known.details.genre) else filmParts(known.details)
             val wide = known.details.backdrop
             Box(Modifier.fillMaxSize()) {
-                if (phone) {
-                    RemoteImage(wide ?: known.poster, Modifier.fillMaxSize())
-                    Box(Modifier.fillMaxSize().background(Tokens.Background.copy(alpha = 0.72f)))
+                if (upright != null) {
+                    // Held upright, the poster is the banner; the words lie over its foot.
+                    if (known.poster == null && wide == null) Text(name.take(1), Modifier.align(Alignment.Center), style = TextStyle(color = Tokens.TextSecondary, fontSize = 72.sp, fontWeight = FontWeight.Bold))
+                    RemoteImage(known.poster ?: wide, Modifier.fillMaxSize().testTag("hero_art"), alignment = PosterCrop)
+                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 0.72f to Tokens.Background.copy(alpha = 0.82f), 1f to Tokens.Background.copy(alpha = 0.96f))))
                 } else {
                     // A wide picture fills the banner; without one the poster stands whole on the right.
                     if (wide != null) RemoteImage(wide, Modifier.fillMaxSize())
-                    else RemoteImage(known.poster, Modifier.align(Alignment.CenterEnd).padding(end = 48.dp).fillMaxHeight().aspectRatio(2f / 3f))
+                    else RemoteImage(known.poster, Modifier.align(Alignment.CenterEnd).padding(end = if (phone) 0.dp else 48.dp).fillMaxHeight().aspectRatio(2f / 3f))
                     Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.25f to Tokens.Background.copy(alpha = 0.95f), 0.8f to Color.Transparent)))
+                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Tokens.Background.copy(alpha = 0.9f))))
                 }
-                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Tokens.Background.copy(alpha = 0.9f))))
-                Row(
+                Column(
                     Modifier.fillMaxSize().padding(start = if (phone) 16.dp else 28.dp, end = if (phone) 16.dp else 28.dp, top = 16.dp, bottom = 76.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom),
                 ) {
-                    if (phone) Box(
-                        Modifier.fillMaxHeight().aspectRatio(2f / 3f).clip(Tokens.corners(RoundedCornerShape(12.dp))).background(Tokens.Raised).border(1.dp, Tokens.Outline, Tokens.corners(RoundedCornerShape(12.dp))),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(name.take(1), style = TextStyle(color = Tokens.TextSecondary, fontSize = 40.sp, fontWeight = FontWeight.Bold))
-                        RemoteImage(known.poster ?: wide, Modifier.fillMaxSize())
-                    }
-                    Column(Modifier.fillMaxWidth(if (phone) 1f else 0.6f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom)) {
+                    Column(Modifier.fillMaxWidth(if (upright != null) 1f else 0.6f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             if (series) t("Newly added series") else t("Newly added film"), maxLines = 1,
                             style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold),

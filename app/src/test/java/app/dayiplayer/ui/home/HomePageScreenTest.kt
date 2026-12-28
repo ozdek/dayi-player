@@ -15,7 +15,9 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -246,8 +248,8 @@ class HomePageScreenTest {
     @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
     fun aSwipeOpensTheSideMenuOnAPhone() {
         show(FormFactor.PHONE)
-        waitFor { exists("home_hero") && exists("home_favorites_0") }
-        rule.onNodeWithTag("home_favorites_0").performTouchInput { swipeRight() }
+        waitFor { exists("home_hero") && rule.onAllNodesWithText("A Quiet Orchard").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("A Quiet Orchard").performTouchInput { swipeRight() }
         waitFor { exists("guide_rail") }
         shot("phone-side")
         rule.onNodeWithTag("home_menu_beside").performTouchInput { swipeLeft(startX = right - 5f, endX = left) }
@@ -315,7 +317,7 @@ class HomePageScreenTest {
     @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
     fun onAPhone() {
         show(FormFactor.PHONE)
-        waitFor { exists("home_hero") && exists("home_favorites_0") }
+        waitFor { exists("home_hero") && rule.onAllNodesWithText("A Quiet Orchard").fetchSemanticsNodes().isNotEmpty() }
         shot("phone-home")
     }
 
@@ -323,7 +325,7 @@ class HomePageScreenTest {
     @Config(qualifiers = "w800dp-h1200dp-port-xhdpi")
     fun onATablet() {
         show(FormFactor.TABLET)
-        waitFor { exists("home_hero") && exists("home_new_films_0") }
+        waitFor { exists("home_hero") && rule.onAllNodesWithText("A Quiet Orchard").fetchSemanticsNodes().isNotEmpty() }
         shot("tablet-home")
     }
 }
