@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Changed
+- **The big poster instead of the small one.** The banners on the home page and the Movies and Series pages, and the film and series pages, no longer show a small poster inside a bigger picture. On phones, and on tablets held upright, the poster fills the top. On TVs and screens held sideways the wide picture fills it, or without one the poster stands full height on the right.
 - **The TV opens on Home in the top menu**, not on the big banner's Watch now. Press Down for the banner. Coming back from a film or a channel still returns to where you were.
 - **Smaller Continue watching cards on the home page**, so more of the page is in sight. TV, phones and tablets.
 - **Back on the home page opens the side menu**, as Left does. Press Back once more to leave the page. TV, phones and tablets.

@@ -1,17 +1,27 @@
 package app.dayiplayer.ui.library
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.InfoBarPlace
 import app.dayiplayer.data.VodElement
@@ -22,6 +32,7 @@ import app.dayiplayer.player.PlaybackState
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.components.Clock
 import app.dayiplayer.ui.components.NameText
+import app.dayiplayer.ui.components.RemoteImage
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.player.BarGrid
@@ -188,4 +199,17 @@ internal fun VodBarGrid(model: VodBarModel, progress: @Composable () -> Unit) {
         BarGrid(words, picture = VodElement.POSTER, progress = VodElement.PROGRESS, whole = VodElement.TITLE, Modifier.testTag("vod_fields"), gap = if (model.compact) 12.dp else 16.dp)
     }
     if (at == InfoBarPlace.BOTTOM) progress()
+}
+
+/** The poster at the bar's edge, with the title's first letter until (or without) the picture. */
+@Composable
+private fun PosterArt(poster: String?, title: String, width: Dp) {
+    val shape = RoundedCornerShape(if (width < 64.dp) 10.dp else 18.dp)
+    Box(
+        Modifier.width(width).aspectRatio(2f / 3f).clip(shape).background(Tokens.Raised).border(1.dp, Tokens.Outline, shape).testTag("vod_poster"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(title.take(1), style = TextStyle(color = Tokens.TextSecondary, fontSize = if (width < 64.dp) 28.sp else 48.sp, fontWeight = FontWeight.Bold))
+        RemoteImage(poster, Modifier.fillMaxSize())
+    }
 }

@@ -11,7 +11,6 @@ import app.dayiplayer.ui.components.BalancedRow
 import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.components.FocusRoom
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -97,6 +97,8 @@ import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.SeriesEntity
 import app.dayiplayer.data.db.WatchProgressEntity
 import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.components.PosterCrop
+import app.dayiplayer.ui.components.uprightArtHeight
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
@@ -778,22 +780,10 @@ private fun EpisodeRow(e: XtreamEpisode, prog: WatchProgressEntity?, watched: Bo
     }
 }
 
-/** The poster beside the details, rounded, with the title's first letter until (or without) the picture. */
-@Composable
-internal fun PosterArt(poster: String?, title: String, width: Dp) {
-    Box(
-        Modifier.width(width).aspectRatio(2f / 3f).clip(RoundedCornerShape(18.dp)).background(Tokens.Raised)
-            .border(1.dp, Tokens.Outline, RoundedCornerShape(18.dp)).testTag("details_poster"),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(title.take(1), style = TextStyle(color = Tokens.TextSecondary, fontSize = 48.sp, fontWeight = FontWeight.Bold))
-        RemoteImage(poster, Modifier.fillMaxSize())
-    }
-}
-
 /**
- * A details page. TV and tablets: the backdrop fills the screen behind the poster and the text (darkened where the text
- * is), the episodes, cast and more like it below. Phones: the backdrop (or poster) heads the page, the rest under it.
+ * A details page. TVs and screens held sideways: the backdrop fills the screen behind the text (darkened where the text
+ * is), or without one the poster stands full height on the right; episodes, cast and more like it below. Phones, and
+ * tablets held upright: the poster heads the page across its width, the rest under it.
  * [actions] get the requester for the first button; the focus goes there once [focusKey] is true. [watched]: how far
  * the film was watched and what is left.
  */
@@ -821,6 +811,8 @@ private fun DetailsLayout(
     val noTmdb by remember { graph.settings.screenSettings.map { it.tmdbKey.isNullOrBlank() } }.collectAsStateWithLifecycle(false)
     BoxWithConstraints(Modifier.fillMaxSize().testTag("library_details")) {
         val narrow = maxWidth < 600.dp
+        // Phones, and tablets held upright: the picture heads the page.
+        val upright = uprightArtHeight()
         val firstAction = Modifier.focusRequester(first)
         val heading = @Composable {
             // The group, unless the facts already say it (a group named after the genre).
@@ -861,9 +853,9 @@ private fun DetailsLayout(
             if (cast.isNotEmpty()) CastRow(cast, returnTo) { scrolledTo = phoneScroll.value; returnTo.opened("cast:$it"); onPerson(it) }
             MoreRow(more, returnTo) { key, item -> scrolledTo = phoneScroll.value; returnTo.opened(key); onMore(item) }
         }
-        if (narrow) {
-            // Phones: the picture across the top fading into the page, Back on it, the poster over its foot beside the name;
-            // then Play across the width, the actions, the story and the rest.
+        if (narrow || upright != null) {
+            // The poster across the top fading into the page, Back and the name on it; then Play, the actions, the story
+            // and the rest.
             // By touch there is no focus to bring it back: the place itself, once the page is as long again.
             val back = remember { scrolledTo.takeIf { returnTo.pending != null } }
             LaunchedEffect(Unit) {
@@ -872,10 +864,12 @@ private fun DetailsLayout(
                 phoneScroll.scrollTo(back)
             }
             Column(Modifier.fillMaxSize().verticalScroll(phoneScroll)) {
-                Box(Modifier.fillMaxWidth().height(312.dp)) {
-                    Box(Modifier.fillMaxWidth().height(230.dp).fadeIntoPage(0.3f)) {
-                        RemoteImage(backdrop ?: poster, Modifier.fillMaxSize().then(if (backdrop != null) Modifier.testTag("details_backdrop") else Modifier))
-                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.3f to Tokens.Background.copy(alpha = 0.15f), 1f to Tokens.Background)))
+                // A narrow window on its side (split screen) has no upright height: a shorter head.
+                val head = upright ?: 312.dp
+                Box(Modifier.fillMaxWidth().height(head)) {
+                    Box(Modifier.fillMaxSize().fadeIntoPage(0.6f)) {
+                        RemoteImage(poster ?: backdrop, Modifier.fillMaxSize().testTag(if (backdrop != null) "details_backdrop" else "details_art"), alignment = PosterCrop)
+                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Tokens.Background.copy(alpha = 0f), 0.75f to Tokens.Background.copy(alpha = 0.8f), 1f to Tokens.Background)))
                     }
                     val back = t("Back")
                     FocusSurface(
@@ -883,25 +877,22 @@ private fun DetailsLayout(
                         modifier = Modifier.padding(12.dp).size(44.dp).testTag("details_back").semantics { contentDescription = back },
                         container = Tokens.Background.copy(alpha = 0.65f), shape = CircleShape, scale = 1f,
                     ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = Tokens.Text, modifier = Modifier.align(Alignment.Center).size(22.dp)) }
-                    Row(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Bottom) {
-                        PosterArt(poster, title, 112.dp)
-                        Column(Modifier.weight(1f).padding(bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { heading() }
-                    }
+                    Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { heading() }
                 }
-                Column(Modifier.padding(horizontal = 20.dp).padding(top = 18.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     body()
                     Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) { extras() }
                 }
             }
             return@BoxWithConstraints
         }
-        if (backdrop != null) {
-            RemoteImage(backdrop, Modifier.fillMaxSize().testTag("details_backdrop"))
+        if (backdrop != null || poster != null) {
+            if (backdrop != null) RemoteImage(backdrop, Modifier.fillMaxSize().testTag("details_backdrop"))
+            else RemoteImage(poster, Modifier.align(Alignment.CenterEnd).fillMaxHeight().aspectRatio(2f / 3f).testTag("details_art"))
             // Dark on the left (where the text is) and at the bottom (the rows), so both stay readable on any picture.
             Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Tokens.Background.copy(alpha = 0.97f), 0.5f to Tokens.Background.copy(alpha = 0.82f), 1f to Tokens.Background.copy(alpha = 0.3f))))
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.3f to Tokens.Background.copy(alpha = 0f), 0.75f to Tokens.Background.copy(alpha = 0.92f), 1f to Tokens.Background)))
         }
-        val side = (maxWidth * 0.2f).coerceIn(150.dp, 230.dp)
         val listState = rememberLazyListState()
         val scope = rememberCoroutineScope()
         // The rows below the head load again: there first, or the card to focus isn't laid out.
@@ -915,10 +906,10 @@ private fun DetailsLayout(
             item(key = "head") {
                 // Up from the cast or the rows below reached Play with the title and the story still above the screen's top:
                 // the focus on anything in here shows the top of the page again.
-                Row(Modifier.onFocusChanged { if (it.hasFocus) scope.launch { kotlinx.coroutines.delay(60); listState.animateScrollToItem(0) } }, horizontalArrangement = Arrangement.spacedBy(32.dp)) {
-                    PosterArt(poster, title, side)
-                    Column(Modifier.weight(1f).widthIn(max = 680.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { text() }
-                }
+                Column(
+                    Modifier.onFocusChanged { if (it.hasFocus) scope.launch { kotlinx.coroutines.delay(60); listState.animateScrollToItem(0) } }.widthIn(max = 680.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) { text() }
             }
             item(key = "extras") { Column(verticalArrangement = Arrangement.spacedBy(28.dp)) { extras() } }
         }

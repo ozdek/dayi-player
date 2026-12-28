@@ -146,12 +146,12 @@ fun imageCandidates(vararg urls: String?): List<String> =
 
 /** An image that tries each candidate URL in turn and shows nothing (just its background) if all fail. */
 @Composable
-fun RemoteImage(url: String?, modifier: Modifier = Modifier, contentScale: ContentScale = ContentScale.Crop) {
+fun RemoteImage(url: String?, modifier: Modifier = Modifier, contentScale: ContentScale = ContentScale.Crop, alignment: Alignment = Alignment.Center) {
     val candidates = remember(url) { ImageHosts.shared.order(imageCandidates(url)) }
     var index by remember(candidates) { mutableIntStateOf(0) }
     val current = candidates.getOrNull(index) ?: return
     AsyncImage(
-        model = current, contentDescription = null, contentScale = contentScale, modifier = modifier,
+        model = current, contentDescription = null, contentScale = contentScale, alignment = alignment, modifier = modifier,
         onError = { ImageHosts.shared.failed(current); index++ },
         onSuccess = { ImageHosts.shared.worked(current) },
     )
