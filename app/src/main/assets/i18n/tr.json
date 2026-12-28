@@ -1714,5 +1714,13 @@
 "Missing channel logos": "Eksik kanal logoları",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Artık daha çok kanal logosu yüklenmeli; logosu olmayan 7/24 kanallar da afiş gösterebilir.",
 "Updates on Android 7.0": "Android 7.0'da güncellemeler",
-"Checking for updates works again on older devices.": "Eski cihazlarda güncelleme denetimi yeniden çalışıyor."
+"Checking for updates works again on older devices.": "Eski cihazlarda güncelleme denetimi yeniden çalışıyor.",
+"%s playlists": "%s liste",
+"Playlists for films and series": "Film ve dizi listeleri",
+"Tick one or several. Sources are looked for in these.": "Birini veya birkaçını işaretleyin. Kaynaklar bunlarda aranır.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Bir, birkaç veya tüm listelerinizden filmler ve diziler; aralarından kaynak seçilir.",
+"Merge copies of a film or series": "Aynı filmin veya dizinin sürümlerini birleştir",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "4K ve HD olarak ya da iki listede bulunan aynı yapım bir kez görünür. Kaynağı sayfasından seçin.",
+"Sources (%s)": "Kaynaklar (%s)",
+"This source can't be played.": "Bu kaynak oynatılamıyor."
 }

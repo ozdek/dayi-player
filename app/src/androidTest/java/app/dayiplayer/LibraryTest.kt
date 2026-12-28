@@ -47,7 +47,7 @@ class LibraryTest {
             graph.playlists.playlists.first().forEach { graph.playlists.delete(it.id) }
             playlistId = graph.playlists.addXtream("Fixture Xtream", XtreamCredentials(fixtures.url("/").trimEnd('/'), "u", "p"), preferHls = true)
             graph.playlists.sync(playlistId).first { it is SyncProgress.Done || it is SyncProgress.Failed }
-            graph.settings.update { it.copy(activePlaylistId = playlistId, startFullscreen = true, libraryTogether = true) }
+            graph.settings.update { it.copy(activePlaylistId = playlistId, startFullscreen = true, library = it.library.copy(together = true)) }
         }
         // Movies & Series load after the channels, in the background.
         rule.waitUntil(15_000) { runBlocking { graph.library.count(playlistId).first() } == FixtureServer.LIBRARY_COUNT }

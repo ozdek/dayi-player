@@ -1623,5 +1623,13 @@
 "Missing channel logos": "Trūkstami kanalų logotipai",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Dabar turėtų būti įkeliama daugiau logotipų, o 24/7 kanalai be logotipo gali rodyti plakatą.",
 "Updates on Android 7.0": "Naujinimai „Android 7.0“",
-"Checking for updates works again on older devices.": "Senesniuose įrenginiuose vėl veikia naujinimų tikrinimas."
+"Checking for updates works again on older devices.": "Senesniuose įrenginiuose vėl veikia naujinimų tikrinimas.",
+"%s playlists": "Grojaraščiai: %s",
+"Playlists for films and series": "Filmų ir serialų grojaraščiai",
+"Tick one or several. Sources are looked for in these.": "Pažymėkite vieną ar kelis. Šaltinių ieškoma juose.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Filmai ir serialai iš vieno, kelių ar visų jūsų grojaraščių, su šaltinio pasirinkimu.",
+"Merge copies of a film or series": "Sujungti filmo ar serialo kopijas",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Tas pats pavadinimas 4K ir HD arba dviejuose grojaraščiuose rodomas kartą. Šaltinį pasirinkite jo puslapyje.",
+"Sources (%s)": "Šaltiniai (%s)",
+"This source can't be played.": "Šio šaltinio negalima paleisti."
 }

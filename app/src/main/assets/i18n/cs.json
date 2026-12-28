@@ -1623,5 +1623,13 @@
 "Missing channel logos": "Chybějící loga kanálů",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Nyní by se mělo načíst více log kanálů a 24/7 kanály bez loga mohou ukázat plakát.",
 "Updates on Android 7.0": "Aktualizace v Androidu 7.0",
-"Checking for updates works again on older devices.": "Vyhledávání aktualizací na starších zařízeních opět funguje."
+"Checking for updates works again on older devices.": "Vyhledávání aktualizací na starších zařízeních opět funguje.",
+"%s playlists": "Playlisty: %s",
+"Playlists for films and series": "Playlisty pro filmy a seriály",
+"Tick one or several. Sources are looked for in these.": "Zaškrtněte jeden nebo více. Zdroje se hledají v nich.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Filmy a seriály z jednoho, několika nebo všech vašich playlistů a výběr zdroje.",
+"Merge copies of a film or series": "Sloučit kopie filmu nebo seriálu",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Stejný titul ve 4K a HD nebo ve dvou playlistech se zobrazí jednou. Zdroj vyberete na jeho stránce.",
+"Sources (%s)": "Zdroje (%s)",
+"This source can't be played.": "Tento zdroj nelze přehrát."
 }

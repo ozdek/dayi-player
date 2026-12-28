@@ -1624,5 +1624,13 @@
 "Missing channel logos": "არხების დაკარგული ლოგოები",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "ახლა მეტი ლოგო უნდა ჩაიტვირთოს, ხოლო ლოგოს გარეშე 24/7 არხებს შეუძლიათ პოსტერის ჩვენება.",
 "Updates on Android 7.0": "განახლებები Android 7.0-ზე",
-"Checking for updates works again on older devices.": "განახლებების შემოწმება ძველ მოწყობილობებზე ისევ მუშაობს."
+"Checking for updates works again on older devices.": "განახლებების შემოწმება ძველ მოწყობილობებზე ისევ მუშაობს.",
+"%s playlists": "%s სია",
+"Playlists for films and series": "ფილმებისა და სერიალების სიები",
+"Tick one or several. Sources are looked for in these.": "მონიშნეთ ერთი ან რამდენიმე. წყაროები მათში იძებნება.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "ფილმები და სერიალები თქვენი ერთი, რამდენიმე ან ყველა სიიდან, წყაროს არჩევით.",
+"Merge copies of a film or series": "ფილმის ან სერიალის ასლების გაერთიანება",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "ერთი და იგივე სათაური 4K-სა და HD-ში ან ორ სიაში ერთხელ ჩანს. წყარო მის გვერდზე აირჩიეთ.",
+"Sources (%s)": "წყაროები (%s)",
+"This source can't be played.": "ამ წყაროს დაკვრა ვერ ხერხდება."
 }

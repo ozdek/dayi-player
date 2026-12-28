@@ -39,7 +39,7 @@ class LibraryMenuTest {
 
     @After
     fun tearDown() {
-        runBlocking { graph.settings.update { it.copy(libraryTogether = false) } }
+        runBlocking { graph.settings.update { it.copy(library = it.library.copy(together = false)) } }
         LibraryTab.pick(false)
         scenario?.close()
         fixtures.shutdown()
@@ -50,7 +50,7 @@ class LibraryMenuTest {
             graph.playlists.playlists.first().forEach { graph.playlists.delete(it.id) }
             val id = graph.playlists.addXtream("Fixture Xtream", XtreamCredentials(fixtures.url("/").trimEnd('/'), "u", "p"), preferHls = true)
             graph.playlists.sync(id).first { it is SyncProgress.Done || it is SyncProgress.Failed }
-            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = false, seenVersion = BuildConfig.VERSION_NAME, libraryTogether = together) }
+            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = false, seenVersion = BuildConfig.VERSION_NAME, library = it.library.copy(together = together)) }
             id
         }
         rule.waitUntil(60_000) { runBlocking { graph.library.count(id).first() } == FixtureServer.LIBRARY_COUNT }

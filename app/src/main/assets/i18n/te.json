@@ -1623,5 +1623,13 @@
 "Missing channel logos": "కనిపించని ఛానెల్ లోగోలు",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "ఇప్పుడు మరిన్ని ఛానెల్ లోగోలు లోడ్ కావాలి, లోగో లేని 24/7 ఛానెళ్లు పోస్టర్ చూపగలవు.",
 "Updates on Android 7.0": "Android 7.0 లో అప్‌డేట్‌లు",
-"Checking for updates works again on older devices.": "పాత పరికరాల్లో అప్‌డేట్‌ల తనిఖీ మళ్లీ పని చేస్తోంది."
+"Checking for updates works again on older devices.": "పాత పరికరాల్లో అప్‌డేట్‌ల తనిఖీ మళ్లీ పని చేస్తోంది.",
+"%s playlists": "%s ప్లేలిస్ట్‌లు",
+"Playlists for films and series": "సినిమాలు, సిరీస్‌ల ప్లేలిస్ట్‌లు",
+"Tick one or several. Sources are looked for in these.": "ఒకటి లేదా కొన్నింటిని టిక్ చేయండి. మూలాలు వీటిలో వెతకబడతాయి.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "మీ ఒకటి, కొన్ని లేదా అన్ని ప్లేలిస్ట్‌ల సినిమాలు, సిరీస్‌లు, మూలం ఎంపికతో.",
+"Merge copies of a film or series": "సినిమా లేదా సిరీస్ కాపీలను కలపండి",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "4K, HDలో లేదా రెండు ప్లేలిస్ట్‌లలో ఉన్న ఒకే శీర్షిక ఒకసారే కనిపిస్తుంది. దాని పేజీలో మూలాన్ని ఎంచుకోండి.",
+"Sources (%s)": "మూలాలు (%s)",
+"This source can't be played.": "ఈ మూలాన్ని ప్లే చేయలేము."
 }

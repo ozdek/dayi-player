@@ -1629,5 +1629,13 @@
 "Missing channel logos": "Logos de canais que faltavam",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Agora mais logos devem carregar, e canais 24/7 sem logo podem mostrar um pôster.",
 "Updates on Android 7.0": "Atualizações no Android 7.0",
-"Checking for updates works again on older devices.": "A busca por atualizações voltou a funcionar em aparelhos mais antigos."
+"Checking for updates works again on older devices.": "A busca por atualizações voltou a funcionar em aparelhos mais antigos.",
+"%s playlists": "%s listas",
+"Playlists for films and series": "Listas para filmes e séries",
+"Tick one or several. Sources are looked for in these.": "Marque uma ou várias. As fontes são procuradas nelas.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Filmes e séries de uma, várias ou todas as suas listas, com escolha da fonte.",
+"Merge copies of a film or series": "Juntar cópias de um filme ou série",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "O mesmo título em 4K e HD, ou em duas listas, aparece uma vez. Escolha a fonte na página dele.",
+"Sources (%s)": "Fontes (%s)",
+"This source can't be played.": "Não é possível reproduzir esta fonte."
 }

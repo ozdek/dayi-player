@@ -112,6 +112,10 @@ data class TitleName(val id: Long, val name: String, val category: String?)
 /** A group for "Manage groups": also the hidden ones. */
 data class LibraryGroup(val name: String?, val count: Int, val hidden: Boolean)
 
+/** A film or series that is listed more than once in the playlists Movies & Series show (4K and normal, or two providers). */
+@Entity(tableName = "vod_copy", primaryKeys = ["copySeries", "copyPlaylist", "copyId"], indices = [Index("copySeries", "copyKey")])
+data class VodCopyEntity(val copySeries: Boolean, val copyPlaylist: Long, val copyId: Long, val copyKey: String)
+
 /** In a group the viewer hid (vod_mark kind 2), looked up by vod_mark's primary key. */
 private const val MOVIE_GROUP_HIDDEN = "EXISTS (SELECT 1 FROM vod_mark k WHERE k.playlistId = movie.playlistId AND k.itemKey = 'mcat:' || IFNULL(movie.category, '') AND k.kind = 2)"
 private const val SERIES_GROUP_HIDDEN = "EXISTS (SELECT 1 FROM vod_mark k WHERE k.playlistId = series.playlistId AND k.itemKey = 'scat:' || IFNULL(series.category, '') AND k.kind = 2)"
@@ -127,7 +131,11 @@ private const val SERIES_GROUP_ADULT = "($ADULT_HIDDEN_ON AND EXISTS (SELECT 1 F
 
 /** The viewer's place for a group (vod_mark kind 4, the position in addedAt); the others follow in the provider's order. */
 private const val MOVIE_GROUP_ORDER = "COALESCE((SELECT k.addedAt FROM vod_mark k WHERE k.playlistId = :playlistId AND k.itemKey = 'mcat:' || IFNULL(category, '') AND k.kind = 4), 1000000000 + MIN(sortIndex))"
+/** The same across several playlists: a group of one name takes the first place any of them gives it. */
+private const val MOVIE_GROUPS_ORDER = "COALESCE((SELECT MIN(k.addedAt) FROM vod_mark k WHERE k.playlistId IN (:lists) AND k.itemKey = 'mcat:' || IFNULL(category, '') AND k.kind = 4), 1000000000 + MIN(sortIndex))"
 private const val SERIES_GROUP_ORDER = "COALESCE((SELECT k.addedAt FROM vod_mark k WHERE k.playlistId = :playlistId AND k.itemKey = 'scat:' || IFNULL(category, '') AND k.kind = 4), 1000000000 + MIN(sortIndex))"
+/** The same across several playlists: a group of one name takes the first place any of them gives it. */
+private const val SERIES_GROUPS_ORDER = "COALESCE((SELECT MIN(k.addedAt) FROM vod_mark k WHERE k.playlistId IN (:lists) AND k.itemKey = 'scat:' || IFNULL(category, '') AND k.kind = 4), 1000000000 + MIN(sortIndex))"
 
 /** How a Movies & Series grid is ordered. */
 object VodSort {
@@ -168,9 +176,9 @@ interface VodDao {
 
     @Query(
         """SELECT g.genre FROM movie JOIN film_genre g ON g.playlistId = movie.playlistId AND g.streamId = movie.streamId
-           WHERE movie.playlistId = :playlistId AND g.genre != '' AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT""",
+           WHERE movie.playlistId IN (:lists) AND g.genre != '' AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT""",
     )
-    fun movieGenreValues(playlistId: Long): Flow<List<String>>
+    fun movieGenreValues(lists: List<Long>): Flow<List<String>>
 
     @Query("DELETE FROM movie WHERE playlistId = :playlistId AND syncStamp != :keep") fun deleteStaleMoviesBlocking(playlistId: Long, keep: Long): Int
     @Query("DELETE FROM series WHERE playlistId = :playlistId AND syncStamp != :keep") fun deleteStaleSeriesBlocking(playlistId: Long, keep: Long): Int
@@ -197,11 +205,11 @@ interface VodDao {
     )
     fun libraryPlaylists(): Flow<List<Long>>
 
-    @Query("SELECT category AS name, COUNT(*) AS count FROM movie WHERE playlistId = :playlistId GROUP BY category HAVING NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_GROUP_ADULT ORDER BY $MOVIE_GROUP_ORDER")
-    fun movieCategories(playlistId: Long): Flow<List<LibraryCategory>>
+    @Query("SELECT category AS name, COUNT(*) AS count FROM movie WHERE playlistId IN (:lists) AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_GROUP_ADULT GROUP BY category ORDER BY $MOVIE_GROUPS_ORDER")
+    fun movieCategories(lists: List<Long>): Flow<List<LibraryCategory>>
 
-    @Query("SELECT category AS name, COUNT(*) AS count FROM series WHERE playlistId = :playlistId GROUP BY category HAVING NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_GROUP_ADULT ORDER BY $SERIES_GROUP_ORDER")
-    fun seriesCategories(playlistId: Long): Flow<List<LibraryCategory>>
+    @Query("SELECT category AS name, COUNT(*) AS count FROM series WHERE playlistId IN (:lists) AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_GROUP_ADULT GROUP BY category ORDER BY $SERIES_GROUPS_ORDER")
+    fun seriesCategories(lists: List<Long>): Flow<List<LibraryCategory>>
 
     @Query("SELECT category AS name, COUNT(*) AS count, $MOVIE_GROUP_HIDDEN AS hidden FROM movie WHERE playlistId = :playlistId GROUP BY category ORDER BY $MOVIE_GROUP_ORDER")
     fun movieGroups(playlistId: Long): Flow<List<LibraryGroup>>
@@ -226,7 +234,7 @@ interface VodDao {
 
     /** [all] = every film outside hidden groups, else [category]'s; [query] "" = no filter; [sort] one of [VodSort] (the provider's order otherwise). */
     @Query(
-        """SELECT * FROM movie WHERE playlistId = :playlistId AND (:all OR category IS :category) AND (NOT :all OR NOT $MOVIE_GROUP_HIDDEN) AND NOT $MOVIE_ADULT
+        """SELECT * FROM movie WHERE playlistId IN (:lists) AND (:all OR category IS :category) AND (NOT :all OR NOT $MOVIE_GROUP_HIDDEN) AND NOT $MOVIE_ADULT
            AND (:genre IS NULL OR EXISTS (SELECT 1 FROM film_genre g WHERE g.playlistId = movie.playlistId AND g.streamId = movie.streamId AND g.genre LIKE '%' || :genre || '%'))
            AND (:query = '' OR name GLOB :query)
            ORDER BY CASE WHEN :sort = 1 THEN -IFNULL(addedAt, 0) ELSE 0 END,
@@ -234,53 +242,53 @@ interface VodDao {
                     CASE WHEN :sort = 3 THEN -CAST(IFNULL(rating, 0) AS REAL) ELSE 0 END,
                     sortIndex""",
     )
-    fun movies(playlistId: Long, all: Boolean, category: String?, query: String, sort: Int, genre: String? = null): PagingSource<Int, MovieEntity>
+    fun movies(lists: List<Long>, all: Boolean, category: String?, query: String, sort: Int, genre: String? = null): PagingSource<Int, MovieEntity>
 
     /** Like [movies]; [genre] null = every genre; "newest" = the most recently updated. */
     @Query(
-        """SELECT * FROM series WHERE playlistId = :playlistId AND (:all OR category IS :category) AND (NOT :all OR NOT $SERIES_GROUP_HIDDEN) AND NOT $SERIES_ADULT
+        """SELECT * FROM series WHERE playlistId IN (:lists) AND (:all OR category IS :category) AND (NOT :all OR NOT $SERIES_GROUP_HIDDEN) AND NOT $SERIES_ADULT
            AND (:query = '' OR name GLOB :query) AND (:genre IS NULL OR genre LIKE '%' || :genre || '%')
            ORDER BY CASE WHEN :sort = 1 THEN -IFNULL(lastModified, 0) ELSE 0 END,
                     CASE WHEN :sort = 2 THEN name END COLLATE NOCASE,
                     CASE WHEN :sort = 3 THEN -CAST(IFNULL(rating, 0) AS REAL) ELSE 0 END,
                     sortIndex""",
     )
-    fun series(playlistId: Long, all: Boolean, category: String?, query: String, sort: Int = VodSort.PROVIDER, genre: String? = null): PagingSource<Int, SeriesEntity>
+    fun series(lists: List<Long>, all: Boolean, category: String?, query: String, sort: Int = VodSort.PROVIDER, genre: String? = null): PagingSource<Int, SeriesEntity>
 
-    @Query("SELECT genre FROM series WHERE playlistId = :playlistId AND genre IS NOT NULL AND genre != '' AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT")
-    fun seriesGenreValues(playlistId: Long): Flow<List<String>>
+    @Query("SELECT genre FROM series WHERE playlistId IN (:lists) AND genre IS NOT NULL AND genre != '' AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT")
+    fun seriesGenreValues(lists: List<Long>): Flow<List<String>>
 
     // --- Movies & Series home rows (each a few titles; a group's row asks only when it comes into view)
-    @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND addedAt IS NOT NULL AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT ORDER BY addedAt DESC LIMIT :limit")
-    fun recentMovies(playlistId: Long, limit: Int): Flow<List<MovieEntity>>
+    @Query("SELECT * FROM movie WHERE playlistId IN (:lists) AND addedAt IS NOT NULL AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT ORDER BY addedAt DESC LIMIT :limit")
+    fun recentMovies(lists: List<Long>, limit: Int): Flow<List<MovieEntity>>
     /** Series the provider updated most recently (its last-modified time), newest first. */
-    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND lastModified IS NOT NULL AND lastModified > 0 AND lastModified >= :since AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT ORDER BY lastModified DESC LIMIT :limit")
-    fun recentSeries(playlistId: Long, limit: Int, since: Long = 0): Flow<List<SeriesEntity>>
+    @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND lastModified IS NOT NULL AND lastModified > 0 AND lastModified >= :since AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT ORDER BY lastModified DESC LIMIT :limit")
+    fun recentSeries(lists: List<Long>, limit: Int, since: Long = 0): Flow<List<SeriesEntity>>
     /** Series with the best provider rating (a rating of 0 or none is left out). */
-    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND CAST(IFNULL(rating, 0) AS REAL) > 0 AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT ORDER BY CAST(rating AS REAL) DESC, sortIndex LIMIT :limit")
-    fun topRatedSeries(playlistId: Long, limit: Int): Flow<List<SeriesEntity>>
-    @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND category IS :category AND NOT $MOVIE_ADULT ORDER BY sortIndex LIMIT :limit")
-    fun moviesIn(playlistId: Long, category: String?, limit: Int): Flow<List<MovieEntity>>
-    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND category IS :category AND NOT $SERIES_ADULT ORDER BY sortIndex LIMIT :limit")
-    fun seriesIn(playlistId: Long, category: String?, limit: Int): Flow<List<SeriesEntity>>
+    @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND CAST(IFNULL(rating, 0) AS REAL) > 0 AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT ORDER BY CAST(rating AS REAL) DESC, sortIndex LIMIT :limit")
+    fun topRatedSeries(lists: List<Long>, limit: Int): Flow<List<SeriesEntity>>
+    @Query("SELECT * FROM movie WHERE playlistId IN (:lists) AND category IS :category AND NOT $MOVIE_ADULT ORDER BY sortIndex LIMIT :limit")
+    fun moviesIn(lists: List<Long>, category: String?, limit: Int): Flow<List<MovieEntity>>
+    @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND category IS :category AND NOT $SERIES_ADULT ORDER BY sortIndex LIMIT :limit")
+    fun seriesIn(lists: List<Long>, category: String?, limit: Int): Flow<List<SeriesEntity>>
     @Query(
         """SELECT movie.* FROM movie JOIN vod_mark k ON k.playlistId = movie.playlistId AND k.itemKey = 'movie:' || movie.streamId
-           WHERE movie.playlistId = :playlistId AND k.kind = :kind AND NOT $MOVIE_ADULT ORDER BY k.addedAt DESC""",
+           WHERE movie.playlistId IN (:lists) AND k.kind = :kind AND NOT $MOVIE_ADULT ORDER BY k.addedAt DESC""",
     )
-    fun markedMovies(playlistId: Long, kind: Int): Flow<List<MovieEntity>>
+    fun markedMovies(lists: List<Long>, kind: Int): Flow<List<MovieEntity>>
     @Query(
         """SELECT series.* FROM series JOIN vod_mark k ON k.playlistId = series.playlistId AND k.itemKey = 'series:' || series.seriesId
-           WHERE series.playlistId = :playlistId AND k.kind = :kind AND NOT $SERIES_ADULT ORDER BY k.addedAt DESC""",
+           WHERE series.playlistId IN (:lists) AND k.kind = :kind AND NOT $SERIES_ADULT ORDER BY k.addedAt DESC""",
     )
-    fun markedSeries(playlistId: Long, kind: Int): Flow<List<SeriesEntity>>
+    fun markedSeries(lists: List<Long>, kind: Int): Flow<List<SeriesEntity>>
     /** Series for the top of the Series tab: with a picture, most recently updated first. */
-    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND backdrop IS NOT NULL AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT ORDER BY IFNULL(lastModified, 0) DESC, sortIndex LIMIT :limit")
-    fun heroSeries(playlistId: Long, limit: Int): Flow<List<SeriesEntity>>
+    @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND backdrop IS NOT NULL AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT ORDER BY IFNULL(lastModified, 0) DESC, sortIndex LIMIT :limit")
+    fun heroSeries(lists: List<Long>, limit: Int): Flow<List<SeriesEntity>>
 
-    @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND name GLOB :name AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT LIMIT 20")
-    suspend fun moviesNamedLike(playlistId: Long, name: String): List<MovieEntity>
-    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND name GLOB :name AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT LIMIT 20")
-    suspend fun seriesNamedLike(playlistId: Long, name: String): List<SeriesEntity>
+    @Query("SELECT * FROM movie WHERE playlistId IN (:lists) AND name GLOB :name AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT LIMIT 20")
+    suspend fun moviesNamedLike(lists: List<Long>, name: String): List<MovieEntity>
+    @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND name GLOB :name AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT LIMIT 20")
+    suspend fun seriesNamedLike(lists: List<Long>, name: String): List<SeriesEntity>
 
     @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND streamId = :streamId") suspend fun movie(playlistId: Long, streamId: Long): MovieEntity?
     @Query("SELECT * FROM series WHERE playlistId = :playlistId AND seriesId = :seriesId") suspend fun seriesItem(playlistId: Long, seriesId: Long): SeriesEntity?
@@ -288,6 +296,8 @@ interface VodDao {
     // --- Watch progress
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveProgress(p: WatchProgressEntity)
     @Query("SELECT * FROM watch_progress WHERE playlistId = :playlistId AND itemKey = :itemKey") suspend fun progress(playlistId: Long, itemKey: String): WatchProgressEntity?
+    @Query("SELECT MAX(updatedAt) FROM watch_progress WHERE playlistId = :playlistId AND (itemKey = :itemKey OR seriesId = :seriesId)")
+    suspend fun lastWatched(playlistId: Long, itemKey: String, seriesId: Long?): Long?
     @Query("SELECT * FROM watch_progress WHERE playlistId = :playlistId AND itemKey IN (:keys)") fun progressFor(playlistId: Long, keys: List<String>): Flow<List<WatchProgressEntity>>
 
     /**
@@ -363,4 +373,71 @@ interface VodDao {
            (SELECT 1 FROM vod_mark k WHERE k.kind = 0 AND k.playlistId || '|' || substr(k.itemKey, 7) = meta_cache.query AND k.itemKey LIKE 'movie:%')""",
     )
     suspend fun dropOldFilmDetails(before: Long)
+
+    /** Like [movies], with copies of one title as one card. */
+    @Query(
+        """SELECT movie.* FROM movie LEFT JOIN vod_copy c ON c.copySeries = 0 AND c.copyPlaylist = movie.playlistId AND c.copyId = movie.streamId
+           WHERE movie.playlistId IN (:lists) AND (:all OR category IS :category) AND (NOT :all OR NOT $MOVIE_GROUP_HIDDEN) AND NOT $MOVIE_ADULT
+           AND (:query = '' OR name GLOB :query) AND (:genre IS NULL OR EXISTS (SELECT 1 FROM film_genre g WHERE g.playlistId = movie.playlistId AND g.streamId = movie.streamId AND g.genre LIKE '%' || :genre || '%'))
+           GROUP BY IFNULL(c.copyKey, movie.playlistId || ':' || movie.streamId)
+           ORDER BY CASE WHEN :sort = 1 THEN -IFNULL(MAX(addedAt), 0) ELSE 0 END,
+                    CASE WHEN :sort = 2 THEN name END COLLATE NOCASE,
+                    CASE WHEN :sort = 3 THEN -CAST(IFNULL(rating, 0) AS REAL) ELSE 0 END,
+                    MIN(sortIndex)""",
+    )
+    fun moviesMerged(lists: List<Long>, all: Boolean, category: String?, query: String, sort: Int, genre: String? = null): PagingSource<Int, MovieEntity>
+
+    /** The copies of one title in [lists], itself among them; empty when it has no other. */
+    @Query(
+        """SELECT movie.* FROM vod_copy a JOIN vod_copy b ON b.copySeries = a.copySeries AND b.copyKey = a.copyKey
+           JOIN movie ON movie.playlistId = b.copyPlaylist AND movie.streamId = b.copyId
+           WHERE a.copySeries = 0 AND a.copyPlaylist = :playlistId AND a.copyId = :id AND movie.playlistId IN (:lists)
+           AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT""",
+    )
+    suspend fun movieCopies(playlistId: Long, id: Long, lists: List<Long>): List<MovieEntity>
+
+    /** Like [series], with copies of one title as one card. */
+    @Query(
+        """SELECT series.* FROM series LEFT JOIN vod_copy c ON c.copySeries = 1 AND c.copyPlaylist = series.playlistId AND c.copyId = series.seriesId
+           WHERE series.playlistId IN (:lists) AND (:all OR category IS :category) AND (NOT :all OR NOT $SERIES_GROUP_HIDDEN) AND NOT $SERIES_ADULT
+           AND (:query = '' OR name GLOB :query) AND (:genre IS NULL OR genre LIKE '%' || :genre || '%')
+           GROUP BY IFNULL(c.copyKey, series.playlistId || ':' || series.seriesId)
+           ORDER BY CASE WHEN :sort = 1 THEN -IFNULL(MAX(lastModified), 0) ELSE 0 END,
+                    CASE WHEN :sort = 2 THEN name END COLLATE NOCASE,
+                    CASE WHEN :sort = 3 THEN -CAST(IFNULL(rating, 0) AS REAL) ELSE 0 END,
+                    MIN(sortIndex)""",
+    )
+    fun seriesMerged(lists: List<Long>, all: Boolean, category: String?, query: String, sort: Int, genre: String? = null): PagingSource<Int, SeriesEntity>
+
+    /** The copies of one title in [lists], itself among them; empty when it has no other. */
+    @Query(
+        """SELECT series.* FROM vod_copy a JOIN vod_copy b ON b.copySeries = a.copySeries AND b.copyKey = a.copyKey
+           JOIN series ON series.playlistId = b.copyPlaylist AND series.seriesId = b.copyId
+           WHERE a.copySeries = 1 AND a.copyPlaylist = :playlistId AND a.copyId = :id AND series.playlistId IN (:lists)
+           AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT""",
+    )
+    suspend fun seriesCopies(playlistId: Long, id: Long, lists: List<Long>): List<SeriesEntity>
+
+    @Query("SELECT * FROM vod_copy") fun copies(): Flow<List<VodCopyEntity>>
+    @Query("DELETE FROM vod_copy") suspend fun clearCopies()
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun addCopies(rows: List<VodCopyEntity>)
+
+    // One playlist's, for what never looks further.
+    fun movieGenreValues(playlistId: Long): Flow<List<String>> = movieGenreValues(listOf(playlistId))
+    fun movieCategories(playlistId: Long): Flow<List<LibraryCategory>> = movieCategories(listOf(playlistId))
+    fun seriesCategories(playlistId: Long): Flow<List<LibraryCategory>> = seriesCategories(listOf(playlistId))
+    fun movies(playlistId: Long, all: Boolean, category: String?, query: String, sort: Int, genre: String? = null): PagingSource<Int, MovieEntity> = movies(listOf(playlistId), all, category, query, sort, genre)
+    fun series(playlistId: Long, all: Boolean, category: String?, query: String, sort: Int = VodSort.PROVIDER, genre: String? = null): PagingSource<Int, SeriesEntity> = series(listOf(playlistId), all, category, query, sort, genre)
+    fun seriesGenreValues(playlistId: Long): Flow<List<String>> = seriesGenreValues(listOf(playlistId))
+    fun recentMovies(playlistId: Long, limit: Int): Flow<List<MovieEntity>> = recentMovies(listOf(playlistId), limit)
+    fun recentSeries(playlistId: Long, limit: Int, since: Long = 0): Flow<List<SeriesEntity>> = recentSeries(listOf(playlistId), limit, since)
+    fun topRatedSeries(playlistId: Long, limit: Int): Flow<List<SeriesEntity>> = topRatedSeries(listOf(playlistId), limit)
+    fun moviesIn(playlistId: Long, category: String?, limit: Int): Flow<List<MovieEntity>> = moviesIn(listOf(playlistId), category, limit)
+    fun seriesIn(playlistId: Long, category: String?, limit: Int): Flow<List<SeriesEntity>> = seriesIn(listOf(playlistId), category, limit)
+    fun markedMovies(playlistId: Long, kind: Int): Flow<List<MovieEntity>> = markedMovies(listOf(playlistId), kind)
+    fun markedSeries(playlistId: Long, kind: Int): Flow<List<SeriesEntity>> = markedSeries(listOf(playlistId), kind)
+    fun heroSeries(playlistId: Long, limit: Int): Flow<List<SeriesEntity>> = heroSeries(listOf(playlistId), limit)
+    suspend fun moviesNamedLike(playlistId: Long, name: String): List<MovieEntity> = moviesNamedLike(listOf(playlistId), name)
+    suspend fun seriesNamedLike(playlistId: Long, name: String): List<SeriesEntity> = seriesNamedLike(listOf(playlistId), name)
+
 }

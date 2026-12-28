@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -49,11 +50,17 @@ fun PersonScreen(playlistId: Long, personId: Long) {
     val nav = LocalNavigator.current
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val person by produceState<TmdbPerson?>(null, personId) { value = graph.meta.person(personId) }
-    val inPlaylist by produceState(emptyList<Any>(), person) { person?.let { value = graph.library.findInLibrary(playlistId, it.credits) } }
+    // In the playlists picked for films and series, the one the title was opened from first.
+    val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
+    val looked = rememberLibraryLists(settings)
+    val inPlaylist by produceState(emptyList<Any>(), person, looked) {
+        val lists = (listOf(playlistId) + looked.orEmpty()).distinct()
+        person?.let { value = graph.library.findInLibrary(lists, it.credits) }
+    }
     val first = remember { FocusRequester() }
     val returnTo = rememberReturnTo()
     val row = rememberLazyListState()
-    fun key(item: Any) = if (item is MovieEntity) "m${item.streamId}" else "s${(item as SeriesEntity).seriesId}"
+    fun key(item: Any) = if (item is MovieEntity) "m${item.playlistId}:${item.streamId}" else "s${(item as SeriesEntity).playlistId}:${item.seriesId}"
     LaunchedEffect(inPlaylist.isNotEmpty()) {
         if (inPlaylist.isEmpty()) return@LaunchedEffect
         val at = inPlaylist.indexOfFirst { key(it) == returnTo.pending }
@@ -85,8 +92,8 @@ fun PersonScreen(playlistId: Long, personId: Long) {
                 val modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
                 Box(modifier.then(returnTo.on(key(item)))) {
                     when (item) {
-                        is MovieEntity -> PosterCard(item.name, item.poster, "person_item_$i", width = 110.dp) { returnTo.opened(key(item)); nav.push(Screen.MovieDetails(playlistId, item.streamId)) }
-                        is SeriesEntity -> PosterCard(item.name, item.cover, "person_item_$i", width = 110.dp) { returnTo.opened(key(item)); nav.push(Screen.SeriesDetails(playlistId, item.seriesId)) }
+                        is MovieEntity -> PosterCard(item.name, item.poster, "person_item_$i", width = 110.dp) { returnTo.opened(key(item)); nav.push(Screen.MovieDetails(item.playlistId, item.streamId)) }
+                        is SeriesEntity -> PosterCard(item.name, item.cover, "person_item_$i", width = 110.dp) { returnTo.opened(key(item)); nav.push(Screen.SeriesDetails(item.playlistId, item.seriesId)) }
                     }
                 }
             }

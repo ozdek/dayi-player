@@ -1623,5 +1623,13 @@
 "Missing channel logos": "Manjkajoči logotipi kanalov",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Zdaj bi se moralo naložiti več logotipov, kanali 24/7 brez logotipa pa lahko prikažejo plakat.",
 "Updates on Android 7.0": "Posodobitve v Androidu 7.0",
-"Checking for updates works again on older devices.": "Preverjanje posodobitev na starejših napravah spet deluje."
+"Checking for updates works again on older devices.": "Preverjanje posodobitev na starejših napravah spet deluje.",
+"%s playlists": "Seznami: %s",
+"Playlists for films and series": "Seznami za filme in serije",
+"Tick one or several. Sources are looked for in these.": "Označite enega ali več. V njih se iščejo viri.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Filmi in serije z enega, več ali vseh vaših seznamov, z izbiro vira.",
+"Merge copies of a film or series": "Združi kopije filma ali serije",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Isti naslov v 4K in HD ali na dveh seznamih se prikaže enkrat. Vir izberite na njegovi strani.",
+"Sources (%s)": "Viri (%s)",
+"This source can't be played.": "Tega vira ni mogoče predvajati."
 }

@@ -1623,5 +1623,13 @@
 "Missing channel logos": "गहाळ चॅनल लोगो",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "आता अधिक चॅनल लोगो लोड व्हायला हवेत, आणि लोगो नसलेली 24/7 चॅनल पोस्टर दाखवू शकतात.",
 "Updates on Android 7.0": "Android 7.0 वर अपडेट",
-"Checking for updates works again on older devices.": "जुन्या डिव्हाइसवर अपडेट तपासणे पुन्हा काम करते."
+"Checking for updates works again on older devices.": "जुन्या डिव्हाइसवर अपडेट तपासणे पुन्हा काम करते.",
+"%s playlists": "%s प्लेलिस्ट",
+"Playlists for films and series": "चित्रपट आणि मालिकांच्या प्लेलिस्ट",
+"Tick one or several. Sources are looked for in these.": "एक किंवा अनेकांवर खूण करा. स्रोत यांत शोधले जातात.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "तुमच्या एका, अनेक किंवा सर्व प्लेलिस्टमधील चित्रपट आणि मालिका, स्रोत निवडण्याच्या पर्यायासह.",
+"Merge copies of a film or series": "चित्रपट किंवा मालिकेच्या प्रती एकत्र करा",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "4K आणि HD मधील किंवा दोन प्लेलिस्टमधील एकच शीर्षक एकदाच दिसते. त्याच्या पानावर स्रोत निवडा.",
+"Sources (%s)": "स्रोत (%s)",
+"This source can't be played.": "हा स्रोत प्ले करता येत नाही."
 }

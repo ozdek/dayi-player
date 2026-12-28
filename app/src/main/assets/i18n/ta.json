@@ -1623,5 +1623,13 @@
 "Missing channel logos": "விடுபட்ட சேனல் லோகோக்கள்",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "இனி அதிக சேனல் லோகோக்கள் ஏற்றப்பட வேண்டும்; லோகோ இல்லாத 24/7 சேனல்கள் போஸ்டரைக் காட்டலாம்.",
 "Updates on Android 7.0": "Android 7.0 இல் புதுப்பிப்புகள்",
-"Checking for updates works again on older devices.": "பழைய சாதனங்களில் புதுப்பிப்புகளைச் சரிபார்ப்பது மீண்டும் வேலை செய்கிறது."
+"Checking for updates works again on older devices.": "பழைய சாதனங்களில் புதுப்பிப்புகளைச் சரிபார்ப்பது மீண்டும் வேலை செய்கிறது.",
+"%s playlists": "%s பிளேலிஸ்ட்கள்",
+"Playlists for films and series": "திரைப்படங்கள், தொடர்களுக்கான பிளேலிஸ்ட்கள்",
+"Tick one or several. Sources are looked for in these.": "ஒன்று அல்லது பலவற்றைத் தேர்வுசெய்யவும். மூலங்கள் இவற்றில் தேடப்படும்.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "உங்கள் ஒன்று, பல அல்லது எல்லா பிளேலிஸ்ட்களிலிருந்தும் திரைப்படங்கள், தொடர்கள், மூலத் தேர்வுடன்.",
+"Merge copies of a film or series": "திரைப்படம் அல்லது தொடரின் பிரதிகளை இணை",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "4K, HD அல்லது இரண்டு பிளேலிஸ்ட்களில் உள்ள அதே தலைப்பு ஒருமுறை காட்டப்படும். அதன் பக்கத்தில் மூலத்தைத் தேர்வுசெய்யவும்.",
+"Sources (%s)": "மூலங்கள் (%s)",
+"This source can't be played.": "இந்த மூலத்தை இயக்க முடியாது."
 }

@@ -78,7 +78,7 @@ class GroupsByTouchTest {
             graph.db.vod().upsertMoviesBlocking(
                 groups.flatMapIndexed { g, name -> List(12) { i -> MovieEntity(pid, g * 100L + i, "$name film ${i + 1}", name, null, null, "mp4", null, g * 100 + i, 1) } },
             )
-            graph.settings.update { it.copy(activePlaylistId = pid, language = language, libraryTogether = together) }
+            graph.settings.update { it.copy(activePlaylistId = pid, language = language, library = it.library.copy(together = together)) }
         }
         val s = runBlocking { graph.settings.settings.first() }
         rule.setContent {

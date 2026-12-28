@@ -327,6 +327,21 @@ internal fun ArchivePage() {
         ToggleRow(t("Show \"Catch-up\" in the corner while the archive plays"), settings.catchupBadge, { update { it.copy(catchupBadge = !it.catchupBadge) } }, tag = "setting_catchup_badge")
         ToggleRow(t("Try catch-up even when the playlist says nothing about it"), settings.catchupGuess, { update { it.copy(catchupGuess = !it.catchupGuess) } }, tag = "setting_catchup_guess")
         Heading(t("Films and series"))
+        var pickLists by remember { mutableStateOf(false) }
+        val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
+        val picked = playlists.filter { it.enabled && it.id.toString() in settings.library.playlists }
+        ValueRow(
+            t("Playlists for films and series"),
+            when {
+                settings.library.allPlaylists -> t("All playlists")
+                picked.size > 1 -> tf("%s playlists", picked.size)
+                else -> picked.firstOrNull()?.name ?: t("The playlist in use")
+            },
+            "setting_library_playlists",
+            caption = t("Films and series from one, several or all of your playlists, and sources to choose from."),
+        ) { pickLists = true }
+        if (pickLists) app.dayiplayer.ui.library.LibraryPlaylistDialog(settings) { pickLists = false }
+        ToggleRow(t("Merge copies of a film or series"), settings.library.mergeCopies, { update { it.copy(library = it.library.copy(mergeCopies = !it.library.mergeCopies)) } }, tag = "setting_library_merge", caption = t("The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page."))
         ToggleRow(t("Play the next episode automatically"), settings.autoNextEpisode, { update { it.copy(autoNextEpisode = !it.autoNextEpisode) } }, tag = "setting_auto_next")
         ToggleRow(t("Skip intro times from IntroDB"), settings.playback.introDb, { update { it.copy(playback = it.playback.copy(introDb = !it.playback.introDb)) } }, tag = "setting_intro_db", caption = t("Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first."))
         ToggleRow(t("Speed button for films and episodes"), settings.filmSpeed, { update { it.copy(filmSpeed = !it.filmSpeed) } }, tag = "setting_film_speed", caption = t("Play films and episodes from 0.5× to 2×. Live channels always play at normal speed."))

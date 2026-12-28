@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
+import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
 import app.dayiplayer.ui.player.rememberNetSpeed
@@ -158,6 +159,17 @@ fun VodPlayerScreen(item: VodPlay) {
     // the same composable from one episode to the next.
     var hadInput by remember(item) { mutableStateOf(false) }
     var stillWatching by remember(item) { mutableStateOf<VodPlay?>(null) }
+
+    // The same film or series in other playlists or qualities, to change over to from here.
+    val lists = rememberLibraryLists(settings)
+    val unlocked by graph.player.unlocked.collectAsStateWithLifecycle()
+    val sources by produceState(emptyList<Source>(), item, lists, unlocked) {
+        val (series, id) = titleOf(item) ?: return@produceState
+        value = sourcesOf(graph, lists ?: return@produceState, series, item.playlistId, id).filter {
+            // A locked group asks for the PIN on its page, not here: it isn't offered.
+            unlocked || it.playlistId == item.playlistId && it.id == id || !app.dayiplayer.data.Parental.libraryLocked(settings, it.playlistId, series, it.group)
+        }
+    }
 
     // Phones turn sideways for films; the system bars hide (AppRoot).
     if (LocalFormFactor.current == FormFactor.PHONE) {
@@ -383,6 +395,7 @@ fun VodPlayerScreen(item: VodPlay) {
                     Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (settings.filmSpeed) IconControl(Icons.Outlined.Speed, tf("Speed %s", speedLabel(engine.speed)), { picker = "speed" }, tag = "vod_speed", onHint = { hint = it })
                         // Any episode of the series, without leaving the player.
+                        if (sources.size > 1) IconControl(Icons.Outlined.Layers, t("Sources"), { picker = "sources" }, tag = "vod_sources", onHint = { hint = it })
                         if (item.seriesId != null) IconControl(Icons.Outlined.VideoLibrary, t("Episodes"), { picker = "episodes" }, tag = "vod_episodes", onHint = { hint = it })
                         if (item.seriesId != null) {
                             IconControl(Icons.Outlined.Flag, t("Intro ends here"), {
@@ -442,6 +455,25 @@ fun VodPlayerScreen(item: VodPlay) {
                     withTimeoutOrNull(15_000) { while (engine.textTracks().none { it.label.contains(ONLINE_LABEL) }) delay(300) }
                     engine.textTracks().firstOrNull { it.label.contains(ONLINE_LABEL) && !it.selected }?.let(engine::selectText)
                 }
+            }
+            "sources" -> {
+                val now = titleOf(item)
+                ChoiceDialog(
+                    t("Sources"),
+                    sources.map { source ->
+                        val current = source.playlistId == item.playlistId && source.id == now?.second
+                        Choice(source.name, current, source.playlist) {
+                            picker = null
+                            if (!current) graph.appScope.launch(kotlinx.coroutines.Dispatchers.Main) {
+                                val at = engine.seekInfo()?.positionMs ?: item.startAtMs
+                                val other = runCatching { playFrom(graph, item, source, at) }.getOrNull()
+                                if (other == null) android.widget.Toast.makeText(context, t("This source can't be played."), android.widget.Toast.LENGTH_LONG).show()
+                                else if (nav.current == Screen.VodPlayer(item)) { nav.back(); nav.push(Screen.VodPlayer(other)) }
+                            }
+                        }
+                    },
+                    tag = "vod_sources_picker", onDismiss = { picker = null },
+                )
             }
             "episodes" -> {
                 val all by androidx.compose.runtime.produceState<List<VodPlay>?>(null, item) { value = runCatching { graph.library.episodesOf(item) }.getOrDefault(emptyList()) }

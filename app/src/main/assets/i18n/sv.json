@@ -1620,5 +1620,13 @@
 "Missing channel logos": "Saknade kanallogotyper",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Fler kanallogotyper bör nu visas, och 24/7-kanaler utan logotyp kan visa en affisch.",
 "Updates on Android 7.0": "Uppdateringar på Android 7.0",
-"Checking for updates works again on older devices.": "Sökningen efter uppdateringar fungerar igen på äldre enheter."
+"Checking for updates works again on older devices.": "Sökningen efter uppdateringar fungerar igen på äldre enheter.",
+"%s playlists": "%s spellistor",
+"Playlists for films and series": "Spellistor för filmer och serier",
+"Tick one or several. Sources are looked for in these.": "Bocka för en eller flera. Källor söks i dem.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Filmer och serier från en, flera eller alla dina spellistor, med val av källa.",
+"Merge copies of a film or series": "Slå ihop kopior av en film eller serie",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Samma titel i 4K och HD, eller i två spellistor, visas en gång. Välj källa på dess sida.",
+"Sources (%s)": "Källor (%s)",
+"This source can't be played.": "Den här källan kan inte spelas."
 }

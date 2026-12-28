@@ -1631,5 +1631,13 @@
 "Missing channel logos": "Пропавшие логотипы каналов",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Теперь должно загружаться больше логотипов, а каналы 24/7 без логотипа могут показывать постер.",
 "Updates on Android 7.0": "Обновления на Android 7.0",
-"Checking for updates works again on older devices.": "Проверка обновлений снова работает на старых устройствах."
+"Checking for updates works again on older devices.": "Проверка обновлений снова работает на старых устройствах.",
+"%s playlists": "Плейлистов: %s",
+"Playlists for films and series": "Плейлисты для фильмов и сериалов",
+"Tick one or several. Sources are looked for in these.": "Отметьте один или несколько. Источники ищутся в них.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Фильмы и сериалы из одного, нескольких или всех ваших плейлистов с выбором источника.",
+"Merge copies of a film or series": "Объединять копии фильма или сериала",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Одно и то же название в 4K и HD или в двух плейлистах показывается один раз. Источник выбирается на его странице.",
+"Sources (%s)": "Источники (%s)",
+"This source can't be played.": "Этот источник не воспроизводится."
 }

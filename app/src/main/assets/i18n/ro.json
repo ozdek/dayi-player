@@ -1618,5 +1618,13 @@
 "Missing channel logos": "Sigle de canale lipsă",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Acum ar trebui să se încarce mai multe sigle, iar canalele 24/7 fără siglă pot afișa un poster.",
 "Updates on Android 7.0": "Actualizări pe Android 7.0",
-"Checking for updates works again on older devices.": "Căutarea actualizărilor funcționează din nou pe dispozitivele mai vechi."
+"Checking for updates works again on older devices.": "Căutarea actualizărilor funcționează din nou pe dispozitivele mai vechi.",
+"%s playlists": "%s liste",
+"Playlists for films and series": "Liste pentru filme și seriale",
+"Tick one or several. Sources are looked for in these.": "Bifați una sau mai multe. În ele se caută sursele.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Filme și seriale din una, mai multe sau toate listele, cu alegerea sursei.",
+"Merge copies of a film or series": "Unește copiile unui film sau serial",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Același titlu în 4K și HD sau în două liste apare o singură dată. Alegeți sursa pe pagina lui.",
+"Sources (%s)": "Surse (%s)",
+"This source can't be played.": "Această sursă nu poate fi redată."
 }

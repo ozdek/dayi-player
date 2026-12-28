@@ -1624,5 +1624,13 @@
 "Missing channel logos": "Ontbrekende zenderlogo’s",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Er zouden nu meer zenderlogo’s moeten laden, en 24/7-zenders zonder logo kunnen een poster tonen.",
 "Updates on Android 7.0": "Updates op Android 7.0",
-"Checking for updates works again on older devices.": "Zoeken naar updates werkt weer op oudere apparaten."
+"Checking for updates works again on older devices.": "Zoeken naar updates werkt weer op oudere apparaten.",
+"%s playlists": "%s afspeellijsten",
+"Playlists for films and series": "Afspeellijsten voor films en series",
+"Tick one or several. Sources are looked for in these.": "Vink er een of meer aan. Daarin wordt naar bronnen gezocht.",
+"Films and series from one, several or all of your playlists, and sources to choose from.": "Films en series uit één, meerdere of al je afspeellijsten, met keuze van bron.",
+"Merge copies of a film or series": "Kopieën van een film of serie samenvoegen",
+"The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Dezelfde titel in 4K en HD, of in twee lijsten, staat er één keer. Kies de bron op de pagina ervan.",
+"Sources (%s)": "Bronnen (%s)",
+"This source can't be played.": "Deze bron kan niet worden afgespeeld."
 }
