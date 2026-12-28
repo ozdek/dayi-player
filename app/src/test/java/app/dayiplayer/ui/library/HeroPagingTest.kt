@@ -73,7 +73,8 @@ class HeroPagingTest {
         runBlocking(Dispatchers.IO) {
             val pid = graph.db.playlists().insert(PlaylistEntity(name = "Example", type = PlaylistType.XTREAM, xtreamServer = "http://example.invalid", xtreamUser = "u", xtreamPass = "p", lastSyncAt = System.currentTimeMillis()))
             graph.db.vod().upsertMoviesBlocking(List(3) { i -> MovieEntity(pid, i.toLong(), "Film $i", "Action", null, null, "mp4", 100_000L - i, i, 1) })
-            graph.settings.update { it.copy(activePlaylistId = pid) }
+            // Without animations the banner does not turn by itself: its 8 s could pass between two presses on a slow machine.
+            graph.settings.update { it.copy(activePlaylistId = pid, animations = false) }
         }
         val s = runBlocking { graph.settings.settings.first() }
         rule.setContent {
