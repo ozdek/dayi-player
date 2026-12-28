@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.LiveTv
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.Search
@@ -105,7 +106,11 @@ fun FollowCustomGroup(category: Category, customGroups: List<CustomGroupEntity>,
 enum class SideNav { GRID, GROUPS, RAIL }
 
 sealed interface GroupEntry {
-    data class Pick(val category: Category, val label: String, val count: Int?) : GroupEntry
+    data class Pick(val category: Category, val label: String, val count: Int?, val locked: Boolean = false) : GroupEntry
+    /** A playlist's title above its groups when several are listed together ([combinedEntries]); OK folds them. */
+    data class ListHeader(val playlist: PlaylistEntity, val index: Int, val groups: Int, val locked: Boolean, val open: Boolean = true) : GroupEntry
+    /** "Search groups", at the top of the guide's combined list. */
+    data class Find(val query: String) : GroupEntry
     /** Another playlist: OK switches to it. */
     data class SwitchPlaylist(val playlist: PlaylistEntity) : GroupEntry
     /** A section's title in [groupTree]: "All playlists" (null), or the playlist in use, which OK closes and opens again. */
@@ -139,9 +144,64 @@ fun groupEntries(
     playlists.filter { it.id != activeId && it.enabled }.forEach { add(GroupEntry.SwitchPlaylist(it)) }
 }
 
+/**
+ * The groups of several playlists in one list: your own lists first (as in [flat], the entries of the playlist in use),
+ * then each playlist's title and groups, then any playlist left out to switch to. Same-named groups stay apart.
+ */
+fun combinedEntries(flat: List<GroupEntry>, lists: List<LiveList>, activeId: Long?, lockedGroups: Set<String> = emptySet()): List<GroupEntry> = buildList {
+    addAll(flat.filter { it is GroupEntry.Pick && it.category !is Category.Group })
+    lists.forEachIndexed { index, list ->
+        val id = list.playlist.id
+        val named = list.groups.filter { it.name != null }
+        add(GroupEntry.ListHeader(list.playlist, list.place ?: index, named.size, list.locked))
+        if (!list.locked) named.forEach { g ->
+            val name = g.name!!
+            add(GroupEntry.Pick(Category.Group(name, id.takeIf { it != activeId }), g.shownName ?: name, g.count, locked = app.dayiplayer.data.Parental.groupKey(id, name) in lockedGroups))
+        }
+    }
+    addAll(flat.filter { e -> e is GroupEntry.SwitchPlaylist && lists.none { it.playlist.id == e.playlist.id } })
+}
+
+/**
+ * [entries] as listed: a closed (or locked) playlist's groups are left out. With a [query], only the matching groups and
+ * lists, each under its playlist's title, closed or not.
+ */
+fun shownEntries(entries: List<GroupEntry>, closed: Set<String>, query: String = ""): List<GroupEntry> {
+    if (entries.none { it is GroupEntry.ListHeader }) return entries
+    val out = ArrayList<GroupEntry>(entries.size)
+    var header: GroupEntry.ListHeader? = null
+    var headerListed = false
+    for (e in entries) {
+        if (e is GroupEntry.ListHeader) {
+            header = e.copy(open = query.isNotBlank() || (!e.locked && e.playlist.id.toString() !in closed))
+            headerListed = false
+            if (query.isBlank()) out.add(header)
+            continue
+        }
+        val own = e is GroupEntry.Pick && e.category is Category.Group
+        if (!own) header = null
+        when {
+            query.isNotBlank() -> if (e is GroupEntry.Pick && app.dayiplayer.data.SearchText.contains(e.label, query)) {
+                if (header != null && !headerListed) { out.add(header); headerListed = true }
+                out.add(e)
+            }
+            header?.open != false -> out.add(e)
+        }
+    }
+    return out
+}
+
+/** A playlist title's key in [app.dayiplayer.data.LivePrefs.closed], turned over. */
+fun toggledList(closed: Set<String>, playlistId: Long): Set<String> =
+    playlistId.toString().let { if (it in closed) closed - it else closed + it }
+
 /** The lists that gather every enabled playlist, and the viewer's own groups, which can: at the top of [groupTree] under "All playlists". */
 internal fun isAllPlaylists(c: Category) =
     c == Category.AllFavorites || c == Category.AllRecent || c == Category.AllChannels || c is Category.Custom
+
+/** The playlist tags the channel rows of [category] carry: only where the list can mix several playlists' channels. */
+internal fun rowTags(category: Category, playlists: List<PlaylistEntity>): Map<Long, app.dayiplayer.ui.components.ListTag> =
+    if (isAllPlaylists(category)) app.dayiplayer.ui.components.listTags(playlists) else emptyMap()
 
 /**
  * Several playlists (Reddit, LAUNCHdano; owner 11 Dec): "All playlists" with their favourites and recents, then each
@@ -213,12 +273,26 @@ fun GroupsColumn(
     active: Boolean = true,
     /** Hold OK on a group (GitHub #14: its rename / hide / lock menu). */
     onHold: (Category) -> Unit = {},
+    /** Several playlists: the button above the groups, to choose whose are listed. */
+    listsLabel: String? = null,
+    onLists: () -> Unit = {},
+    /** Playlists listed together ([combinedEntries]): the closed ones, folding one, and unlocking a locked one. */
+    closed: Set<String> = emptySet(),
+    onToggleList: (PlaylistEntity) -> Unit = {},
+    onUnlockList: (PlaylistEntity) -> Unit = {},
+    query: String = "",
+    onFind: () -> Unit = {},
 ) {
     val counts = app.dayiplayer.ui.player.groupCountsShown()
     // Playlists as sections ([groupTree]): OK on the open one closes it, and opens it again.
     val tree = entries.any { it is GroupEntry.Header }
     var open by remember { androidx.compose.runtime.mutableStateOf(true) }
-    val shown = if (open) entries else closeSection(entries)
+    val combined = entries.any { it is GroupEntry.ListHeader }
+    val shown = when {
+        combined -> listOf(GroupEntry.Find(query)) + shownEntries(entries, closed, query)
+        open -> entries
+        else -> closeSection(entries)
+    }
     val first = remember { FocusRequester() }
     // Focus starts on the group the column opened on; moving through the groups then shows each one's
     // channels (onBrowse) without pulling the focus back here.
@@ -226,13 +300,19 @@ fun GroupsColumn(
     // Counted on the whole list, so closing and opening the section doesn't move the focus.
     val openedIndex = entries.indexOfFirst { it is GroupEntry.Pick && it.category == openedOn }.coerceAtLeast(0)
     // A closed section's group isn't listed: its header stands in.
+    val selectedList = (selected as? Category.Group)?.let { g -> g.playlistId }
     val selectedIndex = shown.indexOfFirst { it is GroupEntry.Pick && it.category == selected }.takeIf { it >= 0 }
-        ?: shown.indexOfFirst { it is GroupEntry.Header && it.playlist != null }.coerceAtLeast(0)
-    val listState = rememberLazyListState(initialFirstVisibleItemIndex = (openedIndex - 4).coerceAtLeast(0))
+        ?: shown.indexOfFirst { if (combined) it is GroupEntry.ListHeader && (selectedList == null || it.playlist.id == selectedList) else it is GroupEntry.Header && it.playlist != null }.coerceAtLeast(0)
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = ((if (combined) selectedIndex else openedIndex) - 4).coerceAtLeast(0))
     // Keyed on the index: the groups often arrive after the column opens, which moves the current group.
     // Not keyed on the selection (it trails the focus while browsing, and would pull the focus back).
     // Coming back from the side menu, the focus returns to the group being shown, not the first one.
-    LaunchedEffect(openedIndex, active) { if (active) focusSoon(first) }
+    LaunchedEffect(openedIndex, active) {
+        if (!active) return@LaunchedEffect
+        // Folding and searching move the rows: bring the current one into view before asking for it.
+        if (combined && listState.layoutInfo.visibleItemsInfo.let { seen -> seen.isNotEmpty() && seen.none { it.index == selectedIndex } }) listState.scrollToItem((selectedIndex - 4).coerceAtLeast(0))
+        focusSoon(first)
+    }
     // Reddit (pawdog): a long Left jumps to the top of the list; a short Left still opens the side menu.
     val topAt = shown.indexOfFirst { !(it is GroupEntry.Header && it.playlist == null) }
     val topFocus = remember { FocusRequester() }
@@ -269,7 +349,8 @@ fun GroupsColumn(
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         // Heading: the playlist these groups belong to (the sections name their own), and what kind it is.
-        playlistName?.takeIf { !tree }?.let {
+        if (listsLabel != null) ListsChip(listsLabel, playlistKind.takeIf { !combined }, "guide_lists_chip", onClick = { browse.flush(); onLists() })
+        else playlistName?.takeIf { !tree }?.let {
             Row(Modifier.padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(38.dp).background(Tokens.BrandGradient, CircleShape), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.PlaylistPlay, contentDescription = null, tint = Tokens.Text, modifier = Modifier.size(20.dp))
@@ -295,10 +376,13 @@ fun GroupsColumn(
                     is GroupEntry.Pick -> e.label to (e.category == selected)
                     is GroupEntry.SwitchPlaylist -> (if (tree) e.playlist.name else tf("Playlist: %s", e.playlist.name)) to false
                     is GroupEntry.Header -> e.playlist!!.name to false
+                    is GroupEntry.ListHeader -> e.playlist.name to false
+                    is GroupEntry.Find -> e.query.ifBlank { t("Search groups") } to false
                 }
                 val icon = when (e) {
-                    is GroupEntry.SwitchPlaylist, is GroupEntry.Header -> Icons.Rounded.PlaylistPlay
+                    is GroupEntry.SwitchPlaylist, is GroupEntry.Header, is GroupEntry.ListHeader -> Icons.Rounded.PlaylistPlay
                     is GroupEntry.Pick -> groupIcon(e.category)
+                    is GroupEntry.Find -> Icons.Rounded.Search
                 }
                 val count = (e as? GroupEntry.Pick)?.count?.takeIf { counts }
                 // A thin line between your lists (Favorites, All channels, Recent…) and the provider's groups.
@@ -312,6 +396,8 @@ fun GroupsColumn(
                             is GroupEntry.Pick -> onPick(e.category)
                             is GroupEntry.SwitchPlaylist -> onSwitch(e.playlist)
                             is GroupEntry.Header -> open = !open
+                            is GroupEntry.ListHeader -> if (e.locked) onUnlockList(e.playlist) else onToggleList(e.playlist)
+                            is GroupEntry.Find -> onFind()
                         }
                     },
                     onLongClick = (e as? GroupEntry.Pick)?.let { p -> { onHold(p.category) } },
@@ -323,7 +409,7 @@ fun GroupsColumn(
                         .onFocusChanged {
                             if (it.isFocused) {
                                 // A diary line per step: where the focus is when a report says the other playlist can't be reached.
-                                app.dayiplayer.data.EventLog.note("Guide", "groups focus ${i + 1}/${shown.size} " + when (e) { is GroupEntry.Pick -> "group"; is GroupEntry.SwitchPlaylist -> "playlist"; is GroupEntry.Header -> "header" })
+                                app.dayiplayer.data.EventLog.note("Guide", "groups focus ${i + 1}/${shown.size} " + when (e) { is GroupEntry.Pick -> "group"; is GroupEntry.SwitchPlaylist -> "playlist"; is GroupEntry.Header, is GroupEntry.ListHeader -> "header"; is GroupEntry.Find -> "search" })
                                 if (e is GroupEntry.Pick) browse.focus(e.category)
                             }
                         }
@@ -332,13 +418,16 @@ fun GroupsColumn(
                                 is GroupEntry.Pick -> e.label
                                 is GroupEntry.SwitchPlaylist -> "playlist_${e.playlist.id}"
                                 is GroupEntry.Header -> "header_${e.playlist?.id}"
+                                is GroupEntry.ListHeader -> "list_${e.playlist.id}"
+                                is GroupEntry.Find -> "search"
                             },
                         ),
                     container = groupRowColor(isSelected),
                     shape = Tokens.PillShape,
                     scale = 1.02f,
                 ) {
-                    GroupRowContent(icon, label, isSelected, count, if (tree && e !is GroupEntry.Pick) e is GroupEntry.Header && open else null)
+                    if (e is GroupEntry.ListHeader) ListHeaderContent(e)
+                    else GroupRowContent(icon, label, isSelected, count, if (tree && e !is GroupEntry.Pick) e is GroupEntry.Header && open else null, locked = (e as? GroupEntry.Pick)?.locked == true)
                 }
             }
         }
@@ -363,7 +452,7 @@ internal fun groupRowColor(selected: Boolean): Color = if (selected) Tokens.Cyan
  * screen), the name, an arrow for a playlist section ([expand]: open or closed; null: none), and the channel count.
  */
 @Composable
-internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean, count: Int?, expand: Boolean? = null) {
+internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean, count: Int?, expand: Boolean? = null, locked: Boolean = false) {
     Row(
         Modifier.fillMaxWidth().padding(start = 6.dp, end = 12.dp, top = 5.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -380,6 +469,7 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
             label, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineGroups, scroll = app.dayiplayer.ui.components.LocalSurfaceFocused.current.value, modifier = Modifier.weight(1f),
             style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
         )
+        if (locked) Icon(Icons.Rounded.Lock, contentDescription = null, tint = Tokens.TextSecondary, modifier = Modifier.size(16.dp))
         if (expand != null) Icon(if (expand) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, contentDescription = null, tint = Tokens.TextSecondary, modifier = Modifier.size(20.dp))
         // Channel count as a quiet badge on the right.
         count?.let {

@@ -325,6 +325,17 @@ data class MenuSections(
     val followedSeries: String? = null,
     /** The town of the home page's weather ("latitude,longitude,name"); null: no weather. */
     val weatherPlace: String? = null,
+    val live: LivePrefs = LivePrefs(),
+)
+
+/** Whose groups Live TV lists together; inside [MenuSections] for the same limit. */
+data class LivePrefs(
+    /** Every enabled playlist's groups, each under its playlist. */
+    val allPlaylists: Boolean = false,
+    /** Or these playlists' (ids) beside the one in use; none = the one in use only. */
+    val playlists: Set<String> = emptySet(),
+    /** Playlists (ids) whose groups are folded away under their name. */
+    val closed: Set<String> = emptySet(),
 )
 
 /** When a newer version was last looked for, and the one the viewer said "Later" to, with the time (asked again after a day). */
@@ -1090,6 +1101,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LIST_BUTTONS] = next.menu.listButtons
             p[FULLSCREEN_UPRIGHT] = next.menu.fullscreenUpright
             p.setOrRemove(FOLLOWED_SERIES, next.menu.followedSeries)
+            p[LIVE_ALL] = next.menu.live.allPlaylists
+            p[LIVE_LISTS] = next.menu.live.playlists
+            p[LIVE_CLOSED] = next.menu.live.closed
             p.setOrRemove(WEATHER_PLACE, next.menu.weatherPlace)
             p[SHOW_HOME] = next.showHome
             p[LIBRARY_TOGETHER] = next.library.together
@@ -1365,7 +1379,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
         watchSync = WatchSync(p[TRAKT_CLIENT_ID], p[TRAKT_ACCOUNT], p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
-        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES], p[WEATHER_PLACE]),
+        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES], p[WEATHER_PLACE],
+            LivePrefs(p[LIVE_ALL] ?: false, p[LIVE_LISTS] ?: emptySet(), p[LIVE_CLOSED] ?: emptySet())),
         showHome = p[SHOW_HOME] ?: true,
         library = LibraryPrefs(
             together = p[LIBRARY_TOGETHER] ?: false,
@@ -1663,6 +1678,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIBRARY_TOGETHER = booleanPreferencesKey("library_together")
         private val LIBRARY_ALL = booleanPreferencesKey("library_all_playlists")
         private val LIBRARY_LISTS = stringSetPreferencesKey("library_playlists")
+        private val LIVE_ALL = booleanPreferencesKey("live_playlists_all")
+        private val LIVE_LISTS = stringSetPreferencesKey("live_playlists")
+        private val LIVE_CLOSED = stringSetPreferencesKey("live_closed")
         private val LIBRARY_MERGE = booleanPreferencesKey("library_merge_copies")
         private val FILM_GENRES = booleanPreferencesKey("film_genres")
         private val ASSISTANT_SHOWN = booleanPreferencesKey("assistant_shown")

@@ -130,7 +130,17 @@ private fun GuideScreenBody() {
     LaunchedEffect(side) { if (side == SideNav.GRID) railStart = RailItem.TV }
     val playlists by vm.playlists.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
+    val tags = remember(category, playlists) { rowTags(category, playlists) }
     val showCatchup = rememberShowCatchup(playlist?.id, settings.showCatchupGroup)
+    val lists = rememberLiveLists(settings, playlists, playlist?.id)
+    // A group of a playlist that is no longer listed: back to All channels.
+    LaunchedEffect(settings.menu.live, playlists, playlist?.id) {
+        val of = (category as? app.dayiplayer.data.Category.Group)?.playlistId ?: return@LaunchedEffect
+        if (playlists.isNotEmpty() && of != playlist?.id && of !in app.dayiplayer.data.liveListIds(graph.settings.latest.menu.live, playlists, playlist?.id)) vm.selectCategory(app.dayiplayer.data.Category.All)
+    }
+    // With several playlists listed, a group's title says which one it is of.
+    val listName = (category as? app.dayiplayer.data.Category.Group)?.takeIf { lists.isNotEmpty() }
+        ?.let { g -> playlists.firstOrNull { it.id == (g.playlistId ?: playlist?.id) }?.name }?.let { "  ·  $it" }.orEmpty()
     val archiveDays by remember(playlist?.id) { playlist?.id?.let { graph.db.channels().archiveDays(it) } ?: kotlinx.coroutines.flow.flowOf(0) }
         .collectAsStateWithLifecycle(0)
     LaunchedEffect(settings.epgPastDays, archiveDays) { state.pastDays = maxOf(settings.epgPastDays, archiveDays) }
@@ -154,6 +164,10 @@ private fun GuideScreenBody() {
     var sheet by remember { mutableStateOf<SheetTarget?>(null) }
     // GitHub #70: the side menu's playlist entry opens the playlists to choose from.
     var pickingPlaylist by remember { mutableStateOf(false) }
+    // Which playlists' groups the groups column lists, and its search when it lists several.
+    var pickingLists by remember { mutableStateOf(false) }
+    var findingGroup by remember { mutableStateOf(false) }
+    var groupQuery by remember { mutableStateOf("") }
     // OK on a show still to come: a small card to be reminded, record it, or watch the channel now.
     var upcoming by remember { mutableStateOf<Pair<app.dayiplayer.data.db.ChannelEntity, app.dayiplayer.data.db.ProgrammeEntity>?>(null) }
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
@@ -462,6 +476,9 @@ private fun GuideScreenBody() {
             upcoming != null -> upcoming = null
             sheet != null -> sheet = null
             pickingPlaylist -> pickingPlaylist = false
+            findingGroup -> findingGroup = false
+            pickingLists -> pickingLists = false
+            side == SideNav.GROUPS && groupQuery.isNotBlank() -> groupQuery = ""
             details != null -> details = null
             // The side menu is the home screen: Back there is the only place that asks to exit (a second Back leaves).
             side == SideNav.RAIL -> if (!settings.confirmExit || System.currentTimeMillis() - lastBackAt < 2_000) activity?.finish() else { lastBackAt = System.currentTimeMillis(); toast = t("Press Back again to exit") }
@@ -526,9 +543,15 @@ private fun GuideScreenBody() {
                     focusFirst = railStart,
                 )
             }
-            val entries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels, settings.playlistSections) {
+            val entries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels, settings.playlistSections, lists, settings.pinHash, settings.lockedGroups) {
                 groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
-                    .let { if (settings.playlistSections) groupTree(it, playlists, playlist?.id) else it }
+                    .let {
+                        when {
+                            lists.isNotEmpty() -> combinedEntries(it, lists, playlist?.id, if (settings.pinHash != null) settings.lockedGroups else emptySet())
+                            settings.playlistSections -> groupTree(it, playlists, playlist?.id)
+                            else -> it
+                        }
+                    }
             }
             // Switching playlists keeps this column open: it starts over once the new one is loaded, with the focus on its group.
             androidx.compose.runtime.key(playlist?.id, ready) {
@@ -545,6 +568,7 @@ private fun GuideScreenBody() {
                     selected = category,
                     onPick = { picked ->
                         browsing = null
+                        groupQuery = ""
                         side = SideNav.GRID
                         if (picked != category) {
                             vm.selectCategory(picked)
@@ -558,8 +582,15 @@ private fun GuideScreenBody() {
                     onRight = { commitBrowse(); side = SideNav.GRID },
                     // Not while a playlist is loading, and not a group of the playlist just left.
                     onBrowse = { c -> if (ready && entries.any { it is GroupEntry.Pick && it.category == c }) browsing = c },
-                    onHold = { c -> playlist?.id?.let { sheet = SheetTarget(it, null, c) } },
-                    active = side == SideNav.GROUPS,
+                    onHold = { c -> playlist?.id?.let { sheet = SheetTarget((c as? app.dayiplayer.data.Category.Group)?.playlistId ?: it, null, c) } },
+                    active = side == SideNav.GROUPS && !pickingLists && !findingGroup,
+                    listsLabel = if (playlists.count { it.enabled } > 1 && !settings.favoritesOnly) liveChipLabel(lists, settings, playlist?.name) else null,
+                    onLists = { pickingLists = true },
+                    closed = settings.menu.live.closed,
+                    onToggleList = { p -> scope.launch { graph.settings.update { it.copy(menu = it.menu.copy(live = it.menu.live.copy(closed = toggledList(it.menu.live.closed, p.id)))) } } },
+                    onUnlockList = { p -> graph.player.needsPlaylistPin(p.id) {} },
+                    query = groupQuery,
+                    onFind = { findingGroup = true },
                 )
             }
         }
@@ -579,7 +610,7 @@ private fun GuideScreenBody() {
         val textPage = app.dayiplayer.ui.theme.ThemeState.palette.textPage
         // Not over the video: the panes show the page's picture, not what plays under them.
         val panes = app.dayiplayer.ui.theme.ThemeState.palette.panes && !settings.guideOverlay
-        if (textPage) TextPageTop(if (listView) t("This channel") else t("TV guide"), categoryLabel(category))
+        if (textPage) TextPageTop(if (listView) t("This channel") else t("TV guide"), categoryLabel(category) + listName)
         // A text page's title and keys take room too: a lower preview keeps the rows.
         val top = if (settings.guideSmallPreview) 0.25f else if (textPage) 0.33f else 0.4f
         Row(Modifier.fillMaxWidth().weight(top).padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, top = if (textPage) 10.dp else 24.dp, bottom = if (textPage) 8.dp else 12.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
@@ -637,7 +668,7 @@ private fun GuideScreenBody() {
                     }
                     return@Column
                 }
-                GuideHeader(viewStart, state.windowMs, state.slotMs, stripWidth, dayLabel(viewStart, now) + if (textPage) "" else "  ·  " + categoryLabel(category), nowMs = now, scrollLabel = side == SideNav.GRID)
+                GuideHeader(viewStart, state.windowMs, state.slotMs, stripWidth, dayLabel(viewStart, now) + if (textPage) "" else "  ·  " + categoryLabel(category) + listName, nowMs = now, scrollLabel = side == SideNav.GRID)
                 // Touch screens (a tablet held sideways) and pointers (an air mouse on a TV box, TOX3 report #70; TVs once
                 // ignored them): drag sideways through time, up and down through channels; a click picks, a second plays.
                 val stripPx = with(androidx.compose.ui.platform.LocalDensity.current) { stripWidth.toPx() }
@@ -689,6 +720,7 @@ private fun GuideScreenBody() {
                             ) {
                             GuideRow(
                                 channel = channel,
+                                listTag = channel?.let { tags[it.playlistId] },
                                 programmes = rowList,
                                 emptyBlocks = empty,
                                 viewStartMs = viewStart,
@@ -725,6 +757,11 @@ private fun GuideScreenBody() {
             if (!okOn(ch, FocusBlock(p.startMs, p.stopMs, p))) { state.backToNow(System.currentTimeMillis(), rowProgrammes(state.row)); tick++ }
         }
     }
+    if (pickingLists) LivePlaylistDialog(settings) { pickingLists = false }
+    if (findingGroup) app.dayiplayer.ui.organise.TextInputDialog(
+        t("Search groups"), t("Search"), groupQuery, { groupQuery = it.trim(); findingGroup = false }, { findingGroup = false },
+        tag = "group_search", keyboardType = androidx.compose.ui.text.input.KeyboardType.Text, clearable = true,
+    )
     if (pickingPlaylist) {
         app.dayiplayer.ui.player.ChoiceDialog(
             t("Playlists"),

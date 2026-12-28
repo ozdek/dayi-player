@@ -50,7 +50,8 @@ sealed interface Category {
     /** Every channel with an archive (an imd-tv idea, 0.7.4). */
     data object CatchUp : Category
     data object Recent : Category
-    data class Group(val name: String) : Category
+    /** A provider's group. [playlistId]: another playlist's, shown beside the one in use (null: the one in use). */
+    data class Group(val name: String, val playlistId: Long? = null) : Category
     /** A group the viewer made. */
     data class Custom(val id: Long, val name: String) : Category
 
@@ -66,7 +67,7 @@ sealed interface Category {
             AllRecent -> "${TAG}allrecent"
             CatchUp -> "${TAG}catchup"
             Recent -> "${TAG}recent"
-            is Group -> c.name
+            is Group -> if (c.playlistId == null) c.name else "${TAG}group:${c.playlistId}:${c.name}"
             is Custom -> "${TAG}custom:${c.id}:${c.name}"
         }
 
@@ -78,6 +79,9 @@ sealed interface Category {
             saved == "${TAG}allrecent" -> AllRecent
             saved == "${TAG}catchup" -> CatchUp
             saved == "${TAG}recent" -> Recent
+            saved.startsWith("${TAG}group:") -> saved.removePrefix("${TAG}group:").let { rest ->
+                rest.substringBefore(':').toLongOrNull()?.let { Group(rest.substringAfter(':'), it) } ?: All
+            }
             saved.startsWith("${TAG}custom:") -> saved.removePrefix("${TAG}custom:").let { rest ->
                 rest.substringBefore(':').toLongOrNull()?.let { Custom(it, rest.substringAfter(':')) } ?: All
             }
@@ -175,8 +179,16 @@ class ChannelRepository(
         }
 
     /** The group saved last; Catch-up only while a channel has an archive (an empty Catch-up kept the remote stuck, Reddit). */
-    suspend fun restoreGroup(playlistId: Long, saved: String?): Category =
-        Category.restore(saved).let { if (it == Category.CatchUp && !db.channels().hasCatchup(playlistId).first()) Category.All else it }
+    suspend fun restoreGroup(playlistId: Long, saved: String?, shown: Set<Long> = emptySet()): Category {
+        val c = Category.restore(saved)
+        return when {
+            c == Category.CatchUp && !db.channels().hasCatchup(playlistId).first() -> Category.All
+            // Another playlist's group, only while that playlist's groups are on show.
+            c is Category.Group && c.playlistId == playlistId -> Category.Group(c.name)
+            c is Category.Group && c.playlistId != null && c.playlistId !in shown -> Category.All
+            else -> c
+        }
+    }
 
     /**
      * The first group the viewer sees in [playlistId] (the groups' own order), or null when it has none. A playlist switch
@@ -252,7 +264,7 @@ class ChannelRepository(
     suspend fun resetOrder(playlistId: Long, category: Category) {
         when (category) {
             Category.All -> db.channels().clearCustomSort(playlistId, null)
-            is Category.Group -> db.channels().clearCustomSort(playlistId, category.name)
+            is Category.Group -> db.channels().clearCustomSort(category.playlistId ?: playlistId, category.name)
             else -> Unit
         }
     }
@@ -485,6 +497,9 @@ class ChannelRepository(
     suspend fun byKey(playlistId: Long, key: String) = db.channels().byKey(playlistId, key)
     fun observe(playlistId: Long, key: String): Flow<ChannelEntity?> = db.channels().observeByKey(playlistId, key)
     suspend fun byNumber(playlistId: Long, number: Int) = db.channels().byNumber(playlistId, number)
+
+    /** The playlist [category]'s channels are in, seen from [playlistId] (the one in use). */
+    fun playlistOf(category: Category, playlistId: Long): Long = (category as? Category.Group)?.playlistId ?: playlistId
 
     fun favoriteKeys(playlistId: Long): Flow<Set<String>> = db.favorites().observeKeys(playlistId).map { it.toSet() }
     suspend fun toggleFavorite(playlistId: Long, key: String): Boolean = db.favorites().toggle(playlistId, key, clock())

@@ -89,6 +89,7 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
     val category by vm.category.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
     val playlists by vm.playlists.collectAsStateWithLifecycle()
+    val tags = remember(category, playlists) { app.dayiplayer.ui.guide.rowTags(category, playlists) }
     val groups by vm.groups.collectAsStateWithLifecycle()
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
@@ -116,9 +117,11 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
     Column(modifier.pageBackground().testTag("phone_guide")) {
         var pickingPlaylist by remember { mutableStateOf(false) }
         if (pickingPlaylist) PlaylistPicker(playlists, playlist?.id, { vm.switchPlaylist(it.id) }) { pickingPlaylist = false }
+        val lists = app.dayiplayer.ui.guide.rememberLiveLists(settings, playlists, playlist?.id)
         GroupChips(
-            all = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels) {
+            all = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels, lists, settings.pinHash, settings.lockedGroups) {
                 groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
+                    .let { if (lists.isNotEmpty()) app.dayiplayer.ui.guide.combinedEntries(it, lists, playlist?.id, if (settings.pinHash != null) settings.lockedGroups else emptySet()) else it }
             },
             selected = category,
             onPick = { vm.selectCategory(it) },
@@ -127,7 +130,8 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
             // Below the video the Live screen switches playlists above the views; here (the TV guide tab) the chip stays.
             onPlaylists = if (!embedded && playlists.count { it.enabled } > 1) ({ pickingPlaylist = true }) else null,
             playlistsElsewhere = embedded,
-            sections = settings.playlistSections, playlists = playlists, activeId = playlist?.id,
+            sections = settings.playlistSections && lists.isEmpty(), playlists = playlists, activeId = playlist?.id,
+            live = if (playlists.count { it.enabled } > 1 && !settings.favoritesOnly) LiveGroups(app.dayiplayer.ui.guide.liveChipLabel(lists, settings, playlist?.name), settings) else null,
         )
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             // About an hour and a half fits a phone held upright (Settings → TV guide changes it); wider screens show twice that.
@@ -227,6 +231,7 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
                             ) {
                                 GuideRow(
                                     channel = channel,
+                                    listTag = channel?.let { tags[it.playlistId] },
                                     programmes = rowList,
                                     emptyBlocks = empty,
                                     viewStartMs = viewStart,
