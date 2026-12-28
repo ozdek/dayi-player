@@ -687,7 +687,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "ఆఫ్‌లో ఉంటే కార్యక్రమాల పేర్లు మాత్రమే ఉంచబడతాయి: గైడ్ వేగంగా లోడ్ అవుతుంది, తక్కువ స్థలం తీసుకుంటుంది. తదుపరి గైడ్ అప్‌డేట్ నుండి వర్తిస్తుంది.",
 "%d channels have no guide. OK picks one by hand.": "%d ఛానెల్‌లకు గైడ్ లేదు. OK చేతితో ఒకదాన్ని ఎంచుకుంటుంది.",
 "%d channels so far": "ఇప్పటివరకు %d ఛానెల్‌లు",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "ఆఫ్ చేసిన ప్లేలిస్ట్ తన ఛానెల్‌లను ఉంచుకుంటుంది, కానీ అప్‌డేట్ కాదు, మార్చేటప్పుడు చూపబడదు, బ్యాకప్‌గా వాడబడదు.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "ఆఫ్ చేసిన ప్లేలిస్ట్ భద్రంగా ఉంటుంది: ఆన్ చేసే వరకు దాని ఛానెళ్లు, సినిమాలు, సిరీస్‌లు, గైడ్ చూపబడవు, నవీకరించబడవు.",
+"Playlist on": "ప్లేలిస్ట్ ఆన్",
+"Turn it off to hide its channels, movies and series without deleting it.": "తొలగించకుండా దీని ఛానెళ్లు, సినిమాలు, సిరీస్‌లను దాచడానికి ఆఫ్ చేయండి.",
 "Channels without a guide": "గైడ్ లేని ఛానెల్‌లు",
 "Clear guide data": "గైడ్ డేటాను క్లియర్ చేయి",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "గైడ్ డేటాను క్లియర్ చేస్తే అన్ని కార్యక్రమాలు తొలగి గైడ్ మళ్లీ లోడ్ అవుతుంది: గైడ్ పాత లేదా తప్పు కార్యక్రమాలు చూపినప్పుడు ఉపయోగపడుతుంది.",
@@ -1721,5 +1723,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "మీరు టీవీ గైడ్ చిరునామా ఇచ్చినందున M3U గా జోడించబడింది. ప్లేలిస్ట్ సవరించు పేజీలో దీన్ని Xtream గా మార్చవచ్చు.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "M3U గా జోడించబడింది: ప్రొవైడర్ Xtream లాగిన్‌ను అంగీకరించలేదు లేదా సమయానికి స్పందించలేదు. ప్లేలిస్ట్ సవరించు పేజీలో మళ్లీ ప్రయత్నించవచ్చు.",
 "Xtream or M3U": "Xtream లేదా M3U",
-"When you add an M3U link, a notice says which of the two it became.": "M3U లింక్ జోడించినప్పుడు, అది రెండింటిలో ఏదిగా చేరిందో ఒక సందేశం చెబుతుంది."
+"When you add an M3U link, a notice says which of the two it became.": "M3U లింక్ జోడించినప్పుడు, అది రెండింటిలో ఏదిగా చేరిందో ఒక సందేశం చెబుతుంది.",
+"Info bar your way": "మీకు నచ్చినట్లు సమాచార పట్టీ",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "సెట్టింగ్‌లు → సమాచార పట్టీ మరియు గడియారం → సమాచార పట్టీ అమరిక ద్వారా ఎక్కడ ఏమి కనిపించాలో నిర్ణయించండి.",
+"Which playlist?": "ఏ ప్లేలిస్ట్?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "ప్లేలిస్ట్‌లు కలిసిన చోట, చిన్న రంగు గుర్తు ప్రతి ఛానెల్ ప్లేలిస్ట్‌ను చూపుతుంది.",
+"A new menu on the home page": "హోమ్ పేజీలో కొత్త మెనూ",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "టీవీలో మెనూ ఇప్పుడు పైన ఉంది. ఎడమ బటన్ లేదా స్వైప్ పక్క మెనూను తెరుస్తుంది.",
+"Playlists on or off": "ప్లేలిస్ట్ ఆన్ లేదా ఆఫ్",
+"Settings → Playlists can hide a playlist without deleting it.": "సెట్టింగ్‌లు → ప్లేలిస్ట్‌లు ద్వారా తొలగించకుండా ప్లేలిస్ట్‌ను దాచవచ్చు.",
+"Turn the banner yourself": "బ్యానర్‌ను మీరే మార్చండి",
+"Swipe the big banner, or use the arrows of the remote.": "పెద్ద బ్యానర్‌ను స్వైప్ చేయండి, లేదా రిమోట్ బాణాలను వాడండి."
 }

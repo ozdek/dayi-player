@@ -686,7 +686,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Vypnuto uchovává jen názvy pořadů: průvodce se načítá rychleji a zabírá méně místa. Projeví se při další aktualizaci průvodce.",
 "%d channels have no guide. OK picks one by hand.": "%d kanálů nemá průvodce. OK vybere ručně.",
 "%d channels so far": "zatím %d kanálů",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "Vypnutý playlist si ponechá kanály, ale neaktualizuje se, nenabízí se při přepínání a nepoužívá se jako záloha.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Vypnutý playlist zůstává uložený: jeho kanály, filmy, seriály a program se nezobrazují ani neaktualizují, dokud ho nezapnete.",
+"Playlist on": "Playlist zapnutý",
+"Turn it off to hide its channels, movies and series without deleting it.": "Vypnutím skryjete jeho kanály, filmy a seriály, aniž byste ho smazali.",
 "Channels without a guide": "Kanály bez průvodce",
 "Clear guide data": "Vymazat data průvodce",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "Vymazání odstraní všechny pořady a načte průvodce znovu: pomůže, když průvodce ukazuje staré nebo špatné pořady.",
@@ -1721,5 +1723,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Přidáno jako M3U, protože jste zadali adresu TV průvodce. Na Xtream ho můžete převést na stránce Upravit u playlistu.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Přidáno jako M3U: poskytovatel přihlášení Xtream nepřijal nebo neodpověděl včas. Zkusit to znovu můžete na stránce Upravit u playlistu.",
 "Xtream or M3U": "Xtream, nebo M3U",
-"When you add an M3U link, a notice says which of the two it became.": "Když přidáte odkaz M3U, zpráva řekne, jako co z toho byl přidán."
+"When you add an M3U link, a notice says which of the two it became.": "Když přidáte odkaz M3U, zpráva řekne, jako co z toho byl přidán.",
+"Info bar your way": "Informační lišta po svém",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Nastavení → Informační lišta a hodiny → Rozložení informačního panelu určuje, co se kde zobrazí.",
+"Which playlist?": "Který playlist?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Kde se playlisty mísí, krátká barevná značka ukazuje playlist každého kanálu.",
+"A new menu on the home page": "Nové menu na domovské stránce",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Na televizoru je menu nyní nahoře. Šipka vlevo nebo přejetí otevře boční menu.",
+"Playlists on or off": "Zapnutí a vypnutí playlistů",
+"Settings → Playlists can hide a playlist without deleting it.": "Nastavení → Playlisty umí playlist skrýt bez smazání.",
+"Turn the banner yourself": "Listujte bannerem sami",
+"Swipe the big banner, or use the arrows of the remote.": "Přejeďte po velkém banneru nebo použijte šipky ovladače."
 }

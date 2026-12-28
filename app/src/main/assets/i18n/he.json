@@ -687,7 +687,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "כשכבוי נשמרים רק שמות התוכניות: המדריך נטען מהר יותר ותופס פחות מקום. ייכנס לתוקף בעדכון המדריך הבא.",
 "%d channels have no guide. OK picks one by hand.": "ל-%d ערוצים אין מדריך. OK בוחר אחד ידנית.",
 "%d channels so far": "%d ערוצים עד כה",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "רשימת השמעה כבויה שומרת על הערוצים שלה, אבל לא מתעדכנת, לא מוצעת במעבר ולא משמשת כגיבוי.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "רשימה כבויה נשארת שמורה: הערוצים, הסרטים, הסדרות ומדריך השידורים שלה לא מוצגים ולא מתעדכנים עד שתפעילו אותה.",
+"Playlist on": "רשימת ההשמעה פעילה",
+"Turn it off to hide its channels, movies and series without deleting it.": "כבו אותה כדי להסתיר את הערוצים, הסרטים והסדרות שלה בלי למחוק אותה.",
 "Channels without a guide": "ערוצים ללא מדריך",
 "Clear guide data": "ניקוי נתוני המדריך",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "ניקוי נתוני המדריך מוחק את כל התוכניות וטוען את המדריך מחדש: עוזר כשהמדריך מציג תוכניות ישנות או שגויות.",
@@ -1722,5 +1724,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "נוספה כ-M3U כי הזנת כתובת של מדריך שידורים. אפשר להמיר אותה ל-Xtream בדף העריכה של הרשימה.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "נוספה כ-M3U: הספק לא קיבל התחברות Xtream או לא ענה בזמן. אפשר לנסות שוב בדף העריכה של הרשימה.",
 "Xtream or M3U": "Xtream או M3U",
-"When you add an M3U link, a notice says which of the two it became.": "כשמוסיפים קישור M3U, הודעה אומרת כמה מהשניים הוא נוסף."
+"When you add an M3U link, a notice says which of the two it became.": "כשמוסיפים קישור M3U, הודעה אומרת כמה מהשניים הוא נוסף.",
+"Info bar your way": "סרגל המידע בדרך שלך",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "הגדרות ← סרגל מידע ושעון ← פריסת סרגל המידע קובע מה מוצג ואיפה.",
+"Which playlist?": "איזו רשימה?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "כשרשימות מעורבבות, סימן צבעוני קצר מציג את הרשימה של כל ערוץ.",
+"A new menu on the home page": "תפריט חדש בדף הבית",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "בטלוויזיה התפריט נמצא עכשיו למעלה. שמאלה או החלקה פותחים את תפריט הצד.",
+"Playlists on or off": "הפעלה וכיבוי של רשימות",
+"Settings → Playlists can hide a playlist without deleting it.": "הגדרות ← רשימות השמעה מאפשר להסתיר רשימה בלי למחוק אותה.",
+"Turn the banner yourself": "להחליף את הבאנר בעצמך",
+"Swipe the big banner, or use the arrows of the remote.": "החליקו על הבאנר הגדול או השתמשו בחצים שבשלט."
 }

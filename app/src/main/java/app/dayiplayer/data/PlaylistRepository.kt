@@ -408,7 +408,7 @@ class PlaylistRepository(
 
     suspend fun channelCount(playlistId: Long): Int = db.channels().count(playlistId)
 
-    /** "Turn off": the playlist stays with its channels but is not updated, offered for switching or used as a backup. */
+    /** Off: the playlist stays saved, but nothing of it is shown, updated, offered for switching or used as a backup. */
     suspend fun setEnabled(playlistId: Long, on: Boolean) = db.playlists().setEnabled(playlistId, on)
 
     /** Moves a playlist one place up or down in Settings and in the playlist switcher. */

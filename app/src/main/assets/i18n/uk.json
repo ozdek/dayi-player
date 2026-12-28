@@ -687,7 +687,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Якщо вимкнено, зберігаються лише назви передач: телегід завантажується швидше й займає менше місця. Діє з наступного оновлення телегіда.",
 "%d channels have no guide. OK picks one by hand.": "%d каналів не мають телегіда. OK — вибрати вручну.",
 "%d channels so far": "поки що %d каналів",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "Вимкнений плейлист зберігає свої канали, але не оновлюється, не пропонується під час перемикання і не використовується як запасний.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Вимкнений плейлист залишається збереженим: його канали, фільми, серіали та телепрограма не показуються й не оновлюються, доки ви його не ввімкнете.",
+"Playlist on": "Плейлист увімкнено",
+"Turn it off to hide its channels, movies and series without deleting it.": "Вимкніть, щоб приховати його канали, фільми й серіали, не видаляючи.",
 "Channels without a guide": "Канали без телегіда",
 "Clear guide data": "Очистити дані телегіда",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "Очищення видаляє всі передачі й завантажує телегід заново: допомагає, коли телегід показує старі або неправильні передачі.",
@@ -1722,5 +1724,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Додано як M3U, бо ви вказали адресу телегіда. Перетворити на Xtream можна на сторінці «Змінити» плейлиста.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Додано як M3U: провайдер не прийняв вхід Xtream або не відповів вчасно. Спробувати ще раз можна на сторінці «Змінити» плейлиста.",
 "Xtream or M3U": "Xtream чи M3U",
-"When you add an M3U link, a notice says which of the two it became.": "Коли ви додаєте посилання M3U, повідомлення каже, чим із двох воно стало."
+"When you add an M3U link, a notice says which of the two it became.": "Коли ви додаєте посилання M3U, повідомлення каже, чим із двох воно стало.",
+"Info bar your way": "Інфопанель по-вашому",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Налаштування → Інфопанель і годинник → Вигляд інформаційної панелі: що і де показувати.",
+"Which playlist?": "Який плейлист?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Там, де плейлисти змішані, коротка кольорова позначка показує плейлист кожного каналу.",
+"A new menu on the home page": "Нове меню на головній сторінці",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "На телевізорі меню тепер угорі. Кнопка ліворуч або свайп відкриває бічне меню.",
+"Playlists on or off": "Увімкнення та вимкнення плейлистів",
+"Settings → Playlists can hide a playlist without deleting it.": "Налаштування → Плейлисти дає змогу сховати плейлист, не видаляючи його.",
+"Turn the banner yourself": "Гортайте банер самі",
+"Swipe the big banner, or use the arrows of the remote.": "Проведіть по великому банеру або скористайтеся стрілками пульта."
 }

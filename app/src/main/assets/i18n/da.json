@@ -681,7 +681,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Fra gemmer kun programtitler: guiden indlæses hurtigere og fylder mindre. Gælder fra næste guideopdatering.",
 "%d channels have no guide. OK picks one by hand.": "%d kanaler har ingen guide. OK vælger en manuelt.",
 "%d channels so far": "%d kanaler indtil videre",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "En slået fra playliste beholder sine kanaler, men opdateres ikke, tilbydes ikke ved skift og bruges ikke som reserve.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "En playliste, der er slået fra, gemmes stadig: dens kanaler, film, serier og programoversigt vises og opdateres ikke, før du slår den til.",
+"Playlist on": "Playliste slået til",
+"Turn it off to hide its channels, movies and series without deleting it.": "Slå den fra for at skjule dens kanaler, film og serier uden at slette den.",
 "Channels without a guide": "Kanaler uden guide",
 "Clear guide data": "Ryd guidedata",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "Ryd guidedata fjerner alle programmer og henter guiden igen: hjælper, når guiden viser gamle eller forkerte programmer.",
@@ -1716,5 +1718,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Tilføjet som M3U, fordi du angav en adresse til tv-guiden. Du kan konvertere den til Xtream på playlistens side Rediger.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Tilføjet som M3U: udbyderen accepterede ikke et Xtream-login eller svarede ikke i tide. Du kan prøve igen på playlistens side Rediger.",
 "Xtream or M3U": "Xtream eller M3U",
-"When you add an M3U link, a notice says which of the two it became.": "Når du tilføjer et M3U-link, fortæller en besked, hvilken af de to det blev."
+"When you add an M3U link, a notice says which of the two it became.": "Når du tilføjer et M3U-link, fortæller en besked, hvilken af de to det blev.",
+"Info bar your way": "Infobjælken på din måde",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Indstillinger → Infolinje og ur → Layout for infolinjen bestemmer, hvad der vises hvor.",
+"Which playlist?": "Hvilken playliste?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Hvor playlister er blandet, viser et kort farvet mærke hver kanals playliste.",
+"A new menu on the home page": "Ny menu på startsiden",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "På tv ligger menuen nu øverst. Venstre eller et stryg åbner sidemenuen.",
+"Playlists on or off": "Playlister til eller fra",
+"Settings → Playlists can hide a playlist without deleting it.": "Indstillinger → Playlister kan skjule en playliste uden at slette den.",
+"Turn the banner yourself": "Skift selv banneret",
+"Swipe the big banner, or use the arrows of the remote.": "Stryg på det store banner, eller brug fjernbetjeningens pile."
 }

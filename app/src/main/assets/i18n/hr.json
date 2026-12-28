@@ -686,7 +686,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Isključeno čuva samo naslove emisija: vodič se brže učitava i zauzima manje prostora. Primjenjuje se pri sljedećem ažuriranju vodiča.",
 "%d channels have no guide. OK picks one by hand.": "%d kanala nema vodič. OK ručno bira jedan.",
 "%d channels so far": "zasad %d kanala",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "Isključen popis zadržava svoje kanale, ali se ne ažurira, ne nudi se pri prebacivanju i ne koristi se kao rezerva.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Isključeni popis ostaje spremljen: njegovi kanali, filmovi, serije i vodič ne prikazuju se niti ažuriraju dok ga ne uključite.",
+"Playlist on": "Popis uključen",
+"Turn it off to hide its channels, movies and series without deleting it.": "Isključite ga da sakrijete njegove kanale, filmove i serije bez brisanja.",
 "Channels without a guide": "Kanali bez vodiča",
 "Clear guide data": "Obriši podatke vodiča",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "Brisanje podataka vodiča uklanja sve emisije i ponovno učitava vodič: pomaže kad vodič prikazuje stare ili pogrešne emisije.",
@@ -1721,5 +1723,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Dodano kao M3U jer ste upisali adresu TV vodiča. Na stranici Uredi za taj popis možete ga pretvoriti u Xtream.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Dodano kao M3U: pružatelj nije prihvatio Xtream prijavu ili nije odgovorio na vrijeme. Pokušajte ponovno na stranici Uredi za taj popis.",
 "Xtream or M3U": "Xtream ili M3U",
-"When you add an M3U link, a notice says which of the two it became.": "Kad dodate M3U poveznicu, obavijest kaže kao što je od toga dvoga dodana."
+"When you add an M3U link, a notice says which of the two it became.": "Kad dodate M3U poveznicu, obavijest kaže kao što je od toga dvoga dodana.",
+"Info bar your way": "Info traka po vašem",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Postavke → Informacijska traka i sat → Raspored informacijske trake određuje što se gdje prikazuje.",
+"Which playlist?": "Koji popis?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Gdje su popisi pomiješani, kratka oznaka u boji pokazuje popis svakog kanala.",
+"A new menu on the home page": "Novi izbornik na početnoj stranici",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Na televizoru je izbornik sada na vrhu. Lijevo ili povlačenje otvara bočni izbornik.",
+"Playlists on or off": "Uključivanje i isključivanje popisa",
+"Settings → Playlists can hide a playlist without deleting it.": "Postavke → Playliste može sakriti popis bez brisanja.",
+"Turn the banner yourself": "Sami listajte banner",
+"Swipe the big banner, or use the arrows of the remote.": "Povucite veliki banner ili koristite strelice daljinskog upravljača."
 }

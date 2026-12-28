@@ -687,7 +687,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "عند الإيقاف تُحفظ عناوين البرامج فقط: يتحمّل الدليل أسرع ويشغل مساحة أقل. يُطبَّق عند تحديث الدليل التالي.",
 "%d channels have no guide. OK picks one by hand.": "%d قناة بلا دليل. OK يختار دليلًا يدويًا.",
 "%d channels so far": "%d قناة حتى الآن",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "قائمة التشغيل المتوقفة تحتفظ بقنواتها لكنها لا تُحدَّث ولا تُعرض عند التبديل ولا تُستخدم كبديل.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "قائمة التشغيل المتوقفة تبقى محفوظة: لا تظهر قنواتها وأفلامها ومسلسلاتها ودليلها ولا تُحدَّث حتى تشغّلها.",
+"Playlist on": "قائمة التشغيل مفعّلة",
+"Turn it off to hide its channels, movies and series without deleting it.": "أوقفها لإخفاء قنواتها وأفلامها ومسلسلاتها دون حذفها.",
 "Channels without a guide": "قنوات بلا دليل",
 "Clear guide data": "مسح بيانات الدليل",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "مسح بيانات الدليل يحذف كل البرامج ويحمّل الدليل من جديد: يفيد عندما يعرض الدليل برامج قديمة أو خاطئة.",
@@ -1729,5 +1731,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "أُضيفت كقائمة M3U لأنك أدخلت عنوان دليل التلفزيون. يمكنك تحويلها إلى Xtream من صفحة تعديل القائمة.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "أُضيفت كقائمة M3U: لم يقبل المزوّد دخول Xtream أو لم يرد في الوقت المحدد. يمكنك المحاولة مجددًا من صفحة تعديل القائمة.",
 "Xtream or M3U": "Xtream أم M3U",
-"When you add an M3U link, a notice says which of the two it became.": "عند إضافة رابط M3U، يظهر تنبيه يوضح بأي من النوعين أُضيف."
+"When you add an M3U link, a notice says which of the two it became.": "عند إضافة رابط M3U، يظهر تنبيه يوضح بأي من النوعين أُضيف.",
+"Info bar your way": "شريط المعلومات كما تريد",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "الإعدادات ← شريط المعلومات والساعة ← تخطيط شريط المعلومات: حدّد ما يظهر وأين.",
+"Which playlist?": "أي قائمة تشغيل؟",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "حيث تختلط قوائم التشغيل، تظهر علامة ملونة قصيرة لقائمة كل قناة.",
+"A new menu on the home page": "قائمة جديدة في الصفحة الرئيسية",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "على التلفزيون أصبحت القائمة في الأعلى. زر اليسار أو السحب يفتح القائمة الجانبية.",
+"Playlists on or off": "تشغيل قوائم التشغيل أو إيقافها",
+"Settings → Playlists can hide a playlist without deleting it.": "الإعدادات ← قوائم التشغيل: يمكنك إخفاء قائمة تشغيل دون حذفها.",
+"Turn the banner yourself": "قلّب اللافتة بنفسك",
+"Swipe the big banner, or use the arrows of the remote.": "اسحب اللافتة الكبيرة أو استخدم أسهم جهاز التحكم."
 }

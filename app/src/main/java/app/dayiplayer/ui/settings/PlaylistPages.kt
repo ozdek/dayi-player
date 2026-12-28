@@ -95,6 +95,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import app.dayiplayer.ui.theme.glassEdge
 
 /** One country's groups: live TV's, and those of Movies and Series (films came back from every country). */
 private data class CountryGroups(
@@ -199,7 +200,8 @@ internal fun PlaylistsSection() {
                             graph.settings.update { it.copy(activePlaylistId = null, lastChannelKey = null, lastGroup = null) }
                             nav.replaceAll(Screen.Welcome)
                         } else if (settings.activePlaylistId == pending.id) {
-                            graph.settings.update { it.copy(activePlaylistId = (remaining.firstOrNull { p -> p.enabled } ?: remaining.first()).id, lastChannelKey = null, lastGroup = null) }
+                            val next = remaining.firstOrNull { p -> p.enabled } ?: remaining.first().also { graph.playlists.setEnabled(it.id, true) }
+                            graph.settings.update { it.copy(activePlaylistId = next.id, lastChannelKey = null, lastGroup = null) }
                         }
                     }
                 }, Modifier.focusRequester(first), primary = true, tag = "confirm_delete")
@@ -218,10 +220,11 @@ internal fun PlaylistsSection() {
         playlists.filter { it.id !in deleting }.forEachIndexed { i, p ->
             // Keyed: after Move up / down the focused button travels with its playlist.
             androidx.compose.runtime.key(p.id) {
-                PlaylistCard(i, p, ownStreams = ownStreams[p.accountKey] ?: 0, active = p.id == settings.activePlaylistId, movable = playlists.size > 1, onDelete = { confirm = p }, onUse = { player.switchPlaylist(p.id); nav.replaceAll(Screen.Player) })
+                PlaylistCard(i, p, ownStreams = ownStreams[p.accountKey] ?: 0, active = p.id == settings.activePlaylistId, movable = playlists.size > 1,
+                    others = playlists.filter { it.id != p.id && it.enabled && it.id !in deleting }, onDelete = { confirm = p }, onUse = { player.switchPlaylist(p.id); nav.replaceAll(Screen.Player) })
             }
         }
-        if (playlists.any { !it.enabled }) Caption(t("A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup."))
+        if (playlists.any { !it.enabled }) Caption(t("A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on."))
         if (playlists.size > 1) {
             var updatingAll by remember { mutableStateOf(false) }
             NavRow(if (updatingAll) t("Updating…") else t("Update all playlists"), {
@@ -351,7 +354,7 @@ private fun PinWindow(title: String, onPin: (String) -> Boolean, onCancel: () ->
 }
 
 @Composable
-private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active: Boolean, movable: Boolean, onDelete: () -> Unit, onUse: () -> Unit) {
+private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active: Boolean, movable: Boolean, others: List<PlaylistEntity>, onDelete: () -> Unit, onUse: () -> Unit) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -374,8 +377,8 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
     ) {
         androidx.compose.runtime.CompositionLocalProvider(app.dayiplayer.ui.components.LocalRowLeft provides null) { CountriesDialog(p.id, countries) { choosingCountries = false } }
     }
-    // The rows used now and then fold away; a playlist that is off opens unfolded, as turning it on is there.
-    var more by rememberSaveable(p.id) { mutableStateOf(!p.enabled) }
+    // The rows used now and then fold away.
+    var more by rememberSaveable(p.id) { mutableStateOf(false) }
     // Lock with the PIN: what changes this playlist asks for the PIN first ([pinThen] runs once it is right).
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     val unlocked by graph.player.unlocked.collectAsStateWithLifecycle()
@@ -435,9 +438,26 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
         PlaylistType.XTREAM -> Icons.Rounded.Dns
         PlaylistType.STALKER -> Icons.Rounded.Router
     }
+    // Off without deleting. The list in use hands over to another one that is on (one without a PIN first), so
+    // nothing of it stays on the screen or playing.
+    fun setOn(on: Boolean) = graph.appScope.launch {
+        graph.playlists.setEnabled(p.id, on)
+        if (on) return@launch
+        if (graph.player.current.value?.playlistId == p.id) graph.player.stop()
+        if (!active) return@launch
+        val next = others.firstOrNull { !Parental.playlistLocked(settings, it.id) } ?: others.firstOrNull() ?: return@launch
+        graph.settings.update { it.copy(activePlaylistId = next.id, lastChannelKey = null, lastGroup = null) }
+    }
     // Design A: the playlist is one panel of rows in the Settings list (they group by themselves): what it is first,
     // then each action as a row with a › that Down reaches, instead of a block of small buttons.
-    Column(Modifier.fillMaxWidth().layoutId(GroupedRow).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    // Over a see-through theme no panel is drawn behind the rows: the card's top gets its own, with the rows' edges.
+    val glass = app.dayiplayer.ui.theme.ThemeState.palette.backdrop != null
+    Column(
+        Modifier.fillMaxWidth().layoutId(GroupedRow)
+            .then(if (glass) Modifier.background(Tokens.Cell, Tokens.RowShape).glassEdge(Tokens.RowShape) else Modifier)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Box(Modifier.size(48.dp).background(Tokens.BrandGradient, CircleShape), contentAlignment = Alignment.Center) {
                 Icon(typeIcon, contentDescription = null, tint = Tokens.Text, modifier = Modifier.size(24.dp))
@@ -474,7 +494,7 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
         p.lastError?.let { Text(it, style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize)) }
     }
     if (!active && p.enabled) NavRow(t("Use this playlist"), onUse, tag = "playlist_use_$index", icon = Icons.Rounded.PlayArrow)
-    NavRow(if (syncing) t("Updating…") else t("Update now"), {
+    if (p.enabled) NavRow(if (syncing) t("Updating…") else t("Update now"), {
         if (!syncing) {
             syncing = true
             graph.appScope.launch {
@@ -483,6 +503,11 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
             }
         }
     }, tag = "playlist_refresh_$index", icon = Icons.Rounded.Refresh)
+    // In sight, not folded away. The only list that is on cannot be turned off: there would be nothing to watch.
+    if (!p.enabled || others.isNotEmpty()) ToggleRow(
+        t("Playlist on"), p.enabled, { guarded { setOn(!p.enabled) } }, tag = "playlist_enabled_$index", icon = Icons.Rounded.PowerSettingsNew,
+        caption = t("Turn it off to hide its channels, movies and series without deleting it."),
+    )
     NavRow(if (more) t("Fewer choices") else t("More choices"), { more = !more }, tag = "playlist_more_$index", icon = if (more) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore)
     if (!more) {
         Box(Modifier) // ends this playlist's panel: the next playlist gets its own
@@ -525,7 +550,6 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
         else t("Switching to this playlist, playing its channels and changing it here ask for the PIN."),
     )
     pinNote?.let { Caption(it) }
-    if (!active) NavRow(if (p.enabled) t("Turn off") else t("Turn on"), { guarded { scope.launch { graph.playlists.setEnabled(p.id, !p.enabled) } } }, tag = "playlist_enabled_$index", icon = Icons.Rounded.PowerSettingsNew)
     if (movable) {
         // Always shown (a no-op at the ends) so the focused row never vanishes on TV.
         NavRow(t("Move up"), { scope.launch { graph.playlists.move(p.id, up = true) } }, tag = "playlist_up_$index", icon = Icons.Rounded.ArrowUpward)

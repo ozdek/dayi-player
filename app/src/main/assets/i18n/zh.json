@@ -689,7 +689,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "关闭后只保留节目标题：节目指南加载更快、占用空间更少。将在下次更新节目指南时生效。",
 "%d channels have no guide. OK picks one by hand.": "%d 个频道没有节目指南。按 OK 手动选择。",
 "%d channels so far": "已加载 %d 个频道",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "关闭的播放列表会保留其频道，但不会更新、切换时不会出现，也不会用作备用。",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "已关闭的播放列表仍会保存：在重新开启前，其频道、电影、剧集和节目指南不会显示或更新。",
+"Playlist on": "启用播放列表",
+"Turn it off to hide its channels, movies and series without deleting it.": "关闭后隐藏其频道、电影和剧集，但不删除。",
 "Channels without a guide": "没有节目指南的频道",
 "Clear guide data": "清除节目指南数据",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "清除节目指南数据会删除所有节目并重新加载：节目指南显示过时或错误的节目时很有用。",
@@ -1726,5 +1728,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "因为您填写了电视节目指南地址，已添加为 M3U。可在该播放列表的“编辑”页面转换为 Xtream。",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "已添加为 M3U：服务商未接受 Xtream 登录，或未及时响应。可在该播放列表的“编辑”页面重试。",
 "Xtream or M3U": "Xtream 还是 M3U",
-"When you add an M3U link, a notice says which of the two it became.": "添加 M3U 链接时，会提示它被添加为哪一种。"
+"When you add an M3U link, a notice says which of the two it became.": "添加 M3U 链接时，会提示它被添加为哪一种。",
+"Info bar your way": "按您的方式排列信息栏",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "在设置 → 信息栏与时钟 → 信息栏布局中设置显示内容和位置。",
+"Which playlist?": "哪个播放列表？",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "多个播放列表混合显示时，彩色短标记会标明每个频道所属的列表。",
+"A new menu on the home page": "主页新菜单",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "电视上的菜单现在位于顶部。按左键或滑动可打开侧边菜单。",
+"Playlists on or off": "开启或关闭播放列表",
+"Settings → Playlists can hide a playlist without deleting it.": "在设置 → 播放列表中可隐藏播放列表而不删除。",
+"Turn the banner yourself": "自己翻看横幅",
+"Swipe the big banner, or use the arrows of the remote.": "滑动大横幅，或使用遥控器的方向键。"
 }

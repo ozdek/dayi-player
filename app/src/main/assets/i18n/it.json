@@ -681,7 +681,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Disattivato conserva solo i titoli dei programmi: la guida si carica più in fretta e occupa meno spazio. Vale dal prossimo aggiornamento della guida.",
 "%d channels have no guide. OK picks one by hand.": "%d canali non hanno guida. OK ne sceglie una a mano.",
 "%d channels so far": "%d canali finora",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "Una playlist spenta conserva i suoi canali, ma non viene aggiornata, non è proposta nel cambio e non fa da riserva.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Una playlist disattivata resta salvata: canali, film, serie e guida non vengono mostrati né aggiornati finché non la riattivi.",
+"Playlist on": "Playlist attiva",
+"Turn it off to hide its channels, movies and series without deleting it.": "Disattivala per nascondere canali, film e serie senza eliminarla.",
 "Channels without a guide": "Canali senza guida",
 "Clear guide data": "Cancella i dati della guida",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "Cancellare i dati della guida rimuove tutti i programmi e ricarica la guida: aiuta quando la guida mostra programmi vecchi o sbagliati.",
@@ -1723,5 +1725,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Aggiunta come M3U perché hai inserito l'indirizzo di una guida TV. Puoi convertirla in Xtream dalla pagina Modifica della lista.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Aggiunta come M3U: il fornitore non ha accettato un accesso Xtream o non ha risposto in tempo. Puoi riprovare dalla pagina Modifica della lista.",
 "Xtream or M3U": "Xtream o M3U",
-"When you add an M3U link, a notice says which of the two it became.": "Quando aggiungi un link M3U, un avviso dice quale dei due è diventato."
+"When you add an M3U link, a notice says which of the two it became.": "Quando aggiungi un link M3U, un avviso dice quale dei due è diventato.",
+"Info bar your way": "La barra info come vuole",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Impostazioni → Barra info e orologio → Disposizione della barra informazioni decide cosa appare e dove.",
+"Which playlist?": "Quale playlist?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Dove le playlist sono mescolate, un breve segno colorato indica quella di ogni canale.",
+"A new menu on the home page": "Nuovo menu nella pagina iniziale",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Sulla TV il menu è ora in alto. Sinistra o uno scorrimento apre il menu laterale.",
+"Playlists on or off": "Playlist attive o no",
+"Settings → Playlists can hide a playlist without deleting it.": "Impostazioni → Playlist può nascondere una playlist senza eliminarla.",
+"Turn the banner yourself": "Scorra il banner da sé",
+"Swipe the big banner, or use the arrows of the remote.": "Scorra il grande banner o usi le frecce del telecomando."
 }

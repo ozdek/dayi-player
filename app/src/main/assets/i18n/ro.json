@@ -681,7 +681,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Dezactivat păstrează doar titlurile emisiunilor: ghidul se încarcă mai repede și ocupă mai puțin spațiu. Se aplică la următoarea actualizare a ghidului.",
 "%d channels have no guide. OK picks one by hand.": "%d canale nu au ghid. OK alege unul manual.",
 "%d channels so far": "%d canale până acum",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "O listă oprită își păstrează canalele, dar nu se actualizează, nu e oferită la comutare și nu e folosită ca rezervă.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "O listă dezactivată rămâne salvată: canalele, filmele, serialele și ghidul ei nu sunt afișate sau actualizate până nu o activezi.",
+"Playlist on": "Listă activată",
+"Turn it off to hide its channels, movies and series without deleting it.": "Dezactiveaz-o pentru a ascunde canalele, filmele și serialele fără a o șterge.",
 "Channels without a guide": "Canale fără ghid",
 "Clear guide data": "Ștergeți datele ghidului",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "Ștergerea datelor ghidului elimină toate emisiunile și reîncarcă ghidul: ajută când ghidul arată emisiuni vechi sau greșite.",
@@ -1716,5 +1718,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "Adăugată ca M3U deoarece ați introdus o adresă de ghid TV. O puteți converti în Xtream din pagina Editați a listei.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "Adăugată ca M3U: furnizorul nu a acceptat o conectare Xtream sau nu a răspuns la timp. Puteți încerca din nou din pagina Editați a listei.",
 "Xtream or M3U": "Xtream sau M3U",
-"When you add an M3U link, a notice says which of the two it became.": "Când adăugați un link M3U, un mesaj spune ce a devenit dintre cele două."
+"When you add an M3U link, a notice says which of the two it became.": "Când adăugați un link M3U, un mesaj spune ce a devenit dintre cele două.",
+"Info bar your way": "Bara de informații cum doriți",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Setări → Bara de informații și ceasul → Aspectul barei de informații stabilește ce apare și unde.",
+"Which playlist?": "Ce listă?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Unde listele sunt amestecate, un mic semn colorat arată lista fiecărui canal.",
+"A new menu on the home page": "Meniu nou pe pagina principală",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Pe televizor meniul este acum sus. Stânga sau o glisare deschide meniul lateral.",
+"Playlists on or off": "Liste pornite sau oprite",
+"Settings → Playlists can hide a playlist without deleting it.": "Setări → Liste de redare poate ascunde o listă fără a o șterge.",
+"Turn the banner yourself": "Derulați singur bannerul",
+"Swipe the big banner, or use the arrows of the remote.": "Glisați bannerul mare sau folosiți săgețile telecomenzii."
 }

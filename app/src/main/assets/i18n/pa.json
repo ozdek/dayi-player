@@ -687,7 +687,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "ਬੰਦ ਹੋਣ 'ਤੇ ਸਿਰਫ਼ ਪ੍ਰੋਗਰਾਮਾਂ ਦੇ ਨਾਂ ਰੱਖੇ ਜਾਂਦੇ ਹਨ: ਗਾਈਡ ਤੇਜ਼ੀ ਨਾਲ ਲੋਡ ਹੁੰਦੀ ਹੈ ਅਤੇ ਘੱਟ ਥਾਂ ਲੈਂਦੀ ਹੈ। ਅਗਲੇ ਗਾਈਡ ਅੱਪਡੇਟ ਤੋਂ ਲਾਗੂ ਹੋਵੇਗਾ।",
 "%d channels have no guide. OK picks one by hand.": "%d ਚੈਨਲਾਂ ਦੀ ਗਾਈਡ ਨਹੀਂ ਹੈ। OK ਨਾਲ ਹੱਥੀਂ ਇੱਕ ਚੁਣੋ।",
 "%d channels so far": "ਹੁਣ ਤੱਕ %d ਚੈਨਲ",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "ਬੰਦ ਪਲੇਲਿਸਟ ਆਪਣੇ ਚੈਨਲ ਰੱਖਦੀ ਹੈ, ਪਰ ਅੱਪਡੇਟ ਨਹੀਂ ਹੁੰਦੀ, ਬਦਲਣ ਵੇਲੇ ਨਹੀਂ ਦਿਖਦੀ ਅਤੇ ਬੈਕਅੱਪ ਵਜੋਂ ਨਹੀਂ ਵਰਤੀ ਜਾਂਦੀ।",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "ਬੰਦ ਪਲੇਲਿਸਟ ਸੰਭਾਲੀ ਰਹਿੰਦੀ ਹੈ: ਚਾਲੂ ਕਰਨ ਤੱਕ ਇਸਦੇ ਚੈਨਲ, ਫ਼ਿਲਮਾਂ, ਸੀਰੀਜ਼ ਅਤੇ ਗਾਈਡ ਨਾ ਦਿਖਾਏ ਜਾਂਦੇ ਹਨ ਨਾ ਅੱਪਡੇਟ ਹੁੰਦੇ ਹਨ।",
+"Playlist on": "ਪਲੇਲਿਸਟ ਚਾਲੂ",
+"Turn it off to hide its channels, movies and series without deleting it.": "ਮਿਟਾਏ ਬਿਨਾਂ ਇਸਦੇ ਚੈਨਲ, ਫ਼ਿਲਮਾਂ ਅਤੇ ਸੀਰੀਜ਼ ਲੁਕਾਉਣ ਲਈ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।",
 "Channels without a guide": "ਬਿਨਾਂ ਗਾਈਡ ਵਾਲੇ ਚੈਨਲ",
 "Clear guide data": "ਗਾਈਡ ਡਾਟਾ ਸਾਫ਼ ਕਰੋ",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "ਗਾਈਡ ਡਾਟਾ ਸਾਫ਼ ਕਰਨ ਨਾਲ ਸਾਰੇ ਪ੍ਰੋਗਰਾਮ ਹਟ ਜਾਂਦੇ ਹਨ ਅਤੇ ਗਾਈਡ ਮੁੜ ਲੋਡ ਹੁੰਦੀ ਹੈ: ਜਦੋਂ ਗਾਈਡ ਪੁਰਾਣੇ ਜਾਂ ਗਲਤ ਪ੍ਰੋਗਰਾਮ ਦਿਖਾਵੇ ਤਾਂ ਮਦਦ ਕਰਦਾ ਹੈ।",
@@ -1721,5 +1723,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "ਤੁਸੀਂ ਟੀਵੀ ਗਾਈਡ ਦਾ ਪਤਾ ਭਰਿਆ, ਇਸ ਲਈ M3U ਵਜੋਂ ਜੋੜਿਆ। ਪਲੇਲਿਸਟ ਦੇ ਸੋਧ ਪੰਨੇ ਤੋਂ ਇਸਨੂੰ Xtream ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "M3U ਵਜੋਂ ਜੋੜਿਆ: ਪ੍ਰੋਵਾਈਡਰ ਨੇ Xtream ਲਾਗਇਨ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕੀਤਾ ਜਾਂ ਸਮੇਂ ਸਿਰ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ। ਪਲੇਲਿਸਟ ਦੇ ਸੋਧ ਪੰਨੇ ਤੋਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।",
 "Xtream or M3U": "Xtream ਜਾਂ M3U",
-"When you add an M3U link, a notice says which of the two it became.": "M3U ਲਿੰਕ ਜੋੜਨ 'ਤੇ ਇੱਕ ਸੂਚਨਾ ਦੱਸਦੀ ਹੈ ਕਿ ਉਹ ਦੋਵਾਂ ਵਿੱਚੋਂ ਕਿਸ ਵਜੋਂ ਜੁੜਿਆ।"
+"When you add an M3U link, a notice says which of the two it became.": "M3U ਲਿੰਕ ਜੋੜਨ 'ਤੇ ਇੱਕ ਸੂਚਨਾ ਦੱਸਦੀ ਹੈ ਕਿ ਉਹ ਦੋਵਾਂ ਵਿੱਚੋਂ ਕਿਸ ਵਜੋਂ ਜੁੜਿਆ।",
+"Info bar your way": "ਤੁਹਾਡੇ ਢੰਗ ਦੀ ਜਾਣਕਾਰੀ ਪੱਟੀ",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "ਸੈਟਿੰਗਾਂ → ਜਾਣਕਾਰੀ ਪੱਟੀ ਅਤੇ ਘੜੀ → ਜਾਣਕਾਰੀ ਪੱਟੀ ਦਾ ਖਾਕਾ ਤੋਂ ਤੈਅ ਕਰੋ ਕਿ ਕਿੱਥੇ ਕੀ ਦਿਸੇ।",
+"Which playlist?": "ਕਿਹੜੀ ਪਲੇਲਿਸਟ?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "ਜਿੱਥੇ ਪਲੇਲਿਸਟਾਂ ਰਲੀਆਂ ਹੋਣ, ਉੱਥੇ ਛੋਟਾ ਰੰਗੀਨ ਨਿਸ਼ਾਨ ਹਰ ਚੈਨਲ ਦੀ ਪਲੇਲਿਸਟ ਦੱਸਦਾ ਹੈ।",
+"A new menu on the home page": "ਹੋਮ ਪੇਜ ਤੇ ਨਵਾਂ ਮੀਨੂ",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "ਟੀਵੀ ਤੇ ਮੀਨੂ ਹੁਣ ਉੱਪਰ ਹੈ। ਖੱਬਾ ਬਟਨ ਜਾਂ ਸਵਾਈਪ ਪਾਸੇ ਵਾਲਾ ਮੀਨੂ ਖੋਲ੍ਹਦਾ ਹੈ।",
+"Playlists on or off": "ਪਲੇਲਿਸਟ ਚਾਲੂ ਜਾਂ ਬੰਦ",
+"Settings → Playlists can hide a playlist without deleting it.": "ਸੈਟਿੰਗਾਂ → ਪਲੇਲਿਸਟਾਂ ਤੋਂ ਪਲੇਲਿਸਟ ਮਿਟਾਏ ਬਿਨਾਂ ਲੁਕਾਈ ਜਾ ਸਕਦੀ ਹੈ।",
+"Turn the banner yourself": "ਬੈਨਰ ਆਪ ਬਦਲੋ",
+"Swipe the big banner, or use the arrows of the remote.": "ਵੱਡੇ ਬੈਨਰ ਨੂੰ ਸਵਾਈਪ ਕਰੋ, ਜਾਂ ਰਿਮੋਟ ਦੇ ਤੀਰ ਵਰਤੋ।"
 }

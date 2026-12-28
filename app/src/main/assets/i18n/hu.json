@@ -687,7 +687,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Kikapcsolva csak a műsorcímek maradnak meg: a műsorújság gyorsabban betölt és kevesebb helyet foglal. A következő műsorújság-frissítéskor lép életbe.",
 "%d channels have no guide. OK picks one by hand.": "%d csatornának nincs műsorújsága. Az OK-val kézzel választhatsz.",
 "%d channels so far": "eddig %d csatorna",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "A kikapcsolt lejátszási lista megtartja a csatornáit, de nem frissül, váltáskor nem jelenik meg, és tartalékként sem használjuk.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "A kikapcsolt lista megmarad: csatornái, filmjei, sorozatai és műsorújságja nem jelennek meg és nem frissülnek, amíg be nem kapcsolja.",
+"Playlist on": "Lista bekapcsolva",
+"Turn it off to hide its channels, movies and series without deleting it.": "Kapcsolja ki, hogy törlés nélkül elrejtse csatornáit, filmjeit és sorozatait.",
 "Channels without a guide": "Csatornák műsorújság nélkül",
 "Clear guide data": "Műsorújság adatainak törlése",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "A törlés minden műsort eltávolít, és újra betölti a műsorújságot: segít, ha régi vagy hibás műsorokat mutat.",
@@ -1722,5 +1724,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "M3U-ként hozzáadva, mert megadtad a műsorújság címét. A lista Szerkesztés oldalán átalakíthatod Xtreammé.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "M3U-ként hozzáadva: a szolgáltató nem fogadta el az Xtream-bejelentkezést, vagy nem válaszolt időben. A lista Szerkesztés oldalán újra megpróbálhatod.",
 "Xtream or M3U": "Xtream vagy M3U",
-"When you add an M3U link, a notice says which of the two it became.": "M3U-link hozzáadásakor egy üzenet megmondja, melyik lett belőle."
+"When you add an M3U link, a notice says which of the two it became.": "M3U-link hozzáadásakor egy üzenet megmondja, melyik lett belőle.",
+"Info bar your way": "Az információs sáv az ön módján",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "Beállítások → Infósáv és óra → Infósáv elrendezése: itt dönthető el, mi hol jelenjen meg.",
+"Which playlist?": "Melyik lista?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "Ahol a listák keverednek, egy rövid színes jel mutatja minden csatorna listáját.",
+"A new menu on the home page": "Új menü a kezdőlapon",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "Tévén a menü most felül van. A balra gomb vagy egy húzás nyitja az oldalmenüt.",
+"Playlists on or off": "Listák be és ki",
+"Settings → Playlists can hide a playlist without deleting it.": "Beállítások → Lejátszási listák: egy lista törlés nélkül is elrejthető.",
+"Turn the banner yourself": "Lapozza maga a bannert",
+"Swipe the big banner, or use the arrows of the remote.": "Húzza el a nagy bannert, vagy használja a távirányító nyilait."
 }

@@ -687,7 +687,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "ഓഫാണെങ്കിൽ പരിപാടികളുടെ പേരുകൾ മാത്രം സൂക്ഷിക്കും: ഗൈഡ് വേഗത്തിൽ ലോഡ് ആകുകയും കുറച്ച് സ്ഥലം മാത്രം എടുക്കുകയും ചെയ്യും. അടുത്ത ഗൈഡ് അപ്ഡേറ്റ് മുതൽ ബാധകമാകും.",
 "%d channels have no guide. OK picks one by hand.": "%d ചാനലുകൾക്ക് ഗൈഡ് ഇല്ല. OK കൈകൊണ്ട് ഒന്ന് തിരഞ്ഞെടുക്കും.",
 "%d channels so far": "ഇതുവരെ %d ചാനലുകൾ",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "ഓഫാക്കിയ പ്ലേലിസ്റ്റ് അതിന്റെ ചാനലുകൾ സൂക്ഷിക്കും, എന്നാൽ അപ്ഡേറ്റ് ചെയ്യില്ല, മാറുമ്പോൾ കാണിക്കില്ല, ബാക്കപ്പായി ഉപയോഗിക്കില്ല.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "ഓഫ് ആയ പ്ലേലിസ്റ്റ് സൂക്ഷിക്കപ്പെടും: ഓൺ ചെയ്യുന്നതുവരെ അതിലെ ചാനലുകളും സിനിമകളും സീരീസുകളും ഗൈഡും കാണിക്കുകയോ പുതുക്കുകയോ ചെയ്യില്ല.",
+"Playlist on": "പ്ലേലിസ്റ്റ് ഓൺ",
+"Turn it off to hide its channels, movies and series without deleting it.": "ഇല്ലാതാക്കാതെ ഇതിലെ ചാനലുകളും സിനിമകളും സീരീസുകളും മറയ്ക്കാൻ ഓഫ് ചെയ്യുക.",
 "Channels without a guide": "ഗൈഡ് ഇല്ലാത്ത ചാനലുകൾ",
 "Clear guide data": "ഗൈഡ് ഡാറ്റ മായ്ക്കുക",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "ഗൈഡ് ഡാറ്റ മായ്ച്ചാൽ എല്ലാ പരിപാടികളും നീങ്ങി ഗൈഡ് വീണ്ടും ലോഡ് ആകും: ഗൈഡ് പഴയതോ തെറ്റായതോ ആയ പരിപാടികൾ കാണിക്കുമ്പോൾ സഹായിക്കും.",
@@ -1721,5 +1723,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "നിങ്ങൾ ടിവി ഗൈഡ് വിലാസം നൽകിയതിനാൽ M3U ആയി ചേർത്തു. പ്ലേലിസ്റ്റിന്റെ എഡിറ്റ് പേജിൽ ഇത് Xtream ആക്കി മാറ്റാം.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "M3U ആയി ചേർത്തു: പ്രൊവൈഡർ Xtream ലോഗിൻ സ്വീകരിച്ചില്ല അല്ലെങ്കിൽ സമയത്ത് മറുപടി നൽകിയില്ല. പ്ലേലിസ്റ്റിന്റെ എഡിറ്റ് പേജിൽ വീണ്ടും ശ്രമിക്കാം.",
 "Xtream or M3U": "Xtream അതോ M3U",
-"When you add an M3U link, a notice says which of the two it became.": "M3U ലിങ്ക് ചേർക്കുമ്പോൾ, രണ്ടിൽ ഏതായി ചേർന്നു എന്ന് ഒരു അറിയിപ്പ് പറയും."
+"When you add an M3U link, a notice says which of the two it became.": "M3U ലിങ്ക് ചേർക്കുമ്പോൾ, രണ്ടിൽ ഏതായി ചേർന്നു എന്ന് ഒരു അറിയിപ്പ് പറയും.",
+"Info bar your way": "നിങ്ങളുടെ രീതിയിൽ വിവര ബാർ",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "ക്രമീകരണം → വിവര ബാറും ക്ലോക്കും → വിവര ബാറിന്റെ ലേഔട്ട് വഴി എവിടെ എന്ത് കാണണമെന്ന് തീരുമാനിക്കാം.",
+"Which playlist?": "ഏത് പ്ലേലിസ്റ്റ്?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "പ്ലേലിസ്റ്റുകൾ കലർന്നിടത്ത്, ചെറിയ നിറമുള്ള അടയാളം ഓരോ ചാനലിന്റെയും പ്ലേലിസ്റ്റ് കാണിക്കുന്നു.",
+"A new menu on the home page": "ഹോം പേജിൽ പുതിയ മെനു",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "ടിവിയിൽ മെനു ഇപ്പോൾ മുകളിലാണ്. ഇടത് ബട്ടണോ സ്വൈപ്പോ സൈഡ് മെനു തുറക്കും.",
+"Playlists on or off": "പ്ലേലിസ്റ്റ് ഓണോ ഓഫോ",
+"Settings → Playlists can hide a playlist without deleting it.": "ക്രമീകരണം → പ്ലേലിസ്റ്റുകൾ വഴി ഇല്ലാതാക്കാതെ പ്ലേലിസ്റ്റ് മറയ്ക്കാം.",
+"Turn the banner yourself": "ബാനർ സ്വയം മാറ്റാം",
+"Swipe the big banner, or use the arrows of the remote.": "വലിയ ബാനർ സ്വൈപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ റിമോട്ടിലെ അമ്പടയാളങ്ങൾ ഉപയോഗിക്കുക."
 }

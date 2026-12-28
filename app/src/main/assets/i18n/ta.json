@@ -687,7 +687,9 @@
 "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "அணைத்திருந்தால் நிகழ்ச்சிகளின் தலைப்புகள் மட்டும் வைக்கப்படும்: வழிகாட்டி வேகமாக ஏறும், குறைந்த இடம் எடுக்கும். அடுத்த வழிகாட்டி புதுப்பிப்பிலிருந்து பொருந்தும்.",
 "%d channels have no guide. OK picks one by hand.": "%d சேனல்களுக்கு வழிகாட்டி இல்லை. OK கையால் ஒன்றைத் தேர்ந்தெடுக்கும்.",
 "%d channels so far": "இதுவரை %d சேனல்கள்",
-"A playlist that is off keeps its channels but is not updated, not offered when switching and not used as a backup.": "அணைத்த பிளேலிஸ்ட் தன் சேனல்களை வைத்திருக்கும், ஆனால் புதுப்பிக்கப்படாது, மாற்றும்போது காட்டப்படாது, மாற்றாகப் பயன்படுத்தப்படாது.",
+"A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "அணைத்த பிளேலிஸ்ட் சேமித்தே இருக்கும்: இயக்கும் வரை அதன் சேனல்கள், திரைப்படங்கள், தொடர்கள், வழிகாட்டி காட்டப்படாது, புதுப்பிக்கப்படாது.",
+"Playlist on": "பிளேலிஸ்ட் இயக்கத்தில்",
+"Turn it off to hide its channels, movies and series without deleting it.": "நீக்காமல் இதன் சேனல்கள், திரைப்படங்கள், தொடர்களை மறைக்க அணைக்கவும்.",
 "Channels without a guide": "வழிகாட்டி இல்லாத சேனல்கள்",
 "Clear guide data": "வழிகாட்டித் தரவை அழி",
 "Clear guide data removes every programme and loads the guide again: it helps when the guide shows old or wrong programmes.": "வழிகாட்டித் தரவை அழித்தால் எல்லா நிகழ்ச்சிகளும் நீங்கி வழிகாட்டி மீண்டும் ஏறும்: வழிகாட்டி பழைய அல்லது தவறான நிகழ்ச்சிகளைக் காட்டும்போது உதவும்.",
@@ -1721,5 +1723,15 @@
 "Added as M3U because you entered a TV guide address. You can convert it to Xtream in the playlist's Edit page.": "நீங்கள் டிவி வழிகாட்டி முகவரியை உள்ளிட்டதால் M3U ஆகச் சேர்க்கப்பட்டது. பிளேலிஸ்டின் திருத்து பக்கத்தில் இதை Xtream ஆக மாற்றலாம்.",
 "Added as M3U: the provider didn't accept an Xtream login, or didn't answer in time. You can try again in the playlist's Edit page.": "M3U ஆகச் சேர்க்கப்பட்டது: வழங்குநர் Xtream உள்நுழைவை ஏற்கவில்லை அல்லது நேரத்தில் பதிலளிக்கவில்லை. பிளேலிஸ்டின் திருத்து பக்கத்தில் மீண்டும் முயலலாம்.",
 "Xtream or M3U": "Xtream அல்லது M3U",
-"When you add an M3U link, a notice says which of the two it became.": "M3U இணைப்பைச் சேர்க்கும்போது, இரண்டில் எதுவாகச் சேர்ந்தது என்று ஒரு அறிவிப்பு சொல்லும்."
+"When you add an M3U link, a notice says which of the two it became.": "M3U இணைப்பைச் சேர்க்கும்போது, இரண்டில் எதுவாகச் சேர்ந்தது என்று ஒரு அறிவிப்பு சொல்லும்.",
+"Info bar your way": "உங்கள் விருப்பப்படி தகவல் பட்டை",
+"Settings → Info bar and clock → Info bar layout sets what shows where.": "அமைப்புகள் → தகவல் பட்டை மற்றும் கடிகாரம் → தகவல் பட்டையின் அமைப்பு மூலம் எங்கே எது தெரிய வேண்டும் என அமைக்கலாம்.",
+"Which playlist?": "எந்தப் பிளேலிஸ்ட்?",
+"Where playlists are mixed, a short coloured mark shows each channel's playlist.": "பிளேலிஸ்ட்கள் கலந்துள்ள இடங்களில், சிறிய வண்ணக் குறி ஒவ்வொரு சேனலின் பிளேலிஸ்ட்டையும் காட்டும்.",
+"A new menu on the home page": "முகப்புப் பக்கத்தில் புதிய மெனு",
+"On TV the menu is now at the top. Left, or a swipe, opens the side menu.": "டிவியில் மெனு இப்போது மேலே உள்ளது. இடது பொத்தான் அல்லது ஸ்வைப் பக்க மெனுவைத் திறக்கும்.",
+"Playlists on or off": "பிளேலிஸ்ட் இயக்கம் அல்லது நிறுத்தம்",
+"Settings → Playlists can hide a playlist without deleting it.": "அமைப்புகள் → பிளேலிஸ்ட்கள் மூலம் பிளேலிஸ்ட்டை நீக்காமல் மறைக்கலாம்.",
+"Turn the banner yourself": "பேனரை நீங்களே மாற்றுங்கள்",
+"Swipe the big banner, or use the arrows of the remote.": "பெரிய பேனரை ஸ்வைப் செய்யுங்கள், அல்லது ரிமோட்டின் அம்புகளைப் பயன்படுத்துங்கள்."
 }
