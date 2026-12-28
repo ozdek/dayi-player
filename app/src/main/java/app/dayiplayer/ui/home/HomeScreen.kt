@@ -215,7 +215,7 @@ fun HomeScreen() {
     val onFilm = focusedTag?.startsWith(FILM) == true
     LaunchedEffect(ready, empty) { if (ready && !onFilm) focusSoon(back()) }
     LaunchedEffect(Unit) { if (onFilm) { delay(3_000); if (focusedTag?.startsWith(FILM) == true) { focusedTag = null; delay(50); focusSoon(first) } } } // it is gone
-    LaunchedEffect(upcoming, accounts, sideMenu) { if (upcoming == null && !accounts && !sideMenu && ready) focusSoon(back()) }
+    LaunchedEffect(upcoming, accounts, sideMenu) { if (upcoming == null && !accounts && !sideMenu && ready && !onFilm) focusSoon(back()) }
 
     val reminders = remember(settings.reminders) { Reminders.keys(settings) }
     val card = if (phone) 220.dp else 268.dp
