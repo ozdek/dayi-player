@@ -1,17 +1,16 @@
 package app.dayiplayer.ui.home
 
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -19,7 +18,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,11 +42,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
+import app.dayiplayer.data.HomeFeed
 import app.dayiplayer.data.LiveHome
 import app.dayiplayer.data.OnNow
 import app.dayiplayer.data.ProgrammeHit
 import app.dayiplayer.data.Reminders
+import app.dayiplayer.data.WeatherPlace
 import app.dayiplayer.data.db.ChannelEntity
+import app.dayiplayer.data.db.MovieEntity
+import app.dayiplayer.data.db.SeriesEntity
 import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.player.ExternalPlayer
 import app.dayiplayer.ui.FormFactor
@@ -58,7 +60,6 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.ChannelLogo
-import app.dayiplayer.ui.components.Clock
 import app.dayiplayer.ui.components.FocusRoom
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.ProgressLine
@@ -69,11 +70,18 @@ import app.dayiplayer.ui.components.progressOf
 import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.components.roomForFocus
 import app.dayiplayer.ui.guide.UpcomingChoices
+import app.dayiplayer.ui.library.PosterCard
 import app.dayiplayer.ui.library.ResumeRow
+import app.dayiplayer.ui.library.rememberCopyKeys
+import app.dayiplayer.ui.library.rememberLibraryLists
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
+import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import java.text.DateFormat
+import java.util.Date
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -81,15 +89,19 @@ import kotlinx.coroutines.launch
 /** In where the focus goes back to: a Continue watching card, not a show's. */
 private const val FILM = "resume:"
 
+/** The newest films and series of the films' playlist [pid]; empty without one. */
+private class NewTitles(val films: List<MovieEntity>, val series: List<SeriesEntity>)
+
 /** What the page showed last: opened again it is there at once, and brought up to date. Not with profiles on (as Sports and Radar). */
 private object LastHome {
     var of: Pair<Long, LiveHome>? = null
 }
 
 /**
- * Live TV's home page (an imd-tv idea): what's on now on the favourites and the channels watched last, sport on now, what
- * starts soon and tonight on those channels, and the films to go on with. OK plays what is on; a show to come can be
- * reminded, recorded or its channel watched.
+ * The home page: the app's name with settings, search, accounts, weather and clock; a banner of newly added films and
+ * series; the films to go on with; what's on now on the favourites; the newest films and series; then the channels watched
+ * last, sport on now, what starts soon and tonight. OK plays what is on; a show to come can be reminded, recorded or its
+ * channel watched.
  */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 @Composable
@@ -101,15 +113,29 @@ fun HomeScreen() {
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
     val pid = settings.activePlaylistId
-    val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(true) // until it is known, no films
+    val kidsKnown by graph.profiles.kidsOn.collectAsStateWithLifecycle(null)
+    val kids = kidsKnown != false // until it is known, no films
     var home by remember { mutableStateOf(LastHome.of?.takeIf { it.first == graph.settings.latest.activePlaylistId && !graph.settings.latest.profiles }?.second) }
     var sports by remember { mutableStateOf<List<ProgrammeHit>>(emptyList()) }
     // The playlists Movies & Series show; null while looking.
-    val unlocked by graph.player.unlocked.collectAsStateWithLifecycle()
-    val filmLists by remember(settings.activePlaylistId, settings.library, settings.pin.lockedPlaylists, unlocked) { graph.library.libraryLists(settings, unlocked) }
-        .collectAsStateWithLifecycle(emptyList())
+    val lists = rememberLibraryLists(settings)
+    val filmLists = lists.orEmpty()
     val films by remember(filmLists) { if (filmLists.isEmpty()) flowOf(emptyList()) else graph.library.continueWatching(filmLists) }.collectAsStateWithLifecycle(emptyList())
+    val fresh by remember(lists) {
+        val ids = lists
+        when {
+            ids == null -> flowOf(null)
+            ids.isEmpty() -> flowOf(NewTitles(emptyList(), emptyList()))
+            // Twice as many as shown: copies of a title count as one.
+            else -> combine(graph.db.vod().recentMovies(ids, 40), graph.db.vod().recentSeries(ids, 40), ::NewTitles)
+        }
+    }.collectAsStateWithLifecycle(null)
+    // With "Merge copies", a title in two qualities or two playlists is one card.
+    val copies = rememberCopyKeys(settings)
     val now = rememberNow()
+    var accounts by rememberSaveable { mutableStateOf(false) }
+    val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
+    val weather = weatherNow(place)
     var upcoming by remember { mutableStateOf<ProgrammeHit?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(toast) { if (toast != null) { delay(2_500); toast = null } }
@@ -139,73 +165,77 @@ fun HomeScreen() {
     var focusedTag by rememberSaveable { mutableStateOf<String?>(null) }
     val shown = home
     val showFilms = !kids && films.isNotEmpty() && filmLists.isNotEmpty()
-    val empty = shown != null && shown.isEmpty && sports.isEmpty() && !showFilms
+    val library = !kids && settings.menu.library
+    val newFilms = remember(fresh, copies, library) {
+        if (!library) emptyList() else fresh?.films.orEmpty().distinctBy { copies.of(false, it.playlistId, it.streamId) }.take(20)
+    }
+    val newSeries = remember(fresh, copies, library) {
+        if (!library) emptyList() else fresh?.series.orEmpty().distinctBy { copies.of(true, it.playlistId, it.seriesId) }.take(20)
+    }
+    val banner = remember(newFilms, newSeries) { HomeFeed.banner<Any>(newFilms, newSeries) }
+    // The page's parts load one by one: the focus waits for the banner's titles, which take it first.
+    val ready = shown != null && kidsKnown != null && (!library || fresh != null)
+    val empty = ready && shown?.isEmpty == true && sports.isEmpty() && !showFilms && banner.isEmpty()
     // Gone to a Continue watching card: its row puts the focus back, not the first show.
     val onFilm = focusedTag?.startsWith(FILM) == true
-    LaunchedEffect(shown != null, empty) { if (shown != null && !onFilm) focusSoon(first) }
+    LaunchedEffect(ready, empty) { if (ready && !onFilm) focusSoon(first) }
     LaunchedEffect(Unit) { if (onFilm) { delay(3_000); if (focusedTag?.startsWith(FILM) == true) { focusedTag = null; delay(50); focusSoon(first) } } } // it is gone
-    LaunchedEffect(upcoming) { if (upcoming == null && shown != null) focusSoon(first) }
+    LaunchedEffect(upcoming, accounts) { if (upcoming == null && !accounts && ready) focusSoon(first) }
 
     val reminders = remember(settings.reminders) { Reminders.keys(settings) }
     val card = if (phone) 220.dp else 268.dp
     val side = if (phone) 16.dp else Tokens.SafeMargin
-    // The rows in order; the first card of the first one, or the one that had the focus, takes it.
+    // The rows in order. The focus is on what had it, else on the banner, else on the first card.
+    val favorites = Shelf("home_favorites", t("Favorites on now"), shown?.favorites.orEmpty().map(::Cell))
     val rows = if (shown == null) emptyList() else listOf(
-        Shelf("home_favorites", t("Favorites on now"), shown.favorites.map(::Cell)),
         Shelf("home_recent", t("Watched last"), shown.recent.map(::Cell)),
         Shelf("home_sports", t("Sports on now"), sports.map(::Cell)),
         Shelf("home_soon", t("Starting soon"), shown.soon.map(::Cell)),
         Shelf("home_tonight", t("Tonight"), shown.tonight.map(::Cell)),
     ).filter { it.cells.isNotEmpty() }
-    val tags = rows.flatMap { r -> r.cells.indices.map { "${r.tag}_$it" } }
-    val target = focusedTag?.takeIf { it in tags } ?: tags.firstOrNull()
+    val headerTags = if (phone) listOf("home_account") else listOf("home_settings", "home_search", "home_account")
+    val bannerTags = if (banner.isEmpty()) emptyList() else listOf("hero_play", "hero_info")
+    val cardTags = (listOf(favorites) + rows).flatMap { r -> r.cells.indices.map { "${r.tag}_$it" } }
+    val tags = headerTags + bannerTags + cardTags +
+        List(newFilms.size) { "home_new_films_$it" } + List(newSeries.size) { "home_new_series_$it" }
+    val target = focusedTag?.takeIf { it in tags } ?: bannerTags.firstOrNull() ?: cardTags.firstOrNull()
+        ?: "home_new_films_0".takeIf { newFilms.isNotEmpty() } ?: "home_new_series_0".takeIf { newSeries.isNotEmpty() }
+    fun held(tag: String): Modifier = (if (tag == target) Modifier.focusRequester(first) else Modifier).onFocusChanged { if (it.isFocused) focusedTag = tag }
 
     // A show that began (or ended) leaves its row, and with it went the focus: to the card in its place. A remote's only: a finger scrolls.
     var focusInside by remember { mutableStateOf(false) }
     val tv = LocalFormFactor.current == FormFactor.TV
-    LaunchedEffect(tags.size, home, sports) { if (tv && shown != null && upcoming == null && !onFilm) { delay(100); if (!focusInside) focusSoon(first) } }
+    LaunchedEffect(tags.size, home, sports) { if (tv && ready && upcoming == null && !accounts && !onFilm) { delay(100); if (!focusInside) focusSoon(first) } }
 
     Column(Modifier.fillMaxSize().onFocusChanged { focusInside = it.hasFocus }.testTag("home_screen")) {
         val list = rememberLazyListState()
-        // The films' row is the last one and loads after the shows: down to it again.
-        LaunchedEffect(showFilms, rows.size) {
-            if (onFilm && showFilms && list.layoutInfo.visibleItemsInfo.none { it.key == "films" }) list.scrollToItem(rows.size + 1)
+        // The films' row loads after the shows: back to it.
+        LaunchedEffect(showFilms, ready) {
+            if (onFilm && showFilms && list.layoutInfo.visibleItemsInfo.none { it.key == "films" }) list.scrollToItem(1)
         }
         LazyColumn(
             state = list,
             modifier = Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (phone) 18.dp else 22.dp),
             contentPadding = PaddingValues(start = side, end = side, top = side, bottom = side),
         ) {
-            item(key = "title") {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    if (!phone) Box(Modifier.size(46.dp).background(Tokens.Cyan.copy(alpha = 0.16f), RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Rounded.Home, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(24.dp))
-                    }
-                    Text(t("Home"), modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = if (phone) 30.sp else 28.sp, fontWeight = FontWeight.ExtraBold))
-                    if (!phone) Clock(TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium))
+            item(key = "top") {
+                // Up to the banner or the buttons: the whole top of the page shows.
+                Column(
+                    Modifier.onFocusChanged { if (it.hasFocus && tv) scope.launch { list.animateScrollToItem(0) } },
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    HomeHeader(
+                        phone, weather, place?.name, accounts = !kids,
+                        onSettings = { nav.push(Screen.Settings) }, onSearch = { nav.push(Screen.Search) }, onAccounts = { accounts = true },
+                        button = { held(it).testTag(it) },
+                    )
+                    if (banner.isNotEmpty()) HomeHero(banner, phone, play = held("hero_play"), info = held("hero_info"))
                 }
             }
             if (empty) item(key = "empty") {
                 Column(Modifier.testTag("home_empty"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(t("Your favourites and the channels you watched last show here, with what's on now and later today. Hold OK on a channel to add it to Favorites."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
                     ActionButton(t("Back"), { nav.back() }, Modifier.focusRequester(first))
-                }
-            }
-            rows.forEach { row ->
-                item(key = row.tag) {
-                    Column(Modifier.testTag(row.tag), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(row.title, style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
-                        LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            itemsIndexed(row.cells, key = { _, c -> if (row.tag == "home_favorites" || row.tag == "home_recent") c.channel.id else "${c.channel.id}|${c.programme?.id}" }) { i, c ->
-                                val tag = "${row.tag}_$i"
-                                val later = c.upcoming(now)
-                                ShowCard(
-                                    c, now, later && c.programme?.let { Reminders.key(c.channel.playlistId, c.channel.stableKey, it.startMs) } in reminders,
-                                    Modifier.width(card).then(if (tag == target) Modifier.focusRequester(first) else Modifier).onFocusChanged { if (it.isFocused) focusedTag = tag }.testTag(tag),
-                                ) { if (later) upcoming = ProgrammeHit(c.programme!!, c.channel) else play(c.channel) }
-                            }
-                        }
-                    }
                 }
             }
             if (showFilms) item(key = "films") {
@@ -215,20 +245,83 @@ fun HomeScreen() {
                     backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
                     onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
                     onHold = onHold@{ r ->
-                    val p = r.progress
-                    val series = p.seriesId
-                    focusedTag = FILM + app.dayiplayer.ui.library.resumeId(p)
-                    nav.push(if (series != null) Screen.SeriesDetails(p.playlistId, series) else Screen.MovieDetails(p.playlistId, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
+                        val p = r.progress
+                        val series = p.seriesId
+                        focusedTag = FILM + app.dayiplayer.ui.library.resumeId(p)
+                        nav.push(if (series != null) Screen.SeriesDetails(p.playlistId, series) else Screen.MovieDetails(p.playlistId, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
                     },
                 )
             }
+            fun channelRow(row: Shelf) = item(key = row.tag) {
+                Column(Modifier.testTag(row.tag), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RowTitle(row.title)
+                    LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        itemsIndexed(row.cells, key = { _, c -> if (row.tag == "home_favorites" || row.tag == "home_recent") c.channel.id else "${c.channel.id}|${c.programme?.id}" }) { i, c ->
+                            val tag = "${row.tag}_$i"
+                            val later = c.upcoming(now)
+                            ShowCard(
+                                c, now, later && c.programme?.let { Reminders.key(c.channel.playlistId, c.channel.stableKey, it.startMs) } in reminders,
+                                Modifier.width(card).then(held(tag)).testTag(tag),
+                            ) { if (later) upcoming = ProgrammeHit(c.programme!!, c.channel) else play(c.channel) }
+                        }
+                    }
+                }
+            }
+            if (favorites.cells.isNotEmpty()) channelRow(favorites)
+            val poster = if (phone) 108.dp else 136.dp
+            if (newFilms.isNotEmpty()) item(key = "new_films") {
+                Column(Modifier.testTag("home_new_films"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RowTitle(t("Newly added films"))
+                    LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        itemsIndexed(newFilms, key = { _, m -> "${m.playlistId}:${m.streamId}" }) { i, m ->
+                            val tag = "home_new_films_$i"
+                            PosterCard(
+                                m.name, m.poster, tag, { if (it) focusedTag = tag }, width = poster,
+                                focusRequester = first.takeIf { tag == target }, caption = added(m.addedAt, now),
+                            ) { nav.push(Screen.MovieDetails(m.playlistId, m.streamId)) }
+                        }
+                    }
+                }
+            }
+            if (newSeries.isNotEmpty()) item(key = "new_series") {
+                Column(Modifier.testTag("home_new_series"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RowTitle(t("Newly added series"))
+                    LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        itemsIndexed(newSeries, key = { _, s -> "${s.playlistId}:${s.seriesId}" }) { i, s ->
+                            val tag = "home_new_series_$i"
+                            PosterCard(
+                                s.name, s.cover, tag, { if (it) focusedTag = tag }, width = poster,
+                                focusRequester = first.takeIf { tag == target }, caption = added(s.lastModified, now),
+                            ) { nav.push(Screen.SeriesDetails(s.playlistId, s.seriesId)) }
+                        }
+                    }
+                }
+            }
+            rows.forEach { channelRow(it) }
         }
     }
+    if (accounts) HomeAccount(settings) { accounts = false }
     upcoming?.let { hit ->
         androidx.activity.compose.BackHandler { upcoming = null }
         UpcomingChoices(hit.channel, hit.programme, onClose = { upcoming = null }, onMessage = { toast = it }, onWatch = { upcoming = null; play(hit.channel) })
     }
     toast?.let { app.dayiplayer.ui.player.Toast(it) }
+}
+
+@Composable
+private fun RowTitle(title: String) = Text(title, style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
+
+/** When a title came: "Today", "3 days ago"; a date after two months; nothing when the provider gave none. */
+private fun added(at: Long?, now: Long): String? {
+    val days = HomeFeed.daysSince(at, now) ?: return null
+    return when {
+        days == 0 -> t("Today")
+        days == 1 -> t("Yesterday")
+        days < 7 -> tf("%d days ago", days)
+        days < 14 -> t("1 week ago")
+        days < 60 -> tf("%d weeks ago", days / 7)
+        else -> DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(at!!))
+    }
 }
 
 private class Shelf(val tag: String, val title: String, val cells: List<Cell>)

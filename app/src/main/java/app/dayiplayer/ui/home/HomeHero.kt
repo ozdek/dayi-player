@@ -1,0 +1,180 @@
+package app.dayiplayer.ui.home
+
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.dayiplayer.core.xtream.XtreamDetails
+import app.dayiplayer.data.LibraryRepository
+import app.dayiplayer.data.Parental
+import app.dayiplayer.data.db.MovieEntity
+import app.dayiplayer.data.db.SeriesEntity
+import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.components.ActionButton
+import app.dayiplayer.ui.components.RemoteImage
+import app.dayiplayer.ui.components.Text
+import app.dayiplayer.ui.library.MetaLine
+import app.dayiplayer.ui.library.filmParts
+import app.dayiplayer.ui.library.shownInfo
+import app.dayiplayer.ui.t
+import app.dayiplayer.ui.theme.ThemeState
+import app.dayiplayer.ui.theme.Tokens
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+private const val TURN_MS = 8_000L
+
+/**
+ * The banner of the home page: the newest films and series, one at a time, with Watch now and More info.
+ * The buttons stay where they are while the titles change, so the remote's focus stays on them.
+ */
+@Composable
+internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier) {
+    val graph = LocalGraph.current
+    val nav = LocalNavigator.current
+    val scope = rememberCoroutineScope()
+    var at by rememberSaveable { mutableIntStateOf(0) }
+    val shown = titles[at.mod(titles.size)]
+    // The film or series shown is in this playlist.
+    val pid = when (shown) { is MovieEntity -> shown.playlistId; is SeriesEntity -> shown.playlistId; else -> 0L }
+    val details = remember { mutableStateMapOf<Pair<Long, Long>, XtreamDetails>() }
+
+    // A film's list entry has no description: asked once, for the film that stayed a moment.
+    LaunchedEffect(shown) {
+        val film = shown as? MovieEntity ?: return@LaunchedEffect
+        if (pid to film.streamId in details) return@LaunchedEffect
+        delay(300)
+        val playlist = graph.playlists.get(pid) ?: return@LaunchedEffect
+        runCatching { graph.library.movieDetails(playlist, film.streamId) }.getOrNull()?.let { details[pid to film.streamId] = it }
+    }
+    LaunchedEffect(titles.size, at) {
+        if (titles.size > 1 && ThemeState.animations) { delay(TURN_MS); at = (at + 1).mod(titles.size) }
+    }
+
+    fun open() = when (shown) {
+        is MovieEntity -> nav.push(Screen.MovieDetails(pid, shown.streamId))
+        is SeriesEntity -> nav.push(Screen.SeriesDetails(pid, shown.seriesId))
+        else -> Unit
+    }
+    fun watch() {
+        // With an age limit or a lock, the title's page decides: it knows the rating and asks for the PIN.
+        val settings = graph.settings.latest
+        val series = shown is SeriesEntity
+        val category = (shown as? MovieEntity)?.category ?: (shown as? SeriesEntity)?.category
+        if (!graph.player.unlocked.value && (Parental.ageGated(settings) || Parental.libraryLocked(settings, pid, series, category))) { open(); return }
+        scope.launch {
+            val playlist = graph.playlists.get(pid) ?: return@launch
+            when (shown) {
+                is SeriesEntity -> {
+                    val next = runCatching { graph.library.seriesPlay(playlist, shown) }.getOrNull()
+                    if (next != null) nav.push(Screen.VodPlayer(next)) else open()
+                }
+                is MovieEntity -> {
+                    val from = graph.db.vod().progress(pid, LibraryRepository.movieKey(shown.streamId))?.takeIf { !it.finished }?.positionMs ?: 0
+                    nav.push(Screen.VodPlayer(graph.library.moviePlay(playlist, shown, from)))
+                }
+            }
+        }
+    }
+
+    val shape = Tokens.corners(RoundedCornerShape(24.dp))
+    Box(Modifier.fillMaxWidth().height(if (phone) 320.dp else 300.dp).clip(shape).background(Tokens.Surface).testTag("home_hero")) {
+        Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "home banner") { item ->
+            val known = shownInfo(item, (item as? MovieEntity)?.let { details[it.playlistId to it.streamId] })
+            val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
+            val series = item is SeriesEntity
+            val parts = if (series) listOfNotNull(known.details.year, known.details.genre) else filmParts(known.details)
+            val wide = known.details.backdrop
+            Box(Modifier.fillMaxSize()) {
+                if (phone) {
+                    RemoteImage(wide ?: known.poster, Modifier.fillMaxSize())
+                    Box(Modifier.fillMaxSize().background(Tokens.Background.copy(alpha = 0.72f)))
+                } else {
+                    // A wide picture fills the banner; without one the poster stands whole on the right.
+                    if (wide != null) RemoteImage(wide, Modifier.fillMaxSize())
+                    else RemoteImage(known.poster, Modifier.align(Alignment.CenterEnd).padding(end = 48.dp).fillMaxHeight().aspectRatio(2f / 3f))
+                    Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.25f to Tokens.Background.copy(alpha = 0.95f), 0.8f to Color.Transparent)))
+                }
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Tokens.Background.copy(alpha = 0.9f))))
+                Row(
+                    Modifier.fillMaxSize().padding(start = if (phone) 16.dp else 28.dp, end = if (phone) 16.dp else 28.dp, top = 16.dp, bottom = 76.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    if (phone) Box(
+                        Modifier.fillMaxHeight().aspectRatio(2f / 3f).clip(Tokens.corners(RoundedCornerShape(12.dp))).background(Tokens.Raised).border(1.dp, Tokens.Outline, Tokens.corners(RoundedCornerShape(12.dp))),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(name.take(1), style = TextStyle(color = Tokens.TextSecondary, fontSize = 40.sp, fontWeight = FontWeight.Bold))
+                        RemoteImage(known.poster ?: wide, Modifier.fillMaxSize())
+                    }
+                    Column(Modifier.fillMaxWidth(if (phone) 1f else 0.6f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom)) {
+                        Text(
+                            if (series) t("Newly added series") else t("Newly added film"), maxLines = 1,
+                            style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold),
+                        )
+                        Text(
+                            name, maxLines = if (phone) 3 else 2, overflow = TextOverflow.Ellipsis,
+                            style = TextStyle(color = Tokens.Text, fontSize = if (phone) 22.sp else 32.sp, lineHeight = if (phone) 26.sp else 37.sp, fontWeight = FontWeight.ExtraBold),
+                        )
+                        MetaLine(if (phone) parts.take(2) else parts, known.details.rating)
+                        known.details.plot?.takeIf { it.isNotBlank() }?.let {
+                            Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = if (phone) Tokens.CaptionSize else Tokens.BodySize))
+                        }
+                    }
+                }
+            }
+        }
+        Row(
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = if (phone) 16.dp else 28.dp, end = if (phone) 16.dp else 28.dp, bottom = 18.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            ActionButton(t("Watch now"), ::watch, if (phone) play.weight(1f) else play, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
+            ActionButton(t("More info"), { open() }, if (phone) info.weight(1f) else info, tag = "hero_info", icon = Icons.Rounded.Info)
+            if (!phone) {
+                Box(Modifier.weight(1f))
+                repeat(titles.size) { i ->
+                    Box(Modifier.size(8.dp).background(if (i == at.mod(titles.size)) Tokens.Cyan else Tokens.TextSecondary.copy(alpha = 0.45f), CircleShape))
+                }
+            }
+        }
+    }
+}
