@@ -1623,5 +1623,20 @@
 "Missing channel logos": "Logotipi kanala koji nedostaju",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Sada bi se trebalo učitati više logotipa, a 24/7 kanali bez logotipa mogu prikazati plakat.",
 "Updates on Android 7.0": "Ažuriranja na Androidu 7.0",
-"Checking for updates works again on older devices.": "Provjera ažuriranja ponovno radi na starijim uređajima."
+"Checking for updates works again on older devices.": "Provjera ažuriranja ponovno radi na starijim uređajima.",
+"API key": "API ključ",
+"How to set it up": "Kako postaviti",
+"Subtitles from the internet (OpenSubtitles)": "Titlovi s interneta (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Za filmove i serije: otvorite „Titlovi“ u playeru i odaberite „Pretraži na internetu…“.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Prijavljeni na stranici otvorite opensubtitles.com/consumers, dodajte consumer (bilo koje ime, anonimna preuzimanja uključena) i upišite njegov API ključ ovdje u „API ključ“.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Ovdje upišite korisničko ime (ne e-adresu) i lozinku, zatim pritisnite Test.",
+"Downloads count on your account and are limited per day.": "Preuzimanja se broje na vaš račun i dnevno su ograničena.",
+"Signed in: subtitles can be downloaded.": "Prijavljeni ste: titlovi se mogu preuzimati.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Postavite OpenSubtitles u Postavke → Gledanje → Titlovi.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles nije prihvatio API ključ",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles nije prihvatio korisničko ime ili lozinku",
+"Enter your API key first": "Najprije upišite API ključ",
+"Enter your username and password first": "Najprije upišite korisničko ime i lozinku",
+"Paste the details and send them. They fill the fields on this screen.": "Zalijepite podatke i pošaljite ih. Oni popunjavaju polja na ovom zaslonu.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Ovdje upišite korisničko ime (ne e-adresu) i lozinku, zatim pritisnite Test."
 }

@@ -1624,5 +1624,20 @@
 "Missing channel logos": "არხების დაკარგული ლოგოები",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "ახლა მეტი ლოგო უნდა ჩაიტვირთოს, ხოლო ლოგოს გარეშე 24/7 არხებს შეუძლიათ პოსტერის ჩვენება.",
 "Updates on Android 7.0": "განახლებები Android 7.0-ზე",
-"Checking for updates works again on older devices.": "განახლებების შემოწმება ძველ მოწყობილობებზე ისევ მუშაობს."
+"Checking for updates works again on older devices.": "განახლებების შემოწმება ძველ მოწყობილობებზე ისევ მუშაობს.",
+"API key": "API გასაღები",
+"How to set it up": "როგორ დავაყენოთ",
+"Subtitles from the internet (OpenSubtitles)": "სუბტიტრები ინტერნეტიდან (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "ფილმებისა და სერიალებისთვის: დამკვრელში გახსენით სუბტიტრები და აირჩიეთ „ონლაინ ძიება…“.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. საიტზე შესულმა გახსენით opensubtitles.com/consumers, დაამატეთ consumer (ნებისმიერი სახელი, ანონიმური ჩამოტვირთვა ჩართული) და მისი API გასაღები ჩაწერეთ აქ, ველში „API გასაღები“.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. აქ შეიყვანეთ მომხმარებლის სახელი (არა ელფოსტა) და პაროლი, შემდეგ დააჭირეთ შემოწმებას.",
+"Downloads count on your account and are limited per day.": "ჩამოტვირთვები თქვენს ანგარიშზე ითვლება და დღიურად შეზღუდულია.",
+"Signed in: subtitles can be downloaded.": "შესვლა შესრულდა: სუბტიტრების ჩამოტვირთვა შესაძლებელია.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "დააყენეთ OpenSubtitles: პარამეტრები → ყურება → სუბტიტრები.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles-მა API გასაღები არ მიიღო",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles-მა მომხმარებლის სახელი ან პაროლი არ მიიღო",
+"Enter your API key first": "ჯერ შეიყვანეთ API გასაღები",
+"Enter your username and password first": "ჯერ შეიყვანეთ მომხმარებლის სახელი და პაროლი",
+"Paste the details and send them. They fill the fields on this screen.": "ჩასვით მონაცემები და გააგზავნეთ. ისინი ამ ეკრანის ველებს შეავსებს.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. აქ შეიყვანეთ მომხმარებლის სახელი (არა ელფოსტა) და პაროლი, შემდეგ დააჭირეთ შემოწმებას."
 }

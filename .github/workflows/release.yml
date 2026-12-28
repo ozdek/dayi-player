@@ -154,6 +154,8 @@ jobs:
         run: python3 tools/sports/team_lists.py
 
       - name: Build the APK
+        env:
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
         run: |
           v="${TAG#v}"
           mkdir -p dist

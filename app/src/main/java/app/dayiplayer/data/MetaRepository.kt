@@ -24,6 +24,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONObject
 import okio.Buffer
 import java.io.File
 import java.net.URLEncoder
@@ -35,19 +36,22 @@ object MetaEndpoints {
     @Volatile var tmdbImages = "https://image.tmdb.org/t/p"
     @Volatile var omdb = "https://www.omdbapi.com"
     @Volatile var openSubtitles = "https://api.opensubtitles.com/api/v1"
+    /** Dayı Player's own OpenSubtitles key, empty in a build made without it; the viewer's own key goes first. */
+    @Volatile var openSubtitlesAppKey: String = app.dayiplayer.BuildConfig.OPENSUBTITLES_KEY
     @Volatile var introDb = "https://api.introdb.app"
 }
 
 /** What to look up subtitles for: a film ([season] null) or an episode. [languages]: ISO 639-1, best first. */
 data class SubQuery(val title: String, val year: Int?, val season: Int?, val episode: Int?, val languages: List<String>)
 
-/** OpenSubtitles refused the download (usually: today's free downloads are used up). */
+/** OpenSubtitles refused the search or the download; the message is for the viewer. */
 class SubtitleRefused(message: String) : Exception(message)
 
 /**
  * Movies & Series extras from online services, each with the viewer's own free key (Settings → API keys):
  * TMDB (descriptions, pictures, cast, Top 10, recommendations), OMDb (IMDb and Rotten Tomatoes ratings) and
- * OpenSubtitles. Nothing is sent to a service whose key isn't saved; answers are kept for a while.
+ * OpenSubtitles (with the viewer's sign-in there too, if they enter one, so downloads count on their account).
+ * Nothing is sent to a service whose key isn't saved; answers are kept for a while.
  */
 class MetaRepository(
     private val db: DayiPlayerDatabase,
@@ -69,7 +73,7 @@ class MetaRepository(
         buildSet {
             if (!s.tmdbKey.isNullOrBlank()) add(Service.TMDB)
             if (!s.omdbKey.isNullOrBlank()) add(Service.OMDB)
-            if (!s.openSubtitlesKey.isNullOrBlank()) add(Service.OPENSUBTITLES)
+            if (!s.openSubtitles.key.isNullOrBlank() || MetaEndpoints.openSubtitlesAppKey.isNotEmpty()) add(Service.OPENSUBTITLES)
         }
     }
 
@@ -77,7 +81,7 @@ class MetaRepository(
         when (service) {
             Service.TMDB -> it.tmdbKey
             Service.OMDB -> it.omdbKey
-            Service.OPENSUBTITLES -> it.openSubtitlesKey
+            Service.OPENSUBTITLES -> it.openSubtitles.key?.ifBlank { null } ?: MetaEndpoints.openSubtitlesAppKey
         }
     }?.trim()?.ifEmpty { null }
 
@@ -213,7 +217,10 @@ class MetaRepository(
             q.season?.let { append("&season_number=").append(it) }
             q.episode?.let { append("&episode_number=").append(it) }
         }
-        val body = http.newCall(os(k, url, absolute = true).build()).execute().use { if (it.isSuccessful) it.body?.string() else null } ?: return@withContext emptyList()
+        val body = http.newCall(os(k, url, absolute = true).build()).execute().use {
+            if (it.code == 401 || it.code == 403) throw SubtitleRefused("OpenSubtitles didn't accept the API key")
+            if (it.isSuccessful) it.body?.string() else null
+        } ?: return@withContext emptyList()
         val order = q.languages.distinct()
         runCatching { OpenSubtitlesJson.search(buffer(body)) }.getOrDefault(emptyList())
             .sortedWith(compareBy<SubHit>({ order.indexOf(it.language).let { i -> if (i < 0) order.size else i } }, { -it.downloads }))
@@ -222,11 +229,18 @@ class MetaRepository(
     /** Downloads [hit] into [dir] (at most 2 MB); [SubtitleRefused] says why OpenSubtitles refused it. */
     suspend fun downloadSubtitle(hit: SubHit, dir: File): File = withContext(Dispatchers.IO) {
         val k = key(Service.OPENSUBTITLES) ?: throw SubtitleRefused("No OpenSubtitles key")
-        val answer = http.newCall(os(k, "/download").post("""{"file_id":${hit.fileId}}""".toRequestBody(JSON)).build()).execute().use { r ->
-            val text = r.body?.string().orEmpty()
-            if (r.code == 406) throw SubtitleRefused("Today's free downloads are used up")
-            if (!r.isSuccessful) throw SubtitleRefused("HTTP ${r.code}")
-            text
+        var session = signIn(k)
+        var (code, answer) = askDownload(k, hit, session)
+        // A sign-in lasts a day; an older one is made again, once.
+        if (code == 401 && session != null) {
+            signedIn = null
+            session = signIn(k)
+            askDownload(k, hit, session).let { code = it.first; answer = it.second }
+        }
+        when {
+            code == 406 -> throw SubtitleRefused("Today's free downloads are used up")
+            (code == 401 || code == 403) && session == null -> throw SubtitleRefused("Set up OpenSubtitles in Settings → Viewing → Subtitles.")
+            code !in 200..299 -> throw SubtitleRefused("HTTP $code")
         }
         val link = OpenSubtitlesJson.downloadLink(buffer(answer)) ?: throw SubtitleRefused("Today's free downloads are used up")
         val file = File(dir.apply { mkdirs() }, "${hit.fileId}.srt")
@@ -238,8 +252,56 @@ class MetaRepository(
         file
     }
 
-    private fun os(key: String, path: String, absolute: Boolean = false) = Request.Builder()
-        .url(if (absolute) path else MetaEndpoints.openSubtitles + path)
+    private fun askDownload(key: String, hit: SubHit, session: Session?): Pair<Int, String> {
+        val request = os(key, "/download", base = session?.base).post("""{"file_id":${hit.fileId}}""".toRequestBody(JSON))
+        session?.let { request.header("Authorization", "Bearer ${it.token}") }
+        return http.newCall(request.build()).execute().use { it.code to it.body?.string().orEmpty() }
+    }
+
+    /** The viewer's sign-in at opensubtitles.com; [base] is the server their account is to use (VIP has its own). */
+    private class Session(val login: String, val token: String, val base: String, val at: Long)
+
+    @Volatile private var signedIn: Session? = null
+
+    /** The sign-in that was turned down: not sent again until it is changed (OpenSubtitles blocks repeated attempts). */
+    @Volatile private var refused: String? = null
+
+    /** Null when no user name and password are entered. Throws [SubtitleRefused] when they are turned down. */
+    private suspend fun signIn(key: String): Session? {
+        val prefs = settings.settings.first().openSubtitles
+        val user = prefs.user?.trim()?.ifEmpty { null } ?: return null
+        val pass = prefs.pass?.ifEmpty { null } ?: return null
+        val login = "$key\n$user\n$pass"
+        signedIn?.takeIf { it.login == login && System.currentTimeMillis() - it.at < SESSION_MS }?.let { return it }
+        if (refused == login) throw SubtitleRefused(WRONG_SIGN_IN)
+        val body = JSONObject().put("username", user).put("password", pass).toString().toRequestBody(JSON)
+        return http.newCall(os(key, "/login").post(body).build()).execute().use { r ->
+            if (r.code == 400 || r.code == 401) {
+                refused = login
+                throw SubtitleRefused(WRONG_SIGN_IN)
+            }
+            if (r.code == 403) throw SubtitleRefused("OpenSubtitles didn't accept the API key")
+            if (!r.isSuccessful) throw SubtitleRefused("HTTP ${r.code}")
+            val json = runCatching { JSONObject(r.body?.string().orEmpty()) }.getOrNull()
+            val token = json?.optString("token").orEmpty().ifEmpty { throw SubtitleRefused(WRONG_SIGN_IN) }
+            // Only OpenSubtitles' own servers get the token.
+            val host = json?.optString("base_url").orEmpty()
+            val base = if (host.matches(Regex("[a-z0-9-]+\\.opensubtitles\\.com"))) "https://$host/api/v1" else MetaEndpoints.openSubtitles
+            Session(login, token, base, System.currentTimeMillis()).also { signedIn = it; refused = null }
+        }
+    }
+
+    /** Signs in with the saved user name and password, to say whether they work. Null: they do; else what is wrong. */
+    suspend fun checkSignIn(): String? = withContext(Dispatchers.IO) {
+        val k = key(Service.OPENSUBTITLES) ?: return@withContext "Enter your API key first"
+        signedIn = null
+        refused = null
+        runCatching { if (signIn(k) == null) "Enter your username and password first" else null }
+            .getOrElse { it.message ?: it.javaClass.simpleName }
+    }
+
+    private fun os(key: String, path: String, absolute: Boolean = false, base: String? = null) = Request.Builder()
+        .url(if (absolute) path else (base ?: MetaEndpoints.openSubtitles) + path)
         .header("Api-Key", key).header("User-Agent", userAgent).header("Accept", "application/json")
 
     /** The body of a successful GET, or null (no network, an error answer). */
@@ -279,6 +341,8 @@ class MetaRepository(
         const val DAYS_7 = 7 * 86_400_000L
         const val DAYS_14 = 14 * 86_400_000L
         const val MAX_SUBTITLE = 2 * 1024 * 1024
+        const val SESSION_MS = 23 * 3_600_000L
+        const val WRONG_SIGN_IN = "OpenSubtitles didn't accept the username or password"
         val IMDB_ID = Regex("""^tt[0-9]{7,9}$""")
     }
 }

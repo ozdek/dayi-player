@@ -1624,5 +1624,20 @@
 "Missing channel logos": "Логотипи канала који недостају",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Сада би требало да се учита више логотипа, а 24/7 канали без логотипа могу да прикажу постер.",
 "Updates on Android 7.0": "Ажурирања на Android 7.0",
-"Checking for updates works again on older devices.": "Провера ажурирања поново ради на старијим уређајима."
+"Checking for updates works again on older devices.": "Провера ажурирања поново ради на старијим уређајима.",
+"API key": "API кључ",
+"How to set it up": "Како подесити",
+"Subtitles from the internet (OpenSubtitles)": "Титлови са интернета (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "За филмове и серије: отворите „Титлови“ у плејеру и изаберите „Претражи на интернету…“.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Пријављени на сајт, отворите opensubtitles.com/consumers, додајте consumer (било које име, анонимна преузимања укључена) и упишите његов API кључ овде у „API кључ“.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Овде унесите корисничко име (не имејл адресу) и лозинку, па притисните „Тест“.",
+"Downloads count on your account and are limited per day.": "Преузимања се рачунају на ваш налог и имају дневно ограничење.",
+"Signed in: subtitles can be downloaded.": "Пријављени сте: титлови се могу преузимати.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Подесите OpenSubtitles у Подешавања → Гледање → Титлови.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles није прихватио API кључ",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles није прихватио корисничко име или лозинку",
+"Enter your API key first": "Прво унесите API кључ",
+"Enter your username and password first": "Прво унесите корисничко име и лозинку",
+"Paste the details and send them. They fill the fields on this screen.": "Налепите податке и пошаљите их. Они попуњавају поља на овом екрану.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Овде унесите корисничко име (не имејл адресу) и лозинку, па притисните „Тест“."
 }

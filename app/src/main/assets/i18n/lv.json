@@ -1622,5 +1622,20 @@
 "Missing channel logos": "Trūkstošie kanālu logotipi",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Tagad vajadzētu ielādēties vairāk logotipiem, un 24/7 kanāli bez logotipa var rādīt plakātu.",
 "Updates on Android 7.0": "Atjauninājumi Android 7.0",
-"Checking for updates works again on older devices.": "Vecākās ierīcēs atkal darbojas atjauninājumu pārbaude."
+"Checking for updates works again on older devices.": "Vecākās ierīcēs atkal darbojas atjauninājumu pārbaude.",
+"API key": "API atslēga",
+"How to set it up": "Kā iestatīt",
+"Subtitles from the internet (OpenSubtitles)": "Subtitri no interneta (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Filmām un seriāliem: atskaņotājā atveriet “Subtitri” un izvēlieties “Meklēt tiešsaistē…”.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Pierakstījies vietnē, atveriet opensubtitles.com/consumers, pievienojiet consumer (jebkurš nosaukums, anonīmas lejupielādes ieslēgtas) un ierakstiet tā API atslēgu šeit laukā “API atslēga”.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Šeit ievadiet lietotājvārdu (ne e-pasta adresi) un paroli, tad nospiediet “Pārbaudīt”.",
+"Downloads count on your account and are limited per day.": "Lejupielādes tiek skaitītas jūsu kontā un ir ierobežotas dienā.",
+"Signed in: subtitles can be downloaded.": "Pierakstīšanās izdevās: subtitrus var lejupielādēt.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Iestatiet OpenSubtitles: Iestatījumi → Skatīšanās → Subtitri.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles nepieņēma API atslēgu",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles nepieņēma lietotājvārdu vai paroli",
+"Enter your API key first": "Vispirms ievadiet API atslēgu",
+"Enter your username and password first": "Vispirms ievadiet lietotājvārdu un paroli",
+"Paste the details and send them. They fill the fields on this screen.": "Ielīmējiet datus un nosūtiet tos. Tie aizpilda laukus šajā ekrānā.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Šeit ievadiet lietotājvārdu (ne e-pasta adresi) un paroli, tad nospiediet “Pārbaudīt”."
 }

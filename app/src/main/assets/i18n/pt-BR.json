@@ -1629,5 +1629,20 @@
 "Missing channel logos": "Logos de canais que faltavam",
 "More channel logos should load now, and 24/7 channels without one can show a poster.": "Agora mais logos devem carregar, e canais 24/7 sem logo podem mostrar um pôster.",
 "Updates on Android 7.0": "Atualizações no Android 7.0",
-"Checking for updates works again on older devices.": "A busca por atualizações voltou a funcionar em aparelhos mais antigos."
+"Checking for updates works again on older devices.": "A busca por atualizações voltou a funcionar em aparelhos mais antigos.",
+"API key": "Chave de API",
+"How to set it up": "Como configurar",
+"Subtitles from the internet (OpenSubtitles)": "Legendas da internet (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Para filmes e séries: abra Legendas no player e escolha “Pesquisar online…”.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Conectado ao site, abra opensubtitles.com/consumers, adicione um consumer (qualquer nome, downloads anônimos ativados) e copie a chave de API para “Chave de API” aqui.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Digite aqui seu nome de usuário (não o e-mail) e sua senha e pressione Testar.",
+"Downloads count on your account and are limited per day.": "Os downloads contam na sua conta e têm limite diário.",
+"Signed in: subtitles can be downloaded.": "Conectado: as legendas podem ser baixadas.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Configure o OpenSubtitles em Configurações → Reprodução → Legendas.",
+"OpenSubtitles didn't accept the API key": "O OpenSubtitles não aceitou a chave de API",
+"OpenSubtitles didn't accept the username or password": "O OpenSubtitles não aceitou o usuário ou a senha",
+"Enter your API key first": "Digite primeiro sua chave de API",
+"Enter your username and password first": "Digite primeiro seu usuário e sua senha",
+"Paste the details and send them. They fill the fields on this screen.": "Cole os dados e envie. Eles preenchem os campos desta tela.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Digite aqui seu nome de usuário (não o e-mail) e sua senha e pressione Testar."
 }

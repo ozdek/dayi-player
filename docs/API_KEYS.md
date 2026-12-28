@@ -7,11 +7,11 @@ backdrops, trailers, episodes). With your own **free** keys, it adds more:
 |---|---|---|
 | **TMDB** (themoviedb.org) | Descriptions and pictures when the provider has none, the cast with photos and their pages, **Top 10 today**, **Because you watched…** | Generous for personal use |
 | **OMDb** (omdbapi.com) | **IMDb** ratings and **Rotten Tomatoes** scores on a title's page (needs TMDB too) | 1,000 lookups a day |
-| **OpenSubtitles** (opensubtitles.com) | **Subtitles → Search online…** in the film player | A few downloads a day |
+| **OpenSubtitles** (opensubtitles.com) | **Subtitles → Search online…** in films and series | A few downloads a day |
 | **Trakt** (trakt.tv) and **Simkl** (simkl.com) | What you watch is marked watched there, what you watched elsewhere is ticked here, and your watchlist shows in Movies & Series | Free |
 
-Dayı Player ships no keys: each person uses their own, so nobody runs into someone else's limits. (Simkl is the
-exception: Dayı Player is registered there, so you only need your account.)
+Each person uses their own keys, so nobody runs into someone else's limits. Simkl and OpenSubtitles are the
+exceptions: Dayı Player is registered there, so you only need your account.
 
 ## Where to enter them
 
@@ -34,10 +34,19 @@ Use a phone or a computer for the websites.
 2. Open the link in the email to turn the key on, then copy the key into *OMDb*.
 
 ### OpenSubtitles
+The released app has its own OpenSubtitles key, so you only need an account.
+
 1. Create a free account on [opensubtitles.com](https://www.opensubtitles.com/).
-2. Open [opensubtitles.com/consumers](https://www.opensubtitles.com/consumers), add a consumer (any name) and copy
-   its **API key** into *OpenSubtitles*.
-3. A free key allows a few subtitle downloads a day; the player says when today's are used up.
+2. In **Settings → Viewing → Subtitles**, enter the account's **username** (not the email address) and **password**,
+   then press **Test**. Downloads then count on your account; without signing in there are only a few a day.
+3. Play a film or an episode, open **Subtitles** and choose **Search online…**.
+
+The password stays on the device: it is not in backups or device sync. The player says when today's downloads are
+used up.
+
+A copy you build yourself has no key: add a consumer on
+[opensubtitles.com/consumers](https://www.opensubtitles.com/consumers) and enter its **API key** on the same page
+(or set `OPENSUBTITLES_API_KEY` when building).
 
 ### Trakt and Simkl
 **Simkl** needs only a free account. **Trakt** also needs a **client ID** of your own for now (not the client secret).
