@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Fixed
+- **Playback error after the picture froze.** On some TV boxes a frozen picture decoder kept hold of the screen, so the app could not start the channel again and showed “UNSUPPORTED_FORMAT”. The app now makes a new video area for the restarted player.
 - **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.
 
 ## 0.9.85.2 — 2026-12-28

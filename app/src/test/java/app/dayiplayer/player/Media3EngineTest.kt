@@ -411,4 +411,21 @@ class Media3EngineTest {
         assertEquals("never past the last minute", e - 60_000, archiveReopenStart(s, e, 40 * 60_000, minutes = true, forwardFromMs = 29 * 60_000))
         assertEquals("never before the start", s, archiveReopenStart(s, e, -5_000, minutes = false, forwardFromMs = null))
     }
+
+    /** Report #123: a stuck decoder kept the view's surface, so the new player gets a view of its own. */
+    @Test
+    fun theRestartedPlayerStaysOffTheOldViewAndAsksForANewOne() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val engine = Media3Engine(context, HttpClients.create(), AppSettings())
+        val old = androidx.media3.ui.PlayerView(context)
+        engine.bindView(old)
+        val first = old.player
+        engine.rebuildPlayerOnNewView()
+        assertEquals("the new player is not put on the old view", first, old.player)
+        assertEquals(1, engine.videoViewEpoch.value)
+        val fresh = androidx.media3.ui.PlayerView(context)
+        engine.bindView(fresh)
+        assertNotEquals(first, fresh.player)
+        engine.release()
+    }
 }
