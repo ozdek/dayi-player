@@ -6,12 +6,14 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Changed
+- **No frame around the home page's banner.** Its picture now runs across the page, under the header, and fades into the background like on the Movies and Series pages. TV, phone and tablet.
 - **A shorter banner on the home page of phones and upright tablets.** It no longer fills the screen: the whole Continue watching row is in sight under it as soon as the page opens.
 - **No big banner on the Movies and Series pages of phones.** The rows start right under the search and the genres. TVs and tablets keep it.
 - **More accent colours, White among them.** Silver, Sky blue, Lavender, Magenta, Coral and Mint are new too. Settings → Appearance → Theme and colours → Accent colour now opens a list with a sample of each colour, instead of stepping to the next one at every press.
 
 ### Fixed
 - **Back in the home page's side menu asks whether to exit**, instead of going to live TV. Choose Exit Dayı Player to close the app, or Cancel to stay. TV, phones and tablets.
+- **Playback error after the picture froze.** On some TV boxes a frozen picture decoder kept hold of the screen, so the app could not start the channel again and showed “UNSUPPORTED_FORMAT”. The app now makes a new video area for the restarted player.
 - **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.
 
 ## 0.9.85.2 — 2026-12-28

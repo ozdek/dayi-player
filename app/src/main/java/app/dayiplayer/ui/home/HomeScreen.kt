@@ -100,6 +100,10 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.mutableFloatStateOf
 
 /** In where the focus goes back to: a Continue watching card, not a show's. */
 private const val FILM = "resume:"
@@ -240,8 +244,24 @@ fun HomeScreen() {
     var focusInside by remember { mutableStateOf(false) }
     LaunchedEffect(tags.size, home, sports) { if (tv && ready && upcoming == null && !accounts && !sideMenu && !onFilm) { delay(100); if (!focusInside) focusSoon(back()) } }
 
+    val list = rememberLazyListState()
+    // The banner's picture lies behind the page, header and all: from the page's top to the banner's foot, and it
+    // leaves with the banner as the page scrolls.
+    var art by remember { mutableStateOf<HeroArt?>(null) }
+    var pageTop by remember { mutableFloatStateOf(0f) }
+    var artFoot by remember { mutableIntStateOf(0) }
+    Box(Modifier.fillMaxSize().onGloballyPositioned { pageTop = it.positionInRoot().y }) {
+    art?.takeIf { banner.isNotEmpty() && artFoot > 0 }?.let { shownArt ->
+        HomeHeroArt(
+            shownArt, phone,
+            Modifier.fillMaxWidth().height(with(LocalDensity.current) { artFoot.toDp() }).graphicsLayer {
+                val gone = if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset.toFloat() else artFoot.toFloat()
+                translationY = -gone
+                alpha = (1f - gone / artFoot).coerceIn(0f, 1f)
+            },
+        )
+    }
     Column(Modifier.fillMaxSize().onFocusChanged { focusInside = it.hasFocus }.onSwipe(enabled = !tv) { sideMenu = true }.testTag("home_screen")) {
-        val list = rememberLazyListState()
         val header: @Composable ((@Composable () -> Unit)?) -> Unit = { menu ->
             HomeHeader(
                 phone, weather, place?.name, accounts = !kids,
@@ -290,7 +310,13 @@ fun HomeScreen() {
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         if (!tv) Box(Modifier.onSizeChanged { headerHeight = it.height }) { header(null) }
-                        if (banner.isNotEmpty()) HomeHero(banner, phone, play = held("hero_play"), info = held("hero_info"), onBeforeFirst = { sideMenu = true }, room = room)
+                        if (banner.isNotEmpty()) HomeHero(
+                            banner, phone, play = held("hero_play"), info = held("hero_info"), onBeforeFirst = { sideMenu = true }, room = room,
+                            modifier = Modifier.onGloballyPositioned {
+                                if (list.firstVisibleItemIndex == 0) artFoot = (it.positionInRoot().y - pageTop).toInt() + it.size.height + list.firstVisibleItemScrollOffset
+                            },
+                            onArt = { art = it },
+                        )
                     }
                 }
                 if (empty) item(key = "empty") {
@@ -365,6 +391,7 @@ fun HomeScreen() {
                 rows.forEach { channelRow(it) }
             }
         }
+    }
     }
     androidx.activity.compose.BackHandler(enabled = LocalScreenActive.current && upcoming == null && !accounts && !sideMenu) {
         sideMenu = true

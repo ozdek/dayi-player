@@ -46,6 +46,7 @@ import app.dayiplayer.ui.theme.pageBackground
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -302,6 +303,19 @@ class HomePageScreenTest {
         assertTrue(!exists("guide_rail"))
         rule.onNodeWithTag("home_hero").performTouchInput { swipeRight() }
         waitFor { exists("guide_rail") }
+    }
+
+    @Test
+    fun theBannerHasNoFrameAndItsPictureRunsBehindTheHeader() {
+        showAtBanner()
+        waitFor { exists("home_hero_art") }
+        val art = rule.onNodeWithTag("home_hero_art").fetchSemanticsNode().boundsInRoot
+        val banner = rule.onNodeWithTag("home_hero").fetchSemanticsNode().boundsInRoot
+        val page = rule.onNodeWithTag("home_screen").fetchSemanticsNode().boundsInRoot
+        assertEquals(page.left, art.left, 1f)
+        assertEquals(page.width, art.width, 1f)
+        assertEquals(page.top, art.top, 1f)
+        assertEquals(banner.bottom, art.bottom, 1f)
     }
 
     @Test
