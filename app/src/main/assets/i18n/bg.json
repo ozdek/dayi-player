@@ -1708,5 +1708,7 @@
 "Video and sound details": "Данни за видео и звук",
 "\"Live\" label": "Етикет „На живо“",
 "Back to the default order": "Връщане към реда по подразбиране",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK избира елемент; Нагоре/Надолу го мести; Наляво/Надясно го праща в началото или края; OK отново го оставя."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK избира елемент; Нагоре/Надолу го мести; Наляво/Надясно го праща в началото или края; OK отново го оставя.",
+"Recently watched on a button": "Скорошни с един бутон",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "В Настройки → Бутони на дистанционното вече бутон може да отваря наскоро гледаните канали."
 }

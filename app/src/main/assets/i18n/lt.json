@@ -1707,5 +1707,7 @@
 "Video and sound details": "Vaizdo ir garso duomenys",
 "\"Live\" label": "Žyma „Tiesiogiai“",
 "Back to the default order": "Grįžti į numatytąją tvarką",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK paima elementą; Aukštyn/Žemyn jį perkelia; Kairėn/Dešinėn nusiunčia į pradžią ar pabaigą; dar kartą OK padeda."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK paima elementą; Aukštyn/Žemyn jį perkelia; Kairėn/Dešinėn nusiunčia į pradžią ar pabaigą; dar kartą OK padeda.",
+"Recently watched on a button": "Neseniai žiūrėti mygtuku",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Nustatymai → Pulto mygtukai: mygtukas dabar gali atverti neseniai žiūrėtus kanalus."
 }

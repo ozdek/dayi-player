@@ -1712,5 +1712,7 @@
 "Video and sound details": "视频和声音信息",
 "\"Live\" label": "“直播”标记",
 "Back to the default order": "恢复默认顺序",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "按确定键拿起项目；上/下移动；左/右移到开头或末尾；再按确定键放下。"
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "按确定键拿起项目；上/下移动；左/右移到开头或末尾；再按确定键放下。",
+"Recently watched on a button": "一键打开最近观看",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "在“设置 → 遥控器按键”中，现在可以让某个按键打开最近观看的频道。"
 }

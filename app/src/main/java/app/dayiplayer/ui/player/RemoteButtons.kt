@@ -55,6 +55,7 @@ object RemoteButtons {
     const val INFO = "info"
     const val PROGRAMME_DETAILS = "programme_details"
     const val GROUPS = "groups"
+    const val RECENT = "recent"
     const val EXIT = "exit"
     const val LIBRARY = "library"
     const val CHANNEL_UP = "channel_up"
@@ -67,7 +68,7 @@ object RemoteButtons {
 
     /** The actions: a few of the player's own, then its option cards (by tag), which run exactly as the card does. */
     val ACTIONS: List<Pair<String, String>> = listOf(
-        NOTHING to "Nothing", OPTIONS to "Player options", INFO to "Info bar", PROGRAMME_DETAILS to "Programme details", GROUPS to "Groups", LIBRARY to "Movies & Series", EXIT to "Exit Dayı Player",
+        NOTHING to "Nothing", OPTIONS to "Player options", INFO to "Info bar", PROGRAMME_DETAILS to "Programme details", GROUPS to "Groups", RECENT to "Recent", LIBRARY to "Movies & Series", EXIT to "Exit Dayı Player",
         CHANNEL_UP to "Next channel", CHANNEL_DOWN to "Previous channel in the list", NEXT_PLAYLIST to "Next playlist", PREVIOUS_PLAYLIST to "Previous playlist",
     ) +
         listOf(

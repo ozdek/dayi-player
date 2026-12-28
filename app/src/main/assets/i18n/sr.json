@@ -1708,5 +1708,7 @@
 "Video and sound details": "Подаци о слици и звуку",
 "\"Live\" label": "Ознака „Уживо”",
 "Back to the default order": "Врати подразумевани редослед",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK узима ставку; Горе/Доле је помера; Лево/Десно шаље је на почетак или крај; поново OK је спушта."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK узима ставку; Горе/Доле је помера; Лево/Десно шаље је на почетак или крај; поново OK је спушта.",
+"Recently watched on a button": "Недавно на дугмету",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "У Подешавања → Дугмад даљинског дугме сада може да отвори недавно гледане канале."
 }

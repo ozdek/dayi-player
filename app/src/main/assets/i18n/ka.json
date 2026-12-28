@@ -1708,5 +1708,7 @@
 "Video and sound details": "ვიდეოსა და ხმის მონაცემები",
 "\"Live\" label": "წარწერა „პირდაპირი“",
 "Back to the default order": "ნაგულისხმევ რიგზე დაბრუნება",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK იღებს ელემენტს; ზევით/ქვევით გადააქვს; მარცხნივ/მარჯვნივ აგზავნის დასაწყისში ან ბოლოში; ისევ OK სვამს."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK იღებს ელემენტს; ზევით/ქვევით გადააქვს; მარცხნივ/მარჯვნივ აგზავნის დასაწყისში ან ბოლოში; ისევ OK სვამს.",
+"Recently watched on a button": "ბოლოს ნანახი ღილაკზე",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "პარამეტრები → პულტის ღილაკებში ღილაკს ახლა შეუძლია ბოლოს ნანახი არხების გახსნა."
 }

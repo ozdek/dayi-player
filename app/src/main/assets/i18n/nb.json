@@ -1703,5 +1703,7 @@
 "Video and sound details": "Bilde- og lyddetaljer",
 "\"Live\" label": "«Direkte»-merke",
 "Back to the default order": "Tilbake til standard rekkefølge",
-"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK plukker opp et element; Opp/Ned flytter det; Venstre/Høyre sender det til start eller slutt; OK igjen setter det ned."
+"OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK plukker opp et element; Opp/Ned flytter det; Venstre/Høyre sender det til start eller slutt; OK igjen setter det ned.",
+"Recently watched on a button": "Nylig sett på en knapp",
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Under Innstillinger → Fjernkontrollknapper kan en knapp nå åpne kanalene du nylig har sett."
 }
