@@ -29,6 +29,7 @@ import androidx.compose.ui.test.pressKey
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.data.OpenSubtitlesPrefs
 import app.dayiplayer.AppGraph
+import app.dayiplayer.data.AccentColor
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.AppTheme
 import app.dayiplayer.data.BackgroundKind
@@ -434,4 +435,37 @@ class SettingsHomeTest {
     @Test
     @Config(qualifiers = "w800dp-h1200dp-port-xhdpi")
     fun trackersOnATablet() = trackerRows(FormFactor.TABLET, "tablet")
+
+    /** The accent colour is picked from a list with a sample of each colour. */
+    private fun accentList(device: FormFactor, name: String) {
+        show(device, "tr") { it.copy(accent = AccentColor.THEME) }
+        rule.runOnUiThread { SettingsPlace.open(Section.THEME, "setting_accent") }
+        waitFor { exists("setting_accent") }
+        if (device == FormFactor.TV) { waitFor { focused("setting_accent") }; press(Key.DirectionCenter) }
+        else rule.onNodeWithTag("setting_accent").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { exists("accent_dialog") }
+        shot("$name-accent-list")
+        rule.onNodeWithTag("choice_Temanın rengi").assertIsDisplayed()
+        if (device == FormFactor.TV) {
+            waitFor { focused("choice_Temanın rengi") }
+            // The list is a window of its own, so the keys go to what is focused in it.
+            rule.onNodeWithTag("choice_Temanın rengi").performKeyInput { pressKey(Key.DirectionDown) }
+            waitFor { focused("choice_Beyaz") }
+            rule.onNodeWithTag("choice_Beyaz").performKeyInput { pressKey(Key.DirectionCenter) }
+        } else rule.onNodeWithTag("choice_Beyaz").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { !exists("accent_dialog") && settings.accent == AccentColor.WHITE }
+        if (device == FormFactor.TV) waitFor { focused("setting_accent") }
+        shot("$name-accent-white")
+    }
+
+    @Test
+    fun accentListOnATv() = accentList(FormFactor.TV, "tv")
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun accentListOnAPhone() = accentList(FormFactor.PHONE, "phone")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1200dp-port-xhdpi")
+    fun accentListOnATablet() = accentList(FormFactor.TABLET, "tablet")
 }

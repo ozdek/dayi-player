@@ -1769,5 +1769,12 @@
 "Home page": "Sākumlapa",
 "TV opens on Home in the top menu, and Back opens the side menu.": "Televizorā atveras augšējās izvēlnes “Sākums”, un “Atpakaļ” atver sānu izvēlni.",
 "Lay out the player": "Iekārtojiet atskaņotāju",
-"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Iestatījumi → Informācijas josla un pulkstenis → Atskaņotāja izkārtojums: novietojiet katru elementu, arī filmām un seriāliem."
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Iestatījumi → Informācijas josla un pulkstenis → Atskaņotāja izkārtojums: novietojiet katru elementu, arī filmām un seriāliem.",
+"Silver": "Sudraba",
+"Sky blue": "Debeszils",
+"Mint": "Piparmētru",
+"Coral": "Koraļļu",
+"Magenta": "Fuksīna",
+"Lavender": "Lavandas",
+"White": "Balts"
 }

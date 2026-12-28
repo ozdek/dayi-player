@@ -71,6 +71,19 @@ class PalettesTest {
         }
     }
 
+    /** Also with a colour the viewer picked, White too: the focused row's texts and a filled button's text. */
+    @Test
+    fun everyAccentStaysReadable() = AppTheme.entries.forEach { theme ->
+        val p = paletteOf(theme)
+        for (accent in AccentColor.entries - AccentColor.THEME) {
+            val colour = accentOf(accent, theme)
+            readable(theme, "text on a row focused in $accent", p.text, focusedOf(colour, p))
+            readable(theme, "small text on a row focused in $accent", p.textSecondary, focusedOf(colour, p), 3f)
+            // The new light colours: a filled button has dark text on them.
+            if (accent in listOf(AccentColor.WHITE, AccentColor.SILVER, AccentColor.SKY, AccentColor.LAVENDER, AccentColor.MINT, AccentColor.CORAL)) readable(theme, "background on a $accent button", p.background, colour)
+        }
+    }
+
     /** What plays, what is selected, the accent and an error each keep a colour of their own. */
     @Test
     fun coloursWithAMeaningDiffer() = AppTheme.entries.forEach { theme ->
