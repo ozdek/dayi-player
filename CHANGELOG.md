@@ -3,6 +3,11 @@
 All notable changes to Dayı Player. Versions follow `versionName` in `app/build.gradle.kts`.
 0.9.70 and earlier are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+## Unreleased
+
+### Added
+- **What your M3U link was added as.** When you add one, a short notice says whether it became an Xtream playlist or stayed M3U, and why. TV, phones and tablets.
+
 ## 0.9.85.1 — 2026-12-28
 
 ### Added

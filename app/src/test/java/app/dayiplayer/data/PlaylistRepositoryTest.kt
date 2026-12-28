@@ -267,7 +267,9 @@ class PlaylistRepositoryTest {
     @Test
     fun panelLinkTheServerAcceptsIsSavedAsXtream() = runBlocking {
         h.routes["/player_api.php"] = { text(goodLogin) }
-        val id = repo().addM3uUrlOrXtream("Mine", h.url("/get.php?username=u&password=p&type=m3u_plus&output=hls"), null, "Box/1")
+        var told: PlaylistRepository.M3uAdded? = null
+        val id = repo().addM3uUrlOrXtream("Mine", h.url("/get.php?username=u&password=p&type=m3u_plus&output=hls"), null, "Box/1") { told = it }
+        assertEquals(PlaylistRepository.M3uAdded.XTREAM, told)
         val p = h.db.playlists().get(id)!!
         assertEquals(PlaylistType.XTREAM, p.type)
         assertEquals("Mine", p.name)
@@ -282,7 +284,9 @@ class PlaylistRepositoryTest {
     fun panelLinkTheServerRefusesStaysM3u() = runBlocking {
         h.routes["/player_api.php"] = { text("""{"user_info":{"auth":0}}""") }
         val link = h.url("/get.php?username=u&password=p&type=m3u_plus")
-        val p = h.db.playlists().get(repo().addM3uUrlOrXtream("Mine", link, null, null))!!
+        var told: PlaylistRepository.M3uAdded? = null
+        val p = h.db.playlists().get(repo().addM3uUrlOrXtream("Mine", link, null, null) { told = it })!!
+        assertEquals(PlaylistRepository.M3uAdded.PANEL_REFUSED, told)
         assertEquals(PlaylistType.M3U_URL, p.type)
         assertEquals(link, p.url)
     }
@@ -302,6 +306,10 @@ class PlaylistRepositoryTest {
         h.routes["/player_api.php"] = { probes++; text(goodLogin) }
         val repo = repo()
         val link = h.url("/get.php?username=u&password=p")
+        val told = mutableListOf<PlaylistRepository.M3uAdded>()
+        repo.addM3uUrlOrXtream("D", link, "http://epg/x.xml", null, told::add)
+        repo.addM3uUrlOrXtream("E", h.url("/list.m3u"), null, null, told::add)
+        assertEquals(listOf(PlaylistRepository.M3uAdded.OWN_GUIDE, PlaylistRepository.M3uAdded.NOT_A_PANEL_LINK), told)
         assertEquals("a link with its own guide address keeps it", PlaylistType.M3U_URL, h.db.playlists().get(repo.addM3uUrlOrXtream("A", link, "http://epg/x.xml", null))!!.type)
         assertEquals("a path in front of get.php can't be an Xtream server", PlaylistType.M3U_URL, h.db.playlists().get(repo.addM3uUrlOrXtream("B", h.url("/prefix/get.php?username=u&password=p"), null, null))!!.type)
         assertEquals("an ordinary playlist", PlaylistType.M3U_URL, h.db.playlists().get(repo.addM3uUrlOrXtream("C", h.url("/list.m3u"), null, null))!!.type)
