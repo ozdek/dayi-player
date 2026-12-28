@@ -69,12 +69,14 @@ private fun PlayerSurface(engine: PlaybackEngine, modifier: Modifier, blackOnSwi
         }
     }
     val pictures by remember(media3) { media3?.pictureCues ?: kotlinx.coroutines.flow.MutableStateFlow(false) }.collectAsStateWithLifecycle()
+    val viewEpoch by remember(media3) { media3?.videoViewEpoch ?: kotlinx.coroutines.flow.MutableStateFlow(0) }.collectAsStateWithLifecycle()
     val translated by graph.subtitleTranslator.text.collectAsStateWithLifecycle()
     val original by graph.subtitleTranslator.original.collectAsStateWithLifecycle()
     val heard by app.dayiplayer.data.ai.LiveCaptions.text.collectAsStateWithLifecycle()
     androidx.compose.foundation.layout.Box(modifier) {
     // The view type is part of the factory: toggling the setting rebuilds the one surface (a rare, deliberate change).
-    androidx.compose.runtime.key(textureView) {
+    // So does the player after a stuck decoder, which can keep the old surface to itself.
+    androidx.compose.runtime.key(textureView, viewEpoch) {
     AndroidView(
         modifier = Modifier.matchParentSize(),
         factory = { context ->

@@ -190,6 +190,8 @@ class Media3Engine(
         private set
     private var pausedAtMs: Long? = null
     private var boundView: PlayerView? = null
+    /** Goes up when the video needs a view of its own again: the screen then makes a new one and binds it. */
+    val videoViewEpoch = MutableStateFlow(0)
 
     private val retryRunnable = Runnable { startCurrent(keepPlace = true) }
     private val reconnector: Reconnector = Reconnector(
@@ -910,6 +912,16 @@ class Media3Engine(
     }
 
     /**
+     * A new player that never sees the old view's surface. Hiding and showing the view kept the same buffer queue, so
+     * every new decoder was refused it ("already connected", report #123): only a new view gets a new one.
+     */
+    internal fun rebuildPlayerOnNewView() {
+        boundView = null
+        rebuildPlayer()
+        videoViewEpoch.update { it + 1 }
+    }
+
+    /**
      * A player just built could not open its picture decoder. Releasing the old one gives up waiting after a moment, and
      * a stuck decoder then still holds the screen ("already connected", report #75): the same player once more, a little
      * later, before this counts against the box's decoder.
@@ -933,7 +945,7 @@ class Media3Engine(
     /**
      * A stall with the picture decoder stuck (report #113). Asking it to flush for the reconnect hung the player's thread,
      * and leaving the video then froze the app. So a new player, which closes that decoder without flushing it, and a new
-     * surface, as a decoder that doesn't even close still holds the old one. It plays nothing until the reconnect.
+     * video view, as a decoder that doesn't even close still holds the old surface. It plays nothing until the reconnect.
      */
     private fun replaceStuckDecoder(picture: androidx.media3.exoplayer.DecoderCounters?) {
         // Tunnelled frames aren't counted as shown.
@@ -943,13 +955,7 @@ class Media3Engine(
         app.dayiplayer.data.EventLog.note("Player", "The picture decoder is stuck (${picture.queuedInputBufferCount} in, ${picture.renderedOutputBufferCount} shown): a new player")
         val place = player.currentPosition.takeIf { isFilm() && player.playbackState != Player.STATE_ENDED }
         decoderStuck.set(true)
-        rebuildPlayer()
-        boundView?.videoSurfaceView?.let { surface ->
-            if (surface is android.view.SurfaceView && surface.visibility == android.view.View.VISIBLE) {
-                surface.visibility = android.view.View.GONE
-                surface.visibility = android.view.View.VISIBLE
-            }
-        }
+        rebuildPlayerOnNewView()
         forgetTracks()
         if (place != null) player.seekTo(place)
     }
