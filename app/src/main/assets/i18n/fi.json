@@ -1782,5 +1782,7 @@
 "Coral": "Koralli",
 "Magenta": "Magenta",
 "Lavender": "Laventeli",
-"White": "Valkoinen"
+"White": "Valkoinen",
+  "A new top bar": "Uusi yläpalkki",
+  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Televisioissa ja tableteissa valikko on nyt jokaisen sivun yläosassa, eikä sivuvalikkoa enää ole. Pääset siihen kaukosäätimen Takaisin-painikkeella."
 }

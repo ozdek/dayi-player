@@ -1,4 +1,12 @@
 {
+  "0.9.86": [
+    {"title": "A new top bar", "text": "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote."},
+    {"title": "Lay out the player", "text": "Settings → Info bar and clock → Player layout places every item, also for films and series."},
+    {"title": "Which playlist?", "text": "Where playlists are mixed, a short coloured mark shows each channel's playlist."},
+    {"title": "Big posters", "text": "The banners and the film and series pages now show one big poster instead of a small one."},
+    {"title": "Turn the banner yourself", "text": "Swipe the big banner, or use the arrows of the remote."},
+    {"title": "Playlists on or off", "text": "Settings → Playlists can hide a playlist without deleting it."}
+  ],
   "0.9.85.2": [
     {"title": "Xtream or M3U", "text": "When you add an M3U link, a notice says which of the two it became."},
     {"title": "Big posters", "text": "The banners and the film and series pages now show one big poster instead of a small one."},
