@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.dayiplayer.core.xtream.XtreamDetails
@@ -75,7 +76,11 @@ private const val TURN_MS = 8_000L
  * first title goes on to what lies there (the side menu): a swipe calls [onBeforeFirst], a key is left to [play].
  */
 @Composable
-internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier, onBeforeFirst: () -> Unit = {}) {
+internal fun HomeHero(
+    titles: List<Any>, phone: Boolean, play: Modifier, info: Modifier, onBeforeFirst: () -> Unit = {},
+    /** Held upright: the most the banner may take, so that the row under it is in sight. */
+    room: Dp = Dp.Infinity,
+) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -129,7 +134,8 @@ internal fun HomeHero(titles: List<Any>, phone: Boolean, play: Modifier, info: M
     val touch = LocalFormFactor.current != FormFactor.TV
 
     val shape = Tokens.corners(RoundedCornerShape(24.dp))
-    val upright = uprightArtHeight()
+    // Never so short that the words have no picture above them.
+    val upright = uprightArtHeight()?.let { minOf(it, maxOf(room, 300.dp)) }
     Box(
         Modifier.fillMaxWidth().height(upright ?: if (phone) 320.dp else 300.dp).clip(shape).background(Tokens.Surface)
             .onSwipe(enabled = touch, onSwipeBack = { if (titles.size > 1) turn(1) }) { if (at.mod(titles.size) > 0) turn(-1) else onBeforeFirst() }

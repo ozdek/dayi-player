@@ -6,8 +6,6 @@ import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.sp
 import app.dayiplayer.ui.components.HeroDots
-import app.dayiplayer.ui.components.PosterCrop
-import app.dayiplayer.ui.components.uprightArtHeight
 import app.dayiplayer.ui.components.heroKeys
 import app.dayiplayer.ui.components.pageKey
 import app.dayiplayer.ui.components.ListFocusRoom
@@ -491,7 +489,7 @@ private fun HomeRows(
     val savedSeries by remember(lists, saved, series, together) { if (saved && (together || series)) vod.markedSeries(lists, LibraryRepository.MY_LIST) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     val favorites by remember(lists, series, saved) { if (saved) flowOf(emptyList()) else if (series) vod.markedSeries(lists, LibraryRepository.FAVORITE) else vod.markedMovies(lists, LibraryRepository.FAVORITE) }.collectAsStateWithLifecycle(emptyList())
     val categories by remember(lists, series) { if (series) vod.seriesCategories(lists) else vod.movieCategories(lists) }.collectAsStateWithLifecycle(null)
-    val heroSeries by remember(lists, series, saved) { if (series && !saved) vod.heroSeries(lists, 6) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
+    val heroSeries by remember(lists, series, saved) { if (series && !saved && !phone) vod.heroSeries(lists, 6) else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     val newEpisodes by remember(lists) { newEpisodesOf(graph, lists) }.collectAsStateWithLifecycle(emptySet())
     val resumeHere = remember(resume, series, saved, together) { if (saved && together) resume else resume.filter { (it.progress.seriesId != null) == series } }
     // With a TMDB key: today's most watched that this playlist has, and more like the title watched last (not on My list's tab).
@@ -521,14 +519,15 @@ private fun HomeRows(
     }
 
     // The hero: the highlighted title; until one is highlighted, recent titles in turn (every 8 s, not without animations).
+    // A phone has none: its page starts with the rows.
     var highlighted by remember(series, saved) { mutableStateOf<Any?>(null) }
-    val pool: List<Any> = if (saved) (savedSeries.filter { it.backdrop != null } + savedMovies).distinctBy(::same).take(6) else if (series) heroSeries.distinctBy(::same) else recent.distinctBy(::same).take(6)
+    val pool: List<Any> = if (phone) emptyList() else if (saved) (savedSeries.filter { it.backdrop != null } + savedMovies).distinctBy(::same).take(6) else if (series) heroSeries.distinctBy(::same) else recent.distinctBy(::same).take(6)
     var turn by remember(series, saved) { mutableIntStateOf(0) }
     LaunchedEffect(pool.size, highlighted == null, ThemeState.animations, turn) {
         if (highlighted != null || pool.size < 2 || !ThemeState.animations) return@LaunchedEffect
         delay(8_000); turn = (turn + 1).mod(pool.size)
     }
-    val shown = highlighted ?: pool.getOrNull(turn.mod(pool.size.coerceAtLeast(1)))
+    val shown = if (phone) null else highlighted ?: pool.getOrNull(turn.mod(pool.size.coerceAtLeast(1)))
     // Where the banner stands among those titles; -1 while it follows a poster that isn't one of them.
     val heroAt = if (shown == null) -1 else pool.indexOfFirst { same(it) == same(shown) }
     val heroPlay = remember { FocusRequester() }
@@ -556,7 +555,7 @@ private fun HomeRows(
     val listState = rememberLazyListState()
     // Rows that come late (Continue watching's next episodes, Top 10) go above those shown; the list keeps its
     // first row in place by default, which hid them. At the top, it stays at the top.
-    val topRow = when { phone && shown != null -> "hero"; resumeHere.isNotEmpty() -> "resume"; top10.isNotEmpty() -> "top10"; else -> null }
+    val topRow = when { resumeHere.isNotEmpty() -> "resume"; top10.isNotEmpty() -> "top10"; else -> null }
     val lastTopRow = remember { arrayOfNulls<String>(1) }
     SideEffect {
         if (topRow != lastTopRow[0] && listState.firstVisibleItemIndex == 0) listState.requestScrollToItem(0)
@@ -576,7 +575,6 @@ private fun HomeRows(
 
     // The rows in the order of the list below, to bring the row of the title opened last into view when coming back.
     val rowKeys = buildList {
-        if (phone && shown != null) add("hero")
         if (resumeHere.isNotEmpty()) add("resume")
         if (saved) {
             if (savedMovies.isNotEmpty()) add("mylist_movies")
@@ -660,7 +658,6 @@ private fun HomeRows(
                     .focusRestorer()
                     .focusGroup(),
                 verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)) {
-                if (phone && shown != null) item(key = "hero") { Hero(shown, filmDetails, pager, Modifier.fillMaxWidth(), full = true) }
                 if (resumeHere.isNotEmpty()) item(key = "resume") {
                     Box(Modifier.homeRow("resume")) {
                         ResumeRow(
@@ -752,7 +749,6 @@ private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, 
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
-    val phone = LocalFormFactor.current == FormFactor.PHONE
     fun details() = when (shown) {
         is MovieEntity -> nav.push(Screen.MovieDetails(shown.playlistId, shown.streamId))
         is SeriesEntity -> nav.push(Screen.SeriesDetails(shown.playlistId, shown.seriesId))
@@ -782,47 +778,6 @@ private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, 
     // Left on the first button and Right on the last turn the banner; a held key stops at the first title.
     val playKeys = Modifier.focusRequester(pager.play).pageKey(previousKey) { held -> if (!held || pager.at > 0) pager.previous(); true }
     val infoKeys = Modifier.pageKey(nextKey) { _ -> (pager.count > 1).also { if (it) pager.next() } }
-    if (phone) {
-        // A card of a fixed height, titles fading into each other inside it so the rows below never move. Held upright,
-        // the poster fills the card; held sideways, the wide picture does, or else the poster stands whole on the right.
-        val upright = uprightArtHeight()
-        Box(modifier.fillMaxWidth().height(upright ?: 300.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).background(Tokens.Surface).then(swipe).testTag("library_hero")) {
-            Crossfade(shown, animationSpec = if (ThemeState.animations) tween(500) else snap(), label = "hero card") { item ->
-                val info = shownInfo(item, (item as? MovieEntity)?.let { filmDetails[it.playlistId to it.streamId] })
-                val name = when (item) { is MovieEntity -> item.name; is SeriesEntity -> item.name; else -> "" }
-                val parts = if (item is SeriesEntity) listOfNotNull(info.details.year, info.details.genre) else filmParts(info.details)
-                val rating = info.details.rating
-                val poster = info.poster
-                val wide = info.details.backdrop
-                val plot = info.details.plot
-                Box(Modifier.fillMaxSize()) {
-                    if (upright != null) {
-                        if (poster == null && wide == null) Text(name.take(1), Modifier.align(Alignment.Center), style = TextStyle(color = Tokens.TextSecondary, fontSize = 72.sp, fontWeight = FontWeight.Bold))
-                        RemoteImage(poster ?: wide, Modifier.fillMaxSize().testTag("hero_art"), alignment = PosterCrop)
-                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 0.72f to Tokens.Background.copy(alpha = 0.82f), 1f to Tokens.Background.copy(alpha = 0.96f))))
-                    } else {
-                        if (wide != null) RemoteImage(wide, Modifier.fillMaxSize())
-                        else RemoteImage(poster, Modifier.align(Alignment.CenterEnd).fillMaxHeight().aspectRatio(2f / 3f))
-                        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.25f to Tokens.Background.copy(alpha = 0.95f), 0.8f to Color.Transparent)))
-                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Tokens.Background.copy(alpha = 0.9f))))
-                    }
-                    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Bottom)) {
-                        Column(Modifier.fillMaxWidth(if (upright != null) 1f else 0.6f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(name, maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 22.sp, lineHeight = 26.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.2).sp))
-                            MetaLine(parts.take(2), rating)
-                            plot?.takeIf { it.isNotBlank() }?.let { Text(it, maxLines = if (upright != null) 3 else 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, lineHeight = 17.sp)) }
-                        }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            ActionButton(t("Watch now"), ::watch, playKeys.weight(1f), primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
-                            ActionButton(t("More info"), ::details, infoKeys.weight(1f), tag = "hero_info", icon = Icons.Rounded.Info)
-                        }
-                    }
-                }
-            }
-            if (pager.count > 1 && pager.at >= 0) HeroDots(pager.count, pager.at, Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp))
-        }
-        return
-    }
     // The swipe takes the banner's whole width, not only the text's.
     Box(modifier.fillMaxWidth().then(swipe).testTag("library_hero")) {
     Column(Modifier.fillMaxWidth(0.58f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {

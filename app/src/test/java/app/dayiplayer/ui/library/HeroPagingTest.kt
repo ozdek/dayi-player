@@ -23,7 +23,6 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.work.Configuration
@@ -113,14 +112,11 @@ class HeroPagingTest {
 
     @Test
     @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
-    fun aSwipeTurnsTheBannerOnAPhone() {
+    fun aPhoneHasNoBannerAndASwipeOpensTheGroups() {
         show(FormFactor.PHONE)
-        waitFor { exists("hero_dot_on_0") }
-        rule.onNodeWithTag("library_hero").performTouchInput { swipeLeft() }
-        waitFor { exists("hero_dot_on_1") }
-        rule.onNodeWithTag("library_hero").performTouchInput { swipeRight() }
-        waitFor { exists("hero_dot_on_0") }
-        rule.onNodeWithTag("library_hero").performTouchInput { swipeRight() }
+        waitFor { exists("library_rows") }
+        assertTrue(!exists("library_hero"))
+        rule.onNodeWithTag("library_screen").performTouchInput { swipeRight() }
         waitFor { exists("library_drawer") }
     }
 }
