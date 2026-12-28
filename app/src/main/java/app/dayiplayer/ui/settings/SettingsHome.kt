@@ -79,6 +79,8 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.pageBackground
 import kotlinx.coroutines.delay
+import androidx.compose.foundation.layout.Spacer
+import app.dayiplayer.ui.theme.glassEdge
 
 /**
  * Settings: every page as a card in its category's column, with a search over all of them; a card opens its page. On a
@@ -277,6 +279,9 @@ private fun SectionBadge(s: Section, size: Dp, lit: Boolean = false) {
 @Composable
 private fun WidePage(page: Section, settings: AppSettings, video: (@Composable (Modifier) -> Unit)?) {
     val tv = LocalFormFactor.current == FormFactor.TV
+    // The left and right edge the whole page keeps: the panels' own, or, over a see-through theme that draws no
+    // panel, the rows' (they stand 6 dp in, see SectionColumn).
+    val inset = if (app.dayiplayer.ui.theme.ThemeState.palette.backdrop != null) 6.dp else 0.dp
     val pill = remember { FocusRequester() }
     val rows = remember { FocusRequester() }
     // With a remote the focused row is explained beside the list; by touch nothing has the focus, so the rows keep their help.
@@ -291,7 +296,8 @@ private fun WidePage(page: Section, settings: AppSettings, video: (@Composable (
         }
     }
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.padding(top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        // Back, the pills, the rows and the help card share the same left and right edges.
+        Row(Modifier.padding(start = inset, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             BackButton(40.dp)
             Column {
                 Text("${t("Settings")} › ${page.category.label}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
@@ -300,7 +306,7 @@ private fun WidePage(page: Section, settings: AppSettings, video: (@Composable (
         }
         Row(
             // From the rows Up lands on the open page's pill, not on the one that happens to be above the row.
-            Modifier.fillMaxWidth().focusProperties { onEnter = { pill.requestFocus() } }.focusGroup().horizontalScroll(rememberScrollState()).padding(horizontal = 2.dp, vertical = 4.dp),
+            Modifier.fillMaxWidth().focusProperties { onEnter = { pill.requestFocus() } }.focusGroup().horizontalScroll(rememberScrollState()).padding(horizontal = inset, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Section.ordered(settings.settingsSectionOrder, tv).filter { it.category == page.category }.forEach { s ->
@@ -322,9 +328,10 @@ private fun WidePage(page: Section, settings: AppSettings, video: (@Composable (
             Box(Modifier.weight(1f).fillMaxHeight().focusRequester(rows).focusGroup()) {
                 CompositionLocalProvider(LocalOpenPill provides pill, LocalRowHelp provides help) { key(page) { SectionContent(page) } }
             }
-            if (tv || video != null) Column(Modifier.width(272.dp).fillMaxHeight().padding(top = 12.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            // A column of its own: from the top of the first panel down to the screen's margin, not a box left floating.
+            if (tv || video != null) Column(Modifier.width(272.dp).fillMaxHeight().padding(top = 6.dp + inset, end = inset, bottom = Tokens.SafeMargin), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 video?.invoke(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
-                if (tv) HelpPanel(page, help)
+                if (tv) HelpPanel(page, help, Modifier.weight(1f))
             }
         }
     }
@@ -332,10 +339,10 @@ private fun WidePage(page: Section, settings: AppSettings, video: (@Composable (
 
 /** What the focused row does and its value now; on a pill or a field, what the page is about. */
 @Composable
-private fun HelpPanel(page: Section, host: RowHelpHost) {
+private fun HelpPanel(page: Section, host: RowHelpHost, modifier: Modifier = Modifier) {
     val row = host.focused
     Column(
-        Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.RowShape).padding(18.dp).testTag("settings_help"),
+        modifier.fillMaxWidth().background(Tokens.Cell, Tokens.RowShape).glassEdge(Tokens.RowShape).padding(18.dp).testTag("settings_help"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         val quiet = TextStyle(color = Tokens.TextSecondary, fontSize = 13.sp, lineHeight = 18.sp)
@@ -345,6 +352,7 @@ private fun HelpPanel(page: Section, host: RowHelpHost) {
         row.value?.takeIf { it.isNotBlank() }?.let {
             Text(tf("Now: %s", it), style = TextStyle(color = Tokens.Cyan, fontSize = 14.sp, fontWeight = FontWeight.Bold), modifier = Modifier.testTag("settings_help_value"))
         }
+        Spacer(Modifier.weight(1f))
         Text(t("OK changes or opens it. Back returns to the categories."), style = quiet.copy(fontSize = Tokens.CaptionSize, lineHeight = 16.sp))
     }
 }
