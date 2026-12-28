@@ -7,6 +7,7 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.automirrored.rounded.ViewList
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.EscalatorWarning
 import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.Audiotrack
@@ -223,6 +224,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "playlist_update_all" to Icons.Rounded.Sync,
     "add_stalker" to Icons.Rounded.Router,
     "setting_organise_phone" to Icons.Rounded.PhoneAndroid,
+    "setting_weather_city" to Icons.Rounded.WbSunny,
     "setting_show_home" to Icons.Rounded.Home,
     "setting_show_radar" to Icons.Rounded.Radar,
     "setting_show_radio" to Icons.Rounded.Radio,
