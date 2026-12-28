@@ -748,6 +748,7 @@ fun PlayerScreen() {
                 val items = vm.channels.collectAsLazyPagingItems()
                 val liveLists = app.dayiplayer.ui.guide.rememberLiveLists(settings, playlists, playlist?.id)
                 ChannelPanel(
+                    tags = remember(category, playlists) { app.dayiplayer.ui.guide.rowTags(category, playlists) },
                     channels = items,
                     category = category,
                     current = current,
