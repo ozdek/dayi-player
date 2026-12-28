@@ -18,6 +18,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Back in the home page's side menu asks whether to exit**, instead of going to live TV. Choose Exit Dayı Player to close the app, or Cancel to stay. TV, phones and tablets.
 - **Playback error after the picture froze.** On some TV boxes a frozen picture decoder kept hold of the screen, so the app could not start the channel again and showed “UNSUPPORTED_FORMAT”. The app now makes a new video area for the restarted player.
 - **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.
+- **The old picture stayed on screen when going between live TV and a film or episode.** It could be seen for a second or two before the new one started. The screen is now black, with the loading circle, until the new picture plays. Switching channels still keeps the last picture as before. TV, phones and tablets.
+- **Home showed its lower rows first, then jumped to the banner.** When the app opened or you came back to Home, rows such as Watched last and Sports on now could show for a moment before the banner pushed them down. The page now shows once the banner's titles are ready. TV, phones and tablets.
 
 ## 0.9.85.2 — 2026-12-28
 

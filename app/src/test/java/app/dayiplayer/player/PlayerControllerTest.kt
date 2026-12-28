@@ -278,6 +278,15 @@ class PlayerControllerTest {
     }
 
     @Test
+    fun theLastPictureIsHiddenBetweenLiveAndAFilm() {
+        assertFalse(controller.videoCovered.value)
+        controller.playVod("http://127.0.0.1:9/film", "f", 0, null)
+        assertTrue("the channel's picture is not shown as the film's", controller.videoCovered.value)
+        controller.stopVod()
+        assertTrue("nor the film's as the next channel's", controller.videoCovered.value)
+    }
+
+    @Test
     fun aFilmStoppedByTheScreenSaverIsPreparedAgainOnReturn() {
         controller.playVod("http://127.0.0.1:9/film", "f", 5_000, null)
         assertEquals("http://127.0.0.1:9/film", controller.engine.currentUrl)

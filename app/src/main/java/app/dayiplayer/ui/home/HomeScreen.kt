@@ -97,6 +97,7 @@ import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -114,6 +115,7 @@ private class NewTitles(val films: List<MovieEntity>, val series: List<SeriesEnt
 /** What the page showed last: opened again it is there at once, and brought up to date. Not with profiles on (as Sports and Radar). */
 private object LastHome {
     var of: Pair<Long, LiveHome>? = null
+    var titles: NewTitles? = null
 }
 
 /**
@@ -133,9 +135,11 @@ fun HomeScreen() {
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest)
     val pid = settings.activePlaylistId
-    val kidsKnown by graph.profiles.kidsOn.collectAsStateWithLifecycle(null)
+    val cached = remember { LastHome.of?.takeIf { it.first == graph.settings.latest.activePlaylistId && !graph.settings.latest.profiles }?.second }
+    // With something cached there are no profiles, so no kids.
+    val kidsKnown by graph.profiles.kidsOn.collectAsStateWithLifecycle(if (cached == null) null else false)
     val kids = kidsKnown != false // until it is known, no films
-    var home by remember { mutableStateOf(LastHome.of?.takeIf { it.first == graph.settings.latest.activePlaylistId && !graph.settings.latest.profiles }?.second) }
+    var home by remember { mutableStateOf(cached) }
     var sports by remember { mutableStateOf<List<ProgrammeHit>>(emptyList()) }
     // The playlists Movies & Series show; null while looking.
     val lists = rememberLibraryLists(settings)
@@ -144,12 +148,13 @@ fun HomeScreen() {
     val fresh by remember(lists) {
         val ids = lists
         when {
-            ids == null -> flowOf(null)
+            ids == null -> emptyFlow() // keeps what was cached
             ids.isEmpty() -> flowOf(NewTitles(emptyList(), emptyList()))
             // Twice as many as shown: copies of a title count as one.
             else -> combine(graph.db.vod().recentMovies(ids, 40), graph.db.vod().recentSeries(ids, 40), ::NewTitles)
         }
-    }.collectAsStateWithLifecycle(null)
+    }.collectAsStateWithLifecycle(cached?.let { LastHome.titles })
+    LaunchedEffect(fresh) { fresh?.let { LastHome.titles = it } }
     // With "Merge copies", a title in two qualities or two playlists is one card.
     val copies = rememberCopyKeys(settings)
     val now = rememberNow()
@@ -196,9 +201,11 @@ fun HomeScreen() {
     val toSide = Modifier.onPreviewKeyEvent {
         if (it.key != startKey || it.type != KeyEventType.KeyDown || it.nativeKeyEvent.repeatCount > 0) false else { sideMenu = true; true }
     }
-    val shown = home
-    val showFilms = !kids && films.isNotEmpty() && filmLists.isNotEmpty()
     val library = !kids && settings.menu.library
+    // Nothing of the page before the banner's titles are there: its rows would show first, then move down for the banner.
+    val shown = home.takeIf { kidsKnown != null && (!library || fresh != null) }
+    val ready = shown != null
+    val showFilms = ready && !kids && films.isNotEmpty() && filmLists.isNotEmpty()
     val newFilms = remember(fresh, copies, library) {
         if (!library) emptyList() else fresh?.films.orEmpty().distinctBy { copies.of(false, it.playlistId, it.streamId) }.take(20)
     }
@@ -206,14 +213,12 @@ fun HomeScreen() {
         if (!library) emptyList() else fresh?.series.orEmpty().distinctBy { copies.of(true, it.playlistId, it.seriesId) }.take(20)
     }
     val banner = remember(newFilms, newSeries) { HomeFeed.banner<Any>(newFilms, newSeries) }
-    // The page's parts load one by one: the focus waits for the banner's titles.
-    val ready = shown != null && kidsKnown != null && (!library || fresh != null)
     val empty = ready && shown?.isEmpty == true && sports.isEmpty() && !showFilms && banner.isEmpty()
     // Gone to a Continue watching card: its row puts the focus back, not the first show.
     val onFilm = focusedTag?.startsWith(FILM) == true
     LaunchedEffect(ready, empty) { if (ready && !onFilm) focusSoon(back()) }
     LaunchedEffect(Unit) { if (onFilm) { delay(3_000); if (focusedTag?.startsWith(FILM) == true) { focusedTag = null; delay(50); focusSoon(first) } } } // it is gone
-    LaunchedEffect(upcoming, accounts, sideMenu) { if (upcoming == null && !accounts && !sideMenu && ready) focusSoon(back()) }
+    LaunchedEffect(upcoming, accounts, sideMenu) { if (upcoming == null && !accounts && !sideMenu && ready && !onFilm) focusSoon(back()) }
 
     val reminders = remember(settings.reminders) { Reminders.keys(settings) }
     val card = if (phone) 220.dp else 268.dp
