@@ -1674,5 +1674,13 @@
 "Search groups": "Csoportok keresése",
 "Opens with the PIN": "PIN-kóddal nyílik",
 "Playlists for Live TV": "Lejátszási listák az élő adáshoz",
-"The one in use is always shown. Tick others to show beside it.": "A használt lista mindig látszik. Jelöld be a többit, hogy mellette megjelenjenek."
+"The one in use is always shown. Tick others to show beside it.": "A használt lista mindig látszik. Jelöld be a többit, hogy mellette megjelenjenek.",
+"All groups at once": "Minden csoport egyszerre",
+"Live TV can show the groups of several playlists: press the button above the groups.": "Az Élő TV több lejátszási lista csoportjait is mutathatja: nyomja meg a csoportok feletti gombot.",
+"A new home page": "Új kezdőlap",
+"New films and series in a large banner, your account details and the weather.": "Új filmek és sorozatok nagy szalagcímen, a fiók adatai és az időjárás.",
+"They can come from several playlists, and Sources picks another quality.": "Több lejátszási listáról is jöhetnek, a Források gombbal pedig más minőség választható.",
+"Your username and password are enough now.": "Már elég a felhasználónév és a jelszó.",
+"A calmer channel list": "Nyugodtabb csatornalista",
+"Settings → Appearance can hide the buttons above the channels.": "A Beállítások → Megjelenés alatt elrejthetők a csatornák feletti gombok."
 }

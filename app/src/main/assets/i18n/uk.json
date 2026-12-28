@@ -1674,5 +1674,13 @@
 "Search groups": "Пошук груп",
 "Opens with the PIN": "Відкривається PIN-кодом",
 "Playlists for Live TV": "Плейлисти для прямого ефіру",
-"The one in use is always shown. Tick others to show beside it.": "Поточний плейлист показується завжди. Позначте інші, щоб показувати їх поруч."
+"The one in use is always shown. Tick others to show beside it.": "Поточний плейлист показується завжди. Позначте інші, щоб показувати їх поруч.",
+"All groups at once": "Усі групи разом",
+"Live TV can show the groups of several playlists: press the button above the groups.": "Прямий ефір може показувати групи з кількох плейлистів: натисніть кнопку над групами.",
+"A new home page": "Нова головна сторінка",
+"New films and series in a large banner, your account details and the weather.": "Нові фільми й серіали у великому банері, дані вашого облікового запису та погода.",
+"They can come from several playlists, and Sources picks another quality.": "Вони можуть бути з кількох плейлистів, а «Джерела» дають вибрати іншу якість.",
+"Your username and password are enough now.": "Тепер достатньо імені користувача й пароля.",
+"A calmer channel list": "Спокійніший список каналів",
+"Settings → Appearance can hide the buttons above the channels.": "У «Налаштування → Зовнішній вигляд» можна сховати кнопки над каналами."
 }

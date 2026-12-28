@@ -1764,5 +1764,13 @@
 "Search groups": "Grup ara",
 "Opens with the PIN": "PIN ile açılır",
 "Playlists for Live TV": "Canlı kanallar için listeler",
-"The one in use is always shown. Tick others to show beside it.": "Kullanılan liste her zaman gösterilir. Yanında gösterilecek diğerlerini işaretleyin."
+"The one in use is always shown. Tick others to show beside it.": "Kullanılan liste her zaman gösterilir. Yanında gösterilecek diğerlerini işaretleyin.",
+"All groups at once": "Tüm gruplar bir arada",
+"Live TV can show the groups of several playlists: press the button above the groups.": "Canlı TV birden çok listenin gruplarını gösterebilir: grupların üstündeki düğmeye basın.",
+"A new home page": "Yeni ana sayfa",
+"New films and series in a large banner, your account details and the weather.": "Büyük afişte yeni filmler ve diziler, hesap bilgileriniz ve hava durumu.",
+"They can come from several playlists, and Sources picks another quality.": "Birkaç listeden gelebilirler; \"Kaynaklar\" ile başka kalite seçilir.",
+"Your username and password are enough now.": "Artık kullanıcı adı ve şifreniz yeterli.",
+"A calmer channel list": "Daha sade bir kanal listesi",
+"Settings → Appearance can hide the buttons above the channels.": "Ayarlar → Görünüm'den kanalların üstündeki düğmeler gizlenebilir."
 }
