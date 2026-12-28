@@ -1156,6 +1156,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[GENRE_COLOURS] = next.genreColours
             p[SHOW_PLAYLIST_GROUP] = next.infoBar.showSource
             p[INFO_BAR_LAYOUT] = next.infoBar.encodeLayout()
+            p[VOD_BAR_LAYOUT] = next.infoBar.encodeVodLayout()
             p[SHOW_ALL] = next.showAllChannels
             p[ALL_PLAYLISTS_CHANNELS] = next.allPlaylistsChannels
             p[SHOW_FAVORITES] = next.showFavoritesGroup
@@ -1435,7 +1436,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         twoLineGroups = p[TWO_LINE_GROUPS] ?: false,
         twoLineTitles = p[TWO_LINE_TITLES] ?: false,
         genreColours = p[GENRE_COLOURS] ?: false,
-        infoBar = InfoBarPrefs.decode(p[INFO_BAR_LAYOUT], p[SHOW_PLAYLIST_GROUP] ?: false),
+        infoBar = InfoBarPrefs.decode(p[INFO_BAR_LAYOUT], p[SHOW_PLAYLIST_GROUP] ?: false, p[VOD_BAR_LAYOUT]),
         showAllChannels = p[SHOW_ALL] ?: true,
         allPlaylistsChannels = p[ALL_PLAYLISTS_CHANNELS] ?: false,
         showFavoritesGroup = p[SHOW_FAVORITES] ?: true,
@@ -1761,6 +1762,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val GENRE_COLOURS = booleanPreferencesKey("genre_colours")
         private val SHOW_PLAYLIST_GROUP = booleanPreferencesKey("show_playlist_and_group")
         private val INFO_BAR_LAYOUT = stringPreferencesKey("info_bar_layout")
+        private val VOD_BAR_LAYOUT = stringPreferencesKey("vod_bar_layout")
         private val SHOW_ALL = booleanPreferencesKey("show_all_channels")
         private val ALL_PLAYLISTS_CHANNELS = booleanPreferencesKey("all_playlists_channels")
         private val SHOW_FAVORITES = booleanPreferencesKey("show_favorites_group")

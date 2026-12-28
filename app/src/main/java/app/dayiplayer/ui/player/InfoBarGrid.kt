@@ -17,6 +17,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.dayiplayer.data.InfoBarAlign
 import app.dayiplayer.data.InfoBarElement
@@ -125,36 +126,56 @@ internal fun InfoBarGrid(
     val items = layout.layout().map {
         if (source?.note == true && it.element == InfoBarElement.PLAYLIST && it.place == InfoBarPlace.OFF) it.copy(place = InfoBarPlace.LINE1) else it
     }
-    val placed: List<Pair<InfoBarItem, @Composable () -> Unit>> = items.filter { it.place != InfoBarPlace.OFF }
+    val placed: List<Placed<InfoBarElement>> = items.filter { it.place != InfoBarPlace.OFF }
         .mapNotNull { item -> content(item.element)?.let { item to it } }
 
+    BarGrid(
+        placed, picture = InfoBarElement.LOGO, progress = InfoBarElement.PROGRESS, whole = InfoBarElement.NAME,
+        modifier.testTag("infobar_fields"), gap = if (compact) 12.dp else 16.dp,
+    )
+}
+
+/** An element where it is, with what draws it. */
+internal typealias Placed<E> = Pair<InfoBarItem<E>, @Composable () -> Unit>
+
+/**
+ * A bar's edges and lines. [picture] (the logo, the poster) stands at the outer end of its edge; [progress] goes under
+ * its line's words, as wide as the lines; [whole] is the name others make way for.
+ */
+@Composable
+internal fun <E> BarGrid(placed: List<Placed<E>>, picture: E, progress: E, whole: E, modifier: Modifier = Modifier, gap: Dp = 16.dp) {
     @Composable
     fun edge(place: InfoBarPlace, end: Boolean) {
         val here = placed.filter { it.first.place == place }
-        val logo = here.firstOrNull { it.first.element == InfoBarElement.LOGO }
-        val rest = here.filter { it !== logo }
-        if (!end) logo?.second?.invoke()
+        val image = here.firstOrNull { it.first.element == picture }
+        val rest = here.filter { it !== image }
+        if (!end) image?.second?.invoke()
         if (rest.isNotEmpty()) {
             Column(Modifier.widthIn(max = 220.dp), horizontalAlignment = if (end) Alignment.End else Alignment.Start, verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 rest.forEach { it.second() }
             }
         }
-        if (end) logo?.second?.invoke()
+        if (end) image?.second?.invoke()
     }
 
-    Row(modifier.testTag("infobar_fields"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 12.dp else 16.dp)) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
         edge(InfoBarPlace.LEFT_EDGE, end = false)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             InfoBarPlace.entries.filter { it.isLine }.forEach { line ->
                 val here = placed.filter { it.first.place == line }
-                val words = here.filter { it.first.element != InfoBarElement.PROGRESS }
-                if (words.isNotEmpty()) InfoLine { words.forEach { (item, show) -> Box(Modifier.layoutId(Slot(item.align, whole = item.element == InfoBarElement.NAME))) { show() } } }
+                BarLine(here.filter { it.first.element != progress }, whole)
                 // As wide as the lines, so it goes under what shares its line.
-                here.firstOrNull { it.first.element == InfoBarElement.PROGRESS }?.second?.invoke()
+                here.firstOrNull { it.first.element == progress }?.second?.invoke()
             }
         }
         edge(InfoBarPlace.RIGHT_EDGE, end = true)
     }
+}
+
+/** One line's elements, each on its side; nothing when there are none. */
+@Composable
+internal fun <E> BarLine(words: List<Placed<E>>, whole: E) {
+    if (words.isNotEmpty()) InfoLine { words.forEach { (item, show) -> Box(Modifier.layoutId(Slot(item.align, whole = item.element == whole))) { show() } } }
 }
 
 /** An element's side; [whole]: the channel's name, which others make way for before it is cut. */

@@ -229,7 +229,7 @@ internal fun InfoBarPage() {
     SectionColumn {
         Heading(t("Info bar"))
         val nav = LocalNavigator.current
-        NavRow(t("Info bar layout"), { nav.push(Screen.InfoBarLayout) }, tag = "setting_info_bar_layout", caption = t("The order and place of everything in the info bar."))
+        NavRow(t("Player layout"), { nav.push(Screen.InfoBarLayout) }, tag = "setting_info_bar_layout", caption = t("The order and place of everything in the live TV info bar and the film player."))
         val seconds = settings.bannerTimeoutMs / 1000
         ValueRow(t("Info bar stays for"), "$seconds s", "setting_banner_timeout") { update { it.copy(bannerTimeoutMs = nextBanner(it.bannerTimeoutMs)) } }
         ToggleRow(t("Solid black info bar"), settings.solidInfoBar, { update { it.copy(solidInfoBar = !it.solidInfoBar) } }, tag = "setting_solid_info_bar")

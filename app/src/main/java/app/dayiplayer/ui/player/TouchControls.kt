@@ -116,7 +116,7 @@ internal fun TouchControls(
         Row(Modifier.align(Alignment.TopStart).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, t("Back"), "touch_back", onClick = onBack)
             val now = rememberNow()
-            // The info bar's order and places ("Info bar layout").
+            // The info bar's order and places "Player layout").
             channel?.let {
                 InfoBarGrid(it, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, Modifier.weight(1f), compact = true)
             } ?: Box(Modifier.weight(1f))

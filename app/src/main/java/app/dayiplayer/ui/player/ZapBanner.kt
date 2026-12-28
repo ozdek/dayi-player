@@ -4,8 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,7 +20,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.dayiplayer.ui.components.Text
-import app.dayiplayer.data.InfoBarDetail
 import app.dayiplayer.data.InfoBarElement
 import app.dayiplayer.data.InfoBarPlace
 import app.dayiplayer.data.InfoBarPrefs
@@ -74,35 +71,6 @@ fun ZapBanner(
             if (progress == InfoBarPlace.TOP) line()
             InfoBarGrid(channel, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, progress = line.takeIf { progress.isLine })
             if (progress == InfoBarPlace.BOTTOM) line()
-        }
-    }
-}
-
-/** What the stream is like. Badges that don't fit one line are left out, the last ones first. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-internal fun Badges(p: PlaybackState, pixels: Boolean, speed: String?, sound: List<String> = emptyList(), text: List<String> = emptyList(), modifier: Modifier = Modifier, order: List<InfoBarDetail> = InfoBarDetail.entries, lines: Int = 1) {
-    val labels = buildList {
-        order.forEach { detail ->
-            when (detail) {
-                InfoBarDetail.RESOLUTION -> if (p.videoHeight > 0) add(if (pixels && p.videoWidth > 0) "${p.videoWidth}×${p.videoHeight}" else resolutionLabel(p.videoHeight))
-                InfoBarDetail.FPS -> p.frameRate?.let { add("${"%.0f".format(it)} fps") }
-                InfoBarDetail.VIDEO -> p.videoCodecLabel?.let { add(it) }
-                InfoBarDetail.AUDIO -> p.audioLabel?.let { add(it) }
-            }
-        }
-        speed?.let { add(it) }
-        // Which sound tracks and subtitles the channel has.
-        if (p.audioLanguages.size >= 2) add("${t("Audio")}: ${languagesBadge(ofLanguages(p.audioLanguages, sound) { it }.ifEmpty { p.audioLanguages })}")
-        if (p.subtitleLanguages.isNotEmpty()) add("${t("Subtitles")}: ${languagesBadge(ofLanguages(p.subtitleLanguages, text) { it }.ifEmpty { p.subtitleLanguages })}")
-    }
-    FlowRow(modifier.testTag("stream_badges"), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), maxLines = lines) {
-        labels.forEach {
-            Text(
-                it, maxLines = 1,
-                style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium),
-                modifier = Modifier.background(Tokens.Raised, Tokens.SmallShape).padding(horizontal = 8.dp, vertical = 2.dp),
-            )
         }
     }
 }

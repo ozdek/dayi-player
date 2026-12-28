@@ -780,7 +780,7 @@ private fun EpisodeRow(e: XtreamEpisode, prog: WatchProgressEntity?, watched: Bo
 
 /** The poster beside the details, rounded, with the title's first letter until (or without) the picture. */
 @Composable
-private fun PosterArt(poster: String?, title: String, width: Dp) {
+internal fun PosterArt(poster: String?, title: String, width: Dp) {
     Box(
         Modifier.width(width).aspectRatio(2f / 3f).clip(RoundedCornerShape(18.dp)).background(Tokens.Raised)
             .border(1.dp, Tokens.Outline, RoundedCornerShape(18.dp)).testTag("details_poster"),

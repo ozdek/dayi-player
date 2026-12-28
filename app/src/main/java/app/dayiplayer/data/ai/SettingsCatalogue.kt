@@ -198,7 +198,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_show_numbers", "Show channel numbers", "Logos and names", null, null, Change.Switch({ it.showChannelNumbers }, { s, v -> s.copy(showChannelNumbers = v) })),
     SettingInfo("setting_guide_logos_first", "Prefer the guide's channel logos", "Logos and names", null, "Off: the playlist's logo comes first and the guide's icon fills in where it has none.", Change.Switch({ it.guideLogosFirst }, { s, v -> s.copy(guideLogosFirst = v) })),
     SettingInfo("setting_logo_folder_off", "Stop using the folder", "Logos and names", null, null),
-    SettingInfo("setting_info_bar_layout", "Info bar layout", "Info bar and clock", "Info bar", "The order and place of everything in the info bar."),
+    SettingInfo("setting_info_bar_layout", "Player layout", "Info bar and clock", "Info bar", "The order and place of everything in the live TV info bar and the film player."),
     SettingInfo("setting_banner_timeout", "Info bar stays for", "Info bar and clock", "Info bar", null),
     SettingInfo("setting_solid_info_bar", "Solid black info bar", "Info bar and clock", "Info bar", null, Change.Switch({ it.solidInfoBar }, { s, v -> s.copy(solidInfoBar = v) })),
     SettingInfo("setting_stream_badges", "Show video and sound details", "Info bar and clock", "Info bar", "The resolution, frame rate, codecs and sound format in the info bar.", Change.Switch({ it.showStreamBadges }, { s, v -> s.copy(showStreamBadges = v) })),

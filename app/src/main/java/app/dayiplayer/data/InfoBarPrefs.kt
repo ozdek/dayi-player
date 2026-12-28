@@ -1,7 +1,13 @@
 package app.dayiplayer.data
 
+/** Something a player's bar can show, placed by the viewer: the live info bar's and the film player's. */
+interface LayoutElement {
+    /** Where it can go. */
+    val places: List<InfoBarPlace>
+}
+
 /** Everything the info bar can show, each with its own place. Their order here is the order of the default bar. */
-enum class InfoBarElement {
+enum class InfoBarElement : LayoutElement {
     LOGO, PLAYLIST, GROUP, NUMBER, NAME, LIVE, RESOLUTION, FPS, VIDEO, AUDIO, LANGUAGES, SPEED, NOW, NEXT, CLOCK, TIME_LEFT, PROGRESS;
 
     /** The video and sound details: "Show video and sound details" turns them all off. */
@@ -10,8 +16,8 @@ enum class InfoBarElement {
     val isSource get() = this == PLAYLIST || this == GROUP
 
     /** Where it can go: the progress bar is as wide as the bar, so it has no side columns. */
-    val places: List<InfoBarPlace>
-        get() = InfoBarPlace.entries.filter { if (this == PROGRESS) it != InfoBarPlace.LEFT_EDGE && it != InfoBarPlace.RIGHT_EDGE else it != InfoBarPlace.TOP && it != InfoBarPlace.BOTTOM }
+    override val places: List<InfoBarPlace>
+        get() = (InfoBarPlace.entries - InfoBarPlace.SCREEN).filter { if (this == PROGRESS) it != InfoBarPlace.LEFT_EDGE && it != InfoBarPlace.RIGHT_EDGE else it != InfoBarPlace.TOP && it != InfoBarPlace.BOTTOM }
 
     companion object {
         private val DETAILS by lazy { listOf(RESOLUTION, FPS, VIDEO, AUDIO, LANGUAGES, SPEED) }
@@ -20,9 +26,14 @@ enum class InfoBarElement {
 
 /** Where an element goes: one of the lines, a column beside all of them (as the logo and the clock), or nowhere. */
 enum class InfoBarPlace {
+    /** The top of the screen, apart from the bar: the film player only. */
+    SCREEN,
     TOP, LEFT_EDGE, LINE1, LINE2, LINE3, LINE4, LINE5, LINE6, RIGHT_EDGE, BOTTOM, OFF;
 
     val isLine get() = this in LINE1..LINE6
+
+    /** It has a left, a middle and a right side. */
+    val sided get() = isLine || this == SCREEN
 }
 
 /** The side of its line. */
@@ -33,50 +44,78 @@ enum class InfoBarDetail(val element: InfoBarElement) {
     RESOLUTION(InfoBarElement.RESOLUTION), FPS(InfoBarElement.FPS), VIDEO(InfoBarElement.VIDEO), AUDIO(InfoBarElement.AUDIO)
 }
 
-data class InfoBarItem(val element: InfoBarElement, val place: InfoBarPlace, val align: InfoBarAlign = InfoBarAlign.LEFT)
+data class InfoBarItem<E>(val element: E, val place: InfoBarPlace, val align: InfoBarAlign = InfoBarAlign.LEFT)
+
+fun <E> List<InfoBarItem<E>>.item(element: E): InfoBarItem<E> = first { it.element == element }
+
+/** [element] in [place]; it comes after what is there already. */
+fun <E> List<InfoBarItem<E>>.moved(element: E, place: InfoBarPlace): List<InfoBarItem<E>> {
+    val item = item(element)
+    return if (item.place == place) this else this - item + item.copy(place = place)
+}
+
+fun <E> List<InfoBarItem<E>>.aligned(element: E, align: InfoBarAlign): List<InfoBarItem<E>> = map { if (it.element == element) it.copy(align = align) else it }
+
+/** [element] one step before or after ([step] -1 or 1) its neighbour on the same side of the same place. */
+fun <E> List<InfoBarItem<E>>.shifted(element: E, step: Int): List<InfoBarItem<E>> {
+    val all = toMutableList()
+    val item = item(element)
+    val beside = all.filter { it.place == item.place && (!item.place.sided || it.align == item.align) }
+    val other = beside.getOrNull(beside.indexOf(item) + step) ?: return this
+    val a = all.indexOf(item)
+    val b = all.indexOf(other)
+    all[a] = other
+    all[b] = item
+    return all
+}
+
+private fun <E : Enum<E>> encode(items: List<InfoBarItem<E>>) = "items=" + items.joinToString(",") { "${it.element.name}:${it.place.name}:${it.align.name}" }
+
+/** What [encode] wrote; what this version doesn't know is left out. */
+private fun <E> decodeItems(stored: String, elements: List<E>): List<InfoBarItem<E>> where E : Enum<E>, E : LayoutElement =
+    stored.split(',').mapNotNull { text ->
+        val words = text.split(':')
+        val element = elements.firstOrNull { it.name == words[0] } ?: return@mapNotNull null
+        val place = element.places.firstOrNull { it.name == words.getOrNull(1) } ?: return@mapNotNull null
+        InfoBarItem(element, place, InfoBarAlign.entries.firstOrNull { it.name == words.getOrNull(2) } ?: InfoBarAlign.LEFT)
+    }
 
 /** What [AppSettings.infoBar] holds, the info bar's layout: its own class for the same limit as [MenuSections]. */
 data class InfoBarPrefs(
     /** "Show playlist and group name in the info bar". */
     val showSource: Boolean = false,
     /** Empty: the default places. */
-    val items: List<InfoBarItem> = emptyList(),
+    val items: List<InfoBarItem<InfoBarElement>> = emptyList(),
+    /** The film and series player's layout; empty: the default places. */
+    val vodItems: List<InfoBarItem<VodElement>> = emptyList(),
 ) {
     /** Every element once, in the viewer's order. */
-    fun layout(): List<InfoBarItem> = (items + DEFAULT).distinctBy { it.element }
+    fun layout(): List<InfoBarItem<InfoBarElement>> = (items + DEFAULT).distinctBy { it.element }
 
-    fun item(element: InfoBarElement): InfoBarItem = layout().first { it.element == element }
+    fun item(element: InfoBarElement) = layout().item(element)
 
-    /** [element] in [place]; it comes after what is there already. */
-    fun moved(element: InfoBarElement, place: InfoBarPlace): InfoBarPrefs {
-        val item = item(element)
-        return if (item.place == place) this else copy(items = layout() - item + item.copy(place = place))
-    }
+    fun moved(element: InfoBarElement, place: InfoBarPlace) = copy(items = layout().moved(element, place))
 
-    fun aligned(element: InfoBarElement, align: InfoBarAlign): InfoBarPrefs = copy(items = layout().map { if (it.element == element) it.copy(align = align) else it })
+    fun aligned(element: InfoBarElement, align: InfoBarAlign) = copy(items = layout().aligned(element, align))
 
-    /** [element] one step before or after ([step] -1 or 1) its neighbour on the same side of the same place. */
-    fun shifted(element: InfoBarElement, step: Int): InfoBarPrefs {
-        val all = layout().toMutableList()
-        val item = item(element)
-        val beside = all.filter { it.place == item.place && (!item.place.isLine || it.align == item.align) }
-        val other = beside.getOrNull(beside.indexOf(item) + step) ?: return this
-        val a = all.indexOf(item)
-        val b = all.indexOf(other)
-        all[a] = other
-        all[b] = item
-        return copy(items = all)
-    }
+    fun shifted(element: InfoBarElement, step: Int) = copy(items = layout().shifted(element, step))
+
+    /** The same for films and series. */
+    fun vodLayout(): List<InfoBarItem<VodElement>> = (vodItems + VodLayouts.DEFAULT).distinctBy { it.element }
+
+    fun vodItem(element: VodElement) = vodLayout().item(element)
 
     /** The resolution, frame rate and codecs that show, in the viewer's order. */
     fun details(): List<InfoBarDetail> = layout().filter { it.place != InfoBarPlace.OFF }.mapNotNull { i -> InfoBarDetail.entries.firstOrNull { it.element == i.element } }
 
     /** The layout as one stored text; [showSource] has its own key. */
-    fun encodeLayout(): String = "items=" + items.joinToString(",") { "${it.element.name}:${it.place.name}:${it.align.name}" }
+    fun encodeLayout(): String = encode(items)
+
+    fun encodeVodLayout(): String = encode(vodItems)
 
     companion object {
         /** The bar as it has always looked: the logo left, the clock right, the details beside the name. */
-        val DEFAULT: List<InfoBarItem> = InfoBarElement.entries.map { e ->
+        val DEFAULT: List<InfoBarItem<InfoBarElement>> = InfoBarElement.entries.map { e ->
             InfoBarItem(
                 e,
                 when (e) {
@@ -92,7 +131,7 @@ data class InfoBarPrefs(
         }
 
         /** A ready layout: what is on each line, on the left and on the right; the logo, clock and progress bar stay as by default. */
-        private fun ready(vararg lines: Pair<List<InfoBarElement>, List<InfoBarElement>>): List<InfoBarItem> {
+        private fun ready(vararg lines: Pair<List<InfoBarElement>, List<InfoBarElement>>): List<InfoBarItem<InfoBarElement>> {
             val placed = lines.flatMapIndexed { n, (left, right) ->
                 val place = InfoBarPlace.entries[InfoBarPlace.LINE1.ordinal + n]
                 left.map { InfoBarItem(it, place) } + right.map { InfoBarItem(it, place, InfoBarAlign.RIGHT) }
@@ -105,23 +144,18 @@ data class InfoBarPrefs(
             InfoBarElement.PLAYLIST, InfoBarElement.GROUP, InfoBarElement.RESOLUTION, InfoBarElement.FPS,
             InfoBarElement.VIDEO, InfoBarElement.AUDIO, InfoBarElement.LANGUAGES, InfoBarElement.SPEED,
         )
-        val TWO_LINES: List<InfoBarItem> by lazy { ready(TITLE to ABOUT, listOf(InfoBarElement.NOW) to listOf(InfoBarElement.NEXT)) }
-        val THREE_LINES: List<InfoBarItem> by lazy { ready(TITLE to emptyList(), ABOUT to emptyList(), listOf(InfoBarElement.NOW) to listOf(InfoBarElement.NEXT)) }
+        val TWO_LINES: List<InfoBarItem<InfoBarElement>> by lazy { ready(TITLE to ABOUT, listOf(InfoBarElement.NOW) to listOf(InfoBarElement.NEXT)) }
+        val THREE_LINES: List<InfoBarItem<InfoBarElement>> by lazy { ready(TITLE to emptyList(), ABOUT to emptyList(), listOf(InfoBarElement.NOW) to listOf(InfoBarElement.NEXT)) }
 
-        fun decode(layout: String?, showSource: Boolean): InfoBarPrefs {
+        fun decode(layout: String?, showSource: Boolean, vod: String? = null): InfoBarPrefs {
+            val vodItems = vod?.substringAfter("items=", "")?.let { decodeItems(it, VodElement.entries) }.orEmpty()
             val parts = layout.orEmpty().split(';').associate { it.substringBefore('=') to it.substringAfter('=', "") }
-            val stored = parts["items"] ?: return InfoBarPrefs(showSource, if (layout.isNullOrEmpty()) emptyList() else fromRows(parts))
-            val items = stored.split(',').mapNotNull { text ->
-                val words = text.split(':')
-                val element = InfoBarElement.entries.firstOrNull { it.name == words[0] } ?: return@mapNotNull null
-                val place = element.places.firstOrNull { it.name == words.getOrNull(1) } ?: return@mapNotNull null
-                InfoBarItem(element, place, InfoBarAlign.entries.firstOrNull { it.name == words.getOrNull(2) } ?: InfoBarAlign.LEFT)
-            }
-            return InfoBarPrefs(showSource, items)
+            val stored = parts["items"] ?: return InfoBarPrefs(showSource, if (layout.isNullOrEmpty()) emptyList() else fromRows(parts), vodItems)
+            return InfoBarPrefs(showSource, decodeItems(stored, InfoBarElement.entries), vodItems)
         }
 
         /** 0.9.85.1 stored an order of five fixed lines and a place for a few things: the same bar, element by element. */
-        private fun fromRows(parts: Map<String, String>): List<InfoBarItem> {
+        private fun fromRows(parts: Map<String, String>): List<InfoBarItem<InfoBarElement>> {
             fun names(key: String) = parts[key].orEmpty().split(',')
             val rows = (names("order") + listOf("SOURCE", "NAME", "DETAILS", "NOW", "NEXT")).filter { it in listOf("SOURCE", "NAME", "DETAILS", "NOW", "NEXT") }.distinct()
             val detailsByName = parts["details"] != "LINE"
@@ -134,7 +168,7 @@ data class InfoBarPrefs(
             // "Under the clock" without a clock was beside the name.
             val liveByName = parts["live"] != "OFF" && (parts["live"] != "CLOCK" || clock == InfoBarPlace.OFF)
             val number = parts["number"]
-            val items = mutableListOf<InfoBarItem>()
+            val items = mutableListOf<InfoBarItem<InfoBarElement>>()
             fun add(element: InfoBarElement, place: InfoBarPlace) = items.add(InfoBarItem(element, place, if (place.isLine) align else InfoBarAlign.LEFT))
             var line = InfoBarPlace.LINE1.ordinal
             rows.filter { it != "DETAILS" || !detailsByName }.forEach { row ->
