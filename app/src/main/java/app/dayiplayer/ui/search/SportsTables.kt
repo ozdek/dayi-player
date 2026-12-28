@@ -82,8 +82,9 @@ internal fun MyTeamsTab(view: SportsView, modifier: Modifier) {
     val hideScores = view.settings.sportsHideScores != ScoreSpoilers.OFF
     val add = remember { FocusRequester() }
     // The channel of each of the week's games, for the cards' next games.
-    val channels = remember(view.schedule) {
-        view.schedule?.days.orEmpty().flatMap { d -> d.leagues.flatMap { it.second } }.associateBy({ "${it.game.league}|${it.game.id}" }, { it.channels.firstOrNull()?.channel?.name })
+    val tags = app.dayiplayer.ui.components.LocalListTags.current
+    val channels = remember(view.schedule, tags) {
+        view.schedule?.days.orEmpty().flatMap { d -> d.leagues.flatMap { it.second } }.associateBy({ "${it.game.league}|${it.game.id}" }, { it.channels.firstOrNull()?.channel?.let { c -> app.dayiplayer.ui.components.markedName(c.name, tags[c.playlistId]) } })
     }
 
     BoxWithConstraints(modifier.testTag("sports_my_teams")) {

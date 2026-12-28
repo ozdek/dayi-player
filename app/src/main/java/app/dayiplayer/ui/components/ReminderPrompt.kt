@@ -61,7 +61,7 @@ private fun ReminderBody(reminder: Reminder, watch: FocusRequester, onWatch: () 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(t("Reminder"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
             Text(reminder.title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
-            Text(tf("Starts at %1\$s on %2\$s", formatTime(reminder.startMs), reminder.channelName), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+            Text(tf("Starts at %1\$s on %2\$s", formatTime(reminder.startMs), markedName(reminder.channelName, LocalListTags.current[reminder.playlistId])), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             // Counts down to the start (reminders can come up to 15 minutes early).
             val now by produceState(System.currentTimeMillis()) { while (true) { value = System.currentTimeMillis(); delay(1_000) } }
             reminderCountdown(reminder.startMs - now)?.let {

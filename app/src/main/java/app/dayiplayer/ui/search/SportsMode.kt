@@ -110,6 +110,7 @@ internal fun SportsLiveTv(playlistId: Long?, current: ChannelEntity?, onPlay: (C
                             c?.name.orEmpty(), twoLines = true, scroll = false, modifier = Modifier.weight(1f, fill = false),
                             style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold),
                         )
+                        app.dayiplayer.ui.components.ListMark(c?.playlistId)
                         if (c != null && c.stableKey == current?.stableKey && c.playlistId == current.playlistId) app.dayiplayer.ui.guide.PlayingBars("sports_live_tv_playing")
                     }
                 }

@@ -89,7 +89,6 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
     val category by vm.category.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
     val playlists by vm.playlists.collectAsStateWithLifecycle()
-    val tags = remember(category, playlists) { app.dayiplayer.ui.guide.rowTags(category, playlists) }
     val groups by vm.groups.collectAsStateWithLifecycle()
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
@@ -231,7 +230,6 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
                             ) {
                                 GuideRow(
                                     channel = channel,
-                                    listTag = channel?.let { tags[it.playlistId] },
                                     programmes = rowList,
                                     emptyBlocks = empty,
                                     viewStartMs = viewStart,
@@ -375,7 +373,7 @@ private fun ProgrammeSheet(
     app.dayiplayer.ui.components.BottomSheet(onClose, "phone_programme_scrim") {
         Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp).testTag("phone_programme_sheet"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val p = block.programme
-            Text(channel.name, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+            app.dayiplayer.ui.components.MarkedName(channel.playlistId) { m -> Text(channel.name, modifier = m, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
             Text(p?.title ?: t("No programme information"), maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("${formatTime(block.startMs)} – ${formatTime(block.stopMs)}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))

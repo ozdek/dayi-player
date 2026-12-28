@@ -236,6 +236,8 @@
 "Panel transparency": "პანელის გამჭვირვალობა",
 "Logo style": "ლოგოს სტილი",
 "Two-line channel names": "არხების სახელები ორ ხაზად",
+"Playlist abbreviation beside channel names": "სიის შემოკლება არხის სახელის გვერდით",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "მოკლე ნიშანი აჩვენებს, რომელი სიიდანაა არხი. საჭიროა ორი ან მეტი სია.",
 "Two-line group names": "ჯგუფების სახელები ორ ხაზად",
 "Two-line programme titles in the guide": "გადაცემების სათაურები ტელეგიდში ორ ხაზად",
 "Show playlist and group name in the info bar": "პლეილისტისა და ჯგუფის სახელის ჩვენება ინფოზოლში",

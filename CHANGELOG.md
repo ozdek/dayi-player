@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Playlist abbreviation beside channel names.** With two or more playlists, every channel name now carries a short mark of its playlist, wherever it is listed. Turn it off in Settings → Appearance → Logos and names. TV, phones and tablets.
+
 ## 0.9.85.2 — 2026-12-28
 
 ### Changed

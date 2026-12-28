@@ -153,7 +153,7 @@ private fun GuideRow(g: SportsGame, tag: String, modifier: Modifier, onClick: ()
             Text(g.programme.title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(app.dayiplayer.ui.components.formatTime(g.programme.startMs), maxLines = 1, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold))
-                NameText(g.channels.first().name, twoLines = false, scroll = false, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+                app.dayiplayer.ui.components.MarkedName(g.channels.first().playlistId) { m -> NameText(g.channels.first().name, twoLines = false, scroll = false, modifier = m, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
             }
         }
     }

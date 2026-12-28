@@ -371,7 +371,7 @@ fun MultiViewScreen() {
                 // The games on now, each with its channels, one step from the list.
                 if (opening && live.isNotEmpty()) add(Choice(t("Live now"), false, detail = tf("%d games on now", live.size)) { at = PickAt.LiveNow })
                 if (at == PickAt.LiveNow) live.forEach { (game, found) ->
-                    found.forEach { c -> add(Choice(c.name, c.id == tiles[selected]?.picked?.id, detail = game) { pickChannel(c) }) }
+                    found.forEach { c -> add(Choice(c.name, c.id == tiles[selected]?.picked?.id, detail = game, playlistId = c.playlistId) { pickChannel(c) }) }
                 }
                 if (opening) add(Choice(if (muted) t("Sound on") else t("Sound off"), false) {
                     muted = !muted
@@ -396,7 +396,7 @@ fun MultiViewScreen() {
                 }
                 // An empty tile opens on its first channel, not on a layout row above it (OK there changed the layout).
                 firstChannel = size
-                channels.forEach { c -> add(Choice(c.name, c.id == tiles[selected]?.picked?.id) { pickChannel(c) }) }
+                channels.forEach { c -> add(Choice(c.name, c.id == tiles[selected]?.picked?.id, playlistId = c.playlistId) { pickChannel(c) }) }
             },
             empty = t("Loading channels…"),
             tag = "multiview_picker",
@@ -501,7 +501,7 @@ private fun Tile(choice: TileChoice?, index: Int, selected: Boolean, sound: Bool
                 choice == null -> t("Empty · OK to choose a channel")
                 failed && noDecoder -> tf("%s · this device can't play another picture at once", choice.picked.name)
                 failed -> tf("%s · can't play (connection limit?)", choice.picked.name)
-                else -> listOfNotNull(choice.picked.name, choice.note).joinToString(" · ")
+                else -> listOfNotNull(app.dayiplayer.ui.components.markedName(choice.picked.name, app.dayiplayer.ui.components.LocalListTags.current[choice.picked.playlistId]), choice.note).joinToString(" · ")
             },
             maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(if (choice == null) Alignment.Center else Alignment.TopStart).padding(8.dp)

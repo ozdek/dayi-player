@@ -228,7 +228,7 @@ fun RadioScreen() {
     val nowPane: @Composable (Modifier) -> Unit = { m ->
         Column(m, verticalArrangement = Arrangement.spacedBy(if (full) 0.dp else 14.dp)) {
             val station = onAir
-            if (!full) Text((station ?: last)?.name ?: t("Pick a station"), color = Tokens.Text, fontSize = 22.sp)
+            if (!full) app.dayiplayer.ui.components.MarkedName((station ?: last)?.playlistId) { m -> Text((station ?: last)?.name ?: t("Pick a station"), modifier = m, color = Tokens.Text, fontSize = 22.sp) }
             // The song the station names (its ICY title); nothing when it sends none or only its own name.
             val song = if (station != null) app.dayiplayer.player.songOf(engineState.song, station.name) else null
             // The cover of that song (iTunes), when the setting is on.
@@ -329,7 +329,7 @@ private fun StationRow(c: ChannelEntity, playing: Boolean, onPlay: () -> Unit) {
     FocusSurface(onClick = { if (!playing) onPlay() }, modifier = Modifier.fillMaxWidth(), container = if (playing) Tokens.Selected else Tokens.Cell) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ChannelLogo(c, 44.dp)
-            Text(c.name, color = Tokens.Text, fontSize = 16.sp, maxLines = 1)
+            app.dayiplayer.ui.components.MarkedName(c.playlistId) { m -> Text(c.name, modifier = m, color = Tokens.Text, fontSize = 16.sp, maxLines = 1) }
         }
     }
 }

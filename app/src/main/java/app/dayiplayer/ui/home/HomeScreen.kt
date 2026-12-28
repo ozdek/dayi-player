@@ -215,7 +215,6 @@ fun HomeScreen() {
     val side = if (phone) 16.dp else Tokens.SafeMargin
     // The rows in order. Down from the menu, or on a phone, the focus is on what had it, else on the banner, else on the first card.
     val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
-    val listTags = remember(playlists) { app.dayiplayer.ui.components.listTags(playlists) }
     val favorites = Shelf("home_favorites", t("Favorites on now"), shown?.favorites.orEmpty().map(::Cell))
     val rows = if (shown == null) emptyList() else listOf(
         Shelf("home_recent", t("Watched last"), shown.recent.map(::Cell)),
@@ -312,7 +311,7 @@ fun HomeScreen() {
                             val later = c.upcoming(now)
                             ShowCard(
                                 c, now, later && c.programme?.let { Reminders.key(c.channel.playlistId, c.channel.stableKey, it.startMs) } in reminders,
-                                Modifier.width(card).then(held(tag)).testTag(tag), listTag = listTags[c.channel.playlistId],
+                                Modifier.width(card).then(held(tag)).testTag(tag),
                             ) { if (later) upcoming = ProgrammeHit(c.programme!!, c.channel) else play(c.channel) }
                         }
                     }
@@ -395,14 +394,14 @@ private class Cell(val channel: ChannelEntity, val programme: ProgrammeEntity?) 
 }
 
 @Composable
-private fun ShowCard(c: Cell, now: Long, reminded: Boolean, modifier: Modifier, listTag: app.dayiplayer.ui.components.ListTag? = null, onClick: () -> Unit) {
+private fun ShowCard(c: Cell, now: Long, reminded: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val p = c.programme
     FocusSurface(onClick = onClick, modifier = modifier, shape = RoundedCornerShape(16.dp), scale = 1.04f) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ChannelLogo(c.channel, 40.dp)
                 NameText(c.channel.name, twoLines = false, scroll = app.dayiplayer.ui.components.LocalSurfaceFocused.current.value, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
-                listTag?.let { app.dayiplayer.ui.components.ListTagBadge(it) }
+                app.dayiplayer.ui.components.ListMark(c.channel.playlistId)
                 if (reminded) Icon(Icons.Rounded.Notifications, contentDescription = t("Reminder set"), tint = Tokens.Cyan, modifier = Modifier.size(18.dp))
             }
             // Two lines always, so the cards of a row are as high as each other.

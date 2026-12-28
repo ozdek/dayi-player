@@ -461,6 +461,7 @@ private fun SheetHeader(header: SheetItem.Header, spaced: Boolean) {
     ) {
         header.channel?.let { ChannelLogo(it, 30.dp) }
         Text(header.title, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Bold))
+        app.dayiplayer.ui.components.ListMark(header.channel?.playlistId)
         header.sub?.let { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
     }
 }

@@ -18,12 +18,25 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.Category
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.work.Configuration
+import androidx.work.testing.WorkManagerTestInitHelper
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.ui.components.LocalListTags
 import app.dayiplayer.ui.components.listTags
+import app.dayiplayer.ui.components.markedName
+import app.dayiplayer.player.PlaybackState
+import app.dayiplayer.ui.phone.PhoneHomeView
+import app.dayiplayer.ui.player.ZapBanner
+import app.dayiplayer.ui.settings.LogosPage
 import app.dayiplayer.ui.guide.GuideRow
-import app.dayiplayer.ui.guide.rowTags
 import app.dayiplayer.ui.player.ChannelPanel
 import app.dayiplayer.ui.player.ChannelRow
 import app.dayiplayer.ui.theme.DayiPlayerTheme
@@ -41,7 +54,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The short playlist tag on channels in lists that mix playlists. With SETTINGS_SHOTS set to a folder it saves pictures. */
+/** The short playlist tag beside channel names. With SETTINGS_SHOTS set to a folder it saves pictures. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
@@ -65,21 +78,26 @@ class ListTagTest {
 
     private val channels = names.indices.map(::channel)
 
+    @After
+    fun tearDown() {
+        forcedFormFactor = null
+        I18n.use(RuntimeEnvironment.getApplication(), "en")
+    }
+
     @Test
     fun namesAreShortAndNeverTheSame() {
         assertEquals(listOf("EL", "SP", "YED"), listTags(playlists).values.map { it.short })
         assertEquals(listOf("MYL", "MY2"), listTags(listOf(playlist(1, "Mylist"), playlist(2, "Mylar"))).values.map { it.short })
         assertTrue(listTags(listOf(playlist(1, "Ev"), playlist(2, "Spor", enabled = false))).isEmpty())
-        assertTrue(rowTags(Category.Recent, playlists).isEmpty())
-        assertTrue(rowTags(Category.Group("News"), playlists).isEmpty())
-        assertEquals(3, rowTags(Category.AllRecent, playlists).size)
+        assertEquals("News [EL]", markedName("News", listTags(playlists)[1]))
+        assertEquals("News", markedName("News", null))
     }
 
     private fun show(form: FormFactor, content: @androidx.compose.runtime.Composable () -> Unit) {
         I18n.use(RuntimeEnvironment.getApplication(), "tr")
         rule.setContent {
             DayiPlayerTheme(AppSettings(language = "tr")) {
-                CompositionLocalProvider(LocalGraph provides graph, LocalFormFactor provides form, LocalNavigator provides Navigator(Screen.Guide)) {
+                CompositionLocalProvider(LocalGraph provides graph, LocalFormFactor provides form, LocalNavigator provides Navigator(Screen.Guide), LocalListTags provides listTags(playlists)) {
                     Column(Modifier.fillMaxSize().pageBackground({ null })) { content() }
                 }
             }
@@ -105,7 +123,7 @@ class ListTagTest {
                 channels = items, category = Category.AllRecent, current = null, categoriesFocused = false, railEntries = emptyList(),
                 favorites = emptySet(), nowNext = emptyMap(), showNumbers = true, showProgramme = true, showDescription = false,
                 initialIndex = 0, requestNowNext = {}, onTune = {}, onRail = {}, onOpenRail = {}, onCloseRail = {},
-                details = false, tags = listTags(playlists),
+                details = false,
             )
         }
         picture("etiket-tv-oynatici")
@@ -120,7 +138,7 @@ class ListTagTest {
                 channels.forEach {
                     GuideRow(
                         channel = it, programmes = emptyList(), viewStartMs = start, windowMs = 7_200_000, nowMs = now, stripWidth = 640.dp,
-                        isPlaying = false, showNumber = true, focused = null, listTag = listTags(playlists)[it.playlistId],
+                        isPlaying = false, showNumber = true, focused = null,
                     )
                 }
             }
@@ -137,7 +155,7 @@ class ListTagTest {
             channels.take(4).forEach {
                 ChannelRow(
                     channel = it, isPlaying = false, isFavorite = false, info = null, now = now, showNumber = true,
-                    modifier = Modifier.padding(horizontal = 8.dp), onClick = {}, onLogoClick = {}, listTag = listTags(playlists)[it.playlistId],
+                    modifier = Modifier.padding(horizontal = 8.dp), onClick = {}, onLogoClick = {},
                 )
             }
             Column(Modifier.fillMaxWidth().padding(top = 16.dp)) {
@@ -145,11 +163,80 @@ class ListTagTest {
                     GuideRow(
                         channel = it, programmes = emptyList(), viewStartMs = start, windowMs = 7_200_000, nowMs = now, stripWidth = 321.dp,
                         isPlaying = false, showNumber = false, focused = null, channelWidth = 72.dp, compact = true,
-                        listTag = listTags(playlists)[it.playlistId],
                     )
                 }
             }
         }
         picture("etiket-telefon")
+    }
+
+    @Test
+    fun theInfoBarSaysWhoseTheChannelIs() {
+        show(FormFactor.TV) {
+            ZapBanner(channel = channels[1], info = null, playback = PlaybackState(), showNumber = true, requestInfo = {})
+        }
+        picture("etiket-tv-bilgi-cubugu")
+    }
+
+    private fun exists(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    fun theSettingTurnsTheMarksOff() {
+        I18n.use(RuntimeEnvironment.getApplication(), "tr")
+        rule.setContent {
+            DayiPlayerTheme(AppSettings(language = "tr")) {
+                CompositionLocalProvider(LocalGraph provides graph, LocalFormFactor provides FormFactor.TV, LocalNavigator provides Navigator(Screen.Settings)) {
+                    Column(Modifier.fillMaxSize().pageBackground({ null }).padding(Tokens.SafeMargin)) { LogosPage() }
+                }
+            }
+        }
+        assertTrue("on by default", runBlocking { graph.settings.settings.first() }.menu.listNames)
+        rule.waitUntil(5_000) { exists("setting_list_names") }
+        picture("etiket-tv-ayar")
+        rule.onNodeWithTag("setting_list_names").performClick()
+        rule.waitUntil(5_000) { !runBlocking { graph.settings.settings.first() }.menu.listNames }
+    }
+
+    /** The whole app with two playlists, on the Live screen of a phone or tablet. */
+    private fun app(device: FormFactor, on: Boolean) {
+        forcedFormFactor = device
+        WorkManagerTestInitHelper.initializeTestWorkManager(RuntimeEnvironment.getApplication(), Configuration.Builder().build())
+        I18n.use(RuntimeEnvironment.getApplication(), "tr")
+        runBlocking(Dispatchers.IO) {
+            val ids = listOf("Ev Listesi", "Spor Paketi").map {
+                graph.db.playlists().insert(PlaylistEntity(name = it, type = PlaylistType.XTREAM, lastSyncAt = System.currentTimeMillis()))
+            }
+            graph.db.channels().insertAll(channels.map { it.copy(id = 0, playlistId = ids[0]) })
+            graph.settings.update {
+                it.copy(activePlaylistId = ids[0], language = "tr", seenVersion = app.dayiplayer.BuildConfig.VERSION_NAME, menu = it.menu.copy(listNames = on))
+            }
+        }
+        val s = runBlocking { graph.settings.settings.first() }
+        rule.setContent { DayiPlayerTheme(s) { CompositionLocalProvider(LocalGraph provides graph) { AppRoot() } } }
+        rule.waitUntil(15_000) { exists(if (on) "list_tag" else "phone_channel_0") }
+        rule.waitForIdle()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xhdpi")
+    fun aPhoneMarksTheChannelsOfOnePlaylistToo() {
+        app(FormFactor.PHONE, on = true)
+        rule.waitUntil(5_000) { exists("list_tag") }
+        picture("etiket-telefon-liste")
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aTabletMarksThemToo() {
+        app(FormFactor.TABLET, on = true)
+        rule.waitUntil(5_000) { exists("list_tag") }
+        picture("etiket-tablet-liste")
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xhdpi")
+    fun noMarksWithTheSettingOff() {
+        app(FormFactor.PHONE, on = false)
+        assertTrue(!exists("list_tag"))
     }
 }

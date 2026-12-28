@@ -120,7 +120,7 @@ private fun ChannelVisibility(playlistId: Long, category: Category) {
                 ) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text("${ch?.number ?: ""}", modifier = Modifier.padding(end = 16.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-                        Text(ch?.name.orEmpty(), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (ch?.hidden == true) Tokens.TextSecondary else Tokens.Text, fontSize = Tokens.BodySize))
+                        Text(app.dayiplayer.ui.components.markedName(ch?.name.orEmpty(), app.dayiplayer.ui.components.LocalListTags.current[ch?.playlistId]), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (ch?.hidden == true) Tokens.TextSecondary else Tokens.Text, fontSize = Tokens.BodySize))
                         Text(if (ch?.hidden == true) t("Hidden") else t("Shown"), style = TextStyle(color = if (ch?.hidden == true) Tokens.TextSecondary else Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
                     }
                 }
@@ -136,11 +136,12 @@ private fun ReorderChannels(playlistId: Long, category: Category) {
     val list = remember { mutableStateListOf<Pair<String, String>>() }
     var loads by remember { mutableStateOf(0) }
     var removing by remember { mutableStateOf(false) }
-    LaunchedEffect(playlistId, category, loads) {
+    val tags = app.dayiplayer.ui.components.LocalListTags.current
+    LaunchedEffect(playlistId, category, loads, tags) {
         list.clear()
         // Global favorites and own groups gather several playlists: the key names the playlist too (Juan Carlos).
         val across = category == Category.AllFavorites || category is Category.Custom
-        list.addAll(graph.channels.list(playlistId, category).map { (if (across) "${it.playlistId}|${it.stableKey}" else it.stableKey) to "${it.number}  ${it.name}" })
+        list.addAll(graph.channels.list(playlistId, category).map { (if (across) "${it.playlistId}|${it.stableKey}" else it.stableKey) to "${it.number}  ${app.dayiplayer.ui.components.markedName(it.name, tags[it.playlistId])}" })
     }
     ManagerFrame(
         if (category == Category.Favorites) t("Manage Favorites") else tf("Reorder channels · %s", categoryLabel(category)),

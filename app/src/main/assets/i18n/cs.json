@@ -232,6 +232,8 @@
 "Panel transparency": "Průhlednost panelů",
 "Logo style": "Styl log",
 "Two-line channel names": "Názvy kanálů na dva řádky",
+"Playlist abbreviation beside channel names": "Zkratka playlistu vedle názvů kanálů",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "Krátká značka ukazuje, ze kterého playlistu kanál je. Vyžaduje dva nebo více playlistů.",
 "Two-line group names": "Názvy skupin na dva řádky",
 "Two-line programme titles in the guide": "Názvy pořadů v průvodci na dva řádky",
 "Show playlist and group name in the info bar": "Zobrazit playlist a skupinu v informačním pruhu",

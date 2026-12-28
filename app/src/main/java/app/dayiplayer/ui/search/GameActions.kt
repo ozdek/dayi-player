@@ -149,7 +149,7 @@ internal fun GameDialogs(actions: GameActions, current: ChannelEntity?, hidden: 
         ChoiceDialog(
             t("Choose a channel"),
             g.channels.map { c ->
-                Choice(channelLabel(c), c.channel.stableKey == current?.stableKey, detail = whyText(c)) {
+                Choice(channelLabel(c), c.channel.stableKey == current?.stableKey, detail = whyText(c), playlistId = c.channel.playlistId) {
                     closeChoice()
                     val teamId = team?.id?.takeIf { state.forTeam }
                     graph.appScope.launch { graph.scores.rememberPick(g.game, teamId, c.channel); actions.changed() }

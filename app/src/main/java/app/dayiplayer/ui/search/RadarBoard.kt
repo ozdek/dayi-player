@@ -205,7 +205,7 @@ private fun RadarRow(
                     ChannelLogo(hit.channel, 36.dp)
                     Column(Modifier.weight(1f)) {
                         Text(p.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold))
-                        Text(hit.channel.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+                        app.dayiplayer.ui.components.MarkedName(hit.channel.playlistId) { m -> Text(hit.channel.name, modifier = m, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
                     }
                     if (reminded) Icon(Icons.Rounded.Notifications, contentDescription = t("Reminder set"), tint = Tokens.Cyan, modifier = Modifier.size(18.dp))
                 }
@@ -243,7 +243,7 @@ internal fun RadarDetails(hit: ProgrammeHit?, now: Long, playing: Boolean, remin
         val started = p.startMs <= now
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ChannelLogo(hit.channel, 30.dp)
-            Text(hit.channel.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+            app.dayiplayer.ui.components.MarkedName(hit.channel.playlistId) { m -> Text(hit.channel.name, modifier = m, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
         }
         Text(p.title, maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold, lineHeight = 25.sp))
         Text(

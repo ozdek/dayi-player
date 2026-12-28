@@ -98,7 +98,6 @@ fun PhoneHome() {
     val category by vm.category.collectAsStateWithLifecycle()
     val playlist by vm.playlist.collectAsStateWithLifecycle()
     val playlists by vm.playlists.collectAsStateWithLifecycle()
-    val tags = remember(category, playlists) { app.dayiplayer.ui.guide.rowTags(category, playlists) }
     val groups by vm.groups.collectAsStateWithLifecycle()
     val favorites by vm.favoriteKeys.collectAsStateWithLifecycle()
     val customGroups by vm.customGroups.collectAsStateWithLifecycle()
@@ -296,7 +295,6 @@ fun PhoneHome() {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ChannelRow(
                             channel = ch,
-                            listTag = ch?.let { tags[it.playlistId] },
                             isPlaying = ch != null && ch.stableKey == current?.stableKey && ch.playlistId == current?.playlistId,
                             isFavorite = ch != null && ch.stableKey in favorites,
                             info = info,
@@ -351,7 +349,7 @@ private fun ThisChannel(
         if (channel != null) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 app.dayiplayer.ui.components.ChannelLogo(channel, 32.dp)
-                NameText(channel.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+                app.dayiplayer.ui.components.MarkedName(channel.playlistId, Modifier.weight(1f)) { m -> NameText(channel.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, modifier = m, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold)) }
                 if (other) app.dayiplayer.ui.components.ActionButton(t("Watch"), { vm.tune(channel) }, tag = "phone_programmes_watch")
             }
         }
@@ -401,7 +399,7 @@ private fun NowStrip(vm: PlayerViewModel, now: Long, source: String? = null, des
         // GitHub #229: from the archive, the programme being watched, not the one on air now.
         val archived by LocalGraph.current.player.catchup.collectAsStateWithLifecycle()
         head {
-            NameText(ch.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+            app.dayiplayer.ui.components.MarkedName(ch.playlistId) { m -> NameText(ch.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, modifier = m, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) }
             source?.let { listOfNotNull(it, ch.groupName).joinToString("  ·  ") }?.let {
                 Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("phone_now_source"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             }

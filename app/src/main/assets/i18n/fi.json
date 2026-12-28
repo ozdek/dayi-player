@@ -234,6 +234,8 @@
 "Panel transparency": "Paneelien läpinäkyvyys",
 "Logo style": "Logon tyyli",
 "Two-line channel names": "Kanavien nimet kahdella rivillä",
+"Playlist abbreviation beside channel names": "Soittolistan lyhenne kanavien nimien vieressä",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "Lyhyt merkki näyttää, mistä soittolistasta kanava on. Vaatii vähintään kaksi soittolistaa.",
 "Two-line group names": "Ryhmien nimet kahdella rivillä",
 "Two-line programme titles in the guide": "Ohjelmien nimet kahdella rivillä oppaassa",
 "Show playlist and group name in the info bar": "Näytä soittolista ja ryhmän nimi infopalkissa",

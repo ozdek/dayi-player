@@ -227,6 +227,8 @@
 "Panel transparency": "Transparenz der Leisten",
 "Logo style": "Logo-Stil",
 "Two-line channel names": "Sendernamen in zwei Zeilen",
+"Playlist abbreviation beside channel names": "Playlist-Kürzel neben Sendernamen",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "Ein kurzes Kürzel zeigt, aus welcher Playlist ein Sender stammt. Ab zwei Playlists.",
 "Two-line group names": "Gruppennamen in zwei Zeilen",
 "Two-line programme titles in the guide": "Sendungstitel im Programmführer in zwei Zeilen",
 "Show playlist and group name in the info bar": "Playlist und Gruppe in der Infoleiste anzeigen",

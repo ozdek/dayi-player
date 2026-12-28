@@ -242,7 +242,6 @@ fun ChannelPanel(
     /** "Preview in the channel list" (the video in a window at the top right): the programme's description goes under it. */
     descriptionUnderVideo: Boolean = false,
     /** Playlist id → its tag, in lists that mix playlists. */
-    tags: Map<Long, app.dayiplayer.ui.components.ListTag> = emptyMap(),
 ) {
     val programmeFocus = remember { FocusRequester() }
     // The programme the programmes column describes, for the space under the video window (discussion #121).
@@ -439,7 +438,6 @@ fun ChannelPanel(
                             .onFocusChanged { if (it.isFocused && channel != null) { focused = channel; focusedIndex = index } },
                         onClick = { channel?.let(onTune) },
                         onLongClick = { channel?.let(onRowMenu) },
-                        listTag = channel?.let { tags[it.playlistId] },
                     )
                 }
             }
@@ -562,7 +560,7 @@ private fun ProgrammeColumn(
     ) {
         Row(Modifier.padding(start = 4.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             app.dayiplayer.ui.components.ChannelLogo(channel, 38.dp)
-            NameText(channel.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, style = TextStyle(color = Tokens.Text, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold))
+            app.dayiplayer.ui.components.MarkedName(channel.playlistId) { m -> NameText(channel.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, modifier = m, style = TextStyle(color = Tokens.Text, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)) }
         }
         if (list.isEmpty()) Text(t("No programme information"), modifier = Modifier.padding(start = 8.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
         LazyColumn(
@@ -641,7 +639,6 @@ internal fun ChannelRow(
     /** Touch screens: a tap on the logo (instead of the row) shows the channel's programmes. */
     onLogoClick: (() -> Unit)? = null,
     /** Which playlist the channel is of, where several are listed together. */
-    listTag: app.dayiplayer.ui.components.ListTag? = null,
 ) {
     // Phones and tablets (GitHub #145, trmdi): the playing row is tinted instead of outlined, other rows' progress is grey,
     // and a › at the end opens the programmes as the logo does.
@@ -675,7 +672,7 @@ internal fun ChannelRow(
                         style = TextStyle(color = if (isPlaying) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold),
                     )
                     ArchiveMark(channel)
-                    listTag?.let { app.dayiplayer.ui.components.ListTagBadge(it) }
+                    app.dayiplayer.ui.components.ListMark(channel.playlistId)
                     if (isPlaying) app.dayiplayer.ui.guide.PlayingBars("channel_playing")
                 }
                 val p = info?.now
@@ -711,7 +708,7 @@ private fun DetailsCard(channel: ChannelEntity, info: NowNext?, now: Long, showD
             p?.iconUrl?.let { url ->
                 RemoteImage(url, contentScale = androidx.compose.ui.layout.ContentScale.Fit, modifier = Modifier.fillMaxWidth().height(200.dp).background(Tokens.Raised, Tokens.SmallShape)) // whole (#97)
             }
-            Text(channel.name, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+            app.dayiplayer.ui.components.MarkedName(channel.playlistId) { m -> Text(channel.name, modifier = m, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
             if (p != null) {
                 Text(p.title, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

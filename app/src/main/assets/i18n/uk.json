@@ -236,6 +236,8 @@
 "Panel transparency": "Прозорість панелей",
 "Logo style": "Стиль логотипів",
 "Two-line channel names": "Назви каналів у два рядки",
+"Playlist abbreviation beside channel names": "Скорочення плейлиста біля назв каналів",
+"A short mark shows which playlist a channel is from. Needs two or more playlists.": "Коротка позначка показує, з якого плейлиста канал. Потрібно два або більше плейлистів.",
 "Two-line group names": "Назви груп у два рядки",
 "Two-line programme titles in the guide": "Назви передач у телегіді в два рядки",
 "Show playlist and group name in the info bar": "Показувати плейлист і групу в інфопанелі",
