@@ -1710,5 +1710,10 @@
 "Back to the default order": "இயல்பு வரிசைக்குத் திரும்பு",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK ஒரு உருப்படியை எடுக்கும்; மேல்/கீழ் நகர்த்தும்; இடம்/வலம் தொடக்கம் அல்லது முடிவுக்கு அனுப்பும்; மீண்டும் OK வைக்கும்.",
 "Recently watched on a button": "பொத்தானில் சமீபத்தியவை",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "அமைப்புகள் → ரிமோட் பொத்தான்களில், இப்போது ஒரு பொத்தான் நீங்கள் சமீபத்தில் பார்த்த சேனல்களைத் திறக்கலாம்."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "அமைப்புகள் → ரிமோட் பொத்தான்களில், இப்போது ஒரு பொத்தான் நீங்கள் சமீபத்தில் பார்த்த சேனல்களைத் திறக்கலாம்.",
+"Order of the video and sound details": "வீடியோ, ஒலி விவரங்களின் வரிசை",
+"Resolution": "தெளிவுத்திறன்",
+"Frame rate (fps)": "பிரேம் வீதம் (fps)",
+"Video codec": "வீடியோ கோடெக்",
+"Audio codec": "ஆடியோ கோடெக்"
 }

@@ -43,6 +43,8 @@ data class PlaybackState(
     val videoHeight: Int = 0,
     val frameRate: Float? = null,
     val audioLabel: String? = null,
+    /** The picture's codec as viewers know it ("H.264"). */
+    val videoCodecLabel: String? = null,
     /** The languages of the sound tracks and of the subtitles the channel really sends; null: not said. */
     val audioLanguages: List<String?> = emptyList(),
     val subtitleLanguages: List<String?> = emptyList(),

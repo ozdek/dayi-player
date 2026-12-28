@@ -1711,5 +1711,10 @@
 "Back to the default order": "חזרה לסדר ברירת המחדל",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK מרים פריט; למעלה/למטה מזיז אותו; שמאלה/ימינה שולח אותו להתחלה או לסוף; OK שוב מניח אותו.",
 "Recently watched on a button": "נצפו לאחרונה בלחצן",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "בהגדרות → לחצני השלט, לחצן יכול עכשיו לפתוח את הערוצים שנצפו לאחרונה."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "בהגדרות → לחצני השלט, לחצן יכול עכשיו לפתוח את הערוצים שנצפו לאחרונה.",
+"Order of the video and sound details": "סדר פרטי הווידאו והשמע",
+"Resolution": "רזולוציה",
+"Frame rate (fps)": "קצב פריימים (fps)",
+"Video codec": "מקודד וידאו",
+"Audio codec": "מקודד שמע"
 }

@@ -1716,5 +1716,10 @@
 "Back to the default order": "Voltar à ordem padrão",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK pega um item; Cima/Baixo o move; Esquerda/Direita o manda para o início ou o fim; OK de novo o solta.",
 "Recently watched on a button": "Recentes em um botão",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "Em Configurações → Botões do controle remoto, um botão agora pode abrir os canais vistos recentemente."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Em Configurações → Botões do controle remoto, um botão agora pode abrir os canais vistos recentemente.",
+"Order of the video and sound details": "Ordem dos detalhes de vídeo e som",
+"Resolution": "Resolução",
+"Frame rate (fps)": "Taxa de quadros (fps)",
+"Video codec": "Codec de vídeo",
+"Audio codec": "Codec de áudio"
 }

@@ -1711,5 +1711,10 @@
 "Back to the default order": "Vissza az alapértelmezett sorrendhez",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "Az OK felvesz egy elemet; Fel/Le mozgatja; Balra/Jobbra az elejére vagy végére küldi; újabb OK leteszi.",
 "Recently watched on a button": "Legutóbbiak egy gombon",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "A Beállítások → Távirányító gombjai alatt egy gomb már a nemrég nézett csatornákat is megnyithatja."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "A Beállítások → Távirányító gombjai alatt egy gomb már a nemrég nézett csatornákat is megnyithatja.",
+"Order of the video and sound details": "A kép- és hangadatok sorrendje",
+"Resolution": "Felbontás",
+"Frame rate (fps)": "Képkockasebesség (fps)",
+"Video codec": "Videokodek",
+"Audio codec": "Hangkodek"
 }

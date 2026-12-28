@@ -13,6 +13,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **The side menu on the home page.** Press Left on the first item of a row or of the top menu, or swipe right on phones and tablets, and the main menu slides in.
 - **Recently watched on a remote button.** Under Settings > Remote buttons you can give a button the "Recent" action: it opens your recently watched channels in fullscreen.
 - **Arrange the info bar your way.** Settings → Info bar and clock → "Info bar layout" sets the order of the playlist, channel name, video and sound details, programme and next programme, and where the logo, clock, channel number, "Live" label and progress bar go (or turns them off). A preview shows the result, on TV, phones and tablets.
+- **Video codec in the info bar.** The details now name the picture's codec (H.264, H.265…) beside the resolution, frame rate and sound, and you can put these four in your own order. On upright phones, where there is no room beside the name, they now show under it.
 - **Which playlist a channel is from.** Where channels from several playlists are together (the home page, recently watched and favourites from all lists, all channels, your own groups), a short mark in the playlist's colour sits beside each one.
 
 ### Fixed

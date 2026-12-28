@@ -1710,5 +1710,10 @@
 "Back to the default order": "ডিফল্ট ক্রমে ফিরুন",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK একটি আইটেম ধরে; উপর/নিচ সরায়; বাম/ডান শুরুতে বা শেষে পাঠায়; আবার OK নামিয়ে রাখে।",
 "Recently watched on a button": "বোতামে সম্প্রতি দেখা",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "সেটিংস → রিমোটের বোতাম-এ এখন একটি বোতাম আপনার সম্প্রতি দেখা চ্যানেল খুলতে পারে।"
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "সেটিংস → রিমোটের বোতাম-এ এখন একটি বোতাম আপনার সম্প্রতি দেখা চ্যানেল খুলতে পারে।",
+"Order of the video and sound details": "ভিডিও ও শব্দের তথ্যের ক্রম",
+"Resolution": "রেজোলিউশন",
+"Frame rate (fps)": "ফ্রেম রেট (fps)",
+"Video codec": "ভিডিও কোডেক",
+"Audio codec": "অডিও কোডেক"
 }

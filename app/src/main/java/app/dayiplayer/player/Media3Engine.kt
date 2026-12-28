@@ -423,6 +423,7 @@ class Media3Engine(
             _state.update {
                 it.copy(
                     frameRate = video?.frameRate?.takeIf { f -> f > 0 } ?: it.frameRate, audioLabel = audio?.let(::audioBadge),
+                    videoCodecLabel = video?.let(::videoBadge),
                     audioLanguages = tracks.formats(C.TRACK_TYPE_AUDIO).map { f -> f.language },
                     // Not the closed captions Dayi Player offers on every MPEG-TS channel: those may well be empty.
                     subtitleLanguages = tracks.formats(C.TRACK_TYPE_TEXT).filterNot { f -> isClosedCaptions(f) && f.language == null }.map { f -> f.language },
@@ -1737,6 +1738,17 @@ class Media3Engine(
 
         private val SOFTWARE_FIRST = MediaCodecSelector { mimeType, secure, tunneling ->
             MediaCodecUtil.getDecoderInfos(mimeType, secure, tunneling).sortedBy { it.hardwareAccelerated }
+        }
+
+        fun videoBadge(f: Format): String? = when (f.sampleMimeType) {
+            null -> null
+            MimeTypes.VIDEO_H264 -> "H.264"
+            MimeTypes.VIDEO_H265 -> "H.265"
+            MimeTypes.VIDEO_MPEG2 -> "MPEG-2"
+            MimeTypes.VIDEO_AV1 -> "AV1"
+            MimeTypes.VIDEO_VP9 -> "VP9"
+            MimeTypes.VIDEO_DOLBY_VISION -> "Dolby Vision"
+            else -> f.sampleMimeType?.substringAfter('/')?.uppercase(Locale.ROOT)
         }
 
         fun audioBadge(f: Format): String? = listOfNotNull(audioCodec(f), audioChannels(f)).joinToString(" ").ifEmpty { null }

@@ -1711,5 +1711,10 @@
 "Back to the default order": "Повернути типовий порядок",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK бере пункт; Вгору/Вниз переміщує його; Вліво/Вправо надсилає на початок або в кінець; ще раз OK ставить.",
 "Recently watched on a button": "Нещодавні на кнопці",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "У «Налаштування → Кнопки пульта» кнопка тепер може відкривати нещодавно переглянуті канали."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "У «Налаштування → Кнопки пульта» кнопка тепер може відкривати нещодавно переглянуті канали.",
+"Order of the video and sound details": "Порядок відомостей про відео та звук",
+"Resolution": "Роздільна здатність",
+"Frame rate (fps)": "Частота кадрів (fps)",
+"Video codec": "Відеокодек",
+"Audio codec": "Аудіокодек"
 }

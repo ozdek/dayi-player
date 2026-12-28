@@ -1711,5 +1711,10 @@
 "Back to the default order": "Späť na predvolené poradie",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK vyberie položku; Hore/Dole ju posúva; Vľavo/Vpravo ju pošle na začiatok alebo koniec; ďalším OK ju položíte.",
 "Recently watched on a button": "Nedávne na tlačidle",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "V Nastavenia → Tlačidlá ovládača môže tlačidlo teraz otvoriť nedávno sledované kanály."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "V Nastavenia → Tlačidlá ovládača môže tlačidlo teraz otvoriť nedávno sledované kanály.",
+"Order of the video and sound details": "Poradie údajov o obraze a zvuku",
+"Resolution": "Rozlíšenie",
+"Frame rate (fps)": "Snímková frekvencia (fps)",
+"Video codec": "Video kodek",
+"Audio codec": "Zvukový kodek"
 }

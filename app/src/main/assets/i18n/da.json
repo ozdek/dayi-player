@@ -1705,5 +1705,10 @@
 "Back to the default order": "Tilbage til standardrækkefølgen",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "OK vælger et element; Op/Ned flytter det; Venstre/Højre sender det til start eller slut; OK igen sætter det.",
 "Recently watched on a button": "Senest sete på en knap",
-"In Settings → Remote buttons, a button can now open your recently watched channels.": "Under Indstillinger → Fjernbetjeningens knapper kan en knap nu åbne de kanaler, du har set for nylig."
+"In Settings → Remote buttons, a button can now open your recently watched channels.": "Under Indstillinger → Fjernbetjeningens knapper kan en knap nu åbne de kanaler, du har set for nylig.",
+"Order of the video and sound details": "Rækkefølge for video- og lyddetaljer",
+"Resolution": "Opløsning",
+"Frame rate (fps)": "Billedhastighed (fps)",
+"Video codec": "Videocodec",
+"Audio codec": "Lydcodec"
 }
