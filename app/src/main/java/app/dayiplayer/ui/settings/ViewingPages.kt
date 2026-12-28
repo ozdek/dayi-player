@@ -19,6 +19,7 @@ import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.withAudioLanguage
 import app.dayiplayer.data.withSubtitleLanguage
 import app.dayiplayer.data.BufferPreset
+import app.dayiplayer.data.OpenSubtitlesPrefs
 import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.data.PlayerEngineChoice
 import app.dayiplayer.data.REAR_PERCENT_RANGE
@@ -26,6 +27,14 @@ import app.dayiplayer.data.StereoUpmixMode
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.components.Text
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.ToggleRow
 import app.dayiplayer.ui.components.TvTextField
@@ -205,6 +214,7 @@ internal fun SubtitlesPage() {
         ValueRow(t("Preferred subtitle 2"), languageValue(settings.subtitleLanguages, 1), "setting_subs_language_2") { pickingSlot = 1 }
         ValueRow(t("Preferred subtitle 3"), languageValue(settings.subtitleLanguages, 2), "setting_subs_language_3") { pickingSlot = 2 }
         Caption(t("Films and series list only the subtitles in these languages, with the rest under \"All subtitles\"."))
+        OpenSubtitlesRows(settings)
         // The app's own subtitle look, each over the TV's caption setting (the default) and the channel's own style. libVLC draws its own.
         if (!app.dayiplayer.BuildConfig.VLC || settings.playerEngine != PlayerEngineChoice.VLC) {
             ValueRow(t("Subtitle size"), settings.subtitleSize.label, "setting_subtitle_size") {
@@ -251,6 +261,96 @@ internal fun SubtitlesPage() {
             },
             tag = "ai_language_dialog", onDismiss = { pickingLanguage = false },
         )
+    }
+}
+
+/** Subtitles from OpenSubtitles for films and series: the viewer's key and sign-in, a test, and how to get them. */
+@Composable
+private fun OpenSubtitlesRows(settings: AppSettings) {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val prefs = settings.openSubtitles
+    var editing by remember { mutableStateOf<String?>(null) }
+    var guide by remember { mutableStateOf(false) }
+    var checking by remember { mutableStateOf(false) }
+    var result by remember(prefs) { mutableStateOf<String?>(null) }
+    // A build with the app's own key asks only for the account; a key the viewer entered before stays visible.
+    val appKey = app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey.isNotEmpty()
+    fun save(transform: (OpenSubtitlesPrefs) -> OpenSubtitlesPrefs) = scope.launch { graph.settings.update { it.copy(openSubtitles = transform(it.openSubtitles)) } }
+    Heading(t("Subtitles from the internet (OpenSubtitles)"))
+    Caption(t("For films and series: open Subtitles in the player and choose \"Search online…\"."))
+    NavRow(if (guide) t("Hide the guide") else t("How to set it up"), { guide = !guide }, tag = "setting_opensubtitles_guide")
+    if (guide) {
+        OpenSubtitlesGuide(appKey)
+        app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.OPENSUBTITLES) { f ->
+            fun given(name: String) = f[name]?.ifEmpty { null }
+            graph.settings.update {
+                val old = it.openSubtitles
+                it.copy(openSubtitles = OpenSubtitlesPrefs(given("key")?.trim() ?: old.key, given("username")?.trim() ?: old.user, given("password") ?: old.pass))
+            }
+        }
+    }
+    if (!appKey || !prefs.key.isNullOrEmpty()) {
+        ValueRow(t("API key"), if (prefs.key.isNullOrEmpty()) t("None") else "••••••", "setting_opensubtitles_key") { editing = "key" }
+    }
+    ValueRow(t("Username"), prefs.user ?: t("None"), "setting_opensubtitles_user") { editing = "user" }
+    ValueRow(t("Password"), if (prefs.pass.isNullOrEmpty()) t("None") else "••••••", "setting_opensubtitles_password") { editing = "pass" }
+    ActionButton(if (checking) t("Testing…") else t("Test"), {
+        if (checking) return@ActionButton
+        checking = true
+        result = null
+        scope.launch {
+            result = graph.meta.checkSignIn()?.let { t(it) } ?: t("Signed in: subtitles can be downloaded.")
+            checking = false
+        }
+    }, tag = "setting_opensubtitles_test")
+    result?.let { Caption(it) }
+    editing?.let { field ->
+        val title = when (field) {
+            "key" -> t("API key")
+            "user" -> t("Username")
+            else -> t("Password")
+        }
+        val value = when (field) {
+            "key" -> prefs.key
+            "user" -> prefs.user
+            else -> prefs.pass
+        }
+        app.dayiplayer.ui.organise.TextInputDialog(
+            title, title, value.orEmpty(),
+            onSave = { typed ->
+                editing = null
+                save {
+                    when (field) {
+                        "key" -> it.copy(key = typed.trim().ifEmpty { null })
+                        "user" -> it.copy(user = typed.trim().ifEmpty { null })
+                        else -> it.copy(pass = typed.ifEmpty { null })
+                    }
+                }
+            },
+            onCancel = { editing = null }, tag = "opensubtitles_dialog", password = field != "user",
+            keyboardType = if (field == "user") androidx.compose.ui.text.input.KeyboardType.Text else androidx.compose.ui.text.input.KeyboardType.Password,
+            clearable = true,
+        )
+    }
+}
+
+/** The account (and, without the app's own, the API key), step by step (also in docs/API_KEYS.md). */
+@Composable
+private fun OpenSubtitlesGuide(appKey: Boolean) {
+    Column(
+        Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(20.dp).testTag("opensubtitles_guide_text"),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        val step = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize)
+        Text(t("1. Create a free account on opensubtitles.com."), style = step)
+        if (appKey) {
+            Text(t("2. Enter your username (not the email address) and password here, then press Test."), style = step)
+        } else {
+            Text(t("2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here."), style = step)
+            Text(t("3. Enter your username (not the email address) and password here, then press Test."), style = step)
+        }
+        Caption(t("Downloads count on your account and are limited per day."))
     }
 }
 

@@ -1639,5 +1639,20 @@
 "Merge copies of a film or series": "Łącz kopie filmu lub serialu",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Ten sam tytuł w 4K i HD lub na dwóch listach pojawia się raz. Źródło wybierzesz na jego stronie.",
 "Sources (%s)": "Źródła (%s)",
-"This source can't be played.": "Nie można odtworzyć tego źródła."
+"This source can't be played.": "Nie można odtworzyć tego źródła.",
+"API key": "Klucz API",
+"How to set it up": "Jak to skonfigurować",
+"Subtitles from the internet (OpenSubtitles)": "Napisy z internetu (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Dla filmów i seriali: otwórz Napisy w odtwarzaczu i wybierz „Szukaj w internecie…”.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Po zalogowaniu otwórz opensubtitles.com/consumers, dodaj consumer (dowolna nazwa, anonimowe pobieranie włączone) i przepisz jego klucz API tutaj w polu „Klucz API”.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Wpisz tu nazwę użytkownika (nie adres e-mail) i hasło, a potem naciśnij Testuj.",
+"Downloads count on your account and are limited per day.": "Pobrania liczą się na Twoim koncie i mają dzienny limit.",
+"Signed in: subtitles can be downloaded.": "Zalogowano: można pobierać napisy.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Skonfiguruj OpenSubtitles w Ustawienia → Oglądanie → Napisy.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles nie przyjął klucza API",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles nie przyjął nazwy użytkownika lub hasła",
+"Enter your API key first": "Najpierw wpisz klucz API",
+"Enter your username and password first": "Najpierw wpisz nazwę użytkownika i hasło",
+"Paste the details and send them. They fill the fields on this screen.": "Wklej dane i wyślij je. Wypełnią pola na tym ekranie.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Wpisz tu nazwę użytkownika (nie adres e-mail) i hasło, a potem naciśnij Testuj."
 }

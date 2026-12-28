@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Subtitles from OpenSubtitles are easier to set up.** Settings → Viewing → Subtitles now takes your OpenSubtitles username and password, with a Test button and a short guide; you no longer need an API key of your own. With your account signed in, downloads count on your account. "Search online…" now always shows in the subtitle list of films and series.
 - Films and series can now come from several of your playlists, or all of them (Settings → Viewing → Rewind, films and series, or the playlist button on the Movies and Series screens).
 - New "Sources" button on a film's or series' page and in its player: pick the same title in another quality or from another playlist.
 - New setting "Merge copies of a film or series": a title you have in 4K and HD, or in two playlists, shows once.

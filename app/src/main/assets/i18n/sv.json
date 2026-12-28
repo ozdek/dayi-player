@@ -1628,5 +1628,20 @@
 "Merge copies of a film or series": "Slå ihop kopior av en film eller serie",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Samma titel i 4K och HD, eller i två spellistor, visas en gång. Välj källa på dess sida.",
 "Sources (%s)": "Källor (%s)",
-"This source can't be played.": "Den här källan kan inte spelas."
+"This source can't be played.": "Den här källan kan inte spelas.",
+"API key": "API-nyckel",
+"How to set it up": "Så ställer du in det",
+"Subtitles from the internet (OpenSubtitles)": "Undertexter från internet (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "För filmer och serier: öppna Undertexter i spelaren och välj ”Sök online…”.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Öppna opensubtitles.com/consumers inloggad där, lägg till en consumer (valfritt namn, anonyma nedladdningar på) och skriv in dess API-nyckel här under ”API-nyckel”.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Ange användarnamnet (inte e-postadressen) och lösenordet här och tryck på Testa.",
+"Downloads count on your account and are limited per day.": "Nedladdningar räknas på ditt konto och är begränsade per dag.",
+"Signed in: subtitles can be downloaded.": "Inloggad: undertexter kan laddas ner.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Ställ in OpenSubtitles under Inställningar → Tittande → Undertexter.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles godtog inte API-nyckeln",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles godtog inte användarnamnet eller lösenordet",
+"Enter your API key first": "Ange API-nyckeln först",
+"Enter your username and password first": "Ange användarnamn och lösenord först",
+"Paste the details and send them. They fill the fields on this screen.": "Klistra in uppgifterna och skicka dem. De fyller i fälten på den här skärmen.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Ange användarnamnet (inte e-postadressen) och lösenordet här och tryck på Testa."
 }

@@ -38,7 +38,7 @@ class PhoneLink(
     private val onReceive: (Map<String, String>) -> Unit,
 ) {
     /** SYNC: another device on the Wi-Fi syncs with this one (Settings → Sync); it has no page of its own. */
-    enum class Form { PLAYLIST, KEYS, SCENERY_KEYS, DRIVE_KEY, WEBDAV, GUIDE_LINK, UDP_PROXY, USER_AGENT, ORGANISE, SYNC, TEXT, ASK, BACKGROUND }
+    enum class Form { PLAYLIST, KEYS, OPENSUBTITLES, SCENERY_KEYS, DRIVE_KEY, WEBDAV, GUIDE_LINK, UDP_PROXY, USER_AGENT, ORGANISE, SYNC, TEXT, ASK, BACKGROUND }
 
     /** The one box of a [Form.TEXT] page: [label] above it, [secret] for a password or key, [hint] as its placeholder. */
     data class TextField(val label: String = "", val secret: Boolean = false, val hint: String = "")
@@ -191,6 +191,7 @@ class PhoneLink(
                 ${field(t("Name (optional)"), "name")}
             """
             Form.KEYS -> field("TMDB", "tmdb") + field("OMDb", "omdb") + field("OpenSubtitles", "opensubtitles") + field(t("AI key"), "ai") + field(t("Trakt client ID"), "trakt_id") + field(t("Simkl client ID"), "simkl_id")
+            Form.OPENSUBTITLES -> (if (MetaEndpoints.openSubtitlesAppKey.isEmpty()) field(t("API key"), "key") else "") + field(t("Username"), "username") + field(t("Password"), "password", "password")
             Form.SCENERY_KEYS -> field("Pixabay API", "pixabay") + field("Pexels API", "pexels")
             Form.DRIVE_KEY -> field(t("Client ID"), "client_id") + field(t("Client secret"), "client_secret")
             Form.WEBDAV -> field(t("Folder address"), "url", "url", "https://cloud.example.com/remote.php/dav/files/you/Dayı Player") + field(t("Username"), "username") + field(t("Password"), "password", "password")

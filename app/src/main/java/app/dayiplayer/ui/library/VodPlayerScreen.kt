@@ -555,11 +555,16 @@ fun VodPlayerScreen(item: VodPlay) {
                         shown.map { o -> Choice(o.label, o.selected) { engine.selectText(o); picker = null; rememberChoice { it.copy(textLang = o.language) } } } +
                         // The tracks left out, also the ones without a language or with a wrong one.
                         (if (shown.size < tracks.size) listOf(Choice(tf("All subtitles (%d)", tracks.size), false) { all = true }) else emptyList()) +
-                        // With the viewer's OpenSubtitles key.
-                        (if (MetaRepository.Service.OPENSUBTITLES in services) listOf(Choice(t("Search online…"), false) { picker = "online" }) else emptyList()),
+                        // Without the viewer's OpenSubtitles key it says where to set it up.
+                        listOf(Choice(t("Search online…"), false) { picker = if (MetaRepository.Service.OPENSUBTITLES in services) "online" else "online_setup" }),
                     onDismiss = { picker = null },
                 )
             }
+            "online_setup" -> ChoiceDialog(
+                t("Subtitles from the internet"), emptyList(),
+                empty = t("Set up OpenSubtitles in Settings → Viewing → Subtitles."),
+                tag = "vod_online_setup", onDismiss = { picker = null },
+            )
             "subtitle_sync" -> {
                 var applyAll by remember(picker) { mutableStateOf(titleSubtitleOffset == null && settings.subtitleOffsetMs != 0) }
                 val effective = titleSubtitleOffset ?: settings.subtitleOffsetMs
@@ -669,7 +674,7 @@ private fun OnlineSubtitles(item: VodPlay, onDone: () -> Unit, onChosen: (File, 
         val saved = graph.settings.latest
         val langs = saved.textLanguages.ifEmpty { listOf((saved.language ?: Locale.getDefault().language).substringBefore('-').lowercase(), "en").distinct() }
         hits = runCatching { graph.meta.searchSubtitles(SubQuery(item.seriesName ?: item.title, null, item.season, item.episode, langs)) }
-            .getOrElse { problem = it.message; emptyList() }
+            .getOrElse { problem = it.message?.let { m -> t(m) }; emptyList() }
     }
     fun name(code: String) = Locale.forLanguageTag(code).displayLanguage.ifEmpty { code }
     ChoiceDialog(

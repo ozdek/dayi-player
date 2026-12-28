@@ -1626,5 +1626,20 @@
 "Merge copies of a film or series": "Unește copiile unui film sau serial",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Același titlu în 4K și HD sau în două liste apare o singură dată. Alegeți sursa pe pagina lui.",
 "Sources (%s)": "Surse (%s)",
-"This source can't be played.": "Această sursă nu poate fi redată."
+"This source can't be played.": "Această sursă nu poate fi redată.",
+"API key": "Cheie API",
+"How to set it up": "Cum se configurează",
+"Subtitles from the internet (OpenSubtitles)": "Subtitrări de pe internet (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Pentru filme și seriale: deschideți Subtitrări în player și alegeți „Căutați online…”.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Autentificat pe site, deschideți opensubtitles.com/consumers, adăugați un consumer (orice nume, descărcări anonime activate) și copiați cheia API aici, la „Cheie API”.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Introduceți aici numele de utilizator (nu adresa de e-mail) și parola, apoi apăsați Testează.",
+"Downloads count on your account and are limited per day.": "Descărcările se contorizează în contul dvs. și sunt limitate pe zi.",
+"Signed in: subtitles can be downloaded.": "Autentificat: subtitrările pot fi descărcate.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Configurați OpenSubtitles în Setări → Vizionare → Subtitrări.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles nu a acceptat cheia API",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles nu a acceptat utilizatorul sau parola",
+"Enter your API key first": "Introduceți mai întâi cheia API",
+"Enter your username and password first": "Introduceți mai întâi utilizatorul și parola",
+"Paste the details and send them. They fill the fields on this screen.": "Lipiți datele și trimiteți-le. Ele completează câmpurile de pe acest ecran.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Introduceți aici numele de utilizator (nu adresa de e-mail) și parola, apoi apăsați Testează."
 }

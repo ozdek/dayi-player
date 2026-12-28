@@ -1632,5 +1632,20 @@
 "Merge copies of a film or series": "איחוד עותקים של סרט או סדרה",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "אותו שם ב-4K וב-HD, או בשתי רשימות, מוצג פעם אחת. בוחרים מקור בדף שלו.",
 "Sources (%s)": "מקורות (%s)",
-"This source can't be played.": "לא ניתן לנגן את המקור הזה."
+"This source can't be played.": "לא ניתן לנגן את המקור הזה.",
+"API key": "מפתח API",
+"How to set it up": "איך מגדירים",
+"Subtitles from the internet (OpenSubtitles)": "כתוביות מהאינטרנט (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "לסרטים ולסדרות: פתחו את הכתוביות בנגן ובחרו ב-\"חיפוש באינטרנט…\".",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. כשאתם מחוברים באתר, פתחו את opensubtitles.com/consumers, הוסיפו consumer (כל שם, הורדות אנונימיות פועלות) והעתיקו את מפתח ה-API לכאן אל \"מפתח API\".",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. הזינו כאן את שם המשתמש (לא כתובת הדוא\"ל) ואת הסיסמה, ואז לחצו על בדיקה.",
+"Downloads count on your account and are limited per day.": "ההורדות נספרות בחשבון שלכם ומוגבלות ליום.",
+"Signed in: subtitles can be downloaded.": "מחוברים: אפשר להוריד כתוביות.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "הגדירו את OpenSubtitles בהגדרות ← צפייה ← כתוביות.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles לא קיבל את מפתח ה-API",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles לא קיבל את שם המשתמש או הסיסמה",
+"Enter your API key first": "הזינו קודם את מפתח ה-API",
+"Enter your username and password first": "הזינו קודם שם משתמש וסיסמה",
+"Paste the details and send them. They fill the fields on this screen.": "הדביקו את הפרטים ושלחו אותם. הם ממלאים את השדות במסך הזה.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. הזינו כאן את שם המשתמש (לא כתובת הדוא\"ל) ואת הסיסמה, ואז לחצו על בדיקה."
 }

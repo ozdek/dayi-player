@@ -1627,5 +1627,20 @@
 "Merge copies of a film or series": "Slå sammen kopier av en film eller serie",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Samme tittel i 4K og HD, eller i to spillelister, vises én gang. Velg kilden på siden dens.",
 "Sources (%s)": "Kilder (%s)",
-"This source can't be played.": "Denne kilden kan ikke spilles av."
+"This source can't be played.": "Denne kilden kan ikke spilles av.",
+"API key": "API-nøkkel",
+"How to set it up": "Slik setter du det opp",
+"Subtitles from the internet (OpenSubtitles)": "Undertekster fra internett (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "For filmer og serier: åpne Undertekster i spilleren og velg «Søk på nettet…».",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Åpne opensubtitles.com/consumers mens du er innlogget, legg til en consumer (valgfritt navn, anonyme nedlastinger på) og skriv inn API-nøkkelen her under «API-nøkkel».",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Skriv inn brukernavnet (ikke e-postadressen) og passordet her, og trykk Test.",
+"Downloads count on your account and are limited per day.": "Nedlastinger telles på kontoen din og er begrenset per dag.",
+"Signed in: subtitles can be downloaded.": "Innlogget: undertekster kan lastes ned.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Sett opp OpenSubtitles under Innstillinger → Visning → Undertekster.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles godtok ikke API-nøkkelen",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles godtok ikke brukernavnet eller passordet",
+"Enter your API key first": "Skriv inn API-nøkkelen først",
+"Enter your username and password first": "Skriv inn brukernavn og passord først",
+"Paste the details and send them. They fill the fields on this screen.": "Lim inn opplysningene og send dem. De fyller ut feltene på denne skjermen.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Skriv inn brukernavnet (ikke e-postadressen) og passordet her, og trykk Test."
 }

@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 243 rows, 150 of them it can change. */
+/** Every Settings row the assistant knows: 246 rows, 150 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -136,6 +136,9 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_subtitle_background", "Subtitle background", "Subtitles", null, "Subtitles sent as pictures keep their own look.", Change.Choice(choices(SubtitleBackground.entries), { it.subtitleBackground.name }, { s, v -> s.copy(subtitleBackground = SubtitleBackground.valueOf(v)) })),
     SettingInfo("setting_subtitle_sync", "Subtitle sync", "Subtitles", null, null),
     SettingInfo("setting_caption_style", "Subtitle style (TV settings)", "Subtitles", null, "Subtitles use the size, colour and background chosen in the TV's caption settings."),
+    SettingInfo("setting_opensubtitles_key", "API key", "Subtitles", "Subtitles from the internet (OpenSubtitles)", null),
+    SettingInfo("setting_opensubtitles_user", "Username", "Subtitles", "Subtitles from the internet (OpenSubtitles)", null),
+    SettingInfo("setting_opensubtitles_password", "Password", "Subtitles", "Subtitles from the internet (OpenSubtitles)", null),
     SettingInfo("setting_ai_subtitles", "Translate subtitles with AI", "Subtitles", "AI assistant", "Subtitles that are on are translated as they appear. Each new line is one short question to the AI service, so a quick, cheap model is best. Subtitles sent as pictures stay as they are."),
     SettingInfo("setting_ai_subtitles_bilingual", "Show the original above the translation", "Subtitles", "AI assistant", null),
     SettingInfo("setting_ai_live_subtitles", "Live subtitles from the sound (test)", "Subtitles", "AI assistant", "Turns what's said into subtitles, a few seconds behind the speech. While it's on, the channel's sound goes to the AI service's speech-to-text (OpenAI, Groq, or another that offers it; Claude has none)."),

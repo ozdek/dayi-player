@@ -1632,5 +1632,20 @@
 "Merge copies of a film or series": "Zlúčiť kópie filmu alebo seriálu",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Rovnaký titul v 4K a HD alebo v dvoch playlistoch sa zobrazí raz. Zdroj vyberiete na jeho stránke.",
 "Sources (%s)": "Zdroje (%s)",
-"This source can't be played.": "Tento zdroj sa nedá prehrať."
+"This source can't be played.": "Tento zdroj sa nedá prehrať.",
+"API key": "Kľúč API",
+"How to set it up": "Ako to nastaviť",
+"Subtitles from the internet (OpenSubtitles)": "Titulky z internetu (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Pre filmy a seriály: v prehrávači otvorte Titulky a zvoľte „Hľadať online…“.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Po prihlásení na webe otvorte opensubtitles.com/consumers, pridajte consumer (ľubovoľný názov, anonymné sťahovanie zapnuté) a prepíšte jeho kľúč API sem do poľa „Kľúč API“.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Zadajte sem používateľské meno (nie e-mail) a heslo a stlačte Otestovať.",
+"Downloads count on your account and are limited per day.": "Sťahovania sa počítajú na váš účet a sú denne obmedzené.",
+"Signed in: subtitles can be downloaded.": "Prihlásené: titulky možno sťahovať.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Nastavte OpenSubtitles v Nastavenia → Sledovanie → Titulky.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles neprijal kľúč API",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles neprijal používateľské meno alebo heslo",
+"Enter your API key first": "Najprv zadajte kľúč API",
+"Enter your username and password first": "Najprv zadajte používateľské meno a heslo",
+"Paste the details and send them. They fill the fields on this screen.": "Vložte údaje a odošlite ich. Vyplnia polia na tejto obrazovke.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Zadajte sem používateľské meno (nie e-mail) a heslo a stlačte Otestovať."
 }

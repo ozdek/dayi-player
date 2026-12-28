@@ -1631,5 +1631,20 @@
 "Merge copies of a film or series": "Yhdistä elokuvan tai sarjan kopiot",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Sama nimike 4K:na ja HD:na tai kahdella listalla näkyy kerran. Valitse lähde sen sivulta.",
 "Sources (%s)": "Lähteet (%s)",
-"This source can't be played.": "Tätä lähdettä ei voi toistaa."
+"This source can't be played.": "Tätä lähdettä ei voi toistaa.",
+"API key": "API-avain",
+"How to set it up": "Näin otat sen käyttöön",
+"Subtitles from the internet (OpenSubtitles)": "Tekstitykset netistä (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Elokuville ja sarjoille: avaa soittimessa Tekstitykset ja valitse ”Hae verkosta…”.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Avaa sivustolle kirjautuneena opensubtitles.com/consumers, lisää consumer (mikä tahansa nimi, anonyymit lataukset päällä) ja kirjoita sen API-avain tähän kohtaan ”API-avain”.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Kirjoita tähän käyttäjänimi (ei sähköpostiosoitetta) ja salasana ja paina Testaa.",
+"Downloads count on your account and are limited per day.": "Lataukset lasketaan tilillesi, ja niillä on päivittäinen raja.",
+"Signed in: subtitles can be downloaded.": "Kirjauduttu: tekstityksiä voi ladata.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Ota OpenSubtitles käyttöön: Asetukset → Katselu → Tekstitykset.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles ei hyväksynyt API-avainta",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles ei hyväksynyt käyttäjänimeä tai salasanaa",
+"Enter your API key first": "Anna ensin API-avain",
+"Enter your username and password first": "Anna ensin käyttäjänimi ja salasana",
+"Paste the details and send them. They fill the fields on this screen.": "Liitä tiedot ja lähetä ne. Ne täyttävät tämän näytön kentät.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Kirjoita tähän käyttäjänimi (ei sähköpostiosoitetta) ja salasana ja paina Testaa."
 }

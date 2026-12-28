@@ -1631,5 +1631,20 @@
 "Merge copies of a film or series": "Združi kopije filma ali serije",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Isti naslov v 4K in HD ali na dveh seznamih se prikaže enkrat. Vir izberite na njegovi strani.",
 "Sources (%s)": "Viri (%s)",
-"This source can't be played.": "Tega vira ni mogoče predvajati."
+"This source can't be played.": "Tega vira ni mogoče predvajati.",
+"API key": "Ključ API",
+"How to set it up": "Kako nastaviti",
+"Subtitles from the internet (OpenSubtitles)": "Podnapisi z interneta (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Za filme in serije: v predvajalniku odprite Podnapise in izberite »Išči na spletu…«.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Prijavljeni na strani odprite opensubtitles.com/consumers, dodajte consumer (poljubno ime, anonimni prenosi vklopljeni) in vpišite njegov ključ API sem v »Ključ API«.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Sem vnesite uporabniško ime (ne e-naslova) in geslo, nato pritisnite Preizkusi.",
+"Downloads count on your account and are limited per day.": "Prenosi se štejejo v vaš račun in so dnevno omejeni.",
+"Signed in: subtitles can be downloaded.": "Prijavljeni ste: podnapise lahko prenašate.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Nastavite OpenSubtitles v Nastavitve → Gledanje → Podnapisi.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles ni sprejel ključa API",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles ni sprejel uporabniškega imena ali gesla",
+"Enter your API key first": "Najprej vnesite ključ API",
+"Enter your username and password first": "Najprej vnesite uporabniško ime in geslo",
+"Paste the details and send them. They fill the fields on this screen.": "Prilepite podatke in jih pošljite. Izpolnijo polja na tem zaslonu.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Sem vnesite uporabniško ime (ne e-naslova) in geslo, nato pritisnite Preizkusi."
 }

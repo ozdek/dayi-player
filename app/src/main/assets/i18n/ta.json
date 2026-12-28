@@ -1631,5 +1631,20 @@
 "Merge copies of a film or series": "திரைப்படம் அல்லது தொடரின் பிரதிகளை இணை",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "4K, HD அல்லது இரண்டு பிளேலிஸ்ட்களில் உள்ள அதே தலைப்பு ஒருமுறை காட்டப்படும். அதன் பக்கத்தில் மூலத்தைத் தேர்வுசெய்யவும்.",
 "Sources (%s)": "மூலங்கள் (%s)",
-"This source can't be played.": "இந்த மூலத்தை இயக்க முடியாது."
+"This source can't be played.": "இந்த மூலத்தை இயக்க முடியாது.",
+"API key": "API விசை",
+"How to set it up": "எப்படி அமைப்பது",
+"Subtitles from the internet (OpenSubtitles)": "இணையத்திலிருந்து வசனங்கள் (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "திரைப்படங்கள் மற்றும் தொடர்களுக்கு: பிளேயரில் வசனங்களைத் திறந்து “ஆன்லைனில் தேடு…” என்பதைத் தேர்ந்தெடுக்கவும்.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. தளத்தில் உள்நுழைந்த நிலையில் opensubtitles.com/consumers ஐத் திறந்து, ஒரு consumer ஐச் சேர்த்து (ஏதேனும் பெயர், அநாமதேய பதிவிறக்கம் இயக்கத்தில்) அதன் API விசையை இங்கே “API விசை” இல் எழுதவும்.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. உங்கள் பயனர்பெயரையும் (மின்னஞ்சல் முகவரி அல்ல) கடவுச்சொல்லையும் இங்கே உள்ளிட்டு, சோதனை என்பதை அழுத்தவும்.",
+"Downloads count on your account and are limited per day.": "பதிவிறக்கங்கள் உங்கள் கணக்கில் கணக்கிடப்படும், தினசரி வரம்பு உண்டு.",
+"Signed in: subtitles can be downloaded.": "உள்நுழைந்தது: வசனங்களைப் பதிவிறக்கலாம்.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "அமைப்புகள் → பார்த்தல் → வசனங்கள் என்பதில் OpenSubtitles ஐ அமைக்கவும்.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles API விசையை ஏற்கவில்லை",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles பயனர்பெயர் அல்லது கடவுச்சொல்லை ஏற்கவில்லை",
+"Enter your API key first": "முதலில் உங்கள் API விசையை உள்ளிடவும்",
+"Enter your username and password first": "முதலில் பயனர்பெயரையும் கடவுச்சொல்லையும் உள்ளிடவும்",
+"Paste the details and send them. They fill the fields on this screen.": "விவரங்களை ஒட்டி அனுப்புங்கள். அவை இந்தத் திரையில் உள்ள புலங்களை நிரப்பும்.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. உங்கள் பயனர்பெயரையும் (மின்னஞ்சல் முகவரி அல்ல) கடவுச்சொல்லையும் இங்கே உள்ளிட்டு, சோதனை என்பதை அழுத்தவும்."
 }

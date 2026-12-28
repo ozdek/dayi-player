@@ -1636,5 +1636,20 @@
 "Merge copies of a film or series": "合并同一电影或剧集的多个版本",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "同一作品的 4K 和 HD 版本，或两个列表中的版本，只显示一次。在其详情页选择片源。",
 "Sources (%s)": "片源（%s）",
-"This source can't be played.": "无法播放此片源。"
+"This source can't be played.": "无法播放此片源。",
+"API key": "API 密钥",
+"How to set it up": "如何设置",
+"Subtitles from the internet (OpenSubtitles)": "网络字幕 (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "电影和剧集：在播放器中打开字幕，选择“在线搜索…”。",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. 在网站登录后打开 opensubtitles.com/consumers，添加一个 consumer（名称随意，开启匿名下载），把它的 API 密钥填到这里的“API 密钥”。",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. 在这里输入用户名（不是邮箱地址）和密码，然后按测试。",
+"Downloads count on your account and are limited per day.": "下载次数计入你的账户，每天有上限。",
+"Signed in: subtitles can be downloaded.": "已登录：可以下载字幕。",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "请在 设置 → 观看 → 字幕 中设置 OpenSubtitles。",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles 不接受该 API 密钥",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles 不接受该用户名或密码",
+"Enter your API key first": "请先输入 API 密钥",
+"Enter your username and password first": "请先输入用户名和密码",
+"Paste the details and send them. They fill the fields on this screen.": "粘贴信息并发送，它们会填入此屏幕上的栏位。",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. 在这里输入用户名（不是邮箱地址）和密码，然后按测试。"
 }

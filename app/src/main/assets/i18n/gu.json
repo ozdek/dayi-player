@@ -1631,5 +1631,20 @@
 "Merge copies of a film or series": "ફિલ્મ કે સિરીઝની નકલો ભેગી કરો",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "4K અને HD માં, કે બે પ્લેલિસ્ટમાં રહેલું એક જ શીર્ષક એક વાર દેખાય છે. તેના પેજ પર સ્ત્રોત પસંદ કરો.",
 "Sources (%s)": "સ્ત્રોત (%s)",
-"This source can't be played.": "આ સ્ત્રોત ચલાવી શકાતો નથી."
+"This source can't be played.": "આ સ્ત્રોત ચલાવી શકાતો નથી.",
+"API key": "API કી",
+"How to set it up": "કેવી રીતે સેટ કરવું",
+"Subtitles from the internet (OpenSubtitles)": "ઇન્ટરનેટથી સબટાઇટલ (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "ફિલ્મો અને સિરીઝ માટે: પ્લેયરમાં સબટાઇટલ ખોલો અને “ઓનલાઇન શોધો…” પસંદ કરો.",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. સાઇટ પર સાઇન ઇન રહીને opensubtitles.com/consumers ખોલો, એક consumer ઉમેરો (કોઈપણ નામ, અનામી ડાઉનલોડ ચાલુ) અને તેની API કી અહીં “API કી” માં લખો.",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. અહીં તમારું યુઝરનેમ (ઇમેઇલ સરનામું નહીં) અને પાસવર્ડ નાખો, પછી ટેસ્ટ દબાવો.",
+"Downloads count on your account and are limited per day.": "ડાઉનલોડ તમારા એકાઉન્ટમાં ગણાય છે અને દરરોજ મર્યાદિત છે.",
+"Signed in: subtitles can be downloaded.": "સાઇન ઇન થયું: સબટાઇટલ ડાઉનલોડ કરી શકાય છે.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "OpenSubtitles ને સેટિંગ્સ → જોવું → સબટાઇટલમાં સેટ કરો.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles એ API કી સ્વીકારી નહીં",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles એ યુઝરનેમ કે પાસવર્ડ સ્વીકાર્યો નહીં",
+"Enter your API key first": "પહેલા તમારી API કી નાખો",
+"Enter your username and password first": "પહેલા યુઝરનેમ અને પાસવર્ડ નાખો",
+"Paste the details and send them. They fill the fields on this screen.": "વિગતો પેસ્ટ કરીને મોકલો. તે આ સ્ક્રીન પરનાં ખાનાં ભરે છે.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. અહીં તમારું યુઝરનેમ (ઇમેઇલ સરનામું નહીં) અને પાસવર્ડ નાખો, પછી ટેસ્ટ દબાવો."
 }

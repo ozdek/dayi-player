@@ -295,6 +295,14 @@ data class LibraryPrefs(
     val mergeCopies: Boolean = false,
 )
 
+/** What [AppSettings.openSubtitles] holds: the viewer's own API key and their opensubtitles.com sign-in. */
+data class OpenSubtitlesPrefs(
+    val key: String? = null,
+    val user: String? = null,
+    /** Kept on this device only, with [user] (never in a backup or a synced setup). */
+    val pass: String? = null,
+)
+
 /** What [AppSettings.menu] shows. Its own class because AppSettings is at the JVM's limit of 255 constructor arguments. */
 data class MenuSections(
     /** Radar in the side menus, and its button in a phone's Search (Reddit, WillingObscurity: some never use it). */
@@ -403,7 +411,7 @@ data class AppSettings(
     /** The viewer's own keys for online extras (Settings → API keys); null = not used. */
     val tmdbKey: String? = null,
     val omdbKey: String? = null,
-    val openSubtitlesKey: String? = null,
+    val openSubtitles: OpenSubtitlesPrefs = OpenSubtitlesPrefs(),
     /** The viewer's own free Pexels key (Radio → Scenery pulls fireplace and nature pictures and videos with it); null = not used. */
     val pexelsKey: String? = null,
     /** The viewer's own free Pixabay key (the main source for Radio → Scenery); null = not used. */
@@ -893,7 +901,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[AUTO_NEXT_EPISODE] = next.autoNextEpisode
             p.setOrRemove(TMDB_KEY, next.tmdbKey)
             p.setOrRemove(OMDB_KEY, next.omdbKey)
-            p.setOrRemove(OPENSUBTITLES_KEY, next.openSubtitlesKey)
+            p.setOrRemove(OPENSUBTITLES_KEY, next.openSubtitles.key)
+            p.setOrRemove(OPENSUBTITLES_USER, next.openSubtitles.user)
+            p.setOrRemove(OPENSUBTITLES_PASS, next.openSubtitles.pass)
             p.setOrRemove(TRAKT_CLIENT_ID, next.watchSync.traktClientId)
             p.setOrRemove(TRAKT_ACCOUNT, next.watchSync.traktAccount)
             p.setOrRemove(SIMKL_CLIENT_ID, next.watchSync.simklClientId)
@@ -1178,7 +1188,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         autoNextEpisode = p[AUTO_NEXT_EPISODE] ?: true,
         tmdbKey = p[TMDB_KEY],
         omdbKey = p[OMDB_KEY],
-        openSubtitlesKey = p[OPENSUBTITLES_KEY],
+        openSubtitles = OpenSubtitlesPrefs(p[OPENSUBTITLES_KEY], p[OPENSUBTITLES_USER], p[OPENSUBTITLES_PASS]),
         pexelsKey = p[PEXELS_KEY],
         pixabayKey = p[PIXABAY_KEY],
         sceneryKeywords = p[SCENERY_WORDS]?.split('\n')?.filter { it.isNotBlank() },
@@ -1464,6 +1474,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val TMDB_KEY = stringPreferencesKey("tmdb_key")
         private val OMDB_KEY = stringPreferencesKey("omdb_key")
         private val OPENSUBTITLES_KEY = stringPreferencesKey("opensubtitles_key")
+        private val OPENSUBTITLES_USER = stringPreferencesKey("opensubtitles_user")
+        private val OPENSUBTITLES_PASS = stringPreferencesKey("opensubtitles_pass")
         private val PEXELS_KEY = stringPreferencesKey("pexels_key")
         private val PIXABAY_KEY = stringPreferencesKey("pixabay_key")
         private val SCENERY_WORDS = stringPreferencesKey("scenery_words")
@@ -1552,7 +1564,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             key.startsWith("trakt_") || key.startsWith("simkl_") || // sign-ins of Trakt and Simkl
             key == "sports_alert_state" || // what this device's sports notifications already told
             key == "ai_key" || // the AI key costs money if it leaks
-            key == "nas_pass" // the login of the viewer's network folder
+            key == "nas_pass" || // the login of the viewer's network folder
+            key == "opensubtitles_user" || key == "opensubtitles_pass" // the viewer's OpenSubtitles sign-in
         /**
          * Also left out of a synced setup (a backup keeps them): where this device is, its profile and folders, its upgrade
          * step, and what suits its hardware and screen (a TV box's decoder is no use to a phone).

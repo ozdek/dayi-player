@@ -1632,5 +1632,20 @@
 "Merge copies of a film or series": "Об’єднувати копії фільму чи серіалу",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Та сама назва у 4K і HD або у двох плейлистах показується один раз. Джерело обирають на її сторінці.",
 "Sources (%s)": "Джерела (%s)",
-"This source can't be played.": "Це джерело не відтворюється."
+"This source can't be played.": "Це джерело не відтворюється.",
+"API key": "Ключ API",
+"How to set it up": "Як налаштувати",
+"Subtitles from the internet (OpenSubtitles)": "Субтитри з інтернету (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Для фільмів і серіалів: відкрийте в плеєрі «Субтитри» та виберіть «Шукати в інтернеті…».",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Увійшовши на сайт, відкрийте opensubtitles.com/consumers, додайте consumer (будь-яка назва, анонімні завантаження увімкнені) і впишіть його ключ API сюди в поле «Ключ API».",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Введіть тут ім'я користувача (не адресу пошти) і пароль, потім натисніть «Перевірити».",
+"Downloads count on your account and are limited per day.": "Завантаження рахуються у вашому обліковому записі та обмежені на день.",
+"Signed in: subtitles can be downloaded.": "Вхід виконано: субтитри можна завантажувати.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Налаштуйте OpenSubtitles у Налаштування → Перегляд → Субтитри.",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles не прийняв ключ API",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles не прийняв ім'я користувача або пароль",
+"Enter your API key first": "Спочатку введіть ключ API",
+"Enter your username and password first": "Спочатку введіть ім'я користувача та пароль",
+"Paste the details and send them. They fill the fields on this screen.": "Вставте дані та надішліть їх. Вони заповнять поля на цьому екрані.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Введіть тут ім'я користувача (не адресу пошти) і пароль, потім натисніть «Перевірити»."
 }

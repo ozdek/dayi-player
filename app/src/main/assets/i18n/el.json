@@ -1632,5 +1632,20 @@
 "Merge copies of a film or series": "Συγχώνευση αντιγράφων ταινίας ή σειράς",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "Ο ίδιος τίτλος σε 4K και HD ή σε δύο λίστες εμφανίζεται μία φορά. Επιλέξτε πηγή στη σελίδα του.",
 "Sources (%s)": "Πηγές (%s)",
-"This source can't be played.": "Αυτή η πηγή δεν μπορεί να αναπαραχθεί."
+"This source can't be played.": "Αυτή η πηγή δεν μπορεί να αναπαραχθεί.",
+"API key": "Κλειδί API",
+"How to set it up": "Πώς να το ρυθμίσετε",
+"Subtitles from the internet (OpenSubtitles)": "Υπότιτλοι από το διαδίκτυο (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "Για ταινίες και σειρές: ανοίξτε τους Υπότιτλους στο πρόγραμμα αναπαραγωγής και επιλέξτε «Αναζήτηση στο διαδίκτυο…».",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. Συνδεδεμένοι στον ιστότοπο, ανοίξτε το opensubtitles.com/consumers, προσθέστε έναν consumer (όποιο όνομα, ανώνυμες λήψεις ενεργές) και γράψτε το κλειδί API εδώ στο «Κλειδί API».",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. Γράψτε εδώ το όνομα χρήστη (όχι το email) και τον κωδικό σας και πατήστε Δοκιμή.",
+"Downloads count on your account and are limited per day.": "Οι λήψεις μετρούν στον λογαριασμό σας και έχουν ημερήσιο όριο.",
+"Signed in: subtitles can be downloaded.": "Συνδεθήκατε: οι υπότιτλοι μπορούν να κατέβουν.",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "Ρυθμίστε το OpenSubtitles στις Ρυθμίσεις → Προβολή → Υπότιτλοι.",
+"OpenSubtitles didn't accept the API key": "Το OpenSubtitles δεν δέχτηκε το κλειδί API",
+"OpenSubtitles didn't accept the username or password": "Το OpenSubtitles δεν δέχτηκε το όνομα χρήστη ή τον κωδικό",
+"Enter your API key first": "Γράψτε πρώτα το κλειδί API",
+"Enter your username and password first": "Γράψτε πρώτα όνομα χρήστη και κωδικό",
+"Paste the details and send them. They fill the fields on this screen.": "Επικολλήστε τα στοιχεία και στείλτε τα. Συμπληρώνουν τα πεδία αυτής της οθόνης.",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. Γράψτε εδώ το όνομα χρήστη (όχι το email) και τον κωδικό σας και πατήστε Δοκιμή."
 }

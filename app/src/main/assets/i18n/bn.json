@@ -1631,5 +1631,20 @@
 "Merge copies of a film or series": "সিনেমা বা সিরিজের কপিগুলো একত্র করুন",
 "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.": "একই শিরোনাম 4K ও HD-তে বা দুটি প্লেলিস্টে থাকলে একবার দেখায়। তার পাতায় উৎস বেছে নিন।",
 "Sources (%s)": "উৎস (%s)",
-"This source can't be played.": "এই উৎসটি চালানো যাচ্ছে না।"
+"This source can't be played.": "এই উৎসটি চালানো যাচ্ছে না।",
+"API key": "API কী",
+"How to set it up": "কীভাবে সেট করবেন",
+"Subtitles from the internet (OpenSubtitles)": "ইন্টারনেট থেকে সাবটাইটেল (OpenSubtitles)",
+"For films and series: open Subtitles in the player and choose \"Search online…\".": "সিনেমা ও সিরিজের জন্য: প্লেয়ারে সাবটাইটেল খুলে “অনলাইনে খুঁজুন…” বেছে নিন।",
+"2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here.": "2. সাইটে সাইন ইন থাকা অবস্থায় opensubtitles.com/consumers খুলুন, একটি consumer যোগ করুন (যেকোনো নাম, বেনামী ডাউনলোড চালু) এবং তার API কী এখানে “API কী”-তে লিখুন।",
+"3. Enter your username (not the email address) and password here, then press Test.": "3. এখানে আপনার ব্যবহারকারীর নাম (ইমেল ঠিকানা নয়) ও পাসওয়ার্ড দিন, তারপর পরীক্ষা চাপুন।",
+"Downloads count on your account and are limited per day.": "ডাউনলোড আপনার অ্যাকাউন্টে গোনা হয় এবং প্রতিদিন সীমিত।",
+"Signed in: subtitles can be downloaded.": "সাইন ইন হয়েছে: সাবটাইটেল ডাউনলোড করা যাবে।",
+"Set up OpenSubtitles in Settings → Viewing → Subtitles.": "সেটিংস → দেখা → সাবটাইটেল থেকে OpenSubtitles সেট করুন।",
+"OpenSubtitles didn't accept the API key": "OpenSubtitles API কী গ্রহণ করেনি",
+"OpenSubtitles didn't accept the username or password": "OpenSubtitles ব্যবহারকারীর নাম বা পাসওয়ার্ড গ্রহণ করেনি",
+"Enter your API key first": "আগে আপনার API কী দিন",
+"Enter your username and password first": "আগে ব্যবহারকারীর নাম ও পাসওয়ার্ড দিন",
+"Paste the details and send them. They fill the fields on this screen.": "তথ্যগুলো পেস্ট করে পাঠান। সেগুলো এই স্ক্রিনের ঘরগুলো পূরণ করবে।",
+"2. Enter your username (not the email address) and password here, then press Test.": "2. এখানে আপনার ব্যবহারকারীর নাম (ইমেল ঠিকানা নয়) ও পাসওয়ার্ড দিন, তারপর পরীক্ষা চাপুন।"
 }
