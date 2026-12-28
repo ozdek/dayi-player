@@ -14,6 +14,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.dayiplayer.data.AccentColor
@@ -65,6 +67,18 @@ object ThemeState {
 
 fun accentOf(accent: AccentColor, theme: AppTheme): Color = if (accent == AccentColor.THEME) paletteOf(theme).accent else Color(accent.argb)
 
+/** A focused row: the accent over the raised surface, with less of a light accent so that the texts stay readable. */
+fun focusedOf(accent: Color, palette: Palette): Color {
+    fun over(share: Float) = accent.copy(alpha = share).compositeOver(palette.raised)
+    var share = palette.focusTint
+    if (accent != palette.accent) {
+        while (share > 0.2f && (contrastOf(palette.text, over(share)) < 4.5f || contrastOf(palette.textSecondary, over(share)) < 3f)) share -= 0.02f
+    }
+    return over(share)
+}
+
+private fun contrastOf(a: Color, b: Color): Float = (maxOf(a.luminance(), b.luminance()) + 0.05f) / (minOf(a.luminance(), b.luminance()) + 0.05f)
+
 private val Small = RoundedCornerShape(10.dp)
 private val Medium = RoundedCornerShape(14.dp)
 private val Row = RoundedCornerShape(18.dp)
@@ -110,7 +124,7 @@ object Tokens {
     val Scrim: Color get() = Color.Black.copy(alpha = 0.86f * (1f - ThemeState.transparency / 100f))
     val ScrimSoft: Color get() = Color.Black.copy(alpha = 0.58f * (1f - ThemeState.transparency / 100f))
 
-    val BrandGradient: Brush get() = Brush.horizontalGradient(listOf(Blue, Cyan))
+    val BrandGradient: Brush get() = Brush.horizontalGradient(listOf(Blue, if (Cyan.luminance() > 0.7f) lerp(Cyan, Blue, 0.5f) else Cyan)) // white text stands on it
 
     /** TVs draw Dayi Player at 960 × 540 dp (2× on a 1080p panel), so margins stay small: 24 dp = 48 px. */
     val SafeMargin = 24.dp
@@ -123,7 +137,7 @@ object Tokens {
     fun corners(round: RoundedCornerShape): RoundedCornerShape = if (ThemeState.palette.square) Straight else round
 
     /** Focused rows and cards: a glow of the accent over the raised surface (white text stays readable). */
-    val Focused: Color get() = Cyan.copy(alpha = ThemeState.palette.focusTint).compositeOver(Raised)
+    val Focused: Color get() = focusedOf(Cyan, ThemeState.palette)
     /** The selected (current) item when not focused: a faint accent tint. */
     val Selected: Color get() = Cyan.copy(alpha = 0.12f).compositeOver(Cell)
 

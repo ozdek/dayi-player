@@ -1771,5 +1771,12 @@
 "Home page": "Головна сторінка",
 "TV opens on Home in the top menu, and Back opens the side menu.": "На телевізорі відкривається «Головна» у верхньому меню, а «Назад» відкриває бічне меню.",
 "Lay out the player": "Налаштуйте плеєр",
-"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Налаштування → Інфопанель і годинник → Макет плеєра: розмістіть кожен елемент, також для фільмів і серіалів."
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Налаштування → Інфопанель і годинник → Макет плеєра: розмістіть кожен елемент, також для фільмів і серіалів.",
+"Silver": "Сріблястий",
+"Sky blue": "Небесно-блакитний",
+"Mint": "М’ятний",
+"Coral": "Кораловий",
+"Magenta": "Пурпуровий",
+"Lavender": "Лавандовий",
+"White": "Білий"
 }

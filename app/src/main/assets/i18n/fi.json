@@ -1770,5 +1770,12 @@
 "Home page": "Kotisivu",
 "TV opens on Home in the top menu, and Back opens the side menu.": "TV avautuu ylävalikon Koti-kohtaan, ja Takaisin avaa sivuvalikon.",
 "Lay out the player": "Järjestä soitin",
-"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Asetukset → Tietopalkki ja kello → Soittimen asettelu: sijoita jokainen kohde, myös elokuvissa ja sarjoissa."
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Asetukset → Tietopalkki ja kello → Soittimen asettelu: sijoita jokainen kohde, myös elokuvissa ja sarjoissa.",
+"Silver": "Hopea",
+"Sky blue": "Taivaansininen",
+"Mint": "Mintunvihreä",
+"Coral": "Koralli",
+"Magenta": "Magenta",
+"Lavender": "Laventeli",
+"White": "Valkoinen"
 }

@@ -76,9 +76,10 @@ enum class OpenOn(override val english: String) : Labelled { ALL("All channels")
 /** [THEME] takes the colour that belongs to the theme; its [argb] is not used. */
 enum class AccentColor(override val english: String, val argb: Long) : Labelled {
     THEME("Theme's colour", 0),
-    CYAN("Cyan", 0xFF2EC5E8), BLUE("Blue", 0xFF3B8BFF), INDIGO("Indigo", 0xFF6C7BFF), PURPLE("Purple", 0xFFB06CFF),
-    PINK("Pink", 0xFFFF5FA2), RED("Red", 0xFFFF5A5A), ORANGE("Orange", 0xFFFF9A3C), AMBER("Amber", 0xFFFFC23D),
-    YELLOW("Yellow", 0xFFE8E04A), LIME("Lime", 0xFFA6E04A), GREEN("Green", 0xFF45D483), TEAL("Teal", 0xFF2BC2A8),
+    WHITE("White", 0xFFF2F5FA), SILVER("Silver", 0xFFB4BECD), SKY("Sky blue", 0xFF7CC8FF), CYAN("Cyan", 0xFF2EC5E8), BLUE("Blue", 0xFF3B8BFF),
+    INDIGO("Indigo", 0xFF6C7BFF), LAVENDER("Lavender", 0xFFB9A8FF), PURPLE("Purple", 0xFFB06CFF), MAGENTA("Magenta", 0xFFE455D8),
+    PINK("Pink", 0xFFFF5FA2), CORAL("Coral", 0xFFFF7F66), RED("Red", 0xFFFF5A5A), ORANGE("Orange", 0xFFFF9A3C), AMBER("Amber", 0xFFFFC23D),
+    YELLOW("Yellow", 0xFFE8E04A), LIME("Lime", 0xFFA6E04A), GREEN("Green", 0xFF45D483), MINT("Mint", 0xFF7CE8C3), TEAL("Teal", 0xFF2BC2A8),
 }
 
 /**
