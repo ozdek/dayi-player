@@ -1769,5 +1769,11 @@
 "Episode name": "分集名称",
 "Year, genre and rating": "年份、类型和评分",
 "End time": "结束时间",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "已开启“Also show the clock on movies and series”：时钟显示在它自己的角落。"
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "已开启“Also show the clock on movies and series”：时钟显示在它自己的角落。",
+"Big posters": "大海报",
+"The banners and the film and series pages now show one big poster instead of a small one.": "横幅以及电影和剧集页面现在显示一张大海报，而不是小海报。",
+"Home page": "主页",
+"TV opens on Home in the top menu, and Back opens the side menu.": "电视打开时停在顶部菜单的“主页”，按返回键打开侧边菜单。",
+"Lay out the player": "自定义播放器布局",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "设置 → 信息栏与时钟 → 播放器布局：每一项都可自由摆放，电影和剧集也一样。"
 }

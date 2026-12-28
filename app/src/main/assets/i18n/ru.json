@@ -1772,5 +1772,11 @@
 "Episode name": "Название серии",
 "Year, genre and rating": "Год, жанр и рейтинг",
 "End time": "Время окончания",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Включено «Also show the clock on movies and series»: часы находятся в своём углу."
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Включено «Also show the clock on movies and series»: часы находятся в своём углу.",
+"Big posters": "Крупные постеры",
+"The banners and the film and series pages now show one big poster instead of a small one.": "Баннеры и страницы фильмов и сериалов теперь показывают один крупный постер вместо маленького.",
+"Home page": "Главная страница",
+"TV opens on Home in the top menu, and Back opens the side menu.": "На телевизоре открывается «Главная» в верхнем меню, а «Назад» открывает боковое меню.",
+"Lay out the player": "Настройте вид плеера",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Настройки → Инфопанель и часы → Макет плеера: разместите каждый элемент, также для фильмов и сериалов."
 }

@@ -1772,5 +1772,11 @@
 "Episode name": "Nazwa odcinka",
 "Year, genre and rating": "Rok, gatunek i ocena",
 "End time": "Godzina zakończenia",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Włączona jest opcja „Also show the clock on movies and series”: zegar jest w swoim rogu."
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "Włączona jest opcja „Also show the clock on movies and series”: zegar jest w swoim rogu.",
+"Big posters": "Duże plakaty",
+"The banners and the film and series pages now show one big poster instead of a small one.": "Banery oraz strony filmów i seriali pokazują teraz jeden duży plakat zamiast małego.",
+"Home page": "Strona główna",
+"TV opens on Home in the top menu, and Back opens the side menu.": "Telewizor otwiera się na pozycji Start w górnym menu, a Wstecz otwiera menu boczne.",
+"Lay out the player": "Ułóż odtwarzacz",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Ustawienia → Pasek informacji i zegar → Układ odtwarzacza: umieść każdy element, także dla filmów i seriali."
 }

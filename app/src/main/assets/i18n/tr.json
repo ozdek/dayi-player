@@ -1853,5 +1853,11 @@
 "Episode name": "Bölüm adı",
 "Year, genre and rating": "Yıl, tür ve puan",
 "End time": "Bitiş saati",
-"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "\"Saati film ve dizilerde de göster\" açık: saat kendi köşesinde duruyor."
+"\"Also show the clock on movies and series\" is on: the clock is in its own corner.": "\"Saati film ve dizilerde de göster\" açık: saat kendi köşesinde duruyor.",
+"Big posters": "Büyük afişler",
+"The banners and the film and series pages now show one big poster instead of a small one.": "Bantlar ile film ve dizi sayfaları artık küçük afiş yerine tek büyük afiş gösteriyor.",
+"Home page": "Ana sayfa",
+"TV opens on Home in the top menu, and Back opens the side menu.": "TV üst menüde Ana sayfa ile açılır, Geri tuşu yan menüyü açar.",
+"Lay out the player": "Oynatıcıyı kendiniz dizin",
+"Settings → Info bar and clock → Player layout places every item, also for films and series.": "Ayarlar → Bilgi çubuğu ve saat → Oynatıcı düzeni: her bilgiyi istediğiniz yere koyun, film ve dizilerde de."
 }
