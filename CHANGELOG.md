@@ -11,6 +11,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **More accent colours, White among them.** Silver, Sky blue, Lavender, Magenta, Coral and Mint are new too. Settings → Appearance → Theme and colours → Accent colour now opens a list with a sample of each colour, instead of stepping to the next one at every press.
 
 ### Fixed
+- **Back in the home page's side menu asks whether to exit**, instead of going to live TV. Choose Exit Dayı Player to close the app, or Cancel to stay. TV, phones and tablets.
 - **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.
 
 ## 0.9.85.2 — 2026-12-28

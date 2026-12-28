@@ -103,14 +103,18 @@ class HomePageTest {
     }
 
     @Test
-    fun backFromTheHomePageLeadsToTheGuideAndTheMenuBackToIt() {
+    fun backOnTheHomePageAsksToExitAndTheGuideMenuLeadsBackToIt() {
         seed(favorites = 0)
         runBlocking { graph.settings.update { it.copy(startOnHome = true) } }
         scenario = ActivityScenario.launch(MainActivity::class.java)
         rule.waitUntil(60_000) { focused("tab_home") && exists("home_recent_0") }
         Remote.back() // the side menu
         rule.waitUntil(60_000) { focused("rail_home") }
-        Remote.back() // leaves the page
+        Remote.back() // asks to exit
+        rule.waitUntil(60_000) { exists("home_exit") }
+        Remote.back() // no: the page again
+        rule.waitUntil(60_000) { !exists("home_exit") && focused("tab_home") }
+        rule.onNodeWithTag("tab_guide").activate()
         rule.waitUntil(60_000) { exists("guide_screen") }
         rule.waitForIdle()
         Remote.left()
