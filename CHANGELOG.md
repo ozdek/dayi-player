@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.85 — 2026-12-28
+
 ### Added
 - **A new home page.** A large banner turns through the newest films and series, with Watch now and More info, and two rows show what was added last. At the top are the app's name, Settings, Search, your account details, the clock and the date. On phones and tablets too.
 - **Account details at a glance.** The new account button shows each playlist's state, expiry date and days left, connections in use and how many channels, films and series it has.
