@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 247 rows, 151 of them it can change. */
+/** Every Settings row the assistant knows: 248 rows, 151 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -230,6 +230,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_home_watch_next", "Continue watching on the TV's home screen", "Menus and groups", "Menu", "Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV).", Change.Switch({ it.homeWatchNext }, { s, v -> s.copy(homeWatchNext = v) })),
     SettingInfo("setting_order_rail", "Order of the home screen menu", "Menus and groups", "Menu", null),
     SettingInfo("setting_order_sections", "Order of the settings menu", "Menus and groups", "Menu", null),
+    SettingInfo("setting_weather_city", "Weather city", "Menus and groups", null, "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0)."),
     SettingInfo("setting_search_favorites_first", "Favorites first in search", "Search and history", "Search", null, Change.Switch({ it.searchFavoritesFirst }, { s, v -> s.copy(searchFavoritesFirst = v) })),
     SettingInfo("setting_search_library", "Movies and series in search", "Search and history", "Search", null, Change.Switch({ it.searchLibrary }, { s, v -> s.copy(searchLibrary = v) })),
     SettingInfo("setting_search_details", "Also search descriptions, cast and directors", "Search and history", "Search", "Programme descriptions and series' cast, director and story. Slower on very big guides.", Change.Switch({ it.searchDetails }, { s, v -> s.copy(searchDetails = v) })),

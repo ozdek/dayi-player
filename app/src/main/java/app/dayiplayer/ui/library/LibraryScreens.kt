@@ -398,6 +398,8 @@ internal fun NewEpisodesTag(tag: String, modifier: Modifier, label: String? = nu
 internal fun PosterCard(
     title: String, poster: String?, tag: String, onFocus: (Boolean) -> Unit = {}, newTag: String? = null, width: Dp? = null, rank: Int? = null, newLabel: String? = null,
     focusRequester: FocusRequester? = null,
+    /** A line under the title ("Yesterday"). */
+    caption: String? = null,
     onClick: () -> Unit,
 ) {
     FocusSurface(
@@ -420,8 +422,9 @@ internal fun PosterCard(
             }
             Text(
                 title, maxLines = if (width != null) 1 else 2, minLines = if (width != null) 1 else 2, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 9.dp, vertical = 8.dp), style = TextStyle(color = Tokens.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium),
+                modifier = Modifier.padding(start = 9.dp, end = 9.dp, top = 8.dp, bottom = if (caption == null) 8.dp else 2.dp), style = TextStyle(color = Tokens.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium),
             )
+            if (caption != null) Text(caption, maxLines = 1, modifier = Modifier.padding(start = 9.dp, end = 9.dp, bottom = 8.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.sp))
         }
     }
 }

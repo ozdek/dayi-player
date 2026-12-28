@@ -204,6 +204,8 @@ class UiLogicTest {
             is app.dayiplayer.ui.guide.GroupEntry.Header -> "[" + (e.playlist?.name ?: "All") + "]"
             is app.dayiplayer.ui.guide.GroupEntry.Pick -> e.category.toString()
             is app.dayiplayer.ui.guide.GroupEntry.SwitchPlaylist -> ">" + e.playlist.name
+            is app.dayiplayer.ui.guide.GroupEntry.ListHeader -> "#" + e.playlist.name
+            is app.dayiplayer.ui.guide.GroupEntry.Find -> "?"
         }
         val flat = app.dayiplayer.ui.guide.groupEntries(groups, playlists, activeId = 1)
         val tree = app.dayiplayer.ui.guide.groupTree(flat, playlists, activeId = 1)

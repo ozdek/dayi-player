@@ -1,0 +1,191 @@
+package app.dayiplayer.ui.home
+
+import android.app.Application
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.AppGraph
+import app.dayiplayer.data.db.ChannelEntity
+import app.dayiplayer.data.db.FavoriteEntity
+import app.dayiplayer.data.db.MovieEntity
+import app.dayiplayer.data.db.PlaylistEntity
+import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.data.db.SeriesEntity
+import app.dayiplayer.data.db.WatchProgressEntity
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.I18n
+import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.Navigator
+import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.theme.pageBackground
+import java.io.File
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * The home page with made-up titles: the banner takes the focus, the rows follow, and the account window opens and
+ * closes. With HOME_SHOTS set to a folder it also saves pictures there.
+ */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
+class HomePageScreenTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
+    private val nav = Navigator(Screen.Home)
+
+    private fun poster(name: String, color: Int): String {
+        val file = File(RuntimeEnvironment.getApplication().cacheDir, "$name.png")
+        val picture = android.graphics.Bitmap.createBitmap(200, 300, android.graphics.Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(picture)
+        canvas.drawColor(color)
+        canvas.drawCircle(100f, 110f, 60f, android.graphics.Paint().apply { this.color = 0x55FFFFFF })
+        file.outputStream().use { picture.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        return "file://${file.absolutePath}"
+    }
+
+    private fun seed() = runBlocking(kotlinx.coroutines.Dispatchers.IO) {
+        val pid = graph.db.playlists().insert(
+            PlaylistEntity(name = "Example list", type = PlaylistType.M3U_FILE, lastSyncAt = System.currentTimeMillis()),
+        )
+        val channels = listOf("Aurora News", "Beacon Sports", "Cedar Kids").mapIndexed { i, name ->
+            ChannelEntity(
+                playlistId = pid, stableKey = "k$i", number = i + 1, name = name, groupName = "Example", logoUrl = null,
+                streamUrl = "http://example.invalid/$i", tvgId = null, tvgName = null, userAgent = null, referrer = null,
+                epgRef = null, logoFallback = null, catchupDays = null, sortIndex = i, syncStamp = 1,
+            )
+        }
+        graph.db.channels().insertAll(channels)
+        channels.forEach { graph.channels.toggleFavorite(pid, it.stableKey) }
+        val day = 86_400_000L
+        val now = System.currentTimeMillis()
+        val colors = intArrayOf(0xFF7A3B5E.toInt(), 0xFF2F6A7A.toInt(), 0xFF6A5A2F.toInt(), 0xFF3B4F8A.toInt(), 0xFF2F7A4F.toInt(), 0xFF8A3B3B.toInt())
+        val films = listOf("The Glass Harbour", "Northern Lights Road", "A Quiet Orchard", "Paper Kites", "The Last Ferry", "Copper Hill")
+        graph.db.vod().upsertMoviesBlocking(
+            films.mapIndexed { i, name -> MovieEntity(pid, i + 1L, name, "Example", poster("film$i", colors[i]), "7.4", "mp4", now - i * day, i, 1) },
+        )
+        val series = listOf("Harbour Lane", "Station Nine", "The Allotment", "Night Shift", "Old Maps")
+        graph.db.vod().upsertSeriesBlocking(
+            series.mapIndexed { i, name ->
+                SeriesEntity(pid, i + 1L, name, "Example", poster("series$i", colors[(i + 2) % 6]), "A small town, a long winter and a family that keeps its secrets well.",
+                    "8.1", "Drama", "2026", i, 1, lastModified = now - i * 2 * day)
+            },
+        )
+        graph.db.vod().saveProgress(WatchProgressEntity(pid, "movie:3", "A Quiet Orchard", poster("go", colors[2]), 1_500_000, 6_000_000, now))
+        graph.settings.update { it.copy(activePlaylistId = pid, menu = it.menu.copy(weatherPlace = null)) }
+        pid
+    }
+
+    private fun show(device: FormFactor, language: String = "tr") {
+        I18n.use(RuntimeEnvironment.getApplication(), language)
+        seed()
+        val start = runBlocking { graph.settings.settings.first() }
+        rule.setContent {
+            val mode = LocalInputModeManager.current
+            if (device == FormFactor.TV) remember { mode.requestInputMode(InputMode.Keyboard) }
+            val s by graph.settings.settings.collectAsStateWithLifecycle(start)
+            DayiPlayerTheme(s) {
+                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
+                    Box(Modifier.fillMaxSize().pageBackground({ null })) { HomeScreen() }
+                }
+            }
+        }
+        rule.waitForIdle()
+    }
+
+    private fun press(key: Key, times: Int = 1) = repeat(times) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
+    private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+    private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
+    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000, what)
+
+    private fun shot(name: String) {
+        val folder = System.getenv("HOME_SHOTS") ?: return
+        // Pictures are read off the main thread.
+        repeat(4) { Thread.sleep(300); rule.waitForIdle() }
+        rule.runOnUiThread {
+            val view = rule.activity.window.decorView
+            val picture = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+            view.draw(android.graphics.Canvas(picture))
+            File(folder, "$name.png").outputStream().use { picture.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    @Test
+    fun aRemoteStartsOnTheBannerAndReachesEveryRow() {
+        show(FormFactor.TV)
+        waitFor { focused("hero_play") }
+        shot("tv-home")
+        press(Key.DirectionDown)
+        shot("tv-down-1")
+        press(Key.DirectionDown)
+        shot("tv-down-2")
+        press(Key.DirectionDown)
+        shot("tv-down-3")
+        press(Key.DirectionDown)
+        waitFor { (0..4).any { focused("home_new_series_$it") } }
+        shot("tv-down-4")
+        repeat(6) { press(Key.DirectionUp) }
+        press(Key.DirectionUp)
+        shot("tv-top")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+    }
+
+    @Test
+    fun theAccountWindowOpensAndCloses() {
+        show(FormFactor.TV)
+        waitFor { focused("hero_play") }
+        press(Key.DirectionUp)
+        repeat(3) { if (!focused("home_account")) press(Key.DirectionRight) }
+        assertTrue(focused("home_account"))
+        press(Key.DirectionCenter)
+        waitFor { exists("home_account_dialog") }
+        shot("tv-account")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        waitFor { !exists("home_account_dialog") && focused("home_account") }
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun onAPhone() {
+        show(FormFactor.PHONE)
+        waitFor { exists("home_hero") && exists("home_favorites_0") }
+        shot("phone-home")
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h1200dp-port-xhdpi")
+    fun onATablet() {
+        show(FormFactor.TABLET)
+        waitFor { exists("home_hero") && exists("home_new_films_0") }
+        shot("tablet-home")
+    }
+}

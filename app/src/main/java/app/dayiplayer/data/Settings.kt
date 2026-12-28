@@ -323,6 +323,8 @@ data class MenuSections(
     val listButtons: Boolean = true,
     /** Series with "Notify me" on, as [Follows.encode] writes them (JSON). Each device keeps its own: they name its playlists. */
     val followedSeries: String? = null,
+    /** The town of the home page's weather ("latitude,longitude,name"); null: no weather. */
+    val weatherPlace: String? = null,
     val live: LivePrefs = LivePrefs(),
 )
 
@@ -1102,6 +1104,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LIVE_ALL] = next.menu.live.allPlaylists
             p[LIVE_LISTS] = next.menu.live.playlists
             p[LIVE_CLOSED] = next.menu.live.closed
+            p.setOrRemove(WEATHER_PLACE, next.menu.weatherPlace)
             p[SHOW_HOME] = next.showHome
             p[LIBRARY_TOGETHER] = next.library.together
             p[LIBRARY_ALL] = next.library.allPlaylists
@@ -1376,7 +1379,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
         watchSync = WatchSync(p[TRAKT_CLIENT_ID], p[TRAKT_ACCOUNT], p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
-        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES],
+        menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES], p[WEATHER_PLACE],
             LivePrefs(p[LIVE_ALL] ?: false, p[LIVE_LISTS] ?: emptySet(), p[LIVE_CLOSED] ?: emptySet())),
         showHome = p[SHOW_HOME] ?: true,
         library = LibraryPrefs(
@@ -1685,6 +1688,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIST_BUTTONS = booleanPreferencesKey("list_buttons")
         private val FULLSCREEN_UPRIGHT = booleanPreferencesKey("fullscreen_upright")
         private val FOLLOWED_SERIES = stringPreferencesKey("followed_series")
+        private val WEATHER_PLACE = stringPreferencesKey("weather_place")
         private val START_ON_HOME = booleanPreferencesKey("start_on_home")
         private val SHOW_RADAR = booleanPreferencesKey("show_radar")
         private val SHOW_RECORDINGS = booleanPreferencesKey("show_recordings")

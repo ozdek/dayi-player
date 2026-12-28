@@ -6,6 +6,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
+- **All your playlists' groups on Live TV at once.** Press the button above the groups and choose all playlists, or tick some. Each playlist's groups sit under its own name, which folds them away. On TV, phones, tablets and in the player's list.
+- **A new home page.** A large banner turns through the newest films and series, with Watch now and More info, and two rows show what was added last. At the top are the app's name, Settings, Search, your account details, the clock and the date. On phones and tablets too.
+- **Account details at a glance.** The new account button shows each playlist's state, expiry date and days left, connections in use and how many channels, films and series it has.
+- **Weather on the home page.** Choose your city under Settings > Menus and groups; only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0).
 - **A calmer channel list.** Turn off Settings > Appearance > Channel list > "Buttons above the channel list" to hide the playlist, view and group buttons on phones and upright tablets (small Groups and Search buttons stay beside the channel's name), and the two tabs above the guide on TV.
 - **Subtitles from OpenSubtitles are easier to set up.** Settings → Viewing → Subtitles now takes your OpenSubtitles username and password, with a Test button and a short guide; you no longer need an API key of your own. With your account signed in, downloads count on your account. "Search online…" now always shows in the subtitle list of films and series.
 - Films and series can now come from several of your playlists, or all of them (Settings → Viewing → Rewind, films and series, or the playlist button on the Movies and Series screens).
