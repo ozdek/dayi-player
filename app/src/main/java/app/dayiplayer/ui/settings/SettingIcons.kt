@@ -14,6 +14,7 @@ import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.Nightlight
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Radar
+import androidx.compose.material.icons.rounded.SmartButton
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.AltRoute
 import androidx.compose.material.icons.rounded.Animation
@@ -175,6 +176,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_language" to Icons.Rounded.Language,
     "setting_start_fullscreen" to Icons.Rounded.Fullscreen,
     "setting_resume_phone" to Icons.Rounded.PlayCircle,
+    "setting_list_buttons" to Icons.Rounded.SmartButton,
     "setting_guide_screen" to Icons.Rounded.CalendarMonth,
     "setting_autostart" to Icons.Rounded.PowerSettingsNew,
     "setting_guide_back_to_video" to Icons.AutoMirrored.Rounded.Undo,
