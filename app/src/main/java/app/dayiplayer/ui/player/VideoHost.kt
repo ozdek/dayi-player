@@ -7,6 +7,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -127,6 +128,16 @@ fun VideoHost(engine: PlaybackEngine) {
             textureView = settings.videoTextureView,
             fixedSize = !settings.compatVideo,
         )
+        // Between live TV and a film or episode, black instead of the picture left behind.
+        val covered by LocalGraph.current.player.videoCovered.collectAsStateWithLifecycle()
+        if (covered) {
+            Box(
+                Modifier
+                    .offset { IntOffset(b.left.roundToInt(), b.top.roundToInt()) }
+                    .size(with(density) { b.width.toDp() }, with(density) { b.height.toDp() })
+                    .background(Color.Black).testTag("video_cover"),
+            )
+        }
         // Between live TV and the archive the last picture stays where it was.
         val switching by LocalGraph.current.player.switching.collectAsStateWithLifecycle()
         switching?.frame?.takeIf { playback.error == null }?.let { picture ->

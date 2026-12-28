@@ -92,6 +92,23 @@ class PlayerController(
     val switching: StateFlow<ArchiveSwitch?> = _switching
     private var switchId = 0
     private var switchJob: Job? = null
+    /** Between live TV and a film or episode: the last picture of the one left stays hidden until the new one plays. */
+    private val _videoCovered = MutableStateFlow(false)
+    val videoCovered: StateFlow<Boolean> = _videoCovered
+    private var coverJob: Job? = null
+
+    /** Call after the player was stopped or given the new link, so its state no longer speaks of the old one. */
+    private fun coverVideo() {
+        coverJob?.cancel()
+        val player = engineOrNull ?: return
+        _videoCovered.value = true
+        coverJob = scope.launch {
+            // Playing, or paused by the viewer before it started (the first picture is then on screen).
+            player.state.first { it.isPlaying || (it.isPaused && !it.isBuffering) }
+            _videoCovered.value = false
+        }
+    }
+
     /** Set by the video surface: copies the picture on screen. */
     var frameGrabber: (((android.graphics.Bitmap) -> Unit) -> Unit)? = null
 
@@ -179,6 +196,8 @@ class PlayerController(
         endSwitch()
         engineOrNull?.archiveSpan = null
         _playingFrom.value = null
+        // The same film given to the player again (a subtitle added) keeps its picture.
+        val samePicture = vodActive && lastVod?.key == key
         vodActive = true
         vodTitleRef = titleRef
         vodSubtitleOffsetMs = subtitleOffsetMs
@@ -186,6 +205,7 @@ class PlayerController(
         vodEnded.value = false
         lastVod = VodStart(url, key, userAgent, subtitle)
         engine.play(url, emptyMap(), userAgent ?: settings.defaultUserAgent ?: HttpClients.defaultUserAgent, "$VOD_KEY$key", startAtMs, subtitle = subtitle)
+        if (!samePicture) coverVideo()
     }
 
     private class VodStart(val url: String, val key: String, val userAgent: String?, val subtitle: ExternalSubtitle?)
@@ -216,6 +236,7 @@ class PlayerController(
         vodSubtitleOffsetMs = null
         syncSubtitleOffset()
         engineOrNull?.stop()
+        coverVideo()
     }
 
     /** The parental PIN was entered: locked channels play until the app leaves the screen (or "Stay unlocked" runs out). */
@@ -315,6 +336,11 @@ class PlayerController(
         if (archived != null && already) beginSwitch(toLive = true, archived.title, archived.startMs, archived.stopMs) else endSwitch()
         _catchup.value = null
         engineOrNull?.archiveSpan = null
+        // A film still in the player (a channel tuned without leaving it first) goes before the channel starts.
+        if (vodActive) {
+            engineOrNull?.stop()
+            coverVideo()
+        }
         vodActive = false
         vodTitleRef = null
         vodSubtitleOffsetMs = null
