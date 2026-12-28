@@ -15,6 +15,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Playlist abbreviation beside channel names.** With two or more playlists, every channel name now carries a short mark of its playlist, wherever it is listed. Turn it off in Settings → Appearance → Logos and names. TV, phones and tablets.
 
 ### Fixed
+- **Back in the home page's side menu asks whether to exit**, instead of going to live TV. Choose Exit Dayı Player to close the app, or Cancel to stay. TV, phones and tablets.
 - **Playback error after the picture froze.** On some TV boxes a frozen picture decoder kept hold of the screen, so the app could not start the channel again and showed “UNSUPPORTED_FORMAT”. The app now makes a new video area for the restarted player.
 - **Frame rate (fps) missing from the info bar.** On some devices, and with “Compatible video mode” or “Tunneled playback” on, the fps of most live channels never showed. It now shows after a few seconds of playing. Phones, tablets and TV.
 

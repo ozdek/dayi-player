@@ -207,7 +207,7 @@ class HomePageScreenTest {
     }
 
     @Test
-    fun aSecondBackLeavesTheHomePage() {
+    fun backInTheSideMenuAsksToExit() {
         // Behind the page's own handlers: what a Back that leaves reaches.
         var left = false
         rule.runOnUiThread {
@@ -219,9 +219,20 @@ class HomePageScreenTest {
         waitFor { focused("tab_home") && exists("home_hero") }
         back()
         waitFor { focused("rail_home") }
-        assertTrue(!left)
+        // The second Back asks; Back again stays on the page.
         back()
-        assertTrue(left)
+        waitFor { exists("home_exit") }
+        back()
+        waitFor { !exists("home_exit") && !exists("guide_rail") && focused("tab_home") }
+        // From the menu Left opened too, and the question's yes closes the app.
+        press(Key.DirectionLeft)
+        waitFor { focused("rail_home") }
+        back()
+        waitFor { exists("home_exit") && focused("choice_Exit Dayı Player") }
+        assertTrue(!left && !rule.activity.isFinishing)
+        press(Key.DirectionCenter)
+        rule.waitUntil(10_000) { rule.activity.isFinishing }
+        assertTrue(!left)
     }
 
     private fun back() {

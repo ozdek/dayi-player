@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.home
 
+import android.app.Activity
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -11,8 +12,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
@@ -23,6 +26,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.LayoutDirection
@@ -36,6 +40,8 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.guide.NavRail
 import app.dayiplayer.ui.guide.RailItem
 import app.dayiplayer.ui.library.onSwipe
+import app.dayiplayer.ui.player.Choice
+import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.phone.PhoneHomeView
 import app.dayiplayer.ui.phone.PhoneView
 import app.dayiplayer.ui.t
@@ -44,12 +50,12 @@ import app.dayiplayer.ui.theme.Tokens
 
 /**
  * The side menu over the home page: Left past the first entry of a row, a swipe towards the end of the line, or Back. There
- * is no channel list here, so it is the main menu at once. Right, a tap beside it or a swipe back closes it; so does Back,
- * unless Back opened it ([backLeaves]): then the next one goes on to leave the page.
+ * is no channel list here, so it is the main menu at once. Right, a tap beside it or a swipe back closes it; Back asks
+ * whether to exit the app, and closes it on yes.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-internal fun HomeMenu(backLeaves: Boolean = false, onClose: () -> Unit) {
+internal fun HomeMenu(onClose: () -> Unit) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val tv = LocalFormFactor.current == FormFactor.TV
@@ -66,7 +72,22 @@ internal fun HomeMenu(backLeaves: Boolean = false, onClose: () -> Unit) {
     // By touch it slides in, as the finger does.
     val away = remember { Animatable(if (!tv && ThemeState.animations) 1f else 0f) }
     LaunchedEffect(Unit) { away.animateTo(0f, tween(180)) }
-    androidx.activity.compose.BackHandler(enabled = !backLeaves, onBack = onClose)
+    var asking by remember { mutableStateOf(false) }
+    if (asking) {
+        // In place of the menu, which holds on to the focus. No, or Back again: the page, as it was.
+        val context = LocalContext.current
+        androidx.activity.compose.BackHandler(onBack = onClose)
+        ChoiceDialog(
+            t("Exit Dayı Player?"),
+            listOf(
+                Choice(t("Exit Dayı Player"), false) { (context as? Activity)?.finish() },
+                Choice(t("Cancel"), false) { close() },
+            ),
+            tag = "home_exit", onDismiss = onClose,
+        )
+        return
+    }
+    androidx.activity.compose.BackHandler { asking = true }
     Box(
         Modifier.fillMaxSize().background(Tokens.Scrim)
             .onSwipe(enabled = !tv, towardsStart = true, onSwipe = onClose)
