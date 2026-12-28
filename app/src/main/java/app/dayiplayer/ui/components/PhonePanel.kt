@@ -122,7 +122,7 @@ fun PhonePanel(
         Step(4, when (form) {
             PhoneLink.Form.PLAYLIST -> t("Send your login, a link or an M3U file. The playlist then loads here.")
             PhoneLink.Form.KEYS -> t("Paste your keys and send them. They're saved and checked here.")
-            PhoneLink.Form.SCENERY_KEYS, PhoneLink.Form.DRIVE_KEY, PhoneLink.Form.WEBDAV, PhoneLink.Form.GUIDE_LINK, PhoneLink.Form.UDP_PROXY, PhoneLink.Form.USER_AGENT -> t("Paste the details and send them. They fill the fields on this screen.")
+            PhoneLink.Form.SCENERY_KEYS, PhoneLink.Form.DRIVE_KEY, PhoneLink.Form.WEBDAV, PhoneLink.Form.GUIDE_LINK, PhoneLink.Form.UDP_PROXY, PhoneLink.Form.USER_AGENT, PhoneLink.Form.OPENSUBTITLES -> t("Paste the details and send them. They fill the fields on this screen.")
             PhoneLink.Form.TEXT -> t("Type it on the phone and send it. It fills the box on this screen.")
             PhoneLink.Form.ORGANISE, PhoneLink.Form.SYNC -> t("Hide, rename and move groups and channels on the phone; changes show here at once.")
             PhoneLink.Form.BACKGROUND -> t("Choose a photo or a colour and send it. It shows here at once.")

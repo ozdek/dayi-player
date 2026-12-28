@@ -27,6 +27,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.data.OpenSubtitlesPrefs
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.AppTheme
@@ -151,6 +152,54 @@ class SettingsHomeTest {
         assertTrue("the focus stays on the pills", focused("section_archive"))
         press(Key.DirectionDown)
         assertTrue(focused("setting_live_rewind"))
+    }
+
+    @Test
+    fun openSubtitlesIsSetUpOnTheSubtitlesPage() {
+        show(language = "tr")
+        rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES, "setting_opensubtitles_guide") }
+        waitFor { focused("setting_opensubtitles_guide") }
+        shot("tv-subtitles")
+        press(Key.DirectionCenter)
+        waitFor { exists("opensubtitles_guide_text") }
+        shot("tv-subtitles-guide")
+        press(Key.DirectionDown)
+        shot("tv-subtitles-down")
+        rule.onNodeWithTag("setting_opensubtitles_password").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { exists("opensubtitles_dialog") }
+        back()
+        waitFor { !exists("opensubtitles_dialog") }
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun openSubtitlesIsSetUpOnAPhone() {
+        show(FormFactor.PHONE, language = "tr") { it.copy(openSubtitles = OpenSubtitlesPrefs("k", "izleyici", "x")) }
+        rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES) }
+        rule.waitForIdle()
+        rule.onNodeWithTag("setting_opensubtitles_guide").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { exists("opensubtitles_guide_text") }
+        rule.onNodeWithTag("setting_opensubtitles_test").performScrollTo()
+        shot("phone-opensubtitles")
+    }
+
+    @Test
+    fun withTheAppsOwnKeyOnlyTheAccountIsAskedFor() {
+        val before = app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey
+        app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey = "app-key"
+        try {
+            show(language = "tr")
+            rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES, "setting_opensubtitles_guide") }
+            waitFor { focused("setting_opensubtitles_guide") }
+            press(Key.DirectionCenter)
+            waitFor { exists("opensubtitles_guide_text") }
+            org.junit.Assert.assertFalse(exists("setting_opensubtitles_key"))
+            org.junit.Assert.assertTrue(exists("setting_opensubtitles_user"))
+            press(Key.DirectionDown)
+            shot("tv-subtitles-app-key")
+        } finally {
+            app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey = before
+        }
     }
 
     @Test
