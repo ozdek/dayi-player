@@ -180,7 +180,7 @@ class SettingsHomeTest {
         rule.onNodeWithTag("setting_opensubtitles_guide").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         waitFor { exists("opensubtitles_guide_text") }
         rule.onNodeWithTag("setting_opensubtitles_test").performScrollTo()
-        shot("phone-subtitles")
+        shot("phone-opensubtitles")
     }
 
     @Test
