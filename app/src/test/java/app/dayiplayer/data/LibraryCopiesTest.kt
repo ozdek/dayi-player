@@ -41,6 +41,21 @@ class LibraryCopiesTest {
     }
 
     @Test
+    fun aLookWaitsWhileAFilmPlays() = runBlocking {
+        val a = db.playlists().insert(PlaylistEntity(name = "A", type = PlaylistType.XTREAM, xtreamServer = "http://x", xtreamUser = "u", xtreamPass = "p", sortIndex = 0))
+        db.vod().upsertMoviesBlocking(listOf(film(a, 1, "Alpha"), film(a, 2, "Alpha 4K")))
+        val copies = LibraryCopies(db)
+        copies.filmPlaying.value = true
+        val look = launch { copies.refresh(listOf(a)) }
+        delay(500)
+        assertTrue(look.isActive)
+        assertTrue(db.vod().movieCopies(a, 1, listOf(a)).isEmpty())
+        copies.filmPlaying.value = false
+        withTimeout(5_000) { look.join() }
+        assertEquals(2, db.vod().movieCopies(a, 1, listOf(a)).size)
+    }
+
+    @Test
     fun copiesAreFoundInThePickedPlaylistsOnly() = runBlocking {
         fun playlist(name: String, at: Int) = PlaylistEntity(name = name, type = PlaylistType.XTREAM, xtreamServer = "http://x", xtreamUser = "u", xtreamPass = "p", sortIndex = at)
         val a = db.playlists().insert(playlist("A", 0))
