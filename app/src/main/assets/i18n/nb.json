@@ -681,7 +681,7 @@
 "Prefer software audio decoder": "Foretrekk programvaredekoder for lyd",
 "Turn on if a channel plays without sound or the sound stutters.": "Slå på hvis en kanal spilles uten lyd eller lyden hakker.",
 "Programme descriptions": "Programbeskrivelser",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Av beholder bare programtitler: guiden lastes raskere og tar mindre plass. Gjelder fra neste guideoppdatering.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Beskrivelser beholdes for i går, i dag og i morgen; andre dager viser bare titler. Av beholder ingen, så guiden tar mindre plass. Gjelder fra neste guideoppdatering.",
 "%d channels have no guide. OK picks one by hand.": "%d kanaler har ingen guide. OK velger en manuelt.",
 "%d channels so far": "%d kanaler så langt",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "En spilleliste som er av, er fortsatt lagret: kanaler, filmer, serier og programoversikt vises og oppdateres ikke før du slår den på.",

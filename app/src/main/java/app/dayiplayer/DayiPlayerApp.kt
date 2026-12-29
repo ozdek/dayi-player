@@ -40,6 +40,8 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
                 kotlinx.coroutines.delay(6 * 3_600_000L)
             }
         }
+        // Playlist files from the phone that outlived their playlist (before deleting it took them along).
+        graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { graph.playlists.removeLeftoverFiles() } }
         // Parental control's "Hide adult films and series": the film and series lists read it from the database. A restored
         // backup empties that, so it's put back whenever the two differ.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {

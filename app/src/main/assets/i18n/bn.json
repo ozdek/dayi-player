@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "সফটওয়্যার অডিও ডিকোডার ব্যবহার করুন",
 "Turn on if a channel plays without sound or the sound stutters.": "কোনো চ্যানেলে শব্দ না এলে বা শব্দ আটকে আটকে চললে চালু করুন।",
 "Programme descriptions": "অনুষ্ঠানের বিবরণ",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "বন্ধ থাকলে শুধু অনুষ্ঠানের নাম রাখা হয়: গাইড দ্রুত লোড হয় ও কম জায়গা নেয়। পরের গাইড আপডেটে কার্যকর হবে।",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "গতকাল, আজ ও আগামীকালের বিবরণ রাখা হয়; অন্য দিনগুলোতে শুধু নাম দেখায়। বন্ধ থাকলে কোনো বিবরণ রাখা হয় না, তাই গাইড কম জায়গা নেয়। পরের গাইড আপডেটে কার্যকর হবে।",
 "%d channels have no guide. OK picks one by hand.": "%d টি চ্যানেলের গাইড নেই। OK চাপলে নিজে একটি বেছে নিন।",
 "%d channels so far": "এখন পর্যন্ত %d টি চ্যানেল",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "বন্ধ প্লেলিস্ট সংরক্ষিত থাকে: চালু না করা পর্যন্ত এর চ্যানেল, সিনেমা, সিরিজ ও গাইড দেখানো বা হালনাগাদ হয় না।",

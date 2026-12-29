@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "Preferuj programowy dekoder audio",
 "Turn on if a channel plays without sound or the sound stutters.": "Włącz, jeśli kanał gra bez dźwięku lub dźwięk się zacina.",
 "Programme descriptions": "Opisy programów",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Wyłączone zachowuje tylko tytuły programów: przewodnik wczytuje się szybciej i zajmuje mniej miejsca. Działa od następnej aktualizacji przewodnika.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Opisy są przechowywane dla wczoraj, dziś i jutra; w pozostałe dni widać tylko tytuły. Wyłączone nie przechowuje żadnych, więc przewodnik zajmuje mniej miejsca. Działa od następnej aktualizacji przewodnika.",
 "%d channels have no guide. OK picks one by hand.": "%d kanałów nie ma przewodnika. OK wybiera ręcznie.",
 "%d channels so far": "na razie %d kanałów",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Wyłączona lista pozostaje zapisana: jej kanały, filmy, seriale i program nie są wyświetlane ani aktualizowane, dopóki jej nie włączysz.",

@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "Ưu tiên bộ giải mã âm thanh phần mềm",
 "Turn on if a channel plays without sound or the sound stutters.": "Bật nếu một kênh phát không có tiếng hoặc tiếng bị giật.",
 "Programme descriptions": "Mô tả chương trình",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Khi tắt, chỉ giữ tên chương trình: lịch phát sóng tải nhanh hơn và tốn ít dung lượng hơn. Áp dụng từ lần cập nhật lịch phát sóng tiếp theo.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Mô tả được giữ cho hôm qua, hôm nay và ngày mai; các ngày khác chỉ hiện tên. Khi tắt, không giữ mô tả nào nên lịch phát sóng tốn ít dung lượng hơn. Áp dụng từ lần cập nhật lịch phát sóng tiếp theo.",
 "%d channels have no guide. OK picks one by hand.": "%d kênh không có lịch phát sóng. OK để tự chọn một lịch.",
 "%d channels so far": "%d kênh đến giờ",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Danh sách phát đã tắt vẫn được lưu: kênh, phim, phim bộ và lịch phát sóng không hiển thị hay cập nhật cho đến khi bạn bật lại.",

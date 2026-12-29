@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "సాఫ్ట్‌వేర్ ఆడియో డీకోడర్‌ను ఉపయోగించు",
 "Turn on if a channel plays without sound or the sound stutters.": "ఏదైనా ఛానెల్ శబ్దం లేకుండా ప్లే అయితే లేదా శబ్దం ఆగిఆగి వస్తే ఆన్ చేయండి.",
 "Programme descriptions": "కార్యక్రమ వివరణలు",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "ఆఫ్‌లో ఉంటే కార్యక్రమాల పేర్లు మాత్రమే ఉంచబడతాయి: గైడ్ వేగంగా లోడ్ అవుతుంది, తక్కువ స్థలం తీసుకుంటుంది. తదుపరి గైడ్ అప్‌డేట్ నుండి వర్తిస్తుంది.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "నిన్న, ఈరోజు, రేపటి వివరణలు ఉంచబడతాయి; ఇతర రోజుల్లో పేర్లు మాత్రమే కనిపిస్తాయి. ఆఫ్‌లో ఉంటే ఏ వివరణా ఉంచబడదు, కాబట్టి గైడ్ తక్కువ స్థలం తీసుకుంటుంది. తదుపరి గైడ్ అప్‌డేట్ నుంచి వర్తిస్తుంది.",
 "%d channels have no guide. OK picks one by hand.": "%d ఛానెల్‌లకు గైడ్ లేదు. OK చేతితో ఒకదాన్ని ఎంచుకుంటుంది.",
 "%d channels so far": "ఇప్పటివరకు %d ఛానెల్‌లు",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "ఆఫ్ చేసిన ప్లేలిస్ట్ భద్రంగా ఉంటుంది: ఆన్ చేసే వరకు దాని ఛానెళ్లు, సినిమాలు, సిరీస్‌లు, గైడ్ చూపబడవు, నవీకరించబడవు.",

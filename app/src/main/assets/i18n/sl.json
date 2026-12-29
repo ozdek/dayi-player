@@ -685,7 +685,7 @@
 "Prefer software audio decoder": "Raje uporabi programski dekodirnik zvoka",
 "Turn on if a channel plays without sound or the sound stutters.": "Vklopite, če kanal predvaja brez zvoka ali zvok zatika.",
 "Programme descriptions": "Opisi oddaj",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Izklopljeno hrani samo naslove oddaj: vodnik se naloži hitreje in zasede manj prostora. Velja od naslednje posodobitve vodnika.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Opisi se hranijo za včeraj, danes in jutri; drugi dnevi kažejo samo naslove. Izklopljeno ne hrani nobenega, zato vodnik zasede manj prostora. Velja od naslednje posodobitve vodnika.",
 "%d channels have no guide. OK picks one by hand.": "%d kanalov nima vodnika. OK ročno izbere enega.",
 "%d channels so far": "zaenkrat %d kanalov",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Izklopljen seznam ostane shranjen: njegovi kanali, filmi, serije in spored se ne prikazujejo in ne posodabljajo, dokler ga ne vklopite.",

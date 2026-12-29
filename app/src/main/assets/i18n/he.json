@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "העדפת מפענח שמע בתוכנה",
 "Turn on if a channel plays without sound or the sound stutters.": "הפעל אם ערוץ מתנגן ללא קול או שהקול מקוטע.",
 "Programme descriptions": "תיאורי תוכניות",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "כשכבוי נשמרים רק שמות התוכניות: המדריך נטען מהר יותר ותופס פחות מקום. ייכנס לתוקף בעדכון המדריך הבא.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "תיאורים נשמרים לאתמול, להיום ולמחר; בשאר הימים מוצגים רק שמות. כשכבוי לא נשמר אף תיאור, כך שהמדריך תופס פחות מקום. ייכנס לתוקף בעדכון המדריך הבא.",
 "%d channels have no guide. OK picks one by hand.": "ל-%d ערוצים אין מדריך. OK בוחר אחד ידנית.",
 "%d channels so far": "%d ערוצים עד כה",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "רשימה כבויה נשארת שמורה: הערוצים, הסרטים, הסדרות ומדריך השידורים שלה לא מוצגים ולא מתעדכנים עד שתפעילו אותה.",

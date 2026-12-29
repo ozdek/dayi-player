@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "Uprednostniť softvérový dekodér zvuku",
 "Turn on if a channel plays without sound or the sound stutters.": "Zapnite, ak kanál hrá bez zvuku alebo zvuk zasekáva.",
 "Programme descriptions": "Popisy relácií",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Vypnuté uchováva len názvy relácií: sprievodca sa načíta rýchlejšie a zaberá menej miesta. Prejaví sa pri ďalšej aktualizácii sprievodcu.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Popisy sa uchovávajú pre včerajšok, dnešok a zajtrajšok; pri ostatných dňoch sú len názvy. Vypnuté neuchováva žiadne, takže sprievodca zaberá menej miesta. Prejaví sa pri ďalšej aktualizácii sprievodcu.",
 "%d channels have no guide. OK picks one by hand.": "%d kanálov nemá sprievodcu. OK vyberie ručne.",
 "%d channels so far": "zatiaľ %d kanálov",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Vypnutý playlist zostáva uložený: jeho kanály, filmy, seriály a program sa nezobrazujú ani neaktualizujú, kým ho nezapnete.",

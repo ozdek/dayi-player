@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "Szoftveres hangdekóder előnyben részesítése",
 "Turn on if a channel plays without sound or the sound stutters.": "Kapcsold be, ha egy csatorna hang nélkül szól, vagy akadozik a hang.",
 "Programme descriptions": "Műsorleírások",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Kikapcsolva csak a műsorcímek maradnak meg: a műsorújság gyorsabban betölt és kevesebb helyet foglal. A következő műsorújság-frissítéskor lép életbe.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "A leírások tegnapra, mára és holnapra maradnak meg; a többi napnál csak a címek látszanak. Kikapcsolva egy sem marad meg, így a műsorújság kevesebb helyet foglal. A következő műsorújság-frissítéskor lép életbe.",
 "%d channels have no guide. OK picks one by hand.": "%d csatornának nincs műsorújsága. Az OK-val kézzel választhatsz.",
 "%d channels so far": "eddig %d csatorna",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "A kikapcsolt lista megmarad: csatornái, filmjei, sorozatai és műsorújságja nem jelennek meg és nem frissülnek, amíg be nem kapcsolja.",

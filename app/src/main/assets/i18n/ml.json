@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "സോഫ്റ്റ്‌വെയർ ഓഡിയോ ഡീകോഡറിന് മുൻഗണന നൽകുക",
 "Turn on if a channel plays without sound or the sound stutters.": "ഒരു ചാനൽ ശബ്ദമില്ലാതെ പ്ലേ ചെയ്യുകയോ ശബ്ദം മുറിയുകയോ ചെയ്താൽ ഓണാക്കുക.",
 "Programme descriptions": "പരിപാടി വിവരണങ്ങൾ",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "ഓഫാണെങ്കിൽ പരിപാടികളുടെ പേരുകൾ മാത്രം സൂക്ഷിക്കും: ഗൈഡ് വേഗത്തിൽ ലോഡ് ആകുകയും കുറച്ച് സ്ഥലം മാത്രം എടുക്കുകയും ചെയ്യും. അടുത്ത ഗൈഡ് അപ്ഡേറ്റ് മുതൽ ബാധകമാകും.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "ഇന്നലെ, ഇന്ന്, നാളെ എന്നിവയുടെ വിവരണങ്ങൾ സൂക്ഷിക്കും; മറ്റു ദിവസങ്ങളിൽ പേരുകൾ മാത്രം കാണിക്കും. ഓഫാണെങ്കിൽ വിവരണങ്ങളൊന്നും സൂക്ഷിക്കില്ല, അതിനാൽ ഗൈഡ് കുറച്ച് സ്ഥലമേ എടുക്കൂ. അടുത്ത ഗൈഡ് അപ്ഡേറ്റ് മുതൽ ബാധകം.",
 "%d channels have no guide. OK picks one by hand.": "%d ചാനലുകൾക്ക് ഗൈഡ് ഇല്ല. OK കൈകൊണ്ട് ഒന്ന് തിരഞ്ഞെടുക്കും.",
 "%d channels so far": "ഇതുവരെ %d ചാനലുകൾ",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "ഓഫ് ആയ പ്ലേലിസ്റ്റ് സൂക്ഷിക്കപ്പെടും: ഓൺ ചെയ്യുന്നതുവരെ അതിലെ ചാനലുകളും സിനിമകളും സീരീസുകളും ഗൈഡും കാണിക്കുകയോ പുതുക്കുകയോ ചെയ്യില്ല.",

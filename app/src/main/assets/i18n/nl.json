@@ -679,7 +679,7 @@
 "Prefer software audio decoder": "Softwarematige audiodecoder verkiezen",
 "Turn on if a channel plays without sound or the sound stutters.": "Zet aan als een zender zonder geluid speelt of het geluid hapert.",
 "Programme descriptions": "Programmabeschrijvingen",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Uit bewaart alleen programmatitels: de gids laadt sneller en neemt minder ruimte in. Geldt vanaf de volgende gidsupdate.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Beschrijvingen blijven bewaard voor gisteren, vandaag en morgen; andere dagen tonen alleen titels. Uit bewaart er geen, zodat de gids minder ruimte inneemt. Geldt vanaf de volgende gidsupdate.",
 "%d channels have no guide. OK picks one by hand.": "%d zenders hebben geen gids. OK kiest er zelf een.",
 "%d channels so far": "%d zenders tot nu toe",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Een uitgeschakelde afspeellijst blijft bewaard: zenders, films, series en gids worden niet getoond of bijgewerkt tot je hem aanzet.",

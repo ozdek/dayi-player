@@ -154,6 +154,40 @@ class PlaylistRepositoryTest {
         assertEquals(2, guideHits.get())
     }
 
+    /** A playlist sent from a phone is a file of the app's own: it goes with its playlist, older leftovers at start. */
+    @Test
+    fun theAppsCopyOfAPlaylistFileGoesWithItsPlaylist() = runBlocking {
+        val root = java.nio.file.Files.createTempDirectory("files").toFile()
+        val own = java.io.File(root, "playlists").apply { mkdirs() }
+        fun copy(name: String) = java.io.File(own, name).apply { writeText(oneChannel) }
+        val repo = PlaylistRepository(h.db, h.http, h.playlistSyncer(), h.epgSyncer(), ownFiles = own)
+        val viewers = java.io.File(root, "mine.m3u").apply { writeText(oneChannel) }
+        val shared = copy("phone-1.m3u")
+        val replaced = copy("phone-2.m3u")
+        val leftover = copy("phone-3.m3u")
+        val first = repo.addM3uFile("A", shared.absolutePath, null)
+        val second = repo.addM3uFile("B", shared.absolutePath, null)
+        val third = repo.addM3uFile("C", replaced.absolutePath, null)
+        val fourth = repo.addM3uFile("D", viewers.absolutePath, null)
+
+        repo.delete(first)
+        assertTrue("another playlist still reads it", shared.exists())
+        repo.delete(second)
+        assertFalse(shared.exists())
+        repo.updateM3uFile(third, "C", viewers.absolutePath, null)
+        assertFalse(replaced.exists())
+
+        repo.removeLeftoverFiles()
+        assertTrue("just written: its playlist may be on the way", leftover.exists())
+        repo.removeLeftoverFiles(olderThanMs = 0)
+        assertFalse(leftover.exists())
+        repo.delete(third)
+        repo.delete(fourth)
+        assertTrue("the viewer's own file stays", viewers.exists())
+        root.deleteRecursively()
+        Unit
+    }
+
     private fun repo(deleteWaitMs: Long = 10_000) =
         PlaylistRepository(h.db, h.http, h.playlistSyncer(), h.epgSyncer(), clock = { h.now }, deleteWaitMs = deleteWaitMs)
 
