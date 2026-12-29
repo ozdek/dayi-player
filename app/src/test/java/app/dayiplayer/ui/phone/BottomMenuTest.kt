@@ -304,6 +304,7 @@ class BottomMenuTest {
 
     @Test
     fun theOrderScreenListsTheTopBarAsItIs() {
+        app.dayiplayer.ui.settings.SettingsPlace.close() // another test may have left a page open
         show(FormFactor.TABLET) { it.copy(menu = it.menu.copy(radio = false)) }
         rule.waitUntil(15_000) { exists("home_settings") }
         rule.onNodeWithTag("home_settings").performClick()
