@@ -1,7 +1,6 @@
 package app.dayiplayer.ui.library
 
 import androidx.compose.material.icons.rounded.Tv
-import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.sp
@@ -97,7 +96,6 @@ import app.dayiplayer.core.meta.Kind
 import androidx.compose.runtime.produceState
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.SeriesEntity
-import app.dayiplayer.data.db.VodSort
 import app.dayiplayer.data.db.WatchProgressEntity
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
@@ -169,35 +167,29 @@ fun LibraryScreen() {
     val together = settings.libraryTogether
     val savedTab = !phone && savedChoice && listed != false
     var pickList by remember { mutableStateOf(false) }
-    var searchBusy by remember { mutableStateOf(false) }
-    var query by rememberSaveable { mutableStateOf("") }
-    // What is searched for: the typed text once typing pauses, not at every letter (each one read the whole library).
-    var search by remember { mutableStateOf(query.trim()) }
-    LaunchedEffect(query) {
-        if (query.isNotBlank()) kotlinx.coroutines.delay(300)
-        search = query.trim()
-    }
     var heroImage by remember { mutableStateOf<String?>(null) }
     val first = remember { FocusRequester() }
     // The title opened from a row ("<row>\u001F<title>"): coming back from its page, the focus returns to that row and card.
     var backTo by rememberSaveable { mutableStateOf<String?>(null) }
     // Simkl: its watchlist and what was watched elsewhere, looked at again (one small call when unchanged).
     LaunchedEffect(Unit) { graph.appScope.launch { graph.trackers.pull() } }
-    // The same for a title opened from the search's results.
-    var found by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
-        if (backTo == null && found == null) focusSoon(first)
-        else { kotlinx.coroutines.delay(3_000); if (backTo != null || found != null) { backTo = null; found = null; focusSoon(first) } } // the card is gone: the tabs
+        if (backTo == null) focusSoon(first)
+        else { kotlinx.coroutines.delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the card is gone: the tabs
     }
     // TV: Left from the rows or the Movies tab opens the groups (like Live TV); closing it goes back there.
     // Phones and tablets: a swipe to the right, or the Groups button.
     var drawer by remember { mutableStateOf(false) }
+    var genreDrawer by remember { mutableStateOf(false) }
+    var genresUsed by remember { mutableStateOf(false) }
+    val genresFocus = remember { FocusRequester() }
     var drawerUsed by remember { mutableStateOf(false) }
     var drawerBack by remember { mutableStateOf<FocusRequester?>(null) } // where the remote was when the groups opened
     val groupsFocus = remember { FocusRequester() }
     val rowsFocus = remember { FocusRequester() }
     val inputMode = LocalInputModeManager.current
     LaunchedEffect(drawer) { if (!drawer && drawerUsed && (tv || inputMode.inputMode != InputMode.Touch)) drawerBack?.let { focusSoon(it) } }
+    LaunchedEffect(genreDrawer) { if (!genreDrawer && genresUsed && (tv || inputMode.inputMode != InputMode.Touch)) focusSoon(genresFocus) }
     fun openDrawer(back: FocusRequester) { drawer = true; drawerUsed = true; drawerBack = back }
     // Hold OK on a Continue watching card: its menu; closing it goes back to the rows.
     var holding by remember { mutableStateOf<Resume?>(null) }
@@ -207,7 +199,7 @@ fun LibraryScreen() {
 
     Box(Modifier.fillMaxSize().onSwipe(enabled = !tv && !drawer) { openDrawer(first) }.testTag("library_screen")) {
         // The highlighted title's picture, behind the top of the screen, fading into the background.
-        if (!phone && search.isEmpty()) {
+        if (!phone) {
             Crossfade(heroImage, animationSpec = if (ThemeState.animations) tween(450) else snap(), label = "hero") { image ->
                 if (image != null) {
                     Box(Modifier.fillMaxWidth().fillMaxHeight(0.62f).fadeIntoPage(0.45f)) {
@@ -245,47 +237,31 @@ fun LibraryScreen() {
                     }
                     // The same groups on every screen; a TV's Left opens them too.
                     GroupsButton(Modifier.focusRequester(if (phone) first else groupsFocus)) { openDrawer(if (phone) first else groupsFocus) }
+                    if (!savedTab) GenresButton(Modifier.focusRequester(genresFocus)) { genreDrawer = true; genresUsed = true }
                     if (pickable.size > 1) {
                         val shownName = libraryListsLabel(settings, lists, allPlaylists.associate { it.id to it.name })
                         Chip(shownName, false, "library_playlist_picker") { pickList = true }
                     }
-                    if (!phone) {
-                        Box(Modifier.weight(1f))
-                        Box(Modifier.width(340.dp)) { SearchField(query, searchBusy && search.isNotEmpty()) { query = it; found = null } }
-                    }
+                    if (phone) SearchButton { nav.push(Screen.Search) }
                 }
-                if (phone) SearchField(query, searchBusy && search.isNotEmpty()) { query = it; found = null }
-                if (search.isNotEmpty()) {
-                    LibraryGrid(lists, seriesTab, all = true, category = null, search = search, sort = VodSort.PROVIDER, modifier = Modifier.weight(1f), onSearching = { searchBusy = it },
-                        backTo = found, onOpen = { found = it }, onRestored = { found = null })
-                } else {
-                    // The genres right here; a tap shows that genre's films or series.
-                    val genres = if (!savedTab) libraryGenres(lists, seriesTab) else emptyList()
-                    if (genres.isNotEmpty()) {
-                        // As wide as the page, and one group: Down from anywhere above reaches it instead of the posters below.
-                        LazyRow(Modifier.roomForFocus().fillMaxWidth().focusGroup().testTag("library_genres"), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            items(genres, key = { it }) { g ->
-                                Chip(g, false, "library_genre_$g", if (tv && g == genres.first()) Modifier.onPreviewKeyEvent { e ->
-                                    (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer(groupsFocus) }
-                                } else Modifier) { nav.push(Screen.LibraryAll(series = seriesTab, category = null, all = true, genre = g)) }
-                            }
-                        }
-                    }
-                    HomeRows(
-                        lists, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
-                        onLeft = if (tv) ({ openDrawer(rowsFocus) }) else null,
-                        onHeroBack = { openDrawer(it) },
-                        onResumeHold = { holding = it; held = true },
-                        removing = removing, onRemoved = { removing = null },
-                        backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
-                    )
-                }
+                HomeRows(
+                    lists, seriesTab, saved = savedTab, together = together, onHeroImage = { heroImage = it }, modifier = Modifier.weight(1f), rowsFocus = rowsFocus,
+                    onLeft = if (tv) ({ openDrawer(rowsFocus) }) else null,
+                    onHeroBack = { openDrawer(it) },
+                    onResumeHold = { holding = it; held = true },
+                    removing = removing, onRemoved = { removing = null },
+                    backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
+                )
             }
         }
         if (drawer) LibraryDrawer(
             lists, seriesTab,
             onPick = { category, all -> nav.push(Screen.LibraryAll(series = seriesTab, category = category, all = all, newest = all)) },
         ) { drawer = false }
+        if (genreDrawer) LibraryDrawer(
+            lists, seriesTab, genres = true,
+            onPick = { genre, _ -> nav.push(Screen.LibraryAll(series = seriesTab, category = null, all = true, genre = genre)) },
+        ) { genreDrawer = false }
         if (pickList) LibraryPlaylistDialog(settings) { pickList = false }
         holding?.let { ResumeMenu(it, onRemove = { removing = it.progress.itemKey }) { holding = null } }
     }
@@ -314,6 +290,7 @@ private fun ResumeMenu(card: Resume, onRemove: () -> Unit, onClose: () -> Unit) 
 @Composable
 internal fun LibraryDrawer(
     lists: List<Long>, series: Boolean,
+    genres: Boolean = false,
     /** The group shown now, marked and brought into view: its name, and whether one is shown at all. */
     shown: String? = null, showsGroup: Boolean = false,
     /** A group, or (all) the titles added last. */
@@ -325,6 +302,8 @@ internal fun LibraryDrawer(
     val vod = graph.db.vod()
     val pid = lists.first()
     val categories by remember(lists, series) { if (series) vod.seriesCategories(lists) else vod.movieCategories(lists) }.collectAsStateWithLifecycle(emptyList())
+    val values by remember(lists, series) { if (series) vod.seriesGenreValues(lists) else vod.movieGenreValues(lists) }.collectAsStateWithLifecycle(emptyList())
+    val genreCounts = remember(values) { values.flatMap { it.split(',', '/', '|') }.map { it.trim() }.filter { it.isNotEmpty() }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value } }
     // Groups are managed one playlist at a time: with several, which one is asked first.
     var manage by remember { mutableStateOf(false) }
     val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
@@ -332,8 +311,8 @@ internal fun LibraryDrawer(
     val list = rememberLazyListState()
     val tv = LocalFormFactor.current == FormFactor.TV
     val inputMode = LocalInputModeManager.current
-    val shownAt = if (showsGroup) categories.indexOfFirst { it.name == shown } else -1
-    LaunchedEffect(categories.isNotEmpty()) {
+    val shownAt = if (!showsGroup) -1 else if (genres) genreCounts.indexOfFirst { it.key == shown } else categories.indexOfFirst { it.name == shown }
+    LaunchedEffect(categories.isNotEmpty(), genreCounts.isNotEmpty()) {
         if (shownAt >= 0) list.scrollToItem(shownAt) // two entries come before the groups: it is the third from the top
         if (tv || inputMode.inputMode != InputMode.Touch) focusSoon(first)
     }
@@ -344,6 +323,10 @@ internal fun LibraryDrawer(
     androidx.activity.compose.BackHandler(onBack = onClose)
     val settings by graph.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
     val close by rememberUpdatedState(onClose)
+    var focus by remember { mutableStateOf(false) }
+    LaunchedEffect(settings.menu.filmGenres) { if (focus && settings.menu.filmGenres) { focus = false; focusSoon(first) } }
+    @Composable
+    fun Note(text: String) = Text(text, modifier = Modifier.padding(horizontal = 14.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
     @Composable
     fun Entry(label: String, count: Int?, tag: String, modifier: Modifier = Modifier, selected: Boolean = false, onClick: () -> Unit) {
         FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = if (selected) Tokens.Selected else Color.Transparent, shape = Tokens.SmallShape, scale = 1.02f) {
@@ -379,21 +362,41 @@ internal fun LibraryDrawer(
                 .testTag("library_drawer"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(if (series) t("Series") else t("Movies"), modifier = Modifier.padding(horizontal = 14.dp), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
+            Text(if (genres) t("Genres") else if (series) t("Series") else t("Movies"), modifier = Modifier.padding(horizontal = 14.dp), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
-                item(key = "manage") {
-                    Entry(t("Manage groups"), null, "library_drawer_manage") {
-                        if (lists.size > 1) manage = true else { onClose(); nav.push(Screen.ManageLibraryGroups(pid, series)) }
+                if (genres) {
+                    item(key = "any") {
+                        Entry(t("Every genre"), null, "library_genre_any", if (shownAt < 0) Modifier.focusRequester(first) else Modifier) { onClose(); onPick(null, true) }
                     }
-                }
-                item(key = "recent") {
-                    Entry(t("Recently added"), null, "library_drawer_recent", if (shownAt < 0) Modifier.focusRequester(first) else Modifier) {
-                        onClose(); onPick(null, true)
+                    itemsIndexed(genreCounts, key = { _, g -> "g:" + g.key }) { i, g ->
+                        Entry(g.key, g.value, "library_genre_$i", if (i == shownAt) Modifier.focusRequester(first) else Modifier, selected = i == shownAt) { onClose(); onPick(g.key, false) }
                     }
-                }
-                itemsIndexed(categories, key = { _, c -> "c:" + c.name }) { i, c ->
-                    Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", if (i == shownAt) Modifier.focusRequester(first) else Modifier, selected = i == shownAt) {
-                        onClose(); onPick(c.name, false)
+                    // Films: most providers name no genre in their list.
+                    if (!series && !settings.menu.filmGenres) item(key = "collect") {
+                        Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Note(t("Most providers give a film's genre only film by film. Collect them in the background (can take hours for a big list)."))
+                            Entry(t("Collect film genres"), null, "library_genre_collect", Modifier.background(Tokens.Cell, Tokens.SmallShape)) {
+                                focus = true // this entry goes away: the remote moves to the first one
+                                graph.appScope.launch { graph.settings.update { it.copy(menu = it.menu.copy(filmGenres = true)) } }
+                            }
+                        }
+                    }
+                    if (!series && settings.menu.filmGenres && genreCounts.isEmpty()) item(key = "coming") { Note(t("Genres appear here as they arrive.")) }
+                } else {
+                    item(key = "manage") {
+                        Entry(t("Manage groups"), null, "library_drawer_manage") {
+                            if (lists.size > 1) manage = true else { onClose(); nav.push(Screen.ManageLibraryGroups(pid, series)) }
+                        }
+                    }
+                    item(key = "recent") {
+                        Entry(t("Recently added"), null, "library_drawer_recent", if (shownAt < 0) Modifier.focusRequester(first) else Modifier) {
+                            onClose(); onPick(null, true)
+                        }
+                    }
+                    itemsIndexed(categories, key = { _, c -> "c:" + c.name }) { i, c ->
+                        Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", if (i == shownAt) Modifier.focusRequester(first) else Modifier, selected = i == shownAt) {
+                            onClose(); onPick(c.name, false)
+                        }
                     }
                 }
             }

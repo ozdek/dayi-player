@@ -3,6 +3,8 @@ package app.dayiplayer.ui.phone
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -164,9 +166,12 @@ class BottomMenuTest {
 
     private fun aGenreOnTheSeriesPageShowsItsSeries(prefix: String) {
         tab("tab_series")
-        rule.waitUntil(10_000) { exists("library_genre_Comedy") }
+        rule.waitUntil(10_000) { exists("library_genres_button") }
+        rule.onNodeWithTag("library_genres_button").performClick()
+        val comedy = hasText("Comedy") and hasAnyAncestor(hasTestTag("library_drawer"))
+        rule.waitUntil(10_000) { rule.onAllNodes(comedy).fetchSemanticsNodes().isNotEmpty() }
         shot("genres-$prefix")
-        rule.onNodeWithTag("library_genre_Comedy").performClick()
+        rule.onNode(comedy).performClick()
         rule.waitUntil(10_000) { exists("library_all_screen") && rule.onAllNodesWithText("Show 2").fetchSemanticsNodes().isNotEmpty() }
         assertTrue(rule.onAllNodesWithText("Show 1").fetchSemanticsNodes().isEmpty())
         assertTrue(exists(menuTag()))
@@ -425,11 +430,16 @@ class BottomMenuTest {
         rule.waitUntil(10_000) { exists("setting_show_recordings") }
         rule.onNodeWithTag("setting_show_recordings").performScrollTo()
         shot("sections-phone-settings")
-        for (name in listOf("home", "radar", "radio", "library", "recordings")) {
+        // One at a time: a section that leaves the menus redraws the page, and the next tap must not land while it does.
+        val shown = listOf<Pair<String, (AppSettings) -> Boolean>>(
+            "home" to { it.showHome }, "radar" to { it.showRadar }, "radio" to { it.showRadio },
+            "library" to { it.showLibrary }, "recordings" to { it.showRecordings },
+        )
+        for ((name, on) in shown) {
             rule.onNodeWithTag("setting_show_$name").performScrollTo().performClick()
+            rule.waitUntil(10_000) { !on(graph.settings.latest) }
             rule.waitForIdle()
         }
-        rule.waitUntil(10_000) { with(graph.settings.latest) { !showHome && !showRadar && !showRadio && !showLibrary && !showRecordings } }
         rule.waitUntil(10_000) { !exists("tab_radio") && !exists("tab_library") && !exists("tab_home") }
     }
 

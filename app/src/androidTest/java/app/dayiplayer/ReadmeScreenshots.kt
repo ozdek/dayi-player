@@ -53,6 +53,18 @@ class ReadmeScreenshots {
         fixtures.shutdown()
     }
 
+    /** The page of the library's film or series called [name]. */
+    private fun openDetails(name: String, series: Boolean) {
+        val screen = runBlocking {
+            val lists = listOf(graph.settings.settings.first().activePlaylistId!!)
+            val glob = app.dayiplayer.data.SearchText.glob(name)
+            if (series) graph.db.vod().seriesNamedLike(lists, glob).first().let { app.dayiplayer.ui.Screen.SeriesDetails(it.playlistId, it.seriesId) }
+            else graph.db.vod().moviesNamedLike(lists, glob).first().let { app.dayiplayer.ui.Screen.MovieDetails(it.playlistId, it.streamId) }
+        }
+        graph.openScreen.tryEmit(screen)
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_details") }
+    }
+
     private fun shot(name: String) {
         rule.waitForIdle()
         Thread.sleep(1_200)
@@ -178,9 +190,7 @@ class ReadmeScreenshots {
         Remote.up()
 
         // A film's page: backdrop, ratings, cast.
-        rule.onNodeWithTag("library_search_input").performTextInput("Sintel")
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_item_0") }
-        rule.onNodeWithTag("library_item_0").activate()
+        openDetails("Sintel", series = false)
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("details_backdrop") && rule.textExists("Halina Reijn") }
         Thread.sleep(1_500)
         shot("15-film-page")
@@ -188,17 +198,13 @@ class ReadmeScreenshots {
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_screen") }
 
         // A series' page: seasons and episodes with their pictures.
-        rule.onNodeWithTag("library_search_input").performTextClearance()
         rule.onNodeWithTag("library_tab_series").activate()
-        rule.onNodeWithTag("library_search_input").performTextInput("Agent 327")
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_item_0") }
-        rule.onNodeWithTag("library_item_0").activate()
+        openDetails("Agent 327", series = true)
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("series_episode_0") }
         Thread.sleep(1_500)
         shot("16-series-page")
         Remote.back()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_screen") }
-        rule.onNodeWithTag("library_search_input").performTextClearance()
         rule.onNodeWithTag("library_tab_movies").activate()
         rule.waitForIdle()
 
