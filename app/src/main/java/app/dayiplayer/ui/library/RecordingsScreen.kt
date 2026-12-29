@@ -122,8 +122,8 @@ fun RecordingsScreen() {
             itemsIndexed(recordings, key = { _, r -> r.id }) { i, r ->
                 Column(Modifier.fillMaxWidth().testTag("recording_$i"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(r.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))
-                    val time = android.text.format.DateFormat.getMediumDateFormat(context).format(java.util.Date(r.startMs)) + " " +
-                        android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(r.startMs))
+                    val time = app.dayiplayer.ui.mediumDate(r.startMs) + " " +
+                        app.dayiplayer.ui.clockTime(context, r.startMs)
                     val size = if (r.bytes > 0) "  ·  " + android.text.format.Formatter.formatShortFileSize(context, r.bytes) else ""
                     Text("${app.dayiplayer.ui.components.markedName(r.channelName, app.dayiplayer.ui.components.LocalListTags.current[r.playlistId])}  ·  $time${if (r.url == null) "  ·  " + clock(r.stopMs - r.startMs) else ""}$size", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
                     val where = whereLabel(r, copyState[r.id], settings.nas.nasEnabled)
@@ -235,7 +235,7 @@ private fun found(hits: List<ProgrammeHit>): String {
     val now = System.currentTimeMillis()
     val tags = app.dayiplayer.ui.components.LocalListTags.current
     val lines = hits.sortedBy { it.programme.startMs }.take(4).map { h ->
-        val at = dayLabel(h.programme.startMs, now) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(h.programme.startMs))
+        val at = dayLabel(h.programme.startMs, now) + " " + app.dayiplayer.ui.clockTime(context, h.programme.startMs)
         "$at  ·  ${app.dayiplayer.ui.components.markedName(h.channel.name, tags[h.channel.playlistId])}  ·  ${h.programme.title}"
     }
     return (listOf(tf("In the next two days: %d", hits.size)) + lines + listOfNotNull("…".takeIf { hits.size > 4 })).joinToString("\n")

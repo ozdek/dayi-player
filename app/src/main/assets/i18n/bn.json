@@ -167,7 +167,7 @@
 "TV's language": "টিভির ভাষা",
 "Open last channel fullscreen on start": "শুরুতে শেষ চ্যানেলটি ফুলস্ক্রিনে খুলুন",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "বন্ধ থাকলে Dayı Player টিভি গাইডে খোলে; কোনো চ্যানেলে OK চাপলে চলবে।",
-"Confirm exit with a second Back": "বেরোতে দ্বিতীয়বার Back টিপতে হবে",
+"Confirm before exiting the app": "অ্যাপ থেকে বেরোনোর আগে নিশ্চিত করুন",
 "Start Dayı Player when the TV turns on": "টিভি চালু হলে Dayı Player চালু করুন",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "Android 10 ও নতুন সংস্করণে, জিজ্ঞাসা করা হলে Dayı Player-কে \"অন্য অ্যাপের উপরে দেখানো\"-র অনুমতি দিন — টিভি চালু হওয়ার সময় Dayı Player খুলতে এটি দরকার।",
 "Default User-Agent (optional)": "ডিফল্ট User-Agent (ঐচ্ছিক)",

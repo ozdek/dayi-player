@@ -23,23 +23,29 @@ object TitleCleaner {
     private val ANY_YEAR = Regex("""\b(?:19|20)\d{2}\b""")
     private val YEAR_IN_PARENS = Regex("""\((\d{4})\)""")
     private val TRAILING_YEAR = Regex("""\s(\d{4})\s*$""")
+    private val SPACES = Regex("""\s+""")
     private val MARKS = Regex("""\p{M}+""")
     private val NON_ALNUM = Regex("""[^\p{L}\p{N}]+""")
 
-    fun year(name: String): Int? {
-        val stripped = strip(name)
+    fun year(name: String): Int? = yearOf(strip(name))
+
+    private fun yearOf(stripped: String): Int? {
         val y = (YEAR_IN_PARENS.find(stripped) ?: TRAILING_YEAR.find(stripped))?.groupValues?.get(1)?.toInt() ?: return null
         return y.takeIf { it in 1900..thisYear() + 1 }
     }
 
     fun clean(name: String): String {
-        var s = strip(name)
-        val y = year(name)
+        val stripped = strip(name)
+        return cleaned(name, stripped, yearOf(stripped))
+    }
+
+    private fun cleaned(name: String, stripped: String, y: Int?): String {
+        var s = stripped
         if (y != null) {
             s = s.replace(YEAR_IN_PARENS) { if (it.groupValues[1].toInt() == y) " " else it.value }
             s = TRAILING_YEAR.find(s)?.takeIf { it.groupValues[1].toInt() == y }?.let { s.removeRange(it.range) } ?: s
         }
-        s = s.replace(Regex("""\s+"""), " ").trim().trim('-', '–', '|', ':', ' ')
+        s = s.replace(SPACES, " ").trim().trim('-', '–', '|', ':', ' ')
         return s.ifEmpty { name.trim() } // a title that is only a year ("1917")
     }
 
@@ -57,6 +63,13 @@ object TitleCleaner {
     /** What [same] compares, for matching many names at once (D#176). */
     fun matchKey(name: String): String = key(clean(name))
 
+    /** [matchKey] and [year] together: the extras are taken off once, which counts with hundreds of thousands of names. */
+    fun keyAndYear(name: String): Pair<String, Int?> {
+        val stripped = strip(name)
+        val y = yearOf(stripped)
+        return key(cleaned(name, stripped, y)) to y
+    }
+
     /** "TR Dublaj", "Türkçe Altyazılı", "Alt Yazılı": not part of the title, unlike "(500)" or "(US)". */
     private fun isTag(inside: String): Boolean {
         val words = fold(inside).split(NON_ALNUM)
@@ -71,7 +84,7 @@ object TitleCleaner {
 
     private fun fold(s: String) = Normalizer.normalize(s.lowercase(Locale.ROOT).replace('ı', 'i'), Normalizer.Form.NFD).replace(MARKS, "")
 
-    private fun strip(name: String) = dropTags(name.replace(PREFIX, "")).replace(BRACKETS, " ").replace(QUALITY, " ").replace(Regex("""\s+"""), " ").trim()
+    private fun strip(name: String) = dropTags(name.replace(PREFIX, "")).replace(BRACKETS, " ").replace(QUALITY, " ").replace(SPACES, " ").trim()
 
     private fun key(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(MARKS, "").replace(NON_ALNUM, "")
 

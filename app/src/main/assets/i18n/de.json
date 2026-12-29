@@ -158,7 +158,7 @@
 "TV's language": "Sprache des Fernsehers",
 "Open last channel fullscreen on start": "Beim Start den letzten Sender im Vollbild öffnen",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "Wenn aus, startet Dayı Player im TV-Programm; OK auf einem Sender spielt ihn ab.",
-"Confirm exit with a second Back": "Beenden mit zweitem Zurück bestätigen",
+"Confirm before exiting the app": "Vor dem Beenden der App nachfragen",
 "Start Dayı Player when the TV turns on": "Dayı Player beim Einschalten des Fernsehers öffnen",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "Ab Android 10 erlaube Dayı Player auf Nachfrage „Über anderen Apps einblenden“ — der Fernseher braucht das, um Dayı Player beim Start zu öffnen.",
 "Default User-Agent (optional)": "Standard-User-Agent (optional)",

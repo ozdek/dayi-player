@@ -1667,7 +1667,7 @@ class Media3Engine(
             for (ti in 0 until group.length) {
                 if (!group.isTrackSupported(ti)) continue
                 val f = group.getTrackFormat(ti)
-                val name = f.label ?: if (isClosedCaptions(f)) "CC" else f.language?.let { Locale.forLanguageTag(it).displayLanguage.takeIf(String::isNotBlank) } ?: "Track ${out.size + 1}"
+                val name = f.label ?: if (isClosedCaptions(f)) "CC" else f.language?.let { Locale.forLanguageTag(it).getDisplayLanguage(app.dayiplayer.ui.I18n.locale).takeIf(String::isNotBlank) } ?: "Track ${out.size + 1}"
                 val label = when (type) {
                     C.TRACK_TYPE_AUDIO -> listOfNotNull(name, audioBadge(f)).joinToString(" · ")
                     C.TRACK_TYPE_VIDEO -> listOfNotNull(

@@ -1,6 +1,5 @@
 package app.dayiplayer.ui.settings
 
-import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,12 +38,11 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
-import java.util.Date
 
 /** The code and QR code of the backup that is on the server until [untilMs], and deleting it sooner. */
 @Composable
 internal fun CloudBackupCode(code: String, untilMs: Long, onDelete: () -> Unit) {
-    val until = DateFormat.getTimeFormat(LocalContext.current).format(Date(untilMs))
+    val until = app.dayiplayer.ui.clockTime(LocalContext.current, untilMs)
     InfoRow(t("Code for your other devices"), caption = tf("On the other device, choose Settings → Backup → Restore with a code, or scan the QR code with your phone. The backup is deleted at %s.", until)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             QrImage(CloudBackup.link(code), 120.dp)

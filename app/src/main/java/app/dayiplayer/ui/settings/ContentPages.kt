@@ -187,7 +187,7 @@ internal fun GuideSection() {
         // Design A: one panel per guide. Its switch turns it on or off (GitHub #54: the playlist's own guide can step
         // aside for one the viewer added); the rows under it adjust, rename, remove and order it.
         sources.forEach { s ->
-            val updated = s.lastSyncAt?.let { tf("Updated %s", DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it))) } ?: t("Not updated yet")
+            val updated = s.lastSyncAt?.let { tf("Updated %s", DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, app.dayiplayer.ui.I18n.locale).format(Date(it))) } ?: t("Not updated yet")
             ToggleRow(
                 s.name + if (s.origin == EpgOrigin.AUTO) "  (from playlist)" else "",
                 s.enabled,
@@ -309,8 +309,8 @@ internal fun GuideSection() {
         val upcoming = app.dayiplayer.data.Reminders.all(settings).filter { it.startMs > System.currentTimeMillis() }
         if (upcoming.isNotEmpty()) {
             Caption(t("Your reminders (OK cancels one):"))
-            val timeFormat = android.text.format.DateFormat.getTimeFormat(context)
-            val dateFormat = android.text.format.DateFormat.getMediumDateFormat(context)
+            val timeFormat = app.dayiplayer.ui.timeFormat(context)
+            val dateFormat = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, app.dayiplayer.ui.I18n.locale)
             upcoming.forEach { r ->
                 val day = java.util.Date(r.startMs)
                 ActionButton("${dateFormat.format(day)} ${timeFormat.format(day)}  ·  ${app.dayiplayer.ui.components.markedName(r.channelName, app.dayiplayer.ui.components.LocalListTags.current[r.playlistId])}  ·  ${r.title}", {
@@ -385,7 +385,7 @@ internal fun SportsSection() {
                     app.dayiplayer.ui.player.ChoiceDialog(
                         t("Countries first"),
                         (codes + settings.sports.countries).distinct().map { code ->
-                            val name = java.util.Locale("", code).displayCountry.takeIf { it.isNotBlank() && it != code }
+                            val name = java.util.Locale("", code).getDisplayCountry(app.dayiplayer.ui.I18n.locale).takeIf { it.isNotBlank() && it != code }
                             app.dayiplayer.ui.player.Choice(listOfNotNull(code, name).joinToString(" · "), code in settings.sports.countries) {
                                 update { s -> s.copy(sports = s.sports.copy(countries = if (code in s.sports.countries) s.sports.countries - code else s.sports.countries + code)) }
                             }

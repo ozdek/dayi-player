@@ -1,6 +1,5 @@
 package app.dayiplayer.ui.components
 
-import android.text.format.DateFormat
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.testTag
@@ -53,7 +52,8 @@ fun rememberNow(periodMs: Long = 30_000): Long {
 @Composable
 fun formatTime(ms: Long): String {
     val context = LocalContext.current
-    val format = remember(context) { DateFormat.getTimeFormat(context) }
+    val locale = app.dayiplayer.ui.I18n.locale
+    val format = remember(context, locale) { app.dayiplayer.ui.timeFormat(context) }
     return format.format(Date(ms))
 }
 
@@ -66,7 +66,7 @@ fun Clock(style: TextStyle, modifier: Modifier = Modifier) {
         app.dayiplayer.data.ClockSize.LARGE -> 1.3f
     }
     val text = if (app.dayiplayer.ui.theme.ThemeState.clockShowDate) {
-        java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()).format(java.util.Date(now)) + "  " + formatTime(now)
+        app.dayiplayer.ui.formatDate("EEEdMMM", now) + "  " + formatTime(now)
     } else {
         formatTime(now)
     }
