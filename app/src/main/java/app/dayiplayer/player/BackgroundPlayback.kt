@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 import android.media.session.PlaybackState as SessionState
 
 /**
- * "Keep playing in the background" (phones and tablets only): while Dayi Player is out of sight the sound goes on in
+ * "Keep playing in the background", and a radio station when the screen goes off (phones and tablets only): while Dayi Player is out of sight the sound goes on in
  * this foreground service, with play/pause and stop in a media notification. The activity starts it while it is
  * still on screen (Android doesn't let a hidden app start one) and stops it when Dayi Player comes back.
  */
@@ -165,7 +165,8 @@ class BackgroundPlayback : Service() {
             private set
 
         /** Phones and tablets only (TVs lag and error with it), with the setting on, something playing and no picture-in-picture. */
-        fun wanted(tv: Boolean, settingOn: Boolean, playing: Boolean, inPip: Boolean): Boolean = !tv && settingOn && playing && !inPip
+        fun wanted(tv: Boolean, settingOn: Boolean, playing: Boolean, inPip: Boolean, radioScreenOff: Boolean = false): Boolean =
+            !tv && (settingOn || radioScreenOff) && playing && !inPip
 
         fun start(context: Context) = ContextCompat.startForegroundService(context, Intent(context, BackgroundPlayback::class.java))
 

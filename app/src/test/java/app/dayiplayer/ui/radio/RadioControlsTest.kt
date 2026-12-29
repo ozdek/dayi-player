@@ -70,7 +70,8 @@ class RadioControlsTest {
                     )
                 },
             )
-            graph.settings.update { it.copy(activePlaylistId = pid, language = language, seenVersion = app.dayiplayer.BuildConfig.VERSION_NAME) }
+            // With the radio's background video off the visualiser draws every frame and the test never goes idle.
+            graph.settings.update { it.copy(radioBackgroundVideo = true, activePlaylistId = pid, language = language, seenVersion = app.dayiplayer.BuildConfig.VERSION_NAME) }
         }
         val s = runBlocking { graph.settings.settings.first() }
         rule.setContent {

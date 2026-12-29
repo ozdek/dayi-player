@@ -23,4 +23,11 @@ class BackgroundPlaybackTest {
         assertFalse(BackgroundPlayback.wanted(tv = false, settingOn = true, playing = false, inPip = false))
         assertFalse(BackgroundPlayback.wanted(tv = false, settingOn = true, playing = true, inPip = true))
     }
+
+    @Test
+    fun aRadioGoesOnWhenThePhonesScreenGoesOffWithTheSettingOff() {
+        assertTrue(BackgroundPlayback.wanted(tv = false, settingOn = false, playing = true, inPip = false, radioScreenOff = true))
+        assertFalse(BackgroundPlayback.wanted(tv = true, settingOn = false, playing = true, inPip = false, radioScreenOff = true))
+        assertFalse(BackgroundPlayback.wanted(tv = false, settingOn = false, playing = false, inPip = false, radioScreenOff = true))
+    }
 }
