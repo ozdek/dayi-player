@@ -45,4 +45,26 @@ class I18nTest {
         I18n.use(context, "pt-PT")
         assertEquals("Prima Voltar novamente para sair", t("Press Back again to exit"))
     }
+
+    /** Day and month names follow the language chosen in the app, not the device's. */
+    @Test
+    fun datesFollowTheAppsLanguage() {
+        val device = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.US)
+            // Tuesday 29 December 2026, noon UTC.
+            val day = 1_798_545_600_000
+            I18n.use(context, "tr")
+            assertEquals("Salı", formatDate("EEEE", day))
+            assertEquals("29 Ara", formatDate("dMMM", day))
+            I18n.LANGUAGES.map { it.first }.filterNot { it.startsWith("en") }.forEach { tag ->
+                I18n.use(context, tag)
+                assertTrue(tag, formatDate("EEEE", day) != "Tuesday")
+            }
+            I18n.use(context, "en")
+            assertEquals(Locale.US, I18n.locale)
+        } finally {
+            Locale.setDefault(device)
+        }
+    }
 }

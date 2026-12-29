@@ -157,7 +157,7 @@ internal fun SyncSection() {
         }
         val last = problem?.takeIf { settings.syncLastResult == SyncResult.FAILED.name }?.let { problemLabel(it, settings.syncMode) } ?: resultLabel(settings.syncLastResult)
         (t("Loading your channels…").takeIf { loading.isNotEmpty() } ?: message?.takeIf { !endedElsewhere(settings) || it != resultLabel(settings.syncLastResult) } ?: last?.takeIf { settings.syncLastAt > 0 && !endedElsewhere(settings) }?.let {
-            it + " · " + android.text.format.DateUtils.getRelativeTimeSpanString(settings.syncLastAt)
+            it + " · " + app.dayiplayer.ui.dateAndTime(androidx.compose.ui.platform.LocalContext.current, settings.syncLastAt)
         })?.let { SyncStatus(it) }
         BackupRows()
         CloudBackupRows()
@@ -296,7 +296,7 @@ private fun CloudDeviceList(code: String, say: (String?) -> Unit, work: (suspend
 @Composable
 private fun deviceLine(d: CloudDevice, here: Boolean): String {
     val version = tf("Version %s", d.version ?: CloudDevice.FIRST_VERSION)
-    val seen = if (here) t("This device") else tf("Last synced: %s", android.text.format.DateUtils.getRelativeTimeSpanString(d.seen).toString())
+    val seen = if (here) t("This device") else tf("Last synced: %s", app.dayiplayer.ui.dateAndTime(androidx.compose.ui.platform.LocalContext.current, d.seen))
     return "$version · $seen"
 }
 

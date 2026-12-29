@@ -467,12 +467,12 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             channels?.let { InfoChip(Icons.Rounded.LiveTv, "$it") }
-            p.lastSyncAt?.let { InfoChip(Icons.Rounded.Sync, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(it))) }
+            p.lastSyncAt?.let { InfoChip(Icons.Rounded.Sync, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, app.dayiplayer.ui.I18n.locale).format(Date(it))) }
             account?.let { a ->
                 a.status?.let { InfoChip(Icons.Rounded.VerifiedUser, it, if (it.equals("Active", ignoreCase = true)) Tokens.Cyan else Tokens.Danger) }
                 a.expiresAtMs?.let { exp ->
                     val days = ((exp - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0)
-                    InfoChip(Icons.Rounded.Event, tf("Expires %s", DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(exp))) + "  ·  $days d", if (days < 7) Tokens.Danger else Tokens.TextSecondary)
+                    InfoChip(Icons.Rounded.Event, tf("Expires %s", app.dayiplayer.ui.mediumDate(exp)) + "  ·  $days d", if (days < 7) Tokens.Danger else Tokens.TextSecondary)
                 }
                 a.maxConnections?.let { InfoChip(Icons.Rounded.Devices, "${connectionsInUse(listOfNotNull(a.activeConnections, panelCount).maxOrNull(), ownStreams)}/$it") }
             }

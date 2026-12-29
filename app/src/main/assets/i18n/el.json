@@ -167,7 +167,7 @@
 "TV's language": "Γλώσσα τηλεόρασης",
 "Open last channel fullscreen on start": "Άνοιγμα του τελευταίου καναλιού σε πλήρη οθόνη κατά την έναρξη",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "Όταν είναι ανενεργό, το Dayı Player ξεκινά στον οδηγό· OK σε κανάλι το αναπαράγει.",
-"Confirm exit with a second Back": "Επιβεβαίωση εξόδου με δεύτερο Πίσω",
+"Confirm before exiting the app": "Επιβεβαίωση πριν από την έξοδο από την εφαρμογή",
 "Start Dayı Player when the TV turns on": "Έναρξη του Dayı Player όταν ανοίγει η τηλεόραση",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "Σε Android 10 και νεότερες εκδόσεις, επιτρέψτε την «Εμφάνιση πάνω από άλλες εφαρμογές» για το Dayı Player όταν σας ζητηθεί — η τηλεόραση τη χρειάζεται για να ανοίξει το Dayı Player κατά την εκκίνηση.",
 "Default User-Agent (optional)": "Προεπιλεγμένο User-Agent (προαιρετικό)",

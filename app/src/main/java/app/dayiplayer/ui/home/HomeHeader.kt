@@ -48,9 +48,6 @@ import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -85,7 +82,7 @@ internal fun HomeHeader(
     menu: (@Composable () -> Unit)? = null, selected: String? = null,
 ) {
     val now = rememberNow(15_000)
-    val date = SimpleDateFormat("EEE d MMMM", Locale.getDefault()).format(Date(now))
+    val date = app.dayiplayer.ui.formatDate("EEEdMMMM", now)
     Column(Modifier.testTag("home_header"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (phone) 10.dp else 14.dp)) {
             Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(if (phone) 36.dp else 42.dp))

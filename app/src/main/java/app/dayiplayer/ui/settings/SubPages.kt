@@ -83,7 +83,7 @@ internal fun GuideSourcesPage() {
         // Design A: one panel per guide. Its switch turns it on or off (GitHub #54: the playlist's own guide can step
         // aside for one the viewer added); the rows under it adjust, rename, remove and order it.
         sources.forEach { s ->
-            val updated = s.lastSyncAt?.let { tf("Updated %s", DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it))) } ?: t("Not updated yet")
+            val updated = s.lastSyncAt?.let { tf("Updated %s", DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, app.dayiplayer.ui.I18n.locale).format(Date(it))) } ?: t("Not updated yet")
             ToggleRow(
                 s.name + if (s.origin == EpgOrigin.AUTO) "  (from playlist)" else "",
                 s.enabled,

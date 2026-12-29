@@ -167,7 +167,7 @@
 "TV's language": "Езикът на телевизора",
 "Open last channel fullscreen on start": "При стартиране отваряне на последния канал на цял екран",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "Когато е изключено, Dayı Player започва от програмата; OK върху канал го пуска.",
-"Confirm exit with a second Back": "Потвърждаване на изхода с второ натискане на „Назад“",
+"Confirm before exiting the app": "Потвърждаване преди изход от приложението",
 "Start Dayı Player when the TV turns on": "Стартиране на Dayı Player при включване на телевизора",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "На Android 10 и по-нови при запитване разрешете „Показване върху други приложения“ за Dayı Player — телевизорът се нуждае от това, за да отвори Dayı Player при стартиране.",
 "Default User-Agent (optional)": "User-Agent по подразбиране (по избор)",

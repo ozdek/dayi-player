@@ -318,7 +318,7 @@ fun ChannelSheet(
                 add(SheetItem.Row("sheet_remind", if (reminded) t("Cancel reminder") else t("Remind me")) {
                     scope.launch {
                         val set = app.dayiplayer.data.Reminders.toggle(context, graph.settings, ch, target.programmeTitle, start)
-                        onMessage(if (set) tf("Reminder set for %s", android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(start))) else t("Reminder cancelled"))
+                        onMessage(if (set) tf("Reminder set for %s", app.dayiplayer.ui.clockTime(context, start)) else t("Reminder cancelled"))
                         onClose()
                     }
                 })

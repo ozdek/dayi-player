@@ -59,6 +59,7 @@ import app.dayiplayer.data.DisplayMode
 import app.dayiplayer.data.QuietLeague
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.RecordingEntity
+import app.dayiplayer.ui.formatDate
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.components.FocusSurface
@@ -69,9 +70,6 @@ import app.dayiplayer.ui.player.tryFocus
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.delay
 
 /** The sport of a league, from its ESPN path ("soccer/tur.1"), in English. */
@@ -118,7 +116,7 @@ internal fun playsOn(g: BoardGame, current: ChannelEntity?) = g.game.state == Ga
 
 /** "Formula 1: next Bahrain Grand Prix, 12 Mar". */
 internal fun quietText(q: QuietLeague): String = q.next?.let {
-    tf("%s: next %s, %s", t(q.league.name), eventName(it), SimpleDateFormat("d MMM", Locale.getDefault()).format(Date(it.startMs)))
+    tf("%s: next %s, %s", t(q.league.name), eventName(it), formatDate("dMMM", it.startMs))
 } ?: tf("%s: nothing in these days", t(q.league.name))
 
 /** Entering a strip goes to the chosen item, not to whichever is nearest. */
@@ -199,9 +197,9 @@ internal fun DayPill(offset: Int, games: Int?, selected: Boolean, modifier: Modi
         -1 -> t("Yesterday")
         0 -> t("Today")
         1 -> t("Tomorrow")
-        else -> SimpleDateFormat("EEEE", Locale.getDefault()).format(date)
+        else -> formatDate("EEEE", date.time).replaceFirstChar { it.titlecase(app.dayiplayer.ui.I18n.locale) }
     }
-    val line = SimpleDateFormat("d MMM", Locale.getDefault()).format(date) + games?.let { " · $it" }.orEmpty()
+    val line = formatDate("dMMM", date.time) + games?.let { " · $it" }.orEmpty()
     FocusSurface(
         onClick = onClick, modifier = modifier.testTag("schedule_day_$offset"), container = if (selected) Tokens.Selected else Tokens.Cell,
         shape = Tokens.corners(RoundedCornerShape(14.dp)), scale = 1.04f,

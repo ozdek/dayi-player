@@ -700,7 +700,7 @@ private fun OnlineSubtitles(item: VodPlay, onDone: () -> Unit, onChosen: (File, 
         hits = runCatching { graph.meta.searchSubtitles(SubQuery(item.seriesName ?: item.title, null, item.season, item.episode, langs)) }
             .getOrElse { problem = it.message?.let { m -> t(m) }; emptyList() }
     }
-    fun name(code: String) = Locale.forLanguageTag(code).displayLanguage.ifEmpty { code }
+    fun name(code: String) = Locale.forLanguageTag(code).getDisplayLanguage(app.dayiplayer.ui.I18n.locale).ifEmpty { code }
     ChoiceDialog(
         t("Subtitles from the internet"),
         hits.orEmpty().take(30).map { h ->
