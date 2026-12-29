@@ -405,7 +405,9 @@ internal fun ArchivePage() {
         }
         Caption(t("Pause and go back on any live channel: Dayı Player keeps the last minutes on the device while you watch (about 1 GB an hour in HD). Channels take a moment longer to start."))
         // GitHub #53: how far Left/Right skip in the archive (to jump past adverts).
-        ValueRow(t("Skip with Left/Right in the archive"), settings.archiveSkipSec.let { if (it < 60) tf("%d s", it) else tf("%d min", it / 60) }, "setting_archive_skip") {
+        ValueRow(t("Skip with Left/Right in the archive"), settings.archiveSkipSec.let { if (it < 60) tf("%d s", it) else tf("%d min", it / 60) }, "setting_archive_skip",
+            caption = t("Also while live TV is paused or rewound."),
+        ) {
             update { it.copy(archiveSkipSec = listOf(5, 10, 15, 30, 60, 120, 300).after(it.archiveSkipSec)) }
         }
         // GitHub #105 (Denio-7): the corner badge while the archive plays can go.

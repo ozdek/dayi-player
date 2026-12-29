@@ -427,8 +427,14 @@ fun PlayerScreen() {
     }
 
     var archiveSkipAt by remember { mutableLongStateOf(0L) }
-    // A held Left/Right in the archive: a few steps a second whatever the remote's repeat rate, growing while held (GitHub #81).
+    var skipPressAt by remember { mutableLongStateOf(-1L) } // when the Left/Right that skips went down
+    // Watching the past (the archive, or live TV paused or rewound): Left/Right skip instead of opening the list and guide.
+    fun canSkip() = engine.seekInfo().let { it != null && behindLive(it, archive = catchup != null) }
+    // Held until it reached the live picture: the rest of that press opens nothing.
+    fun skipStillHeld(native: AndroidKeyEvent) = native.repeatCount > 0 && native.downTime == skipPressAt
+    // A held Left/Right: a few steps a second whatever the remote's repeat rate, growing while held (GitHub #81).
     fun archiveSkip(native: AndroidKeyEvent, back: Boolean) {
+        skipPressAt = native.downTime
         if (native.repeatCount > 0 && native.eventTime - archiveSkipAt < 250) return
         archiveSkipAt = native.eventTime
         val step = archiveStepSec(native.eventTime - native.downTime, settings.archiveSkipSec) * 1_000L
@@ -479,8 +485,10 @@ fun PlayerScreen() {
                 when {
                     settings.leftRightZap -> if (down && native.repeatCount % 3 == 0) vm.zap(forward = false)
                     !down -> Unit
-                    // In the archive Left/Right skip back and ahead (GitHub #53); the channel list and guide are in the options.
-                    catchup != null && engine.seekInfo() != null -> archiveSkip(native, back = true)
+                    // In the archive Left/Right skip back and ahead (GitHub #53), as they do behind live; the channel list and
+                    // guide are in the options.
+                    canSkip() -> archiveSkip(native, back = true)
+                    skipStillHeld(native) -> Unit
                     overlay == Overlay.Banner && vm.canPeek -> vm.peek(forward = false)
                     // The channel list first; Left again opens the categories.
                     else -> openPanel(categories = false)
@@ -494,7 +502,8 @@ fun PlayerScreen() {
                 when {
                     right && settings.leftRightZap -> if (down && native.repeatCount % 3 == 0) vm.zap(forward = true)
                     !down -> Unit
-                    right && catchup != null && engine.seekInfo() != null -> archiveSkip(native, back = false)
+                    right && canSkip() -> archiveSkip(native, back = false)
+                    right && skipStillHeld(native) -> Unit
                     right && overlay == Overlay.Banner && vm.canPeek -> vm.peek(forward = true)
                     else -> openGuide()
                 }
@@ -597,9 +606,9 @@ fun PlayerScreen() {
     // Back: close the top overlay, otherwise show the TV guide (the channel keeps playing in its preview).
     // Without the guide, Back leaves the app (after a second press, unless that is turned off).
     var lastBackAt by remember { mutableLongStateOf(0L) }
-    // Left and Back walk video → channels → groups → the guide with its top bar, without ever asking to exit.
+    // Left goes in (video → channels → groups), Back steps one out.
     fun goHome() { vm.close(); app.dayiplayer.ui.TopBarState.focus(); nav.push(Screen.Guide) }
-    // One step past the groups, by Left or a swipe: a phone turns upright to the Live screen with its menu, anything
+    // One swipe past the groups: a phone turns upright to the Live screen with its menu, anything
     // that works like a TV opens the guide with its top bar.
     fun toMainScreen() { if (phoneFullscreen) { vm.close(); leaveFullscreen() } else goHome() }
     /** Back from the video itself. */
@@ -618,6 +627,23 @@ fun PlayerScreen() {
         }
     }
     fun closeMore() { vm.lastOptionTag = "option_more"; vm.open(Overlay.Options) }
+    // From the groups back to the channels, by Right, OK or Back.
+    fun closeRail() {
+        // Straight after moving to a group: show that group (the debounce hadn't fired yet).
+        val c = browsing
+        browsing = null
+        if (c != null && c != category) {
+            vm.selectCategory(c)
+            val ch = current
+            graph.appScope.launch {
+                panelIndex = ch?.let { vm.positionOf(c, it) } ?: 0
+                vm.open(Overlay.Panel(categoriesFocused = false))
+            }
+        } else {
+            vm.rememberGroup()
+            vm.open(Overlay.Panel(categoriesFocused = false))
+        }
+    }
     BackHandler(enabled = LocalScreenActive.current) {
         when {
             programmeDetails != null -> programmeDetails = null
@@ -625,7 +651,7 @@ fun PlayerScreen() {
             pickingLists -> { pickingLists = false; railRefocus++ }
             overlay is Overlay.Picker || overlay is Overlay.Sound -> vm.backToMenu()
             overlay == Overlay.More -> closeMore()
-            overlay is Overlay.Panel && !phoneFullscreen -> if ((overlay as Overlay.Panel).categoriesFocused) goHome() else vm.open(Overlay.Panel(categoriesFocused = true))
+            (overlay as? Overlay.Panel)?.categoriesFocused == true -> closeRail()
             !inFullscreen -> vm.close()
             overlay == Overlay.Banner -> vm.close()
             else -> leaveVideo()
@@ -830,23 +856,7 @@ fun PlayerScreen() {
                         }
                     },
                     onOpenRail = { vm.open(Overlay.Panel(categoriesFocused = true)) },
-                    onHome = ::toMainScreen,
-                    onCloseRail = {
-                        // Right straight after moving to a group: show that group (the debounce hadn't fired yet).
-                        val c = browsing
-                        browsing = null
-                        if (c != null && c != category) {
-                            vm.selectCategory(c)
-                            val ch = current
-                            graph.appScope.launch {
-                                panelIndex = ch?.let { vm.positionOf(c, it) } ?: 0
-                                vm.open(Overlay.Panel(categoriesFocused = false))
-                            }
-                        } else {
-                            vm.rememberGroup()
-                            vm.open(Overlay.Panel(categoriesFocused = false))
-                        }
-                    },
+                    onCloseRail = ::closeRail,
                     onBrowse = { browsing = it },
                     // Reports #154 #155: Left on a channel with an archive opens what it aired, as in TiviMate.
                     hasArchive = { c -> settings.leftToArchive && settings.guideScreen && app.dayiplayer.core.catchup.Catchup.supported(app.dayiplayer.core.catchup.Catchup.effectiveType(c.catchupType, c.catchupSource, settings.catchupGuess), c.catchupSource) },
