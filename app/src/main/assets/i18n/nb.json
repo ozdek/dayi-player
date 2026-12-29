@@ -913,6 +913,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "I Favoritter teller listen fra 1, og talltastene velger fra den.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "Datoen på denne enheten er feil, så guiden ble ikke oppdatert. Still inn dato og klokkeslett i enhetens innstillinger.",
 "Skip with Left/Right in the archive": "Hopp med venstre/høyre i arkivet",
+"Also while live TV is paused or rewound.": "Gjelder også når direkte-TV er satt på pause eller spolt tilbake.",
 "Send a report to the developer": "Send en rapport til utvikleren",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "Sender det Dayı Player har gjort i det siste (hva som ble spilt av, feil), Dayı Player-versjonen og enhetsmodellen til utvikleren. Innlogginger og lenker fjernes.",
 "What happened? (you can leave it empty)": "Hva skjedde? (du kan la det stå tomt)",

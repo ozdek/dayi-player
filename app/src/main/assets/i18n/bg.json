@@ -918,6 +918,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "В Любими списъкът започва от 1 и цифровите бутони избират от него.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "Датата на това устройство е грешна, затова програмата не беше обновена. Задайте датата и часа в настройките на устройството.",
 "Skip with Left/Right in the archive": "Прескачане с Наляво/Надясно в архива",
+"Also while live TV is paused or rewound.": "Важи и когато телевизията на живо е на пауза или превъртяна назад.",
 "Send a report to the developer": "Изпращане на доклад до разработчика",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "Изпраща на разработчика какво е правил Dayı Player напоследък (какво е пускано, грешки), версията на Dayı Player и модела на устройството. Данните за вход и линковете се премахват.",
 "What happened? (you can leave it empty)": "Какво се случи? (може да оставите празно)",

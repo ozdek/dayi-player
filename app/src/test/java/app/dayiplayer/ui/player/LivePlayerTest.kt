@@ -10,6 +10,9 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -192,6 +195,25 @@ class LivePlayerTest {
         waitFor("the picture's choices") { !exists("more_panel") }
         back()
         waitFor("More again") { focused("option_display") }
+    }
+
+    /** Left goes in (video, channels, groups), Back steps one out; a further Left in the groups does nothing. */
+    @Test
+    fun leftGoesInAndBackStepsOutOnATv() {
+        start(FormFactor.TV)
+        press(Key.DirectionLeft)
+        fun focusIn(tag: String) = rule.onAllNodes(isFocused() and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        waitFor("the channel list") { focusIn("channel_panel") && !exists("categories_rail") }
+        press(Key.DirectionLeft)
+        waitFor("the groups") { focusIn("categories_rail") }
+        press(Key.DirectionLeft)
+        assertTrue("still in the groups", exists("categories_rail"))
+        assertFalse("not the guide", exists("guide_screen"))
+        back()
+        waitFor("the channel list again") { exists("channel_panel") && !exists("categories_rail") }
+        back()
+        waitFor("only the video") { !exists("channel_panel") && !exists("categories_rail") && exists("player_screen") }
+        assertFalse(exists("guide_screen"))
     }
 
     @Test

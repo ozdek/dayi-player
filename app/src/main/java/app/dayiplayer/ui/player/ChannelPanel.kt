@@ -220,8 +220,6 @@ fun ChannelPanel(
     onRail: (RailEntry) -> Unit,
     onOpenRail: () -> Unit,
     onCloseRail: () -> Unit,
-    /** Left on the groups: the home screen (the guide's side menu). */
-    onHome: () -> Unit = {},
     onBrowse: (Category) -> Unit = {},
     /** Raised by one when the channel menu closes: the row highlighted last (the one held) gets the focus back. */
     refocus: Int = 0,
@@ -325,7 +323,7 @@ fun ChannelPanel(
 
     val screenWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
     Row(Modifier.fillMaxSize()) {
-        if (categoriesFocused) CategoriesRail(railEntries, category, onRail, onCloseRail, onHome, onBrowse, onGroupMenu, railRefocus)
+        if (categoriesFocused) CategoriesRail(railEntries, category, onRail, onCloseRail, onBrowse, onGroupMenu, railRefocus)
         Column(
             Modifier
                 .width(if (descriptionUnderVideo) PreviewLayout.channelsWidth(screenWidth) else 400.dp)
@@ -771,7 +769,7 @@ internal fun rememberSettledBrowse(onBrowse: (Category) -> Unit): SettledBrowse 
 
 @Composable
 private fun CategoriesRail(
-    entries: List<RailEntry>, selected: Category, onRail: (RailEntry) -> Unit, onClose: () -> Unit, onHome: () -> Unit, onBrowse: (Category) -> Unit,
+    entries: List<RailEntry>, selected: Category, onRail: (RailEntry) -> Unit, onClose: () -> Unit, onBrowse: (Category) -> Unit,
     onHold: (Category) -> Unit,
     refocus: Int = 0,
 ) {
@@ -813,11 +811,11 @@ private fun CategoriesRail(
             .testTag("categories_rail")
             .onPreviewKeyEvent { e ->
                 when {
-                    // Short Left: home (the guide's side menu). A long Left jumps to the top of the rail,
-                    // as in the guide. The held Left that opened the rail did neither (its press began on the channel list).
+                    // Short Left does nothing: the groups are as far in as it goes. A long Left jumps to the top of the
+                    // rail, as in the guide. The held Left that opened the rail did neither (its press began on the channel list).
                     e.key == Key.DirectionLeft -> {
                         when (leftPress.onKey(e.nativeKeyEvent)) {
-                            app.dayiplayer.ui.components.KeyAction.Short -> { browse.flush(); onHome() }
+                            app.dayiplayer.ui.components.KeyAction.Short -> Unit
                             app.dayiplayer.ui.components.KeyAction.Long -> if (topAt >= 0) scope.launch { state.scrollToItem(0); focusSoon(topFocus) }
                             app.dayiplayer.ui.components.KeyAction.None -> Unit
                         }

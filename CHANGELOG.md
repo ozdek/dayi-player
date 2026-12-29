@@ -5,6 +5,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Back in the channel list returns to the video.** Before, it opened the groups. Left still goes to the groups, and Back in the groups returns to the channels.
+- **Left in the groups no longer leaves live TV.** A further Left used to jump to the guide; now it does nothing.
+- **Left and Right skip while live TV is paused or rewound**, just as in the archive (10 seconds, or your setting). The channel list and guide are on the player bar until you are live again.
+
 ## 0.9.86.1 — 2026-12-29
 
 ### Fixed

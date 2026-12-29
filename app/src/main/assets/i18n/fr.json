@@ -913,6 +913,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "Dans Favoris, la liste commence à 1 et les touches numériques y choisissent.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "La date de cet appareil est incorrecte, le guide n'a donc pas été mis à jour. Réglez la date et l'heure dans les paramètres de l'appareil.",
 "Skip with Left/Right in the archive": "Saut avec Gauche/Droite dans les archives",
+"Also while live TV is paused or rewound.": "Aussi quand le direct est en pause ou rembobiné.",
 "Send a report to the developer": "Envoyer un rapport au développeur",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "Envoie au développeur ce que Dayı Player a fait récemment (ce qui a été lu, les erreurs), la version de Dayı Player et le modèle de l'appareil. Les identifiants et les liens sont retirés.",
 "What happened? (you can leave it empty)": "Que s'est-il passé ? (vous pouvez laisser vide)",
