@@ -111,7 +111,7 @@ class FeatureSprintTest {
         val id = addM3u()
         launch(id)
         openSettings()
-        rule.openSettingsPage("section_menus")
+        rule.openSettingsPage("section_groups")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_manage_groups") }
         rule.onNodeWithTag("setting_manage_groups").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("groups_invert") }
@@ -127,7 +127,7 @@ class FeatureSprintTest {
         val id = addM3u()
         launch(id)
         openSettings()
-        rule.openSettingsPage("section_menus")
+        rule.openSettingsPage("section_groups")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_manage_groups") }
         rule.onNodeWithTag("setting_manage_groups").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("groups_filter") }

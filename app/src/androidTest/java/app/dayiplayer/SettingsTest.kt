@@ -105,7 +105,7 @@ class SettingsTest {
         val context = ApplicationProvider.getApplicationContext<DayiPlayerApp>()
         val before = runBlocking { app.dayiplayer.data.backup.BackupFiles.list(context) }.map { it.uri }.toSet()
         try {
-            rule.openSettingsPage("section_backup")
+            rule.openSettingsPage("section_sync")
             rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("backup_now") }
             rule.onNodeWithTag("backup_now").activate()
             rule.waitUntil(10_000) { rule.textExists("Saved to") }
@@ -176,7 +176,7 @@ class SettingsTest {
     fun leftFromAPagesSettingsGoesToItsPillAndBackToItsCard() {
         launchWith(xtream = false)
         fun focused(tag: String) = rule.waitUntil(5_000) { runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isSuccess }
-        focused("section_theme")
+        focused("section_playlists")
         Remote.right()
         focused("section_player")
         Remote.ok()
@@ -246,7 +246,7 @@ class SettingsTest {
     @Test
     fun manageGroupsOpensFromSettings() {
         launchWith(xtream = false)
-        rule.openSettingsPage("section_menus")
+        rule.openSettingsPage("section_groups")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_manage_groups") }
         rule.onNodeWithTag("setting_manage_groups").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("manage_groups") }
@@ -264,7 +264,7 @@ class SettingsTest {
         launchWith(xtream = false)
         val pid = runBlocking { graph.settings.settings.first().activePlaylistId!! }
         runBlocking { graph.channels.setGroupHidden(pid, "Entertainment", true) }
-        rule.openSettingsPage("section_playlists")
+        rule.openSettingsPage("section_groups")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_skip_hidden") }
         rule.onNodeWithTag("setting_skip_hidden").activate()
         try {
@@ -277,7 +277,7 @@ class SettingsTest {
     @Test
     fun changeBufferPresetPersists() {
         launchWith(xtream = false)
-        rule.openSettingsPage("section_player")
+        rule.openSettingsPage("section_advanced")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_buffer") }
         rule.onNodeWithTag("setting_buffer").activate() // Normal → Stable
         rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().bufferPreset == BufferPreset.LARGE } }
@@ -287,6 +287,8 @@ class SettingsTest {
     fun addManualEpgSourceAndRefresh() {
         launchWith(xtream = false)
         rule.openSettingsPage("section_guide")
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_guide_sources") }
+        rule.onNodeWithTag("setting_guide_sources").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("epg_url") }
         rule.onNodeWithTag("epg_url").activate()
         rule.onNodeWithTag("epg_url_input").performTextInput(fixtures.url("/epg.xml?manual=1"))
@@ -302,6 +304,8 @@ class SettingsTest {
     fun aTypedGuideLinkIsAddedByUpdateGuideNow() {
         launchWith(xtream = false)
         rule.openSettingsPage("section_guide")
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_guide_sources") }
+        rule.onNodeWithTag("setting_guide_sources").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("epg_url") }
         rule.onNodeWithTag("epg_url").activate()
         rule.onNodeWithTag("epg_url_input").performTextInput(" " + fixtures.url("/epg.xml?manual=1") + " ")
@@ -404,21 +408,28 @@ class SettingsTest {
         org.junit.Assert.assertFalse(rule.onAllNodesWithTagExists("setting_league_soccer/eng.1"))
         rule.onNodeWithTag("setting_sports_scores").activate()
         rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().sportsScores } }
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_sports_leagues") }
+        rule.onNodeWithTag("setting_sports_leagues").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_league_soccer/eng.1") }
         rule.onNodeWithTag("setting_league_racing/f1").activate()
         rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().sportsLeagues?.contains("racing/f1") == false } }
     }
 
-    /** Show Sports off: the other Sports settings fold away until it's back on. */
+    /** Show Sports off (in Menus): the Sports settings fold away, with the way to turn it back on. */
     @Test
     fun showSportsOffFoldsAwayTheOtherSportsSettings() {
         launchWith(xtream = false)
-        rule.openSettingsPage("section_sports")
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_show_sports") && rule.onAllNodesWithTagExists("setting_sports_scores") }
+        rule.openSettingsPage("section_menus")
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_show_sports") }
         rule.onNodeWithTag("setting_show_sports").activate()
         rule.waitUntil(3_000) { runBlocking { !graph.settings.settings.first().showSports } }
-        rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("setting_sports_scores") }
+        rule.openSettingsPage("section_sports")
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_sports_menus") }
+        org.junit.Assert.assertFalse(rule.onAllNodesWithTagExists("setting_sports_scores"))
+        rule.onNodeWithTag("setting_sports_menus").activate()
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_show_sports") }
         rule.onNodeWithTag("setting_show_sports").activate()
+        rule.openSettingsPage("section_sports")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_sports_scores") }
     }
 
@@ -460,7 +471,7 @@ class SettingsTest {
         rule.waitUntil(3_000) {
             runBlocking { graph.settings.settings.first().let { it.panelTimeoutSec == 20 && it.guideHighlight == app.dayiplayer.data.GuideHighlight.PROGRESS && !it.listShowProgramme } }
         }
-        rule.openSettingsPage("section_search")
+        rule.openSettingsPage("section_groups")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_recent_count") }
         rule.onNodeWithTag("setting_recent_count").activate() // 50 → 100
         rule.waitUntil(3_000) { runBlocking { graph.settings.settings.first().recentCount == 100 } }

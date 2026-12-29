@@ -186,7 +186,7 @@ class Release089Test {
         rule.openSection("home_settings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
         rule.openSettingsPage("section_player")
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_buffer") }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_highest_quality") }
         assertTrue("not among the player's everyday settings", !rule.onAllNodesWithTagExists("setting_software"))
         rule.openSettingsPage("section_advanced")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_software") }
