@@ -1914,5 +1914,11 @@
   "With the remote, Back in the channel list now returns to the video.": "Con il telecomando, Indietro nell’elenco canali ora torna al video.",
   "Series and film pages now open at once after a playlist refresh.": "Le pagine di serie e film ora si aprono subito dopo l’aggiornamento della playlist.",
   "Match details, dates and day names are now in your language.": "I dettagli delle partite, le date e i giorni ora sono nella tua lingua.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "Le parole nei pulsanti del banner non sono più tagliate in basso."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Le parole nei pulsanti del banner non sono più tagliate in basso.",
+  "Double tap to skip": "Doppio tocco per saltare",
+  "Icons": "Icone",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Su telefoni e tablet, tocca due volte un lato del video per saltare di 10 secondi.",
+  "The film and series player now uses the same filled icons as the menus.": "Il lettore di film e serie ora usa le stesse icone piene dei menu.",
+  "The setting now lists the same entries as the bar, in the same order.": "L’impostazione ora elenca le stesse voci della barra, nello stesso ordine.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portali Stalker: i loghi indicati solo come nome di file ora compaiono dopo l’aggiornamento della playlist."
 }

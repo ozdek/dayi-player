@@ -1913,5 +1913,11 @@
   "With the remote, Back in the channel list now returns to the video.": "პულტზე არხების სიიდან „უკან“ ახლა ვიდეოზე აბრუნებს.",
   "Series and film pages now open at once after a playlist refresh.": "სერიალებისა და ფილმების გვერდები ფლეილისტის განახლების შემდეგ ახლა მაშინვე იხსნება.",
   "Match details, dates and day names are now in your language.": "მატჩის დეტალები, თარიღები და დღეები ახლა თქვენს ენაზეა.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "ბანერის ღილაკებზე წარწერები ქვემოდან აღარ იჭრება."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "ბანერის ღილაკებზე წარწერები ქვემოდან აღარ იჭრება.",
+  "Double tap to skip": "ორმაგი შეხება გადასახვევად",
+  "Icons": "ხატულები",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ტელეფონსა და პლანშეტზე 10 წამით გადასახვევად ორჯერ შეეხეთ ვიდეოს გვერდს.",
+  "The film and series player now uses the same filled icons as the menus.": "ფილმებისა და სერიალების დამკვრელი ახლა იმავე შევსებულ ხატულებს იყენებს, რასაც მენიუები.",
+  "The setting now lists the same entries as the bar, in the same order.": "პარამეტრი ახლა ზოლის იმავე პუნქტებს აჩვენებს იმავე თანმიმდევრობით.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker პორტალები: მხოლოდ ფაილის სახელად მოცემული ლოგოები ახლა სიის განახლების შემდეგ ჩანს."
 }

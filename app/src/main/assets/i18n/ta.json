@@ -1912,5 +1912,11 @@
   "With the remote, Back in the channel list now returns to the video.": "ரிமோட்டில் சேனல் பட்டியலில் பேக் அழுத்தினால் இப்போது வீடியோவுக்குத் திரும்பும்.",
   "Series and film pages now open at once after a playlist refresh.": "பிளேலிஸ்ட் புதுப்பித்த பின் தொடர், திரைப்படப் பக்கங்கள் இப்போது உடனே திறக்கும்.",
   "Match details, dates and day names are now in your language.": "போட்டி விவரங்கள், தேதிகள், கிழமைப் பெயர்கள் இப்போது உங்கள் மொழியில்.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "பேனர் பொத்தான்களில் உள்ள சொற்கள் இனி கீழே வெட்டப்படாது."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "பேனர் பொத்தான்களில் உள்ள சொற்கள் இனி கீழே வெட்டப்படாது.",
+  "Double tap to skip": "தவிர்க்க இருமுறை தட்டவும்",
+  "Icons": "ஐகான்கள்",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "போன்கள், டேப்லெட்களில் 10 வினாடிகள் தவிர்க்க வீடியோவின் ஓரத்தில் இருமுறை தட்டவும்.",
+  "The film and series player now uses the same filled icons as the menus.": "திரைப்பட, தொடர் பிளேயர் இப்போது மெனுக்களில் உள்ள அதே நிரப்பப்பட்ட ஐகான்களைப் பயன்படுத்துகிறது.",
+  "The setting now lists the same entries as the bar, in the same order.": "அமைப்பு இப்போது பட்டியில் உள்ள அதே உருப்படிகளை அதே வரிசையில் காட்டுகிறது.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker போர்ட்டல்கள்: கோப்புப் பெயராக மட்டும் தரப்பட்ட லோகோக்கள் இப்போது பிளேலிஸ்ட்டைப் புதுப்பித்த பின் தெரியும்."
 }

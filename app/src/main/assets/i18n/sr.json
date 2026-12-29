@@ -1913,5 +1913,11 @@
   "With the remote, Back in the channel list now returns to the video.": "На даљинском, Назад у листи канала сада враћа на видео.",
   "Series and film pages now open at once after a playlist refresh.": "Странице серија и филмова сада се отварају одмах након освежавања плејлисте.",
   "Match details, dates and day names are now in your language.": "Детаљи утакмица, датуми и дани су сада на вашем језику.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "Речи на дугмадима банера више нису одсечене при дну."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Речи на дугмадима банера више нису одсечене при дну.",
+  "Double tap to skip": "Двоструки додир за прескакање",
+  "Icons": "Иконе",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "На телефонима и таблетима двапут додирните ивицу видеа да прескочите 10 секунди.",
+  "The film and series player now uses the same filled icons as the menus.": "Плејер за филмове и серије сада користи исте испуњене иконе као менији.",
+  "The setting now lists the same entries as the bar, in the same order.": "Подешавање сада приказује исте ставке као трака, истим редоследом.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker портали: логотипи задати само као име датотеке сада се приказују после освежавања листе."
 }

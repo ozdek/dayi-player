@@ -1913,5 +1913,11 @@
   "With the remote, Back in the channel list now returns to the video.": "Na ovládači sa tlačidlom Späť zo zoznamu kanálov teraz vrátite k videu.",
   "Series and film pages now open at once after a playlist refresh.": "Stránky seriálov a filmov sa po obnovení playlistu teraz otvárajú hneď.",
   "Match details, dates and day names are now in your language.": "Podrobnosti zápasov, dátumy a názvy dní sú teraz vo vašom jazyku.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "Popisy tlačidiel v banneri už nie sú dole orezané."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Popisy tlačidiel v banneri už nie sú dole orezané.",
+  "Double tap to skip": "Preskočenie dvojitým ťuknutím",
+  "Icons": "Ikony",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Na telefónoch a tabletoch dvakrát ťuknite na okraj videa a preskočíte 10 sekúnd.",
+  "The film and series player now uses the same filled icons as the menus.": "Prehrávač filmov a seriálov teraz používa rovnaké vyplnené ikony ako ponuky.",
+  "The setting now lists the same entries as the bar, in the same order.": "Nastavenie teraz obsahuje rovnaké položky ako lišta, v rovnakom poradí.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portály Stalker: logá zadané len názvom súboru sa po obnovení playlistu zobrazia."
 }

@@ -1913,5 +1913,11 @@
   "With the remote, Back in the channel list now returns to the video.": "A távirányítón a Vissza a csatornalistából mostantól a videóhoz tér vissza.",
   "Series and film pages now open at once after a playlist refresh.": "A sorozatok és filmek oldalai a lejátszási lista frissítése után azonnal megnyílnak.",
   "Match details, dates and day names are now in your language.": "A meccsek részletei, a dátumok és a napok neve már az Ön nyelvén jelenik meg.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "A szalaghirdetés gombjain a feliratok alja már nem vágódik le."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "A szalaghirdetés gombjain a feliratok alja már nem vágódik le.",
+  "Double tap to skip": "Ugrás dupla koppintással",
+  "Icons": "Ikonok",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Telefonon és táblagépen koppintson kétszer a videó szélére 10 másodperc átugrásához.",
+  "The film and series player now uses the same filled icons as the menus.": "A filmek és sorozatok lejátszója most ugyanazokat a kitöltött ikonokat használja, mint a menük.",
+  "The setting now lists the same entries as the bar, in the same order.": "A beállítás most ugyanazokat az elemeket sorolja fel, mint a sáv, ugyanabban a sorrendben.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portálok: a csak fájlnévként megadott logók a lejátszási lista frissítése után már megjelennek."
 }

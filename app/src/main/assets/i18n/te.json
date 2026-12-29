@@ -1912,5 +1912,11 @@
   "With the remote, Back in the channel list now returns to the video.": "రిమోట్‌లో ఛానెల్ జాబితాలో బ్యాక్ నొక్కితే ఇప్పుడు వీడియోకు తిరిగి వస్తుంది.",
   "Series and film pages now open at once after a playlist refresh.": "ప్లేలిస్ట్ రిఫ్రెష్ తర్వాత సిరీస్, సినిమా పేజీలు ఇప్పుడు వెంటనే తెరుచుకుంటాయి.",
   "Match details, dates and day names are now in your language.": "మ్యాచ్ వివరాలు, తేదీలు, వారాల పేర్లు ఇప్పుడు మీ భాషలో.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "బ్యానర్ బటన్‌లలోని పదాలు ఇకపై కింద భాగంలో కత్తిరించబడవు."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "బ్యానర్ బటన్‌లలోని పదాలు ఇకపై కింద భాగంలో కత్తిరించబడవు.",
+  "Double tap to skip": "దాటవేయడానికి రెండుసార్లు నొక్కండి",
+  "Icons": "ఐకాన్‌లు",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ఫోన్‌లు, టాబ్లెట్‌లలో 10 సెకన్లు దాటవేయడానికి వీడియో పక్కన రెండుసార్లు నొక్కండి.",
+  "The film and series player now uses the same filled icons as the menus.": "సినిమా, సిరీస్ ప్లేయర్ ఇప్పుడు మెనూలలోని అవే నిండు ఐకాన్‌లను వాడుతుంది.",
+  "The setting now lists the same entries as the bar, in the same order.": "సెట్టింగ్ ఇప్పుడు బార్‌లోని అవే అంశాలను అదే క్రమంలో చూపుతుంది.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker పోర్టల్‌లు: ఫైల్ పేరుగా మాత్రమే ఇచ్చిన లోగోలు ఇప్పుడు ప్లేలిస్ట్ రిఫ్రెష్ తర్వాత కనిపిస్తాయి."
 }
