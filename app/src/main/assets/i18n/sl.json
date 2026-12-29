@@ -1786,5 +1786,22 @@
   "A new top bar": "Nova zgornja vrstica",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Na televizorjih in tablicah je meni zdaj na vrhu vsake strani, stranskega menija pa ni več. Z daljincem ga dosežete s tipko Nazaj.",
   "Small picture fixed": "Mala slika popravljena",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Šport, Radar in Iskanje pod zgornjo vrstico spet prikazujejo celotno malo sliko."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Šport, Radar in Iskanje pod zgornjo vrstico spet prikazujejo celotno malo sliko.",
+"Hold a button to move it": "Pridržite gumb, da ga premaknete",
+"Hold OK on a button to move it": "Pridržite OK na gumbu, da ga premaknete",
+"The bar is full. Which one should \"%s\" replace?": "Vrstica je polna. Katerega naj zamenja \"%s\"?",
+"Move to More": "Premakni v Več",
+"Add to the bar": "Dodaj v vrstico",
+"Move left": "Premakni levo",
+"Move right": "Premakni desno",
+"Edit all buttons": "Uredi vse gumbe",
+"Player buttons (bar, More, hidden)": "Gumbi predvajalnika (vrstica, Več, skriti)",
+"Player buttons": "Gumbi predvajalnika",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK dvigne gumb, puščice ga premikajo, ponovni OK ga odloži.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Pridržite gumb in ga povlecite, kamor želite, ali se ga dotaknite za izbire.",
+"Bottom bar": "Spodnja vrstica",
+"%s of %s, shown from left to right in this order": "%s od %s, prikazani od leve proti desni v tem vrstnem redu",
+"Behind \"More\" in the player": "V predvajalniku pod \"Več\"",
+"Not shown anywhere": "Niso prikazani nikjer",
+"On a phone the bar shows at most %s.": "Na telefonu vrstica prikaže največ %s."
 }

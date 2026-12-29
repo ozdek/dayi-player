@@ -92,11 +92,15 @@ data class OptionItem(val tag: String, val title: String, val value: String?, va
 internal const val BAR_SLOTS = 7
 
 /**
- * The options in the bar and those behind "More": the first [slots] in the viewer's order. "Back to live" is always in the bar,
- * and the last channels never are, as one of them ("Last channel") already can be.
+ * The options in the bar and those behind "More": the first [slots] in the viewer's order, of the [chosen] ones if the
+ * viewer chose what the bar holds. "Back to live" is always in the bar, and the last channels never are, as one of them
+ * ("Last channel") already can be.
  */
-internal fun splitOptions(options: List<OptionItem>, slots: Int = BAR_SLOTS): Pair<List<OptionItem>, List<OptionItem>> {
-    val bar = options.filterNot { it.tag.startsWith("option_recent_") }.sortedBy { it.tag != "option_live" }.take(slots).map { it.tag }.toSet()
+internal fun splitOptions(options: List<OptionItem>, slots: Int = BAR_SLOTS, chosen: Set<String>? = null): Pair<List<OptionItem>, List<OptionItem>> {
+    val bar = options.filterNot { it.tag.startsWith("option_recent_") }
+        // A phone's "Exit fullscreen" goes where the TV guide goes.
+        .filter { chosen == null || it.tag == "option_live" || (if (it.tag == "option_exit_fullscreen") "option_guide" else it.tag) in chosen }
+        .sortedBy { it.tag != "option_live" }.take(slots).map { it.tag }.toSet()
     return options.partition { it.tag in bar }
 }
 
@@ -128,6 +132,8 @@ fun OptionsPanel(
     onUse: (tag: String) -> Unit = {},
     /** "Loop lists": Right on the last tile goes to the first, Left on the first to the last (Reddit). */
     wrap: Boolean = false,
+    /** A card was held (OK or a finger): its menu. */
+    onHold: (tag: String) -> Unit = {},
     /** "Show playlist and group name" (Settings): the line over the channel (Reddit). */
     source: SourceNames? = null,
     state: LiveState = LiveState(),
@@ -150,7 +156,7 @@ fun OptionsPanel(
             if (top) line()
             channel?.let { InfoBarGrid(it, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, progress = line.takeIf { between }) }
             if (!top && !between) line()
-            OptionTiles(options, focusTag, onUse, wrap)
+            OptionTiles(options, focusTag, onUse, wrap, onHold = onHold)
         }
     }
 }
@@ -158,7 +164,7 @@ fun OptionsPanel(
 /** The bar's tiles, all of one width, with the focus on [focusTag] when they appear ([takeFocus]). */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-internal fun OptionTiles(options: List<OptionItem>, focusTag: String, onUse: (String) -> Unit, wrap: Boolean = false, takeFocus: Boolean = true) {
+internal fun OptionTiles(options: List<OptionItem>, focusTag: String, onUse: (String) -> Unit, wrap: Boolean = false, takeFocus: Boolean = true, onHold: (String) -> Unit = {}) {
     val tags = options.map { it.tag }
     val focuses = remember(tags) { tags.associateWith { FocusRequester() } }
     // An option that is behind "More" leaves the focus there.
@@ -187,10 +193,14 @@ internal fun OptionTiles(options: List<OptionItem>, focusTag: String, onUse: (St
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         options.forEach { o ->
-            OptionTile(
-                o, onUse,
-                Modifier.weight(1f).height(76.dp).focusRequester(focuses.getValue(o.tag)).onFocusChanged { if (it.isFocused) focusedTag = o.tag },
-            )
+            // Keyed: the focus goes with a card that was moved.
+            androidx.compose.runtime.key(o.tag) {
+                OptionTile(
+                    o, onUse,
+                    Modifier.weight(1f).height(76.dp).focusRequester(focuses.getValue(o.tag)).onFocusChanged { if (it.isFocused) focusedTag = o.tag },
+                    onHold,
+                )
+            }
         }
         // Fewer options keep the width they always have.
         if (options.size <= BAR_SLOTS) Spacer(Modifier.weight((BAR_SLOTS + 1 - options.size).toFloat()))
@@ -199,9 +209,10 @@ internal fun OptionTiles(options: List<OptionItem>, focusTag: String, onUse: (St
 
 /** One option: its icon, name and current value. */
 @Composable
-internal fun OptionTile(option: OptionItem, onUse: (String) -> Unit, modifier: Modifier = Modifier) {
+internal fun OptionTile(option: OptionItem, onUse: (String) -> Unit, modifier: Modifier = Modifier, onHold: (String) -> Unit = {}) {
     FocusSurface(
         onClick = { onUse(option.tag); option.onClick() },
+        onLongClick = holdAction(option.tag, onHold),
         modifier = modifier.testTag(option.tag),
         container = Tokens.Raised.copy(alpha = 0.85f),
         shape = Tokens.SmallShape,
@@ -218,6 +229,10 @@ internal fun OptionTile(option: OptionItem, onUse: (String) -> Unit, modifier: M
         }
     }
 }
+
+/** What holding a card does: a menu for the cards the viewer can move, and for "More" the screen with all of them. */
+internal fun holdAction(tag: String, onHold: (String) -> Unit): (() -> Unit)? =
+    if (tag == "option_more" || tag in app.dayiplayer.data.DEFAULT_OPTION_CARDS) ({ onHold(tag) }) else null
 
 /** [base] with three times its touch slop: a shaky tap stays a tap (GitHub #155). */
 internal class SteadyTapConfiguration(private val base: androidx.compose.ui.platform.ViewConfiguration) : androidx.compose.ui.platform.ViewConfiguration by base {

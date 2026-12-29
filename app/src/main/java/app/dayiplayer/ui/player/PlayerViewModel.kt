@@ -37,6 +37,9 @@ import kotlinx.coroutines.launch
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 
+/** A card held in the player: the bar as it showed then, and the card that takes its focus if it leaves "More". */
+data class HeldCard(val tag: String, val title: String, val inBar: Boolean, val shownBar: List<String>, val next: String?)
+
 /** Which overlay sits on top of the video. Only one at a time keeps focus handling simple. */
 sealed interface Overlay {
     data object None : Overlay
@@ -52,7 +55,7 @@ sealed interface Overlay {
     data class Picker(val kind: PickerKind) : Overlay
 }
 
-enum class PickerKind { DISPLAY, ZOOM, QUALITY, SLEEP, SOURCES, SPEED, THIS_GAME }
+enum class PickerKind { DISPLAY, ZOOM, QUALITY, SLEEP, SOURCES, SPEED, THIS_GAME, BUTTON, BUTTON_REPLACE }
 
 /** The parts of the Audio & subtitles panel. */
 enum class SoundPart { AUDIO, SUBTITLES, AUDIO_SYNC, SUBTITLE_SYNC }
@@ -69,6 +72,8 @@ class PlayerViewModel(private val graph: AppGraph) : ViewModel() {
 
     /** The options card used last; the panel reopens with it focused. */
     var lastOptionTag: String = "option_playpause"
+    /** The card being moved from the player ([PickerKind.BUTTON]). */
+    var heldCard: HeldCard? = null
     /** Where a picker or the sound panel returns to: the bar or the More panel, whichever was open last. */
     private var menu: Overlay = Overlay.Options
     /** Closes a picker or the sound panel. */

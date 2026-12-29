@@ -1786,5 +1786,22 @@
   "A new top bar": "Nova gornja traka",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Na televizorima i tabletima izbornik je sada na vrhu svake stranice, a bočnog izbornika više nema. Daljinskim do njega dolazite tipkom Natrag.",
   "Small picture fixed": "Mala slika popravljena",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar i Pretraga ispod gornje trake opet prikazuju cijelu malu sliku."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar i Pretraga ispod gornje trake opet prikazuju cijelu malu sliku.",
+"Hold a button to move it": "Držite gumb da biste ga premjestili",
+"Hold OK on a button to move it": "Držite OK na gumbu da biste ga premjestili",
+"The bar is full. Which one should \"%s\" replace?": "Traka je puna. Koji da \"%s\" zamijeni?",
+"Move to More": "Premjesti u Više",
+"Add to the bar": "Dodaj na traku",
+"Move left": "Pomakni ulijevo",
+"Move right": "Pomakni udesno",
+"Edit all buttons": "Uredi sve gumbe",
+"Player buttons (bar, More, hidden)": "Gumbi playera (traka, Više, skriveni)",
+"Player buttons": "Gumbi playera",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK podiže gumb, strelice ga pomiču, ponovni OK ga spušta.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Držite gumb i povucite ga kamo želite ili ga dodirnite za izbor.",
+"Bottom bar": "Donja traka",
+"%s of %s, shown from left to right in this order": "%s od %s, prikazuju se slijeva nadesno ovim redom",
+"Behind \"More\" in the player": "Pod \"Više\" u playeru",
+"Not shown anywhere": "Ne prikazuju se nigdje",
+"On a phone the bar shows at most %s.": "Na telefonu traka prikazuje najviše %s."
 }

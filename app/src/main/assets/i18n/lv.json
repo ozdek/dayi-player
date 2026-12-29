@@ -1785,5 +1785,22 @@
   "A new top bar": "Jauna augšējā josla",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Televizoros un planšetdatoros izvēlne tagad ir katras lapas augšā, un sānu izvēlnes vairs nav. Ar tālvadības pulti to sasniegsiet, nospiežot Atpakaļ.",
   "Small picture fixed": "Mazais attēls salabots",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sports, Radars un Meklēšana zem augšējās joslas atkal rāda visu mazo attēlu."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sports, Radars un Meklēšana zem augšējās joslas atkal rāda visu mazo attēlu.",
+"Hold a button to move it": "Turiet pogu, lai to pārvietotu",
+"Hold OK on a button to move it": "Turiet OK uz pogas, lai to pārvietotu",
+"The bar is full. Which one should \"%s\" replace?": "Josla ir pilna. Kuru aizstāt ar \"%s\"?",
+"Move to More": "Pārvietot uz Vairāk",
+"Add to the bar": "Pievienot joslai",
+"Move left": "Pārvietot pa kreisi",
+"Move right": "Pārvietot pa labi",
+"Edit all buttons": "Rediģēt visas pogas",
+"Player buttons (bar, More, hidden)": "Atskaņotāja pogas (josla, Vairāk, paslēptās)",
+"Player buttons": "Atskaņotāja pogas",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK paceļ pogu, bultiņas to pārvieto, vēlreiz OK noliek.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Turiet pogu un velciet, kur vēlaties, vai pieskarieties tai, lai redzētu izvēles.",
+"Bottom bar": "Apakšējā josla",
+"%s of %s, shown from left to right in this order": "%s no %s, redzamas no kreisās uz labo šādā secībā",
+"Behind \"More\" in the player": "Atskaņotājā zem \"Vairāk\"",
+"Not shown anywhere": "Netiek rādītas nekur",
+"On a phone the bar shows at most %s.": "Tālrunī joslā redzamas ne vairāk kā %s."
 }

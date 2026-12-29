@@ -1787,5 +1787,22 @@
   "A new top bar": "Нова горна лента",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "На телевизори и таблети менюто вече е най-горе на всяка страница, а страничното меню го няма. С дистанционното натиснете „Назад“, за да стигнете до него.",
   "Small picture fixed": "Малкият образ е поправен",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Спорт, Радар и Търсене отново показват целия малък образ под горната лента."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Спорт, Радар и Търсене отново показват целия малък образ под горната лента.",
+"Hold a button to move it": "Задръжте бутон, за да го преместите",
+"Hold OK on a button to move it": "Задръжте OK върху бутон, за да го преместите",
+"The bar is full. Which one should \"%s\" replace?": "Лентата е пълна. Кой да замени \"%s\"?",
+"Move to More": "Преместване в Още",
+"Add to the bar": "Добавяне в лентата",
+"Move left": "Преместване наляво",
+"Move right": "Преместване надясно",
+"Edit all buttons": "Редактиране на всички бутони",
+"Player buttons (bar, More, hidden)": "Бутони на плейъра (лента, Още, скрити)",
+"Player buttons": "Бутони на плейъра",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK взима бутон, стрелките го местят, отново OK го оставя.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Задръжте бутон и го плъзнете където искате, или го докоснете за изборите.",
+"Bottom bar": "Долна лента",
+"%s of %s, shown from left to right in this order": "%s от %s, показват се отляво надясно в този ред",
+"Behind \"More\" in the player": "Под \"Още\" в плейъра",
+"Not shown anywhere": "Не се показват никъде",
+"On a phone the bar shows at most %s.": "На телефон лентата показва най-много %s."
 }

@@ -1786,5 +1786,22 @@
   "A new top bar": "ਨਵੀਂ ਉੱਪਰਲੀ ਪੱਟੀ",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "ਟੀਵੀ ਅਤੇ ਟੈਬਲੇਟ ’ਤੇ ਮੀਨੂ ਹੁਣ ਹਰ ਪੰਨੇ ਦੇ ਉੱਪਰ ਹੈ ਅਤੇ ਪਾਸੇ ਵਾਲਾ ਮੀਨੂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਰਿਮੋਟ ਨਾਲ ਉੱਥੇ ਜਾਣ ਲਈ ਪਿੱਛੇ ਦਬਾਓ।",
   "Small picture fixed": "ਛੋਟੀ ਤਸਵੀਰ ਠੀਕ ਕੀਤੀ",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "ਖੇਡਾਂ, ਰਾਡਾਰ ਅਤੇ ਖੋਜ ਵਿੱਚ ਉੱਪਰਲੀ ਪੱਟੀ ਹੇਠਾਂ ਪੂਰੀ ਛੋਟੀ ਤਸਵੀਰ ਮੁੜ ਦਿਸਦੀ ਹੈ।"
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "ਖੇਡਾਂ, ਰਾਡਾਰ ਅਤੇ ਖੋਜ ਵਿੱਚ ਉੱਪਰਲੀ ਪੱਟੀ ਹੇਠਾਂ ਪੂਰੀ ਛੋਟੀ ਤਸਵੀਰ ਮੁੜ ਦਿਸਦੀ ਹੈ।",
+"Hold a button to move it": "ਹਿਲਾਉਣ ਲਈ ਬਟਨ ਦਬਾ ਕੇ ਰੱਖੋ",
+"Hold OK on a button to move it": "ਹਿਲਾਉਣ ਲਈ ਬਟਨ 'ਤੇ OK ਦਬਾ ਕੇ ਰੱਖੋ",
+"The bar is full. Which one should \"%s\" replace?": "ਪੱਟੀ ਭਰ ਗਈ ਹੈ। \"%s\" ਕਿਸ ਦੀ ਥਾਂ ਆਵੇ?",
+"Move to More": "ਹੋਰ ਵਿੱਚ ਲਿਜਾਓ",
+"Add to the bar": "ਪੱਟੀ ਵਿੱਚ ਜੋੜੋ",
+"Move left": "ਖੱਬੇ ਖਿਸਕਾਓ",
+"Move right": "ਸੱਜੇ ਖਿਸਕਾਓ",
+"Edit all buttons": "ਸਾਰੇ ਬਟਨ ਸੋਧੋ",
+"Player buttons (bar, More, hidden)": "ਪਲੇਅਰ ਬਟਨ (ਪੱਟੀ, ਹੋਰ, ਲੁਕੇ)",
+"Player buttons": "ਪਲੇਅਰ ਬਟਨ",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK ਬਟਨ ਚੁੱਕਦਾ ਹੈ, ਤੀਰ ਹਿਲਾਉਂਦੇ ਹਨ, ਫਿਰ OK ਰੱਖ ਦਿੰਦਾ ਹੈ।",
+"Hold a button and drag it where you want it, or tap it for the choices.": "ਬਟਨ ਦਬਾ ਕੇ ਜਿੱਥੇ ਚਾਹੋ ਖਿੱਚੋ, ਜਾਂ ਚੋਣਾਂ ਲਈ ਟੈਪ ਕਰੋ।",
+"Bottom bar": "ਹੇਠਲੀ ਪੱਟੀ",
+"%s of %s, shown from left to right in this order": "%s / %s, ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਇਸ ਕ੍ਰਮ ਵਿੱਚ ਦਿਸਦੇ ਹਨ",
+"Behind \"More\" in the player": "ਪਲੇਅਰ ਵਿੱਚ \"ਹੋਰ\" ਦੇ ਅੰਦਰ",
+"Not shown anywhere": "ਕਿਤੇ ਨਹੀਂ ਦਿਸਦੇ",
+"On a phone the bar shows at most %s.": "ਫ਼ੋਨ 'ਤੇ ਪੱਟੀ ਵੱਧ ਤੋਂ ਵੱਧ %s ਦਿਖਾਉਂਦੀ ਹੈ।"
 }

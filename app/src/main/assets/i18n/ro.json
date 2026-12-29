@@ -1781,5 +1781,22 @@
   "A new top bar": "O nouă bară de sus",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Pe televizoare și tablete meniul este acum în partea de sus a fiecărei pagini, iar meniul lateral a dispărut. Cu telecomanda, apăsați Înapoi ca să ajungeți la el.",
   "Small picture fixed": "Imaginea mică reparată",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar și Căutare afișează din nou întreaga imagine mică sub bara de sus."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar și Căutare afișează din nou întreaga imagine mică sub bara de sus.",
+"Hold a button to move it": "Țineți apăsat un buton pentru a-l muta",
+"Hold OK on a button to move it": "Țineți apăsat OK pe un buton pentru a-l muta",
+"The bar is full. Which one should \"%s\" replace?": "Bara este plină. Pe care să-l înlocuiască \"%s\"?",
+"Move to More": "Mută în Mai multe",
+"Add to the bar": "Adaugă în bară",
+"Move left": "Mută la stânga",
+"Move right": "Mută la dreapta",
+"Edit all buttons": "Editează toate butoanele",
+"Player buttons (bar, More, hidden)": "Butoanele playerului (bară, Mai multe, ascunse)",
+"Player buttons": "Butoanele playerului",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK ridică un buton, săgețile îl mută, OK din nou îl așază.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Țineți apăsat un buton și trageți-l unde doriți sau atingeți-l pentru opțiuni.",
+"Bottom bar": "Bara de jos",
+"%s of %s, shown from left to right in this order": "%s din %s, afișate de la stânga la dreapta în această ordine",
+"Behind \"More\" in the player": "În \"Mai multe\" din player",
+"Not shown anywhere": "Nu apar nicăieri",
+"On a phone the bar shows at most %s.": "Pe telefon bara arată cel mult %s."
 }

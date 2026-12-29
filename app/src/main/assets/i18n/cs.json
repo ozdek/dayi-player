@@ -1786,5 +1786,22 @@
   "A new top bar": "Nová horní lišta",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Na televizorech a tabletech je nyní nabídka nahoře na každé stránce a boční nabídka zmizela. Ovladačem se k ní dostanete tlačítkem Zpět.",
   "Small picture fixed": "Malý obraz opraven",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar a Hledání pod horní lištou znovu ukazují celý malý obraz."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar a Hledání pod horní lištou znovu ukazují celý malý obraz.",
+"Hold a button to move it": "Podržením tlačítko přesunete",
+"Hold OK on a button to move it": "Podržením OK na tlačítku ho přesunete",
+"The bar is full. Which one should \"%s\" replace?": "Lišta je plná. Které má \"%s\" nahradit?",
+"Move to More": "Přesunout do Další",
+"Add to the bar": "Přidat na lištu",
+"Move left": "Posunout doleva",
+"Move right": "Posunout doprava",
+"Edit all buttons": "Upravit všechna tlačítka",
+"Player buttons (bar, More, hidden)": "Tlačítka přehrávače (lišta, Další, skrytá)",
+"Player buttons": "Tlačítka přehrávače",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK tlačítko zvedne, šipky ho přesunou, dalším OK ho položíte.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Podržte tlačítko a přetáhněte ho, kam chcete, nebo na něj klepněte pro volby.",
+"Bottom bar": "Spodní lišta",
+"%s of %s, shown from left to right in this order": "%s z %s, zobrazují se zleva doprava v tomto pořadí",
+"Behind \"More\" in the player": "V přehrávači pod \"Další\"",
+"Not shown anywhere": "Nikde se nezobrazují",
+"On a phone the bar shows at most %s.": "Na telefonu lišta zobrazí nejvýše %s."
 }

@@ -1786,5 +1786,22 @@
   "A new top bar": "Nauja viršutinė juosta",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Televizoriuose ir planšetėse meniu dabar yra kiekvieno puslapio viršuje, o šoninio meniu nebėra. Pulteliu jį pasieksite paspaudę „Atgal“.",
   "Small picture fixed": "Mažas vaizdas pataisytas",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sportas, Radaras ir Paieška po viršutine juosta vėl rodo visą mažą vaizdą."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sportas, Radaras ir Paieška po viršutine juosta vėl rodo visą mažą vaizdą.",
+"Hold a button to move it": "Palaikykite mygtuką, kad perkeltumėte",
+"Hold OK on a button to move it": "Palaikykite OK ant mygtuko, kad perkeltumėte",
+"The bar is full. Which one should \"%s\" replace?": "Juosta pilna. Kurį turi pakeisti \"%s\"?",
+"Move to More": "Perkelti į Daugiau",
+"Add to the bar": "Pridėti į juostą",
+"Move left": "Perkelti kairėn",
+"Move right": "Perkelti dešinėn",
+"Edit all buttons": "Tvarkyti visus mygtukus",
+"Player buttons (bar, More, hidden)": "Grotuvo mygtukai (juosta, Daugiau, paslėpti)",
+"Player buttons": "Grotuvo mygtukai",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK paima mygtuką, rodyklės jį perkelia, dar kartą OK padeda.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Palaikykite mygtuką ir nutempkite, kur norite, arba bakstelėkite pasirinkimams.",
+"Bottom bar": "Apatinė juosta",
+"%s of %s, shown from left to right in this order": "%s iš %s, rodomi iš kairės į dešinę šia tvarka",
+"Behind \"More\" in the player": "Grotuve po \"Daugiau\"",
+"Not shown anywhere": "Niekur nerodomi",
+"On a phone the bar shows at most %s.": "Telefone juostoje rodoma daugiausia %s."
 }

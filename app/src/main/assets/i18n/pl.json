@@ -1794,5 +1794,22 @@
   "A new top bar": "Nowy górny pasek",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Na telewizorach i tabletach menu jest teraz na górze każdej strony, a menu boczne zniknęło. Pilotem przejdziesz do niego przyciskiem Wstecz.",
   "Small picture fixed": "Mały obraz naprawiony",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar i Szukaj znów pokazują pod górnym paskiem cały mały obraz."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar i Szukaj znów pokazują pod górnym paskiem cały mały obraz.",
+"Hold a button to move it": "Przytrzymaj przycisk, aby go przenieść",
+"Hold OK on a button to move it": "Przytrzymaj OK na przycisku, aby go przenieść",
+"The bar is full. Which one should \"%s\" replace?": "Pasek jest pełny. Który ma zastąpić \"%s\"?",
+"Move to More": "Przenieś do Więcej",
+"Add to the bar": "Dodaj do paska",
+"Move left": "Przesuń w lewo",
+"Move right": "Przesuń w prawo",
+"Edit all buttons": "Edytuj wszystkie przyciski",
+"Player buttons (bar, More, hidden)": "Przyciski odtwarzacza (pasek, Więcej, ukryte)",
+"Player buttons": "Przyciski odtwarzacza",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK podnosi przycisk, strzałki go przesuwają, ponowne OK go odkłada.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Przytrzymaj przycisk i przeciągnij go w wybrane miejsce albo dotknij, aby zobaczyć opcje.",
+"Bottom bar": "Dolny pasek",
+"%s of %s, shown from left to right in this order": "%s z %s, widoczne od lewej do prawej w tej kolejności",
+"Behind \"More\" in the player": "W odtwarzaczu pod \"Więcej\"",
+"Not shown anywhere": "Nigdzie niewidoczne",
+"On a phone the bar shows at most %s.": "Na telefonie pasek pokazuje najwyżej %s."
 }

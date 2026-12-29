@@ -1787,5 +1787,22 @@
   "A new top bar": "Нова верхня панель",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "На телевізорах і планшетах меню тепер угорі кожної сторінки, а бічного меню більше немає. З пульта натисніть «Назад», щоб перейти до нього.",
   "Small picture fixed": "Маленьке вікно виправлено",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Спорт, Радар і Пошук знову показують маленьке вікно повністю під верхньою панеллю."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Спорт, Радар і Пошук знову показують маленьке вікно повністю під верхньою панеллю.",
+"Hold a button to move it": "Утримуйте кнопку, щоб перемістити її",
+"Hold OK on a button to move it": "Утримуйте OK на кнопці, щоб перемістити її",
+"The bar is full. Which one should \"%s\" replace?": "Панель заповнена. Яку має замінити «%s»?",
+"Move to More": "Перемістити в «Більше»",
+"Add to the bar": "Додати на панель",
+"Move left": "Посунути ліворуч",
+"Move right": "Посунути праворуч",
+"Edit all buttons": "Змінити всі кнопки",
+"Player buttons (bar, More, hidden)": "Кнопки плеєра (панель, «Більше», приховані)",
+"Player buttons": "Кнопки плеєра",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK бере кнопку, стрілки переміщують, повторне OK ставить на місце.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Утримуйте кнопку й перетягніть куди треба або торкніться, щоб побачити варіанти.",
+"Bottom bar": "Нижня панель",
+"%s of %s, shown from left to right in this order": "%s з %s, ідуть зліва направо в цьому порядку",
+"Behind \"More\" in the player": "У плеєрі під «Більше»",
+"Not shown anywhere": "Ніде не показуються",
+"On a phone the bar shows at most %s.": "На телефоні на панелі не більше %s."
 }

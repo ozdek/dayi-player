@@ -1786,5 +1786,22 @@
   "A new top bar": "নতুন উপরের বার",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "টিভি ও ট্যাবলেটে মেনু এখন প্রতিটি পাতার উপরে থাকে, পাশের মেনু আর নেই। রিমোটে সেখানে যেতে পিছনে বোতাম চাপুন।",
   "Small picture fixed": "ছোট ছবি ঠিক করা হয়েছে",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "স্পোর্টস, রাডার ও সার্চে উপরের বারের নিচে পুরো ছোট ছবি আবার দেখা যায়।"
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "স্পোর্টস, রাডার ও সার্চে উপরের বারের নিচে পুরো ছোট ছবি আবার দেখা যায়।",
+"Hold a button to move it": "সরাতে একটি বোতাম ধরে রাখুন",
+"Hold OK on a button to move it": "সরাতে একটি বোতামের ওপর OK ধরে রাখুন",
+"The bar is full. Which one should \"%s\" replace?": "বার ভরে গেছে। \"%s\" কোনটির জায়গায় আসবে?",
+"Move to More": "আরও-তে সরান",
+"Add to the bar": "বারে যোগ করুন",
+"Move left": "বাঁয়ে সরান",
+"Move right": "ডানে সরান",
+"Edit all buttons": "সব বোতাম সম্পাদনা করুন",
+"Player buttons (bar, More, hidden)": "প্লেয়ার বোতাম (বার, আরও, লুকানো)",
+"Player buttons": "প্লেয়ার বোতাম",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK বোতাম তোলে, তীরচিহ্ন সরায়, আবার OK নামিয়ে রাখে।",
+"Hold a button and drag it where you want it, or tap it for the choices.": "একটি বোতাম ধরে রেখে যেখানে চান টেনে নিন, অথবা বিকল্পের জন্য ট্যাপ করুন।",
+"Bottom bar": "নিচের বার",
+"%s of %s, shown from left to right in this order": "%s / %s, বাঁ থেকে ডানে এই ক্রমে দেখায়",
+"Behind \"More\" in the player": "প্লেয়ারে \"আরও\"-এর ভেতরে",
+"Not shown anywhere": "কোথাও দেখানো হয় না",
+"On a phone the bar shows at most %s.": "ফোনে বারে সর্বোচ্চ %sটি দেখায়।"
 }

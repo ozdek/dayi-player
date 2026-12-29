@@ -1787,5 +1787,22 @@
   "A new top bar": "Thanh trên cùng mới",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Trên TV và máy tính bảng, menu giờ nằm ở đầu mọi trang và menu bên đã được bỏ. Trên điều khiển từ xa, nhấn Quay lại để tới đó.",
   "Small picture fixed": "Đã sửa khung hình nhỏ",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Thể thao, Radar và Tìm kiếm lại hiển thị trọn khung hình nhỏ bên dưới thanh trên cùng."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Thể thao, Radar và Tìm kiếm lại hiển thị trọn khung hình nhỏ bên dưới thanh trên cùng.",
+"Hold a button to move it": "Giữ một nút để di chuyển",
+"Hold OK on a button to move it": "Giữ OK trên một nút để di chuyển",
+"The bar is full. Which one should \"%s\" replace?": "Thanh đã đầy. \"%s\" nên thay nút nào?",
+"Move to More": "Chuyển vào Thêm",
+"Add to the bar": "Thêm vào thanh",
+"Move left": "Chuyển sang trái",
+"Move right": "Chuyển sang phải",
+"Edit all buttons": "Sửa tất cả các nút",
+"Player buttons (bar, More, hidden)": "Nút trình phát (thanh, Thêm, ẩn)",
+"Player buttons": "Nút trình phát",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK nhấc một nút lên, phím mũi tên di chuyển, OK lần nữa để đặt xuống.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Giữ một nút rồi kéo đến nơi bạn muốn, hoặc chạm vào để xem lựa chọn.",
+"Bottom bar": "Thanh dưới",
+"%s of %s, shown from left to right in this order": "%s / %s, hiển thị từ trái sang phải theo thứ tự này",
+"Behind \"More\" in the player": "Nằm trong \"Thêm\" của trình phát",
+"Not shown anywhere": "Không hiển thị ở đâu cả",
+"On a phone the bar shows at most %s.": "Trên điện thoại, thanh hiển thị tối đa %s."
 }

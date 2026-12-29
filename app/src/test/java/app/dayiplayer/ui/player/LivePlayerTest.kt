@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.work.Configuration
@@ -30,6 +31,7 @@ import app.dayiplayer.data.db.EpgSourceEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.ProgrammeEntity
+import app.dayiplayer.data.chosenBar
 import app.dayiplayer.player.SeekInfo
 import app.dayiplayer.ui.AppRoot
 import app.dayiplayer.ui.FormFactor
@@ -252,6 +254,128 @@ class LivePlayerTest {
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
     fun aTablet() = byTouch(FormFactor.TABLET, "tablet")
+
+    private fun focusOn(tag: String) {
+        var steps = 0
+        while (!focused(tag) && steps++ < 12) press(Key.DirectionRight)
+        assertTrue("$tag reached", focused(tag))
+    }
+
+    /** OK held down, as on a remote. */
+    private fun holdOk() {
+        rule.onRoot().performKeyInput { keyDown(Key.DirectionCenter); advanceEventTime(1_200); keyUp(Key.DirectionCenter) }
+        rule.waitForIdle()
+    }
+
+    private fun saved() = runBlocking { graph.settings.settings.first() }
+    private fun choose(label: String) { rule.onNodeWithTag("choice_$label").performClick(); rule.waitForIdle() }
+
+    @Test
+    fun aHeldCardMovesToMoreAndBackOnATv() {
+        start(FormFactor.TV)
+        openWithTheRemote()
+        focusOn("option_sound")
+        holdOk()
+        waitFor("the card's menu") { exists("button_menu") }
+        assertFalse("holding does not press", exists("sound_panel"))
+        shot("tv-hold")
+        choose("Move to More")
+        waitFor("the bar without it") { exists("options_panel") && !exists("button_menu") && !exists("option_sound") }
+        focusOn("option_more")
+        press(Key.DirectionCenter)
+        waitFor("More") { exists("more_panel") && exists("option_sound") }
+        rule.onNodeWithTag("option_sound").performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor("its menu") { exists("button_menu") }
+        shot("tv-more-hold")
+        choose("Add to the bar")
+        if (exists("button_replace")) {
+            shot("tv-replace")
+            choose("Cancel")
+        }
+        waitFor("back under More or in the bar") { !exists("button_menu") && !exists("button_replace") }
+        waitFor("back in the bar") { "option_sound" in (saved().chosenBar() ?: emptySet()) }
+    }
+
+    private fun openTheButtonsScreen() {
+        rule.runOnUiThread { runBlocking { graph.openScreen.emit(Screen.OptionCards) } }
+        waitFor("the screen") { exists("option_cards") && exists("button_option_sound") }
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun theButtonsScreenOnATv() {
+        start(FormFactor.TV)
+        openTheButtonsScreen()
+        shot("tv-buttons")
+        rule.onNodeWithTag("button_option_sound").performSemanticsAction(SemanticsActions.RequestFocus)
+        rule.waitForIdle()
+        press(Key.DirectionCenter)
+        press(Key.DirectionDown)
+        press(Key.DirectionCenter)
+        waitFor("saved under More") { "option_sound" !in (saved().chosenBar() ?: setOf("option_sound")) }
+        assertFalse("option_sound" in saved().hiddenOptionCards)
+        shot("tv-buttons-moved")
+        rule.onNodeWithTag("cards_reset").performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+        waitFor("as before") { saved().chosenBar() == null }
+    }
+
+    private fun buttonsByTouch(device: FormFactor, name: String) {
+        start(device)
+        openTheButtonsScreen()
+        shot("$name-buttons")
+        rule.onNodeWithTag("button_option_sound").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("the menu") { exists("button_menu") }
+        choose("Hide")
+        waitFor("saved as hidden") { "option_sound" in saved().hiddenOptionCards }
+    }
+
+    @Test
+    @Config(qualifiers = "w891dp-h411dp-land-xxhdpi")
+    fun theButtonsScreenOnAPhone() = buttonsByTouch(FormFactor.PHONE, "phone")
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun theButtonsScreenOnATablet() = buttonsByTouch(FormFactor.TABLET, "tablet")
+
+    /** A finger holds a button and carries it to "Hidden". */
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aDraggedButtonOnATablet() {
+        start(FormFactor.TABLET)
+        openTheButtonsScreen()
+        val from = rule.onNodeWithTag("button_option_record").fetchSemanticsNode().boundsInRoot
+        val to = rule.onNodeWithTag("buttons_section_2").fetchSemanticsNode().boundsInRoot.center - from.topLeft
+        rule.onNodeWithTag("button_option_record").performTouchInput {
+            down(center)
+            advanceEventTime(1_000)
+            moveTo(to)
+            up()
+        }
+        rule.waitForIdle()
+        waitFor("saved as hidden") { "option_record" in saved().hiddenOptionCards }
+        assertFalse("a drag is not a tap", exists("button_menu"))
+    }
+
+    private fun holdByTouch(device: FormFactor, name: String) {
+        start(device)
+        if (!exists("options_panel")) rule.onNodeWithTag("player_screen").performClick()
+        waitFor("the controls") { exists("options_panel") && exists("option_sound") }
+        rule.onNodeWithTag("option_sound").performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor("the card's menu") { exists("button_menu") }
+        rule.waitForIdle()
+        shot("$name-hold")
+        choose("Move to More")
+        waitFor("moved") { "option_sound" !in (saved().chosenBar() ?: setOf("option_sound")) }
+    }
+
+    @Test
+    @Config(qualifiers = "w891dp-h411dp-land-xxhdpi")
+    fun aHeldCardOnAPhone() = holdByTouch(FormFactor.PHONE, "phone")
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aHeldCardOnATablet() = holdByTouch(FormFactor.TABLET, "tablet")
 
     private fun items(vararg tags: String) = tags.map { OptionItem(it, it, null) {} }
     private fun Pair<List<OptionItem>, List<OptionItem>>.tags() = first.map { it.tag } to second.map { it.tag }

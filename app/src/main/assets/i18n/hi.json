@@ -1787,5 +1787,22 @@
   "A new top bar": "नया ऊपरी बार",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "टीवी और टैबलेट पर मेनू अब हर पेज के ऊपर है और साइड मेनू हटा दिया गया है। रिमोट से वहाँ पहुँचने के लिए वापस दबाएँ।",
   "Small picture fixed": "छोटी तस्वीर ठीक की गई",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "खेल, रडार और खोज में ऊपरी बार के नीचे पूरी छोटी तस्वीर फिर दिखती है।"
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "खेल, रडार और खोज में ऊपरी बार के नीचे पूरी छोटी तस्वीर फिर दिखती है।",
+"Hold a button to move it": "हिलाने के लिए किसी बटन को दबाए रखें",
+"Hold OK on a button to move it": "हिलाने के लिए किसी बटन पर OK दबाए रखें",
+"The bar is full. Which one should \"%s\" replace?": "पट्टी भर गई है। \"%s\" किसकी जगह आए?",
+"Move to More": "और में ले जाएँ",
+"Add to the bar": "पट्टी में जोड़ें",
+"Move left": "बाएँ खिसकाएँ",
+"Move right": "दाएँ खिसकाएँ",
+"Edit all buttons": "सभी बटन संपादित करें",
+"Player buttons (bar, More, hidden)": "प्लेयर बटन (पट्टी, और, छिपे)",
+"Player buttons": "प्लेयर बटन",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK बटन उठाता है, तीर उसे हिलाते हैं, फिर OK उसे रख देता है।",
+"Hold a button and drag it where you want it, or tap it for the choices.": "किसी बटन को दबाए रखकर जहाँ चाहें खींचें, या विकल्पों के लिए टैप करें।",
+"Bottom bar": "नीचे की पट्टी",
+"%s of %s, shown from left to right in this order": "%s / %s, इसी क्रम में बाएँ से दाएँ दिखते हैं",
+"Behind \"More\" in the player": "प्लेयर में \"और\" के अंदर",
+"Not shown anywhere": "कहीं नहीं दिखते",
+"On a phone the bar shows at most %s.": "फ़ोन पर पट्टी में अधिकतम %s दिखते हैं।"
 }

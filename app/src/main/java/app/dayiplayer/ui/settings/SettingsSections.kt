@@ -76,7 +76,7 @@ internal enum class Section(val category: Category, val tag: String, val english
     API_KEYS(Category.PERSONAL, "section_api_keys", "API keys", Icons.Rounded.Key, "TMDB", "OMDb", "OpenSubtitles", "Trakt", "Simkl"),
 
     GENERAL(Category.SYSTEM, "section_general", "Language and start-up", Icons.Rounded.Tune, "Language", "When Dayı Player starts"),
-    REMOTE(Category.SYSTEM, "section_remote", "Remote control", Icons.Rounded.SettingsRemote, "Remote buttons", "Option cards"),
+    REMOTE(Category.SYSTEM, "section_remote", "Remote control", Icons.Rounded.SettingsRemote, "Remote buttons", "Player buttons"),
     SEARCH(Category.SYSTEM, "section_search", "Search and history", Icons.Rounded.Search, "Recent searches", "Clear history"),
     BACKUP(Category.SYSTEM, "section_backup", "Backup", Icons.Rounded.Backup, "Back up now", "Cloud backup", "Restore a backup"),
     ABOUT(Category.SYSTEM, "section_about", "About and help", Icons.Rounded.Info, "Check for updates", "Send a report"),

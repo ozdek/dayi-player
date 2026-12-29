@@ -1794,5 +1794,22 @@
   "A new top bar": "شريط علوي جديد",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "على أجهزة التلفزيون والأجهزة اللوحية صارت القائمة أعلى كل صفحة، واختفت القائمة الجانبية. اضغط «رجوع» للوصول إليها بجهاز التحكم.",
   "Small picture fixed": "تم إصلاح الصورة الصغيرة",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "تعرض صفحات الرياضة والرادار والبحث الصورة الصغيرة كاملة من جديد تحت الشريط العلوي."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "تعرض صفحات الرياضة والرادار والبحث الصورة الصغيرة كاملة من جديد تحت الشريط العلوي.",
+"Hold a button to move it": "اضغط مطولاً على زر لنقله",
+"Hold OK on a button to move it": "اضغط مطولاً على OK فوق زر لنقله",
+"The bar is full. Which one should \"%s\" replace?": "الشريط ممتلئ. أي زر يحل \"%s\" محله؟",
+"Move to More": "نقل إلى المزيد",
+"Add to the bar": "إضافة إلى الشريط",
+"Move left": "تحريك لليسار",
+"Move right": "تحريك لليمين",
+"Edit all buttons": "تعديل كل الأزرار",
+"Player buttons (bar, More, hidden)": "أزرار المشغّل (الشريط، المزيد، المخفية)",
+"Player buttons": "أزرار المشغّل",
+"OK picks up a button, the arrows move it, OK again puts it down.": "يلتقط OK الزر، وتحركه الأسهم، ويضعه OK مرة أخرى.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "اضغط مطولاً على زر واسحبه إلى المكان الذي تريده، أو المسه لعرض الخيارات.",
+"Bottom bar": "الشريط السفلي",
+"%s of %s, shown from left to right in this order": "%s من %s، تظهر من اليسار إلى اليمين بهذا الترتيب",
+"Behind \"More\" in the player": "ضمن \"المزيد\" في المشغّل",
+"Not shown anywhere": "لا تظهر في أي مكان",
+"On a phone the bar shows at most %s.": "على الهاتف يعرض الشريط %s على الأكثر."
 }

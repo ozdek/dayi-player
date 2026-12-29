@@ -1791,5 +1791,22 @@
   "A new top bar": "全新顶部栏",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "在电视和平板上，菜单现在位于每个页面顶部，侧边菜单已移除。用遥控器按返回键即可到达。",
   "Small picture fixed": "已修复小画面",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "在顶部栏下方，体育、雷达和搜索页面重新完整显示小画面。"
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "在顶部栏下方，体育、雷达和搜索页面重新完整显示小画面。",
+"Hold a button to move it": "长按按钮即可移动",
+"Hold OK on a button to move it": "在按钮上长按 OK 即可移动",
+"The bar is full. Which one should \"%s\" replace?": "按钮栏已满。“%s”要替换哪一个？",
+"Move to More": "移到“更多”",
+"Add to the bar": "添加到按钮栏",
+"Move left": "左移",
+"Move right": "右移",
+"Edit all buttons": "编辑所有按钮",
+"Player buttons (bar, More, hidden)": "播放器按钮（按钮栏、更多、隐藏）",
+"Player buttons": "播放器按钮",
+"OK picks up a button, the arrows move it, OK again puts it down.": "按 OK 拿起按钮，方向键移动，再按 OK 放下。",
+"Hold a button and drag it where you want it, or tap it for the choices.": "长按按钮拖到想要的位置，或点按查看选项。",
+"Bottom bar": "底部按钮栏",
+"%s of %s, shown from left to right in this order": "%s / %s，按此顺序从左到右显示",
+"Behind \"More\" in the player": "在播放器的“更多”里",
+"Not shown anywhere": "任何地方都不显示",
+"On a phone the bar shows at most %s.": "手机上按钮栏最多显示 %s 个。"
 }

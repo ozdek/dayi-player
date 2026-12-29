@@ -1782,5 +1782,22 @@
   "A new top bar": "Ny topplinje",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "På TV og nettbrett ligger menyen nå øverst på alle sider, og sidemenyen er borte. Trykk Tilbake for å nå den med fjernkontrollen.",
   "Small picture fixed": "Det lille bildet er rettet",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar og Søk viser igjen hele det lille bildet under topplinjen."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar og Søk viser igjen hele det lille bildet under topplinjen.",
+"Hold a button to move it": "Hold inne en knapp for å flytte den",
+"Hold OK on a button to move it": "Hold inne OK på en knapp for å flytte den",
+"The bar is full. Which one should \"%s\" replace?": "Linjen er full. Hvilken skal \"%s\" erstatte?",
+"Move to More": "Flytt til Mer",
+"Add to the bar": "Legg til på linjen",
+"Move left": "Flytt til venstre",
+"Move right": "Flytt til høyre",
+"Edit all buttons": "Rediger alle knapper",
+"Player buttons (bar, More, hidden)": "Spillerknapper (linje, Mer, skjulte)",
+"Player buttons": "Spillerknapper",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK løfter en knapp, pilene flytter den, OK igjen setter den ned.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Hold inne en knapp og dra den dit du vil, eller trykk på den for valgene.",
+"Bottom bar": "Nederste linje",
+"%s of %s, shown from left to right in this order": "%s av %s, vises fra venstre mot høyre i denne rekkefølgen",
+"Behind \"More\" in the player": "Under \"Mer\" i spilleren",
+"Not shown anywhere": "Vises ingen steder",
+"On a phone the bar shows at most %s.": "På en telefon viser linjen høyst %s."
 }

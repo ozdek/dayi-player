@@ -1787,5 +1787,22 @@
   "A new top bar": "ახალი ზედა ზოლი",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "ტელევიზორებსა და პლანშეტებზე მენიუ ახლა ყველა გვერდის თავშია, გვერდითი მენიუ კი აღარ არის. პულტით მასთან მისასვლელად დააჭირეთ „უკან“.",
   "Small picture fixed": "პატარა გამოსახულება გასწორდა",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "სპორტი, რადარი და ძიება ზედა ზოლის ქვეშ კვლავ სრულად აჩვენებს პატარა გამოსახულებას."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "სპორტი, რადარი და ძიება ზედა ზოლის ქვეშ კვლავ სრულად აჩვენებს პატარა გამოსახულებას.",
+"Hold a button to move it": "გადასატანად ღილაკი დააჭირეთ და გეჭიროთ",
+"Hold OK on a button to move it": "გადასატანად ღილაკზე OK გეჭიროთ",
+"The bar is full. Which one should \"%s\" replace?": "ზოლი სავსეა. რომელი ჩაანაცვლოს \"%s\"-მა?",
+"Move to More": "„მეტში“ გადატანა",
+"Add to the bar": "ზოლში დამატება",
+"Move left": "მარცხნივ გადაწევა",
+"Move right": "მარჯვნივ გადაწევა",
+"Edit all buttons": "ყველა ღილაკის რედაქტირება",
+"Player buttons (bar, More, hidden)": "პლეერის ღილაკები (ზოლი, მეტი, დამალული)",
+"Player buttons": "პლეერის ღილაკები",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK იღებს ღილაკს, ისრები გადააქვს, კიდევ OK დებს.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "დააჭირეთ ღილაკს, გადაათრიეთ სადაც გსურთ, ან შეეხეთ არჩევანისთვის.",
+"Bottom bar": "ქვედა ზოლი",
+"%s of %s, shown from left to right in this order": "%s / %s, მარცხნიდან მარჯვნივ ამ რიგით ჩანს",
+"Behind \"More\" in the player": "პლეერში „მეტის“ ქვეშ",
+"Not shown anywhere": "არსად ჩანს",
+"On a phone the bar shows at most %s.": "ტელეფონზე ზოლში მაქსიმუმ %s ჩანს."
 }

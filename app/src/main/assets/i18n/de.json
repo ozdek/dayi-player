@@ -1794,5 +1794,22 @@
   "A new top bar": "Neue obere Leiste",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Auf Fernsehern und Tablets ist das Menü jetzt oben auf jeder Seite, das Seitenmenü gibt es nicht mehr. Mit der Fernbedienung erreichen Sie es über Zurück.",
   "Small picture fixed": "Kleines Bild repariert",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar und Suche zeigen unter der oberen Leiste wieder das ganze kleine Bild."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar und Suche zeigen unter der oberen Leiste wieder das ganze kleine Bild.",
+"Hold a button to move it": "Zum Verschieben eine Taste gedrückt halten",
+"Hold OK on a button to move it": "Zum Verschieben OK auf einer Taste gedrückt halten",
+"The bar is full. Which one should \"%s\" replace?": "Die Leiste ist voll. Welche Taste soll \"%s\" ersetzen?",
+"Move to More": "Nach „Mehr“ verschieben",
+"Add to the bar": "Zur Leiste hinzufügen",
+"Move left": "Nach links schieben",
+"Move right": "Nach rechts schieben",
+"Edit all buttons": "Alle Tasten bearbeiten",
+"Player buttons (bar, More, hidden)": "Player-Tasten (Leiste, Mehr, ausgeblendet)",
+"Player buttons": "Player-Tasten",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK nimmt eine Taste auf, die Pfeile bewegen sie, erneut OK legt sie ab.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Eine Taste gedrückt halten und an die gewünschte Stelle ziehen oder für die Auswahl antippen.",
+"Bottom bar": "Untere Leiste",
+"%s of %s, shown from left to right in this order": "%s von %s, von links nach rechts in dieser Reihenfolge",
+"Behind \"More\" in the player": "Im Player unter „Mehr“",
+"Not shown anywhere": "Wird nirgends angezeigt",
+"On a phone the bar shows at most %s.": "Auf einem Telefon zeigt die Leiste höchstens %s."
 }

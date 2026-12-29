@@ -1787,5 +1787,22 @@
   "A new top bar": "Нова горња трака",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "На телевизорима и таблетима мени је сада на врху сваке странице, а бочног менија више нема. Даљинским до њега долазите тастером Назад.",
   "Small picture fixed": "Mala slika popravljena",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar i Pretraga ispod gornje trake opet prikazuju celu malu sliku."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar i Pretraga ispod gornje trake opet prikazuju celu malu sliku.",
+"Hold a button to move it": "Држите дугме да бисте га преместили",
+"Hold OK on a button to move it": "Држите OK на дугмету да бисте га преместили",
+"The bar is full. Which one should \"%s\" replace?": "Трака је пуна. Које да замени \"%s\"?",
+"Move to More": "Премести у Још",
+"Add to the bar": "Додај на траку",
+"Move left": "Помери улево",
+"Move right": "Помери удесно",
+"Edit all buttons": "Уреди сву дугмад",
+"Player buttons (bar, More, hidden)": "Дугмад плејера (трака, Још, сакривена)",
+"Player buttons": "Дугмад плејера",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK подиже дугме, стрелице га померају, поново OK га спушта.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Држите дугме и превуците га где желите или га додирните за изборе.",
+"Bottom bar": "Доња трака",
+"%s of %s, shown from left to right in this order": "%s од %s, приказују се слева надесно овим редом",
+"Behind \"More\" in the player": "Под \"Још\" у плејеру",
+"Not shown anywhere": "Не приказују се нигде",
+"On a phone the bar shows at most %s.": "На телефону трака приказује највише %s."
 }

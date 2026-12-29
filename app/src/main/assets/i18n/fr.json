@@ -1789,5 +1789,22 @@
   "A new top bar": "Nouvelle barre en haut",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Sur les téléviseurs et les tablettes, le menu est désormais en haut de chaque page et le menu latéral a disparu. Avec la télécommande, appuyez sur Retour pour l’atteindre.",
   "Small picture fixed": "Petite image corrigée",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar et Recherche affichent à nouveau la petite image en entier sous la barre du haut."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sport, Radar et Recherche affichent à nouveau la petite image en entier sous la barre du haut.",
+"Hold a button to move it": "Maintenez un bouton pour le déplacer",
+"Hold OK on a button to move it": "Maintenez OK sur un bouton pour le déplacer",
+"The bar is full. Which one should \"%s\" replace?": "La barre est pleine. Lequel « %s » doit-il remplacer ?",
+"Move to More": "Déplacer vers Plus",
+"Add to the bar": "Ajouter à la barre",
+"Move left": "Déplacer à gauche",
+"Move right": "Déplacer à droite",
+"Edit all buttons": "Modifier tous les boutons",
+"Player buttons (bar, More, hidden)": "Boutons du lecteur (barre, Plus, masqués)",
+"Player buttons": "Boutons du lecteur",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK prend un bouton, les flèches le déplacent, OK à nouveau le pose.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Maintenez un bouton et faites-le glisser où vous voulez, ou touchez-le pour voir les choix.",
+"Bottom bar": "Barre du bas",
+"%s of %s, shown from left to right in this order": "%s sur %s, affichés de gauche à droite dans cet ordre",
+"Behind \"More\" in the player": "Derrière « Plus » dans le lecteur",
+"Not shown anywhere": "Affichés nulle part",
+"On a phone the bar shows at most %s.": "Sur un téléphone, la barre en affiche %s au maximum."
 }

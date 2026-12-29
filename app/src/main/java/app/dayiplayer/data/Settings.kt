@@ -1805,6 +1805,11 @@ private val SOUND_CARDS = setOf("option_audio", "option_subtitles", "option_audi
  * order was saved with any other setting, so the rest of it says nothing), followed by the default order of today.
  */
 internal fun savedCardOrder(saved: List<String>): List<String> {
+    // Cards chosen for the bar (PlayerButtons.kt): cards added in an update go behind "More".
+    if (MORE_MARK in saved) {
+        val known = saved.distinct().filter { it == MORE_MARK || it in DEFAULT_OPTION_CARDS }
+        return known + DEFAULT_OPTION_CARDS.filterNot { it in known }
+    }
     if ("option_sound" in saved) return mergeCardOrder(saved, DEFAULT_OPTION_CARDS) // new cards appear where they sit by default
     val chosen = mergeCardOrder(saved, LONG_ROW_CARDS).take(7) - LONG_ROW_CARDS.take(7).toSet()
     return (chosen.map { if (it in SOUND_CARDS) "option_sound" else it } + DEFAULT_OPTION_CARDS).distinct()

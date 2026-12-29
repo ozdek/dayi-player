@@ -36,7 +36,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_wrap_lists", "Loop lists", "Remote control", null, "Down on the last channel or TV guide row goes back to the first. The channel list and the option cards also go round the other way.", Change.Switch({ it.wrapLists }, { s, v -> s.copy(wrapLists = v) })),
     SettingInfo("setting_media_buttons", "Media buttons change channel", "Remote control", null, "Next and Previous on headphones, Bluetooth remotes and car steering wheels switch channels, and Play/Pause pauses.", Change.Switch({ it.mediaButtons }, { s, v -> s.copy(mediaButtons = v) })),
     SettingInfo("setting_left_archive", "Left goes back to aired programmes", "Remote control", null, "Channels with an archive, in the TV guide and the channel list: Left goes to the programmes you can watch again. Hold Left for the groups.", Change.Switch({ it.leftToArchive }, { s, v -> s.copy(leftToArchive = v) })),
-    SettingInfo("setting_option_cards", "Option cards (show, hide, order)", "Remote control", null, null),
+    SettingInfo("setting_option_cards", "Player buttons (bar, More, hidden)", "Remote control", null, null),
     SettingInfo("setting_remote_buttons", "Remote buttons", "Remote control", null, null),
     SettingInfo("setting_recording_allowed", "Allow recording", "Recording and downloads", null, "Off: Record disappears from the player options and the TV guide, so nobody fills the storage by mistake. Recordings already made or booked stay.", Change.Switch({ it.recordingAllowed }, { s, v -> s.copy(recordingAllowed = v) })),
     SettingInfo("setting_recording_folder", "Save recordings to", "Recording and downloads", null, null),

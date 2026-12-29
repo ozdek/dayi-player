@@ -1873,5 +1873,22 @@
   "A new top bar": "Yeni üst çubuk",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Televizyon ve tabletlerde menü artık her sayfanın üstünde, yan menü kalktı. Kumandayla ona gitmek için Geri tuşuna basın.",
   "Small picture fixed": "Küçük önizleme düzeltildi",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "Spor, Radar ve Arama'da küçük önizleme üst barın altında yine tam görünüyor."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Spor, Radar ve Arama'da küçük önizleme üst barın altında yine tam görünüyor.",
+"Hold a button to move it": "Taşımak için düğmeyi basılı tut",
+"Hold OK on a button to move it": "Taşımak için düğmenin üstünde OK'e basılı tut",
+"The bar is full. Which one should \"%s\" replace?": "Alt satır dolu. \"%s\" hangisinin yerine gelsin?",
+"Move to More": "Daha fazla'ya taşı",
+"Add to the bar": "Alt satıra ekle",
+"Move left": "Sola kaydır",
+"Move right": "Sağa kaydır",
+"Edit all buttons": "Bütün düğmeleri düzenle",
+"Player buttons (bar, More, hidden)": "Oynatıcı düğmeleri (alt satır, Daha fazla, gizli)",
+"Player buttons": "Oynatıcı düğmeleri",
+"OK picks up a button, the arrows move it, OK again puts it down.": "OK düğmeyi alır, oklar taşır, tekrar OK bırakır.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Bir düğmeyi basılı tutup istediğin yere sürükle ya da seçenekler için dokun.",
+"Bottom bar": "Alt satır",
+"%s of %s, shown from left to right in this order": "%s / %s, soldan sağa bu sırayla görünür",
+"Behind \"More\" in the player": "Oynatıcıda \"Daha fazla\" içinde durur",
+"Not shown anywhere": "Hiçbir yerde görünmez",
+"On a phone the bar shows at most %s.": "Telefonda alt satırda en çok %s düğme görünür."
 }

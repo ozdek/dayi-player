@@ -1787,5 +1787,22 @@
   "A new top bar": "Új felső sáv",
   "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Tévén és táblagépen a menü mostantól minden oldal tetején van, az oldalsó menü pedig megszűnt. A távirányítóval a Vissza gombbal érheti el.",
   "Small picture fixed": "A kis kép kijavítva",
-  "Sports, Radar and Search show the whole small picture again below the top bar.": "A Sport, a Radar és a Keresés a felső sáv alatt ismét a teljes kis képet mutatja."
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "A Sport, a Radar és a Keresés a felső sáv alatt ismét a teljes kis képet mutatja.",
+"Hold a button to move it": "Tartsd lenyomva a gombot az áthelyezéshez",
+"Hold OK on a button to move it": "Tartsd lenyomva az OK-t egy gombon az áthelyezéshez",
+"The bar is full. Which one should \"%s\" replace?": "A sáv megtelt. Melyiket váltsa le a(z) \"%s\"?",
+"Move to More": "Áthelyezés a Továbbiak közé",
+"Add to the bar": "Hozzáadás a sávhoz",
+"Move left": "Mozgatás balra",
+"Move right": "Mozgatás jobbra",
+"Edit all buttons": "Összes gomb szerkesztése",
+"Player buttons (bar, More, hidden)": "Lejátszó gombjai (sáv, Továbbiak, rejtett)",
+"Player buttons": "Lejátszó gombjai",
+"OK picks up a button, the arrows move it, OK again puts it down.": "Az OK felveszi a gombot, a nyilak mozgatják, az újabb OK leteszi.",
+"Hold a button and drag it where you want it, or tap it for the choices.": "Tartsd lenyomva a gombot és húzd, ahova szeretnéd, vagy koppints rá a lehetőségekért.",
+"Bottom bar": "Alsó sáv",
+"%s of %s, shown from left to right in this order": "%s / %s, balról jobbra ebben a sorrendben látszanak",
+"Behind \"More\" in the player": "A lejátszóban a \"Továbbiak\" alatt",
+"Not shown anywhere": "Sehol sem látszanak",
+"On a phone the bar shows at most %s.": "Telefonon a sávban legfeljebb %s látszik."
 }
