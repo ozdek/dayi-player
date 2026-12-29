@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalView
@@ -120,7 +121,8 @@ private object BackdropPicture {
 
 /**
  * A page's background: the theme's colour or its backdrop. The backdrop is placed by the screen, not by the element, so
- * pages, bars and menus side by side show one picture. [hole] is left open for the video behind the page.
+ * pages, bars and menus side by side show one picture. [hole] is left open for the video behind the page; it is given
+ * in screen coordinates (`boundsInRoot()`), wherever the page sits.
  */
 fun Modifier.pageBackground(hole: (() -> Rect?)? = null, holeRadius: Dp = 0.dp): Modifier = composed {
     val palette = ThemeState.palette
@@ -128,12 +130,18 @@ fun Modifier.pageBackground(hole: (() -> Rect?)? = null, holeRadius: Dp = 0.dp):
     if (backdrop == null && hole == null) return@composed background(palette.background)
     val view = LocalView.current
     var at by remember { mutableStateOf(Offset.Zero) }
-    (if (backdrop == null) this else onPlaced { at = it.positionInRoot() }).drawBehind {
+    // Every move counts for the hole: the top bar comes and goes over the page without the page being placed again.
+    val placed = when {
+        hole != null -> onGloballyPositioned { at = it.positionInRoot() }
+        backdrop != null -> onPlaced { at = it.positionInRoot() }
+        else -> this
+    }
+    placed.drawBehind {
         fun fill() {
             if (backdrop == null) return drawRect(palette.background)
             clipRect { drawPicture(backdrop, view, at, frosted = false) }
         }
-        val open = hole?.invoke()
+        val open = hole?.invoke()?.translate(-at)
         if (open == null) fill() else {
             val r = holeRadius.toPx()
             clipPath(Path().apply { addRoundRect(RoundRect(open, CornerRadius(r, r))) }, ClipOp.Difference) { fill() }
