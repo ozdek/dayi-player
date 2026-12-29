@@ -8,6 +8,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - **A Genres button on Films and Series,** beside Groups and opening the same way: drama, comedy and the rest with how many titles each has. It takes the place of the row of genre chips. TV, phones and tablets. If your provider gives a film's genre only film by film, the list offers to collect them.
 - **One search for everything.** Films and Series no longer have a search box of their own: use Search, which also finds films and series. On phones a magnifier sits beside the Groups and Genres buttons.
+- On TV and tablets, the icons in the top bar now sit exactly in the middle of the bar, with the name below, and the selection box goes around both.
+- On TV and tablets, the top bar now follows the theme like the round buttons beside it, for example as glass in Liquid glass.
 - **More radio stations fit on the screen.** The station list has thinner rows, and the sources, the country and the search sit on one line. On phones the player is now a small card above the list; its full screen button opens the pictures, with Stop and the visualiser choices. TV and tablets keep the list beside the player.
 - On phones, only the home page keeps the round Search, Settings, account and assistant buttons at the top. Other pages have no top row, and Live TV shows its name instead (with the home page turned off, the buttons sit beside it). The bottom bar is now see-through like those buttons.
 
