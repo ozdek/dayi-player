@@ -207,7 +207,7 @@ fun VodPlayerScreen(item: VodPlay) {
         val info = engine.seekInfo() ?: return
         graph.appScope.launch { graph.library.saveProgress(item, info.positionMs, info.durationMs) }
     }
-    // Trakt and Simkl, once an account is connected: start, pause and stop with how far it got (films and episodes only).
+    // Simkl, once an account is connected: start, pause and stop with how far it got (films and episodes only).
     val tracked by produceState<Media?>(null, item) {
         value = null
         if (graph.trackers.connected.first().isNotEmpty()) value = runCatching { mediaOf(item, graph.db, graph.library, graph.meta) }

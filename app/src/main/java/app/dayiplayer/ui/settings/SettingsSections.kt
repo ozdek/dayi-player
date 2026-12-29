@@ -78,7 +78,7 @@ internal enum class Section(val category: Category, val tag: String, val english
     PROFILES(Category.PERSONAL, "section_profiles", "Profiles", Icons.Rounded.People, "Add profile", "Kids"),
     PARENTAL(Category.PERSONAL, "section_parental", "Parental control", Icons.Rounded.Lock, "PIN", "Lock Settings too"),
     SYNC(Category.PERSONAL, "section_sync", "Sync and backup", Icons.Rounded.Sync, "Sync now", "Back up now", "Restore a backup"),
-    API_KEYS(Category.PERSONAL, "section_api_keys", "Connected services", Icons.Rounded.Key, "TMDB", "OMDb", "OpenSubtitles", "Trakt", "Simkl"),
+    API_KEYS(Category.PERSONAL, "section_api_keys", "Connected services", Icons.Rounded.Key, "TMDB", "OMDb", "OpenSubtitles", "Simkl"),
     AI(Category.PERSONAL, "section_ai", "AI assistant", Icons.Rounded.AutoAwesome, "AI service", "Model"),
     ABOUT(Category.PERSONAL, "section_about", "About and help", Icons.Rounded.Info, "Check for updates", "Send a report");
 
