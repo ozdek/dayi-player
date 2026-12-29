@@ -15,6 +15,9 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -31,6 +34,8 @@ import app.dayiplayer.AppGraph
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.data.db.SeriesEntity
+import app.dayiplayer.data.db.WatchProgressEntity
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
@@ -66,12 +71,13 @@ class HeroPagingTest {
     @After
     fun tearDown() { LibraryTab.pick(false) }
 
-    private fun show(device: FormFactor) {
+    private fun show(device: FormFactor, more: suspend (Long) -> Unit = {}) {
         WorkManagerTestInitHelper.initializeTestWorkManager(RuntimeEnvironment.getApplication(), Configuration.Builder().build())
         val nav = Navigator(Screen.Library)
         runBlocking(Dispatchers.IO) {
             val pid = graph.db.playlists().insert(PlaylistEntity(name = "Example", type = PlaylistType.XTREAM, xtreamServer = "http://example.invalid", xtreamUser = "u", xtreamPass = "p", lastSyncAt = System.currentTimeMillis()))
             graph.db.vod().upsertMoviesBlocking(List(3) { i -> MovieEntity(pid, i.toLong(), "Film $i", "Action", null, null, "mp4", 100_000L - i, i, 1) })
+            more(pid)
             // Without animations the banner does not turn by itself: its 8 s could pass between two presses on a slow machine.
             graph.settings.update { it.copy(activePlaylistId = pid, animations = false) }
         }
@@ -93,6 +99,29 @@ class HeroPagingTest {
     private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().firstOrNull()?.config?.getOrNull(SemanticsProperties.Focused) == true
     private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000, what)
     private fun press(key: Key) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
+
+    private fun heroNames(title: String) = rule.onAllNodes(hasText(title) and hasAnyAncestor(hasTestTag("library_hero"))).fetchSemanticsNodes().isNotEmpty()
+
+    /** The banner follows a Continue watching card as it does a poster: a film's, and a series' for its episode. */
+    @Test
+    fun theBannerFollowsContinueWatching() {
+        show(FormFactor.TV) { pid ->
+            // Far down the recent titles: the banner never turns to these by itself.
+            graph.db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, 50, "Old film", "Action", null, null, "mp4", 1L, 50, 1)))
+            graph.db.vod().upsertMoviesBlocking(List(8) { i -> MovieEntity(pid, 10L + i, "New $i", "Action", null, null, "mp4", 90_000L - i, 10 + i, 1) })
+            graph.db.vod().upsertSeriesBlocking(listOf(SeriesEntity(pid, 7, "Old show", "Drama", null, null, null, null, null, 0, 1)))
+            graph.db.vod().saveProgress(WatchProgressEntity(pid, "movie:50", "Old film", null, 1_000, 5_000, System.currentTimeMillis()))
+            graph.db.vod().saveProgress(WatchProgressEntity(pid, "episode:9", "Old show · S1 E1", null, 1_000, 5_000, System.currentTimeMillis(), 7))
+        }
+        waitFor { exists("library_resume_0") && exists("hero_play") }
+        assertTrue(!heroNames("Old film"))
+        rule.onNodeWithTag("library_resume_0").performSemanticsAction(SemanticsActions.RequestFocus)
+        waitFor { heroNames("Old film") }
+        LibraryTab.pick(true)
+        waitFor { heroNames("Old show").not() && exists("library_resume_0") }
+        rule.onNodeWithTag("library_resume_0").performSemanticsAction(SemanticsActions.RequestFocus)
+        waitFor { heroNames("Old show") }
+    }
 
     @Test
     fun aRemoteTurnsTheBanner() {

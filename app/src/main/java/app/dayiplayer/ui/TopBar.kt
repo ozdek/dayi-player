@@ -1,5 +1,6 @@
 package app.dayiplayer.ui
 
+import androidx.compose.ui.layout.layout
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.focusGroup
@@ -112,6 +113,17 @@ object TopBarState {
     internal fun takePending(): FocusRequester? = pending.also { pending = null }
 }
 
+/** The pages whose picture reaches up behind the header, which then has no background of its own. */
+private fun hasArtBehind(screen: Screen) =
+    screen == Screen.Home || screen == Screen.Library || screen is Screen.MovieDetails || screen is Screen.SeriesDetails
+
+/** For such a page's picture: it starts [over] pixels higher, behind the header, and keeps its foot where it was. */
+internal fun Modifier.behindTopBar(over: Int) = layout { measurable, constraints ->
+    val height = constraints.maxHeight + over
+    val picture = measurable.measure(constraints.copy(minHeight = height, maxHeight = height))
+    layout(picture.width, constraints.maxHeight) { picture.place(0, -over) }
+}
+
 /** The pages the bar leads to: Back on them goes to the bar, then to the home page, then out. */
 private fun isSection(screen: Screen) = when (screen) {
     Screen.Home, Screen.Guide, Screen.Library, Screen.Search, Screen.Sports, Screen.Radar, Screen.Radio,
@@ -185,8 +197,8 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                 val side = Tokens.SafeMargin
                 Box(
                     Modifier.fillMaxWidth().zIndex(1f).onSizeChanged { TopBarState.height = it.height }
-                        // On the home page the banner's picture is behind it.
-                        .then(if (current == Screen.Home) Modifier else Modifier.pageBackground())
+                        // Some pages have their picture behind it.
+                        .then(if (hasArtBehind(current)) Modifier else Modifier.pageBackground())
                         // Not holding just for having the focus: a list that drops its focused row leaves the focus
                         // here by itself, and the screen has to be able to take it back.
                         .onFocusChanged { TopBarState.focused = it.hasFocus }

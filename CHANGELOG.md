@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- On Movies and Series, the large picture at the top now also follows the title highlighted in Continue watching (TV and tablets).
+- On Movies, Series and the film and series pages, the picture now reaches up behind the top menu, as on the home page (TV and tablets).
+
 ### Changed
 - **More radio stations fit on the screen.** The station list has thinner rows, and the sources, the country and the search sit on one line. On phones the player is now a small card above the list; its full screen button opens the pictures, with Stop and the visualiser choices. TV and tablets keep the list beside the player.
 - On phones, only the home page keeps the round Search, Settings, account and assistant buttons at the top. Other pages have no top row, and Live TV shows its name instead (with the home page turned off, the buttons sit beside it). The bottom bar is now see-through like those buttons.
