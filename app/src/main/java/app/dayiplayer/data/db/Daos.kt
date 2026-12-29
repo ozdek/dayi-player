@@ -264,8 +264,10 @@ interface ChannelDao {
     @Query("SELECT c.* FROM channel c WHERE c.playlistId = :playlistId AND c.number = :number AND c.hidden = 0 AND ${ChannelQuery.KIDS_OK} ORDER BY c.sortIndex LIMIT 1")
     suspend fun byNumber(playlistId: Long, number: Int): ChannelEntity?
 
+    // CROSS JOIN keeps the search index first: read in playlist order instead, every channel was asked of the index
+    // one by one, and a name few channels have took seconds on a big list.
     @Query(
-        """SELECT c.* FROM channel c JOIN channel_fts ON c.id = channel_fts.rowid
+        """SELECT c.* FROM channel_fts CROSS JOIN channel c ON c.id = channel_fts.rowid
            WHERE channel_fts MATCH :ftsQuery AND c.playlistId = :playlistId AND ${ChannelQuery.VISIBLE}
            ORDER BY c.sortIndex LIMIT :limit""",
     )
@@ -281,7 +283,7 @@ interface ChannelDao {
 
     /** [search] with the shortest names first, so a network's own channels ("FOX 5") aren't cut off by its many others in a big list. */
     @Query(
-        """SELECT c.* FROM channel c JOIN channel_fts ON c.id = channel_fts.rowid
+        """SELECT c.* FROM channel_fts CROSS JOIN channel c ON c.id = channel_fts.rowid
            WHERE channel_fts MATCH :ftsQuery AND c.playlistId = :playlistId AND ${ChannelQuery.VISIBLE}
            ORDER BY length(c.name), c.sortIndex LIMIT :limit""",
     )

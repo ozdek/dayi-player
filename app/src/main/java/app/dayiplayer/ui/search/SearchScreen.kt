@@ -85,6 +85,8 @@ import app.dayiplayer.ui.theme.pageBackground
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.heightIn
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
@@ -231,7 +233,7 @@ fun SearchScreen(radar: Boolean = false) {
     val assistant = !kids && searchSettings.aiService != app.dayiplayer.data.ai.AiService.OFF && searchSettings.menu.assistant
     LaunchedEffect(text, searchSettings.searchFavoritesFirst, searchSettings.searchLibrary, searchSettings.searchDetails, kids) {
         searching = text.isNotBlank()
-        delay(300) // debounce typing
+        delay(150) // debounce typing: the channels come after a short pause
         val pid = graph.settings.settings.first().activePlaylistId ?: run { searching = false; return@LaunchedEffect }
         userAgent = graph.playlists.get(pid)?.userAgent
         val enabled = graph.playlists.playlists.first().filter { it.enabled }
@@ -243,14 +245,28 @@ fun SearchScreen(radar: Boolean = false) {
         result = if (text.isBlank()) SearchResult(emptyList(), emptyList()) else
             SearchResult((listOf(pid) + others).flatMap { graph.channels.searchChannels(it, text, searchSettings.searchFavoritesFirst) }, emptyList())
         val q = text.trim()
-        titles = if (q.length < 2 || !searchSettings.searchLibrary || kids) emptyList() else (listOf(pid) + others).flatMap { id ->
-            // Another playlist's titles say whose they are.
-            val from = playlistsById[id]?.name?.takeIf { id != pid }?.let { "  ·  $it" }.orEmpty()
-            graph.db.vod().findMovies(id, SearchText.glob(q)).map { Triple(it.name, t("Movies") + from, Screen.MovieDetails(id, it.streamId) as Screen) } +
-                (if (searchSettings.searchDetails && q.length >= 3) graph.db.vod().findSeriesInDetails(id, SearchText.glob(q)) else graph.db.vod().findSeries(id, SearchText.glob(q)))
-                    .map { Triple(it.name, t("Series") + from, Screen.SeriesDetails(id, it.seriesId)) }
+        delay(150) // the films, series and guide read far more, so they wait for a longer one
+        // The films and series and the guide side by side: neither waits for the other.
+        coroutineScope {
+            launch {
+                titles = if (q.length < 2 || !searchSettings.searchLibrary || kids) emptyList() else (listOf(pid) + others).flatMap { id ->
+                    // Another playlist's titles say whose they are.
+                    val from = playlistsById[id]?.name?.takeIf { id != pid }?.let { "  ·  $it" }.orEmpty()
+                    val glob = SearchText.glob(q)
+                    coroutineScope {
+                        val films = async { graph.db.vod().findMovies(id, glob) }
+                        val series = async {
+                            val named = graph.db.vod().findSeries(id, glob)
+                            // A full list by name is the answer already (name matches come first), so plot and cast are not read.
+                            if (searchSettings.searchDetails && q.length >= 3 && named.size < 20) graph.db.vod().findSeriesInDetails(id, glob) else named
+                        }
+                        films.await().map { Triple(it.name, t("Movies") + from, Screen.MovieDetails(id, it.streamId) as Screen) } +
+                            series.await().map { Triple(it.name, t("Series") + from, Screen.SeriesDetails(id, it.seriesId)) }
+                    }
+                }
+            }
+            if (text.isNotBlank()) result = graph.channels.search(pid, text, searchSettings.searchFavoritesFirst, result.channels, others, details = searchSettings.searchDetails)
         }
-        if (text.isNotBlank()) result = graph.channels.search(pid, text, searchSettings.searchFavoritesFirst, result.channels, others, details = searchSettings.searchDetails)
             // D#176: an actor's or director's films and series in the library (TMDB, whenever its key is in), after the rest.
             if (searchSettings.searchLibrary && q.length >= 3 && !kids) {
                 graph.meta.searchPerson(q)?.takeIf { app.dayiplayer.core.meta.TitleCleaner.namesPerson(q, it.name) }?.let { person ->
