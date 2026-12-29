@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "લાઇવ ટીવીમાંથી બેક કરવાથી હોમ પેજ ખૂલે છે. ફોન પર હોમ પેજ પર બેક કરવાથી ઍપ બંધ થાય છે.",
   "XGIMI projectors": "XGIMI પ્રોજેક્ટર",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "ચેનલ બદલતી વખતે રિસ્ટાર્ટ રોકવાનો એક વણચકાસાયેલો પ્રયાસ. લૉગ હવે અચાનક રિસ્ટાર્ટની નોંધ કરે છે.",
-"Country": "દેશ"
+"Country": "દેશ",
+  "Genres button": "શૈલી બટન",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "ફિલ્મો અને સિરીઝમાં હવે શૈલી બટન છે. તેમના અલગ શોધ બૉક્સ હટાવ્યા છે: શોધનો ઉપયોગ કરો.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "મોટું ચિત્ર હવે ઉપરના મેનૂ પાછળ સુધી જાય છે અને જોવાનું ચાલુ રાખો મુજબ બદલાય છે.",
+  "Top bar": "ઉપરનો બાર",
+  "The icons are now centred, and the bar follows your theme.": "આઇકન હવે વચ્ચે છે, અને બાર તમારી થીમ મુજબ રહે છે.",
+  "More stations now fit on the screen.": "હવે સ્ક્રીન પર વધુ સ્ટેશન સમાય છે.",
+  "Phones": "ફોન",
+  "The round buttons at the top now show only on the home page.": "ઉપરના ગોળ બટન હવે ફક્ત હોમ પેજ પર દેખાય છે."
 }

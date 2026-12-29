@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "ಲೈವ್ ಟಿವಿಯಿಂದ ಹಿಂದೆ ಒತ್ತಿದರೆ ಮುಖಪುಟ ತೆರೆಯುತ್ತದೆ. ಫೋನ್‌ಗಳಲ್ಲಿ ಮುಖಪುಟದಲ್ಲಿ ಹಿಂದೆ ಒತ್ತಿದರೆ ಅಪ್ಲಿಕೇಶನ್ ಮುಚ್ಚುತ್ತದೆ.",
   "XGIMI projectors": "XGIMI ಪ್ರೊಜೆಕ್ಟರ್‌ಗಳು",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "ಚಾನಲ್ ಬದಲಾಯಿಸುವಾಗ ಮರುಪ್ರಾರಂಭ ತಡೆಯಲು ಪರೀಕ್ಷಿಸದ ಒಂದು ಪ್ರಯತ್ನ. ಲಾಗ್ ಈಗ ಹಠಾತ್ ಮರುಪ್ರಾರಂಭವನ್ನು ದಾಖಲಿಸುತ್ತದೆ.",
-"Country": "ದೇಶ"
+"Country": "ದೇಶ",
+  "Genres button": "ಪ್ರಕಾರಗಳ ಬಟನ್",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳಲ್ಲಿ ಪ್ರಕಾರಗಳ ಬಟನ್ ಇದೆ. ಅವುಗಳ ಪ್ರತ್ಯೇಕ ಹುಡುಕಾಟ ಪೆಟ್ಟಿಗೆಗಳನ್ನು ತೆಗೆಯಲಾಗಿದೆ: ಹುಡುಕಾಟ ಬಳಸಿ.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "ದೊಡ್ಡ ಚಿತ್ರ ಈಗ ಮೇಲಿನ ಮೆನುವಿನ ಹಿಂದಿನವರೆಗೆ ತಲುಪುತ್ತದೆ ಮತ್ತು ವೀಕ್ಷಣೆ ಮುಂದುವರಿಸಿ ಅನ್ನು ಅನುಸರಿಸುತ್ತದೆ.",
+  "Top bar": "ಮೇಲಿನ ಪಟ್ಟಿ",
+  "The icons are now centred, and the bar follows your theme.": "ಐಕಾನ್‌ಗಳು ಈಗ ಮಧ್ಯದಲ್ಲಿವೆ, ಪಟ್ಟಿ ನಿಮ್ಮ ಥೀಮ್ ಅನುಸರಿಸುತ್ತದೆ.",
+  "More stations now fit on the screen.": "ಈಗ ಪರದೆಯಲ್ಲಿ ಹೆಚ್ಚು ಸ್ಟೇಷನ್‌ಗಳು ಹಿಡಿಸುತ್ತವೆ.",
+  "Phones": "ಫೋನ್‌ಗಳು",
+  "The round buttons at the top now show only on the home page.": "ಮೇಲಿನ ದುಂಡು ಬಟನ್‌ಗಳು ಈಗ ಮುಖಪುಟದಲ್ಲಿ ಮಾತ್ರ ಕಾಣಿಸುತ್ತವೆ."
 }

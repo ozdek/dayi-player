@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.86.7 — 2026-12-30
+
+Everything since 0.9.86.6.
+
 ### Fixed
 - On Movies and Series, the large picture at the top now also follows the title highlighted in Continue watching (TV and tablets).
 - On Movies, Series and the film and series pages, the picture now reaches up behind the top menu, as on the home page (TV and tablets).

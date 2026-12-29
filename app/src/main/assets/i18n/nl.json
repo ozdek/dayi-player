@@ -1944,5 +1944,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Terug vanuit live-tv opent de startpagina. Op telefoons sluit Terug op de startpagina de app.",
   "XGIMI projectors": "XGIMI-projectoren",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Een niet-geteste poging tegen herstarts bij het wisselen van zender. Het logboek noteert nu een plotselinge herstart.",
-"Country": "Land"
+"Country": "Land",
+  "Genres button": "Knop Genres",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Films en Series hebben een knop Genres. Hun eigen zoekvakken zijn weg: gebruik Zoeken.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "De grote afbeelding loopt nu door achter het bovenmenu en volgt Verder kijken.",
+  "Top bar": "Bovenbalk",
+  "The icons are now centred, and the bar follows your theme.": "De pictogrammen staan nu in het midden en de balk volgt je thema.",
+  "More stations now fit on the screen.": "Er passen nu meer zenders op het scherm.",
+  "Phones": "Telefoons",
+  "The round buttons at the top now show only on the home page.": "De ronde knoppen bovenaan staan nu alleen op de startpagina."
 }

@@ -1944,5 +1944,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "პირდაპირი ეთერიდან „უკან“ მთავარ გვერდს ხსნის. ტელეფონებზე მთავარ გვერდზე „უკან“ აპს ხურავს.",
   "XGIMI projectors": "XGIMI პროექტორები",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "არხის შეცვლისას გადატვირთვების წინააღმდეგ შეუმოწმებელი ცდა. ჟურნალში ახლა აღინიშნება მოულოდნელი გადატვირთვა.",
-"Country": "ქვეყანა"
+"Country": "ქვეყანა",
+  "Genres button": "ჟანრების ღილაკი",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "ფილმებსა და სერიალებს ჟანრების ღილაკი აქვს. მათი ცალკე საძიებო ველები აღარ არის: გამოიყენეთ ძებნა.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "დიდი სურათი ახლა ზედა მენიუს უკანაც გრძელდება და მიჰყვება ყურების გაგრძელებას.",
+  "Top bar": "ზედა ზოლი",
+  "The icons are now centred, and the bar follows your theme.": "ხატულები ახლა ცენტრშია, ზოლი კი თქვენს თემას მიჰყვება.",
+  "More stations now fit on the screen.": "ახლა ეკრანზე მეტი სადგური ეტევა.",
+  "Phones": "ტელეფონები",
+  "The round buttons at the top now show only on the home page.": "ზედა მრგვალი ღილაკები ახლა მხოლოდ მთავარ გვერდზე ჩანს."
 }

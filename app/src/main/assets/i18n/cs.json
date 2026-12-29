@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Zpět z živého vysílání otevře domovskou stránku. V telefonech Zpět na domovské stránce zavře aplikaci.",
   "XGIMI projectors": "Projektory XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Nevyzkoušený pokus proti restartům při přepínání kanálů. Protokol nyní zaznamená náhlý restart.",
-"Country": "Země"
+"Country": "Země",
+  "Genres button": "Tlačítko Žánry",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmy a seriály mají tlačítko Žánry. Jejich vlastní vyhledávací pole zmizela: použijte Hledat.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Velký obrázek teď sahá za horní nabídku a sleduje řadu Pokračovat ve sledování.",
+  "Top bar": "Horní lišta",
+  "The icons are now centred, and the bar follows your theme.": "Ikony jsou teď uprostřed a lišta se řídí vaším motivem.",
+  "More stations now fit on the screen.": "Na obrazovku se teď vejde více stanic.",
+  "Phones": "Telefony",
+  "The round buttons at the top now show only on the home page.": "Kulatá tlačítka nahoře se teď zobrazují jen na domovské stránce."
 }

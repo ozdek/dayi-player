@@ -1942,5 +1942,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Atpakaļ no tiešraides TV atver sākumlapu. Tālruņos Atpakaļ sākumlapā aizver lietotni.",
   "XGIMI projectors": "XGIMI projektori",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Nepārbaudīts mēģinājums novērst restartēšanos, mainot kanālus. Žurnālā tagad tiek atzīmēta pēkšņa restartēšanās.",
-"Country": "Valsts"
+"Country": "Valsts",
+  "Genres button": "Poga “Žanri”",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmās un seriālos ir poga “Žanri”. To atsevišķo meklēšanas lauku vairs nav: izmantojiet meklēšanu.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Lielais attēls tagad sniedzas aiz augšējās izvēlnes un seko rindai “Turpināt skatīties”.",
+  "Top bar": "Augšējā josla",
+  "The icons are now centred, and the bar follows your theme.": "Ikonas tagad ir centrētas, un josla atbilst jūsu motīvam.",
+  "More stations now fit on the screen.": "Tagad ekrānā ietilpst vairāk staciju.",
+  "Phones": "Tālruņi",
+  "The round buttons at the top now show only on the home page.": "Apaļās pogas augšpusē tagad redzamas tikai sākumlapā."
 }

@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "„Atgal“ iš tiesioginės televizijos atveria pradžios puslapį. Telefonuose „Atgal“ pradžios puslapyje uždaro programą.",
   "XGIMI projectors": "XGIMI projektoriai",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Neišbandytas mėginimas išvengti paleidimų iš naujo keičiant kanalus. Žurnale dabar pažymimas staigus paleidimas iš naujo.",
-"Country": "Šalis"
+"Country": "Šalis",
+  "Genres button": "Mygtukas „Žanrai“",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmuose ir serialuose yra mygtukas „Žanrai“. Atskirų paieškos laukelių nebėra: naudokite paiešką.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Didelis paveikslas dabar siekia už viršutinio meniu ir seka eilutę „Žiūrėti toliau“.",
+  "Top bar": "Viršutinė juosta",
+  "The icons are now centred, and the bar follows your theme.": "Piktogramos dabar centruotos, o juosta atitinka jūsų temą.",
+  "More stations now fit on the screen.": "Dabar ekrane telpa daugiau stočių.",
+  "Phones": "Telefonai",
+  "The round buttons at the top now show only on the home page.": "Apvalūs mygtukai viršuje dabar rodomi tik pradžios puslapyje."
 }

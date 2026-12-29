@@ -2031,5 +2031,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Canlı yayından Geri ana sayfayı açar. Telefonlarda ana sayfada Geri uygulamadan çıkar.",
   "XGIMI projectors": "XGIMI projektörler",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Kanal değiştirirken yeniden başlamaya karşı denenmemiş bir önlem. Ani yeniden başlama artık kayda yazılıyor.",
-"Country": "Ülke"
+"Country": "Ülke",
+  "Genres button": "Türler düğmesi",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmler ve Diziler'de Türler düğmesi var. Kendi arama kutuları kaldırıldı: Arama'yı kullanın.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Büyük görsel artık üst menünün arkasına uzanıyor ve İzlemeye devam et satırını izliyor.",
+  "Top bar": "Üst çubuk",
+  "The icons are now centred, and the bar follows your theme.": "Simgeler artık tam ortada ve çubuk temanıza uyuyor.",
+  "More stations now fit on the screen.": "Artık ekrana daha çok istasyon sığıyor.",
+  "Phones": "Telefonlar",
+  "The round buttons at the top now show only on the home page.": "Üstteki yuvarlak düğmeler artık yalnızca ana sayfada görünüyor."
 }

@@ -1944,5 +1944,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Späť zo živého vysielania otvorí domovskú stránku. V telefónoch Späť na domovskej stránke zavrie aplikáciu.",
   "XGIMI projectors": "Projektory XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Nevyskúšaný pokus proti reštartom pri prepínaní kanálov. Denník teraz zaznamená náhly reštart.",
-"Country": "Krajina"
+"Country": "Krajina",
+  "Genres button": "Tlačidlo Žánre",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmy a seriály majú tlačidlo Žánre. Ich vlastné vyhľadávacie polia zmizli: použite Hľadať.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Veľký obrázok teraz siaha za hornú ponuku a sleduje rad Pokračovať v pozeraní.",
+  "Top bar": "Horná lišta",
+  "The icons are now centred, and the bar follows your theme.": "Ikony sú teraz v strede a lišta sa riadi vaším motívom.",
+  "More stations now fit on the screen.": "Na obrazovku sa teraz zmestí viac staníc.",
+  "Phones": "Telefóny",
+  "The round buttons at the top now show only on the home page.": "Okrúhle tlačidlá hore sa teraz zobrazujú len na domovskej stránke."
 }

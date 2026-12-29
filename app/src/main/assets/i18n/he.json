@@ -1944,5 +1944,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "חזרה מהשידור החי פותחת את דף הבית. בטלפונים, חזרה בדף הבית יוצאת מהאפליקציה.",
   "XGIMI projectors": "מקרני XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "ניסיון שטרם נבדק למנוע הפעלות מחדש בעת החלפת ערוצים. היומן מציין כעת הפעלה מחדש פתאומית.",
-"Country": "מדינה"
+"Country": "מדינה",
+  "Genres button": "כפתור ז'אנרים",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "בסרטים ובסדרות יש כפתור ז'אנרים. תיבות החיפוש שלהם הוסרו: השתמשו בחיפוש.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "התמונה הגדולה מגיעה עכשיו אל מאחורי התפריט העליון ועוקבת אחר המשך צפייה.",
+  "Top bar": "הסרגל העליון",
+  "The icons are now centred, and the bar follows your theme.": "הסמלים ממורכזים עכשיו, והסרגל מתאים לערכת הנושא שלכם.",
+  "More stations now fit on the screen.": "עכשיו נכנסות יותר תחנות למסך.",
+  "Phones": "טלפונים",
+  "The round buttons at the top now show only on the home page.": "הכפתורים העגולים למעלה מוצגים עכשיו רק בדף הבית."
 }

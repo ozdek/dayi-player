@@ -1944,5 +1944,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Quay lại từ truyền hình trực tiếp sẽ mở trang chủ. Trên điện thoại, Quay lại ở trang chủ sẽ thoát ứng dụng.",
   "XGIMI projectors": "Máy chiếu XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Một thử nghiệm chưa được kiểm chứng nhằm tránh khởi động lại khi đổi kênh. Nhật ký nay ghi lại lần khởi động lại đột ngột.",
-"Country": "Quốc gia"
+"Country": "Quốc gia",
+  "Genres button": "Nút Thể loại",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Phim và Phim bộ có nút Thể loại. Ô tìm kiếm riêng đã bỏ: hãy dùng Tìm kiếm.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Ảnh lớn nay kéo dài ra sau menu trên cùng và đi theo mục Xem tiếp.",
+  "Top bar": "Thanh trên cùng",
+  "The icons are now centred, and the bar follows your theme.": "Các biểu tượng nay được căn giữa và thanh theo chủ đề của bạn.",
+  "More stations now fit on the screen.": "Màn hình nay chứa được nhiều đài hơn.",
+  "Phones": "Điện thoại",
+  "The round buttons at the top now show only on the home page.": "Các nút tròn ở trên cùng nay chỉ hiện ở trang chủ."
 }

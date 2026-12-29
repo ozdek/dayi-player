@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "நேரலை டிவியிலிருந்து பின் அழுத்தினால் முகப்புப் பக்கம் திறக்கும். தொலைபேசிகளில் முகப்புப் பக்கத்தில் பின் அழுத்தினால் செயலி மூடப்படும்.",
   "XGIMI projectors": "XGIMI புரொஜெக்டர்கள்",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "சேனல் மாற்றும்போது மறுதொடக்கம் ஆவதைத் தடுக்க ஒரு சோதிக்கப்படாத முயற்சி. திடீர் மறுதொடக்கம் இனி பதிவில் குறிக்கப்படும்.",
-"Country": "நாடு"
+"Country": "நாடு",
+  "Genres button": "வகைகள் பொத்தான்",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "திரைப்படங்கள், தொடர்களில் வகைகள் பொத்தான் உள்ளது. அவற்றின் தனி தேடல் பெட்டிகள் நீக்கப்பட்டன: தேடலைப் பயன்படுத்தவும்.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "பெரிய படம் இப்போது மேல் பட்டியின் பின்னால் வரை செல்கிறது, தொடர்ந்து பார்க்கவும் வரிசையைப் பின்தொடர்கிறது.",
+  "Top bar": "மேல் பட்டி",
+  "The icons are now centred, and the bar follows your theme.": "ஐகான்கள் இப்போது நடுவில் உள்ளன, பட்டி உங்கள் தீமைப் பின்பற்றுகிறது.",
+  "More stations now fit on the screen.": "இப்போது திரையில் அதிக நிலையங்கள் பொருந்துகின்றன.",
+  "Phones": "தொலைபேசிகள்",
+  "The round buttons at the top now show only on the home page.": "மேலே உள்ள வட்டப் பொத்தான்கள் இப்போது முகப்புப் பக்கத்தில் மட்டுமே தெரியும்."
 }

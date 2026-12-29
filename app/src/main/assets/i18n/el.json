@@ -1944,5 +1944,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Το Πίσω από τη ζωντανή τηλεόραση ανοίγει την αρχική σελίδα. Στα τηλέφωνα, το Πίσω στην αρχική σελίδα κλείνει την εφαρμογή.",
   "XGIMI projectors": "Προβολείς XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Μια μη δοκιμασμένη προσπάθεια κατά των επανεκκινήσεων στην αλλαγή καναλιού. Το αρχείο καταγραφής σημειώνει πλέον μια ξαφνική επανεκκίνηση.",
-"Country": "Χώρα"
+"Country": "Χώρα",
+  "Genres button": "Κουμπί Είδη",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Οι Ταινίες και οι Σειρές έχουν κουμπί Είδη. Τα δικά τους πεδία αναζήτησης καταργήθηκαν: χρησιμοποιήστε την Αναζήτηση.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Η μεγάλη εικόνα φτάνει πλέον πίσω από το επάνω μενού και ακολουθεί τη Συνέχεια παρακολούθησης.",
+  "Top bar": "Επάνω μπάρα",
+  "The icons are now centred, and the bar follows your theme.": "Τα εικονίδια είναι πλέον στο κέντρο και η μπάρα ακολουθεί το θέμα σας.",
+  "More stations now fit on the screen.": "Τώρα χωράνε περισσότεροι σταθμοί στην οθόνη.",
+  "Phones": "Τηλέφωνα",
+  "The round buttons at the top now show only on the home page.": "Τα στρογγυλά κουμπιά επάνω εμφανίζονται πλέον μόνο στην αρχική σελίδα."
 }

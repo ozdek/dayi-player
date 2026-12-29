@@ -1,4 +1,11 @@
 {
+  "0.9.86.7": [
+    {"title": "Genres button", "text": "Films and Series have a Genres button. Their own search boxes are gone: use Search."},
+    {"title": "Films and series", "text": "The large picture now reaches behind the top menu and follows Continue watching."},
+    {"title": "Top bar", "text": "The icons are now centred, and the bar follows your theme."},
+    {"title": "Radio", "text": "More stations now fit on the screen."},
+    {"title": "Phones", "text": "The round buttons at the top now show only on the home page."}
+  ],
   "0.9.86.6": [
     {"title": "Continue watching", "text": "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed."},
     {"title": "Player layout", "text": "Place each item anywhere on the screen, in live TV and in films."},
