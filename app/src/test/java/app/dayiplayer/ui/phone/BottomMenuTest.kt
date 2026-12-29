@@ -522,7 +522,7 @@ class BottomMenuTest {
     fun theRadiosFullScreenHasNoMenu() {
         show(FormFactor.PHONE)
         tab("tab_radio")
-        rule.onNodeWithText("Full screen", substring = true).performClick()
+        rule.onNodeWithTag("radio_full").performClick()
         rule.waitForIdle()
         assertTrue(!exists("phone_bottom_bar"))
     }

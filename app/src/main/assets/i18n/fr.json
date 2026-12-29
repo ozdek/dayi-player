@@ -1944,5 +1944,6 @@
   "Back button": "Bouton Retour",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Retour depuis la TV en direct ouvre la page d'accueil. Sur téléphone, Retour sur la page d'accueil quitte l'application.",
   "XGIMI projectors": "Projecteurs XGIMI",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Un essai non testé contre les redémarrages lors du changement de chaîne. Le journal note désormais un redémarrage soudain."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Un essai non testé contre les redémarrages lors du changement de chaîne. Le journal note désormais un redémarrage soudain.",
+"Country": "Pays"
 }
