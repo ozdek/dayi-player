@@ -6,7 +6,14 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### New
-- **Player layout, anywhere on the screen.** Settings → Player layout now places each item at the top (left, centre, right), at the left or right side, or in the bar, the same way for live TV and for films and series. Move items right on the picture with the remote or your finger, choose their size, and copy the layout from one player to the other. On phones and tablets the live info bar moves to the bottom once something is placed around the screen.
+- **Player layout, anywhere on the screen.** Settings → Player layout now places each item at the top (left, centre, right), at the left or right side, or in the bar, the same way for live TV and for films and series. Move items on a drawing of the screen with the remote or your finger, choose their size, and copy the layout from one player to the other. On phones and tablets the live info bar moves to the bottom once something is placed around the screen.
+
+### Changed
+- **A compact account window.** "My account" (the button at the top) now shows each playlist in two lines: connection and connections in use, what it holds and when it expires. "All playlists" at the top shows live TV, films and series from every playlist at once, and "Add list" and "Edit lists" take you straight to the playlist settings.
+- **Searching is faster, mostly on big playlists.** A channel name that only a few channels have is found much sooner. On the Movies and Series pages the search now waits until you pause typing and looks only through the page you are on. On the Search page the guide no longer waits for films and series. Channels there appear sooner after you stop typing. Films and series are also found sooner; for that the app takes a little more storage (about 8 MB with 200,000 titles).
+- **The app takes less space.** Programme descriptions in the guide are now kept only for yesterday, today and tomorrow. Other days still show the titles, and their descriptions arrive with a later guide update. With a big guide this frees a good part of the app's storage after the next guide update.
+- **Deleting a playlist sent from your phone also deletes its file.** Files left behind by playlists deleted earlier are cleared away when the app starts.
+- **Films play with less going on behind them.** With a large library, the search for other copies of titles now waits while a film or episode is playing, and carries on when you leave it. TV, phones and tablets.
 
 ## 0.9.86.4 — 2026-12-29
 

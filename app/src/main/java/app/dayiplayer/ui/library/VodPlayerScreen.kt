@@ -175,11 +175,23 @@ fun VodPlayerScreen(item: VodPlay) {
     val unlocked by graph.player.unlocked.collectAsStateWithLifecycle()
     val sources by produceState(emptyList<Source>(), item, lists, unlocked) {
         val (series, id) = titleOf(item) ?: return@produceState
-        value = sourcesOf(graph, lists ?: return@produceState, series, item.playlistId, id).filter {
+        val on = lists ?: return@produceState
+        fun offered(all: List<Source>) = all.filter {
             // A locked group asks for the PIN on its page, not here: it isn't offered.
             unlocked || it.playlistId == item.playlistId && it.id == id || !app.dayiplayer.data.Parental.libraryLocked(settings, it.playlistId, series, it.group)
         }
+        // A new look for copies waits until the film is left: what the last one found is offered meanwhile.
+        value = offered(knownSources(graph, on, series, item.playlistId, id))
+        value = offered(sourcesOf(graph, on, series, item.playlistId, id))
     }
+    // Declared before anything here can start a look: effects run in this order.
+    DisposableEffect(Unit) {
+        graph.library.copies.filmPlaying.value = true
+        onDispose { graph.library.copies.filmPlaying.value = false }
+    }
+    // For problem reports: how long the player was open and what closed it.
+    val closedBy = remember(item) { arrayOf("another screen") }
+    fun leave(why: String) { closedBy[0] = why; nav.back() }
 
     // Phones turn sideways for films; the system bars hide (AppRoot).
     if (LocalFormFactor.current == FormFactor.PHONE) {
@@ -242,7 +254,11 @@ fun VodPlayerScreen(item: VodPlay) {
         while (true) { delay(10_000); save() }
     } }
     DisposableEffect(item) {
-        onDispose { save(); scrobble("stop"); graph.player.stopVod() }
+        val opened = android.os.SystemClock.elapsedRealtime()
+        onDispose {
+            app.dayiplayer.data.EventLog.note("Player", "film player closed after ${(android.os.SystemClock.elapsedRealtime() - opened) / 1000} s: ${closedBy[0]}")
+            save(); scrobble("stop"); graph.player.stopVod()
+        }
     }
     LaunchedEffect(ended) { onMain {
         if (!ended) return@onMain
@@ -252,10 +268,10 @@ fun VodPlayerScreen(item: VodPlay) {
         val next = if (item.seriesId != null && graph.settings.settings.first().autoNextEpisode) runCatching { graph.library.nextEpisode(item) }.getOrNull() else null
         graph.player.vodEnded.value = false // the next screen mustn't see this end as its own
         when {
-            next == null -> nav.back()
+            next == null -> leave("it played to the end")
             // Episodes nobody touched came on one after another: ask before playing on all night.
             stillWatchingDue(item.autoPlays, hadInput) -> stillWatching = next
-            else -> { nav.back(); nav.push(Screen.VodPlayer(next.copy(autoPlays = (if (hadInput) 0 else item.autoPlays) + 1))) }
+            else -> { leave("next episode by itself"); nav.push(Screen.VodPlayer(next.copy(autoPlays = (if (hadInput) 0 else item.autoPlays) + 1))) }
         }
     } }
     // Per film or series (episodes share it): the sound and subtitles chosen last time, and where the intro ends.
@@ -320,7 +336,7 @@ fun VodPlayerScreen(item: VodPlay) {
     LaunchedEffect(controls) { if (!controls && stillWatching == null) focusSoon(root) }
     LaunchedEffect(toButtons) { if (toButtons > 0) focusSoon(pause) }
     LaunchedEffect(item) { focusSoon(root) } // per item: the next episode comes on in this same screen
-    BackHandler(enabled = picker == null) { nav.back() }
+    BackHandler(enabled = picker == null) { leave("Back") }
     // Brightness and volume swipes, as on live TV (sofiane, 11 Dec).
     var sideLevel by remember { mutableStateOf<Pair<Int, Float>?>(null) }
     LaunchedEffect(sideLevel) { if (sideLevel != null) { kotlinx.coroutines.delay(900); sideLevel = null } }
@@ -402,7 +418,7 @@ fun VodPlayerScreen(item: VodPlay) {
                 Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
                     Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Box(Modifier.weight(1f).testTag("vod_top_line")) { app.dayiplayer.ui.player.TopZone(zones, ::vodGroup, VodElement.TITLE, Modifier.fillMaxWidth()) }
-                        if (touch) IconControl(Icons.Rounded.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
+                        if (touch) IconControl(Icons.Rounded.Close, t("Close"), { leave("Close button") }, tag = "vod_close", onHint = { hint = it })
                     }
                 }
             }
@@ -452,14 +468,14 @@ fun VodPlayerScreen(item: VodPlay) {
                 when (o.kind) { SkipKind.INTRO -> t("Skip intro"); SkipKind.RECAP -> t("Skip recap"); SkipKind.CREDITS -> t("Next episode") },
                 {
                     val next = nextUp
-                    if (o.kind == SkipKind.CREDITS && next != null) { nav.back(); nav.push(Screen.VodPlayer(next.copy(autoPlays = 0))) } else engine.seekTo(o.toMs)
+                    if (o.kind == SkipKind.CREDITS && next != null) { leave("next episode button"); nav.push(Screen.VodPlayer(next.copy(autoPlays = 0))) } else engine.seekTo(o.toMs)
                     offer = null
                 },
                 Modifier.align(Alignment.BottomEnd).padding(end = Tokens.SafeMargin, bottom = if (controls && picker != "subtitle_sync") with(LocalDensity.current) { barHeight.toDp() } else Tokens.SafeMargin).focusRequester(skip),
                 primary = true, tag = when (o.kind) { SkipKind.INTRO -> "vod_skip_intro"; SkipKind.RECAP -> "vod_skip_recap"; SkipKind.CREDITS -> "vod_next_episode" },
             )
         }
-        stillWatching?.let { next -> StillWatchingDialog(onNext = { nav.back(); nav.push(Screen.VodPlayer(next.copy(autoPlays = 0))) }, onClose = { nav.back() }) }
+        stillWatching?.let { next -> StillWatchingDialog(onNext = { leave("next episode after Still watching"); nav.push(Screen.VodPlayer(next.copy(autoPlays = 0))) }, onClose = { leave("closed at Still watching") }) }
         when (picker) {
             "more" -> ChoiceDialog(
                 t("More"),
@@ -507,7 +523,7 @@ fun VodPlayerScreen(item: VodPlay) {
                                 val at = engine.seekInfo()?.positionMs ?: item.startAtMs
                                 val other = runCatching { playFrom(graph, item, source, at) }.getOrNull()
                                 if (other == null) android.widget.Toast.makeText(context, t("This source can't be played."), android.widget.Toast.LENGTH_LONG).show()
-                                else if (nav.current == Screen.VodPlayer(item)) { nav.back(); nav.push(Screen.VodPlayer(other)) }
+                                else if (nav.current == Screen.VodPlayer(item)) { leave("another source picked"); nav.push(Screen.VodPlayer(other)) }
                             }
                         }
                     },
@@ -521,7 +537,7 @@ fun VodPlayerScreen(item: VodPlay) {
                     all.orEmpty().map { e ->
                         Choice(e.title.removePrefix("${e.seriesName} · "), e.itemKey == item.itemKey) {
                             picker = null
-                            if (e.itemKey != item.itemKey) { nav.back(); nav.push(Screen.VodPlayer(e)) }
+                            if (e.itemKey != item.itemKey) { leave("another episode picked"); nav.push(Screen.VodPlayer(e)) }
                         }
                     },
                     empty = if (all == null) t("Loading episodes…") else t("The episodes couldn't be loaded."),

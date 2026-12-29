@@ -63,7 +63,7 @@ internal suspend fun sourcesOf(graph: AppGraph, lists: List<Long>, series: Boole
 }
 
 /** [sourcesOf] as last looked up, without waiting for a new look. */
-private suspend fun knownSources(graph: AppGraph, lists: List<Long>, series: Boolean, playlistId: Long, id: Long): List<Source> {
+internal suspend fun knownSources(graph: AppGraph, lists: List<Long>, series: Boolean, playlistId: Long, id: Long): List<Source> {
     val names = graph.playlists.playlists.first().associate { it.id to it.name }
     fun source(pid: Long, itemId: Long, name: String, group: String?) = Source(pid, itemId, name, group, names[pid].orEmpty())
     val vod = graph.db.vod()
