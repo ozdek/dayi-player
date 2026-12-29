@@ -405,7 +405,7 @@ class BottomMenuTest {
         rule.waitUntil(10_000) { !exists("update_dialog") }
     }
 
-    /** Back walks from the guide's channels to its groups, then to the top bar. */
+    /** Back walks from the guide's channels to its groups, then to the home page's top bar. */
     private fun backToTheTopBar() = repeat(4) {
         Thread.sleep(1000)
         rule.waitForIdle()
@@ -419,6 +419,9 @@ class BottomMenuTest {
         backToTheTopBar()
         rule.waitUntil(15_000) { exists("tab_recordings") && exists("tab_radio") && exists("tab_library") && exists("tab_home") }
         shot("sections-tv")
+        // Not from the home page: a page that is open keeps its tab on the bar.
+        rule.onNodeWithTag("tab_guide").performClick()
+        rule.waitUntil(10_000) { exists("guide_screen") }
         runBlocking(Dispatchers.IO) { graph.settings.update(::hidden) }
         rule.waitUntil(10_000) { !exists("tab_recordings") && !exists("tab_radio") && !exists("tab_library") && !exists("tab_home") }
         assertTrue(exists("home_settings") && exists("tab_live"))

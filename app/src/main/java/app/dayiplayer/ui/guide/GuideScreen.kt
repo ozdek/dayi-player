@@ -482,13 +482,18 @@ private fun GuideScreenBody() {
             pickingLists -> pickingLists = false
             side == SideNav.GROUPS && groupQuery.isNotBlank() -> groupQuery = ""
             details != null -> details = null
-            // Back walks: guide → groups → top bar (a phone has no top bar: the home page, else out).
+            // Back walks: guide → groups → home page, with the focus on the top bar (without a home page: the bar, or out).
             side == SideNav.GROUPS -> {
                 commitBrowse()
                 side = SideNav.GRID
                 when {
+                    settings.showHome -> {
+                        if (TopBarState.present) TopBarState.opening()
+                        nav.replaceAll(app.dayiplayer.ui.Screen.Player)
+                        nav.push(app.dayiplayer.ui.Screen.Home)
+                        if (TopBarState.present) toBar()
+                    }
                     TopBarState.present -> toBar()
-                    settings.showHome -> { nav.replaceAll(app.dayiplayer.ui.Screen.Player); nav.push(app.dayiplayer.ui.Screen.Home) }
                     !settings.confirmExit -> activity?.finish()
                     else -> { lastBackAt = System.currentTimeMillis(); toast = t("Press Back again to exit") }
                 }
@@ -500,7 +505,7 @@ private fun GuideScreenBody() {
             backToVideo -> nav.back()
             // "Back in the TV guide returns to the channel" (Settings, GitHub #63): Back goes between the video and the guide.
             settings.guideBackToVideo && current != null -> nav.replaceAll(app.dayiplayer.ui.Screen.Player)
-            // Back on the bare guide opens the groups, then the top bar.
+            // Back on the bare guide opens the groups, then the home page.
             else -> side = SideNav.GROUPS
         }
     }

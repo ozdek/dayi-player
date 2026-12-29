@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Back from live TV goes straight to the home page.** Back on the guide's group list now opens the home page with the home button selected on the top bar, without stopping on the guide's button first. If the home page is turned off, it goes to the top bar as before.
+
 ## 0.9.86.5 — 2026-12-29
 
 Everything since 0.9.86.4.
