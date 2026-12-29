@@ -315,7 +315,7 @@ class ContinueWatchingTest {
         val row = rows(film, pid).single().progress
         // Half of the length known here, and as new as the pause.
         assertEquals(row.durationMs / 2, row.positionMs)
-        assertEquals(now - day, row.updatedAt)
+        assertEquals(now - day - SAME_VIEWING_MS, row.updatedAt)
     }
 
     @Test
@@ -326,7 +326,7 @@ class ContinueWatchingTest {
         rows(paused(Paused(Media(show = false, title = "Some Film", year = 2020), 0, 0, 50f, now - day)), pid)
         val row = rows(paused(), pid).single().progress
         assertEquals(row.durationMs / 2, row.positionMs)
-        assertEquals(now - day, row.updatedAt)
+        assertEquals(now - day - SAME_VIEWING_MS, row.updatedAt)
     }
 
     @Test
@@ -337,6 +337,18 @@ class ContinueWatchingTest {
         val row = rows(paused(), pid).single().progress
         assertEquals(LibraryRepository.episodeKey(902), row.itemKey)
         assertEquals(240_000, row.positionMs)
+    }
+
+    @Test
+    fun aLaterPauseReplacesTheKeptOne() = runBlocking {
+        val pid = account()
+        h.db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, 2, "Some Film (2020)", "Drama", null, null, "mp4", null, 1, 1)))
+        watched(pid, "movie:2", null, at = now - 3 * day, position = 60_000)
+        val media = Media(show = false, title = "Some Film", year = 2020)
+        rows(paused(Paused(media, 0, 0, 50f, now - day)), pid)
+        // Moved on a few minutes later on the other device.
+        val row = rows(paused(Paused(media, 0, 0, 60f, now - day + 3 * 60_000)), pid).single().progress
+        assertEquals(row.durationMs * 6 / 10, row.positionMs)
     }
 
     @Test

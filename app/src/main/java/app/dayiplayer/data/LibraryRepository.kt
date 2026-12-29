@@ -345,11 +345,12 @@ class LibraryRepository(
 
     /*
      * Simkl drops a pause after 7 days on a free account (30 PRO, 90 VIP). One that was seen is kept as this device's
-     * own progress, so it stays, and goes on to the viewer's other devices with sync and backup.
+     * own progress, so it stays, and goes on to the viewer's other devices with sync and backup. The copy is dated
+     * SAME_VIEWING_MS early: it isn't a viewing here, so a pause made there any time later still replaces it.
      */
     private suspend fun keepPause(there: SimklPoint, play: VodPlay) {
         val length = (there.episode?.durationSec ?: 0) * 1000L
-        if (there.paused) saveProgress(play, there.atMs, length, there.at)
+        if (there.paused) saveProgress(play, there.atMs, length, there.at - SAME_VIEWING_MS)
     }
 
     /**
@@ -372,7 +373,7 @@ class LibraryRepository(
             paused != null -> {
                 val length = p.durationMs.takeIf { it > 1 } ?: ((own?.durationSec ?: 0) * 1000L)
                 if (length <= 0) p
-                else p.copy(positionMs = (length * paused.percent / 100).toLong(), durationMs = length, updatedAt = paused.at, finished = false)
+                else p.copy(positionMs = (length * paused.percent / 100).toLong(), durationMs = length, updatedAt = paused.at - SAME_VIEWING_MS, finished = false)
                     .also { db.vod().saveProgress(it) }
             }
             watchedSince(seenAt, p) -> null
@@ -480,7 +481,7 @@ class LibraryRepository(
         val p = db.playlists().get(movie.playlistId) ?: return null
         val length = (runCatching { movieDetails(p, movie.streamId) }.getOrNull()?.durationSec ?: 0) * 1000L
         if (length <= 0) return null
-        val row = WatchProgressEntity(p.id, movieKey(movie.streamId), movie.name, movie.poster, (length * paused.percent / 100).toLong(), length, paused.at, null, false)
+        val row = WatchProgressEntity(p.id, movieKey(movie.streamId), movie.name, movie.poster, (length * paused.percent / 100).toLong(), length, paused.at - SAME_VIEWING_MS, null, false)
         db.vod().saveProgress(row)
         return Resume(row)
     }

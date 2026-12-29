@@ -9,7 +9,7 @@ import app.dayiplayer.data.db.WatchProgressEntity
  */
 
 /** A film or episode stopped here is told to Simkl as it happens, so the two times are this close for the same viewing. */
-private const val SAME_VIEWING_MS = 10 * 60_000L
+internal const val SAME_VIEWING_MS = 10 * 60_000L
 
 /** Simkl saw it watched ([at]) after [last], what this device has. */
 internal fun watchedSince(at: Long, last: WatchProgressEntity?) = at > (last?.updatedAt ?: 0) + SAME_VIEWING_MS
