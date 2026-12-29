@@ -6,7 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Changed
-- **Searching is faster, mostly on big playlists.** A channel name that only a few channels have is found much sooner. On the Movies and Series pages the search now waits until you pause typing and looks only through the page you are on. On the Search page the guide no longer waits for films and series. Channels there appear sooner after you stop typing.
+- **Searching is faster, mostly on big playlists.** A channel name that only a few channels have is found much sooner. On the Movies and Series pages the search now waits until you pause typing and looks only through the page you are on. On the Search page the guide no longer waits for films and series. Channels there appear sooner after you stop typing. Films and series are also found sooner; for that the app takes a little more storage (about 8 MB with 200,000 titles).
 
 ## 0.9.86.4 — 2026-12-29
 

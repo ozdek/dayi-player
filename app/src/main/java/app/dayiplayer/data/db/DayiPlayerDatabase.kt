@@ -14,7 +14,7 @@ import androidx.room.RoomDatabase
         VodMarkEntity::class, VodCopyEntity::class, TitlePrefEntity::class, MetaCacheEntity::class, ProfileEntity::class, KidsGroupEntity::class,
         ChannelLinkEntity::class,
     ],
-    version = 17,
+    version = 18,
     exportSchema = true,
 )
 abstract class DayiPlayerDatabase : RoomDatabase() {

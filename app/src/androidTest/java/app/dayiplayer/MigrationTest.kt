@@ -20,6 +20,14 @@ class MigrationTest {
     @get:Rule
     val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), DayiPlayerDatabase::class.java)
 
+    /** v18: an index for searching films and series; nothing else changes. */
+    @Test
+    fun seventeenToEighteenAddsTheSearchIndexes() {
+        val name = "migration-18"
+        helper.createDatabase(name, 17).close()
+        helper.runMigrationsAndValidate(name, 18, true, Migrations.MIGRATION_17_18).close()
+    }
+
     /** v17: a table for the copies of films and series. */
     @Test
     fun sixteenToSeventeenAddsTheCopies() {
