@@ -88,13 +88,21 @@ class MoviesSeriesTest {
     }
 
 
-    /** Movies & Series → (Series tab) → search [name] → its page. */
+    /** Movies & Series → (Series tab) → [name]'s page. */
     private fun openTitle(name: String, series: Boolean = false) {
         openLibrary()
         if (series) rule.onNodeWithTag("library_tab_series").activate()
-        rule.onNodeWithTag("library_search_input").performTextInput(name)
-        rule.waitUntil(5_000) { shows("library_item_0", name) }
-        rule.onNodeWithTag("library_item_0").activate()
+        openDetails(name, series)
+    }
+
+    private fun openDetails(name: String, series: Boolean) {
+        val screen = runBlocking {
+            val lists = listOf(playlistId)
+            val glob = app.dayiplayer.data.SearchText.glob(name)
+            if (series) graph.db.vod().seriesNamedLike(lists, glob).first().let { app.dayiplayer.ui.Screen.SeriesDetails(it.playlistId, it.seriesId) }
+            else graph.db.vod().moviesNamedLike(lists, glob).first().let { app.dayiplayer.ui.Screen.MovieDetails(it.playlistId, it.streamId) }
+        }
+        graph.openScreen.tryEmit(screen)
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_details") }
     }
 
@@ -201,10 +209,7 @@ class MoviesSeriesTest {
         rule.onNodeWithTag("library_tab_series").activate()
         scrollToRow("c:Animation")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_new_21") }
-        rule.onNodeWithTag("library_search_input").performTextInput("Agent")
-        rule.waitUntil(5_000) { shows("library_item_0", "Agent 327") }
-        rule.onNodeWithTag("library_item_0").activate()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_details") }
+        openDetails("Agent 327", series = true)
         Remote.back()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_screen") && !rule.onAllNodesWithTagExists("library_new_21") }
     }
@@ -394,8 +399,10 @@ class MoviesSeriesTest {
         rule.onNodeWithTag("library_all_Shows").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_all_screen") }
         rule.onNodeWithTag("library_cat_all").activate()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_genre_Drama") }
-        rule.onNodeWithTag("library_genre_Drama").activate()
+        rule.onNodeWithTag("library_genres_button").activate()
+        val drama = androidx.compose.ui.test.hasText("Drama") and hasAnyAncestor(hasTestTag("library_drawer"))
+        rule.waitUntil(5_000) { rule.onAllNodes(drama).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNode(drama).activate()
         rule.waitUntil(5_000) { shows("library_item_0", "Long Show") && !rule.onAllNodesWithTagExists("library_item_1") }
     }
 

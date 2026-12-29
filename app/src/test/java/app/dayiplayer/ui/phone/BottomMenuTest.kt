@@ -3,6 +3,8 @@ package app.dayiplayer.ui.phone
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -164,9 +166,12 @@ class BottomMenuTest {
 
     private fun aGenreOnTheSeriesPageShowsItsSeries(prefix: String) {
         tab("tab_series")
-        rule.waitUntil(10_000) { exists("library_genre_Comedy") }
+        rule.waitUntil(10_000) { exists("library_genres_button") }
+        rule.onNodeWithTag("library_genres_button").performClick()
+        val comedy = hasText("Comedy") and hasAnyAncestor(hasTestTag("library_drawer"))
+        rule.waitUntil(10_000) { rule.onAllNodes(comedy).fetchSemanticsNodes().isNotEmpty() }
         shot("genres-$prefix")
-        rule.onNodeWithTag("library_genre_Comedy").performClick()
+        rule.onNode(comedy).performClick()
         rule.waitUntil(10_000) { exists("library_all_screen") && rule.onAllNodesWithText("Show 2").fetchSemanticsNodes().isNotEmpty() }
         assertTrue(rule.onAllNodesWithText("Show 1").fetchSemanticsNodes().isEmpty())
         assertTrue(exists(menuTag()))

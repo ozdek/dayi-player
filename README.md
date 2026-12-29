@@ -552,7 +552,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Home** (above TV in the side menu, a tab on phones): your favourites and the channels you watched last with
   what is on now, live sports, and what starts soon and tonight; the app can open on it (Settings → Language and start-up)
 - **Movies & Series** for Xtream accounts and M3U links from Xtream panels: a large picture of the highlighted
-  title, rows (Continue watching, Recently added, My list, Favorites, one per group), search, sorting and genres;
+  title, rows (Continue watching, Recently added, My list, Favorites, one per group), sorting and a Genres button;
   pages with backdrop, trailer, cast, seasons and episodes with pictures; resume where you stopped, **Continue
   watching offers the next episode** (hold OK to remove a card), the next episode plays by itself (with *Still
   watching?* after three in a row), skip intro, "New episodes" badges, **hide the groups you don't want** or **put them in your own order**, a **playlist picker** when more than one playlist has films, and the

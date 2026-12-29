@@ -147,12 +147,25 @@ class GroupsByTouchTest {
             val pid = graph.db.playlists().all().single().id
             graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
         }
-        rule.waitUntil(10_000) { exists("library_genre_Thriller") }
-        rule.onNodeWithTag("library_genre_Thriller").performClick()
+        rule.onNodeWithTag("library_genres_button").performClick()
+        rule.waitUntil(10_000) { exists("library_genre_0") }
+        shot("phone-genres")
+        rule.onNodeWithTag("library_genre_0").performClick()
         rule.waitForIdle()
         val open = nav.current as Screen.LibraryAll
         assertFalse(open.series)
         assertEquals("Thriller", open.genre)
+    }
+
+    @Test
+    fun filmsWithoutGenresOfferToCollectThem() {
+        show()
+        rule.onNodeWithTag("library_genres_button").performClick()
+        rule.waitUntil(10_000) { exists("library_genre_collect") }
+        rule.onNodeWithTag("library_genre_collect").performClick()
+        rule.waitUntil(10_000) { !exists("library_genre_collect") }
+        assertTrue(runBlocking { graph.settings.settings.first() }.menu.filmGenres)
+        assertTrue(exists("library_drawer"))
     }
 
     @Test
@@ -163,8 +176,10 @@ class GroupsByTouchTest {
             graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
         }
         fun titled(title: String) = rule.onAllNodesWithText(title, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-        rule.waitUntil(10_000) { exists("library_genre_Thriller") && titled("Action film 2") }
-        rule.onNodeWithTag("library_genre_Thriller").performClick()
+        rule.waitUntil(10_000) { titled("Action film 2") }
+        rule.onNodeWithTag("library_genres_button").performClick()
+        rule.waitUntil(10_000) { exists("library_genre_0") }
+        rule.onNodeWithTag("library_genre_0").performClick()
         rule.waitUntil(10_000) { titled("Action film 1") && !titled("Action film 2") }
         rule.onNodeWithTag("library_cat_all").performClick()
         rule.waitUntil(10_000) { titled("Action film 2") }
@@ -243,13 +258,12 @@ class GroupsByTouchTest {
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
     fun aTvShowsTheGenresAndAGroupsButton() {
-        // Films and series together: Groups then stands far from the genres below it.
         show(FormFactor.TV, together = true)
         runBlocking(Dispatchers.IO) {
             val pid = graph.db.playlists().all().single().id
             graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
         }
-        rule.waitUntil(10_000) { exists("library_genre_Thriller") }
+        rule.waitUntil(10_000) { exists("library_rows") }
         shot("tv-home")
         focus("library_groups")
         press(Key.DirectionCenter)
@@ -257,9 +271,17 @@ class GroupsByTouchTest {
         back()
         assertFalse(exists("library_drawer"))
         rule.waitUntil(5_000) { focused("library_groups") }
-        // Down reaches the genres, and OK opens one.
+        // The genres stand beside the groups and open the same way.
+        press(Key.DirectionRight)
+        assertTrue(focused("library_genres_button"))
+        press(Key.DirectionCenter)
+        rule.waitUntil(5_000) { exists("library_genre_0") && focused("library_genre_any") }
+        back()
+        rule.waitUntil(5_000) { focused("library_genres_button") }
+        press(Key.DirectionCenter)
+        rule.waitUntil(5_000) { focused("library_genre_any") }
         press(Key.DirectionDown)
-        assertTrue(focused("library_genre_Thriller"))
+        assertTrue(focused("library_genre_0"))
         press(Key.DirectionCenter)
         assertEquals("Thriller", (nav.current as Screen.LibraryAll).genre)
     }
