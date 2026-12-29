@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +54,7 @@ import app.dayiplayer.core.match.ProgrammeKinds
 import app.dayiplayer.core.xmltv.XmltvProgramme
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.GuideHighlight
+import app.dayiplayer.data.GuideLoad
 import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.ui.components.ChannelLogo
 import app.dayiplayer.ui.components.formatTime
@@ -190,6 +192,8 @@ fun GuideRow(
             .then(if (focused == null) Modifier else if (!Tokens.RowFrame) Modifier.testTag("guide_selected_row") else Modifier.border(3.dp, Tokens.Selector, Tokens.SmallShape).testTag("guide_selected_row")),
     ) {
         ChannelCell(channel, isPlaying, showNumber, rowFocused = focused != null, width = channelWidth, number = number)
+        val load = remember { GuideLoad.Row() }
+        DisposableEffect(load) { GuideLoad.show(load); onDispose { GuideLoad.hide(load) } }
         Box(Modifier.width(stripWidth).fillMaxHeight().clipToBounds().slide(slide)) {
             val viewEnd = viewStartMs + windowMs
             val edge = if (slide == null) 0L else SLIDE_STEP_MS // sliding brings up to a step either side into view
@@ -197,6 +201,8 @@ fun GuideRow(
             val archive = channel != null && (type != null || !channel.catchupSource.isNullOrBlank())
             fun replay(startMs: Long, stopMs: Long) =
                 archive && app.dayiplayer.core.catchup.Catchup.available(type, channel!!.catchupSource, channel.catchupDays, startMs, stopMs, nowMs)
+            load.programmes = programmes.size
+            load.tiles = 0
             if (channel != null && !guideLoaded) return@Box
             // Nothing in view and no archive: one quiet "No guide" row instead of a "No information" block every half hour.
             // A channel with an archive keeps its half-hour slots (catch-up by time, each with its replay mark), and so does
@@ -213,7 +219,9 @@ fun GuideRow(
             val inStrip = programmes.filter { it.stopMs > viewStartMs - edge && it.startMs < viewEnd + edge }
             fun short(q: ProgrammeEntity) = q.stopMs - q.startMs < titleRoomMs && !(focused?.programme?.id == q.id && focused.programme != null)
             var i = 0
+            var tiles = 0
             while (i < inStrip.size) {
+                tiles++
                 val p = inStrip[i]
                 var last = i
                 if (short(p)) while (last + 1 < inStrip.size && short(inStrip[last + 1]) && inStrip[last + 1].startMs <= inStrip[last].stopMs + 60_000L) last++
@@ -238,6 +246,7 @@ fun GuideRow(
                 )
                 i++
             }
+            load.tiles = tiles + emptyBlocks.size
             // Nothing scheduled: "No information" blocks, so the row never ends in a gap.
             for (e in emptyBlocks) {
                 if (focused != null && focused.programme == null && focused.startMs == e.startMs) continue

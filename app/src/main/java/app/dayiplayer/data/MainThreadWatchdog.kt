@@ -12,14 +12,21 @@ import android.os.SystemClock
  *
  * The first entry holds the main thread twice, a second apart (report 106: a single look caught it just entering a harmless
  * function): the same place both times is where it hangs, two places mean it is busy or starved and not stuck in one call.
+ *
+ * It also says how much the guide held on screen and how long the stall lasted (reports 132 and 133 ended at the dump). The
+ * automatic report waits a few seconds for that: the diary has the stacks at once, in case the app is closed meanwhile.
  */
 class MainThreadWatchdog(
     private val stallMs: Long = 5_000L,
-    private val note: (String) -> Unit = { EventLog.problem("Watchdog", it) },
+    private val note: (String) -> Unit = { EventLog.note("Watchdog", it) },
+    private val report: (String) -> Unit = { EventLog.onProblem?.invoke("Watchdog: $it") },
 ) {
     private val main = Handler(Looper.getMainLooper())
 
     @Volatile private var lastAnswer = SystemClock.uptimeMillis()
+
+    /** How long the main thread was away, set by the first answer after a stall; 0 until then. */
+    @Volatile private var stalledFor = 0L
 
     @Volatile private var started = false
 
@@ -32,7 +39,11 @@ class MainThreadWatchdog(
     private fun run() {
         var reported = 0
         var reportedAt = 0L
-        val ping = Runnable { lastAnswer = SystemClock.uptimeMillis() }
+        val ping = Runnable {
+            val now = SystemClock.uptimeMillis()
+            if (now - lastAnswer >= stallMs) stalledFor = now - lastAnswer
+            lastAnswer = now
+        }
         var lastTurn = SystemClock.uptimeMillis()
         while (true) {
             main.post(ping)
@@ -42,9 +53,15 @@ class MainThreadWatchdog(
             // paused), not stuck. Report 24 showed an 8-minute "stall" that ended as the process was killed. Start counting again.
             val overslept = turn - lastTurn > OVERSLEEP_MS
             lastTurn = turn
-            if (overslept) { lastAnswer = turn; reported = 0; continue }
+            if (overslept) { lastAnswer = turn; reported = 0; stalledFor = 0L; continue }
             val silent = turn - lastAnswer
-            if (silent < stallMs) { reported = 0; continue }
+            if (silent < stallMs) {
+                // A stall that outlived the report: its length goes into the diary for the next one.
+                if (reported > 0 && stalledFor > 0L) note(length(stalledFor, answered = true))
+                reported = 0
+                stalledFor = 0L
+                continue
+            }
             // First dump at [stallMs], then again after 20 s of the same stall, at most three times.
             val now = SystemClock.uptimeMillis()
             if (reported == 0 || (reported < 3 && now - reportedAt >= 20_000L)) {
@@ -53,11 +70,27 @@ class MainThreadWatchdog(
                 runCatching {
                     var stacks = dump()
                     if (reported == 1) {
-                        // Both looks go in one entry: the automatic report reads the diary as soon as the entry is written.
+                        stalledFor = 0L
+                        val guide = GuideLoad.describe()
                         Thread.sleep(SECOND_LOOK_MS)
                         stacks = withSecondLook(stacks, mainStack(), answered = lastAnswer > turn)
+                        val entry = "main thread has not answered for ${silent / 1000}s (dump 1)" +
+                            (guide?.let { ", $it" } ?: "") + "\n" + stacks
+                        note("PROBLEM $entry")
+                        // Both looks and the length go in one report: a report's note keeps only the start of an entry.
+                        var waited = 0L
+                        while (lastAnswer <= turn && waited < LENGTH_WAIT_MS) { Thread.sleep(500L); waited += 500L }
+                        val answered = lastAnswer > turn
+                        val ran = if (answered) stalledFor else SystemClock.uptimeMillis() - lastAnswer
+                        val length = length(ran, answered)
+                        note(length)
+                        report(withLength(entry, length))
+                        // The wait was ours, not a frozen process.
+                        lastTurn = SystemClock.uptimeMillis()
+                        if (answered) { reported = 0; stalledFor = 0L }
+                    } else {
+                        note("PROBLEM main thread has not answered for ${silent / 1000}s (dump $reported)\n" + stacks)
                     }
-                    note("main thread has not answered for ${silent / 1000}s (dump $reported)\n" + stacks)
                 }
             }
         }
@@ -68,6 +101,14 @@ class MainThreadWatchdog(
         private const val OVERSLEEP_MS = 4_000L
         private const val MAX_CHARS = 8_000
         private const val SECOND_LOOK_MS = 1_000L
+        private const val LENGTH_WAIT_MS = 5_000L
+
+        internal fun length(ms: Long, answered: Boolean): String =
+            if (answered) "answering again after about ${ms / 1000}s" else "still not answering after ${ms / 1000}s"
+
+        /** The length goes right under the first line, ahead of the stacks. */
+        internal fun withLength(entry: String, length: String): String =
+            (entry.substringBefore('\n') + "\n" + length + "\n" + entry.substringAfter('\n', "")).take(MAX_CHARS)
 
         /** The second look goes right under the first: a report's note keeps only the start of an entry. */
         internal fun withSecondLook(first: String, main: String, answered: Boolean): String {

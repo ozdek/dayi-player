@@ -106,10 +106,17 @@ class GuideViewModel(private val graph: AppGraph) : ViewModel() {
         // A guide refresh swapped in new programmes: reload what is on screen, in place.
         viewModelScope.launch {
             repo.guideVersion().drop(1).collect {
+                // Timed for reports: the app stopped answering a few seconds after such a refresh (reports 132, 133).
+                val started = android.os.SystemClock.uptimeMillis()
+                var channels = 0
+                var count = 0
                 for ((window, refs) in loadedFrom.keys.groupBy { loadedFrom.getValue(it) to loadedTo.getValue(it) }) {
                     val loaded = repo.programmes(refs, window.first, window.second)
                     for (ref in refs) programmes[ref] = loaded[ref].orEmpty()
+                    channels += refs.size
+                    count += loaded.values.sumOf { it.size }
                 }
+                if (channels > 0) app.dayiplayer.data.EventLog.note("Guide", "new guide on screen: $channels channels, $count programmes read in ${android.os.SystemClock.uptimeMillis() - started} ms")
             }
         }
     }
