@@ -17,6 +17,9 @@ import app.dayiplayer.data.db.DayiPlayerDatabase
 import java.io.File
 import java.io.IOException
 import java.net.URLEncoder
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.cancellation.CancellationException
@@ -45,36 +48,30 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Trakt and Simkl settings, this device only: the viewer's own client IDs and the accounts connected ([TrackerAccount.encode]). */
-data class WatchSync(val traktClientId: String? = null, val traktAccount: String? = null, val simklClientId: String? = null, val simklAccount: String? = null) {
+/** Simkl settings, this device only: the viewer's own client ID and the account connected ([TrackerAccount.encode]). */
+data class WatchSync(val simklClientId: String? = null, val simklAccount: String? = null) {
     // AppSettings printed in a log or a crash report mustn't carry the tokens.
-    override fun toString() = "WatchSync(trakt=${traktAccount != null}, simkl=${simklAccount != null})"
+    override fun toString() = "WatchSync(simkl=${simklAccount != null})"
 }
 
-/** Trakt and Simkl keep a list of what the viewer watched; Dayı Player talks to them only once an account is connected (Settings → API keys). */
-enum class Tracker(val label: String, private val builtInId: String?) {
-    // Public IDs of a registered app, not secrets. Dayı Player isn't registered with Trakt yet: viewers need one of their own there.
-    TRAKT("Trakt", null),
+/** Simkl keeps a list of what the viewer watched; Dayı Player talks to it only once an account is connected (Settings → API keys). */
+enum class Tracker(val label: String, private val builtInId: String) {
+    // Public ID of a registered app, not a secret.
     SIMKL("Simkl", "d6917c2275ba739dd493c6273043f14baca57c713becfeb04b9db28de42cb453");
 
-    /** Dayı Player has a client ID of its own here, so the viewer needs none. */
-    val hasBuiltInId get() = builtInId != null
+    /** The viewer's own client ID (Settings), else Dayı Player's. */
+    fun clientId(s: AppSettings): String = ownClientId(s)?.trim()?.ifEmpty { null } ?: builtInId
 
-    /** The viewer's own client ID (Settings), else Dayı Player's; null: the viewer must enter one to connect. */
-    fun clientId(s: AppSettings): String? = ownClientId(s)?.trim()?.ifEmpty { null } ?: builtInId
-
-    fun ownClientId(s: AppSettings) = if (this == TRAKT) s.watchSync.traktClientId else s.watchSync.simklClientId
+    fun ownClientId(s: AppSettings) = s.watchSync.simklClientId
 
     /** The account connected, while it was made with the client ID in use: another ID needs connecting again. */
     fun account(s: AppSettings): TrackerAccount? = stored(s)?.takeIf { it.clientId == clientId(s) }
 
-    internal fun stored(s: AppSettings) = TrackerAccount.decode(if (this == TRAKT) s.watchSync.traktAccount else s.watchSync.simklAccount)
+    internal fun stored(s: AppSettings) = TrackerAccount.decode(s.watchSync.simklAccount)
 
-    fun withAccount(s: AppSettings, a: TrackerAccount?) =
-        s.copy(watchSync = if (this == TRAKT) s.watchSync.copy(traktAccount = a?.encode()) else s.watchSync.copy(simklAccount = a?.encode()))
+    fun withAccount(s: AppSettings, a: TrackerAccount?) = s.copy(watchSync = s.watchSync.copy(simklAccount = a?.encode()))
 
-    fun withClientId(s: AppSettings, id: String?) =
-        s.copy(watchSync = if (this == TRAKT) s.watchSync.copy(traktClientId = id) else s.watchSync.copy(simklClientId = id))
+    fun withClientId(s: AppSettings, id: String?) = s.copy(watchSync = s.watchSync.copy(simklClientId = id))
 }
 
 /** A connected account: its tokens, when the access token runs out, the account's name and the client ID it was made with. */
@@ -97,7 +94,7 @@ data class DeviceCode(val deviceCode: String, val userCode: String, val url: Str
 
 enum class PollResult { WAITING, SLOW_DOWN, CONNECTED, DENIED, EXPIRED, FAILED }
 
-/** A film, a series (on a watchlist) or an episode ([season] and [episode] set) as Trakt and Simkl take it. */
+/** A film, a series (on a watchlist) or an episode ([season] and [episode] set) as Simkl takes it. */
 data class Media(
     val title: String, val year: Int?, val tmdb: Long? = null, val imdb: String? = null,
     val show: Boolean = false, val season: Int? = null, val episode: Int? = null,
@@ -121,7 +118,7 @@ data class Media(
     internal fun save(): JSONObject = json().put("show", show)
 
     companion object {
-        /** A title from a service's answer (Trakt sends TMDB ids as numbers, Simkl as text). */
+        /** A title from Simkl's answer (it sends TMDB ids as text). */
         internal fun of(o: JSONObject, show: Boolean): Media? {
             val ids = o.optJSONObject("ids")
             return Media(o.str("title") ?: return null, o.optInt("year").takeIf { it > 0 }, ids?.opt("tmdb")?.toString()?.toLongOrNull(), ids?.str("imdb"), show)
@@ -129,7 +126,7 @@ data class Media(
     }
 }
 
-/** History entries: films, and each series once with its seasons' episodes (both services take the same shape). */
+/** History entries: films, and each series once with its seasons' episodes (the shape Simkl takes). */
 internal fun historyBody(items: List<Media>): JSONObject {
     val movies = JSONArray()
     val shows = LinkedHashMap<Media, JSONObject>()
@@ -145,8 +142,21 @@ internal fun historyBody(items: List<Media>): JSONObject {
     return JSONObject().put("movies", movies).put("shows", JSONArray(shows.values))
 }
 
+/** A film or a series of the viewer's, not only planned: when it was last watched ([at], 0 unknown) and whether the series is still being watched. */
+data class Seen(val media: Media, val at: Long, val watching: Boolean)
+
+/** A film or episode ([season] and [episode] 0 for a film) paused and not finished: how far it got (0–100) and when. */
+data class Paused(val media: Media, val season: Int, val episode: Int, val percent: Float, val at: Long)
+
 /** What a service has for the viewer: the watchlist, the films watched, each series' watched episodes. [fingerprint]: its last activity, to skip unchanged data. */
-data class TrackerState(val fingerprint: String, val watchlist: List<Media>, val watchedMovies: List<Media>, val watchedShows: List<Pair<Media, Set<Int>>>) {
+data class TrackerState(
+    val fingerprint: String, val watchlist: List<Media>, val watchedMovies: List<Media>, val watchedShows: List<Pair<Media, Set<Int>>>,
+    val seen: List<Seen> = emptyList(),
+    val paused: List<Paused> = emptyList(),
+) {
+    /** The title's latest pause. */
+    fun pausedAt(show: Boolean, name: String, year: Int?, tmdb: Long?, imdb: String?) =
+        paused.filter { it.media.show == show && it.media.matches(name, year, tmdb, imdb) }.maxByOrNull { it.at }
     fun movieWatched(name: String, year: Int?, tmdb: Long?, imdb: String?) = watchedMovies.any { it.matches(name, year, tmdb, imdb) }
 
     /** The series' episodes watched, as (season, episode). */
@@ -162,6 +172,7 @@ data class TrackerState(val fingerprint: String, val watchlist: List<Media>, val
             watchedShows = watchedShows.map { (show, seen) ->
                 show to seen - episodes.filter { show.matches(it.title, it.year, it.tmdb, it.imdb) }.mapNotNullTo(HashSet()) { e -> e.season?.let { s -> e.episode?.let { code(s, it) } } }
             },
+            paused = paused.filterNot { p -> items.any { it.show == p.media.show && p.media.matches(it.title, it.year, it.tmdb, it.imdb) && (!it.show || it.season == p.season && it.episode == p.episode) } },
         )
     }
 
@@ -169,6 +180,8 @@ data class TrackerState(val fingerprint: String, val watchlist: List<Media>, val
         .put("watchlist", JSONArray(watchlist.map { it.save() }))
         .put("movies", JSONArray(watchedMovies.map { it.save() }))
         .put("shows", JSONArray(watchedShows.map { (m, eps) -> m.save().put("e", JSONArray(eps.sorted())) }))
+        .put("seen", JSONArray(seen.map { it.media.save().put("at", it.at).put("watching", it.watching) }))
+        .put("paused", JSONArray(paused.map { it.media.save().put("s", it.season).put("e", it.episode).put("percent", it.percent.toDouble()).put("at", it.at) }))
         .toString()
 
     companion object {
@@ -180,21 +193,24 @@ data class TrackerState(val fingerprint: String, val watchlist: List<Media>, val
             fun list(key: String) = o.optJSONArray(key)?.objects().orEmpty()
             fun media(m: JSONObject) = Media.of(m, m.optBoolean("show"))
             return TrackerState(
-                o.optString("fp"),
+                // Saved before "seen" and "paused" were kept: fetched again with the next pull.
+                if (o.has("paused")) o.optString("fp") else "",
                 list("watchlist").mapNotNull(::media),
                 list("movies").mapNotNull(::media),
                 list("shows").mapNotNull { m -> media(m)?.let { it to (m.optJSONArray("e")?.let { e -> (0 until e.length()).mapTo(HashSet()) { e.getInt(it) } } ?: emptySet()) } },
+                list("seen").mapNotNull { m -> media(m)?.let { Seen(it, m.optLong("at"), m.optBoolean("watching")) } },
+                list("paused").mapNotNull { m -> media(m)?.let { Paused(it, m.optInt("s"), m.optInt("e"), m.optDouble("percent", 0.0).toFloat(), m.optLong("at")) } },
             )
         }
 
-        /** A series' watched episodes from its "seasons" (both services). */
+        /** A series' watched episodes from its "seasons". */
         internal fun episodes(o: JSONObject): Set<Int> = o.optJSONArray("seasons")?.objects().orEmpty()
             .flatMapTo(HashSet()) { s -> s.optJSONArray("episodes")?.objects().orEmpty().map { code(s.optInt("number"), it.optInt("number")) } }
     }
 }
 
 /**
- * Trakt and Simkl with the viewer's own account: connecting with a code on a phone (both services' device sign-in, no
+ * Simkl with the viewer's own account: connecting with a code on a phone (its device sign-in, no
  * secret), scrobbling the film player, "Mark watched", and the watchlist and watched titles for Movies & Series.
  * Tokens stay in this device's settings (never in a backup, a sync or the log).
  */
@@ -203,8 +219,6 @@ class Trackers(
     private val settings: SettingsStore,
     private val dir: File,
     private val appVersion: String,
-    private val traktAuth: String = "https://auth.trakt.tv",
-    private val traktApi: String = "https://api.trakt.tv",
     private val simklApi: String = "https://api.simkl.com",
     private val now: () -> Long = System::currentTimeMillis,
     /** How long a service that said "too soon" is left alone: Simkl takes one scrobble in 20 seconds. */
@@ -224,6 +238,7 @@ class Trackers(
         combine(loaded.onStart { if (loaded.value == null) load() }.filterNotNull(), connected) { all, on -> all.filterKeys { it in on } }.distinctUntilChanged()
 
     private suspend fun load() = withContext(Dispatchers.IO) {
+        File(dir, "trakt.json").delete() // left by versions that had Trakt
         val read = Tracker.entries.mapNotNull { t -> file(t).takeIf { it.exists() }?.let { f -> runCatching { t to TrackerState.decode(f.readText()) }.getOrNull() } }.toMap()
         loaded.compareAndSet(null, read)
     }
@@ -234,9 +249,8 @@ class Trackers(
 
     /** Asks [t] for a code to connect with; throws an IOException in the service's words when it refuses. */
     suspend fun start(t: Tracker): DeviceCode = withContext(Dispatchers.IO) {
-        val id = t.clientId(settings.settings.first()) ?: throw IOException("no client ID")
-        val r = if (t == Tracker.TRAKT) send(jsonPost("$traktAuth/oauth/device/code", JSONObject().put("client_id", id)))
-            else send(formPost("$simklApi/oauth2/device", "client_id" to id, "scope" to "media:read media:write"))
+        val id = t.clientId(settings.settings.first())
+        val r = send(formPost("$simklApi/oauth2/device", "client_id" to id, "scope" to "media:read media:write"))
         if (r.code != 200) throw IOException(r.problem())
         val o = JSONObject(r.body)
         val url = o.str("verification_url") ?: o.getString("verification_uri")
@@ -245,10 +259,9 @@ class Trackers(
 
     /** One look whether the viewer let Dayı Player in (at the code's interval); [PollResult.CONNECTED] saved the account. Offline counts as waiting. */
     suspend fun poll(t: Tracker, code: DeviceCode): PollResult = withContext(Dispatchers.IO) {
-        val id = t.clientId(settings.settings.first()) ?: return@withContext PollResult.FAILED
+        val id = t.clientId(settings.settings.first())
         val r = try {
-            if (t == Tracker.TRAKT) send(jsonPost("$traktAuth/oauth/device/token", JSONObject().put("code", code.deviceCode).put("client_id", id)))
-            else send(formPost("$simklApi/oauth2/token", "grant_type" to DEVICE_GRANT, "client_id" to id, "device_code" to code.deviceCode))
+            send(formPost("$simklApi/oauth2/token", "grant_type" to DEVICE_GRANT, "client_id" to id, "device_code" to code.deviceCode))
         } catch (e: IOException) {
             return@withContext PollResult.WAITING
         }
@@ -256,12 +269,12 @@ class Trackers(
             connect(t, id, JSONObject(r.body))
             return@withContext PollResult.CONNECTED
         }
-        // Trakt answers with the status alone (docs: 400 pending, 410 expired, 418 denied, 429 slow down); Simkl with an OAuth error.
+        // Simkl answers with an OAuth error.
         val error = runCatching { JSONObject(r.body).optString("error") }.getOrDefault("")
         when {
             r.code == 429 || error == "slow_down" -> PollResult.SLOW_DOWN
-            error == "authorization_pending" || (t == Tracker.TRAKT && r.code == 400) -> PollResult.WAITING
-            r.code == 418 || error == "access_denied" -> PollResult.DENIED
+            error == "authorization_pending" -> PollResult.WAITING
+            error == "access_denied" -> PollResult.DENIED
             r.code == 410 || error == "expired_token" -> PollResult.EXPIRED
             else -> PollResult.FAILED.also { EventLog.note(t.label, "sign-in refused: ${r.problem()}") }
         }
@@ -281,9 +294,8 @@ class Trackers(
     suspend fun disconnect(t: Tracker) = withContext(Dispatchers.IO) {
         t.stored(settings.settings.first())?.let { a ->
             attempt {
-                if (t == Tracker.TRAKT) send(jsonPost("$traktAuth/oauth/revoke", JSONObject().put("token", a.access).put("client_id", a.clientId)))
                 // Revoking either Simkl token ends both.
-                else send(formPost("$simklApi/oauth2/revoke", "client_id" to a.clientId, "token" to (a.refresh ?: a.access)))
+                send(formPost("$simklApi/oauth2/revoke", "client_id" to a.clientId, "token" to (a.refresh ?: a.access)))
             }.onFailure { EventLog.note(t.label, "couldn't end the sign-in at ${t.label}: ${it.message}") }
         }
         settings.update { t.withAccount(it, null) }
@@ -297,16 +309,15 @@ class Trackers(
     private val locks = Tracker.entries.associateWith { Mutex() }
 
     /**
-     * An access token that works now: refreshed a day before it runs out, or at once after a 401 ([force]). One at a time:
-     * Trakt's refresh tokens work once, and two refreshes would end the sign-in. Null when not connected (any more).
+     * An access token that works now: refreshed a day before it runs out, or at once after a 401 ([force]). One at a time,
+     * as a second refresh of the same token could end the sign-in. Null when not connected (any more).
      */
     private suspend fun token(t: Tracker, force: Boolean = false): String? = locks.getValue(t).withLock {
         val a = t.account(settings.settings.first()) ?: return null
         if (!force && a.expiresAtMs - now() > DAY_MS) return a.access
         val refresh = a.refresh ?: return a.access
         val r = try {
-            if (t == Tracker.TRAKT) send(jsonPost("$traktAuth/oauth/token", JSONObject().put("refresh_token", refresh).put("client_id", a.clientId).put("redirect_uri", OOB).put("grant_type", "refresh_token")))
-            else send(formPost("$simklApi/oauth2/token", "grant_type" to "refresh_token", "client_id" to a.clientId, "refresh_token" to refresh))
+            send(formPost("$simklApi/oauth2/token", "grant_type" to "refresh_token", "client_id" to a.clientId, "refresh_token" to refresh))
         } catch (e: IOException) {
             return a.access // offline: the old token may still do
         }
@@ -328,13 +339,12 @@ class Trackers(
     /** [path] on [t]'s API as the viewer (GET, or POST with [body]); null when not connected. A 401 refreshes the token once. Throws offline. */
     private suspend fun api(t: Tracker, path: String, body: JSONObject? = null): Answer? = withContext(Dispatchers.IO) {
         var token = token(t) ?: return@withContext null
-        val id = t.clientId(settings.settings.first()) ?: return@withContext null
-        val url = if (t == Tracker.TRAKT) traktApi + path
-            else simklApi + path + (if ('?' in path) "&" else "?") + "client_id=" + enc(id) + "&app-name=dayi-player&app-version=" + enc(appVersion)
+        val id = t.clientId(settings.settings.first())
+        val url = simklApi + path + (if ('?' in path) "&" else "?") + "client_id=" + enc(id) + "&app-name=dayi-player&app-version=" + enc(appVersion)
         var answer: Answer? = null
         for (round in 0..1) {
             val b = Request.Builder().url(url).header("Authorization", "Bearer $token").header("User-Agent", userAgent).header("Content-Type", "application/json")
-            if (t == Tracker.TRAKT) b.header("trakt-api-version", "2").header("trakt-api-key", id) else b.header("simkl-api-key", id)
+            b.header("simkl-api-key", id)
             if (body != null) b.post(body.toString().toRequestBody(JSON))
             answer = send(b.build())
             if (answer.code != 401 || round == 1) break
@@ -401,7 +411,7 @@ class Trackers(
             // Past 80 % a stop marks it watched: offline, or the service in trouble, that still has to get there.
             watched && (a == null || a.tooSoon || a.code >= 500) -> keep(Pending(t, m, true))
             a == null -> EventLog.note(t.label, "$action not sent: ${r.exceptionOrNull()?.message}")
-            // 409: the same title was just scrobbled; 422: stopped under 1 % (Trakt ignores it).
+            // 409: the same title was just scrobbled; 422: stopped under 1 %.
             a.code in 200..299 || a.code == 409 || a.code == 422 -> EventLog.note(t.label, "$action sent (${a.code}), ${percent.roundToInt()} %")
             else -> EventLog.note(t.label, "$action: ${a.problem()}" + if (a.code == 404) ", title not known there (${if (m.tmdb == null && m.imdb == null) "sent without" else "with"} an id)" else "")
         }
@@ -475,11 +485,11 @@ class Trackers(
         for (t in connectedNow()) {
             attempt {
                 flush(t)
-                val act = api(t, if (t == Tracker.TRAKT) "/sync/last_activities" else "/sync/activities") ?: return@attempt
+                val act = api(t, "/sync/activities") ?: return@attempt
                 if (act.code != 200) throw IOException(act.problem())
-                val fp = fingerprint(t, JSONObject(act.body))
+                val fp = fingerprint(JSONObject(act.body))
                 if (!force && loaded.value?.get(t)?.fingerprint == fp) return@attempt
-                val state = if (t == Tracker.TRAKT) fetchTrakt(fp) else fetchSimkl(fp)
+                val state = fetchSimkl(fp)
                 if (t.account(settings.settings.first()) == null) return@attempt // disconnected meanwhile
                 withContext(Dispatchers.IO) { file(t).apply { parentFile?.mkdirs() }.writeText(state.encode()) }
                 loaded.update { (it ?: emptyMap()) + (t to state) }
@@ -493,24 +503,6 @@ class Trackers(
         return a
     }
 
-    private suspend fun fetchTrakt(fp: String): TrackerState {
-        // Trakt pages watchlists (a small first page without asking); MAX_PAGES of PAGE titles is plenty for a row.
-        suspend fun list(path: String): List<JSONObject> {
-            val out = ArrayList<JSONObject>()
-            var page = 1
-            do {
-                val a = ok(Tracker.TRAKT, "$path?page=$page&limit=$PAGE")
-                out += JSONArray(a.body).objects()
-            } while (page++ < minOf(a.pages, MAX_PAGES))
-            return out
-        }
-        fun List<JSONObject>.titles(key: String, show: Boolean) = mapNotNull { it.optJSONObject(key)?.let { m -> Media.of(m, show) } }
-        val watchlist = list("/sync/watchlist/movies/added/desc").titles("movie", false) + list("/sync/watchlist/shows/added/desc").titles("show", true)
-        val movies = JSONArray(ok(Tracker.TRAKT, "/sync/watched/movies").body).objects().titles("movie", false)
-        val shows = JSONArray(ok(Tracker.TRAKT, "/sync/watched/shows").body).objects().mapNotNull { o -> o.optJSONObject("show")?.let { Media.of(it, true) }?.let { it to TrackerState.episodes(o) } }
-        return TrackerState(fp, watchlist, movies, shows)
-    }
-
     private suspend fun fetchSimkl(fp: String): TrackerState {
         suspend fun items(path: String, key: String): List<JSONObject> {
             val body = ok(Tracker.SIMKL, path).body
@@ -520,6 +512,9 @@ class Trackers(
         val movies = items("/sync/all-items/movies", "movies")
         // extended=full with include_all_episodes: each series' watched episodes, also of series marked completed at once.
         val shows = items("/sync/all-items/shows?extended=full&include_all_episodes=yes", "shows")
+        // Paused and not finished, as a list of its own.
+        val playback = ok(Tracker.SIMKL, "/sync/playback").body
+        val paused = runCatching { JSONArray(playback).objects() }.getOrDefault(emptyList()) // nothing paused may come as "null"
         fun List<JSONObject>.titles(key: String, show: Boolean) = mapNotNull { it.optJSONObject(key)?.let { m -> Media.of(m, show) } }
         fun List<JSONObject>.planned(yes: Boolean) = filter { (it.optString("status") == "plantowatch") == yes }
         return TrackerState(
@@ -527,12 +522,26 @@ class Trackers(
             movies.planned(true).titles("movie", false) + shows.planned(true).titles("show", true),
             movies.filter { it.optString("status") == "completed" }.titles("movie", false),
             shows.planned(false).mapNotNull { o -> o.optJSONObject("show")?.let { Media.of(it, true) }?.let { it to TrackerState.episodes(o) } },
+            movies.filter { it.optString("status") == "completed" }.mapNotNull { seen(it, "movie", false) } + shows.planned(false).mapNotNull { seen(it, "show", true) },
+            paused.mapNotNull(::paused),
         )
+    }
+
+    private fun seen(o: JSONObject, key: String, show: Boolean): Seen? =
+        o.optJSONObject(key)?.let { Media.of(it, show) }?.let { Seen(it, isoTime(o.str("last_watched_at")), o.optString("status") == "watching") }
+
+    private fun paused(o: JSONObject): Paused? {
+        val at = isoTime(o.str("paused_at"))
+        val percent = o.optDouble("progress", 0.0).toFloat()
+        if (o.str("type") == "movie") return o.optJSONObject("movie")?.let { Media.of(it, false) }?.let { Paused(it, 0, 0, percent, at) }
+        val show = (o.optJSONObject("show") ?: o.optJSONObject("anime"))?.let { Media.of(it, true) } ?: return null
+        val e = o.optJSONObject("episode") ?: return null
+        return Paused(show, e.optInt("season"), e.optInt("number"), percent, at)
     }
 
     // --- Requests
 
-    private class Answer(val code: Int, val body: String, val pages: Int) {
+    private class Answer(val code: Int, val body: String) {
         /** Asked again too quickly; Simkl says so with a 400. */
         val tooSoon get() = code == 429 || code == 400 && body.contains("rate_limit", ignoreCase = true)
 
@@ -541,9 +550,7 @@ class Trackers(
             .getOrNull()?.joinToString(": ")?.ifEmpty { null } ?: "HTTP $code"
     }
 
-    private fun send(r: Request): Answer = http.newCall(r).execute().use { Answer(it.code, it.body?.string().orEmpty(), it.header("X-Pagination-Page-Count")?.toIntOrNull() ?: 1) }
-
-    private fun jsonPost(url: String, o: JSONObject) = Request.Builder().url(url).header("User-Agent", userAgent).post(o.toString().toRequestBody(JSON)).build()
+    private fun send(r: Request): Answer = http.newCall(r).execute().use { Answer(it.code, it.body?.string().orEmpty()) }
 
     private fun formPost(url: String, vararg fields: Pair<String, String>) =
         Request.Builder().url(url).header("User-Agent", userAgent).post(FormBody.Builder().apply { fields.forEach { (k, v) -> add(k, v) } }.build()).build()
@@ -551,23 +558,20 @@ class Trackers(
     companion object {
         private val JSON = "application/json".toMediaType()
         private const val DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code"
-        private const val OOB = "urn:ietf:wg:oauth:2.0:oob"
         private const val WEEK_S = 7 * 24 * 3600L
         private const val DAY_MS = 24 * 3_600_000L
         private const val PULL_GAP_MS = 15 * 60_000L
-        private const val PAGE = 250
-        private const val MAX_PAGES = 4
         private const val MAX_PENDING = 20
         const val WATCHED_PERCENT = 80f
 
-        /** The parts of the last activity that change what Dayı Player shows: watched titles and the watchlist. */
-        internal fun fingerprint(t: Tracker, o: JSONObject): String = when (t) {
-            Tracker.TRAKT -> listOf(
-                o.optJSONObject("movies")?.str("watched_at"), o.optJSONObject("episodes")?.str("watched_at"),
-                o.optJSONObject("movies")?.str("watchlisted_at"), o.optJSONObject("shows")?.str("watchlisted_at"), o.optJSONObject("watchlist")?.str("updated_at"),
-            )
-            Tracker.SIMKL -> listOf(o.optJSONObject("movies")?.str("all"), o.optJSONObject("tv_shows")?.str("all"))
-        }.joinToString("|")
+        /** The parts of the last activity that change what Dayı Player shows: watched titles, the watchlist and pauses. */
+        internal fun fingerprint(o: JSONObject): String = listOf("movies", "tv_shows")
+            .flatMap { k -> o.optJSONObject(k).let { listOf(it?.str("all"), it?.str("playback")) } }.joinToString("|")
+
+        /** "2026-12-01T10:00:00Z" (UTC, maybe with a fraction) in milliseconds; 0 when missing or unreadable. */
+        internal fun isoTime(text: String?): Long = text?.takeIf { it.length >= 19 }?.let {
+            runCatching { SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.parse(it.take(19))?.time }.getOrNull()
+        } ?: 0L
 
         private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
     }
@@ -594,7 +598,7 @@ private fun simklHits(body: String): List<TmdbHit> = JSONArray(body).objects().m
 private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
 
 /**
- * [item] as Trakt and Simkl take it; null for anything but a film or an episode of the library (recordings, downloads,
+ * [item] as Simkl takes it; null for anything but a film or an episode of the library (recordings, downloads,
  * live TV). The title matched by hand wins, then TMDB's answer (when the viewer has a key), then the provider's own TMDB
  * number: a translated title alone may not be known there, so without any number the original one is sent when known.
  */
@@ -632,7 +636,7 @@ suspend fun mediaOf(item: VodPlay, db: DayiPlayerDatabase, library: LibraryRepos
     return Media(sentTitle(name, own?.originalName, tmdbId), year, tmdbId, info?.imdbId, show = episode, season = item.season, episode = item.episode)
 }
 
-/** The title Trakt and Simkl get: the playlist's, or without a TMDB number to find it by the [original] one when known. */
+/** The title Simkl gets: the playlist's, or without a TMDB number to find it by the [original] one when known. */
 fun sentTitle(name: String, original: String?, tmdbId: Long?): String =
     TitleCleaner.clean(original.takeIf { tmdbId == null } ?: name)
 

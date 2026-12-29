@@ -406,7 +406,7 @@ class SettingsHomeTest {
         }
     }
 
-    /** Trakt and Simkl sit at the end of the API keys page. Without a client ID, connecting asks for the viewer's own first. */
+    /** Simkl sits at the end of the API keys page, with Dayı Player's own client ID unless the viewer enters one. */
     private fun trackerRows(device: FormFactor, name: String) {
         show(device, "tr")
         rule.runOnUiThread { SettingsPlace.open(Section.API_KEYS) }
@@ -414,15 +414,12 @@ class SettingsHomeTest {
         rule.onNodeWithTag("setting_simkl_client_id").performScrollTo().assertIsDisplayed()
         rule.waitForIdle()
         shot("$name-trackers")
-        // Trakt needs the viewer's client ID first; Simkl has Dayı Player's, so its dialog comes only from its own row.
-        listOf("trakt" to "setting_trakt", "simkl" to "setting_simkl_client_id").forEach { (tracker, row) ->
-            rule.onNodeWithTag(row).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-            waitFor { exists("tracker_client_id_dialog") }
-            shot("$name-$tracker-client-id")
-            back()
-            waitFor { !exists("tracker_client_id_dialog") }
-            assertTrue("connected rows only once connected", !exists("setting_${tracker}_disconnect"))
-        }
+        rule.onNodeWithTag("setting_simkl_client_id").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { exists("tracker_client_id_dialog") }
+        shot("$name-simkl-client-id")
+        back()
+        waitFor { !exists("tracker_client_id_dialog") }
+        assertTrue("connected rows only once connected", !exists("setting_simkl_disconnect"))
     }
 
     @Test

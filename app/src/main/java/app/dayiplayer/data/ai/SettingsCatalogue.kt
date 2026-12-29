@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 255 rows, 151 of them it can change. */
+/** Every Settings row the assistant knows: 252 rows, 151 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -13,12 +13,9 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_ai_changes", "Let the assistant change settings", "AI assistant", null, "Each change shows Undo. Off: it only says where a setting is."),
     SettingInfo("setting_assistant_shown", "Show Ask Dayı Player", "AI assistant", null, "Off hides its buttons in the top bar, the options, Search and the phone's bar. Your key stays."),
     SettingInfo("setting_ai_open", "Talk to Dayı Player now", "AI assistant", null, null),
-    SettingInfo("setting_trakt", "Connect Trakt", "Connected services", "Trakt and Simkl", null),
-    SettingInfo("setting_trakt_disconnect", "Disconnect Trakt", "Connected services", "Trakt and Simkl", null),
-    SettingInfo("setting_trakt_client_id", "Use my own Trakt client ID", "Connected services", "Trakt and Simkl", null),
-    SettingInfo("setting_simkl", "Connect Simkl", "Connected services", "Trakt and Simkl", null),
-    SettingInfo("setting_simkl_disconnect", "Disconnect Simkl", "Connected services", "Trakt and Simkl", null),
-    SettingInfo("setting_simkl_client_id", "Use my own Simkl client ID", "Connected services", "Trakt and Simkl", null),
+    SettingInfo("setting_simkl", "Connect Simkl", "Connected services", null, null),
+    SettingInfo("setting_simkl_disconnect", "Disconnect Simkl", "Connected services", null, null),
+    SettingInfo("setting_simkl_client_id", "Use my own Simkl client ID", "Connected services", null, null),
     SettingInfo("setting_language", "Language", "Language and start-up", null, null),
     SettingInfo("setting_start_fullscreen", "Open last channel fullscreen on start", "Language and start-up", "When Dayı Player starts", "When off, Dayı Player starts on the TV guide; OK on a channel plays it.", Change.Switch({ it.startFullscreen }, { s, v -> s.copy(startFullscreen = v) })),
     SettingInfo("setting_start_home", "Start on the home page", "Language and start-up", "When Dayı Player starts", null, Change.Switch({ it.startOnHome }, { s, v -> s.copy(startOnHome = v) })),

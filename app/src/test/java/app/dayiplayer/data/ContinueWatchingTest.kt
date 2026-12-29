@@ -1,6 +1,7 @@
 package app.dayiplayer.data
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.SeriesEntity
@@ -8,6 +9,7 @@ import app.dayiplayer.data.db.WatchProgressEntity
 import app.dayiplayer.data.sync.SyncHarness
 import app.dayiplayer.data.sync.text
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -39,7 +41,7 @@ class ContinueWatchingTest {
         h.db.vod().upsertSeriesBlocking(listOf(SeriesEntity(pid, seriesId, "Show $seriesId", "Drama", "cover$seriesId", null, null, null, null, 1, 1, lastModified = lastModified)))
         h.routes[seriesInfo + seriesId] = {
             text((1..episodes).joinToString(",", """{"info":{},"episodes":{"1":[""", "]}}") { n ->
-                """{"id":"${seriesId * 100 + n}","episode_num":$n,"title":"Part $n","container_extension":"mp4","info":{"movie_image":"still${seriesId * 100 + n}"}}"""
+                """{"id":"${seriesId * 100 + n}","episode_num":$n,"title":"Part $n","container_extension":"mp4","info":{"duration_secs":600,"movie_image":"still${seriesId * 100 + n}"}}"""
             })
         }
     }
@@ -238,5 +240,132 @@ class ContinueWatchingTest {
         watched(pid, "movie:1", null, at = now, position = 90_000)
         watched(pid, "episode:903", 9, at = now, position = 10_000)
         assertEquals(setOf("movie:1", "episode:903", "episode:801"), cards(pid).map { it.progress.itemKey }.toSet())
+    }
+
+    private fun show(seriesId: Long, watched: Int, at: Long, watching: Boolean = true): Pair<Seen, Pair<Media, Set<Int>>> {
+        val media = Media(show = true, title = "Show $seriesId", year = null, tmdb = null, imdb = "tt$seriesId")
+        return Seen(media, at, watching) to (media to (1..watched).map { TrackerState.code(1, it) }.toSet())
+    }
+
+    private fun simkl(vararg shows: Pair<Seen, Pair<Media, Set<Int>>>, films: List<Seen> = emptyList()) = LibraryRepository(
+        h.db, h.http,
+        simkl = flowOf(TrackerState("f", emptyList(), emptyList(), shows.map { it.second }, shows.map { it.first } + films)),
+    )
+
+    private suspend fun rows(repo: LibraryRepository, pid: Long) = repo.continueWatching(pid, now, early = false).first()
+
+    @Test
+    fun simklMovesASeriesOnAndDropsAFinishedOne() = runBlocking {
+        val pid = account()
+        series(pid, 9, 4)
+        series(pid, 8, 2)
+        watched(pid, "episode:901", 9, at = now - 3 * day, position = 60_000)
+        watched(pid, "episode:801", 8, at = now - 3 * day, position = 60_000)
+        val shown = rows(simkl(show(9, 2, now - day), show(8, 2, now - day, watching = false)), pid)
+        assertEquals(listOf("episode:903"), shown.map { it.next?.itemKey })
+    }
+
+    @Test
+    fun whatWasWatchedHereAfterSimklStays() = runBlocking {
+        val pid = account()
+        series(pid, 9, 4)
+        watched(pid, "episode:901", 9, at = now - day, position = 60_000)
+        val card = rows(simkl(show(9, 2, now - 3 * day)), pid).single()
+        assertEquals("episode:901", card.progress.itemKey)
+        assertEquals(null, card.next)
+    }
+
+    @Test
+    fun aSeriesWatchedElsewhereGetsItsNextEpisode() = runBlocking {
+        val pid = account()
+        series(pid, 9, 3)
+        series(pid, 8, 2)
+        // Show 9 has an episode left; show 8 is watched as far as the playlist goes; show 7 isn't in the playlist.
+        val shown = rows(simkl(show(9, 2, now - day), show(8, 2, now - day), show(7, 1, now - day)), pid)
+        assertEquals(listOf("episode:903"), shown.map { it.next?.itemKey })
+    }
+
+    @Test
+    fun aCardFromSimklCanBeTakenOff() = runBlocking {
+        val pid = account()
+        series(pid, 9, 3)
+        val repo = simkl(show(9, 2, now - day))
+        val card = rows(repo, pid).single()
+        repo.removeFromContinueWatching(card.progress)
+        assertEquals(emptyList<Resume>(), rows(repo, pid))
+    }
+
+    @Test
+    fun aFilmFinishedElsewhereLeavesTheRow() = runBlocking {
+        val pid = account()
+        h.db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, 2, "Some Film (2020)", "Drama", null, null, "mp4", null, 1, 1)))
+        watched(pid, "movie:2", null, at = now - 2 * day, position = 60_000)
+        val film = Seen(Media(show = false, title = "Some Film", year = 2020), now - day, watching = false)
+        assertEquals(emptyList<Resume>(), rows(simkl(films = listOf(film)), pid))
+    }
+
+    private fun paused(vararg list: Paused) = LibraryRepository(h.db, h.http, simkl = flowOf(TrackerState("f", emptyList(), emptyList(), emptyList(), emptyList(), list.toList())))
+
+    @Test
+    fun aPauseElsewhereMovesTheCardsToItsPlace() = runBlocking {
+        val pid = account()
+        h.db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, 2, "Some Film (2020)", "Drama", null, null, "mp4", null, 1, 1)))
+        watched(pid, "movie:2", null, at = now - 2 * day, position = 60_000)
+        val film = paused(Paused(Media(show = false, title = "Some Film", year = 2020), 0, 0, 50f, now - day))
+        val row = rows(film, pid).single().progress
+        // Half of the length known here, and as new as the pause.
+        assertEquals(row.durationMs / 2, row.positionMs)
+        assertEquals(now - day - SAME_VIEWING_MS, row.updatedAt)
+    }
+
+    @Test
+    fun aPauseSeenOnceStaysAfterSimklDropsIt() = runBlocking {
+        val pid = account()
+        h.db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, 2, "Some Film (2020)", "Drama", null, null, "mp4", null, 1, 1)))
+        watched(pid, "movie:2", null, at = now - 3 * day, position = 60_000)
+        rows(paused(Paused(Media(show = false, title = "Some Film", year = 2020), 0, 0, 50f, now - day)), pid)
+        val row = rows(paused(), pid).single().progress
+        assertEquals(row.durationMs / 2, row.positionMs)
+        assertEquals(now - day - SAME_VIEWING_MS, row.updatedAt)
+    }
+
+    @Test
+    fun anEpisodesPauseStaysAfterSimklDropsIt() = runBlocking {
+        val pid = account()
+        series(pid, 9, 3)
+        rows(paused(Paused(Media(show = true, title = "Show 9", year = null), 1, 2, 40f, now - day)), pid)
+        val row = rows(paused(), pid).single().progress
+        assertEquals(LibraryRepository.episodeKey(902), row.itemKey)
+        assertEquals(240_000, row.positionMs)
+    }
+
+    @Test
+    fun aLaterPauseReplacesTheKeptOne() = runBlocking {
+        val pid = account()
+        h.db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, 2, "Some Film (2020)", "Drama", null, null, "mp4", null, 1, 1)))
+        watched(pid, "movie:2", null, at = now - 3 * day, position = 60_000)
+        val media = Media(show = false, title = "Some Film", year = 2020)
+        rows(paused(Paused(media, 0, 0, 50f, now - day)), pid)
+        // Moved on a few minutes later on the other device.
+        val row = rows(paused(Paused(media, 0, 0, 60f, now - day + 3 * 60_000)), pid).single().progress
+        assertEquals(row.durationMs * 6 / 10, row.positionMs)
+    }
+
+    @Test
+    fun whatWasPlayedHereAfterThePauseStays() = runBlocking {
+        val pid = account()
+        h.db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, 2, "Some Film (2020)", "Drama", null, null, "mp4", null, 1, 1)))
+        watched(pid, "movie:2", null, at = now - day, position = 60_000)
+        val film = paused(Paused(Media(show = false, title = "Some Film", year = 2020), 0, 0, 50f, now - 2 * day))
+        assertEquals(60_000, rows(film, pid).single().progress.positionMs)
+    }
+
+    @Test
+    fun anEpisodePausedElsewhereIsOffered() = runBlocking {
+        val pid = account()
+        series(pid, 9, 3)
+        val repo = paused(Paused(Media(show = true, title = "Show 9", year = null), 1, 2, 40f, now - day))
+        val row = rows(repo, pid).single()
+        assertEquals(LibraryRepository.episodeKey(902), row.next!!.itemKey)
     }
 }

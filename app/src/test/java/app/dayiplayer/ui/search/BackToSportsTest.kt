@@ -61,6 +61,7 @@ import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -320,6 +321,29 @@ class BackToSportsTest {
 
     @Test
     fun sportsModesLiveTvOnATv() = fromTheGuide(mode = true)
+
+    private fun open(screen: Screen) {
+        rule.runOnUiThread { runBlocking { graph.openScreen.emit(screen) } }
+        rule.waitForIdle()
+    }
+
+    /** A channel stopped on a page without video stays stopped on Sports and Radar, and comes back in the guide. */
+    @Test
+    fun sportsAndRadarStartNothing() {
+        start(FormFactor.TV, mode = false)
+        waitFor("the first game's focus") { focused("schedule_game_15") }
+        press(Key.DirectionCenter)
+        waitFor("the channel") { playing() != null }
+        val name = playing()
+        open(Screen.Recordings)
+        waitFor("the stop") { playing() == null }
+        open(Screen.Sports)
+        assertNull(playing())
+        open(Screen.Radar)
+        assertNull(playing())
+        open(Screen.Guide)
+        waitFor("the channel again") { playing() == name }
+    }
 
     @Test
     fun aScreenPlayedOverTimeAndAgainIsOpenOnlyOnce() {

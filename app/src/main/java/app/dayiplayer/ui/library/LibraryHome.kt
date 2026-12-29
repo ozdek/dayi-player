@@ -181,7 +181,7 @@ fun LibraryScreen() {
     val first = remember { FocusRequester() }
     // The title opened from a row ("<row>\u001F<title>"): coming back from its page, the focus returns to that row and card.
     var backTo by rememberSaveable { mutableStateOf<String?>(null) }
-    // Trakt and Simkl: their watchlists and what was watched elsewhere, looked at again (one small call when unchanged).
+    // Simkl: its watchlist and what was watched elsewhere, looked at again (one small call when unchanged).
     LaunchedEffect(Unit) { graph.appScope.launch { graph.trackers.pull() } }
     // The same for a title opened from the search's results.
     var found by rememberSaveable { mutableStateOf<String?>(null) }
@@ -486,7 +486,7 @@ private fun HomeRows(
         val found = graph.library.findInLibrary(lists, info.recommendations)
         if (found.isNotEmpty()) value = name to found
     }
-    // A connected Trakt or Simkl account: its watchlist's titles that this playlist has (not on My list's tab).
+    // A connected Simkl account: its watchlist's titles that this playlist has (not on My list's tab).
     val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
     val watchlists by produceState(emptyList<Pair<Tracker, List<Any>>>(), lists, series, saved, trackerStates) {
         value = if (saved) emptyList() else trackerStates.entries.sortedBy { it.key }.mapNotNull { (tracker, state) ->
@@ -655,7 +655,7 @@ private fun HomeRows(
                 }
                 watchlists.forEach { (tracker, titles) ->
                     val key = watchlistKey(tracker)
-                    val name = if (tracker == Tracker.TRAKT) t("Trakt watchlist") else t("Simkl watchlist")
+                    val name = t("Simkl watchlist")
                     item(key = key) { Box(Modifier.homeRow(key)) { TitleRow(name, key, titles.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
                 }
                 if (recent.isNotEmpty()) item(key = "recent") {

@@ -694,7 +694,7 @@ data class AppSettings(
     val showSports: Boolean = true,
     /** Sections the viewer can take out of the menus, apart from Home and Sports. */
     val menu: MenuSections = MenuSections(),
-    /** Trakt and Simkl (Settings → API keys). This device only. */
+    /** Simkl (Settings → API keys). This device only. */
     val watchSync: WatchSync = WatchSync(),
     /** Settings → General: the home page (what's on now, soon and tonight on the viewer's channels) in the menus, and Dayi Player opening on it. */
     val showHome: Boolean = true,
@@ -926,8 +926,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(OPENSUBTITLES_KEY, next.openSubtitles.key)
             p.setOrRemove(OPENSUBTITLES_USER, next.openSubtitles.user)
             p.setOrRemove(OPENSUBTITLES_PASS, next.openSubtitles.pass)
-            p.setOrRemove(TRAKT_CLIENT_ID, next.watchSync.traktClientId)
-            p.setOrRemove(TRAKT_ACCOUNT, next.watchSync.traktAccount)
+            // Sign-ins left by versions that had Trakt.
+            p.remove(TRAKT_CLIENT_ID)
+            p.remove(TRAKT_ACCOUNT)
             p.setOrRemove(SIMKL_CLIENT_ID, next.watchSync.simklClientId)
             p.setOrRemove(SIMKL_ACCOUNT, next.watchSync.simklAccount)
             p.setOrRemove(PEXELS_KEY, next.pexelsKey)
@@ -1388,7 +1389,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         mergeQualities = p[MERGE_QUALITIES] ?: false,
         sportsScores = p[SPORTS_SCORES] ?: false,
         showSports = p[SHOW_SPORTS] ?: true,
-        watchSync = WatchSync(p[TRAKT_CLIENT_ID], p[TRAKT_ACCOUNT], p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
+        watchSync = WatchSync(p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
         menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES], p[WEATHER_PLACE],
             LivePrefs(p[LIVE_ALL] ?: false, p[LIVE_LISTS] ?: emptySet(), p[LIVE_CLOSED] ?: emptySet()),
             listNames = p[LIST_NAMES] ?: true),
@@ -1593,7 +1594,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         /** Settings this device keeps to itself: never in a backup or a synced setup. */
         fun deviceOnly(key: String) = key.startsWith("sync_") || key == "last_update_check" || key == "seen_version" ||
             key == "background_photo" || // names a file of this device
-            key.startsWith("trakt_") || key.startsWith("simkl_") || // sign-ins of Trakt and Simkl
+            key.startsWith("trakt_") || key.startsWith("simkl_") || // sign-ins of Simkl (and of Trakt, in older versions)
             key == "sports_alert_state" || // what this device's sports notifications already told
             key == "ai_key" || // the AI key costs money if it leaks
             key == "nas_pass" || // the login of the viewer's network folder
