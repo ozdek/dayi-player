@@ -1,4 +1,10 @@
 {
+  "0.9.86.5": [
+    {"title": "Account window", "text": "Each playlist now takes two lines, with buttons to add and edit lists."},
+    {"title": "Search", "text": "Searching is faster, mostly on big playlists."},
+    {"title": "Less storage", "text": "Guide descriptions are now kept only for yesterday, today and tomorrow."},
+    {"title": "Smoother films", "text": "The search for other copies of titles now waits while a film or episode plays."}
+  ],
   "0.9.86.4": [
     {"title": "Double tap to skip", "text": "On phones and tablets, tap twice at either side of the video to skip 10 seconds."},
     {"title": "Icons", "text": "The film and series player now uses the same filled icons as the menus."},

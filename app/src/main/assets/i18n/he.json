@@ -1924,5 +1924,12 @@
 "Edit lists": "עריכת רשימות",
 "%s channels": "%s ערוצים",
 "%s films": "%s סרטים",
-"%s series": "%s סדרות"
+"%s series": "%s סדרות",
+"Account window": "חלון החשבון",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "כל רשימת השמעה תופסת עכשיו שתי שורות, עם לחצנים להוספה ולעריכה של רשימות.",
+"Searching is faster, mostly on big playlists.": "החיפוש מהיר יותר, בעיקר ברשימות גדולות.",
+"Less storage": "פחות נפח אחסון",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "תיאורי המדריך נשמרים עכשיו רק לאתמול, להיום ולמחר.",
+"Smoother films": "סרטים חלקים יותר",
+"The search for other copies of titles now waits while a film or episode plays.": "החיפוש אחר עותקים נוספים של כותרים ממתין עכשיו בזמן שסרט או פרק מתנגנים."
 }

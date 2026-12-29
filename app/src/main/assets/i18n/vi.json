@@ -1924,5 +1924,12 @@
 "Edit lists": "Sửa danh sách",
 "%s channels": "%s kênh",
 "%s films": "%s phim",
-"%s series": "%s phim bộ"
+"%s series": "%s phim bộ",
+"Account window": "Cửa sổ tài khoản",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Mỗi danh sách phát giờ gọn trong hai dòng, có nút thêm và sửa danh sách.",
+"Searching is faster, mostly on big playlists.": "Tìm kiếm nhanh hơn, nhất là với danh sách phát lớn.",
+"Less storage": "Ít tốn bộ nhớ hơn",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Mô tả trong lịch phát sóng giờ chỉ được giữ cho hôm qua, hôm nay và ngày mai.",
+"Smoother films": "Xem phim mượt hơn",
+"The search for other copies of titles now waits while a film or episode plays.": "Việc tìm các bản khác của phim giờ sẽ chờ khi đang phát phim hoặc tập phim."
 }

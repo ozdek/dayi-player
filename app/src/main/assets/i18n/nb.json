@@ -1919,5 +1919,12 @@
 "Edit lists": "Rediger lister",
 "%s channels": "%s kanaler",
 "%s films": "%s filmer",
-"%s series": "%s serier"
+"%s series": "%s serier",
+"Account window": "Kontovindu",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Hver spilleliste tar nå to linjer, med knapper for å legge til og redigere lister.",
+"Searching is faster, mostly on big playlists.": "Søket er raskere, særlig med store spillelister.",
+"Less storage": "Mindre lagringsplass",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Beskrivelser i programoversikten lagres nå bare for i går, i dag og i morgen.",
+"Smoother films": "Jevnere filmer",
+"The search for other copies of titles now waits while a film or episode plays.": "Søket etter andre kopier av titler venter nå mens en film eller episode spilles."
 }

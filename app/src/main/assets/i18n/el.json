@@ -1924,5 +1924,12 @@
 "Edit lists": "Επεξεργασία λιστών",
 "%s channels": "%s κανάλια",
 "%s films": "%s ταινίες",
-"%s series": "%s σειρές"
+"%s series": "%s σειρές",
+"Account window": "Παράθυρο λογαριασμού",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Κάθε λίστα αναπαραγωγής πιάνει πλέον δύο γραμμές, με κουμπιά για προσθήκη και επεξεργασία λιστών.",
+"Searching is faster, mostly on big playlists.": "Η αναζήτηση είναι πιο γρήγορη, κυρίως σε μεγάλες λίστες.",
+"Less storage": "Λιγότερος χώρος",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Οι περιγραφές του οδηγού διατηρούνται πλέον μόνο για χθες, σήμερα και αύριο.",
+"Smoother films": "Πιο ομαλές ταινίες",
+"The search for other copies of titles now waits while a film or episode plays.": "Η αναζήτηση άλλων αντιγράφων των τίτλων περιμένει πλέον όσο παίζει ταινία ή επεισόδιο."
 }

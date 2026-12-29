@@ -1923,5 +1923,12 @@
 "Edit lists": "યાદીઓ સંપાદિત કરો",
 "%s channels": "%s ચેનલ",
 "%s films": "%s ફિલ્મો",
-"%s series": "%s સિરીઝ"
+"%s series": "%s સિરીઝ",
+"Account window": "એકાઉન્ટ વિન્ડો",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "દરેક પ્લેલિસ્ટ હવે બે લીટી લે છે, યાદીઓ ઉમેરવા અને બદલવાના બટન સાથે.",
+"Searching is faster, mostly on big playlists.": "શોધ હવે ઝડપી છે, ખાસ કરીને મોટી પ્લેલિસ્ટમાં.",
+"Less storage": "ઓછો સ્ટોરેજ",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "ગાઇડનાં વર્ણનો હવે ફક્ત ગઈકાલ, આજ અને આવતીકાલ માટે રખાય છે.",
+"Smoother films": "વધુ સરળ ફિલ્મો",
+"The search for other copies of titles now waits while a film or episode plays.": "ફિલ્મ કે એપિસોડ ચાલતી વખતે શીર્ષકોની બીજી નકલોની શોધ હવે રાહ જુએ છે."
 }

@@ -2011,5 +2011,12 @@
 "Edit lists": "Listeleri düzenle",
 "%s channels": "%s kanal",
 "%s films": "%s film",
-"%s series": "%s dizi"
+"%s series": "%s dizi",
+"Account window": "Hesap penceresi",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Her liste artık iki satırda; liste ekleme ve düzenleme düğmeleri de var.",
+"Searching is faster, mostly on big playlists.": "Arama artık daha hızlı, özellikle büyük listelerde.",
+"Less storage": "Daha az depolama",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Rehber açıklamaları artık yalnızca dün, bugün ve yarın için saklanıyor.",
+"Smoother films": "Daha akıcı filmler",
+"The search for other copies of titles now waits while a film or episode plays.": "Film ya da bölüm oynarken başlıkların diğer kopyalarının aranması artık bekliyor."
 }
