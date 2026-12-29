@@ -1906,5 +1906,11 @@
   "%s of %s, shown from left to right in this order": "%s van %s, van links naar rechts in deze volgorde",
   "Behind \"More\" in the player": "Onder \"Meer\" in de speler",
   "Not shown anywhere": "Nergens zichtbaar",
-  "On a phone the bar shows at most %s.": "Op een telefoon toont de balk er hooguit %s."
+  "On a phone the bar shows at most %s.": "Op een telefoon toont de balk er hooguit %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Houd OK ingedrukt op een knop van de speler om die te verplaatsen, toe te voegen of te verbergen.",
+  "Settings are now grouped by subject.": "De instellingen zijn nu per onderwerp gegroepeerd.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Alleen het gekozen pictogram toont zijn naam en de andere blijven op hun plek.",
+  "With the remote, Back in the channel list now returns to the video.": "Met de afstandsbediening gaat Terug in de zenderlijst nu naar de video.",
+  "Series and film pages now open at once after a playlist refresh.": "Pagina’s van series en films openen nu direct na het vernieuwen van de afspeellijst.",
+  "Match details, dates and day names are now in your language.": "Wedstrijddetails, datums en dagen staan nu in uw taal."
 }

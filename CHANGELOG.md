@@ -5,7 +5,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-### New
+## 0.9.86.2 — 2026-12-29
+
+Everything since 0.9.86.1.
+
+### Added
 - **Choose the buttons of the live player.** Hold OK on a button (hold it with a finger on a phone or tablet) to move it under "More", add it to the bar, move it left or right, or hide it. Settings > Remote and touch > Player buttons shows the bar, "More" and the hidden ones together, where you can carry buttons between them.
 
 ### Changed

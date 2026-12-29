@@ -1906,5 +1906,11 @@
   "%s of %s, shown from left to right in this order": "%s מתוך %s, מוצגים משמאל לימין בסדר הזה",
   "Behind \"More\" in the player": "בתוך \"עוד\" בנגן",
   "Not shown anywhere": "לא מוצגים בשום מקום",
-  "On a phone the bar shows at most %s.": "בטלפון הסרגל מציג %s לכל היותר."
+  "On a phone the bar shows at most %s.": "בטלפון הסרגל מציג %s לכל היותר.",
+  "Hold OK on a button of the player to move, add or hide it.": "החזיקו את OK על כפתור בנגן כדי להזיז, להוסיף או להסתיר אותו.",
+  "Settings are now grouped by subject.": "ההגדרות מקובצות עכשיו לפי נושא.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "רק הסמל שאתם עליו מציג את שמו, והסמלים האחרים נשארים במקומם.",
+  "With the remote, Back in the channel list now returns to the video.": "בשלט, ״חזרה״ ברשימת הערוצים מחזיר עכשיו לווידאו.",
+  "Series and film pages now open at once after a playlist refresh.": "דפי הסדרות והסרטים נפתחים עכשיו מיד לאחר רענון הפלייליסט.",
+  "Match details, dates and day names are now in your language.": "פרטי המשחקים, התאריכים ושמות הימים מוצגים עכשיו בשפה שלכם."
 }

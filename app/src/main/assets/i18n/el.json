@@ -1906,5 +1906,11 @@
   "%s of %s, shown from left to right in this order": "%s από %s, εμφανίζονται από αριστερά προς τα δεξιά με αυτή τη σειρά",
   "Behind \"More\" in the player": "Μέσα στα \"Περισσότερα\" της αναπαραγωγής",
   "Not shown anywhere": "Δεν εμφανίζονται πουθενά",
-  "On a phone the bar shows at most %s.": "Σε τηλέφωνο η γραμμή δείχνει το πολύ %s."
+  "On a phone the bar shows at most %s.": "Σε τηλέφωνο η γραμμή δείχνει το πολύ %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Κρατήστε πατημένο το OK σε ένα κουμπί του player για να το μετακινήσετε, να το προσθέσετε ή να το κρύψετε.",
+  "Settings are now grouped by subject.": "Οι ρυθμίσεις είναι πλέον ομαδοποιημένες ανά θέμα.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Μόνο το εικονίδιο όπου βρίσκεστε δείχνει το όνομά του και τα άλλα μένουν στη θέση τους.",
+  "With the remote, Back in the channel list now returns to the video.": "Με το τηλεχειριστήριο, το Πίσω στη λίστα καναλιών επιστρέφει πλέον στο βίντεο.",
+  "Series and film pages now open at once after a playlist refresh.": "Οι σελίδες σειρών και ταινιών ανοίγουν πλέον αμέσως μετά την ανανέωση της λίστας.",
+  "Match details, dates and day names are now in your language.": "Οι λεπτομέρειες αγώνων, οι ημερομηνίες και οι ημέρες είναι πλέον στη γλώσσα σας."
 }

@@ -1906,5 +1906,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s, hiển thị từ trái sang phải theo thứ tự này",
   "Behind \"More\" in the player": "Nằm trong \"Thêm\" của trình phát",
   "Not shown anywhere": "Không hiển thị ở đâu cả",
-  "On a phone the bar shows at most %s.": "Trên điện thoại, thanh hiển thị tối đa %s."
+  "On a phone the bar shows at most %s.": "Trên điện thoại, thanh hiển thị tối đa %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Giữ OK trên một nút của trình phát để di chuyển, thêm hoặc ẩn nút đó.",
+  "Settings are now grouped by subject.": "Cài đặt giờ được nhóm theo chủ đề.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Chỉ biểu tượng đang chọn hiện tên, các biểu tượng khác giữ nguyên vị trí.",
+  "With the remote, Back in the channel list now returns to the video.": "Trên điều khiển, Quay lại trong danh sách kênh nay trở về video.",
+  "Series and film pages now open at once after a playlist refresh.": "Trang phim bộ và phim lẻ nay mở ngay sau khi làm mới danh sách phát.",
+  "Match details, dates and day names are now in your language.": "Chi tiết trận đấu, ngày tháng và thứ nay hiển thị bằng ngôn ngữ của bạn."
 }

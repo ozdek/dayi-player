@@ -1,4 +1,12 @@
 {
+  "0.9.86.2": [
+    {"title": "Player buttons", "text": "Hold OK on a button of the player to move, add or hide it."},
+    {"title": "Settings", "text": "Settings are now grouped by subject."},
+    {"title": "A new top bar", "text": "Only the icon you are on shows its name, and the other icons stay where they are."},
+    {"title": "Live TV", "text": "With the remote, Back in the channel list now returns to the video."},
+    {"title": "Films and series", "text": "Series and film pages now open at once after a playlist refresh."},
+    {"title": "Sports", "text": "Match details, dates and day names are now in your language."}
+  ],
   "0.9.86.1": [
     {"title": "Small picture fixed", "text": "Sports, Radar and Search show the whole small picture again below the top bar."},
     {"title": "A new top bar", "text": "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote."},

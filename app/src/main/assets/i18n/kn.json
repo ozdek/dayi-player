@@ -1905,5 +1905,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s, ಎಡದಿಂದ ಬಲಕ್ಕೆ ಈ ಕ್ರಮದಲ್ಲಿ ಕಾಣುತ್ತವೆ",
   "Behind \"More\" in the player": "ಪ್ಲೇಯರ್‌ನಲ್ಲಿ \"ಇನ್ನಷ್ಟು\" ಒಳಗೆ",
   "Not shown anywhere": "ಎಲ್ಲಿಯೂ ಕಾಣುವುದಿಲ್ಲ",
-  "On a phone the bar shows at most %s.": "ಫೋನ್‌ನಲ್ಲಿ ಪಟ್ಟಿಯಲ್ಲಿ ಗರಿಷ್ಠ %s ಕಾಣುತ್ತವೆ."
+  "On a phone the bar shows at most %s.": "ಫೋನ್‌ನಲ್ಲಿ ಪಟ್ಟಿಯಲ್ಲಿ ಗರಿಷ್ಠ %s ಕಾಣುತ್ತವೆ.",
+  "Hold OK on a button of the player to move, add or hide it.": "ಪ್ಲೇಯರ್‌ನ ಬಟನ್ ಅನ್ನು ಸರಿಸಲು, ಸೇರಿಸಲು ಅಥವಾ ಮರೆಮಾಡಲು ಅದರ ಮೇಲೆ OK ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
+  "Settings are now grouped by subject.": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಈಗ ವಿಷಯದ ಪ್ರಕಾರ ಗುಂಪು ಮಾಡಲಾಗಿದೆ.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "ನೀವು ಇರುವ ಐಕಾನ್‌ನ ಹೆಸರು ಮಾತ್ರ ಕಾಣುತ್ತದೆ, ಉಳಿದ ಐಕಾನ್‌ಗಳು ಅಲ್ಲಿಯೇ ಇರುತ್ತವೆ.",
+  "With the remote, Back in the channel list now returns to the video.": "ರಿಮೋಟ್‌ನಲ್ಲಿ ಚಾನೆಲ್ ಪಟ್ಟಿಯಿಂದ ಬ್ಯಾಕ್ ಒತ್ತಿದರೆ ಈಗ ವೀಡಿಯೊಗೆ ಮರಳುತ್ತದೆ.",
+  "Series and film pages now open at once after a playlist refresh.": "ಪ್ಲೇಲಿಸ್ಟ್ ರಿಫ್ರೆಶ್ ನಂತರ ಸರಣಿ ಮತ್ತು ಚಲನಚಿತ್ರ ಪುಟಗಳು ಈಗ ತಕ್ಷಣ ತೆರೆಯುತ್ತವೆ.",
+  "Match details, dates and day names are now in your language.": "ಪಂದ್ಯದ ವಿವರಗಳು, ದಿನಾಂಕಗಳು ಮತ್ತು ವಾರದ ಹೆಸರುಗಳು ಈಗ ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿವೆ."
 }

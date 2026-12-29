@@ -1905,5 +1905,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s, ഇടത്തുനിന്ന് വലത്തോട്ട് ഈ ക്രമത്തിൽ കാണാം",
   "Behind \"More\" in the player": "പ്ലെയറിൽ \"കൂടുതൽ\" എന്നതിനുള്ളിൽ",
   "Not shown anywhere": "എവിടെയും കാണിക്കില്ല",
-  "On a phone the bar shows at most %s.": "ഫോണിൽ ബാറിൽ പരമാവധി %s കാണിക്കും."
+  "On a phone the bar shows at most %s.": "ഫോണിൽ ബാറിൽ പരമാവധി %s കാണിക്കും.",
+  "Hold OK on a button of the player to move, add or hide it.": "പ്ലെയറിലെ ഒരു ബട്ടൺ നീക്കാനോ ചേർക്കാനോ മറയ്ക്കാനോ അതിൽ OK അമർത്തിപ്പിടിക്കുക.",
+  "Settings are now grouped by subject.": "ക്രമീകരണങ്ങൾ ഇപ്പോൾ വിഷയം അനുസരിച്ച് തരംതിരിച്ചിരിക്കുന്നു.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "നിങ്ങൾ നിൽക്കുന്ന ഐക്കണിന്റെ പേര് മാത്രം കാണിക്കും, മറ്റ് ഐക്കണുകൾ സ്ഥാനത്ത് തുടരും.",
+  "With the remote, Back in the channel list now returns to the video.": "റിമോട്ടിൽ ചാനൽ പട്ടികയിൽ നിന്ന് ബാക്ക് അമർത്തിയാൽ ഇപ്പോൾ വീഡിയോയിലേക്ക് മടങ്ങും.",
+  "Series and film pages now open at once after a playlist refresh.": "പ്ലേലിസ്റ്റ് പുതുക്കിയ ശേഷം സീരീസ്, സിനിമ പേജുകൾ ഇപ്പോൾ ഉടൻ തുറക്കും.",
+  "Match details, dates and day names are now in your language.": "മത്സര വിവരങ്ങളും തീയതികളും ദിവസങ്ങളുടെ പേരുകളും ഇപ്പോൾ നിങ്ങളുടെ ഭാഷയിൽ."
 }

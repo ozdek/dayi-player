@@ -1901,5 +1901,11 @@
   "%s of %s, shown from left to right in this order": "%s av %s, vises fra venstre mot høyre i denne rekkefølgen",
   "Behind \"More\" in the player": "Under \"Mer\" i spilleren",
   "Not shown anywhere": "Vises ingen steder",
-  "On a phone the bar shows at most %s.": "På en telefon viser linjen høyst %s."
+  "On a phone the bar shows at most %s.": "På en telefon viser linjen høyst %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Hold OK på en knapp i avspilleren for å flytte, legge til eller skjule den.",
+  "Settings are now grouped by subject.": "Innstillingene er nå gruppert etter emne.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Bare ikonet du står på viser navnet sitt, og de andre blir stående.",
+  "With the remote, Back in the channel list now returns to the video.": "Med fjernkontrollen går Tilbake i kanallisten nå tilbake til videoen.",
+  "Series and film pages now open at once after a playlist refresh.": "Serie- og filmsider åpnes nå med en gang etter en oppdatering av spillelisten.",
+  "Match details, dates and day names are now in your language.": "Kampdetaljer, datoer og ukedager vises nå på ditt språk."
 }

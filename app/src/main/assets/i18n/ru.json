@@ -1913,5 +1913,11 @@
   "%s of %s, shown from left to right in this order": "%s из %s, идут слева направо в этом порядке",
   "Behind \"More\" in the player": "В плеере под «Ещё»",
   "Not shown anywhere": "Нигде не показываются",
-  "On a phone the bar shows at most %s.": "На телефоне на панели не больше %s."
+  "On a phone the bar shows at most %s.": "На телефоне на панели не больше %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Удерживайте OK на кнопке плеера, чтобы переместить, добавить или скрыть её.",
+  "Settings are now grouped by subject.": "Настройки теперь сгруппированы по темам.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Название показывает только выбранный значок, остальные остаются на месте.",
+  "With the remote, Back in the channel list now returns to the video.": "С пульта «Назад» в списке каналов теперь возвращает к видео.",
+  "Series and film pages now open at once after a playlist refresh.": "Страницы сериалов и фильмов теперь открываются сразу после обновления плейлиста.",
+  "Match details, dates and day names are now in your language.": "Подробности матчей, даты и дни недели теперь на вашем языке."
 }

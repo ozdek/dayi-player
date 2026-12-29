@@ -1910,5 +1910,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s，按此顺序从左到右显示",
   "Behind \"More\" in the player": "在播放器的“更多”里",
   "Not shown anywhere": "任何地方都不显示",
-  "On a phone the bar shows at most %s.": "手机上按钮栏最多显示 %s 个。"
+  "On a phone the bar shows at most %s.": "手机上按钮栏最多显示 %s 个。",
+  "Hold OK on a button of the player to move, add or hide it.": "在播放器按钮上长按 OK 即可移动、添加或隐藏它。",
+  "Settings are now grouped by subject.": "设置现已按主题分组。",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "只有当前所在的图标显示名称，其他图标保持原位。",
+  "With the remote, Back in the channel list now returns to the video.": "使用遥控器时，在频道列表按返回现在会回到视频。",
+  "Series and film pages now open at once after a playlist refresh.": "刷新播放列表后，剧集和电影页面现在可立即打开。",
+  "Match details, dates and day names are now in your language.": "比赛详情、日期和星期现在以您的语言显示。"
 }

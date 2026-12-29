@@ -1906,5 +1906,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s, इसी क्रम में बाएँ से दाएँ दिखते हैं",
   "Behind \"More\" in the player": "प्लेयर में \"और\" के अंदर",
   "Not shown anywhere": "कहीं नहीं दिखते",
-  "On a phone the bar shows at most %s.": "फ़ोन पर पट्टी में अधिकतम %s दिखते हैं।"
+  "On a phone the bar shows at most %s.": "फ़ोन पर पट्टी में अधिकतम %s दिखते हैं।",
+  "Hold OK on a button of the player to move, add or hide it.": "प्लेयर के किसी बटन को हटाने, जोड़ने या छिपाने के लिए उस पर OK दबाए रखें।",
+  "Settings are now grouped by subject.": "सेटिंग्स अब विषय के अनुसार समूहों में हैं।",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "सिर्फ़ चुने हुए आइकन का नाम दिखता है और बाकी आइकन अपनी जगह रहते हैं।",
+  "With the remote, Back in the channel list now returns to the video.": "रिमोट से चैनल सूची में बैक दबाने पर अब वीडियो पर लौटते हैं।",
+  "Series and film pages now open at once after a playlist refresh.": "प्लेलिस्ट रीफ़्रेश के बाद सीरीज़ और फ़िल्म के पेज अब तुरंत खुलते हैं।",
+  "Match details, dates and day names are now in your language.": "मैच का विवरण, तारीखें और दिनों के नाम अब आपकी भाषा में हैं।"
 }

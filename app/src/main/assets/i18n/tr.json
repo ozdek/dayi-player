@@ -1993,5 +1993,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s, soldan sağa bu sırayla görünür",
   "Behind \"More\" in the player": "Oynatıcıda \"Daha fazla\" içinde durur",
   "Not shown anywhere": "Hiçbir yerde görünmez",
-  "On a phone the bar shows at most %s.": "Telefonda alt satırda en çok %s düğme görünür."
+  "On a phone the bar shows at most %s.": "Telefonda alt satırda en çok %s düğme görünür.",
+  "Hold OK on a button of the player to move, add or hide it.": "Oynatıcıdaki bir düğmeyi taşımak, eklemek veya gizlemek için üzerinde OK'i basılı tutun.",
+  "Settings are now grouped by subject.": "Ayarlar artık konularına göre gruplandı.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Yalnızca üzerinde olduğunuz simgenin adı görünür, diğer simgeler yerinden oynamaz.",
+  "With the remote, Back in the channel list now returns to the video.": "Kumandayla kanal listesinde Geri artık videoya döner.",
+  "Series and film pages now open at once after a playlist refresh.": "Liste yenilendikten sonra dizi ve film sayfaları artık hemen açılır.",
+  "Match details, dates and day names are now in your language.": "Maç ayrıntıları, tarihler ve gün adları artık sizin dilinizde."
 }
