@@ -480,14 +480,21 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
     }
 }
 
-/** The top bar's entries the viewer can put in order (tag, label), in the default order; Settings and the profile keep their places. */
-private val RAIL_MOVABLE = listOf(
-    "rail_search" to "Search", "rail_assistant" to "Ask Dayı Player", "rail_home" to "Home", "rail_tv" to "TV", "rail_sports" to "Sports", "rail_radar" to "Radar", "rail_radio" to "Radio",
-    "rail_library" to "Movies", "rail_series" to "Series", "rail_recordings" to "Recordings",
-)
+/**
+ * The entries of the menu (top bar, or the phone's bottom bar) the viewer can put in order, in the order they have until
+ * then; Settings keeps its place. [top]: the TV's and tablet's bar, where Home comes first.
+ */
+private fun defaultRail(top: Boolean): List<String> =
+    (if (top) listOf("rail_home", "rail_tv") else listOf("rail_tv", "rail_home")) + listOf(
+        "rail_guide", "rail_search", "rail_sports", "rail_radar", "rail_radio", "rail_library", "rail_series", "rail_recordings", "rail_assistant",
+    )
 
-/** The movable entries in the saved order; one added in a later version keeps its default place ([app.dayiplayer.data.mergeCardOrder]). */
-fun orderedRailEntries(saved: List<String>, libraryTogether: Boolean = false): List<Pair<String, String>> {
-    val names = if (libraryTogether) RAIL_MOVABLE.toMap() - "rail_series" + ("rail_library" to "Movies & Series") else RAIL_MOVABLE.toMap()
-    return app.dayiplayer.data.mergeCardOrder(saved, RAIL_MOVABLE.map { it.first }).filter { it in names }.map { it to t(if (it == "rail_tv") "TV" else names.getValue(it)) }
+/** Every entry in the viewer's order; one the saved order lacks comes in after the entry it follows by default. */
+internal fun railOrder(saved: List<String>, top: Boolean = false): List<String> {
+    // Live and the TV guide were one entry ("TV") before: the guide stays right after it.
+    val known = if ("rail_tv" in saved && "rail_guide" !in saved) saved.flatMap { if (it == "rail_tv") listOf(it, "rail_guide") else listOf(it) } else saved
+    val defaults = defaultRail(top)
+    val order = known.filter { it in defaults }.toMutableList()
+    defaults.forEachIndexed { i, entry -> if (entry !in order) order.add(if (i == 0) 0 else order.indexOf(defaults[i - 1]) + 1, entry) }
+    return order
 }
