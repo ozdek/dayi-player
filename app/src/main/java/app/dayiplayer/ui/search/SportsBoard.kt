@@ -192,11 +192,11 @@ internal fun DayTab(day: SportsDay, selected: Boolean, modifier: Modifier, compa
 @Composable
 internal fun statusText(g: BoardGame, mine: Boolean, hideScore: Boolean): String? {
     val game = g.game
-    val time = if (game.timeValid) formatTime(game.startMs) else game.status.orEmpty()
+    val time = if (game.timeValid) formatTime(game.startMs) else statusWords(game.status.orEmpty())
     return when (game.state) {
         // Spoiler-free: the feed's own text can tell the score ("Ind won by 5 wkts", "need 30 runs").
-        GameState.LIVE -> if (hideScore) t("Live") else game.status ?: t("Live")
-        GameState.POST -> if (hideScore) t("Score hidden") else game.status
+        GameState.LIVE -> if (hideScore) t("Live") else game.status?.let(::statusWords) ?: t("Live")
+        GameState.POST -> if (hideScore) t("Score hidden") else game.status?.let(::statusWords)
         // Kick-off in local time; with its day in My teams (three days) and for a tournament (all day).
         GameState.PRE -> when {
             game.allDay -> dayLabel(g.dayMs, System.currentTimeMillis())

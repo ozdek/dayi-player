@@ -176,7 +176,7 @@ private fun ModeMoments(view: SportsView) {
     Column(Modifier.padding(horizontal = 6.dp, vertical = 2.dp).testTag("sports_mode_moments"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         last.forEach { m ->
             Text(
-                listOf(m.clock, t(m.kind), m.text).filter(String::isNotEmpty).joinToString("  ·  "), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                (listOf(m.clock) + momentWords(m).toList()).filter(String::isNotEmpty).joinToString("  ·  "), maxLines = 1, overflow = TextOverflow.Ellipsis,
                 style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
             )
         }
