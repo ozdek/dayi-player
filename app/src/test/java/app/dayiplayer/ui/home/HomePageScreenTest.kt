@@ -201,7 +201,19 @@ class HomePageScreenTest {
         waitFor { focused("hero_play") }
         back()
         waitFor { focused("tab_home") }
+        // One name is shown, under the entry the remote is on; no icon moves and the bar keeps its size for it.
+        fun bounds(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().single().boundsInRoot
+        val guide = bounds("tab_guide")
+        val home = bounds("top_name")
+        press(Key.DirectionRight)
+        shot("tv-menu-live")
+        assertTrue(bounds("top_name").center.x > home.center.x)
         repeat(3) { if (!focused("tab_guide")) press(Key.DirectionRight) }
+        assertEquals(guide, bounds("tab_guide"))
+        shot("tv-menu-guide")
+        repeat(8) { press(Key.DirectionRight) }
+        shot("tv-menu-end")
+        repeat(8) { if (!focused("tab_guide")) press(Key.DirectionLeft) }
         press(Key.DirectionCenter)
         rule.waitUntil(10_000) { nav.current == Screen.Guide }
     }
