@@ -652,6 +652,23 @@ fun PlayerScreen() {
             vm.open(Overlay.Panel(categoriesFocused = false))
         }
     }
+    // Phones/tablets: a double tap at either side of the picture moves 10 seconds, on live TV and in the archive.
+    fun videoUncovered(): Boolean = formFactor != app.dayiplayer.ui.FormFactor.TV && inFullscreen && !screenOff && sheet == null && programmeDetails == null &&
+        (overlay == Overlay.None || overlay == Overlay.Banner || overlay == Overlay.Options)
+    val taps = rememberDoubleTapSeek(
+        canSeek = { forward ->
+            videoUncovered() && engine.seekInfo().let { info ->
+                if (forward) info != null && behindLive(info, catchup != null) else info != null || fromStartProgramme() != null
+            }
+        },
+        onSeek = { forward ->
+            if (engine.seekInfo() != null) { engine.seekBy(if (forward) DOUBLE_TAP_SEEK_MS else -DOUBLE_TAP_SEEK_MS); true }
+            else { fromStartProgramme()?.let { intoArchive(it, DOUBLE_TAP_SEEK_MS, banner = true) }; false }
+        },
+        // A tap opens the options with the programme on now (GitHub #48); another tap on the video closes them.
+        onTap = { if (overlay == Overlay.None || overlay == Overlay.Banner) vm.open(Overlay.Options) else vm.close() },
+    )
+
     BackHandler(enabled = LocalScreenActive.current) {
         when {
             programmeDetails != null -> programmeDetails = null
@@ -693,10 +710,7 @@ fun PlayerScreen() {
                     }
                 }
             }
-            .pointerInput(Unit) {
-                // A tap opens the options with the programme on now (GitHub #48); another tap on the video closes them.
-                detectTapGestures(onTap = { if (overlay == Overlay.None || overlay == Overlay.Banner) vm.open(Overlay.Options) else vm.close() })
-            }
+            .seekTaps(taps)
             // Sideways swipes work as Left does on the remote: from the video the channel list, from the list its
             // groups, from the groups the main screen. A swipe back steps out again.
             .onSwipe(
