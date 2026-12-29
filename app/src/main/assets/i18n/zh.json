@@ -1923,5 +1923,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "在手机和平板上，双击视频任一侧可跳过 10 秒。",
   "The film and series player now uses the same filled icons as the menus.": "电影和剧集播放器现在使用与菜单相同的实心图标。",
   "The setting now lists the same entries as the bar, in the same order.": "该设置现在按相同顺序列出与顶栏相同的项目。",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker 门户：仅以文件名提供的台标现在刷新播放列表后即可显示。"
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker 门户：仅以文件名提供的台标现在刷新播放列表后即可显示。",
+"Add list": "添加列表",
+"Edit lists": "编辑列表",
+"%s channels": "%s 个频道",
+"%s films": "%s 部电影",
+"%s series": "%s 部剧集",
+"Account window": "账户窗口",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "每个播放列表现在占两行，并有添加和编辑列表的按钮。",
+"Searching is faster, mostly on big playlists.": "搜索更快了，大型播放列表尤其明显。",
+"Less storage": "占用存储更少",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "节目指南的简介现在只保留昨天、今天和明天的。",
+"Smoother films": "影片播放更流畅",
+"The search for other copies of titles now waits while a film or episode plays.": "播放影片或剧集时，查找片名其他副本的任务现在会暂缓。"
 }

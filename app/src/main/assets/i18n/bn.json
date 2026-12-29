@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ফোন ও ট্যাবলেটে ১০ সেকেন্ড এগোতে বা পেছাতে ভিডিওর যেকোনো পাশে দুবার ট্যাপ করুন।",
   "The film and series player now uses the same filled icons as the menus.": "সিনেমা ও সিরিজের প্লেয়ার এখন মেনুর মতো একই ভরাট আইকন ব্যবহার করে।",
   "The setting now lists the same entries as the bar, in the same order.": "সেটিংটি এখন বারের একই আইটেম একই ক্রমে দেখায়।",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker পোর্টাল: শুধু ফাইলের নাম হিসেবে দেওয়া লোগো এখন প্লেলিস্ট রিফ্রেশ করলে দেখা যায়।"
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker পোর্টাল: শুধু ফাইলের নাম হিসেবে দেওয়া লোগো এখন প্লেলিস্ট রিফ্রেশ করলে দেখা যায়।",
+"Add list": "তালিকা যোগ করুন",
+"Edit lists": "তালিকা সম্পাদনা",
+"%s channels": "%sটি চ্যানেল",
+"%s films": "%sটি সিনেমা",
+"%s series": "%sটি সিরিজ",
+"Account window": "অ্যাকাউন্ট উইন্ডো",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "প্রতিটি প্লেলিস্ট এখন দুই লাইনে দেখায়, তালিকা যোগ ও সম্পাদনার বোতামসহ।",
+"Searching is faster, mostly on big playlists.": "খোঁজা এখন দ্রুত, বিশেষ করে বড় প্লেলিস্টে।",
+"Less storage": "কম স্টোরেজ",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "গাইডের বিবরণ এখন শুধু গতকাল, আজ ও আগামীকালের জন্য রাখা হয়।",
+"Smoother films": "আরও মসৃণ সিনেমা",
+"The search for other copies of titles now waits while a film or episode plays.": "সিনেমা বা পর্ব চলার সময় শিরোনামের অন্য কপি খোঁজা এখন অপেক্ষা করে।"
 }

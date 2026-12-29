@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ఫోన్‌లు, టాబ్లెట్‌లలో 10 సెకన్లు దాటవేయడానికి వీడియో పక్కన రెండుసార్లు నొక్కండి.",
   "The film and series player now uses the same filled icons as the menus.": "సినిమా, సిరీస్ ప్లేయర్ ఇప్పుడు మెనూలలోని అవే నిండు ఐకాన్‌లను వాడుతుంది.",
   "The setting now lists the same entries as the bar, in the same order.": "సెట్టింగ్ ఇప్పుడు బార్‌లోని అవే అంశాలను అదే క్రమంలో చూపుతుంది.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker పోర్టల్‌లు: ఫైల్ పేరుగా మాత్రమే ఇచ్చిన లోగోలు ఇప్పుడు ప్లేలిస్ట్ రిఫ్రెష్ తర్వాత కనిపిస్తాయి."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker పోర్టల్‌లు: ఫైల్ పేరుగా మాత్రమే ఇచ్చిన లోగోలు ఇప్పుడు ప్లేలిస్ట్ రిఫ్రెష్ తర్వాత కనిపిస్తాయి.",
+"Add list": "జాబితాను జోడించు",
+"Edit lists": "జాబితాలను సవరించు",
+"%s channels": "%s ఛానెల్‌లు",
+"%s films": "%s సినిమాలు",
+"%s series": "%s సిరీస్‌లు",
+"Account window": "ఖాతా విండో",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "ప్రతి ప్లేలిస్ట్ ఇప్పుడు రెండు వరుసల్లో, జాబితాలను జోడించే, మార్చే బటన్లతో కనిపిస్తుంది.",
+"Searching is faster, mostly on big playlists.": "శోధన ఇప్పుడు వేగంగా ఉంది, ముఖ్యంగా పెద్ద ప్లేలిస్ట్‌లలో.",
+"Less storage": "తక్కువ స్టోరేజ్",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "గైడ్ వివరణలు ఇప్పుడు నిన్న, నేడు, రేపటికి మాత్రమే ఉంచబడతాయి.",
+"Smoother films": "మరింత సాఫీగా సినిమాలు",
+"The search for other copies of titles now waits while a film or episode plays.": "సినిమా లేదా ఎపిసోడ్ ప్లే అవుతున్నప్పుడు శీర్షికల ఇతర కాపీల శోధన ఇప్పుడు వేచి ఉంటుంది."
 }

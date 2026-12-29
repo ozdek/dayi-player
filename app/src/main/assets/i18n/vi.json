@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Trên điện thoại và máy tính bảng, chạm hai lần vào một bên video để tua 10 giây.",
   "The film and series player now uses the same filled icons as the menus.": "Trình phát phim và phim bộ nay dùng cùng biểu tượng đặc như các menu.",
   "The setting now lists the same entries as the bar, in the same order.": "Cài đặt nay liệt kê đúng các mục trên thanh, theo cùng thứ tự.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Cổng Stalker: logo chỉ cho dưới dạng tên tệp nay đã hiển thị sau khi làm mới danh sách phát."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Cổng Stalker: logo chỉ cho dưới dạng tên tệp nay đã hiển thị sau khi làm mới danh sách phát.",
+"Add list": "Thêm danh sách",
+"Edit lists": "Sửa danh sách",
+"%s channels": "%s kênh",
+"%s films": "%s phim",
+"%s series": "%s phim bộ",
+"Account window": "Cửa sổ tài khoản",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Mỗi danh sách phát giờ gọn trong hai dòng, có nút thêm và sửa danh sách.",
+"Searching is faster, mostly on big playlists.": "Tìm kiếm nhanh hơn, nhất là với danh sách phát lớn.",
+"Less storage": "Ít tốn bộ nhớ hơn",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Mô tả trong lịch phát sóng giờ chỉ được giữ cho hôm qua, hôm nay và ngày mai.",
+"Smoother films": "Xem phim mượt hơn",
+"The search for other copies of titles now waits while a film or episode plays.": "Việc tìm các bản khác của phim giờ sẽ chờ khi đang phát phim hoặc tập phim."
 }

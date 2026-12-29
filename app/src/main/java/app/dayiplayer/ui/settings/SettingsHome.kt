@@ -171,6 +171,9 @@ fun settingsOpenSection(english: String, id: String? = null) {
     }
 }
 
+/** Settings opens on the playlists: the account window's "Edit lists", and "Add list" with the focus on the ways to add one. */
+fun settingsOpenPlaylists(add: Boolean) = settingsOpenSection(Section.PLAYLISTS.english, "add_m3u".takeIf { add })
+
 /** Settings opens on the assistant's model row: "Choose another model" on an answer whose model is gone. */
 fun settingsPickModel() = settingsOpenSection(Section.AI.english, "setting_ai_model")
 

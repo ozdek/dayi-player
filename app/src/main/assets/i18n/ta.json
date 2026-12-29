@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "போன்கள், டேப்லெட்களில் 10 வினாடிகள் தவிர்க்க வீடியோவின் ஓரத்தில் இருமுறை தட்டவும்.",
   "The film and series player now uses the same filled icons as the menus.": "திரைப்பட, தொடர் பிளேயர் இப்போது மெனுக்களில் உள்ள அதே நிரப்பப்பட்ட ஐகான்களைப் பயன்படுத்துகிறது.",
   "The setting now lists the same entries as the bar, in the same order.": "அமைப்பு இப்போது பட்டியில் உள்ள அதே உருப்படிகளை அதே வரிசையில் காட்டுகிறது.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker போர்ட்டல்கள்: கோப்புப் பெயராக மட்டும் தரப்பட்ட லோகோக்கள் இப்போது பிளேலிஸ்ட்டைப் புதுப்பித்த பின் தெரியும்."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker போர்ட்டல்கள்: கோப்புப் பெயராக மட்டும் தரப்பட்ட லோகோக்கள் இப்போது பிளேலிஸ்ட்டைப் புதுப்பித்த பின் தெரியும்.",
+"Add list": "பட்டியலைச் சேர்",
+"Edit lists": "பட்டியல்களைத் திருத்து",
+"%s channels": "%s சேனல்கள்",
+"%s films": "%s திரைப்படங்கள்",
+"%s series": "%s தொடர்கள்",
+"Account window": "கணக்குச் சாளரம்",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "ஒவ்வொரு பிளேலிஸ்ட்டும் இப்போது இரண்டு வரிகளில், பட்டியல்களைச் சேர்க்கவும் திருத்தவும் பொத்தான்களுடன்.",
+"Searching is faster, mostly on big playlists.": "தேடல் இப்போது வேகமானது, குறிப்பாகப் பெரிய பிளேலிஸ்ட்களில்.",
+"Less storage": "குறைந்த சேமிப்பகம்",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "வழிகாட்டி விவரங்கள் இப்போது நேற்று, இன்று, நாளைக்கு மட்டுமே வைக்கப்படும்.",
+"Smoother films": "மேலும் சீரான திரைப்படங்கள்",
+"The search for other copies of titles now waits while a film or episode plays.": "திரைப்படம் அல்லது எபிசோட் ஓடும்போது தலைப்புகளின் பிற நகல்களைத் தேடுவது இப்போது காத்திருக்கும்."
 }

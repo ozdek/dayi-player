@@ -236,7 +236,13 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                 content = screen,
             )
         }
-        if (accounts) HomeAccount(settings) { accounts = false; if (tv && possible) TopBarState.focus(accountButton) }
+        if (accounts) {
+            HomeAccount(settings, onClose = { accounts = false; if (tv && possible) TopBarState.focus(accountButton) }) { add ->
+                accounts = false
+                app.dayiplayer.ui.settings.settingsOpenPlaylists(add)
+                if (current != Screen.Settings) { if (tv) TopBarState.opening(); go(Screen.Settings) }
+            }
+        }
         if (exit) {
             fun stay() { exit = false; TopBarState.focus() }
             ChoiceDialog(

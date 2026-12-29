@@ -1914,5 +1914,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "På telefoner og nettbrett kan du dobbelttrykke på siden av videoen for å hoppe 10 sekunder.",
   "The film and series player now uses the same filled icons as the menus.": "Spilleren for filmer og serier bruker nå de samme fylte ikonene som menyene.",
   "The setting now lists the same entries as the bar, in the same order.": "Innstillingen viser nå de samme oppføringene som linjen, i samme rekkefølge.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaler: logoer som bare er oppgitt som filnavn, vises nå etter oppdatering av spillelisten."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaler: logoer som bare er oppgitt som filnavn, vises nå etter oppdatering av spillelisten.",
+"Add list": "Legg til liste",
+"Edit lists": "Rediger lister",
+"%s channels": "%s kanaler",
+"%s films": "%s filmer",
+"%s series": "%s serier",
+"Account window": "Kontovindu",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Hver spilleliste tar nå to linjer, med knapper for å legge til og redigere lister.",
+"Searching is faster, mostly on big playlists.": "Søket er raskere, særlig med store spillelister.",
+"Less storage": "Mindre lagringsplass",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Beskrivelser i programoversikten lagres nå bare for i går, i dag og i morgen.",
+"Smoother films": "Jevnere filmer",
+"The search for other copies of titles now waits while a film or episode plays.": "Søket etter andre kopier av titler venter nå mens en film eller episode spilles."
 }

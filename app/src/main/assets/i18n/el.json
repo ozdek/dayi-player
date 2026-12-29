@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Σε κινητά και τάμπλετ, πατήστε δύο φορές στο πλάι του βίντεο για να μεταβείτε 10 δευτερόλεπτα.",
   "The film and series player now uses the same filled icons as the menus.": "Η αναπαραγωγή ταινιών και σειρών χρησιμοποιεί πλέον τα ίδια γεμάτα εικονίδια με τα μενού.",
   "The setting now lists the same entries as the bar, in the same order.": "Η ρύθμιση δείχνει πλέον τα ίδια στοιχεία με τη γραμμή, με την ίδια σειρά.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Πύλες Stalker: τα λογότυπα που δίνονται μόνο ως όνομα αρχείου εμφανίζονται πλέον μετά την ανανέωση της λίστας."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Πύλες Stalker: τα λογότυπα που δίνονται μόνο ως όνομα αρχείου εμφανίζονται πλέον μετά την ανανέωση της λίστας.",
+"Add list": "Προσθήκη λίστας",
+"Edit lists": "Επεξεργασία λιστών",
+"%s channels": "%s κανάλια",
+"%s films": "%s ταινίες",
+"%s series": "%s σειρές",
+"Account window": "Παράθυρο λογαριασμού",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Κάθε λίστα αναπαραγωγής πιάνει πλέον δύο γραμμές, με κουμπιά για προσθήκη και επεξεργασία λιστών.",
+"Searching is faster, mostly on big playlists.": "Η αναζήτηση είναι πιο γρήγορη, κυρίως σε μεγάλες λίστες.",
+"Less storage": "Λιγότερος χώρος",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Οι περιγραφές του οδηγού διατηρούνται πλέον μόνο για χθες, σήμερα και αύριο.",
+"Smoother films": "Πιο ομαλές ταινίες",
+"The search for other copies of titles now waits while a film or episode plays.": "Η αναζήτηση άλλων αντιγράφων των τίτλων περιμένει πλέον όσο παίζει ταινία ή επεισόδιο."
 }

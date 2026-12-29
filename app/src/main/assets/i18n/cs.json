@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Na telefonech a tabletech přeskočíte o 10 sekund dvojitým klepnutím na kraj videa.",
   "The film and series player now uses the same filled icons as the menus.": "Přehrávač filmů a seriálů teď používá stejné vyplněné ikony jako nabídky.",
   "The setting now lists the same entries as the bar, in the same order.": "Nastavení teď obsahuje stejné položky jako lišta, ve stejném pořadí.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portály Stalker: loga zadaná jen názvem souboru se po obnovení playlistu zobrazí."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portály Stalker: loga zadaná jen názvem souboru se po obnovení playlistu zobrazí.",
+"Add list": "Přidat seznam",
+"Edit lists": "Upravit seznamy",
+"%s channels": "Kanály: %s",
+"%s films": "Filmy: %s",
+"%s series": "Seriály: %s",
+"Account window": "Okno účtu",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Každý playlist teď zabírá dva řádky, s tlačítky pro přidání a úpravu seznamů.",
+"Searching is faster, mostly on big playlists.": "Hledání je rychlejší, hlavně u velkých playlistů.",
+"Less storage": "Méně místa v úložišti",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Popisy v programu se nyní uchovávají jen pro včerejšek, dnešek a zítřek.",
+"Smoother films": "Plynulejší filmy",
+"The search for other copies of titles now waits while a film or episode plays.": "Hledání dalších kopií titulů teď počká, dokud běží film nebo díl."
 }

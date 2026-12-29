@@ -1913,5 +1913,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Pe telefoane și tablete, atingeți de două ori o latură a imaginii pentru a sări 10 secunde.",
   "The film and series player now uses the same filled icons as the menus.": "Playerul de filme și seriale folosește acum aceleași pictograme pline ca meniurile.",
   "The setting now lists the same entries as the bar, in the same order.": "Setarea afișează acum aceleași elemente ca bara, în aceeași ordine.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portaluri Stalker: siglele date doar ca nume de fișier apar acum după reîmprospătarea listei."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portaluri Stalker: siglele date doar ca nume de fișier apar acum după reîmprospătarea listei.",
+"Add list": "Adaugă listă",
+"Edit lists": "Editează listele",
+"%s channels": "%s canale",
+"%s films": "%s filme",
+"%s series": "%s seriale",
+"Account window": "Fereastra contului",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Fiecare listă de redare ocupă acum două rânduri, cu butoane pentru adăugarea și editarea listelor.",
+"Searching is faster, mostly on big playlists.": "Căutarea este mai rapidă, mai ales în liste mari.",
+"Less storage": "Mai puțin spațiu ocupat",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Descrierile din ghid sunt păstrate acum doar pentru ieri, azi și mâine.",
+"Smoother films": "Filme mai fluide",
+"The search for other copies of titles now waits while a film or episode plays.": "Căutarea altor copii ale titlurilor așteaptă acum cât rulează un film sau un episod."
 }

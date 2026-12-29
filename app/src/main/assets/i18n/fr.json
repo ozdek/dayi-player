@@ -1921,5 +1921,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Sur téléphone et tablette, touchez deux fois un côté de la vidéo pour sauter 10 secondes.",
   "The film and series player now uses the same filled icons as the menus.": "Le lecteur de films et séries utilise désormais les mêmes icônes pleines que les menus.",
   "The setting now lists the same entries as the bar, in the same order.": "Le réglage liste désormais les mêmes entrées que la barre, dans le même ordre.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portails Stalker : les logos donnés seulement comme nom de fichier s’affichent après actualisation de la playlist."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portails Stalker : les logos donnés seulement comme nom de fichier s’affichent après actualisation de la playlist.",
+"Add list": "Ajouter une liste",
+"Edit lists": "Modifier les listes",
+"%s channels": "%s chaînes",
+"%s films": "%s films",
+"%s series": "%s séries",
+"Account window": "Fenêtre du compte",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Chaque liste de lecture tient désormais sur deux lignes, avec des boutons pour ajouter et modifier les listes.",
+"Searching is faster, mostly on big playlists.": "La recherche est plus rapide, surtout avec de grandes listes.",
+"Less storage": "Moins de stockage",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Les descriptions du guide ne sont plus conservées que pour hier, aujourd’hui et demain.",
+"Smoother films": "Films plus fluides",
+"The search for other copies of titles now waits while a film or episode plays.": "La recherche d’autres copies des titres attend désormais pendant la lecture d’un film ou d’un épisode."
 }

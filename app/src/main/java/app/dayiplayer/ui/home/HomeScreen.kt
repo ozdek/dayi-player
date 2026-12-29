@@ -363,7 +363,13 @@ fun HomeScreen() {
         }
     }
     }
-    if (accounts) HomeAccount(settings) { accounts = false }
+    if (accounts) {
+        HomeAccount(settings, onClose = { accounts = false }) { add ->
+            accounts = false
+            app.dayiplayer.ui.settings.settingsOpenPlaylists(add)
+            nav.push(Screen.Settings)
+        }
+    }
     upcoming?.let { hit ->
         androidx.activity.compose.BackHandler { upcoming = null }
         UpcomingChoices(hit.channel, hit.programme, onClose = { upcoming = null }, onMessage = { toast = it }, onWatch = { upcoming = null; play(hit.channel) })

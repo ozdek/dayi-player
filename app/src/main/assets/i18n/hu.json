@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Telefonon és táblagépen koppintson kétszer a videó szélére 10 másodperc átugrásához.",
   "The film and series player now uses the same filled icons as the menus.": "A filmek és sorozatok lejátszója most ugyanazokat a kitöltött ikonokat használja, mint a menük.",
   "The setting now lists the same entries as the bar, in the same order.": "A beállítás most ugyanazokat az elemeket sorolja fel, mint a sáv, ugyanabban a sorrendben.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portálok: a csak fájlnévként megadott logók a lejátszási lista frissítése után már megjelennek."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portálok: a csak fájlnévként megadott logók a lejátszási lista frissítése után már megjelennek.",
+"Add list": "Lista hozzáadása",
+"Edit lists": "Listák szerkesztése",
+"%s channels": "%s csatorna",
+"%s films": "%s film",
+"%s series": "%s sorozat",
+"Account window": "Fiókablak",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Minden lejátszási lista mostantól két sort foglal, a listák hozzáadására és szerkesztésére szolgáló gombokkal.",
+"Searching is faster, mostly on big playlists.": "A keresés gyorsabb, főleg nagy lejátszási listáknál.",
+"Less storage": "Kevesebb tárhely",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "A műsorújság leírásai mostantól csak a tegnapi, a mai és a holnapi napra maradnak meg.",
+"Smoother films": "Gördülékenyebb filmek",
+"The search for other copies of titles now waits while a film or episode plays.": "A címek további példányainak keresése most megvárja, amíg a film vagy epizód lejátszása tart."
 }

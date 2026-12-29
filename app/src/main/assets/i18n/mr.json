@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "फोन आणि टॅबलेटवर 10 सेकंद स्किप करण्यासाठी व्हिडिओच्या कडेला दोनदा टॅप करा.",
   "The film and series player now uses the same filled icons as the menus.": "चित्रपट आणि मालिका प्लेयर आता मेनूसारखेच भरलेले आयकॉन वापरतो.",
   "The setting now lists the same entries as the bar, in the same order.": "सेटिंग आता बारमधील तेच घटक त्याच क्रमाने दाखवते.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker पोर्टल: फक्त फाइल नाव म्हणून दिलेले लोगो आता प्लेलिस्ट रिफ्रेश केल्यावर दिसतात."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker पोर्टल: फक्त फाइल नाव म्हणून दिलेले लोगो आता प्लेलिस्ट रिफ्रेश केल्यावर दिसतात.",
+"Add list": "यादी जोडा",
+"Edit lists": "याद्या संपादित करा",
+"%s channels": "%s चॅनेल",
+"%s films": "%s चित्रपट",
+"%s series": "%s मालिका",
+"Account window": "खाते विंडो",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "प्रत्येक प्लेलिस्ट आता दोन ओळींत दिसते, याद्या जोडण्याच्या आणि बदलण्याच्या बटणांसह.",
+"Searching is faster, mostly on big playlists.": "शोध आता जलद आहे, विशेषतः मोठ्या प्लेलिस्टमध्ये.",
+"Less storage": "कमी स्टोरेज",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "मार्गदर्शिकेतील वर्णने आता फक्त काल, आज आणि उद्यासाठी ठेवली जातात.",
+"Smoother films": "अधिक सुरळीत चित्रपट",
+"The search for other copies of titles now waits while a film or episode plays.": "चित्रपट किंवा भाग सुरू असताना शीर्षकांच्या इतर प्रतींचा शोध आता थांबतो."
 }

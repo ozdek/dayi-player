@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Na telefonima i tabletima dvaput dodirnite bočnu stranu videa za preskakanje 10 sekundi.",
   "The film and series player now uses the same filled icons as the menus.": "Player za filmove i serije sada koristi iste ispunjene ikone kao izbornici.",
   "The setting now lists the same entries as the bar, in the same order.": "Postavka sada prikazuje iste stavke kao traka, istim redoslijedom.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portali: logotipi zadani samo kao naziv datoteke sada se prikazuju nakon osvježavanja popisa."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portali: logotipi zadani samo kao naziv datoteke sada se prikazuju nakon osvježavanja popisa.",
+"Add list": "Dodaj popis",
+"Edit lists": "Uredi popise",
+"%s channels": "Kanali: %s",
+"%s films": "Filmovi: %s",
+"%s series": "Serije: %s",
+"Account window": "Prozor računa",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Svaki popis za reprodukciju sada zauzima dva retka, uz gumbe za dodavanje i uređivanje popisa.",
+"Searching is faster, mostly on big playlists.": "Pretraživanje je brže, osobito na velikim popisima.",
+"Less storage": "Manje pohrane",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Opisi u vodiču sada se čuvaju samo za jučer, danas i sutra.",
+"Smoother films": "Glađi filmovi",
+"The search for other copies of titles now waits while a film or episode plays.": "Traženje drugih kopija naslova sada čeka dok se reproducira film ili epizoda."
 }

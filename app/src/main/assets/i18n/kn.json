@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ಫೋನ್ ಮತ್ತು ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳಲ್ಲಿ 10 ಸೆಕೆಂಡ್ ಸ್ಕಿಪ್ ಮಾಡಲು ವೀಡಿಯೊದ ಬದಿಯಲ್ಲಿ ಎರಡು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
   "The film and series player now uses the same filled icons as the menus.": "ಚಲನಚಿತ್ರ ಮತ್ತು ಸರಣಿ ಪ್ಲೇಯರ್ ಈಗ ಮೆನುಗಳಂತೆಯೇ ತುಂಬಿದ ಐಕಾನ್‌ಗಳನ್ನು ಬಳಸುತ್ತದೆ.",
   "The setting now lists the same entries as the bar, in the same order.": "ಸೆಟ್ಟಿಂಗ್ ಈಗ ಬಾರ್‌ನ ಅದೇ ಐಟಂಗಳನ್ನು ಅದೇ ಕ್ರಮದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker ಪೋರ್ಟಲ್‌ಗಳು: ಕೇವಲ ಫೈಲ್ ಹೆಸರಾಗಿ ನೀಡಿದ ಲೋಗೊಗಳು ಈಗ ಪ್ಲೇಲಿಸ್ಟ್ ರಿಫ್ರೆಶ್ ನಂತರ ಕಾಣಿಸುತ್ತವೆ."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker ಪೋರ್ಟಲ್‌ಗಳು: ಕೇವಲ ಫೈಲ್ ಹೆಸರಾಗಿ ನೀಡಿದ ಲೋಗೊಗಳು ಈಗ ಪ್ಲೇಲಿಸ್ಟ್ ರಿಫ್ರೆಶ್ ನಂತರ ಕಾಣಿಸುತ್ತವೆ.",
+"Add list": "ಪಟ್ಟಿ ಸೇರಿಸಿ",
+"Edit lists": "ಪಟ್ಟಿಗಳನ್ನು ಸಂಪಾದಿಸಿ",
+"%s channels": "%s ಚಾನಲ್‌ಗಳು",
+"%s films": "%s ಚಲನಚಿತ್ರಗಳು",
+"%s series": "%s ಸರಣಿಗಳು",
+"Account window": "ಖಾತೆ ವಿಂಡೋ",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "ಪ್ರತಿ ಪ್ಲೇಲಿಸ್ಟ್ ಈಗ ಎರಡು ಸಾಲುಗಳಲ್ಲಿದೆ, ಪಟ್ಟಿಗಳನ್ನು ಸೇರಿಸುವ ಮತ್ತು ತಿದ್ದುವ ಬಟನ್‌ಗಳೊಂದಿಗೆ.",
+"Searching is faster, mostly on big playlists.": "ಹುಡುಕಾಟ ಈಗ ವೇಗವಾಗಿದೆ, ವಿಶೇಷವಾಗಿ ದೊಡ್ಡ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳಲ್ಲಿ.",
+"Less storage": "ಕಡಿಮೆ ಸಂಗ್ರಹಣೆ",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "ಗೈಡ್ ವಿವರಣೆಗಳನ್ನು ಈಗ ನಿನ್ನೆ, ಇಂದು ಮತ್ತು ನಾಳೆಗೆ ಮಾತ್ರ ಇರಿಸಲಾಗುತ್ತದೆ.",
+"Smoother films": "ಸುಗಮವಾದ ಚಲನಚಿತ್ರಗಳು",
+"The search for other copies of titles now waits while a film or episode plays.": "ಚಲನಚಿತ್ರ ಅಥವಾ ಸಂಚಿಕೆ ಪ್ಲೇ ಆಗುವಾಗ ಶೀರ್ಷಿಕೆಗಳ ಇತರ ಪ್ರತಿಗಳ ಹುಡುಕಾಟ ಈಗ ಕಾಯುತ್ತದೆ."
 }

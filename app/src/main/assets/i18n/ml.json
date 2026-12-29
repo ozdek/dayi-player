@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ഫോണുകളിലും ടാബ്‌ലെറ്റുകളിലും 10 സെക്കൻഡ് സ്കിപ്പ് ചെയ്യാൻ വീഡിയോയുടെ വശത്ത് രണ്ടുതവണ ടാപ്പ് ചെയ്യുക.",
   "The film and series player now uses the same filled icons as the menus.": "സിനിമ, സീരീസ് പ്ലെയർ ഇപ്പോൾ മെനുകളിലെ അതേ നിറഞ്ഞ ഐക്കണുകൾ ഉപയോഗിക്കുന്നു.",
   "The setting now lists the same entries as the bar, in the same order.": "ക്രമീകരണം ഇപ്പോൾ ബാറിലെ അതേ ഇനങ്ങൾ അതേ ക്രമത്തിൽ കാണിക്കുന്നു.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker പോർട്ടലുകൾ: ഫയൽ പേരായി മാത്രം നൽകിയ ലോഗോകൾ ഇനി പ്ലേലിസ്റ്റ് പുതുക്കിയ ശേഷം കാണാം."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker പോർട്ടലുകൾ: ഫയൽ പേരായി മാത്രം നൽകിയ ലോഗോകൾ ഇനി പ്ലേലിസ്റ്റ് പുതുക്കിയ ശേഷം കാണാം.",
+"Add list": "ലിസ്റ്റ് ചേർക്കുക",
+"Edit lists": "ലിസ്റ്റുകൾ തിരുത്തുക",
+"%s channels": "%s ചാനലുകൾ",
+"%s films": "%s സിനിമകൾ",
+"%s series": "%s സീരീസുകൾ",
+"Account window": "അക്കൗണ്ട് വിൻഡോ",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "ഓരോ പ്ലേലിസ്റ്റും ഇപ്പോൾ രണ്ട് വരികളിലാണ്, ലിസ്റ്റുകൾ ചേർക്കാനും തിരുത്താനുമുള്ള ബട്ടണുകളോടെ.",
+"Searching is faster, mostly on big playlists.": "തിരയൽ ഇപ്പോൾ വേഗത്തിലാണ്, പ്രത്യേകിച്ച് വലിയ പ്ലേലിസ്റ്റുകളിൽ.",
+"Less storage": "കുറഞ്ഞ സ്റ്റോറേജ്",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "ഗൈഡ് വിവരണങ്ങൾ ഇപ്പോൾ ഇന്നലെ, ഇന്ന്, നാളെ എന്നിവയ്ക്ക് മാത്രം സൂക്ഷിക്കുന്നു.",
+"Smoother films": "കൂടുതൽ സുഗമമായ സിനിമകൾ",
+"The search for other copies of titles now waits while a film or episode plays.": "സിനിമയോ എപ്പിസോഡോ പ്ലേ ചെയ്യുമ്പോൾ ശീർഷകങ്ങളുടെ മറ്റ് പകർപ്പുകൾക്കായുള്ള തിരയൽ ഇനി കാത്തിരിക്കും."
 }

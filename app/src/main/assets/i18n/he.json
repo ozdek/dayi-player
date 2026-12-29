@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "בטלפונים ובטאבלטים, הקישו פעמיים בצד הסרטון כדי לדלג 10 שניות.",
   "The film and series player now uses the same filled icons as the menus.": "נגן הסרטים והסדרות משתמש כעת באותם סמלים מלאים כמו התפריטים.",
   "The setting now lists the same entries as the bar, in the same order.": "ההגדרה מציגה כעת את אותם פריטים כמו הסרגל, באותו סדר.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "פורטלים של Stalker: לוגואים שניתנו כשם קובץ בלבד מוצגים כעת לאחר רענון רשימת ההשמעה."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "פורטלים של Stalker: לוגואים שניתנו כשם קובץ בלבד מוצגים כעת לאחר רענון רשימת ההשמעה.",
+"Add list": "הוספת רשימה",
+"Edit lists": "עריכת רשימות",
+"%s channels": "%s ערוצים",
+"%s films": "%s סרטים",
+"%s series": "%s סדרות",
+"Account window": "חלון החשבון",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "כל רשימת השמעה תופסת עכשיו שתי שורות, עם לחצנים להוספה ולעריכה של רשימות.",
+"Searching is faster, mostly on big playlists.": "החיפוש מהיר יותר, בעיקר ברשימות גדולות.",
+"Less storage": "פחות נפח אחסון",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "תיאורי המדריך נשמרים עכשיו רק לאתמול, להיום ולמחר.",
+"Smoother films": "סרטים חלקים יותר",
+"The search for other copies of titles now waits while a film or episode plays.": "החיפוש אחר עותקים נוספים של כותרים ממתין עכשיו בזמן שסרט או פרק מתנגנים."
 }

@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ਫ਼ੋਨਾਂ ਅਤੇ ਟੈਬਲੇਟਾਂ 'ਤੇ 10 ਸਕਿੰਟ ਸਕਿੱਪ ਕਰਨ ਲਈ ਵੀਡੀਓ ਦੇ ਕਿਸੇ ਪਾਸੇ ਦੋ ਵਾਰ ਟੈਪ ਕਰੋ।",
   "The film and series player now uses the same filled icons as the menus.": "ਫ਼ਿਲਮ ਅਤੇ ਸੀਰੀਜ਼ ਪਲੇਅਰ ਹੁਣ ਮੀਨੂ ਵਰਗੇ ਹੀ ਭਰੇ ਹੋਏ ਆਈਕਨ ਵਰਤਦਾ ਹੈ।",
   "The setting now lists the same entries as the bar, in the same order.": "ਸੈਟਿੰਗ ਹੁਣ ਬਾਰ ਵਾਲੀਆਂ ਹੀ ਆਈਟਮਾਂ ਉਸੇ ਕ੍ਰਮ ਵਿੱਚ ਦਿਖਾਉਂਦੀ ਹੈ।",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker ਪੋਰਟਲ: ਸਿਰਫ਼ ਫ਼ਾਈਲ ਨਾਮ ਵਜੋਂ ਦਿੱਤੇ ਲੋਗੋ ਹੁਣ ਪਲੇਲਿਸਟ ਰਿਫ੍ਰੈਸ਼ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦਿਖਦੇ ਹਨ।"
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker ਪੋਰਟਲ: ਸਿਰਫ਼ ਫ਼ਾਈਲ ਨਾਮ ਵਜੋਂ ਦਿੱਤੇ ਲੋਗੋ ਹੁਣ ਪਲੇਲਿਸਟ ਰਿਫ੍ਰੈਸ਼ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦਿਖਦੇ ਹਨ।",
+"Add list": "ਸੂਚੀ ਜੋੜੋ",
+"Edit lists": "ਸੂਚੀਆਂ ਸੋਧੋ",
+"%s channels": "%s ਚੈਨਲ",
+"%s films": "%s ਫ਼ਿਲਮਾਂ",
+"%s series": "%s ਸੀਰੀਜ਼",
+"Account window": "ਖਾਤਾ ਵਿੰਡੋ",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "ਹਰ ਪਲੇਲਿਸਟ ਹੁਣ ਦੋ ਲਾਈਨਾਂ ਵਿੱਚ ਹੈ, ਸੂਚੀਆਂ ਜੋੜਨ ਅਤੇ ਬਦਲਣ ਦੇ ਬਟਨਾਂ ਨਾਲ।",
+"Searching is faster, mostly on big playlists.": "ਖੋਜ ਹੁਣ ਤੇਜ਼ ਹੈ, ਖ਼ਾਸਕਰ ਵੱਡੀਆਂ ਪਲੇਲਿਸਟਾਂ ਵਿੱਚ।",
+"Less storage": "ਘੱਟ ਸਟੋਰੇਜ",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "ਗਾਈਡ ਦੇ ਵੇਰਵੇ ਹੁਣ ਸਿਰਫ਼ ਬੀਤੇ ਕੱਲ੍ਹ, ਅੱਜ ਅਤੇ ਆਉਣ ਵਾਲੇ ਕੱਲ੍ਹ ਲਈ ਰੱਖੇ ਜਾਂਦੇ ਹਨ।",
+"Smoother films": "ਹੋਰ ਸੁਚਾਰੂ ਫ਼ਿਲਮਾਂ",
+"The search for other copies of titles now waits while a film or episode plays.": "ਫ਼ਿਲਮ ਜਾਂ ਐਪੀਸੋਡ ਚੱਲਣ ਵੇਲੇ ਸਿਰਲੇਖਾਂ ਦੀਆਂ ਹੋਰ ਕਾਪੀਆਂ ਦੀ ਖੋਜ ਹੁਣ ਉਡੀਕ ਕਰਦੀ ਹੈ।"
 }
