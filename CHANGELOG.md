@@ -8,6 +8,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### New
 - **Choose the buttons of the live player.** Hold OK on a button (hold it with a finger on a phone or tablet) to move it under "More", add it to the bar, move it left or right, or hide it. Settings > Remote control > Player buttons shows the bar, "More" and the hidden ones together, where you can carry buttons between them.
 
+### Changed
+- **Back in the channel list returns to the video.** Before, it opened the groups. Left still goes to the groups, and Back in the groups returns to the channels.
+- **Left in the groups no longer leaves live TV.** A further Left used to jump to the guide; now it does nothing.
+- **Left and Right skip while live TV is paused or rewound**, just as in the archive (10 seconds, or your setting). The channel list and guide are on the player bar until you are live again.
+- **Football match details in your language.** Goals, cards and substitutions are written by the app as short lines in the language you chose, and team stats, match status, recent form and injury status are translated too. TV, phones and tablets.
+
 ## 0.9.86.1 — 2026-12-29
 
 ### Fixed

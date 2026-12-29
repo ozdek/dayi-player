@@ -199,7 +199,7 @@ internal fun GamePage(
                 shown == GamePart.LINE_UPS && d != null -> Panels(
                     body, wide,
                     d.lineUps.map { (team, players) -> Panel(team, players.map { p -> { DetailLine(p) } }) } +
-                        d.injuries.map { (team, players) -> Panel(t("Injuries") + " · " + team, players.map { p -> { DetailLine(p) } }) },
+                        d.injuries.map { (team, players) -> Panel(t("Injuries") + " · " + team, players.map { p -> { DetailLine(injuredWords(p)) } }) },
                 )
                 else -> Panels(body, wide, summary(g, d, scoreHidden, current, wide, actions))
             }
@@ -307,11 +307,11 @@ private fun summary(g: BoardGame, d: GameDetails?, scoreHidden: Boolean, current
     val told = when {
         d == null -> Panel(t("Moments"), emptyList(), t("Loading…"))
         scoreHidden -> Panel(t("Moments"), emptyList(), t("Score hidden: the score by period, the moments, the stats and the table are left out."))
-        moments.isNotEmpty() -> Panel(t("Moments"), moments.map { m -> { DetailLine(listOf(t(m.kind), m.text).filter(String::isNotEmpty).joinToString("  ·  "), m.clock) } })
+        moments.isNotEmpty() -> Panel(t("Moments"), moments.map { m -> { DetailLine(momentWords(m).toList().filter(String::isNotEmpty).joinToString("  ·  "), m.clock) } })
         d.isEmpty -> Panel(t("Moments"), emptyList(), t("No details for this game yet."))
         else -> null
     }
-    val form = d?.form.orEmpty().takeIf { it.isNotEmpty() }?.let { f -> Panel(t("Recent form"), f.map { (team, results) -> { DetailLine("$team:  $results") } }) }
+    val form = d?.form.orEmpty().takeIf { it.isNotEmpty() }?.let { f -> Panel(t("Recent form"), f.map { (team, results) -> { DetailLine("$team:  ${formWords(results)}") } }) }
     val stats = d?.takeUnless { scoreHidden }?.let { statsPanel(it, 6) }?.takeIf { it.lines.isNotEmpty() }
     val channels = if (g.game.state == GameState.POST) null else Panel(
         t("Channels"),
@@ -340,10 +340,10 @@ private fun periodsPanel(d: GameDetails) = Panel(
     d.lineScore.map { l -> { DetailLine("${l.team}:  ${l.periods.joinToString("  ")}" + l.total?.let { "   =  $it" }.orEmpty()) } },
 )
 
-/** ESPN's own English labels; the two sides' values with a bar that shows who has more. */
+/** The two sides' values with a bar that shows who has more. */
 private fun statsPanel(d: GameDetails, most: Int) = Panel(
     t("Team stats") + d.statTeams?.let { (a, b) -> " · $a – $b" }.orEmpty(),
-    d.stats.take(most).map { (label, a, b) -> { StatLine(label, a, b) } },
+    d.stats.take(most).map { (label, a, b) -> { StatLine(t(label), a, b) } },
 )
 
 /** "54.3%", "12", "1:23" is no number: then there is no bar. */

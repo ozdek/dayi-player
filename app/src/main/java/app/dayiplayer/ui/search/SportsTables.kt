@@ -239,7 +239,7 @@ private fun GameLine(g: Game, teamId: String, hideScore: Boolean, modifier: Modi
             val letter = when { us?.winner == true -> t("W"); them?.winner == true -> t("L"); else -> t("D") }
             listOfNotNull(letter, if (us?.score != null && them?.score != null) "${us.score}–${them.score}" else null).joinToString(" ")
         }
-        g.state == GameState.LIVE -> if (hideScore) t("Live") else g.status ?: t("Live")
+        g.state == GameState.LIVE -> if (hideScore) t("Live") else g.status?.let(::statusWords) ?: t("Live")
         else -> null
     }
     FocusSurface(onClick = onClick, onLongClick = onHold, modifier = modifier.fillMaxWidth(), shape = Tokens.RowShape, scale = 1.01f) {
