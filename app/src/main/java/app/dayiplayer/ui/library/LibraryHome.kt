@@ -102,6 +102,8 @@ import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.TopBarState
+import app.dayiplayer.ui.behindTopBar
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.ProgressLine
@@ -200,12 +202,15 @@ fun LibraryScreen() {
     Box(Modifier.fillMaxSize().onSwipe(enabled = !tv && !drawer) { openDrawer(first) }.testTag("library_screen")) {
         // The highlighted title's picture, behind the top of the screen, fading into the background.
         if (!phone) {
+            val over = TopBarState.height
             Crossfade(heroImage, animationSpec = if (ThemeState.animations) tween(450) else snap(), label = "hero") { image ->
                 if (image != null) {
-                    Box(Modifier.fillMaxWidth().fillMaxHeight(0.62f).fadeIntoPage(0.45f)) {
+                    Box(Modifier.fillMaxWidth().fillMaxHeight(0.62f).behindTopBar(over).fadeIntoPage(0.45f)) {
                         RemoteImage(image, Modifier.fillMaxSize().testTag("library_hero_image"))
                         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Tokens.Background, 0.38f to Tokens.Background.copy(alpha = 0.85f), 1f to Tokens.Background.copy(alpha = 0.15f))))
                         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Tokens.Background.copy(alpha = 0f), 1f to Tokens.Background)))
+                        // The header lies over the picture's top.
+                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Tokens.Background.copy(alpha = 0.65f), 0.3f to Tokens.Background.copy(alpha = 0f))))
                     }
                 }
             }
@@ -507,7 +512,19 @@ private fun HomeRows(
         if (highlighted != null || pool.size < 2 || !ThemeState.animations) return@LaunchedEffect
         delay(8_000); turn = (turn + 1).mod(pool.size)
     }
-    val shown = if (phone) null else highlighted ?: pool.getOrNull(turn.mod(pool.size.coerceAtLeast(1)))
+    // A highlighted Continue watching card stands for its film or series. Looked up for the whole row at once, so the
+    // banner answers as fast as for a poster.
+    val resumeTitles by produceState(emptyMap<String, Any>(), resumeHere, phone) {
+        value = if (phone) emptyMap() else buildMap {
+            for (p in resumeHere.map { it.progress }) {
+                val title: Any? = if (p.seriesId != null) vod.seriesItem(p.playlistId, p.seriesId)
+                else p.itemKey.removePrefix("movie:").toLongOrNull()?.let { vod.movie(p.playlistId, it) }
+                if (title != null) put(resumeId(p), title)
+            }
+        }
+    }
+    val picked = highlighted.let { if (it is Resume) resumeTitles[resumeId(it.progress)] else it }
+    val shown = if (phone) null else picked ?: pool.getOrNull(turn.mod(pool.size.coerceAtLeast(1)))
     // Where the banner stands among those titles; -1 while it follows a poster that isn't one of them.
     val heroAt = if (shown == null) -1 else pool.indexOfFirst { same(it) == same(shown) }
     val heroPlay = remember { FocusRequester() }
@@ -641,7 +658,7 @@ private fun HomeRows(
                 if (resumeHere.isNotEmpty()) item(key = "resume") {
                     Box(Modifier.homeRow("resume")) {
                         ResumeRow(
-                            resumeHere, if (phone) 200.dp else card * 2.2f, newEpisodes, onResumeHold,
+                            resumeHere, if (phone) 200.dp else card * 2.2f, newEpisodes, onResumeHold, highlight,
                             backTo = backTo?.takeIf { it.substringBefore(BACK_SEP) == "resume" }?.substringAfter(BACK_SEP),
                             onOpen = { opened("resume$BACK_SEP$it") }, onRestored = onRestored,
                         )
@@ -861,6 +878,8 @@ private fun TitleRow(
 @Composable
 internal fun ResumeRow(
     resume: List<Resume>, cardWidth: Dp, newEpisodes: Set<Pair<Long, Long>>, onHold: (Resume) -> Unit,
+    /** The card the focus is on. */
+    onHighlight: (Resume) -> Unit = {},
     /** The card opened last ([resumeId]), while its page or player is open; [onOpen] says which, [onRestored] that the focus is back. */
     backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
     /** Added to the first card. */
@@ -907,7 +926,8 @@ internal fun ResumeRow(
                         else if (series != null && !graph.player.unlocked.value && app.dayiplayer.data.Parental.ageGated(graph.settings.latest)) { onOpen(resumeId(p)); nav.push(Screen.SeriesDetails(p.playlistId, series)) }
                         else { onOpen(resumeId(p)); nav.push(Screen.VodPlayer(next)) }
                     },
-                    modifier = Modifier.width(cardWidth).then(if (i == 0) firstCard else Modifier).then(if (i == wantAt) Modifier.focusRequester(back).onFocusChanged { there[0] = it.hasFocus } else Modifier).testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
+                    modifier = Modifier.width(cardWidth).then(if (i == 0) firstCard else Modifier).then(if (i == wantAt) Modifier.focusRequester(back).onFocusChanged { there[0] = it.hasFocus } else Modifier)
+                        .onFocusChanged { if (it.hasFocus) onHighlight(r) }.testTag(if (next != null) "library_next_$i" else "library_resume_$i"),
                     onLongClick = { onHold(r) },
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
                 ) {

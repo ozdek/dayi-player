@@ -6,6 +6,10 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.graphicsLayer
+import app.dayiplayer.ui.behindTopBar
+import app.dayiplayer.ui.TopBarState
 import app.dayiplayer.ui.ReturnTo
 import app.dayiplayer.ui.components.BalancedRow
 import app.dayiplayer.ui.components.roomForFocus
@@ -831,6 +835,8 @@ private fun DetailsLayout(
         // Phones, and tablets held upright: the picture heads the page.
         val upright = uprightArtHeight()
         val firstAction = Modifier.focusRequester(first)
+        // A TV's and a tablet's header is over the page: the picture reaches up behind it.
+        val over = if (LocalFormFactor.current == FormFactor.PHONE) 0 else TopBarState.height
         val heading = @Composable {
             // The group, unless the facts already say it (a group named after the genre).
             kicker?.takeIf { k -> k.isNotBlank() && parts.none { it.equals(k, ignoreCase = true) } }?.let {
@@ -880,14 +886,21 @@ private fun DetailsLayout(
                 kotlinx.coroutines.withTimeoutOrNull(3_000) { snapshotFlow { phoneScroll.maxValue }.first { it != Int.MAX_VALUE && it >= back } }
                 phoneScroll.scrollTo(back)
             }
+            // A narrow window on its side (split screen) has no upright height: a shorter head.
+            val head = upright ?: 312.dp
+            // The picture lies behind the page and leaves with the head as the page scrolls.
+            val headPx = with(LocalDensity.current) { head.roundToPx() }
+            Box(Modifier.fillMaxWidth().height(head).behindTopBar(over).graphicsLayer {
+                val gone = phoneScroll.value.toFloat()
+                translationY = -gone
+                alpha = (1f - gone / headPx).coerceIn(0f, 1f)
+            }.fadeIntoPage(0.6f)) {
+                RemoteImage(poster ?: backdrop, Modifier.fillMaxSize().testTag(if (backdrop != null) "details_backdrop" else "details_art"), alignment = PosterCrop)
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Tokens.Background.copy(alpha = 0f), 0.75f to Tokens.Background.copy(alpha = 0.8f), 1f to Tokens.Background)))
+                if (over > 0) Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Tokens.Background.copy(alpha = 0.65f), 0.3f to Tokens.Background.copy(alpha = 0f))))
+            }
             Column(Modifier.fillMaxSize().verticalScroll(phoneScroll)) {
-                // A narrow window on its side (split screen) has no upright height: a shorter head.
-                val head = upright ?: 312.dp
                 Box(Modifier.fillMaxWidth().height(head)) {
-                    Box(Modifier.fillMaxSize().fadeIntoPage(0.6f)) {
-                        RemoteImage(poster ?: backdrop, Modifier.fillMaxSize().testTag(if (backdrop != null) "details_backdrop" else "details_art"), alignment = PosterCrop)
-                        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Tokens.Background.copy(alpha = 0f), 0.75f to Tokens.Background.copy(alpha = 0.8f), 1f to Tokens.Background)))
-                    }
                     val back = t("Back")
                     FocusSurface(
                         onClick = { nav.back() },
@@ -903,12 +916,13 @@ private fun DetailsLayout(
             }
             return@BoxWithConstraints
         }
-        if (backdrop != null || poster != null) {
+        if (backdrop != null || poster != null) Box(Modifier.fillMaxSize().behindTopBar(over)) {
             if (backdrop != null) RemoteImage(backdrop, Modifier.fillMaxSize().testTag("details_backdrop"))
             else RemoteImage(poster, Modifier.align(Alignment.CenterEnd).fillMaxHeight().aspectRatio(2f / 3f).testTag("details_art"))
             // Dark on the left (where the text is) and at the bottom (the rows), so both stay readable on any picture.
             Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Tokens.Background.copy(alpha = 0.97f), 0.5f to Tokens.Background.copy(alpha = 0.82f), 1f to Tokens.Background.copy(alpha = 0.3f))))
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.3f to Tokens.Background.copy(alpha = 0f), 0.75f to Tokens.Background.copy(alpha = 0.92f), 1f to Tokens.Background)))
+            if (over > 0) Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Tokens.Background.copy(alpha = 0.65f), 0.3f to Tokens.Background.copy(alpha = 0f))))
         }
         val listState = rememberLazyListState()
         val scope = rememberCoroutineScope()

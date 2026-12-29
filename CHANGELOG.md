@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- On Movies and Series, the large picture at the top now also follows the title highlighted in Continue watching (TV and tablets).
+- On Movies, Series and the film and series pages, the picture now reaches up behind the top menu, as on the home page (TV and tablets).
+
 ### Changed
 - **A Genres button on Films and Series,** beside Groups and opening the same way: drama, comedy and the rest with how many titles each has. It takes the place of the row of genre chips. TV, phones and tablets. If your provider gives a film's genre only film by film, the list offers to collect them.
 - **One search for everything.** Films and Series no longer have a search box of their own: use Search, which also finds films and series. On phones a magnifier sits beside the Groups and Genres buttons.
