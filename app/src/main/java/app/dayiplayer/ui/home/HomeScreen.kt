@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
+import app.dayiplayer.ui.player.ChoiceDialog
+import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.data.HomeFeed
 import app.dayiplayer.data.LiveHome
 import app.dayiplayer.data.OnNow
@@ -363,6 +365,23 @@ fun HomeScreen() {
             }
         }
     }
+    }
+    // A phone or tablet: Back on the home page leaves the app (it went to the live TV screen under it first). Before
+    // the windows below, so their Back comes first. A TV does this from the top bar (ui/TopBar.kt).
+    var exit by remember { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = !tv) {
+        if (settings.confirmExit) exit = true else (context as? android.app.Activity)?.finish()
+    }
+    if (exit) {
+        ChoiceDialog(
+            t("Exit Dayı Player?"),
+            listOf(
+                Choice(t("Exit Dayı Player"), false) { (context as? android.app.Activity)?.finish() },
+                Choice(t("Cancel"), false) { exit = false },
+            ),
+            tag = "home_exit", onDismiss = { exit = false },
+        )
+        androidx.activity.compose.BackHandler { exit = false }
     }
     if (accounts) {
         HomeAccount(settings, onClose = { accounts = false }) { add ->

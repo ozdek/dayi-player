@@ -19,6 +19,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Fixed
 - **Sports on an upright tablet shows the live picture again,** across the top of the page and on a game's own page.
 
+### Fixed
+- **Back on the home page leaves the app on phones and tablets.** It no longer opens live TV first. If "Confirm before exiting the app" is on, it asks first.
+
 ## 0.9.86.5 — 2026-12-29
 
 Everything since 0.9.86.4.

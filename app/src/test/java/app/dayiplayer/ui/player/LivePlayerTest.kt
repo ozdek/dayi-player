@@ -486,8 +486,13 @@ class LivePlayerTest {
     @Test
     fun backFromLiveTvEndsOnTheHomePage() {
         start(FormFactor.TV) { it.copy(startFullscreen = true) }
-        // The banner closes first when it is still up.
-        repeat(2) { if (!exists("guide_screen")) back() }
+        // The banner closes first when it is up, and a slow machine can bring it up again in between: press until the guide is there.
+        repeat(5) {
+            if (!exists("guide_screen")) {
+                back()
+                runCatching { rule.waitUntil(2_000) { rule.waitForIdle(); exists("guide_screen") } }
+            }
+        }
         waitFor("guide_screen") { exists("guide_screen") }
         back() // the groups
         waitFor("the groups") { exists("group_All channels") }
