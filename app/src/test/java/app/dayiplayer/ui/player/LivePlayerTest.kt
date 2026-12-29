@@ -290,7 +290,8 @@ class LivePlayerTest {
     }
 
     private fun saved() = runBlocking { graph.settings.settings.first() }
-    private fun choose(label: String) { rule.onNodeWithTag("choice_$label").performClick(); rule.waitForIdle() }
+    // Not a tap: on a busy machine the sheet may still be sliding in, and a tap would miss the row.
+    private fun choose(label: String) { rule.onNodeWithTag("choice_$label").performSemanticsAction(SemanticsActions.OnClick); rule.waitForIdle() }
 
     @Test
     fun aHeldCardMovesToMoreAndBackOnATv() {
