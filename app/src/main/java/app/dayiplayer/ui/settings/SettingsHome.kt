@@ -439,7 +439,7 @@ private fun PhoneHome(settings: AppSettings, modifier: Modifier) {
         Text(t("Settings"), style = BigTitle.copy(fontSize = 34.sp, lineHeight = 38.sp), modifier = Modifier.padding(start = 4.dp, top = 12.dp))
         SettingsSearchField()
         if (query.isNotBlank()) {
-            SearchResults(remember(query, settings.language) { searchSettings(query, tv = false) }, settings, query, columns = 1)
+            SearchResults(remember(query, settings.language) { searchSettings(query, tv = false, phone = true) }, settings, query, columns = 1)
             return@Column
         }
         Category.entries.forEach { category ->

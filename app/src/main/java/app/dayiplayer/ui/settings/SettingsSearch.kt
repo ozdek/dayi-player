@@ -58,7 +58,7 @@ private val TV_ROWS = setOf("setting_programmes_beside_list", "setting_details_b
  * before the rest), then those where the page, the heading or the help line has the missing ones. Turkish letters and
  * case don't matter (see [SearchText]).
  */
-internal fun searchSettings(query: String, tv: Boolean): List<SettingHit> {
+internal fun searchSettings(query: String, tv: Boolean, phone: Boolean = false): List<SettingHit> {
     val whole = SearchText.fold(query.trim())
     val words = whole.split(' ', '-', '/').filter { it.isNotEmpty() }
     if (words.isEmpty()) return emptyList()
@@ -80,7 +80,7 @@ internal fun searchSettings(query: String, tv: Boolean): List<SettingHit> {
             val section = Section.named(info.section)?.takeIf { it in pages && info.id !in skip } ?: return@mapNotNull null
             val around = listOfNotNull(section.label, info.heading?.let(::t), info.caption?.let(::t)).joinToString(" ")
             // Some names end with a value ("Move everything to %s").
-            val label = t(info.label).replace("%s", "…")
+            val label = if (info.id == "setting_order_rail") orderTitle(phone) else t(info.label).replace("%s", "…")
             rank(label, around)?.let { it to SettingHit(section, label, info.id, info) }
         } +
         MORE_ROWS.mapNotNull { (section, tag, english) ->

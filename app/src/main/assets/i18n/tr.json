@@ -185,6 +185,7 @@
 "Back to the default order": "Varsayılan sıraya dön",
 "OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.": "Tamam bir öğeyi seçer; Yukarı/Aşağı taşır; Sol/Sağ başa veya sona gönderir; Tamam'a tekrar basınca bırakılır.",
 "Order of the top bar": "Üst bar sırası",
+"Menu order": "Menü sırası",
 "Delete “%s”?": "“%s” silinsin mi?",
 "Its channels, favorites and history on this device are removed.": "Bu cihazdaki kanalları, favorileri ve geçmişi kaldırılır.",
 "Delete": "Sil",

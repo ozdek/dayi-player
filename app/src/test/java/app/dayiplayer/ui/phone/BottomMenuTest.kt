@@ -285,6 +285,32 @@ class BottomMenuTest {
     }
 
     @Test
+    fun aPhoneHasTheAccountButtonOnEveryPage() {
+        show(FormFactor.PHONE) { it.copy(startFullscreen = false) }
+        for (name in listOf("live", "guide", "library", "series", "search", "settings", "home", "sports")) {
+            tab("tab_$name")
+            rule.waitUntil(15_000) { exists("home_account") }
+            // Only one: the home page has it in its own header.
+            assertTrue(rule.onAllNodesWithTag("home_account").fetchSemanticsNodes().size == 1)
+            assertTrue(exists("phone_top_row") == (name != "home"))
+            shot("account-$name")
+        }
+        rule.onNodeWithTag("home_account").performClick()
+        rule.waitUntil(10_000) { exists("home_account_dialog") }
+    }
+
+    @Test
+    fun thePhonesOrderScreenIsNotNamedAfterATopBar() {
+        app.dayiplayer.ui.settings.SettingsPlace.close()
+        show(FormFactor.PHONE)
+        tab("tab_settings")
+        rule.onNodeWithTag("section_menus").performScrollTo().performClick()
+        rule.waitUntil(10_000) { exists("setting_order_rail") }
+        rule.onNodeWithTag("setting_order_rail").performScrollTo().assert(hasText(I18n.t("Menu order")))
+        shot("account-menu-order")
+    }
+
+    @Test
     fun theViewersOrderOfTheMenuIsThePhonesToo() {
         show(FormFactor.PHONE) { it.copy(railOrder = listOf("rail_radar", "rail_tv")) }
         rule.waitUntil(15_000) { exists("tab_radar") && exists("tab_live") }

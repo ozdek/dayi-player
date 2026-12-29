@@ -11,6 +11,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - **Back from live TV goes straight to the home page.** Back on the guide's group list now opens the home page with the home button selected on the top bar, without stopping on the guide's button first. If the home page is turned off, it goes to the top bar as before.
 - **The radio uses less battery on phones and tablets.** With a station on, the screen now turns off as usual and the sound goes on, also with "Keep playing in the background" off. The radio's background video now starts off; you can turn it on under Radio in Settings.
+- **The account button is on every page on phones.** Change profile or playlist from the top of any page, not only the home page. In Settings, the order of the bottom bar is now called "Menu order" on phones.
 
 ## 0.9.86.5 — 2026-12-29
 

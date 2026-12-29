@@ -300,7 +300,8 @@ internal fun MenusPage() {
         if (LocalFormFactor.current != FormFactor.PHONE) {
             ToggleRow(t("Movies and series in one entry"), settings.libraryTogether, { update { it.copy(library = it.library.copy(together = !it.library.together)) } }, tag = "setting_library_together", caption = t("One entry in the menu, with a tab for each. When off, Movies and Series each have their own."))
         }
-        NavRow(t("Order of the top bar"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
+        // A phone calls it "Menu order" (orderTitle). The literal stays first: tools/ai/settings_catalogue.py reads it.
+        NavRow(t("Order of the top bar").takeUnless { LocalFormFactor.current == FormFactor.PHONE } ?: t("Menu order"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
         NavRow(t("Order of the settings menu"), { nav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
         ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
     }
