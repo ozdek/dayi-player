@@ -1,9 +1,11 @@
 package app.dayiplayer.ui.phone
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import app.dayiplayer.ui.player.seekTaps
 import androidx.compose.foundation.layout.isImeVisible
 import android.app.Activity
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -124,13 +126,38 @@ fun PhoneHome() {
     Column(Modifier.fillMaxSize().testTag("phone_home")) {
         // ---- Video ----
         var controls by remember { mutableStateOf(false) }
-        // Each touch restarts the 3.5 s; no double-tap, so a single tap answers at once.
+        // Each touch restarts the 3.5 s.
         var touchedAt by remember { mutableStateOf(0L) }
         LaunchedEffect(controls, touchedAt) { if (controls) { delay(3_500); controls = false } }
         fun touched() { touchedAt = android.os.SystemClock.uptimeMillis() }
+        // A double tap at either side moves 10 seconds where the channel can be rewound; elsewhere a tap answers at once.
+        fun programmeToRewind() = current?.let { c ->
+            if (graph.player.catchup.value != null || settings.alwaysExternalPlayer) null
+            else c.epgRef?.let(vm.nowNext::get)?.now?.takeIf { graph.player.canGoBack(c, it.startMs, it.stopMs) }?.let { c to it }
+        }
+        val taps = app.dayiplayer.ui.player.rememberDoubleTapSeek(
+            canSeek = { forward ->
+                val info = graph.player.engine.seekInfo()
+                playback.channelKey != null && if (forward) info != null && app.dayiplayer.ui.player.behindLive(info, graph.player.catchup.value != null)
+                else info != null || programmeToRewind() != null
+            },
+            onSeek = { forward ->
+                val step = app.dayiplayer.ui.player.DOUBLE_TAP_SEEK_MS
+                touched()
+                if (graph.player.engine.seekInfo() != null) { graph.player.engine.seekBy(if (forward) step else -step); true } else {
+                    programmeToRewind()?.let { (c, p) ->
+                        graph.appScope.launch {
+                            val pl = graph.playlists.get(c.playlistId)
+                            withContext(Dispatchers.Main) { graph.player.rewindFromLive(c, pl, p.title, p.startMs, p.stopMs, step) }
+                        }
+                    }
+                    false
+                }
+            },
+            onTap = { controls = !controls; touched() },
+        )
         Box(
-            Modifier.fillMaxWidth().aspectRatio(16f / 9f).testTag("phone_video")
-                .pointerInput(Unit) { detectTapGestures(onTap = { controls = !controls; touched() }) },
+            Modifier.fillMaxWidth().aspectRatio(16f / 9f).testTag("phone_video").seekTaps(taps),
             contentAlignment = Alignment.Center,
         ) {
             val key = current?.let { "${it.playlistId}:${it.stableKey}" }
@@ -149,6 +176,7 @@ fun PhoneHome() {
                 card != null -> app.dayiplayer.ui.player.ArchiveSwitchCard(card, small = true)
                 playback.isBuffering -> Spinner(40.dp)
             }
+            app.dayiplayer.ui.player.DoubleTapSeekHint(taps)
             if (controls && playback.channelKey != null) {
                 Row(
                     Modifier.fillMaxSize().background(Tokens.Scrim),

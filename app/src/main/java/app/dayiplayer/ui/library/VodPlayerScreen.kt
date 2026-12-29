@@ -11,7 +11,6 @@ import app.dayiplayer.ui.player.rememberNetSpeed
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +36,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.tv.material3.Icon
+import app.dayiplayer.ui.player.DOUBLE_TAP_SEEK_MS
+import app.dayiplayer.ui.player.DoubleTapSeekHint
+import app.dayiplayer.ui.player.rememberDoubleTapSeek
+import app.dayiplayer.ui.player.seekTaps
 import app.dayiplayer.ui.components.FocusSurface
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -321,6 +324,13 @@ fun VodPlayerScreen(item: VodPlay) {
     var sideLevel by remember { mutableStateOf<Pair<Int, Float>?>(null) }
     LaunchedEffect(sideLevel) { if (sideLevel != null) { kotlinx.coroutines.delay(900); sideLevel = null } }
 
+    // Phones/tablets: a double tap at either side moves 10 seconds.
+    val taps = rememberDoubleTapSeek(
+        canSeek = { touch && picker == null && stillWatching == null && engine.seekInfo() != null },
+        onSeek = { forward -> engine.seekBy(if (forward) DOUBLE_TAP_SEEK_MS else -DOUBLE_TAP_SEEK_MS); touched(); true },
+        onTap = { controls = !controls; touched() },
+    )
+
     Box(
         Modifier.fillMaxSize().testTag("vod_player")
             .onPreviewKeyEvent { hadInput = true; false }
@@ -343,10 +353,11 @@ fun VodPlayerScreen(item: VodPlay) {
                 }
             }
             .focusable()
-            .pointerInput(Unit) { detectTapGestures { controls = !controls; touched() } }
+            .seekTaps(taps)
             .sideSwipes(settings.touchSideGestures, onLevel = { sideLevel = it; touched() }),
     ) {
         VideoSlot(settings.displayModeFor(VOD_DISPLAY), settings.zoomPercent, Modifier.fillMaxSize())
+        DoubleTapSeekHint(taps)
         sideLevel?.let { (zone, level) -> app.dayiplayer.ui.player.SideLevelIndicator(zone, level, Modifier.align(if (zone < 0) Alignment.CenterStart else Alignment.CenterEnd).padding(horizontal = 48.dp).testTag("vod_side_level")) }
         when {
             playback.issue != null -> Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
