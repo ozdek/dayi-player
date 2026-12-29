@@ -323,10 +323,10 @@ private fun InfoPanel(item: Any?, film: XtreamDetails?) {
 
 /** A title's name, its facts (year, genre, length), its rating and the start of its description. */
 @Composable
-internal fun TitleInfo(name: String, parts: List<String>, rating: String?, plot: String?, plotLines: Int, big: Boolean = false) {
+internal fun TitleInfo(name: String, parts: List<String>, rating: String?, plot: String?, plotLines: Int, big: Boolean = false, nameLines: Int = 2, small: Boolean = false) {
     Text(
-        name, maxLines = 2, overflow = TextOverflow.Ellipsis,
-        style = if (big) TextStyle(color = Tokens.Text, fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 42.sp, letterSpacing = (-0.3).sp)
+        name, maxLines = nameLines, overflow = TextOverflow.Ellipsis,
+        style = if (big) TextStyle(color = Tokens.Text, fontSize = if (small) 28.sp else 36.sp, fontWeight = FontWeight.ExtraBold, lineHeight = if (small) 33.sp else 42.sp, letterSpacing = (-0.3).sp)
         else TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold),
     )
     MetaLine(parts, rating)
