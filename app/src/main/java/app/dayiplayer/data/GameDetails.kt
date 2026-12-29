@@ -2,6 +2,7 @@ package app.dayiplayer.data
 
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
 /**
  * A game's page (Sports → hold OK → Game details, an imd-tv idea, 0.7.4), from ESPN's public summary: its moments
@@ -20,10 +21,15 @@ data class GameDetails(
     /** Team stats side by side: the stat, then the two sides' values in [statTeams] order. */
     val stats: List<Triple<String, String, String>> = emptyList(),
     val statTeams: Pair<String, String>? = null,
-    /** Team to its injured players, as "Adam Fantilli (Day-To-Day)". */
-    val injuries: List<Pair<String, List<String>>> = emptyList(),
+    /** Team to its injured players. */
+    val injuries: List<Pair<String, List<Injured>>> = emptyList(),
 ) {
-    data class Moment(val clock: String, val kind: String, val text: String)
+    /**
+     * [kind] and [text] are ESPN's English. A football moment also says what it is ([type], ESPN's code), who ([players]:
+     * the scorer then the assist, or who comes on then who goes off) and for which [team], so the app can word it itself.
+     */
+    data class Moment(val clock: String, val kind: String, val text: String, val type: String = "", val players: List<String> = emptyList(), val team: String? = null)
+    data class Injured(val name: String, val status: String?)
     data class TableRow(val position: Int, val team: String, val played: Int, val points: Int)
     data class LineScore(val team: String, val periods: List<String>, val total: String?)
 
@@ -31,7 +37,25 @@ data class GameDetails(
 
     companion object {
         /** Kick-off, half-time and the like say nothing a viewer needs. */
-        private val PERIODS = setOf("kickoff", "halftime", "end regular time", "start 2nd half", "end of game", "full time")
+        private val PERIODS = setOf(
+            "kickoff", "halftime", "end regular time", "start 2nd half", "end of game", "full time",
+            "start extra time", "halftime extra time", "start 2nd half extra time", "end extra time", "start shootout", "end match",
+        )
+
+        /** Football's team stats by ESPN's name for them, in words the app translates (ESPN's own are like "ON GOAL"). */
+        private val STATS = mapOf(
+            "foulsCommitted" to "Fouls", "yellowCards" to "Yellow cards", "redCards" to "Red cards", "offsides" to "Offsides",
+            "wonCorners" to "Corners", "saves" to "Saves", "possessionPct" to "Possession", "totalShots" to "Shots",
+            "shotsOnTarget" to "Shots on target", "shotPct" to "Shot accuracy", "penaltyKickGoals" to "Penalty goals",
+            "penaltyKickShots" to "Penalties taken", "accuratePasses" to "Accurate passes", "totalPasses" to "Passes",
+            "passPct" to "Pass accuracy", "accurateCrosses" to "Accurate crosses", "totalCrosses" to "Crosses",
+            "crossPct" to "Cross accuracy", "totalLongBalls" to "Long balls", "accurateLongBalls" to "Accurate long balls",
+            "longballPct" to "Long ball accuracy", "blockedShots" to "Blocked shots", "effectiveTackles" to "Successful tackles",
+            "totalTackles" to "Tackles", "tacklePct" to "Tackle success", "interceptions" to "Interceptions",
+            "effectiveClearance" to "Successful clearances", "totalClearance" to "Clearances",
+        )
+        /** These come as a part of one ("0.6"). */
+        private val PARTS = setOf("shotPct", "passPct", "crossPct", "longballPct", "tacklePct")
 
         fun parse(json: String): GameDetails = runCatching {
             val root = JSONObject(json)
@@ -39,7 +63,11 @@ data class GameDetails(
                 val kind = e.optJSONObject("type")?.optString("text").orEmpty()
                 val text = e.optString("text")
                 if (kind.isEmpty() || kind.lowercase() in PERIODS || text.isEmpty()) null
-                else Moment(e.optJSONObject("clock")?.optString("displayValue").orEmpty(), kind, text)
+                else Moment(
+                    e.optJSONObject("clock")?.optString("displayValue").orEmpty(), kind, text, e.optJSONObject("type")?.optString("type").orEmpty(),
+                    e.optJSONArray("participants").objects().mapNotNull { it.optJSONObject("athlete")?.optString("displayName")?.takeIf(String::isNotEmpty) },
+                    e.optJSONObject("team")?.optString("displayName")?.takeIf(String::isNotEmpty)?.let(app.dayiplayer.core.sports.TeamNames::proper),
+                )
             }
             // US sports: the scoring plays ("scoringPlays"; the NHL marks them among all its "plays").
             val scoring = (root.optJSONArray("scoringPlays").objects().ifEmpty { root.optJSONArray("plays").objects().filter { it.optBoolean("scoringPlay") } }).mapNotNull { p ->
@@ -51,8 +79,9 @@ data class GameDetails(
             val statTeams = root.optJSONObject("boxscore")?.optJSONArray("teams").objects().mapNotNull { t ->
                 val team = t.optJSONObject("team")?.optString("displayName")?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
                 team to t.optJSONArray("statistics").objects().mapNotNull { st ->
-                    val label = st.optString("label").ifEmpty { st.optString("name") }
-                    st.optString("displayValue").takeIf { label.isNotEmpty() && it.isNotEmpty() }?.let { label to it }
+                    val name = st.optString("name")
+                    val label = STATS[name] ?: st.optString("label").ifEmpty { name }
+                    st.optString("displayValue").takeIf { label.isNotEmpty() && it.isNotEmpty() }?.let { label to if (name in PARTS) percent(it) else it }
                 }
             }.takeIf { it.size == 2 }
             GameDetails(
@@ -88,12 +117,14 @@ data class GameDetails(
                     val team = i.optJSONObject("team")?.optString("displayName")?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
                     val players = i.optJSONArray("injuries").objects().mapNotNull { p ->
                         val name = p.optJSONObject("athlete")?.optString("displayName")?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
-                        p.optString("status").takeIf { it.isNotEmpty() }?.let { "$name ($it)" } ?: name
+                        Injured(name, p.optString("status").takeIf { it.isNotEmpty() })
                     }
                     if (players.isEmpty()) null else team to players
                 },
             )
         }.getOrDefault(GameDetails())
+
+        private fun percent(part: String): String = part.toFloatOrNull()?.takeIf { it in 0f..1f }?.let { "${(it * 100).roundToInt()}%" } ?: part
 
         private fun JSONArray?.objects(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
     }
