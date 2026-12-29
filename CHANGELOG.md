@@ -12,6 +12,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Back from live TV goes straight to the home page.** Back on the guide's group list now opens the home page with the home button selected on the top bar, without stopping on the guide's button first. If the home page is turned off, it goes to the top bar as before.
 - **The radio uses less battery on phones and tablets.** With a station on, the screen now turns off as usual and the sound goes on, also with "Keep playing in the background" off. The radio's background video now starts off; you can turn it on under Radio in Settings.
 
+### Fixed
+- **Back on the home page leaves the app on phones and tablets.** It no longer opens live TV first. If "Confirm before exiting the app" is on, it asks first.
+
 ## 0.9.86.5 — 2026-12-29
 
 Everything since 0.9.86.4.

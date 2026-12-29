@@ -219,6 +219,38 @@ class HomePageScreenTest {
     }
 
     @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xxhdpi")
+    fun backOnAPhonesHomePageAsksToExit() = backLeaves(FormFactor.PHONE)
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun backOnATabletsHomePageAsksToExit() = backLeaves(FormFactor.TABLET)
+
+    /** The live TV screen is under the home page: Back must not go there first. */
+    private fun backLeaves(device: FormFactor) {
+        // What the app itself has behind the page's own handlers: one step down the stack.
+        nav.replaceAll(Screen.Player)
+        nav.push(Screen.Home)
+        rule.runOnUiThread {
+            rule.activity.onBackPressedDispatcher.addCallback(object : androidx.activity.OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() { nav.back() }
+            })
+        }
+        show(device, "en")
+        waitFor { exists("home_hero") }
+        back()
+        waitFor { exists("home_exit") }
+        assertEquals(Screen.Home, nav.current)
+        back()
+        waitFor { !exists("home_exit") }
+        assertTrue(!rule.activity.isFinishing)
+        // Without the question, Back closes the app at once.
+        runBlocking { graph.settings.update { it.copy(confirmExit = false) } }
+        rule.waitUntil(10_000) { back(); rule.activity.isFinishing }
+        assertEquals(Screen.Home, nav.current)
+    }
+
+    @Test
     fun backOnTheBarAsksToExit() {
         // Behind the page's own handlers: what a Back that leaves reaches.
         var left = false
