@@ -1919,5 +1919,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Tik op telefoons en tablets twee keer aan de zijkant van de video om 10 seconden te springen.",
   "The film and series player now uses the same filled icons as the menus.": "De speler voor films en series gebruikt nu dezelfde gevulde pictogrammen als de menu’s.",
   "The setting now lists the same entries as the bar, in the same order.": "De instelling toont nu dezelfde items als de balk, in dezelfde volgorde.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portals: logo’s die alleen als bestandsnaam worden gegeven, verschijnen nu na het vernieuwen van de afspeellijst."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portals: logo’s die alleen als bestandsnaam worden gegeven, verschijnen nu na het vernieuwen van de afspeellijst.",
+"Add list": "Lijst toevoegen",
+"Edit lists": "Lijsten bewerken",
+"%s channels": "%s zenders",
+"%s films": "%s films",
+"%s series": "%s series"
 }

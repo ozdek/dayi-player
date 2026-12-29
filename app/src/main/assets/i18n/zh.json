@@ -1923,5 +1923,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "在手机和平板上，双击视频任一侧可跳过 10 秒。",
   "The film and series player now uses the same filled icons as the menus.": "电影和剧集播放器现在使用与菜单相同的实心图标。",
   "The setting now lists the same entries as the bar, in the same order.": "该设置现在按相同顺序列出与顶栏相同的项目。",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker 门户：仅以文件名提供的台标现在刷新播放列表后即可显示。"
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker 门户：仅以文件名提供的台标现在刷新播放列表后即可显示。",
+"Add list": "添加列表",
+"Edit lists": "编辑列表",
+"%s channels": "%s 个频道",
+"%s films": "%s 部电影",
+"%s series": "%s 部剧集"
 }

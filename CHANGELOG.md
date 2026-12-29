@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **A compact account window.** "My account" (the button at the top) now shows each playlist in two lines: connection and connections in use, what it holds and when it expires. "All playlists" at the top shows live TV, films and series from every playlist at once, and "Add list" and "Edit lists" take you straight to the playlist settings.
+
 ## 0.9.86.4 — 2026-12-29
 
 Everything since 0.9.86.3.

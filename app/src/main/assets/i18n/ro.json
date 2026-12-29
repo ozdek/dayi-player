@@ -1913,5 +1913,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Pe telefoane și tablete, atingeți de două ori o latură a imaginii pentru a sări 10 secunde.",
   "The film and series player now uses the same filled icons as the menus.": "Playerul de filme și seriale folosește acum aceleași pictograme pline ca meniurile.",
   "The setting now lists the same entries as the bar, in the same order.": "Setarea afișează acum aceleași elemente ca bara, în aceeași ordine.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portaluri Stalker: siglele date doar ca nume de fișier apar acum după reîmprospătarea listei."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portaluri Stalker: siglele date doar ca nume de fișier apar acum după reîmprospătarea listei.",
+"Add list": "Adaugă listă",
+"Edit lists": "Editează listele",
+"%s channels": "%s canale",
+"%s films": "%s filme",
+"%s series": "%s seriale"
 }

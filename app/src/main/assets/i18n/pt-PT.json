@@ -1924,5 +1924,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Em telemóveis e tablets, toque duas vezes num lado do vídeo para saltar 10 segundos.",
   "The film and series player now uses the same filled icons as the menus.": "O leitor de filmes e séries usa agora os mesmos ícones preenchidos dos menus.",
   "The setting now lists the same entries as the bar, in the same order.": "A definição lista agora os mesmos itens da barra, pela mesma ordem.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portais Stalker: os logótipos indicados apenas como nome de ficheiro já aparecem após atualizar a lista."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portais Stalker: os logótipos indicados apenas como nome de ficheiro já aparecem após atualizar a lista.",
+"Add list": "Adicionar lista",
+"Edit lists": "Editar listas",
+"%s channels": "%s canais",
+"%s films": "%s filmes",
+"%s series": "%s séries"
 }

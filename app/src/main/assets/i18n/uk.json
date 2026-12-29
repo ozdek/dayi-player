@@ -1919,5 +1919,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "На телефонах і планшетах двічі торкніться краю відео, щоб перемотати на 10 секунд.",
   "The film and series player now uses the same filled icons as the menus.": "Плеєр фільмів і серіалів тепер має ті самі заповнені значки, що й меню.",
   "The setting now lists the same entries as the bar, in the same order.": "Налаштування тепер показує ті самі пункти, що й панель, у тому самому порядку.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Портали Stalker: логотипи, задані лише назвою файлу, тепер відображаються після оновлення плейлиста."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Портали Stalker: логотипи, задані лише назвою файлу, тепер відображаються після оновлення плейлиста.",
+"Add list": "Додати список",
+"Edit lists": "Редагувати списки",
+"%s channels": "Канали: %s",
+"%s films": "Фільми: %s",
+"%s series": "Серіали: %s"
 }

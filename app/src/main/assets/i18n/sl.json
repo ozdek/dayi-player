@@ -1918,5 +1918,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Na telefonih in tablicah se dvakrat dotaknite roba videa za preskok 10 sekund.",
   "The film and series player now uses the same filled icons as the menus.": "Predvajalnik filmov in serij zdaj uporablja enake polne ikone kot meniji.",
   "The setting now lists the same entries as the bar, in the same order.": "Nastavitev zdaj našteje iste vnose kot vrstica, v istem vrstnem redu.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portali Stalker: logotipi, podani le kot ime datoteke, se zdaj prikažejo po osvežitvi seznama."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portali Stalker: logotipi, podani le kot ime datoteke, se zdaj prikažejo po osvežitvi seznama.",
+"Add list": "Dodaj seznam",
+"Edit lists": "Uredi sezname",
+"%s channels": "Kanali: %s",
+"%s films": "Filmi: %s",
+"%s series": "Serije: %s"
 }

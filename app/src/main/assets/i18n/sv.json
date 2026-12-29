@@ -1915,5 +1915,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "På telefoner och surfplattor kan du dubbeltrycka på videons sida för att hoppa 10 sekunder.",
   "The film and series player now uses the same filled icons as the menus.": "Spelaren för filmer och serier använder nu samma fyllda ikoner som menyerna.",
   "The setting now lists the same entries as the bar, in the same order.": "Inställningen visar nu samma poster som fältet, i samma ordning.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaler: logotyper som bara anges som filnamn visas nu efter att spellistan uppdaterats."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaler: logotyper som bara anges som filnamn visas nu efter att spellistan uppdaterats.",
+"Add list": "Lägg till lista",
+"Edit lists": "Redigera listor",
+"%s channels": "%s kanaler",
+"%s films": "%s filmer",
+"%s series": "%s serier"
 }
