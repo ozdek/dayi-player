@@ -918,6 +918,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "في المفضلة تبدأ القائمة من 1، وأزرار الأرقام تختار منها.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "تاريخ هذا الجهاز غير صحيح، لذلك لم يتم تحديث الدليل. اضبط التاريخ والوقت في إعدادات الجهاز.",
 "Skip with Left/Right in the archive": "التخطي بزرّي اليسار/اليمين في الأرشيف",
+"Also while live TV is paused or rewound.": "وكذلك عندما يكون البث المباشر متوقفًا مؤقتًا أو مُرجَعًا.",
 "Send a report to the developer": "إرسال تقرير إلى المطوّر",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "يرسل إلى المطوّر ما فعله Dayı Player مؤخرًا (ما تم تشغيله والأخطاء) وإصدار Dayı Player وطراز الجهاز. تُحذف منه بيانات تسجيل الدخول والروابط.",
 "What happened? (you can leave it empty)": "ماذا حدث؟ (يمكنك تركه فارغًا)",

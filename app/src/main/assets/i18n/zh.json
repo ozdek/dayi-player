@@ -918,6 +918,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "在收藏中列表从 1 开始计数，数字键从中选择。",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "此设备的日期不正确，因此节目指南未更新。请在设备设置中设置日期和时间。",
 "Skip with Left/Right in the archive": "回看中用左/右键跳转",
+"Also while live TV is paused or rewound.": "直播暂停或回退时同样适用。",
 "Send a report to the developer": "向开发者发送报告",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "将 Dayı Player 最近的活动（播放内容、错误）、Dayı Player 版本和设备型号发送给开发者。登录信息和链接会被移除。",
 "What happened? (you can leave it empty)": "发生了什么？（可留空）",
