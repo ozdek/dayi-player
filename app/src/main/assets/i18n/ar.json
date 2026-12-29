@@ -1941,5 +1941,11 @@
   "Middle left": "منتصف اليسار",
   "Middle right": "منتصف اليمين",
   "Progress bar above": "شريط التقدم في الأعلى",
-  "Progress bar below": "شريط التقدم في الأسفل"
+  "Progress bar below": "شريط التقدم في الأسفل",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "عند ربط Simkl، تتبع القائمة الآن ما شاهدته أو أوقفته مؤقتًا في أي مكان. تمت إزالة Trakt.",
+  "Place each item anywhere on the screen, in live TV and in films.": "ضع كل عنصر في أي مكان على الشاشة، في البث المباشر والأفلام.",
+  "A new top row on phones": "صف علوي جديد على الهواتف",
+  "Search, Settings and your account are now at the top of every page.": "البحث والإعدادات وحسابك أصبحت الآن في أعلى كل صفحة.",
+  "Back button": "زر الرجوع",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "الرجوع من البث المباشر يفتح الصفحة الرئيسية. وعلى الهواتف، الرجوع من الصفحة الرئيسية يغلق التطبيق."
 }

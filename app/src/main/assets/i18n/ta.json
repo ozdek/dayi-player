@@ -1933,5 +1933,11 @@
   "Middle left": "நடுவில் இடது",
   "Middle right": "நடுவில் வலது",
   "Progress bar above": "மேலே முன்னேற்றப் பட்டை",
-  "Progress bar below": "கீழே முன்னேற்றப் பட்டை"
+  "Progress bar below": "கீழே முன்னேற்றப் பட்டை",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Simkl இணைக்கப்பட்டிருந்தால், நீங்கள் எங்கு பார்த்தாலும் அல்லது இடைநிறுத்தினாலும் இது இப்போது அதைப் பின்தொடர்கிறது. Trakt நீக்கப்பட்டது.",
+  "Place each item anywhere on the screen, in live TV and in films.": "நேரலை டிவி மற்றும் திரைப்படங்களில் ஒவ்வொரு உருப்படியையும் திரையில் எங்கு வேண்டுமானாலும் வைக்கலாம்.",
+  "A new top row on phones": "தொலைபேசிகளில் புதிய மேல் வரிசை",
+  "Search, Settings and your account are now at the top of every page.": "தேடல், அமைப்புகள் மற்றும் உங்கள் கணக்கு இப்போது ஒவ்வொரு பக்கத்தின் மேலும் உள்ளன.",
+  "Back button": "பின் பொத்தான்",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "நேரலை டிவியிலிருந்து பின் அழுத்தினால் முகப்புப் பக்கம் திறக்கும். தொலைபேசிகளில் முகப்புப் பக்கத்தில் பின் அழுத்தினால் செயலி மூடப்படும்."
 }

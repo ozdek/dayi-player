@@ -1933,5 +1933,11 @@
   "Middle left": "Uprostřed vlevo",
   "Middle right": "Uprostřed vpravo",
   "Progress bar above": "Ukazatel průběhu nahoře",
-  "Progress bar below": "Ukazatel průběhu dole"
+  "Progress bar below": "Ukazatel průběhu dole",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "S připojeným Simklem se nyní řídí tím, co jste kdekoli sledovali nebo pozastavili. Trakt byl odstraněn.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Umístěte každou položku kamkoli na obrazovce, v živém vysílání i ve filmech.",
+  "A new top row on phones": "Nový horní řádek v telefonech",
+  "Search, Settings and your account are now at the top of every page.": "Hledání, Nastavení a váš účet jsou nyní nahoře na každé stránce.",
+  "Back button": "Tlačítko Zpět",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Zpět z živého vysílání otevře domovskou stránku. V telefonech Zpět na domovské stránce zavře aplikaci."
 }

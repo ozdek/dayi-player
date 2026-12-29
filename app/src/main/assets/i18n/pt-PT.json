@@ -1939,5 +1939,11 @@
   "Middle left": "Meio à esquerda",
   "Middle right": "Meio à direita",
   "Progress bar above": "Barra de progresso em cima",
-  "Progress bar below": "Barra de progresso em baixo"
+  "Progress bar below": "Barra de progresso em baixo",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Com o Simkl ligado, a lista acompanha agora o que viu ou colocou em pausa em qualquer lugar. O Trakt foi removido.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Coloque cada elemento em qualquer parte do ecrã, na TV em direto e nos filmes.",
+  "A new top row on phones": "Uma nova barra superior nos telemóveis",
+  "Search, Settings and your account are now at the top of every page.": "A pesquisa, as definições e a sua conta estão agora no topo de todas as páginas.",
+  "Back button": "Botão Voltar",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Voltar da TV em direto abre a página inicial. Nos telemóveis, Voltar na página inicial fecha a aplicação."
 }

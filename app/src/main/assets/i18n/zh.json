@@ -1938,5 +1938,11 @@
   "Middle left": "中部左侧",
   "Middle right": "中部右侧",
   "Progress bar above": "进度条在上",
-  "Progress bar below": "进度条在下"
+  "Progress bar below": "进度条在下",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "连接 Simkl 后，现在会跟随您在任何地方观看或暂停的进度。Trakt 已移除。",
+  "Place each item anywhere on the screen, in live TV and in films.": "在直播和电影中，可将每个项目放在屏幕上的任意位置。",
+  "A new top row on phones": "手机上全新的顶部栏",
+  "Search, Settings and your account are now at the top of every page.": "搜索、设置和您的账户现在位于每个页面顶部。",
+  "Back button": "返回键",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "在直播中按返回会打开主页。在手机上，在主页按返回会退出应用。"
 }

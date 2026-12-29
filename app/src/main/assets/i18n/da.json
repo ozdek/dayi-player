@@ -1928,5 +1928,11 @@
   "Middle left": "Midt til venstre",
   "Middle right": "Midt til højre",
   "Progress bar above": "Statuslinje øverst",
-  "Progress bar below": "Statuslinje nederst"
+  "Progress bar below": "Statuslinje nederst",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Med Simkl forbundet følger den nu det, du har set eller sat på pause hvor som helst. Trakt er fjernet.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Placér hvert element hvor som helst på skærmen, i live-tv og i film.",
+  "A new top row on phones": "En ny toprække på telefoner",
+  "Search, Settings and your account are now at the top of every page.": "Søgning, Indstillinger og din konto er nu øverst på alle sider.",
+  "Back button": "Tilbage-knappen",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Tilbage fra live-tv åbner startsiden. På telefoner lukker Tilbage på startsiden appen."
 }

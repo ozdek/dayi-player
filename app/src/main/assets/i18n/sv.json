@@ -1930,5 +1930,11 @@
   "Middle left": "Mitten till vänster",
   "Middle right": "Mitten till höger",
   "Progress bar above": "Förloppsindikator överst",
-  "Progress bar below": "Förloppsindikator nederst"
+  "Progress bar below": "Förloppsindikator nederst",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Med Simkl anslutet följer listan nu vad du har sett eller pausat var som helst. Trakt har tagits bort.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Placera varje objekt var som helst på skärmen, i direkt-tv och i filmer.",
+  "A new top row on phones": "En ny övre rad på telefoner",
+  "Search, Settings and your account are now at the top of every page.": "Sök, Inställningar och ditt konto finns nu högst upp på varje sida.",
+  "Back button": "Bakåtknappen",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Bakåt från direkt-tv öppnar startsidan. På telefoner stänger Bakåt på startsidan appen."
 }
