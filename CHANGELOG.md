@@ -9,6 +9,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Series and film pages open at once.** After a playlist refresh, opening one could wait many seconds with a large library while the app looked for the other copies of titles. The page now opens first and the other sources are added when they are found.
 
 ### Changed
+- **Settings are grouped by subject.** The columns are now Channels and guide, Player, Films, sports and radio, Look and start-up, and Personal and system. Groups and Films and series have pages of their own, related settings sit together, and long lists (guide sources, leagues, teams, radio scenery) open on their own screens. TV, phones and tablets.
 - **One name in the top bar.** Only the icon you are on is named, or the open page's when you are not in the bar. The bar keeps its size and no icon moves. TV and tablets.
 - **Settings → “Confirm before exiting the app”** is the new name of “Confirm exit with a second Back”: with the top bar, the app now asks in a window.
 - **Back in the channel list returns to the video.** Before, it opened the groups. Left still goes to the groups, and Back in the groups returns to the channels.

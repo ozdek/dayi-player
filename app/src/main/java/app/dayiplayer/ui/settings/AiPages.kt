@@ -218,7 +218,7 @@ internal fun ApiKeysSection() {
             Triple("TMDB", t("Descriptions, pictures, cast, Top 10 and recommendations"), tmdb to { v: String -> tmdb = v }),
             Triple("OMDb", t("IMDb and Rotten Tomatoes ratings (with TMDB)"), omdb to { v: String -> omdb = v }),
             Triple("OpenSubtitles", t("Subtitles from the internet in the film player"), openSubtitles to { v: String -> openSubtitles = v }),
-        ).take(if (appKey) 2 else 3).forEachIndexed { i, (name, what, field) ->
+        ).take(if (appKey && settings.openSubtitles.key.isNullOrEmpty()) 2 else 3).forEachIndexed { i, (name, what, field) ->
             val service = services[i]
             // Design A: one panel per key: what it adds and its state on top, the field under them.
             Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

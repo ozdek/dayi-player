@@ -206,7 +206,7 @@ private fun WideHome(settings: AppSettings, video: (@Composable (Modifier) -> Un
     val tv = LocalFormFactor.current == FormFactor.TV
     val query = SettingsPlace.query
     val hits = remember(query, tv, settings.language) { searchSettings(query, tv) }
-    val sections = remember(settings.settingsSectionOrder, tv) { Section.ordered(settings.settingsSectionOrder, tv) }
+    val sections = remember(settings.settingsSectionOrder, tv) { Section.ordered(settings.settingsSectionOrder) }
     // The card or result the viewer came back from, else the first one.
     val target = SettingsPlace.card.takeIf { c -> if (query.isBlank()) sections.any { it.tag == c } else hits.any { it.key == c } }
         ?: if (query.isBlank()) sections.first().tag else hits.firstOrNull()?.key
@@ -309,7 +309,7 @@ private fun WidePage(page: Section, settings: AppSettings, video: (@Composable (
             Modifier.fillMaxWidth().focusProperties { onEnter = { pill.requestFocus() } }.focusGroup().horizontalScroll(rememberScrollState()).padding(horizontal = inset, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Section.ordered(settings.settingsSectionOrder, tv).filter { it.category == page.category }.forEach { s ->
+            Section.ordered(settings.settingsSectionOrder).filter { it.category == page.category }.forEach { s ->
                 val open = s == page
                 FocusSurface(
                     onClick = { SettingsPlace.switch(s) },
@@ -431,7 +431,7 @@ private fun PhoneSettings(settings: AppSettings) {
 private fun PhoneHome(settings: AppSettings, modifier: Modifier) {
     val query = SettingsPlace.query
     BackHandler(enabled = query.isNotEmpty()) { SettingsPlace.query = "" }
-    val sections = remember(settings.settingsSectionOrder) { Section.ordered(settings.settingsSectionOrder, tv = false) }
+    val sections = remember(settings.settingsSectionOrder) { Section.ordered(settings.settingsSectionOrder) }
     Column(modifier.verticalScroll(rememberScrollState()).padding(top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(t("Settings"), style = BigTitle.copy(fontSize = 34.sp, lineHeight = 38.sp), modifier = Modifier.padding(start = 4.dp, top = 12.dp))
         SettingsSearchField()

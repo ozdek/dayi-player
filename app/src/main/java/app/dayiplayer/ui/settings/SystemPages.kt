@@ -1,4 +1,4 @@
-// Settings pages: Language and start-up, Remote control, Search and history, and Phone.
+// Settings pages: Language and start-up, Remote and touch, and Search and history.
 package app.dayiplayer.ui.settings
 
 import androidx.compose.material.icons.rounded.Lock
@@ -49,7 +49,6 @@ internal fun GeneralSection() {
         ValueRow(t("Language"), settings.language?.let { tag -> app.dayiplayer.ui.I18n.LANGUAGES.firstOrNull { it.first == tag }?.second } ?: t("TV's language"), "setting_language") { pickLanguage = true }
         Heading(t("When Dayı Player starts"))
         ToggleRow(t("Open last channel fullscreen on start"), settings.startFullscreen, { update { it.copy(startFullscreen = !it.startFullscreen) } }, tag = "setting_start_fullscreen", caption = t("When off, Dayı Player starts on the TV guide; OK on a channel plays it."))
-        ToggleRow(t("Show the home page"), settings.showHome, { update { it.copy(showHome = !it.showHome) } }, tag = "setting_show_home", caption = t("Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with."))
         if (settings.showHome) ToggleRow(t("Start on the home page"), settings.startOnHome, { update { it.copy(startOnHome = !it.startOnHome) } }, tag = "setting_start_home")
         // Phones upright (GitHub discussion #42): the last channel plays below the list; a TV always resumes it.
         if (LocalFormFactor.current != FormFactor.TV) {
@@ -60,6 +59,7 @@ internal fun GeneralSection() {
             caption = t("When off, Dayı Player opens fullscreen, Right opens the channel list and Back leaves the app.") +
                 (if (!settings.guideScreen) " " + t("The TV guide is still in the player's options when your playlist has one.") else ""),
         )
+        if (settings.showSports) ToggleRow(t("Open Dayı Player in Sports Mode"), settings.sports.mode, { update { it.copy(sports = it.sports.copy(mode = !it.sports.mode)) } }, tag = "setting_sports_mode", caption = t("Dayı Player starts on Sports: your leagues and teams on the left, the day's games, and the game you pick playing beside them. Live TV is one step away."))
         val context = androidx.compose.ui.platform.LocalContext.current
         // Google Play builds leave out starting with the TV: it needs "Display over other apps", which Play restricts.
         if (!BuildConfig.PLAY) {
@@ -82,7 +82,9 @@ internal fun RemoteSection() {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
+        Heading(t("Remote"))
         ValueRow(
             t("Up / Down while watching"),
             if (settings.upDownMode == UpDownMode.UP_NEXT_DOWN_OPTIONS) t("Up: next channel · Down: options") else t("Up and Down: change channel"),
@@ -120,24 +122,17 @@ internal fun RemoteSection() {
         val nav = LocalNavigator.current
         NavRow(t("Option cards (show, hide, order)"), { nav.push(Screen.OptionCards) }, tag = "setting_option_cards")
         NavRow(t("Remote buttons"), { nav.push(Screen.RemoteButtonSettings) }, tag = "setting_remote_buttons")
-    }
-}
-
-/** System → Phone: phones and tablets only. */
-@Composable
-internal fun PhonePage() {
-    val graph = LocalGraph.current
-    val scope = rememberCoroutineScope()
-    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
-    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
-    SectionColumn {
-        // Swipes need a touch screen; a TV remote has none (review of PR #60).
-        ToggleRow(t("Brightness and volume gestures"), settings.touchSideGestures, { update { it.copy(touchSideGestures = !it.touchSideGestures) } }, tag = "setting_touch_gestures", caption = t("Phones and tablets: swipe up/down in the left quarter of the screen to change brightness and in the right quarter for volume; the middle of the screen still changes channels."))
-        // Discussion #69 (AlexYangYH): turning the phone works also with its rotation lock on.
-        ToggleRow(t("Turn with the device, even with auto-rotate off"), settings.followTilt, { update { it.copy(followTilt = !it.followTilt) } }, tag = "setting_follow_tilt", caption = t("Sideways goes fullscreen and upright brings back the list and the TV guide, whatever the rotation lock says."))
-        ToggleRow(t("Fullscreen stays upright"), settings.menu.fullscreenUpright, { update { it.copy(menu = it.menu.copy(fullscreenUpright = !it.menu.fullscreenUpright)) } }, tag = "setting_fullscreen_upright", caption = t("The fullscreen button fills the upright screen instead of turning it sideways. Back returns to the list."))
-        // GitHub #73: the clock and battery stay in view; fullscreen video still hides them.
-        ToggleRow(t("Show the status bar when the phone is upright"), settings.statusBarUpright, { update { it.copy(statusBarUpright = !it.statusBarUpright) } }, tag = "setting_status_bar")
+        // Phones and tablets only: a TV has no screen to touch.
+        if (LocalFormFactor.current != FormFactor.TV) {
+            Heading(t("Touch screen"))
+            // Swipes need a touch screen; a TV remote has none (review of PR #60).
+            ToggleRow(t("Brightness and volume gestures"), settings.touchSideGestures, { update { it.copy(touchSideGestures = !it.touchSideGestures) } }, tag = "setting_touch_gestures", caption = t("Phones and tablets: swipe up/down in the left quarter of the screen to change brightness and in the right quarter for volume; the middle of the screen still changes channels."))
+            // Discussion #69 (AlexYangYH): turning the phone works also with its rotation lock on.
+            ToggleRow(t("Turn with the device, even with auto-rotate off"), settings.followTilt, { update { it.copy(followTilt = !it.followTilt) } }, tag = "setting_follow_tilt", caption = t("Sideways goes fullscreen and upright brings back the list and the TV guide, whatever the rotation lock says."))
+            ToggleRow(t("Fullscreen stays upright"), settings.menu.fullscreenUpright, { update { it.copy(menu = it.menu.copy(fullscreenUpright = !it.menu.fullscreenUpright)) } }, tag = "setting_fullscreen_upright", caption = t("The fullscreen button fills the upright screen instead of turning it sideways. Back returns to the list."))
+            // GitHub #73: the clock and battery stay in view; fullscreen video still hides them.
+            ToggleRow(t("Show the status bar when the phone is upright"), settings.statusBarUpright, { update { it.copy(statusBarUpright = !it.statusBarUpright) } }, tag = "setting_status_bar")
+        }
     }
 }
 
@@ -163,12 +158,6 @@ internal fun SearchPage() {
         ToggleRow(t("Remember watched programmes"), settings.programmeHistoryOn, {
             update { it.copy(programmeHistoryOn = !it.programmeHistoryOn, programmeHistory = if (it.programmeHistoryOn) emptyList() else it.programmeHistory) }
         }, tag = "setting_programme_history", caption = t("Search shows the programmes you watched lately; OK plays one again from catch-up when the channel has it."))
-        ValueRow(t("Channels to keep"), "${settings.recentCount}", "setting_recent_count") {
-            scope.launch { graph.settings.update { it.copy(recentCount = listOf(20, 50, 100).after(it.recentCount)) } }
-        }
-        ValueRow(t("Add a channel after watching for"), "${settings.recentDelaySec} s", "setting_recent_delay") {
-            scope.launch { graph.settings.update { it.copy(recentDelaySec = listOf(3, 5, 10, 30).after(it.recentDelaySec)) } }
-        }
         var done by remember { mutableStateOf(false) }
         NavRow(if (done) t("History cleared") else t("Clear history"), {
             settings.activePlaylistId?.let { pid -> scope.launch { graph.playlists.clearHistory(pid); done = true } }

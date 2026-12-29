@@ -159,6 +159,8 @@ internal fun SyncSection() {
         (t("Loading your channels…").takeIf { loading.isNotEmpty() } ?: message?.takeIf { !endedElsewhere(settings) || it != resultLabel(settings.syncLastResult) } ?: last?.takeIf { settings.syncLastAt > 0 && !endedElsewhere(settings) }?.let {
             it + " · " + app.dayiplayer.ui.dateAndTime(androidx.compose.ui.platform.LocalContext.current, settings.syncLastAt)
         })?.let { SyncStatus(it) }
+        BackupRows()
+        CloudBackupRows()
     }
 }
 

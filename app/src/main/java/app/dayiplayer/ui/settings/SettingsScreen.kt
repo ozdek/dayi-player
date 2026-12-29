@@ -23,7 +23,7 @@ fun SettingsOrderScreen() {
     val graph = LocalGraph.current
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     OrderScreen(
-        t("Order of the settings menu"), "settings_order", Section.ordered(settings.settingsSectionOrder, LocalFormFactor.current == FormFactor.TV).map { it.tag to "${it.category.label} › ${it.label}" },
+        t("Order of the settings menu"), "settings_order", Section.ordered(settings.settingsSectionOrder).map { it.tag to "${it.category.label} › ${it.label}" },
         onSave = { order -> graph.settings.update { it.copy(settingsSectionOrder = order) } },
     )
 }
@@ -70,9 +70,11 @@ internal fun SectionContent(section: Section) {
         Section.AUDIO -> AudioPage()
         Section.SUBTITLES -> SubtitlesPage()
         Section.ARCHIVE -> ArchivePage()
+        Section.FILMS -> FilmsPage()
         Section.ADVANCED -> AdvancedPage()
         Section.PLAYLISTS -> PlaylistsSection()
         Section.CHANNELS -> ChannelsPage()
+        Section.GROUPS -> GroupsPage()
         Section.GUIDE -> GuideSection()
         Section.RECORDING -> RecordingSection()
         Section.SPORTS -> SportsSection()
@@ -85,8 +87,6 @@ internal fun SectionContent(section: Section) {
         Section.GENERAL -> GeneralSection()
         Section.REMOTE -> RemoteSection()
         Section.SEARCH -> SearchPage()
-        Section.BACKUP -> BackupPage()
         Section.ABOUT -> AboutSection()
-        Section.PHONE -> PhonePage()
     }
 }

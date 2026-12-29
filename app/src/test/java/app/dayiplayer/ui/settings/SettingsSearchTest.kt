@@ -86,10 +86,10 @@ class SettingsSearchTest {
 
     @Test
     fun theViewersOrderStaysWithinTheCategories() {
-        val order = Section.ordered(listOf("section_audio", "section_appearance", "section_player"), tv = true)
-        assertEquals(Section.entries.size - 1, order.size)
+        val order = Section.ordered(listOf("section_audio", "section_appearance", "section_player"))
+        assertEquals(Section.entries.size, order.size)
         assertEquals(order.map { it.category }, order.map { it.category }.sorted())
         assertTrue(order.indexOf(Section.AUDIO) < order.indexOf(Section.PLAYER))
-        assertEquals(Section.entries.toList(), Section.ordered(emptyList(), tv = false))
+        assertEquals(Section.entries.toList(), Section.ordered(emptyList()))
     }
 }
