@@ -211,7 +211,7 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                         .padding(start = side, end = side, top = if (tv) 16.dp else 12.dp),
                 ) {
                     HomeHeader(
-                        phone = false, weather = weatherNow(place), town = place?.name, accounts = !kids || settings.profiles,
+                        weather = weatherNow(place), town = place?.name, accounts = !kids || settings.profiles,
                         onSettings = {
                             if (current != Screen.Settings) { if (tv) TopBarState.opening(); go(Screen.Settings) }
                             else app.dayiplayer.ui.settings.SettingsPlace.close()

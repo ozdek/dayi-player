@@ -70,62 +70,53 @@ internal fun weatherNow(place: WeatherPlace?): WeatherNow? {
 }
 
 /**
- * The top of the home page: the app's name on the left; settings, search, the accounts, the weather and the clock on the right.
- * A phone has Settings and Search in its bottom bar and a clock in its status bar: only the accounts, the weather and the date.
- * [button] gives each button its tag and focus. On a TV or tablet the [menu] of sections sits between the logo and the buttons,
+ * The top of a TV's or tablet's pages: the app's name on the left; settings, search, the accounts, the weather and the clock on the right
+ * (a phone's: [app.dayiplayer.ui.phone.PhoneTopRow]). [button] gives each button its tag and focus. The [menu] of sections sits between the logo and the buttons,
  * and the weather (without the town) goes beside the time to leave it room; [selected] is the button of the page on view.
  */
 @Composable
 internal fun HomeHeader(
-    phone: Boolean, weather: WeatherNow?, town: String?, accounts: Boolean,
+    weather: WeatherNow?, town: String?, accounts: Boolean,
     onSettings: () -> Unit, onSearch: () -> Unit, onAccounts: () -> Unit, button: (String) -> Modifier,
     menu: (@Composable () -> Unit)? = null, selected: String? = null,
 ) {
     val now = rememberNow(15_000)
     val date = app.dayiplayer.ui.formatDate("EEEdMMMM", now)
     Column(Modifier.testTag("home_header"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (phone) 10.dp else 14.dp)) {
-            Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(if (phone) 36.dp else 42.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(42.dp))
             // With the sections in the header there is no room for the name beside the logo.
             if (menu == null) Text(
                 app.dayiplayer.branded("Dayı Player"), modifier = Modifier.weight(1f), maxLines = 1,
-                style = TextStyle(color = Tokens.Text, fontSize = if (phone) 22.sp else 24.sp, fontWeight = FontWeight.ExtraBold),
+                style = TextStyle(color = Tokens.Text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold),
             )
             if (menu != null) Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { menu() }
-            if (!phone) {
-                RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings, selected == "home_settings")
-                RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
-            }
+            RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings, selected == "home_settings")
+            RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
             if (accounts) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
-            if (!phone) {
-                if (menu == null) weather?.let { WeatherLine(it, town) }
-                Column(horizontalAlignment = Alignment.End) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (menu != null) weather?.let { WeatherLine(it, null) }
-                        Text(formatTime(now), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
-                    }
-                    Text(date, maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+            if (menu == null) weather?.let { WeatherLine(it, town) }
+            Column(horizontalAlignment = Alignment.End) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (menu != null) weather?.let { WeatherLine(it, null) }
+                    Text(formatTime(now), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
                 }
+                Text(date, maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             }
-        }
-        if (phone) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            weather?.let { WeatherLine(it, town) }
-            Text(date, maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
         }
     }
 }
 
 @Composable
-internal fun RoundButton(icon: ImageVector, name: String, modifier: Modifier, onClick: () -> Unit, lit: Boolean = false) {
+internal fun RoundButton(icon: ImageVector, name: String, modifier: Modifier, onClick: () -> Unit, lit: Boolean = false, size: androidx.compose.ui.unit.Dp = 44.dp) {
     FocusSurface(onClick = onClick, modifier = modifier, shape = CircleShape, scale = 1.08f) {
-        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(size), contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = name, tint = if (lit) Tokens.Cyan else Tokens.Text, modifier = Modifier.size(22.dp))
         }
     }
 }
 
 @Composable
-private fun WeatherLine(w: WeatherNow, town: String?) {
+internal fun WeatherLine(w: WeatherNow, town: String?) {
     val icon = when (w.sky) {
         Sky.CLEAR -> if (w.day) Icons.Rounded.WbSunny else Icons.Rounded.Bedtime
         Sky.CLOUDY -> Icons.Rounded.Cloud
@@ -137,6 +128,6 @@ private fun WeatherLine(w: WeatherNow, town: String?) {
     Row(Modifier.testTag("home_weather").padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Icon(icon, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(20.dp))
         Text("${w.degrees}°", style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
-        town?.let { Text(it, maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
+        town?.let { Text(it, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
     }
 }
