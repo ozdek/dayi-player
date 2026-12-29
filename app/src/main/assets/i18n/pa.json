@@ -1918,5 +1918,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ਫ਼ੋਨਾਂ ਅਤੇ ਟੈਬਲੇਟਾਂ 'ਤੇ 10 ਸਕਿੰਟ ਸਕਿੱਪ ਕਰਨ ਲਈ ਵੀਡੀਓ ਦੇ ਕਿਸੇ ਪਾਸੇ ਦੋ ਵਾਰ ਟੈਪ ਕਰੋ।",
   "The film and series player now uses the same filled icons as the menus.": "ਫ਼ਿਲਮ ਅਤੇ ਸੀਰੀਜ਼ ਪਲੇਅਰ ਹੁਣ ਮੀਨੂ ਵਰਗੇ ਹੀ ਭਰੇ ਹੋਏ ਆਈਕਨ ਵਰਤਦਾ ਹੈ।",
   "The setting now lists the same entries as the bar, in the same order.": "ਸੈਟਿੰਗ ਹੁਣ ਬਾਰ ਵਾਲੀਆਂ ਹੀ ਆਈਟਮਾਂ ਉਸੇ ਕ੍ਰਮ ਵਿੱਚ ਦਿਖਾਉਂਦੀ ਹੈ।",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker ਪੋਰਟਲ: ਸਿਰਫ਼ ਫ਼ਾਈਲ ਨਾਮ ਵਜੋਂ ਦਿੱਤੇ ਲੋਗੋ ਹੁਣ ਪਲੇਲਿਸਟ ਰਿਫ੍ਰੈਸ਼ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦਿਖਦੇ ਹਨ।"
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker ਪੋਰਟਲ: ਸਿਰਫ਼ ਫ਼ਾਈਲ ਨਾਮ ਵਜੋਂ ਦਿੱਤੇ ਲੋਗੋ ਹੁਣ ਪਲੇਲਿਸਟ ਰਿਫ੍ਰੈਸ਼ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦਿਖਦੇ ਹਨ।",
+"Add list": "ਸੂਚੀ ਜੋੜੋ",
+"Edit lists": "ਸੂਚੀਆਂ ਸੋਧੋ",
+"%s channels": "%s ਚੈਨਲ",
+"%s films": "%s ਫ਼ਿਲਮਾਂ",
+"%s series": "%s ਸੀਰੀਜ਼"
 }

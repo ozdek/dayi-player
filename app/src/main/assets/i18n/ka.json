@@ -1919,5 +1919,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ტელეფონსა და პლანშეტზე 10 წამით გადასახვევად ორჯერ შეეხეთ ვიდეოს გვერდს.",
   "The film and series player now uses the same filled icons as the menus.": "ფილმებისა და სერიალების დამკვრელი ახლა იმავე შევსებულ ხატულებს იყენებს, რასაც მენიუები.",
   "The setting now lists the same entries as the bar, in the same order.": "პარამეტრი ახლა ზოლის იმავე პუნქტებს აჩვენებს იმავე თანმიმდევრობით.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker პორტალები: მხოლოდ ფაილის სახელად მოცემული ლოგოები ახლა სიის განახლების შემდეგ ჩანს."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker პორტალები: მხოლოდ ფაილის სახელად მოცემული ლოგოები ახლა სიის განახლების შემდეგ ჩანს.",
+"Add list": "სიის დამატება",
+"Edit lists": "სიების რედაქტირება",
+"%s channels": "%s არხი",
+"%s films": "%s ფილმი",
+"%s series": "%s სერიალი"
 }

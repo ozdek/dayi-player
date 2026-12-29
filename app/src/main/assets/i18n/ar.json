@@ -1926,5 +1926,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "على الهواتف والأجهزة اللوحية، انقر مرتين على أحد جانبي الفيديو للتخطي 10 ثوانٍ.",
   "The film and series player now uses the same filled icons as the menus.": "يستخدم مشغل الأفلام والمسلسلات الآن الأيقونات الممتلئة نفسها المستخدمة في القوائم.",
   "The setting now lists the same entries as the bar, in the same order.": "يعرض الإعداد الآن عناصر الشريط نفسها وبالترتيب نفسه.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "بوابات Stalker: الشعارات المقدمة كاسم ملف فقط تظهر الآن بعد تحديث قائمة التشغيل."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "بوابات Stalker: الشعارات المقدمة كاسم ملف فقط تظهر الآن بعد تحديث قائمة التشغيل.",
+"Add list": "إضافة قائمة",
+"Edit lists": "تعديل القوائم",
+"%s channels": "القنوات: %s",
+"%s films": "الأفلام: %s",
+"%s series": "المسلسلات: %s"
 }

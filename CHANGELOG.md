@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Changed
+- **A compact account window.** "My account" (the button at the top) now shows each playlist in two lines: connection and connections in use, what it holds and when it expires. "All playlists" at the top shows live TV, films and series from every playlist at once, and "Add list" and "Edit lists" take you straight to the playlist settings.
 - **Searching is faster, mostly on big playlists.** A channel name that only a few channels have is found much sooner. On the Movies and Series pages the search now waits until you pause typing and looks only through the page you are on. On the Search page the guide no longer waits for films and series. Channels there appear sooner after you stop typing. Films and series are also found sooner; for that the app takes a little more storage (about 8 MB with 200,000 titles).
 - **The app takes less space.** Programme descriptions in the guide are now kept only for yesterday, today and tomorrow. Other days still show the titles, and their descriptions arrive with a later guide update. With a big guide this frees a good part of the app's storage after the next guide update.
 - **Deleting a playlist sent from your phone also deletes its file.** Files left behind by playlists deleted earlier are cleared away when the app starts.

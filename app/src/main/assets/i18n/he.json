@@ -1919,5 +1919,10 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "בטלפונים ובטאבלטים, הקישו פעמיים בצד הסרטון כדי לדלג 10 שניות.",
   "The film and series player now uses the same filled icons as the menus.": "נגן הסרטים והסדרות משתמש כעת באותם סמלים מלאים כמו התפריטים.",
   "The setting now lists the same entries as the bar, in the same order.": "ההגדרה מציגה כעת את אותם פריטים כמו הסרגל, באותו סדר.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "פורטלים של Stalker: לוגואים שניתנו כשם קובץ בלבד מוצגים כעת לאחר רענון רשימת ההשמעה."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "פורטלים של Stalker: לוגואים שניתנו כשם קובץ בלבד מוצגים כעת לאחר רענון רשימת ההשמעה.",
+"Add list": "הוספת רשימה",
+"Edit lists": "עריכת רשימות",
+"%s channels": "%s ערוצים",
+"%s films": "%s סרטים",
+"%s series": "%s סדרות"
 }
