@@ -8,6 +8,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - **Football match details in your language.** Goals, cards and substitutions are written by the app as short lines in the language you chose, and team stats, match status, recent form and injury status are translated too. TV, phones and tablets.
 
+### Fixed
+- **Dates and times in your language.** Day and month names, for example in the day strip on Sports, the guide, the clock and the home page, followed the device's language instead of the one chosen in the app.
+
 ## 0.9.86.1 — 2026-12-29
 
 ### Fixed

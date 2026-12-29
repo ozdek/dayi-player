@@ -37,10 +37,23 @@ object I18n {
         else -> locale.language
     }
 
+    /**
+     * The locale for dates, times and names: the app's language, with the device's region when both speak the same one.
+     */
+    val locale: Locale
+        get() {
+            val device = Locale.getDefault()
+            // Either spelling of English keeps the device's region; the two kinds of Portuguese do not share theirs.
+            fun same(tag: String) = if (tag == "en-US") "en" else tag
+            return if (same(resolve(tagFor(device))) == same(current)) device else Locale.forLanguageTag(current)
+        }
+
+    private fun resolve(tag: String): String = when (tag) { "iw" -> "he"; "in" -> "id"; else -> tag }
+
     /** Loads [tag], or the TV's language when null. */
     fun use(context: Context, tag: String?) {
         val wanted = tag ?: tagFor(Locale.getDefault())
-        val resolved = when (wanted) { "iw" -> "he"; "in" -> "id"; else -> wanted }
+        val resolved = resolve(wanted)
         if (resolved == current && table.isNotEmpty()) return
         current = resolved
         table = if (resolved == "en") emptyMap() else load(context, resolved)

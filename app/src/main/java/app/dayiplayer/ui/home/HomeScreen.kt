@@ -84,8 +84,6 @@ import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
-import java.text.DateFormat
-import java.util.Date
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emptyFlow
@@ -385,7 +383,7 @@ private fun added(at: Long?, now: Long): String? {
         days < 7 -> tf("%d days ago", days)
         days < 14 -> t("1 week ago")
         days < 60 -> tf("%d weeks ago", days / 7)
-        else -> DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(at!!))
+        else -> app.dayiplayer.ui.mediumDate(at!!)
     }
 }
 

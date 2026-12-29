@@ -270,7 +270,7 @@ fun PlayerScreen() {
 
     // How far behind the live picture is, for the info bar and the options.
     val liveState = if (overlay == Overlay.Banner || menuOpen) rememberLiveState(engine, catchup) else LiveState()
-    fun timeOf(ms: Long): String = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(ms))
+    fun timeOf(ms: Long): String = app.dayiplayer.ui.clockTime(context, ms)
 
     fun optionItems(subtitle: String): List<OptionItem> {
         fun pick(tag: String, kind: PickerKind) { vm.lastOptionTag = tag; vm.open(Overlay.Picker(kind)) }
@@ -370,7 +370,7 @@ fun PlayerScreen() {
                         val programme = c.epgRef?.let(vm.nowNext::get)?.now
                         val until = programme?.stopMs?.takeIf { it > now + 5 * 60_000 }?.plus(app.dayiplayer.data.record.Recordings.lateMs(settings)) ?: (now + 60 * 60_000)
                         graph.appScope.launch { app.dayiplayer.data.record.Recordings.schedule(context, served ?: c, programme?.title ?: c.name, now, until) }
-                        vm.showToast(tf("Recording until %s", android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(until))))
+                        vm.showToast(tf("Recording until %s", app.dayiplayer.ui.clockTime(context, until)))
                     }
                 }
             },
@@ -875,7 +875,7 @@ fun PlayerScreen() {
                             }
                             else -> graph.appScope.launch {
                                 val set = app.dayiplayer.data.Reminders.toggle(context, graph.settings, c, p.title, p.startMs)
-                                vm.showToast(if (set) tf("Reminder set for %s", app.dayiplayer.ui.guide.dayLabel(p.startMs, at) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(p.startMs))) else t("Reminder cancelled"))
+                                vm.showToast(if (set) tf("Reminder set for %s", app.dayiplayer.ui.guide.dayLabel(p.startMs, at) + " " + app.dayiplayer.ui.clockTime(context, p.startMs)) else t("Reminder cancelled"))
                             }
                         }
                     },

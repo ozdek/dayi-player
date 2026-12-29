@@ -41,7 +41,7 @@ class SportsAlertWorker(context: Context, params: WorkerParameters) : CoroutineW
         val (alerts, state) = SportsAlerts.next(s.sports.alertState, mine, now)
         graph.settings.update { it.copy(sports = it.sports.copy(alertState = state)) }
         if (!graph.player.foreground) {
-            val time = android.text.format.DateFormat.getTimeFormat(applicationContext)
+            val time = run { app.dayiplayer.ui.I18n.use(applicationContext, s.language); app.dayiplayer.ui.timeFormat(applicationContext) }
             // Only followed teams' games are told, so either Hide scores choice hides them.
             alerts.forEach { notify(applicationContext, it, text(it, hideScores = s.sportsHideScores != ScoreSpoilers.OFF, now) { ms -> time.format(java.util.Date(ms)) }) }
         }

@@ -65,7 +65,7 @@ object Weather {
     }
 
     /** Towns called [query]; null when the service could not be asked. */
-    suspend fun places(http: OkHttpClient, query: String, language: String = Locale.getDefault().language): List<WeatherPlace>? = withContext(Dispatchers.IO) {
+    suspend fun places(http: OkHttpClient, query: String, language: String = app.dayiplayer.ui.I18n.locale.language): List<WeatherPlace>? = withContext(Dispatchers.IO) {
         val url = "https://geocoding-api.open-meteo.com/v1/search?count=8&name=" + URLEncoder.encode(query.trim(), "UTF-8") + "&language=" + language
         runCatching { http.getOrThrow(url, null, "Weather").use { parsePlaces(it.body.string()) } }.getOrNull()
     }

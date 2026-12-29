@@ -778,7 +778,7 @@ internal fun UpcomingChoices(
             onClose()
             graph.appScope.launch {
                 val set = app.dayiplayer.data.Reminders.toggle(context, graph.settings, ch, p.title, p.startMs)
-                onMessage(if (set) tf("Reminder set for %s", dayLabel(p.startMs, now) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(p.startMs))) else t("Reminder cancelled"))
+                onMessage(if (set) tf("Reminder set for %s", dayLabel(p.startMs, now) + " " + app.dayiplayer.ui.clockTime(context, p.startMs)) else t("Reminder cancelled"))
             }
         })
         if (settings.recordingAllowed && !kids) add(app.dayiplayer.ui.player.Choice(if (booked != null) t("Cancel recording") else t("Record"), false) {
@@ -809,7 +809,7 @@ internal fun dayLabel(ms: Long, now: Long): String = when {
     DateUtils.isToday(ms) -> t("Today")
     DateUtils.isToday(ms - DateUtils.DAY_IN_MILLIS) -> t("Tomorrow")
     DateUtils.isToday(ms + DateUtils.DAY_IN_MILLIS) -> t("Yesterday")
-    else -> java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()).format(java.util.Date(ms))
+    else -> app.dayiplayer.ui.formatDate("EEEdMMM", ms)
 }
 
 @Composable
