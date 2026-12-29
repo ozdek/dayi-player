@@ -200,7 +200,7 @@ private fun AccountCard(p: PlaylistEntity, inUse: Boolean, modifier: Modifier, o
                 a.expiresAtMs?.let { end ->
                     val days = ((end - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0).toInt()
                     Line(
-                        tf("Expires %s", DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(end))) + "  ·  " + tf("%d days left", days),
+                        tf("Expires %s", app.dayiplayer.ui.mediumDate(end)) + "  ·  " + tf("%d days left", days),
                         if (days < 7) Tokens.Danger else Tokens.Text,
                     )
                 }
@@ -218,7 +218,7 @@ private fun AccountCard(p: PlaylistEntity, inUse: Boolean, modifier: Modifier, o
                     Tokens.TextSecondary,
                 )
             }
-            p.lastSyncAt?.let { Line(tf("Updated %s", DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(it))), Tokens.TextSecondary) }
+            p.lastSyncAt?.let { Line(tf("Updated %s", DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, app.dayiplayer.ui.I18n.locale).format(Date(it))), Tokens.TextSecondary) }
         }
     }
 }

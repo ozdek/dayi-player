@@ -21,9 +21,6 @@ import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /** The Teletext theme's page number and name, the day and the clock, and the blue band with the page's [title] and [group]. */
 @Composable
@@ -34,14 +31,14 @@ internal fun TextPageTop(title: String, group: String) {
         Text("P100", style = line)
         Text("DAYI TEXT 100", maxLines = 1, modifier = Modifier.weight(1f), style = line.copy(color = Tokens.Cyan))
         // "Show the date" already puts it in the clock.
-        if (!app.dayiplayer.ui.theme.ThemeState.clockShowDate) Text(SimpleDateFormat("EEE dd/MM", Locale.getDefault()).format(Date(now)), maxLines = 1, style = line)
+        if (!app.dayiplayer.ui.theme.ThemeState.clockShowDate) Text(app.dayiplayer.ui.formatDate("EEEddMM", now), maxLines = 1, style = line)
         Clock(line.copy(color = Tokens.Time))
     }
     Row(
         Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp).height(32.dp).background(Tokens.Surface).padding(horizontal = 12.dp).testTag("guide_text_band"),
         Arrangement.spacedBy(20.dp), Alignment.CenterVertically,
     ) {
-        Text(title.uppercase(Locale.getDefault()), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Selector, fontSize = 22.sp, fontWeight = FontWeight.Medium))
+        Text(title.uppercase(app.dayiplayer.ui.I18n.locale), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f), style = TextStyle(color = Tokens.Selector, fontSize = 22.sp, fontWeight = FontWeight.Medium))
         Text(group, maxLines = 1, overflow = TextOverflow.Ellipsis, style = line)
     }
 }

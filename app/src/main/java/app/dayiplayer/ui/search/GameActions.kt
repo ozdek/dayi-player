@@ -88,7 +88,7 @@ internal class GameActions(
 /** Sets or cancels the reminder, and says which. */
 internal suspend fun toggleReminder(context: Context, graph: AppGraph, channel: ChannelEntity, title: String, startMs: Long, game: String?): String {
     val set = app.dayiplayer.data.Reminders.toggle(context, graph.settings, channel, title, startMs, game)
-    return if (set) tf("Reminder set for %s", app.dayiplayer.ui.guide.dayLabel(startMs, System.currentTimeMillis()) + " " + android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(startMs))) else t("Reminder cancelled")
+    return if (set) tf("Reminder set for %s", app.dayiplayer.ui.guide.dayLabel(startMs, System.currentTimeMillis()) + " " + app.dayiplayer.ui.clockTime(context, startMs)) else t("Reminder cancelled")
 }
 
 /**
@@ -197,7 +197,7 @@ private fun canRecord(g: BoardGame, settings: AppSettings, kids: Boolean) =
 private fun record(actions: GameActions, g: BoardGame) {
     actions.graph.appScope.launch {
         val until = SportsRecordings.record(actions.context, g)
-        actions.toast(until?.let { tf("Recording until %s", app.dayiplayer.ui.guide.dayLabel(it, System.currentTimeMillis()) + " " + android.text.format.DateFormat.getTimeFormat(actions.context).format(java.util.Date(it))) } ?: t("Recording failed"))
+        actions.toast(until?.let { tf("Recording until %s", app.dayiplayer.ui.guide.dayLabel(it, System.currentTimeMillis()) + " " + app.dayiplayer.ui.clockTime(actions.context, it)) } ?: t("Recording failed"))
     }
 }
 
