@@ -28,12 +28,15 @@ private val MORE_ROWS: List<Triple<Section, String?, String>> = listOf(
     Triple(Section.ADVANCED, null, "UDP proxy (optional)"),
     Triple(Section.PLAYLISTS, "add_m3u", "Add another playlist"),
     Triple(Section.PLAYLISTS, "setting_organise_phone", "Organise from your phone"),
-    Triple(Section.GUIDE, null, "Add a guide link"),
+    Triple(Section.GUIDE, "setting_guide_sources", "Add a guide link"),
+    Triple(Section.GUIDE, "setting_guide_sources", "Guide sources"),
     Triple(Section.GUIDE, "epg_refresh", "Update guide now"),
     Triple(Section.GUIDE, "epg_unguided", "Channels without a guide"),
-    Triple(Section.SPORTS, null, "Leagues"),
-    Triple(Section.SPORTS, null, "Teams you follow"),
-    Triple(Section.RADIO, null, "Radio scenery"),
+    Triple(Section.SPORTS, "setting_sports_leagues", "Leagues"),
+    Triple(Section.SPORTS, "setting_sports_leagues", "Order of the leagues"),
+    Triple(Section.SPORTS, "setting_sports_teams", "Teams you follow"),
+    Triple(Section.SPORTS, "setting_sports_teams", "Find a team"),
+    Triple(Section.RADIO, "setting_radio_scenery", "Radio scenery"),
     Triple(Section.API_KEYS, "apikeys_guide", "How to get the keys"),
     Triple(Section.API_KEYS, null, "TMDB"),
     Triple(Section.API_KEYS, null, "OMDb"),
@@ -44,7 +47,10 @@ private val MORE_ROWS: List<Triple<Section, String?, String>> = listOf(
 )
 
 /** Rows that only phones and tablets have, and only TVs. */
-private val TOUCH_ROWS = setOf("setting_resume_phone", "setting_phone_guide_minutes", "setting_background_playback")
+private val TOUCH_ROWS = setOf(
+    "setting_resume_phone", "setting_phone_guide_minutes", "setting_background_playback",
+    "setting_touch_gestures", "setting_follow_tilt", "setting_fullscreen_upright", "setting_status_bar",
+)
 private val TV_ROWS = setOf("setting_programmes_beside_list", "setting_details_beside_list")
 
 /**
@@ -56,7 +62,7 @@ internal fun searchSettings(query: String, tv: Boolean): List<SettingHit> {
     val whole = SearchText.fold(query.trim())
     val words = whole.split(' ', '-', '/').filter { it.isNotEmpty() }
     if (words.isEmpty()) return emptyList()
-    val pages = Section.entries.filter { it != Section.PHONE || !tv }
+    val pages = Section.entries
     val skip = (if (tv) TOUCH_ROWS else TV_ROWS) + listOfNotNull("setting_pip_home".takeIf { !app.dayiplayer.pipSupported })
 
     fun rank(name: String, around: String): Int? {

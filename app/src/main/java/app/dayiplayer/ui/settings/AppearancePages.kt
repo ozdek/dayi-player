@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.data.OpenOn
 import app.dayiplayer.BuildConfig
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.ui.FormFactor
@@ -176,6 +177,7 @@ internal fun ChannelListPage() {
     val portrait = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     val phoneLayout = usesPhoneLayout(LocalFormFactor.current, portrait)
     SectionColumn {
+        Heading(t("Behaviour"))
         ToggleRow(
             t("Buttons above the channel list"), settings.menu.listButtons, { update { it.copy(menu = it.menu.copy(listButtons = !it.menu.listButtons)) } }, tag = "setting_list_buttons",
             caption = if (!phoneLayout) t("The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.")
@@ -186,18 +188,19 @@ internal fun ChannelListPage() {
         ValueRow(t("Play the channel you stop on in the list"), if (settings.autoplayDelaySec == 0) t("Off") else "after ${settings.autoplayDelaySec} s", "setting_autoplay") {
             update { it.copy(autoplayDelaySec = listOf(0, 1, 2, 3).after(it.autoplayDelaySec)) }
         }
-        ToggleRow(t("Show what's on in the channel list"), settings.listShowProgramme, { update { it.copy(listShowProgramme = !it.listShowProgramme) } }, tag = "setting_list_programme")
-        ToggleRow(t("Show programme descriptions"), settings.listShowDescription, { update { it.copy(listShowDescription = !it.listShowDescription) } }, tag = "setting_list_description")
-        if (LocalFormFactor.current == FormFactor.TV) {
-            ToggleRow(t("The channel's programmes beside the list"), settings.programmesBesideList, { update { it.copy(programmesBesideList = !it.programmesBesideList) } }, tag = "setting_programmes_beside_list", caption = t("Right goes to them: OK plays an aired one from the archive, the one on now, or sets a reminder for a later one."))
-            // Discussion #131 (baloo2): with both off, the Channels action shows the list alone.
-            ToggleRow(t("The channel's details beside the list"), settings.detailsBesideList, { update { it.copy(detailsBesideList = !it.detailsBesideList) } }, tag = "setting_details_beside_list", caption = t("What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens."))
-        }
         ValueRow(
             t("Close the channel list and options after"),
             if (settings.panelTimeoutSec == 0) t("Never") else "${settings.panelTimeoutSec} s",
             "setting_panel_timeout",
         ) { update { it.copy(panelTimeoutSec = listOf(0, 10, 20, 30).after(it.panelTimeoutSec)) } }
+        Heading(t("Programme info"))
+        ToggleRow(t("Show what's on in the channel list"), settings.listShowProgramme, { update { it.copy(listShowProgramme = !it.listShowProgramme) } }, tag = "setting_list_programme")
+        ToggleRow(t("Show descriptions in the channel list"), settings.listShowDescription, { update { it.copy(listShowDescription = !it.listShowDescription) } }, tag = "setting_list_description")
+        if (LocalFormFactor.current == FormFactor.TV) {
+            ToggleRow(t("The channel's programmes beside the list"), settings.programmesBesideList, { update { it.copy(programmesBesideList = !it.programmesBesideList) } }, tag = "setting_programmes_beside_list", caption = t("Right goes to them: OK plays an aired one from the archive, the one on now, or sets a reminder for a later one."))
+            // Discussion #131 (baloo2): with both off, the Channels action shows the list alone.
+            ToggleRow(t("The channel's details beside the list"), settings.detailsBesideList, { update { it.copy(detailsBesideList = !it.detailsBesideList) } }, tag = "setting_details_beside_list", caption = t("What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens."))
+        }
     }
 }
 
@@ -209,12 +212,16 @@ internal fun LogosPage() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
-        ToggleRow(t("Bigger channel logos"), settings.bigLogos, { update { it.copy(bigLogos = !it.bigLogos) } }, tag = "setting_big_logos")
-        ValueRow(t("Logo style"), settings.logoStyle.label, "setting_logo_style") { update { it.copy(logoStyle = app.dayiplayer.data.LogoStyle.entries.after(it.logoStyle)) } }
+        Heading(t("Names"))
+        ToggleRow(t("Tidier channel names"), settings.plainChannelNames, {
+            val on = !settings.plainChannelNames
+            scope.launch { graph.settings.update { it.copy(plainChannelNames = on) }; graph.playlists.applyPlainNames(on) }
+        }, tag = "setting_plain_names", caption = t("Styled letters such as ⓋⒾⓅ or ᴿᴬᵂ become plain, symbols go, and rows like \"##### UK SPORTS #####\" that only separate the list are hidden."))
         ToggleRow(t("Two-line channel names"), settings.twoLineNames, { update { it.copy(twoLineNames = !it.twoLineNames) } }, tag = "setting_two_line_names", caption = t("When off, a name that doesn't fit scrolls while its row is selected."))
         ToggleRow(t("Playlist abbreviation beside channel names"), settings.menu.listNames, { update { it.copy(menu = it.menu.copy(listNames = !it.menu.listNames)) } }, tag = "setting_list_names", caption = t("A short mark shows which playlist a channel is from. Needs two or more playlists."))
-        ToggleRow(t("Two-line group names"), settings.twoLineGroups, { update { it.copy(twoLineGroups = !it.twoLineGroups) } }, tag = "setting_two_line_groups", caption = t("When off, a name that doesn't fit scrolls while its row is selected."))
-        ToggleRow(t("Show channel numbers"), settings.showChannelNumbers, { update { it.copy(showChannelNumbers = !it.showChannelNumbers) } }, tag = "setting_show_numbers")
+        Heading(t("Logos"))
+        ToggleRow(t("Bigger channel logos"), settings.bigLogos, { update { it.copy(bigLogos = !it.bigLogos) } }, tag = "setting_big_logos")
+        ValueRow(t("Logo style"), settings.logoStyle.label, "setting_logo_style") { update { it.copy(logoStyle = app.dayiplayer.data.LogoStyle.entries.after(it.logoStyle)) } }
         ToggleRow(t("Prefer the guide's channel logos"), settings.guideLogosFirst, { update { it.copy(guideLogosFirst = !it.guideLogosFirst) } }, tag = "setting_guide_logos_first", caption = t("Off: the playlist's logo comes first and the guide's icon fills in where it has none."))
         val logoContext = androidx.compose.ui.platform.LocalContext.current
         var folderNote by remember { mutableStateOf<String?>(null) }
@@ -248,9 +255,10 @@ internal fun InfoBarPage() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
-        Heading(t("Info bar"))
+        Heading(t("Player screen"))
         val nav = LocalNavigator.current
         NavRow(t("Player layout"), { nav.push(Screen.InfoBarLayout) }, tag = "setting_info_bar_layout", caption = t("The order and place of everything in the live TV info bar and the film player."))
+        Heading(t("Info bar"))
         val seconds = settings.bannerTimeoutMs / 1000
         ValueRow(t("Info bar stays for"), "$seconds s", "setting_banner_timeout") { update { it.copy(bannerTimeoutMs = nextBanner(it.bannerTimeoutMs)) } }
         ToggleRow(t("Solid black info bar"), settings.solidInfoBar, { update { it.copy(solidInfoBar = !it.solidInfoBar) } }, tag = "setting_solid_info_bar")
@@ -278,21 +286,6 @@ internal fun MenusPage() {
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
         val nav = LocalNavigator.current
-        Heading(t("Groups list"))
-        ToggleRow(t("Show \"All channels\""), settings.showAllChannels, { update { it.copy(showAllChannels = !it.showAllChannels) } }, tag = "setting_show_all")
-        // Every enabled playlist's channels in one group (with two playlists or more).
-        ToggleRow(t("Show \"All channels in all playlists\""), settings.allPlaylistsChannels, { update { it.copy(allPlaylistsChannels = !it.allPlaylistsChannels) } }, tag = "setting_all_playlists_channels")
-        ToggleRow(t("Show \"Favorites\""), settings.showFavoritesGroup, { update { it.copy(showFavoritesGroup = !it.showFavoritesGroup) } }, tag = "setting_show_favorites")
-        ToggleRow(t("Show \"Recent\""), settings.showRecentGroup, { update { it.copy(showRecentGroup = !it.showRecentGroup) } }, tag = "setting_show_recent")
-        ToggleRow(t("Show \"Catch-up\": every channel with an archive"), settings.showCatchupGroup, { update { it.copy(showCatchupGroup = !it.showCatchupGroup) } }, tag = "setting_show_catchup")
-        ToggleRow(t("Channel counts beside the groups"), settings.groupCounts, { update { it.copy(groupCounts = !it.groupCounts) } }, tag = "setting_group_counts")
-        ToggleRow(t("Playlists as sections in the groups"), settings.playlistSections, { update { it.copy(playlistSections = !it.playlistSections) } }, tag = "setting_playlist_sections")
-        ToggleRow(t("Show Favorites only"), settings.favoritesOnly, { update { it.copy(favoritesOnly = !it.favoritesOnly) } }, tag = "setting_favorites_only", caption = t("The groups list offers only your favorites, and every playlist opens on them."))
-        // Hide, show and order the playlist's groups (also in a channel's menu): where people coming from other players look.
-        settings.activePlaylistId?.let { pid ->
-            NavRow(t("Manage groups"), { nav.push(Screen.ManageGroups(pid)) }, tag = "setting_manage_groups")
-        }
-        // Owner: every section that can leave the menus, in one place. Home and Sports are also on their own pages.
         Heading(t("Sections in the menu"))
         Caption(t("Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here."))
         ToggleRow(t("Show the home page"), settings.showHome, { update { it.copy(showHome = !it.showHome) } }, tag = "setting_show_home", caption = t("Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with."))
@@ -302,14 +295,60 @@ internal fun MenusPage() {
         ToggleRow(t("Show Radio"), settings.menu.radio, { update { it.copy(menu = it.menu.copy(radio = !it.menu.radio)) } }, tag = "setting_show_radio")
         ToggleRow(t("Show Movies & Series"), settings.menu.library, { update { it.copy(menu = it.menu.copy(library = !it.menu.library)) } }, tag = "setting_show_library")
         ToggleRow(t("Show Recordings"), settings.menu.recordings, { update { it.copy(menu = it.menu.copy(recordings = !it.menu.recordings)) } }, tag = "setting_show_recordings")
-        Heading(t("Menu"))
+        Heading(t("Order and layout"))
         // Phones have Movies and Series in the bottom bar, each its own tab.
         if (LocalFormFactor.current != FormFactor.PHONE) {
             ToggleRow(t("Movies and series in one entry"), settings.libraryTogether, { update { it.copy(library = it.library.copy(together = !it.library.together)) } }, tag = "setting_library_together", caption = t("One entry in the menu, with a tab for each. When off, Movies and Series each have their own."))
         }
-        ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
         NavRow(t("Order of the top bar"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
         NavRow(t("Order of the settings menu"), { nav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
+        ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
+    }
+}
+
+/** Channels and guide → Groups: what the group list shows, how it looks and what happens in it. */
+@Composable
+internal fun GroupsPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
+        val nav = LocalNavigator.current
+        Heading(t("What the group list shows"))
+        ToggleRow(t("Show \"All channels\""), settings.showAllChannels, { update { it.copy(showAllChannels = !it.showAllChannels) } }, tag = "setting_show_all")
+        // Every enabled playlist's channels in one group (with two playlists or more).
+        ToggleRow(t("Show \"All channels in all playlists\""), settings.allPlaylistsChannels, { update { it.copy(allPlaylistsChannels = !it.allPlaylistsChannels) } }, tag = "setting_all_playlists_channels")
+        ToggleRow(t("Show \"Favorites\""), settings.showFavoritesGroup, { update { it.copy(showFavoritesGroup = !it.showFavoritesGroup) } }, tag = "setting_show_favorites")
+        ToggleRow(t("Show \"Recent\""), settings.showRecentGroup, { update { it.copy(showRecentGroup = !it.showRecentGroup) } }, tag = "setting_show_recent")
+        ToggleRow(t("Show \"Catch-up\": every channel with an archive"), settings.showCatchupGroup, { update { it.copy(showCatchupGroup = !it.showCatchupGroup) } }, tag = "setting_show_catchup")
+        ToggleRow(t("Show Favorites only"), settings.favoritesOnly, { update { it.copy(favoritesOnly = !it.favoritesOnly) } }, tag = "setting_favorites_only", caption = t("The groups list offers only your favorites, and every playlist opens on them."))
+        Heading(t("Look"))
+        ToggleRow(t("Channel counts beside the groups"), settings.groupCounts, { update { it.copy(groupCounts = !it.groupCounts) } }, tag = "setting_group_counts")
+        ToggleRow(t("Playlists as sections in the groups"), settings.playlistSections, { update { it.copy(playlistSections = !it.playlistSections) } }, tag = "setting_playlist_sections")
+        ToggleRow(t("Two-line group names"), settings.twoLineGroups, { update { it.copy(twoLineGroups = !it.twoLineGroups) } }, tag = "setting_two_line_groups", caption = t("When off, a name that doesn't fit scrolls while its row is selected."))
+        Heading(t("Editing"))
+        // Hide, show and order the playlist's groups (also in a channel's menu): where people coming from other players look.
+        settings.activePlaylistId?.let { pid ->
+            NavRow(t("Manage groups"), { nav.push(Screen.ManageGroups(pid)) }, tag = "setting_manage_groups")
+        }
+        ValueRow(t("Open a playlist on"), settings.openPlaylistOn.label, "setting_open_on") {
+            scope.launch { graph.settings.update { it.copy(openPlaylistOn = OpenOn.entries.after(it.openPlaylistOn)) } }
+        }
+        ToggleRow(t("Number every group 1, 2, 3…"), settings.numberEachGroup, { scope.launch { graph.settings.update { it.copy(numberEachGroup = !it.numberEachGroup) } } }, tag = "setting_number_each_group", caption = t("Each group counts its channels from 1, and the number keys pick from the group you are in. All channels keeps the playlist's numbers."))
+        ToggleRow(t("Don't load hidden groups"), settings.skipHiddenGroups, {
+            scope.launch {
+                graph.settings.update { it.copy(skipHiddenGroups = !it.skipHiddenGroups) }
+                graph.appScope.launch { graph.playlists.syncAll() } // the change shows after a reload
+            }
+        }, tag = "setting_skip_hidden", caption = t("Hidden groups are left out when a playlist loads, guide included: much faster with very big playlists. Showing a group again reloads the playlist."))
+        Heading(t("Recently watched"))
+        ValueRow(t("Channels to keep"), "${settings.recentCount}", "setting_recent_count") {
+            scope.launch { graph.settings.update { it.copy(recentCount = listOf(20, 50, 100).after(it.recentCount)) } }
+        }
+        ValueRow(t("Add a channel after watching for"), "${settings.recentDelaySec} s", "setting_recent_delay") {
+            scope.launch { graph.settings.update { it.copy(recentDelaySec = listOf(3, 5, 10, 30).after(it.recentDelaySec)) } }
+        }
     }
 }
 

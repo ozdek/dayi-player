@@ -40,13 +40,6 @@ import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/** System → Backup. */
-@Composable
-internal fun BackupPage() = SectionColumn {
-    BackupRows()
-    CloudBackupRows()
-}
-
 /**
  * Restores the backup at [uri] (its playlists' channels load first), then restarts the screens; [done] gets what went
  * wrong, or null. The guides and Movies & Series load afterwards in the background: waiting for a big guide kept the dialog up
@@ -108,7 +101,7 @@ internal fun RestoreBackupDialog(uri: android.net.Uri, onClose: () -> Unit) {
 }
 
 @Composable
-private fun BackupRows() {
+internal fun BackupRows() {
     val graph = LocalGraph.current
     val context = androidx.compose.ui.platform.LocalContext.current
     val activity = context as? android.app.Activity
@@ -199,7 +192,7 @@ private fun BackupRows() {
 
 /** Backup → the backup kept on our server for six hours, and restoring one with its code. */
 @Composable
-private fun CloudBackupRows() {
+internal fun CloudBackupRows() {
     val graph = LocalGraph.current
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     var status by remember { mutableStateOf<String?>(null) }

@@ -148,12 +148,12 @@ class PhoneFeaturesTest {
         start(xtream = false)
         rule.onNodeWithTag("tab_settings").performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
-        rule.openSettingsPage("section_phone")
+        rule.openSettingsPage("section_remote")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_follow_tilt") }
         InstrumentationRegistry.getInstrumentation().uiAutomation.setRotation(UiAutomation.ROTATION_FREEZE_90)
-        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("section_phone") && rule.onAllNodesWithTagExists("section_general") } // the pills
+        rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("section_remote") && rule.onAllNodesWithTagExists("section_player") } // the pills
         rule.waitForIdle()
-        assertTrue("Phone stays open", rule.onAllNodesWithTagExists("setting_follow_tilt"))
+        assertTrue("Remote and touch stays open", rule.onAllNodesWithTagExists("setting_follow_tilt"))
     }
 
     /** GitHub #89 (trmdi): showing less time in the phone guide makes each programme's tile wider. */

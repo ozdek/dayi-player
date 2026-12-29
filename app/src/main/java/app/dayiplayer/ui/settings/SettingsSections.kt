@@ -5,7 +5,9 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.ViewList
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Backup
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.GridView
@@ -13,10 +15,8 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.People
-import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Replay
@@ -32,13 +32,13 @@ import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.dayiplayer.ui.t
 
-/** Settings' categories: the columns of its first screen (owner, 23 Dec 2026: "too many settings to find one"). */
+/** Settings' categories: the columns of its first screen, by what the settings are about (owner, 29 Dec 2026). */
 internal enum class Category(val english: String) {
-    APPEARANCE("Appearance"),
-    VIEWING("Viewing"),
-    CONTENT("Content"),
-    PERSONAL("Personal"),
-    SYSTEM("System");
+    LIVE("Channels and guide"),
+    PLAYBACK("Player"),
+    MEDIA("Films, sports and radio"),
+    LOOK("Look and start-up"),
+    PERSONAL("Personal and system");
 
     val label: String get() = t(english)
 }
@@ -49,38 +49,38 @@ internal enum class Category(val english: String) {
  * tools/ai/settings_catalogue.py after, so that the settings search and the assistant know it.
  */
 internal enum class Section(val category: Category, val tag: String, val english: String, val icon: ImageVector, vararg val hints: String) {
-    THEME(Category.APPEARANCE, "section_theme", "Theme and colours", Icons.Rounded.Palette, "Theme", "Accent colour", "Font size"),
-    BACKGROUND(Category.APPEARANCE, "section_background", "Background and transparency", Icons.Rounded.Wallpaper, "Colour", "Photo", "Transparency"),
-    CHANNEL_LIST(Category.APPEARANCE, "section_channel_list", "Channel list", Icons.AutoMirrored.Rounded.ViewList, "Programmes", "Programme descriptions"),
-    LOGOS(Category.APPEARANCE, "section_logos", "Logos and names", Icons.Rounded.Image, "Logo style", "Show channel numbers"),
-    INFO_BAR(Category.APPEARANCE, "section_info_bar", "Info bar and clock", Icons.Rounded.VideoLabel, "Quality", "Clock", "Show the date"),
-    MENUS(Category.APPEARANCE, "section_menus", "Menus and groups", Icons.Rounded.GridView, "Groups", "Manage groups"),
+    PLAYLISTS(Category.LIVE, "section_playlists", "Playlists", Icons.AutoMirrored.Rounded.PlaylistPlay, "Add playlist", "Edit", "Update now"),
+    GROUPS(Category.LIVE, "section_groups", "Groups", Icons.Rounded.Folder, "Groups list", "Manage groups"),
+    CHANNEL_LIST(Category.LIVE, "section_channel_list", "Channel list", Icons.AutoMirrored.Rounded.ViewList, "Programmes", "Programme descriptions"),
+    CHANNELS(Category.LIVE, "section_channels", "Channels and favorites", Icons.Rounded.Star, "Sort channels", "Show channel numbers"),
+    LOGOS(Category.LIVE, "section_logos", "Logos and names", Icons.Rounded.Image, "Logo style", "Plain channel names"),
+    GUIDE(Category.LIVE, "section_guide", "TV guide", Icons.Rounded.CalendarMonth, "TV guide sources", "Reminders"),
 
-    PLAYER(Category.VIEWING, "section_player", "Player", Icons.Rounded.PlayCircle, "Quality", "Buffer", "Display mode"),
-    AUDIO(Category.VIEWING, "section_audio", "Audio", Icons.AutoMirrored.Rounded.VolumeUp, "Preferred audio 1", "Surround", "Audio sync"),
-    SUBTITLES(Category.VIEWING, "section_subtitles", "Subtitles", Icons.Rounded.Subtitles, "Subtitle size", "Subtitle sync", "OpenSubtitles"),
-    ARCHIVE(Category.VIEWING, "section_archive", "Rewind, films and series", Icons.Rounded.Replay, "Rewind live TV", "Catch-up", "Skip intro"),
-    ADVANCED(Category.VIEWING, "section_advanced", "Advanced", Icons.Rounded.Memory, "Decoder", "Connection", "User-Agent"),
+    PLAYER(Category.PLAYBACK, "section_player", "Picture", Icons.Rounded.PlayCircle, "Quality", "Display mode", "Multi-view"),
+    AUDIO(Category.PLAYBACK, "section_audio", "Audio", Icons.AutoMirrored.Rounded.VolumeUp, "Preferred audio 1", "Surround", "Audio sync"),
+    SUBTITLES(Category.PLAYBACK, "section_subtitles", "Subtitles", Icons.Rounded.Subtitles, "Subtitle size", "Subtitle sync", "OpenSubtitles"),
+    INFO_BAR(Category.PLAYBACK, "section_info_bar", "On-screen info", Icons.Rounded.VideoLabel, "Player layout", "Clock"),
+    REMOTE(Category.PLAYBACK, "section_remote", "Remote and touch", Icons.Rounded.SettingsRemote, "Remote buttons", "Player buttons"),
+    ADVANCED(Category.PLAYBACK, "section_advanced", "Troubleshooting and connection", Icons.Rounded.Build, "Buffer", "Decoder", "User-Agent"),
 
-    PLAYLISTS(Category.CONTENT, "section_playlists", "Playlists", Icons.AutoMirrored.Rounded.PlaylistPlay, "Add playlist", "Edit", "Update now"),
-    CHANNELS(Category.CONTENT, "section_channels", "Channels and favorites", Icons.Rounded.Star, "Sort channels", "Sort favorites"),
-    GUIDE(Category.CONTENT, "section_guide", "TV guide", Icons.Rounded.CalendarMonth, "TV guide sources", "Reminders"),
-    RECORDING(Category.CONTENT, "section_recording", "Recording and downloads", Icons.Rounded.FiberManualRecord, "Recordings", "Download"),
-    SPORTS(Category.CONTENT, "section_sports", "Sports", Icons.Rounded.SportsSoccer, "Leagues", "My teams", "Hide scores"),
-    RADIO(Category.CONTENT, "section_radio", "Radio", Icons.Rounded.Radio, "Radio scenery", "Background"),
+    ARCHIVE(Category.MEDIA, "section_archive", "Rewind and catch-up", Icons.Rounded.Replay, "Rewind live TV", "Catch-up"),
+    FILMS(Category.MEDIA, "section_films", "Films and series", Icons.Rounded.Movie, "Skip intro", "Sources"),
+    SPORTS(Category.MEDIA, "section_sports", "Sports", Icons.Rounded.SportsSoccer, "Leagues", "My teams", "Hide scores"),
+    RADIO(Category.MEDIA, "section_radio", "Radio", Icons.Rounded.Radio, "Radio scenery", "Background"),
+    RECORDING(Category.MEDIA, "section_recording", "Recording and downloads", Icons.Rounded.FiberManualRecord, "Recordings", "Download"),
+
+    THEME(Category.LOOK, "section_theme", "Theme and colours", Icons.Rounded.Palette, "Theme", "Accent colour", "Font size"),
+    BACKGROUND(Category.LOOK, "section_background", "Background and transparency", Icons.Rounded.Wallpaper, "Colour", "Photo", "Transparency"),
+    MENUS(Category.LOOK, "section_menus", "Menus", Icons.Rounded.GridView, "Sections in the menu", "Weather"),
+    GENERAL(Category.LOOK, "section_general", "Language and start-up", Icons.Rounded.Tune, "Language", "When Dayı Player starts"),
+    SEARCH(Category.LOOK, "section_search", "Search and history", Icons.Rounded.Search, "Recent searches", "Clear history"),
 
     PROFILES(Category.PERSONAL, "section_profiles", "Profiles", Icons.Rounded.People, "Add profile", "Kids"),
     PARENTAL(Category.PERSONAL, "section_parental", "Parental control", Icons.Rounded.Lock, "PIN", "Lock Settings too"),
-    SYNC(Category.PERSONAL, "section_sync", "Sync between devices", Icons.Rounded.Sync, "Way to sync", "Sync now"),
+    SYNC(Category.PERSONAL, "section_sync", "Sync and backup", Icons.Rounded.Sync, "Sync now", "Back up now", "Restore a backup"),
+    API_KEYS(Category.PERSONAL, "section_api_keys", "Connected services", Icons.Rounded.Key, "TMDB", "OMDb", "OpenSubtitles", "Trakt", "Simkl"),
     AI(Category.PERSONAL, "section_ai", "AI assistant", Icons.Rounded.AutoAwesome, "AI service", "Model"),
-    API_KEYS(Category.PERSONAL, "section_api_keys", "API keys", Icons.Rounded.Key, "TMDB", "OMDb", "OpenSubtitles", "Trakt", "Simkl"),
-
-    GENERAL(Category.SYSTEM, "section_general", "Language and start-up", Icons.Rounded.Tune, "Language", "When Dayı Player starts"),
-    REMOTE(Category.SYSTEM, "section_remote", "Remote control", Icons.Rounded.SettingsRemote, "Remote buttons", "Player buttons"),
-    SEARCH(Category.SYSTEM, "section_search", "Search and history", Icons.Rounded.Search, "Recent searches", "Clear history"),
-    BACKUP(Category.SYSTEM, "section_backup", "Backup", Icons.Rounded.Backup, "Back up now", "Cloud backup", "Restore a backup"),
-    ABOUT(Category.SYSTEM, "section_about", "About and help", Icons.Rounded.Info, "Check for updates", "Send a report"),
-    PHONE(Category.SYSTEM, "section_phone", "Phone", Icons.Rounded.PhoneAndroid, "Brightness and volume gestures");
+    ABOUT(Category.PERSONAL, "section_about", "About and help", Icons.Rounded.Info, "Check for updates", "Send a report");
 
     /** Looked up each time, so a language change shows at once. */
     val label: String get() = t(english)
@@ -89,8 +89,8 @@ internal enum class Section(val category: Category, val tag: String, val english
 
     companion object {
         /** The pages in the viewer's saved order (within their category); one added by a later version sits where it does by default. */
-        fun ordered(saved: List<String>, tv: Boolean): List<Section> {
-            val pages = entries.filter { it != PHONE || !tv }.associateBy { it.tag }
+        fun ordered(saved: List<String>): List<Section> {
+            val pages = entries.associateBy { it.tag }
             return app.dayiplayer.data.mergeCardOrder(saved, pages.keys.toList()).mapNotNull { pages[it] }.sortedBy { it.category }
         }
 

@@ -6,9 +6,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### New
-- **Choose the buttons of the live player.** Hold OK on a button (hold it with a finger on a phone or tablet) to move it under "More", add it to the bar, move it left or right, or hide it. Settings > Remote control > Player buttons shows the bar, "More" and the hidden ones together, where you can carry buttons between them.
+- **Choose the buttons of the live player.** Hold OK on a button (hold it with a finger on a phone or tablet) to move it under "More", add it to the bar, move it left or right, or hide it. Settings > Remote and touch > Player buttons shows the bar, "More" and the hidden ones together, where you can carry buttons between them.
 
 ### Changed
+- **Settings are grouped by subject.** The columns are now Channels and guide, Player, Films, sports and radio, Look and start-up, and Personal and system. Groups and Films and series have pages of their own, related settings sit together, and long lists (guide sources, leagues, teams, radio scenery) open on their own screens. TV, phones and tablets.
 - **One name in the top bar.** Only the icon you are on is named, or the open page's when you are not in the bar. The bar keeps its size and no icon moves. TV and tablets.
 - **Settings → “Confirm before exiting the app”** is the new name of “Confirm exit with a second Back”: with the top bar, the app now asks in a window.
 - **Back in the channel list returns to the video.** Before, it opened the groups. Left still goes to the groups, and Back in the groups returns to the channels.

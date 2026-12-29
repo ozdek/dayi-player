@@ -283,12 +283,6 @@ internal fun PlaylistsSection() {
             graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { SyncScheduler.schedulePeriodic(context, settings.updateIntervalHours, next.hours) }
         }
         ToggleRow(t("Update a playlist when switching to it"), settings.updateOnSwitch, { scope.launch { graph.settings.update { it.copy(updateOnSwitch = !it.updateOnSwitch) } } }, tag = "setting_update_on_switch")
-        ToggleRow(t("Don't load hidden groups"), settings.skipHiddenGroups, {
-            scope.launch {
-                graph.settings.update { it.copy(skipHiddenGroups = !it.skipHiddenGroups) }
-                graph.appScope.launch { graph.playlists.syncAll() } // the change shows after a reload
-            }
-        }, tag = "setting_skip_hidden", caption = t("Hidden groups are left out when a playlist loads, guide included: much faster with very big playlists. Showing a group again reloads the playlist."))
     }
 }
 
@@ -299,20 +293,12 @@ internal fun ChannelsPage() {
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     SectionColumn {
-        ToggleRow(t("Tidier channel names"), settings.plainChannelNames, {
-            val on = !settings.plainChannelNames
-            scope.launch { graph.settings.update { it.copy(plainChannelNames = on) }; graph.playlists.applyPlainNames(on) }
-        }, tag = "setting_plain_names", caption = t("Styled letters such as ⓋⒾⓅ or ᴿᴬᵂ become plain, symbols go, and rows like \"##### UK SPORTS #####\" that only separate the list are hidden."))
-        ToggleRow(t("Show HD, FHD and 4K copies as one channel"), settings.mergeQualities, { scope.launch { graph.settings.update { it.copy(mergeQualities = !it.mergeQualities) } } }, tag = "setting_merge_qualities", caption = t("Copies of a channel in the same group become one row. The best one plays, the next takes over if it fails, and the player's Sources option picks another."))
         ValueRow(t("Sort channels"), settings.channelSort.label, "setting_channel_sort") {
             scope.launch { graph.settings.update { it.copy(channelSort = ChannelSort.entries.after(it.channelSort)) } }
         }
-        ValueRow(t("Open a playlist on"), settings.openPlaylistOn.label, "setting_open_on") {
-            scope.launch { graph.settings.update { it.copy(openPlaylistOn = OpenOn.entries.after(it.openPlaylistOn)) } }
-        }
-        ToggleRow(t("Number every group 1, 2, 3…"), settings.numberEachGroup, { scope.launch { graph.settings.update { it.copy(numberEachGroup = !it.numberEachGroup) } } }, tag = "setting_number_each_group", caption = t("Each group counts its channels from 1, and the number keys pick from the group you are in. All channels keeps the playlist's numbers."))
+        ToggleRow(t("Show HD, FHD and 4K copies as one channel"), settings.mergeQualities, { scope.launch { graph.settings.update { it.copy(mergeQualities = !it.mergeQualities) } } }, tag = "setting_merge_qualities", caption = t("Copies of a channel in the same group become one row. The best one plays, the next takes over if it fails, and the player's Sources option picks another."))
         ToggleRow(t("Give a channel's repeats one number"), settings.oneNumberForRepeats, { scope.launch { graph.settings.update { it.copy(oneNumberForRepeats = !it.oneNumberForRepeats) } } }, tag = "setting_one_number_repeats")
-        // Favorites (Reddit, r/Dayi Player): their own sort, and numbers 1, 2, 3… for the remote's number keys.
+        ToggleRow(t("Show channel numbers"), settings.showChannelNumbers, { scope.launch { graph.settings.update { it.copy(showChannelNumbers = !it.showChannelNumbers) } } }, tag = "setting_show_numbers")
         Heading(t("Favorites"))
         ValueRow(t("Sort favorites"), settings.favoritesSort.label, "setting_favorites_sort") {
             scope.launch { graph.settings.update { it.copy(favoritesSort = listOf(ChannelSort.MANUAL, ChannelSort.NAME, ChannelSort.NUMBER).after(it.favoritesSort)) } }

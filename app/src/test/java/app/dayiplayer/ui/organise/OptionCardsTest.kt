@@ -12,7 +12,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
 
-/** GitHub #84 (Denio-7): Reload (0.9.0) was missing from Settings → Remote control → Option cards. */
+/** GitHub #84 (Denio-7): Reload (0.9.0) was missing from Settings → Remote and touch → Player buttons. */
 class OptionCardsTest {
     @Test
     fun everyOptionCardCanBeOrderedAndHidden() {

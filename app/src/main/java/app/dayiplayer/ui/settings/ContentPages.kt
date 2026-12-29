@@ -167,7 +167,7 @@ internal fun GuideSection() {
     val sources by graph.playlists.epgSources.collectAsStateWithLifecycle(emptyList())
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
-    var url by remember { mutableStateOf("") }
+    val nav = LocalNavigator.current
     // The update runs app-wide: coming back to Settings shows it going on instead of offering another (GitHub #44).
     val guide by graph.playlists.guideProgress.collectAsStateWithLifecycle()
     val updating = guide != null
@@ -180,67 +180,10 @@ internal fun GuideSection() {
         }
         return
     }
-    val manualSources = sources.count { it.origin == EpgOrigin.MANUAL }
     SectionColumn {
         Heading(t("TV guide sources"))
-        Caption(t("The guide from your playlist is added automatically. Add more XMLTV links (plain, .gz or .xz) to fill gaps."))
-        // Design A: one panel per guide. Its switch turns it on or off (GitHub #54: the playlist's own guide can step
-        // aside for one the viewer added); the rows under it adjust, rename, remove and order it.
-        sources.forEach { s ->
-            val updated = s.lastSyncAt?.let { tf("Updated %s", DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, app.dayiplayer.ui.I18n.locale).format(Date(it))) } ?: t("Not updated yet")
-            ToggleRow(
-                s.name + if (s.origin == EpgOrigin.AUTO) "  (from playlist)" else "",
-                s.enabled,
-                { scope.launch { graph.playlists.setEpgSourceEnabled(s.id, !s.enabled, settings.looseGuideMatch, settings.guideIdOnly) } },
-                tag = "epg_enabled_${s.id}",
-                // A playlist's guide can be a list of many links: the first, and how many more (all of them filled a phone's screen).
-                caption = if (s.url.startsWith(app.dayiplayer.data.sync.EpgSyncer.PORTAL_GUIDE)) t("Stalker portal") + "\n" + updated
-                else s.url.split(',').map { it.trim() }.filter { it.isNotEmpty() }.let { links ->
-                    XtreamUrls.redact(links.firstOrNull() ?: s.url) + if (links.size > 1) "  +${links.size - 1}" else ""
-                } + "\n" + updated,
-                captionInRow = true,
-            )
-            s.lastError?.let { InfoRow(t(it), color = Tokens.Danger) } // known errors are translated
-            // A guide in the wrong time zone: move all its programmes by an hour at a time.
-            StepperRow(
-                tf("Time offset: %s", offsetLabel(s.timeOffsetMin)), "epg_offset_${s.id}",
-                "−1 h", "epg_offset_minus_${s.id}", { scope.launch { graph.channels.setEpgOffset(s.id, s.timeOffsetMin - 60) } },
-                "+1 h", "epg_offset_plus_${s.id}", { scope.launch { graph.channels.setEpgOffset(s.id, s.timeOffsetMin + 60) } },
-            )
-            var renaming by remember(s.id) { mutableStateOf(false) }
-            var newName by remember(s.id, s.name) { mutableStateOf(s.name) }
-            if (renaming) {
-                TvTextField(t("Source name"), newName, { newName = it }, tag = "epg_name_${s.id}")
-                ActionButton(t("Save name"), { renaming = false; scope.launch { graph.playlists.renameEpgSource(s.id, newName) } }, tag = "epg_name_save_${s.id}")
-            } else {
-                NavRow(t("Rename"), { renaming = true }, tag = "epg_rename_${s.id}")
-            }
-            if (s.origin == EpgOrigin.MANUAL) NavRow(t("Remove"), { scope.launch { graph.playlists.deleteEpgSource(s.id) } }, tag = "epg_remove_${s.id}", danger = true)
-            if (s.origin == EpgOrigin.MANUAL && manualSources > 1) {
-                NavRow(t("Move up"), { scope.launch { graph.playlists.moveEpgSource(s.id, up = true) } }, tag = "epg_up_${s.id}")
-                NavRow(t("Move down"), { scope.launch { graph.playlists.moveEpgSource(s.id, up = false) } }, tag = "epg_down_${s.id}")
-            }
-            Box(Modifier) // ends this guide's panel: the next guide gets its own
-        }
-        if (manualSources > 1) Caption(t("When two guide links have the same channel, the higher one wins (from the next guide update)."))
-        app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.GUIDE_LINK) { f -> f["value"]?.let { url = it } }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            TvTextField(t("Add a guide link"), url, { url = it }, Modifier.weight(1f), tag = "epg_url", hint = "http://…/guide.xml.gz")
-            ActionButton(t("Add"), {
-                val link = url.trim()
-                if (link.startsWith("http", ignoreCase = true)) scope.launch { graph.playlists.addEpgSource(link); url = "" }
-            }, Modifier.padding(bottom = 4.dp), tag = "epg_add")
-        }
-        NavRow(guide?.let { g -> g.percent?.let { tf("Updating guide… %d%%", it) } ?: tf("Updating guide… %d programmes", g.programmes) } ?: t("Update guide now"), {
-            val pid = settings.activePlaylistId ?: return@NavRow
-            // GitHub #106: a link typed but not added was left out of the update, and nowhere in the list.
-            val link = url.trim().takeIf { it.startsWith("http", ignoreCase = true) }
-            if (link != null) url = ""
-            if (!updating) graph.appScope.launch {
-                link?.let { graph.playlists.addEpgSource(it) }
-                runCatching { graph.playlists.refreshGuide(pid) }
-            }
-        }, tag = "epg_refresh")
+        NavRow(t("Guide sources"), { nav.push(Screen.GuideSources) }, tag = "setting_guide_sources", caption = tf("%d in use", sources.count { it.enabled }))
+        GuideRefreshRow(settings)
         settings.activePlaylistId?.let { pid ->
             NavRow(if (unguided == null) t("Channels without a guide") else t("Hide the list"), {
                 scope.launch { unguided = if (unguided == null) graph.db.channels().withoutGuide(pid) else null }
@@ -277,7 +220,7 @@ internal fun GuideSection() {
         ValueRow(t("Keep past programmes for"), if (settings.epgPastDays == 1) "1 day" else "${settings.epgPastDays} days", "setting_epg_past_days") {
             scope.launch { graph.settings.update { it.copy(epgPastDays = listOf(1, 2, 3, 7).after(it.epgPastDays)) } }
         }
-        ToggleRow(t("Programme descriptions"), settings.guideDescriptions, { scope.launch { graph.settings.update { it.copy(guideDescriptions = !it.guideDescriptions) } } }, tag = "setting_guide_descriptions", caption = t("Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update."))
+        ToggleRow(t("Download programme descriptions"), settings.guideDescriptions, { scope.launch { graph.settings.update { it.copy(guideDescriptions = !it.guideDescriptions) } } }, tag = "setting_guide_descriptions", caption = t("Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update."))
         Heading(t("How the guide looks"))
         // Reddit (dberthia): the guide's text apart from the rest of the app.
         ValueRow(t("TV guide font size"), settings.guideFontSize?.label ?: t("Same as the app"), "setting_guide_font_size") {
@@ -331,25 +274,26 @@ internal fun SportsSection() {
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
-    val country = remember { java.util.Locale.getDefault().country }
     val follows = app.dayiplayer.data.SportsScores.followed(settings)
-    // A team stays listed (shown off) until the section closes: OK on it doesn't take the focus away with the row.
-    var shownTeams by remember { mutableStateOf(emptyList<app.dayiplayer.data.FollowedTeam>()) }
-    LaunchedEffect(follows) { shownTeams = (shownTeams + follows).distinct() }
+    val open = LocalOpenSection.current
     SectionColumn {
-        ToggleRow(t("Show Sports"), settings.showSports, { update { it.copy(showSports = !it.showSports) } }, tag = "setting_show_sports", caption = t("Off takes Sports out of the menus and the games out of an empty Search. Turn it back on here."))
-        if (!settings.showSports) return@SectionColumn
+        if (!settings.showSports) {
+            Caption(t("Sports is turned off. Turn it on in Menus."))
+            NavRow(t("Menus"), { open(Section.MENUS) }, tag = "setting_sports_menus")
+            return@SectionColumn
+        }
+        Heading(t("Scores"))
         ToggleRow(t("Scores and fixtures from the internet"), settings.sportsScores, { update { it.copy(sportsScores = !it.sportsScores) } }, tag = "setting_sports_scores", caption = t("Downloads public scores and schedules from ESPN for the leagues below, only while Sports is open. ESPN sees your IP address, the app and Android versions, and which leagues and days are asked for. Nothing about your channels or playlists is sent.") + " " + t("The MotoGP, Formula 2 and Formula 3 calendars come from GitHub, which then sees your IP address.") + " " + t("On phones, Sports is at the top of Search, so scores load there too."))
         if (settings.sportsScores) {
-            ToggleRow(t("Best quality first"), settings.sportsBestQuality, { update { it.copy(sportsBestQuality = !it.sportsBestQuality) } }, tag = "setting_sports_best_quality", caption = t("A game's channels list 4K first, then FHD, HD and SD, as their names say."))
             ValueRow(t("Hide scores"), settings.sportsHideScores.label, "setting_sports_hide_scores", caption = t("Spoiler-free: scores stay hidden until you ask. OK on a finished game, or hold OK on any game, shows its score.")) {
                 update { it.copy(sportsHideScores = app.dayiplayer.data.ScoreSpoilers.entries.after(it.sportsHideScores)) }
             }
+            ToggleRow(t("Best quality first in matches"), settings.sportsBestQuality, { update { it.copy(sportsBestQuality = !it.sportsBestQuality) } }, tag = "setting_sports_best_quality", caption = t("A game's channels list 4K first, then FHD, HD and SD, as their names say."))
+            ToggleRow(t("Preview a game while choosing"), settings.sports.preview, { update { it.copy(sports = it.sports.copy(preview = !it.sports.preview)) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
+            Heading(t("Alerts and recording"))
             ToggleRow(t("Goal alerts for my teams"), settings.goalAlerts, { update { it.copy(goalAlerts = !it.goalAlerts) } }, tag = "setting_goal_alerts", caption = t("While Dayı Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen."))
             ActionButton(t("Show a test goal alert"), { graph.goals.test() }, tag = "setting_goal_alert_test")
             Caption(t("A made-up goal, to see what an alert looks like. Nothing is asked from the internet."))
-            ToggleRow(t("Preview a game while choosing"), settings.sports.preview, { update { it.copy(sports = it.sports.copy(preview = !it.sports.preview)) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
-            ToggleRow(t("Open Dayı Player in Sports Mode"), settings.sports.mode, { update { it.copy(sports = it.sports.copy(mode = !it.sports.mode)) } }, tag = "setting_sports_mode", caption = t("Dayı Player starts on Sports: your leagues and teams on the left, the day's games, and the game you pick playing beside them. Live TV is one step away."))
             // Notifications as reminders post them (a Fire TV shows them too). The look starts and stops with this, the scores
             // and the teams followed (MainActivity); Android 13 and later ask for notifications first.
             val alertContext = androidx.compose.ui.platform.LocalContext.current
@@ -396,32 +340,15 @@ internal fun SportsSection() {
                     androidx.activity.compose.BackHandler { countriesOpen = false }
                 }
             }
-            Heading(t("Leagues"))
+            Heading(t("Leagues and teams"))
             val nav = LocalNavigator.current
-            NavRow(t("Order of the leagues"), { nav.push(Screen.LeagueOrder) }, tag = "setting_league_order", caption = t("Leagues with a game on now still come first."))
-            val picked = app.dayiplayer.data.SportsScores.leagues(settings, country)
-            app.dayiplayer.core.sports.Leagues.ALL.groupBy { it.group }.forEach { (group, leagues) ->
-                Caption(t(group))
-                leagues.forEach { l ->
-                    ToggleRow(t(l.name), l.id in picked, {
-                        update { s -> app.dayiplayer.data.SportsScores.leagues(s, country).let { now -> s.copy(sportsLeagues = if (l.id in now) now - l.id else now + l.id) } }
-                    }, tag = "setting_league_${l.id}")
-                }
-            }
-            Heading(t("Teams you follow"))
-            NavRow(t("Find a team"), { nav.push(Screen.TeamSearch) }, tag = "setting_find_team", caption = t("Search by name or browse a league, to follow a team or stop."))
-            if (shownTeams.isEmpty()) Caption(t("None yet: find a team above, or hold OK on a game in Sports."))
-            shownTeams.forEach { team ->
-                val league = app.dayiplayer.core.sports.Leagues.byId(team.league)?.name?.let(::t) ?: team.league
-                ToggleRow("${team.name} · $league", team in follows, {
-                    update { s -> s.copy(sportsTeams = if (team.stored in s.sportsTeams) s.sportsTeams - team.stored else s.sportsTeams + team.stored) }
-                }, tag = "setting_team_${team.league}:${team.teamId}")
-            }
+            NavRow(t("Leagues"), { nav.push(Screen.SportsLeagues) }, tag = "setting_sports_leagues", caption = t("Which leagues show, and in what order."))
+            NavRow(t("Teams you follow"), { nav.push(Screen.SportsTeams) }, tag = "setting_sports_teams", caption = follows.joinToString(", ") { it.name }.ifEmpty { t("None") })
         }
     }
 }
 
-/** Content → Radio. */
+/** Films, sports and radio → Radio. */
 @Composable
 internal fun RadioPage() {
     val graph = LocalGraph.current
@@ -429,60 +356,11 @@ internal fun RadioPage() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
-        ToggleRow(t("Background video"), settings.radioBackgroundVideo, { update { it.copy(radioBackgroundVideo = !it.radioBackgroundVideo) } }, tag = "setting_radio_background_video")
+        ToggleRow(t("Video background on Radio"), settings.radioBackgroundVideo, { update { it.copy(radioBackgroundVideo = !it.radioBackgroundVideo) } }, tag = "setting_radio_background_video")
         Caption(t("A silent scenery video behind the radio while it plays."))
         ToggleRow(t("Album covers"), settings.radioCovers, { update { it.copy(radioCovers = !it.radioCovers) } }, tag = "setting_radio_covers")
         Caption(t("Shows the cover of the song a radio plays. Only the song text is sent to Apple's iTunes Search."))
-        SceneryLinks(settings.sceneryUrls, settings.pixabayKey, settings.pexelsKey, settings.sceneryKeywords, settings.sceneryMedia, { m -> update { it.copy(sceneryMedia = m) } }, { k -> update { it.copy(pixabayKey = k) } }, { k -> update { it.copy(pexelsKey = k) } }, { w -> update { it.copy(sceneryKeywords = w) } }) { list -> update { it.copy(sceneryUrls = list) } }
-    }
-}
-
-/** Appearance → Radio scenery: the viewer's own https links to pictures or short video loops for Radio's Scenery tab. */
-@Composable
-private fun SceneryLinks(urls: List<String>, pixabayKey: String?, pexelsKey: String?, keywords: List<String>?, media: String, saveMedia: (String) -> Unit, savePixabay: (String?) -> Unit, savePexels: (String?) -> Unit, saveWords: (List<String>?) -> Unit, save: (List<String>) -> Unit) {
-    var text by remember { mutableStateOf("") }
-    var invalid by remember { mutableStateOf(false) }
-    Heading(t("Radio scenery"))
-    // What the Scenery tab shows from the keys and links below.
-    Caption(t("Show in Scenery"))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        listOf("both" to t("Photos and videos"), "photos" to t("Photos only"), "videos" to t("Videos only")).forEach { (v, label) ->
-            app.dayiplayer.ui.components.FocusSurface(onClick = { saveMedia(v) }, container = if (media == v) Tokens.Selected else Tokens.Cell, modifier = Modifier.testTag("scenery_media_$v")) {
-                Text(label, color = Tokens.Text, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
-            }
-        }
-    }
-    var pixKey by remember(pixabayKey) { mutableStateOf(pixabayKey.orEmpty()) }
-    var key by remember(pexelsKey) { mutableStateOf(pexelsKey.orEmpty()) }
-    // Both keys can be sent from a phone (QR code); they are saved at once.
-    app.dayiplayer.ui.components.PhoneKeyEntry(app.dayiplayer.data.PhoneLink.Form.SCENERY_KEYS) { f ->
-        f["pixabay"]?.let { pixKey = it; savePixabay(it) }
-        f["pexels"]?.let { key = it; savePexels(it) }
-    }
-    TvTextField("Pixabay API", pixKey, { pixKey = it }, tag = "scenery_pixabay_key", hint = t("Paste or type the key"), password = true)
-    Caption(t("Optional. With your own free key from pixabay.com/api/docs, the Scenery tab also shows fireplace and nature videos and photos from Pixabay, with credit on screen. Turkish search words are also searched in English. Without a key, or offline, the built-in pictures are shown."))
-    ActionButton(t("Save"), { savePixabay(pixKey.trim().ifEmpty { null }) }, tag = "scenery_pixabay_save")
-    TvTextField("Pexels API", key, { key = it }, tag = "scenery_pexels_key", hint = t("Paste or type the key"), password = true)
-    Caption(t("Optional. With your own free key from pexels.com/api, the Scenery tab also shows fireplace and nature videos and photos from Pexels, with credit on screen. Without a key, or offline, the built-in pictures are shown."))
-    ActionButton(t("Save"), { savePexels(key.trim().ifEmpty { null }) }, tag = "scenery_pexels_save")
-    // The words searched on Pixabay and Pexels (Turkish words are also searched in English).
-    val words = keywords ?: app.dayiplayer.core.scenery.Pexels.defaultKeywords
-    var word by remember { mutableStateOf("") }
-    Caption(t("Search words (Turkish or English); Turkish ones are also searched in English. Pictures and videos for each are mixed."))
-    TvTextField(t("Search word"), word, { word = it }, tag = "scenery_word", keyboardType = androidx.compose.ui.text.input.KeyboardType.Text)
-    ActionButton(t("Add word"), {
-        app.dayiplayer.core.scenery.Pexels.addKeyword(words, word)?.let { saveWords(it); word = "" }
-    }, tag = "scenery_word_add")
-    words.forEachIndexed { i, w -> ValueRow(w, t("Remove"), "scenery_word_remove_$i") { saveWords(words.filterIndexed { j, _ -> j != i }) } }
-    if (keywords != null) ActionButton(t("Use the built-in words"), { saveWords(null) }, tag = "scenery_words_reset")
-    Caption(t("Your own pictures or short video loops (https links) for the Scenery tab in Radio. They show before the built-in ones. Choose calm videos with no flashing."))
-    TvTextField(t("Picture or video link"), text, { text = it; invalid = false }, tag = "scenery_url", hint = "https://…")
-    if (invalid) Text(t("Use a full https:// link."), modifier = Modifier.testTag("scenery_invalid"), style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize))
-    ActionButton(t("Add link"), {
-        val next = app.dayiplayer.ui.radio.scenery.Scenery.add(urls, text)
-        if (next == null) invalid = true else { save(next); text = "" }
-    }, tag = "scenery_add")
-    urls.forEachIndexed { i, u ->
-        ValueRow(if (u.length > 56) u.take(55) + "…" else u, t("Remove"), "scenery_remove_$i") { save(urls.filterIndexed { j, _ -> j != i }) }
+        val nav = LocalNavigator.current
+        NavRow(t("Radio scenery"), { nav.push(Screen.RadioScenery) }, tag = "setting_radio_scenery", caption = t("Pictures and videos for the Scenery tab."))
     }
 }
