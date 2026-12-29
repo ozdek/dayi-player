@@ -1942,5 +1942,6 @@
   "Back button": "Terugknop",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Terug vanuit live-tv opent de startpagina. Op telefoons sluit Terug op de startpagina de app.",
   "XGIMI projectors": "XGIMI-projectoren",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Een niet-geteste poging tegen herstarts bij het wisselen van zender. Het logboek noteert nu een plotselinge herstart."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Een niet-geteste poging tegen herstarts bij het wisselen van zender. Het logboek noteert nu een plotselinge herstart.",
+"Country": "Land"
 }

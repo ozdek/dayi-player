@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **More radio stations fit on the screen.** The station list has thinner rows, and the sources, the country and the search sit on one line. On phones the player is now a small card above the list; its full screen button opens the pictures, with Stop and the visualiser choices. TV and tablets keep the list beside the player.
+
 ## 0.9.86.6 — 2026-12-29
 
 Everything since 0.9.86.5.

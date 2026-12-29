@@ -1941,5 +1941,6 @@
   "Back button": "Tlačítko Zpět",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Zpět z živého vysílání otevře domovskou stránku. V telefonech Zpět na domovské stránce zavře aplikaci.",
   "XGIMI projectors": "Projektory XGIMI",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Nevyzkoušený pokus proti restartům při přepínání kanálů. Protokol nyní zaznamená náhlý restart."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Nevyzkoušený pokus proti restartům při přepínání kanálů. Protokol nyní zaznamená náhlý restart.",
+"Country": "Země"
 }
