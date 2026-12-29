@@ -32,7 +32,7 @@ internal fun simklNext(episodes: List<XtreamEpisode>, last: WatchProgressEntity?
 }
 
 /** Where Simkl says a series goes on: the episode (null: nothing is left), from where, and when that was seen there. */
-internal data class SimklPoint(val episode: XtreamEpisode?, val atMs: Long, val at: Long)
+internal data class SimklPoint(val episode: XtreamEpisode?, val atMs: Long, val at: Long, val paused: Boolean = false)
 
 /** How far [percent] of [durationSec] is; 0 when the length isn't known. */
 internal fun pausedMs(percent: Float, durationSec: Int?): Long = (percent.coerceIn(0f, 100f) * (durationSec ?: 0) * 10).toLong()
@@ -44,7 +44,7 @@ internal fun pausedMs(percent: Float, durationSec: Int?): Long = (percent.coerce
 internal fun simklPoint(episodes: List<XtreamEpisode>, last: WatchProgressEntity?, watched: Set<Pair<Int, Int>>, seenAt: Long, paused: Paused?): SimklPoint? {
     if (paused != null && paused.at >= seenAt && watchedSince(paused.at, last)) {
         episodes.firstOrNull { it.season == paused.season && it.episode == paused.episode }?.let { e ->
-            return SimklPoint(e, pausedMs(paused.percent, e.durationSec), paused.at)
+            return SimklPoint(e, pausedMs(paused.percent, e.durationSec), paused.at, paused = true)
         }
     }
     if (watched.isEmpty() || !watchedSince(seenAt, last)) return null

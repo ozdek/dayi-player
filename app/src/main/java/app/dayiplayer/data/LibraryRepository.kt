@@ -343,6 +343,15 @@ class LibraryRepository(
         return simklPoint(info.episodes, last, state.episodesWatched(name, year, tmdb, null), seenAt, state.pausedAt(true, name, year, tmdb, null))
     }
 
+    /*
+     * Simkl drops a pause after 7 days on a free account (30 PRO, 90 VIP). One that was seen is kept as this device's
+     * own progress, so it stays, and goes on to the viewer's other devices with sync and backup.
+     */
+    private suspend fun keepPause(there: SimklPoint, play: VodPlay) {
+        val length = (there.episode?.durationSec ?: 0) * 1000L
+        if (there.paused) saveProgress(play, there.atMs, length, there.at)
+    }
+
     /**
      * A film's card after Simkl: [p] as it is, moved to where it was paused elsewhere since, or null when it was
      * watched to the end there since.
@@ -362,7 +371,9 @@ class LibraryRepository(
         return when {
             paused != null -> {
                 val length = p.durationMs.takeIf { it > 1 } ?: ((own?.durationSec ?: 0) * 1000L)
-                if (length <= 0) p else p.copy(positionMs = (length * paused.percent / 100).toLong(), durationMs = length, updatedAt = paused.at, finished = false)
+                if (length <= 0) p
+                else p.copy(positionMs = (length * paused.percent / 100).toLong(), durationMs = length, updatedAt = paused.at, finished = false)
+                    .also { db.vod().saveProgress(it) }
             }
             watchedSince(seenAt, p) -> null
             else -> p
@@ -454,6 +465,7 @@ class LibraryRepository(
         val e = if (there != null) there.episode ?: return null
         else episodes.getOrNull(episodes.indexOfFirst { episodeKey(it.id) == mine?.itemKey }.let { if (it < 0) episodes.size else it + 1 }) ?: return null
         val play = playFrom(p, series, e).copy(startAtMs = there?.atMs ?: 0)
+        if (there != null) keepPause(there, play)
         return Resume(WatchProgressEntity(p.id, play.itemKey, play.title, series.cover, 0, 0, sortAt, series.seriesId, true), play)
     }
 
@@ -468,7 +480,9 @@ class LibraryRepository(
         val p = db.playlists().get(movie.playlistId) ?: return null
         val length = (runCatching { movieDetails(p, movie.streamId) }.getOrNull()?.durationSec ?: 0) * 1000L
         if (length <= 0) return null
-        return Resume(WatchProgressEntity(p.id, movieKey(movie.streamId), movie.name, movie.poster, (length * paused.percent / 100).toLong(), length, paused.at, null, false))
+        val row = WatchProgressEntity(p.id, movieKey(movie.streamId), movie.name, movie.poster, (length * paused.percent / 100).toLong(), length, paused.at, null, false)
+        db.vod().saveProgress(row)
+        return Resume(row)
     }
 
     /** The rows Continue watching is made from (here and on the home screen), without films and series for adults while those are hidden. */
@@ -526,6 +540,7 @@ class LibraryRepository(
                 // Still the one stopped in here, at the same place: the card stays as it is.
                 if (e != null && !p.finished && episodeKey(e.id) == p.itemKey && there.atMs == p.positionMs) continue
                 next[p.itemKey] = e?.let { playFrom(playlist, series, it).copy(startAtMs = there.atMs) }
+                next[p.itemKey]?.let { keepPause(there, it) }
                 movedAt[p.itemKey] = there.at
             }
             for (a in asks.filter { it.itemKey !in next }) {

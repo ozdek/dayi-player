@@ -41,7 +41,7 @@ class ContinueWatchingTest {
         h.db.vod().upsertSeriesBlocking(listOf(SeriesEntity(pid, seriesId, "Show $seriesId", "Drama", "cover$seriesId", null, null, null, null, 1, 1, lastModified = lastModified)))
         h.routes[seriesInfo + seriesId] = {
             text((1..episodes).joinToString(",", """{"info":{},"episodes":{"1":[""", "]}}") { n ->
-                """{"id":"${seriesId * 100 + n}","episode_num":$n,"title":"Part $n","container_extension":"mp4","info":{"movie_image":"still${seriesId * 100 + n}"}}"""
+                """{"id":"${seriesId * 100 + n}","episode_num":$n,"title":"Part $n","container_extension":"mp4","info":{"duration_secs":600,"movie_image":"still${seriesId * 100 + n}"}}"""
             })
         }
     }
@@ -316,6 +316,27 @@ class ContinueWatchingTest {
         // Half of the length known here, and as new as the pause.
         assertEquals(row.durationMs / 2, row.positionMs)
         assertEquals(now - day, row.updatedAt)
+    }
+
+    @Test
+    fun aPauseSeenOnceStaysAfterSimklDropsIt() = runBlocking {
+        val pid = account()
+        h.db.vod().upsertMoviesBlocking(listOf(MovieEntity(pid, 2, "Some Film (2020)", "Drama", null, null, "mp4", null, 1, 1)))
+        watched(pid, "movie:2", null, at = now - 3 * day, position = 60_000)
+        rows(paused(Paused(Media(show = false, title = "Some Film", year = 2020), 0, 0, 50f, now - day)), pid)
+        val row = rows(paused(), pid).single().progress
+        assertEquals(row.durationMs / 2, row.positionMs)
+        assertEquals(now - day, row.updatedAt)
+    }
+
+    @Test
+    fun anEpisodesPauseStaysAfterSimklDropsIt() = runBlocking {
+        val pid = account()
+        series(pid, 9, 3)
+        rows(paused(Paused(Media(show = true, title = "Show 9", year = null), 1, 2, 40f, now - day)), pid)
+        val row = rows(paused(), pid).single().progress
+        assertEquals(LibraryRepository.episodeKey(902), row.itemKey)
+        assertEquals(240_000, row.positionMs)
     }
 
     @Test
