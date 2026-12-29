@@ -77,7 +77,8 @@ class BottomMenuTest {
             graph.db.channels().insertAll(listOf(ChannelEntity(playlistId = pid, stableKey = "one", number = 1, name = "Channel One", groupName = null, logoUrl = null, streamUrl = "http://example.invalid/1", tvgId = null, tvgName = null, userAgent = null, referrer = null, epgRef = "1:one", logoFallback = null, catchupDays = null, sortIndex = 0, syncStamp = 0)))
             graph.db.vod().upsertMoviesBlocking(List(12) { MovieEntity(pid, it + 1L, "Film ${it + 1}", "Drama", null, null, "mp4", null, it, 1) })
             graph.db.vod().upsertSeriesBlocking(List(6) { SeriesEntity(pid, it + 1L, "Show ${it + 1}", "Drama", null, null, null, listOf("Drama, Crime", "Comedy")[it % 2], null, it, 1) })
-            graph.settings.update { it.copy(activePlaylistId = pid, language = language, seenVersion = app.dayiplayer.BuildConfig.VERSION_NAME) }
+            // With the radio's background video off the visualiser draws every frame and the test never goes idle.
+            graph.settings.update { it.copy(radioBackgroundVideo = true, activePlaylistId = pid, language = language, seenVersion = app.dayiplayer.BuildConfig.VERSION_NAME) }
             graph.settings.update(change)
         }
         val s = runBlocking { graph.settings.settings.first() }

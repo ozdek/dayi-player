@@ -674,6 +674,9 @@ class PlayerController(
 
     private fun ChannelEntity.isStation() = playlistId == -1L || RadioDetector.isRadio(name, groupName, streamUrl)
 
+    /** [channel] is a radio station with no picture (as far as [videoHeight] says): nothing to keep the screen on for. */
+    fun isSoundOnly(channel: ChannelEntity?, videoHeight: Int): Boolean = videoHeight == 0 && channel?.isStation() == true
+
     fun stop() {
         historyJob?.cancel()
         rowJob?.cancel()
