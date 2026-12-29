@@ -75,7 +75,7 @@ class SettingsHomeTest {
 
     @After
     fun tearDown() {
-        SettingsPlace.open(Section.THEME) // the first card has the focus again
+        SettingsPlace.open(Section.PLAYLISTS) // the first card has the focus again
         SettingsPlace.close()
         SettingsPlace.query = ""
         I18n.use(RuntimeEnvironment.getApplication(), "en")
@@ -122,7 +122,7 @@ class SettingsHomeTest {
     @Test
     fun aCardOpensItsPageAndBackReturnsToTheCard() {
         show()
-        waitFor { focused("section_theme") }
+        waitFor { focused("section_playlists") }
         press(Key.DirectionRight)
         waitFor { focused("section_player") }
         press(Key.DirectionDown, 2)
@@ -149,10 +149,10 @@ class SettingsHomeTest {
         waitFor { focused("section_subtitles") }
         press(Key.DirectionRight)
         press(Key.DirectionCenter)
-        waitFor { exists("setting_live_rewind") }
-        assertTrue("the focus stays on the pills", focused("section_archive"))
+        waitFor { exists("setting_info_bar_layout") }
+        assertTrue("the focus stays on the pills", focused("section_info_bar"))
         press(Key.DirectionDown)
-        assertTrue(focused("setting_live_rewind"))
+        assertTrue(focused("setting_info_bar_layout"))
     }
 
     @Test
@@ -234,7 +234,7 @@ class SettingsHomeTest {
     @Test
     fun everyPageOpensOnATv() {
         show(language = "tr")
-        Section.entries.filter { it != Section.PHONE }.forEach { s ->
+        Section.entries.forEach { s ->
             rule.runOnUiThread { SettingsPlace.open(s) }
             waitFor { rule.onAllNodes(isFocused()).fetchSemanticsNodes().isNotEmpty() && exists("settings_help") }
             shot("tv-page-${s.tag}")
@@ -276,7 +276,7 @@ class SettingsHomeTest {
     @Test
     fun aCloudBackupShowsItsCodeAndTakesAnother() {
         show(language = "tr") { it.copy(cloudBackupCode = "ABCDEFGHJKMN", cloudBackupUntil = System.currentTimeMillis() + 3_600_000) }
-        rule.runOnUiThread { SettingsPlace.open(Section.BACKUP) }
+        rule.runOnUiThread { SettingsPlace.open(Section.SYNC, "backup_now") }
         waitFor { focused("backup_now") }
         rule.onNodeWithTag("backup_cloud_code").assertTextContains("ABCD-EFGH-JKMN")
         press(Key.DirectionDown, 4)
@@ -357,7 +357,7 @@ class SettingsHomeTest {
         shot("phone-subtitles")
         assertTrue("no help panel", !exists("settings_help"))
         rule.onNodeWithTag("settings_back").performClick()
-        waitFor { exists("section_phone") }
+        waitFor { exists("section_subtitles") }
         search("altyazi arka")
         shot("phone-search")
         rule.onNodeWithTag("result_setting_subtitle_background").performClick()

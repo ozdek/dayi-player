@@ -56,27 +56,13 @@ internal fun PlayerPage() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
+        Heading(t("Picture"))
         ToggleRow(t("Always highest quality"), settings.highestQuality, { update { it.copy(highestQuality = !it.highestQuality) } }, tag = "setting_highest_quality", caption = t("Off: automatic — the quality follows your connection."))
-        val label = settings.bufferPreset.label
-        ValueRow(t("Buffer size"), label, "setting_buffer", caption = t("A bigger buffer helps if channels often pause to load; a smaller one changes channels faster on a good connection.")) {
-            update { it.copy(bufferPreset = nextPreset(it.bufferPreset)) }
-        }
-        // Reddit (azione1992): another player restarts a stream stuck loading after 5–30 s, the viewer's choice.
-        ValueRow(t("Restart a channel stuck loading after"), tf("%d s", settings.stuckRestartSec), "setting_stuck_restart") {
-            update { it.copy(stuckRestartSec = listOf(5, 10, 15, 20, 30).after(it.stuckRestartSec)) }
-        }
-        ToggleRow(t("Black screen while switching channels"), settings.blackOnSwitch, { update { it.copy(blackOnSwitch = !it.blackOnSwitch) } }, tag = "setting_black")
         ValueRow(t("Display mode"), settings.displayMode.label, "setting_display_mode") { update { it.copy(displayMode = DisplayMode.entries.after(it.displayMode)) } }
         ValueRow(t("Zoom"), "${settings.zoomPercent}%", "setting_zoom") { update { it.copy(zoomPercent = listOf(100, 110, 120, 130, 140, 150).after(it.zoomPercent)) } }
         ToggleRow(t("Match TV refresh rate to video"), settings.matchRefreshRate, { update { it.copy(matchRefreshRate = !it.matchRefreshRate) } }, tag = "setting_afr", caption = t("Switches the TV to each channel's frame rate (50 Hz for 25 or 50 fps, 60 Hz for 30 or 60 fps), which removes judder; the screen may blink when it switches."))
-        Heading(t("When a channel can't play"))
-        ToggleRow(t("Play from another playlist when a channel can't play"), settings.failoverToOtherPlaylists, { update { it.copy(failoverToOtherPlaylists = !it.failoverToOtherPlaylists) } }, tag = "setting_failover")
-        ToggleRow(t("Play a channel's repeats as its sources"), settings.repeatsAsSources, { update { it.copy(repeatsAsSources = !it.repeatsAsSources) } }, tag = "setting_repeats_as_sources", caption = t("Multi-source lists (one channel listed with several links) show one row; the player's Sources option picks a link."))
-        // Only with repeats as sources: the player looks up a channel's other links then.
-        if (settings.repeatsAsSources) {
-            ToggleRow(t("Try the channel's other sources in the same list"), settings.failoverWithinPlaylist, { update { it.copy(failoverWithinPlaylist = !it.failoverWithinPlaylist) } }, tag = "setting_failover_siblings", caption = t("Multi-source lists (one channel listed with several links) play the next link when one fails."))
-        }
-        Heading(t("More"))
+        ToggleRow(t("Black screen while switching channels"), settings.blackOnSwitch, { update { it.copy(blackOnSwitch = !it.blackOnSwitch) } }, tag = "setting_black")
+        Heading(t("Window and background"))
         // More Multi-view layouts (Reddit, dberthia; D#122): one press moves to the next.
         val layout = app.dayiplayer.ui.player.multiLayout(settings.multiView.big, settings.multiView.two, settings.multiView.layout)
         val layoutName = when (layout) {
@@ -120,10 +106,12 @@ internal fun AudioPage() {
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     var pickingSlot by remember { mutableStateOf<Int?>(null) }
     SectionColumn {
+        Heading(t("Language"))
         ValueRow(t("Preferred audio 1"), languageValue(settings.audioLanguages, 0), "setting_audio_lang") { pickingSlot = 0 }
         ValueRow(t("Preferred audio 2"), languageValue(settings.audioLanguages, 1), "setting_audio_lang_2") { pickingSlot = 1 }
         ValueRow(t("Preferred audio 3"), languageValue(settings.audioLanguages, 2), "setting_audio_lang_3") { pickingSlot = 2 }
         Caption(t("Films and series list only the sound in these languages, with the rest under \"All audio tracks\"."))
+        Heading(t("Output"))
         ToggleRow(t("Prefer surround sound (5.1/7.1) when a channel has it"), settings.preferSurround, { update { it.copy(preferSurround = !it.preferSurround) } }, tag = "setting_surround")
         if (!app.dayiplayer.BuildConfig.LEGACY) { // the legacy build (Fire OS 5) has no 5.1 probing
             ValueRow(t("Upmix stereo to 5.1"), settings.stereoUpmixMode.label, "setting_stereo_upmix",
@@ -291,7 +279,8 @@ private fun OpenSubtitlesRows(settings: AppSettings) {
         }
     }
     if (!appKey || !prefs.key.isNullOrEmpty()) {
-        ValueRow(t("API key"), if (prefs.key.isNullOrEmpty()) t("None") else "••••••", "setting_opensubtitles_key") { editing = "key" }
+        val open = LocalOpenSection.current
+        NavRow(t("API key"), { open(Section.API_KEYS) }, tag = "setting_opensubtitles_key", caption = t("Enter it under Connected services."))
     }
     ValueRow(t("Username"), prefs.user ?: t("None"), "setting_opensubtitles_user") { editing = "user" }
     ValueRow(t("Password"), if (prefs.pass.isNullOrEmpty()) t("None") else "••••••", "setting_opensubtitles_password") { editing = "pass" }
@@ -307,12 +296,10 @@ private fun OpenSubtitlesRows(settings: AppSettings) {
     result?.let { Caption(it) }
     editing?.let { field ->
         val title = when (field) {
-            "key" -> t("API key")
             "user" -> t("Username")
             else -> t("Password")
         }
         val value = when (field) {
-            "key" -> prefs.key
             "user" -> prefs.user
             else -> prefs.pass
         }
@@ -322,7 +309,6 @@ private fun OpenSubtitlesRows(settings: AppSettings) {
                 editing = null
                 save {
                     when (field) {
-                        "key" -> it.copy(key = typed.trim().ifEmpty { null })
                         "user" -> it.copy(user = typed.trim().ifEmpty { null })
                         else -> it.copy(pass = typed.ifEmpty { null })
                     }
@@ -347,7 +333,7 @@ private fun OpenSubtitlesGuide(appKey: Boolean) {
         if (appKey) {
             Text(t("2. Enter your username (not the email address) and password here, then press Test."), style = step)
         } else {
-            Text(t("2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and copy its API key into \"API key\" here."), style = step)
+            Text(t("2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services."), style = step)
             Text(t("3. Enter your username (not the email address) and password here, then press Test."), style = step)
         }
         Caption(t("Downloads count on your account and are limited per day."))
@@ -411,7 +397,6 @@ internal fun ArchivePage() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
     SectionColumn {
-        Heading(t("Live TV and the archive"))
         ToggleRow(t("Rewind live TV"), settings.liveRewind, { update { it.copy(liveRewind = !it.liveRewind) } }, tag = "setting_live_rewind")
         if (settings.liveRewind) {
             ValueRow(t("Keep the last"), tf("%d min", settings.liveRewindMinutes), "setting_live_rewind_minutes") {
@@ -426,7 +411,17 @@ internal fun ArchivePage() {
         // GitHub #105 (Denio-7): the corner badge while the archive plays can go.
         ToggleRow(t("Show \"Catch-up\" in the corner while the archive plays"), settings.catchupBadge, { update { it.copy(catchupBadge = !it.catchupBadge) } }, tag = "setting_catchup_badge")
         ToggleRow(t("Try catch-up even when the playlist says nothing about it"), settings.catchupGuess, { update { it.copy(catchupGuess = !it.catchupGuess) } }, tag = "setting_catchup_guess")
-        Heading(t("Films and series"))
+    }
+}
+
+/** Films, sports and radio → Films and series. */
+@Composable
+internal fun FilmsPage() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    SectionColumn {
         var pickLists by remember { mutableStateOf(false) }
         val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
         val picked = playlists.filter { it.enabled && it.id.toString() in settings.library.playlists }
@@ -466,6 +461,23 @@ internal fun AdvancedPage() {
         return
     }
     SectionColumn {
+        Heading(t("Freezing and loading"))
+        val label = settings.bufferPreset.label
+        ValueRow(t("Buffer size"), label, "setting_buffer", caption = t("A bigger buffer helps if channels often pause to load; a smaller one changes channels faster on a good connection.")) {
+            update { it.copy(bufferPreset = nextPreset(it.bufferPreset)) }
+        }
+        // Reddit (azione1992): another player restarts a stream stuck loading after 5–30 s, the viewer's choice.
+        ValueRow(t("Restart a channel stuck loading after"), tf("%d s", settings.stuckRestartSec), "setting_stuck_restart") {
+            update { it.copy(stuckRestartSec = listOf(5, 10, 15, 20, 30).after(it.stuckRestartSec)) }
+        }
+        Heading(t("When a channel can't play"))
+        ToggleRow(t("Play from another playlist when a channel can't play"), settings.failoverToOtherPlaylists, { update { it.copy(failoverToOtherPlaylists = !it.failoverToOtherPlaylists) } }, tag = "setting_failover")
+        ToggleRow(t("Play a channel's repeats as its sources"), settings.repeatsAsSources, { update { it.copy(repeatsAsSources = !it.repeatsAsSources) } }, tag = "setting_repeats_as_sources", caption = t("Multi-source lists (one channel listed with several links) show one row; the player's Sources option picks a link."))
+        // Only with repeats as sources: the player looks up a channel's other links then.
+        if (settings.repeatsAsSources) {
+            ToggleRow(t("Try the channel's other sources in the same list"), settings.failoverWithinPlaylist, { update { it.copy(failoverWithinPlaylist = !it.failoverWithinPlaylist) } }, tag = "setting_failover_siblings", caption = t("Multi-source lists (one channel listed with several links) play the next link when one fails."))
+        }
+        Heading(t("Picture or sound problem"))
         // For a channel that plays without sound or a picture that turns green: most never need these.
         ToggleRow(t("Compatible video mode"), settings.compatVideo, { update { it.copy(compatVideo = !it.compatVideo) } }, tag = "setting_compat_video", caption = t("Turn on if the picture freezes or stutters while the sound goes on (seen on Google TV Streamer): reads the stream the plain way and leaves the picture's size to the TV."))
         ToggleRow(t("Prefer software video decoder"), settings.preferSoftwareDecoder, { update { it.copy(preferSoftwareDecoder = !it.preferSoftwareDecoder) } }, tag = "setting_software")

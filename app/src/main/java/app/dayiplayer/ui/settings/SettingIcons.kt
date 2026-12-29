@@ -7,6 +7,8 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.automirrored.rounded.ViewList
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.Landscape
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.EscalatorWarning
 import androidx.compose.material.icons.rounded.Alarm
@@ -283,6 +285,11 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_sports_alerts_closed" to Icons.Rounded.NotificationsActive,
     "setting_sports_record_teams" to Icons.Rounded.FiberManualRecord,
     "setting_sports_countries" to Icons.Rounded.Public,
+    "setting_sports_menus" to Icons.Rounded.Menu,
+    "setting_sports_leagues" to Icons.Rounded.EmojiEvents,
+    "setting_sports_teams" to Icons.Rounded.Shield,
+    "setting_guide_sources" to Icons.Rounded.Link,
+    "setting_radio_scenery" to Icons.Rounded.Landscape,
     "setting_sports_playlist" to Icons.AutoMirrored.Rounded.PlaylistPlay,
     // Playback
     "setting_buffer" to Icons.Rounded.Speed,
