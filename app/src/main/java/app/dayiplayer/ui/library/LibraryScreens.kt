@@ -78,6 +78,7 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 
 /**
@@ -212,8 +213,9 @@ internal fun LibraryGrid(
     val tv = LocalFormFactor.current == FormFactor.TV
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val merge = graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest).value.library.mergeCopies
-    val movies = remember(lists, merge, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); val glob = SearchText.glob(search); if (merge) vod.moviesMerged(lists, all, category, glob, sort, genre) else vod.movies(lists, all, category, glob, sort, genre) }.flow }.collectAsLazyPagingItems()
-    val shows = remember(lists, merge, all, category, search, sort, genre) { Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); val glob = SearchText.glob(search); if (merge) vod.seriesMerged(lists, all, category, glob, sort, genre) else vod.series(lists, all, category, glob, sort, genre) }.flow }.collectAsLazyPagingItems()
+    // Only the kind shown is read: the other one's query cost as much again at every search, on a big library.
+    val movies = remember(lists, series, merge, all, category, search, sort, genre) { if (series) emptyFlow() else Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); val glob = SearchText.glob(search); if (merge) vod.moviesMerged(lists, all, category, glob, sort, genre) else vod.movies(lists, all, category, glob, sort, genre) }.flow }.collectAsLazyPagingItems()
+    val shows = remember(lists, series, merge, all, category, search, sort, genre) { if (!series) emptyFlow() else Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); val glob = SearchText.glob(search); if (merge) vod.seriesMerged(lists, all, category, glob, sort, genre) else vod.series(lists, all, category, glob, sort, genre) }.flow }.collectAsLazyPagingItems()
     val newEpisodes by remember(lists) { newEpisodesOf(graph, lists) }.collectAsStateWithLifecycle(emptySet())
     // The highlighted poster (a film or a series) and the films' details, fetched once each.
     var highlighted by remember { mutableStateOf<Any?>(null) }

@@ -171,7 +171,12 @@ fun LibraryScreen() {
     var pickList by remember { mutableStateOf(false) }
     var searchBusy by remember { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
-    val search = query.trim()
+    // What is searched for: the typed text once typing pauses, not at every letter (each one read the whole library).
+    var search by remember { mutableStateOf(query.trim()) }
+    LaunchedEffect(query) {
+        if (query.isNotBlank()) kotlinx.coroutines.delay(300)
+        search = query.trim()
+    }
     var heroImage by remember { mutableStateOf<String?>(null) }
     val first = remember { FocusRequester() }
     // The title opened from a row ("<row>\u001F<title>"): coming back from its page, the focus returns to that row and card.
