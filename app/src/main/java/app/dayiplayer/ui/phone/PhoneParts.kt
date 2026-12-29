@@ -229,7 +229,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
             else BarItem(itemWidth, icon, label, current == tab, tag, item(tag)) { onOpen(tag); onClick() }
         Row(
             (if (top) Modifier.background(Tokens.Surface, Tokens.PillShape).border(1.dp, Tokens.Raised, Tokens.PillShape) else Modifier)
-                .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 3.dp else 6.dp),
+                .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 4.dp else 6.dp),
         ) {
             update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update")) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
             tabs.forEach { tab ->
@@ -290,7 +290,7 @@ private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
 @Composable
 private fun TopItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, named: Boolean, tag: String, modifier: Modifier, onClick: () -> Unit) {
     FocusSurface(onClick = onClick, modifier = modifier.widthIn(min = width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
-        Column(Modifier.widthIn(min = width).padding(horizontal = 6.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(min = width).padding(start = 8.dp, end = 8.dp, top = 9.dp, bottom = 7.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(icon, contentDescription = label.takeUnless { named }, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
             Box(contentAlignment = Alignment.Center) {
                 Text(" ", maxLines = 1, style = barStyle(selected))
