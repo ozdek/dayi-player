@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.86.1 — 2026-12-29
+
 ### Fixed
 - **The small picture on Sports and Radar is whole again.** Below the top bar its upper half was covered; Search, match pages and Settings had the same fault.
 

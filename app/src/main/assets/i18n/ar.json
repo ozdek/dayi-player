@@ -1792,5 +1792,7 @@
 "Lavender": "خزامي",
 "White": "أبيض",
   "A new top bar": "شريط علوي جديد",
-  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "على أجهزة التلفزيون والأجهزة اللوحية صارت القائمة أعلى كل صفحة، واختفت القائمة الجانبية. اضغط «رجوع» للوصول إليها بجهاز التحكم."
+  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "على أجهزة التلفزيون والأجهزة اللوحية صارت القائمة أعلى كل صفحة، واختفت القائمة الجانبية. اضغط «رجوع» للوصول إليها بجهاز التحكم.",
+  "Small picture fixed": "تم إصلاح الصورة الصغيرة",
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "تعرض صفحات الرياضة والرادار والبحث الصورة الصغيرة كاملة من جديد تحت الشريط العلوي."
 }

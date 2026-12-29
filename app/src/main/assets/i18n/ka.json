@@ -1785,5 +1785,7 @@
 "Lavender": "ლავანდისფერი",
 "White": "თეთრი",
   "A new top bar": "ახალი ზედა ზოლი",
-  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "ტელევიზორებსა და პლანშეტებზე მენიუ ახლა ყველა გვერდის თავშია, გვერდითი მენიუ კი აღარ არის. პულტით მასთან მისასვლელად დააჭირეთ „უკან“."
+  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "ტელევიზორებსა და პლანშეტებზე მენიუ ახლა ყველა გვერდის თავშია, გვერდითი მენიუ კი აღარ არის. პულტით მასთან მისასვლელად დააჭირეთ „უკან“.",
+  "Small picture fixed": "პატარა გამოსახულება გასწორდა",
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "სპორტი, რადარი და ძიება ზედა ზოლის ქვეშ კვლავ სრულად აჩვენებს პატარა გამოსახულებას."
 }
