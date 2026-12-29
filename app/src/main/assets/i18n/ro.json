@@ -680,7 +680,7 @@
 "Prefer software audio decoder": "Preferați decodorul audio software",
 "Turn on if a channel plays without sound or the sound stutters.": "Activați dacă un canal rulează fără sunet sau sunetul se întrerupe.",
 "Programme descriptions": "Descrierile emisiunilor",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Dezactivat păstrează doar titlurile emisiunilor: ghidul se încarcă mai repede și ocupă mai puțin spațiu. Se aplică la următoarea actualizare a ghidului.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Descrierile se păstrează pentru ieri, azi și mâine; celelalte zile arată doar titlurile. Dezactivat nu păstrează niciuna, iar ghidul ocupă mai puțin spațiu. Se aplică la următoarea actualizare a ghidului.",
 "%d channels have no guide. OK picks one by hand.": "%d canale nu au ghid. OK alege unul manual.",
 "%d channels so far": "%d canale până acum",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "O listă dezactivată rămâne salvată: canalele, filmele, serialele și ghidul ei nu sunt afișate sau actualizate până nu o activezi.",

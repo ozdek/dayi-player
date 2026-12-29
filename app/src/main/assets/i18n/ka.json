@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "პროგრამული აუდიოდეკოდერის უპირატესობა",
 "Turn on if a channel plays without sound or the sound stutters.": "ჩართეთ, თუ არხი უხმოდ უკრავს ან ხმა წყდება.",
 "Programme descriptions": "გადაცემების აღწერები",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "გამორთვისას ინახება მხოლოდ გადაცემების სათაურები: გიდი უფრო სწრაფად იტვირთება და ნაკლებ ადგილს იკავებს. ძალაში შედის გიდის შემდეგი განახლებისას.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "აღწერები ინახება გუშინდელი, დღევანდელი და ხვალინდელი დღისთვის; სხვა დღეებში მხოლოდ სათაურები ჩანს. გამორთვისას არცერთი არ ინახება და გიდი ნაკლებ ადგილს იკავებს. ძალაში შევა გიდის შემდეგი განახლებისას.",
 "%d channels have no guide. OK picks one by hand.": "%d არხს გიდი არ აქვს. OK ხელით ირჩევს ერთს.",
 "%d channels so far": "ჯერჯერობით %d არხი",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "გამორთული ფლეილისტი შენახული რჩება: მისი არხები, ფილმები, სერიალები და გიდი არ ჩანს და არ ახლდება, სანამ არ ჩართავთ.",

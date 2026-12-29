@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "Предпочитать программный аудиодекодер",
 "Turn on if a channel plays without sound or the sound stutters.": "Включите, если канал играет без звука или звук прерывается.",
 "Programme descriptions": "Описания передач",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Если выключено, хранятся только названия передач: телегид загружается быстрее и занимает меньше места. Применится при следующем обновлении телегида.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Описания хранятся за вчера, сегодня и завтра; в другие дни видны только названия. Если выключено, описания не хранятся и телегид занимает меньше места. Применится при следующем обновлении телегида.",
 "%d channels have no guide. OK picks one by hand.": "У %d каналов нет телегида. OK — выбрать вручную.",
 "%d channels so far": "пока %d каналов",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Выключенный плейлист остаётся сохранённым: его каналы, фильмы, сериалы и телепрограмма не показываются и не обновляются, пока вы его не включите.",

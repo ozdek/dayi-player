@@ -681,7 +681,7 @@
 "Prefer software audio decoder": "Software-Audiodecoder bevorzugen",
 "Turn on if a channel plays without sound or the sound stutters.": "Einschalten, wenn ein Sender ohne Ton läuft oder der Ton stockt.",
 "Programme descriptions": "Sendungsbeschreibungen",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Aus behält nur die Sendungstitel: Der Guide lädt schneller und braucht weniger Platz. Gilt ab der nächsten Guide-Aktualisierung.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Beschreibungen werden für gestern, heute und morgen behalten; andere Tage zeigen nur Titel. Aus behält keine, so braucht der Guide weniger Platz. Gilt ab der nächsten Guide-Aktualisierung.",
 "%d channels have no guide. OK picks one by hand.": "%d Sender haben keinen Guide. OK wählt einen von Hand.",
 "%d channels so far": "bisher %d Sender",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Eine ausgeschaltete Playlist bleibt gespeichert: Sender, Filme, Serien und Programmführer werden nicht angezeigt oder aktualisiert, bis du sie einschaltest.",

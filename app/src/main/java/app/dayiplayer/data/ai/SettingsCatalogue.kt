@@ -50,7 +50,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_update_on_start", "Update the guide when Dayı Player starts", "TV guide", "Updates", null, Change.Switch({ it.updateOnStart }, { s, v -> s.copy(updateOnStart = v) })),
     SettingInfo("setting_update_interval", "Update the guide every", "TV guide", "Updates", null),
     SettingInfo("setting_epg_past_days", "Keep past programmes for", "TV guide", "Updates", null, Change.Choice(listOf("1", "2", "3", "7").map { it to it }, { it.epgPastDays.toString() }, { s, v -> s.copy(epgPastDays = v.toInt()) })),
-    SettingInfo("setting_guide_descriptions", "Download programme descriptions", "TV guide", "Updates", "Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.", Change.Switch({ it.guideDescriptions }, { s, v -> s.copy(guideDescriptions = v) })),
+    SettingInfo("setting_guide_descriptions", "Download programme descriptions", "TV guide", "Updates", "Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.", Change.Switch({ it.guideDescriptions }, { s, v -> s.copy(guideDescriptions = v) })),
     SettingInfo("setting_guide_font_size", "TV guide font size", "TV guide", "How the guide looks", null),
     SettingInfo("setting_guide_overlay", "TV guide over the full-screen video", "TV guide", "How the guide looks", null, Change.Switch({ it.guideOverlay }, { s, v -> s.copy(guideOverlay = v) })),
     SettingInfo("setting_guide_small_preview", "Smaller video preview in the TV guide", "TV guide", "How the guide looks", null, Change.Switch({ it.guideSmallPreview }, { s, v -> s.copy(guideSmallPreview = v) })),
