@@ -33,7 +33,10 @@ fun SettingsOrderScreen() {
     )
 }
 
-/** Settings → Menus and groups → "Order of the top bar": the tabs of the bar, as it shows them now. */
+/** A phone has its menu at the bottom of the screen, so it isn't named after the top bar there. */
+internal fun orderTitle(phone: Boolean) = if (phone) t("Menu order") else t("Order of the top bar")
+
+/** Settings → Menus and groups → [orderTitle]: the tabs of the bar, as it shows them now. */
 @Composable
 fun RailOrderScreen() {
     val graph = LocalGraph.current
@@ -41,7 +44,7 @@ fun RailOrderScreen() {
     val top = LocalFormFactor.current != FormFactor.PHONE
     val shown = menuTabs(settings, top, current = null).mapNotNull { tab -> railTag(tab)?.let { it to tabLabel(tab, settings.libraryTogether) } }
     OrderScreen(
-        t("Order of the top bar"), "rail_order", shown,
+        orderTitle(phone = !top), "rail_order", shown,
         // Sections not in the bar now (turned off, or not in this playlist) keep their places.
         onSave = { order ->
             graph.settings.update {

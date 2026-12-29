@@ -49,7 +49,6 @@ import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.runtime.Composable
@@ -63,6 +62,7 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -98,7 +98,8 @@ private val RAIL_OF_TAB = mapOf(
 
 /**
  * The tabs the menu shows, in the viewer's order. [current]: the tab of the page on view, which stays even when hidden.
- * [top]: the header's bar, which has Search and Settings as buttons of its own.
+ * Search and Settings are buttons at the top of the pages, not tabs; so is the assistant on phones ([top]: the header's bar
+ * of TVs and tablets, which keeps it).
  */
 @Composable
 internal fun menuTabs(settings: app.dayiplayer.data.AppSettings, top: Boolean, current: PhoneTab?): List<PhoneTab> {
@@ -112,11 +113,12 @@ internal fun menuTabs(settings: app.dayiplayer.data.AppSettings, top: Boolean, c
     val kids by graph.profiles.kidsOn.collectAsState(initial = false)
     val menu = MenuShown(settings, hasGuide, library, kids)
     val together = settings.libraryTogether
-    val shown = PhoneTab.entries.filter { !(top && (it == PhoneTab.SEARCH || it == PhoneTab.SETTINGS)) }.filter {
+    val buttons = setOfNotNull(PhoneTab.SEARCH, PhoneTab.SETTINGS, PhoneTab.ASSISTANT.takeUnless { top })
+    val shown = PhoneTab.entries.filter { it !in buttons }.filter {
         // Settings → Menus and groups: sections the viewer hides; the one on screen keeps its tab until it is left.
         it == current || when (it) {
             PhoneTab.LIVE -> true
-            PhoneTab.SEARCH, PhoneTab.SETTINGS -> true
+            PhoneTab.SEARCH, PhoneTab.SETTINGS -> false
             PhoneTab.HOME -> menu.home
             // The guide opens below the video, which keeps playing; Settings → Language and start-up → Show the TV guide off: no tab (discussion #42).
             PhoneTab.GUIDE -> settings.guideScreen
@@ -130,7 +132,7 @@ internal fun menuTabs(settings: app.dayiplayer.data.AppSettings, top: Boolean, c
         }
     }
     val order = app.dayiplayer.ui.guide.railOrder(settings.railOrder, top)
-    return shown.sortedBy { if (it == PhoneTab.SETTINGS) Int.MAX_VALUE else order.indexOf(RAIL_OF_TAB[it]) }
+    return shown.sortedBy { order.indexOf(RAIL_OF_TAB[it]) }
 }
 
 /** A tab's name; with Movies & Series in one entry ([together]), that one's. */
@@ -167,17 +169,15 @@ object PhoneHomeView {
 }
 
 /**
- * The menu at the bottom of the screens of phones and tablets ([BottomMenu]): every section the TV's side menu has
- * ([MenuShown]), with the guide and Settings; it scrolls sideways when they don't fit. [upright]: the Live screen has its
- * list under the video.
+ * The menu at the bottom of the screens of phones ([BottomMenu]): a floating rounded bar with the sections ([MenuShown]) and
+ * the guide; it scrolls sideways when they don't fit. [upright]: the Live screen has its list under the video.
  *
- * The TV has it on the home page only (its other menu is at the side): without Search and Settings, which the page's top
- * has, and a section opened from it goes back to the home page. [item] is added to each entry by its tag, [onOpen] told
- * which one was pressed.
+ * TVs and tablets have it in their header instead, and a section opened from it goes back to the home page. [item] is added
+ * to each entry by its tag, [onOpen] told which one was pressed.
  */
 @Composable
 internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String) -> Modifier = { Modifier }, onOpen: (String) -> Unit = {},
-    /** TVs and tablets: a rounded bar in the header instead (Search and Settings are its buttons), Home first; icons, and the name of one of them. */
+    /** TVs and tablets: a rounded bar in the header instead, Home first; icons, and the name of one of them. */
     top: Boolean = false,
 ) {
     val nav = LocalNavigator.current
@@ -186,7 +186,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     val onHome = upright && nav.current == Screen.Player
     // Without a playlist ("set up later") there is no Live screen to go back to.
     fun toRoot() = nav.replaceAll(if (nav.entries.first() == Screen.NoPlaylist) Screen.NoPlaylist else Screen.Player)
-    fun open(screen: Screen) { if (nav.current != screen) { toRoot(); nav.push(screen) } }
+    fun open(screen: Screen) = openSection(nav, screen)
     val graph = app.dayiplayer.ui.LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
     val together = settings.libraryTogether
@@ -197,16 +197,19 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     val update = if (top) null else app.dayiplayer.ui.components.newVersion()
     val before = if (update != null) 1 else 0
     fun labelOf(tab: PhoneTab) = tabLabel(tab, together)
-    // Equal shares when they fit; otherwise at least 72 dp each and the bar scrolls, the selected tab brought into view.
+    // Equal shares when they fit; otherwise at least 60 dp each and the bar scrolls, the selected tab brought into view.
     androidx.compose.foundation.layout.BoxWithConstraints(
-        Modifier.fillMaxWidth().then(if (top) Modifier.testTag("home_top_menu") else Modifier.background(Tokens.Surface).testTag("phone_bottom_bar")),
+        Modifier.fillMaxWidth().then(
+            if (top) Modifier.testTag("home_top_menu")
+            else Modifier.padding(8.dp).clip(Tokens.PillShape).background(Tokens.Surface).border(1.dp, Tokens.Raised, Tokens.PillShape).testTag("phone_bottom_bar"),
+        ),
         contentAlignment = Alignment.Center,
     ) {
         // In the header the pill keeps room at its ends for a name wider than its icon.
         val inset = if (top) 28.dp else 8.dp
         val share = (maxWidth - inset * 2) / (tabs.size + before)
         val density = androidx.compose.ui.platform.LocalDensity.current
-        val itemWidth = if (!top) maxOf(72.dp, share) else share.coerceIn(40.dp, 48.dp)
+        val itemWidth = if (!top) maxOf(60.dp, share) else share.coerceIn(40.dp, 48.dp)
         // The header shows one name: of the entry the remote is on, else of the page on view. Its line is always
         // there, so the bar is as tall and each icon in the same place on every page.
         var focusedTag by remember { mutableStateOf<String?>(null) }
@@ -245,8 +248,6 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
                                 if (!upright && nav.current == Screen.Player) nav.push(Screen.Guide)
                             }
                         }
-                        // Tabs like the others (upstream 0.9.2: the bar stays on Search and Settings): lit there, and Back goes to Live.
-                        PhoneTab.SEARCH -> Item(tab, Icons.Rounded.Search, labelOf(tab), "tab_search") { open(Screen.Search) }
                         PhoneTab.SPORTS -> Item(tab, Icons.Rounded.SportsSoccer, labelOf(tab), "tab_sports") { open(Screen.Sports) }
                         PhoneTab.RADAR -> Item(tab, Icons.Rounded.Radar, labelOf(tab), "tab_radar") { open(Screen.Radar) }
                         PhoneTab.RADIO -> Item(tab, Icons.Rounded.Radio, labelOf(tab), "tab_radio") { open(Screen.Radio) }
@@ -260,9 +261,8 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
                         }
                         PhoneTab.RECORDINGS -> Item(tab, Icons.Rounded.FiberManualRecord, labelOf(tab), "tab_recordings") { open(Screen.Recordings) }
                         PhoneTab.ASSISTANT -> Item(tab, Icons.Rounded.AutoAwesome, labelOf(tab), "tab_assistant") { open(Screen.Assistant) }
-                        PhoneTab.SETTINGS -> Item(tab, Icons.Rounded.Settings, labelOf(tab), "tab_settings") {
-                            if (nav.current != Screen.Settings) open(Screen.Settings) else app.dayiplayer.ui.settings.SettingsPlace.close()
-                        }
+                        // Buttons at the top of the pages, never tabs ([menuTabs]).
+                        PhoneTab.SEARCH, PhoneTab.SETTINGS -> Unit
                     }
                 }
             }
@@ -270,7 +270,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     }
 }
 
-// Each entry has the same width (equal shares when they fit, 72 dp minimum otherwise); a long label ends in "…".
+// Each entry has the same width (equal shares when they fit, 60 dp minimum otherwise); a long label ends in "…".
 @Composable
 private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, tag: String, modifier: Modifier, onClick: () -> Unit) {
     FocusSurface(onClick = onClick, modifier = modifier.width(width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {

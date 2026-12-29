@@ -89,9 +89,13 @@ class BottomMenuTest {
 
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
 
+    private val topButtons = listOf("tab_search", "tab_settings", "tab_assistant")
+
     private fun tab(tag: String) {
         rule.waitUntil(15_000) { exists(tag) }
-        rule.onNodeWithTag(tag).performScrollTo().performClick()
+        // A phone has Search, Settings and the assistant as buttons at the top, which nothing scrolls to.
+        val button = forcedFormFactor == FormFactor.PHONE && tag in topButtons
+        rule.onNodeWithTag(tag).apply { if (!button) performScrollTo() }.performClick()
         rule.waitForIdle()
         assertTrue("menu after $tag", exists(menuTag()))
     }
@@ -282,6 +286,53 @@ class BottomMenuTest {
             assertTrue("no tab for $rail", exists(tab))
         }
         tab("tab_assistant")
+    }
+
+    @Test
+    fun aPhoneHasTheAccountButtonOnEveryPage() {
+        show(FormFactor.PHONE) { it.copy(startFullscreen = false) }
+        for (name in listOf("live", "guide", "library", "series", "search", "settings", "home", "sports")) {
+            tab("tab_$name")
+            rule.waitUntil(15_000) { exists("home_account") }
+            // Only one: the home page has it in its own header.
+            assertTrue(rule.onAllNodesWithTag("home_account").fetchSemanticsNodes().size == 1)
+            assertTrue(exists("phone_top_row") == (name != "home"))
+            shot("account-$name")
+        }
+        rule.onNodeWithTag("home_account").performClick()
+        rule.waitUntil(10_000) { exists("home_account_dialog") }
+    }
+
+    @Test
+    fun aPhonesSearchSettingsAndAssistantAreAtTheTopNotInTheBar() {
+        show(FormFactor.PHONE) { it.copy(startFullscreen = false, aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
+        rule.waitUntil(15_000) { topButtons.all(::exists) && exists("home_account") }
+        val bar = rule.onNodeWithTag("phone_bottom_bar").fetchSemanticsNode().boundsInRoot
+        for (name in topButtons) assertTrue(name, rule.onNodeWithTag(name).fetchSemanticsNode().boundsInRoot.bottom < bar.top)
+        // The bar floats: clear of the screen's edges.
+        assertTrue(bar.left > 0f)
+    }
+
+    /** On a narrow phone the row's buttons are smaller and all still fit. */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port-xhdpi")
+    fun aNarrowPhonesTopRowFits() {
+        show(FormFactor.PHONE) { it.copy(startFullscreen = false, aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
+        rule.waitUntil(15_000) { topButtons.all(::exists) && exists("home_account") }
+        val width = rule.onNodeWithTag("phone_top_row").fetchSemanticsNode().boundsInRoot.right
+        for (name in topButtons + "home_account") assertTrue(name, rule.onNodeWithTag(name).fetchSemanticsNode().boundsInRoot.right <= width)
+        shot("account-narrow")
+    }
+
+    @Test
+    fun thePhonesOrderScreenIsNotNamedAfterATopBar() {
+        app.dayiplayer.ui.settings.SettingsPlace.close()
+        show(FormFactor.PHONE)
+        tab("tab_settings")
+        rule.onNodeWithTag("section_menus").performScrollTo().performClick()
+        rule.waitUntil(10_000) { exists("setting_order_rail") }
+        rule.onNodeWithTag("setting_order_rail").performScrollTo().assert(hasText(I18n.t("Menu order")))
+        shot("account-menu-order")
     }
 
     @Test

@@ -13,6 +13,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Trakt support is removed.** It allowed only one device at a time, which was confusing. Simkl stays and works as before; a Trakt sign-in kept on the device is deleted.
 - **Back from live TV goes straight to the home page.** Back on the guide's group list now opens the home page with the home button selected on the top bar, without stopping on the guide's button first. If the home page is turned off, it goes to the top bar as before.
 - **The radio uses less battery on phones and tablets.** With a station on, the screen now turns off as usual and the sound goes on, also with "Keep playing in the background" off. The radio's background video now starts off; you can turn it on under Radio in Settings.
+- **A new top row on phones.** Every page now has Search, Settings, your account and the assistant at the top, with the weather and the date. The bottom bar is now a rounded bar that holds only the sections. In Settings, its order is now called "Menu order" on phones.
 - **Opening Sports, Radar or Search no longer starts a channel by itself.** A channel that is already playing still shows there. TV, phones and tablets.
 - **A bigger picture in Sports on tablets.** Held sideways, the picture grows with the screen.
 

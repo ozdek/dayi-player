@@ -54,7 +54,6 @@ import app.dayiplayer.data.LiveHome
 import app.dayiplayer.data.OnNow
 import app.dayiplayer.data.ProgrammeHit
 import app.dayiplayer.data.Reminders
-import app.dayiplayer.data.WeatherPlace
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.SeriesEntity
@@ -150,8 +149,6 @@ fun HomeScreen() {
     val copies = rememberCopyKeys(settings)
     val now = rememberNow()
     var accounts by rememberSaveable { mutableStateOf(false) }
-    val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
-    val weather = weatherNow(place)
     var upcoming by remember { mutableStateOf<ProgrammeHit?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(toast) { if (toast != null) { delay(2_500); toast = null } }
@@ -277,11 +274,7 @@ fun HomeScreen() {
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         if (phone) Box(Modifier.onSizeChanged { headerHeight = it.height }) {
-                            HomeHeader(
-                                phone, weather, place?.name, accounts = !kids || settings.profiles,
-                                onSettings = { nav.push(Screen.Settings) }, onSearch = { nav.push(Screen.Search) }, onAccounts = { accounts = true },
-                                button = { held(it).testTag(it) },
-                            )
+                            app.dayiplayer.ui.phone.PhoneTopRow({ accounts = true }, Modifier.testTag("home_header"), button = { held(it).testTag(it) })
                         }
                         if (banner.isNotEmpty()) HomeHero(
                             banner, phone, play = held("hero_play"), info = held("hero_info"), room = room,

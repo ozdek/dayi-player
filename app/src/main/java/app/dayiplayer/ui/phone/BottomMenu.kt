@@ -1,23 +1,60 @@
 package app.dayiplayer.ui.phone
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import app.dayiplayer.data.WeatherPlace
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
+import app.dayiplayer.ui.MenuShown
+import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
+import app.dayiplayer.ui.components.Text
+import app.dayiplayer.ui.components.rememberNow
+import app.dayiplayer.ui.home.HomeAccount
+import app.dayiplayer.ui.home.RoundButton
+import app.dayiplayer.ui.home.WeatherLine
+import app.dayiplayer.ui.home.weatherNow
 import app.dayiplayer.ui.library.LibraryTab
+import app.dayiplayer.ui.t
+import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.pageBackground
 
 /** The radio's own full screen (its visualizer) takes the menu's room too. */
 internal var radioFullScreen by mutableStateOf(false)
@@ -32,13 +69,74 @@ internal var radioFullScreen by mutableStateOf(false)
 fun BottomMenu(upright: Boolean, video: Boolean, screen: @Composable BoxScope.() -> Unit) {
     val nav = LocalNavigator.current
     if (LocalFormFactor.current != FormFactor.PHONE) return app.dayiplayer.ui.TopBarFrame(upright, video, screen)
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth(), content = screen)
-        if (!video && !(radioFullScreen && nav.current == Screen.Radio) && hasMenu(nav.current, nav.entries.first()) && !WindowInsets.isImeVisible) {
-            // A page without a tab of its own (recordings, a person…) keeps the tab it was opened from.
-            PhoneBottomBar(nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE, upright)
+    val graph = LocalGraph.current
+    val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
+    var accounts by rememberSaveable { mutableStateOf(false) }
+    val menu = !video && !(radioFullScreen && nav.current == Screen.Radio) && hasMenu(nav.current, nav.entries.first()) && !WindowInsets.isImeVisible
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            // The home page has the row in its own header.
+            if (menu && nav.current != Screen.Home) PhoneTopRow({ accounts = true }, Modifier.pageBackground()
+                // With the status bar hidden the Live screen reaches the top: the row still keeps clear of a camera cut-out.
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+                .padding(horizontal = 12.dp, vertical = 6.dp).testTag("phone_top_row"))
+            Box(Modifier.weight(1f).fillMaxWidth(), content = screen)
+            if (menu) {
+                // A page without a tab of its own (recordings, a person…) keeps the tab it was opened from.
+                PhoneBottomBar(nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE, upright)
+            }
+        }
+        if (accounts) {
+            HomeAccount(settings, onClose = { accounts = false }) { add ->
+                accounts = false
+                app.dayiplayer.ui.settings.settingsOpenPlaylists(add)
+                if (nav.current != Screen.Settings) nav.push(Screen.Settings)
+            }
         }
     }
+}
+
+/**
+ * The top of every page on phones: the logo, then Search, Settings, the accounts and the assistant, then the weather and the date.
+ * The home page puts it in its own scrolling header, the other pages have it fixed over them ([BottomMenu]). The button of
+ * the page on view is lit; [button] gives each one its tag and focus.
+ */
+@Composable
+internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, button: (String) -> Modifier = { Modifier.testTag(it) }) {
+    val nav = LocalNavigator.current
+    val graph = LocalGraph.current
+    val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
+    val kids by graph.profiles.kidsOn.collectAsState(initial = false)
+    val on = tabOf(nav.current)
+    val assistant = on == PhoneTab.ASSISTANT || MenuShown(settings, hasGuide = false, library = false, kids = kids).assistant
+    val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
+    val weather = weatherNow(place)
+    val date = app.dayiplayer.ui.formatDate("EEEdMMMM", rememberNow(15_000))
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        // A narrow phone: smaller buttons, so the weather and date keep their room.
+        val narrow = maxWidth < 360.dp
+        val size = if (narrow) 38.dp else 44.dp
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (narrow) 4.dp else 8.dp)) {
+            Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(if (narrow) 32.dp else 40.dp))
+            RoundButton(Icons.Rounded.Search, t("Search"), button("tab_search"), { openSection(nav, Screen.Search) }, on == PhoneTab.SEARCH, size)
+            RoundButton(Icons.Rounded.Settings, t("Settings"), button("tab_settings"), {
+                if (nav.current != Screen.Settings) openSection(nav, Screen.Settings) else app.dayiplayer.ui.settings.SettingsPlace.close()
+            }, on == PhoneTab.SETTINGS, size)
+            if (!kids || settings.profiles) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts, size = size)
+            if (assistant) RoundButton(Icons.Rounded.AutoAwesome, t("Ask Dayı Player"), button("tab_assistant"), { openSection(nav, Screen.Assistant) }, on == PhoneTab.ASSISTANT, size)
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                weather?.let { WeatherLine(it, place?.name) }
+                Text(date, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+            }
+        }
+    }
+}
+
+/** Opens a section of the menu over the Live screen (without a playlist: over the page that says so). */
+internal fun openSection(nav: Navigator, screen: Screen) {
+    if (nav.current == screen) return
+    nav.replaceAll(if (nav.entries.first() == Screen.NoPlaylist) Screen.NoPlaylist else Screen.Player)
+    nav.push(screen)
 }
 
 /** Not while the app is being set up ([first]: the screen at the bottom of the stack) or a playlist is loading. */
