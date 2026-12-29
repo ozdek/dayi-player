@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **The app takes less space.** Programme descriptions in the guide are now kept only for yesterday, today and tomorrow. Other days still show the titles, and their descriptions arrive with a later guide update. With a big guide this frees a good part of the app's storage after the next guide update.
+- **Deleting a playlist sent from your phone also deletes its file.** Files left behind by playlists deleted earlier are cleared away when the app starts.
+
 ## 0.9.86.4 — 2026-12-29
 
 Everything since 0.9.86.3.

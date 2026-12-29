@@ -13,6 +13,7 @@ import app.dayiplayer.data.db.EpgSourceEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.data.db.DayiPlayerDatabase
+import java.util.Calendar
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -115,6 +116,8 @@ class EpgSyncer(
         val idOnly = idOnlyMatch()
         relinked.forEach { EpgLinker(db, clock, loose, idOnly).relink(it) }
         db.epg().deleteEndedBefore(clock() - pastMs, clock() - archiveMs)
+        // Also what an earlier refresh wrote: days gone by since, aired programmes carried over, links that failed now.
+        descriptionDays(clock()).let { db.epg().clearDescriptionsOutside(it.first, it.last) }
         // Discussion #50: a refresh writes the whole guide again; the database's write-ahead log stays that big unless cut back.
         runCatching { db.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").close() }
         return EpgSyncResult(total, ok, failed)
@@ -253,6 +256,7 @@ class EpgSyncer(
         private fun canon(id: String) = spelling.getOrPut(id.lowercase()) { id }
         private val buffer = ArrayList<ProgrammeEntity>(BATCH)
         private val offsetMs = source.timeOffsetMin * 60_000L
+        private val described = descriptionDays(clock())
         var count = 0
             private set
 
@@ -270,14 +274,16 @@ class EpgSyncer(
             filling += id
             val ref = "${source.id}:$id"
             val shift = offsetMs + (channelOffsets[ref] ?: 0) * 60_000L
+            val start = p.startMs + shift
+            val stop = p.stopMs + shift
             buffer += ProgrammeEntity(
                 sourceId = source.id,
                 epgRef = ref,
-                startMs = p.startMs + shift,
-                stopMs = p.stopMs + shift,
+                startMs = start,
+                stopMs = stop,
                 title = p.title,
                 subtitle = p.subtitle,
-                description = p.description.takeIf { keepDescriptions },
+                description = p.description.takeIf { keepDescriptions && stop > described.first && start < described.last },
                 category = p.category,
                 iconUrl = p.iconUrl,
                 episode = p.episode,
@@ -300,6 +306,21 @@ class EpgSyncer(
             onProgress(count)
             Thread.sleep(BATCH_PAUSE_MS) // the collector catches up between batches (#130): ~12 s over 580,000 programmes
         }
+    }
+
+    /**
+     * Descriptions are most of a big guide's size: they are kept for yesterday, today and tomorrow (the device's days),
+     * from [LongRange.first] up to [LongRange.last]. Other days keep their titles.
+     */
+    private fun descriptionDays(nowMs: Long): LongRange {
+        val day = Calendar.getInstance().apply {
+            timeInMillis = nowMs
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }
+        day.add(Calendar.DAY_OF_MONTH, -1)
+        val from = day.timeInMillis
+        day.add(Calendar.DAY_OF_MONTH, 3)
+        return from..day.timeInMillis
     }
 
     /** O(1) "does any playlist channel correspond to this guide channel?" checks. */

@@ -19,6 +19,7 @@ import app.dayiplayer.data.sync.EpgSyncer
 import app.dayiplayer.data.sync.PlaylistSyncer
 import app.dayiplayer.data.sync.SyncScheduler
 import app.dayiplayer.data.sync.getOrThrow
+import java.io.File
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +57,8 @@ class PlaylistRepository(
     private val deleteWaitMs: Long = 3_000,
     /** After a playlist's channels got new keys (M3U → Xtream): lets the settings that name channels by key follow. */
     private val onRekeyed: suspend (playlistId: Long, keys: Map<String, String>) -> Unit = { _, _ -> },
+    /** Where the app keeps its own copies of playlist files (sent from a phone); they go with their playlist. */
+    private val ownFiles: File? = null,
 ) {
     /**
      * Playlists being deleted leave the list at once: a 174,000-channel playlist took long enough to delete that Delete
@@ -283,7 +286,9 @@ class PlaylistRepository(
 
     private suspend fun edit(id: Long, change: (PlaylistEntity) -> PlaylistEntity) {
         val p = db.playlists().get(id) ?: return
-        db.playlists().update(change(p).copy(lastError = null))
+        val changed = change(p)
+        db.playlists().update(changed.copy(lastError = null))
+        if (changed.url != p.url) removeOwnFile(p.url)
     }
 
     /** Playlist first, then its guide. Guide failures are recorded per source and never fail the playlist. */
@@ -494,6 +499,7 @@ class PlaylistRepository(
     }
 
     private suspend fun deleteRows(playlistId: Long) {
+        val url = db.playlists().get(playlistId)?.url
         db.withTransaction {
             db.epg().autoSource(playlistId)?.let { src ->
                 db.epg().deleteProgrammes(src.id)
@@ -518,7 +524,29 @@ class PlaylistRepository(
             db.history().clear(playlistId)
             db.playlists().delete(playlistId)
         }
+        removeOwnFile(url)
     }
+
+    /** Deletes the app's copy of a playlist file once no playlist reads it. A file of the viewer's own is never touched. */
+    private suspend fun removeOwnFile(url: String?) {
+        val file = File(url?.removePrefix("file://") ?: return)
+        if (file.parentFile?.name != ownFiles?.name || file.name in usedFileNames()) return
+        ownFiles?.let { File(it, file.name).delete() }
+    }
+
+    /**
+     * Copies left by playlists deleted in earlier versions. Not while there is no playlist at all (a database that had to
+     * start over must not take the files with it), and not one just written, whose playlist is about to be added.
+     */
+    suspend fun removeLeftoverFiles(olderThanMs: Long = 3_600_000L) {
+        val files = ownFiles?.listFiles()?.takeIf { it.isNotEmpty() } ?: return
+        if (db.playlists().all().isEmpty()) return
+        val used = usedFileNames()
+        val before = System.currentTimeMillis() - olderThanMs
+        files.filter { it.name !in used && it.lastModified() <= before }.forEach { it.delete() }
+    }
+
+    private suspend fun usedFileNames(): Set<String> = db.playlists().all().mapNotNullTo(HashSet()) { p -> p.url?.let { File(it).name } }
 
     /** The panel's account details (expiry, connections); Xtream playlists and M3U links that are a panel's get.php. */
     suspend fun xtreamAccount(playlistId: Long): XtreamAccount? = withContext(Dispatchers.IO) {

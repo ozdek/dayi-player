@@ -455,6 +455,43 @@ class EpgSyncerTest {
         assertEquals(listOf("Now"), h.db.epg().programmesFor(listOf(ref()), 0, Long.MAX_VALUE).map { it.title })
     }
 
+    /** A big guide's size is mostly descriptions: only yesterday, today and tomorrow keep theirs, also after the days move on. */
+    @Test
+    fun descriptionsAreKeptForYesterdayTodayAndTomorrow() = runBlocking {
+        val day = 86_400_000L
+        val noon = java.util.Calendar.getInstance().apply {
+            timeInMillis = h.now
+            set(java.util.Calendar.HOUR_OF_DAY, 12); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        fun xmltvTime(ms: Long) = java.text.SimpleDateFormat("yyyyMMddHHmmss Z", java.util.Locale.US)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date(ms))
+        val xml = buildString {
+            append("""<tv><channel id="news.one"><display-name>News One</display-name></channel>""")
+            for (d in -2..3) {
+                val start = noon + d * day
+                append("""<programme start="${xmltvTime(start)}" stop="${xmltvTime(start + 3_600_000L)}" channel="news.one"><title>$d</title><desc>About $d</desc></programme>""")
+            }
+            append("</tv>")
+        }
+        h.routes["/epg.xml.gz"] = { gzipOctet(xml) }
+        val id = setUpPlaylist()
+        var now = noon
+        fun syncer() = EpgSyncer(h.db, h.http, newPullParser = { android.util.Xml.newPullParser() }, clock = { now }, pastDays = { 7 })
+        suspend fun described(): List<String> {
+            val ref = h.db.channels().allInPlaylist(id).first { it.name == "News One HD" }.epgRef!!
+            return h.db.epg().programmesFor(listOf(ref), 0, Long.MAX_VALUE).filter { it.description != null }.map { it.title }
+        }
+
+        syncer().syncForPlaylist(id)
+        assertEquals(listOf("-1", "0", "1"), described())
+
+        // Two days on and the guide link fails: what is stored loses the days that are now old.
+        now += 2 * day
+        h.routes.remove("/epg.xml.gz")
+        syncer().syncForPlaylist(id)
+        assertEquals(listOf("1"), described())
+    }
+
     @Test
     fun withDescriptionsOffOnlyTitlesAreKept() = runBlocking {
         fun xmltvTime(ms: Long) = java.text.SimpleDateFormat("yyyyMMddHHmmss Z", java.util.Locale.US)

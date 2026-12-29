@@ -684,7 +684,7 @@
 "Prefer software audio decoder": "Dot priekšroku programmatūras audio dekoderim",
 "Turn on if a channel plays without sound or the sound stutters.": "Ieslēdziet, ja kanāls skan bez skaņas vai skaņa raustās.",
 "Programme descriptions": "Raidījumu apraksti",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Izslēgts saglabā tikai raidījumu nosaukumus: ceļvedis ielādējas ātrāk un aizņem mazāk vietas. Stājas spēkā nākamajā ceļveža atjauninājumā.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Apraksti tiek glabāti par vakardienu, šodienu un rītdienu; citās dienās redzami tikai nosaukumi. Izslēgts neglabā nevienu, tāpēc ceļvedis aizņem mazāk vietas. Stājas spēkā nākamajā ceļveža atjauninājumā.",
 "%d channels have no guide. OK picks one by hand.": "%d kanāliem nav ceļveža. OK izvēlas ar roku.",
 "%d channels so far": "pagaidām %d kanāli",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Izslēgts saraksts paliek saglabāts: tā kanāli, filmas, seriāli un programma netiek rādīti un atjaunināti, līdz to ieslēdzat.",

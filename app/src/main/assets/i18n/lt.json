@@ -685,7 +685,7 @@
 "Prefer software audio decoder": "Teikti pirmenybę programiniam garso dekoderiui",
 "Turn on if a channel plays without sound or the sound stutters.": "Įjunkite, jei kanalas groja be garso arba garsas trūkinėja.",
 "Programme descriptions": "Laidų aprašymai",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Išjungus saugomi tik laidų pavadinimai: gidas įkeliamas greičiau ir užima mažiau vietos. Įsigalioja per kitą gido atnaujinimą.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Aprašymai saugomi vakarykštei, šiandienos ir rytojaus dienai; kitomis dienomis rodomi tik pavadinimai. Išjungus nesaugomas nė vienas, todėl gidas užima mažiau vietos. Įsigalioja per kitą gido atnaujinimą.",
 "%d channels have no guide. OK picks one by hand.": "%d kanalai neturi gido. OK pasirenka rankiniu būdu.",
 "%d channels so far": "kol kas %d kanalų",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Išjungtas grojaraštis lieka išsaugotas: jo kanalai, filmai, serialai ir programa nerodomi ir neatnaujinami, kol jo neįjungsite.",

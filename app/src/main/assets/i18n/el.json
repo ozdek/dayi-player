@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "Προτίμηση αποκωδικοποιητή ήχου λογισμικού",
 "Turn on if a channel plays without sound or the sound stutters.": "Ενεργοποιήστε το αν ένα κανάλι παίζει χωρίς ήχο ή ο ήχος κολλάει.",
 "Programme descriptions": "Περιγραφές εκπομπών",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Όταν είναι απενεργοποιημένο, κρατά μόνο τους τίτλους εκπομπών: ο οδηγός φορτώνει πιο γρήγορα και πιάνει λιγότερο χώρο. Ισχύει από την επόμενη ενημέρωση του οδηγού.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Οι περιγραφές κρατιούνται για χθες, σήμερα και αύριο· οι άλλες ημέρες δείχνουν μόνο τίτλους. Όταν είναι απενεργοποιημένο δεν κρατά καμία, οπότε ο οδηγός πιάνει λιγότερο χώρο. Ισχύει από την επόμενη ενημέρωση του οδηγού.",
 "%d channels have no guide. OK picks one by hand.": "%d κανάλια δεν έχουν οδηγό. Το OK επιλέγει έναν χειροκίνητα.",
 "%d channels so far": "%d κανάλια μέχρι τώρα",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Μια απενεργοποιημένη λίστα παραμένει αποθηκευμένη: τα κανάλια, οι ταινίες, οι σειρές και ο οδηγός της δεν εμφανίζονται ούτε ενημερώνονται μέχρι να την ενεργοποιήσετε.",
