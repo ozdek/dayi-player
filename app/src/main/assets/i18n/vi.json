@@ -1912,5 +1912,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Chỉ biểu tượng đang chọn hiện tên, các biểu tượng khác giữ nguyên vị trí.",
   "With the remote, Back in the channel list now returns to the video.": "Trên điều khiển, Quay lại trong danh sách kênh nay trở về video.",
   "Series and film pages now open at once after a playlist refresh.": "Trang phim bộ và phim lẻ nay mở ngay sau khi làm mới danh sách phát.",
-  "Match details, dates and day names are now in your language.": "Chi tiết trận đấu, ngày tháng và thứ nay hiển thị bằng ngôn ngữ của bạn."
+  "Match details, dates and day names are now in your language.": "Chi tiết trận đấu, ngày tháng và thứ nay hiển thị bằng ngôn ngữ của bạn.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Chữ trên các nút của biểu ngữ không còn bị cắt ở phía dưới."
 }

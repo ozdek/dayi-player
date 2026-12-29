@@ -1914,5 +1914,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Seule l’icône sélectionnée affiche son nom, et les autres ne bougent pas.",
   "With the remote, Back in the channel list now returns to the video.": "Avec la télécommande, Retour dans la liste des chaînes revient désormais à la vidéo.",
   "Series and film pages now open at once after a playlist refresh.": "Les pages des séries et des films s’ouvrent désormais aussitôt après une actualisation de la playlist.",
-  "Match details, dates and day names are now in your language.": "Les détails des matchs, les dates et les jours sont désormais dans votre langue."
+  "Match details, dates and day names are now in your language.": "Les détails des matchs, les dates et les jours sont désormais dans votre langue.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Le texte des boutons de la bannière n’est plus coupé en bas."
 }

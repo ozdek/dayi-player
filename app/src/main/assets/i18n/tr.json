@@ -1999,5 +1999,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Yalnızca üzerinde olduğunuz simgenin adı görünür, diğer simgeler yerinden oynamaz.",
   "With the remote, Back in the channel list now returns to the video.": "Kumandayla kanal listesinde Geri artık videoya döner.",
   "Series and film pages now open at once after a playlist refresh.": "Liste yenilendikten sonra dizi ve film sayfaları artık hemen açılır.",
-  "Match details, dates and day names are now in your language.": "Maç ayrıntıları, tarihler ve gün adları artık sizin dilinizde."
+  "Match details, dates and day names are now in your language.": "Maç ayrıntıları, tarihler ve gün adları artık sizin dilinizde.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Büyük afişteki düğmelerin yazıları artık alttan kesilmiyor."
 }

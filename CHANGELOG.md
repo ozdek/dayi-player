@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.86.3 — 2026-12-29
+
+Everything since 0.9.86.2.
+
 ### Fixed
 - **Films and series banner buttons.** The words in "Watch now" and "More info" are no longer cut off at the bottom on TV screens with little room above the posters.
 

@@ -1912,5 +1912,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "सिर्फ़ चुने हुए आइकन का नाम दिखता है और बाकी आइकन अपनी जगह रहते हैं।",
   "With the remote, Back in the channel list now returns to the video.": "रिमोट से चैनल सूची में बैक दबाने पर अब वीडियो पर लौटते हैं।",
   "Series and film pages now open at once after a playlist refresh.": "प्लेलिस्ट रीफ़्रेश के बाद सीरीज़ और फ़िल्म के पेज अब तुरंत खुलते हैं।",
-  "Match details, dates and day names are now in your language.": "मैच का विवरण, तारीखें और दिनों के नाम अब आपकी भाषा में हैं।"
+  "Match details, dates and day names are now in your language.": "मैच का विवरण, तारीखें और दिनों के नाम अब आपकी भाषा में हैं।",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "बैनर के बटनों के शब्द अब नीचे से कटे हुए नहीं दिखते।"
 }

@@ -1912,5 +1912,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Назву показує лише вибраний значок, решта лишається на місці.",
   "With the remote, Back in the channel list now returns to the video.": "З пульта «Назад» у списку каналів тепер повертає до відео.",
   "Series and film pages now open at once after a playlist refresh.": "Сторінки серіалів і фільмів тепер відкриваються одразу після оновлення плейлиста.",
-  "Match details, dates and day names are now in your language.": "Подробиці матчів, дати й дні тижня тепер вашою мовою."
+  "Match details, dates and day names are now in your language.": "Подробиці матчів, дати й дні тижня тепер вашою мовою.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Написи на кнопках банера більше не обрізаються знизу."
 }

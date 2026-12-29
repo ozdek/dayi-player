@@ -1912,5 +1912,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Názov zobrazuje len vybraná ikona a ostatné ostávajú na mieste.",
   "With the remote, Back in the channel list now returns to the video.": "Na ovládači sa tlačidlom Späť zo zoznamu kanálov teraz vrátite k videu.",
   "Series and film pages now open at once after a playlist refresh.": "Stránky seriálov a filmov sa po obnovení playlistu teraz otvárajú hneď.",
-  "Match details, dates and day names are now in your language.": "Podrobnosti zápasov, dátumy a názvy dní sú teraz vo vašom jazyku."
+  "Match details, dates and day names are now in your language.": "Podrobnosti zápasov, dátumy a názvy dní sú teraz vo vašom jazyku.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Popisy tlačidiel v banneri už nie sú dole orezané."
 }

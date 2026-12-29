@@ -1916,5 +1916,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "只有当前所在的图标显示名称，其他图标保持原位。",
   "With the remote, Back in the channel list now returns to the video.": "使用遥控器时，在频道列表按返回现在会回到视频。",
   "Series and film pages now open at once after a playlist refresh.": "刷新播放列表后，剧集和电影页面现在可立即打开。",
-  "Match details, dates and day names are now in your language.": "比赛详情、日期和星期现在以您的语言显示。"
+  "Match details, dates and day names are now in your language.": "比赛详情、日期和星期现在以您的语言显示。",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "横幅按钮上的文字底部不再被截断。"
 }
