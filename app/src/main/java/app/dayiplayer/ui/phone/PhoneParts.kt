@@ -201,7 +201,9 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxWidth().then(
             if (top) Modifier.testTag("home_top_menu")
-            else Modifier.padding(8.dp).clip(Tokens.PillShape).background(Tokens.Surface).border(1.dp, Tokens.Raised, Tokens.PillShape).testTag("phone_bottom_bar"),
+            // See-through, like the round buttons at the top of the home page.
+            else Modifier.padding(8.dp).clip(Tokens.PillShape).background(Tokens.Cell)
+                .border(1.dp, app.dayiplayer.ui.theme.ThemeState.palette.edge ?: Tokens.Raised, Tokens.PillShape).testTag("phone_bottom_bar"),
         ),
         contentAlignment = Alignment.Center,
     ) {

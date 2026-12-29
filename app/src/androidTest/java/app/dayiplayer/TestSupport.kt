@@ -1,5 +1,6 @@
 package app.dayiplayer
 
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsFocused
 import android.view.KeyEvent
@@ -115,6 +116,15 @@ fun androidx.compose.ui.test.junit4.ComposeTestRule.sendFromPhone(vararg fields:
     check(page.contains("name=\"code\"")) { "the phone page" }
     val body = okhttp3.FormBody.Builder().add("code", code).apply { fields.forEach { (k, v) -> add(k, v) } }.build()
     return http.newCall(okhttp3.Request.Builder().url("$address/send").header(app.dayiplayer.data.PhoneLink.GUARD_HEADER, "1").post(body).build()).execute().use { it.code }
+}
+
+/** Phones: Search, Settings and the assistant are at the top of the home page only, so it is opened first when needed. */
+fun androidx.compose.ui.test.junit4.ComposeTestRule.tapPhoneTopButton(tag: String) {
+    if (!onAllNodesWithTagExists(tag)) {
+        onNodeWithTag("tab_home").performClick()
+        waitUntil(5_000) { onAllNodesWithTagExists(tag) }
+    }
+    onNodeWithTag(tag).performClick()
 }
 
 /** In Settings: opens the page whose card has [tag], from the first screen or from any other page. */

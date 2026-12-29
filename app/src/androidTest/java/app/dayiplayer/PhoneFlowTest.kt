@@ -177,7 +177,7 @@ class PhoneFlowTest {
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_home") }
 
         // Settings and search open from the bottom bar.
-        rule.onNodeWithTag("tab_settings").performClick()
+        rule.tapPhoneTopButton("tab_settings")
         rule.waitForIdle()
         shot("06-settings")
         // A page opens full width; Back returns to the categories, then to Live.
@@ -187,7 +187,7 @@ class PhoneFlowTest {
         Remote.back()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_playlists") }
         Remote.back()
-        rule.onNodeWithTag("tab_search").performClick()
+        rule.tapPhoneTopButton("tab_search")
         rule.waitForIdle()
         shot("07-search")
         Remote.back() // the first Back closes the keyboard (Search opens with it), the second leaves Search

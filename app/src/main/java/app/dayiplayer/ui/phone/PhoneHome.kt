@@ -61,6 +61,8 @@ import app.dayiplayer.ui.components.NameText
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.ui.LocalGraph
+import app.dayiplayer.ui.LocalFormFactor
+import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.ProgressLine
 import app.dayiplayer.ui.components.Spinner
@@ -124,6 +126,9 @@ fun PhoneHome() {
     fun fullscreen() { (context as? Activity)?.let { Rotation.fullscreen(it, on = true) } }
 
     Column(Modifier.fillMaxSize().testTag("phone_home")) {
+        // A tablet held upright has this screen too, under its top bar.
+        if (LocalFormFactor.current == FormFactor.PHONE) PhoneLiveTitle()
+
         // ---- Video ----
         var controls by remember { mutableStateOf(false) }
         // Each touch restarts the 3.5 s.

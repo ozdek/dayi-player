@@ -152,8 +152,8 @@ class ThemesFlowTest {
         assumeTrue(InstrumentationRegistry.getArguments().getString("phone") == "true") // needs an upright screen
         forcedFormFactor = FormFactor.PHONE
         scenario = ActivityScenario.launch(MainActivity::class.java)
-        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("tab_settings") }
-        rule.onNodeWithTag("tab_settings").performClick()
+        rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("tab_home") }
+        rule.tapPhoneTopButton("tab_settings")
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("settings_screen") }
         rule.openSettingsPage("section_theme")
         rule.waitUntil(30_000) { rule.onAllNodesWithTagExists("setting_theme") }

@@ -35,8 +35,8 @@ class UpmixPlaybackTest {
             }
             ActivityScenario.launch(MainActivity::class.java).use {
                 if (phone) {
-                    rule.waitUntil(20_000) { rule.onAllNodesWithTagExists("tab_settings") }
-                    rule.onNodeWithTag("tab_settings").performClick()
+                    rule.waitUntil(20_000) { rule.onAllNodesWithTagExists("tab_home") }
+                    rule.tapPhoneTopButton("tab_settings")
                     rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("settings_screen") }
                     rule.openSettingsPage("section_audio")
                 } else {
