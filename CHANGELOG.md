@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+- **Films play with less going on behind them.** With a large library, the search for other copies of titles now waits while a film or episode is playing, and carries on when you leave it. TV, phones and tablets.
+
 ## 0.9.86.4 — 2026-12-29
 
 Everything since 0.9.86.3.

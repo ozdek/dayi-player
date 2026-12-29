@@ -11,8 +11,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
+import java.util.Locale
 
 /**
  * Which films and series of the playlists on show are copies of one title: the same name once tags like "4K" or "TR |"
@@ -21,6 +23,12 @@ import kotlinx.coroutines.sync.Mutex
 class LibraryCopies(private val db: DayiPlayerDatabase) {
     private val mutex = Mutex()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /**
+     * On while a film or episode is on screen: a look waits, as reading every name keeps a TV stick's memory and
+     * processor busy for minutes with a large library. The film player sets it.
+     */
+    val filmPlaying = MutableStateFlow(false)
 
     /**
      * Looks again when the playlists on show, their films or their series have changed since last time. A look that
@@ -41,17 +49,30 @@ class LibraryCopies(private val db: DayiPlayerDatabase) {
     private suspend fun look(lists: List<Long>) {
         val stamp = "${lists.sorted().joinToString(",")}|${db.vod().titlesStamp().first()}"
         if (db.vod().cached(KIND, STAMP)?.json == stamp) return
-        val rows = copies(lists, series = false) + copies(lists, series = true)
+        val started = System.nanoTime()
+        var waited = 0L
+        var names = 0
+        suspend fun waitForFilm() {
+            if (!filmPlaying.value) return
+            val from = System.nanoTime()
+            filmPlaying.first { !it }
+            waited += System.nanoTime() - from
+        }
+        val read: suspend (Int) -> Unit = { count -> names += count; waitForFilm() }
+        waitForFilm()
+        val rows = copies(lists, series = false, read) + copies(lists, series = true, read)
         db.withTransaction {
             db.vod().clearCopies()
             rows.chunked(500).forEach { db.vod().addCopies(it) }
             db.vod().cache(MetaCacheEntity(KIND, STAMP, stamp, System.currentTimeMillis()))
         }
+        val seconds = (System.nanoTime() - started - waited) / 1e9
+        EventLog.note("Library", "looked for copies of $names titles in %.1f s".format(Locale.ROOT, seconds) + if (waited > 0) ", after waiting ${waited / 1_000_000_000} s for a film" else "")
     }
 
     private class Title(val playlistId: Long, val id: Long, val year: Int?)
 
-    private fun copies(lists: List<Long>, series: Boolean): List<VodCopyEntity> {
+    private suspend fun copies(lists: List<Long>, series: Boolean, read: suspend (Int) -> Unit): List<VodCopyEntity> {
         val byName = HashMap<String, MutableList<Title>>()
         for (playlist in lists) {
             var after = Long.MIN_VALUE
@@ -61,6 +82,7 @@ class LibraryCopies(private val db: DayiPlayerDatabase) {
                     val (key, year) = TitleCleaner.keyAndYear(t.name)
                     if (key.isNotEmpty()) byName.getOrPut(key) { ArrayList(1) } += Title(playlist, t.id, year)
                 }
+                read(some.size)
                 if (some.size < PAGE) break
                 after = some.last().id
             }
