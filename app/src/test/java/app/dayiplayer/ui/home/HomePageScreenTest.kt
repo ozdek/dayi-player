@@ -209,7 +209,8 @@ class HomePageScreenTest {
         shot("tv-menu-live")
         assertTrue(bounds("top_name").center.x > home.center.x)
         repeat(3) { if (!focused("tab_guide")) press(Key.DirectionRight) }
-        assertEquals(guide, bounds("tab_guide"))
+        // The box widens for the name around the same middle.
+        assertEquals(guide.center, bounds("tab_guide").center)
         shot("tv-menu-guide")
         repeat(8) { press(Key.DirectionRight) }
         shot("tv-menu-end")

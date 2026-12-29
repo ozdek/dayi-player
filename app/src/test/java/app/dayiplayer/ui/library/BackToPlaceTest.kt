@@ -10,7 +10,6 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isFocused
 import androidx.work.Configuration
 import androidx.work.testing.WorkManagerTestInitHelper
@@ -25,7 +24,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.performTextInput
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.LibraryRepository
 import app.dayiplayer.data.db.MetaCacheEntity
@@ -240,15 +238,6 @@ class BackToPlaceTest {
         show(Screen.Home) { watched(it, 12) }
         reach("library_resume_3")
         openBackOn("library_resume_3") { it is Screen.VodPlayer }
-    }
-
-    @Test
-    fun searchResults() {
-        show(Screen.Library)
-        rule.waitUntil(10_000) { exists("library_rows") }
-        rule.onNode(hasSetTextAction()).performTextInput("Film")
-        reach("library_item_200", "library_grid" to 200)
-        openBackOn("library_item_200") { it is Screen.MovieDetails }
     }
 
     @Test

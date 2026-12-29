@@ -49,7 +49,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -60,7 +59,6 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.xtream.XtreamDetails
-import app.dayiplayer.data.SearchText
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.SeriesEntity
@@ -72,7 +70,6 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.RemoteImage
-import app.dayiplayer.ui.components.TvTextField
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
@@ -101,7 +98,6 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     var genre by rememberSaveable { mutableStateOf(onlyGenre) }
     val categories by remember(lists, series) { if (series) graph.db.vod().seriesCategories(lists) else graph.db.vod().movieCategories(lists) }
         .collectAsStateWithLifecycle(emptyList())
-    val genres = libraryGenres(lists, series)
     val sortNames = listOf(t("As listed"), t("Newest"), t("A–Z"), t("Rating"))
     val first = remember { FocusRequester() }
     // The poster opened from here: coming back from its page, the focus returns to it (not to the first chip).
@@ -110,6 +106,9 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     // The groups from the left, as on the Movies and Series pages; OK or a tap shows that group here.
     val touch = LocalFormFactor.current != FormFactor.TV
     var drawer by remember { mutableStateOf(false) }
+    var genreDrawer by remember { mutableStateOf(false) }
+    var genresUsed by remember { mutableStateOf(false) }
+    val genresFocus = remember { FocusRequester() }
     var drawerUsed by remember { mutableStateOf(false) }
     val groupsFocus = remember { FocusRequester() }
     // A TV inside a group or a genre: the remote starts on the posters, so Left brings the groups straight back.
@@ -122,6 +121,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     }
     val inputMode = androidx.compose.ui.platform.LocalInputModeManager.current
     LaunchedEffect(drawer) { if (!drawer && drawerUsed && (!touch || inputMode.inputMode != androidx.compose.ui.input.InputMode.Touch)) { if (leftFrom != null) backTo = leftFrom else if (!enter) focusSoon(groupsFocus) } }
+    LaunchedEffect(genreDrawer) { if (!genreDrawer && genresUsed && !enter && (!touch || inputMode.inputMode != androidx.compose.ui.input.InputMode.Touch)) focusSoon(genresFocus) }
     val chips = rememberLazyListState()
     val scope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize().onSwipe(enabled = touch && !drawer) { drawer = true }) {
@@ -135,13 +135,15 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                     )
                 }
                 Text(
-                    if (everything) (if (series) t("Series") else t("Movies")) else chosen ?: t("Other"),
+                    genre ?: if (everything) (if (series) t("Series") else t("Movies")) else chosen ?: t("Other"),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                     style = TextStyle(color = Tokens.Text, fontSize = if (phone) Tokens.TitleSize else 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp),
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) { // as wide as the row's own room
                 GroupsButton(Modifier.focusRequester(groupsFocus).then(leftOpens)) { openDrawer() }
+                GenresButton(Modifier.focusRequester(genresFocus)) { genreDrawer = true; genresUsed = true }
+                if (phone) SearchButton { nav.push(Screen.Search) }
                 LazyRow(Modifier.weight(1f).roomForFocus(), state = chips, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item(key = "sort") { Chip(tf("Sort: %s", sortNames[sort]), sort != VodSort.PROVIDER, "library_sort") { sort = (sort + 1) % sortNames.size } }
                     item(key = "all") {
@@ -150,22 +152,13 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                         }
                     }
                     if (lists.size == 1) item(key = "manage") { Chip(t("Manage groups"), false, "library_manage_groups") { nav.push(Screen.ManageLibraryGroups(lists[0], series)) } }
-                    item(key = "recent") { Chip(t("Recently added"), everything && sort == VodSort.NEWEST, "library_cat_recent") { everything = true; chosen = null; sort = VodSort.NEWEST } }
+                    item(key = "recent") { Chip(t("Recently added"), everything && sort == VodSort.NEWEST, "library_cat_recent") { everything = true; chosen = null; genre = null; sort = VodSort.NEWEST } }
                     items(categories, key = { "c:" + it.name }) { c ->
-                        Chip("${c.name ?: t("Other")}  ${c.count}", !everything && chosen == c.name, "library_cat_${c.name}") { everything = false; chosen = c.name }
+                        Chip("${c.name ?: t("Other")}  ${c.count}", !everything && chosen == c.name, "library_cat_${c.name}") { everything = false; chosen = c.name; genre = null }
                     }
                 }
             }
-            if (genres.isNotEmpty()) {
-                // A genre picked on the Series page: its chip in view.
-                val genreChips = rememberLazyListState()
-                LaunchedEffect(Unit) { onlyGenre?.let { genreChips.scrollToItem(1 + genres.indexOf(it).coerceAtLeast(0)) } }
-                LazyRow(Modifier.roomForFocus(), state = genreChips, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item(key = "any") { Chip(t("Every genre"), genre == null, "library_genre_any", leftOpens) { genre = null } }
-                    items(genres, key = { "g:$it" }) { g -> Chip(g, genre == g, "library_genre_$g") { genre = if (genre == g) null else g } }
-                }
-            }
-            LibraryGrid(lists, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null }, onGone = { focusSoon(first); backTo = null },
+            LibraryGrid(lists, series, everything, chosen, sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null }, onGone = { focusSoon(first); backTo = null },
                 enter = enter, onEntered = { enter = false }, onLeft = if (touch) null else ({ openDrawer(it) }))
         }
     }
@@ -173,35 +166,27 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
         lists, series, shown = chosen, showsGroup = !everything,
         onPick = { category, all ->
             leftFrom = null; enter = !touch
-            everything = all; chosen = category
+            everything = all; chosen = category; genre = null
             if (all) sort = VodSort.NEWEST else if (sort == VodSort.NEWEST) sort = VodSort.PROVIDER
             // Its chip into view (four chips stand before the groups).
             scope.launch { chips.scrollToItem(if (all) 3 else 4 + categories.indexOfFirst { it.name == category }) }
         },
     ) { drawer = false }
+    if (genreDrawer) LibraryDrawer(
+        lists, series, genres = true, shown = genre, showsGroup = genre != null,
+        onPick = { g, _ -> leftFrom = null; enter = !touch; genre = g; everything = true; chosen = null },
+    ) { genreDrawer = false }
     }
 }
 
-/** The film or series genres of these playlists, most common first ("Drama, Crime" counts for both). */
-@Composable
-internal fun libraryGenres(lists: List<Long>, series: Boolean): List<String> {
-    val graph = LocalGraph.current
-    val values by remember(lists, series) { if (series) graph.db.vod().seriesGenreValues(lists) else graph.db.vod().movieGenreValues(lists) }.collectAsStateWithLifecycle(emptyList())
-    return remember(values) {
-        values.flatMap { it.split(',', '/', '|') }.map { it.trim() }.filter { it.isNotEmpty() }
-            .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(20).map { it.key }
-    }
-}
-
-/** Posters of films or series (a group, all, a search), paged; on the TV with the highlighted title's details beside them. */
+/** Posters of films or series (a group, all, a genre), paged; on the TV with the highlighted title's details beside them. */
 @Composable
 internal fun LibraryGrid(
-    lists: List<Long>, series: Boolean, all: Boolean, category: String?, search: String, sort: Int, genre: String? = null, modifier: Modifier = Modifier,
+    lists: List<Long>, series: Boolean, all: Boolean, category: String?, sort: Int, genre: String? = null, modifier: Modifier = Modifier,
     /** The poster ("m<id>" / "s<id>") opened last: [backTo] is it while its page is open, and the focus goes back to it ([onRestored] once it has). */
     backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
     /** [backTo]'s poster is not among the titles any more. */
     onGone: suspend () -> Unit = {},
-    onSearching: (Boolean) -> Unit = {},
     /** Puts the focus on the first poster once it is there. */
     enter: Boolean = false, onEntered: () -> Unit = {},
     /** Left from the leftmost posters, with the poster the focus was on. */
@@ -213,8 +198,8 @@ internal fun LibraryGrid(
     val phone = LocalFormFactor.current == FormFactor.PHONE
     val merge = graph.settings.screenSettings.collectAsStateWithLifecycle(graph.settings.latest).value.library.mergeCopies
     // Only the kind shown is read: the other one's query cost as much again at every search, on a big library.
-    val movies = remember(lists, series, merge, all, category, search, sort, genre) { if (series) emptyFlow() else Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); val glob = SearchText.glob(search); if (merge) vod.moviesMerged(lists, all, category, glob, sort, genre) else vod.movies(lists, all, category, glob, sort, genre) }.flow }.collectAsLazyPagingItems()
-    val shows = remember(lists, series, merge, all, category, search, sort, genre) { if (!series) emptyFlow() else Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); val glob = SearchText.glob(search); if (merge) vod.seriesMerged(lists, all, category, glob, sort, genre) else vod.series(lists, all, category, glob, sort, genre) }.flow }.collectAsLazyPagingItems()
+    val movies = remember(lists, series, merge, all, category, sort, genre) { if (series) emptyFlow() else Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); if (merge) vod.moviesMerged(lists, all, category, "", sort, genre) else vod.movies(lists, all, category, "", sort, genre) }.flow }.collectAsLazyPagingItems()
+    val shows = remember(lists, series, merge, all, category, sort, genre) { if (!series) emptyFlow() else Pager(PagingConfig(pageSize = 60)) { val vod = graph.db.vod(); if (merge) vod.seriesMerged(lists, all, category, "", sort, genre) else vod.series(lists, all, category, "", sort, genre) }.flow }.collectAsLazyPagingItems()
     val newEpisodes by remember(lists) { newEpisodesOf(graph, lists) }.collectAsStateWithLifecycle(emptySet())
     // The highlighted poster (a film or a series) and the films' details, fetched once each.
     var highlighted by remember { mutableStateOf<Any?>(null) }
@@ -266,15 +251,7 @@ internal fun LibraryGrid(
     fun focusOn(item: Any?) = { focused: Boolean -> if (focused) highlighted = item else if (highlighted == item) highlighted = null }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         val count = if (series) shows.itemCount else movies.itemCount
-        // A new search, nothing found yet: still looking, not yet "no titles" (the field shows its spinner). Only with
-        // nothing shown: the database's writes (a sync) reload the list too, and the results stay meanwhile.
-        val searching = search.isNotEmpty() && count == 0 &&
-            (if (series) shows.loadState.refresh else movies.loadState.refresh) is androidx.paging.LoadState.Loading
-        LaunchedEffect(searching) { onSearching(searching) }
-        if (count == 0 && !searching) {
-            val empty = if (search.isNotEmpty()) t("No titles match this search.") else t("Nothing here yet. Movies and series load after the channels; check again in a minute.")
-            Text(empty, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
-        }
+        if (count == 0) Text(t("Nothing here yet. Movies and series load after the channels; check again in a minute."), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize))
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             LazyVerticalGrid(
                 // Posters stay shorter than the grid, so a highlighted one never needs to scroll itself into view.
@@ -308,13 +285,6 @@ internal fun LibraryGrid(
         }
     }
 }
-
-@Composable
-internal fun SearchField(query: String, busy: Boolean = false, onChange: (String) -> Unit) =
-    TvTextField(
-        "", query, onChange, tag = "library_search", hint = t("Type what you’re looking for…"), keyboardType = KeyboardType.Text,
-        clearable = true, pill = true, leadingIcon = androidx.compose.material.icons.Icons.Rounded.Search, busy = busy,
-    )
 
 /** What the highlighted film or series is about (TV): name, year, genre, rating and the description. */
 @Composable

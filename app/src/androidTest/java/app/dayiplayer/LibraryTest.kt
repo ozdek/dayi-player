@@ -150,22 +150,6 @@ class LibraryTest {
         return rule.onAllNodes(hasTestTag(tag) and (t or hasAnyDescendant(t)), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     }
 
-    /** Sam: search Movies & Series by name. */
-    @Test
-    fun searchFindsTitlesByName() {
-        openLibrary()
-        rule.onNodeWithTag("library_search_input").performTextInput("zzz")
-        rule.waitUntil(5_000) { rule.textExists("No titles match this search.") && !rule.textExists("Test Film") }
-        rule.onNodeWithTag("library_search_input").performTextClearance()
-        rule.onNodeWithTag("library_search_input").performTextInput("FILM")
-        rule.waitUntil(5_000) { shows("library_item_0", "Test Film") }
-        // One search for both tabs.
-        rule.onNodeWithTag("library_search_input").performTextClearance()
-        rule.onNodeWithTag("library_search_input").performTextInput("show")
-        rule.onNodeWithTag("library_tab_series").activate()
-        rule.waitUntil(5_000) { shows("library_item_0", "Test Show") }
-    }
-
     /** Sam: on the TV, the highlighted title shows what it's about beside the posters. */
     /** Whether the focused element is inside the node tagged [tag]. */
     private fun focusedIn(tag: String) =

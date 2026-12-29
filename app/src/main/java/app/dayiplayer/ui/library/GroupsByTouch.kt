@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.List
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.TheaterComedy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -84,5 +86,23 @@ private class Swipe(private val threshold: Float, private val sign: Float, priva
             else if (available.x != 0f) move(available.x)
         }
         return Offset.Zero
+    }
+}
+
+@Composable
+internal fun GenresButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
+    FocusSurface(onClick = onClick, modifier = modifier.testTag("library_genres_button"), shape = Tokens.PillShape, scale = 1.04f, container = Tokens.Cell) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Icons.Rounded.TheaterComedy, contentDescription = null, tint = Tokens.Text, modifier = Modifier.size(16.dp))
+            Text(t("Genres"), maxLines = 1, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
+        }
+    }
+}
+
+/** Phones have no top bar: the app's own Search, one tap away. */
+@Composable
+internal fun SearchButton(onClick: () -> Unit) {
+    FocusSurface(onClick = onClick, modifier = Modifier.testTag("library_search_button"), shape = Tokens.PillShape, scale = 1.04f, container = Tokens.Cell) {
+        Icon(Icons.Rounded.Search, contentDescription = t("Search"), tint = Tokens.Text, modifier = Modifier.padding(9.dp).size(16.dp))
     }
 }
