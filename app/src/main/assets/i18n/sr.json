@@ -1934,5 +1934,11 @@
   "Middle left": "У средини лево",
   "Middle right": "У средини десно",
   "Progress bar above": "Трака напретка горе",
-  "Progress bar below": "Трака напретка доле"
+  "Progress bar below": "Трака напретка доле",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Уз повезан Simkl листа сада прати оно што сте било где гледали или паузирали. Trakt је уклоњен.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Поставите сваку ставку било где на екрану, у ТВ-у уживо и у филмовима.",
+  "A new top row on phones": "Нови горњи ред на телефонима",
+  "Search, Settings and your account are now at the top of every page.": "Претрага, подешавања и ваш налог сада су на врху сваке странице.",
+  "Back button": "Дугме Назад",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Назад из ТВ-а уживо отвара почетну страницу. На телефонима Назад на почетној страници затвара апликацију."
 }

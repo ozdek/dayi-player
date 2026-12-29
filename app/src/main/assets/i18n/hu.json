@@ -1934,5 +1934,11 @@
   "Middle left": "Középen balra",
   "Middle right": "Középen jobbra",
   "Progress bar above": "Folyamatjelző fent",
-  "Progress bar below": "Folyamatjelző lent"
+  "Progress bar below": "Folyamatjelző lent",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Ha a Simkl csatlakoztatva van, a lista mostantól azt követi, amit bárhol megnézett vagy szüneteltetett. A Trakt megszűnt.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Helyezzen el minden elemet bárhol a képernyőn, az élő adásban és a filmeknél.",
+  "A new top row on phones": "Új felső sor a telefonokon",
+  "Search, Settings and your account are now at the top of every page.": "A keresés, a beállítások és a fiókja mostantól minden oldal tetején van.",
+  "Back button": "Vissza gomb",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Az élő adásból a Vissza a kezdőlapot nyitja meg. Telefonon a kezdőlapon a Vissza kilép az alkalmazásból."
 }

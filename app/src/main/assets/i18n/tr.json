@@ -2021,5 +2021,11 @@
   "Middle left": "Sol orta",
   "Middle right": "Sağ orta",
   "Progress bar above": "İlerleme çubuğu üstte",
-  "Progress bar below": "İlerleme çubuğu altta"
+  "Progress bar below": "İlerleme çubuğu altta",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Simkl bağlıyken artık nerede izlediğinizi veya duraklattığınızı takip eder. Trakt kaldırıldı.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Canlı yayında ve filmlerde her öğeyi ekranda istediğiniz yere yerleştirin.",
+  "A new top row on phones": "Telefonlarda yeni üst satır",
+  "Search, Settings and your account are now at the top of every page.": "Arama, Ayarlar ve hesabınız artık her sayfanın üstünde.",
+  "Back button": "Geri tuşu",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Canlı yayından Geri ana sayfayı açar. Telefonlarda ana sayfada Geri uygulamadan çıkar."
 }

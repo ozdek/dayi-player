@@ -1933,5 +1933,11 @@
   "Middle left": "Keskellä vasemmalla",
   "Middle right": "Keskellä oikealla",
   "Progress bar above": "Edistymispalkki ylhäällä",
-  "Progress bar below": "Edistymispalkki alhaalla"
+  "Progress bar below": "Edistymispalkki alhaalla",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Kun Simkl on yhdistetty, lista seuraa nyt, mitä olet katsonut tai keskeyttänyt missä tahansa. Trakt on poistettu.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Sijoita jokainen kohde mihin tahansa näytöllä, suorassa lähetyksessä ja elokuvissa.",
+  "A new top row on phones": "Uusi ylärivi puhelimissa",
+  "Search, Settings and your account are now at the top of every page.": "Haku, asetukset ja tilisi ovat nyt jokaisen sivun yläreunassa.",
+  "Back button": "Takaisin-painike",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Takaisin suorasta lähetyksestä avaa aloitussivun. Puhelimissa Takaisin aloitussivulla sulkee sovelluksen."
 }

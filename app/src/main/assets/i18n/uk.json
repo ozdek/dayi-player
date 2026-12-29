@@ -1934,5 +1934,11 @@
   "Middle left": "Посередині ліворуч",
   "Middle right": "Посередині праворуч",
   "Progress bar above": "Смуга прогресу вгорі",
-  "Progress bar below": "Смуга прогресу внизу"
+  "Progress bar below": "Смуга прогресу внизу",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "З підключеним Simkl список тепер враховує те, що ви переглянули чи поставили на паузу будь-де. Trakt видалено.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Розміщуйте кожен елемент будь-де на екрані — у прямому етері та фільмах.",
+  "A new top row on phones": "Новий верхній рядок на телефонах",
+  "Search, Settings and your account are now at the top of every page.": "Пошук, налаштування та ваш обліковий запис тепер угорі кожної сторінки.",
+  "Back button": "Кнопка «Назад»",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "«Назад» із прямого етеру відкриває головну сторінку. На телефонах «Назад» на головній сторінці закриває застосунок."
 }

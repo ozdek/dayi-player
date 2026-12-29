@@ -1941,5 +1941,11 @@
   "Middle left": "Посередине слева",
   "Middle right": "Посередине справа",
   "Progress bar above": "Полоса прогресса сверху",
-  "Progress bar below": "Полоса прогресса снизу"
+  "Progress bar below": "Полоса прогресса снизу",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "При подключённом Simkl список теперь следует тому, что вы смотрели или ставили на паузу где угодно. Trakt удалён.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Размещайте каждый элемент в любом месте экрана — в прямом эфире и в фильмах.",
+  "A new top row on phones": "Новая верхняя строка на телефонах",
+  "Search, Settings and your account are now at the top of every page.": "Поиск, настройки и ваш аккаунт теперь вверху каждой страницы.",
+  "Back button": "Кнопка «Назад»",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "«Назад» из прямого эфира открывает главную страницу. На телефонах «Назад» на главной странице закрывает приложение."
 }

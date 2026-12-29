@@ -1934,5 +1934,11 @@
   "Middle left": "შუაში მარცხნივ",
   "Middle right": "შუაში მარჯვნივ",
   "Progress bar above": "პროგრესის ზოლი ზემოთ",
-  "Progress bar below": "პროგრესის ზოლი ქვემოთ"
+  "Progress bar below": "პროგრესის ზოლი ქვემოთ",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "Simkl-ის დაკავშირებისას სია ახლა მიჰყვება იმას, რაც სადმე ნახეთ ან დააპაუზეთ. Trakt წაიშალა.",
+  "Place each item anywhere on the screen, in live TV and in films.": "განათავსეთ ყველა ელემენტი ეკრანის ნებისმიერ ადგილას — პირდაპირ ეთერსა და ფილმებში.",
+  "A new top row on phones": "ახალი ზედა ზოლი ტელეფონებზე",
+  "Search, Settings and your account are now at the top of every page.": "ძიება, პარამეტრები და თქვენი ანგარიში ახლა ყველა გვერდის თავშია.",
+  "Back button": "უკან ღილაკი",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "პირდაპირი ეთერიდან „უკან“ მთავარ გვერდს ხსნის. ტელეფონებზე მთავარ გვერდზე „უკან“ აპს ხურავს."
 }

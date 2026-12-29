@@ -1934,5 +1934,11 @@
   "Middle left": "В средата отляво",
   "Middle right": "В средата отдясно",
   "Progress bar above": "Лента за напредък отгоре",
-  "Progress bar below": "Лента за напредък отдолу"
+  "Progress bar below": "Лента за напредък отдолу",
+  "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed.": "При свързан Simkl списъкът вече следва какво сте гледали или спрели на пауза където и да е. Trakt е премахнат.",
+  "Place each item anywhere on the screen, in live TV and in films.": "Поставете всеки елемент където и да е на екрана – в телевизията на живо и във филмите.",
+  "A new top row on phones": "Нов горен ред на телефони",
+  "Search, Settings and your account are now at the top of every page.": "Търсенето, настройките и профилът ви вече са в горната част на всяка страница.",
+  "Back button": "Бутон „Назад“",
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "„Назад“ от телевизията на живо отваря началната страница. На телефони „Назад“ от началната страница излиза от приложението."
 }
