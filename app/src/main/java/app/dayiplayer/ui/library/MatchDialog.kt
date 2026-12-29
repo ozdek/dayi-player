@@ -59,7 +59,7 @@ private sealed interface Found {
 }
 
 /**
- * Pick the right film or series by hand, for a name TMDB, Trakt and Simkl don't know (a translation, a provider's own
+ * Pick the right film or series by hand, for a name TMDB and Simkl don't know (a translation, a provider's own
  * spelling): searched on TMDB, or on Simkl when there is no TMDB key. [current]: the TMDB number in use, [byHand] when
  * the viewer picked it.
  */
@@ -82,7 +82,7 @@ internal fun MatchDialog(playlistId: Long, titleKey: String, name: String, origi
     BackHandler(onBack = onClose)
     fun pick(tmdbId: Long?) { scope.launch { graph.library.setMatch(playlistId, titleKey, tmdbId); onClose() } }
     DialogFrame(tf("Match “%s”", name), "match_dialog", width = 760, onDismiss = onClose) {
-        Note(t("Pick the right title. Its details, Trakt and Simkl then use it. If it isn't listed, search by its original name."))
+        Note(t("Pick the right title. Its details and Simkl then use it. If it isn't listed, search by its original name."))
         TvTextField(t("Search"), query, { query = it }, Modifier.focusRequester(first), tag = "match_search")
         val state = found
         LazyColumn(Modifier.heightIn(max = 380.dp), verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {

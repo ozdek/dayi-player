@@ -43,7 +43,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Connecting Trakt or Simkl: the service's code, big, where to enter it, a QR code of that page (with the code in it
+ * Connecting Simkl: the service's code, big, where to enter it, a QR code of that page (with the code in it
  * where the service allows), how long the code still works, and Cancel. Dayı Player asks at the service's pace until the
  * viewer agreed, declined or the code ran out; closing the dialog stops asking.
  */

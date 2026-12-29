@@ -17,7 +17,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** What the film player tells Trakt and Simkl: the plain title and year, TMDB/IMDb ids with a TMDB key, never a recording. */
+/** What the film player tells Simkl: the plain title and year, TMDB/IMDb ids with a TMDB key, never a recording. */
 @RunWith(AndroidJUnit4::class)
 class TrackedMediaTest {
     private val h = SyncHarness()

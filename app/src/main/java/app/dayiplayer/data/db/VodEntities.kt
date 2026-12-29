@@ -295,6 +295,12 @@ interface VodDao {
 
     @Query("SELECT genre FROM film_genre WHERE playlistId = :playlistId AND streamId = :streamId") suspend fun genreOfFilm(playlistId: Long, streamId: Long): String?
     @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND streamId = :streamId") suspend fun movie(playlistId: Long, streamId: Long): MovieEntity?
+    /** [movie], unless its group is hidden or it is for adults while those are. */
+    @Query("SELECT * FROM movie WHERE playlistId = :playlistId AND streamId = :streamId AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_ADULT")
+    suspend fun shownMovie(playlistId: Long, streamId: Long): MovieEntity?
+    /** [seriesItem], unless its group is hidden or it is for adults while those are. */
+    @Query("SELECT * FROM series WHERE playlistId = :playlistId AND seriesId = :seriesId AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT")
+    suspend fun shownSeries(playlistId: Long, seriesId: Long): SeriesEntity?
     @Query("SELECT * FROM series WHERE playlistId = :playlistId AND seriesId = :seriesId") suspend fun seriesItem(playlistId: Long, seriesId: Long): SeriesEntity?
 
     // --- Watch progress

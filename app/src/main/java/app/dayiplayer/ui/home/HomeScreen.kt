@@ -143,6 +143,7 @@ fun HomeScreen() {
         }
     }.collectAsStateWithLifecycle(cached?.let { LastHome.titles })
     LaunchedEffect(fresh) { fresh?.let { LastHome.titles = it } }
+    LaunchedEffect(Unit) { graph.appScope.launch { graph.trackers.pull() } }
     // With "Merge copies", a title in two qualities or two playlists is one card.
     val copies = rememberCopyKeys(settings)
     val now = rememberNow()

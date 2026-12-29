@@ -8,7 +8,7 @@ backdrops, trailers, episodes). With your own **free** keys, it adds more:
 | **TMDB** (themoviedb.org) | Descriptions and pictures when the provider has none, the cast with photos and their pages, **Top 10 today**, **Because you watched…** | Generous for personal use |
 | **OMDb** (omdbapi.com) | **IMDb** ratings and **Rotten Tomatoes** scores on a title's page (needs TMDB too) | 1,000 lookups a day |
 | **OpenSubtitles** (opensubtitles.com) | **Subtitles → Search online…** in films and series | A few downloads a day |
-| **Trakt** (trakt.tv) and **Simkl** (simkl.com) | What you watch is marked watched there, what you watched elsewhere is ticked here, and your watchlist shows in Movies & Series | Free |
+| **Simkl** (simkl.com) | What you watch is marked watched there, what you watched elsewhere is ticked here, and your watchlist shows in Movies & Series | Free |
 
 Each person uses their own keys, so nobody runs into someone else's limits. Simkl and OpenSubtitles are the
 exceptions: Dayı Player is registered there, so you only need your account.
@@ -48,26 +48,22 @@ A copy you build yourself has no key: add a consumer on
 [opensubtitles.com/consumers](https://www.opensubtitles.com/consumers) and enter its **API key** on the same page
 (or set `OPENSUBTITLES_API_KEY` when building).
 
-### Trakt and Simkl
-**Simkl** needs only a free account. **Trakt** also needs a **client ID** of your own for now (not the client secret).
+### Simkl
+You only need a free account.
 
-1. **Trakt**: create a free account, open [developer.trakt.tv/apps](https://developer.trakt.tv/apps) (it asks you to
-   connect a GitHub account once), create an app and copy its **Client ID**.
-2. **Simkl**: create a free account on [simkl.com](https://simkl.com/).
-3. In the app: *Settings → API keys → Trakt and Simkl*, press **Connect Trakt** (and enter the Client ID) or
-   **Connect Simkl**. Then open the address shown on your phone or computer and enter the code.
+1. Create a free account on [simkl.com](https://simkl.com/).
+2. In the app: *Settings → API keys → Simkl*, press **Connect Simkl**. Then open the address shown on your phone or
+   computer and enter the code.
 
 To use a Simkl client ID of your own instead, create an app of the type **TV, devices & command line** at
 [simkl.com/settings/developer/new](https://simkl.com/settings/developer/new/) and enter its Client ID under
 **Use my own Simkl client ID**.
 
-You can use one of them or both. Dayı Player uses Trakt but isn't endorsed or certified by Trakt.
-
 ## Privacy
 
 To look titles up, Dayı Player sends their names (and the IMDb id of the title you open) to these services, with your
 key. Your playlist, provider logins and viewing history stay on the TV. Without a key, Dayı Player sends nothing to
-that service. (Trakt and Simkl are the exception: they get what you watch, once you connect your account. See
+that service. (Simkl is the exception: it gets what you watch, once you connect your account. See
 [PRIVACY.md](../PRIVACY.md).) Answers are kept on the TV for a while, so the same title isn't looked up again and again.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.

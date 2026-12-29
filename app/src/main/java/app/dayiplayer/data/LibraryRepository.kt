@@ -17,6 +17,7 @@ import app.dayiplayer.data.db.TitlePrefEntity
 import app.dayiplayer.data.db.VodMarkEntity
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -68,6 +69,8 @@ class LibraryRepository(
     private val db: DayiPlayerDatabase,
     private val http: OkHttpClient,
     private val stalker: app.dayiplayer.data.stalker.StalkerPortal = app.dayiplayer.data.stalker.StalkerPortal(http),
+    /** What Simkl has; null while it isn't connected. */
+    private val simkl: Flow<TrackerState?> = flowOf(null),
 ) {
 
     val copies = LibraryCopies(db)
@@ -316,16 +319,156 @@ class LibraryRepository(
 
     /** What "Watch now" plays for a series: where the viewer stopped, the episode after a finished one, or the first. */
     suspend fun seriesPlay(p: PlaylistEntity, s: app.dayiplayer.data.db.SeriesEntity): VodPlay? {
-        val episodes = seriesInfo(p, s.seriesId).episodes.sortedWith(compareBy({ it.season }, { it.episode }))
+        val info = seriesInfo(p, s.seriesId)
+        val episodes = info.episodes.sortedWith(compareBy({ it.season }, { it.episode }))
         if (episodes.isEmpty()) return null
         val last = db.vod().lastProgressOfSeries(p.id, s.seriesId)
         val i = last?.let { l -> episodes.indexOfFirst { episodeKey(it.id) == l.itemKey } } ?: -1
+        val there = simkl.first()?.let { point(it, s, info, last) }
         val (episode, at) = when {
+            there != null -> (there.episode ?: episodes.first()) to there.atMs
             last == null || i < 0 -> episodes.first() to 0L
             !last.finished -> episodes[i] to last.positionMs
             else -> (episodes.getOrNull(i + 1) ?: episodes[i]) to 0L
         }
         return episodePlay(p, s.seriesId, s.name, episode, s.cover, at)
+    }
+
+    /** Where [series] goes on by Simkl; it is found there the way its page tells Simkl about it: by the TMDB number, else by name and year. */
+    private suspend fun point(state: TrackerState, series: SeriesEntity, info: XtreamSeriesInfo, last: WatchProgressEntity?): SimklPoint? {
+        val tmdb = db.vod().match(series.playlistId, seriesKey(series.seriesId)).first()?.takeIf { it > 0 } ?: info.details.tmdbId
+        val name = sentTitle(series.name, info.details.originalName, tmdb)
+        val year = series.year?.take(4)?.toIntOrNull() ?: info.details.year?.take(4)?.toIntOrNull() ?: TitleCleaner.year(series.name)
+        val seenAt = state.seen.filter { it.media.show && it.media.matches(name, year, tmdb, null) }.maxOfOrNull { it.at } ?: 0
+        return simklPoint(info.episodes, last, state.episodesWatched(name, year, tmdb, null), seenAt, state.pausedAt(true, name, year, tmdb, null))
+    }
+
+    /**
+     * A film's card after Simkl: [p] as it is, moved to where it was paused elsewhere since, or null when it was
+     * watched to the end there since.
+     */
+    private suspend fun filmElsewhere(state: TrackerState, p: WatchProgressEntity): WatchProgressEntity? {
+        if (state.seen.none { !it.media.show && watchedSince(it.at, p) } && state.paused.none { !it.media.show && watchedSince(it.at, p) }) return p
+        val streamId = p.itemKey.removePrefix("movie:").toLongOrNull() ?: return p
+        val movie = db.vod().movie(p.playlistId, streamId) ?: return p
+        val playlist = db.playlists().get(p.playlistId) ?: return p
+        // Only what is already here: the row mustn't ask the provider about every film.
+        val own = runCatching { movieDetails(playlist, streamId, offline = true) }.getOrNull()
+        val tmdb = db.vod().match(p.playlistId, p.itemKey).first()?.takeIf { it > 0 } ?: own?.tmdbId
+        val name = sentTitle(movie.name, own?.originalName, tmdb)
+        val year = own?.year?.take(4)?.toIntOrNull() ?: TitleCleaner.year(movie.name)
+        val seenAt = state.seen.filter { !it.media.show && it.media.matches(name, year, tmdb, null) }.maxOfOrNull { it.at } ?: 0
+        val paused = state.pausedAt(false, name, year, tmdb, null)?.takeIf { it.at >= seenAt && watchedSince(it.at, p) }
+        return when {
+            paused != null -> {
+                val length = p.durationMs.takeIf { it > 1 } ?: ((own?.durationSec ?: 0) * 1000L)
+                if (length <= 0) p else p.copy(positionMs = (length * paused.percent / 100).toLong(), durationMs = length, updatedAt = paused.at, finished = false)
+            }
+            watchedSince(seenAt, p) -> null
+            else -> p
+        }
+    }
+
+    /** [series]' episodes for Continue watching, asked once per change in a run; null when the provider can't be reached. */
+    private suspend fun episodesForSimkl(p: PlaylistEntity, series: SeriesEntity): XtreamSeriesInfo? = nextUpLock.withLock {
+        val key = "${p.id}:${series.seriesId}:${series.lastModified}:${libraryCreds(p).hashCode()}:${p.userAgent}"
+        infoFound[key] ?: runCatching { seriesInfo(p, series.seriesId, quick) }.getOrNull()?.also { infoFound[key] = it }
+    }
+
+    private val infoFound = java.util.concurrent.ConcurrentHashMap<String, XtreamSeriesInfo>()
+
+    /** The series of [playlistId] that Simkl's [show] is: the one the viewer matched with it, else by name and year. */
+    private suspend fun seriesOf(playlistId: Long, show: Media): SeriesEntity? =
+        matchedId(playlistId, "series:", show.tmdb)?.let { db.vod().shownSeries(playlistId, it) }
+            ?: db.vod().seriesNamedLike(listOf(playlistId), SearchText.glob(show.title))
+                .firstOrNull { show.matches(it.name, it.year?.take(4)?.toIntOrNull(), null, null) }
+
+    private suspend fun filmOf(playlistId: Long, film: Media): MovieEntity? =
+        matchedId(playlistId, "movie:", film.tmdb)?.let { db.vod().shownMovie(playlistId, it) }
+            ?: db.vod().moviesNamedLike(listOf(playlistId), SearchText.glob(film.title))
+                .firstOrNull { film.matches(it.name, TitleCleaner.year(it.name), null, null) }
+
+    /** What the viewer matched with TMDB number [tmdb] by hand. */
+    private suspend fun matchedId(playlistId: Long, kind: String, tmdb: Long?): Long? = tmdb?.let {
+        db.vod().marks(playlistId, MATCH).first().firstOrNull { m -> m.addedAt == tmdb && m.itemKey.startsWith(kind) }?.itemKey?.removePrefix(kind)?.toLongOrNull()
+    }
+
+    /** A title watched or paused on Simkl; [at] when it last was. */
+    private class Followed(val media: Media, val at: Long)
+
+    /**
+     * Cards for what Simkl has and this device has no card for: series being watched there (the next episode, when
+     * the playlist has one; a newly added one brings its series to the front) and films and episodes paused there.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun followed(lists: List<Long>, now: Long, early: Boolean): Flow<List<Resume>> {
+        var last = emptyList<Resume>()
+        val rows = combine(lists.map { watched(it, now - NEXT_UP_MS) }) { each -> each.flatMap { it } }
+        return combine(rows, simkl) { r, s -> r to s }.transformLatest { (rows, state) ->
+            if (state == null) {
+                last = emptyList()
+                emit(last)
+                return@transformLatest
+            }
+            val here = rows.mapTo(HashSet()) { p -> p.playlistId to (p.seriesId?.let { seriesKey(it) } ?: p.itemKey) }
+            // The cards found last time stay while they are looked up again.
+            if (early) emit(last.filterNot { r -> (r.progress.playlistId to (r.progress.seriesId?.let { seriesKey(it) } ?: r.progress.itemKey)) in here })
+            val titles = (state.seen.filter { it.media.show && it.watching }.map { Followed(it.media, it.at) } + state.paused.map { Followed(it.media, it.at) })
+                .sortedByDescending { it.at }.distinctBy { listOf(it.media.show, it.media.tmdb ?: it.media.imdb ?: it.media.title) }.take(FOLLOWED_TITLES)
+            val found = ArrayList<Pair<Long, suspend () -> Resume?>>() // when it goes in the row → its card
+            val taken = HashSet<Pair<Long, String>>()
+            for (t in titles) {
+                if (t.media.show) {
+                    val copies = lists.mapNotNull { seriesOf(it, t.media) }
+                    val series = copies.firstOrNull() ?: continue
+                    val keys = copies.map { it.playlistId to seriesKey(it.seriesId) }
+                    if (keys.any { it in here } || !taken.add(keys.first()) || removedSince(keys, t.at)) continue
+                    val sortAt = maxOf(t.at, series.lastModified ?: 0)
+                    found += sortAt to suspend { seriesCard(state, t.media, series, sortAt) }
+                } else {
+                    val copies = lists.mapNotNull { filmOf(it, t.media) }
+                    val movie = copies.firstOrNull() ?: continue
+                    val keys = copies.map { it.playlistId to movieKey(it.streamId) }
+                    if (keys.any { it in here } || !taken.add(keys.first()) || removedSince(keys, t.at)) continue
+                    found += t.at to suspend { filmCard(state, t.media, movie) }
+                }
+            }
+            last = found.sortedByDescending { it.first }.take(NEXT_UP_LOOKUPS).mapNotNull { it.second() }
+            emit(last)
+        }
+    }
+
+    /** Taken off the row ([keys]: the title in each playlist that has it): gone until watched again. */
+    private suspend fun removedSince(keys: List<Pair<Long, String>>, at: Long) =
+        keys.any { (pid, key) -> db.vod().marks(pid, REMOVED_FROM_RESUME).first().any { it.itemKey == key && it.addedAt >= at } }
+
+    private suspend fun seriesCard(state: TrackerState, show: Media, series: SeriesEntity, sortAt: Long): Resume? {
+        val p = db.playlists().get(series.playlistId) ?: return null
+        val info = episodesForSimkl(p, series) ?: return null
+        val episodes = info.episodes.sortedWith(compareBy({ it.season }, { it.episode }))
+        val mine = db.vod().lastProgressOfSeries(p.id, series.seriesId)
+        val watched = state.episodesWatched(show.title, show.year, show.tmdb, show.imdb)
+        val seenAt = state.seen.filter { it.media.show && it.media.matches(show.title, show.year, show.tmdb, show.imdb) }.maxOfOrNull { it.at } ?: 0
+        val there = simklPoint(episodes, mine, watched, seenAt, state.pausedAt(true, show.title, show.year, show.tmdb, show.imdb))
+        // Nothing newer there: after this device's last one (finished long ago).
+        val e = if (there != null) there.episode ?: return null
+        else episodes.getOrNull(episodes.indexOfFirst { episodeKey(it.id) == mine?.itemKey }.let { if (it < 0) episodes.size else it + 1 }) ?: return null
+        val play = playFrom(p, series, e).copy(startAtMs = there?.atMs ?: 0)
+        return Resume(WatchProgressEntity(p.id, play.itemKey, play.title, series.cover, 0, 0, sortAt, series.seriesId, true), play)
+    }
+
+    /** A film paused elsewhere and never played here. */
+    private suspend fun filmCard(state: TrackerState, film: Media, movie: MovieEntity): Resume? {
+        val paused = state.pausedAt(false, film.title, film.year, film.tmdb, film.imdb) ?: return null
+        val seenAt = state.seen.filter { !it.media.show && it.media.matches(film.title, film.year, film.tmdb, film.imdb) }.maxOfOrNull { it.at } ?: 0
+        if (paused.at < seenAt) return null
+        // Finished here since: this device knows best.
+        val mine = db.vod().progress(movie.playlistId, movieKey(movie.streamId))
+        if (!watchedSince(paused.at, mine)) return null
+        val p = db.playlists().get(movie.playlistId) ?: return null
+        val length = (runCatching { movieDetails(p, movie.streamId) }.getOrNull()?.durationSec ?: 0) * 1000L
+        if (length <= 0) return null
+        return Resume(WatchProgressEntity(p.id, movieKey(movie.streamId), movie.name, movie.poster, (length * paused.percent / 100).toLong(), length, paused.at, null, false))
     }
 
     /** The rows Continue watching is made from (here and on the home screen), without films and series for adults while those are hidden. */
@@ -335,36 +478,57 @@ class LibraryRepository(
             if (hidden.isEmpty()) rows else rows.filterNot { it.itemKey in hidden }
         }
 
-    /**
-     * Continue watching; a series whose latest episode was finished offers the next one (none: no card; the provider
-     * not answering: a card that opens the series). With [early], what is known at once (titles in progress, next
-     * episodes found before, also before a restart) shows first, the rest once looked up.
-     */
     /** [continueWatching] of several playlists, the latest first. */
-    fun continueWatching(lists: List<Long>, early: Boolean = true): Flow<List<Resume>> = when (lists.size) {
-        0 -> flowOf(emptyList())
-        1 -> continueWatching(lists[0], early = early)
-        else -> kotlinx.coroutines.flow.combine(lists.map { continueWatching(it, early = early) }) { each ->
+    fun continueWatching(lists: List<Long>, early: Boolean = true, now: Long = System.currentTimeMillis()): Flow<List<Resume>> =
+        if (lists.isEmpty()) flowOf(emptyList())
+        else combine(lists.map { resumeCards(it, now, early) } + followed(lists, now, early)) { each ->
             each.flatMap { it }.sortedByDescending { it.progress.updatedAt }.take(RESUME_CARDS)
         }
-    }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     fun continueWatching(playlistId: Long, now: Long = System.currentTimeMillis(), early: Boolean = true): Flow<List<Resume>> =
-        watched(playlistId, now - NEXT_UP_MS).transformLatest { rows ->
+        continueWatching(listOf(playlistId), early, now)
+
+    /**
+     * The cards for what was watched here: a series whose latest episode was finished offers the next one (none: no
+     * card; the provider not answering: a card that opens the series). With [early], what is known at once (titles in
+     * progress, next episodes found before, also before a restart) shows first, the rest once looked up. With Simkl
+     * connected, what was watched elsewhere since then moves a series on and takes a finished film off.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun resumeCards(playlistId: Long, now: Long, early: Boolean): Flow<List<Resume>> =
+        combine(watched(playlistId, now - NEXT_UP_MS), simkl) { rows, state -> rows to state }.transformLatest { (rows, state) ->
             val next = HashMap<String, VodPlay?>() // itemKey → the episode after it, once known
             val unknown = HashSet<String>() // the provider didn't answer: the card opens the series
+            val movedAt = HashMap<String, Long>() // itemKey → when Simkl saw its series go further
+            val films = HashMap<String, WatchProgressEntity?>() // itemKey → the film's card after Simkl; null: none
             fun cards() = rows.mapNotNull { p ->
+                val at = movedAt[p.itemKey]
                 when {
+                    p.itemKey in films -> films[p.itemKey]?.let { Resume(it) }
+                    at != null -> next[p.itemKey]?.let { Resume(p.copy(positionMs = 0, updatedAt = at, finished = true), it) }
                     !p.finished || p.itemKey in unknown -> Resume(p)
                     else -> next[p.itemKey]?.let { Resume(p, it) }
                 }
-            }.take(RESUME_CARDS)
+            }.sortedByDescending { it.progress.updatedAt }.take(RESUME_CARDS)
+            if (state != null) for (p in rows) if (p.seriesId == null && !p.finished) films[p.itemKey] = filmElsewhere(state, p)
+            // Series Simkl may have gone further in than this device.
+            val elsewhere = if (state == null) emptyList() else
+                rows.filter { p -> p.seriesId != null && (state.seen.any { it.media.show && watchedSince(it.at, p) } || state.paused.any { it.media.show && watchedSince(it.at, p) }) }.take(NEXT_UP_LOOKUPS)
             val asks = rows.filter { it.finished }.take(NEXT_UP_LOOKUPS).mapNotNull { nextUpAsk(it) }
             for (a in asks) savedNextUp(a)?.let { next[a.itemKey] = it.episode?.let { e -> playFrom(a.playlist, a.series, e) } }
-            val left = asks.filter { it.itemKey !in next }
-            if (early && left.isNotEmpty()) emit(cards())
-            for (a in left) {
+            if (early && (elsewhere.isNotEmpty() || asks.any { it.itemKey !in next })) emit(cards())
+            for (p in elsewhere) {
+                val playlist = db.playlists().get(p.playlistId) ?: continue
+                val series = db.vod().seriesItem(p.playlistId, p.seriesId ?: continue) ?: continue
+                val info = episodesForSimkl(playlist, series) ?: continue
+                val there = point(state ?: continue, series, info, p) ?: continue
+                val e = there.episode
+                // Still the one stopped in here, at the same place: the card stays as it is.
+                if (e != null && !p.finished && episodeKey(e.id) == p.itemKey && there.atMs == p.positionMs) continue
+                next[p.itemKey] = e?.let { playFrom(playlist, series, it).copy(startAtMs = there.atMs) }
+                movedAt[p.itemKey] = there.at
+            }
+            for (a in asks.filter { it.itemKey !in next }) {
                 val found = nextUp(a)
                 if (found == null) unknown += a.itemKey else next[a.itemKey] = found.episode?.let { playFrom(a.playlist, a.series, it) }
             }
@@ -473,7 +637,7 @@ class LibraryRepository(
         if (marked.isEmpty()) toggleMark(playlistId, itemKey, kind) else marked.forEach { toggleMark(it.first, it.second, kind) }
     }
 
-    // --- A title matched by hand ("Match" on its page): its TMDB number, for the details and for Trakt and Simkl
+    // --- A title matched by hand ("Match" on its page): its TMDB number, for the details and for Simkl
     fun match(playlistId: Long, titleKey: String): Flow<Long?> = db.vod().match(playlistId, titleKey)
     /** null: automatic again. */
     suspend fun setMatch(playlistId: Long, titleKey: String, tmdbId: Long?) {
@@ -605,6 +769,7 @@ class LibraryRepository(
         private const val RESUME_CARDS = 30 // the query reads 40: finished series without a next episode leave room
         const val NEXT_UP = "next_up"
         private const val NEXT_UP_KEPT = 5
+        private const val FOLLOWED_TITLES = 40 // Simkl's series being watched that are looked for in the playlists
         fun movieKey(streamId: Long) = "movie:$streamId"
         fun episodeKey(episodeId: Long) = "episode:$episodeId"
         fun seriesKey(seriesId: Long) = "series:$seriesId"

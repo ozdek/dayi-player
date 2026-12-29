@@ -111,7 +111,7 @@ class DayiPlayerActivity : ComponentActivity() {
             graph.settings.settings.first().let { SyncScheduler.schedulePeriodic(this@DayiPlayerActivity, it.updateIntervalHours, it.playlistUpdate.hours) }
             if (app.dayiplayer.data.Follows.decode(graph.settings.settings.first().menu.followedSeries).isNotEmpty()) app.dayiplayer.data.Follows.schedule(this@DayiPlayerActivity, true)
         }
-        // Trakt or Simkl connected: their lists are fetched once a day.
+        // Simkl connected: its lists are fetched once a day.
         lifecycleScope.launch(Dispatchers.IO) {
             graph.trackers.connected.map { it.isNotEmpty() }.distinctUntilChanged().collect { app.dayiplayer.data.TrackerWorker.schedule(this@DayiPlayerActivity, it) }
         }

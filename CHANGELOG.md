@@ -6,9 +6,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### New
+- **Continue watching follows Simkl.** With Simkl connected, the next episode is the first one you haven't watched there, whichever app or device you watched on. A newly aired episode that your playlist adds shows up as the next one, and a film you finished elsewhere leaves the row. A film or episode you paused elsewhere resumes at that place (Simkl keeps it for 7 days on free accounts, 30 with PRO and 90 with VIP). Series and film pages offer the same. TV, phones and tablets.
 - **Player layout, anywhere on the screen.** Settings → Player layout now places each item at the top (left, centre, right), at the left or right side, or in the bar, the same way for live TV and for films and series. Move items on a drawing of the screen with the remote or your finger, choose their size, and copy the layout from one player to the other. On phones and tablets the live info bar moves to the bottom once something is placed around the screen.
 
 ### Changed
+- **Trakt support is removed.** It allowed only one device at a time, which was confusing. Simkl stays and works as before; a Trakt sign-in kept on the device is deleted.
 - **Back from live TV goes straight to the home page.** Back on the guide's group list now opens the home page with the home button selected on the top bar, without stopping on the guide's button first. If the home page is turned off, it goes to the top bar as before.
 
 ## 0.9.86.5 — 2026-12-29

@@ -82,6 +82,10 @@ import androidx.tv.material3.Icon
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.core.meta.Kind
 import app.dayiplayer.data.sentTitle
+import app.dayiplayer.data.Tracker
+import app.dayiplayer.data.simklPoint
+import app.dayiplayer.data.Paused
+import app.dayiplayer.data.watchedSince
 import app.dayiplayer.core.meta.Ratings
 import app.dayiplayer.core.meta.TmdbCast
 import app.dayiplayer.core.meta.TmdbDetails
@@ -150,14 +154,12 @@ private fun MovieDetails(playlistId: Long, streamId: Long, sources: Sources) {
     val m = movie ?: return
     if (pinFirst(playlistId, series = false, m.category)) return
     val p = playlist ?: return
-    val stopped = progress.firstOrNull()?.takeIf { !it.finished && it.positionMs > 0 }
-    val resumeAt = stopped?.positionMs
     val own = details ?: XtreamDetails()
     // Looked up once the provider's details (with the year) are in, so the right film is found.
     val (tmdb, ratings, looked) = onlineInfo(Kind.MOVIE, m.name.takeIf { details != null }, own.lookupYear(), own.tmdbId, own.originalName, match)
     val d = tmdb?.over(own, graph.meta.image(tmdb.backdrop, "w780")) ?: own
     if (ageFirst(tmdb?.certification, looked)) return
-    // Trakt and Simkl: watched elsewhere counts as watched here.
+    // Simkl: watched elsewhere counts as watched here.
     val year = d.year?.take(4)?.toIntOrNull() ?: TitleCleaner.year(m.name)
     val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
     val tmdbId = match?.takeIf { it > 0 } ?: tmdb?.id ?: own.tmdbId
@@ -166,6 +168,13 @@ private fun MovieDetails(playlistId: Long, streamId: Long, sources: Sources) {
         value = withContext(Dispatchers.Default) { trackerStates.values.any { it.movieWatched(sent, year, tmdbId, tmdb?.imdbId) } }
     }
     val seen = watchedThere || progress.firstOrNull()?.finished == true
+    // Where it was stopped here, or paused elsewhere since (Simkl).
+    val here = progress.firstOrNull()
+    val pause = trackerStates[Tracker.SIMKL]?.pausedAt(false, sent, year, tmdbId, tmdb?.imdbId)?.takeIf { watchedSince(it.at, here) }
+    val length = here?.durationMs?.takeIf { it > 1 } ?: ((d.durationSec ?: 0) * 1000L)
+    val stopped = if (pause != null && length > 0) WatchProgressEntity(playlistId, key, m.name, null, (length * pause.percent / 100).toLong(), length, pause.at, null, false)
+    else here?.takeIf { !it.finished && it.positionMs > 0 }
+    val resumeAt = stopped?.positionMs
     DetailsLayout(
         title = m.name,
         kicker = m.category,
@@ -242,9 +251,15 @@ private fun startDownload(context: android.content.Context, graph: app.dayiplaye
 /** Where a series goes on: the episode stopped in (resume), the one after the last watched, else the first. */
 internal data class SeriesStart(val episode: XtreamEpisode, val atMs: Long, val resume: Boolean, val next: Boolean)
 
-internal fun seriesStart(episodes: List<XtreamEpisode>, progress: List<WatchProgressEntity>): SeriesStart? {
+internal fun seriesStart(episodes: List<XtreamEpisode>, progress: List<WatchProgressEntity>, simklWatched: Set<Pair<Int, Int>> = emptySet(), simklAt: Long = 0, paused: Paused? = null): SeriesStart? {
     val first = episodes.firstOrNull() ?: return null
-    val last = progress.maxByOrNull { it.updatedAt } ?: return SeriesStart(first, 0, resume = false, next = false)
+    val last = progress.maxByOrNull { it.updatedAt }
+    // Simkl saw more since this device did: on from there (nothing left: the first again).
+    simklPoint(episodes, last, simklWatched, simklAt, paused)?.let { there ->
+        val e = there.episode ?: return SeriesStart(first, 0, resume = false, next = false)
+        return SeriesStart(e, there.atMs, resume = there.atMs > 0, next = there.atMs == 0L && e != first)
+    }
+    if (last == null) return SeriesStart(first, 0, resume = false, next = false)
     val i = episodes.indexOfFirst { LibraryRepository.episodeKey(it.id) == last.itemKey }
     if (i < 0) return SeriesStart(first, 0, resume = false, next = false)
     if (!last.finished && last.positionMs > 0) return SeriesStart(episodes[i], last.positionMs, resume = true, next = false)
@@ -300,8 +315,7 @@ private fun SeriesDetails(playlistId: Long, seriesId: Long, sources: Sources) {
     val (tmdb, ratings, looked) = onlineInfo(Kind.TV, s.name.takeIf { info != null || failed }, provider.lookupYear(), provider.tmdbId, provider.originalName, match)
     val d = tmdb?.over(provider, graph.meta.image(tmdb.backdrop, "w780")) ?: provider
     if (ageFirst(tmdb?.certification, looked)) return
-    val start = remember(episodes, progress) { seriesStart(episodes, progress) }
-    // Trakt and Simkl: episodes watched elsewhere count as watched here, and marks made here go there.
+    // Simkl: episodes watched elsewhere count as watched here, and marks made here go there.
     val year = d.year?.take(4)?.toIntOrNull() ?: TitleCleaner.year(s.name)
     val trackers by remember { graph.trackers.connected }.collectAsStateWithLifecycle(emptySet())
     val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
@@ -310,6 +324,9 @@ private fun SeriesDetails(playlistId: Long, seriesId: Long, sources: Sources) {
     val watchedThere by produceState(emptySet<Pair<Int, Int>>(), trackerStates, sent, year, tmdbId) {
         value = withContext(Dispatchers.Default) { trackerStates.values.flatMapTo(HashSet()) { it.episodesWatched(sent, year, tmdbId, tmdb?.imdbId) } }
     }
+    val simklAt = trackerStates[Tracker.SIMKL]?.seen?.filter { it.media.show && it.media.matches(sent, year, tmdbId, tmdb?.imdbId) }?.maxOfOrNull { it.at } ?: 0
+    val pausedThere = trackerStates[Tracker.SIMKL]?.pausedAt(true, sent, year, tmdbId, tmdb?.imdbId)
+    val start = remember(episodes, progress, watchedThere, simklAt, pausedThere) { seriesStart(episodes, progress, watchedThere, simklAt, pausedThere) }
     val show = if (trackers.isEmpty()) null else Media(sent, year, tmdbId, tmdb?.imdbId, show = true)
     DetailsLayout(
         title = s.name,
@@ -525,7 +542,7 @@ private fun IconAction(icon: androidx.compose.ui.graphics.vector.ImageVector, la
 /**
  * Seasons and the chosen season's episodes. TV: the seasons as tabs (moving onto one shows it), the episodes as a row of
  * cards with their pictures; phones: season chips and a list. Go to episode for long seasons.
- * [elsewhere]: the episodes (season, number) watched according to Trakt or Simkl; [show]: the series as they take it, null when not connected.
+ * [elsewhere]: the episodes (season, number) watched according to Simkl; [show]: the series as it takes it, null when not connected.
  */
 @Composable
 private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEpisode>, seasons: List<Int>, progress: List<WatchProgressEntity>, elsewhere: Set<Pair<Int, Int>>, show: Media?, returnTo: ReturnTo) {
@@ -536,7 +553,7 @@ private fun Episodes(p: PlaylistEntity, s: SeriesEntity, episodes: List<XtreamEp
     val downloads by remember { graph.settings.screenSettings.map { it.downloads } }.collectAsStateWithLifecycle(false)
     val byKey = progress.associateBy { it.itemKey }
     fun done(e: XtreamEpisode) = byKey[LibraryRepository.episodeKey(e.id)]?.finished == true || (e.season to e.episode) in elsewhere
-    // "Mark watched" and "Mark unwatched", here and at Trakt and Simkl. Watched ones aren't sent again: that would count as seen twice.
+    // "Mark watched" and "Mark unwatched", here and at Simkl. Watched ones aren't sent again: that would count as seen twice.
     fun mark(list: List<XtreamEpisode>, watched: Boolean) {
         val there = show?.let { sh -> list.filter { !watched || !done(it) }.map { sh.copy(season = it.season, episode = it.episode) } }.orEmpty()
         graph.appScope.launch {
