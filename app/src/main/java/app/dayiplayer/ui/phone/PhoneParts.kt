@@ -1,8 +1,6 @@
 package app.dayiplayer.ui.phone
 
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.zIndex
-import androidx.compose.foundation.layout.wrapContentWidth
 import app.dayiplayer.ui.MenuShown
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.FiberManualRecord
@@ -32,6 +30,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -84,6 +83,7 @@ import app.dayiplayer.ui.guide.GroupEntry
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.glassEdge
 import app.dayiplayer.ui.theme.pageBackground
 
 /** In the order the bottom menu has them until the viewer picks another (Settings → Menus and groups). */
@@ -211,7 +211,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
         val inset = if (top) 28.dp else 8.dp
         val share = (maxWidth - inset * 2) / (tabs.size + before)
         val density = androidx.compose.ui.platform.LocalDensity.current
-        val itemWidth = if (!top) maxOf(60.dp, share) else share.coerceIn(40.dp, 48.dp)
+        val itemWidth = if (!top) maxOf(60.dp, share) else share.coerceIn(40.dp, 56.dp)
         // The header shows one name: of the entry the remote is on, else of the page on view. Its line is always
         // there, so the bar is as tall and each icon in the same place on every page.
         var focusedTag by remember { mutableStateOf<String?>(null) }
@@ -228,9 +228,10 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
                 item(tag).onFocusChanged { if (it.isFocused) focusedTag = tag else if (focusedTag == tag) focusedTag = null },
             ) { onOpen(tag); onClick() }
             else BarItem(itemWidth, icon, label, current == tab, tag, item(tag)) { onOpen(tag); onClick() }
+        // The header's pill is made like the round buttons beside it, so it follows the theme (glass with its edge).
         Row(
-            (if (top) Modifier.background(Tokens.Surface, Tokens.PillShape).border(1.dp, Tokens.Raised, Tokens.PillShape) else Modifier)
-                .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 3.dp else 6.dp),
+            (if (top) Modifier.background(Tokens.Cell, Tokens.PillShape).glassEdge(Tokens.PillShape) else Modifier)
+                .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 4.dp else 6.dp),
         ) {
             update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update")) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
             tabs.forEach { tab ->
@@ -284,23 +285,21 @@ private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
 }
 
 /**
- * One entry of the header's bar: its icon, and under it a line that is empty unless [named]. The name may run past
- * the entry's own edges when it is wider, so no icon moves for it, and it sits below the focus box, not in it.
+ * One entry of the header's bar: its icon in the middle of the bar, and under it a line that is empty unless [named],
+ * with as much room above the icon. Icon and name share one focus box. A name wider than [width] widens its own entry and moves the
+ * others aside, so the box never covers a neighbour.
  */
 @Composable
 private fun TopItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, named: Boolean, tag: String, modifier: Modifier, onClick: () -> Unit) {
-    Column(Modifier.width(width).zIndex(if (named) 1f else 0f), horizontalAlignment = Alignment.CenterHorizontally) {
-        FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
-            Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = label.takeUnless { named }, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
-            }
-        }
-        Box(Modifier.padding(top = 2.dp), contentAlignment = Alignment.Center) {
+    FocusSurface(onClick = onClick, modifier = modifier.widthIn(min = width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
+        Column(Modifier.widthIn(min = width).padding(horizontal = 8.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            // As tall as the name's line, so the icon is in the very middle of the bar.
             Text(" ", maxLines = 1, style = barStyle(selected))
-            if (named) Text(
-                label, maxLines = 1, softWrap = false, style = barStyle(selected),
-                modifier = Modifier.wrapContentWidth(unbounded = true).testTag("top_name"),
-            )
+            Icon(icon, contentDescription = label.takeUnless { named }, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
+            Box(contentAlignment = Alignment.Center) {
+                Text(" ", maxLines = 1, style = barStyle(selected))
+                if (named) Text(label, maxLines = 1, softWrap = false, style = barStyle(selected), modifier = Modifier.testTag("top_name"))
+            }
         }
     }
 }
