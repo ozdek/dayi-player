@@ -7,6 +7,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Changed
 - **Settings → “Confirm before exiting the app”** is the new name of “Confirm exit with a second Back”: with the top bar, the app now asks in a window.
+- **Football match details in your language.** Goals, cards and substitutions are written by the app as short lines in the language you chose, and team stats, match status, recent form and injury status are translated too. TV, phones and tablets.
 
 ## 0.9.86.1 — 2026-12-29
 
