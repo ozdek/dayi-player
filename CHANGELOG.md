@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### New
+- **Player layout, anywhere on the screen.** Settings → Player layout now places each item at the top (left, centre, right), at the left or right side, or in the bar, the same way for live TV and for films and series. Move items right on the picture with the remote or your finger, choose their size, and copy the layout from one player to the other. On phones and tablets the live info bar moves to the bottom once something is placed around the screen.
+
 ## 0.9.86.4 — 2026-12-29
 
 Everything since 0.9.86.3.

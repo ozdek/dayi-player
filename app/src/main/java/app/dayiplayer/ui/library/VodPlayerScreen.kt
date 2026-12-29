@@ -79,6 +79,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.InfoBarAlign
 import app.dayiplayer.data.InfoBarPlace
 import app.dayiplayer.data.soundLanguages
 import app.dayiplayer.data.textLanguages
@@ -394,16 +395,19 @@ fun VodPlayerScreen(item: VodPlay) {
                 facts, playback, settings, netSpeed?.takeIf { settings.showNetworkSpeed },
                 times?.first, times?.second, compact = touch,
             )
-            val topLine = vodTopLine(model)
+            val zones = vodZones(model)
+            val atTop = zones.any { it.first.place == InfoBarPlace.SCREEN }
             // Modern icon controls: a soft gradient instead of a solid band; the name of the focused (or long-pressed) icon shows above the row.
-            if (topLine != null || touch) {
+            if (atTop || touch) {
                 Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
                     Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Box(Modifier.weight(1f).testTag("vod_top_line")) { topLine?.invoke() }
+                        Box(Modifier.weight(1f).testTag("vod_top_line")) { app.dayiplayer.ui.player.TopZone(zones, ::vodGroup, VodElement.TITLE, Modifier.fillMaxWidth()) }
                         if (touch) IconControl(Icons.Rounded.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
                     }
                 }
             }
+            app.dayiplayer.ui.player.SideZone(zones, InfoBarAlign.LEFT, ::vodGroup, Modifier.align(Alignment.CenterStart).padding(start = Tokens.SafeMargin, bottom = 72.dp))
+            app.dayiplayer.ui.player.SideZone(zones, InfoBarAlign.RIGHT, ::vodGroup, Modifier.align(Alignment.CenterEnd).padding(end = Tokens.SafeMargin, bottom = 72.dp))
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                     .onSizeChanged { barHeight = it.height }

@@ -1923,5 +1923,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "在手机和平板上，双击视频任一侧可跳过 10 秒。",
   "The film and series player now uses the same filled icons as the menus.": "电影和剧集播放器现在使用与菜单相同的实心图标。",
   "The setting now lists the same entries as the bar, in the same order.": "该设置现在按相同顺序列出与顶栏相同的项目。",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker 门户：仅以文件名提供的台标现在刷新播放列表后即可显示。"
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker 门户：仅以文件名提供的台标现在刷新播放列表后即可显示。",
+  "Ready layouts": "现成布局",
+  "Copy from live TV": "从直播电视复制",
+  "Copy from films and series": "从电影和剧集复制",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "长按某一项并拖到想要的位置。轻点可调整大小或隐藏。",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "按 OK 拿起项目，方向键移动，OK 放下，返回键取消。长按 OK 可调整大小或隐藏。",
+  "Move to…": "移至…",
+  "Normal": "正常",
+  "Top centre": "顶部居中",
+  "Middle left": "中部左侧",
+  "Middle right": "中部右侧",
+  "Progress bar above": "进度条在上",
+  "Progress bar below": "进度条在下"
 }

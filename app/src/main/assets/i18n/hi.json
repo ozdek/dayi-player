@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "फ़ोन और टैबलेट पर 10 सेकंड स्किप करने के लिए वीडियो के किसी एक किनारे पर दो बार टैप करें।",
   "The film and series player now uses the same filled icons as the menus.": "फ़िल्म और सीरीज़ प्लेयर अब मेनू जैसे ही भरे हुए आइकन इस्तेमाल करता है।",
   "The setting now lists the same entries as the bar, in the same order.": "सेटिंग अब बार वाले ही आइटम उसी क्रम में दिखाती है।",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker पोर्टल: केवल फ़ाइल नाम के रूप में दिए गए लोगो अब प्लेलिस्ट रिफ़्रेश के बाद दिखते हैं।"
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker पोर्टल: केवल फ़ाइल नाम के रूप में दिए गए लोगो अब प्लेलिस्ट रिफ़्रेश के बाद दिखते हैं।",
+  "Ready layouts": "तैयार लेआउट",
+  "Copy from live TV": "लाइव टीवी से कॉपी करें",
+  "Copy from films and series": "फ़िल्मों और सीरीज़ से कॉपी करें",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "किसी आइटम को दबाकर रखें और जहाँ चाहें खींचें। आकार बदलने या छिपाने के लिए टैप करें।",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK आइटम को उठाता है, तीर उसे खिसकाते हैं, OK उसे रखता है, Back रद्द करता है। आकार बदलने या छिपाने के लिए OK दबाकर रखें।",
+  "Move to…": "यहाँ ले जाएँ…",
+  "Normal": "सामान्य",
+  "Top centre": "ऊपर बीच में",
+  "Middle left": "बीच में बाएँ",
+  "Middle right": "बीच में दाएँ",
+  "Progress bar above": "प्रोग्रेस बार ऊपर",
+  "Progress bar below": "प्रोग्रेस बार नीचे"
 }

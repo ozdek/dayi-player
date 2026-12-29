@@ -41,11 +41,11 @@ import app.dayiplayer.ui.theme.Tokens
 data class SourceNames(val playlist: String?, val group: String?, val note: Boolean = false)
 
 /**
- * The info bar's words, logo and clock, each element where [layout] puts it. Elements with nothing to say take no room, and
- * a line or column without any is not there.
+ * The info bar's words, logo and clock, each element with what draws it and where [layout] puts it. Elements with
+ * nothing to say are left out.
  */
 @Composable
-internal fun InfoBarGrid(
+internal fun infoBarPlaced(
     channel: ChannelEntity,
     info: NowNext?,
     playback: PlaybackState,
@@ -58,12 +58,14 @@ internal fun InfoBarGrid(
     speed: String?,
     state: LiveState,
     layout: InfoBarPrefs,
-    modifier: Modifier = Modifier,
-    /** The touch options: smaller, and without the clock (their line has the times). */
+    /** The touch options: smaller. */
     compact: Boolean = false,
     /** The progress bar, when [layout] puts it between the lines. */
     progress: (@Composable () -> Unit)? = null,
-) {
+): List<Placed<InfoBarElement>> {
+    // On touch the line under the bar has the times, so the clock and the time left stay out of it until the viewer
+    // has laid things out around the screen.
+    val thin = compact && !layout.usesScreen
     val badges = app.dayiplayer.ui.theme.ThemeState.showStreamBadges
     val current = info?.now
     val next = info?.next?.takeIf { catchup == null }
@@ -108,9 +110,9 @@ internal fun InfoBarGrid(
                 words(title ?: if (compact) null else t("No programme information"), style)
             }
             InfoBarElement.NEXT -> words(next?.let { tf("Next: %s  %s", formatTime(it.startMs), it.title) }, secondary)
-            InfoBarElement.CLOCK -> if (compact) null else ({ Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium)) })
+            InfoBarElement.CLOCK -> if (thin) null else ({ Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium)) })
             InfoBarElement.TIME_LEFT -> words(
-                current?.takeIf { catchup == null && !compact }?.let { tf("%d min left", minutesLeft(it.stopMs, now)) },
+                current?.takeIf { catchup == null && !thin }?.let { tf("%d min left", minutesLeft(it.stopMs, now)) },
                 secondary,
             )
             InfoBarElement.PROGRESS -> progress
@@ -130,9 +132,16 @@ internal fun InfoBarGrid(
     val items = layout.layout().map {
         if (source?.note == true && it.element == InfoBarElement.PLAYLIST && it.place == InfoBarPlace.OFF) it.copy(place = InfoBarPlace.LINE1) else it
     }
-    val placed: List<Placed<InfoBarElement>> = items.filter { it.place != InfoBarPlace.OFF }
+    return items.filter { it.place != InfoBarPlace.OFF }
         .mapNotNull { item -> content(item.element)?.let { item to it } }
+}
 
+/** Which elements share a row where they stand under each other: the details, and the two names. */
+internal fun liveGroup(element: InfoBarElement): Int? = if (element.isDetail) 1 else if (element.isSource) 2 else null
+
+/** The bar of [infoBarPlaced]'s edges and lines. A line or column with nothing in it is not there. */
+@Composable
+internal fun InfoBarGrid(placed: List<Placed<InfoBarElement>>, modifier: Modifier = Modifier, compact: Boolean = false) {
     BarGrid(
         placed, picture = InfoBarElement.LOGO, progress = InfoBarElement.PROGRESS, whole = InfoBarElement.NAME,
         modifier.testTag("infobar_fields"), gap = if (compact) 12.dp else 16.dp,
@@ -153,13 +162,13 @@ internal fun <E> BarGrid(placed: List<Placed<E>>, picture: E, progress: E, whole
         val here = placed.filter { it.first.place == place }
         val image = here.firstOrNull { it.first.element == picture }
         val rest = here.filter { it !== image }
-        if (!end) image?.second?.invoke()
+        if (!end) image?.let { sizedContent(it.first.size, it.second)() }
         if (rest.isNotEmpty()) {
             Column(Modifier.widthIn(max = 220.dp), horizontalAlignment = if (end) Alignment.End else Alignment.Start, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                rest.forEach { it.second() }
+                rest.forEach { sizedContent(it.first.size, it.second)() }
             }
         }
-        if (end) image?.second?.invoke()
+        if (end) image?.let { sizedContent(it.first.size, it.second)() }
     }
 
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -179,11 +188,11 @@ internal fun <E> BarGrid(placed: List<Placed<E>>, picture: E, progress: E, whole
 /** One line's elements, each on its side; nothing when there are none. */
 @Composable
 internal fun <E> BarLine(words: List<Placed<E>>, whole: E) {
-    if (words.isNotEmpty()) InfoLine { words.forEach { (item, show) -> Box(Modifier.layoutId(Slot(item.align, whole = item.element == whole))) { show() } } }
+    if (words.isNotEmpty()) InfoLine { words.forEach { (item, show) -> Box(Modifier.layoutId(Slot(item.align, whole = item.element == whole))) { sizedContent(item.size, show)() } } }
 }
 
 /** An element's side; [whole]: the channel's name, which others make way for before it is cut. */
-private data class Slot(val align: InfoBarAlign, val whole: Boolean = false)
+internal data class Slot(val align: InfoBarAlign, val whole: Boolean = false)
 
 private fun slot(m: androidx.compose.ui.layout.Measurable) = m.layoutId as Slot
 
@@ -195,7 +204,11 @@ private val MIN_TEXT = 120.dp
  * short; when that would leave less than [MIN_TEXT] of one, as on an upright phone, the rest goes on another line.
  */
 @Composable
-internal fun InfoLine(content: @Composable () -> Unit) {
+internal fun InfoLine(
+    /** Its pieces hang from the top; else they are centred on each other. */
+    top: Boolean = false,
+    content: @Composable () -> Unit,
+) {
     Layout(content) { measurables, constraints ->
         val width = constraints.maxWidth
         val gap = 10.dp.roundToPx()
@@ -245,7 +258,7 @@ internal fun InfoLine(content: @Composable () -> Unit) {
                 )
                 row.forEach { (align, item) ->
                     val x = xs.getValue(align)
-                    item.placeRelative(x, y + (heights[n] - item.height) / 2)
+                    item.placeRelative(x, y + if (top) 0 else (heights[n] - item.height) / 2)
                     xs[align] = x + item.width + gap
                 }
                 y += heights[n] + between

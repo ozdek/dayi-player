@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Na telefonech a tabletech přeskočíte o 10 sekund dvojitým klepnutím na kraj videa.",
   "The film and series player now uses the same filled icons as the menus.": "Přehrávač filmů a seriálů teď používá stejné vyplněné ikony jako nabídky.",
   "The setting now lists the same entries as the bar, in the same order.": "Nastavení teď obsahuje stejné položky jako lišta, ve stejném pořadí.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portály Stalker: loga zadaná jen názvem souboru se po obnovení playlistu zobrazí."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Portály Stalker: loga zadaná jen názvem souboru se po obnovení playlistu zobrazí.",
+  "Ready layouts": "Hotová rozvržení",
+  "Copy from live TV": "Kopírovat z živé TV",
+  "Copy from films and series": "Kopírovat z filmů a seriálů",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Podržte prst na položce a přetáhněte ji, kam chcete. Klepnutím změníte velikost nebo ji skryjete.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK položku zvedne, šipky ji posouvají, OK ji položí, Zpět zruší. Podržením OK změníte velikost nebo ji skryjete.",
+  "Move to…": "Přesunout do…",
+  "Normal": "Normální",
+  "Top centre": "Nahoře uprostřed",
+  "Middle left": "Uprostřed vlevo",
+  "Middle right": "Uprostřed vpravo",
+  "Progress bar above": "Ukazatel průběhu nahoře",
+  "Progress bar below": "Ukazatel průběhu dole"
 }

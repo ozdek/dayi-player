@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "போன்கள், டேப்லெட்களில் 10 வினாடிகள் தவிர்க்க வீடியோவின் ஓரத்தில் இருமுறை தட்டவும்.",
   "The film and series player now uses the same filled icons as the menus.": "திரைப்பட, தொடர் பிளேயர் இப்போது மெனுக்களில் உள்ள அதே நிரப்பப்பட்ட ஐகான்களைப் பயன்படுத்துகிறது.",
   "The setting now lists the same entries as the bar, in the same order.": "அமைப்பு இப்போது பட்டியில் உள்ள அதே உருப்படிகளை அதே வரிசையில் காட்டுகிறது.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker போர்ட்டல்கள்: கோப்புப் பெயராக மட்டும் தரப்பட்ட லோகோக்கள் இப்போது பிளேலிஸ்ட்டைப் புதுப்பித்த பின் தெரியும்."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker போர்ட்டல்கள்: கோப்புப் பெயராக மட்டும் தரப்பட்ட லோகோக்கள் இப்போது பிளேலிஸ்ட்டைப் புதுப்பித்த பின் தெரியும்.",
+  "Ready layouts": "தயார் அமைப்புகள்",
+  "Copy from live TV": "நேரலை டிவியிலிருந்து நகலெடு",
+  "Copy from films and series": "திரைப்படங்கள், தொடர்களிலிருந்து நகலெடு",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "ஒரு உருப்படியை அழுத்திப் பிடித்து வேண்டிய இடத்துக்கு இழுக்கவும். அளவை மாற்ற அல்லது மறைக்கத் தட்டவும்.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK உருப்படியை எடுக்கும், அம்புகள் நகர்த்தும், OK வைக்கும், Back ரத்து செய்யும். அளவை மாற்ற அல்லது மறைக்க OK-ஐ அழுத்திப் பிடிக்கவும்.",
+  "Move to…": "இங்கே நகர்த்து…",
+  "Normal": "இயல்பு",
+  "Top centre": "மேலே நடுவில்",
+  "Middle left": "நடுவில் இடது",
+  "Middle right": "நடுவில் வலது",
+  "Progress bar above": "மேலே முன்னேற்றப் பட்டை",
+  "Progress bar below": "கீழே முன்னேற்றப் பட்டை"
 }

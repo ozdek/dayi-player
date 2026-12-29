@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ಫೋನ್ ಮತ್ತು ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳಲ್ಲಿ 10 ಸೆಕೆಂಡ್ ಸ್ಕಿಪ್ ಮಾಡಲು ವೀಡಿಯೊದ ಬದಿಯಲ್ಲಿ ಎರಡು ಬಾರಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
   "The film and series player now uses the same filled icons as the menus.": "ಚಲನಚಿತ್ರ ಮತ್ತು ಸರಣಿ ಪ್ಲೇಯರ್ ಈಗ ಮೆನುಗಳಂತೆಯೇ ತುಂಬಿದ ಐಕಾನ್‌ಗಳನ್ನು ಬಳಸುತ್ತದೆ.",
   "The setting now lists the same entries as the bar, in the same order.": "ಸೆಟ್ಟಿಂಗ್ ಈಗ ಬಾರ್‌ನ ಅದೇ ಐಟಂಗಳನ್ನು ಅದೇ ಕ್ರಮದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker ಪೋರ್ಟಲ್‌ಗಳು: ಕೇವಲ ಫೈಲ್ ಹೆಸರಾಗಿ ನೀಡಿದ ಲೋಗೊಗಳು ಈಗ ಪ್ಲೇಲಿಸ್ಟ್ ರಿಫ್ರೆಶ್ ನಂತರ ಕಾಣಿಸುತ್ತವೆ."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker ಪೋರ್ಟಲ್‌ಗಳು: ಕೇವಲ ಫೈಲ್ ಹೆಸರಾಗಿ ನೀಡಿದ ಲೋಗೊಗಳು ಈಗ ಪ್ಲೇಲಿಸ್ಟ್ ರಿಫ್ರೆಶ್ ನಂತರ ಕಾಣಿಸುತ್ತವೆ.",
+  "Ready layouts": "ಸಿದ್ಧ ವಿನ್ಯಾಸಗಳು",
+  "Copy from live TV": "ಲೈವ್ ಟಿವಿಯಿಂದ ನಕಲಿಸಿ",
+  "Copy from films and series": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳಿಂದ ನಕಲಿಸಿ",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "ಒಂದು ಐಟಂ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದು ನಿಮಗೆ ಬೇಕಾದಲ್ಲಿಗೆ ಎಳೆಯಿರಿ. ಗಾತ್ರ ಬದಲಿಸಲು ಅಥವಾ ಮರೆಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK ಐಟಂ ಅನ್ನು ಎತ್ತುತ್ತದೆ, ಬಾಣಗಳು ಸರಿಸುತ್ತವೆ, OK ಇಡುತ್ತದೆ, Back ರದ್ದುಮಾಡುತ್ತದೆ. ಗಾತ್ರ ಬದಲಿಸಲು ಅಥವಾ ಮರೆಮಾಡಲು OK ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
+  "Move to…": "ಇಲ್ಲಿಗೆ ಸರಿಸಿ…",
+  "Normal": "ಸಾಮಾನ್ಯ",
+  "Top centre": "ಮೇಲೆ ಮಧ್ಯ",
+  "Middle left": "ಮಧ್ಯದಲ್ಲಿ ಎಡ",
+  "Middle right": "ಮಧ್ಯದಲ್ಲಿ ಬಲ",
+  "Progress bar above": "ಮೇಲೆ ಪ್ರಗತಿ ಪಟ್ಟಿ",
+  "Progress bar below": "ಕೆಳಗೆ ಪ್ರಗತಿ ಪಟ್ಟಿ"
 }

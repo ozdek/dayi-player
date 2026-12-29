@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Puhelimissa ja tableteissa voit hypätä 10 sekuntia napauttamalla kahdesti videon reunaa.",
   "The film and series player now uses the same filled icons as the menus.": "Elokuvien ja sarjojen soitin käyttää nyt samoja täytettyjä kuvakkeita kuin valikot.",
   "The setting now lists the same entries as the bar, in the same order.": "Asetus näyttää nyt samat kohdat kuin palkki, samassa järjestyksessä.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaalit: pelkkänä tiedostonimenä annetut logot näkyvät nyt soittolistan päivityksen jälkeen."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaalit: pelkkänä tiedostonimenä annetut logot näkyvät nyt soittolistan päivityksen jälkeen.",
+  "Ready layouts": "Valmiit asettelut",
+  "Copy from live TV": "Kopioi suorasta TV:stä",
+  "Copy from films and series": "Kopioi elokuvista ja sarjoista",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Paina kohdetta pitkään ja vedä se haluamaasi paikkaan. Napauta sitä muuttaaksesi kokoa tai piilottaaksesi sen.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK nostaa kohteen, nuolet siirtävät sitä, OK laskee sen, Takaisin peruuttaa. Pidä OK painettuna muuttaaksesi kokoa tai piilottaaksesi sen.",
+  "Move to…": "Siirrä…",
+  "Normal": "Normaali",
+  "Top centre": "Ylhäällä keskellä",
+  "Middle left": "Keskellä vasemmalla",
+  "Middle right": "Keskellä oikealla",
+  "Progress bar above": "Edistymispalkki ylhäällä",
+  "Progress bar below": "Edistymispalkki alhaalla"
 }

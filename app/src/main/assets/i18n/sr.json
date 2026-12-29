@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "На телефонима и таблетима двапут додирните ивицу видеа да прескочите 10 секунди.",
   "The film and series player now uses the same filled icons as the menus.": "Плејер за филмове и серије сада користи исте испуњене иконе као менији.",
   "The setting now lists the same entries as the bar, in the same order.": "Подешавање сада приказује исте ставке као трака, истим редоследом.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker портали: логотипи задати само као име датотеке сада се приказују после освежавања листе."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker портали: логотипи задати само као име датотеке сада се приказују после освежавања листе.",
+  "Ready layouts": "Готови распореди",
+  "Copy from live TV": "Копирај из ТВ уживо",
+  "Copy from films and series": "Копирај из филмова и серија",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Додирните и држите ставку, па је превуците где желите. Додирните је за величину или скривање.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK подиже ставку, стрелице је померају, OK је спушта, Назад отказује. Држите OK за величину или скривање.",
+  "Move to…": "Премести у…",
+  "Normal": "Нормално",
+  "Top centre": "Горе у средини",
+  "Middle left": "У средини лево",
+  "Middle right": "У средини десно",
+  "Progress bar above": "Трака напретка горе",
+  "Progress bar below": "Трака напретка доле"
 }

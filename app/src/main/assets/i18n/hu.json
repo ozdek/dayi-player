@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Telefonon és táblagépen koppintson kétszer a videó szélére 10 másodperc átugrásához.",
   "The film and series player now uses the same filled icons as the menus.": "A filmek és sorozatok lejátszója most ugyanazokat a kitöltött ikonokat használja, mint a menük.",
   "The setting now lists the same entries as the bar, in the same order.": "A beállítás most ugyanazokat az elemeket sorolja fel, mint a sáv, ugyanabban a sorrendben.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portálok: a csak fájlnévként megadott logók a lejátszási lista frissítése után már megjelennek."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portálok: a csak fájlnévként megadott logók a lejátszási lista frissítése után már megjelennek.",
+  "Ready layouts": "Kész elrendezések",
+  "Copy from live TV": "Másolás az élő TV-ből",
+  "Copy from films and series": "Másolás a filmekből és sorozatokból",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Tartson nyomva egy elemet, és húzza oda, ahová szeretné. Koppintson rá a méretéhez vagy az elrejtéséhez.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "Az OK felveszi az elemet, a nyilak mozgatják, az OK leteszi, a Vissza elveti. Tartsa nyomva az OK-t a méretéhez vagy az elrejtéséhez.",
+  "Move to…": "Áthelyezés ide…",
+  "Normal": "Normál",
+  "Top centre": "Fent középen",
+  "Middle left": "Középen balra",
+  "Middle right": "Középen jobbra",
+  "Progress bar above": "Folyamatjelző fent",
+  "Progress bar below": "Folyamatjelző lent"
 }

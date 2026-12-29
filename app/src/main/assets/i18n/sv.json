@@ -1915,5 +1915,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "På telefoner och surfplattor kan du dubbeltrycka på videons sida för att hoppa 10 sekunder.",
   "The film and series player now uses the same filled icons as the menus.": "Spelaren för filmer och serier använder nu samma fyllda ikoner som menyerna.",
   "The setting now lists the same entries as the bar, in the same order.": "Inställningen visar nu samma poster som fältet, i samma ordning.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaler: logotyper som bara anges som filnamn visas nu efter att spellistan uppdaterats."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaler: logotyper som bara anges som filnamn visas nu efter att spellistan uppdaterats.",
+  "Ready layouts": "Färdiga layouter",
+  "Copy from live TV": "Kopiera från direktsänd tv",
+  "Copy from films and series": "Kopiera från filmer och serier",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Håll ned på ett objekt och dra det dit du vill. Tryck på det för att ändra storlek eller dölja det.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK lyfter ett objekt, pilarna flyttar det, OK sätter ned det, Bakåt avbryter. Håll OK för att ändra storlek eller dölja det.",
+  "Move to…": "Flytta till…",
+  "Normal": "Normal",
+  "Top centre": "Överst i mitten",
+  "Middle left": "Mitten till vänster",
+  "Middle right": "Mitten till höger",
+  "Progress bar above": "Förloppsindikator överst",
+  "Progress bar below": "Förloppsindikator nederst"
 }

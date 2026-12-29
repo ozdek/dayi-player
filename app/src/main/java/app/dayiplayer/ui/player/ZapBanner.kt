@@ -69,7 +69,7 @@ fun ZapBanner(
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val progress = layout.item(InfoBarElement.PROGRESS).place
             if (progress == InfoBarPlace.TOP) line()
-            InfoBarGrid(channel, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, progress = line.takeIf { progress.isLine })
+            InfoBarGrid(infoBarPlaced(channel, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, progress = line.takeIf { progress.isLine }))
             if (progress == InfoBarPlace.BOTTOM) line()
         }
     }

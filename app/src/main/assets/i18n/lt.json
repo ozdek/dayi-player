@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Telefonuose ir planšetėse dukart palieskite vaizdo šoną, kad praleistumėte 10 sekundžių.",
   "The film and series player now uses the same filled icons as the menus.": "Filmų ir serialų grotuvas dabar naudoja tas pačias užpildytas piktogramas kaip meniu.",
   "The setting now lists the same entries as the bar, in the same order.": "Nustatyme dabar pateikiami tie patys elementai kaip juostoje, ta pačia tvarka.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portalai: tik failo pavadinimu pateikti logotipai dabar rodomi atnaujinus grojaraštį."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portalai: tik failo pavadinimu pateikti logotipai dabar rodomi atnaujinus grojaraštį.",
+  "Ready layouts": "Paruošti išdėstymai",
+  "Copy from live TV": "Kopijuoti iš tiesioginės TV",
+  "Copy from films and series": "Kopijuoti iš filmų ir serialų",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Palaikykite elementą ir nuvilkite, kur norite. Bakstelėkite, kad pakeistumėte dydį arba paslėptumėte.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK paima elementą, rodyklės jį perkelia, OK padeda, Atgal atšaukia. Palaikykite OK, kad pakeistumėte dydį arba paslėptumėte.",
+  "Move to…": "Perkelti į…",
+  "Normal": "Įprastas",
+  "Top centre": "Viršuje per vidurį",
+  "Middle left": "Viduryje kairėje",
+  "Middle right": "Viduryje dešinėje",
+  "Progress bar above": "Eigos juosta viršuje",
+  "Progress bar below": "Eigos juosta apačioje"
 }

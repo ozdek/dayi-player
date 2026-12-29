@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Σε κινητά και τάμπλετ, πατήστε δύο φορές στο πλάι του βίντεο για να μεταβείτε 10 δευτερόλεπτα.",
   "The film and series player now uses the same filled icons as the menus.": "Η αναπαραγωγή ταινιών και σειρών χρησιμοποιεί πλέον τα ίδια γεμάτα εικονίδια με τα μενού.",
   "The setting now lists the same entries as the bar, in the same order.": "Η ρύθμιση δείχνει πλέον τα ίδια στοιχεία με τη γραμμή, με την ίδια σειρά.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Πύλες Stalker: τα λογότυπα που δίνονται μόνο ως όνομα αρχείου εμφανίζονται πλέον μετά την ανανέωση της λίστας."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Πύλες Stalker: τα λογότυπα που δίνονται μόνο ως όνομα αρχείου εμφανίζονται πλέον μετά την ανανέωση της λίστας.",
+  "Ready layouts": "Έτοιμες διατάξεις",
+  "Copy from live TV": "Αντιγραφή από τη ζωντανή TV",
+  "Copy from films and series": "Αντιγραφή από ταινίες και σειρές",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Πατήστε παρατεταμένα ένα στοιχείο και σύρετέ το όπου θέλετε. Πατήστε το για το μέγεθός του ή για απόκρυψη.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "Το OK σηκώνει το στοιχείο, τα βέλη το μετακινούν, το OK το αφήνει, το Πίσω ακυρώνει. Κρατήστε το OK για το μέγεθός του ή για απόκρυψη.",
+  "Move to…": "Μετακίνηση σε…",
+  "Normal": "Κανονικό",
+  "Top centre": "Πάνω στο κέντρο",
+  "Middle left": "Μέση αριστερά",
+  "Middle right": "Μέση δεξιά",
+  "Progress bar above": "Γραμμή προόδου πάνω",
+  "Progress bar below": "Γραμμή προόδου κάτω"
 }

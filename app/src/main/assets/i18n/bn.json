@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ফোন ও ট্যাবলেটে ১০ সেকেন্ড এগোতে বা পেছাতে ভিডিওর যেকোনো পাশে দুবার ট্যাপ করুন।",
   "The film and series player now uses the same filled icons as the menus.": "সিনেমা ও সিরিজের প্লেয়ার এখন মেনুর মতো একই ভরাট আইকন ব্যবহার করে।",
   "The setting now lists the same entries as the bar, in the same order.": "সেটিংটি এখন বারের একই আইটেম একই ক্রমে দেখায়।",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker পোর্টাল: শুধু ফাইলের নাম হিসেবে দেওয়া লোগো এখন প্লেলিস্ট রিফ্রেশ করলে দেখা যায়।"
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker পোর্টাল: শুধু ফাইলের নাম হিসেবে দেওয়া লোগো এখন প্লেলিস্ট রিফ্রেশ করলে দেখা যায়।",
+  "Ready layouts": "তৈরি লেআউট",
+  "Copy from live TV": "লাইভ টিভি থেকে কপি করুন",
+  "Copy from films and series": "সিনেমা ও সিরিজ থেকে কপি করুন",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "কোনো আইটেম চেপে ধরে যেখানে চান টেনে নিন। আকার বদলাতে বা লুকাতে ট্যাপ করুন।",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK দিয়ে আইটেম তুলুন, তীর দিয়ে সরান, OK দিয়ে রাখুন, Back দিয়ে বাতিল করুন। আকার বদলাতে বা লুকাতে OK চেপে ধরুন।",
+  "Move to…": "সরান…",
+  "Normal": "স্বাভাবিক",
+  "Top centre": "উপরে মাঝখানে",
+  "Middle left": "মাঝে বামে",
+  "Middle right": "মাঝে ডানে",
+  "Progress bar above": "উপরে প্রোগ্রেস বার",
+  "Progress bar below": "নিচে প্রোগ্রেস বার"
 }

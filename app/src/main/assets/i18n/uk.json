@@ -1919,5 +1919,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "На телефонах і планшетах двічі торкніться краю відео, щоб перемотати на 10 секунд.",
   "The film and series player now uses the same filled icons as the menus.": "Плеєр фільмів і серіалів тепер має ті самі заповнені значки, що й меню.",
   "The setting now lists the same entries as the bar, in the same order.": "Налаштування тепер показує ті самі пункти, що й панель, у тому самому порядку.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Портали Stalker: логотипи, задані лише назвою файлу, тепер відображаються після оновлення плейлиста."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Портали Stalker: логотипи, задані лише назвою файлу, тепер відображаються після оновлення плейлиста.",
+  "Ready layouts": "Готові макети",
+  "Copy from live TV": "Скопіювати з прямого ефіру",
+  "Copy from films and series": "Скопіювати з фільмів і серіалів",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Натисніть і утримуйте елемент та перетягніть куди треба. Торкніться, щоб змінити розмір або сховати.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK бере елемент, стрілки переміщують, OK ставить на місце, «Назад» скасовує. Утримуйте OK, щоб змінити розмір або сховати.",
+  "Move to…": "Перемістити в…",
+  "Normal": "Звичайний",
+  "Top centre": "Угорі посередині",
+  "Middle left": "Посередині ліворуч",
+  "Middle right": "Посередині праворуч",
+  "Progress bar above": "Смуга прогресу вгорі",
+  "Progress bar below": "Смуга прогресу внизу"
 }

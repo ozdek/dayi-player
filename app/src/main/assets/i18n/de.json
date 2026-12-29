@@ -1926,5 +1926,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Auf Handys und Tablets zweimal seitlich auf das Video tippen, um 10 Sekunden zu springen.",
   "The film and series player now uses the same filled icons as the menus.": "Der Player für Filme und Serien nutzt jetzt dieselben ausgefüllten Symbole wie die Menüs.",
   "The setting now lists the same entries as the bar, in the same order.": "Die Einstellung zeigt jetzt dieselben Einträge wie die Leiste, in derselben Reihenfolge.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-Portale: Logos, die nur als Dateiname angegeben sind, erscheinen jetzt nach dem Aktualisieren der Playlist."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-Portale: Logos, die nur als Dateiname angegeben sind, erscheinen jetzt nach dem Aktualisieren der Playlist.",
+  "Ready layouts": "Fertige Layouts",
+  "Copy from live TV": "Von Live-TV kopieren",
+  "Copy from films and series": "Von Filmen und Serien kopieren",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Ein Element gedrückt halten und an die gewünschte Stelle ziehen. Antippen, um die Größe zu ändern oder es auszublenden.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK nimmt ein Element auf, die Pfeiltasten verschieben es, OK legt es ab, Zurück bricht ab. OK gedrückt halten, um die Größe zu ändern oder es auszublenden.",
+  "Move to…": "Verschieben nach…",
+  "Normal": "Normal",
+  "Top centre": "Oben Mitte",
+  "Middle left": "Mitte links",
+  "Middle right": "Mitte rechts",
+  "Progress bar above": "Fortschrittsbalken oben",
+  "Progress bar below": "Fortschrittsbalken unten"
 }

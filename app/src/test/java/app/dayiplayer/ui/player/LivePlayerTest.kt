@@ -27,6 +27,11 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.AppTheme
+import app.dayiplayer.data.InfoBarAlign
+import app.dayiplayer.data.InfoBarElement
+import app.dayiplayer.data.InfoBarPlace
+import app.dayiplayer.data.LayoutSpot
+import app.dayiplayer.data.put
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.EpgChannelEntity
 import app.dayiplayer.data.db.EpgOrigin
@@ -140,6 +145,42 @@ class LivePlayerTest {
             view.draw(android.graphics.Canvas(picture))
             File(folder, "player-$name.png").outputStream().use { picture.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         }
+    }
+
+    /** Elements placed around the screen stand there, away from the bar. */
+    private fun aroundTheScreen(s: AppSettings): AppSettings {
+        val items = s.infoBar.layout()
+            .put(InfoBarElement.NAME, LayoutSpot(InfoBarPlace.SCREEN, InfoBarAlign.LEFT))
+            .put(InfoBarElement.CLOCK, LayoutSpot(InfoBarPlace.SCREEN, InfoBarAlign.RIGHT))
+            .put(InfoBarElement.NOW, LayoutSpot(InfoBarPlace.SCREEN, InfoBarAlign.MIDDLE))
+            .put(InfoBarElement.LOGO, LayoutSpot(InfoBarPlace.SIDES, InfoBarAlign.LEFT))
+            .put(InfoBarElement.NEXT, LayoutSpot(InfoBarPlace.SIDES, InfoBarAlign.RIGHT))
+        return s.copy(infoBar = s.infoBar.copy(items = items))
+    }
+
+    private fun checkTheZones(name: String) {
+        waitFor("the zones") { exists("zone_top") && exists("zone_left") && exists("zone_right") }
+        rule.waitForIdle()
+        shot(name)
+        val top = nodes("zone_top").first().boundsInRoot
+        val bar = nodes("infobar_fields").first().boundsInRoot
+        assertTrue("the top zones stay above the bar: $top $bar", top.bottom <= bar.top)
+    }
+
+    @Test
+    fun theZonesAroundTheScreenOnATv() {
+        start(FormFactor.TV, ::aroundTheScreen)
+        openWithTheRemote()
+        checkTheZones("zones-tv")
+    }
+
+    @Test
+    @Config(qualifiers = "w891dp-h411dp-land-xxhdpi")
+    fun theZonesAroundTheScreenOnAPhone() {
+        start(FormFactor.PHONE, ::aroundTheScreen)
+        if (!exists("options_panel")) rule.onNodeWithTag("player_screen").performClick()
+        waitFor("the controls") { exists("options_panel") }
+        checkTheZones("zones-phone")
     }
 
     private fun openWithTheRemote() {

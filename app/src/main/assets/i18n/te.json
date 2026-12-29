@@ -1918,5 +1918,17 @@
   "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "ఫోన్‌లు, టాబ్లెట్‌లలో 10 సెకన్లు దాటవేయడానికి వీడియో పక్కన రెండుసార్లు నొక్కండి.",
   "The film and series player now uses the same filled icons as the menus.": "సినిమా, సిరీస్ ప్లేయర్ ఇప్పుడు మెనూలలోని అవే నిండు ఐకాన్‌లను వాడుతుంది.",
   "The setting now lists the same entries as the bar, in the same order.": "సెట్టింగ్ ఇప్పుడు బార్‌లోని అవే అంశాలను అదే క్రమంలో చూపుతుంది.",
-  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker పోర్టల్‌లు: ఫైల్ పేరుగా మాత్రమే ఇచ్చిన లోగోలు ఇప్పుడు ప్లేలిస్ట్ రిఫ్రెష్ తర్వాత కనిపిస్తాయి."
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker పోర్టల్‌లు: ఫైల్ పేరుగా మాత్రమే ఇచ్చిన లోగోలు ఇప్పుడు ప్లేలిస్ట్ రిఫ్రెష్ తర్వాత కనిపిస్తాయి.",
+  "Ready layouts": "సిద్ధంగా ఉన్న అమరికలు",
+  "Copy from live TV": "లైవ్ టీవీ నుండి కాపీ చేయి",
+  "Copy from films and series": "సినిమాలు, సిరీస్ నుండి కాపీ చేయి",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "ఒక అంశాన్ని నొక్కి పట్టుకుని మీకు కావలసిన చోటికి లాగండి. పరిమాణం మార్చడానికి లేదా దాచడానికి ట్యాప్ చేయండి.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK అంశాన్ని ఎత్తుతుంది, బాణాలు కదుపుతాయి, OK ఉంచుతుంది, Back రద్దు చేస్తుంది. పరిమాణం మార్చడానికి లేదా దాచడానికి OK నొక్కి పట్టుకోండి.",
+  "Move to…": "ఇక్కడికి తరలించు…",
+  "Normal": "సాధారణం",
+  "Top centre": "పైన మధ్యలో",
+  "Middle left": "మధ్యలో ఎడమ",
+  "Middle right": "మధ్యలో కుడి",
+  "Progress bar above": "పైన ప్రోగ్రెస్ బార్",
+  "Progress bar below": "కింద ప్రోగ్రెస్ బార్"
 }
