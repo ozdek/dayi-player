@@ -1940,5 +1940,7 @@
   "A new top row on phones": "फ़ोन पर नई ऊपरी पंक्ति",
   "Search, Settings and your account are now at the top of every page.": "खोज, सेटिंग्स और आपका खाता अब हर पेज के ऊपर हैं।",
   "Back button": "बैक बटन",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "लाइव टीवी से बैक करने पर होम पेज खुलता है। फ़ोन पर होम पेज पर बैक करने से ऐप बंद होता है।"
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "लाइव टीवी से बैक करने पर होम पेज खुलता है। फ़ोन पर होम पेज पर बैक करने से ऐप बंद होता है।",
+  "XGIMI projectors": "XGIMI प्रोजेक्टर",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "चैनल बदलते समय रीस्टार्ट रोकने की एक बिना जाँची कोशिश। लॉग में अब अचानक हुआ रीस्टार्ट दर्ज होता है।"
 }

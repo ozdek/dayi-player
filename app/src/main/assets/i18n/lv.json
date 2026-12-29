@@ -1938,5 +1938,7 @@
   "A new top row on phones": "Jauna augšējā rinda tālruņos",
   "Search, Settings and your account are now at the top of every page.": "Meklēšana, iestatījumi un jūsu konts tagad ir katras lapas augšpusē.",
   "Back button": "Poga Atpakaļ",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Atpakaļ no tiešraides TV atver sākumlapu. Tālruņos Atpakaļ sākumlapā aizver lietotni."
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Atpakaļ no tiešraides TV atver sākumlapu. Tālruņos Atpakaļ sākumlapā aizver lietotni.",
+  "XGIMI projectors": "XGIMI projektori",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Nepārbaudīts mēģinājums novērst restartēšanos, mainot kanālus. Žurnālā tagad tiek atzīmēta pēkšņa restartēšanās."
 }

@@ -1940,5 +1940,7 @@
   "A new top row on phones": "Új felső sor a telefonokon",
   "Search, Settings and your account are now at the top of every page.": "A keresés, a beállítások és a fiókja mostantól minden oldal tetején van.",
   "Back button": "Vissza gomb",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Az élő adásból a Vissza a kezdőlapot nyitja meg. Telefonon a kezdőlapon a Vissza kilép az alkalmazásból."
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Az élő adásból a Vissza a kezdőlapot nyitja meg. Telefonon a kezdőlapon a Vissza kilép az alkalmazásból.",
+  "XGIMI projectors": "XGIMI projektorok",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Nem tesztelt próbálkozás a csatornaváltáskori újraindulások ellen. A napló mostantól feljegyzi a váratlan újraindulást."
 }

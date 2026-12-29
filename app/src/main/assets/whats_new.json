@@ -3,7 +3,8 @@
     {"title": "Continue watching", "text": "With Simkl connected, it now follows what you watched or paused anywhere. Trakt was removed."},
     {"title": "Player layout", "text": "Place each item anywhere on the screen, in live TV and in films."},
     {"title": "A new top row on phones", "text": "Search, Settings and your account are now at the top of every page."},
-    {"title": "Back button", "text": "Back from live TV opens the home page. On phones, Back on the home page leaves the app."}
+    {"title": "Back button", "text": "Back from live TV opens the home page. On phones, Back on the home page leaves the app."},
+    {"title": "XGIMI projectors", "text": "An untested try against restarts when changing channels. The log now notes a sudden restart."}
   ],
   "0.9.86.5": [
     {"title": "Account window", "text": "Each playlist now takes two lines, with buttons to add and edit lists."},

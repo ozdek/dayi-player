@@ -1942,5 +1942,7 @@
   "A new top row on phones": "Une nouvelle barre en haut sur les téléphones",
   "Search, Settings and your account are now at the top of every page.": "La recherche, les paramètres et votre compte sont désormais en haut de chaque page.",
   "Back button": "Bouton Retour",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Retour depuis la TV en direct ouvre la page d'accueil. Sur téléphone, Retour sur la page d'accueil quitte l'application."
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Retour depuis la TV en direct ouvre la page d'accueil. Sur téléphone, Retour sur la page d'accueil quitte l'application.",
+  "XGIMI projectors": "Projecteurs XGIMI",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Un essai non testé contre les redémarrages lors du changement de chaîne. Le journal note désormais un redémarrage soudain."
 }

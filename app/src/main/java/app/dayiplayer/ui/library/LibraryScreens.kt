@@ -106,10 +106,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     val first = remember { FocusRequester() }
     // The poster opened from here: coming back from its page, the focus returns to it (not to the first chip).
     var backTo by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) {
-        if (backTo == null) focusSoon(first)
-        else { delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the poster is gone: the start
-    }
+    LaunchedEffect(Unit) { if (backTo == null) focusSoon(first) }
     // The groups from the left, as on the Movies and Series pages; OK or a tap shows that group here.
     val touch = LocalFormFactor.current != FormFactor.TV
     var drawer by remember { mutableStateOf(false) }
@@ -168,7 +165,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                     items(genres, key = { "g:$it" }) { g -> Chip(g, genre == g, "library_genre_$g") { genre = if (genre == g) null else g } }
                 }
             }
-            LibraryGrid(lists, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null },
+            LibraryGrid(lists, series, everything, chosen, search = "", sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null }, onGone = { focusSoon(first); backTo = null },
                 enter = enter, onEntered = { enter = false }, onLeft = if (touch) null else ({ openDrawer(it) }))
         }
     }
@@ -202,6 +199,8 @@ internal fun LibraryGrid(
     lists: List<Long>, series: Boolean, all: Boolean, category: String?, search: String, sort: Int, genre: String? = null, modifier: Modifier = Modifier,
     /** The poster ("m<id>" / "s<id>") opened last: [backTo] is it while its page is open, and the focus goes back to it ([onRestored] once it has). */
     backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
+    /** [backTo]'s poster is not among the titles any more. */
+    onGone: suspend () -> Unit = {},
     onSearching: (Boolean) -> Unit = {},
     /** Puts the focus on the first poster once it is there. */
     enter: Boolean = false, onEntered: () -> Unit = {},
@@ -233,11 +232,17 @@ internal fun LibraryGrid(
     fun highlightedKey() = (highlighted as? MovieEntity)?.let { "m${it.playlistId}:${it.streamId}" } ?: (highlighted as? app.dayiplayer.data.db.SeriesEntity)?.let { "s${it.playlistId}:${it.seriesId}" }
     val back = remember { FocusRequester() }
     val loaded = if (series) shows.itemSnapshotList.items.size else movies.itemSnapshotList.items.size
-    LaunchedEffect(backTo, if (series) shows.itemCount else movies.itemCount, loaded) {
+    val loads = if (series) shows.loadState else movies.loadState
+    val loading = listOf(loads.refresh, loads.prepend, loads.append).any { it is androidx.paging.LoadState.Loading }
+    LaunchedEffect(backTo, if (series) shows.itemCount else movies.itemCount, loaded, loading) {
         val want = backTo ?: return@LaunchedEffect
         val at = if (series) shows.itemSnapshotList.indexOfFirst { it != null && "s${it.playlistId}:${it.seriesId}" == want }
         else movies.itemSnapshotList.indexOfFirst { it != null && "m${it.playlistId}:${it.streamId}" == want }
-        if (at < 0) return@LaunchedEffect // not loaded (yet)
+        if (at < 0) {
+            // Not loaded yet, or gone. Only time with nothing loading counts: a long list takes a while to get there again.
+            if (!loading) { delay(3_000); onGone() }
+            return@LaunchedEffect
+        }
         if (gridState.layoutInfo.visibleItemsInfo.none { it.index == at }) gridState.scrollToItem(at)
         app.dayiplayer.ui.focusUntilHeld(back) { highlightedKey() == want }
         onRestored()

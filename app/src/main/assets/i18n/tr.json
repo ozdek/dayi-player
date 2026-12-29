@@ -2027,5 +2027,7 @@
   "A new top row on phones": "Telefonlarda yeni üst satır",
   "Search, Settings and your account are now at the top of every page.": "Arama, Ayarlar ve hesabınız artık her sayfanın üstünde.",
   "Back button": "Geri tuşu",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Canlı yayından Geri ana sayfayı açar. Telefonlarda ana sayfada Geri uygulamadan çıkar."
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Canlı yayından Geri ana sayfayı açar. Telefonlarda ana sayfada Geri uygulamadan çıkar.",
+  "XGIMI projectors": "XGIMI projektörler",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Kanal değiştirirken yeniden başlamaya karşı denenmemiş bir önlem. Ani yeniden başlama artık kayda yazılıyor."
 }

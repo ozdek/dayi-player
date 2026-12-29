@@ -1939,5 +1939,7 @@
   "A new top row on phones": "Uusi ylärivi puhelimissa",
   "Search, Settings and your account are now at the top of every page.": "Haku, asetukset ja tilisi ovat nyt jokaisen sivun yläreunassa.",
   "Back button": "Takaisin-painike",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Takaisin suorasta lähetyksestä avaa aloitussivun. Puhelimissa Takaisin aloitussivulla sulkee sovelluksen."
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Takaisin suorasta lähetyksestä avaa aloitussivun. Puhelimissa Takaisin aloitussivulla sulkee sovelluksen.",
+  "XGIMI projectors": "XGIMI-projektorit",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Testaamaton yritys estää uudelleenkäynnistykset kanavaa vaihdettaessa. Loki kirjaa nyt äkillisen uudelleenkäynnistyksen."
 }

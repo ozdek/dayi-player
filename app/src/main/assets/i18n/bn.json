@@ -1939,5 +1939,7 @@
   "A new top row on phones": "ফোনে নতুন উপরের সারি",
   "Search, Settings and your account are now at the top of every page.": "সার্চ, সেটিংস ও আপনার অ্যাকাউন্ট এখন প্রতিটি পৃষ্ঠার উপরে আছে।",
   "Back button": "ব্যাক বোতাম",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "লাইভ টিভি থেকে ব্যাক করলে হোম পৃষ্ঠা খোলে। ফোনে হোম পৃষ্ঠায় ব্যাক করলে অ্যাপ বন্ধ হয়।"
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "লাইভ টিভি থেকে ব্যাক করলে হোম পৃষ্ঠা খোলে। ফোনে হোম পৃষ্ঠায় ব্যাক করলে অ্যাপ বন্ধ হয়।",
+  "XGIMI projectors": "XGIMI প্রজেক্টর",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "চ্যানেল বদলানোর সময় রিস্টার্ট ঠেকানোর একটি অপরীক্ষিত চেষ্টা। লগে এখন হঠাৎ রিস্টার্টের কথা লেখা থাকে।"
 }

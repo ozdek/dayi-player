@@ -1940,5 +1940,7 @@
   "A new top row on phones": "Новий верхній рядок на телефонах",
   "Search, Settings and your account are now at the top of every page.": "Пошук, налаштування та ваш обліковий запис тепер угорі кожної сторінки.",
   "Back button": "Кнопка «Назад»",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "«Назад» із прямого етеру відкриває головну сторінку. На телефонах «Назад» на головній сторінці закриває застосунок."
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "«Назад» із прямого етеру відкриває головну сторінку. На телефонах «Назад» на головній сторінці закриває застосунок.",
+  "XGIMI projectors": "Проєктори XGIMI",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Неперевірена спроба уникнути перезапусків під час перемикання каналів. Журнал тепер фіксує раптовий перезапуск."
 }
