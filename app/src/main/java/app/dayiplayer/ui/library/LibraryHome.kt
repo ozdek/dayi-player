@@ -16,6 +16,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.Color
@@ -586,7 +587,7 @@ private fun HomeRows(
         val rowHeight = card * 1.5f + 88.dp
         val heroHeight = if (phone) 0.dp else (maxHeight - rowHeight - 12.dp).coerceIn(0.dp, 300.dp)
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (!phone && shown != null && heroHeight >= 110.dp) Hero(shown, filmDetails, pager, Modifier.height(heroHeight), full = heroHeight >= 190.dp)
+            if (!phone && shown != null && heroHeight >= 110.dp) Hero(shown, filmDetails, pager, Modifier.height(heroHeight), heroHeight)
             // Two focus groups: this outer one handles leaving the rows (its exit rules would be replaced by the
             // focusRestorer's if both sat on the list); the list inside remembers the poster for coming back.
             val leftOpens = onLeft != null && categories?.isNotEmpty() == true
@@ -716,7 +717,7 @@ private fun EmptyLibrary(pid: Long, series: Boolean) {
 
 /** One title large: its name, facts, rating, description (when there is room) and Watch now / More info. */
 @Composable
-private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, pager: HeroPager, modifier: Modifier, full: Boolean) {
+private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, pager: HeroPager, modifier: Modifier, height: Dp) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -752,10 +753,18 @@ private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, 
     // The swipe takes the banner's whole width, not only the text's.
     Box(modifier.fillMaxWidth().then(swipe).testTag("library_hero")) {
     Column(Modifier.fillMaxWidth(0.58f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
+        // What the height holds, in the viewer's text size: the description goes first, then the name's second line, then its size.
+        val text = LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val full = height >= 190.dp * text
+        val nameLines = if (height >= (if (full) 215.dp else 170.dp) * text) 2 else 1
+        val small = height < 130.dp * text
         val d = shownInfo(shown, (shown as? MovieEntity)?.let { filmDetails[it.playlistId to it.streamId] }).details
-        when (shown) {
-            is MovieEntity -> TitleInfo(shown.name, filmParts(d), d.rating, if (full) d.plot else null, 2, big = true)
-            is SeriesEntity -> TitleInfo(shown.name, listOfNotNull(d.year, d.genre), d.rating, if (full) d.plot else null, 2, big = true)
+        // Measured after the buttons, so that a short banner never squeezes them (their words were cut off at the bottom).
+        Column(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            when (shown) {
+                is MovieEntity -> TitleInfo(shown.name, filmParts(d), d.rating, if (full) d.plot else null, 2, big = true, nameLines = nameLines, small = small)
+                is SeriesEntity -> TitleInfo(shown.name, listOfNotNull(d.year, d.genre), d.rating, if (full) d.plot else null, 2, big = true, nameLines = nameLines, small = small)
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             ActionButton(t("Watch now"), ::watch, playKeys, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
