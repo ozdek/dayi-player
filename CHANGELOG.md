@@ -5,10 +5,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-### Fixed
-- **XGIMI projectors: a try against restarts when changing channels.** Each channel now opens the picture decoder afresh, and quick changes wait up to 1.5 seconds. Changing channels can be a little slower there. We could not test it on such a projector.
-- **If a device restarts while you watch, the log now says so.** Send the log afterwards (Settings → About): it shows when it happened and which channel was opened last.
-
 ## 0.9.86.6 — 2026-12-29
 
 Everything since 0.9.86.5.
@@ -28,6 +24,8 @@ Everything since 0.9.86.5.
 ### Fixed
 - **Sports on an upright tablet shows the live picture again,** across the top of the page and on a game's own page.
 - **Back on the home page leaves the app on phones and tablets.** It no longer opens live TV first. If "Confirm before exiting the app" is on, it asks first.
+- **XGIMI projectors: a try against restarts when changing channels.** Each channel now opens the picture decoder afresh, and quick changes wait up to 1.5 seconds. Changing channels can be a little slower there. We could not test it on such a projector.
+- **If a device restarts while you watch, the log now says so.** Send the log afterwards (Settings → About): it shows when it happened and which channel was opened last.
 
 ## 0.9.86.5 — 2026-12-29
 

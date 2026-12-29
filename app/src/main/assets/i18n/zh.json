@@ -1944,5 +1944,7 @@
   "A new top row on phones": "手机上全新的顶部栏",
   "Search, Settings and your account are now at the top of every page.": "搜索、设置和您的账户现在位于每个页面顶部。",
   "Back button": "返回键",
-  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "在直播中按返回会打开主页。在手机上，在主页按返回会退出应用。"
+  "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "在直播中按返回会打开主页。在手机上，在主页按返回会退出应用。",
+  "XGIMI projectors": "XGIMI 投影仪",
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "针对换台时重启的一项尝试，尚未测试。日志现在会记录突然的重启。"
 }
