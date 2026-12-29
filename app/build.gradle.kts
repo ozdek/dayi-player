@@ -105,6 +105,9 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // All the tests run in one JVM, and Gradle's 512 MB fills up: the collector then runs without end, so a test
+        // that waits for the screen times out, or the run never ends.
+        unitTests.all { it.maxHeapSize = "3g" }
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
         animationsDisabled = true
     }
