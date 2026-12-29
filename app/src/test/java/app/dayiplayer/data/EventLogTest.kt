@@ -18,6 +18,8 @@ class EventLogTest {
             val text = log.text()
             assertTrue(text, "Archive: 3 links: index.m3u8?utc=1795165200&lutc=1795172400" in text)
             assertFalse("no login: $text", "secret" in text)
+            log.sync()
+            assertEquals("saving changes nothing", text, log.text())
             repeat(200) { log.add("Player", "line $it") }
             val kept = log.text()
             assertTrue("bounded: ${kept.length}", File(dir, "events.log").length() <= 2_000)

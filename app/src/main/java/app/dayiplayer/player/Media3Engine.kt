@@ -665,6 +665,8 @@ class Media3Engine(
             workingUrl[channelKey]?.takeIf { StreamFallback.otherFormat(it) == url } ?: url, headers, userAgent, channelKey,
             originalUrl = url, startAtMs = startAtMs, drm = drm, manifestMime = manifestMime, alternatives = alternatives, subtitle = subtitle,
         )
+        // On disk before the player changes over: a box that restarts here takes the last unsaved lines with it.
+        app.dayiplayer.data.EventLog.noteSaved("Player", "Opening ${app.dayiplayer.data.Logs.archiveForm(url)}")
         cancelDecoderRetry()
         tooLargeNoted = false
         decoderChoice.onChannelStart()
@@ -692,8 +694,9 @@ class Media3Engine(
         lastError = null
         dropBurst.reset()
         // Amlogic boxes (reports #50, #53, #54): a decoder rebuilt again within a second or so of the last start has panicked the box.
+        // XGIMI projectors get the same gap (see isXgimi).
         main.removeCallbacks(zapRunnable)
-        val wait = if (isAmlogicDecoder(videoDecoder)) zapWaitMs(lastZapStartMs, SystemClock.elapsedRealtime()) else 0L
+        val wait = if (needsNewDecoderPerChannel(videoDecoder)) zapWaitMs(lastZapStartMs, SystemClock.elapsedRealtime()) else 0L
         lastZapStartMs = SystemClock.elapsedRealtime() + wait
         if (wait > 0) main.postDelayed(zapRunnable, wait) else startCurrent()
     }

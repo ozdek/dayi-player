@@ -18,9 +18,25 @@ class EventLog(private val dir: File, private val maxBytes: Long = 300_000L) {
         runCatching {
             val file = File(dir, FILE)
             // Past the limit, the older half goes (whole lines only).
-            if (file.length() > maxBytes / 2) file.writeText(file.readText().takeLast((maxBytes / 4).toInt()).substringAfter('\n'))
+            if (file.length() > maxBytes / 2) trim(file)
             file.appendText("${STAMP.get()!!.format(Date())} $area: ${Logs.clean(message).replace('\n', ' ')}\n")
         }
+    }
+
+    // The newer half is written beside the diary and then takes its place: a restart in between keeps the whole old one.
+    private fun trim(file: File) {
+        val next = File(dir, "$FILE.new")
+        java.io.FileOutputStream(next).use {
+            it.write(file.readText().takeLast((maxBytes / 4).toInt()).substringAfter('\n').toByteArray())
+            it.fd.sync()
+        }
+        next.renameTo(file)
+    }
+
+    /** Puts the lines written so far on the storage itself, so that they outlast a sudden restart of the box. */
+    @Synchronized
+    fun sync() {
+        runCatching { java.io.FileOutputStream(File(dir, FILE), true).use { it.fd.sync() } }
     }
 
     @Synchronized
@@ -43,10 +59,21 @@ class EventLog(private val dir: File, private val maxBytes: Long = 300_000L) {
         private val writer = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "dayi-diary").apply { isDaemon = true } }
 
         /** Writes down what happened, in the app's diary and the system log. */
-        fun note(area: String, message: String) {
+        fun note(area: String, message: String) = write(area, message, sync = false)
+
+        /** [note], saved to storage at once (without making the caller wait): for a step a box may restart on. */
+        fun noteSaved(area: String, message: String) = write(area, message, sync = true)
+
+        private fun write(area: String, message: String, sync: Boolean) {
             android.util.Log.i("Dayı Player", "$area: $message")
             val log = current ?: return
-            runCatching { writer.execute { log.add(area, message) } }
+            runCatching { writer.execute { log.add(area, message); if (sync) log.sync() } }
+        }
+
+        /** Saves the lines written so far to storage, without making the caller wait. */
+        fun save() {
+            val log = current ?: return
+            runCatching { writer.execute { log.sync() } }
         }
 
         /** The diary, after the lines still waiting to be written (at most a moment). */
