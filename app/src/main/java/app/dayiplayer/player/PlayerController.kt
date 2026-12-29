@@ -651,7 +651,7 @@ class PlayerController(
 
     /**
      * The Radio screen opened: a TV channel (live or from the archive) stops instead of being heard behind it, and
-     * comes back live on the next screen with the video. A radio station plays on.
+     * comes back live on Live TV or the guide. A radio station plays on.
      */
     fun enterRadio() {
         val channel = _current.value
@@ -665,7 +665,7 @@ class PlayerController(
         stop()
     }
 
-    /** Back on a screen with the video: the channel [pauseForScreen] stopped plays again, live. */
+    /** Back on Live TV or the guide: the channel [pauseForScreen] stopped plays again, live. */
     fun resumeAfterScreen() {
         val (channel, userAgent) = stoppedForScreen ?: return
         stoppedForScreen = null

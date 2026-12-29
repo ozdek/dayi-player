@@ -45,6 +45,7 @@ import app.dayiplayer.data.db.EpgSourceEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.ProgrammeEntity
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
@@ -52,6 +53,7 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -216,6 +218,47 @@ class SportsPageTest {
         show(FormFactor.TABLET)
         waitFor { exists("schedule_game_13") && exists("schedule_game_41") }
         shot("tablet-games")
+    }
+
+    /** A channel on, without a real player behind it. */
+    private fun playing() {
+        val field = graph.player.javaClass.getDeclaredField("_current").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        (field.get(graph.player) as MutableStateFlow<ChannelEntity?>).value = ChannelEntity(
+            playlistId = 1, stableKey = "a", number = 1, name = "Test channel", groupName = null, logoUrl = null, streamUrl = "s",
+            tvgId = null, tvgName = null, userAgent = null, referrer = null, epgRef = null, logoFallback = null, catchupDays = null, sortIndex = 1, syncStamp = 1,
+        )
+    }
+
+    /** The picture's width and height in dp, with a channel on. */
+    private fun picture(device: FormFactor, name: String): Pair<Float, Float> {
+        playing()
+        show(device)
+        waitFor { exists("schedule_game_13") && exists("sports_picture") }
+        shot(name)
+        val size = rule.onNodeWithTag("sports_picture").fetchSemanticsNode().size
+        val density = rule.activity.resources.displayMetrics.density
+        return size.width / density to size.height / density
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi")
+    fun anUprightTabletHasThePictureOnTop() {
+        val (width, height) = picture(FormFactor.TABLET, "tablet-upright-picture")
+        assertTrue("$width x $height", width > 700 && height > 380)
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aTabletsPictureGrowsWithItsScreen() {
+        val (width, height) = picture(FormFactor.TABLET, "tablet-picture")
+        assertTrue("$width x $height", width in 370f..400f && height > 200)
+    }
+
+    @Test
+    fun aTvsPictureStaysSmall() {
+        val (width, _) = picture(FormFactor.TV, "tv-picture")
+        assertTrue("$width", width in 222f..226f)
     }
 
     /** A sport between seasons (Formula 1 in winter) keeps its chip and says when it goes on, on every device. */
