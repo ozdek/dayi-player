@@ -1949,7 +1949,5 @@
   "Back button": "زر الرجوع",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "الرجوع من البث المباشر يفتح الصفحة الرئيسية. وعلى الهواتف، الرجوع من الصفحة الرئيسية يغلق التطبيق.",
   "XGIMI projectors": "أجهزة عرض XGIMI",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "محاولة لم تُختبر للحد من إعادة التشغيل عند تغيير القنوات. ويسجّل السجل الآن أي إعادة تشغيل مفاجئة.",
-"Account": "الحساب",
-"Assistant": "المساعد"
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "محاولة لم تُختبر للحد من إعادة التشغيل عند تغيير القنوات. ويسجّل السجل الآن أي إعادة تشغيل مفاجئة."
 }

@@ -1942,7 +1942,5 @@
   "Back button": "უკან ღილაკი",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "პირდაპირი ეთერიდან „უკან“ მთავარ გვერდს ხსნის. ტელეფონებზე მთავარ გვერდზე „უკან“ აპს ხურავს.",
   "XGIMI projectors": "XGIMI პროექტორები",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "არხის შეცვლისას გადატვირთვების წინააღმდეგ შეუმოწმებელი ცდა. ჟურნალში ახლა აღინიშნება მოულოდნელი გადატვირთვა.",
-"Account": "ანგარიში",
-"Assistant": "ასისტენტი"
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "არხის შეცვლისას გადატვირთვების წინააღმდეგ შეუმოწმებელი ცდა. ჟურნალში ახლა აღინიშნება მოულოდნელი გადატვირთვა."
 }

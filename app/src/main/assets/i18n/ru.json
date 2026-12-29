@@ -1949,7 +1949,5 @@
   "Back button": "Кнопка «Назад»",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "«Назад» из прямого эфира открывает главную страницу. На телефонах «Назад» на главной странице закрывает приложение.",
   "XGIMI projectors": "Проекторы XGIMI",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Непроверенная попытка избежать перезагрузок при переключении каналов. В журнале теперь отмечается внезапная перезагрузка.",
-"Account": "Аккаунт",
-"Assistant": "Помощник"
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Непроверенная попытка избежать перезагрузок при переключении каналов. В журнале теперь отмечается внезапная перезагрузка."
 }

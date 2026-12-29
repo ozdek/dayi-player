@@ -56,6 +56,7 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.home.HomeAccount
+import app.dayiplayer.ui.home.RoundButton
 import app.dayiplayer.ui.home.WeatherLine
 import app.dayiplayer.ui.home.weatherNow
 import app.dayiplayer.ui.library.LibraryTab
@@ -103,25 +104,22 @@ fun BottomMenu(upright: Boolean, video: Boolean, screen: @Composable BoxScope.()
 internal val LocalPhoneAccounts = staticCompositionLocalOf<() -> Unit> { {} }
 
 /**
- * Search, Settings, the accounts and the assistant on phones, in a rounded bar like the one at the bottom ([PhoneBottomBar]).
- * Only the home page has them ([PhoneTopRow]); with the home page turned off, the Live screen does ([PhoneLiveTitle]).
- * [button] gives each one its focus.
+ * Search, Settings, the accounts and the assistant on phones, as round buttons. Only the home page has them
+ * ([PhoneTopRow]); with the home page turned off, the Live screen does ([PhoneLiveTitle]). [button] gives each one its focus.
  */
 @Composable
-private fun PhoneButtons(onAccounts: () -> Unit, width: Dp, button: (String) -> Modifier) {
+private fun PhoneButtons(onAccounts: () -> Unit, size: Dp, button: (String) -> Modifier) {
     val nav = LocalNavigator.current
     val graph = LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
     val kids by graph.profiles.kidsOn.collectAsState(initial = false)
     val assistant = MenuShown(settings, hasGuide = false, library = false, kids = kids).assistant
-    Row(
-        Modifier.clip(Tokens.PillShape).background(Tokens.Surface).border(1.dp, Tokens.Raised, Tokens.PillShape)
-            .padding(horizontal = 6.dp, vertical = 4.dp).testTag("phone_top_bar"),
-    ) {
-        BarItem(width, Icons.Rounded.Search, t("Search"), false, "tab_search", button("tab_search")) { openSection(nav, Screen.Search) }
-        BarItem(width, Icons.Rounded.Settings, t("Settings"), false, "tab_settings", button("tab_settings")) { openSection(nav, Screen.Settings) }
-        if (!kids || settings.profiles) BarItem(width, Icons.Rounded.AccountCircle, t("Account"), false, "home_account", button("home_account"), onAccounts)
-        if (assistant) BarItem(width, Icons.Rounded.AutoAwesome, t("Assistant"), false, "tab_assistant", button("tab_assistant")) { openSection(nav, Screen.Assistant) }
+    Row(Modifier.testTag("phone_top_bar"), horizontalArrangement = Arrangement.spacedBy(if (size < 44.dp) 4.dp else 8.dp)) {
+        fun tagged(tag: String) = button(tag).testTag(tag)
+        RoundButton(Icons.Rounded.Search, t("Search"), tagged("tab_search"), { openSection(nav, Screen.Search) }, size = size)
+        RoundButton(Icons.Rounded.Settings, t("Settings"), tagged("tab_settings"), { openSection(nav, Screen.Settings) }, size = size)
+        if (!kids || settings.profiles) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), tagged("home_account"), onAccounts, size = size)
+        if (assistant) RoundButton(Icons.Rounded.AutoAwesome, t("Ask Dayı Player"), tagged("tab_assistant"), { openSection(nav, Screen.Assistant) }, size = size)
     }
 }
 
@@ -137,8 +135,8 @@ internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, 
         // A narrow phone: smaller entries, so the weather and date keep their room.
         val narrow = maxWidth < 360.dp
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (narrow) 4.dp else 8.dp)) {
-            Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(if (narrow) 30.dp else 38.dp))
-            PhoneButtons(onAccounts, if (narrow) 44.dp else 50.dp, button)
+            Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(if (narrow) 32.dp else 40.dp))
+            PhoneButtons(onAccounts, if (narrow) 38.dp else 44.dp, button)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                 weather?.let { WeatherLine(it, place?.name) }
                 Text(date, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
@@ -163,7 +161,7 @@ internal fun PhoneLiveTitle() {
             t("Live TV"), modifier = Modifier.weight(1f).testTag("phone_live_title"), maxLines = 1, overflow = TextOverflow.Ellipsis,
             style = TextStyle(color = Tokens.Text, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold),
         )
-        if (!settings.showHome) PhoneButtons(LocalPhoneAccounts.current, 48.dp) { Modifier }
+        if (!settings.showHome) PhoneButtons(LocalPhoneAccounts.current, 40.dp) { Modifier }
     }
 }
 
