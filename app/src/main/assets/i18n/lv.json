@@ -1911,5 +1911,11 @@
   "With the remote, Back in the channel list now returns to the video.": "Tālvadības poga “Atpakaļ” kanālu sarakstā tagad atgriež pie video.",
   "Series and film pages now open at once after a playlist refresh.": "Seriālu un filmu lapas pēc atskaņošanas saraksta atsvaidzināšanas tagad atveras uzreiz.",
   "Match details, dates and day names are now in your language.": "Spēļu informācija, datumi un dienas tagad ir jūsu valodā.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "Vārdi reklāmkaroga pogās apakšā vairs netiek nogriezti."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Vārdi reklāmkaroga pogās apakšā vairs netiek nogriezti.",
+  "Double tap to skip": "Dubultskāriens pārtīšanai",
+  "Icons": "Ikonas",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "Tālruņos un planšetdatoros divreiz pieskarieties video malai, lai pārlēktu 10 sekundes.",
+  "The film and series player now uses the same filled icons as the menus.": "Filmu un seriālu atskaņotājs tagad izmanto tās pašas aizpildītās ikonas kā izvēlnes.",
+  "The setting now lists the same entries as the bar, in the same order.": "Iestatījumā tagad redzami tie paši vienumi kā joslā, tādā pašā secībā.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker portāli: tikai kā faila nosaukums dotie logotipi tagad parādās pēc atskaņošanas saraksta atsvaidzināšanas."
 }

@@ -1909,5 +1909,11 @@
   "With the remote, Back in the channel list now returns to the video.": "Med fjärrkontrollen går Tillbaka i kanallistan nu tillbaka till videon.",
   "Series and film pages now open at once after a playlist refresh.": "Sidor för serier och filmer öppnas nu direkt efter en uppdatering av spellistan.",
   "Match details, dates and day names are now in your language.": "Matchdetaljer, datum och veckodagar visas nu på ditt språk.",
-  "The words in the banner's buttons are no longer cut off at the bottom.": "Orden i bannerns knappar skärs inte längre av nedtill."
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Orden i bannerns knappar skärs inte längre av nedtill.",
+  "Double tap to skip": "Dubbeltryck för att hoppa",
+  "Icons": "Ikoner",
+  "On phones and tablets, tap twice at either side of the video to skip 10 seconds.": "På telefoner och surfplattor kan du dubbeltrycka på videons sida för att hoppa 10 sekunder.",
+  "The film and series player now uses the same filled icons as the menus.": "Spelaren för filmer och serier använder nu samma fyllda ikoner som menyerna.",
+  "The setting now lists the same entries as the bar, in the same order.": "Inställningen visar nu samma poster som fältet, i samma ordning.",
+  "Stalker portals: logos given only as a file name now show after a playlist refresh.": "Stalker-portaler: logotyper som bara anges som filnamn visas nu efter att spellistan uppdaterats."
 }
