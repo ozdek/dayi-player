@@ -1923,5 +1923,12 @@
 "Edit lists": "జాబితాలను సవరించు",
 "%s channels": "%s ఛానెల్‌లు",
 "%s films": "%s సినిమాలు",
-"%s series": "%s సిరీస్‌లు"
+"%s series": "%s సిరీస్‌లు",
+"Account window": "ఖాతా విండో",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "ప్రతి ప్లేలిస్ట్ ఇప్పుడు రెండు వరుసల్లో, జాబితాలను జోడించే, మార్చే బటన్లతో కనిపిస్తుంది.",
+"Searching is faster, mostly on big playlists.": "శోధన ఇప్పుడు వేగంగా ఉంది, ముఖ్యంగా పెద్ద ప్లేలిస్ట్‌లలో.",
+"Less storage": "తక్కువ స్టోరేజ్",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "గైడ్ వివరణలు ఇప్పుడు నిన్న, నేడు, రేపటికి మాత్రమే ఉంచబడతాయి.",
+"Smoother films": "మరింత సాఫీగా సినిమాలు",
+"The search for other copies of titles now waits while a film or episode plays.": "సినిమా లేదా ఎపిసోడ్ ప్లే అవుతున్నప్పుడు శీర్షికల ఇతర కాపీల శోధన ఇప్పుడు వేచి ఉంటుంది."
 }

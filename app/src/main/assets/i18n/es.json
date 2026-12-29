@@ -1931,5 +1931,12 @@
 "Edit lists": "Editar listas",
 "%s channels": "%s canales",
 "%s films": "%s películas",
-"%s series": "%s series"
+"%s series": "%s series",
+"Account window": "Ventana de la cuenta",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Cada lista de reproducción ocupa ahora dos líneas, con botones para añadir y editar listas.",
+"Searching is faster, mostly on big playlists.": "La búsqueda es más rápida, sobre todo con listas grandes.",
+"Less storage": "Menos almacenamiento",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Las descripciones de la guía ahora solo se guardan para ayer, hoy y mañana.",
+"Smoother films": "Películas más fluidas",
+"The search for other copies of titles now waits while a film or episode plays.": "La búsqueda de otras copias de los títulos ahora espera mientras se reproduce una película o un episodio."
 }

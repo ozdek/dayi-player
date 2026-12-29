@@ -1923,5 +1923,12 @@
 "Edit lists": "Uredi popise",
 "%s channels": "Kanali: %s",
 "%s films": "Filmovi: %s",
-"%s series": "Serije: %s"
+"%s series": "Serije: %s",
+"Account window": "Prozor računa",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Svaki popis za reprodukciju sada zauzima dva retka, uz gumbe za dodavanje i uređivanje popisa.",
+"Searching is faster, mostly on big playlists.": "Pretraživanje je brže, osobito na velikim popisima.",
+"Less storage": "Manje pohrane",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Opisi u vodiču sada se čuvaju samo za jučer, danas i sutra.",
+"Smoother films": "Glađi filmovi",
+"The search for other copies of titles now waits while a film or episode plays.": "Traženje drugih kopija naslova sada čeka dok se reproducira film ili epizoda."
 }

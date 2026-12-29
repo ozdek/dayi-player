@@ -1922,5 +1922,12 @@
 "Edit lists": "Rediģēt sarakstus",
 "%s channels": "Kanāli: %s",
 "%s films": "Filmas: %s",
-"%s series": "Seriāli: %s"
+"%s series": "Seriāli: %s",
+"Account window": "Konta logs",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Katrs atskaņošanas saraksts tagad aizņem divas rindas, ar pogām sarakstu pievienošanai un rediģēšanai.",
+"Searching is faster, mostly on big playlists.": "Meklēšana ir ātrāka, īpaši lielos sarakstos.",
+"Less storage": "Mazāk vietas",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Programmas apraksti tagad tiek glabāti tikai par vakardienu, šodienu un rītdienu.",
+"Smoother films": "Plūstošākas filmas",
+"The search for other copies of titles now waits while a film or episode plays.": "Citu nosaukumu kopiju meklēšana tagad pagaida, kamēr tiek atskaņota filma vai sērija."
 }

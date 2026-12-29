@@ -1931,5 +1931,12 @@
 "Edit lists": "تعديل القوائم",
 "%s channels": "القنوات: %s",
 "%s films": "الأفلام: %s",
-"%s series": "المسلسلات: %s"
+"%s series": "المسلسلات: %s",
+"Account window": "نافذة الحساب",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "تشغل كل قائمة تشغيل الآن سطرين، مع أزرار لإضافة القوائم وتعديلها.",
+"Searching is faster, mostly on big playlists.": "أصبح البحث أسرع، خاصة في قوائم التشغيل الكبيرة.",
+"Less storage": "مساحة تخزين أقل",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "تُحفظ أوصاف الدليل الآن لأمس واليوم والغد فقط.",
+"Smoother films": "أفلام أكثر سلاسة",
+"The search for other copies of titles now waits while a film or episode plays.": "ينتظر الآن البحث عن النسخ الأخرى للعناوين أثناء تشغيل فيلم أو حلقة."
 }

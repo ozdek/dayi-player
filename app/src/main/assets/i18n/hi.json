@@ -1924,5 +1924,12 @@
 "Edit lists": "सूचियाँ संपादित करें",
 "%s channels": "%s चैनल",
 "%s films": "%s फ़िल्में",
-"%s series": "%s सीरीज़"
+"%s series": "%s सीरीज़",
+"Account window": "खाता विंडो",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "हर प्लेलिस्ट अब दो पंक्तियों में दिखती है, सूचियाँ जोड़ने और बदलने के बटन के साथ।",
+"Searching is faster, mostly on big playlists.": "खोज अब तेज़ है, ख़ासकर बड़ी प्लेलिस्ट में।",
+"Less storage": "कम स्टोरेज",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "गाइड के विवरण अब केवल कल, आज और आने वाले कल के लिए रखे जाते हैं।",
+"Smoother films": "ज़्यादा स्मूद फ़िल्में",
+"The search for other copies of titles now waits while a film or episode plays.": "फ़िल्म या एपिसोड चलते समय शीर्षकों की दूसरी प्रतियों की खोज अब रुकी रहती है।"
 }

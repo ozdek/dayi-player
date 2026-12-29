@@ -1924,5 +1924,12 @@
 "Edit lists": "Редагувати списки",
 "%s channels": "Канали: %s",
 "%s films": "Фільми: %s",
-"%s series": "Серіали: %s"
+"%s series": "Серіали: %s",
+"Account window": "Вікно облікового запису",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Кожен плейлист тепер займає два рядки, з кнопками додавання та редагування списків.",
+"Searching is faster, mostly on big playlists.": "Пошук став швидшим, особливо у великих плейлистах.",
+"Less storage": "Менше місця",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Описи в телепрограмі тепер зберігаються лише за вчора, сьогодні та завтра.",
+"Smoother films": "Плавніші фільми",
+"The search for other copies of titles now waits while a film or episode plays.": "Пошук інших копій назв тепер чекає, поки йде фільм або серія."
 }

@@ -1923,5 +1923,12 @@
 "Edit lists": "Redaguoti sąrašus",
 "%s channels": "Kanalai: %s",
 "%s films": "Filmai: %s",
-"%s series": "Serialai: %s"
+"%s series": "Serialai: %s",
+"Account window": "Paskyros langas",
+"Each playlist now takes two lines, with buttons to add and edit lists.": "Kiekvienas grojaraštis dabar užima dvi eilutes, su mygtukais sąrašams pridėti ir redaguoti.",
+"Searching is faster, mostly on big playlists.": "Paieška greitesnė, ypač dideliuose grojaraščiuose.",
+"Less storage": "Mažiau vietos",
+"Guide descriptions are now kept only for yesterday, today and tomorrow.": "Programos gido aprašymai dabar saugomi tik vakarykštei, šiandienos ir rytojaus dienoms.",
+"Smoother films": "Sklandesni filmai",
+"The search for other copies of titles now waits while a film or episode plays.": "Kitų pavadinimų kopijų paieška dabar palaukia, kol rodomas filmas ar serija."
 }
