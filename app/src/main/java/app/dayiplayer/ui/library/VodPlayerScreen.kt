@@ -4,7 +4,7 @@ import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
-import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
 import app.dayiplayer.ui.player.rememberNetSpeed
@@ -21,17 +21,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Flag
-import androidx.compose.material.icons.outlined.Forward10
-import androidx.compose.material.icons.outlined.MoreHoriz
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Replay10
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material.icons.outlined.VideoLibrary
-import androidx.compose.material.icons.outlined.VolumeUp
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Flag
+import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Replay10
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Subtitles
+import androidx.compose.material.icons.rounded.VideoLibrary
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
@@ -400,7 +400,7 @@ fun VodPlayerScreen(item: VodPlay) {
                 Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
                     Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Box(Modifier.weight(1f).testTag("vod_top_line")) { topLine?.invoke() }
-                        if (touch) IconControl(Icons.Outlined.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
+                        if (touch) IconControl(Icons.Rounded.Close, t("Close"), { nav.back() }, tag = "vod_close", onHint = { hint = it })
                     }
                 }
             }
@@ -416,29 +416,29 @@ fun VodPlayerScreen(item: VodPlay) {
                 // Box instead of SpaceBetween: the transport row stays at the exact horizontal centre whatever the side groups' widths.
                 Box(Modifier.fillMaxWidth()) {
                     Row(Modifier.align(Alignment.CenterStart), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        IconControl(Icons.Outlined.VolumeUp, t("Audio"), { picker = "audio" }, tag = "vod_audio", onHint = { hint = it })
-                        IconControl(Icons.Outlined.Subtitles, t("Subtitles"), { picker = "subtitles" }, tag = "vod_subtitles", onHint = { hint = it })
+                        IconControl(Icons.AutoMirrored.Rounded.VolumeUp, t("Audio"), { picker = "audio" }, tag = "vod_audio", onHint = { hint = it })
+                        IconControl(Icons.Rounded.Subtitles, t("Subtitles"), { picker = "subtitles" }, tag = "vod_subtitles", onHint = { hint = it })
                     }
                     Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        IconControl(Icons.Outlined.Replay10, t("Back 10 seconds"), { engine.seekBy(-STEP_MS); touched() }, tag = "vod_back10", onHint = { hint = it })
+                        IconControl(Icons.Rounded.Replay10, t("Back 10 seconds"), { engine.seekBy(-STEP_MS); touched() }, tag = "vod_back10", onHint = { hint = it })
                         IconControl(
-                            if (playback.isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause, if (playback.isPaused) t("Play") else t("Pause"),
+                            if (playback.isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, if (playback.isPaused) t("Play") else t("Pause"),
                             { engine.togglePause(); touched() }, Modifier.focusRequester(pause), big = true, tag = "vod_pause", onHint = { hint = it },
                         )
-                        IconControl(Icons.Outlined.Forward10, t("Forward 10 seconds"), { engine.seekBy(STEP_MS); touched() }, tag = "vod_forward10", onHint = { hint = it })
+                        IconControl(Icons.Rounded.Forward10, t("Forward 10 seconds"), { engine.seekBy(STEP_MS); touched() }, tag = "vod_forward10", onHint = { hint = it })
                     }
                     Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (settings.filmSpeed) IconControl(Icons.Outlined.Speed, tf("Speed %s", speedLabel(engine.speed)), { picker = "speed" }, tag = "vod_speed", onHint = { hint = it })
+                        if (settings.filmSpeed) IconControl(Icons.Rounded.Speed, tf("Speed %s", speedLabel(engine.speed)), { picker = "speed" }, tag = "vod_speed", onHint = { hint = it })
                         // Any episode of the series, without leaving the player.
-                        if (sources.size > 1) IconControl(Icons.Outlined.Layers, t("Sources"), { picker = "sources" }, tag = "vod_sources", onHint = { hint = it })
-                        if (item.seriesId != null) IconControl(Icons.Outlined.VideoLibrary, t("Episodes"), { picker = "episodes" }, tag = "vod_episodes", onHint = { hint = it })
+                        if (sources.size > 1) IconControl(Icons.Rounded.Layers, t("Sources"), { picker = "sources" }, tag = "vod_sources", onHint = { hint = it })
+                        if (item.seriesId != null) IconControl(Icons.Rounded.VideoLibrary, t("Episodes"), { picker = "episodes" }, tag = "vod_episodes", onHint = { hint = it })
                         if (item.seriesId != null) {
-                            IconControl(Icons.Outlined.Flag, t("Intro ends here"), {
+                            IconControl(Icons.Rounded.Flag, t("Intro ends here"), {
                                 engine.seekInfo()?.positionMs?.let { at -> introEnd = at; rememberChoice { it.copy(introEndMs = at) } }
                                 touched()
                             }, tag = "vod_intro_set", onHint = { hint = it })
                         }
-                        IconControl(Icons.Outlined.MoreHoriz, t("More"), { picker = "more" }, tag = "vod_more", onHint = { hint = it })
+                        IconControl(Icons.Rounded.MoreHoriz, t("More"), { picker = "more" }, tag = "vod_more", onHint = { hint = it })
                     }
                 }
             }

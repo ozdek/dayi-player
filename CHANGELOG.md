@@ -8,6 +8,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### New
 - **Double tap to skip on phones and tablets.** Tap twice on the right side of the picture to go 10 seconds forward, or on the left side to go back. Keep tapping to go further. It works in films, series, recordings and the archive, and on live channels that can be rewound.
 
+### Changed
+- The buttons of the film and series player now use the same filled icons as the menus.
+
 ### Fixed
 - Settings → Order of the top bar now works as it shows: it lists the bar's own entries in their order (Home can be moved too), Live and TV guide separately, and no longer offers Search or hidden sections on a TV or tablet.
 - Stalker portals: channel logos that the portal gives as a file name only now show. Refresh the playlist once.
