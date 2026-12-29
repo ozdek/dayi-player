@@ -430,11 +430,16 @@ class BottomMenuTest {
         rule.waitUntil(10_000) { exists("setting_show_recordings") }
         rule.onNodeWithTag("setting_show_recordings").performScrollTo()
         shot("sections-phone-settings")
-        for (name in listOf("home", "radar", "radio", "library", "recordings")) {
+        // One at a time: a section that leaves the menus redraws the page, and the next tap must not land while it does.
+        val shown = listOf<Pair<String, (AppSettings) -> Boolean>>(
+            "home" to { it.showHome }, "radar" to { it.showRadar }, "radio" to { it.showRadio },
+            "library" to { it.showLibrary }, "recordings" to { it.showRecordings },
+        )
+        for ((name, on) in shown) {
             rule.onNodeWithTag("setting_show_$name").performScrollTo().performClick()
+            rule.waitUntil(10_000) { !on(graph.settings.latest) }
             rule.waitForIdle()
         }
-        rule.waitUntil(10_000) { with(graph.settings.latest) { !showHome && !showRadar && !showRadio && !showLibrary && !showRecordings } }
         rule.waitUntil(10_000) { !exists("tab_radio") && !exists("tab_library") && !exists("tab_home") }
     }
 
