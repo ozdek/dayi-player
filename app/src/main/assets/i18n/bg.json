@@ -1931,5 +1931,17 @@
 "Less storage": "По-малко памет",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Описанията в програмата вече се пазят само за вчера, днес и утре.",
 "Smoother films": "По-плавни филми",
-"The search for other copies of titles now waits while a film or episode plays.": "Търсенето на други копия на заглавията вече изчаква, докато се гледа филм или епизод."
+"The search for other copies of titles now waits while a film or episode plays.": "Търсенето на други копия на заглавията вече изчаква, докато се гледа филм или епизод.",
+  "Ready layouts": "Готови оформления",
+  "Copy from live TV": "Копирай от телевизията на живо",
+  "Copy from films and series": "Копирай от филмите и сериалите",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Докоснете и задръжте елемент и го плъзнете където искате. Докоснете го за размера му или за да го скриете.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK взима елемента, стрелките го местят, OK го оставя, Назад отменя. Задръжте OK за размера му или за да го скриете.",
+  "Move to…": "Премести в…",
+  "Normal": "Нормален",
+  "Top centre": "Горе в средата",
+  "Middle left": "В средата отляво",
+  "Middle right": "В средата отдясно",
+  "Progress bar above": "Лента за напредък отгоре",
+  "Progress bar below": "Лента за напредък отдолу"
 }

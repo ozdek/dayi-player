@@ -1930,5 +1930,17 @@
 "Less storage": "Méně místa v úložišti",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Popisy v programu se nyní uchovávají jen pro včerejšek, dnešek a zítřek.",
 "Smoother films": "Plynulejší filmy",
-"The search for other copies of titles now waits while a film or episode plays.": "Hledání dalších kopií titulů teď počká, dokud běží film nebo díl."
+"The search for other copies of titles now waits while a film or episode plays.": "Hledání dalších kopií titulů teď počká, dokud běží film nebo díl.",
+  "Ready layouts": "Hotová rozvržení",
+  "Copy from live TV": "Kopírovat z živé TV",
+  "Copy from films and series": "Kopírovat z filmů a seriálů",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Podržte prst na položce a přetáhněte ji, kam chcete. Klepnutím změníte velikost nebo ji skryjete.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK položku zvedne, šipky ji posouvají, OK ji položí, Zpět zruší. Podržením OK změníte velikost nebo ji skryjete.",
+  "Move to…": "Přesunout do…",
+  "Normal": "Normální",
+  "Top centre": "Nahoře uprostřed",
+  "Middle left": "Uprostřed vlevo",
+  "Middle right": "Uprostřed vpravo",
+  "Progress bar above": "Ukazatel průběhu nahoře",
+  "Progress bar below": "Ukazatel průběhu dole"
 }

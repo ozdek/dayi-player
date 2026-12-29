@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### New
+- **Player layout, anywhere on the screen.** Settings → Player layout now places each item at the top (left, centre, right), at the left or right side, or in the bar, the same way for live TV and for films and series. Move items on a drawing of the screen with the remote or your finger, choose their size, and copy the layout from one player to the other. On phones and tablets the live info bar moves to the bottom once something is placed around the screen.
+
 ### Changed
 - **Back from live TV goes straight to the home page.** Back on the guide's group list now opens the home page with the home button selected on the top bar, without stopping on the guide's button first. If the home page is turned off, it goes to the top bar as before.
 

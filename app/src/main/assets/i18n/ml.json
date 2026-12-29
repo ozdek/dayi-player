@@ -1930,5 +1930,17 @@
 "Less storage": "കുറഞ്ഞ സ്റ്റോറേജ്",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "ഗൈഡ് വിവരണങ്ങൾ ഇപ്പോൾ ഇന്നലെ, ഇന്ന്, നാളെ എന്നിവയ്ക്ക് മാത്രം സൂക്ഷിക്കുന്നു.",
 "Smoother films": "കൂടുതൽ സുഗമമായ സിനിമകൾ",
-"The search for other copies of titles now waits while a film or episode plays.": "സിനിമയോ എപ്പിസോഡോ പ്ലേ ചെയ്യുമ്പോൾ ശീർഷകങ്ങളുടെ മറ്റ് പകർപ്പുകൾക്കായുള്ള തിരയൽ ഇനി കാത്തിരിക്കും."
+"The search for other copies of titles now waits while a film or episode plays.": "സിനിമയോ എപ്പിസോഡോ പ്ലേ ചെയ്യുമ്പോൾ ശീർഷകങ്ങളുടെ മറ്റ് പകർപ്പുകൾക്കായുള്ള തിരയൽ ഇനി കാത്തിരിക്കും.",
+  "Ready layouts": "തയ്യാറായ ലേഔട്ടുകൾ",
+  "Copy from live TV": "ലൈവ് ടിവിയിൽ നിന്ന് പകർത്തുക",
+  "Copy from films and series": "സിനിമകളിൽ നിന്നും സീരീസിൽ നിന്നും പകർത്തുക",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "ഒരു ഇനം അമർത്തിപ്പിടിച്ച് ആവശ്യമുള്ളിടത്തേക്ക് വലിച്ചിടുക. വലിപ്പം മാറ്റാനോ മറയ്ക്കാനോ ടാപ്പ് ചെയ്യുക.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK ഇനം എടുക്കുന്നു, അമ്പുകൾ നീക്കുന്നു, OK വെക്കുന്നു, Back റദ്ദാക്കുന്നു. വലിപ്പം മാറ്റാനോ മറയ്ക്കാനോ OK അമർത്തിപ്പിടിക്കുക.",
+  "Move to…": "ഇവിടേക്ക് നീക്കുക…",
+  "Normal": "സാധാരണ",
+  "Top centre": "മുകളിൽ നടുവിൽ",
+  "Middle left": "നടുവിൽ ഇടത്",
+  "Middle right": "നടുവിൽ വലത്",
+  "Progress bar above": "മുകളിൽ പ്രോഗ്രസ് ബാർ",
+  "Progress bar below": "താഴെ പ്രോഗ്രസ് ബാർ"
 }

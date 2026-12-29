@@ -1930,5 +1930,17 @@
 "Less storage": "Manj prostora",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Opisi v vodniku se zdaj hranijo le za včeraj, danes in jutri.",
 "Smoother films": "Bolj tekoči filmi",
-"The search for other copies of titles now waits while a film or episode plays.": "Iskanje drugih kopij naslovov zdaj počaka, dokler se predvaja film ali epizoda."
+"The search for other copies of titles now waits while a film or episode plays.": "Iskanje drugih kopij naslovov zdaj počaka, dokler se predvaja film ali epizoda.",
+  "Ready layouts": "Pripravljene postavitve",
+  "Copy from live TV": "Kopiraj iz TV v živo",
+  "Copy from films and series": "Kopiraj iz filmov in serij",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Pridržite element in ga povlecite, kamor želite. Tapnite ga za velikost ali skrivanje.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK dvigne element, puščice ga premikajo, OK ga odloži, Nazaj prekliče. Pridržite OK za velikost ali skrivanje.",
+  "Move to…": "Premakni v…",
+  "Normal": "Običajno",
+  "Top centre": "Zgoraj na sredini",
+  "Middle left": "Na sredini levo",
+  "Middle right": "Na sredini desno",
+  "Progress bar above": "Vrstica napredka zgoraj",
+  "Progress bar below": "Vrstica napredka spodaj"
 }

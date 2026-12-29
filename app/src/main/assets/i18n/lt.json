@@ -1930,5 +1930,17 @@
 "Less storage": "Mažiau vietos",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Programos gido aprašymai dabar saugomi tik vakarykštei, šiandienos ir rytojaus dienoms.",
 "Smoother films": "Sklandesni filmai",
-"The search for other copies of titles now waits while a film or episode plays.": "Kitų pavadinimų kopijų paieška dabar palaukia, kol rodomas filmas ar serija."
+"The search for other copies of titles now waits while a film or episode plays.": "Kitų pavadinimų kopijų paieška dabar palaukia, kol rodomas filmas ar serija.",
+  "Ready layouts": "Paruošti išdėstymai",
+  "Copy from live TV": "Kopijuoti iš tiesioginės TV",
+  "Copy from films and series": "Kopijuoti iš filmų ir serialų",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Palaikykite elementą ir nuvilkite, kur norite. Bakstelėkite, kad pakeistumėte dydį arba paslėptumėte.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK paima elementą, rodyklės jį perkelia, OK padeda, Atgal atšaukia. Palaikykite OK, kad pakeistumėte dydį arba paslėptumėte.",
+  "Move to…": "Perkelti į…",
+  "Normal": "Įprastas",
+  "Top centre": "Viršuje per vidurį",
+  "Middle left": "Viduryje kairėje",
+  "Middle right": "Viduryje dešinėje",
+  "Progress bar above": "Eigos juosta viršuje",
+  "Progress bar below": "Eigos juosta apačioje"
 }

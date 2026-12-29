@@ -13,9 +13,9 @@ enum class VodElement : LayoutElement {
 
     override val places: List<InfoBarPlace>
         get() = when (this) {
-            POSTER -> listOf(InfoBarPlace.LEFT_EDGE, InfoBarPlace.RIGHT_EDGE, InfoBarPlace.OFF)
+            POSTER -> listOf(InfoBarPlace.SCREEN, InfoBarPlace.SIDES, InfoBarPlace.LEFT_EDGE, InfoBarPlace.RIGHT_EDGE, InfoBarPlace.OFF)
             // As wide as its lines: above them, under one of them or under them all.
-            PROGRESS -> InfoBarPlace.entries - listOf(InfoBarPlace.SCREEN, InfoBarPlace.LEFT_EDGE, InfoBarPlace.RIGHT_EDGE)
+            PROGRESS -> InfoBarPlace.entries - listOf(InfoBarPlace.SCREEN, InfoBarPlace.SIDES, InfoBarPlace.LEFT_EDGE, InfoBarPlace.RIGHT_EDGE).toSet()
             else -> InfoBarPlace.entries - listOf(InfoBarPlace.TOP, InfoBarPlace.BOTTOM)
         }
 }

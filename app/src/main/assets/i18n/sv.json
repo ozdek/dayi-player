@@ -1927,5 +1927,17 @@
 "Less storage": "Mindre lagringsutrymme",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Beskrivningar i tv-guiden sparas nu bara för igår, idag och imorgon.",
 "Smoother films": "Jämnare filmer",
-"The search for other copies of titles now waits while a film or episode plays.": "Sökningen efter andra kopior av titlar väntar nu medan en film eller ett avsnitt spelas."
+"The search for other copies of titles now waits while a film or episode plays.": "Sökningen efter andra kopior av titlar väntar nu medan en film eller ett avsnitt spelas.",
+  "Ready layouts": "Färdiga layouter",
+  "Copy from live TV": "Kopiera från direktsänd tv",
+  "Copy from films and series": "Kopiera från filmer och serier",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Håll ned på ett objekt och dra det dit du vill. Tryck på det för att ändra storlek eller dölja det.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK lyfter ett objekt, pilarna flyttar det, OK sätter ned det, Bakåt avbryter. Håll OK för att ändra storlek eller dölja det.",
+  "Move to…": "Flytta till…",
+  "Normal": "Normal",
+  "Top centre": "Överst i mitten",
+  "Middle left": "Mitten till vänster",
+  "Middle right": "Mitten till höger",
+  "Progress bar above": "Förloppsindikator överst",
+  "Progress bar below": "Förloppsindikator nederst"
 }

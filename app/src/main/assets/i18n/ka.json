@@ -1931,5 +1931,17 @@
 "Less storage": "ნაკლები მეხსიერება",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "გზამკვლევის აღწერები ახლა მხოლოდ გუშინდელი, დღევანდელი და ხვალინდელი დღისთვის ინახება.",
 "Smoother films": "უფრო გლუვი ფილმები",
-"The search for other copies of titles now waits while a film or episode plays.": "სათაურების სხვა ასლების ძებნა ახლა იცდის, სანამ ფილმი ან ეპიზოდი უკრავს."
+"The search for other copies of titles now waits while a film or episode plays.": "სათაურების სხვა ასლების ძებნა ახლა იცდის, სანამ ფილმი ან ეპიზოდი უკრავს.",
+  "Ready layouts": "მზა განლაგებები",
+  "Copy from live TV": "კოპირება პირდაპირი ტელევიზიიდან",
+  "Copy from films and series": "კოპირება ფილმებიდან და სერიალებიდან",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "ელემენტს ხანგრძლივად დააჭირეთ და გადაიტანეთ სასურველ ადგილას. შეეხეთ ზომის შესაცვლელად ან დასამალად.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK იღებს ელემენტს, ისრები გადააადგილებს, OK დებს, უკან აუქმებს. დიდხანს დააჭირეთ OK-ს ზომის შესაცვლელად ან დასამალად.",
+  "Move to…": "გადატანა…",
+  "Normal": "ჩვეულებრივი",
+  "Top centre": "ზემოთ შუაში",
+  "Middle left": "შუაში მარცხნივ",
+  "Middle right": "შუაში მარჯვნივ",
+  "Progress bar above": "პროგრესის ზოლი ზემოთ",
+  "Progress bar below": "პროგრესის ზოლი ქვემოთ"
 }

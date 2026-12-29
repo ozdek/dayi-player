@@ -1931,5 +1931,17 @@
 "Less storage": "कम स्टोरेज",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "गाइड के विवरण अब केवल कल, आज और आने वाले कल के लिए रखे जाते हैं।",
 "Smoother films": "ज़्यादा स्मूद फ़िल्में",
-"The search for other copies of titles now waits while a film or episode plays.": "फ़िल्म या एपिसोड चलते समय शीर्षकों की दूसरी प्रतियों की खोज अब रुकी रहती है।"
+"The search for other copies of titles now waits while a film or episode plays.": "फ़िल्म या एपिसोड चलते समय शीर्षकों की दूसरी प्रतियों की खोज अब रुकी रहती है।",
+  "Ready layouts": "तैयार लेआउट",
+  "Copy from live TV": "लाइव टीवी से कॉपी करें",
+  "Copy from films and series": "फ़िल्मों और सीरीज़ से कॉपी करें",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "किसी आइटम को दबाकर रखें और जहाँ चाहें खींचें। आकार बदलने या छिपाने के लिए टैप करें।",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK आइटम को उठाता है, तीर उसे खिसकाते हैं, OK उसे रखता है, Back रद्द करता है। आकार बदलने या छिपाने के लिए OK दबाकर रखें।",
+  "Move to…": "यहाँ ले जाएँ…",
+  "Normal": "सामान्य",
+  "Top centre": "ऊपर बीच में",
+  "Middle left": "बीच में बाएँ",
+  "Middle right": "बीच में दाएँ",
+  "Progress bar above": "प्रोग्रेस बार ऊपर",
+  "Progress bar below": "प्रोग्रेस बार नीचे"
 }

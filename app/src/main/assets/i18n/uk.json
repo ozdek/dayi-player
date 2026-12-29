@@ -1931,5 +1931,17 @@
 "Less storage": "Менше місця",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Описи в телепрограмі тепер зберігаються лише за вчора, сьогодні та завтра.",
 "Smoother films": "Плавніші фільми",
-"The search for other copies of titles now waits while a film or episode plays.": "Пошук інших копій назв тепер чекає, поки йде фільм або серія."
+"The search for other copies of titles now waits while a film or episode plays.": "Пошук інших копій назв тепер чекає, поки йде фільм або серія.",
+  "Ready layouts": "Готові макети",
+  "Copy from live TV": "Скопіювати з прямого ефіру",
+  "Copy from films and series": "Скопіювати з фільмів і серіалів",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Натисніть і утримуйте елемент та перетягніть куди треба. Торкніться, щоб змінити розмір або сховати.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK бере елемент, стрілки переміщують, OK ставить на місце, «Назад» скасовує. Утримуйте OK, щоб змінити розмір або сховати.",
+  "Move to…": "Перемістити в…",
+  "Normal": "Звичайний",
+  "Top centre": "Угорі посередині",
+  "Middle left": "Посередині ліворуч",
+  "Middle right": "Посередині праворуч",
+  "Progress bar above": "Смуга прогресу вгорі",
+  "Progress bar below": "Смуга прогресу внизу"
 }

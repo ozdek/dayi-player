@@ -17,6 +17,9 @@ import app.dayiplayer.data.InfoBarPrefs
 import app.dayiplayer.data.VodElement
 import app.dayiplayer.data.VodLayouts
 import app.dayiplayer.data.VodPlay
+import app.dayiplayer.data.InfoBarAlign
+import app.dayiplayer.data.LayoutSpot
+import app.dayiplayer.data.put
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.SeriesEntity
@@ -133,6 +136,33 @@ class VodPlayerLayoutTest {
         waitFor("vodfield_title", "vodfield_group")
         assert(!exists("vodfield_next_episode"))
         assert(!exists("vodfield_playlist"))
+    }
+
+    private fun aroundTheScreen() = InfoBarPrefs(
+        vodItems = InfoBarPrefs().vodLayout()
+            .put(VodElement.TITLE, LayoutSpot(InfoBarPlace.SCREEN, InfoBarAlign.MIDDLE))
+            .put(VodElement.EPISODE, LayoutSpot(InfoBarPlace.SIDES, InfoBarAlign.LEFT))
+            .put(VodElement.NEXT_EPISODE, LayoutSpot(InfoBarPlace.SIDES, InfoBarAlign.RIGHT)),
+    )
+
+    private fun checkTheZones(name: String) {
+        waitFor("vod_top_line", "zone_left", "zone_right", "vodfield_title")
+        picture(name)
+        assert(top("vodfield_title") < top("vodfield_episode"))
+        assert(top("vodfield_episode") < top("vod_hint"))
+    }
+
+    @Test
+    fun theZonesAroundTheScreenOnTv() {
+        show(FormFactor.TV, aroundTheScreen())
+        checkTheZones("vod-zones-tv")
+    }
+
+    @Test
+    @Config(qualifiers = "w860dp-h400dp-land-xhdpi")
+    fun theZonesAroundTheScreenOnAPhone() {
+        show(FormFactor.PHONE, aroundTheScreen())
+        checkTheZones("vod-zones-phone")
     }
 
     @Test

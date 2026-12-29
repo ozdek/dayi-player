@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
+import app.dayiplayer.data.InfoBarAlign
+import app.dayiplayer.data.InfoBarElement
 import app.dayiplayer.data.InfoBarPrefs
 import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.theme.ThemeState
@@ -115,19 +117,26 @@ internal fun TouchControls(
             .displayCutoutPadding()
             .padding(horizontal = 20.dp, vertical = 14.dp),
     ) {
-        Row(Modifier.align(Alignment.TopStart).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val now = rememberNow()
+        // As "Player layout" has it. The bar is at the top until something is laid out around the screen; then the top
+        // is that, and the bar sits over the progress line.
+        val placed = channel?.let { infoBarPlaced(it, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, compact = true) }.orEmpty()
+        val spread = layout.usesScreen
+        Row(Modifier.align(Alignment.TopStart).fillMaxWidth(), verticalAlignment = if (spread) Alignment.Top else Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, t("Back"), "touch_back", onClick = onBack)
-            val now = rememberNow()
-            // The info bar's order and places "Player layout").
-            channel?.let {
-                InfoBarGrid(it, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, Modifier.weight(1f), compact = true)
-            } ?: Box(Modifier.weight(1f))
+            when {
+                spread -> Box(Modifier.weight(1f)) { TopZone(placed, ::liveGroup, InfoBarElement.NAME, Modifier.fillMaxWidth().testTag("zone_top")) }
+                channel != null -> InfoBarGrid(placed, Modifier.weight(1f), compact = true)
+                else -> Box(Modifier.weight(1f))
+            }
             cornerOptions(wide).forEach { tag ->
                 options.firstOrNull { it.tag == tag }?.let { o ->
                     RoundButton(o.icon ?: optionIcon(tag), o.title, tag, tint = o.tint ?: Tokens.Text) { onUse(tag); o.onClick() }
                 }
             }
         }
+        SideZone(placed, InfoBarAlign.LEFT, ::liveGroup, Modifier.align(Alignment.CenterStart))
+        SideZone(placed, InfoBarAlign.RIGHT, ::liveGroup, Modifier.align(Alignment.CenterEnd))
         Row(Modifier.align(Alignment.Center), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(36.dp)) {
             // An empty place of the same size keeps the play button in the middle.
             onRewind?.let { RoundButton(Icons.Rounded.Replay10, t("Back 10 seconds"), "seek_back", 52.dp, onClick = it) } ?: Box(Modifier.size(52.dp))
@@ -138,6 +147,7 @@ internal fun TouchControls(
             onForward?.let { RoundButton(Icons.Rounded.Forward10, t("Forward 10 seconds"), "seek_forward", 52.dp, onClick = it) } ?: Box(Modifier.size(52.dp))
         }
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (pills) 6.dp else 12.dp)) {
+            if (spread && channel != null) InfoBarGrid(placed, Modifier.fillMaxWidth(), compact = true)
             line()
             if (pills) OptionPills(bar, onUse, onHold) else OptionTiles(bar, "", onUse, takeFocus = false, onHold = onHold)
         }

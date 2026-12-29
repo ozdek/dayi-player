@@ -1931,5 +1931,17 @@
 "Less storage": "Λιγότερος χώρος",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Οι περιγραφές του οδηγού διατηρούνται πλέον μόνο για χθες, σήμερα και αύριο.",
 "Smoother films": "Πιο ομαλές ταινίες",
-"The search for other copies of titles now waits while a film or episode plays.": "Η αναζήτηση άλλων αντιγράφων των τίτλων περιμένει πλέον όσο παίζει ταινία ή επεισόδιο."
+"The search for other copies of titles now waits while a film or episode plays.": "Η αναζήτηση άλλων αντιγράφων των τίτλων περιμένει πλέον όσο παίζει ταινία ή επεισόδιο.",
+  "Ready layouts": "Έτοιμες διατάξεις",
+  "Copy from live TV": "Αντιγραφή από τη ζωντανή TV",
+  "Copy from films and series": "Αντιγραφή από ταινίες και σειρές",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Πατήστε παρατεταμένα ένα στοιχείο και σύρετέ το όπου θέλετε. Πατήστε το για το μέγεθός του ή για απόκρυψη.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "Το OK σηκώνει το στοιχείο, τα βέλη το μετακινούν, το OK το αφήνει, το Πίσω ακυρώνει. Κρατήστε το OK για το μέγεθός του ή για απόκρυψη.",
+  "Move to…": "Μετακίνηση σε…",
+  "Normal": "Κανονικό",
+  "Top centre": "Πάνω στο κέντρο",
+  "Middle left": "Μέση αριστερά",
+  "Middle right": "Μέση δεξιά",
+  "Progress bar above": "Γραμμή προόδου πάνω",
+  "Progress bar below": "Γραμμή προόδου κάτω"
 }

@@ -1931,5 +1931,17 @@
 "Less storage": "פחות נפח אחסון",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "תיאורי המדריך נשמרים עכשיו רק לאתמול, להיום ולמחר.",
 "Smoother films": "סרטים חלקים יותר",
-"The search for other copies of titles now waits while a film or episode plays.": "החיפוש אחר עותקים נוספים של כותרים ממתין עכשיו בזמן שסרט או פרק מתנגנים."
+"The search for other copies of titles now waits while a film or episode plays.": "החיפוש אחר עותקים נוספים של כותרים ממתין עכשיו בזמן שסרט או פרק מתנגנים.",
+  "Ready layouts": "פריסות מוכנות",
+  "Copy from live TV": "העתקה מטלוויזיה בשידור חי",
+  "Copy from films and series": "העתקה מסרטים וסדרות",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "לחצו לחיצה ארוכה על פריט וגררו אותו לאן שתרצו. הקישו עליו לשינוי גודל או להסתרה.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK מרים פריט, החצים מזיזים אותו, OK מניח אותו, חזרה מבטלת. החזיקו OK לשינוי גודל או להסתרה.",
+  "Move to…": "העברה אל…",
+  "Normal": "רגיל",
+  "Top centre": "למעלה במרכז",
+  "Middle left": "באמצע משמאל",
+  "Middle right": "באמצע מימין",
+  "Progress bar above": "סרגל התקדמות למעלה",
+  "Progress bar below": "סרגל התקדמות למטה"
 }

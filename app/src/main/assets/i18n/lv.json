@@ -1929,5 +1929,17 @@
 "Less storage": "Mazāk vietas",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Programmas apraksti tagad tiek glabāti tikai par vakardienu, šodienu un rītdienu.",
 "Smoother films": "Plūstošākas filmas",
-"The search for other copies of titles now waits while a film or episode plays.": "Citu nosaukumu kopiju meklēšana tagad pagaida, kamēr tiek atskaņota filma vai sērija."
+"The search for other copies of titles now waits while a film or episode plays.": "Citu nosaukumu kopiju meklēšana tagad pagaida, kamēr tiek atskaņota filma vai sērija.",
+  "Ready layouts": "Gatavi izkārtojumi",
+  "Copy from live TV": "Kopēt no tiešraides TV",
+  "Copy from films and series": "Kopēt no filmām un seriāliem",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Turiet vienumu un velciet to, kur vēlaties. Pieskarieties, lai mainītu izmēru vai paslēptu.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK paceļ vienumu, bultiņas to pārvieto, OK noliek, Atpakaļ atceļ. Turiet OK, lai mainītu izmēru vai paslēptu.",
+  "Move to…": "Pārvietot uz…",
+  "Normal": "Normāls",
+  "Top centre": "Augšā pa vidu",
+  "Middle left": "Vidū pa kreisi",
+  "Middle right": "Vidū pa labi",
+  "Progress bar above": "Norises josla augšā",
+  "Progress bar below": "Norises josla apakšā"
 }

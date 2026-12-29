@@ -1931,5 +1931,17 @@
 "Less storage": "Мање простора",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Описи у водичу сада се чувају само за јуче, данас и сутра.",
 "Smoother films": "Глаткији филмови",
-"The search for other copies of titles now waits while a film or episode plays.": "Тражење других копија наслова сада чека док се пушта филм или епизода."
+"The search for other copies of titles now waits while a film or episode plays.": "Тражење других копија наслова сада чека док се пушта филм или епизода.",
+  "Ready layouts": "Готови распореди",
+  "Copy from live TV": "Копирај из ТВ уживо",
+  "Copy from films and series": "Копирај из филмова и серија",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Додирните и држите ставку, па је превуците где желите. Додирните је за величину или скривање.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK подиже ставку, стрелице је померају, OK је спушта, Назад отказује. Држите OK за величину или скривање.",
+  "Move to…": "Премести у…",
+  "Normal": "Нормално",
+  "Top centre": "Горе у средини",
+  "Middle left": "У средини лево",
+  "Middle right": "У средини десно",
+  "Progress bar above": "Трака напретка горе",
+  "Progress bar below": "Трака напретка доле"
 }

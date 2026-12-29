@@ -1930,5 +1930,17 @@
 "Less storage": "తక్కువ స్టోరేజ్",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "గైడ్ వివరణలు ఇప్పుడు నిన్న, నేడు, రేపటికి మాత్రమే ఉంచబడతాయి.",
 "Smoother films": "మరింత సాఫీగా సినిమాలు",
-"The search for other copies of titles now waits while a film or episode plays.": "సినిమా లేదా ఎపిసోడ్ ప్లే అవుతున్నప్పుడు శీర్షికల ఇతర కాపీల శోధన ఇప్పుడు వేచి ఉంటుంది."
+"The search for other copies of titles now waits while a film or episode plays.": "సినిమా లేదా ఎపిసోడ్ ప్లే అవుతున్నప్పుడు శీర్షికల ఇతర కాపీల శోధన ఇప్పుడు వేచి ఉంటుంది.",
+  "Ready layouts": "సిద్ధంగా ఉన్న అమరికలు",
+  "Copy from live TV": "లైవ్ టీవీ నుండి కాపీ చేయి",
+  "Copy from films and series": "సినిమాలు, సిరీస్ నుండి కాపీ చేయి",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "ఒక అంశాన్ని నొక్కి పట్టుకుని మీకు కావలసిన చోటికి లాగండి. పరిమాణం మార్చడానికి లేదా దాచడానికి ట్యాప్ చేయండి.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK అంశాన్ని ఎత్తుతుంది, బాణాలు కదుపుతాయి, OK ఉంచుతుంది, Back రద్దు చేస్తుంది. పరిమాణం మార్చడానికి లేదా దాచడానికి OK నొక్కి పట్టుకోండి.",
+  "Move to…": "ఇక్కడికి తరలించు…",
+  "Normal": "సాధారణం",
+  "Top centre": "పైన మధ్యలో",
+  "Middle left": "మధ్యలో ఎడమ",
+  "Middle right": "మధ్యలో కుడి",
+  "Progress bar above": "పైన ప్రోగ్రెస్ బార్",
+  "Progress bar below": "కింద ప్రోగ్రెస్ బార్"
 }

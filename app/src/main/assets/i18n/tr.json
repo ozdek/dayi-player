@@ -2018,5 +2018,17 @@
 "Less storage": "Daha az depolama",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Rehber açıklamaları artık yalnızca dün, bugün ve yarın için saklanıyor.",
 "Smoother films": "Daha akıcı filmler",
-"The search for other copies of titles now waits while a film or episode plays.": "Film ya da bölüm oynarken başlıkların diğer kopyalarının aranması artık bekliyor."
+"The search for other copies of titles now waits while a film or episode plays.": "Film ya da bölüm oynarken başlıkların diğer kopyalarının aranması artık bekliyor.",
+  "Ready layouts": "Hazır düzenler",
+  "Copy from live TV": "Canlı TV'den kopyala",
+  "Copy from films and series": "Film ve dizilerden kopyala",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Bir öğeyi basılı tutup istediğiniz yere sürükleyin. Boyutu ve gizlemek için dokunun.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK öğeyi tutar, ok tuşları taşır, OK bırakır, Geri vazgeçer. Boyutu ve gizlemek için OK'e basılı tutun.",
+  "Move to…": "Şuraya taşı…",
+  "Normal": "Normal",
+  "Top centre": "Orta üst",
+  "Middle left": "Sol orta",
+  "Middle right": "Sağ orta",
+  "Progress bar above": "İlerleme çubuğu üstte",
+  "Progress bar below": "İlerleme çubuğu altta"
 }

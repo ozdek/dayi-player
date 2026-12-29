@@ -1925,5 +1925,17 @@
 "Less storage": "Mai puțin spațiu ocupat",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Descrierile din ghid sunt păstrate acum doar pentru ieri, azi și mâine.",
 "Smoother films": "Filme mai fluide",
-"The search for other copies of titles now waits while a film or episode plays.": "Căutarea altor copii ale titlurilor așteaptă acum cât rulează un film sau un episod."
+"The search for other copies of titles now waits while a film or episode plays.": "Căutarea altor copii ale titlurilor așteaptă acum cât rulează un film sau un episod.",
+  "Ready layouts": "Aranjări gata făcute",
+  "Copy from live TV": "Copiază de la TV în direct",
+  "Copy from films and series": "Copiază de la filme și seriale",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Atingeți lung un element și trageți-l unde doriți. Atingeți-l pentru mărime sau ca să-l ascundeți.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK ridică un element, săgețile îl mută, OK îl pune jos, Înapoi anulează. Țineți OK apăsat pentru mărime sau ca să-l ascundeți.",
+  "Move to…": "Mută în…",
+  "Normal": "Normal",
+  "Top centre": "Sus la mijloc",
+  "Middle left": "Mijloc stânga",
+  "Middle right": "Mijloc dreapta",
+  "Progress bar above": "Bara de progres sus",
+  "Progress bar below": "Bara de progres jos"
 }

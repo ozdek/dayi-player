@@ -1930,5 +1930,17 @@
 "Less storage": "কম স্টোরেজ",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "গাইডের বিবরণ এখন শুধু গতকাল, আজ ও আগামীকালের জন্য রাখা হয়।",
 "Smoother films": "আরও মসৃণ সিনেমা",
-"The search for other copies of titles now waits while a film or episode plays.": "সিনেমা বা পর্ব চলার সময় শিরোনামের অন্য কপি খোঁজা এখন অপেক্ষা করে।"
+"The search for other copies of titles now waits while a film or episode plays.": "সিনেমা বা পর্ব চলার সময় শিরোনামের অন্য কপি খোঁজা এখন অপেক্ষা করে।",
+  "Ready layouts": "তৈরি লেআউট",
+  "Copy from live TV": "লাইভ টিভি থেকে কপি করুন",
+  "Copy from films and series": "সিনেমা ও সিরিজ থেকে কপি করুন",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "কোনো আইটেম চেপে ধরে যেখানে চান টেনে নিন। আকার বদলাতে বা লুকাতে ট্যাপ করুন।",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK দিয়ে আইটেম তুলুন, তীর দিয়ে সরান, OK দিয়ে রাখুন, Back দিয়ে বাতিল করুন। আকার বদলাতে বা লুকাতে OK চেপে ধরুন।",
+  "Move to…": "সরান…",
+  "Normal": "স্বাভাবিক",
+  "Top centre": "উপরে মাঝখানে",
+  "Middle left": "মাঝে বামে",
+  "Middle right": "মাঝে ডানে",
+  "Progress bar above": "উপরে প্রোগ্রেস বার",
+  "Progress bar below": "নিচে প্রোগ্রেস বার"
 }

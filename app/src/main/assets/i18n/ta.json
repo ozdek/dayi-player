@@ -1930,5 +1930,17 @@
 "Less storage": "குறைந்த சேமிப்பகம்",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "வழிகாட்டி விவரங்கள் இப்போது நேற்று, இன்று, நாளைக்கு மட்டுமே வைக்கப்படும்.",
 "Smoother films": "மேலும் சீரான திரைப்படங்கள்",
-"The search for other copies of titles now waits while a film or episode plays.": "திரைப்படம் அல்லது எபிசோட் ஓடும்போது தலைப்புகளின் பிற நகல்களைத் தேடுவது இப்போது காத்திருக்கும்."
+"The search for other copies of titles now waits while a film or episode plays.": "திரைப்படம் அல்லது எபிசோட் ஓடும்போது தலைப்புகளின் பிற நகல்களைத் தேடுவது இப்போது காத்திருக்கும்.",
+  "Ready layouts": "தயார் அமைப்புகள்",
+  "Copy from live TV": "நேரலை டிவியிலிருந்து நகலெடு",
+  "Copy from films and series": "திரைப்படங்கள், தொடர்களிலிருந்து நகலெடு",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "ஒரு உருப்படியை அழுத்திப் பிடித்து வேண்டிய இடத்துக்கு இழுக்கவும். அளவை மாற்ற அல்லது மறைக்கத் தட்டவும்.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK உருப்படியை எடுக்கும், அம்புகள் நகர்த்தும், OK வைக்கும், Back ரத்து செய்யும். அளவை மாற்ற அல்லது மறைக்க OK-ஐ அழுத்திப் பிடிக்கவும்.",
+  "Move to…": "இங்கே நகர்த்து…",
+  "Normal": "இயல்பு",
+  "Top centre": "மேலே நடுவில்",
+  "Middle left": "நடுவில் இடது",
+  "Middle right": "நடுவில் வலது",
+  "Progress bar above": "மேலே முன்னேற்றப் பட்டை",
+  "Progress bar below": "கீழே முன்னேற்றப் பட்டை"
 }

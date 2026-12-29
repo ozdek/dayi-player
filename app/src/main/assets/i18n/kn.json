@@ -1930,5 +1930,17 @@
 "Less storage": "ಕಡಿಮೆ ಸಂಗ್ರಹಣೆ",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "ಗೈಡ್ ವಿವರಣೆಗಳನ್ನು ಈಗ ನಿನ್ನೆ, ಇಂದು ಮತ್ತು ನಾಳೆಗೆ ಮಾತ್ರ ಇರಿಸಲಾಗುತ್ತದೆ.",
 "Smoother films": "ಸುಗಮವಾದ ಚಲನಚಿತ್ರಗಳು",
-"The search for other copies of titles now waits while a film or episode plays.": "ಚಲನಚಿತ್ರ ಅಥವಾ ಸಂಚಿಕೆ ಪ್ಲೇ ಆಗುವಾಗ ಶೀರ್ಷಿಕೆಗಳ ಇತರ ಪ್ರತಿಗಳ ಹುಡುಕಾಟ ಈಗ ಕಾಯುತ್ತದೆ."
+"The search for other copies of titles now waits while a film or episode plays.": "ಚಲನಚಿತ್ರ ಅಥವಾ ಸಂಚಿಕೆ ಪ್ಲೇ ಆಗುವಾಗ ಶೀರ್ಷಿಕೆಗಳ ಇತರ ಪ್ರತಿಗಳ ಹುಡುಕಾಟ ಈಗ ಕಾಯುತ್ತದೆ.",
+  "Ready layouts": "ಸಿದ್ಧ ವಿನ್ಯಾಸಗಳು",
+  "Copy from live TV": "ಲೈವ್ ಟಿವಿಯಿಂದ ನಕಲಿಸಿ",
+  "Copy from films and series": "ಚಲನಚಿತ್ರಗಳು ಮತ್ತು ಸರಣಿಗಳಿಂದ ನಕಲಿಸಿ",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "ಒಂದು ಐಟಂ ಅನ್ನು ಒತ್ತಿ ಹಿಡಿದು ನಿಮಗೆ ಬೇಕಾದಲ್ಲಿಗೆ ಎಳೆಯಿರಿ. ಗಾತ್ರ ಬದಲಿಸಲು ಅಥವಾ ಮರೆಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK ಐಟಂ ಅನ್ನು ಎತ್ತುತ್ತದೆ, ಬಾಣಗಳು ಸರಿಸುತ್ತವೆ, OK ಇಡುತ್ತದೆ, Back ರದ್ದುಮಾಡುತ್ತದೆ. ಗಾತ್ರ ಬದಲಿಸಲು ಅಥವಾ ಮರೆಮಾಡಲು OK ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
+  "Move to…": "ಇಲ್ಲಿಗೆ ಸರಿಸಿ…",
+  "Normal": "ಸಾಮಾನ್ಯ",
+  "Top centre": "ಮೇಲೆ ಮಧ್ಯ",
+  "Middle left": "ಮಧ್ಯದಲ್ಲಿ ಎಡ",
+  "Middle right": "ಮಧ್ಯದಲ್ಲಿ ಬಲ",
+  "Progress bar above": "ಮೇಲೆ ಪ್ರಗತಿ ಪಟ್ಟಿ",
+  "Progress bar below": "ಕೆಳಗೆ ಪ್ರಗತಿ ಪಟ್ಟಿ"
 }

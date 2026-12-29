@@ -17,23 +17,37 @@ enum class InfoBarElement : LayoutElement {
 
     /** Where it can go: the progress bar is as wide as the bar, so it has no side columns. */
     override val places: List<InfoBarPlace>
-        get() = (InfoBarPlace.entries - InfoBarPlace.SCREEN).filter { if (this == PROGRESS) it != InfoBarPlace.LEFT_EDGE && it != InfoBarPlace.RIGHT_EDGE else it != InfoBarPlace.TOP && it != InfoBarPlace.BOTTOM }
+        get() = InfoBarPlace.entries.filter { if (this == PROGRESS) !it.onScreen && it != InfoBarPlace.LEFT_EDGE && it != InfoBarPlace.RIGHT_EDGE else it != InfoBarPlace.TOP && it != InfoBarPlace.BOTTOM }
 
     companion object {
         private val DETAILS by lazy { listOf(RESOLUTION, FPS, VIDEO, AUDIO, LANGUAGES, SPEED) }
     }
 }
 
-/** Where an element goes: one of the lines, a column beside all of them (as the logo and the clock), or nowhere. */
+/**
+ * Where an element goes: somewhere on the screen apart from the bar, one of the bar's lines, a column beside all of them
+ * (as the logo and the clock), or nowhere.
+ */
 enum class InfoBarPlace {
-    /** The top of the screen, apart from the bar: the film player only. */
+    /** The top of the screen: left, middle or right. */
     SCREEN,
+    /** Halfway down the screen, at the left or the right: the middle stays with the picture. */
+    SIDES,
     TOP, LEFT_EDGE, LINE1, LINE2, LINE3, LINE4, LINE5, LINE6, RIGHT_EDGE, BOTTOM, OFF;
 
     val isLine get() = this in LINE1..LINE6
 
-    /** It has a left, a middle and a right side. */
-    val sided get() = isLine || this == SCREEN
+    /** It has sides: left and right, and a middle where [aligns] has one. */
+    val sided get() = isLine || onScreen
+
+    /** Apart from the bar. */
+    val onScreen get() = this == SCREEN || this == SIDES
+
+    val aligns get() = when {
+        this == SIDES -> listOf(InfoBarAlign.LEFT, InfoBarAlign.RIGHT)
+        sided -> InfoBarAlign.entries
+        else -> listOf(InfoBarAlign.LEFT)
+    }
 }
 
 /** The side of its line. */
@@ -44,14 +58,19 @@ enum class InfoBarDetail(val element: InfoBarElement) {
     RESOLUTION(InfoBarElement.RESOLUTION), FPS(InfoBarElement.FPS), VIDEO(InfoBarElement.VIDEO), AUDIO(InfoBarElement.AUDIO)
 }
 
-data class InfoBarItem<E>(val element: E, val place: InfoBarPlace, val align: InfoBarAlign = InfoBarAlign.LEFT)
+/** How big an element is drawn. */
+enum class InfoBarSize(val scale: Float) { SMALL(0.8f), NORMAL(1f), LARGE(1.3f) }
+
+data class InfoBarItem<E>(val element: E, val place: InfoBarPlace, val align: InfoBarAlign = InfoBarAlign.LEFT, val size: InfoBarSize = InfoBarSize.NORMAL)
 
 fun <E> List<InfoBarItem<E>>.item(element: E): InfoBarItem<E> = first { it.element == element }
 
 /** [element] in [place]; it comes after what is there already. */
 fun <E> List<InfoBarItem<E>>.moved(element: E, place: InfoBarPlace): List<InfoBarItem<E>> {
     val item = item(element)
-    return if (item.place == place) this else this - item + item.copy(place = place)
+    // The sides halfway down have no middle.
+    val align = if (item.align == InfoBarAlign.MIDDLE && InfoBarAlign.MIDDLE !in place.aligns) InfoBarAlign.LEFT else item.align
+    return if (item.place == place) this else this - item + item.copy(place = place, align = align)
 }
 
 fun <E> List<InfoBarItem<E>>.aligned(element: E, align: InfoBarAlign): List<InfoBarItem<E>> = map { if (it.element == element) it.copy(align = align) else it }
@@ -69,7 +88,10 @@ fun <E> List<InfoBarItem<E>>.shifted(element: E, step: Int): List<InfoBarItem<E>
     return all
 }
 
-private fun <E : Enum<E>> encode(items: List<InfoBarItem<E>>) = "items=" + items.joinToString(",") { "${it.element.name}:${it.place.name}:${it.align.name}" }
+/** The size is written only when it isn't the normal one; a build that doesn't know it reads the rest. */
+private fun <E : Enum<E>> encode(items: List<InfoBarItem<E>>) = "items=" + items.joinToString(",") {
+    "${it.element.name}:${it.place.name}:${it.align.name}" + if (it.size == InfoBarSize.NORMAL) "" else ":${it.size.name}"
+}
 
 /** What [encode] wrote; what this version doesn't know is left out. */
 private fun <E> decodeItems(stored: String, elements: List<E>): List<InfoBarItem<E>> where E : Enum<E>, E : LayoutElement =
@@ -77,7 +99,10 @@ private fun <E> decodeItems(stored: String, elements: List<E>): List<InfoBarItem
         val words = text.split(':')
         val element = elements.firstOrNull { it.name == words[0] } ?: return@mapNotNull null
         val place = element.places.firstOrNull { it.name == words.getOrNull(1) } ?: return@mapNotNull null
-        InfoBarItem(element, place, InfoBarAlign.entries.firstOrNull { it.name == words.getOrNull(2) } ?: InfoBarAlign.LEFT)
+        InfoBarItem(
+            element, place, place.aligns.firstOrNull { it.name == words.getOrNull(2) } ?: InfoBarAlign.LEFT,
+            InfoBarSize.entries.firstOrNull { it.name == words.getOrNull(3) } ?: InfoBarSize.NORMAL,
+        )
     }
 
 /** What [AppSettings.infoBar] holds, the info bar's layout: its own class for the same limit as [MenuSections]. */
@@ -93,6 +118,9 @@ data class InfoBarPrefs(
     fun layout(): List<InfoBarItem<InfoBarElement>> = (items + DEFAULT).distinctBy { it.element }
 
     fun item(element: InfoBarElement) = layout().item(element)
+
+    /** Something of the live bar is elsewhere on the screen. */
+    val usesScreen get() = layout().any { it.place.onScreen }
 
     fun moved(element: InfoBarElement, place: InfoBarPlace) = copy(items = layout().moved(element, place))
 

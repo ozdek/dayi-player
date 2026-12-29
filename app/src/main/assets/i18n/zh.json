@@ -1935,5 +1935,17 @@
 "Less storage": "占用存储更少",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "节目指南的简介现在只保留昨天、今天和明天的。",
 "Smoother films": "影片播放更流畅",
-"The search for other copies of titles now waits while a film or episode plays.": "播放影片或剧集时，查找片名其他副本的任务现在会暂缓。"
+"The search for other copies of titles now waits while a film or episode plays.": "播放影片或剧集时，查找片名其他副本的任务现在会暂缓。",
+  "Ready layouts": "现成布局",
+  "Copy from live TV": "从直播电视复制",
+  "Copy from films and series": "从电影和剧集复制",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "长按某一项并拖到想要的位置。轻点可调整大小或隐藏。",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "按 OK 拿起项目，方向键移动，OK 放下，返回键取消。长按 OK 可调整大小或隐藏。",
+  "Move to…": "移至…",
+  "Normal": "正常",
+  "Top centre": "顶部居中",
+  "Middle left": "中部左侧",
+  "Middle right": "中部右侧",
+  "Progress bar above": "进度条在上",
+  "Progress bar below": "进度条在下"
 }

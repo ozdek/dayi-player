@@ -1938,5 +1938,17 @@
 "Less storage": "Меньше места",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Описания в телепрограмме теперь хранятся только за вчера, сегодня и завтра.",
 "Smoother films": "Более плавные фильмы",
-"The search for other copies of titles now waits while a film or episode plays.": "Поиск других копий названий теперь ждёт, пока идёт фильм или серия."
+"The search for other copies of titles now waits while a film or episode plays.": "Поиск других копий названий теперь ждёт, пока идёт фильм или серия.",
+  "Ready layouts": "Готовые макеты",
+  "Copy from live TV": "Скопировать из прямого эфира",
+  "Copy from films and series": "Скопировать из фильмов и сериалов",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Нажмите и удерживайте элемент и перетащите куда нужно. Коснитесь его, чтобы изменить размер или скрыть.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK берёт элемент, стрелки перемещают, OK ставит на место, «Назад» отменяет. Удерживайте OK, чтобы изменить размер или скрыть.",
+  "Move to…": "Переместить в…",
+  "Normal": "Обычный",
+  "Top centre": "Сверху по центру",
+  "Middle left": "Посередине слева",
+  "Middle right": "Посередине справа",
+  "Progress bar above": "Полоса прогресса сверху",
+  "Progress bar below": "Полоса прогресса снизу"
 }

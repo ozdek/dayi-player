@@ -778,11 +778,23 @@ fun PlayerScreen() {
         // Measured only while an info line is on screen (the banner or the options), so the player isn't redrawn
         // every second for nothing; the first reading comes a moment after it opens.
         val bannerSpeed = rememberNetSpeed(engine, settings.showNetworkSpeed && (overlay == Overlay.Banner || overlay == Overlay.Options))
+        // The top zones start under what already stands in the top corners: the REC and catch-up badges and the clock.
+        val zonesTop = if (recordingNow != null || catchup != null && settings.catchupBadge ||
+            settings.clockCorner == app.dayiplayer.data.ClockCorner.TOP_LEFT || settings.clockCorner == app.dayiplayer.data.ClockCorner.TOP_RIGHT
+        ) 72.dp else 24.dp
         // The programme on air of a channel, for the line that shows how far it is.
         fun onAir(c: app.dayiplayer.data.db.ChannelEntity?): Pair<Long, Long>? = c?.epgRef?.let(vm.nowNext::get)?.now?.let { it.startMs to it.stopMs }
         when (val o = overlay) {
             Overlay.None -> Unit
             Overlay.Banner -> bannerChannel?.let {
+                val from = playingFrom?.takeIf { pending == null }
+                if (settings.infoBar.usesScreen) {
+                    LiveZones(
+                        it, it.epgRef?.let(vm.nowNext::get), playback, settings, now = app.dayiplayer.ui.components.rememberNow(),
+                        source = if (from == null && settings.infoBar.showSource) SourceNames(playlist?.name, it.groupName) else null,
+                        catchup = catchup, number = bannerPlace, speed = bannerSpeed, state = if (pending != null) LiveState() else liveState, top = zonesTop,
+                    )
+                }
                 Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally) {
                     ZapBanner(
                         it, it.epgRef?.let(vm.nowNext::get), playback, settings.showChannelNumbers, requestInfo = { ref -> vm.loadNowNext(listOf(ref)) },
@@ -968,6 +980,12 @@ fun PlayerScreen() {
                             line = line, layout = settings.infoBar, onHold = ::hold,
                         )
                     } else {
+                        if (ch != null && settings.infoBar.usesScreen) {
+                            LiveZones(
+                                ch, info, playback, settings, now = app.dayiplayer.ui.components.rememberNow(), source = source, catchup = catchup,
+                                number = number, speed = bannerSpeed, state = liveState, top = zonesTop,
+                            )
+                        }
                         OptionsPanel(
                             channel = ch, info = info, playback = playback, showNumber = settings.showChannelNumbers, pixels = settings.showPixelResolution, speed = bannerSpeed,
                             requestInfo = requestInfo, options = bar, focusTag = vm.lastOptionTag, line = line, catchup = catchup, number = number,
@@ -1317,4 +1335,23 @@ internal fun Modifier.sideSwipes(sides: Boolean, onLevel: (Pair<Int, Float>) -> 
             }
         }
     }
+}
+
+/** What the layout puts on the screen apart from the info bar, on the TV's banner and options. */
+@Composable
+private fun LiveZones(
+    channel: app.dayiplayer.data.db.ChannelEntity,
+    info: app.dayiplayer.data.NowNext?,
+    playback: app.dayiplayer.player.PlaybackState,
+    settings: AppSettings,
+    now: Long,
+    source: SourceNames?,
+    catchup: app.dayiplayer.player.PlayerController.CatchupPlay?,
+    number: Int?,
+    speed: String?,
+    state: LiveState,
+    top: androidx.compose.ui.unit.Dp,
+) {
+    val placed = infoBarPlaced(channel, info, playback, settings.showChannelNumbers, now, source, catchup, number, settings.showPixelResolution, speed, state, settings.infoBar)
+    ScreenZones(placed, ::liveGroup, app.dayiplayer.data.InfoBarElement.NAME, top)
 }

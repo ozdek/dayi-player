@@ -1930,5 +1930,17 @@
 "Less storage": "Vähemmän tallennustilaa",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Ohjelmaoppaan kuvaukset säilytetään nyt vain eiliseltä, tältä päivältä ja huomiselta.",
 "Smoother films": "Sujuvammat elokuvat",
-"The search for other copies of titles now waits while a film or episode plays.": "Nimikkeiden muiden kopioiden haku odottaa nyt elokuvan tai jakson toiston ajan."
+"The search for other copies of titles now waits while a film or episode plays.": "Nimikkeiden muiden kopioiden haku odottaa nyt elokuvan tai jakson toiston ajan.",
+  "Ready layouts": "Valmiit asettelut",
+  "Copy from live TV": "Kopioi suorasta TV:stä",
+  "Copy from films and series": "Kopioi elokuvista ja sarjoista",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Paina kohdetta pitkään ja vedä se haluamaasi paikkaan. Napauta sitä muuttaaksesi kokoa tai piilottaaksesi sen.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK nostaa kohteen, nuolet siirtävät sitä, OK laskee sen, Takaisin peruuttaa. Pidä OK painettuna muuttaaksesi kokoa tai piilottaaksesi sen.",
+  "Move to…": "Siirrä…",
+  "Normal": "Normaali",
+  "Top centre": "Ylhäällä keskellä",
+  "Middle left": "Keskellä vasemmalla",
+  "Middle right": "Keskellä oikealla",
+  "Progress bar above": "Edistymispalkki ylhäällä",
+  "Progress bar below": "Edistymispalkki alhaalla"
 }

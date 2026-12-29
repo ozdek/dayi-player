@@ -1932,5 +1932,17 @@
 "Less storage": "Meno spazio occupato",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Le descrizioni della guida ora vengono conservate solo per ieri, oggi e domani.",
 "Smoother films": "Film più fluidi",
-"The search for other copies of titles now waits while a film or episode plays.": "La ricerca di altre copie dei titoli ora attende durante la riproduzione di un film o di un episodio."
+"The search for other copies of titles now waits while a film or episode plays.": "La ricerca di altre copie dei titoli ora attende durante la riproduzione di un film o di un episodio.",
+  "Ready layouts": "Layout pronti",
+  "Copy from live TV": "Copia dalla TV in diretta",
+  "Copy from films and series": "Copia da film e serie",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Tieni premuto un elemento e trascinalo dove vuoi. Toccalo per cambiarne la dimensione o nasconderlo.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK prende un elemento, le frecce lo spostano, OK lo posa, Indietro annulla. Tieni premuto OK per cambiarne la dimensione o nasconderlo.",
+  "Move to…": "Sposta in…",
+  "Normal": "Normale",
+  "Top centre": "In alto al centro",
+  "Middle left": "Al centro a sinistra",
+  "Middle right": "Al centro a destra",
+  "Progress bar above": "Barra di avanzamento sopra",
+  "Progress bar below": "Barra di avanzamento sotto"
 }

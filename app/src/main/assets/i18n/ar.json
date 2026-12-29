@@ -1938,5 +1938,17 @@
 "Less storage": "مساحة تخزين أقل",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "تُحفظ أوصاف الدليل الآن لأمس واليوم والغد فقط.",
 "Smoother films": "أفلام أكثر سلاسة",
-"The search for other copies of titles now waits while a film or episode plays.": "ينتظر الآن البحث عن النسخ الأخرى للعناوين أثناء تشغيل فيلم أو حلقة."
+"The search for other copies of titles now waits while a film or episode plays.": "ينتظر الآن البحث عن النسخ الأخرى للعناوين أثناء تشغيل فيلم أو حلقة.",
+  "Ready layouts": "تخطيطات جاهزة",
+  "Copy from live TV": "نسخ من البث المباشر",
+  "Copy from films and series": "نسخ من الأفلام والمسلسلات",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "المس العنصر مطولًا واسحبه إلى المكان الذي تريده. انقر عليه لتغيير حجمه أو إخفائه.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "زر OK يلتقط العنصر، والأسهم تحركه، وOK يضعه، وزر الرجوع يلغي. اضغط مطولًا على OK لتغيير حجمه أو إخفائه.",
+  "Move to…": "نقل إلى…",
+  "Normal": "عادي",
+  "Top centre": "أعلى الوسط",
+  "Middle left": "منتصف اليسار",
+  "Middle right": "منتصف اليمين",
+  "Progress bar above": "شريط التقدم في الأعلى",
+  "Progress bar below": "شريط التقدم في الأسفل"
 }

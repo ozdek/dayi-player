@@ -154,7 +154,7 @@ fun OptionsPanel(
             val top = progress == app.dayiplayer.data.InfoBarPlace.TOP
             val between = channel != null && progress.isLine
             if (top) line()
-            channel?.let { InfoBarGrid(it, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, progress = line.takeIf { between }) }
+            channel?.let { InfoBarGrid(infoBarPlaced(it, info, playback, showNumber, now, source, catchup, number, pixels, speed, state, layout, progress = line.takeIf { between })) }
             if (!top && !between) line()
             OptionTiles(options, focusTag, onUse, wrap, onHold = onHold)
         }

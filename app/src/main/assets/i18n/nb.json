@@ -1926,5 +1926,17 @@
 "Less storage": "Mindre lagringsplass",
 "Guide descriptions are now kept only for yesterday, today and tomorrow.": "Beskrivelser i programoversikten lagres nå bare for i går, i dag og i morgen.",
 "Smoother films": "Jevnere filmer",
-"The search for other copies of titles now waits while a film or episode plays.": "Søket etter andre kopier av titler venter nå mens en film eller episode spilles."
+"The search for other copies of titles now waits while a film or episode plays.": "Søket etter andre kopier av titler venter nå mens en film eller episode spilles.",
+  "Ready layouts": "Ferdige oppsett",
+  "Copy from live TV": "Kopier fra direkte-TV",
+  "Copy from films and series": "Kopier fra filmer og serier",
+  "Touch and hold an item and drag it where you want it. Tap it for its size or to hide it.": "Trykk og hold på et element og dra det dit du vil. Trykk på det for å endre størrelsen eller skjule det.",
+  "OK picks an item up, the arrows move it, OK puts it down, Back cancels. Hold OK for its size or to hide it.": "OK løfter et element, pilene flytter det, OK setter det ned, Tilbake avbryter. Hold OK for å endre størrelsen eller skjule det.",
+  "Move to…": "Flytt til…",
+  "Normal": "Normal",
+  "Top centre": "Øverst i midten",
+  "Middle left": "Midt til venstre",
+  "Middle right": "Midt til høyre",
+  "Progress bar above": "Fremdriftslinje øverst",
+  "Progress bar below": "Fremdriftslinje nederst"
 }

@@ -182,12 +182,12 @@ private fun placed(model: VodBarModel, progress: (@Composable () -> Unit)?, plac
         show?.let { item to it }
     }
 
-/** The top of the screen's line, or null when the layout leaves it empty. */
+/** What the layout puts on the screen apart from the bar. */
 @Composable
-internal fun vodTopLine(model: VodBarModel): (@Composable () -> Unit)? {
-    val words = placed(model, null) { it == InfoBarPlace.SCREEN }
-    return if (words.isEmpty()) null else ({ BarLine(words, VodElement.TITLE) })
-}
+internal fun vodZones(model: VodBarModel): List<Placed<VodElement>> = placed(model, null) { it.onScreen }
+
+/** Which elements share a row where they stand under each other: the details, and the two names. */
+internal fun vodGroup(element: VodElement): Int? = if (element.isDetail) 1 else if (element == VodElement.PLAYLIST || element == VodElement.GROUP) 2 else null
 
 /** The bar: the progress bar above it, among its lines or below it, as the layout says. */
 @Composable
