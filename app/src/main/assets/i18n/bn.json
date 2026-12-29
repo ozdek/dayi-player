@@ -1784,5 +1784,7 @@
 "Lavender": "ল্যাভেন্ডার",
 "White": "সাদা",
   "A new top bar": "নতুন উপরের বার",
-  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "টিভি ও ট্যাবলেটে মেনু এখন প্রতিটি পাতার উপরে থাকে, পাশের মেনু আর নেই। রিমোটে সেখানে যেতে পিছনে বোতাম চাপুন।"
+  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "টিভি ও ট্যাবলেটে মেনু এখন প্রতিটি পাতার উপরে থাকে, পাশের মেনু আর নেই। রিমোটে সেখানে যেতে পিছনে বোতাম চাপুন।",
+  "Small picture fixed": "ছোট ছবি ঠিক করা হয়েছে",
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "স্পোর্টস, রাডার ও সার্চে উপরের বারের নিচে পুরো ছোট ছবি আবার দেখা যায়।"
 }

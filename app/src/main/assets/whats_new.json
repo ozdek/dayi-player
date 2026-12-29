@@ -1,4 +1,9 @@
 {
+  "0.9.86.1": [
+    {"title": "Small picture fixed", "text": "Sports, Radar and Search show the whole small picture again below the top bar."},
+    {"title": "A new top bar", "text": "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote."},
+    {"title": "Lay out the player", "text": "Settings → Info bar and clock → Player layout places every item, also for films and series."}
+  ],
   "0.9.86": [
     {"title": "A new top bar", "text": "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote."},
     {"title": "Lay out the player", "text": "Settings → Info bar and clock → Player layout places every item, also for films and series."},

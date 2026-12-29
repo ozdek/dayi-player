@@ -1871,5 +1871,7 @@
 "Magenta": "Macenta",
 "Lavender": "Lavanta",
   "A new top bar": "Yeni üst çubuk",
-  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Televizyon ve tabletlerde menü artık her sayfanın üstünde, yan menü kalktı. Kumandayla ona gitmek için Geri tuşuna basın."
+  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Televizyon ve tabletlerde menü artık her sayfanın üstünde, yan menü kalktı. Kumandayla ona gitmek için Geri tuşuna basın.",
+  "Small picture fixed": "Küçük önizleme düzeltildi",
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Spor, Radar ve Arama'da küçük önizleme üst barın altında yine tam görünüyor."
 }

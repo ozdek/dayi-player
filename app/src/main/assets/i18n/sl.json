@@ -1784,5 +1784,7 @@
 "Lavender": "Sivka",
 "White": "Bela",
   "A new top bar": "Nova zgornja vrstica",
-  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Na televizorjih in tablicah je meni zdaj na vrhu vsake strani, stranskega menija pa ni več. Z daljincem ga dosežete s tipko Nazaj."
+  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Na televizorjih in tablicah je meni zdaj na vrhu vsake strani, stranskega menija pa ni več. Z daljincem ga dosežete s tipko Nazaj.",
+  "Small picture fixed": "Mala slika popravljena",
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Šport, Radar in Iskanje pod zgornjo vrstico spet prikazujejo celotno malo sliko."
 }

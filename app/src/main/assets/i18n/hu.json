@@ -1785,5 +1785,7 @@
 "Lavender": "Levendula",
 "White": "Fehér",
   "A new top bar": "Új felső sáv",
-  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Tévén és táblagépen a menü mostantól minden oldal tetején van, az oldalsó menü pedig megszűnt. A távirányítóval a Vissza gombbal érheti el."
+  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Tévén és táblagépen a menü mostantól minden oldal tetején van, az oldalsó menü pedig megszűnt. A távirányítóval a Vissza gombbal érheti el.",
+  "Small picture fixed": "A kis kép kijavítva",
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "A Sport, a Radar és a Keresés a felső sáv alatt ismét a teljes kis képet mutatja."
 }

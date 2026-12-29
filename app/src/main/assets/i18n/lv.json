@@ -1783,5 +1783,7 @@
 "Lavender": "Lavandas",
 "White": "Balts",
   "A new top bar": "Jauna augšējā josla",
-  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Televizoros un planšetdatoros izvēlne tagad ir katras lapas augšā, un sānu izvēlnes vairs nav. Ar tālvadības pulti to sasniegsiet, nospiežot Atpakaļ."
+  "On TVs and tablets the menu is now at the top of every page, and the side menu is gone. Press Back to reach it with the remote.": "Televizoros un planšetdatoros izvēlne tagad ir katras lapas augšā, un sānu izvēlnes vairs nav. Ar tālvadības pulti to sasniegsiet, nospiežot Atpakaļ.",
+  "Small picture fixed": "Mazais attēls salabots",
+  "Sports, Radar and Search show the whole small picture again below the top bar.": "Sports, Radars un Meklēšana zem augšējās joslas atkal rāda visu mazo attēlu."
 }
