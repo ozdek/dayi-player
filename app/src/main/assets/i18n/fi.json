@@ -1905,5 +1905,11 @@
   "%s of %s, shown from left to right in this order": "%s/%s, näytetään vasemmalta oikealle tässä järjestyksessä",
   "Behind \"More\" in the player": "Soittimen \"Lisää\"-kohdassa",
   "Not shown anywhere": "Ei näytetä missään",
-  "On a phone the bar shows at most %s.": "Puhelimessa palkissa näkyy enintään %s."
+  "On a phone the bar shows at most %s.": "Puhelimessa palkissa näkyy enintään %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Pidä OK painettuna soittimen painikkeen kohdalla siirtääksesi, lisätäksesi tai piilottaaksesi sen.",
+  "Settings are now grouped by subject.": "Asetukset on nyt ryhmitelty aiheittain.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Vain valittu kuvake näyttää nimensä, ja muut pysyvät paikoillaan.",
+  "With the remote, Back in the channel list now returns to the video.": "Kaukosäätimen Takaisin kanavaluettelossa palaa nyt videoon.",
+  "Series and film pages now open at once after a playlist refresh.": "Sarjojen ja elokuvien sivut avautuvat nyt heti soittolistan päivityksen jälkeen.",
+  "Match details, dates and day names are now in your language.": "Ottelun tiedot, päivämäärät ja viikonpäivät näkyvät nyt omalla kielelläsi."
 }

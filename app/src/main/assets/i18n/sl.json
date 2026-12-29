@@ -1905,5 +1905,11 @@
   "%s of %s, shown from left to right in this order": "%s od %s, prikazani od leve proti desni v tem vrstnem redu",
   "Behind \"More\" in the player": "V predvajalniku pod \"Več\"",
   "Not shown anywhere": "Niso prikazani nikjer",
-  "On a phone the bar shows at most %s.": "Na telefonu vrstica prikaže največ %s."
+  "On a phone the bar shows at most %s.": "Na telefonu vrstica prikaže največ %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Pridržite OK na gumbu predvajalnika, da ga premaknete, dodate ali skrijete.",
+  "Settings are now grouped by subject.": "Nastavitve so zdaj razvrščene po temah.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Ime pokaže samo izbrana ikona, druge ostanejo na mestu.",
+  "With the remote, Back in the channel list now returns to the video.": "Na daljincu Nazaj na seznamu kanalov zdaj vrne k videu.",
+  "Series and film pages now open at once after a playlist refresh.": "Strani serij in filmov se po osvežitvi seznama zdaj odprejo takoj.",
+  "Match details, dates and day names are now in your language.": "Podrobnosti tekem, datumi in dnevi so zdaj v vašem jeziku."
 }

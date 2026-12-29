@@ -1913,5 +1913,11 @@
   "%s of %s, shown from left to right in this order": "%s von %s, von links nach rechts in dieser Reihenfolge",
   "Behind \"More\" in the player": "Im Player unter „Mehr“",
   "Not shown anywhere": "Wird nirgends angezeigt",
-  "On a phone the bar shows at most %s.": "Auf einem Telefon zeigt die Leiste höchstens %s."
+  "On a phone the bar shows at most %s.": "Auf einem Telefon zeigt die Leiste höchstens %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Halten Sie OK auf einer Taste des Players gedrückt, um sie zu verschieben, hinzuzufügen oder auszublenden.",
+  "Settings are now grouped by subject.": "Die Einstellungen sind jetzt nach Themen geordnet.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Nur das gewählte Symbol zeigt seinen Namen, die anderen Symbole bleiben an ihrem Platz.",
+  "With the remote, Back in the channel list now returns to the video.": "Mit der Fernbedienung führt Zurück in der Kanalliste jetzt zum Video.",
+  "Series and film pages now open at once after a playlist refresh.": "Serien- und Filmseiten öffnen sich nach einer Aktualisierung der Playlist jetzt sofort.",
+  "Match details, dates and day names are now in your language.": "Spieldetails, Daten und Wochentage erscheinen jetzt in Ihrer Sprache."
 }

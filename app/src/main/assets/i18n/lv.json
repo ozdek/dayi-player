@@ -1904,5 +1904,11 @@
   "%s of %s, shown from left to right in this order": "%s no %s, redzamas no kreisās uz labo šādā secībā",
   "Behind \"More\" in the player": "Atskaņotājā zem \"Vairāk\"",
   "Not shown anywhere": "Netiek rādītas nekur",
-  "On a phone the bar shows at most %s.": "Tālrunī joslā redzamas ne vairāk kā %s."
+  "On a phone the bar shows at most %s.": "Tālrunī joslā redzamas ne vairāk kā %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Turiet OK uz atskaņotāja pogas, lai to pārvietotu, pievienotu vai paslēptu.",
+  "Settings are now grouped by subject.": "Iestatījumi tagad ir sagrupēti pēc tēmām.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Nosaukumu rāda tikai izvēlētā ikona, bet pārējās paliek savās vietās.",
+  "With the remote, Back in the channel list now returns to the video.": "Tālvadības poga “Atpakaļ” kanālu sarakstā tagad atgriež pie video.",
+  "Series and film pages now open at once after a playlist refresh.": "Seriālu un filmu lapas pēc atskaņošanas saraksta atsvaidzināšanas tagad atveras uzreiz.",
+  "Match details, dates and day names are now in your language.": "Spēļu informācija, datumi un dienas tagad ir jūsu valodā."
 }

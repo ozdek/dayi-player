@@ -1913,5 +1913,11 @@
   "%s of %s, shown from left to right in this order": "%s من %s، تظهر من اليسار إلى اليمين بهذا الترتيب",
   "Behind \"More\" in the player": "ضمن \"المزيد\" في المشغّل",
   "Not shown anywhere": "لا تظهر في أي مكان",
-  "On a phone the bar shows at most %s.": "على الهاتف يعرض الشريط %s على الأكثر."
+  "On a phone the bar shows at most %s.": "على الهاتف يعرض الشريط %s على الأكثر.",
+  "Hold OK on a button of the player to move, add or hide it.": "اضغط مطولاً على موافق فوق أحد أزرار المشغّل لنقله أو إضافته أو إخفائه.",
+  "Settings are now grouped by subject.": "الإعدادات مجمّعة الآن حسب الموضوع.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "لا يظهر الاسم إلا للأيقونة التي أنت عليها، وتبقى الأيقونات الأخرى في مكانها.",
+  "With the remote, Back in the channel list now returns to the video.": "بجهاز التحكم، زر الرجوع في قائمة القنوات يعيدك الآن إلى الفيديو.",
+  "Series and film pages now open at once after a playlist refresh.": "صفحات المسلسلات والأفلام تُفتح الآن فوراً بعد تحديث قائمة التشغيل.",
+  "Match details, dates and day names are now in your language.": "تفاصيل المباريات والتواريخ وأسماء الأيام أصبحت الآن بلغتك."
 }

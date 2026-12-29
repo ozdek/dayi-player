@@ -1905,5 +1905,11 @@
   "%s of %s, shown from left to right in this order": "%s z %s, zobrazují se zleva doprava v tomto pořadí",
   "Behind \"More\" in the player": "V přehrávači pod \"Další\"",
   "Not shown anywhere": "Nikde se nezobrazují",
-  "On a phone the bar shows at most %s.": "Na telefonu lišta zobrazí nejvýše %s."
+  "On a phone the bar shows at most %s.": "Na telefonu lišta zobrazí nejvýše %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Podržením OK na tlačítku přehrávače ho přesunete, přidáte nebo skryjete.",
+  "Settings are now grouped by subject.": "Nastavení je nyní seskupené podle témat.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Název se zobrazí jen u ikony, na které jste, a ostatní ikony zůstávají na místě.",
+  "With the remote, Back in the channel list now returns to the video.": "Na ovladači se tlačítkem Zpět ze seznamu kanálů nyní vrátíte k videu.",
+  "Series and film pages now open at once after a playlist refresh.": "Stránky seriálů a filmů se po obnovení playlistu nyní otevírají ihned.",
+  "Match details, dates and day names are now in your language.": "Podrobnosti zápasů, data a názvy dnů jsou nyní ve vašem jazyce."
 }

@@ -1906,5 +1906,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s, balról jobbra ebben a sorrendben látszanak",
   "Behind \"More\" in the player": "A lejátszóban a \"Továbbiak\" alatt",
   "Not shown anywhere": "Sehol sem látszanak",
-  "On a phone the bar shows at most %s.": "Telefonon a sávban legfeljebb %s látszik."
+  "On a phone the bar shows at most %s.": "Telefonon a sávban legfeljebb %s látszik.",
+  "Hold OK on a button of the player to move, add or hide it.": "Tartsa nyomva az OK-t a lejátszó egy gombján az áthelyezéséhez, hozzáadásához vagy elrejtéséhez.",
+  "Settings are now grouped by subject.": "A beállítások mostantól témák szerint vannak csoportosítva.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Csak a kijelölt ikon neve látszik, a többi ikon a helyén marad.",
+  "With the remote, Back in the channel list now returns to the video.": "A távirányítón a Vissza a csatornalistából mostantól a videóhoz tér vissza.",
+  "Series and film pages now open at once after a playlist refresh.": "A sorozatok és filmek oldalai a lejátszási lista frissítése után azonnal megnyílnak.",
+  "Match details, dates and day names are now in your language.": "A meccsek részletei, a dátumok és a napok neve már az Ön nyelvén jelenik meg."
 }

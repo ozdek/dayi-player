@@ -1905,5 +1905,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s, இடமிருந்து வலமாக இந்த வரிசையில் தெரியும்",
   "Behind \"More\" in the player": "பிளேயரில் \"மேலும்\" உள்ளே",
   "Not shown anywhere": "எங்கும் காட்டப்படாது",
-  "On a phone the bar shows at most %s.": "போனில் பட்டையில் அதிகபட்சம் %s தெரியும்."
+  "On a phone the bar shows at most %s.": "போனில் பட்டையில் அதிகபட்சம் %s தெரியும்.",
+  "Hold OK on a button of the player to move, add or hide it.": "பிளேயரின் ஒரு பொத்தானை நகர்த்த, சேர்க்க அல்லது மறைக்க அதன் மீது OK-ஐ அழுத்திப் பிடிக்கவும்.",
+  "Settings are now grouped by subject.": "அமைப்புகள் இப்போது தலைப்பு வாரியாகத் தொகுக்கப்பட்டுள்ளன.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "நீங்கள் உள்ள ஐகானின் பெயர் மட்டுமே தெரியும், மற்ற ஐகான்கள் அதே இடத்தில் இருக்கும்.",
+  "With the remote, Back in the channel list now returns to the video.": "ரிமோட்டில் சேனல் பட்டியலில் பேக் அழுத்தினால் இப்போது வீடியோவுக்குத் திரும்பும்.",
+  "Series and film pages now open at once after a playlist refresh.": "பிளேலிஸ்ட் புதுப்பித்த பின் தொடர், திரைப்படப் பக்கங்கள் இப்போது உடனே திறக்கும்.",
+  "Match details, dates and day names are now in your language.": "போட்டி விவரங்கள், தேதிகள், கிழமைப் பெயர்கள் இப்போது உங்கள் மொழியில்."
 }

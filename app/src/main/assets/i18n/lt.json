@@ -1905,5 +1905,11 @@
   "%s of %s, shown from left to right in this order": "%s iš %s, rodomi iš kairės į dešinę šia tvarka",
   "Behind \"More\" in the player": "Grotuve po \"Daugiau\"",
   "Not shown anywhere": "Niekur nerodomi",
-  "On a phone the bar shows at most %s.": "Telefone juostoje rodoma daugiausia %s."
+  "On a phone the bar shows at most %s.": "Telefone juostoje rodoma daugiausia %s.",
+  "Hold OK on a button of the player to move, add or hide it.": "Palaikykite OK ant grotuvo mygtuko, kad jį perkeltumėte, pridėtumėte ar paslėptumėte.",
+  "Settings are now grouped by subject.": "Nustatymai dabar sugrupuoti pagal temas.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "Pavadinimą rodo tik pasirinkta piktograma, o kitos lieka vietoje.",
+  "With the remote, Back in the channel list now returns to the video.": "Pultelio mygtukas „Atgal“ kanalų sąraše dabar grąžina į vaizdą.",
+  "Series and film pages now open at once after a playlist refresh.": "Serialų ir filmų puslapiai atnaujinus grojaraštį dabar atsidaro iškart.",
+  "Match details, dates and day names are now in your language.": "Rungtynių informacija, datos ir dienos dabar rodomos jūsų kalba."
 }

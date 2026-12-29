@@ -1906,5 +1906,11 @@
   "%s of %s, shown from left to right in this order": "%s / %s, მარცხნიდან მარჯვნივ ამ რიგით ჩანს",
   "Behind \"More\" in the player": "პლეერში „მეტის“ ქვეშ",
   "Not shown anywhere": "არსად ჩანს",
-  "On a phone the bar shows at most %s.": "ტელეფონზე ზოლში მაქსიმუმ %s ჩანს."
+  "On a phone the bar shows at most %s.": "ტელეფონზე ზოლში მაქსიმუმ %s ჩანს.",
+  "Hold OK on a button of the player to move, add or hide it.": "დააჭირეთ და გეჭიროთ OK პლეერის ღილაკზე მის გადასატანად, დასამატებლად ან დასამალად.",
+  "Settings are now grouped by subject.": "პარამეტრები ახლა თემების მიხედვითაა დაჯგუფებული.",
+  "Only the icon you are on shows its name, and the other icons stay where they are.": "სახელს მხოლოდ არჩეული ხატულა აჩვენებს, დანარჩენები ადგილზე რჩება.",
+  "With the remote, Back in the channel list now returns to the video.": "პულტზე არხების სიიდან „უკან“ ახლა ვიდეოზე აბრუნებს.",
+  "Series and film pages now open at once after a playlist refresh.": "სერიალებისა და ფილმების გვერდები ფლეილისტის განახლების შემდეგ ახლა მაშინვე იხსნება.",
+  "Match details, dates and day names are now in your language.": "მატჩის დეტალები, თარიღები და დღეები ახლა თქვენს ენაზეა."
 }
