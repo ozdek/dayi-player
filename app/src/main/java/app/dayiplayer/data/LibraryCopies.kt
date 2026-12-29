@@ -7,11 +7,12 @@ import app.dayiplayer.data.db.DayiPlayerDatabase
 import app.dayiplayer.data.db.MetaCacheEntity
 import app.dayiplayer.data.db.TitleName
 import app.dayiplayer.data.db.VodCopyEntity
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 
 /**
  * Which films and series of the playlists on show are copies of one title: the same name once tags like "4K" or "TR |"
@@ -19,18 +20,32 @@ import kotlinx.coroutines.withContext
  */
 class LibraryCopies(private val db: DayiPlayerDatabase) {
     private val mutex = Mutex()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** Looks again when the playlists on show, their films or their series have changed since last time. */
-    suspend fun refresh(lists: List<Long>) = withContext(Dispatchers.Default) {
-        mutex.withLock {
-            val stamp = "${lists.sorted().joinToString(",")}|${db.vod().titlesStamp().first()}"
-            if (db.vod().cached(KIND, STAMP)?.json == stamp) return@withLock
-            val rows = copies(lists, series = false) + copies(lists, series = true)
-            db.withTransaction {
-                db.vod().clearCopies()
-                rows.chunked(500).forEach { db.vod().addCopies(it) }
-                db.vod().cache(MetaCacheEntity(KIND, STAMP, stamp, System.currentTimeMillis()))
+    /**
+     * Looks again when the playlists on show, their films or their series have changed since last time. A look that
+     * has started is finished even if the screen that asked is left: with a large library it takes many seconds on a
+     * TV stick, and the next screen would start over.
+     */
+    suspend fun refresh(lists: List<Long>) {
+        mutex.lock()
+        scope.async {
+            try {
+                look(lists)
+            } finally {
+                mutex.unlock()
             }
+        }.await()
+    }
+
+    private suspend fun look(lists: List<Long>) {
+        val stamp = "${lists.sorted().joinToString(",")}|${db.vod().titlesStamp().first()}"
+        if (db.vod().cached(KIND, STAMP)?.json == stamp) return
+        val rows = copies(lists, series = false) + copies(lists, series = true)
+        db.withTransaction {
+            db.vod().clearCopies()
+            rows.chunked(500).forEach { db.vod().addCopies(it) }
+            db.vod().cache(MetaCacheEntity(KIND, STAMP, stamp, System.currentTimeMillis()))
         }
     }
 
@@ -43,8 +58,8 @@ class LibraryCopies(private val db: DayiPlayerDatabase) {
             while (true) {
                 val some: List<TitleName> = if (series) db.vod().seriesNamesBlocking(playlist, after, PAGE) else db.vod().movieNamesBlocking(playlist, after, PAGE)
                 for (t in some) {
-                    val key = TitleCleaner.matchKey(t.name)
-                    if (key.isNotEmpty()) byName.getOrPut(key) { ArrayList(1) } += Title(playlist, t.id, TitleCleaner.year(t.name))
+                    val (key, year) = TitleCleaner.keyAndYear(t.name)
+                    if (key.isNotEmpty()) byName.getOrPut(key) { ArrayList(1) } += Title(playlist, t.id, year)
                 }
                 if (some.size < PAGE) break
                 after = some.last().id

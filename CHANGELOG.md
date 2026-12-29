@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Series and film pages open at once.** After a playlist refresh, opening one could wait many seconds with a large library while the app looked for the other copies of titles. The page now opens first and the other sources are added when they are found.
+
 ### Changed
 - **One name in the top bar.** Only the icon you are on is named, or the open page's when you are not in the bar. The bar keeps its size and no icon moves. TV and tablets.
 - **Settings → “Confirm before exiting the app”** is the new name of “Confirm exit with a second Back”: with the top bar, the app now asks in a window.

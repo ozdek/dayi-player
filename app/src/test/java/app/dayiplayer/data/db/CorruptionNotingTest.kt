@@ -6,8 +6,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+// A plain Application: Dayı Player's own opens the same database from the background, and when it got there first the
+// garbage written here was not noticed.
+@Config(application = android.app.Application::class)
 class CorruptionNotingTest {
 
     /** Report 124: a wiped database showed only as a crash on a closed handle. */
