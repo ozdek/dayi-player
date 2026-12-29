@@ -917,6 +917,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "U Favoritima popis broji od 1, a brojčane tipke biraju iz njega.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "Datum na ovom uređaju nije točan, pa vodič nije ažuriran. Postavite datum i vrijeme u postavkama uređaja.",
 "Skip with Left/Right in the archive": "Preskakanje lijevo/desno u arhivi",
+"Also while live TV is paused or rewound.": "Vrijedi i kad je TV uživo pauziran ili premotan unatrag.",
 "Send a report to the developer": "Pošalji izvješće programeru",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "Šalje programeru što je Dayı Player nedavno radio (što se reproduciralo, greške), verziju Dayı Playera i model uređaja. Podaci za prijavu i poveznice uklanjaju se.",
 "What happened? (you can leave it empty)": "Što se dogodilo? (možete ostaviti prazno)",

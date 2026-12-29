@@ -917,6 +917,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "Suosikeissa lista alkaa numerosta 1, ja numeronäppäimet valitsevat siitä.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "Tämän laitteen päivämäärä on väärä, joten opasta ei päivitetty. Aseta päivämäärä ja kellonaika laitteen asetuksista.",
 "Skip with Left/Right in the archive": "Hyppäys vasemmalle/oikealle arkistossa",
+"Also while live TV is paused or rewound.": "Myös kun suora lähetys on tauolla tai kelattu taaksepäin.",
 "Send a report to the developer": "Lähetä raportti kehittäjälle",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "Lähettää kehittäjälle, mitä Dayı Player on viime aikoina tehnyt (mitä toistettiin, virheet), Dayı Playern version ja laitteen mallin. Kirjautumistiedot ja linkit poistetaan.",
 "What happened? (you can leave it empty)": "Mitä tapahtui? (voit jättää tyhjäksi)",
