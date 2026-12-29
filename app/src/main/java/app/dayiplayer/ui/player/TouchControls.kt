@@ -69,8 +69,8 @@ internal fun touchPills(): Boolean = LocalConfiguration.current.let { it.screenW
  * [splitOptions] for the touch controls: play and pause is in the middle and the [cornerOptions] are at the top, so neither
  * takes a place in the bar or in "More".
  */
-internal fun splitTouchOptions(options: List<OptionItem>, pills: Boolean, wide: Boolean): Pair<List<OptionItem>, List<OptionItem>> =
-    splitOptions(options.filterNot { it.tag == "option_playpause" || it.tag in cornerOptions(wide) }, if (pills) BAR_SLOTS - 2 else BAR_SLOTS)
+internal fun splitTouchOptions(options: List<OptionItem>, pills: Boolean, wide: Boolean, chosen: Set<String>? = null): Pair<List<OptionItem>, List<OptionItem>> =
+    splitOptions(options.filterNot { it.tag == "option_playpause" || it.tag in cornerOptions(wide) }, if (pills) BAR_SLOTS - 2 else BAR_SLOTS, chosen)
 
 /**
  * The options on a touch screen: the way back, the channel and a few buttons at the top, play and the 10-second steps in the
@@ -102,6 +102,8 @@ internal fun TouchControls(
     onForward: (() -> Unit)?,
     line: @Composable () -> Unit,
     layout: InfoBarPrefs = InfoBarPrefs(),
+    /** A card in the bar was held: its menu. */
+    onHold: (String) -> Unit = {},
 ) {
     LaunchedEffect(channel?.epgRef) { channel?.epgRef?.let(requestInfo) }
     val pills = touchPills()
@@ -137,7 +139,7 @@ internal fun TouchControls(
         }
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (pills) 6.dp else 12.dp)) {
             line()
-            if (pills) OptionPills(bar, onUse) else OptionTiles(bar, "", onUse, takeFocus = false)
+            if (pills) OptionPills(bar, onUse, onHold) else OptionTiles(bar, "", onUse, takeFocus = false, onHold = onHold)
         }
     }
 }
@@ -151,14 +153,14 @@ private fun RoundButton(icon: ImageVector, label: String, tag: String, size: Dp 
 
 /** The bar on a phone: icon, name and value beside each other, moved sideways when they don't all fit. */
 @Composable
-private fun OptionPills(options: List<OptionItem>, onUse: (String) -> Unit) {
+private fun OptionPills(options: List<OptionItem>, onUse: (String) -> Unit, onHold: (String) -> Unit) {
     val touch = LocalViewConfiguration.current
     val steady = remember(touch) { SteadyTapConfiguration(touch) }
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("options_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { o ->
             CompositionLocalProvider(LocalViewConfiguration provides steady) {
                 FocusSurface(
-                    onClick = { onUse(o.tag); o.onClick() }, modifier = Modifier.testTag(o.tag),
+                    onClick = { onUse(o.tag); o.onClick() }, onLongClick = holdAction(o.tag, onHold), modifier = Modifier.testTag(o.tag),
                     container = Tokens.Raised.copy(alpha = 0.85f), shape = Tokens.PillShape, scale = 1f,
                 ) {
                     Row(

@@ -1888,5 +1888,22 @@
   "What the group list shows": "જૂથ સૂચિમાં શું દેખાય",
   "Which leagues show, and in what order.": "કઈ લીગ કયા ક્રમમાં દેખાય.",
   "Window and background": "વિન્ડો અને બેકગ્રાઉન્ડ",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. ત્યાં સાઇન ઇન કરીને opensubtitles.com/consumers ખોલો, એક consumer ઉમેરો (કોઈપણ નામ, અનામી ડાઉનલોડ ચાલુ) અને તેની API કી જોડાયેલી સેવાઓમાં દાખલ કરો."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. ત્યાં સાઇન ઇન કરીને opensubtitles.com/consumers ખોલો, એક consumer ઉમેરો (કોઈપણ નામ, અનામી ડાઉનલોડ ચાલુ) અને તેની API કી જોડાયેલી સેવાઓમાં દાખલ કરો.",
+  "Hold a button to move it": "ખસેડવા માટે બટન દબાવી રાખો",
+  "Hold OK on a button to move it": "ખસેડવા માટે બટન પર OK દબાવી રાખો",
+  "The bar is full. Which one should \"%s\" replace?": "બાર ભરાઈ ગયો છે. \"%s\" કોની જગ્યાએ આવે?",
+  "Move to More": "વધુમાં ખસેડો",
+  "Add to the bar": "બારમાં ઉમેરો",
+  "Move left": "ડાબે ખસેડો",
+  "Move right": "જમણે ખસેડો",
+  "Edit all buttons": "બધા બટન ફેરફાર કરો",
+  "Player buttons (bar, More, hidden)": "પ્લેયર બટન (બાર, વધુ, છુપાયેલા)",
+  "Player buttons": "પ્લેયર બટન",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK બટન ઉપાડે છે, તીર ખસેડે છે, ફરી OK મૂકે છે.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "બટન દબાવી રાખીને જ્યાં જોઈએ ત્યાં ખેંચો, અથવા વિકલ્પો માટે ટૅપ કરો.",
+  "Bottom bar": "નીચેનો બાર",
+  "%s of %s, shown from left to right in this order": "%s / %s, ડાબેથી જમણે આ ક્રમમાં દેખાય છે",
+  "Behind \"More\" in the player": "પ્લેયરમાં \"વધુ\"ની અંદર",
+  "Not shown anywhere": "ક્યાંય દેખાતા નથી",
+  "On a phone the bar shows at most %s.": "ફોન પર બારમાં વધુમાં વધુ %s દેખાય છે."
 }

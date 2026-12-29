@@ -117,7 +117,7 @@ internal fun moreGroups(options: List<OptionItem>): List<Pair<String, List<Optio
 
 /** "More": the options that aren't in the bar, in small tiles under four headings. */
 @Composable
-internal fun MorePanel(options: List<OptionItem>, focusTag: String, onUse: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun MorePanel(options: List<OptionItem>, focusTag: String, onUse: (String) -> Unit, onDismiss: () -> Unit, onHold: (String) -> Unit = {}, touch: Boolean = false) {
     val first = remember { FocusRequester() }
     val groups = moreGroups(options)
     val start = (options.firstOrNull { it.tag == focusTag } ?: groups.firstOrNull()?.second?.firstOrNull())?.tag
@@ -129,20 +129,22 @@ internal fun MorePanel(options: List<OptionItem>, focusTag: String, onUse: (Stri
                     PanelHeading(t(title), Modifier.padding(top = 4.dp))
                     items.chunked(columns).forEach { row ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            row.forEach { o -> SmallTile(o, onUse, (if (o.tag == start) Modifier.focusRequester(first) else Modifier).weight(1f)) }
+                            row.forEach { o -> androidx.compose.runtime.key(o.tag) { SmallTile(o, onUse, (if (o.tag == start) Modifier.focusRequester(first) else Modifier).weight(1f), onHold) } }
                             repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
                 }
+                Text(if (touch) t("Hold a button to move it") else t("Hold OK on a button to move it"), modifier = Modifier.padding(top = 8.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             }
         }
     }
 }
 
 @Composable
-private fun SmallTile(option: OptionItem, onUse: (String) -> Unit, modifier: Modifier) {
+private fun SmallTile(option: OptionItem, onUse: (String) -> Unit, modifier: Modifier, onHold: (String) -> Unit) {
     FocusSurface(
         onClick = { onUse(option.tag); option.onClick() },
+        onLongClick = holdAction(option.tag, onHold),
         modifier = modifier.testTag(option.tag),
         container = Tokens.Raised.copy(alpha = 0.85f),
         shape = Tokens.SmallShape,

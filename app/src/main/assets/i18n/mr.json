@@ -1888,5 +1888,22 @@
   "What the group list shows": "गट यादीत काय दिसेल",
   "Which leagues show, and in what order.": "कोणत्या लीग आणि कोणत्या क्रमाने दिसतील.",
   "Window and background": "विंडो आणि पार्श्वभूमी",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. तेथे साइन इन करून opensubtitles.com/consumers उघडा, एक consumer जोडा (कोणतेही नाव, निनावी डाउनलोड चालू) आणि त्याची API की जोडलेल्या सेवा मध्ये भरा."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. तेथे साइन इन करून opensubtitles.com/consumers उघडा, एक consumer जोडा (कोणतेही नाव, निनावी डाउनलोड चालू) आणि त्याची API की जोडलेल्या सेवा मध्ये भरा.",
+  "Hold a button to move it": "हलवण्यासाठी बटण दाबून ठेवा",
+  "Hold OK on a button to move it": "हलवण्यासाठी बटणावर OK दाबून ठेवा",
+  "The bar is full. Which one should \"%s\" replace?": "पट्टी भरली आहे. \"%s\" कशाच्या जागी यावे?",
+  "Move to More": "अधिक मध्ये हलवा",
+  "Add to the bar": "पट्टीत जोडा",
+  "Move left": "डावीकडे हलवा",
+  "Move right": "उजवीकडे हलवा",
+  "Edit all buttons": "सर्व बटणे संपादित करा",
+  "Player buttons (bar, More, hidden)": "प्लेअर बटणे (पट्टी, अधिक, लपवलेली)",
+  "Player buttons": "प्लेअर बटणे",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK बटण उचलते, बाण ते हलवतात, पुन्हा OK ते ठेवते.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "बटण दाबून हवे तिथे ओढा, किंवा पर्यायांसाठी टॅप करा.",
+  "Bottom bar": "खालची पट्टी",
+  "%s of %s, shown from left to right in this order": "%s / %s, डावीकडून उजवीकडे या क्रमाने दिसतात",
+  "Behind \"More\" in the player": "प्लेअरमधील \"अधिक\" मध्ये",
+  "Not shown anywhere": "कुठेही दिसत नाहीत",
+  "On a phone the bar shows at most %s.": "फोनवर पट्टीत जास्तीत जास्त %s दिसतात."
 }

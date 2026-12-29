@@ -1888,5 +1888,22 @@
   "What the group list shows": "గ్రూప్ జాబితాలో ఏమి కనిపించాలి",
   "Which leagues show, and in what order.": "ఏ లీగ్‌లు ఏ క్రమంలో కనిపించాలి.",
   "Window and background": "విండో, నేపథ్యం",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. అక్కడ సైన్ ఇన్ చేసి opensubtitles.com/consumers తెరిచి, ఒక consumer జోడించి (ఏ పేరైనా, అజ్ఞాత డౌన్‌లోడ్‌లు ఆన్) దాని API కీని కనెక్ట్ చేసిన సేవలలో నమోదు చేయండి."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. అక్కడ సైన్ ఇన్ చేసి opensubtitles.com/consumers తెరిచి, ఒక consumer జోడించి (ఏ పేరైనా, అజ్ఞాత డౌన్‌లోడ్‌లు ఆన్) దాని API కీని కనెక్ట్ చేసిన సేవలలో నమోదు చేయండి.",
+  "Hold a button to move it": "తరలించడానికి బటన్‌ను నొక్కి పట్టుకోండి",
+  "Hold OK on a button to move it": "తరలించడానికి బటన్‌పై OK నొక్కి పట్టుకోండి",
+  "The bar is full. Which one should \"%s\" replace?": "పట్టీ నిండింది. \"%s\" దేని స్థానంలో రావాలి?",
+  "Move to More": "మరిన్నికి తరలించు",
+  "Add to the bar": "పట్టీకి జోడించు",
+  "Move left": "ఎడమకు జరుపు",
+  "Move right": "కుడికి జరుపు",
+  "Edit all buttons": "అన్ని బటన్‌లను సవరించు",
+  "Player buttons (bar, More, hidden)": "ప్లేయర్ బటన్‌లు (పట్టీ, మరిన్ని, దాచినవి)",
+  "Player buttons": "ప్లేయర్ బటన్‌లు",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK బటన్‌ను ఎత్తుతుంది, బాణాలు కదుపుతాయి, మళ్లీ OK పెడుతుంది.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "బటన్‌ను నొక్కి పట్టుకుని కావలసిన చోటికి లాగండి, లేదా ఎంపికల కోసం తాకండి.",
+  "Bottom bar": "దిగువ పట్టీ",
+  "%s of %s, shown from left to right in this order": "%s / %s, ఎడమ నుండి కుడికి ఈ క్రమంలో కనిపిస్తాయి",
+  "Behind \"More\" in the player": "ప్లేయర్‌లో \"మరిన్ని\" లోపల",
+  "Not shown anywhere": "ఎక్కడా కనిపించవు",
+  "On a phone the bar shows at most %s.": "ఫోన్‌లో పట్టీలో గరిష్ఠంగా %s కనిపిస్తాయి."
 }

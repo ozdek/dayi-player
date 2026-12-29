@@ -1883,5 +1883,22 @@
   "What the group list shows": "Hvad gruppelisten viser",
   "Which leagues show, and in what order.": "Hvilke ligaer der vises, og i hvilken rækkefølge.",
   "Window and background": "Vindue og baggrund",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Når du er logget ind der, så åbn opensubtitles.com/consumers, tilføj en consumer (valgfrit navn, anonyme downloads slået til) og indtast API-nøglen under Tilknyttede tjenester."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Når du er logget ind der, så åbn opensubtitles.com/consumers, tilføj en consumer (valgfrit navn, anonyme downloads slået til) og indtast API-nøglen under Tilknyttede tjenester.",
+  "Hold a button to move it": "Hold en knap nede for at flytte den",
+  "Hold OK on a button to move it": "Hold OK nede på en knap for at flytte den",
+  "The bar is full. Which one should \"%s\" replace?": "Linjen er fuld. Hvilken skal \"%s\" erstatte?",
+  "Move to More": "Flyt til Mere",
+  "Add to the bar": "Føj til linjen",
+  "Move left": "Flyt til venstre",
+  "Move right": "Flyt til højre",
+  "Edit all buttons": "Rediger alle knapper",
+  "Player buttons (bar, More, hidden)": "Afspillerknapper (linje, Mere, skjulte)",
+  "Player buttons": "Afspillerknapper",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK tager en knap op, pilene flytter den, OK igen sætter den ned.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Hold en knap nede, og træk den derhen, hvor du vil, eller tryk på den for at se valgene.",
+  "Bottom bar": "Nederste linje",
+  "%s of %s, shown from left to right in this order": "%s af %s, vises fra venstre mod højre i denne rækkefølge",
+  "Behind \"More\" in the player": "Under \"Mere\" i afspilleren",
+  "Not shown anywhere": "Vises ingen steder",
+  "On a phone the bar shows at most %s.": "På en telefon viser linjen højst %s."
 }

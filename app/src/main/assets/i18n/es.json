@@ -1896,5 +1896,22 @@
   "What the group list shows": "Qué muestra la lista de grupos",
   "Which leagues show, and in what order.": "Qué ligas se muestran y en qué orden.",
   "Window and background": "Ventana y fondo",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Con la sesión iniciada, abre opensubtitles.com/consumers, añade un consumer (cualquier nombre, descargas anónimas activadas) e introduce su clave API en Servicios conectados."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Con la sesión iniciada, abre opensubtitles.com/consumers, añade un consumer (cualquier nombre, descargas anónimas activadas) e introduce su clave API en Servicios conectados.",
+  "Hold a button to move it": "Mantén pulsado un botón para moverlo",
+  "Hold OK on a button to move it": "Mantén pulsado OK sobre un botón para moverlo",
+  "The bar is full. Which one should \"%s\" replace?": "La barra está llena. ¿A cuál debe sustituir \"%s\"?",
+  "Move to More": "Mover a Más",
+  "Add to the bar": "Añadir a la barra",
+  "Move left": "Mover a la izquierda",
+  "Move right": "Mover a la derecha",
+  "Edit all buttons": "Editar todos los botones",
+  "Player buttons (bar, More, hidden)": "Botones del reproductor (barra, Más, ocultos)",
+  "Player buttons": "Botones del reproductor",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK coge un botón, las flechas lo mueven y OK de nuevo lo suelta.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Mantén pulsado un botón y arrástralo adonde quieras, o tócalo para ver las opciones.",
+  "Bottom bar": "Barra inferior",
+  "%s of %s, shown from left to right in this order": "%s de %s, de izquierda a derecha en este orden",
+  "Behind \"More\" in the player": "Dentro de \"Más\" en el reproductor",
+  "Not shown anywhere": "No se muestran en ningún sitio",
+  "On a phone the bar shows at most %s.": "En un teléfono la barra muestra %s como máximo."
 }

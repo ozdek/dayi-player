@@ -1896,5 +1896,22 @@
   "What the group list shows": "Co pokazuje lista grup",
   "Which leagues show, and in what order.": "Które ligi są pokazywane i w jakiej kolejności.",
   "Window and background": "Okno i tło",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Po zalogowaniu otwórz opensubtitles.com/consumers, dodaj consumer (dowolna nazwa, anonimowe pobieranie włączone) i wpisz jego klucz API w Połączonych usługach."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Po zalogowaniu otwórz opensubtitles.com/consumers, dodaj consumer (dowolna nazwa, anonimowe pobieranie włączone) i wpisz jego klucz API w Połączonych usługach.",
+  "Hold a button to move it": "Przytrzymaj przycisk, aby go przenieść",
+  "Hold OK on a button to move it": "Przytrzymaj OK na przycisku, aby go przenieść",
+  "The bar is full. Which one should \"%s\" replace?": "Pasek jest pełny. Który ma zastąpić \"%s\"?",
+  "Move to More": "Przenieś do Więcej",
+  "Add to the bar": "Dodaj do paska",
+  "Move left": "Przesuń w lewo",
+  "Move right": "Przesuń w prawo",
+  "Edit all buttons": "Edytuj wszystkie przyciski",
+  "Player buttons (bar, More, hidden)": "Przyciski odtwarzacza (pasek, Więcej, ukryte)",
+  "Player buttons": "Przyciski odtwarzacza",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK podnosi przycisk, strzałki go przesuwają, ponowne OK go odkłada.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Przytrzymaj przycisk i przeciągnij go w wybrane miejsce albo dotknij, aby zobaczyć opcje.",
+  "Bottom bar": "Dolny pasek",
+  "%s of %s, shown from left to right in this order": "%s z %s, widoczne od lewej do prawej w tej kolejności",
+  "Behind \"More\" in the player": "W odtwarzaczu pod \"Więcej\"",
+  "Not shown anywhere": "Nigdzie niewidoczne",
+  "On a phone the bar shows at most %s.": "Na telefonie pasek pokazuje najwyżej %s."
 }

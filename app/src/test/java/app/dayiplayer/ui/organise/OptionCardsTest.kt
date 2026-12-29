@@ -1,12 +1,18 @@
 package app.dayiplayer.ui.organise
 
+import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.BAR_LIMIT
 import app.dayiplayer.data.DEFAULT_OPTION_CARDS
+import app.dayiplayer.data.chosenBar
+import app.dayiplayer.data.playerButtons
+import app.dayiplayer.data.with
 import app.dayiplayer.data.hiddenCards
 import app.dayiplayer.data.savedCardOrder
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
-/** GitHub #84 (Denio-7): Reload (0.9.0) was missing from Settings → Remote control → Option cards. */
+/** GitHub #84 (Denio-7): Reload (0.9.0) was missing from Settings → Remote and touch → Player buttons. */
 class OptionCardsTest {
     @Test
     fun everyOptionCardCanBeOrderedAndHidden() {
@@ -62,5 +68,38 @@ class OptionCardsTest {
         assertEquals(setOf("option_stats"), hiddenCards(setOf("option_stats", "option_audio", "option_audio_sync")))
         assertEquals(setOf("option_sound"), hiddenCards(setOf("option_audio", "option_subtitles")))
         assertEquals(setOf("option_sound"), hiddenCards(setOf("option_sound")))
+    }
+
+    @Test
+    fun whatWasMovedToMoreStaysThere() {
+        val before = AppSettings()
+        val start = before.playerButtons()
+        assertEquals(BAR_LIMIT, start.bar.size)
+        val moved = before.with(start.toMore("option_playpause"))
+        assertEquals(start.bar - "option_playpause", moved.playerButtons().bar)
+        assertEquals(setOf("option_playpause"), start.bar.toSet() - moved.chosenBar()!!)
+        // Saved and read back, the places are the same.
+        assertEquals(moved.optionCards, savedCardOrder(moved.optionCards))
+    }
+
+    @Test
+    fun aFullBarGivesUpACard() {
+        val start = AppSettings().playerButtons()
+        val replaced = start.toBar("option_stats", replace = start.bar[2])
+        assertEquals("option_stats", replaced.bar[2])
+        assertEquals(start.bar[2], replaced.more.first())
+        val dropped = start.place("option_stats", section = 0, index = 0)
+        assertEquals(BAR_LIMIT, dropped.bar.size)
+        assertEquals("option_stats", dropped.bar.first())
+        assertEquals(start.bar.last(), dropped.more.first())
+    }
+
+    @Test
+    fun aHiddenCardIsSavedAsHidden() {
+        val start = AppSettings().playerButtons()
+        val saved = AppSettings().with(start.hide("option_guide"))
+        assertEquals(setOf("option_guide"), saved.hiddenOptionCards)
+        assertEquals(listOf("option_guide"), saved.playerButtons().hidden)
+        assertFalse("option_guide" in saved.playerButtons().more)
     }
 }

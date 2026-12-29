@@ -1889,5 +1889,22 @@
   "What the group list shows": "რას აჩვენებს ჯგუფების სია",
   "Which leagues show, and in what order.": "რომელი ლიგები ჩანს და რა თანმიმდევრობით.",
   "Window and background": "ფანჯარა და ფონი",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. შესვლის შემდეგ გახსენით opensubtitles.com/consumers, დაამატეთ consumer (ნებისმიერი სახელი, ანონიმური ჩამოტვირთვა ჩართული) და მისი API გასაღები შეიყვანეთ განყოფილებაში „დაკავშირებული სერვისები“."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. შესვლის შემდეგ გახსენით opensubtitles.com/consumers, დაამატეთ consumer (ნებისმიერი სახელი, ანონიმური ჩამოტვირთვა ჩართული) და მისი API გასაღები შეიყვანეთ განყოფილებაში „დაკავშირებული სერვისები“.",
+  "Hold a button to move it": "გადასატანად ღილაკი დააჭირეთ და გეჭიროთ",
+  "Hold OK on a button to move it": "გადასატანად ღილაკზე OK გეჭიროთ",
+  "The bar is full. Which one should \"%s\" replace?": "ზოლი სავსეა. რომელი ჩაანაცვლოს \"%s\"-მა?",
+  "Move to More": "„მეტში“ გადატანა",
+  "Add to the bar": "ზოლში დამატება",
+  "Move left": "მარცხნივ გადაწევა",
+  "Move right": "მარჯვნივ გადაწევა",
+  "Edit all buttons": "ყველა ღილაკის რედაქტირება",
+  "Player buttons (bar, More, hidden)": "პლეერის ღილაკები (ზოლი, მეტი, დამალული)",
+  "Player buttons": "პლეერის ღილაკები",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK იღებს ღილაკს, ისრები გადააქვს, კიდევ OK დებს.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "დააჭირეთ ღილაკს, გადაათრიეთ სადაც გსურთ, ან შეეხეთ არჩევანისთვის.",
+  "Bottom bar": "ქვედა ზოლი",
+  "%s of %s, shown from left to right in this order": "%s / %s, მარცხნიდან მარჯვნივ ამ რიგით ჩანს",
+  "Behind \"More\" in the player": "პლეერში „მეტის“ ქვეშ",
+  "Not shown anywhere": "არსად ჩანს",
+  "On a phone the bar shows at most %s.": "ტელეფონზე ზოლში მაქსიმუმ %s ჩანს."
 }

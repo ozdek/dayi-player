@@ -1896,5 +1896,22 @@
   "What the group list shows": "Was die Gruppenliste zeigt",
   "Which leagues show, and in what order.": "Welche Ligen angezeigt werden und in welcher Reihenfolge.",
   "Window and background": "Fenster und Hintergrund",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Dort angemeldet opensubtitles.com/consumers öffnen, einen Consumer anlegen (beliebiger Name, anonyme Downloads an) und dessen API-Schlüssel unter Verbundene Dienste eingeben."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Dort angemeldet opensubtitles.com/consumers öffnen, einen Consumer anlegen (beliebiger Name, anonyme Downloads an) und dessen API-Schlüssel unter Verbundene Dienste eingeben.",
+  "Hold a button to move it": "Zum Verschieben eine Taste gedrückt halten",
+  "Hold OK on a button to move it": "Zum Verschieben OK auf einer Taste gedrückt halten",
+  "The bar is full. Which one should \"%s\" replace?": "Die Leiste ist voll. Welche Taste soll \"%s\" ersetzen?",
+  "Move to More": "Nach „Mehr“ verschieben",
+  "Add to the bar": "Zur Leiste hinzufügen",
+  "Move left": "Nach links schieben",
+  "Move right": "Nach rechts schieben",
+  "Edit all buttons": "Alle Tasten bearbeiten",
+  "Player buttons (bar, More, hidden)": "Player-Tasten (Leiste, Mehr, ausgeblendet)",
+  "Player buttons": "Player-Tasten",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK nimmt eine Taste auf, die Pfeile bewegen sie, erneut OK legt sie ab.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Eine Taste gedrückt halten und an die gewünschte Stelle ziehen oder für die Auswahl antippen.",
+  "Bottom bar": "Untere Leiste",
+  "%s of %s, shown from left to right in this order": "%s von %s, von links nach rechts in dieser Reihenfolge",
+  "Behind \"More\" in the player": "Im Player unter „Mehr“",
+  "Not shown anywhere": "Wird nirgends angezeigt",
+  "On a phone the bar shows at most %s.": "Auf einem Telefon zeigt die Leiste höchstens %s."
 }

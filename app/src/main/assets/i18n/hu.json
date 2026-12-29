@@ -1889,5 +1889,22 @@
   "What the group list shows": "Mit mutat a csoportlista",
   "Which leagues show, and in what order.": "Mely ligák jelenjenek meg, és milyen sorrendben.",
   "Window and background": "Ablak és háttér",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Ott bejelentkezve nyisd meg az opensubtitles.com/consumers oldalt, adj hozzá egy consumert (bármilyen név, névtelen letöltés bekapcsolva), és add meg az API-kulcsát a Csatlakoztatott szolgáltatásoknál."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Ott bejelentkezve nyisd meg az opensubtitles.com/consumers oldalt, adj hozzá egy consumert (bármilyen név, névtelen letöltés bekapcsolva), és add meg az API-kulcsát a Csatlakoztatott szolgáltatásoknál.",
+  "Hold a button to move it": "Tartsd lenyomva a gombot az áthelyezéshez",
+  "Hold OK on a button to move it": "Tartsd lenyomva az OK-t egy gombon az áthelyezéshez",
+  "The bar is full. Which one should \"%s\" replace?": "A sáv megtelt. Melyiket váltsa le a(z) \"%s\"?",
+  "Move to More": "Áthelyezés a Továbbiak közé",
+  "Add to the bar": "Hozzáadás a sávhoz",
+  "Move left": "Mozgatás balra",
+  "Move right": "Mozgatás jobbra",
+  "Edit all buttons": "Összes gomb szerkesztése",
+  "Player buttons (bar, More, hidden)": "Lejátszó gombjai (sáv, Továbbiak, rejtett)",
+  "Player buttons": "Lejátszó gombjai",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "Az OK felveszi a gombot, a nyilak mozgatják, az újabb OK leteszi.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Tartsd lenyomva a gombot és húzd, ahova szeretnéd, vagy koppints rá a lehetőségekért.",
+  "Bottom bar": "Alsó sáv",
+  "%s of %s, shown from left to right in this order": "%s / %s, balról jobbra ebben a sorrendben látszanak",
+  "Behind \"More\" in the player": "A lejátszóban a \"Továbbiak\" alatt",
+  "Not shown anywhere": "Sehol sem látszanak",
+  "On a phone the bar shows at most %s.": "Telefonon a sávban legfeljebb %s látszik."
 }

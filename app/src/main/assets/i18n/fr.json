@@ -1891,5 +1891,22 @@
   "What the group list shows": "Contenu de la liste des groupes",
   "Which leagues show, and in what order.": "Quelles ligues afficher, et dans quel ordre.",
   "Window and background": "Fenêtre et arrière-plan",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Une fois connecté, ouvrez opensubtitles.com/consumers, ajoutez un consumer (nom au choix, téléchargements anonymes activés) et saisissez sa clé API dans Services connectés."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Une fois connecté, ouvrez opensubtitles.com/consumers, ajoutez un consumer (nom au choix, téléchargements anonymes activés) et saisissez sa clé API dans Services connectés.",
+  "Hold a button to move it": "Maintenez un bouton pour le déplacer",
+  "Hold OK on a button to move it": "Maintenez OK sur un bouton pour le déplacer",
+  "The bar is full. Which one should \"%s\" replace?": "La barre est pleine. Lequel « %s » doit-il remplacer ?",
+  "Move to More": "Déplacer vers Plus",
+  "Add to the bar": "Ajouter à la barre",
+  "Move left": "Déplacer à gauche",
+  "Move right": "Déplacer à droite",
+  "Edit all buttons": "Modifier tous les boutons",
+  "Player buttons (bar, More, hidden)": "Boutons du lecteur (barre, Plus, masqués)",
+  "Player buttons": "Boutons du lecteur",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK prend un bouton, les flèches le déplacent, OK à nouveau le pose.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Maintenez un bouton et faites-le glisser où vous voulez, ou touchez-le pour voir les choix.",
+  "Bottom bar": "Barre du bas",
+  "%s of %s, shown from left to right in this order": "%s sur %s, affichés de gauche à droite dans cet ordre",
+  "Behind \"More\" in the player": "Derrière « Plus » dans le lecteur",
+  "Not shown anywhere": "Affichés nulle part",
+  "On a phone the bar shows at most %s.": "Sur un téléphone, la barre en affiche %s au maximum."
 }

@@ -1976,5 +1976,22 @@
   "Which leagues show, and in what order.": "Hangi liglerin hangi sırayla gösterileceği.",
   "Window and background": "Pencere ve arka plan",
   "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Orada oturum açıkken opensubtitles.com/consumers sayfasını açın, bir consumer ekleyin (ad serbest, anonim indirme açık) ve API anahtarını Bağlı hizmetler bölümüne girin.",
-  "Upmix stereo to 5.1": "Stereo sesi 5.1'e yükselt"
+  "Upmix stereo to 5.1": "Stereo sesi 5.1'e yükselt",
+  "Hold a button to move it": "Taşımak için düğmeyi basılı tut",
+  "Hold OK on a button to move it": "Taşımak için düğmenin üstünde OK'e basılı tut",
+  "The bar is full. Which one should \"%s\" replace?": "Alt satır dolu. \"%s\" hangisinin yerine gelsin?",
+  "Move to More": "Daha fazla'ya taşı",
+  "Add to the bar": "Alt satıra ekle",
+  "Move left": "Sola kaydır",
+  "Move right": "Sağa kaydır",
+  "Edit all buttons": "Bütün düğmeleri düzenle",
+  "Player buttons (bar, More, hidden)": "Oynatıcı düğmeleri (alt satır, Daha fazla, gizli)",
+  "Player buttons": "Oynatıcı düğmeleri",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK düğmeyi alır, oklar taşır, tekrar OK bırakır.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Bir düğmeyi basılı tutup istediğin yere sürükle ya da seçenekler için dokun.",
+  "Bottom bar": "Alt satır",
+  "%s of %s, shown from left to right in this order": "%s / %s, soldan sağa bu sırayla görünür",
+  "Behind \"More\" in the player": "Oynatıcıda \"Daha fazla\" içinde durur",
+  "Not shown anywhere": "Hiçbir yerde görünmez",
+  "On a phone the bar shows at most %s.": "Telefonda alt satırda en çok %s düğme görünür."
 }

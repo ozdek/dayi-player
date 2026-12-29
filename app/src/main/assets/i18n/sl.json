@@ -1888,5 +1888,22 @@
   "What the group list shows": "Kaj kaže seznam skupin",
   "Which leagues show, and in what order.": "Katere lige so prikazane in v kakšnem vrstnem redu.",
   "Window and background": "Okno in ozadje",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Ko ste prijavljeni, odprite opensubtitles.com/consumers, dodajte consumer (poljubno ime, anonimni prenosi vklopljeni) in vnesite njegov ključ API v Povezanih storitvah."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Ko ste prijavljeni, odprite opensubtitles.com/consumers, dodajte consumer (poljubno ime, anonimni prenosi vklopljeni) in vnesite njegov ključ API v Povezanih storitvah.",
+  "Hold a button to move it": "Pridržite gumb, da ga premaknete",
+  "Hold OK on a button to move it": "Pridržite OK na gumbu, da ga premaknete",
+  "The bar is full. Which one should \"%s\" replace?": "Vrstica je polna. Katerega naj zamenja \"%s\"?",
+  "Move to More": "Premakni v Več",
+  "Add to the bar": "Dodaj v vrstico",
+  "Move left": "Premakni levo",
+  "Move right": "Premakni desno",
+  "Edit all buttons": "Uredi vse gumbe",
+  "Player buttons (bar, More, hidden)": "Gumbi predvajalnika (vrstica, Več, skriti)",
+  "Player buttons": "Gumbi predvajalnika",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK dvigne gumb, puščice ga premikajo, ponovni OK ga odloži.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Pridržite gumb in ga povlecite, kamor želite, ali se ga dotaknite za izbire.",
+  "Bottom bar": "Spodnja vrstica",
+  "%s of %s, shown from left to right in this order": "%s od %s, prikazani od leve proti desni v tem vrstnem redu",
+  "Behind \"More\" in the player": "V predvajalniku pod \"Več\"",
+  "Not shown anywhere": "Niso prikazani nikjer",
+  "On a phone the bar shows at most %s.": "Na telefonu vrstica prikaže največ %s."
 }

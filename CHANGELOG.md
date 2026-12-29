@@ -5,8 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-### Fixed
-- **Series and film pages open at once.** After a playlist refresh, opening one could wait many seconds with a large library while the app looked for the other copies of titles. The page now opens first and the other sources are added when they are found.
+### New
+- **Choose the buttons of the live player.** Hold OK on a button (hold it with a finger on a phone or tablet) to move it under "More", add it to the bar, move it left or right, or hide it. Settings > Remote and touch > Player buttons shows the bar, "More" and the hidden ones together, where you can carry buttons between them.
 
 ### Changed
 - **Settings are grouped by subject.** The columns are now Channels and guide, Player, Films, sports and radio, Look and start-up, and Personal and system. Groups and Films and series have pages of their own, related settings sit together, and long lists (guide sources, leagues, teams, radio scenery) open on their own screens. TV, phones and tablets.
@@ -18,6 +18,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Football match details in your language.** Goals, cards and substitutions are written by the app as short lines in the language you chose, and team stats, match status, recent form and injury status are translated too. TV, phones and tablets.
 
 ### Fixed
+- **Series and film pages open at once.** After a playlist refresh, opening one could wait many seconds with a large library while the app looked for the other copies of titles. The page now opens first and the other sources are added when they are found.
 - **Dates and times in your language.** Day and month names, for example in the day strip on Sports, the guide, the clock and the home page, followed the device's language instead of the one chosen in the app.
 
 ## 0.9.86.1 — 2026-12-29

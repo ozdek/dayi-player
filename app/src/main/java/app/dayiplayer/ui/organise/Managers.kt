@@ -459,48 +459,8 @@ val OPTION_CARD_TITLES = mapOf(
 )
 
 /** A card's name; with Movies & Series in one entry, that one's. */
-private fun cardTitle(tag: String, s: app.dayiplayer.data.AppSettings): String =
+internal fun cardTitle(tag: String, s: app.dayiplayer.data.AppSettings): String =
     t(if (tag == "option_library" && s.libraryTogether) "Movies & Series" else OPTION_CARD_TITLES[tag] ?: tag)
-
-/** Which option cards show in the fullscreen options, and in what order. */
-@Composable
-fun OptionCardsScreen() {
-    val graph = LocalGraph.current
-    val scope = rememberCoroutineScope()
-    val settings by graph.settings.settings.collectAsState(initial = app.dayiplayer.data.AppSettings())
-    var reorder by remember { mutableStateOf(false) }
-    val list = remember { mutableStateListOf<Pair<String, String>>() }
-    LaunchedEffect(reorder) { if (reorder) { list.clear(); list.addAll(settings.optionCards.map { it to cardTitle(it, settings) }) } }
-    val first = remember { FocusRequester() }
-    LaunchedEffect(reorder) { if (!reorder) focusSoon(first) }
-    ManagerFrame(
-        t("Option cards"),
-        if (reorder) t("OK picks a card; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.") else t("OK shows or hides a card. The first cards are in the bar over the picture (Down / Menu), the others under More."),
-        "option_cards",
-        actions = { ActionButton(if (reorder) t("Show or hide cards") else t("Change the order"), { reorder = !reorder }, tag = "cards_mode") },
-    ) {
-        if (reorder) {
-            ReorderList(list, onDrop = { ordered -> scope.launch { graph.settings.update { it.copy(optionCards = ordered.map { p -> p.first }) } } })
-        } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
-                itemsIndexed(settings.optionCards, key = { _, t -> t }) { i, tag ->
-                    val hidden = tag in settings.hiddenOptionCards
-                    FocusSurface(
-                        onClick = { scope.launch { graph.settings.update { it.copy(hiddenOptionCards = if (hidden) it.hiddenOptionCards - tag else it.hiddenOptionCards + tag) } } },
-                        modifier = (if (i == 0) Modifier.focusRequester(first) else Modifier).fillMaxWidth().testTag("card_row_$tag"),
-                        container = Color.Transparent,
-                        scale = 1.01f,
-                    ) {
-                        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(cardTitle(tag, settings), modifier = Modifier.weight(1f), style = TextStyle(color = if (hidden) Tokens.TextSecondary else Tokens.Text, fontSize = Tokens.BodySize))
-                            Text(if (hidden) t("Hidden") else t("Shown"), style = TextStyle(color = if (hidden) Tokens.TextSecondary else Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
 
 /** Discussion #184 (drnks1-rgb): the order of the leagues in Sports; leagues with a live game still come first. */
 @Composable

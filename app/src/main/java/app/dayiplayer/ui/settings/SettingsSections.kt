@@ -60,7 +60,7 @@ internal enum class Section(val category: Category, val tag: String, val english
     AUDIO(Category.PLAYBACK, "section_audio", "Audio", Icons.AutoMirrored.Rounded.VolumeUp, "Preferred audio 1", "Surround", "Audio sync"),
     SUBTITLES(Category.PLAYBACK, "section_subtitles", "Subtitles", Icons.Rounded.Subtitles, "Subtitle size", "Subtitle sync", "OpenSubtitles"),
     INFO_BAR(Category.PLAYBACK, "section_info_bar", "On-screen info", Icons.Rounded.VideoLabel, "Player layout", "Clock"),
-    REMOTE(Category.PLAYBACK, "section_remote", "Remote and touch", Icons.Rounded.SettingsRemote, "Remote buttons", "Option cards"),
+    REMOTE(Category.PLAYBACK, "section_remote", "Remote and touch", Icons.Rounded.SettingsRemote, "Remote buttons", "Player buttons"),
     ADVANCED(Category.PLAYBACK, "section_advanced", "Troubleshooting and connection", Icons.Rounded.Build, "Buffer", "Decoder", "User-Agent"),
 
     ARCHIVE(Category.MEDIA, "section_archive", "Rewind and catch-up", Icons.Rounded.Replay, "Rewind live TV", "Catch-up"),

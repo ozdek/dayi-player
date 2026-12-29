@@ -1888,5 +1888,22 @@
   "What the group list shows": "Ką rodo grupių sąrašas",
   "Which leagues show, and in what order.": "Kurios lygos rodomos ir kokia tvarka.",
   "Window and background": "Langas ir fonas",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Prisijungę atverkite opensubtitles.com/consumers, pridėkite consumer (bet koks pavadinimas, anoniminiai atsisiuntimai įjungti) ir įveskite jo API raktą skiltyje „Prijungtos paslaugos“."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Prisijungę atverkite opensubtitles.com/consumers, pridėkite consumer (bet koks pavadinimas, anoniminiai atsisiuntimai įjungti) ir įveskite jo API raktą skiltyje „Prijungtos paslaugos“.",
+  "Hold a button to move it": "Palaikykite mygtuką, kad perkeltumėte",
+  "Hold OK on a button to move it": "Palaikykite OK ant mygtuko, kad perkeltumėte",
+  "The bar is full. Which one should \"%s\" replace?": "Juosta pilna. Kurį turi pakeisti \"%s\"?",
+  "Move to More": "Perkelti į Daugiau",
+  "Add to the bar": "Pridėti į juostą",
+  "Move left": "Perkelti kairėn",
+  "Move right": "Perkelti dešinėn",
+  "Edit all buttons": "Tvarkyti visus mygtukus",
+  "Player buttons (bar, More, hidden)": "Grotuvo mygtukai (juosta, Daugiau, paslėpti)",
+  "Player buttons": "Grotuvo mygtukai",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK paima mygtuką, rodyklės jį perkelia, dar kartą OK padeda.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Palaikykite mygtuką ir nutempkite, kur norite, arba bakstelėkite pasirinkimams.",
+  "Bottom bar": "Apatinė juosta",
+  "%s of %s, shown from left to right in this order": "%s iš %s, rodomi iš kairės į dešinę šia tvarka",
+  "Behind \"More\" in the player": "Grotuve po \"Daugiau\"",
+  "Not shown anywhere": "Niekur nerodomi",
+  "On a phone the bar shows at most %s.": "Telefone juostoje rodoma daugiausia %s."
 }

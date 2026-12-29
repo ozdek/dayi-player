@@ -1894,5 +1894,22 @@
   "What the group list shows": "O que a lista de grupos mostra",
   "Which leagues show, and in what order.": "Que ligas aparecem e por que ordem.",
   "Window and background": "Janela e fundo",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Com sessão iniciada, abra opensubtitles.com/consumers, adicione um consumer (qualquer nome, transferências anónimas ativas) e introduza a chave API em Serviços ligados."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Com sessão iniciada, abra opensubtitles.com/consumers, adicione um consumer (qualquer nome, transferências anónimas ativas) e introduza a chave API em Serviços ligados.",
+  "Hold a button to move it": "Mantenha um botão premido para o mover",
+  "Hold OK on a button to move it": "Mantenha OK premido num botão para o mover",
+  "The bar is full. Which one should \"%s\" replace?": "A barra está cheia. Qual deve \"%s\" substituir?",
+  "Move to More": "Mover para Mais",
+  "Add to the bar": "Adicionar à barra",
+  "Move left": "Mover para a esquerda",
+  "Move right": "Mover para a direita",
+  "Edit all buttons": "Editar todos os botões",
+  "Player buttons (bar, More, hidden)": "Botões do leitor (barra, Mais, ocultos)",
+  "Player buttons": "Botões do leitor",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK pega num botão, as setas movem-no, OK novamente pousa-o.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Mantenha um botão premido e arraste-o para onde quiser, ou toque-lhe para ver as opções.",
+  "Bottom bar": "Barra inferior",
+  "%s of %s, shown from left to right in this order": "%s de %s, da esquerda para a direita por esta ordem",
+  "Behind \"More\" in the player": "Em \"Mais\" no leitor",
+  "Not shown anywhere": "Não aparecem em lado nenhum",
+  "On a phone the bar shows at most %s.": "Num telemóvel a barra mostra no máximo %s."
 }

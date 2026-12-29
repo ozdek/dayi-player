@@ -1887,5 +1887,22 @@
   "What the group list shows": "Ko rāda grupu saraksts",
   "Which leagues show, and in what order.": "Kuras līgas rādīt un kādā secībā.",
   "Window and background": "Logs un fons",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Pierakstījušies atveriet opensubtitles.com/consumers, pievienojiet consumer (jebkurš nosaukums, anonīmas lejupielādes ieslēgtas) un ievadiet tā API atslēgu sadaļā “Savienotie pakalpojumi”."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Pierakstījušies atveriet opensubtitles.com/consumers, pievienojiet consumer (jebkurš nosaukums, anonīmas lejupielādes ieslēgtas) un ievadiet tā API atslēgu sadaļā “Savienotie pakalpojumi”.",
+  "Hold a button to move it": "Turiet pogu, lai to pārvietotu",
+  "Hold OK on a button to move it": "Turiet OK uz pogas, lai to pārvietotu",
+  "The bar is full. Which one should \"%s\" replace?": "Josla ir pilna. Kuru aizstāt ar \"%s\"?",
+  "Move to More": "Pārvietot uz Vairāk",
+  "Add to the bar": "Pievienot joslai",
+  "Move left": "Pārvietot pa kreisi",
+  "Move right": "Pārvietot pa labi",
+  "Edit all buttons": "Rediģēt visas pogas",
+  "Player buttons (bar, More, hidden)": "Atskaņotāja pogas (josla, Vairāk, paslēptās)",
+  "Player buttons": "Atskaņotāja pogas",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK paceļ pogu, bultiņas to pārvieto, vēlreiz OK noliek.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Turiet pogu un velciet, kur vēlaties, vai pieskarieties tai, lai redzētu izvēles.",
+  "Bottom bar": "Apakšējā josla",
+  "%s of %s, shown from left to right in this order": "%s no %s, redzamas no kreisās uz labo šādā secībā",
+  "Behind \"More\" in the player": "Atskaņotājā zem \"Vairāk\"",
+  "Not shown anywhere": "Netiek rādītas nekur",
+  "On a phone the bar shows at most %s.": "Tālrunī joslā redzamas ne vairāk kā %s."
 }

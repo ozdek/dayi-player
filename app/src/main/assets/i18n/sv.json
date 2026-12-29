@@ -1885,5 +1885,22 @@
   "What the group list shows": "Vad grupplistan visar",
   "Which leagues show, and in what order.": "Vilka ligor som visas och i vilken ordning.",
   "Window and background": "Fönster och bakgrund",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Inloggad där, öppna opensubtitles.com/consumers, lägg till en consumer (valfritt namn, anonyma nedladdningar på) och ange dess API-nyckel under Anslutna tjänster."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Inloggad där, öppna opensubtitles.com/consumers, lägg till en consumer (valfritt namn, anonyma nedladdningar på) och ange dess API-nyckel under Anslutna tjänster.",
+  "Hold a button to move it": "Håll in en knapp för att flytta den",
+  "Hold OK on a button to move it": "Håll in OK på en knapp för att flytta den",
+  "The bar is full. Which one should \"%s\" replace?": "Raden är full. Vilken ska \"%s\" ersätta?",
+  "Move to More": "Flytta till Mer",
+  "Add to the bar": "Lägg till på raden",
+  "Move left": "Flytta åt vänster",
+  "Move right": "Flytta åt höger",
+  "Edit all buttons": "Redigera alla knappar",
+  "Player buttons (bar, More, hidden)": "Spelarknappar (rad, Mer, dolda)",
+  "Player buttons": "Spelarknappar",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK lyfter en knapp, pilarna flyttar den, OK igen släpper den.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Håll in en knapp och dra den dit du vill, eller tryck på den för valen.",
+  "Bottom bar": "Nedre raden",
+  "%s of %s, shown from left to right in this order": "%s av %s, visas från vänster till höger i den här ordningen",
+  "Behind \"More\" in the player": "Under \"Mer\" i spelaren",
+  "Not shown anywhere": "Visas ingenstans",
+  "On a phone the bar shows at most %s.": "På en telefon visar raden högst %s."
 }

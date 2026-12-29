@@ -120,7 +120,7 @@ internal fun RemoteSection() {
             scope.launch { graph.settings.update { it.copy(leftToArchive = !it.leftToArchive) } }
         }, tag = "setting_left_archive", caption = t("Channels with an archive, in the TV guide and the channel list: Left goes to the programmes you can watch again. Hold Left for the groups."))
         val nav = LocalNavigator.current
-        NavRow(t("Option cards (show, hide, order)"), { nav.push(Screen.OptionCards) }, tag = "setting_option_cards")
+        NavRow(t("Player buttons (bar, More, hidden)"), { nav.push(Screen.OptionCards) }, tag = "setting_option_cards")
         NavRow(t("Remote buttons"), { nav.push(Screen.RemoteButtonSettings) }, tag = "setting_remote_buttons")
         // Phones and tablets only: a TV has no screen to touch.
         if (LocalFormFactor.current != FormFactor.TV) {

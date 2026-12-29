@@ -1894,5 +1894,22 @@
   "What the group list shows": "O que a lista de grupos mostra",
   "Which leagues show, and in what order.": "Quais ligas aparecem e em que ordem.",
   "Window and background": "Janela e fundo",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Já conectado, abra opensubtitles.com/consumers, adicione um consumer (qualquer nome, downloads anônimos ativados) e informe a chave de API em Serviços conectados."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Já conectado, abra opensubtitles.com/consumers, adicione um consumer (qualquer nome, downloads anônimos ativados) e informe a chave de API em Serviços conectados.",
+  "Hold a button to move it": "Segure um botão para movê-lo",
+  "Hold OK on a button to move it": "Segure OK em um botão para movê-lo",
+  "The bar is full. Which one should \"%s\" replace?": "A barra está cheia. Qual \"%s\" deve substituir?",
+  "Move to More": "Mover para Mais",
+  "Add to the bar": "Adicionar à barra",
+  "Move left": "Mover para a esquerda",
+  "Move right": "Mover para a direita",
+  "Edit all buttons": "Editar todos os botões",
+  "Player buttons (bar, More, hidden)": "Botões do player (barra, Mais, ocultos)",
+  "Player buttons": "Botões do player",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK pega um botão, as setas o movem, OK de novo o solta.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Segure um botão e arraste para onde quiser, ou toque nele para ver as opções.",
+  "Bottom bar": "Barra inferior",
+  "%s of %s, shown from left to right in this order": "%s de %s, da esquerda para a direita nesta ordem",
+  "Behind \"More\" in the player": "Em \"Mais\" no player",
+  "Not shown anywhere": "Não aparecem em lugar nenhum",
+  "On a phone the bar shows at most %s.": "No celular a barra mostra no máximo %s."
 }

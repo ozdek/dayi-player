@@ -1889,5 +1889,22 @@
   "What the group list shows": "Какво показва списъкът с групи",
   "Which leagues show, and in what order.": "Кои лиги се показват и в какъв ред.",
   "Window and background": "Прозорец и фон",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Като сте влезли, отворете opensubtitles.com/consumers, добавете consumer (произволно име, анонимни изтегляния включени) и въведете API ключа му в „Свързани услуги“."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Като сте влезли, отворете opensubtitles.com/consumers, добавете consumer (произволно име, анонимни изтегляния включени) и въведете API ключа му в „Свързани услуги“.",
+  "Hold a button to move it": "Задръжте бутон, за да го преместите",
+  "Hold OK on a button to move it": "Задръжте OK върху бутон, за да го преместите",
+  "The bar is full. Which one should \"%s\" replace?": "Лентата е пълна. Кой да замени \"%s\"?",
+  "Move to More": "Преместване в Още",
+  "Add to the bar": "Добавяне в лентата",
+  "Move left": "Преместване наляво",
+  "Move right": "Преместване надясно",
+  "Edit all buttons": "Редактиране на всички бутони",
+  "Player buttons (bar, More, hidden)": "Бутони на плейъра (лента, Още, скрити)",
+  "Player buttons": "Бутони на плейъра",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK взима бутон, стрелките го местят, отново OK го оставя.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Задръжте бутон и го плъзнете където искате, или го докоснете за изборите.",
+  "Bottom bar": "Долна лента",
+  "%s of %s, shown from left to right in this order": "%s от %s, показват се отляво надясно в този ред",
+  "Behind \"More\" in the player": "Под \"Още\" в плейъра",
+  "Not shown anywhere": "Не се показват никъде",
+  "On a phone the bar shows at most %s.": "На телефон лентата показва най-много %s."
 }

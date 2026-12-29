@@ -1,5 +1,13 @@
 package app.dayiplayer.ui.player
 
+import app.dayiplayer.data.BAR_LIMIT
+import app.dayiplayer.data.DEFAULT_OPTION_CARDS
+import app.dayiplayer.data.PlayerButtons
+import app.dayiplayer.data.chosenBar
+import app.dayiplayer.data.playerButtons
+import app.dayiplayer.data.with
+import app.dayiplayer.ui.organise.cardTitle
+import app.dayiplayer.ui.organise.lastShownBar
 import app.dayiplayer.ui.library.LibraryTab
 import android.app.Activity
 import android.os.Build
@@ -900,9 +908,26 @@ fun PlayerScreen() {
                 // A finger opened the options: its own layout. A remote on a box that counts as a tablet gets the TV's.
                 val inputMode = androidx.compose.ui.platform.LocalInputModeManager.current
                 val touch = remember { formFactor != app.dayiplayer.ui.FormFactor.TV && inputMode.inputMode == androidx.compose.ui.input.InputMode.Touch }
-                val (inBar, rest) = if (touch) splitTouchOptions(shown, touchPills(), wideScreen()) else splitOptions(shown)
+                val chosen = settings.chosenBar()
+                val (inBar, rest) = if (touch) splitTouchOptions(shown, touchPills(), wideScreen(), chosen) else splitOptions(shown, chosen = chosen)
+                // What the bar holds now, to start from when a card is moved for the first time. Play and pause keeps its
+                // place where the finger's layout shows it in the middle.
+                val shownBar = inBar.map { it.tag }.filter { it in DEFAULT_OPTION_CARDS } +
+                    listOfNotNull("option_playpause".takeIf { p -> touch && shown.any { it.tag == p } })
+                androidx.compose.runtime.SideEffect { lastShownBar = shownBar }
+                fun hold(tag: String) {
+                    if (tag == "option_more") { vm.close(); nav.push(Screen.OptionCards); return }
+                    val card = shown.firstOrNull { it.tag == tag } ?: return
+                    vm.lastOptionTag = tag
+                    val at = rest.indexOfFirst { it.tag == tag }
+                    val next = if (at < 0) null else (rest.getOrNull(at + 1) ?: rest.getOrNull(at - 1))?.tag
+                    vm.heldCard = HeldCard(tag, card.title, at < 0, shownBar, next)
+                    vm.open(Overlay.Picker(PickerKind.BUTTON))
+                }
                 if (o == Overlay.More) {
-                    MorePanel(rest, vm.lastOptionTag, onUse = { vm.lastOptionTag = it }, onDismiss = { closeMore() })
+                    // Everything was moved out of it.
+                    if (rest.isEmpty()) LaunchedEffect(Unit) { closeMore() }
+                    else MorePanel(rest, vm.lastOptionTag, onUse = { vm.lastOptionTag = it }, onDismiss = { closeMore() }, onHold = ::hold, touch = touch)
                 } else {
                     val bar = if (rest.isEmpty()) inBar else inBar + OptionItem("option_more", t("More"), null) { vm.open(Overlay.More) }
                     val info = ch?.epgRef?.let(vm.nowNext::get)
@@ -926,13 +951,13 @@ fun PlayerScreen() {
                             onBack = { vm.close(); leaveVideo() }, onPlayPause = { vm.togglePause() },
                             onRewind = if (movable) ({ engine.seekBy(-10_000) }) else fromStartProgramme()?.let { p -> { intoArchive(p, 10_000, banner = false) } },
                             onForward = if (movable && !liveState.live) ({ engine.seekBy(10_000) }) else null,
-                            line = line, layout = settings.infoBar,
+                            line = line, layout = settings.infoBar, onHold = ::hold,
                         )
                     } else {
                         OptionsPanel(
                             channel = ch, info = info, playback = playback, showNumber = settings.showChannelNumbers, pixels = settings.showPixelResolution, speed = bannerSpeed,
                             requestInfo = requestInfo, options = bar, focusTag = vm.lastOptionTag, line = line, catchup = catchup, number = number,
-                            onUse = { vm.lastOptionTag = it }, wrap = settings.wrapLists, source = source, state = liveState, layout = settings.infoBar,
+                            onUse = { vm.lastOptionTag = it }, onHold = ::hold, wrap = settings.wrapLists, source = source, state = liveState, layout = settings.infoBar,
                         )
                     }
                 }
@@ -942,6 +967,46 @@ fun PlayerScreen() {
                 fun done() = vm.backToMenu()
                 fun save(change: (AppSettings) -> AppSettings) { graph.appScope.launch { graph.settings.update(change) } }
                 when (o.kind) {
+                    PickerKind.BUTTON, PickerKind.BUTTON_REPLACE -> vm.heldCard?.let { held ->
+                        val buttons = settings.playerButtons(held.shownBar)
+                        fun move(to: PlayerButtons, focus: String?) {
+                            // Saved first: the panel comes back with the card already in its new place.
+                            graph.appScope.launch {
+                                graph.settings.update { it.with(to) }
+                                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                                    vm.lastOptionTag = focus ?: "option_more"
+                                    done()
+                                }
+                            }
+                        }
+                        if (o.kind == PickerKind.BUTTON_REPLACE) {
+                            ChoiceDialog(
+                                title = tf("The bar is full. Which one should \"%s\" replace?", held.title),
+                                choices = buttons.bar.map { tag -> Choice(cardTitle(tag, settings), false) { move(buttons.toBar(held.tag, tag), held.next) } } +
+                                    Choice(t("Cancel"), false) { done() },
+                                tag = "button_replace", onDismiss = { done() },
+                            )
+                        } else {
+                            // Left and right among the cards that are on the screen.
+                            val beside = held.shownBar.sortedBy { optionOrder(buttons.bar, it) }.filter { it in buttons.bar }
+                            val at = beside.indexOf(held.tag)
+                            ChoiceDialog(
+                                title = held.title,
+                                choices = listOfNotNull(
+                                    if (held.inBar) Choice(t("Move to More"), false) { move(buttons.toMore(held.tag), "option_more") }
+                                    else Choice(t("Add to the bar"), false) {
+                                        if (held.tag !in buttons.bar && buttons.bar.size >= BAR_LIMIT) vm.open(Overlay.Picker(PickerKind.BUTTON_REPLACE))
+                                        else move(buttons.toBar(held.tag), held.next)
+                                    },
+                                    beside.getOrNull(at - 1)?.takeIf { held.inBar && at > 0 }?.let { other -> Choice(t("Move left"), false) { move(buttons.swap(held.tag, other), held.tag) } },
+                                    beside.getOrNull(at + 1)?.takeIf { held.inBar && at >= 0 }?.let { other -> Choice(t("Move right"), false) { move(buttons.swap(held.tag, other), held.tag) } },
+                                    Choice(t("Hide"), false) { move(buttons.hide(held.tag), if (held.inBar) "option_more" else held.next) },
+                                    Choice(t("Edit all buttons"), false) { lastShownBar = held.shownBar; vm.close(); nav.push(Screen.OptionCards) },
+                                ),
+                                tag = "button_menu", onDismiss = { done() },
+                            )
+                        }
+                    }
                     PickerKind.DISPLAY -> {
                         val key = current?.let { "${it.playlistId}:${it.stableKey}" }
                         var applyAll by remember(o) { mutableStateOf(key == null || key !in settings.channelDisplayModes) }

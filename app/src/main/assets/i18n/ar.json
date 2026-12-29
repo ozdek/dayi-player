@@ -1896,5 +1896,22 @@
   "What the group list shows": "ما تعرضه قائمة المجموعات",
   "Which leagues show, and in what order.": "الدوريات التي تظهر وبأي ترتيب.",
   "Window and background": "النافذة والخلفية",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. بعد تسجيل الدخول هناك، افتح opensubtitles.com/consumers وأضف consumer (أي اسم، مع تفعيل التنزيل المجهول) ثم أدخل مفتاح API الخاص به ضمن الخدمات المتصلة."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. بعد تسجيل الدخول هناك، افتح opensubtitles.com/consumers وأضف consumer (أي اسم، مع تفعيل التنزيل المجهول) ثم أدخل مفتاح API الخاص به ضمن الخدمات المتصلة.",
+  "Hold a button to move it": "اضغط مطولاً على زر لنقله",
+  "Hold OK on a button to move it": "اضغط مطولاً على OK فوق زر لنقله",
+  "The bar is full. Which one should \"%s\" replace?": "الشريط ممتلئ. أي زر يحل \"%s\" محله؟",
+  "Move to More": "نقل إلى المزيد",
+  "Add to the bar": "إضافة إلى الشريط",
+  "Move left": "تحريك لليسار",
+  "Move right": "تحريك لليمين",
+  "Edit all buttons": "تعديل كل الأزرار",
+  "Player buttons (bar, More, hidden)": "أزرار المشغّل (الشريط، المزيد، المخفية)",
+  "Player buttons": "أزرار المشغّل",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "يلتقط OK الزر، وتحركه الأسهم، ويضعه OK مرة أخرى.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "اضغط مطولاً على زر واسحبه إلى المكان الذي تريده، أو المسه لعرض الخيارات.",
+  "Bottom bar": "الشريط السفلي",
+  "%s of %s, shown from left to right in this order": "%s من %s، تظهر من اليسار إلى اليمين بهذا الترتيب",
+  "Behind \"More\" in the player": "ضمن \"المزيد\" في المشغّل",
+  "Not shown anywhere": "لا تظهر في أي مكان",
+  "On a phone the bar shows at most %s.": "على الهاتف يعرض الشريط %s على الأكثر."
 }

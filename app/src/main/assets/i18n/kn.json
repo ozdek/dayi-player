@@ -1888,5 +1888,22 @@
   "What the group list shows": "ಗುಂಪುಗಳ ಪಟ್ಟಿ ತೋರಿಸುವುದು",
   "Which leagues show, and in what order.": "ಯಾವ ಲೀಗ್‌ಗಳು ಯಾವ ಕ್ರಮದಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
   "Window and background": "ವಿಂಡೋ ಮತ್ತು ಹಿನ್ನೆಲೆ",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. ಅಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗಿ opensubtitles.com/consumers ತೆರೆಯಿರಿ, ಒಂದು consumer ಸೇರಿಸಿ (ಯಾವುದೇ ಹೆಸರು, ಅನಾಮಧೇಯ ಡೌನ್‌ಲೋಡ್ ಆನ್) ಮತ್ತು ಅದರ API ಕೀಯನ್ನು ಸಂಪರ್ಕಿತ ಸೇವೆಗಳಲ್ಲಿ ನಮೂದಿಸಿ."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. ಅಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗಿ opensubtitles.com/consumers ತೆರೆಯಿರಿ, ಒಂದು consumer ಸೇರಿಸಿ (ಯಾವುದೇ ಹೆಸರು, ಅನಾಮಧೇಯ ಡೌನ್‌ಲೋಡ್ ಆನ್) ಮತ್ತು ಅದರ API ಕೀಯನ್ನು ಸಂಪರ್ಕಿತ ಸೇವೆಗಳಲ್ಲಿ ನಮೂದಿಸಿ.",
+  "Hold a button to move it": "ಸರಿಸಲು ಬಟನ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
+  "Hold OK on a button to move it": "ಸರಿಸಲು ಬಟನ್ ಮೇಲೆ OK ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
+  "The bar is full. Which one should \"%s\" replace?": "ಪಟ್ಟಿ ತುಂಬಿದೆ. \"%s\" ಯಾವುದರ ಬದಲು ಬರಬೇಕು?",
+  "Move to More": "ಇನ್ನಷ್ಟುಗೆ ಸರಿಸಿ",
+  "Add to the bar": "ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ",
+  "Move left": "ಎಡಕ್ಕೆ ಸರಿಸಿ",
+  "Move right": "ಬಲಕ್ಕೆ ಸರಿಸಿ",
+  "Edit all buttons": "ಎಲ್ಲಾ ಬಟನ್‌ಗಳನ್ನು ಸಂಪಾದಿಸಿ",
+  "Player buttons (bar, More, hidden)": "ಪ್ಲೇಯರ್ ಬಟನ್‌ಗಳು (ಪಟ್ಟಿ, ಇನ್ನಷ್ಟು, ಮರೆಮಾಡಿದವು)",
+  "Player buttons": "ಪ್ಲೇಯರ್ ಬಟನ್‌ಗಳು",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK ಬಟನ್ ಎತ್ತುತ್ತದೆ, ಬಾಣಗಳು ಸರಿಸುತ್ತವೆ, ಮತ್ತೆ OK ಇಡುತ್ತದೆ.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "ಬಟನ್ ಒತ್ತಿ ಹಿಡಿದು ಬೇಕಾದಲ್ಲಿಗೆ ಎಳೆಯಿರಿ, ಅಥವಾ ಆಯ್ಕೆಗಳಿಗಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "Bottom bar": "ಕೆಳಗಿನ ಪಟ್ಟಿ",
+  "%s of %s, shown from left to right in this order": "%s / %s, ಎಡದಿಂದ ಬಲಕ್ಕೆ ಈ ಕ್ರಮದಲ್ಲಿ ಕಾಣುತ್ತವೆ",
+  "Behind \"More\" in the player": "ಪ್ಲೇಯರ್‌ನಲ್ಲಿ \"ಇನ್ನಷ್ಟು\" ಒಳಗೆ",
+  "Not shown anywhere": "ಎಲ್ಲಿಯೂ ಕಾಣುವುದಿಲ್ಲ",
+  "On a phone the bar shows at most %s.": "ಫೋನ್‌ನಲ್ಲಿ ಪಟ್ಟಿಯಲ್ಲಿ ಗರಿಷ್ಠ %s ಕಾಣುತ್ತವೆ."
 }

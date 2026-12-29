@@ -1888,5 +1888,22 @@
   "What the group list shows": "Mitä ryhmäluettelo näyttää",
   "Which leagues show, and in what order.": "Mitkä sarjat näytetään ja missä järjestyksessä.",
   "Window and background": "Ikkuna ja tausta",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Kirjautuneena avaa opensubtitles.com/consumers, lisää consumer (nimi vapaa, nimettömät lataukset päällä) ja syötä sen API-avain kohdassa Yhdistetyt palvelut."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Kirjautuneena avaa opensubtitles.com/consumers, lisää consumer (nimi vapaa, nimettömät lataukset päällä) ja syötä sen API-avain kohdassa Yhdistetyt palvelut.",
+  "Hold a button to move it": "Siirrä painiketta pitämällä sitä painettuna",
+  "Hold OK on a button to move it": "Siirrä painiketta pitämällä OK painettuna sen kohdalla",
+  "The bar is full. Which one should \"%s\" replace?": "Palkki on täynnä. Minkä \"%s\" korvaa?",
+  "Move to More": "Siirrä Lisää-kohtaan",
+  "Add to the bar": "Lisää palkkiin",
+  "Move left": "Siirrä vasemmalle",
+  "Move right": "Siirrä oikealle",
+  "Edit all buttons": "Muokkaa kaikkia painikkeita",
+  "Player buttons (bar, More, hidden)": "Soittimen painikkeet (palkki, Lisää, piilotetut)",
+  "Player buttons": "Soittimen painikkeet",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK nostaa painikkeen, nuolet siirtävät sitä, uusi OK laskee sen.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Pidä painiketta painettuna ja vedä se haluamaasi paikkaan tai napauta sitä nähdäksesi valinnat.",
+  "Bottom bar": "Alapalkki",
+  "%s of %s, shown from left to right in this order": "%s/%s, näytetään vasemmalta oikealle tässä järjestyksessä",
+  "Behind \"More\" in the player": "Soittimen \"Lisää\"-kohdassa",
+  "Not shown anywhere": "Ei näytetä missään",
+  "On a phone the bar shows at most %s.": "Puhelimessa palkissa näkyy enintään %s."
 }

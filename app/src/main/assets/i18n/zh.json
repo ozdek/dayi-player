@@ -1893,5 +1893,22 @@
   "What the group list shows": "分组列表显示内容",
   "Which leagues show, and in what order.": "显示哪些联赛以及顺序。",
   "Window and background": "窗口和背景",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. 登录后打开 opensubtitles.com/consumers，添加一个 consumer（名称任意，开启匿名下载），然后在“已连接的服务”中输入其 API 密钥。"
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. 登录后打开 opensubtitles.com/consumers，添加一个 consumer（名称任意，开启匿名下载），然后在“已连接的服务”中输入其 API 密钥。",
+  "Hold a button to move it": "长按按钮即可移动",
+  "Hold OK on a button to move it": "在按钮上长按 OK 即可移动",
+  "The bar is full. Which one should \"%s\" replace?": "按钮栏已满。“%s”要替换哪一个？",
+  "Move to More": "移到“更多”",
+  "Add to the bar": "添加到按钮栏",
+  "Move left": "左移",
+  "Move right": "右移",
+  "Edit all buttons": "编辑所有按钮",
+  "Player buttons (bar, More, hidden)": "播放器按钮（按钮栏、更多、隐藏）",
+  "Player buttons": "播放器按钮",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "按 OK 拿起按钮，方向键移动，再按 OK 放下。",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "长按按钮拖到想要的位置，或点按查看选项。",
+  "Bottom bar": "底部按钮栏",
+  "%s of %s, shown from left to right in this order": "%s / %s，按此顺序从左到右显示",
+  "Behind \"More\" in the player": "在播放器的“更多”里",
+  "Not shown anywhere": "任何地方都不显示",
+  "On a phone the bar shows at most %s.": "手机上按钮栏最多显示 %s 个。"
 }

@@ -1889,5 +1889,22 @@
   "What the group list shows": "Що показує список груп",
   "Which leagues show, and in what order.": "Які ліги показувати і в якому порядку.",
   "Window and background": "Вікно та тло",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Увійшовши там, відкрийте opensubtitles.com/consumers, додайте consumer (будь-яка назва, анонімні завантаження ввімкнені) і введіть його API-ключ у розділі «Підключені сервіси»."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Увійшовши там, відкрийте opensubtitles.com/consumers, додайте consumer (будь-яка назва, анонімні завантаження ввімкнені) і введіть його API-ключ у розділі «Підключені сервіси».",
+  "Hold a button to move it": "Утримуйте кнопку, щоб перемістити її",
+  "Hold OK on a button to move it": "Утримуйте OK на кнопці, щоб перемістити її",
+  "The bar is full. Which one should \"%s\" replace?": "Панель заповнена. Яку має замінити «%s»?",
+  "Move to More": "Перемістити в «Більше»",
+  "Add to the bar": "Додати на панель",
+  "Move left": "Посунути ліворуч",
+  "Move right": "Посунути праворуч",
+  "Edit all buttons": "Змінити всі кнопки",
+  "Player buttons (bar, More, hidden)": "Кнопки плеєра (панель, «Більше», приховані)",
+  "Player buttons": "Кнопки плеєра",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK бере кнопку, стрілки переміщують, повторне OK ставить на місце.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Утримуйте кнопку й перетягніть куди треба або торкніться, щоб побачити варіанти.",
+  "Bottom bar": "Нижня панель",
+  "%s of %s, shown from left to right in this order": "%s з %s, ідуть зліва направо в цьому порядку",
+  "Behind \"More\" in the player": "У плеєрі під «Більше»",
+  "Not shown anywhere": "Ніде не показуються",
+  "On a phone the bar shows at most %s.": "На телефоні на панелі не більше %s."
 }

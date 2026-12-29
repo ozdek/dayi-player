@@ -1889,5 +1889,22 @@
   "What the group list shows": "Čo ukazuje zoznam skupín",
   "Which leagues show, and in what order.": "Ktoré ligy sa zobrazujú a v akom poradí.",
   "Window and background": "Okno a pozadie",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Po prihlásení otvorte opensubtitles.com/consumers, pridajte consumer (ľubovoľný názov, anonymné sťahovanie zapnuté) a jeho API kľúč zadajte v Pripojených službách."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Po prihlásení otvorte opensubtitles.com/consumers, pridajte consumer (ľubovoľný názov, anonymné sťahovanie zapnuté) a jeho API kľúč zadajte v Pripojených službách.",
+  "Hold a button to move it": "Podržaním tlačidlo presuniete",
+  "Hold OK on a button to move it": "Podržaním OK na tlačidle ho presuniete",
+  "The bar is full. Which one should \"%s\" replace?": "Lišta je plná. Ktoré má \"%s\" nahradiť?",
+  "Move to More": "Presunúť do Ďalšie",
+  "Add to the bar": "Pridať na lištu",
+  "Move left": "Posunúť doľava",
+  "Move right": "Posunúť doprava",
+  "Edit all buttons": "Upraviť všetky tlačidlá",
+  "Player buttons (bar, More, hidden)": "Tlačidlá prehrávača (lišta, Ďalšie, skryté)",
+  "Player buttons": "Tlačidlá prehrávača",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK tlačidlo zdvihne, šípky ho presunú, ďalším OK ho položíte.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Podržte tlačidlo a potiahnite ho, kam chcete, alebo naň ťuknite pre voľby.",
+  "Bottom bar": "Spodná lišta",
+  "%s of %s, shown from left to right in this order": "%s z %s, zobrazujú sa zľava doprava v tomto poradí",
+  "Behind \"More\" in the player": "V prehrávači pod \"Ďalšie\"",
+  "Not shown anywhere": "Nikde sa nezobrazujú",
+  "On a phone the bar shows at most %s.": "Na telefóne lišta zobrazí najviac %s."
 }

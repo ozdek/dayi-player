@@ -1888,5 +1888,22 @@
   "What the group list shows": "ഗ്രൂപ്പ് ലിസ്റ്റ് കാണിക്കുന്നത്",
   "Which leagues show, and in what order.": "ഏത് ലീഗുകൾ ഏത് ക്രമത്തിൽ കാണിക്കും.",
   "Window and background": "വിൻഡോയും പശ്ചാത്തലവും",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. അവിടെ സൈൻ ഇൻ ചെയ്ത് opensubtitles.com/consumers തുറന്ന് ഒരു consumer ചേർക്കുക (ഏതു പേരും, അജ്ഞാത ഡൗൺലോഡ് ഓൺ), അതിന്റെ API കീ ബന്ധിപ്പിച്ച സേവനങ്ങളിൽ നൽകുക."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. അവിടെ സൈൻ ഇൻ ചെയ്ത് opensubtitles.com/consumers തുറന്ന് ഒരു consumer ചേർക്കുക (ഏതു പേരും, അജ്ഞാത ഡൗൺലോഡ് ഓൺ), അതിന്റെ API കീ ബന്ധിപ്പിച്ച സേവനങ്ങളിൽ നൽകുക.",
+  "Hold a button to move it": "നീക്കാൻ ബട്ടൺ അമർത്തിപ്പിടിക്കുക",
+  "Hold OK on a button to move it": "നീക്കാൻ ബട്ടണിൽ OK അമർത്തിപ്പിടിക്കുക",
+  "The bar is full. Which one should \"%s\" replace?": "ബാർ നിറഞ്ഞു. \"%s\" ഏതിന് പകരം വരണം?",
+  "Move to More": "കൂടുതലിലേക്ക് നീക്കുക",
+  "Add to the bar": "ബാറിലേക്ക് ചേർക്കുക",
+  "Move left": "ഇടത്തേക്ക് നീക്കുക",
+  "Move right": "വലത്തേക്ക് നീക്കുക",
+  "Edit all buttons": "എല്ലാ ബട്ടണുകളും എഡിറ്റ് ചെയ്യുക",
+  "Player buttons (bar, More, hidden)": "പ്ലെയർ ബട്ടണുകൾ (ബാർ, കൂടുതൽ, മറച്ചവ)",
+  "Player buttons": "പ്ലെയർ ബട്ടണുകൾ",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK ബട്ടൺ എടുക്കും, അമ്പുകൾ നീക്കും, വീണ്ടും OK താഴെ വയ്ക്കും.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "ബട്ടൺ അമർത്തിപ്പിടിച്ച് വേണ്ടിടത്തേക്ക് വലിക്കുക, അല്ലെങ്കിൽ ഓപ്ഷനുകൾക്കായി ടാപ്പ് ചെയ്യുക.",
+  "Bottom bar": "താഴത്തെ ബാർ",
+  "%s of %s, shown from left to right in this order": "%s / %s, ഇടത്തുനിന്ന് വലത്തോട്ട് ഈ ക്രമത്തിൽ കാണാം",
+  "Behind \"More\" in the player": "പ്ലെയറിൽ \"കൂടുതൽ\" എന്നതിനുള്ളിൽ",
+  "Not shown anywhere": "എവിടെയും കാണിക്കില്ല",
+  "On a phone the bar shows at most %s.": "ഫോണിൽ ബാറിൽ പരമാവധി %s കാണിക്കും."
 }

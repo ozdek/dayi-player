@@ -1889,5 +1889,22 @@
   "What the group list shows": "מה מוצג ברשימת הקבוצות",
   "Which leagues show, and in what order.": "אילו ליגות מוצגות ובאיזה סדר.",
   "Window and background": "חלון ורקע",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. לאחר ההתחברות, פתחו את opensubtitles.com/consumers, הוסיפו consumer (כל שם, הורדות אנונימיות מופעלות) והזינו את מפתח ה-API שלו תחת שירותים מחוברים."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. לאחר ההתחברות, פתחו את opensubtitles.com/consumers, הוסיפו consumer (כל שם, הורדות אנונימיות מופעלות) והזינו את מפתח ה-API שלו תחת שירותים מחוברים.",
+  "Hold a button to move it": "לחצו לחיצה ארוכה על כפתור כדי להזיז אותו",
+  "Hold OK on a button to move it": "החזיקו OK על כפתור כדי להזיז אותו",
+  "The bar is full. Which one should \"%s\" replace?": "הסרגל מלא. את מי \"%s\" יחליף?",
+  "Move to More": "העברה אל עוד",
+  "Add to the bar": "הוספה לסרגל",
+  "Move left": "הזזה שמאלה",
+  "Move right": "הזזה ימינה",
+  "Edit all buttons": "עריכת כל הכפתורים",
+  "Player buttons (bar, More, hidden)": "כפתורי הנגן (סרגל, עוד, מוסתרים)",
+  "Player buttons": "כפתורי הנגן",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK מרים כפתור, החצים מזיזים אותו, ו-OK נוסף מניח אותו.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "לחצו לחיצה ארוכה על כפתור וגררו אותו לאן שתרצו, או הקישו עליו לאפשרויות.",
+  "Bottom bar": "הסרגל התחתון",
+  "%s of %s, shown from left to right in this order": "%s מתוך %s, מוצגים משמאל לימין בסדר הזה",
+  "Behind \"More\" in the player": "בתוך \"עוד\" בנגן",
+  "Not shown anywhere": "לא מוצגים בשום מקום",
+  "On a phone the bar shows at most %s.": "בטלפון הסרגל מציג %s לכל היותר."
 }

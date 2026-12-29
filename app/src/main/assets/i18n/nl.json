@@ -1889,5 +1889,22 @@
   "What the group list shows": "Wat de groepenlijst toont",
   "Which leagues show, and in what order.": "Welke competities verschijnen en in welke volgorde.",
   "Window and background": "Venster en achtergrond",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Open daar ingelogd opensubtitles.com/consumers, voeg een consumer toe (willekeurige naam, anonieme downloads aan) en voer de API-sleutel in bij Verbonden diensten."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Open daar ingelogd opensubtitles.com/consumers, voeg een consumer toe (willekeurige naam, anonieme downloads aan) en voer de API-sleutel in bij Verbonden diensten.",
+  "Hold a button to move it": "Houd een knop ingedrukt om hem te verplaatsen",
+  "Hold OK on a button to move it": "Houd OK op een knop ingedrukt om hem te verplaatsen",
+  "The bar is full. Which one should \"%s\" replace?": "De balk is vol. Welke moet \"%s\" vervangen?",
+  "Move to More": "Naar Meer verplaatsen",
+  "Add to the bar": "Aan de balk toevoegen",
+  "Move left": "Naar links",
+  "Move right": "Naar rechts",
+  "Edit all buttons": "Alle knoppen bewerken",
+  "Player buttons (bar, More, hidden)": "Spelerknoppen (balk, Meer, verborgen)",
+  "Player buttons": "Spelerknoppen",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK pakt een knop op, de pijlen verplaatsen hem, nog eens OK zet hem neer.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Houd een knop ingedrukt en sleep hem waar je wilt, of tik erop voor de keuzes.",
+  "Bottom bar": "Onderste balk",
+  "%s of %s, shown from left to right in this order": "%s van %s, van links naar rechts in deze volgorde",
+  "Behind \"More\" in the player": "Onder \"Meer\" in de speler",
+  "Not shown anywhere": "Nergens zichtbaar",
+  "On a phone the bar shows at most %s.": "Op een telefoon toont de balk er hooguit %s."
 }

@@ -1889,5 +1889,22 @@
   "What the group list shows": "Τι δείχνει η λίστα ομάδων",
   "Which leagues show, and in what order.": "Ποια πρωταθλήματα εμφανίζονται και με ποια σειρά.",
   "Window and background": "Παράθυρο και φόντο",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Συνδεδεμένοι εκεί, ανοίξτε το opensubtitles.com/consumers, προσθέστε έναν consumer (οποιοδήποτε όνομα, ανώνυμες λήψεις ενεργές) και εισαγάγετε το κλειδί API στις Συνδεδεμένες υπηρεσίες."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Συνδεδεμένοι εκεί, ανοίξτε το opensubtitles.com/consumers, προσθέστε έναν consumer (οποιοδήποτε όνομα, ανώνυμες λήψεις ενεργές) και εισαγάγετε το κλειδί API στις Συνδεδεμένες υπηρεσίες.",
+  "Hold a button to move it": "Κρατήστε ένα κουμπί για να το μετακινήσετε",
+  "Hold OK on a button to move it": "Κρατήστε το OK σε ένα κουμπί για να το μετακινήσετε",
+  "The bar is full. Which one should \"%s\" replace?": "Η γραμμή είναι γεμάτη. Ποιο να αντικαταστήσει το \"%s\";",
+  "Move to More": "Μετακίνηση στα Περισσότερα",
+  "Add to the bar": "Προσθήκη στη γραμμή",
+  "Move left": "Μετακίνηση αριστερά",
+  "Move right": "Μετακίνηση δεξιά",
+  "Edit all buttons": "Επεξεργασία όλων των κουμπιών",
+  "Player buttons (bar, More, hidden)": "Κουμπιά αναπαραγωγής (γραμμή, Περισσότερα, κρυφά)",
+  "Player buttons": "Κουμπιά αναπαραγωγής",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "Το OK σηκώνει ένα κουμπί, τα βέλη το μετακινούν, ξανά OK το αφήνει.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Κρατήστε ένα κουμπί και σύρετέ το όπου θέλετε ή πατήστε το για τις επιλογές.",
+  "Bottom bar": "Κάτω γραμμή",
+  "%s of %s, shown from left to right in this order": "%s από %s, εμφανίζονται από αριστερά προς τα δεξιά με αυτή τη σειρά",
+  "Behind \"More\" in the player": "Μέσα στα \"Περισσότερα\" της αναπαραγωγής",
+  "Not shown anywhere": "Δεν εμφανίζονται πουθενά",
+  "On a phone the bar shows at most %s.": "Σε τηλέφωνο η γραμμή δείχνει το πολύ %s."
 }

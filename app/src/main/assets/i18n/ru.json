@@ -1896,5 +1896,22 @@
   "What the group list shows": "Что показывает список групп",
   "Which leagues show, and in what order.": "Какие лиги показывать и в каком порядке.",
   "Window and background": "Окно и фон",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Войдя там, откройте opensubtitles.com/consumers, добавьте consumer (любое имя, анонимные загрузки включены) и введите его API-ключ в разделе «Подключённые сервисы»."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Войдя там, откройте opensubtitles.com/consumers, добавьте consumer (любое имя, анонимные загрузки включены) и введите его API-ключ в разделе «Подключённые сервисы».",
+  "Hold a button to move it": "Удерживайте кнопку, чтобы переместить её",
+  "Hold OK on a button to move it": "Удерживайте OK на кнопке, чтобы переместить её",
+  "The bar is full. Which one should \"%s\" replace?": "Панель заполнена. Какую должна заменить «%s»?",
+  "Move to More": "Переместить в «Ещё»",
+  "Add to the bar": "Добавить на панель",
+  "Move left": "Сдвинуть влево",
+  "Move right": "Сдвинуть вправо",
+  "Edit all buttons": "Изменить все кнопки",
+  "Player buttons (bar, More, hidden)": "Кнопки плеера (панель, «Ещё», скрытые)",
+  "Player buttons": "Кнопки плеера",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK берёт кнопку, стрелки перемещают, повторное OK ставит на место.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Удерживайте кнопку и перетащите куда нужно или коснитесь, чтобы увидеть варианты.",
+  "Bottom bar": "Нижняя панель",
+  "%s of %s, shown from left to right in this order": "%s из %s, идут слева направо в этом порядке",
+  "Behind \"More\" in the player": "В плеере под «Ещё»",
+  "Not shown anywhere": "Нигде не показываются",
+  "On a phone the bar shows at most %s.": "На телефоне на панели не больше %s."
 }

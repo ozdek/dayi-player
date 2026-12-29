@@ -1888,5 +1888,22 @@
   "What the group list shows": "Co ukazuje seznam skupin",
   "Which leagues show, and in what order.": "Které ligy se zobrazují a v jakém pořadí.",
   "Window and background": "Okno a pozadí",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Po přihlášení otevřete opensubtitles.com/consumers, přidejte consumer (libovolný název, anonymní stahování zapnuto) a jeho API klíč zadejte v Připojených službách."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Po přihlášení otevřete opensubtitles.com/consumers, přidejte consumer (libovolný název, anonymní stahování zapnuto) a jeho API klíč zadejte v Připojených službách.",
+  "Hold a button to move it": "Podržením tlačítko přesunete",
+  "Hold OK on a button to move it": "Podržením OK na tlačítku ho přesunete",
+  "The bar is full. Which one should \"%s\" replace?": "Lišta je plná. Které má \"%s\" nahradit?",
+  "Move to More": "Přesunout do Další",
+  "Add to the bar": "Přidat na lištu",
+  "Move left": "Posunout doleva",
+  "Move right": "Posunout doprava",
+  "Edit all buttons": "Upravit všechna tlačítka",
+  "Player buttons (bar, More, hidden)": "Tlačítka přehrávače (lišta, Další, skrytá)",
+  "Player buttons": "Tlačítka přehrávače",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK tlačítko zvedne, šipky ho přesunou, dalším OK ho položíte.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Podržte tlačítko a přetáhněte ho, kam chcete, nebo na něj klepněte pro volby.",
+  "Bottom bar": "Spodní lišta",
+  "%s of %s, shown from left to right in this order": "%s z %s, zobrazují se zleva doprava v tomto pořadí",
+  "Behind \"More\" in the player": "V přehrávači pod \"Další\"",
+  "Not shown anywhere": "Nikde se nezobrazují",
+  "On a phone the bar shows at most %s.": "Na telefonu lišta zobrazí nejvýše %s."
 }

@@ -1889,5 +1889,22 @@
   "What the group list shows": "Danh sách nhóm hiển thị gì",
   "Which leagues show, and in what order.": "Hiện những giải nào và theo thứ tự nào.",
   "Window and background": "Cửa sổ và nền",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Sau khi đăng nhập, mở opensubtitles.com/consumers, thêm một consumer (tên bất kỳ, bật tải ẩn danh) và nhập khóa API của nó trong Dịch vụ đã kết nối."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Sau khi đăng nhập, mở opensubtitles.com/consumers, thêm một consumer (tên bất kỳ, bật tải ẩn danh) và nhập khóa API của nó trong Dịch vụ đã kết nối.",
+  "Hold a button to move it": "Giữ một nút để di chuyển",
+  "Hold OK on a button to move it": "Giữ OK trên một nút để di chuyển",
+  "The bar is full. Which one should \"%s\" replace?": "Thanh đã đầy. \"%s\" nên thay nút nào?",
+  "Move to More": "Chuyển vào Thêm",
+  "Add to the bar": "Thêm vào thanh",
+  "Move left": "Chuyển sang trái",
+  "Move right": "Chuyển sang phải",
+  "Edit all buttons": "Sửa tất cả các nút",
+  "Player buttons (bar, More, hidden)": "Nút trình phát (thanh, Thêm, ẩn)",
+  "Player buttons": "Nút trình phát",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK nhấc một nút lên, phím mũi tên di chuyển, OK lần nữa để đặt xuống.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Giữ một nút rồi kéo đến nơi bạn muốn, hoặc chạm vào để xem lựa chọn.",
+  "Bottom bar": "Thanh dưới",
+  "%s of %s, shown from left to right in this order": "%s / %s, hiển thị từ trái sang phải theo thứ tự này",
+  "Behind \"More\" in the player": "Nằm trong \"Thêm\" của trình phát",
+  "Not shown anywhere": "Không hiển thị ở đâu cả",
+  "On a phone the bar shows at most %s.": "Trên điện thoại, thanh hiển thị tối đa %s."
 }

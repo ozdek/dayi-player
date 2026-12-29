@@ -1888,5 +1888,22 @@
   "What the group list shows": "Što prikazuje popis grupa",
   "Which leagues show, and in what order.": "Koje se lige prikazuju i kojim redom.",
   "Window and background": "Prozor i pozadina",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Prijavljeni otvorite opensubtitles.com/consumers, dodajte consumer (bilo koji naziv, anonimna preuzimanja uključena) i unesite njegov API ključ u Povezanim uslugama."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. Prijavljeni otvorite opensubtitles.com/consumers, dodajte consumer (bilo koji naziv, anonimna preuzimanja uključena) i unesite njegov API ključ u Povezanim uslugama.",
+  "Hold a button to move it": "Držite gumb da biste ga premjestili",
+  "Hold OK on a button to move it": "Držite OK na gumbu da biste ga premjestili",
+  "The bar is full. Which one should \"%s\" replace?": "Traka je puna. Koji da \"%s\" zamijeni?",
+  "Move to More": "Premjesti u Više",
+  "Add to the bar": "Dodaj na traku",
+  "Move left": "Pomakni ulijevo",
+  "Move right": "Pomakni udesno",
+  "Edit all buttons": "Uredi sve gumbe",
+  "Player buttons (bar, More, hidden)": "Gumbi playera (traka, Više, skriveni)",
+  "Player buttons": "Gumbi playera",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK podiže gumb, strelice ga pomiču, ponovni OK ga spušta.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "Držite gumb i povucite ga kamo želite ili ga dodirnite za izbor.",
+  "Bottom bar": "Donja traka",
+  "%s of %s, shown from left to right in this order": "%s od %s, prikazuju se slijeva nadesno ovim redom",
+  "Behind \"More\" in the player": "Pod \"Više\" u playeru",
+  "Not shown anywhere": "Ne prikazuju se nigdje",
+  "On a phone the bar shows at most %s.": "Na telefonu traka prikazuje najviše %s."
 }

@@ -1888,5 +1888,22 @@
   "What the group list shows": "குழுப் பட்டியல் காட்டுவது",
   "Which leagues show, and in what order.": "எந்த லீக்குகள், எந்த வரிசையில் தோன்றும்.",
   "Window and background": "சாளரம் மற்றும் பின்னணி",
-  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. அங்கு உள்நுழைந்து opensubtitles.com/consumers ஐத் திறந்து, ஒரு consumer ஐச் சேர்த்து (எந்தப் பெயரும், பெயரில்லாப் பதிவிறக்கம் இயக்கத்தில்), அதன் API விசையை இணைக்கப்பட்ட சேவைகளில் உள்ளிடவும்."
+  "2. Signed in there, open opensubtitles.com/consumers, add a consumer (any name, anonymous downloads on) and enter its API key under Connected services.": "2. அங்கு உள்நுழைந்து opensubtitles.com/consumers ஐத் திறந்து, ஒரு consumer ஐச் சேர்த்து (எந்தப் பெயரும், பெயரில்லாப் பதிவிறக்கம் இயக்கத்தில்), அதன் API விசையை இணைக்கப்பட்ட சேவைகளில் உள்ளிடவும்.",
+  "Hold a button to move it": "நகர்த்த ஒரு பொத்தானை அழுத்திப் பிடிக்கவும்",
+  "Hold OK on a button to move it": "நகர்த்த ஒரு பொத்தானில் OK-ஐ அழுத்திப் பிடிக்கவும்",
+  "The bar is full. Which one should \"%s\" replace?": "பட்டை நிரம்பியது. \"%s\" எதற்குப் பதில் வர வேண்டும்?",
+  "Move to More": "மேலும் என்பதற்கு நகர்த்து",
+  "Add to the bar": "பட்டையில் சேர்",
+  "Move left": "இடப்புறம் நகர்த்து",
+  "Move right": "வலப்புறம் நகர்த்து",
+  "Edit all buttons": "எல்லா பொத்தான்களையும் திருத்து",
+  "Player buttons (bar, More, hidden)": "பிளேயர் பொத்தான்கள் (பட்டை, மேலும், மறைத்தவை)",
+  "Player buttons": "பிளேயர் பொத்தான்கள்",
+  "OK picks up a button, the arrows move it, OK again puts it down.": "OK பொத்தானை எடுக்கும், அம்புகள் நகர்த்தும், மீண்டும் OK வைக்கும்.",
+  "Hold a button and drag it where you want it, or tap it for the choices.": "பொத்தானை அழுத்திப் பிடித்து வேண்டிய இடத்துக்கு இழுக்கவும், அல்லது தேர்வுகளுக்குத் தட்டவும்.",
+  "Bottom bar": "கீழ்ப் பட்டை",
+  "%s of %s, shown from left to right in this order": "%s / %s, இடமிருந்து வலமாக இந்த வரிசையில் தெரியும்",
+  "Behind \"More\" in the player": "பிளேயரில் \"மேலும்\" உள்ளே",
+  "Not shown anywhere": "எங்கும் காட்டப்படாது",
+  "On a phone the bar shows at most %s.": "போனில் பட்டையில் அதிகபட்சம் %s தெரியும்."
 }
