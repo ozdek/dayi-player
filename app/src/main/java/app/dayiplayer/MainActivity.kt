@@ -221,12 +221,21 @@ class DayiPlayerActivity : ComponentActivity() {
     /** Picture-in-picture came with Android 7; the legacy build runs on 5.1. */
     private val inPip get() = android.os.Build.VERSION.SDK_INT >= 24 && isInPictureInPictureMode
 
+    /** The screen is going off with a radio station on: its sound goes on, "Keep playing in the background" or not. */
+    private fun radioScreenOff(): Boolean {
+        val player = graph.player
+        if (!player.isSoundOnly(player.current.value, player.engine.state.value.videoHeight)) return false
+        val power = androidx.core.content.ContextCompat.getSystemService(this, android.os.PowerManager::class.java)
+        val keyguard = androidx.core.content.ContextCompat.getSystemService(this, android.app.KeyguardManager::class.java)
+        return power?.isInteractive == false || keyguard?.isKeyguardLocked == true
+    }
+
     // Started here, while still on screen: Android doesn't let a hidden app start a foreground service.
     override fun onPause() {
         super.onPause()
         val player = graph.player
         if (!isChangingConfigurations && !app.dayiplayer.player.ExternalPlayer.handedOff &&
-            app.dayiplayer.player.BackgroundPlayback.wanted(onTv, player.backgroundPlayback, player.engine.state.value.isPlaying, inPip)
+            app.dayiplayer.player.BackgroundPlayback.wanted(onTv, player.backgroundPlayback, player.engine.state.value.isPlaying, inPip, radioScreenOff())
         ) {
             playingInBackground = runCatching { app.dayiplayer.player.BackgroundPlayback.start(this) }.isSuccess
         }

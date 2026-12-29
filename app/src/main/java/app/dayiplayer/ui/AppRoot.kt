@@ -242,7 +242,11 @@ fun AppRoot() {
         Box(Modifier.fillMaxSize().pageBackground()) {
             app.dayiplayer.ui.player.VideoHost(graph.player.engine)
             val playing by graph.player.engine.state.collectAsState()
-            app.dayiplayer.ui.player.KeepScreenOn((playing.channelKey != null && !playing.isPaused) || nav.current == Screen.MultiView)
+            // On phones and tablets a radio station lets the screen go off (the sound goes on), except with the radio full screen.
+            val onAir by graph.player.current.collectAsState()
+            val screenMayRest = formFactor != FormFactor.TV && graph.player.isSoundOnly(onAir, playing.videoHeight) &&
+                !(nav.current == Screen.Radio && app.dayiplayer.ui.phone.radioFullScreen)
+            app.dayiplayer.ui.player.KeepScreenOn((playing.channelKey != null && !playing.isPaused && !screenMayRest) || nav.current == Screen.MultiView)
             // "Keep the channel playing in Settings": Settings then draws its own background around a small picture.
             val playInSettings by remember { graph.settings.screenSettings.map { it.playInSettings } }.collectAsState(false)
             // Only the player, the guide, search and sports let the video show through; every other screen is opaque.

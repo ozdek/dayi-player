@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **The radio uses less battery on phones and tablets.** With a station on, the screen now turns off as usual and the sound goes on, also with "Keep playing in the background" off. The radio's background video now starts off; you can turn it on under Radio in Settings.
+
 ## 0.9.86.5 — 2026-12-29
 
 Everything since 0.9.86.4.

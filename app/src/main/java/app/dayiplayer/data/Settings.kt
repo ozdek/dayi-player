@@ -808,7 +808,11 @@ data class AppSettings(
     fun subtitleOffsetFor(channelKey: String?): Int = channelKey?.let { channelSubtitleOffsets[it] } ?: subtitleOffsetMs
 }
 
-class SettingsStore private constructor(private val store: DataStore<Preferences>) {
+class SettingsStore private constructor(private val store: DataStore<Preferences>, phone: Boolean) {
+
+    /** The radio's background video is a setting of its own on phones and tablets, off there unless chosen: it drains the battery. */
+    private val radioVideoKey = if (phone) RADIO_BG_VIDEO_PHONE else RADIO_BG_VIDEO
+    private val radioVideoDefault = !phone
 
     val settings: Flow<AppSettings> = store.data.map(::read).onEach { latest = it }
 
@@ -1172,7 +1176,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[HOME_WATCH_NEXT] = next.homeWatchNext
             p[GUIDE_OFFSETS] = next.guideOffsets
             p[ANIMATIONS] = next.animations
-            p[RADIO_BG_VIDEO] = next.radioBackgroundVideo
+            p[radioVideoKey] = next.radioBackgroundVideo
             p[RADIO_COVERS] = next.radioCovers
             p.setOrRemove(LANGUAGE, next.language)
         }
@@ -1453,7 +1457,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         homeWatchNext = p[HOME_WATCH_NEXT] ?: true,
         guideOffsets = p[GUIDE_OFFSETS] ?: emptySet(),
         animations = p[ANIMATIONS] ?: true,
-        radioBackgroundVideo = p[RADIO_BG_VIDEO] ?: true,
+        radioBackgroundVideo = p[radioVideoKey] ?: radioVideoDefault,
         radioCovers = p[RADIO_COVERS] ?: true,
         language = p[LANGUAGE],
     )
@@ -1781,12 +1785,13 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val GUIDE_OFFSETS = stringSetPreferencesKey("guide_channel_offsets")
         private val ANIMATIONS = booleanPreferencesKey("animations")
         private val RADIO_BG_VIDEO = booleanPreferencesKey("radio_background_video")
+        private val RADIO_BG_VIDEO_PHONE = booleanPreferencesKey("radio_background_video_phone")
         private val RADIO_COVERS = booleanPreferencesKey("radio_covers")
         private val LANGUAGE = stringPreferencesKey("language")
 
-        fun create(context: Context): SettingsStore = forFile(context.preferencesDataStoreFile("settings"))
+        fun create(context: Context): SettingsStore = forFile(context.preferencesDataStoreFile("settings"), phone = !app.dayiplayer.ui.isTvDevice(context))
 
-        fun forFile(file: File): SettingsStore = SettingsStore(PreferenceDataStoreFactory.create(produceFile = { file }))
+        fun forFile(file: File, phone: Boolean = false): SettingsStore = SettingsStore(PreferenceDataStoreFactory.create(produceFile = { file }), phone)
     }
 }
 
