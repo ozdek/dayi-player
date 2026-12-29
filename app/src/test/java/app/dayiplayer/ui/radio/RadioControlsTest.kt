@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -100,7 +101,8 @@ class RadioControlsTest {
 
     private fun playing() = graph.player.current.value?.name
 
-    private fun theButtonsWork(shotName: String) {
+    /** [card]: a phone's small player, where Stop is in its full screen. */
+    private fun theButtonsWork(shotName: String, card: Boolean = false) {
         rule.waitUntil(15_000) { rule.onAllNodesWithText("Radio One").fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText("Radio One")[0].performClick()
         rule.waitUntil(10_000) { exists("radio_next") }
@@ -113,10 +115,18 @@ class RadioControlsTest {
         assertEquals("Radio Two", playing())
         press("radio_previous")
         assertEquals("Radio One", playing())
+        if (card) {
+            press("radio_full")
+            shot("$shotName-full")
+        }
         press("radio_stop")
         assertEquals(null, playing())
         press("radio_play_pause") // the stopped station comes back
         assertEquals("Radio One", playing())
+        if (card) {
+            press("radio_full_exit")
+            assertTrue(exists("radio_card"))
+        }
     }
 
     @Test
@@ -124,7 +134,7 @@ class RadioControlsTest {
         show(FormFactor.PHONE)
         rule.waitUntil(15_000) { exists("tab_radio") }
         rule.onNodeWithTag("tab_radio").performScrollTo().performClick()
-        theButtonsWork("radio-phone")
+        theButtonsWork("radio-phone", card = true)
     }
 
     @Test

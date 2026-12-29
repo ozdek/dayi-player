@@ -1942,5 +1942,6 @@
   "Back button": "Бутон „Назад“",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "„Назад“ от телевизията на живо отваря началната страница. На телефони „Назад“ от началната страница излиза от приложението.",
   "XGIMI projectors": "Проектори XGIMI",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Неизпробван опит срещу рестартиране при смяна на канали. Дневникът вече отбелязва внезапно рестартиране."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Неизпробван опит срещу рестартиране при смяна на канали. Дневникът вече отбелязва внезапно рестартиране.",
+"Country": "Държава"
 }

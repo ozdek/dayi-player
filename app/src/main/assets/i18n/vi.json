@@ -1942,5 +1942,6 @@
   "Back button": "Nút Quay lại",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Quay lại từ truyền hình trực tiếp sẽ mở trang chủ. Trên điện thoại, Quay lại ở trang chủ sẽ thoát ứng dụng.",
   "XGIMI projectors": "Máy chiếu XGIMI",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Một thử nghiệm chưa được kiểm chứng nhằm tránh khởi động lại khi đổi kênh. Nhật ký nay ghi lại lần khởi động lại đột ngột."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Một thử nghiệm chưa được kiểm chứng nhằm tránh khởi động lại khi đổi kênh. Nhật ký nay ghi lại lần khởi động lại đột ngột.",
+"Country": "Quốc gia"
 }
