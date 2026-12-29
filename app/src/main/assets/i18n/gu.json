@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "સૉફ્ટવેર ઑડિયો ડિકોડર વાપરો",
 "Turn on if a channel plays without sound or the sound stutters.": "કોઈ ચેનલ અવાજ વગર ચાલે અથવા અવાજ અટકે તો ચાલુ કરો.",
 "Programme descriptions": "કાર્યક્રમના વર્ણન",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "બંધ હોય ત્યારે ફક્ત કાર્યક્રમના નામ રહે છે: ગાઇડ ઝડપથી લોડ થાય છે અને ઓછી જગ્યા લે છે. આગલા ગાઇડ અપડેટથી લાગુ થશે.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "ગઈકાલ, આજ અને આવતીકાલનાં વર્ણનો રખાય છે; બીજા દિવસોમાં ફક્ત નામ દેખાય છે. બંધ હોય ત્યારે કોઈ વર્ણન રખાતું નથી, તેથી ગાઇડ ઓછી જગ્યા લે છે. આગલા ગાઇડ અપડેટથી લાગુ થશે.",
 "%d channels have no guide. OK picks one by hand.": "%d ચેનલમાં ગાઇડ નથી. OK હાથે એક પસંદ કરે છે.",
 "%d channels so far": "અત્યાર સુધી %d ચેનલ",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "બંધ પ્લેલિસ્ટ સાચવેલી રહે છે: ચાલુ ન કરો ત્યાં સુધી તેની ચેનલો, ફિલ્મો, સિરીઝ અને ગાઇડ દેખાતી કે અપડેટ થતી નથી.",

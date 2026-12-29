@@ -586,6 +586,9 @@ interface EpgDao {
     @Query("UPDATE programme SET startMs = startMs + :deltaMs, stopMs = stopMs + :deltaMs WHERE epgRef = :epgRef")
     suspend fun shiftProgrammesOf(epgRef: String, deltaMs: Long)
 
+    @Query("UPDATE programme SET description = NULL WHERE description IS NOT NULL AND (stopMs <= :fromMs OR startMs >= :toMs)")
+    suspend fun clearDescriptionsOutside(fromMs: Long, toMs: Long)
+
     @Query("UPDATE programme SET startMs = startMs + :deltaMs, stopMs = stopMs + :deltaMs WHERE sourceId = :sourceId")
     suspend fun shiftProgrammes(sourceId: Long, deltaMs: Long)
 

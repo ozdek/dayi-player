@@ -686,7 +686,7 @@
 "Prefer software audio decoder": "Предпочитане на софтуерен аудиодекодер",
 "Turn on if a channel plays without sound or the sound stutters.": "Включете, ако канал се възпроизвежда без звук или звукът прекъсва.",
 "Programme descriptions": "Описания на предаванията",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Изключено пази само заглавията на предаванията: програмата се зарежда по-бързо и заема по-малко място. Важи при следващото обновяване на програмата.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Описанията се пазят за вчера, днес и утре; за другите дни се виждат само заглавия. Изключено не пази никакви, така програмата заема по-малко място. Важи при следващото обновяване на програмата.",
 "%d channels have no guide. OK picks one by hand.": "%d канала нямат програма. OK избира ръчно.",
 "%d channels so far": "%d канала досега",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "Изключеният плейлист остава запазен: каналите, филмите, сериалите и програмата му не се показват и не се обновяват, докато не го включите.",

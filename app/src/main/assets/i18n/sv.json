@@ -682,7 +682,7 @@
 "Prefer software audio decoder": "Föredra mjukvaruavkodare för ljud",
 "Turn on if a channel plays without sound or the sound stutters.": "Slå på om en kanal spelas utan ljud eller ljudet hackar.",
 "Programme descriptions": "Programbeskrivningar",
-"Off keeps only programme titles: the guide loads faster and takes less space. Applies at the next guide update.": "Av sparar bara programtitlar: guiden laddas snabbare och tar mindre plats. Gäller från nästa guideuppdatering.",
+"Descriptions are kept for yesterday, today and tomorrow; other days show titles only. Off keeps none, so the guide takes less space. Applies at the next guide update.": "Beskrivningar sparas för i går, i dag och i morgon; andra dagar visar bara titlar. Av sparar inga, så guiden tar mindre plats. Gäller från nästa guideuppdatering.",
 "%d channels have no guide. OK picks one by hand.": "%d kanaler saknar guide. OK väljer en manuellt.",
 "%d channels so far": "%d kanaler hittills",
 "A playlist that is off stays saved: its channels, movies, series and guide are not shown or updated until you turn it on.": "En avstängd spellista finns kvar: kanaler, filmer, serier och programguide visas och uppdateras inte förrän du slår på den.",
