@@ -914,6 +914,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "I Favoriter räknas listan från 1, och siffertangenterna väljer ur den.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "Datumet på den här enheten är fel, så guiden uppdaterades inte. Ställ in datum och tid i enhetens inställningar.",
 "Skip with Left/Right in the archive": "Hoppa med vänster/höger i arkivet",
+"Also while live TV is paused or rewound.": "Gäller även när direktsänd tv är pausad eller tillbakaspolad.",
 "Send a report to the developer": "Skicka en rapport till utvecklaren",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "Skickar vad Dayı Player har gjort på sistone (vad som spelades, fel), Dayı Player-versionen och enhetens modell till utvecklaren. Inloggningar och länkar tas bort.",
 "What happened? (you can leave it empty)": "Vad hände? (du kan lämna det tomt)",

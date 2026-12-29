@@ -917,6 +917,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "V Oblíbených se seznam čísluje od 1 a číselná tlačítka z něj vybírají.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "Datum tohoto zařízení není správné, proto se průvodce neaktualizoval. Nastavte datum a čas v nastavení zařízení.",
 "Skip with Left/Right in the archive": "Skok šipkami vlevo/vpravo v archivu",
+"Also while live TV is paused or rewound.": "Platí i při pozastaveném nebo přetočeném živém vysílání.",
 "Send a report to the developer": "Odeslat hlášení vývojáři",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "Odešle vývojáři, co Dayı Player v poslední době dělal (co se přehrávalo, chyby), verzi Dayı Player a model zařízení. Přihlašovací údaje a odkazy se odstraní.",
 "What happened? (you can leave it empty)": "Co se stalo? (můžete nechat prázdné)",
