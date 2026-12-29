@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Series and film pages open at once.** After a playlist refresh, opening one could wait many seconds with a large library while the app looked for the other copies of titles. The page now opens first and the other sources are added when they are found.
+
 ### Changed
 - **Football match details in your language.** Goals, cards and substitutions are written by the app as short lines in the language you chose, and team stats, match status, recent form and injury status are translated too. TV, phones and tablets.
 

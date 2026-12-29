@@ -7,7 +7,12 @@ import app.dayiplayer.data.db.DayiPlayerDatabase
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -25,6 +30,15 @@ class LibraryCopiesTest {
 
     private fun film(playlist: Long, id: Long, name: String) =
         MovieEntity(playlist, id, name, null, null, null, "mp4", addedAt = null, sortIndex = id.toInt(), syncStamp = 1)
+
+    @Test
+    fun aLookThatStartedFinishesWhenTheScreenIsLeft() = runBlocking {
+        val a = db.playlists().insert(PlaylistEntity(name = "A", type = PlaylistType.XTREAM, xtreamServer = "http://x", xtreamUser = "u", xtreamPass = "p", sortIndex = 0))
+        db.vod().upsertMoviesBlocking(listOf(film(a, 1, "Alpha"), film(a, 2, "Alpha 4K")))
+        val screen = launch(start = CoroutineStart.UNDISPATCHED) { LibraryCopies(db).refresh(listOf(a)) }
+        screen.cancelAndJoin()
+        withTimeout(5_000) { while (db.vod().movieCopies(a, 1, listOf(a)).size < 2) delay(10) }
+    }
 
     @Test
     fun copiesAreFoundInThePickedPlaylistsOnly() = runBlocking {

@@ -59,6 +59,11 @@ internal suspend fun playFrom(graph: AppGraph, item: VodPlay, source: Source, po
 /** Every copy of the title in [lists], the opened one among them. */
 internal suspend fun sourcesOf(graph: AppGraph, lists: List<Long>, series: Boolean, playlistId: Long, id: Long): List<Source> {
     if (lists.isNotEmpty()) graph.library.copies.refresh(lists)
+    return knownSources(graph, lists, series, playlistId, id)
+}
+
+/** [sourcesOf] as last looked up, without waiting for a new look. */
+private suspend fun knownSources(graph: AppGraph, lists: List<Long>, series: Boolean, playlistId: Long, id: Long): List<Source> {
     val names = graph.playlists.playlists.first().associate { it.id to it.name }
     fun source(pid: Long, itemId: Long, name: String, group: String?) = Source(pid, itemId, name, group, names[pid].orEmpty())
     val vod = graph.db.vod()
@@ -72,8 +77,9 @@ internal suspend fun sourcesOf(graph: AppGraph, lists: List<Long>, series: Boole
 }
 
 /**
- * The sources of the title a details page was opened for; null while they are being looked for. With copies merged the
- * page starts on the one watched last, else on a normal quality one; otherwise on the one that was opened.
+ * The sources of the title a details page was opened for; null until what is already known of them is read. Copies
+ * found after that join the list and leave the page on the one it shows. With copies merged the page starts on the one
+ * watched last, else on a normal quality one; otherwise on the one that was opened.
  */
 @Composable
 internal fun rememberSources(series: Boolean, playlistId: Long, id: Long): Sources? {
@@ -85,14 +91,21 @@ internal fun rememberSources(series: Boolean, playlistId: Long, id: Long): Sourc
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var since by rememberSaveable { mutableStateOf(System.currentTimeMillis()) }
     val found by produceState<Pair<List<Source>, Source?>?>(null, lists, playlistId, id, s.library.mergeCopies) {
-        val all = sourcesOf(graph, lists, series, playlistId, id)
-        val opened = all.firstOrNull { it.playlistId == playlistId && it.id == id }
-        val watched = if (all.size < 2) emptyMap() else all.associateWith { graph.library.lastWatched(it.playlistId, series, it.id) ?: 0L }
-        val recent = watched.entries.filter { it.value > since }.maxByOrNull { it.value }?.key
-        if (recent != null) { picked = recent.key; since = watched.getValue(recent) }
-        val start = if (!s.library.mergeCopies || all.size < 2) opened else
-            all.maxWithOrNull(compareBy<Source>({ watched[it] ?: 0L }, { LibraryCopies.preference(it.name) }, { it == opened }))
-        value = all to start
+        // The page the viewer is on is not swapped for another copy's once it is shown.
+        var on: String? = null
+        suspend fun show(all: List<Source>) {
+            val opened = all.firstOrNull { it.playlistId == playlistId && it.id == id }
+            val watched = if (all.size < 2) emptyMap() else all.associateWith { graph.library.lastWatched(it.playlistId, series, it.id) ?: 0L }
+            val recent = watched.entries.filter { it.value > since }.maxByOrNull { it.value }?.key
+            if (recent != null) { picked = recent.key; since = watched.getValue(recent) }
+            val start = all.firstOrNull { it.key == on } ?: if (!s.library.mergeCopies || all.size < 2) opened else
+                all.maxWithOrNull(compareBy<Source>({ watched[it] ?: 0L }, { LibraryCopies.preference(it.name) }, { it == opened }))
+            on = start?.key
+            value = all to start
+        }
+        // Looking for copies reads every name in the library: the page opens first, on what the last look found.
+        show(knownSources(graph, lists, series, playlistId, id))
+        show(sourcesOf(graph, lists, series, playlistId, id))
     }
     val (all, start) = found ?: return null
     val shown = all.firstOrNull { it.key == picked } ?: start ?: Source(playlistId, id, "", null, "")
