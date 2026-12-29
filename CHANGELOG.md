@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- **Settings → “Confirm before exiting the app”** is the new name of “Confirm exit with a second Back”: with the top bar, the app now asks in a window.
+
 ## 0.9.86.1 — 2026-12-29
 
 ### Fixed

@@ -167,7 +167,7 @@
 "TV's language": "A TV nyelve",
 "Open last channel fullscreen on start": "Indításkor az utolsó csatorna megnyitása teljes képernyőn",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "Kikapcsolva a Dayı Player a műsorújsággal indul; OK egy csatornán elindítja.",
-"Confirm exit with a second Back": "Kilépés megerősítése második Vissza gombbal",
+"Confirm before exiting the app": "Megerősítés az alkalmazásból való kilépés előtt",
 "Start Dayı Player when the TV turns on": "A Dayı Player indítása a TV bekapcsolásakor",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "Android 10 és újabb rendszeren kérésre engedélyezze a Dayı Player számára a „Megjelenítés más alkalmazások felett” lehetőséget — a TV-nek erre szüksége van a Dayı Player indításkori megnyitásához.",
 "Default User-Agent (optional)": "Alapértelmezett User-Agent (nem kötelező)",
