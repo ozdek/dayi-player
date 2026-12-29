@@ -951,6 +951,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "Favoriler'de liste 1'den sayılır ve rakam tuşları ondan seçer.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "Bu cihazın tarihi yanlış, bu yüzden rehber güncellenmedi. Tarihi ve saati cihazın ayarlarından ayarlayın.",
 "Skip with Left/Right in the archive": "Arşivde Sol/Sağ ile atlama",
+"Also while live TV is paused or rewound.": "Canlı yayın duraklatılmış ya da geri sarılmışken de geçerlidir.",
 "Send a report to the developer": "Geliştiriciye rapor gönder",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "Dayı Player'in son zamanlarda ne yaptığını (ne oynatıldı, hatalar), Dayı Player sürümünü ve cihaz modelini geliştiriciye gönderir. Giriş bilgileri ve bağlantılar çıkarılır.",
 "What happened? (you can leave it empty)": "Ne oldu? (boş bırakabilirsiniz)",

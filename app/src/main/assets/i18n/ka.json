@@ -918,6 +918,7 @@
 "In Favorites the list counts from 1, and the number keys pick from it.": "რჩეულებში სია 1-დან ითვლება და ციფრული ღილაკები მისგან ირჩევს.",
 "This device's date is wrong, so the guide wasn't updated. Set the date and time in the device's settings.": "ამ მოწყობილობის თარიღი არასწორია, ამიტომ ტელეგიდი არ განახლდა. დააყენეთ თარიღი და დრო მოწყობილობის პარამეტრებში.",
 "Skip with Left/Right in the archive": "გადახვევა მარცხნივ/მარჯვნივ ღილაკით არქივში",
+"Also while live TV is paused or rewound.": "ასევე, როცა პირდაპირი ეთერი დაპაუზებული ან უკან გადახვეულია.",
 "Send a report to the developer": "ანგარიშის გაგზავნა დეველოპერისთვის",
 "Sends what Dayı Player did lately (what played, errors), the Dayı Player version and the device model to the developer. Logins and links are taken out.": "დეველოპერს უგზავნის, რას აკეთებდა Dayı Player ბოლო დროს (რა ჩაირთო, შეცდომები), Dayı Player-ის ვერსიას და მოწყობილობის მოდელს. შესვლის მონაცემები და ბმულები ამოღებულია.",
 "What happened? (you can leave it empty)": "რა მოხდა? (შეგიძლიათ ცარიელი დატოვოთ)",
