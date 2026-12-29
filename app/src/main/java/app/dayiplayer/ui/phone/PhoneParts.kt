@@ -1,5 +1,8 @@
 package app.dayiplayer.ui.phone
 
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.zIndex
+import androidx.compose.foundation.layout.wrapContentWidth
 import app.dayiplayer.ui.MenuShown
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.FiberManualRecord
@@ -119,7 +122,7 @@ object PhoneHomeView {
  */
 @Composable
 internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String) -> Modifier = { Modifier }, onOpen: (String) -> Unit = {},
-    /** TVs and tablets: a rounded bar in the header instead (Search and Settings are its buttons), Home first; icons alone when the names don't fit. */
+    /** TVs and tablets: a rounded bar in the header instead (Search and Settings are its buttons), Home first; icons, and the name of one of them. */
     top: Boolean = false,
 ) {
     val nav = LocalNavigator.current
@@ -182,22 +185,19 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
         PhoneTab.ASSISTANT -> t("Ask Dayı Player")
         PhoneTab.SETTINGS -> t("Settings")
     }
-    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     // Equal shares when they fit; otherwise at least 72 dp each and the bar scrolls, the selected tab brought into view.
     androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxWidth().then(if (top) Modifier.testTag("home_top_menu") else Modifier.background(Tokens.Surface).testTag("phone_bottom_bar")),
         contentAlignment = Alignment.Center,
     ) {
-        val share = (maxWidth - 16.dp) / (tabs.size + before)
+        // In the header the pill keeps room at its ends for a name wider than its icon.
+        val inset = if (top) 28.dp else 8.dp
+        val share = (maxWidth - inset * 2) / (tabs.size + before)
         val density = androidx.compose.ui.platform.LocalDensity.current
-        // In the header the room is what the name and the buttons leave: each entry as wide as its own name, and when
-        // those don't all fit, many sections show as icons (and then scroll).
-        val style = TextStyle(fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)
-        val named = if (!top) emptyList() else (listOfNotNull(update?.let { t("New version") }) + tabs.map { labelOf(it) })
-            .map { with(density) { measurer.measure(it, style).size.width.toDp() } + 16.dp }.map { maxOf(48.dp, it) }
-        val names = !top || named.fold(0.dp) { sum, w -> sum + w } <= maxWidth - 16.dp
         val itemWidth = if (!top) maxOf(72.dp, share) else share.coerceIn(40.dp, 48.dp)
-        fun widthOf(index: Int) = if (top && names) named[index] else itemWidth
+        // The header shows one name: of the entry the remote is on, else of the page on view. Its line is always
+        // there, so the bar is as tall and each icon in the same place on every page.
+        var focusedTag by remember { mutableStateOf<String?>(null) }
         val scroll = androidx.compose.foundation.rememberScrollState()
         val selectedIndex = tabs.indexOf(current) + before
         LaunchedEffect(selectedIndex, itemWidth) {
@@ -206,12 +206,16 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
         }
         @Composable
         fun Item(tab: PhoneTab, icon: ImageVector, label: String, tag: String, onClick: () -> Unit) =
-            BarItem(widthOf(before + tabs.indexOf(tab)), icon, label, current == tab, tag, item(tag), names) { onOpen(tag); onClick() }
+            if (top) TopItem(
+                itemWidth, icon, label, current == tab, focusedTag?.let { it == tag } ?: (current == tab), tag,
+                item(tag).onFocusChanged { if (it.isFocused) focusedTag = tag else if (focusedTag == tag) focusedTag = null },
+            ) { onOpen(tag); onClick() }
+            else BarItem(itemWidth, icon, label, current == tab, tag, item(tag)) { onOpen(tag); onClick() }
         Row(
             (if (top) Modifier.background(Tokens.Surface, Tokens.PillShape).border(1.dp, Tokens.Raised, Tokens.PillShape) else Modifier)
-                .horizontalScroll(scroll).padding(horizontal = 8.dp, vertical = if (top) 3.dp else 6.dp),
+                .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 3.dp else 6.dp),
         ) {
-            update?.let { release -> BarItem(widthOf(0), Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update"), names) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
+            update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update")) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
             tabs.forEach { tab ->
                 androidx.compose.runtime.key(tab) {
                     when (tab) {
@@ -256,14 +260,39 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
 
 // Each entry has the same width (equal shares when they fit, 72 dp minimum otherwise); a long label ends in "…".
 @Composable
-private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, tag: String, modifier: Modifier, named: Boolean, onClick: () -> Unit) {
+private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, tag: String, modifier: Modifier, onClick: () -> Unit) {
     FocusSurface(onClick = onClick, modifier = modifier.width(width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(icon, contentDescription = label.takeUnless { named }, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
-            if (named) Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
+            Icon(icon, contentDescription = null, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
+            Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = barStyle(selected))
         }
     }
 }
+
+/**
+ * One entry of the header's bar: its icon, and under it a line that is empty unless [named]. The name may run past
+ * the entry's own edges when it is wider, so no icon moves for it, and it sits below the focus box, not in it.
+ */
+@Composable
+private fun TopItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, named: Boolean, tag: String, modifier: Modifier, onClick: () -> Unit) {
+    Column(Modifier.width(width).zIndex(if (named) 1f else 0f), horizontalAlignment = Alignment.CenterHorizontally) {
+        FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
+            Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = label.takeUnless { named }, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
+            }
+        }
+        Box(Modifier.padding(top = 2.dp), contentAlignment = Alignment.Center) {
+            Text(" ", maxLines = 1, style = barStyle(selected))
+            if (named) Text(
+                label, maxLines = 1, softWrap = false, style = barStyle(selected),
+                modifier = Modifier.wrapContentWidth(unbounded = true).testTag("top_name"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun barStyle(selected: Boolean) = TextStyle(color = if (selected) Tokens.Cyan else Tokens.TextSecondary, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)
 
 /** Several playlists on the Live screen: the button's [label] and the folded titles (in [settings]). */
 data class LiveGroups(val label: String, val settings: app.dayiplayer.data.AppSettings) {

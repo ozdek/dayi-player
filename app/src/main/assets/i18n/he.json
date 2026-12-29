@@ -167,7 +167,7 @@
 "TV's language": "שפת הטלוויזיה",
 "Open last channel fullscreen on start": "פתיחת הערוץ האחרון במסך מלא בהפעלה",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "כשכבוי, Dayı Player נפתח במדריך; OK על ערוץ מפעיל אותו.",
-"Confirm exit with a second Back": "אישור יציאה בלחיצה שנייה על 'חזרה'",
+"Confirm before exiting the app": "אישור לפני יציאה מהאפליקציה",
 "Start Dayı Player when the TV turns on": "הפעלת Dayı Player כשהטלוויזיה נדלקת",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "ב-Android 10 ואילך, יש לאשר את ההרשאה \"הצגה מעל אפליקציות אחרות\" ל-Dayı Player כשמתבקשים — הטלוויזיה צריכה אותה כדי לפתוח את Dayı Player בהפעלה.",
 "Default User-Agent (optional)": "User-Agent ברירת מחדל (אופציונלי)",

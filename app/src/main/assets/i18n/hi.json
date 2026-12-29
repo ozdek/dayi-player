@@ -167,7 +167,7 @@
 "TV's language": "टीवी की भाषा",
 "Open last channel fullscreen on start": "शुरू होने पर पिछला चैनल फ़ुलस्क्रीन में खोलें",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "बंद होने पर Dayı Player टीवी गाइड पर खुलता है; किसी चैनल पर OK दबाने से वह चलेगा।",
-"Confirm exit with a second Back": "बाहर निकलने के लिए दो बार Back दबाना पड़े",
+"Confirm before exiting the app": "ऐप से बाहर निकलने से पहले पुष्टि करें",
 "Start Dayı Player when the TV turns on": "टीवी चालू होने पर Dayı Player खोलें",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "Android 10 और नए पर, पूछे जाने पर Dayı Player को \"दूसरे ऐप्स के ऊपर दिखाएँ\" की अनुमति दें — टीवी चालू होते ही Dayı Player खोलने के लिए यह ज़रूरी है।",
 "Default User-Agent (optional)": "डिफ़ॉल्ट User-Agent (वैकल्पिक)",

@@ -6,6 +6,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Changed
+- **One name in the top bar.** Only the icon you are on is named, or the open page's when you are not in the bar. The bar keeps its size and no icon moves. TV and tablets.
+- **Settings → “Confirm before exiting the app”** is the new name of “Confirm exit with a second Back”: with the top bar, the app now asks in a window.
 - **Back in the channel list returns to the video.** Before, it opened the groups. Left still goes to the groups, and Back in the groups returns to the channels.
 - **Left in the groups no longer leaves live TV.** A further Left used to jump to the guide; now it does nothing.
 - **Left and Right skip while live TV is paused or rewound**, just as in the archive (10 seconds, or your setting). The channel list and guide are on the player bar until you are live again.

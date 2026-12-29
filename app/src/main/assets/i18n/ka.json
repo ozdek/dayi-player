@@ -167,7 +167,7 @@
 "TV's language": "ტელევიზორის ენა",
 "Open last channel fullscreen on start": "გაშვებისას ბოლო არხის სრულ ეკრანზე გახსნა",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "გამორთულისას Dayı Player იხსნება გიდზე; OK არხზე ჩართავს მას.",
-"Confirm exit with a second Back": "გასვლის დადასტურება „უკან“-ის ხელახლა დაჭერით",
+"Confirm before exiting the app": "დადასტურება აპიდან გასვლამდე",
 "Start Dayı Player when the TV turns on": "Dayı Player-ის გაშვება ტელევიზორის ჩართვისას",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "Android 10-სა და უფრო ახალ ვერსიებზე, მოთხოვნისას დაუშვით Dayı Player-ისთვის „სხვა აპების ზემოდან ჩვენება“ — ტელევიზორს ეს სჭირდება, რომ ჩართვისას Dayı Player გახსნას.",
 "Default User-Agent (optional)": "ნაგულისხმევი User-Agent (არასავალდებულო)",

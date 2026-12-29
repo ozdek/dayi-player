@@ -165,7 +165,7 @@
 "TV's language": "TV:n kieli",
 "Open last channel fullscreen on start": "Avaa viimeisin kanava koko näytössä käynnistettäessä",
 "When off, Dayı Player starts on the TV guide; OK on a channel plays it.": "Kun pois päältä, Dayı Player avautuu oppaaseen; OK kanavalla toistaa sen.",
-"Confirm exit with a second Back": "Vahvista poistuminen toisella Takaisin-painalluksella",
+"Confirm before exiting the app": "Vahvista ennen sovelluksesta poistumista",
 "Start Dayı Player when the TV turns on": "Käynnistä Dayı Player, kun TV käynnistyy",
 "On Android 10 and newer, allow \"Display over other apps\" for Dayı Player when asked — the TV needs it to open Dayı Player at start-up.": "Salli Android 10:ssä ja uudemmissa Dayı Playerlle ”Näytä muiden sovellusten päällä”, kun sitä pyydetään — TV tarvitsee sen avatakseen Dayı Playern käynnistyksen yhteydessä.",
 "Default User-Agent (optional)": "Oletus-User-Agent (valinnainen)",
