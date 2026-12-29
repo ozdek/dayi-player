@@ -12,7 +12,9 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 /** A film from an Xtream account's "Movies" (VOD). */
-@Entity(tableName = "movie", primaryKeys = ["playlistId", "streamId"], indices = [Index(value = ["playlistId", "category"])])
+// (playlistId, sortIndex, name, category): a search reads the titles in the provider's order, passes over the others without
+// opening them and stops once it has enough.
+@Entity(tableName = "movie", primaryKeys = ["playlistId", "streamId"], indices = [Index(value = ["playlistId", "category"]), Index(value = ["playlistId", "sortIndex", "name", "category"])])
 data class MovieEntity(
     val playlistId: Long,
     val streamId: Long,
@@ -34,7 +36,7 @@ data class MovieEntity(
 data class FilmGenreEntity(val playlistId: Long, val streamId: Long, val genre: String)
 
 /** A series from an Xtream account; its episodes are fetched when it is opened. */
-@Entity(tableName = "series", primaryKeys = ["playlistId", "seriesId"], indices = [Index(value = ["playlistId", "category"])])
+@Entity(tableName = "series", primaryKeys = ["playlistId", "seriesId"], indices = [Index(value = ["playlistId", "category"]), Index(value = ["playlistId", "sortIndex", "name", "category"])])
 data class SeriesEntity(
     val playlistId: Long,
     val seriesId: Long,
@@ -267,9 +269,10 @@ interface VodDao {
     /** Series with the best provider rating (a rating of 0 or none is left out). */
     @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND CAST(IFNULL(rating, 0) AS REAL) > 0 AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_ADULT ORDER BY CAST(rating AS REAL) DESC, sortIndex LIMIT :limit")
     fun topRatedSeries(lists: List<Long>, limit: Int): Flow<List<SeriesEntity>>
-    @Query("SELECT * FROM movie WHERE playlistId IN (:lists) AND category IS :category AND NOT $MOVIE_ADULT ORDER BY sortIndex LIMIT :limit")
+    // "+sortIndex": one group is found by the group's own index, not by walking the whole playlist in order.
+    @Query("SELECT * FROM movie WHERE playlistId IN (:lists) AND category IS :category AND NOT $MOVIE_ADULT ORDER BY +sortIndex LIMIT :limit")
     fun moviesIn(lists: List<Long>, category: String?, limit: Int): Flow<List<MovieEntity>>
-    @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND category IS :category AND NOT $SERIES_ADULT ORDER BY sortIndex LIMIT :limit")
+    @Query("SELECT * FROM series WHERE playlistId IN (:lists) AND category IS :category AND NOT $SERIES_ADULT ORDER BY +sortIndex LIMIT :limit")
     fun seriesIn(lists: List<Long>, category: String?, limit: Int): Flow<List<SeriesEntity>>
     @Query(
         """SELECT movie.* FROM movie JOIN vod_mark k ON k.playlistId = movie.playlistId AND k.itemKey = 'movie:' || movie.streamId
