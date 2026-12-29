@@ -1944,5 +1944,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "«Назад» із прямого етеру відкриває головну сторінку. На телефонах «Назад» на головній сторінці закриває застосунок.",
   "XGIMI projectors": "Проєктори XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Неперевірена спроба уникнути перезапусків під час перемикання каналів. Журнал тепер фіксує раптовий перезапуск.",
-"Country": "Країна"
+"Country": "Країна",
+  "Genres button": "Кнопка «Жанри»",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "У фільмах і серіалах є кнопка «Жанри». Їхні окремі поля пошуку прибрано: користуйтеся Пошуком.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Велика картинка тепер заходить за верхнє меню і стежить за «Продовжити перегляд».",
+  "Top bar": "Верхня панель",
+  "The icons are now centred, and the bar follows your theme.": "Значки тепер по центру, а панель відповідає вашій темі.",
+  "More stations now fit on the screen.": "Тепер на екрані вміщується більше станцій.",
+  "Phones": "Телефони",
+  "The round buttons at the top now show only on the home page.": "Круглі кнопки вгорі тепер є лише на головній сторінці."
 }

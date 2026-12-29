@@ -1939,5 +1939,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Tilbake fra direkte-TV åpner startsiden. På telefoner lukker Tilbake på startsiden appen.",
   "XGIMI projectors": "XGIMI-projektorer",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Et uprøvd forsøk mot omstarter ved kanalbytte. Loggen noterer nå en plutselig omstart.",
-"Country": "Land"
+"Country": "Land",
+  "Genres button": "Sjangerknappen",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmer og serier har en sjangerknapp. Deres egne søkefelt er borte: bruk Søk.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Det store bildet går nå bak toppmenyen og følger Fortsett å se.",
+  "Top bar": "Topplinjen",
+  "The icons are now centred, and the bar follows your theme.": "Ikonene er nå midtstilt, og linjen følger temaet ditt.",
+  "More stations now fit on the screen.": "Det er nå plass til flere stasjoner på skjermen.",
+  "Phones": "Telefoner",
+  "The round buttons at the top now show only on the home page.": "De runde knappene øverst vises nå bare på startsiden."
 }

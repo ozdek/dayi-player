@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "ലൈവ് ടിവിയിൽ നിന്ന് ബാക്ക് അമർത്തിയാൽ ഹോം പേജ് തുറക്കും. ഫോണുകളിൽ ഹോം പേജിൽ ബാക്ക് അമർത്തിയാൽ ആപ്പ് അടയും.",
   "XGIMI projectors": "XGIMI പ്രൊജക്ടറുകൾ",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "ചാനൽ മാറ്റുമ്പോഴുള്ള റീസ്റ്റാർട്ട് തടയാൻ പരീക്ഷിച്ചിട്ടില്ലാത്ത ഒരു ശ്രമം. പെട്ടെന്നുള്ള റീസ്റ്റാർട്ട് ഇനി ലോഗിൽ രേഖപ്പെടുത്തും.",
-"Country": "രാജ്യം"
+"Country": "രാജ്യം",
+  "Genres button": "വിഭാഗങ്ങൾ ബട്ടൺ",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "സിനിമകളിലും സീരീസുകളിലും ഇനി വിഭാഗങ്ങൾ ബട്ടൺ ഉണ്ട്. അവയുടെ സ്വന്തം തിരയൽ പെട്ടികൾ നീക്കി: തിരയൽ ഉപയോഗിക്കുക.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "വലിയ ചിത്രം ഇപ്പോൾ മുകളിലെ മെനുവിന് പിന്നിലേക്ക് എത്തുന്നു, കാണൽ തുടരുക എന്നതിനെ പിന്തുടരുന്നു.",
+  "Top bar": "മുകളിലെ ബാർ",
+  "The icons are now centred, and the bar follows your theme.": "ഐക്കണുകൾ ഇപ്പോൾ നടുവിലാണ്, ബാർ നിങ്ങളുടെ തീം പിന്തുടരുന്നു.",
+  "More stations now fit on the screen.": "ഇപ്പോൾ സ്ക്രീനിൽ കൂടുതൽ സ്റ്റേഷനുകൾ കൊള്ളും.",
+  "Phones": "ഫോണുകൾ",
+  "The round buttons at the top now show only on the home page.": "മുകളിലെ വട്ട ബട്ടണുകൾ ഇപ്പോൾ ഹോം പേജിൽ മാത്രം കാണാം."
 }

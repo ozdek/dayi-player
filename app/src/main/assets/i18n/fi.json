@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Takaisin suorasta lähetyksestä avaa aloitussivun. Puhelimissa Takaisin aloitussivulla sulkee sovelluksen.",
   "XGIMI projectors": "XGIMI-projektorit",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Testaamaton yritys estää uudelleenkäynnistykset kanavaa vaihdettaessa. Loki kirjaa nyt äkillisen uudelleenkäynnistyksen.",
-"Country": "Maa"
+"Country": "Maa",
+  "Genres button": "Lajityypit-painike",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Elokuvissa ja sarjoissa on Lajityypit-painike. Niiden omat hakukentät poistuivat: käytä Hakua.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Suuri kuva ulottuu nyt ylävalikon taakse ja seuraa Jatka katselua -riviä.",
+  "Top bar": "Yläpalkki",
+  "The icons are now centred, and the bar follows your theme.": "Kuvakkeet ovat nyt keskellä, ja palkki noudattaa teemaasi.",
+  "More stations now fit on the screen.": "Näytölle mahtuu nyt enemmän asemia.",
+  "Phones": "Puhelimet",
+  "The round buttons at the top now show only on the home page.": "Ylhäällä olevat pyöreät painikkeet näkyvät nyt vain etusivulla."
 }

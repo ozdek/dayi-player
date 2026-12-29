@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "లైవ్ టీవీ నుండి బ్యాక్ నొక్కితే హోమ్ పేజీ తెరుచుకుంటుంది. ఫోన్‌లలో హోమ్ పేజీలో బ్యాక్ నొక్కితే యాప్ మూసుకుంటుంది.",
   "XGIMI projectors": "XGIMI ప్రొజెక్టర్లు",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "ఛానెల్ మార్చేటప్పుడు రీస్టార్ట్‌లను అరికట్టడానికి పరీక్షించని ప్రయత్నం. అకస్మాత్తుగా జరిగిన రీస్టార్ట్‌ను లాగ్ ఇప్పుడు నమోదు చేస్తుంది.",
-"Country": "దేశం"
+"Country": "దేశం",
+  "Genres button": "శైలుల బటన్",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "సినిమాలు, సిరీస్‌లలో శైలుల బటన్ ఉంది. వాటి సొంత శోధన పెట్టెలు తొలగించాం: శోధనను వాడండి.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "పెద్ద చిత్రం ఇప్పుడు పై మెనూ వెనుక వరకు వెళ్తుంది, చూడటం కొనసాగించండి వరుసను అనుసరిస్తుంది.",
+  "Top bar": "పై పట్టీ",
+  "The icons are now centred, and the bar follows your theme.": "ఐకాన్‌లు ఇప్పుడు మధ్యలో ఉన్నాయి, పట్టీ మీ థీమ్‌ను అనుసరిస్తుంది.",
+  "More stations now fit on the screen.": "ఇప్పుడు తెరపై ఎక్కువ స్టేషన్‌లు పడతాయి.",
+  "Phones": "ఫోన్‌లు",
+  "The round buttons at the top now show only on the home page.": "పైన ఉన్న గుండ్రని బటన్‌లు ఇప్పుడు హోమ్ పేజీలో మాత్రమే కనిపిస్తాయి."
 }

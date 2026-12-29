@@ -1946,5 +1946,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Retour depuis la TV en direct ouvre la page d'accueil. Sur téléphone, Retour sur la page d'accueil quitte l'application.",
   "XGIMI projectors": "Projecteurs XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Un essai non testé contre les redémarrages lors du changement de chaîne. Le journal note désormais un redémarrage soudain.",
-"Country": "Pays"
+"Country": "Pays",
+  "Genres button": "Bouton Genres",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Films et Séries ont un bouton Genres. Leurs champs de recherche ont disparu : utilisez Recherche.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "La grande image passe désormais derrière le menu du haut et suit Reprendre la lecture.",
+  "Top bar": "Barre du haut",
+  "The icons are now centred, and the bar follows your theme.": "Les icônes sont désormais centrées et la barre suit votre thème.",
+  "More stations now fit on the screen.": "Plus de stations tiennent maintenant à l'écran.",
+  "Phones": "Téléphones",
+  "The round buttons at the top now show only on the home page.": "Les boutons ronds du haut ne s'affichent plus que sur la page d'accueil."
 }

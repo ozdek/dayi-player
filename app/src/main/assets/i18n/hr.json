@@ -1943,5 +1943,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Natrag iz TV-a uživo otvara početnu stranicu. Na telefonima Natrag na početnoj stranici zatvara aplikaciju.",
   "XGIMI projectors": "XGIMI projektori",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Neisprobani pokušaj protiv ponovnih pokretanja pri mijenjanju kanala. Zapisnik sada bilježi iznenadno ponovno pokretanje.",
-"Country": "Država"
+"Country": "Država",
+  "Genres button": "Gumb Žanrovi",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmovi i serije imaju gumb Žanrovi. Njihovih zasebnih polja za pretragu više nema: koristite Pretragu.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Velika slika sada seže iza gornjeg izbornika i prati Nastavi gledati.",
+  "Top bar": "Gornja traka",
+  "The icons are now centred, and the bar follows your theme.": "Ikone su sada centrirane, a traka prati vašu temu.",
+  "More stations now fit on the screen.": "Na zaslon sada stane više postaja.",
+  "Phones": "Telefoni",
+  "The round buttons at the top now show only on the home page.": "Okrugli gumbi na vrhu sada se prikazuju samo na početnoj stranici."
 }

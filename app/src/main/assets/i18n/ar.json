@@ -1951,5 +1951,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "الرجوع من البث المباشر يفتح الصفحة الرئيسية. وعلى الهواتف، الرجوع من الصفحة الرئيسية يغلق التطبيق.",
   "XGIMI projectors": "أجهزة عرض XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "محاولة لم تُختبر للحد من إعادة التشغيل عند تغيير القنوات. ويسجّل السجل الآن أي إعادة تشغيل مفاجئة.",
-"Country": "البلد"
+"Country": "البلد",
+  "Genres button": "زر الأنواع",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "في الأفلام والمسلسلات زر للأنواع. أُزيلت مربعات البحث الخاصة بها: استخدم البحث.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "تمتد الصورة الكبيرة الآن خلف القائمة العلوية وتتبع متابعة المشاهدة.",
+  "Top bar": "الشريط العلوي",
+  "The icons are now centred, and the bar follows your theme.": "أصبحت الأيقونات في المنتصف، ويتبع الشريط مظهرك.",
+  "More stations now fit on the screen.": "تظهر الآن محطات أكثر على الشاشة.",
+  "Phones": "الهواتف",
+  "The round buttons at the top now show only on the home page.": "تظهر الأزرار المستديرة في الأعلى الآن في الصفحة الرئيسية فقط."
 }

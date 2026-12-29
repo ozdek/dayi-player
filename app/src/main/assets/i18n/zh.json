@@ -1948,5 +1948,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "在直播中按返回会打开主页。在手机上，在主页按返回会退出应用。",
   "XGIMI projectors": "XGIMI 投影仪",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "针对换台时重启的一项尝试，尚未测试。日志现在会记录突然的重启。",
-"Country": "国家/地区"
+"Country": "国家/地区",
+  "Genres button": "类型按钮",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "电影和剧集新增“类型”按钮。它们各自的搜索框已移除：请使用“搜索”。",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "大图现在延伸到顶部菜单后面，并跟随“继续观看”。",
+  "Top bar": "顶部栏",
+  "The icons are now centred, and the bar follows your theme.": "图标现已居中，顶部栏也会跟随你的主题。",
+  "More stations now fit on the screen.": "屏幕上现在能显示更多电台。",
+  "Phones": "手机",
+  "The round buttons at the top now show only on the home page.": "顶部的圆形按钮现在只在主页显示。"
 }

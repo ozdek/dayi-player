@@ -1944,5 +1944,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Az élő adásból a Vissza a kezdőlapot nyitja meg. Telefonon a kezdőlapon a Vissza kilép az alkalmazásból.",
   "XGIMI projectors": "XGIMI projektorok",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Nem tesztelt próbálkozás a csatornaváltáskori újraindulások ellen. A napló mostantól feljegyzi a váratlan újraindulást.",
-"Country": "Ország"
+"Country": "Ország",
+  "Genres button": "Műfajok gomb",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "A filmeknél és sorozatoknál Műfajok gomb van. Saját keresőmezőik eltűntek: használja a Keresést.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "A nagy kép most a felső menü mögé is kiér, és követi a Megtekintés folytatása sort.",
+  "Top bar": "Felső sáv",
+  "The icons are now centred, and the bar follows your theme.": "Az ikonok most középen vannak, és a sáv követi a témát.",
+  "More stations now fit on the screen.": "Most több állomás fér el a képernyőn.",
+  "Phones": "Telefonok",
+  "The round buttons at the top now show only on the home page.": "A felső kerek gombok most már csak a kezdőlapon látszanak."
 }

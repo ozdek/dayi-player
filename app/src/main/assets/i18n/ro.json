@@ -1938,5 +1938,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Înapoi din TV în direct deschide pagina principală. Pe telefoane, Înapoi pe pagina principală închide aplicația.",
   "XGIMI projectors": "Proiectoare XGIMI",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "O încercare netestată împotriva repornirilor la schimbarea canalelor. Jurnalul notează acum o repornire bruscă.",
-"Country": "Țară"
+"Country": "Țară",
+  "Genres button": "Butonul Genuri",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmele și serialele au un buton Genuri. Casetele lor de căutare au dispărut: folosiți Căutare.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Imaginea mare ajunge acum în spatele meniului de sus și urmează Continuă vizionarea.",
+  "Top bar": "Bara de sus",
+  "The icons are now centred, and the bar follows your theme.": "Pictogramele sunt acum centrate, iar bara urmează tema aleasă.",
+  "More stations now fit on the screen.": "Acum încap mai multe posturi pe ecran.",
+  "Phones": "Telefoane",
+  "The round buttons at the top now show only on the home page.": "Butoanele rotunde de sus apar acum doar pe pagina principală."
 }

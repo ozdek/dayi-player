@@ -1940,5 +1940,13 @@
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Bakåt från direkt-tv öppnar startsidan. På telefoner stänger Bakåt på startsidan appen.",
   "XGIMI projectors": "XGIMI-projektorer",
   "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Ett oprövat försök mot omstarter vid kanalbyte. Loggen noterar nu en plötslig omstart.",
-"Country": "Land"
+"Country": "Land",
+  "Genres button": "Knappen Genrer",
+  "Films and Series have a Genres button. Their own search boxes are gone: use Search.": "Filmer och serier har en Genrer-knapp. Deras egna sökfält är borta: använd Sök.",
+  "The large picture now reaches behind the top menu and follows Continue watching.": "Den stora bilden går nu in bakom toppmenyn och följer Fortsätt titta.",
+  "Top bar": "Översta raden",
+  "The icons are now centred, and the bar follows your theme.": "Ikonerna är nu centrerade och raden följer ditt tema.",
+  "More stations now fit on the screen.": "Nu får fler stationer plats på skärmen.",
+  "Phones": "Telefoner",
+  "The round buttons at the top now show only on the home page.": "De runda knapparna högst upp visas nu bara på startsidan."
 }
