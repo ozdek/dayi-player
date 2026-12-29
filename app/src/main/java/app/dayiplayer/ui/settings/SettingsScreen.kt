@@ -8,7 +8,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.dayiplayer.data.mergeCardOrder
 import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.guide.railOrder
+import app.dayiplayer.ui.phone.menuTabs
+import app.dayiplayer.ui.phone.railTag
+import app.dayiplayer.ui.phone.tabLabel
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.components.ActionButton
@@ -28,14 +33,21 @@ fun SettingsOrderScreen() {
     )
 }
 
-/** Settings → Menus and groups → "Order of the top bar": Guide, Sports, Radio… in the top bar. */
+/** Settings → Menus and groups → "Order of the top bar": the tabs of the bar, as it shows them now. */
 @Composable
 fun RailOrderScreen() {
     val graph = LocalGraph.current
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val top = LocalFormFactor.current != FormFactor.PHONE
+    val shown = menuTabs(settings, top, current = null).mapNotNull { tab -> railTag(tab)?.let { it to tabLabel(tab, settings.libraryTogether) } }
     OrderScreen(
-        t("Order of the top bar"), "rail_order", app.dayiplayer.ui.guide.orderedRailEntries(settings.railOrder, settings.libraryTogether).map { it.first to it.second },
-        onSave = { order -> graph.settings.update { it.copy(railOrder = order) } },
+        t("Order of the top bar"), "rail_order", shown,
+        // Sections not in the bar now (turned off, or not in this playlist) keep their places.
+        onSave = { order ->
+            graph.settings.update {
+                it.copy(railOrder = if (order.isEmpty()) order else mergeCardOrder(order, railOrder(it.railOrder, top)))
+            }
+        },
     )
 }
 
@@ -45,7 +57,8 @@ private fun OrderScreen(title: String, tag: String, current: List<Pair<String, S
     val scope = rememberCoroutineScope()
     val list = remember { androidx.compose.runtime.mutableStateListOf<Pair<String, String>>() }
     var generation by remember { mutableStateOf(0) }
-    LaunchedEffect(generation) { list.clear(); list.addAll(current) }
+    // Listed again when the saved order or the sections change under the screen.
+    LaunchedEffect(current, generation) { list.clear(); list.addAll(current) }
     app.dayiplayer.ui.organise.ManagerFrame(
         title,
         t("OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down."),

@@ -60,15 +60,12 @@ class HiddenLibraryGroupsTest {
         assertEquals("no playlist in use", LibraryKinds(), repo.shownKinds(null).first())
     }
 
-    /** The menu's order: Series comes in after Movies in an order saved before it had its own entry. */
+    /** The menu's order: Series comes in after Movies in an order saved before it had its own entry, the guide after TV. */
     @Test
-    fun theMenuOrderKnowsBothWays() {
-        val saved = listOf("rail_recordings", "rail_tv", "rail_library", "rail_radio")
-        val apart = app.dayiplayer.ui.guide.orderedRailEntries(saved)
-        assertEquals(listOf("Movies", "Series"), apart.filter { it.first in setOf("rail_library", "rail_series") }.map { it.second })
-        assertEquals("rail_series", apart[apart.indexOfFirst { it.first == "rail_library" } + 1].first)
-        val together = app.dayiplayer.ui.guide.orderedRailEntries(saved, libraryTogether = true)
-        assertEquals(listOf("Movies & Series"), together.filter { it.first in setOf("rail_library", "rail_series") }.map { it.second })
+    fun theMenuOrderKeepsNewEntriesByTheirNeighbours() {
+        val order = app.dayiplayer.ui.guide.railOrder(listOf("rail_recordings", "rail_tv", "rail_library", "rail_radio"))
+        assertEquals("rail_series", order[order.indexOf("rail_library") + 1])
+        assertTrue(order.indexOf("rail_guide") in order.indexOf("rail_tv") + 1 until order.indexOf("rail_library"))
     }
 
     /** "Mark season watched" counts each episode as watched, the season's last one last (the next comes after it). */

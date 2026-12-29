@@ -3,6 +3,8 @@ package app.dayiplayer.ui.phone
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -274,7 +276,7 @@ class BottomMenuTest {
         show(FormFactor.PHONE) { it.copy(aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
         val tabs = listOf("tab_live", "tab_home", "tab_guide", "tab_search", "tab_sports", "tab_radar", "tab_radio", "tab_library", "tab_series", "tab_recordings", "tab_assistant", "tab_settings")
         rule.waitUntil(15_000) { tabs.all(::exists) }
-        for ((rail, _) in app.dayiplayer.ui.guide.orderedRailEntries(emptyList())) {
+        for (rail in app.dayiplayer.ui.guide.railOrder(emptyList())) {
             val tab = if (rail == "rail_tv") "tab_live" else rail.replace("rail_", "tab_")
             assertTrue("no tab for $rail", exists(tab))
         }
@@ -287,6 +289,34 @@ class BottomMenuTest {
         rule.waitUntil(15_000) { exists("tab_radar") && exists("tab_live") }
         fun left(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot.x
         assertTrue(left("tab_radar") < left("tab_live"))
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
+    fun theViewersOrderIsTheTopBarsHomeIncluded() {
+        show(FormFactor.TV) { it.copy(startFullscreen = false, railOrder = listOf("rail_radar", "rail_tv", "rail_home")) }
+        backToTheTopBar()
+        rule.waitUntil(15_000) { exists("tab_radar") && exists("tab_live") && exists("tab_home") }
+        fun left(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot.x
+        assertTrue(left("tab_radar") < left("tab_live"))
+        assertTrue(left("tab_live") < left("tab_home"))
+    }
+
+    @Test
+    fun theOrderScreenListsTheTopBarAsItIs() {
+        app.dayiplayer.ui.settings.SettingsPlace.close() // another test may have left a page open
+        show(FormFactor.TABLET) { it.copy(menu = it.menu.copy(radio = false)) }
+        rule.waitUntil(15_000) { exists("home_settings") }
+        rule.onNodeWithTag("home_settings").performClick()
+        rule.waitUntil(10_000) { exists("section_menus") }
+        rule.onNodeWithTag("section_menus").performScrollTo().performClick()
+        rule.waitUntil(10_000) { exists("setting_order_rail") }
+        rule.onNodeWithTag("setting_order_rail").performScrollTo().performClick()
+        // Home first, as in the bar; no Search (the header's button) and nothing that is turned off.
+        rule.waitUntil(10_000) { exists("reorder_1") }
+        rule.onNodeWithTag("reorder_0").assert(hasText("Home"))
+        rule.onNodeWithTag("reorder_1").assert(hasText("Live"))
+        assertTrue(rule.onAllNodesWithText("Radio").fetchSemanticsNodes().isEmpty())
     }
 
     @Test
