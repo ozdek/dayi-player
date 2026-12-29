@@ -11,6 +11,16 @@ import androidx.media3.exoplayer.ExoPlaybackException
  */
 internal fun isAmlogicDecoder(name: String?): Boolean = name?.contains("amlogic", ignoreCase = true) == true
 
+/**
+ * An XGIMI projector (XR13A, MediaTek decoder) restarted while channels were changed. No crash is in its log and the cause
+ * is not known; in case it is the decoder being kept from one channel to the next, these get the Amlogic boxes' care.
+ */
+internal fun isXgimi(manufacturer: String?): Boolean = manufacturer.equals("XGIMI", ignoreCase = true)
+
+/** Every channel gets a new picture decoder, and no sooner than [zapWaitMs] after the last one started. */
+internal fun needsNewDecoderPerChannel(decoder: String?, manufacturer: String? = android.os.Build.MANUFACTURER): Boolean =
+    isAmlogicDecoder(decoder) || isXgimi(manufacturer)
+
 /** The decoder of the picture (not the sound) failed to start or to decode. */
 internal fun videoDecoderFailed(error: PlaybackException): Boolean =
     error is ExoPlaybackException && error.type == ExoPlaybackException.TYPE_RENDERER &&

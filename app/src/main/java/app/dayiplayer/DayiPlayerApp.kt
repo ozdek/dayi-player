@@ -24,6 +24,7 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
         app.dayiplayer.data.MainThreadWatchdog().start()
         noteLastExit()
         noteBoot()
+        watchForRestarts()
         graph = AppGraph(this)
         // Owner (0.7.7): useful features on by default, also for earlier installs, once.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { graph.settings.turnOnNewDefaults() }
@@ -146,6 +147,34 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
             }.getOrNull()
             app.dayiplayer.data.EventLog.note("App", "Device up $upMin min" + (reason?.let { ", boot reason: $it" } ?: ""))
         }.apply { isDaemon = true }.start()
+    }
+
+    /** Writes down that the device went down while Dayı Player was on screen ([app.dayiplayer.data.RestartWatch]). */
+    private fun watchForRestarts() {
+        val watch = app.dayiplayer.data.RestartWatch(noBackupFilesDir, {
+            android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, 0)
+        })
+        watch.lostAt()?.let { at ->
+            val whenText = java.text.SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.US).format(java.util.Date(at))
+            app.dayiplayer.data.EventLog.noteSaved("App", "The device restarted or lost power while Dayı Player was on screen (last seen $whenText)")
+        }
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            private var showing = 0
+            override fun onActivityStarted(activity: android.app.Activity) { if (showing++ == 0) watch.shown() }
+            override fun onActivityStopped(activity: android.app.Activity) { if (--showing == 0) watch.gone() }
+            override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) {}
+            override fun onActivityResumed(activity: android.app.Activity) {}
+            override fun onActivityPaused(activity: android.app.Activity) {}
+            override fun onActivitySaveInstanceState(activity: android.app.Activity, outState: android.os.Bundle) {}
+            override fun onActivityDestroyed(activity: android.app.Activity) {}
+        })
+        // Turned off or restarted from the menu: screens aren't always stopped first, and that is no sudden restart.
+        androidx.core.content.ContextCompat.registerReceiver(this, object : android.content.BroadcastReceiver() {
+            override fun onReceive(context: android.content.Context, intent: android.content.Intent) {
+                app.dayiplayer.data.EventLog.noteSaved("App", "The device is turning off or restarting in the usual way")
+                watch.gone()
+            }
+        }, android.content.IntentFilter(android.content.Intent.ACTION_SHUTDOWN), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 
     private fun importance(i: Int) = when {

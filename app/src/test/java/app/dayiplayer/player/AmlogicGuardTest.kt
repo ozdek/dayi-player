@@ -30,6 +30,15 @@ class AmlogicGuardTest {
     }
 
     @Test
+    fun aNewDecoderPerChannelIsForAmlogicAndXgimiOnly() {
+        assertTrue(needsNewDecoderPerChannel("c2.mtk.avc.decoder", "XGIMI"))
+        assertTrue(needsNewDecoderPerChannel(null, "Xgimi"))
+        assertTrue(needsNewDecoderPerChannel("c2.amlogic.avc.decoder", "onn"))
+        assertFalse(needsNewDecoderPerChannel("c2.mtk.avc.decoder", "Amazon"))
+        assertFalse(needsNewDecoderPerChannel(null, null))
+    }
+
+    @Test
     fun aPictureDecoderThatFailsIsToldFromASoundDecoderAndFromTheNetwork() {
         assertTrue(videoDecoderFailed(rendererError(MimeTypes.VIDEO_H264, PlaybackException.ERROR_CODE_DECODING_FAILED)))
         assertTrue(videoDecoderFailed(rendererError(MimeTypes.VIDEO_H264, PlaybackException.ERROR_CODE_DECODER_INIT_FAILED)))

@@ -16,7 +16,7 @@ import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
 
 /**
- * Opens a new decoder for every channel on Amlogic boxes, instead of handing the running one the next channel. On the onn
+ * Opens a new decoder for every channel on Amlogic boxes and XGIMI projectors (see [isXgimi]), instead of handing the running one the next channel. On the onn
  * 4K Pro every "decoding failed" (reports #48, #50, #53, #54, #59) came on a change from a 1080p to a 720p channel, where
  * Media3 keeps the decoder, and the box restarted right after a kept decoder was given another 1080p channel (#54, #60).
  * That the kept decoder is the cause is the likely reading, not a proven one: the fault is in the box's driver.
@@ -28,7 +28,7 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener
  * closed and, once there is a screen again, opened anew; from then on it is not asked to move again.
  *
  * The renderer is used on every box, because a decoder of any make can get stuck: see [onDisabled]. The two cases above
- * only touch the decoders they name.
+ * only touch the devices and decoders they name.
  */
 @OptIn(UnstableApi::class)
 private class FreshDecoderRenderer(builder: Builder, private val stuck: () -> Boolean) : MediaCodecVideoRenderer(builder) {
@@ -60,7 +60,7 @@ private class FreshDecoderRenderer(builder: Builder, private val stuck: () -> Bo
     }
 
     override fun canReuseCodec(codecInfo: MediaCodecInfo, oldFormat: Format, newFormat: Format, isAdaptiveFormatChange: Boolean): DecoderReuseEvaluation {
-        if (!isAdaptiveFormatChange && isAmlogicDecoder(codecInfo.name)) {
+        if (!isAdaptiveFormatChange && needsNewDecoderPerChannel(codecInfo.name)) {
             return DecoderReuseEvaluation(
                 codecInfo.name, oldFormat, newFormat,
                 DecoderReuseEvaluation.REUSE_RESULT_NO, DecoderReuseEvaluation.DISCARD_REASON_APP_OVERRIDE,
