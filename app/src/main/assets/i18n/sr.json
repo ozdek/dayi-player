@@ -1912,5 +1912,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Назив приказује само изабрана икона, а остале остају на месту.",
   "With the remote, Back in the channel list now returns to the video.": "На даљинском, Назад у листи канала сада враћа на видео.",
   "Series and film pages now open at once after a playlist refresh.": "Странице серија и филмова сада се отварају одмах након освежавања плејлисте.",
-  "Match details, dates and day names are now in your language.": "Детаљи утакмица, датуми и дани су сада на вашем језику."
+  "Match details, dates and day names are now in your language.": "Детаљи утакмица, датуми и дани су сада на вашем језику.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Речи на дугмадима банера више нису одсечене при дну."
 }

@@ -1,4 +1,7 @@
 {
+  "0.9.86.3": [
+    {"title": "Films and series", "text": "The words in the banner's buttons are no longer cut off at the bottom."}
+  ],
   "0.9.86.2": [
     {"title": "Player buttons", "text": "Hold OK on a button of the player to move, add or hide it."},
     {"title": "Settings", "text": "Settings are now grouped by subject."},

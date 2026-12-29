@@ -1912,5 +1912,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Csak a kijelölt ikon neve látszik, a többi ikon a helyén marad.",
   "With the remote, Back in the channel list now returns to the video.": "A távirányítón a Vissza a csatornalistából mostantól a videóhoz tér vissza.",
   "Series and film pages now open at once after a playlist refresh.": "A sorozatok és filmek oldalai a lejátszási lista frissítése után azonnal megnyílnak.",
-  "Match details, dates and day names are now in your language.": "A meccsek részletei, a dátumok és a napok neve már az Ön nyelvén jelenik meg."
+  "Match details, dates and day names are now in your language.": "A meccsek részletei, a dátumok és a napok neve már az Ön nyelvén jelenik meg.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "A szalaghirdetés gombjain a feliratok alja már nem vágódik le."
 }

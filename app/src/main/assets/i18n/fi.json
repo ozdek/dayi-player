@@ -1911,5 +1911,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Vain valittu kuvake näyttää nimensä, ja muut pysyvät paikoillaan.",
   "With the remote, Back in the channel list now returns to the video.": "Kaukosäätimen Takaisin kanavaluettelossa palaa nyt videoon.",
   "Series and film pages now open at once after a playlist refresh.": "Sarjojen ja elokuvien sivut avautuvat nyt heti soittolistan päivityksen jälkeen.",
-  "Match details, dates and day names are now in your language.": "Ottelun tiedot, päivämäärät ja viikonpäivät näkyvät nyt omalla kielelläsi."
+  "Match details, dates and day names are now in your language.": "Ottelun tiedot, päivämäärät ja viikonpäivät näkyvät nyt omalla kielelläsi.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Bannerin painikkeiden tekstit eivät enää katkea alhaalta."
 }

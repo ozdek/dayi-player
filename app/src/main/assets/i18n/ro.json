@@ -1906,5 +1906,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Doar pictograma selectată își arată numele, iar celelalte rămân pe loc.",
   "With the remote, Back in the channel list now returns to the video.": "Cu telecomanda, Înapoi în lista de canale revine acum la video.",
   "Series and film pages now open at once after a playlist refresh.": "Paginile serialelor și filmelor se deschid acum imediat după actualizarea listei.",
-  "Match details, dates and day names are now in your language.": "Detaliile meciurilor, datele și zilele sunt acum în limba dvs."
+  "Match details, dates and day names are now in your language.": "Detaliile meciurilor, datele și zilele sunt acum în limba dvs.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Cuvintele din butoanele bannerului nu mai sunt tăiate în partea de jos."
 }

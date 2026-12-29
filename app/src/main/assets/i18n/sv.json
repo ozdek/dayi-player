@@ -1908,5 +1908,6 @@
   "Only the icon you are on shows its name, and the other icons stay where they are.": "Bara ikonen du står på visar sitt namn, och de andra ligger kvar.",
   "With the remote, Back in the channel list now returns to the video.": "Med fjärrkontrollen går Tillbaka i kanallistan nu tillbaka till videon.",
   "Series and film pages now open at once after a playlist refresh.": "Sidor för serier och filmer öppnas nu direkt efter en uppdatering av spellistan.",
-  "Match details, dates and day names are now in your language.": "Matchdetaljer, datum och veckodagar visas nu på ditt språk."
+  "Match details, dates and day names are now in your language.": "Matchdetaljer, datum och veckodagar visas nu på ditt språk.",
+  "The words in the banner's buttons are no longer cut off at the bottom.": "Orden i bannerns knappar skärs inte längre av nedtill."
 }
