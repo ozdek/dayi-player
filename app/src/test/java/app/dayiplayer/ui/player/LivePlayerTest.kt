@@ -122,7 +122,8 @@ class LivePlayerTest {
     private fun exists(tag: String) = nodes(tag).isNotEmpty()
     private fun focused(tag: String) = nodes(tag).any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
     private fun waitFor(what: String, check: () -> Boolean) = try {
-        rule.waitUntil(8_000) { check() }
+        // Saves resume on the main thread, which is this one: it is idled on every look, not only after the press.
+        rule.waitUntil(8_000) { rule.waitForIdle(); check() }
     } catch (e: Throwable) {
         shot("failed")
         throw AssertionError("waited for $what", e)
@@ -290,8 +291,11 @@ class LivePlayerTest {
     }
 
     private fun saved() = runBlocking { graph.settings.settings.first() }
-    // Not a tap: on a busy machine the sheet may still be sliding in, and a tap would miss the row.
-    private fun choose(label: String) { rule.onNodeWithTag("choice_$label").performSemanticsAction(SemanticsActions.OnClick); rule.waitForIdle() }
+    /** The menu closes once the choice is saved. */
+    private fun choose(label: String) {
+        rule.onNodeWithTag("choice_$label").performClick()
+        waitFor("$label taken") { !exists("choice_$label") }
+    }
 
     @Test
     fun aHeldCardMovesToMoreAndBackOnATv() {
