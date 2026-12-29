@@ -481,4 +481,21 @@ class LivePlayerTest {
         assertEquals(LiveState(archive = true), liveState(SeekInfo(0, 60 * min, live = false), now - 24 * 60 * min, now))
         assertEquals(LiveState(archive = true), liveState(null, now - 50 * min, now))
     }
+
+    /** Back pressed again and again from live TV: video, guide, groups, then the home page with the focus on its tab. */
+    @Test
+    fun backFromLiveTvEndsOnTheHomePage() {
+        start(FormFactor.TV) { it.copy(startFullscreen = true) }
+        // The banner closes first when it is still up.
+        repeat(2) { if (!exists("guide_screen")) back() }
+        waitFor("guide_screen") { exists("guide_screen") }
+        back() // the groups
+        waitFor("the groups") { exists("group_All channels") }
+        back()
+        waitFor("tab_home") { exists("tab_home") }
+        rule.waitUntil(5_000) { focused("tab_home") }
+        assertTrue(!exists("guide_screen"))
+        back()
+        waitFor("home_exit") { exists("home_exit") }
+    }
 }
