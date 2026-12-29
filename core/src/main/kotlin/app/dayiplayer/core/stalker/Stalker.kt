@@ -62,6 +62,23 @@ data class StalkerPage<T>(val items: List<T>, val total: Int?, val perPage: Int?
 object StalkerUrls {
 
     /** The API addresses to try for a portal address ("http://host:8080/c/", "…/stalker_portal/c", "host"), in order. */
+    /**
+     * A channel's logo as a full address, from what the portal sent and the [endpoint] that answered. Portals give a full
+     * address, a path on their server, or only a file name, which sits in the portal's misc/logos/320 folder (as other
+     * Stalker clients read it; reports 132 and 133: some 750 logos without http:// that never loaded).
+     */
+    fun logo(endpoint: String, raw: String?): String? {
+        val logo = raw?.trim().orEmpty()
+        if (logo.isEmpty() || logo.startsWith("data:")) return null
+        if ("://" in logo) return logo
+        val scheme = endpoint.substringBefore("://", "http")
+        if (logo.startsWith("//")) return "$scheme:$logo"
+        val afterScheme = endpoint.substringAfter("://")
+        if (logo.startsWith("/")) return "$scheme://" + afterScheme.substringBefore('/') + logo
+        val folder = endpoint.substringBefore('?').removeSuffix("/server/load.php").let { if (it.endsWith(".php")) it.substringBeforeLast('/') else it }
+        return "$folder/misc/logos/320/$logo"
+    }
+
     fun endpoints(portal: String): List<String> {
         var u = portal.trim().trimEnd('/')
         if (u.isEmpty()) return emptyList()

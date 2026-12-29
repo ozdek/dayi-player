@@ -20,7 +20,7 @@ import okio.BufferedSource
  */
 class StalkerPortal(private val http: OkHttpClient, private val zone: () -> String = { java.util.TimeZone.getDefault().id }) {
 
-    data class Lineup(val groups: Map<String, String>, val channels: List<StalkerChannel>)
+    data class Lineup(val groups: Map<String, String>, val channels: List<StalkerChannel>, val endpoint: String)
 
     private class Session(val endpoint: String, val token: String)
 
@@ -31,7 +31,8 @@ class StalkerPortal(private val http: OkHttpClient, private val zone: () -> Stri
         val channels = call(portal, mac, userAgent, box, "type=itv&action=get_all_channels") { StalkerJson.channels(it).ifEmpty { null } }
             ?: throw SyncException("The portal sent no channels for this MAC address. Check the MAC your provider registered.")
         val groups = runCatching { call(portal, mac, userAgent, box, "type=itv&action=get_genres") { StalkerJson.genres(it).ifEmpty { null } } }.getOrNull()
-        return Lineup(groups.orEmpty(), channels)
+        // The address that answered: where the portal's own files (logos) are.
+        return Lineup(groups.orEmpty(), channels, session(portal, mac, userAgent, box, fresh = false).endpoint)
     }
 
     /** A playable link for the portal command [cmd]: create_link's, else the command's own (when it isn't a placeholder). */

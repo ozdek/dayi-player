@@ -1,5 +1,6 @@
 package app.dayiplayer.data.sync
 
+import app.dayiplayer.core.stalker.StalkerUrls
 import app.dayiplayer.core.m3u.M3uParser
 import app.dayiplayer.core.match.ChannelCopies
 import app.dayiplayer.core.match.NameEditor
@@ -302,7 +303,6 @@ class PlaylistSyncer(
     private fun syncStalker(p: PlaylistEntity, writer: ChannelWriter): PlaylistSyncResult {
         val portal = requireNotNull(p.url)
         val lineup = stalker.lineup(portal, requireNotNull(p.xtreamUser), p.userAgent, p.xtreamPass)
-        val root = portal.trim().substringBefore("://", "http") + "://" + portal.trim().substringAfter("://").substringBefore('/')
         for (c in lineup.channels) {
             val position = writer.count + 1
             writer.add(
@@ -312,8 +312,8 @@ class PlaylistSyncer(
                     number = c.number ?: position,
                     name = c.name,
                     groupName = c.genreId?.let(lineup.groups::get),
-                    // Some portals give their logos as paths on the portal itself.
-                    logoUrl = c.logo?.let { if (it.startsWith("/")) root + it else it },
+                    // Some portals give their logos as paths on the portal itself, or only a file name.
+                    logoUrl = StalkerUrls.logo(lineup.endpoint, c.logo),
                     streamUrl = app.dayiplayer.data.stalker.StalkerLinks.of(p.id, c.cmd, c.id, c.tempLink),
                     tvgId = c.xmltvId,
                     tvgName = null,

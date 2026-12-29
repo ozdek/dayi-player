@@ -8,6 +8,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### New
 - **Double tap to skip on phones and tablets.** Tap twice on the right side of the picture to go 10 seconds forward, or on the left side to go back. Keep tapping to go further. It works in films, series, recordings and the archive, and on live channels that can be rewound.
 
+### Fixed
+- Stalker portals: channel logos that the portal gives as a file name only now show. Refresh the playlist once.
+
 ## 0.9.86.3 — 2026-12-29
 
 Everything since 0.9.86.2.
