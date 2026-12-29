@@ -229,7 +229,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
             else BarItem(itemWidth, icon, label, current == tab, tag, item(tag)) { onOpen(tag); onClick() }
         Row(
             (if (top) Modifier.background(Tokens.Surface, Tokens.PillShape).border(1.dp, Tokens.Raised, Tokens.PillShape) else Modifier)
-                .horizontalScroll(scroll).padding(horizontal = inset, vertical = 6.dp),
+                .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 4.dp else 6.dp),
         ) {
             update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update")) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
             tabs.forEach { tab ->
@@ -283,14 +283,16 @@ private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
 }
 
 /**
- * One entry of the header's bar: its icon, and under it a line that is empty unless [named]. Icon and name share one
- * focus box, so the two sit in the middle of the bar. A name wider than [width] widens its own entry and moves the
+ * One entry of the header's bar: its icon in the middle of the bar, and under it a line that is empty unless [named],
+ * with as much room above the icon. Icon and name share one focus box. A name wider than [width] widens its own entry and moves the
  * others aside, so the box never covers a neighbour.
  */
 @Composable
 private fun TopItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, named: Boolean, tag: String, modifier: Modifier, onClick: () -> Unit) {
     FocusSurface(onClick = onClick, modifier = modifier.widthIn(min = width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
-        Column(Modifier.widthIn(min = width).padding(start = 10.dp, end = 10.dp, top = 13.dp, bottom = 11.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(min = width).padding(horizontal = 8.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            // As tall as the name's line, so the icon is in the very middle of the bar.
+            Text(" ", maxLines = 1, style = barStyle(selected))
             Icon(icon, contentDescription = label.takeUnless { named }, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
             Box(contentAlignment = Alignment.Center) {
                 Text(" ", maxLines = 1, style = barStyle(selected))
