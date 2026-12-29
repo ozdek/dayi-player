@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+- Stalker portals: channel logos that the portal gives as a file name only now show. Refresh the playlist once.
+
 ## 0.9.86.3 — 2026-12-29
 
 Everything since 0.9.86.2.

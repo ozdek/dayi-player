@@ -129,4 +129,18 @@ class StalkerTest {
         assertEquals("http://h/x.ts", StalkerJson.link(okio.Buffer().writeUtf8("""{"js":"ffmpeg http://h/x.ts"}""")))
         assertEquals("http://h/y.ts", StalkerJson.link(okio.Buffer().writeUtf8("""{"js":{"cmd":"auto http://h/y.ts"}}""")))
     }
+
+    @Test
+    fun logosBecomeFullAddresses() {
+        val load = "http://provider.example:8080/stalker_portal/server/load.php"
+        assertEquals("http://provider.example:8080/stalker_portal/misc/logos/320/123.png", StalkerUrls.logo(load, "123.png"))
+        assertEquals("http://provider.example/misc/logos/320/a.jpg", StalkerUrls.logo("http://provider.example/portal.php", "a.jpg"))
+        assertEquals("http://provider.example/misc/logos/320/a.jpg", StalkerUrls.logo("http://provider.example/server/load.php", "a.jpg"))
+        assertEquals("http://provider.example:8080/logos/a.png", StalkerUrls.logo(load, "/logos/a.png"))
+        assertEquals("https://cdn.example/a.png", StalkerUrls.logo(load, "https://cdn.example/a.png"))
+        assertEquals("http://cdn.example/a.png", StalkerUrls.logo(load, "//cdn.example/a.png"))
+        assertNull(StalkerUrls.logo(load, "data:image/png;base64,AAAA"))
+        assertNull(StalkerUrls.logo(load, " "))
+        assertNull(StalkerUrls.logo(load, null))
+    }
 }
