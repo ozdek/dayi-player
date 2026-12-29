@@ -167,7 +167,7 @@ class PhoneRelease089Test {
         val first = addM3u("/flussonic.m3u", "Live")
         addM3u("/list.m3u", "Other list")
         launch(first)
-        rule.onNodeWithTag("tab_search").performClick()
+        rule.tapPhoneTopButton("tab_search")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("search_field") }
         rule.onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("search_field")) or (hasSetTextAction() and hasTestTag("search_field"))).performTextInput("aurora")
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("search_channel_0") && rule.onAllNodesWithTagExists("search_channel_playlist") }

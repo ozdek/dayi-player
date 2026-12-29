@@ -1941,5 +1941,7 @@
   "Back button": "பின் பொத்தான்",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "நேரலை டிவியிலிருந்து பின் அழுத்தினால் முகப்புப் பக்கம் திறக்கும். தொலைபேசிகளில் முகப்புப் பக்கத்தில் பின் அழுத்தினால் செயலி மூடப்படும்.",
   "XGIMI projectors": "XGIMI புரொஜெக்டர்கள்",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "சேனல் மாற்றும்போது மறுதொடக்கம் ஆவதைத் தடுக்க ஒரு சோதிக்கப்படாத முயற்சி. திடீர் மறுதொடக்கம் இனி பதிவில் குறிக்கப்படும்."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "சேனல் மாற்றும்போது மறுதொடக்கம் ஆவதைத் தடுக்க ஒரு சோதிக்கப்படாத முயற்சி. திடீர் மறுதொடக்கம் இனி பதிவில் குறிக்கப்படும்.",
+"Account": "கணக்கு",
+"Assistant": "உதவியாளர்"
 }

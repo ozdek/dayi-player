@@ -1936,5 +1936,7 @@
   "Back button": "Tilbage-knappen",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Tilbage fra live-tv åbner startsiden. På telefoner lukker Tilbage på startsiden appen.",
   "XGIMI projectors": "XGIMI-projektorer",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Et uafprøvet forsøg mod genstarter ved kanalskift. Loggen noterer nu en pludselig genstart."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Et uafprøvet forsøg mod genstarter ved kanalskift. Loggen noterer nu en pludselig genstart.",
+"Account": "Konto",
+"Assistant": "Assistent"
 }

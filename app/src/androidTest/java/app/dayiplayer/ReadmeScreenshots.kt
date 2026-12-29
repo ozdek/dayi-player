@@ -294,7 +294,7 @@ class ReadmeScreenshots {
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("schedule_game_9001") }
         Thread.sleep(2_000)
         shot("phone-sports")
-        rule.onNodeWithTag("tab_settings").activate()
+        rule.tapPhoneTopButton("tab_settings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
         shot("phone-settings")
 

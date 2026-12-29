@@ -107,9 +107,9 @@ internal fun HomeHeader(
 }
 
 @Composable
-internal fun RoundButton(icon: ImageVector, name: String, modifier: Modifier, onClick: () -> Unit, lit: Boolean = false, size: androidx.compose.ui.unit.Dp = 44.dp) {
+private fun RoundButton(icon: ImageVector, name: String, modifier: Modifier, onClick: () -> Unit, lit: Boolean = false) {
     FocusSurface(onClick = onClick, modifier = modifier, shape = CircleShape, scale = 1.08f) {
-        Box(Modifier.size(size), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = name, tint = if (lit) Tokens.Cyan else Tokens.Text, modifier = Modifier.size(22.dp))
         }
     }

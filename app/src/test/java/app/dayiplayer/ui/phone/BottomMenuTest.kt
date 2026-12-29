@@ -63,6 +63,7 @@ class BottomMenuTest {
         PhoneHomeView.current = PhoneView.CHANNELS
         app.dayiplayer.ui.library.LibraryTab.pick(false)
         UpdatePrompt.release = null
+        app.dayiplayer.ui.settings.SettingsPlace.close()
         I18n.use(RuntimeEnvironment.getApplication(), "en")
     }
 
@@ -92,8 +93,13 @@ class BottomMenuTest {
     private val topButtons = listOf("tab_search", "tab_settings", "tab_assistant")
 
     private fun tab(tag: String) {
+        // A phone has Search, Settings and the assistant at the top of the home page only (without one, of the Live screen).
+        if (forcedFormFactor == FormFactor.PHONE && tag in topButtons) {
+            rule.waitUntil(15_000) { exists("phone_bottom_bar") }
+            if (!exists(tag)) tab(if (exists("tab_home")) "tab_home" else "tab_live")
+        }
         rule.waitUntil(15_000) { exists(tag) }
-        // A phone has Search, Settings and the assistant as buttons at the top, which nothing scrolls to.
+        // Nothing scrolls to them.
         val button = forcedFormFactor == FormFactor.PHONE && tag in topButtons
         rule.onNodeWithTag(tag).apply { if (!button) performScrollTo() }.performClick()
         rule.waitForIdle()
@@ -145,7 +151,8 @@ class BottomMenuTest {
         rule.waitForIdle()
         shot("menu-phone-settings-page")
         assertTrue(exists("phone_bottom_bar"))
-        tab("tab_settings") // the lit tab goes back to the categories
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() } // back to the categories
+        rule.waitForIdle()
         rule.onNodeWithTag("section_theme").assertExists()
         tab("tab_library")
         rule.waitUntil(10_000) { rule.onAllNodesWithText("Film 1").fetchSemanticsNodes().isNotEmpty() }
@@ -279,49 +286,80 @@ class BottomMenuTest {
     @Test
     fun everySectionOfTheOrderHasATab() {
         show(FormFactor.PHONE) { it.copy(aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
-        val tabs = listOf("tab_live", "tab_home", "tab_guide", "tab_search", "tab_sports", "tab_radar", "tab_radio", "tab_library", "tab_series", "tab_recordings", "tab_assistant", "tab_settings")
+        val tabs = listOf("tab_live", "tab_home", "tab_guide", "tab_sports", "tab_radar", "tab_radio", "tab_library", "tab_series", "tab_recordings")
         rule.waitUntil(15_000) { tabs.all(::exists) }
         for (rail in app.dayiplayer.ui.guide.railOrder(emptyList())) {
             val tab = if (rail == "rail_tv") "tab_live" else rail.replace("rail_", "tab_")
-            assertTrue("no tab for $rail", exists(tab))
+            // Search, Settings and the assistant are at the top of the home page.
+            if (tab !in topButtons) assertTrue("no tab for $rail", exists(tab))
         }
+        tab("tab_home")
+        rule.waitUntil(15_000) { topButtons.all(::exists) }
         tab("tab_assistant")
     }
 
     @Test
-    fun aPhoneHasTheAccountButtonOnEveryPage() {
-        show(FormFactor.PHONE) { it.copy(startFullscreen = false) }
-        for (name in listOf("live", "guide", "library", "series", "search", "settings", "home", "sports")) {
-            tab("tab_$name")
-            rule.waitUntil(15_000) { exists("home_account") }
-            // Only one: the home page has it in its own header.
-            assertTrue(rule.onAllNodesWithTag("home_account").fetchSemanticsNodes().size == 1)
-            assertTrue(exists("phone_top_row") == (name != "home"))
-            shot("account-$name")
-        }
-        rule.onNodeWithTag("home_account").performClick()
-        rule.waitUntil(10_000) { exists("home_account_dialog") }
-    }
-
-    @Test
-    fun aPhonesSearchSettingsAndAssistantAreAtTheTopNotInTheBar() {
+    fun onlyAPhonesHomePageHasTheTopButtons() {
         show(FormFactor.PHONE) { it.copy(startFullscreen = false, aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
-        rule.waitUntil(15_000) { topButtons.all(::exists) && exists("home_account") }
+        rule.waitUntil(15_000) { exists("phone_live_title") }
+        assertTrue(!exists("phone_top_bar"))
+        shot("top-live")
+        for (name in listOf("guide", "library", "series", "sports")) {
+            tab("tab_$name")
+            assertTrue(name, !exists("phone_top_bar") && !exists("home_account"))
+            shot("top-$name")
+        }
+        tab("tab_home")
+        rule.waitUntil(15_000) { (topButtons + "home_account").all(::exists) }
         val bar = rule.onNodeWithTag("phone_bottom_bar").fetchSemanticsNode().boundsInRoot
         for (name in topButtons) assertTrue(name, rule.onNodeWithTag(name).fetchSemanticsNode().boundsInRoot.bottom < bar.top)
         // The bar floats: clear of the screen's edges.
         assertTrue(bar.left > 0f)
+        shot("top-home")
+        tab("tab_settings")
+        assertTrue(!exists("phone_top_bar"))
+        shot("top-settings")
+        tab("tab_search")
+        assertTrue(!exists("phone_top_bar") && !exists("phone_live_title"))
+        tab("tab_home")
+        rule.onNodeWithTag("home_account").performClick()
+        rule.waitUntil(10_000) { exists("home_account_dialog") }
     }
 
-    /** On a narrow phone the row's buttons are smaller and all still fit. */
+    /** With the home page turned off the Live screen keeps a way to Settings, Search and the accounts. */
+    @Test
+    fun withoutAHomePageTheTopButtonsAreBesideTheLiveTitle() {
+        show(FormFactor.PHONE) { it.copy(startFullscreen = false, showHome = false, aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
+        rule.waitUntil(15_000) { exists("phone_live_title") && (topButtons + "home_account").all(::exists) }
+        shot("top-live-no-home")
+        rule.onNodeWithTag("home_account").performClick()
+        rule.waitUntil(10_000) { exists("home_account_dialog") }
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitUntil(10_000) { !exists("home_account_dialog") }
+        tab("tab_settings")
+        rule.waitUntil(10_000) { exists("section_menus") }
+    }
+
+    /** On a narrow phone the row's entries are smaller and all still fit. */
     @Test
     @Config(qualifiers = "w360dp-h640dp-port-xhdpi")
     fun aNarrowPhonesTopRowFits() {
         show(FormFactor.PHONE) { it.copy(startFullscreen = false, aiService = app.dayiplayer.data.ai.AiService.GEMINI) }
-        rule.waitUntil(15_000) { topButtons.all(::exists) && exists("home_account") }
-        val width = rule.onNodeWithTag("phone_top_row").fetchSemanticsNode().boundsInRoot.right
+        tab("tab_home")
+        rule.waitUntil(15_000) { (topButtons + "home_account").all(::exists) }
+        val width = rule.onNodeWithTag("home_header").fetchSemanticsNode().boundsInRoot.right
         for (name in topButtons + "home_account") assertTrue(name, rule.onNodeWithTag(name).fetchSemanticsNode().boundsInRoot.right <= width)
-        shot("account-narrow")
+        shot("top-narrow")
+    }
+
+    /** A tablet held upright has the phone's Live screen under its own top bar: no title there. */
+    @Test
+    @Config(qualifiers = "w600dp-h960dp-port-xhdpi")
+    fun anUprightTabletHasNoLiveTitle() {
+        show(FormFactor.TABLET) { it.copy(startFullscreen = false) }
+        rule.waitUntil(15_000) { exists("phone_home") }
+        assertTrue(!exists("phone_live_title") && !exists("phone_top_bar"))
+        shot("top-tablet-upright")
     }
 
     @Test

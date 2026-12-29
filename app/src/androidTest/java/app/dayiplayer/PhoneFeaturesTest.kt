@@ -146,7 +146,7 @@ class PhoneFeaturesTest {
     @Test
     fun turningSidewaysKeepsTheOpenSettingsSection() {
         start(xtream = false)
-        rule.onNodeWithTag("tab_settings").performClick()
+        rule.tapPhoneTopButton("tab_settings")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("settings_screen") }
         rule.openSettingsPage("section_remote")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_follow_tilt") }
@@ -293,7 +293,7 @@ class PhoneFeaturesTest {
     fun searchKeepsTheVideoAndPlaysAResultThere() {
         start(xtream = false)
         playFirstChannel()
-        rule.onNodeWithTag("tab_search").performClick()
+        rule.tapPhoneTopButton("tab_search")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("search_video") }
         rule.onNodeWithTag("search_field_input").performTextInput("beacon")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("search_channel_0") }
@@ -307,7 +307,7 @@ class PhoneFeaturesTest {
     fun theEmptySearchListsTheGameOnNow() {
         start(xtream = false)
         playFirstChannel()
-        rule.onNodeWithTag("tab_search").performClick()
+        rule.tapPhoneTopButton("tab_search")
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_now_0") && rule.textExists("Beacon Sports Show") }
         rule.onNodeWithTag("sports_now_0").performClick()
         rule.waitUntil(15_000) { graph.player.current.value?.name == "Beacon Sports" }
@@ -318,7 +318,7 @@ class PhoneFeaturesTest {
     fun withScoresTheEmptySearchListsTheLiveGame() {
         start(xtream = false) { it.copy(sportsScores = true, sportsLeagues = setOf("soccer/eng.1")) }
         playFirstChannel()
-        rule.onNodeWithTag("tab_search").performClick()
+        rule.tapPhoneTopButton("tab_search")
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("sports_game_9001") && rule.textExists("SHOWING IT") }
         rule.onNodeWithTag("sports_game_9001").performScrollTo().performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("sports_channels") }

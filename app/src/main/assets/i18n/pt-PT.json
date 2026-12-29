@@ -1947,5 +1947,7 @@
   "Back button": "Botão Voltar",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Voltar da TV em direto abre a página inicial. Nos telemóveis, Voltar na página inicial fecha a aplicação.",
   "XGIMI projectors": "Projetores XGIMI",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Uma tentativa não testada contra reinícios ao mudar de canal. O registo passa a anotar um reinício súbito."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Uma tentativa não testada contra reinícios ao mudar de canal. O registo passa a anotar um reinício súbito.",
+"Account": "Conta",
+"Assistant": "Assistente"
 }

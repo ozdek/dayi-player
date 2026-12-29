@@ -1942,5 +1942,7 @@
   "Back button": "Дугме Назад",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Назад из ТВ-а уживо отвара почетну страницу. На телефонима Назад на почетној страници затвара апликацију.",
   "XGIMI projectors": "XGIMI пројектори",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Неиспробан покушај против поновног покретања при мењању канала. Дневник сада бележи изненадно поновно покретање."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Неиспробан покушај против поновног покретања при мењању канала. Дневник сада бележи изненадно поновно покретање.",
+"Account": "Налог",
+"Assistant": "Помоћник"
 }

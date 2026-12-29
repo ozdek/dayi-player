@@ -1943,5 +1943,7 @@
   "Back button": "Tasto Indietro",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Indietro dalla TV in diretta apre la pagina iniziale. Sui telefoni, Indietro nella pagina iniziale chiude l'app.",
   "XGIMI projectors": "Proiettori XGIMI",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Un tentativo non provato contro i riavvii al cambio di canale. Il registro ora annota un riavvio improvviso."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Un tentativo non provato contro i riavvii al cambio di canale. Il registro ora annota un riavvio improvviso.",
+"Account": "Account",
+"Assistant": "Assistente"
 }

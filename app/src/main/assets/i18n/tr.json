@@ -2029,5 +2029,7 @@
   "Back button": "Geri tuşu",
   "Back from live TV opens the home page. On phones, Back on the home page leaves the app.": "Canlı yayından Geri ana sayfayı açar. Telefonlarda ana sayfada Geri uygulamadan çıkar.",
   "XGIMI projectors": "XGIMI projektörler",
-  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Kanal değiştirirken yeniden başlamaya karşı denenmemiş bir önlem. Ani yeniden başlama artık kayda yazılıyor."
+  "An untested try against restarts when changing channels. The log now notes a sudden restart.": "Kanal değiştirirken yeniden başlamaya karşı denenmemiş bir önlem. Ani yeniden başlama artık kayda yazılıyor.",
+"Account": "Hesap",
+"Assistant": "Asistan"
 }
