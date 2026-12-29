@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -73,6 +74,8 @@ import app.dayiplayer.data.SportsNow
 import app.dayiplayer.data.SportsSchedule
 import app.dayiplayer.data.SportsScores
 import app.dayiplayer.data.db.ChannelEntity
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.LocalScreenActive
@@ -227,6 +230,9 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     val covered = gameState.detailsFor != null
     val dialog = gameState.choosing != null || gameState.menu != null || covered || choosing != null || teams.open
 
+    // A tablet held upright has the phone's layout, but room for the picture too.
+    val pictureRoom = !phone || LocalFormFactor.current == FormFactor.TABLET
+
     fun refocus() { scope.launch { focusFirst(*listOfNotNull(focused[0], back, home).toTypedArray()) } }
 
     fun fullscreen() {
@@ -331,7 +337,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
         } else {
             WholePage(
                 view, tab, { tab = it; focused[0] = null }, offset, { offset = it; focused[0] = null }, home, { moved[0] },
-                showPicture = current != null && !phone && !covered, onBounds = { videoRect.value = it },
+                showPicture = current != null && pictureRoom && !covered, onBounds = { videoRect.value = it },
                 onRefresh = { force[0] = true; reload++ },
                 onMode = { videoRect.value = Rect.Zero; SportsMode.on = true; wholePage = false },
                 onLiveOnly = { graph.appScope.launch { graph.settings.update { it.copy(sportsLiveOnly = !it.sportsLiveOnly) } } },
@@ -346,7 +352,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
         }
     }
     // The page of a game keeps up with the loading: its score and channels.
-    GameDialogs(actions, current, ::hidden, picture = !phone || mode) { g ->
+    GameDialogs(actions, current, ::hidden, picture = pictureRoom || mode) { g ->
         schedule?.game(gameKey(g))?.takeIf { it.channels.isNotEmpty() || g.channels.isEmpty() } ?: g
     }
     TeamsDialogs(teams, settings.sportsHideScores != ScoreSpoilers.OFF, ::refocus)
@@ -403,6 +409,10 @@ private fun WholePage(
 
     val refresh: @Composable () -> Unit = { RoundButton(Icons.Rounded.Refresh, t("Refresh"), "schedule_refresh", if (!scores) Modifier.focusRequester(home) else Modifier, onClick = onRefresh) }
     Column(Modifier.fillMaxSize().padding(start = Tokens.SafeMargin - 4.dp, end = Tokens.SafeMargin - 4.dp, top = if (phone) 12.dp else 18.dp).testTag("sports_schedule"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // A tablet: a picture as big as its screen allows, on top when held upright and beside the header sideways. A TV's stays small.
+        val tablet = LocalFormFactor.current == FormFactor.TABLET
+        val picture: @Composable (Modifier) -> Unit = { m -> view.current?.let { PagePicture(it, view.score, m, onBounds, view.fullscreen) } }
+        if (showPicture && phone) picture(Modifier.padding(horizontal = 4.dp).fillMaxWidth().aspectRatio(16f / 9f))
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(Modifier.padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -423,7 +433,8 @@ private fun WholePage(
                 }
                 if (scores && tab == SportsTab.GAMES) DayStrip(view, offset, home, onDay)
             }
-            if (showPicture) view.current?.let { PagePicture(it, view.score, Modifier.padding(end = 4.dp).size(224.dp, 126.dp), onBounds, view.fullscreen) }
+            val width = if (tablet) maxOf(224.dp, (LocalConfiguration.current.screenWidthDp * 0.3f).dp) else 224.dp
+            if (showPicture && !phone) picture(Modifier.padding(end = 4.dp).size(width, width * 9 / 16))
         }
         when {
             !scores || tab == SportsTab.GAMES -> GamesTab(view, offset, firstGame, onLiveOnly, Modifier.weight(1f).fillMaxWidth())

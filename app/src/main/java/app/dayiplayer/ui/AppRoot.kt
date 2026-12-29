@@ -252,7 +252,8 @@ fun AppRoot() {
             // Only the player, the guide, search and sports let the video show through; every other screen is opaque.
             val opaque = nav.current != Screen.Player && nav.current != Screen.Guide && nav.current != Screen.Search && nav.current != Screen.Sports && nav.current != Screen.Radar &&
                 nav.current !is Screen.VodPlayer && !(nav.current == Screen.Settings && playInSettings)
-            // Live TV stops on screens without the video (Settings, Movies & Series…) and plays again on the way back.
+            // Live TV stops on screens without the video (Settings, Movies & Series…) and plays again back on Live TV or the
+            // guide. Search, Sports and Radar only show a channel that is already playing: opening them starts nothing.
             // Films and multi-view play video of their own.
             LaunchedEffect(nav.current) {
                 val screen = nav.current
@@ -263,7 +264,7 @@ fun AppRoot() {
                     // Radio: a station keeps playing under its own screen (the visualiser listens to it), TV stops.
                     screen == Screen.Radio -> graph.player.enterRadio()
                     opaque -> graph.player.pauseForScreen()
-                    else -> graph.player.resumeAfterScreen()
+                    screen == Screen.Player || screen == Screen.Guide -> graph.player.resumeAfterScreen()
                 }
             }
             // Parental control: a locked channel waits for the PIN; locked Settings open only with it.
