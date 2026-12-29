@@ -83,6 +83,7 @@ import app.dayiplayer.ui.guide.GroupEntry
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
+import app.dayiplayer.ui.theme.glassEdge
 import app.dayiplayer.ui.theme.pageBackground
 
 /** In the order the bottom menu has them until the viewer picks another (Settings → Menus and groups). */
@@ -227,8 +228,9 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
                 item(tag).onFocusChanged { if (it.isFocused) focusedTag = tag else if (focusedTag == tag) focusedTag = null },
             ) { onOpen(tag); onClick() }
             else BarItem(itemWidth, icon, label, current == tab, tag, item(tag)) { onOpen(tag); onClick() }
+        // The header's pill is made like the round buttons beside it, so it follows the theme (glass with its edge).
         Row(
-            (if (top) Modifier.background(Tokens.Surface, Tokens.PillShape).border(1.dp, Tokens.Raised, Tokens.PillShape) else Modifier)
+            (if (top) Modifier.background(Tokens.Cell, Tokens.PillShape).glassEdge(Tokens.PillShape) else Modifier)
                 .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 4.dp else 6.dp),
         ) {
             update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update")) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
