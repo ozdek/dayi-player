@@ -51,6 +51,7 @@ fun usesBottomSheets(): Boolean =
  */
 @Composable
 fun BottomSheet(onDismiss: (() -> Unit)?, tag: String, content: @Composable ColumnScope.() -> Unit) {
+    app.dayiplayer.ui.phone.CoversBar()
     if (onDismiss != null) BackHandler(onBack = onDismiss)
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shown = true }

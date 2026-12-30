@@ -82,7 +82,7 @@ internal fun SectionColumn(content: @Composable () -> Unit) {
         app.dayiplayer.ui.components.LocalRowLeft provides LocalOpenPill.current,
     ) { Layout(
         { top?.invoke(); content() },
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 48.dp).drawBehind {
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 48.dp + app.dayiplayer.ui.phone.LocalBarRoom.current).drawBehind {
             val corner = CornerRadius(if (app.dayiplayer.ui.theme.ThemeState.palette.square) 0f else 24.dp.toPx())
             geometry.panels.forEach { (top, bottom) -> drawRoundRect(panel, Offset(0f, top), Size(size.width, bottom - top), corner) }
             val inset = 22.dp.toPx()

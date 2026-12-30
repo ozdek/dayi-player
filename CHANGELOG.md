@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- On phones, the bottom bar now floats over the page like a pane of glass, as the top bar does on the TV, and the page you are on is marked with the same highlighted box.
 - New switch under Settings → Menus and groups: "Show the TV guide" hides the TV guide from the top and bottom bars, and you can still open it from live TV. The old switch that turns the guide screen off altogether is now called "Use the TV guide screen".
 - With two or more playlists, film and series groups now carry the short playlist mark, as channels do. It follows the setting "Playlist abbreviation beside channel names".
 

@@ -1,5 +1,7 @@
 package app.dayiplayer.ui.phone
 
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.focus.onFocusChanged
 import app.dayiplayer.ui.MenuShown
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -202,9 +204,15 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxWidth().then(
             if (top) Modifier.testTag("home_top_menu")
-            // See-through, like the round buttons at the top of the home page.
-            else Modifier.padding(8.dp).clip(Tokens.PillShape).background(Tokens.Cell)
-                .border(1.dp, app.dayiplayer.ui.theme.ThemeState.palette.edge ?: Tokens.Raised, Tokens.PillShape).testTag("phone_bottom_bar"),
+            // A pane of glass floating over the page, like the TV's header pill. No blur (slow phones): the page shows
+            // through faintly, dark enough behind the names to read them.
+            else Modifier.padding(8.dp).clip(Tokens.PillShape).background(Tokens.Surface.copy(alpha = 0.86f)).background(Tokens.Cell)
+                .then(
+                    if (app.dayiplayer.ui.theme.ThemeState.palette.edge != null) Modifier.glassEdge(Tokens.PillShape)
+                    else Modifier.border(1.dp, Tokens.Raised, Tokens.PillShape),
+                )
+                // A tap between the entries doesn't reach the page behind.
+                .pointerInput(Unit) { detectTapGestures { } }.testTag("phone_bottom_bar"),
         ),
         contentAlignment = Alignment.Center,
     ) {
@@ -234,7 +242,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
             (if (top) Modifier.background(Tokens.Cell, Tokens.PillShape).glassEdge(Tokens.PillShape) else Modifier)
                 .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 4.dp else 6.dp),
         ) {
-            update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update")) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
+            update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update"), boxed = false) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
             tabs.forEach { tab ->
                 androidx.compose.runtime.key(tab) {
                     when (tab) {
@@ -276,9 +284,11 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
 
 // Each entry has the same width (equal shares when they fit, 60 dp minimum otherwise); a long label ends in "…".
 @Composable
-private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, tag: String, modifier: Modifier, onClick: () -> Unit) {
+private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, tag: String, modifier: Modifier, boxed: Boolean = selected, onClick: () -> Unit) {
+    // The page on view is marked as on the TV's header: a box in the accent's tint with its edge.
+    val mark = if (boxed) Modifier.background(Tokens.Focused, Tokens.SmallShape).border(Tokens.FocusBorder, Tokens.Cyan, Tokens.SmallShape) else Modifier
     FocusSurface(onClick = onClick, modifier = modifier.width(width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 2.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().then(mark).padding(horizontal = 2.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(icon, contentDescription = null, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
             Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = barStyle(selected))
         }

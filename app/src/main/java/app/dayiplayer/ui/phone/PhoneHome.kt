@@ -268,7 +268,7 @@ fun PhoneHome() {
                     tf("Nothing found for “%s”", q), modifier = Modifier.align(Alignment.TopCenter).padding(24.dp).testTag("phone_channel_search_none"),
                     style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize),
                 )
-                LazyColumn(Modifier.fillMaxSize().testTag("phone_channel_search_results"), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)) {
+                LazyColumn(Modifier.fillMaxSize().testTag("phone_channel_search_results"), contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp + LocalBarRoom.current)) {
                     items(found.size, key = { found[it].id }) { i ->
                         val ch = found[i]
                         ChannelRow(
@@ -320,7 +320,7 @@ fun PhoneHome() {
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize().testTag("phone_channel_list"),
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp + LocalBarRoom.current),
             ) {
                 items(count = channels.itemCount, key = channels.itemKey { it.id }, contentType = { "channel" }) { index ->
                     val ch = channels[index]
@@ -386,7 +386,7 @@ private fun ThisChannel(
                 if (other) app.dayiplayer.ui.components.ActionButton(t("Watch"), { vm.tune(channel) }, tag = "phone_programmes_watch")
             }
         }
-        app.dayiplayer.ui.guide.ChannelProgrammes(channel, programmes, now, selected = null, state = state, guessCatchup = settings.catchupGuess, descriptions = settings.guideDescriptions, modifier = Modifier.weight(1f).fillMaxWidth()) { p ->
+        app.dayiplayer.ui.guide.ChannelProgrammes(channel, programmes, now, selected = null, state = state, guessCatchup = settings.catchupGuess, descriptions = settings.guideDescriptions, modifier = Modifier.weight(1f).fillMaxWidth().padding(bottom = LocalBarRoom.current)) { p ->
             val nowMs = System.currentTimeMillis()
             // What's on now on another channel (or after catch-up) plays at once; everything else, the programme
             // already playing included, shows its card with the description (GitHub #72).

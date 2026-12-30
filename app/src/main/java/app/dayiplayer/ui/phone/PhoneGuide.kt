@@ -211,7 +211,7 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
                     // Now has gone off the screen: the button back to it shows, and the list keeps room under it so no row
                     // stays hidden beneath (it covered the last rows, and showed after the smallest drag).
                     val nowGone = now < viewStart || now >= viewStart + windowMs
-                    LazyColumn(state = listState, modifier = Modifier.fillMaxSize().testTag("phone_guide_rows"), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = if (nowGone) 76.dp else 0.dp)) {
+                    LazyColumn(state = listState, modifier = Modifier.fillMaxSize().testTag("phone_guide_rows"), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = LocalBarRoom.current + if (nowGone) 76.dp else 0.dp)) {
                         items(count = items.itemCount, key = items.itemKey { it.id }, contentType = { "row" }) { i ->
                             val channel = items[i]
                             val rowList = channel?.epgRef?.let { vm.programmes[it] }.orEmpty()
@@ -262,7 +262,7 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
                     if (nowGone) {
                         app.dayiplayer.ui.components.FocusSurface(
                             onClick = { state.backToNow(System.currentTimeMillis(), emptyList()); viewStart = state.viewStartMs },
-                            modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).height(44.dp).testTag("phone_guide_now"),
+                            modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = LocalBarRoom.current).padding(16.dp).height(44.dp).testTag("phone_guide_now"),
                             container = Tokens.Cyan, shape = Tokens.PillShape, scale = 1f,
                         ) {
                             Row(Modifier.align(Alignment.Center).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
