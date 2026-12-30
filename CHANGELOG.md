@@ -7,6 +7,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 - **Phones and tablets get the programme list beside the channel list.** Tap the › (or the logo) beside a channel to see its programmes without switching to it, and tap an aired one to play it from the archive (channels with catch-up). Tap a later one for a reminder, hold one for its description.
 
+### Fixed
+- On the Movies and Series pages, "Watch now" and "More info" now open the title the banner is showing, not the one it showed first. The home page's "Watch now" too.
+- The banner's picture is no longer drawn twice while it loads.
+- Wide banner pictures are no longer cut off at the top.
+
 ## 0.9.86.8 — 2026-12-30
 
 Everything since 0.9.86.7.
