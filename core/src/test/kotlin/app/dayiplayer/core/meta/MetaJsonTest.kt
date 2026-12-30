@@ -229,4 +229,17 @@ class MetaJsonTest {
         assertNull("another year", TmdbJson.best(listOf(hit), "Günah Tohumu", 1976))
         assertNull("one of several", TmdbJson.best(listOf(hit, hit.copy(id = 2)), "Günah Tohumu", 2013))
     }
+
+    /** The home page's TMDB rows: a list of one kind, and a viewer's own list where films don't say their kind. */
+    @Test
+    fun theHomePagesListsAreRead() {
+        val popular = """{"results":[{"id":1,"name":"Dark","original_name":"Dunkel","first_air_date":"2017-12-01"}]}"""
+        val show = TmdbJson.titles(Buffer().writeUtf8(popular), Kind.TV).single()
+        assertEquals(listOf("Dark", "Dunkel"), listOf(show.title, show.originalTitle))
+        assertEquals(Kind.TV to 2017, show.kind to show.year)
+        val list = TmdbJson.list(Buffer().writeUtf8("""{"name":"Mine","total_pages":1,"items":[
+            {"id":2,"title":"Sintel","release_date":"2010-09-27"},{"id":3,"media_type":"tv","name":"Dark"}]}"""))
+        assertEquals("Mine", list.name)
+        assertEquals(listOf(Kind.MOVIE, Kind.TV), list.titles.map { it.kind })
+    }
 }

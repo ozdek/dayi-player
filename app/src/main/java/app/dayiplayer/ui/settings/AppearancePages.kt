@@ -290,6 +290,7 @@ internal fun MenusPage() {
         Heading(t("Sections in the menu"))
         Caption(t("Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here."))
         ToggleRow(t("Show the home page"), settings.showHome, { update { it.copy(showHome = !it.showHome) } }, tag = "setting_show_home", caption = t("Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with."))
+        NavRow(t("Home page sections"), { nav.push(Screen.HomeSections) }, tag = "setting_home_sections", caption = t("Choose what the home page shows and in what order; add lists from TMDB."))
         WeatherCityRow(settings) { update(it) }
         ToggleRow(
             t("Show the TV guide"), settings.menu.guide, { update { it.copy(menu = it.menu.copy(guide = !it.menu.guide)) } }, tag = "setting_show_guide",

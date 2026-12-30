@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 257 rows, 153 of them it can change. */
+/** Every Settings row the assistant knows: 258 rows, 153 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -229,6 +229,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_clock_background", "Clock background", "On-screen info", "Clock", null, Change.Choice(choices(ClockBackground.entries), { it.clockBackground.name }, { s, v -> s.copy(clockBackground = ClockBackground.valueOf(v)) })),
     SettingInfo("setting_clock_corner", "Clock on the video", "On-screen info", "Clock", null, Change.Choice(choices(ClockCorner.entries), { it.clockCorner.name }, { s, v -> s.copy(clockCorner = ClockCorner.valueOf(v)) })),
     SettingInfo("setting_show_home", "Show the home page", "Menus", "Sections in the menu", "Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with.", Change.Switch({ it.showHome }, { s, v -> s.copy(showHome = v) })),
+    SettingInfo("setting_home_sections", "Home page sections", "Menus", "Sections in the menu", "Choose what the home page shows and in what order; add lists from TMDB."),
     SettingInfo("setting_show_guide", "Show the TV guide", "Menus", "Sections in the menu", "When off, the TV guide leaves the top and bottom bars. You can still open it from live TV.", Change.Switch({ it.menu.guide }, { s, v -> s.copy(menu = s.menu.copy(guide = v)) })),
     SettingInfo("setting_show_sports", "Show Sports", "Menus", "Sections in the menu", "Off takes Sports out of the menus and the games out of an empty Search. Turn it back on here.", Change.Switch({ it.showSports }, { s, v -> s.copy(showSports = v) })),
     SettingInfo("setting_show_radar", "Show Radar", "Menus", "Sections in the menu", null, Change.Switch({ it.menu.radar }, { s, v -> s.copy(menu = s.menu.copy(radar = v)) })),

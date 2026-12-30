@@ -205,6 +205,59 @@ class MetaRepository(
         runCatching { TmdbJson.trending(buffer(body)) }.getOrDefault(emptyList())
     }
 
+    /**
+     * The films and series of a home page section that comes from TMDB ([HomeSections.TMDB] or a viewer's list),
+     * best first. A title comes once for each name it goes by (English, original, the app's language), so that
+     * [LibraryRepository.findInLibrary] finds it however the playlist names it.
+     */
+    suspend fun homeTitles(section: String): List<TmdbTitle> = withContext(Dispatchers.IO) {
+        val k = key(Service.TMDB) ?: return@withContext emptyList()
+        val lang = language()
+        val list = section.removePrefix("list:").takeIf { it != section }?.toLongOrNull()
+        val (path, kind) = when (section) {
+            HomeSections.TRENDING -> "trending/all/day" to null
+            HomeSections.NOW_PLAYING -> "movie/now_playing" to Kind.MOVIE
+            HomeSections.POPULAR_FILMS -> "movie/popular" to Kind.MOVIE
+            HomeSections.POPULAR_SERIES -> "tv/popular" to Kind.TV
+            HomeSections.TOP_FILMS -> "movie/top_rated" to Kind.MOVIE
+            HomeSections.TOP_SERIES -> "tv/top_rated" to Kind.TV
+            HomeSections.ON_AIR -> "tv/on_the_air" to Kind.TV
+            else -> "list/${list ?: return@withContext emptyList()}" to null
+        }
+        val region = if (section == HomeSections.NOW_PLAYING) Locale.getDefault().country.takeIf { it.length == 2 }?.let { "&region=$it" }.orEmpty() else ""
+        suspend fun titles(language: String): List<TmdbTitle> {
+            val all = ArrayList<TmdbTitle>()
+            for (page in 1..HOME_PAGES) {
+                val body = cached("tmdb_home", "$path|$language|$region|$page", HOURS_6) {
+                    get("${MetaEndpoints.tmdb}/$path?api_key=${enc(k)}&language=${enc(language)}&page=$page$region")
+                } ?: break
+                val found = runCatching {
+                    when {
+                        list != null -> TmdbJson.list(buffer(body)).titles
+                        kind == null -> TmdbJson.trending(buffer(body))
+                        else -> TmdbJson.titles(buffer(body), kind)
+                    }
+                }.getOrDefault(emptyList())
+                val new = found.filterNot { f -> all.any { it.id == f.id && it.kind == f.kind } }
+                if (new.isEmpty()) break
+                all += new
+            }
+            return all
+        }
+        val english = titles("en-US")
+        val local = if (lang.startsWith("en")) emptyMap() else titles(lang).associateBy { it.kind to it.id }
+        english.flatMap { t ->
+            listOfNotNull(t.title, t.originalTitle, local[t.kind to t.id]?.title).distinct().map { t.copy(title = it) }
+        }
+    }
+
+    /** The name of the TMDB list [id]; null: no key, no such list (or a private one), or no network. */
+    suspend fun listName(id: Long): String? = withContext(Dispatchers.IO) {
+        val k = key(Service.TMDB) ?: return@withContext null
+        val body = get("${MetaEndpoints.tmdb}/list/$id?api_key=${enc(k)}&language=${enc(language())}") ?: return@withContext null
+        runCatching { TmdbJson.list(buffer(body)).name }.getOrNull()?.trim()?.ifEmpty { null }
+    }
+
     /** A TMDB picture's address; [size]: "w185" (faces), "w342" (posters), "w780" (backdrops). */
     fun image(path: String?, size: String): String? = path?.let { "${MetaEndpoints.tmdbImages}/$size$it" }
 
@@ -336,6 +389,8 @@ class MetaRepository(
     private companion object {
         val JSON = "application/json".toMediaType()
         const val HOURS_6 = 6 * 3_600_000L
+        /** TMDB gives 20 a page. A playlist has only some of them, so a home row looks at more than it shows. */
+        const val HOME_PAGES = 2
         /** Timings come in from viewers all the time: an episode nobody had timed may have them in a few days. */
         const val DAYS_3 = 3 * 86_400_000L
         const val DAYS_7 = 7 * 86_400_000L
