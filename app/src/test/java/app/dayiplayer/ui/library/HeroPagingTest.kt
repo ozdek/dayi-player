@@ -48,6 +48,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -67,13 +68,14 @@ class HeroPagingTest {
     val rule = createAndroidComposeRule<ComponentActivity>()
 
     private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
+    private lateinit var nav: Navigator
 
     @After
     fun tearDown() { LibraryTab.pick(false) }
 
     private fun show(device: FormFactor, more: suspend (Long) -> Unit = {}) {
         WorkManagerTestInitHelper.initializeTestWorkManager(RuntimeEnvironment.getApplication(), Configuration.Builder().build())
-        val nav = Navigator(Screen.Library)
+        nav = Navigator(Screen.Library)
         runBlocking(Dispatchers.IO) {
             val pid = graph.db.playlists().insert(PlaylistEntity(name = "Example", type = PlaylistType.XTREAM, xtreamServer = "http://example.invalid", xtreamUser = "u", xtreamPass = "p", lastSyncAt = System.currentTimeMillis()))
             graph.db.vod().upsertMoviesBlocking(List(3) { i -> MovieEntity(pid, i.toLong(), "Film $i", "Action", null, null, "mp4", 100_000L - i, i, 1) })
@@ -101,6 +103,32 @@ class HeroPagingTest {
     private fun press(key: Key) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
 
     private fun heroNames(title: String) = rule.onAllNodes(hasText(title) and hasAnyAncestor(hasTestTag("library_hero"))).fetchSemanticsNodes().isNotEmpty()
+
+    /** The buttons open the title the banner shows now, not the one it showed first. */
+    @Test
+    fun theButtonsFollowTheTitleShown() {
+        show(FormFactor.TV)
+        waitFor { heroNames("Film 0") }
+        rule.onNodeWithTag("hero_info").performSemanticsAction(SemanticsActions.RequestFocus)
+        press(Key.DirectionRight)
+        waitFor { heroNames("Film 1") }
+        rule.onNodeWithTag("hero_info").performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+        assertEquals(1L, (nav.current as Screen.MovieDetails).streamId)
+        nav.back()
+    }
+
+    @Test
+    fun watchNowPlaysTheTitleShown() {
+        show(FormFactor.TV)
+        waitFor { heroNames("Film 0") }
+        rule.onNodeWithTag("hero_info").performSemanticsAction(SemanticsActions.RequestFocus)
+        press(Key.DirectionRight)
+        waitFor { heroNames("Film 1") }
+        rule.onNodeWithTag("hero_play").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { nav.current is Screen.VodPlayer }
+        assertEquals("Film 1", (nav.current as Screen.VodPlayer).item.title)
+    }
 
     /** The banner follows a Continue watching card as it does a poster: a film's, and a series' for its episode. */
     @Test
