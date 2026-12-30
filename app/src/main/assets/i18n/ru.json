@@ -1973,5 +1973,15 @@
   "Center": "По центру",
   "Standard": "Стандартное",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Нажмите кнопку, чтобы переместить её. Верхние находятся на главной странице (без неё — в прямом эфире). «Главная» остаётся внизу.",
-  "Back to the default": "Вернуть по умолчанию"
+  "Back to the default": "Вернуть по умолчанию",
+  "Menu bars": "Панели меню",
+  "Programme list": "Список передач",
+  "Leaving the app": "Выход из приложения",
+  "Menu icons": "Значки меню",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Выберите, какие кнопки будут сверху, а какие на нижней панели: Настройки → Меню и группы.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "На телефонах и планшетах нажмите › рядом с каналом, чтобы увидеть его передачи и смотреть из архива.",
+  "A new window now asks, with Yes and No side by side.": "Теперь спрашивает новое окно, кнопки «Да» и «Нет» стоят рядом.",
+  "The selected icon now shows by its colour alone, with no box.": "Выбранный значок теперь выделяется только цветом, без рамки.",
+  "Watch now and More info now open the title the large picture is showing.": "«Смотреть сейчас» и «Подробнее» теперь открывают то, что показано на большой картинке.",
+  "Left, centre or right.": "Влево, По центру, Вправо."
 }

@@ -1960,5 +1960,15 @@
   "Center": "Midtfor",
   "Standard": "Standard",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Tryk på en knap for at flytte den. De øverste er på startsiden (uden den ved live-tv). Hjem bliver nederst.",
-  "Back to the default": "Tilbage til standard"
+  "Back to the default": "Tilbage til standard",
+  "Menu bars": "Menulinjer",
+  "Programme list": "Programliste",
+  "Leaving the app": "Luk appen",
+  "Menu icons": "Menuikoner",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Vælg under Indstillinger → Menuer og grupper, hvilke knapper der er øverst, og hvilke der er i bundlinjen.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "På telefoner og tablets kan du trykke på › ved en kanal for at se dens programmer og se fra arkivet.",
+  "A new window now asks, with Yes and No side by side.": "Et nyt vindue spørger nu, med Ja og Nej ved siden af hinanden.",
+  "The selected icon now shows by its colour alone, with no box.": "Det valgte ikon vises nu kun med sin farve, uden ramme.",
+  "Watch now and More info now open the title the large picture is showing.": "“Se nu” og “Mere info” åbner nu den titel, det store billede viser.",
+  "Left, centre or right.": "Venstre, Midtfor, Højre."
 }

@@ -1966,5 +1966,15 @@
   "Center": "מרכז",
   "Standard": "רגיל",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "הקישו על לחצן כדי להעביר אותו. העליונים נמצאים בדף הבית (בלעדיו, בשידור החי). דף הבית נשאר למטה.",
-  "Back to the default": "חזרה לברירת המחדל"
+  "Back to the default": "חזרה לברירת המחדל",
+  "Menu bars": "סרגלי תפריט",
+  "Programme list": "רשימת תוכניות",
+  "Leaving the app": "יציאה מהאפליקציה",
+  "Menu icons": "סמלי התפריט",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "בחרו אילו לחצנים יהיו למעלה ואילו בסרגל התחתון, תחת הגדרות ← תפריטים וקבוצות.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "בטלפונים ובטאבלטים, הקישו על › ליד ערוץ כדי לראות את התוכניות שלו ולצפות מהארכיון.",
+  "A new window now asks, with Yes and No side by side.": "כעת שואל חלון חדש, עם כן ולא זה לצד זה.",
+  "The selected icon now shows by its colour alone, with no box.": "הסמל שנבחר מסומן כעת בצבע בלבד, בלי מסגרת.",
+  "Watch now and More info now open the title the large picture is showing.": "״צפייה עכשיו״ ו״מידע נוסף״ פותחים כעת את הכותר שהתמונה הגדולה מציגה.",
+  "Left, centre or right.": "שמאלה, מרכז, ימינה."
 }

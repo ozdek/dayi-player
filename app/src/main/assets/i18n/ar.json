@@ -1973,5 +1973,15 @@
   "Center": "الوسط",
   "Standard": "قياسي",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "المس زرًا لنقله. الأزرار العلوية في الصفحة الرئيسية (وبدونها في البث المباشر). تبقى «الرئيسية» في الأسفل.",
-  "Back to the default": "العودة إلى الافتراضي"
+  "Back to the default": "العودة إلى الافتراضي",
+  "Menu bars": "أشرطة القوائم",
+  "Programme list": "قائمة البرامج",
+  "Leaving the app": "الخروج من التطبيق",
+  "Menu icons": "أيقونات القوائم",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "اختر الأزرار التي تظهر في الأعلى وتلك التي تظهر في الشريط السفلي، من الإعدادات ← القوائم والمجموعات.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "على الهواتف والأجهزة اللوحية، المس › بجانب قناة لعرض برامجها والمشاهدة من الأرشيف.",
+  "A new window now asks, with Yes and No side by side.": "تسألك الآن نافذة جديدة، مع زرّي نعم ولا جنبًا إلى جنب.",
+  "The selected icon now shows by its colour alone, with no box.": "تظهر الأيقونة المحددة الآن بلونها فقط، دون إطار.",
+  "Watch now and More info now open the title the large picture is showing.": "«شاهد الآن» و«مزيد من المعلومات» يفتحان الآن العنوان الذي تعرضه الصورة الكبيرة.",
+  "Left, centre or right.": "يسار, الوسط, يمين."
 }

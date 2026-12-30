@@ -1966,5 +1966,15 @@
   "Center": "ცენტრში",
   "Standard": "სტანდარტული",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "შეეხეთ ღილაკს მის გადასატანად. ზედა ღილაკები მთავარ გვერდზეა (მის გარეშე პირდაპირ ეთერში). „მთავარი“ ქვემოთ რჩება.",
-  "Back to the default": "ნაგულისხმევზე დაბრუნება"
+  "Back to the default": "ნაგულისხმევზე დაბრუნება",
+  "Menu bars": "მენიუს ზოლები",
+  "Programme list": "გადაცემების სია",
+  "Leaving the app": "აპიდან გასვლა",
+  "Menu icons": "მენიუს ხატულები",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "აირჩიეთ, რომელი ღილაკები იყოს ზემოთ და რომელი ქვედა ზოლში: პარამეტრები → მენიუები და ჯგუფები.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "ტელეფონებსა და პლანშეტებზე შეეხეთ › ნიშანს არხის გვერდით, რომ ნახოთ მისი გადაცემები და უყუროთ არქივიდან.",
+  "A new window now asks, with Yes and No side by side.": "ახლა ახალი ფანჯარა გეკითხებათ, „დიახ“ და „არა“ გვერდიგვერდ.",
+  "The selected icon now shows by its colour alone, with no box.": "არჩეული ხატულა ახლა მხოლოდ ფერით გამოირჩევა, ჩარჩოს გარეშე.",
+  "Watch now and More info now open the title the large picture is showing.": "„ახლა ყურება“ და „მეტი ინფორმაცია“ ახლა ხსნის იმ სათაურს, რომელსაც დიდი სურათი აჩვენებს.",
+  "Left, centre or right.": "მარცხნივ, ცენტრში, მარჯვნივ."
 }

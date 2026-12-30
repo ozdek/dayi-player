@@ -1965,5 +1965,15 @@
   "Center": "मध्यभागी",
   "Standard": "प्रमाणित",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "हलवण्यासाठी बटणावर टॅप करा. वरची बटणे होम पेजवर असतात (होम नसल्यास लाइव्ह टीव्हीवर). होम खालीच राहते.",
-  "Back to the default": "मूळ सेटिंगवर परत जा"
+  "Back to the default": "मूळ सेटिंगवर परत जा",
+  "Menu bars": "मेनू बार",
+  "Programme list": "कार्यक्रम यादी",
+  "Leaving the app": "अ‍ॅपमधून बाहेर पडणे",
+  "Menu icons": "मेनू चिन्हे",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "कोणती बटणे वर असावीत आणि कोणती खालच्या बारमध्ये, ते सेटिंग्ज → मेनू आणि गट येथे निवडा.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "फोन आणि टॅबलेटवर चॅनेलशेजारील › दाबून त्याचे कार्यक्रम पाहा आणि संग्रहातून पाहा.",
+  "A new window now asks, with Yes and No side by side.": "आता नवीन विंडो विचारते, होय आणि नाही शेजारी असतात.",
+  "The selected icon now shows by its colour alone, with no box.": "निवडलेले चिन्ह आता चौकटीशिवाय फक्त रंगाने दिसते.",
+  "Watch now and More info now open the title the large picture is showing.": "आता पाहा आणि अधिक माहिती आता मोठ्या चित्रात दिसणारे शीर्षक उघडतात.",
+  "Left, centre or right.": "डावे, मध्यभागी, उजवे."
 }

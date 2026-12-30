@@ -1964,5 +1964,15 @@
   "Center": "Centrā",
   "Standard": "Standarta",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Pieskarieties pogai, lai to pārvietotu. Augšējās ir sākumlapā (bez tās – tiešraides TV). Sākums paliek apakšā.",
-  "Back to the default": "Atjaunot noklusējumu"
+  "Back to the default": "Atjaunot noklusējumu",
+  "Menu bars": "Izvēlņu joslas",
+  "Programme list": "Raidījumu saraksts",
+  "Leaving the app": "Iziešana no lietotnes",
+  "Menu icons": "Izvēlnes ikonas",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Sadaļā Iestatījumi → Izvēlnes un grupas izvēlieties, kuras pogas ir augšā un kuras apakšējā joslā.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Tālruņos un planšetēs pieskarieties › blakus kanālam, lai redzētu tā raidījumus un skatītos no arhīva.",
+  "A new window now asks, with Yes and No side by side.": "Tagad jautā jauns logs, ar „Jā“ un „Nē“ blakus.",
+  "The selected icon now shows by its colour alone, with no box.": "Izvēlētā ikona tagad atšķiras tikai ar krāsu, bez rāmja.",
+  "Watch now and More info now open the title the large picture is showing.": "„Skatīties tūlīt“ un „Vairāk informācijas“ tagad atver nosaukumu, ko rāda lielais attēls.",
+  "Left, centre or right.": "Pa kreisi, Centrā, Pa labi."
 }

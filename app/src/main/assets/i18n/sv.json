@@ -1962,5 +1962,15 @@
   "Center": "Mitten",
   "Standard": "Standard",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Tryck på en knapp för att flytta den. De övre finns på startsidan (utan den vid direktsänd tv). Hem ligger kvar längst ned.",
-  "Back to the default": "Återställ till standard"
+  "Back to the default": "Återställ till standard",
+  "Menu bars": "Menyfält",
+  "Programme list": "Programlista",
+  "Leaving the app": "Avsluta appen",
+  "Menu icons": "Menyikoner",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Välj under Inställningar → Menyer och grupper vilka knappar som ligger högst upp och vilka som ligger i nedre fältet.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "På telefoner och surfplattor kan du trycka på › vid en kanal för att se programmen och titta från arkivet.",
+  "A new window now asks, with Yes and No side by side.": "Ett nytt fönster frågar nu, med Ja och Nej bredvid varandra.",
+  "The selected icon now shows by its colour alone, with no box.": "Den valda ikonen visas nu bara med färgen, utan ram.",
+  "Watch now and More info now open the title the large picture is showing.": "”Titta nu” och ”Mer info” öppnar nu titeln som den stora bilden visar.",
+  "Left, centre or right.": "Vänster, Mitten, Höger."
 }

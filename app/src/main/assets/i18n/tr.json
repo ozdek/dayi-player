@@ -2053,5 +2053,15 @@
   "Center": "Ortala",
   "Standard": "Standart",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Taşımak için düğmeye dokunun. Üsttekiler ana sayfada durur (ana sayfa kapalıysa canlı TV'de). Ana sayfa altta kalır.",
-  "Back to the default": "Varsayılana dön"
+  "Back to the default": "Varsayılana dön",
+  "Menu bars": "Menü çubukları",
+  "Programme list": "Program listesi",
+  "Leaving the app": "Uygulamadan çıkış",
+  "Menu icons": "Menü simgeleri",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Hangi düğmelerin üstte, hangilerinin alt satırda duracağını Ayarlar → Menüler ve gruplar bölümünden seçebilirsiniz.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Telefon ve tablette kanalın yanındaki › işaretine dokunup programlarını görebilir, arşivden izleyebilirsiniz.",
+  "A new window now asks, with Yes and No side by side.": "Artık yeni bir pencere soruyor, Evet ve Hayır yan yana.",
+  "The selected icon now shows by its colour alone, with no box.": "Seçili simge artık çerçevesiz, yalnızca rengiyle belli oluyor.",
+  "Watch now and More info now open the title the large picture is showing.": "\"Şimdi izle\" ve \"Daha fazla bilgi\" artık büyük resimde görünen yapımı açıyor.",
+  "Left, centre or right.": "Sol, Ortala, Sağ."
 }

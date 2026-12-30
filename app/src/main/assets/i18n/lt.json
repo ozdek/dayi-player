@@ -1965,5 +1965,15 @@
   "Center": "Centre",
   "Standard": "Įprastas",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Palieskite mygtuką, kad jį perkeltumėte. Viršutiniai yra pradžios puslapyje (be jo – tiesioginėje TV). Pradžia lieka apačioje.",
-  "Back to the default": "Grąžinti numatytuosius"
+  "Back to the default": "Grąžinti numatytuosius",
+  "Menu bars": "Meniu juostos",
+  "Programme list": "Laidų sąrašas",
+  "Leaving the app": "Išėjimas iš programėlės",
+  "Menu icons": "Meniu piktogramos",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Nustatymai → Meniu ir grupės pasirinkite, kurie mygtukai bus viršuje, o kurie apatinėje juostoje.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Telefonuose ir planšetėse palieskite › šalia kanalo, kad matytumėte jo laidas ir žiūrėtumėte iš archyvo.",
+  "A new window now asks, with Yes and No side by side.": "Dabar klausia naujas langas, „Taip“ ir „Ne“ yra greta.",
+  "The selected icon now shows by its colour alone, with no box.": "Pasirinkta piktograma dabar išsiskiria tik spalva, be rėmelio.",
+  "Watch now and More info now open the title the large picture is showing.": "„Žiūrėti dabar“ ir „Daugiau informacijos“ dabar atveria pavadinimą, kurį rodo didysis paveikslas.",
+  "Left, centre or right.": "Kairėn, Centre, Dešinėn."
 }

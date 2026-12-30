@@ -1970,5 +1970,15 @@
   "Center": "居中",
   "Standard": "标准",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "点按按钮即可移动。顶部按钮位于主页（主页关闭时位于直播电视）。主页保留在底部。",
-  "Back to the default": "恢复默认"
+  "Back to the default": "恢复默认",
+  "Menu bars": "菜单栏",
+  "Programme list": "节目列表",
+  "Leaving the app": "退出应用",
+  "Menu icons": "菜单图标",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "在“设置 → 菜单和分组”中选择哪些按钮放在顶部、哪些放在底部栏。",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "在手机和平板上，点按频道旁的 › 即可查看节目单并从回看中观看。",
+  "A new window now asks, with Yes and No side by side.": "现在会弹出新窗口询问，“是”和“否”并排显示。",
+  "The selected icon now shows by its colour alone, with no box.": "选中的图标现在仅以颜色区分，不再带边框。",
+  "Watch now and More info now open the title the large picture is showing.": "“立即观看”和“更多信息”现在打开大图正在展示的影片或剧集。",
+  "Left, centre or right.": "左, 居中, 右。"
 }

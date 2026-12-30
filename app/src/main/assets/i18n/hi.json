@@ -1966,5 +1966,15 @@
   "Center": "बीच में",
   "Standard": "मानक",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "किसी बटन को हटाकर दूसरी जगह रखने के लिए उस पर टैप करें। ऊपर वाले होम पेज पर रहते हैं (होम न हो तो लाइव टीवी पर)। होम नीचे ही रहता है।",
-  "Back to the default": "डिफ़ॉल्ट पर लौटें"
+  "Back to the default": "डिफ़ॉल्ट पर लौटें",
+  "Menu bars": "मेन्यू बार",
+  "Programme list": "कार्यक्रम सूची",
+  "Leaving the app": "ऐप से बाहर निकलना",
+  "Menu icons": "मेन्यू आइकन",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "कौन से बटन ऊपर रहें और कौन से नीचे के बार में, यह सेटिंग्स → मेन्यू और समूह में चुनें।",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "फ़ोन और टैबलेट पर किसी चैनल के पास › दबाकर उसके कार्यक्रम देखें और आर्काइव से देखें।",
+  "A new window now asks, with Yes and No side by side.": "अब एक नई विंडो पूछती है, हाँ और नहीं साथ-साथ होते हैं।",
+  "The selected icon now shows by its colour alone, with no box.": "चुना हुआ आइकन अब बिना बॉक्स के सिर्फ़ अपने रंग से दिखता है।",
+  "Watch now and More info now open the title the large picture is showing.": "अभी देखें और ज़्यादा जानकारी अब वही शीर्षक खोलते हैं जो बड़ी तस्वीर में दिख रहा है।",
+  "Left, centre or right.": "बायाँ, बीच में, दायाँ."
 }

@@ -1965,5 +1965,15 @@
   "Center": "ਵਿਚਕਾਰ",
   "Standard": "ਮਿਆਰੀ",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "ਹਿਲਾਉਣ ਲਈ ਬਟਨ ’ਤੇ ਟੈਪ ਕਰੋ। ਉੱਪਰਲੇ ਹੋਮ ਪੇਜ ’ਤੇ ਹਨ (ਹੋਮ ਨਾ ਹੋਵੇ ਤਾਂ ਲਾਈਵ ਟੀਵੀ ’ਤੇ)। ਹੋਮ ਹੇਠਾਂ ਹੀ ਰਹਿੰਦਾ ਹੈ।",
-  "Back to the default": "ਡਿਫਾਲਟ ’ਤੇ ਵਾਪਸ ਜਾਓ"
+  "Back to the default": "ਡਿਫਾਲਟ ’ਤੇ ਵਾਪਸ ਜਾਓ",
+  "Menu bars": "ਮੀਨੂ ਬਾਰ",
+  "Programme list": "ਪ੍ਰੋਗਰਾਮ ਸੂਚੀ",
+  "Leaving the app": "ਐਪ ਤੋਂ ਬਾਹਰ ਜਾਣਾ",
+  "Menu icons": "ਮੀਨੂ ਆਈਕਨ",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "ਕਿਹੜੇ ਬਟਨ ਉੱਪਰ ਹੋਣ ਅਤੇ ਕਿਹੜੇ ਹੇਠਲੀ ਬਾਰ ਵਿੱਚ, ਇਹ ਸੈਟਿੰਗਾਂ → ਮੀਨੂ ਅਤੇ ਗਰੁੱਪ ਵਿੱਚ ਚੁਣੋ।",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "ਫ਼ੋਨ ਅਤੇ ਟੈਬਲੇਟ 'ਤੇ ਚੈਨਲ ਦੇ ਨਾਲ › ਦਬਾ ਕੇ ਉਸਦੇ ਪ੍ਰੋਗਰਾਮ ਦੇਖੋ ਅਤੇ ਆਰਕਾਈਵ ਤੋਂ ਦੇਖੋ।",
+  "A new window now asks, with Yes and No side by side.": "ਹੁਣ ਇੱਕ ਨਵੀਂ ਵਿੰਡੋ ਪੁੱਛਦੀ ਹੈ, ਹਾਂ ਅਤੇ ਨਹੀਂ ਨਾਲ-ਨਾਲ ਹੁੰਦੇ ਹਨ।",
+  "The selected icon now shows by its colour alone, with no box.": "ਚੁਣਿਆ ਆਈਕਨ ਹੁਣ ਬਿਨਾਂ ਡੱਬੇ ਦੇ ਸਿਰਫ਼ ਆਪਣੇ ਰੰਗ ਨਾਲ ਦਿਸਦਾ ਹੈ।",
+  "Watch now and More info now open the title the large picture is showing.": "ਹੁਣੇ ਦੇਖੋ ਅਤੇ ਹੋਰ ਜਾਣਕਾਰੀ ਹੁਣ ਉਹੀ ਸਿਰਲੇਖ ਖੋਲ੍ਹਦੇ ਹਨ ਜੋ ਵੱਡੀ ਤਸਵੀਰ ਦਿਖਾ ਰਹੀ ਹੈ।",
+  "Left, centre or right.": "ਖੱਬਾ, ਵਿਚਕਾਰ, ਸੱਜਾ."
 }

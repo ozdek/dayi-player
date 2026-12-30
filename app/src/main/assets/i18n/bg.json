@@ -1966,5 +1966,15 @@
   "Center": "В средата",
   "Standard": "Стандартно",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Докоснете бутон, за да го преместите. Горните са на началната страница (без нея – при телевизия на живо). Началото остава долу.",
-  "Back to the default": "Връщане към подразбирането"
+  "Back to the default": "Връщане към подразбирането",
+  "Menu bars": "Ленти с менюта",
+  "Programme list": "Списък с предавания",
+  "Leaving the app": "Изход от приложението",
+  "Menu icons": "Икони в менюто",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Изберете кои бутони са горе и кои са в долната лента от Настройки → Менюта и групи.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "На телефони и таблети докоснете › до канал, за да видите предаванията му и да гледате от архива.",
+  "A new window now asks, with Yes and No side by side.": "Сега нов прозорец пита, с „Да“ и „Не“ един до друг.",
+  "The selected icon now shows by its colour alone, with no box.": "Избраната икона вече се отличава само с цвета си, без рамка.",
+  "Watch now and More info now open the title the large picture is showing.": "„Гледайте сега“ и „Още информация“ вече отварят заглавието, което голямата картина показва.",
+  "Left, centre or right.": "Наляво, В средата, Надясно."
 }

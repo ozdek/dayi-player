@@ -1965,5 +1965,15 @@
   "Center": "ಮಧ್ಯ",
   "Standard": "ಪ್ರಮಾಣಿತ",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "ಸ್ಥಳಾಂತರಿಸಲು ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ. ಮೇಲಿನವು ಮುಖಪುಟದಲ್ಲಿರುತ್ತವೆ (ಅದು ಇಲ್ಲದಿದ್ದರೆ ಲೈವ್ ಟಿವಿಯಲ್ಲಿ). ಮುಖಪುಟ ಕೆಳಗೇ ಇರುತ್ತದೆ.",
-  "Back to the default": "ಡೀಫಾಲ್ಟ್‌ಗೆ ಹಿಂತಿರುಗಿ"
+  "Back to the default": "ಡೀಫಾಲ್ಟ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+  "Menu bars": "ಮೆನು ಪಟ್ಟಿಗಳು",
+  "Programme list": "ಕಾರ್ಯಕ್ರಮ ಪಟ್ಟಿ",
+  "Leaving the app": "ಆ್ಯಪ್‌ನಿಂದ ಹೊರಬರುವುದು",
+  "Menu icons": "ಮೆನು ಐಕಾನ್‌ಗಳು",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "ಯಾವ ಬಟನ್‌ಗಳು ಮೇಲಿರಬೇಕು ಮತ್ತು ಯಾವುವು ಕೆಳಗಿನ ಪಟ್ಟಿಯಲ್ಲಿರಬೇಕು ಎಂಬುದನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಮೆನುಗಳು ಮತ್ತು ಗುಂಪುಗಳಲ್ಲಿ ಆಯ್ಕೆಮಾಡಿ.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "ಫೋನ್ ಮತ್ತು ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳಲ್ಲಿ ಚಾನಲ್ ಪಕ್ಕದ › ಒತ್ತಿ ಅದರ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ನೋಡಿ ಮತ್ತು ಆರ್ಕೈವ್‌ನಿಂದ ವೀಕ್ಷಿಸಿ.",
+  "A new window now asks, with Yes and No side by side.": "ಈಗ ಹೊಸ ವಿಂಡೋ ಕೇಳುತ್ತದೆ, ಹೌದು ಮತ್ತು ಇಲ್ಲ ಅಕ್ಕಪಕ್ಕದಲ್ಲಿರುತ್ತವೆ.",
+  "The selected icon now shows by its colour alone, with no box.": "ಆಯ್ಕೆಯಾದ ಐಕಾನ್ ಈಗ ಚೌಕಟ್ಟಿಲ್ಲದೆ ಬಣ್ಣದಿಂದ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.",
+  "Watch now and More info now open the title the large picture is showing.": "ಈಗ ವೀಕ್ಷಿಸಿ ಮತ್ತು ಹೆಚ್ಚಿನ ಮಾಹಿತಿ ಈಗ ದೊಡ್ಡ ಚಿತ್ರ ತೋರಿಸುತ್ತಿರುವ ಶೀರ್ಷಿಕೆಯನ್ನು ತೆರೆಯುತ್ತವೆ.",
+  "Left, centre or right.": "ಎಡ, ಮಧ್ಯ, ಬಲ."
 }

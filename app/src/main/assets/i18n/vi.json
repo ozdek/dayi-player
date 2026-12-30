@@ -1966,5 +1966,15 @@
   "Center": "Giữa",
   "Standard": "Tiêu chuẩn",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Chạm vào một nút để chuyển nó. Các nút trên nằm ở trang chủ (nếu tắt trang chủ thì ở truyền hình trực tiếp). Trang chủ vẫn ở dưới.",
-  "Back to the default": "Về mặc định"
+  "Back to the default": "Về mặc định",
+  "Menu bars": "Thanh menu",
+  "Programme list": "Danh sách chương trình",
+  "Leaving the app": "Thoát ứng dụng",
+  "Menu icons": "Biểu tượng menu",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Chọn nút nào ở trên và nút nào ở thanh dưới trong Cài đặt → Menu và nhóm.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Trên điện thoại và máy tính bảng, chạm › cạnh một kênh để xem các chương trình và xem lại từ kho lưu.",
+  "A new window now asks, with Yes and No side by side.": "Giờ có cửa sổ mới hỏi lại, với Có và Không nằm cạnh nhau.",
+  "The selected icon now shows by its colour alone, with no box.": "Biểu tượng đang chọn giờ chỉ được thể hiện bằng màu, không có khung.",
+  "Watch now and More info now open the title the large picture is showing.": "“Xem ngay” và “Thêm thông tin” giờ mở đúng tựa mà ảnh lớn đang hiển thị.",
+  "Left, centre or right.": "Trái, Giữa, Phải."
 }

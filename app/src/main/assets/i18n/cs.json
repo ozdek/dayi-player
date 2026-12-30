@@ -1965,5 +1965,15 @@
   "Center": "Na střed",
   "Standard": "Standardní",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Klepnutím na tlačítko ho přesunete. Horní jsou na domovské stránce (bez ní u živého vysílání). Domů zůstává dole.",
-  "Back to the default": "Obnovit výchozí"
+  "Back to the default": "Obnovit výchozí",
+  "Menu bars": "Lišty nabídek",
+  "Programme list": "Seznam pořadů",
+  "Leaving the app": "Ukončení aplikace",
+  "Menu icons": "Ikony nabídek",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "V Nastavení → Nabídky a skupiny vyberte, která tlačítka budou nahoře a která v dolní liště.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Na telefonech a tabletech klepněte na › vedle kanálu a uvidíte jeho pořady i archiv.",
+  "A new window now asks, with Yes and No side by side.": "Nově se ptá nové okno, s tlačítky Ano a Ne vedle sebe.",
+  "The selected icon now shows by its colour alone, with no box.": "Vybraná ikona se teď pozná jen podle barvy, bez rámečku.",
+  "Watch now and More info now open the title the large picture is showing.": "„Sledovat hned“ a „Více informací“ teď otevírají titul, který ukazuje velký obrázek.",
+  "Left, centre or right.": "Doleva, Na střed, Doprava."
 }

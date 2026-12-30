@@ -1965,5 +1965,15 @@
   "Center": "Sredina",
   "Standard": "Standardno",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Dodirnite gumb da biste ga premjestili. Gornji su na početnoj stranici (bez nje na TV-u uživo). Početna ostaje dolje.",
-  "Back to the default": "Vrati zadano"
+  "Back to the default": "Vrati zadano",
+  "Menu bars": "Trake izbornika",
+  "Programme list": "Popis emisija",
+  "Leaving the app": "Izlaz iz aplikacije",
+  "Menu icons": "Ikone izbornika",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "U Postavke → Izbornici i grupe odaberite koji su gumbi gore, a koji u donjoj traci.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Na telefonima i tabletima dodirnite › pokraj kanala da vidite njegove emisije i gledate iz arhive.",
+  "A new window now asks, with Yes and No side by side.": "Sada pita novi prozor, s gumbima Da i Ne jedan do drugoga.",
+  "The selected icon now shows by its colour alone, with no box.": "Odabrana ikona sada se prepoznaje samo po boji, bez okvira.",
+  "Watch now and More info now open the title the large picture is showing.": "„Gledaj sada” i „Više informacija” sada otvaraju naslov koji prikazuje velika slika.",
+  "Left, centre or right.": "Lijevo, Sredina, Desno."
 }

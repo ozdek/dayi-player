@@ -1973,5 +1973,15 @@
   "Center": "Mitte",
   "Standard": "Standard",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Taste antippen, um sie zu verschieben. Die oberen stehen auf der Startseite (ohne sie beim Live-TV). Start bleibt unten.",
-  "Back to the default": "Zurück zum Standard"
+  "Back to the default": "Zurück zum Standard",
+  "Menu bars": "Menüleisten",
+  "Programme list": "Programmliste",
+  "Leaving the app": "App beenden",
+  "Menu icons": "Menüsymbole",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Unter Einstellungen → Menüs und Gruppen wählen Sie, welche Tasten oben und welche in der unteren Leiste stehen.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Auf Handys und Tablets auf › neben einem Sender tippen, um sein Programm zu sehen und aus dem Archiv zu schauen.",
+  "A new window now asks, with Yes and No side by side.": "Ein neues Fenster fragt jetzt nach, mit Ja und Nein nebeneinander.",
+  "The selected icon now shows by its colour alone, with no box.": "Das ausgewählte Symbol ist jetzt nur an seiner Farbe zu erkennen, ohne Rahmen.",
+  "Watch now and More info now open the title the large picture is showing.": "„Jetzt ansehen“ und „Mehr Infos“ öffnen jetzt den Titel, den das große Bild zeigt.",
+  "Left, centre or right.": "Links, Mitte, Rechts."
 }

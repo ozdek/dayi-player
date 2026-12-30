@@ -1966,5 +1966,15 @@
   "Center": "Középre",
   "Standard": "Alapértelmezett",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Koppintson egy gombra az áthelyezéséhez. A felsők a kezdőlapon vannak (nélküle az élő tévénél). A Kezdőlap alul marad.",
-  "Back to the default": "Vissza az alapértékre"
+  "Back to the default": "Vissza az alapértékre",
+  "Menu bars": "Menüsávok",
+  "Programme list": "Műsorlista",
+  "Leaving the app": "Kilépés az alkalmazásból",
+  "Menu icons": "Menüikonok",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "A Beállítások → Menük és csoportok alatt választhatja ki, mely gombok legyenek felül és melyek az alsó sávban.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Telefonon és táblagépen koppintson a csatorna melletti › jelre a műsorok megtekintéséhez és az archívumból való lejátszáshoz.",
+  "A new window now asks, with Yes and No side by side.": "Mostantól új ablak kérdez, egymás mellett az Igen és a Nem.",
+  "The selected icon now shows by its colour alone, with no box.": "A kiválasztott ikont mostantól csak a színe jelzi, keret nélkül.",
+  "Watch now and More info now open the title the large picture is showing.": "A „Megtekintés most” és a „További információ” mostantól a nagy képen látható címet nyitja meg.",
+  "Left, centre or right.": "Balra, Középre, Jobbra."
 }

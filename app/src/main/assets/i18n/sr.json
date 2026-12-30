@@ -1966,5 +1966,15 @@
   "Center": "Средина",
   "Standard": "Стандардно",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Додирните дугме да бисте га преместили. Горња су на почетној страници (без ње на ТВ-у уживо). Почетна остаје доле.",
-  "Back to the default": "Врати подразумевано"
+  "Back to the default": "Врати подразумевано",
+  "Menu bars": "Траке менија",
+  "Programme list": "Списак емисија",
+  "Leaving the app": "Излаз из апликације",
+  "Menu icons": "Иконе менија",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "У Подешавања → Менији и групе изаберите која су дугмад горе, а која у доњој траци.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "На телефонима и таблетима додирните › поред канала да видите његове емисије и гледате из архиве.",
+  "A new window now asks, with Yes and No side by side.": "Сада пита нови прозор, са дугмадима Да и Не једно поред другог.",
+  "The selected icon now shows by its colour alone, with no box.": "Изабрана икона се сада препознаје само по боји, без оквира.",
+  "Watch now and More info now open the title the large picture is showing.": "„Гледај сада“ и „Више информација“ сада отварају наслов који приказује велика слика.",
+  "Left, centre or right.": "Лево, Средина, Десно."
 }

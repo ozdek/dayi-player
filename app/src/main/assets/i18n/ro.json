@@ -1960,5 +1960,15 @@
   "Center": "Centru",
   "Standard": "Standard",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Atingeți un buton pentru a-l muta. Cele de sus sunt pe pagina de pornire (fără ea, la TV în direct). Acasă rămâne jos.",
-  "Back to the default": "Revino la implicit"
+  "Back to the default": "Revino la implicit",
+  "Menu bars": "Bare de meniu",
+  "Programme list": "Lista de programe",
+  "Leaving the app": "Ieșirea din aplicație",
+  "Menu icons": "Pictogramele meniului",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Alege ce butoane sunt sus și care în bara de jos din Setări → Meniuri și grupuri.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Pe telefoane și tablete, atinge › lângă un canal pentru a-i vedea programele și a urmări din arhivă.",
+  "A new window now asks, with Yes and No side by side.": "Acum întreabă o fereastră nouă, cu Da și Nu alăturate.",
+  "The selected icon now shows by its colour alone, with no box.": "Pictograma selectată se distinge acum doar prin culoare, fără chenar.",
+  "Watch now and More info now open the title the large picture is showing.": "„Vizionați acum” și „Mai multe informații” deschid acum titlul pe care îl arată imaginea mare.",
+  "Left, centre or right.": "Stânga, Centru, Dreapta."
 }

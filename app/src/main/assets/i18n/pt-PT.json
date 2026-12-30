@@ -1971,5 +1971,15 @@
   "Center": "Centro",
   "Standard": "Padrão",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Toque num botão para movê-lo. Os de cima ficam na página inicial (sem ela, na TV ao vivo). Início fica embaixo.",
-  "Back to the default": "Voltar ao padrão"
+  "Back to the default": "Voltar ao padrão",
+  "Menu bars": "Barras de menu",
+  "Programme list": "Lista de programas",
+  "Leaving the app": "Sair da aplicação",
+  "Menu icons": "Ícones do menu",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Escolha que botões ficam em cima e quais na barra inferior em Definições → Menus e grupos.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Em telemóveis e tablets, toque em › ao lado de um canal para ver os programas e ver a partir do arquivo.",
+  "A new window now asks, with Yes and No side by side.": "Agora uma nova janela pergunta, com Sim e Não lado a lado.",
+  "The selected icon now shows by its colour alone, with no box.": "O ícone selecionado distingue-se agora apenas pela cor, sem moldura.",
+  "Watch now and More info now open the title the large picture is showing.": "«Ver agora» e «Mais informações» abrem agora o título que a imagem grande está a mostrar.",
+  "Left, centre or right.": "Esquerda, Centro, Direita."
 }
