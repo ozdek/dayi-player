@@ -1,4 +1,9 @@
 {
+  "0.9.86.8": [
+    {"title": "Bottom bar", "text": "On phones, the bottom bar now floats over the page like glass."},
+    {"title": "TV guide", "text": "\"Show the TV guide\" can now hide the guide from the top and bottom bars."},
+    {"title": "Playlists", "text": "Film and series groups now show which playlist they are from."}
+  ],
   "0.9.86.7": [
     {"title": "Genres button", "text": "Films and Series have a Genres button. Their own search boxes are gone: use Search."},
     {"title": "Films and series", "text": "The large picture now reaches behind the top menu and follows Continue watching."},

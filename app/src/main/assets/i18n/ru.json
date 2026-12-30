@@ -1961,5 +1961,8 @@
   "The icons are now centred, and the bar follows your theme.": "Значки теперь по центру, а панель следует вашей теме.",
   "More stations now fit on the screen.": "Теперь на экране помещается больше станций.",
   "Phones": "Телефоны",
-  "The round buttons at the top now show only on the home page.": "Круглые кнопки сверху теперь есть только на главной странице."
+  "The round buttons at the top now show only on the home page.": "Круглые кнопки сверху теперь есть только на главной странице.",
+  "On phones, the bottom bar now floats over the page like glass.": "На телефонах нижняя панель теперь парит над страницей, как стекло.",
+  "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "«Показывать телегид» теперь может убрать телепрограмму с верхней и нижней панелей.",
+  "Film and series groups now show which playlist they are from.": "Группы фильмов и сериалов теперь показывают, из какого они плейлиста."
 }

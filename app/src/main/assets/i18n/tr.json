@@ -2041,5 +2041,8 @@
   "The icons are now centred, and the bar follows your theme.": "Simgeler artık tam ortada ve çubuk temanıza uyuyor.",
   "More stations now fit on the screen.": "Artık ekrana daha çok istasyon sığıyor.",
   "Phones": "Telefonlar",
-  "The round buttons at the top now show only on the home page.": "Üstteki yuvarlak düğmeler artık yalnızca ana sayfada görünüyor."
+  "The round buttons at the top now show only on the home page.": "Üstteki yuvarlak düğmeler artık yalnızca ana sayfada görünüyor.",
+  "On phones, the bottom bar now floats over the page like glass.": "Telefonlarda alt satır artık sayfanın üzerinde cam gibi duruyor.",
+  "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "\"TV rehberini göster\" ile rehber artık üst ve alt satırdan gizlenebiliyor.",
+  "Film and series groups now show which playlist they are from.": "Film ve dizi grupları artık hangi oynatma listesinden olduklarını gösteriyor."
 }
