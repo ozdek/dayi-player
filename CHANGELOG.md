@@ -7,6 +7,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Changed
 - TV and tablets: the top menu bar (and the bottom one, if you use it) is shorter.
+- The account button has a new icon, a list with a play mark, on TV, phones and tablets.
 
 ### Fixed
 - On phones and tablets, Back on Series, Films, Radio and the other menu pages now goes to the home page, and one more Back asks whether to leave. Before, it went to Live TV and the next Back could close Dayı Player without asking.
