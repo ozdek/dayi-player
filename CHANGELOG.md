@@ -6,7 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Changed
-- The menu bars now highlight the selected icon without drawing a frame around it, both on the TV's top bar and on the phone's bottom bar.
+- The menu bars now show the selected icon by its colour alone, with no box or frame, on the TV, tablets and phones.
 
 ## 0.9.86.8 — 2026-12-30
 
