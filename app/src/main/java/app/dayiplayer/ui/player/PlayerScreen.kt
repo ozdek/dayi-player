@@ -896,7 +896,7 @@ fun PlayerScreen() {
                     // Reports #154 #155: Left on a channel with an archive opens what it aired, as in TiviMate.
                     hasArchive = { c -> settings.leftToArchive && settings.guideScreen && app.dayiplayer.core.catchup.Catchup.supported(app.dayiplayer.core.catchup.Catchup.effectiveType(c.catchupType, c.catchupSource, settings.catchupGuess), c.catchupSource) },
                     onArchive = { c -> vm.close(); app.dayiplayer.ui.guide.GuideLaunch.archiveOf = c.stableKey; app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) },
-                    programmes = settings.programmesBesideList,
+                    programmes = settings.programmesBesideList && PreviewLayout.roomForProgrammes(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp),
                     details = settings.detailsBesideList,
                     descriptionUnderVideo = settings.listPreview && previewFits,
                     playable = { c, p ->

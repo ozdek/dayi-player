@@ -504,6 +504,9 @@ internal object PreviewLayout {
     /** A small phone has no room for two lists and the window: there the video stays full screen behind them. */
     fun fits(screenWidth: androidx.compose.ui.unit.Dp, programmes: Boolean) = !programmes || screenWidth >= 720.dp
 
+    /** Upright (fullscreen that stays upright) a phone has no room for programmes beside the channels at all. */
+    fun roomForProgrammes(screenWidth: androidx.compose.ui.unit.Dp) = screenWidth >= 496.dp
+
     /** The programmes' share, but on a phone wide enough for a time and a title. */
     fun programmesWidth(screenWidth: androidx.compose.ui.unit.Dp) = maxOf(screenWidth * PROGRAMMES, 200.dp)
 

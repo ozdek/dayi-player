@@ -117,7 +117,8 @@ class LivePlayerTest {
             if (device == FormFactor.TV) remember { input.requestInputMode(InputMode.Keyboard) }
             CompositionLocalProvider(LocalGraph provides graph) { DayiPlayerTheme(s) { AppRoot() } }
         }
-        waitFor("the start") { exists("player_screen") || exists("guide_screen") }
+        waitFor("the start") { exists("player_screen") || exists("guide_screen") || exists("phone_home") }
+        if (exists("phone_home")) return
         // A TV and a tablet start on the guide.
         if (!exists("player_screen")) rule.runOnUiThread { runBlocking { graph.openScreen.emit(Screen.Player) } }
         waitFor("the video") { exists("player_screen") && graph.player.current.value != null }
@@ -330,6 +331,43 @@ class LivePlayerTest {
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
     fun programmesBesideTheListOnATablet() = programmesByTouch(FormFactor.TABLET, "tablet-programmes", preview = true)
+
+    @Test
+    @Config(qualifiers = "w384dp-h832dp-port-xxhdpi")
+    fun noProgrammesBesideTheListOnAnUprightPhone() {
+        app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value = true
+        try {
+            start(FormFactor.PHONE)
+            if (!exists("options_panel")) rule.onNodeWithTag("player_screen").performClick()
+            waitFor("the controls") { exists("options_panel") }
+            rule.onNodeWithTag("option_channels").performSemanticsAction(SemanticsActions.OnClick)
+            waitFor("the list") { exists("channel_panel") }
+            rule.waitForIdle()
+            shot("phone-upright-list")
+            assertTrue("no squeezed column", !exists("channel_programmes"))
+        } finally {
+            app.dayiplayer.ui.phone.Rotation.uprightFullscreen.value = false
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w384dp-h832dp-port-xxhdpi")
+    fun programmesBelowTheVideoOnAnUprightPhone() {
+        start(FormFactor.PHONE)
+        waitFor("the list") { exists("phone_channel_programmes") }
+        val second = nodes("phone_channel_programmes", unmerged = true).indices.sortedBy { nodes("phone_channel_programmes", unmerged = true)[it].boundsInRoot.top }[1]
+        rule.onAllNodesWithTag("phone_channel_programmes", useUnmergedTree = true)[second].performClick()
+        rule.mainClock.advanceTimeBy(1_000)
+        waitFor("that channel's programmes") { rule.onAllNodes(androidx.compose.ui.test.hasText("Morning Magazine")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+        shot("phone-upright-programmes")
+        rule.onNode(androidx.compose.ui.test.hasText("Morning Magazine")).performClick()
+        waitFor("its card") { exists("phone_programme_sheet") }
+        rule.waitForIdle()
+        shot("phone-upright-card")
+        rule.onNode(androidx.compose.ui.test.hasText("Watch") and androidx.compose.ui.test.hasClickAction() and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasTestTag("phone_programme_sheet"))).performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("the archive of the picked channel") { graph.player.catchup.value != null && graph.player.current.value?.stableKey == "c2" }
+    }
 
     private fun byTouch(device: FormFactor, name: String) {
         start(device)
