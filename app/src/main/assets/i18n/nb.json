@@ -1949,5 +1949,8 @@
   "The icons are now centred, and the bar follows your theme.": "Ikonene er nå midtstilt, og linjen følger temaet ditt.",
   "More stations now fit on the screen.": "Det er nå plass til flere stasjoner på skjermen.",
   "Phones": "Telefoner",
-  "The round buttons at the top now show only on the home page.": "De runde knappene øverst vises nå bare på startsiden."
+  "The round buttons at the top now show only on the home page.": "De runde knappene øverst vises nå bare på startsiden.",
+  "On phones, the bottom bar now floats over the page like glass.": "På telefoner svever den nederste linjen nå over siden som glass.",
+  "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "«Vis TV-guiden» kan nå skjule guiden fra den øverste og nederste linjen.",
+  "Film and series groups now show which playlist they are from.": "Film- og seriegrupper viser nå hvilken spilleliste de kommer fra."
 }

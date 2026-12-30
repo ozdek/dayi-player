@@ -1958,5 +1958,8 @@
   "The icons are now centred, and the bar follows your theme.": "图标现已居中，顶部栏也会跟随你的主题。",
   "More stations now fit on the screen.": "屏幕上现在能显示更多电台。",
   "Phones": "手机",
-  "The round buttons at the top now show only on the home page.": "顶部的圆形按钮现在只在主页显示。"
+  "The round buttons at the top now show only on the home page.": "顶部的圆形按钮现在只在主页显示。",
+  "On phones, the bottom bar now floats over the page like glass.": "在手机上，底部栏现在像玻璃一样浮在页面上方。",
+  "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "“显示电视节目指南”现在可以从顶部栏和底部栏中隐藏节目指南。",
+  "Film and series groups now show which playlist they are from.": "电影和剧集分组现在会显示它们来自哪个播放列表。"
 }

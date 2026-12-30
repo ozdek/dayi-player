@@ -1954,5 +1954,8 @@
   "The icons are now centred, and the bar follows your theme.": "Иконите вече са центрирани, а лентата следва темата ви.",
   "More stations now fit on the screen.": "Вече се побират повече станции на екрана.",
   "Phones": "Телефони",
-  "The round buttons at the top now show only on the home page.": "Кръглите бутони горе вече се показват само на началната страница."
+  "The round buttons at the top now show only on the home page.": "Кръглите бутони горе вече се показват само на началната страница.",
+  "On phones, the bottom bar now floats over the page like glass.": "На телефоните долната лента вече се носи над страницата като стъкло.",
+  "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "„Показване на ТВ програмата“ вече може да скрие справочника от горната и долната лента.",
+  "Film and series groups now show which playlist they are from.": "Групите с филми и сериали вече показват от кой плейлист са."
 }

@@ -1961,5 +1961,8 @@
   "The icons are now centred, and the bar follows your theme.": "Ikony są teraz wyśrodkowane, a pasek dopasowuje się do motywu.",
   "More stations now fit on the screen.": "Na ekranie mieści się teraz więcej stacji.",
   "Phones": "Telefony",
-  "The round buttons at the top now show only on the home page.": "Okrągłe przyciski u góry widać teraz tylko na stronie głównej."
+  "The round buttons at the top now show only on the home page.": "Okrągłe przyciski u góry widać teraz tylko na stronie głównej.",
+  "On phones, the bottom bar now floats over the page like glass.": "Na telefonach dolny pasek unosi się teraz nad stroną jak szkło.",
+  "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "Opcja „Pokaż przewodnik TV” może teraz ukryć przewodnik na górnym i dolnym pasku.",
+  "Film and series groups now show which playlist they are from.": "Grupy filmów i seriali pokazują teraz, z której playlisty pochodzą."
 }
