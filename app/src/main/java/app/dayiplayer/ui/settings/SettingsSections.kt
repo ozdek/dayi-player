@@ -71,7 +71,7 @@ internal enum class Section(val category: Category, val tag: String, val english
 
     THEME(Category.LOOK, "section_theme", "Theme and colours", Icons.Rounded.Palette, "Theme", "Accent colour", "Font size"),
     BACKGROUND(Category.LOOK, "section_background", "Background and transparency", Icons.Rounded.Wallpaper, "Colour", "Photo", "Transparency"),
-    MENUS(Category.LOOK, "section_menus", "Menus", Icons.Rounded.GridView, "Sections in the menu", "Weather"),
+    MENUS(Category.LOOK, "section_menus", "Menus", Icons.Rounded.GridView, "Sections in the menu", "Home page sections", "Weather"),
     GENERAL(Category.LOOK, "section_general", "Language and start-up", Icons.Rounded.Tune, "Language", "When Dayı Player starts"),
     SEARCH(Category.LOOK, "section_search", "Search and history", Icons.Rounded.Search, "Recent searches", "Clear history"),
 

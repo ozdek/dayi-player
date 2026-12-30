@@ -231,6 +231,60 @@ class SettingsHomeTest {
         waitFor { focused("setting_language") }
     }
 
+    /** The home page's sections: moved and turned off with a remote, the focus staying on the button. */
+    @Test
+    fun theHomeSectionsAreMovedAndTurnedOff() {
+        show(language = "tr")
+        nav.replaceAll(Screen.Settings)
+        rule.runOnUiThread { SettingsPlace.open(Section.MENUS) }
+        waitFor { exists("setting_home_sections") }
+        rule.onNodeWithTag("setting_home_sections").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { nav.current == Screen.HomeSections }
+    }
+
+    private fun showSections(device: FormFactor, name: String) {
+        I18n.use(RuntimeEnvironment.getApplication(), "tr")
+        runBlocking {
+            graph.settings.update {
+                it.copy(language = "tr", menu = it.menu.copy(home = app.dayiplayer.data.HomeSections().add(app.dayiplayer.data.HomeList(7, "Hafta sonu"))))
+            }
+        }
+        val start = settings
+        rule.setContent {
+            val mode = LocalInputModeManager.current
+            if (device == FormFactor.TV) remember { mode.requestInputMode(InputMode.Keyboard) }
+            val s by graph.settings.settings.collectAsStateWithLifecycle(start)
+            DayiPlayerTheme(s) {
+                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
+                    Box(Modifier.fillMaxSize().pageBackground({ null })) { HomeSectionsScreen() }
+                }
+            }
+        }
+        waitFor { exists("home_section_continue") }
+        shot("$name-sections")
+        rule.onNodeWithTag("home_down_continue").performSemanticsAction(SemanticsActions.RequestFocus)
+        rule.onNodeWithTag("home_down_continue").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { settings.menu.home.ids().take(2) == listOf("favorites", "continue") }
+        if (device == FormFactor.TV) waitFor { focused("home_down_continue") }
+        rule.onNodeWithTag("home_section_favorites").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { !settings.menu.home.isOn("favorites") }
+        rule.onNodeWithTag("home_remove_list:7").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor { settings.menu.home.lists.isEmpty() }
+        rule.onNodeWithTag("home_list_field").performScrollTo()
+        shot("$name-sections-end")
+    }
+
+    @Test
+    fun theSectionsPageOnATv() = showSections(FormFactor.TV, "tv")
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun theSectionsPageOnAPhone() = showSections(FormFactor.PHONE, "phone")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1200dp-port-xhdpi")
+    fun theSectionsPageOnATablet() = showSections(FormFactor.TABLET, "tablet")
+
     /** The TV guide is hidden from the menus with the other sections; the guide screen itself stays on. */
     @Test
     fun theTvGuideIsAmongTheMenuSwitches() {

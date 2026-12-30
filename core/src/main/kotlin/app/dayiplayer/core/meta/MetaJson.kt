@@ -9,7 +9,7 @@ import java.util.Locale
 enum class Kind { MOVIE, TV }
 
 /** A film or series on TMDB, as lists name it (recommendations, trending, a person's credits). */
-data class TmdbTitle(val id: Long, val kind: Kind, val title: String, val year: Int?)
+data class TmdbTitle(val id: Long, val kind: Kind, val title: String, val year: Int?, val originalTitle: String? = null)
 
 data class TmdbHit(val id: Long, val title: String, val year: Int?, val poster: String?, val originalTitle: String? = null)
 
@@ -194,7 +194,33 @@ object TmdbJson {
     }
 
     /** `trending/all/day`: films and series (people left out). */
-    fun trending(src: BufferedSource): List<TmdbTitle> = results(src) { o -> o.kind?.let { TmdbTitle(o.id, it, o.title, o.year) } }.filterNotNull()
+    fun trending(src: BufferedSource): List<TmdbTitle> = results(src) { o -> o.kind?.let { TmdbTitle(o.id, it, o.title, o.year, o.originalTitle) } }.filterNotNull()
+
+    /** `movie/popular`, `tv/top_rated`…: every item is a [kind]. */
+    fun titles(src: BufferedSource, kind: Kind): List<TmdbTitle> =
+        results(src) { o -> TmdbTitle(o.id, kind, o.title, o.year, o.originalTitle) }.filter { it.title.isNotEmpty() }
+
+    /** `list/{id}`: a list someone made, with its name; [pages] is 1 where TMDB gives it whole. */
+    data class TitleList(val name: String, val titles: List<TmdbTitle>, val pages: Int)
+
+    fun list(src: BufferedSource): TitleList {
+        val r = reader(src)
+        var name = ""
+        var pages = 1
+        val titles = ArrayList<TmdbTitle>()
+        r.beginObject()
+        while (r.hasNext()) {
+            when (r.nextName()) {
+                "name" -> name = string(r).orEmpty()
+                "total_pages" -> pages = long(r)?.toInt() ?: 1
+                // An item without a media type is a film: the oldest lists held films only.
+                "items" -> array(r) { val o = item(r); if (o.title.isNotEmpty()) titles += TmdbTitle(o.id, o.kind ?: Kind.MOVIE, o.title, o.year, o.originalTitle) }
+                else -> r.skipValue()
+            }
+        }
+        r.endObject()
+        return TitleList(name, titles, pages)
+    }
 
     fun person(src: BufferedSource): TmdbPerson {
         val r = reader(src)

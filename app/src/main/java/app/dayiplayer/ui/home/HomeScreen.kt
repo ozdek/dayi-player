@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -48,6 +49,8 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
 import app.dayiplayer.data.HomeFeed
+import app.dayiplayer.data.HomeSections
+import app.dayiplayer.data.MetaRepository
 import app.dayiplayer.data.LiveHome
 import app.dayiplayer.data.OnNow
 import app.dayiplayer.data.ProgrammeHit
@@ -104,13 +107,15 @@ private class NewTitles(val films: List<MovieEntity>, val series: List<SeriesEnt
 private object LastHome {
     var of: Pair<Long, LiveHome>? = null
     var titles: NewTitles? = null
+    var tmdb: Map<String, List<Any>> = emptyMap()
 }
 
 /**
  * The home page: the app's name with settings, search, accounts, weather and clock; a banner of newly added films and
- * series; the films to go on with; what's on now on the favourites; the newest films and series; then the channels watched
- * last, sport on now, what starts soon and tonight. OK plays what is on; a show to come can be reminded, recorded or its
- * channel watched. On a TV or tablet the header is the top bar's ([app.dayiplayer.ui.TopBarFrame]).
+ * series; then the sections the viewer keeps, in their order ([HomeSections]; by default the films to go on with, what's on
+ * now on the favourites, the newest films and series, the channels watched last, sport on now, what starts soon and
+ * tonight; TMDB's lists and the viewer's own when turned on). OK plays what is on; a show to come can be reminded,
+ * recorded or its channel watched. On a TV or tablet the header is the top bar's ([app.dayiplayer.ui.TopBarFrame]).
  */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 @Composable
@@ -151,12 +156,30 @@ fun HomeScreen() {
     var toast by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(toast) { if (toast != null) { delay(2_500); toast = null } }
 
+    val sections = settings.menu.home
+    val sectionIds = sections.shown()
+    val showSports = settings.showSports && HomeSections.SPORTS in sectionIds
+    val services by remember { graph.meta.services }.collectAsStateWithLifecycle(emptySet())
+    // TMDB's lists and the viewer's own: the titles of them these playlists have, one section at a time.
+    val tmdbIds = sectionIds.filter(HomeSections::fromTmdb).takeIf { !kids && settings.menu.library && MetaRepository.Service.TMDB in services }.orEmpty()
+    val tmdb by produceState(LastHome.tmdb, lists, tmdbIds, settings.language) {
+        val ids = lists ?: return@produceState
+        var found = value.filterKeys { it in tmdbIds }
+        value = found
+        for (id in tmdbIds) {
+            val items = runCatching { graph.library.findInLibrary(ids, graph.meta.homeTitles(id), Int.MAX_VALUE).take(20) }.getOrNull() ?: continue
+            found = found + (id to items)
+            value = found
+            LastHome.tmdb = found
+        }
+    }
+
     // While on screen: again every half minute, as programmes end and favourites change.
-    LifecycleStartEffect(pid, settings.showSports) {
+    LifecycleStartEffect(pid, showSports) {
         val job = scope.launch {
             while (pid != null) {
                 runCatching { graph.channels.liveHome(pid) }.getOrNull()?.let { home = it; LastHome.of = pid to it }
-                sports = if (!settings.showSports) emptyList() else
+                sports = if (!showSports) emptyList() else
                     runCatching { graph.channels.sports(pid).onNow.map { ProgrammeHit(it.programme, it.channels.first()) } }.getOrDefault(emptyList()).take(20)
                 delay(30_000)
             }
@@ -181,15 +204,32 @@ fun HomeScreen() {
     // Nothing of the page before the banner's titles are there: its rows would show first, then move down for the banner.
     val shown = home.takeIf { kidsKnown != null && (!library || fresh != null) }
     val ready = shown != null
-    val showFilms = ready && !kids && films.isNotEmpty() && filmLists.isNotEmpty()
+    val showFilms = ready && !kids && films.isNotEmpty() && filmLists.isNotEmpty() && HomeSections.CONTINUE in sectionIds
     val newFilms = remember(fresh, copies, library) {
         if (!library) emptyList() else fresh?.films.orEmpty().distinctBy { copies.of(false, it.playlistId, it.streamId) }.take(20)
     }
     val newSeries = remember(fresh, copies, library) {
         if (!library) emptyList() else fresh?.series.orEmpty().distinctBy { copies.of(true, it.playlistId, it.seriesId) }.take(20)
     }
-    val banner = remember(newFilms, newSeries) { HomeFeed.banner<Any>(newFilms, newSeries) }
-    val empty = ready && shown?.isEmpty == true && sports.isEmpty() && !showFilms && banner.isEmpty()
+    val bannerOn = sections.isOn(HomeSections.BANNER)
+    val banner = remember(newFilms, newSeries, bannerOn) { if (bannerOn) HomeFeed.banner<Any>(newFilms, newSeries) else emptyList() }
+    // The sections that have something, in the viewer's order.
+    val rows: List<HomeRow> = if (shown == null) emptyList() else sectionIds.mapNotNull { id ->
+        fun channels(title: String, cells: List<Cell>) = Shelf("home_$id", title, cells).takeIf { cells.isNotEmpty() }
+        fun posters(title: String, items: List<Any>) = Posters("home_$id", id, title, items).takeIf { items.isNotEmpty() }
+        when (id) {
+            HomeSections.CONTINUE -> Resume.takeIf { showFilms }
+            HomeSections.FAVORITES -> channels(t("Favorites on now"), shown.favorites.map(::Cell))
+            HomeSections.RECENT -> channels(t("Watched last"), shown.recent.map(::Cell))
+            HomeSections.SPORTS -> channels(t("Sports on now"), sports.map(::Cell))
+            HomeSections.SOON -> channels(t("Starting soon"), shown.soon.map(::Cell))
+            HomeSections.TONIGHT -> channels(t("Tonight"), shown.tonight.map(::Cell))
+            HomeSections.NEW_FILMS -> posters(t("Newly added films"), newFilms)
+            HomeSections.NEW_SERIES -> posters(t("Newly added series"), newSeries)
+            else -> posters(sectionTitle(sections, id), tmdb[id].orEmpty().takeIf { id in tmdbIds }.orEmpty())
+        }
+    }
+    val empty = ready && banner.isEmpty() && rows.isEmpty()
     // Gone to a Continue watching card: its row puts the focus back, not the first show.
     val onFilm = focusedTag?.startsWith(FILM) == true
     LaunchedEffect(ready, empty) { if (ready && !onFilm) focusSoon(first) }
@@ -201,29 +241,27 @@ fun HomeScreen() {
     // Smaller than the shows' cards: four across a TV, and more of the next row in sight.
     val resumeCard = if (phone) 180.dp else if (tv) 200.dp else 220.dp
     val side = if (phone) 16.dp else Tokens.SafeMargin
-    // The rows in order. Down from the menu, or on a phone, the focus is on what had it, else on the banner, else on the first card.
+    // Down from the menu, or on a phone, the focus is on what had it, else on the banner, else on the first card.
     val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
-    val favorites = Shelf("home_favorites", t("Favorites on now"), shown?.favorites.orEmpty().map(::Cell))
-    val rows = if (shown == null) emptyList() else listOf(
-        Shelf("home_recent", t("Watched last"), shown.recent.map(::Cell)),
-        Shelf("home_sports", t("Sports on now"), sports.map(::Cell)),
-        Shelf("home_soon", t("Starting soon"), shown.soon.map(::Cell)),
-        Shelf("home_tonight", t("Tonight"), shown.tonight.map(::Cell)),
-    ).filter { it.cells.isNotEmpty() }
     // A TV's and a tablet's header is the top bar's, over every page.
     val headerTags = if (phone) listOf("home_account") else emptyList()
     val bannerTags = if (banner.isEmpty()) emptyList() else listOf("hero_play", "hero_info")
-    val cardTags = (listOf(favorites) + rows).flatMap { r -> r.cells.indices.map { "${r.tag}_$it" } }
-    val tags = headerTags + bannerTags + cardTags +
-        List(newFilms.size) { "home_new_films_$it" } + List(newSeries.size) { "home_new_series_$it" }
+    // The Continue watching row looks after its own focus.
+    val cardTags = rows.flatMap { r ->
+        when (r) {
+            is Shelf -> r.cells.indices.map { "${r.tag}_$it" }
+            is Posters -> r.items.indices.map { "${r.tag}_$it" }
+            Resume -> emptyList()
+        }
+    }
+    val tags = headerTags + bannerTags + cardTags
     val target = focusedTag?.takeIf { it in tags } ?: bannerTags.firstOrNull() ?: cardTags.firstOrNull()
-        ?: "home_new_films_0".takeIf { newFilms.isNotEmpty() } ?: "home_new_series_0".takeIf { newSeries.isNotEmpty() }
     fun held(tag: String): Modifier =
         (if (tag == target) Modifier.focusRequester(first) else Modifier).onFocusChanged { if (it.isFocused) focusedTag = tag }
 
     // A show that began (or ended) leaves its row, and with it went the focus: to the card in its place. A remote's only: a finger scrolls.
     var focusInside by remember { mutableStateOf(false) }
-    LaunchedEffect(tags.size, home, sports) { if (tv && ready && upcoming == null && !accounts && !onFilm) { delay(100); if (!focusInside && !TopBarState.focused) focusSoon(first) } }
+    LaunchedEffect(tags.size, home, sports, tmdb) { if (tv && ready && upcoming == null && !accounts && !onFilm) { delay(100); if (!focusInside && !TopBarState.focused) focusSoon(first) } }
 
     val list = rememberLazyListState()
     // The banner's picture lies behind the page, header and all: from the page's top to the banner's foot, and it
@@ -250,7 +288,7 @@ fun HomeScreen() {
     Column(Modifier.fillMaxSize().onFocusChanged { focusInside = it.hasFocus }.testTag("home_screen")) {
         // The films' row loads after the shows: back to it.
         LaunchedEffect(showFilms, ready) {
-            if (onFilm && showFilms && list.layoutInfo.visibleItemsInfo.none { it.key == "films" }) list.scrollToItem(1)
+            if (onFilm && showFilms && list.layoutInfo.visibleItemsInfo.none { it.key == "films" }) list.scrollToItem(1 + rows.indexOf(Resume))
         }
         // On a phone or tablet held upright the banner leaves room for the header over it and the whole Continue watching
         // row under it: title, the card's picture and its two lines.
@@ -290,7 +328,7 @@ fun HomeScreen() {
                         ActionButton(t("Back"), { nav.back() }, Modifier.focusRequester(first))
                     }
                 }
-                if (showFilms) item(key = "films") {
+                fun resumeRow() = item(key = "films") {
                     val newEpisodes by remember(filmLists) { app.dayiplayer.ui.library.newEpisodesOf(graph, filmLists) }.collectAsStateWithLifecycle(emptySet())
                     ResumeRow(
                         films, resumeCard, newEpisodes, 
@@ -319,41 +357,38 @@ fun HomeScreen() {
                         }
                     }
                 }
-                if (favorites.cells.isNotEmpty()) channelRow(favorites)
                 val poster = if (phone) 108.dp else 136.dp
-                if (newFilms.isNotEmpty()) item(key = "new_films") {
-                    Column(Modifier.testTag("home_new_films"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        RowTitle(t("Newly added films"))
+                fun posterRow(row: Posters) = item(key = if (row.id == HomeSections.NEW_FILMS || row.id == HomeSections.NEW_SERIES) row.id else row.tag) {
+                    Column(Modifier.testTag(row.tag), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        RowTitle(row.title)
                         LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            itemsIndexed(newFilms, key = { _, m -> "${m.playlistId}:${m.streamId}" }) { i, m ->
-                                val tag = "home_new_films_$i"
+                            itemsIndexed(row.items, key = { _, it -> if (it is MovieEntity) "m${it.playlistId}:${it.streamId}" else (it as SeriesEntity).let { s -> "s${s.playlistId}:${s.seriesId}" } }) { i, title ->
+                                val tag = "${row.tag}_$i"
+                                // Only the newly added rows say when: a list's titles are in it for other reasons.
+                                val dated = row.id == HomeSections.NEW_FILMS || row.id == HomeSections.NEW_SERIES
                                 Box {
-                                    PosterCard(
-                                        m.name, m.poster, tag, { if (it) focusedTag = tag }, width = poster,
-                                        focusRequester = first.takeIf { tag == target }, caption = added(m.addedAt, now),
-                                    ) { nav.push(Screen.MovieDetails(m.playlistId, m.streamId)) }
+                                    when (title) {
+                                        is MovieEntity -> PosterCard(
+                                            title.name, title.poster, tag, { if (it) focusedTag = tag }, width = poster,
+                                            focusRequester = first.takeIf { tag == target }, caption = if (dated) added(title.addedAt, now) else null,
+                                        ) { nav.push(Screen.MovieDetails(title.playlistId, title.streamId)) }
+                                        is SeriesEntity -> PosterCard(
+                                            title.name, title.cover, tag, { if (it) focusedTag = tag }, width = poster,
+                                            focusRequester = first.takeIf { tag == target }, caption = if (dated) added(title.lastModified, now) else null,
+                                        ) { nav.push(Screen.SeriesDetails(title.playlistId, title.seriesId)) }
+                                    }
                                 }
                             }
                         }
                     }
                 }
-                if (newSeries.isNotEmpty()) item(key = "new_series") {
-                    Column(Modifier.testTag("home_new_series"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        RowTitle(t("Newly added series"))
-                        LazyRow(Modifier.roomForFocus(), contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            itemsIndexed(newSeries, key = { _, s -> "${s.playlistId}:${s.seriesId}" }) { i, s ->
-                                val tag = "home_new_series_$i"
-                                Box {
-                                    PosterCard(
-                                        s.name, s.cover, tag, { if (it) focusedTag = tag }, width = poster,
-                                        focusRequester = first.takeIf { tag == target }, caption = added(s.lastModified, now),
-                                    ) { nav.push(Screen.SeriesDetails(s.playlistId, s.seriesId)) }
-                                }
-                            }
-                        }
+                rows.forEach { row ->
+                    when (row) {
+                        Resume -> resumeRow()
+                        is Shelf -> channelRow(row)
+                        is Posters -> posterRow(row)
                     }
                 }
-                rows.forEach { channelRow(it) }
             }
         }
     }
@@ -397,7 +432,16 @@ private fun added(at: Long?, now: Long): String? {
     }
 }
 
-private class Shelf(val tag: String, val title: String, val cells: List<Cell>)
+/** One section under the banner. */
+private sealed interface HomeRow
+
+/** Continue watching. */
+private data object Resume : HomeRow
+
+private class Shelf(val tag: String, val title: String, val cells: List<Cell>) : HomeRow
+
+/** Films and series ([MovieEntity], [SeriesEntity]) of the section [id]. */
+private class Posters(val tag: String, val id: String, val title: String, val items: List<Any>) : HomeRow
 
 /** A channel with the show its card is about. */
 private class Cell(val channel: ChannelEntity, val programme: ProgrammeEntity?) {

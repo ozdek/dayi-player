@@ -294,7 +294,7 @@ internal fun tabOf(screen: Screen): PhoneTab? = when (screen) {
     Screen.Radar -> PhoneTab.RADAR
     Screen.Recordings -> PhoneTab.RECORDINGS
     Screen.Assistant -> PhoneTab.ASSISTANT
-    Screen.Settings, Screen.BarPlaces, Screen.SettingsOrder, Screen.RailOrder, Screen.InfoBarLayout, Screen.RemoteButtonSettings -> PhoneTab.SETTINGS
+    Screen.Settings, Screen.BarPlaces, Screen.SettingsOrder, Screen.RailOrder, Screen.HomeSections, Screen.InfoBarLayout, Screen.RemoteButtonSettings -> PhoneTab.SETTINGS
     else -> null
 }
 

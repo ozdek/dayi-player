@@ -40,6 +40,7 @@ sealed interface Screen {
     /** Settings → Sports → Find a team. */
     data object TeamSearch : Screen
     data object RailOrder : Screen
+    data object HomeSections : Screen
     /** Phones: which buttons are at the top and which in the bottom bar. */
     data object BarPlaces : Screen
     data object InfoBarLayout : Screen
@@ -141,6 +142,6 @@ val LocalNavigator = staticCompositionLocalOf<Navigator> { error("Navigator not 
 val LocalScreenActive = androidx.compose.runtime.compositionLocalOf { true }
 
 /** Settings and the screens it opens (Remote buttons, Option cards, the group and channel managers). */
-fun Screen.isPartOfSettings(): Boolean = this == Screen.Settings || this == Screen.RemoteButtonSettings || this == Screen.OptionCards || this == Screen.LeagueOrder || this == Screen.TeamSearch || this == Screen.SettingsOrder || this == Screen.RailOrder || this == Screen.BarPlaces || this == Screen.InfoBarLayout ||
+fun Screen.isPartOfSettings(): Boolean = this == Screen.Settings || this == Screen.RemoteButtonSettings || this == Screen.OptionCards || this == Screen.LeagueOrder || this == Screen.TeamSearch || this == Screen.SettingsOrder || this == Screen.RailOrder || this == Screen.HomeSections || this == Screen.BarPlaces || this == Screen.InfoBarLayout ||
     this == Screen.GuideSources || this == Screen.SportsLeagues || this == Screen.SportsTeams || this == Screen.RadioScenery ||
     this is Screen.ManageGroups || this is Screen.ManageChannels || this is Screen.ManageLibraryGroups
