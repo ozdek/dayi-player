@@ -1961,7 +1961,9 @@
   "Film and series groups now show which playlist they are from.": "Skupine filmov in serij zdaj pokažejo, s katerega seznama predvajanja so.",
   "Top and bottom bar buttons": "Gumbi zgornje in spodnje vrstice",
   "Choose a button to move it between the bar at the top and a bar at the bottom.": "Izberite gumb, da ga premaknete med zgornjo vrstico in vrstico spodaj.",
-  "Top buttons side": "Stran zgornjih gumbov",
+  "Top bar alignment": "Poravnava zgornje vrstice",
+  "Center": "Na sredini",
+  "Standard": "Standardno",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Tapnite gumb, da ga premaknete. Zgornji so na domači strani (brez nje pri TV v živo). Domov ostane spodaj.",
   "Back to the default": "Nazaj na privzeto"
 }

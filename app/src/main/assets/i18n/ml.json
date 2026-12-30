@@ -1961,7 +1961,9 @@
   "Film and series groups now show which playlist they are from.": "സിനിമ, സീരീസ് ഗ്രൂപ്പുകൾ അവ ഏത് പ്ലേലിസ്റ്റിൽ നിന്നാണെന്ന് ഇനി കാണിക്കുന്നു.",
   "Top and bottom bar buttons": "മുകളിലെയും താഴെയും ബാറിലെ ബട്ടണുകൾ",
   "Choose a button to move it between the bar at the top and a bar at the bottom.": "മുകളിലെ ബാറിനും താഴെയുള്ള ബാറിനും ഇടയിൽ നീക്കാൻ ഒരു ബട്ടൺ തിരഞ്ഞെടുക്കുക.",
-  "Top buttons side": "മുകളിലെ ബട്ടണുകളുടെ വശം",
+  "Top bar alignment": "മുകളിലെ ബാറിന്റെ സ്ഥാനം",
+  "Center": "നടുവിൽ",
+  "Standard": "സാധാരണം",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "മാറ്റാൻ ഒരു ബട്ടണിൽ ടാപ്പ് ചെയ്യുക. മുകളിലുള്ളവ ഹോം പേജിലാണ് (ഹോം ഇല്ലെങ്കിൽ ലൈവ് ടിവിയിൽ). ഹോം താഴെത്തന്നെ തുടരും.",
   "Back to the default": "സ്ഥിരസ്ഥിതിയിലേക്ക് മടങ്ങുക"
 }

@@ -1962,7 +1962,9 @@
   "Film and series groups now show which playlist they are from.": "A film- és sorozatcsoportok mostantól mutatják, melyik lejátszási listából valók.",
   "Top and bottom bar buttons": "A felső és alsó sáv gombjai",
   "Choose a button to move it between the bar at the top and a bar at the bottom.": "Válasszon egy gombot, hogy áthelyezze a felső sáv és egy alsó sáv között.",
-  "Top buttons side": "A felső gombok oldala",
+  "Top bar alignment": "A felső sáv igazítása",
+  "Center": "Középre",
+  "Standard": "Alapértelmezett",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Koppintson egy gombra az áthelyezéséhez. A felsők a kezdőlapon vannak (nélküle az élő tévénél). A Kezdőlap alul marad.",
   "Back to the default": "Vissza az alapértékre"
 }

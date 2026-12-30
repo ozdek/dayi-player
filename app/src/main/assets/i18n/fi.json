@@ -1961,7 +1961,9 @@
   "Film and series groups now show which playlist they are from.": "Elokuva- ja sarjaryhmät näyttävät nyt, mistä soittolistasta ne ovat.",
   "Top and bottom bar buttons": "Ylä- ja alapalkin painikkeet",
   "Choose a button to move it between the bar at the top and a bar at the bottom.": "Valitse painike siirtääksesi sen yläpalkin ja alapalkin välillä.",
-  "Top buttons side": "Yläpainikkeiden puoli",
+  "Top bar alignment": "Yläpalkin tasaus",
+  "Center": "Keskellä",
+  "Standard": "Vakio",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Siirrä painike napauttamalla sitä. Yläpainikkeet ovat aloitussivulla (ilman sitä suorassa TV:ssä). Koti pysyy alhaalla.",
   "Back to the default": "Palauta oletus"
 }

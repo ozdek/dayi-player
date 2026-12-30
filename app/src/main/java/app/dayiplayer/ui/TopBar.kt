@@ -254,11 +254,14 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                         selected = entry,
                         menu = {
                             CompositionLocalProvider(LocalPhoneAccounts provides { accounts = true }) {
-                                PhoneBottomBar(tab, upright, item = held, onOpen = { if (tv) TopBarState.opening() }, top = true)
+                                PhoneBottomBar(
+                                    tab, upright, item = held, onOpen = { if (tv) TopBarState.opening() }, top = true,
+                                    wrap = settings.menu.tvTopSide != null,
+                                )
                             }
                         },
                         settings = PhoneTab.SETTINGS !in below, search = PhoneTab.SEARCH !in below,
-                        buttonsLeft = settings.menu.tvButtonsLeft,
+                        side = settings.menu.tvTopSide,
                     )
                 }
             }

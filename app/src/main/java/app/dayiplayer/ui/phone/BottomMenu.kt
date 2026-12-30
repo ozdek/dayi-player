@@ -1,5 +1,7 @@
 package app.dayiplayer.ui.phone
 
+import app.dayiplayer.data.BarSide
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -151,15 +153,20 @@ private fun topTabs(current: PhoneTab): List<PhoneTab> {
 
 /**
  * The top buttons of a phone, round like the header's. Only the home page has them ([PhoneTopRow]); with the home page
- * turned off, the Live screen does ([PhoneLiveTitle]). They scroll sideways when they don't fit, and keep to the right end
- * of their room with [right]. [button] gives each one its focus.
+ * turned off, the Live screen does ([PhoneLiveTitle]). They scroll sideways when they don't fit, and keep to [side] of their
+ * room. [button] gives each one its focus.
  */
 @Composable
-private fun PhoneButtons(tabs: List<PhoneTab>, upright: Boolean, size: Dp, right: Boolean, modifier: Modifier, button: (String) -> Modifier) {
+private fun PhoneButtons(tabs: List<PhoneTab>, upright: Boolean, size: Dp, side: BarSide, modifier: Modifier, button: (String) -> Modifier) {
     val open = tabOpener(upright)
     val graph = LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
-    Box(modifier, contentAlignment = if (right) Alignment.CenterEnd else Alignment.CenterStart) {
+    val at = when (side) {
+        BarSide.LEFT -> Alignment.CenterStart
+        BarSide.CENTER -> Alignment.Center
+        BarSide.RIGHT -> Alignment.CenterEnd
+    }
+    Box(modifier, contentAlignment = at) {
         Row(Modifier.horizontalScroll(rememberScrollState()).testTag("phone_top_bar"), horizontalArrangement = Arrangement.spacedBy(gap(size))) {
             tabs.forEach { tab ->
                 val tag = tabTag(tab)
@@ -186,7 +193,7 @@ internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, 
     val weather = weatherNow(place)
     val date = app.dayiplayer.ui.formatDate("EEEdMMMM", rememberNow(15_000))
     val tabs = topTabs(PhoneTab.HOME)
-    val right = settings.menu.phoneTopRight ?: false
+    val side = settings.menu.phoneTopSide ?: BarSide.LEFT
     val upright = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // A narrow phone: smaller entries, so the weather and date keep their room.
@@ -194,8 +201,9 @@ internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, 
         val size = if (narrow) 38.dp else 44.dp
         val logo = if (narrow) 32.dp else 40.dp
         val oneRow = logo + gap(size) * 2 + buttonsWidth(tabs.size, size) + 100.dp <= maxWidth
+        val dayRoom = maxWidth - logo - gap(size) * 2 - buttonsWidth(tabs.size, size)
         val buttons: @Composable (Modifier) -> Unit = { room ->
-            CompositionLocalProvider(LocalPhoneAccounts provides onAccounts) { PhoneButtons(tabs, upright, size, right, room, button) }
+            CompositionLocalProvider(LocalPhoneAccounts provides onAccounts) { PhoneButtons(tabs, upright, size, side, room, button) }
         }
         val day: @Composable (Modifier, Alignment.Horizontal) -> Unit = { room, side ->
             Column(room, horizontalAlignment = side) {
@@ -207,9 +215,13 @@ internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, 
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap(size))) {
                 Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(logo))
                 if (!oneRow) day(Modifier.weight(1f), Alignment.End)
-                else if (right) {
+                else if (side == BarSide.RIGHT) {
                     day(Modifier.weight(1f), Alignment.Start)
                     buttons(Modifier)
+                } else if (side == BarSide.CENTER) {
+                    // Between the logo and the day, which takes no more than the buttons leave it.
+                    buttons(Modifier.weight(1f))
+                    day(Modifier.widthIn(max = dayRoom), Alignment.End)
                 } else {
                     buttons(Modifier)
                     day(Modifier.weight(1f), Alignment.End)
@@ -226,7 +238,8 @@ internal fun PhoneLiveTitle() {
     val graph = LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
     val tabs = if (settings.showHome) emptyList() else topTabs(PhoneTab.LIVE)
-    val right = settings.menu.phoneTopRight ?: true
+    val side = settings.menu.phoneTopSide ?: BarSide.RIGHT
+    val right = side == BarSide.RIGHT
     BoxWithConstraints(
         Modifier.fillMaxWidth()
             // With the status bar hidden this screen reaches the top: the title still keeps clear of a camera cut-out.
@@ -244,9 +257,9 @@ internal fun PhoneLiveTitle() {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 title(if (oneRow && !right) Modifier else Modifier.weight(1f))
-                if (oneRow && tabs.isNotEmpty()) PhoneButtons(tabs, upright = true, size, right, if (right) Modifier else Modifier.weight(1f)) { Modifier }
+                if (oneRow && tabs.isNotEmpty()) PhoneButtons(tabs, upright = true, size, side, if (right) Modifier else Modifier.weight(1f)) { Modifier }
             }
-            if (!oneRow) PhoneButtons(tabs, upright = true, size, right, Modifier.fillMaxWidth()) { Modifier }
+            if (!oneRow) PhoneButtons(tabs, upright = true, size, side, Modifier.fillMaxWidth()) { Modifier }
         }
     }
 }

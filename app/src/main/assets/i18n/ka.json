@@ -1962,7 +1962,9 @@
   "Film and series groups now show which playlist they are from.": "ფილმებისა და სერიალების ჯგუფები ახლა აჩვენებს, რომელი ფლეილისტიდანაა.",
   "Top and bottom bar buttons": "ზედა და ქვედა ზოლის ღილაკები",
   "Choose a button to move it between the bar at the top and a bar at the bottom.": "აირჩიეთ ღილაკი, რომ ზედა ზოლსა და ქვედა ზოლს შორის გადაიტანოთ.",
-  "Top buttons side": "ზედა ღილაკების მხარე",
+  "Top bar alignment": "ზედა ზოლის სწორება",
+  "Center": "ცენტრში",
+  "Standard": "სტანდარტული",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "შეეხეთ ღილაკს მის გადასატანად. ზედა ღილაკები მთავარ გვერდზეა (მის გარეშე პირდაპირ ეთერში). „მთავარი“ ქვემოთ რჩება.",
   "Back to the default": "ნაგულისხმევზე დაბრუნება"
 }

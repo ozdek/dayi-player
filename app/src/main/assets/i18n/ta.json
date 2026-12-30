@@ -1961,7 +1961,9 @@
   "Film and series groups now show which playlist they are from.": "திரைப்பட, தொடர் குழுக்கள் அவை எந்தப் பிளேலிஸ்ட்டிலிருந்து வந்தவை என இப்போது காட்டுகின்றன.",
   "Top and bottom bar buttons": "மேல் மற்றும் கீழ் பட்டியின் பொத்தான்கள்",
   "Choose a button to move it between the bar at the top and a bar at the bottom.": "மேல் பட்டைக்கும் கீழ் பட்டைக்கும் இடையே நகர்த்த ஒரு பொத்தானைத் தேர்வுசெய்யவும்.",
-  "Top buttons side": "மேல் பொத்தான்களின் பக்கம்",
+  "Top bar alignment": "மேல் பட்டையின் இடம்",
+  "Center": "நடுவில்",
+  "Standard": "வழக்கமான",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "நகர்த்த ஒரு பொத்தானைத் தட்டவும். மேலே உள்ளவை முகப்புப் பக்கத்தில் இருக்கும் (அது இல்லையெனில் நேரலை டிவியில்). முகப்பு கீழேயே இருக்கும்.",
   "Back to the default": "இயல்புநிலைக்குத் திரும்பு"
 }

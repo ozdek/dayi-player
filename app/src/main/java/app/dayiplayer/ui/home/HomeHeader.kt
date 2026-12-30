@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.home
 
+import app.dayiplayer.data.BarSide
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -81,8 +82,8 @@ internal fun HomeHeader(
     menu: (@Composable () -> Unit)? = null, selected: String? = null,
     /** False for a button the viewer moved to the bottom bar. */
     settings: Boolean = true, search: Boolean = true,
-    /** The buttons beside the logo, before the [menu]. */
-    buttonsLeft: Boolean = false,
+    /** The [menu] and the buttons together on this side; null: the menu in the middle, the buttons after it. */
+    side: BarSide? = null,
 ) {
     val now = rememberNow(15_000)
     val date = app.dayiplayer.ui.formatDate("EEEdMMMM", now)
@@ -99,9 +100,27 @@ internal fun HomeHeader(
                 if (search) RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
                 if (accounts) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
             }
-            if (buttonsLeft) buttons()
-            if (menu != null) Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { menu() }
-            if (!buttonsLeft) buttons()
+            when {
+                menu == null -> buttons()
+                side == null -> {
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { menu() }
+                    buttons()
+                }
+                else -> Box(
+                    Modifier.weight(1f),
+                    contentAlignment = when (side) {
+                        BarSide.LEFT -> Alignment.CenterStart
+                        BarSide.CENTER -> Alignment.Center
+                        BarSide.RIGHT -> Alignment.CenterEnd
+                    },
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        // The buttons are measured first: a long menu scrolls in what they leave.
+                        Box(Modifier.weight(1f, fill = false)) { menu() }
+                        buttons()
+                    }
+                }
+            }
             if (menu == null) weather?.let { WeatherLine(it, town) }
             Column(horizontalAlignment = Alignment.End) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -234,6 +234,8 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     top: Boolean = false,
     /** TVs and tablets: the same kind of bar at the bottom of the page, with what the viewer moved there ([tvBottom]). */
     footer: Boolean = false,
+    /** The header's pill takes only its own width, to stand next to the buttons. */
+    wrap: Boolean = false,
 ) {
     val open = tabOpener(upright)
     val graph = app.dayiplayer.ui.LocalGraph.current
@@ -253,7 +255,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     fun labelOf(tab: PhoneTab) = tabLabel(tab, together)
     // Equal shares when they fit; otherwise at least 60 dp each and the bar scrolls, the selected tab brought into view.
     androidx.compose.foundation.layout.BoxWithConstraints(
-        Modifier.fillMaxWidth().then(
+        (if (wrap) Modifier else Modifier.fillMaxWidth()).then(
             if (top) Modifier.testTag(if (footer) "home_bottom_menu" else "home_top_menu")
             // A pane of glass floating over the page, like the TV's header pill. No blur (slow phones): the page shows
             // through faintly, dark enough behind the names to read them.

@@ -238,7 +238,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_library_together", "Movies and series in one entry", "Menus", "Order and layout", "One entry in the menu, with a tab for each. When off, Movies and Series each have their own.", Change.Switch({ it.library.together }, { s, v -> s.copy(library = s.library.copy(together = v)) })),
     SettingInfo("setting_order_rail", "Order of the top bar", "Menus", "Order and layout", null),
     SettingInfo("setting_bar_places", "Top and bottom bar buttons", "Menus", "Order and layout", null),
-    SettingInfo("setting_top_side", "Top buttons side", "Menus", "Order and layout", null),
+    SettingInfo("setting_top_side", "Top bar alignment", "Menus", "Order and layout", null),
     SettingInfo("setting_order_sections", "Order of the settings menu", "Menus", "Order and layout", null),
     SettingInfo("setting_home_watch_next", "Continue watching on the TV's home screen", "Menus", "Order and layout", "Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV).", Change.Switch({ it.homeWatchNext }, { s, v -> s.copy(homeWatchNext = v) })),
     SettingInfo("setting_weather_city", "Weather city", "Menus", null, "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0)."),

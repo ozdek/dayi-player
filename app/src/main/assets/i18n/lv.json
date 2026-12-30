@@ -1960,7 +1960,9 @@
   "Film and series groups now show which playlist they are from.": "Filmu un seriālu grupas tagad rāda, no kura atskaņošanas saraksta tās ir.",
   "Top and bottom bar buttons": "Augšējās un apakšējās joslas pogas",
   "Choose a button to move it between the bar at the top and a bar at the bottom.": "Izvēlieties pogu, lai pārvietotu to starp augšējo joslu un joslu apakšā.",
-  "Top buttons side": "Augšējo pogu puse",
+  "Top bar alignment": "Augšējās joslas līdzinājums",
+  "Center": "Centrā",
+  "Standard": "Standarta",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Pieskarieties pogai, lai to pārvietotu. Augšējās ir sākumlapā (bez tās – tiešraides TV). Sākums paliek apakšā.",
   "Back to the default": "Atjaunot noklusējumu"
 }

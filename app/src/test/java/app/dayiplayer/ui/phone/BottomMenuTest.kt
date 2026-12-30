@@ -22,6 +22,7 @@ import androidx.work.Configuration
 import androidx.work.testing.WorkManagerTestInitHelper
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.BarSide
 import app.dayiplayer.data.MenuSections
 import app.dayiplayer.data.UpdateState
 import app.dayiplayer.data.db.ChannelEntity
@@ -407,7 +408,7 @@ class BottomMenuTest {
     @Test
     fun theViewerChoosesWhatIsAtTheTopAndAtTheBottom() {
         show(FormFactor.PHONE) {
-            it.copy(startFullscreen = false, menu = it.menu.copy(phoneTop = setOf("radar", "live", "account"), phoneTopRight = true))
+            it.copy(startFullscreen = false, menu = it.menu.copy(phoneTop = setOf("radar", "live", "account"), phoneTopSide = BarSide.RIGHT))
         }
         rule.waitUntil(15_000) { exists("tab_search") && exists("tab_settings") }
         // On the Live screen (with a home page) there are no top buttons; the bar has what is not at the top.
@@ -443,7 +444,7 @@ class BottomMenuTest {
     @Test
     fun withoutAHomePageTheChosenButtonsAreBesideTheLiveTitle() {
         show(FormFactor.PHONE) {
-            it.copy(showHome = false, startFullscreen = false, menu = it.menu.copy(phoneTop = setOf("search", "account"), phoneTopRight = false))
+            it.copy(showHome = false, startFullscreen = false, menu = it.menu.copy(phoneTop = setOf("search", "account"), phoneTopSide = BarSide.LEFT))
         }
         rule.waitUntil(15_000) { exists("phone_live_header") && exists("tab_search") && exists("tab_settings") }
         rule.onNodeWithTag("tab_settings").assert(hasAnyAncestor(hasTestTag("phone_bottom_bar")))
@@ -453,6 +454,17 @@ class BottomMenuTest {
         shot("places-live-left")
         rule.onNodeWithTag("home_account").performClick()
         rule.waitUntil(10_000) { exists("home_account_dialog") }
+    }
+
+    @Test
+    fun theTopButtonsCanBeInTheMiddle() {
+        show(FormFactor.PHONE) { it.copy(startFullscreen = false, menu = it.menu.copy(phoneTop = setOf("search", "account"), phoneTopSide = BarSide.CENTER)) }
+        tab("tab_home")
+        rule.waitUntil(15_000) { exists("home_header") && exists("tab_search") }
+        val row = rule.onNodeWithTag("phone_top_bar").fetchSemanticsNode().boundsInRoot
+        val header = rule.onNodeWithTag("home_header").fetchSemanticsNode().boundsInRoot
+        assertTrue("clear of both ends: $row in $header", row.left - header.left > 60f && header.right - row.right > 60f)
+        shot("places-top-center")
     }
 
     @Test
@@ -676,7 +688,7 @@ class BottomMenuTest {
         .any { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Focused) { false } }
 
     private fun atTheBottom(s: AppSettings) =
-        s.copy(startFullscreen = false, menu = s.menu.copy(tvBottom = setOf("radio", "settings", "account"), tvButtonsLeft = true))
+        s.copy(startFullscreen = false, menu = s.menu.copy(tvBottom = setOf("radio", "settings", "account"), tvTopSide = BarSide.LEFT))
 
     @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
     @Test
@@ -707,6 +719,50 @@ class BottomMenuTest {
         assertTrue("Down reaches the bottom bar", focused("tab_radio"))
         rule.onNodeWithTag("tab_settings").performClick()
         rule.waitUntil(15_000) { exists("bar_places") || rule.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvKeepsItsTopBarTogetherWhereTheViewerPutsIt() {
+        app.dayiplayer.ui.settings.SettingsPlace.close()
+        // A short menu, so the sides are far apart.
+        val moved = setOf("guide", "sports", "radar", "radio", "recordings", "assistant")
+        show(FormFactor.TV) { it.copy(startFullscreen = false, menu = it.menu.copy(tvBottom = moved)) }
+        backToTheTopBar()
+        fun bounds(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+        fun settled(side: BarSide?) {
+            runBlocking { graph.settings.update { it.copy(menu = it.menu.copy(tvTopSide = side)) } }
+            rule.waitUntil(10_000) { graph.settings.latest.menu.tvTopSide == side }
+            rule.waitForIdle()
+        }
+        // Unset: the menu in the middle, the account button by the clock.
+        val standard = bounds("home_account").right
+        for (side in BarSide.entries) {
+            settled(side)
+            val pill = bounds("home_top_menu")
+            val first = bounds("home_settings")
+            assertTrue("$side: the buttons stay next to the menu: $pill $first", first.left - pill.right in 0f..60f)
+            shot("tv_top_${side.name.lowercase()}")
+        }
+        // With the remote: from the menu to the buttons, in the middle too.
+        settled(BarSide.CENTER)
+        rule.onNodeWithTag("tab_home").performSemanticsAction(SemanticsActions.RequestFocus)
+        repeat(8) {
+            if (!focused("home_settings")) {
+                rule.onAllNodes(androidx.compose.ui.test.isRoot())[0].performKeyInput { pressKey(androidx.compose.ui.input.key.Key.DirectionRight) }
+                rule.waitForIdle()
+            }
+        }
+        assertTrue("Right reaches the buttons", focused("home_settings"))
+        shot("tv_top_center_focus")
+        settled(BarSide.LEFT)
+        val left = bounds("home_account").right
+        settled(BarSide.CENTER)
+        val center = bounds("home_account").right
+        settled(BarSide.RIGHT)
+        val right = bounds("home_account").right
+        assertTrue("$left $center $right $standard", left < center && center < right && right == standard)
     }
 
     @Test

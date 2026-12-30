@@ -1962,7 +1962,9 @@
   "Film and series groups now show which playlist they are from.": "Các nhóm phim và phim bộ giờ cho biết chúng thuộc danh sách phát nào.",
   "Top and bottom bar buttons": "Nút trên thanh trên và thanh dưới",
   "Choose a button to move it between the bar at the top and a bar at the bottom.": "Chọn một nút để chuyển nút đó giữa thanh ở trên và thanh ở dưới.",
-  "Top buttons side": "Phía đặt các nút trên",
+  "Top bar alignment": "Căn chỉnh thanh trên",
+  "Center": "Giữa",
+  "Standard": "Tiêu chuẩn",
   "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Chạm vào một nút để chuyển nó. Các nút trên nằm ở trang chủ (nếu tắt trang chủ thì ở truyền hình trực tiếp). Trang chủ vẫn ở dưới.",
   "Back to the default": "Về mặc định"
 }
