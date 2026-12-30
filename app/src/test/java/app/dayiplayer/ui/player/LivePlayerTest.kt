@@ -123,7 +123,7 @@ class LivePlayerTest {
         waitFor("the video") { exists("player_screen") && graph.player.current.value != null }
     }
 
-    private fun nodes(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes()
+    private fun nodes(tag: String, unmerged: Boolean = false) = rule.onAllNodesWithTag(tag, useUnmergedTree = unmerged).fetchSemanticsNodes()
     private fun exists(tag: String) = nodes(tag).isNotEmpty()
     private fun focused(tag: String) = nodes(tag).any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
     private fun waitFor(what: String, check: () -> Boolean) = try {
@@ -288,6 +288,48 @@ class LivePlayerTest {
         openWithTheRemote()
         shot("tv-teletext")
     }
+
+    /** The programmes beside the channel list under a finger: › shows a channel's without tuning, an aired one plays from the archive. */
+    private fun programmesByTouch(device: FormFactor, name: String, preview: Boolean) {
+        start(device) { it.copy(listPreview = preview) }
+        if (!exists("options_panel")) rule.onNodeWithTag("player_screen").performClick()
+        waitFor("the controls") { exists("options_panel") }
+        rule.onNodeWithTag("option_channels").performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("the list and its programmes") { exists("channel_panel") && exists("channel_programme_archive") }
+        val tuned = graph.player.current.value!!.stableKey
+        val second = nodes("phone_channel_programmes", unmerged = true).indices.sortedBy { nodes("phone_channel_programmes", unmerged = true)[it].boundsInRoot.top }[1]
+        rule.onAllNodesWithTag("phone_channel_programmes", useUnmergedTree = true)[second].performClick()
+        rule.mainClock.advanceTimeBy(1_000)
+        waitFor("that channel's programmes") { exists("channel_programme_archive") }
+        rule.waitForIdle()
+        shot(name)
+        assertEquals("› doesn't switch the channel", tuned, graph.player.current.value!!.stableKey)
+        val screen = rule.onRoot().fetchSemanticsNode().boundsInRoot
+        val column = nodes("channel_programmes").single().boundsInRoot
+        assertTrue("the programmes are on the screen: $column $screen", column.right <= screen.right && column.width > 0f)
+        if (preview) {
+            val about = nodes("channel_programme_about_wide").firstOrNull()?.boundsInRoot
+            if (about != null) assertTrue("the description is beside them: $column $about", column.right <= about.left)
+        }
+        rule.onNodeWithTag("channel_programme_archive").performClick()
+        waitFor("the archive of the picked channel") { graph.player.catchup.value != null && graph.player.current.value?.stableKey == "c2" }
+    }
+
+    @Test
+    @Config(qualifiers = "w832dp-h384dp-land-xxhdpi")
+    fun programmesBesideTheListOnAPhone() = programmesByTouch(FormFactor.PHONE, "phone-programmes", preview = true)
+
+    @Test
+    @Config(qualifiers = "w832dp-h384dp-land-xxhdpi")
+    fun programmesBesideTheListOnAPhoneWithoutTheWindow() = programmesByTouch(FormFactor.PHONE, "phone-programmes-full", preview = false)
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-xhdpi")
+    fun programmesBesideTheListOnASmallPhone() = programmesByTouch(FormFactor.PHONE, "phone-programmes-small", preview = true)
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun programmesBesideTheListOnATablet() = programmesByTouch(FormFactor.TABLET, "tablet-programmes", preview = true)
 
     private fun byTouch(device: FormFactor, name: String) {
         start(device)

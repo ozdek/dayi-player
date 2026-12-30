@@ -248,6 +248,11 @@ fun ChannelPanel(
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (initialIndex - 3).coerceAtLeast(0))
     val rowFocus = remember { FocusRequester() }
     var focused by remember { mutableStateOf<ChannelEntity?>(current) }
+    // Phones and tablets under a finger: the channel whose programmes were asked for, without tuning to it.
+    var picked by remember(category) { mutableStateOf<ChannelEntity?>(null) }
+    val formFactor = app.dayiplayer.ui.LocalFormFactor.current
+    val touch = formFactor != app.dayiplayer.ui.FormFactor.TV &&
+        androidx.compose.ui.platform.LocalInputModeManager.current.inputMode == androidx.compose.ui.input.InputMode.Touch
     // Each row's focus handle, to give the focus back to the row the channel menu was opened on.
     val rowHandles = remember(category) { HashMap<Long, FocusRequester>() }
     LaunchedEffect(refocus) { if (refocus > 0) focusSoon(focused?.let { rowHandles[it.id] } ?: rowFocus) }
@@ -321,12 +326,23 @@ fun ChannelPanel(
         }
     }
 
-    val screenWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
+    val screen = androidx.compose.ui.platform.LocalConfiguration.current
+    val screenWidth = screen.screenWidthDp.dp
+    // A phone held sideways (and a small tablet): narrower columns, and too low for a description under the programmes.
+    val narrow = formFactor != app.dayiplayer.ui.FormFactor.TV && screenWidth < 900.dp
+    val low = formFactor != app.dayiplayer.ui.FormFactor.TV && screen.screenHeightDp < 480
+    val listWidth = if (descriptionUnderVideo || narrow) PreviewLayout.channelsWidth(screenWidth) else 400.dp
+    val programmesWidth = when {
+        descriptionUnderVideo -> PreviewLayout.programmesWidth(screenWidth)
+        // Too narrow for a description beside them: the programmes take what the channels leave.
+        narrow -> (screenWidth * 0.36f).coerceIn(240.dp, 360.dp).let { if (screenWidth - listWidth - it < 200.dp) minOf(screenWidth - listWidth, 360.dp) else it }
+        else -> 360.dp
+    }
     Row(Modifier.fillMaxSize()) {
         if (categoriesFocused) CategoriesRail(railEntries, category, onRail, onCloseRail, onBrowse, onGroupMenu, railRefocus)
         Column(
             Modifier
-                .width(if (descriptionUnderVideo) PreviewLayout.channelsWidth(screenWidth) else 400.dp)
+                .width(listWidth)
                 .fillMaxHeight()
                 .background(panelBackground())
                 .padding(top = 24.dp, start = 16.dp, end = 12.dp)
@@ -339,7 +355,7 @@ fun ChannelPanel(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.TV) {
+                if (formFactor != app.dayiplayer.ui.FormFactor.TV) {
                     androidx.tv.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = t("Groups"), tint = Tokens.Cyan, modifier = Modifier.size(24.dp))
                 }
                 Box(Modifier.size(38.dp).background(Tokens.Cyan.copy(alpha = 0.16f), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
@@ -423,32 +439,40 @@ fun ChannelPanel(
                     // The row the list starts on: the playing channel's place in this group, or the first row.
                     // (Keyed on the playing channel only, a group without it had no focusable row at all.)
                     val isTarget = index == initialIndex
+                    val playingThis = channel != null && channel.stableKey == current?.stableKey && channel.playlistId == current?.playlistId
                     ChannelRow(
                         channel = channel,
-                        isPlaying = channel != null && channel.stableKey == current?.stableKey && channel.playlistId == current?.playlistId,
+                        isPlaying = playingThis,
                         isFavorite = channel != null && channel.stableKey in favorites,
                         info = if (showProgramme) channel?.epgRef?.let(nowNext::get) else null,
                         now = now,
                         showNumber = showNumbers,
                         number = if (numberFromOne) index + 1 else null,
+                        // Under a finger no focus follows the rows: the › (or the logo) chooses whose programmes are shown.
+                        onLogoClick = if (touch && programmes && channel != null) ({ picked = channel }) else null,
+                        compact = touch && programmes && listWidth < 320.dp,
                         modifier = (if (isTarget) Modifier.focusRequester(rowFocus) else Modifier)
+                            .then(if (touch && channel != null && picked?.id == channel.id && !playingThis) Modifier.border(1.dp, Tokens.Outline, RoundedCornerShape(14.dp)) else Modifier)
                             .then(if (channel != null) Modifier.focusRequester(rowHandles.getOrPut(channel.id) { FocusRequester() }) else Modifier)
-                            .onFocusChanged { if (it.isFocused && channel != null) { focused = channel; focusedIndex = index } },
-                        onClick = { channel?.let(onTune) },
+                            .onFocusChanged { if (it.isFocused && channel != null) { focused = channel; picked = null; focusedIndex = index } },
+                        onClick = { channel?.let { if (touch) picked = it; onTune(it) } },
                         onLongClick = { channel?.let(onRowMenu) },
                     )
                 }
             }
         }
-        if (!categoriesFocused) focused?.let { ch ->
+        if (!categoriesFocused) (picked.takeIf { touch } ?: focused)?.let { ch ->
             if (programmes && ch.epgRef != null) {
                 ProgrammeColumn(
-                    ch, now, programmeFocus, showDescription && !descriptionUnderVideo, { playable(ch, it) }, { onProgramme(ch, it) },
+                    ch, now, programmeFocus, showDescription && !descriptionUnderVideo && !low, { playable(ch, it) }, { onProgramme(ch, it) },
                     onLeft = { runCatching { rowHandles[ch.id]?.requestFocus() } },
                     onAbout = { about = it },
-                    width = if (descriptionUnderVideo) screenWidth * PreviewLayout.PROGRAMMES else 360.dp,
+                    width = programmesWidth,
+                    touch = touch,
                 )
-                if (descriptionUnderVideo && showDescription) DescriptionUnderVideo(about)
+                // On a low screen the description goes beside the programmes, where there's room for it.
+                val beside = low && screenWidth - listWidth - programmesWidth >= 200.dp
+                if (showDescription && (descriptionUnderVideo || beside)) DescriptionUnderVideo(about, video = descriptionUnderVideo)
             } else if (details) DetailsCard(ch, ch.epgRef?.let(nowNext::get), now, showDescription, Modifier.weight(1f))
         }
     }
@@ -477,8 +501,15 @@ internal object PreviewLayout {
      */
     fun channelsWidth(screenWidth: androidx.compose.ui.unit.Dp) = maxOf(screenWidth * CHANNELS, 296.dp)
 
-    /** The video window (16:9) and the description under it: the third column less a margin each side. */
-    fun videoWidth(screenWidth: androidx.compose.ui.unit.Dp) = screenWidth * (1f - CHANNELS - PROGRAMMES) - Tokens.SafeMargin * 2
+    /** A small phone has no room for two lists and the window: there the video stays full screen behind them. */
+    fun fits(screenWidth: androidx.compose.ui.unit.Dp, programmes: Boolean) = !programmes || screenWidth >= 720.dp
+
+    /** The programmes' share, but on a phone wide enough for a time and a title. */
+    fun programmesWidth(screenWidth: androidx.compose.ui.unit.Dp) = maxOf(screenWidth * PROGRAMMES, 200.dp)
+
+    /** The video window (16:9) and the description under it: what the two lists leave, less a margin each side. */
+    fun videoWidth(screenWidth: androidx.compose.ui.unit.Dp) =
+        screenWidth - channelsWidth(screenWidth) - programmesWidth(screenWidth) - Tokens.SafeMargin * 2
 }
 
 /**
@@ -486,14 +517,15 @@ internal object PreviewLayout {
  * description had four lines at the bottom of the programmes. Window and description are [PreviewLayout.videoWidth] wide.
  */
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.DescriptionUnderVideo(p: app.dayiplayer.data.db.ProgrammeEntity?) {
+private fun androidx.compose.foundation.layout.RowScope.DescriptionUnderVideo(p: app.dayiplayer.data.db.ProgrammeEntity?, video: Boolean = true) {
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
         val screenWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
-        val width = PreviewLayout.videoWidth(screenWidth)
-        val top = Tokens.SafeMargin + width * 9f / 16f + 16.dp
+        // Without the video window: at the bottom right, over the video.
+        val width = if (video) PreviewLayout.videoWidth(screenWidth) else 360.dp
+        val top = if (video) Tokens.SafeMargin + width * 9f / 16f + 16.dp else Tokens.SafeMargin
         val text = p?.description ?: return@BoxWithConstraints
         Column(
-            Modifier.align(Alignment.TopEnd).padding(top = top, end = Tokens.SafeMargin, bottom = Tokens.SafeMargin)
+            Modifier.align(if (video) Alignment.TopEnd else Alignment.BottomEnd).padding(top = top, end = Tokens.SafeMargin, bottom = Tokens.SafeMargin)
                 .width(minOf(maxWidth - Tokens.SafeMargin, width))
                 .background(panelBackground(), RoundedCornerShape(16.dp)).padding(18.dp).testTag("channel_programme_about_wide"),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -517,6 +549,8 @@ private fun ProgrammeColumn(
     /** The programme described (the focused one, else the one on now), for a description shown elsewhere. */
     onAbout: (app.dayiplayer.data.db.ProgrammeEntity?) -> Unit = {},
     width: androidx.compose.ui.unit.Dp = 360.dp,
+    /** Under a finger: holding a programme shows its whole description, as Right does on a remote. */
+    touch: Boolean = false,
 ) {
     val graph = app.dayiplayer.ui.LocalGraph.current
     val archive = app.dayiplayer.core.catchup.Catchup.supported(channel.catchupType, channel.catchupSource)
@@ -553,7 +587,10 @@ private fun ProgrammeColumn(
             // A thin line between the channels and this channel's programmes.
             .drawBehind { drawLine(Tokens.Outline, androidx.compose.ui.geometry.Offset(0f, 0f), androidx.compose.ui.geometry.Offset(0f, size.height), 1.dp.toPx()) }
             .padding(top = 24.dp, start = 12.dp, end = 16.dp, bottom = 16.dp)
-            .onFocusChanged { focusedHere = it.hasFocus }.testTag("channel_programmes"),
+            .onFocusChanged { focusedHere = it.hasFocus }
+            // A tap between the rows isn't a tap on the video, which closes the list.
+            .pointerInput(Unit) { detectTapGestures { } }
+            .testTag("channel_programmes"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(Modifier.padding(start = 4.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -585,6 +622,7 @@ private fun ProgrammeColumn(
                 }
                 FocusSurface(
                     onClick = { onPick(p) },
+                    onLongClick = if (touch) ({ details = p }) else null,
                     modifier = (if (i == nowIndex) Modifier.focusRequester(entry) else Modifier).fillMaxWidth()
                         .onFocusChanged { if (it.isFocused) shown = p }
                         .testTag(if (onNow) "channel_programme_now" else if (canPlay) "channel_programme_archive" else "channel_programme"),
@@ -636,6 +674,8 @@ internal fun ChannelRow(
     onLongClick: () -> Unit = {},
     /** Touch screens: a tap on the logo (instead of the row) shows the channel's programmes. */
     onLogoClick: (() -> Unit)? = null,
+    /** The narrow list beside the programmes: less room for the number and the ›, more for the name. */
+    compact: Boolean = false,
     /** Which playlist the channel is of, where several are listed together. */
 ) {
     // Phones and tablets (GitHub #145, trmdi): the playing row is tinted instead of outlined, other rows' progress is grey,
@@ -647,9 +687,9 @@ internal fun ChannelRow(
         container = if (isPlaying && touch) Tokens.Selected else androidx.compose.ui.graphics.Color.Transparent, shape = RoundedCornerShape(14.dp), scale = 1.02f,
     ) {
         if (channel == null) return@FocusSurface
-        Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
             if (showNumber) {
-                Text("${number ?: channel.number}", modifier = Modifier.width(40.dp), style = TextStyle(color = if (isPlaying) Tokens.Cyan else Tokens.TextSecondary, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+                Text("${number ?: channel.number}", modifier = Modifier.width(if (compact) 30.dp else 40.dp), style = TextStyle(color = if (isPlaying) Tokens.Cyan else Tokens.TextSecondary, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
             }
             if (onLogoClick == null) {
                 ChannelLogo(channel, 48.dp)
@@ -681,7 +721,7 @@ internal fun ChannelRow(
             }
             if (onLogoClick != null) {
                 androidx.compose.foundation.layout.Box(
-                    Modifier.size(48.dp).clickable(onClickLabel = t("Programmes"), role = androidx.compose.ui.semantics.Role.Button, onClick = onLogoClick)
+                    Modifier.size(width = if (compact) 28.dp else 48.dp, height = 48.dp).clickable(onClickLabel = t("Programmes"), role = androidx.compose.ui.semantics.Role.Button, onClick = onLogoClick)
                         .testTag("phone_channel_programmes"),
                     contentAlignment = Alignment.Center,
                 ) {

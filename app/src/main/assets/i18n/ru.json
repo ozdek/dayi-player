@@ -1054,6 +1054,7 @@
 "The TV guide is still in the player's options when your playlist has one.": "Телегид остаётся в параметрах плеера, если в вашем плейлисте он есть.",
 "The channel's programmes beside the list": "Передачи канала рядом со списком",
 "Right goes to them: OK plays an aired one from the archive, the one on now, or sets a reminder for a later one.": "Вправо переходит к ним: OK включает прошедшую передачу из архива, идущую сейчас или ставит напоминание о будущей.",
+"The › beside a channel shows them: tap an aired one to play it from the archive, or a later one for a reminder. Hold one for its description.": "Значок › рядом с каналом показывает их: коснитесь прошедшей, чтобы смотреть из архива, или будущей для напоминания. Удерживайте, чтобы открыть описание.",
 "Advanced": "Дополнительно",
 "Ask for the PIN": "Спрашивать PIN",
 "Backup server addresses (optional)": "Резервные адреса сервера (необязательно)",

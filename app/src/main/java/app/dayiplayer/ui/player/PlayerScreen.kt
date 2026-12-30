@@ -733,7 +733,8 @@ fun PlayerScreen() {
     ) {
         val channelKey = current?.let { "${it.playlistId}:${it.stableKey}" }
         // Channel list in preview mode: the video moves into a window at the top right.
-        val preview = settings.listPreview && overlay is Overlay.Panel
+        val previewFits = PreviewLayout.fits(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp, settings.programmesBesideList)
+        val preview = settings.listPreview && previewFits && overlay is Overlay.Panel
         val videoModifier = if (preview) {
             Modifier.align(Alignment.TopEnd).padding(Tokens.SafeMargin)
                 .width(PreviewLayout.videoWidth(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp)).aspectRatio(16f / 9f)
@@ -895,10 +896,9 @@ fun PlayerScreen() {
                     // Reports #154 #155: Left on a channel with an archive opens what it aired, as in TiviMate.
                     hasArchive = { c -> settings.leftToArchive && settings.guideScreen && app.dayiplayer.core.catchup.Catchup.supported(app.dayiplayer.core.catchup.Catchup.effectiveType(c.catchupType, c.catchupSource, settings.catchupGuess), c.catchupSource) },
                     onArchive = { c -> vm.close(); app.dayiplayer.ui.guide.GuideLaunch.archiveOf = c.stableKey; app.dayiplayer.ui.guide.GuideLaunch.fromVideo = true; nav.push(Screen.Guide) },
-                    // Every box with this list, not just those that say they're a TV (#84: an Amlogic box counted as a tablet).
-                    programmes = settings.programmesBesideList && app.dayiplayer.ui.LocalFormFactor.current != app.dayiplayer.ui.FormFactor.PHONE,
+                    programmes = settings.programmesBesideList,
                     details = settings.detailsBesideList,
-                    descriptionUnderVideo = settings.listPreview,
+                    descriptionUnderVideo = settings.listPreview && previewFits,
                     playable = { c, p ->
                         app.dayiplayer.core.catchup.Catchup.available(
                             app.dayiplayer.core.catchup.Catchup.effectiveType(c.catchupType, c.catchupSource, settings.catchupGuess), c.catchupSource, c.catchupDays,
