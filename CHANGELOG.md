@@ -8,6 +8,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Phones and tablets get the programme list beside the channel list.** Tap the › (or the logo) beside a channel to see its programmes without switching to it, and tap an aired one to play it from the archive (channels with catch-up). Tap a later one for a reminder, hold one for its description.
 
 ### Changed
+- Leaving Dayı Player now asks in a new window in the middle of the screen, with Yes and No side by side, the same on TV, phones and tablets.
 - The menu bars now show the selected icon by its colour alone, with no box or frame, on the TV, tablets and phones.
 
 ### Fixed

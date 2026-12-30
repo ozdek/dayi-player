@@ -82,20 +82,19 @@ class GuideTest {
         rule.waitForIdle()
         Remote.back()
         rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("guide_screen") && rule.onAllNodesWithTagExists("player_screen") }
-        org.junit.Assert.assertFalse("no exit question", rule.textExists("Press Back again to exit"))
+        org.junit.Assert.assertFalse("no exit question", rule.onAllNodesWithTagExists("home_exit"))
     }
 
-    /** Backing out of the video into the guide, Back twice leaves Dayi Player (#63 keeps that way out). */
+    /** Backing out of the video into the guide, Back goes on out to the exit window, whose Yes leaves (#63 keeps that way out). */
     @Test
-    fun backTwiceFromTheGuideExits() {
+    fun backFromTheGuideAsksToExit() {
         // Fullscreen → the guide (a first Back may only close the channel banner).
         repeat(2) { if (!rule.onAllNodesWithTagExists("guide_screen")) { Remote.back(); rule.waitForIdle() } }
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("guide_screen") }
-        rule.waitForIdle()
-        Remote.back()
-        rule.waitUntil(3_000) { rule.textExists("Press Back again to exit") }
-        org.junit.Assert.assertTrue("the first Back only asks", rule.onAllNodesWithTagExists("guide_screen"))
-        Remote.back()
+        // Groups, then the top bar, then the question.
+        repeat(4) { if (!rule.onAllNodesWithTagExists("home_exit")) { Remote.back(); rule.waitForIdle() } }
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("home_exit") }
+        Remote.ok()
         rule.waitUntil(5_000) { scenario.state == androidx.lifecycle.Lifecycle.State.DESTROYED }
     }
 
@@ -287,7 +286,7 @@ class GuideTest {
             ).fetchSemanticsNodes().isNotEmpty()
         }
         org.junit.Assert.assertTrue("still in the guide", rule.onAllNodesWithTagExists("guide_screen"))
-        org.junit.Assert.assertTrue("no exit offer yet", !rule.textExists("Press Back again to exit"))
+        org.junit.Assert.assertTrue("no exit offer yet", !rule.onAllNodesWithTagExists("home_exit"))
     }
 
     private fun openGuide() {
@@ -338,6 +337,6 @@ class GuideTest {
         rule.waitForIdle()
         Remote.back()
         rule.waitUntil(3_000) { !rule.onAllNodesWithTagExists("guide_groups") }
-        org.junit.Assert.assertTrue(rule.onAllNodesWithTagExists("guide_screen") && !rule.textExists("Press Back again to exit"))
+        org.junit.Assert.assertTrue(rule.onAllNodesWithTagExists("guide_screen") && !rule.onAllNodesWithTagExists("home_exit"))
     }
 }
