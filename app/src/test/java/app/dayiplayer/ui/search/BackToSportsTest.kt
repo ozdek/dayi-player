@@ -300,6 +300,8 @@ class BackToSportsTest {
             rule.onNodeWithTag(card).performSemanticsAction(SemanticsActions.OnClick)
             waitFor("the channels") { exists("sports_live_tv_channel_2") }
         } else {
+            // The page puts the focus on a game shortly after the games show; later than that, it would take it from the card.
+            waitFor("the first game's focus") { focused("schedule_game_15") }
             rule.onNodeWithTag("sports_games").performScrollToNode(hasTestTag(card))
             waitFor("the guide's card") { exists(card) }
         }
