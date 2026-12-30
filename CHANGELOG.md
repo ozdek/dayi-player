@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- The menu bars now show the selected icon by its colour alone, with no box or frame, on the TV, tablets and phones.
+
 ### Fixed
 - On the Movies and Series pages, "Watch now" and "More info" now open the title the banner is showing, not the one it showed first. The home page's "Watch now" too.
 - The banner's picture is no longer drawn twice while it loads.
