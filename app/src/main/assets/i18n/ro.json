@@ -1954,6 +1954,13 @@
   "On phones, the bottom bar now floats over the page like glass.": "Pe telefoane, bara de jos plutește acum peste pagină ca sticla.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "„Afișează ghidul TV” poate acum ascunde ghidul din barele de sus și de jos.",
   "Film and series groups now show which playlist they are from.": "Grupurile de filme și seriale arată acum din ce listă de redare fac parte.",
+  "Top and bottom bar buttons": "Butoanele barei de sus și de jos",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Alege un buton pentru a-l muta între bara de sus și o bară de jos.",
+  "Top bar alignment": "Alinierea barei de sus",
+  "Center": "Centru",
+  "Standard": "Standard",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Atingeți un buton pentru a-l muta. Cele de sus sunt pe pagina de pornire (fără ea, la TV în direct). Acasă rămâne jos.",
+  "Back to the default": "Revino la implicit",
   "Menu bars": "Bare de meniu",
   "Programme list": "Lista de programe",
   "Leaving the app": "Ieșirea din aplicație",
@@ -1962,5 +1969,6 @@
   "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Pe telefoane și tablete, atinge › lângă un canal pentru a-i vedea programele și a urmări din arhivă.",
   "A new window now asks, with Yes and No side by side.": "Acum întreabă o fereastră nouă, cu Da și Nu alăturate.",
   "The selected icon now shows by its colour alone, with no box.": "Pictograma selectată se distinge acum doar prin culoare, fără chenar.",
-  "Watch now and More info now open the title the large picture is showing.": "„Vizionați acum” și „Mai multe informații” deschid acum titlul pe care îl arată imaginea mare."
+  "Watch now and More info now open the title the large picture is showing.": "„Vizionați acum” și „Mai multe informații” deschid acum titlul pe care îl arată imaginea mare.",
+  "Left, centre or right.": "Stânga, Centru, Dreapta."
 }

@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.data.OpenOn
 import app.dayiplayer.BuildConfig
 import app.dayiplayer.data.AppSettings
+import app.dayiplayer.data.BarSide
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
@@ -306,6 +307,22 @@ internal fun MenusPage() {
         }
         // A phone calls it "Menu order" (orderTitle). The literal stays first: tools/ai/settings_catalogue.py reads it.
         NavRow(t("Order of the top bar").takeUnless { LocalFormFactor.current == FormFactor.PHONE } ?: t("Menu order"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
+        NavRow(t("Top and bottom bar buttons"), { nav.push(Screen.BarPlaces) }, tag = "setting_bar_places")
+        val phone = LocalFormFactor.current == FormFactor.PHONE
+        // A phone's, unset: left on the home page, the right end beside the Live screen's title (without a home page).
+        // A TV's or tablet's, unset ("Standard"): the menu in the middle, the buttons after it.
+        val side = if (phone) settings.menu.phoneTopSide ?: if (settings.showHome) BarSide.LEFT else BarSide.RIGHT else settings.menu.tvTopSide
+        val sides: List<BarSide?> = if (phone) BarSide.entries else listOf(null) + BarSide.entries
+        val value = when (side) {
+            null -> t("Standard")
+            BarSide.LEFT -> t("Left")
+            BarSide.CENTER -> t("Center")
+            BarSide.RIGHT -> t("Right")
+        }
+        ValueRow(t("Top bar alignment"), value, "setting_top_side") {
+            val next = sides[(sides.indexOf(side) + 1) % sides.size]
+            update { it.copy(menu = if (phone) it.menu.copy(phoneTopSide = next) else it.menu.copy(tvTopSide = next)) }
+        }
         NavRow(t("Order of the settings menu"), { nav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
         ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
     }

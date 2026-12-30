@@ -1,6 +1,7 @@
 {
   "0.9.86.9": [
     {"title": "Menu bars", "text": "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups."},
+    {"title": "Top bar alignment", "text": "Left, centre or right."},
     {"title": "Programme list", "text": "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive."},
     {"title": "Leaving the app", "text": "A new window now asks, with Yes and No side by side."},
     {"title": "Menu icons", "text": "The selected icon now shows by its colour alone, with no box."},

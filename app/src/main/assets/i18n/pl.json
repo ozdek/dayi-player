@@ -1967,6 +1967,13 @@
   "On phones, the bottom bar now floats over the page like glass.": "Na telefonach dolny pasek unosi się teraz nad stroną jak szkło.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "Opcja „Pokaż przewodnik TV” może teraz ukryć przewodnik na górnym i dolnym pasku.",
   "Film and series groups now show which playlist they are from.": "Grupy filmów i seriali pokazują teraz, z której playlisty pochodzą.",
+  "Top and bottom bar buttons": "Przyciski górnego i dolnego paska",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Wybierz przycisk, aby przenieść go między górnym paskiem a paskiem na dole.",
+  "Top bar alignment": "Wyrównanie górnego paska",
+  "Center": "Środek",
+  "Standard": "Standardowo",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Dotknij przycisku, aby go przenieść. Górne są na stronie głównej (bez niej – przy telewizji na żywo). Strona główna zostaje na dole.",
+  "Back to the default": "Przywróć domyślne",
   "Menu bars": "Paski menu",
   "Programme list": "Lista programów",
   "Leaving the app": "Wyjście z aplikacji",
@@ -1975,5 +1982,6 @@
   "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Na telefonach i tabletach dotknij › obok kanału, aby zobaczyć jego programy i oglądać z archiwum.",
   "A new window now asks, with Yes and No side by side.": "Teraz pyta nowe okno, z przyciskami Tak i Nie obok siebie.",
   "The selected icon now shows by its colour alone, with no box.": "Wybraną ikonę wyróżnia teraz sam kolor, bez ramki.",
-  "Watch now and More info now open the title the large picture is showing.": "„Oglądaj teraz” i „Więcej informacji” otwierają teraz tytuł pokazywany na dużym obrazie."
+  "Watch now and More info now open the title the large picture is showing.": "„Oglądaj teraz” i „Więcej informacji” otwierają teraz tytuł pokazywany na dużym obrazie.",
+  "Left, centre or right.": "Lewo, Środek, Prawo."
 }

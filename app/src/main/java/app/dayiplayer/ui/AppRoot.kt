@@ -381,6 +381,7 @@ fun AppRoot() {
                 Screen.RadioScenery -> app.dayiplayer.ui.settings.RadioSceneryPage()
                     Screen.SettingsOrder -> app.dayiplayer.ui.settings.SettingsOrderScreen()
                     Screen.RailOrder -> app.dayiplayer.ui.settings.RailOrderScreen()
+                    Screen.BarPlaces -> app.dayiplayer.ui.settings.BarPlacesScreen()
                     Screen.InfoBarLayout -> app.dayiplayer.ui.settings.InfoBarLayoutScreen()
                     Screen.RemoteButtonSettings -> app.dayiplayer.ui.organise.RemoteButtonsScreen()
                     Screen.Settings -> SettingsScreen(playInSettings)

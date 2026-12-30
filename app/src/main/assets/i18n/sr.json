@@ -1960,6 +1960,13 @@
   "On phones, the bottom bar now floats over the page like glass.": "На телефонима доња трака сада лебди изнад странице попут стакла.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "„Прикажи ТВ водич“ сада може да сакрије водич из горње и доње траке.",
   "Film and series groups now show which playlist they are from.": "Групе филмова и серија сада показују са које су плејлисте.",
+  "Top and bottom bar buttons": "Дугмад горње и доње траке",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Изаберите дугме да га преместите између горње траке и траке на дну.",
+  "Top bar alignment": "Поравнање горње траке",
+  "Center": "Средина",
+  "Standard": "Стандардно",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Додирните дугме да бисте га преместили. Горња су на почетној страници (без ње на ТВ-у уживо). Почетна остаје доле.",
+  "Back to the default": "Врати подразумевано",
   "Menu bars": "Траке менија",
   "Programme list": "Списак емисија",
   "Leaving the app": "Излаз из апликације",
@@ -1968,5 +1975,6 @@
   "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "На телефонима и таблетима додирните › поред канала да видите његове емисије и гледате из архиве.",
   "A new window now asks, with Yes and No side by side.": "Сада пита нови прозор, са дугмадима Да и Не једно поред другог.",
   "The selected icon now shows by its colour alone, with no box.": "Изабрана икона се сада препознаје само по боји, без оквира.",
-  "Watch now and More info now open the title the large picture is showing.": "„Гледај сада“ и „Више информација“ сада отварају наслов који приказује велика слика."
+  "Watch now and More info now open the title the large picture is showing.": "„Гледај сада“ и „Више информација“ сада отварају наслов који приказује велика слика.",
+  "Left, centre or right.": "Лево, Средина, Десно."
 }

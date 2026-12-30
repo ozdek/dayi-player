@@ -1967,6 +1967,13 @@
   "On phones, the bottom bar now floats over the page like glass.": "На телефонах нижняя панель теперь парит над страницей, как стекло.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "«Показывать телегид» теперь может убрать телепрограмму с верхней и нижней панелей.",
   "Film and series groups now show which playlist they are from.": "Группы фильмов и сериалов теперь показывают, из какого они плейлиста.",
+  "Top and bottom bar buttons": "Кнопки верхней и нижней панели",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Выберите кнопку, чтобы переместить её между верхней панелью и панелью внизу.",
+  "Top bar alignment": "Выравнивание верхней панели",
+  "Center": "По центру",
+  "Standard": "Стандартное",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Нажмите кнопку, чтобы переместить её. Верхние находятся на главной странице (без неё — в прямом эфире). «Главная» остаётся внизу.",
+  "Back to the default": "Вернуть по умолчанию",
   "Menu bars": "Панели меню",
   "Programme list": "Список передач",
   "Leaving the app": "Выход из приложения",
@@ -1975,5 +1982,6 @@
   "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "На телефонах и планшетах нажмите › рядом с каналом, чтобы увидеть его передачи и смотреть из архива.",
   "A new window now asks, with Yes and No side by side.": "Теперь спрашивает новое окно, кнопки «Да» и «Нет» стоят рядом.",
   "The selected icon now shows by its colour alone, with no box.": "Выбранный значок теперь выделяется только цветом, без рамки.",
-  "Watch now and More info now open the title the large picture is showing.": "«Смотреть сейчас» и «Подробнее» теперь открывают то, что показано на большой картинке."
+  "Watch now and More info now open the title the large picture is showing.": "«Смотреть сейчас» и «Подробнее» теперь открывают то, что показано на большой картинке.",
+  "Left, centre or right.": "Влево, По центру, Вправо."
 }

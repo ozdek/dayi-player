@@ -1959,6 +1959,13 @@
   "On phones, the bottom bar now floats over the page like glass.": "ਫ਼ੋਨਾਂ 'ਤੇ ਹੇਠਲੀ ਪੱਟੀ ਹੁਣ ਸ਼ੀਸ਼ੇ ਵਾਂਗ ਪੰਨੇ ਉੱਤੇ ਤੈਰਦੀ ਹੈ।",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "“ਟੀਵੀ ਗਾਈਡ ਦਿਖਾਓ” ਹੁਣ ਉੱਪਰਲੀ ਅਤੇ ਹੇਠਲੀ ਪੱਟੀ ਤੋਂ ਗਾਈਡ ਲੁਕਾ ਸਕਦਾ ਹੈ।",
   "Film and series groups now show which playlist they are from.": "ਫ਼ਿਲਮ ਅਤੇ ਸੀਰੀਜ਼ ਗਰੁੱਪ ਹੁਣ ਦੱਸਦੇ ਹਨ ਕਿ ਉਹ ਕਿਹੜੀ ਪਲੇਲਿਸਟ ਤੋਂ ਹਨ।",
+  "Top and bottom bar buttons": "ਉੱਪਰਲੀ ਅਤੇ ਹੇਠਲੀ ਬਾਰ ਦੇ ਬਟਨ",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "ਉੱਪਰਲੀ ਪੱਟੀ ਅਤੇ ਹੇਠਲੀ ਪੱਟੀ ਵਿਚਕਾਰ ਲਿਜਾਣ ਲਈ ਕੋਈ ਬਟਨ ਚੁਣੋ।",
+  "Top bar alignment": "ਉੱਪਰਲੀ ਪੱਟੀ ਦੀ ਸਥਿਤੀ",
+  "Center": "ਵਿਚਕਾਰ",
+  "Standard": "ਮਿਆਰੀ",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "ਹਿਲਾਉਣ ਲਈ ਬਟਨ ’ਤੇ ਟੈਪ ਕਰੋ। ਉੱਪਰਲੇ ਹੋਮ ਪੇਜ ’ਤੇ ਹਨ (ਹੋਮ ਨਾ ਹੋਵੇ ਤਾਂ ਲਾਈਵ ਟੀਵੀ ’ਤੇ)। ਹੋਮ ਹੇਠਾਂ ਹੀ ਰਹਿੰਦਾ ਹੈ।",
+  "Back to the default": "ਡਿਫਾਲਟ ’ਤੇ ਵਾਪਸ ਜਾਓ",
   "Menu bars": "ਮੀਨੂ ਬਾਰ",
   "Programme list": "ਪ੍ਰੋਗਰਾਮ ਸੂਚੀ",
   "Leaving the app": "ਐਪ ਤੋਂ ਬਾਹਰ ਜਾਣਾ",
@@ -1967,5 +1974,6 @@
   "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "ਫ਼ੋਨ ਅਤੇ ਟੈਬਲੇਟ 'ਤੇ ਚੈਨਲ ਦੇ ਨਾਲ › ਦਬਾ ਕੇ ਉਸਦੇ ਪ੍ਰੋਗਰਾਮ ਦੇਖੋ ਅਤੇ ਆਰਕਾਈਵ ਤੋਂ ਦੇਖੋ।",
   "A new window now asks, with Yes and No side by side.": "ਹੁਣ ਇੱਕ ਨਵੀਂ ਵਿੰਡੋ ਪੁੱਛਦੀ ਹੈ, ਹਾਂ ਅਤੇ ਨਹੀਂ ਨਾਲ-ਨਾਲ ਹੁੰਦੇ ਹਨ।",
   "The selected icon now shows by its colour alone, with no box.": "ਚੁਣਿਆ ਆਈਕਨ ਹੁਣ ਬਿਨਾਂ ਡੱਬੇ ਦੇ ਸਿਰਫ਼ ਆਪਣੇ ਰੰਗ ਨਾਲ ਦਿਸਦਾ ਹੈ।",
-  "Watch now and More info now open the title the large picture is showing.": "ਹੁਣੇ ਦੇਖੋ ਅਤੇ ਹੋਰ ਜਾਣਕਾਰੀ ਹੁਣ ਉਹੀ ਸਿਰਲੇਖ ਖੋਲ੍ਹਦੇ ਹਨ ਜੋ ਵੱਡੀ ਤਸਵੀਰ ਦਿਖਾ ਰਹੀ ਹੈ।"
+  "Watch now and More info now open the title the large picture is showing.": "ਹੁਣੇ ਦੇਖੋ ਅਤੇ ਹੋਰ ਜਾਣਕਾਰੀ ਹੁਣ ਉਹੀ ਸਿਰਲੇਖ ਖੋਲ੍ਹਦੇ ਹਨ ਜੋ ਵੱਡੀ ਤਸਵੀਰ ਦਿਖਾ ਰਹੀ ਹੈ।",
+  "Left, centre or right.": "ਖੱਬਾ, ਵਿਚਕਾਰ, ਸੱਜਾ."
 }

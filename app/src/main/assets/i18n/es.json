@@ -1967,6 +1967,13 @@
   "On phones, the bottom bar now floats over the page like glass.": "En los teléfonos, la barra inferior ahora flota sobre la página como un cristal.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "«Mostrar la guía de TV» ahora puede ocultar la guía de las barras superior e inferior.",
   "Film and series groups now show which playlist they are from.": "Los grupos de películas y series ahora muestran de qué lista son.",
+  "Top and bottom bar buttons": "Botones de las barras superior e inferior",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Elige un botón para moverlo entre la barra superior y una barra inferior.",
+  "Top bar alignment": "Alineación de la barra superior",
+  "Center": "Centro",
+  "Standard": "Estándar",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Toca un botón para moverlo. Los de arriba están en la página de inicio (sin ella, en la TV en directo). Inicio se queda abajo.",
+  "Back to the default": "Volver a lo predeterminado",
   "Menu bars": "Barras de menú",
   "Programme list": "Lista de programas",
   "Leaving the app": "Salir de la aplicación",
@@ -1975,5 +1982,6 @@
   "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "En teléfonos y tabletas, toca › junto a un canal para ver sus programas y verlos desde el archivo.",
   "A new window now asks, with Yes and No side by side.": "Ahora pregunta una ventana nueva, con Sí y No uno al lado del otro.",
   "The selected icon now shows by its colour alone, with no box.": "El icono seleccionado se distingue ahora solo por su color, sin recuadro.",
-  "Watch now and More info now open the title the large picture is showing.": "«Ver ahora» y «Más información» abren ahora el título que muestra la imagen grande."
+  "Watch now and More info now open the title the large picture is showing.": "«Ver ahora» y «Más información» abren ahora el título que muestra la imagen grande.",
+  "Left, centre or right.": "Izquierda, Centro, Derecha."
 }

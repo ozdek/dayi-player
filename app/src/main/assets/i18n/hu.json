@@ -1960,6 +1960,13 @@
   "On phones, the bottom bar now floats over the page like glass.": "Telefonon az alsó sáv mostantól üvegként lebeg az oldal fölött.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "A(z) „Műsorújság megjelenítése” már el tudja rejteni a műsorújságot a felső és az alsó sávról.",
   "Film and series groups now show which playlist they are from.": "A film- és sorozatcsoportok mostantól mutatják, melyik lejátszási listából valók.",
+  "Top and bottom bar buttons": "A felső és alsó sáv gombjai",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Válasszon egy gombot, hogy áthelyezze a felső sáv és egy alsó sáv között.",
+  "Top bar alignment": "A felső sáv igazítása",
+  "Center": "Középre",
+  "Standard": "Alapértelmezett",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Koppintson egy gombra az áthelyezéséhez. A felsők a kezdőlapon vannak (nélküle az élő tévénél). A Kezdőlap alul marad.",
+  "Back to the default": "Vissza az alapértékre",
   "Menu bars": "Menüsávok",
   "Programme list": "Műsorlista",
   "Leaving the app": "Kilépés az alkalmazásból",
@@ -1968,5 +1975,6 @@
   "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Telefonon és táblagépen koppintson a csatorna melletti › jelre a műsorok megtekintéséhez és az archívumból való lejátszáshoz.",
   "A new window now asks, with Yes and No side by side.": "Mostantól új ablak kérdez, egymás mellett az Igen és a Nem.",
   "The selected icon now shows by its colour alone, with no box.": "A kiválasztott ikont mostantól csak a színe jelzi, keret nélkül.",
-  "Watch now and More info now open the title the large picture is showing.": "A „Megtekintés most” és a „További információ” mostantól a nagy képen látható címet nyitja meg."
+  "Watch now and More info now open the title the large picture is showing.": "A „Megtekintés most” és a „További információ” mostantól a nagy képen látható címet nyitja meg.",
+  "Left, centre or right.": "Balra, Középre, Jobbra."
 }

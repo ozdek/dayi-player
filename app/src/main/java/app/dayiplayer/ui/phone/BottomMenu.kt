@@ -1,5 +1,7 @@
 package app.dayiplayer.ui.phone
 
+import app.dayiplayer.data.BarSide
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,15 +22,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
+import android.content.res.Configuration
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.compositionLocalOf
@@ -103,7 +104,9 @@ fun BottomMenu(upright: Boolean, video: Boolean, screen: @Composable BoxScope.()
         // Not over a sheet or a drawer of the page ([CoversBar]).
         if (menu && covers.intValue == 0) Box(Modifier.align(Alignment.BottomCenter).onSizeChanged { barHeight = it.height }) {
             // A page without a tab of its own (recordings, a person…) keeps the tab it was opened from.
-            PhoneBottomBar(nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE, upright)
+            CompositionLocalProvider(LocalPhoneAccounts provides { accounts = true }) {
+                PhoneBottomBar(nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE, upright)
+            }
         }
         if (accounts) {
             HomeAccount(settings, onClose = { accounts = false }) { add ->
@@ -139,27 +142,49 @@ private fun goesUnderBar(screen: Screen) = when (screen) {
 /** Opens the accounts window, which is drawn over the page and the bottom bar ([BottomMenu]). */
 internal val LocalPhoneAccounts = staticCompositionLocalOf<() -> Unit> { {} }
 
-/**
- * Search, Settings, the accounts and the assistant on phones, as round buttons. Only the home page has them
- * ([PhoneTopRow]); with the home page turned off, the Live screen does ([PhoneLiveTitle]). [button] gives each one its focus.
- */
+/** The buttons a phone has at the top: what the viewer put there ([phoneTop]), in the menu's order. */
 @Composable
-private fun PhoneButtons(onAccounts: () -> Unit, size: Dp, button: (String) -> Modifier) {
-    val nav = LocalNavigator.current
+private fun topTabs(current: PhoneTab): List<PhoneTab> {
     val graph = LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
-    val kids by graph.profiles.kidsOn.collectAsState(initial = false)
-    val assistant = MenuShown(settings, hasGuide = false, library = false, kids = kids).assistant
-    Row(Modifier.testTag("phone_top_bar"), horizontalArrangement = Arrangement.spacedBy(if (size < 44.dp) 4.dp else 8.dp)) {
-        fun tagged(tag: String) = button(tag).testTag(tag)
-        RoundButton(Icons.Rounded.Search, t("Search"), tagged("tab_search"), { openSection(nav, Screen.Search) }, size = size)
-        RoundButton(Icons.Rounded.Settings, t("Settings"), tagged("tab_settings"), { openSection(nav, Screen.Settings) }, size = size)
-        if (!kids || settings.profiles) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), tagged("home_account"), onAccounts, size = size)
-        if (assistant) RoundButton(Icons.Rounded.AutoAwesome, t("Ask Dayı Player"), tagged("tab_assistant"), { openSection(nav, Screen.Assistant) }, size = size)
+    val above = phoneTop(settings)
+    return menuTabs(settings, top = false, current).filter { it in above }
+}
+
+/**
+ * The top buttons of a phone, round like the header's. Only the home page has them ([PhoneTopRow]); with the home page
+ * turned off, the Live screen does ([PhoneLiveTitle]). They scroll sideways when they don't fit, and keep to [side] of their
+ * room. [button] gives each one its focus.
+ */
+@Composable
+private fun PhoneButtons(tabs: List<PhoneTab>, upright: Boolean, size: Dp, side: BarSide, modifier: Modifier, button: (String) -> Modifier) {
+    val open = tabOpener(upright)
+    val graph = LocalGraph.current
+    val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
+    val at = when (side) {
+        BarSide.LEFT -> Alignment.CenterStart
+        BarSide.CENTER -> Alignment.Center
+        BarSide.RIGHT -> Alignment.CenterEnd
+    }
+    Box(modifier, contentAlignment = at) {
+        Row(Modifier.horizontalScroll(rememberScrollState()).testTag("phone_top_bar"), horizontalArrangement = Arrangement.spacedBy(gap(size))) {
+            tabs.forEach { tab ->
+                val tag = tabTag(tab)
+                RoundButton(tabIcon(tab), tabLabel(tab, settings.libraryTogether), button(tag).testTag(tag), { open(tab) }, size = size)
+            }
+        }
     }
 }
 
-/** The top of the home page on phones, in its scrolling header: the logo, [PhoneButtons], then the weather and the date. */
+private fun gap(size: Dp) = if (size < 44.dp) 4.dp else 8.dp
+
+/** The width [count] buttons of [size] take side by side. */
+private fun buttonsWidth(count: Int, size: Dp) = if (count == 0) 0.dp else size * count + gap(size) * (count - 1)
+
+/**
+ * The top of the home page on phones, in its scrolling header: the logo, the top buttons, the weather and the date. More
+ * buttons than fit beside the date get a row of their own.
+ */
 @Composable
 internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, button: (String) -> Modifier = { Modifier }) {
     val graph = LocalGraph.current
@@ -167,37 +192,75 @@ internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, 
     val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
     val weather = weatherNow(place)
     val date = app.dayiplayer.ui.formatDate("EEEdMMMM", rememberNow(15_000))
+    val tabs = topTabs(PhoneTab.HOME)
+    val side = settings.menu.phoneTopSide ?: BarSide.LEFT
+    val upright = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // A narrow phone: smaller entries, so the weather and date keep their room.
         val narrow = maxWidth < 360.dp
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (narrow) 4.dp else 8.dp)) {
-            Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(if (narrow) 32.dp else 40.dp))
-            PhoneButtons(onAccounts, if (narrow) 38.dp else 44.dp, button)
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+        val size = if (narrow) 38.dp else 44.dp
+        val logo = if (narrow) 32.dp else 40.dp
+        val oneRow = logo + gap(size) * 2 + buttonsWidth(tabs.size, size) + 100.dp <= maxWidth
+        val dayRoom = maxWidth - logo - gap(size) * 2 - buttonsWidth(tabs.size, size)
+        val buttons: @Composable (Modifier) -> Unit = { room ->
+            CompositionLocalProvider(LocalPhoneAccounts provides onAccounts) { PhoneButtons(tabs, upright, size, side, room, button) }
+        }
+        val day: @Composable (Modifier, Alignment.Horizontal) -> Unit = { room, side ->
+            Column(room, horizontalAlignment = side) {
                 weather?.let { WeatherLine(it, place?.name) }
                 Text(date, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             }
         }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap(size))) {
+                Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(logo))
+                if (!oneRow) day(Modifier.weight(1f), Alignment.End)
+                else if (side == BarSide.RIGHT) {
+                    day(Modifier.weight(1f), Alignment.Start)
+                    buttons(Modifier)
+                } else if (side == BarSide.CENTER) {
+                    // Between the logo and the day, which takes no more than the buttons leave it.
+                    buttons(Modifier.weight(1f))
+                    day(Modifier.widthIn(max = dayRoom), Alignment.End)
+                } else {
+                    buttons(Modifier)
+                    day(Modifier.weight(1f), Alignment.End)
+                }
+            }
+            if (!oneRow) buttons(Modifier.fillMaxWidth())
+        }
     }
 }
 
-/** The Live screen's name over its video on phones; without a home page, [PhoneButtons] sit beside it. */
+/** The Live screen's name over its video on phones; without a home page, the top buttons sit beside it. */
 @Composable
 internal fun PhoneLiveTitle() {
     val graph = LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
-    Row(
+    val tabs = if (settings.showHome) emptyList() else topTabs(PhoneTab.LIVE)
+    val side = settings.menu.phoneTopSide ?: BarSide.RIGHT
+    val right = side == BarSide.RIGHT
+    BoxWithConstraints(
         Modifier.fillMaxWidth()
             // With the status bar hidden this screen reaches the top: the title still keeps clear of a camera cut-out.
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
             .padding(horizontal = 16.dp, vertical = 8.dp).testTag("phone_live_header"),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            t("Live TV"), modifier = Modifier.weight(1f).testTag("phone_live_title"), maxLines = 1, overflow = TextOverflow.Ellipsis,
-            style = TextStyle(color = Tokens.Text, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold),
-        )
-        if (!settings.showHome) PhoneButtons(LocalPhoneAccounts.current, 40.dp) { Modifier }
+        val size = 40.dp
+        val oneRow = buttonsWidth(tabs.size, size) + 130.dp <= maxWidth
+        val title: @Composable (Modifier) -> Unit = { room ->
+            Text(
+                t("Live TV"), modifier = room.testTag("phone_live_title"), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = TextStyle(color = Tokens.Text, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold),
+            )
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                title(if (oneRow && !right) Modifier else Modifier.weight(1f))
+                if (oneRow && tabs.isNotEmpty()) PhoneButtons(tabs, upright = true, size, side, if (right) Modifier else Modifier.weight(1f)) { Modifier }
+            }
+            if (!oneRow) PhoneButtons(tabs, upright = true, size, side, Modifier.fillMaxWidth()) { Modifier }
+        }
     }
 }
 
@@ -230,7 +293,7 @@ internal fun tabOf(screen: Screen): PhoneTab? = when (screen) {
     Screen.Radar -> PhoneTab.RADAR
     Screen.Recordings -> PhoneTab.RECORDINGS
     Screen.Assistant -> PhoneTab.ASSISTANT
-    Screen.Settings, Screen.SettingsOrder, Screen.RailOrder, Screen.InfoBarLayout, Screen.RemoteButtonSettings -> PhoneTab.SETTINGS
+    Screen.Settings, Screen.BarPlaces, Screen.SettingsOrder, Screen.RailOrder, Screen.InfoBarLayout, Screen.RemoteButtonSettings -> PhoneTab.SETTINGS
     else -> null
 }
 

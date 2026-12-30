@@ -1960,6 +1960,13 @@
   "On phones, the bottom bar now floats over the page like glass.": "На телефоните долната лента вече се носи над страницата като стъкло.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "„Показване на ТВ програмата“ вече може да скрие справочника от горната и долната лента.",
   "Film and series groups now show which playlist they are from.": "Групите с филми и сериали вече показват от кой плейлист са.",
+  "Top and bottom bar buttons": "Бутони в горната и долната лента",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Изберете бутон, за да го преместите между горната лента и лента долу.",
+  "Top bar alignment": "Подравняване на горната лента",
+  "Center": "В средата",
+  "Standard": "Стандартно",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Докоснете бутон, за да го преместите. Горните са на началната страница (без нея – при телевизия на живо). Началото остава долу.",
+  "Back to the default": "Връщане към подразбирането",
   "Menu bars": "Ленти с менюта",
   "Programme list": "Списък с предавания",
   "Leaving the app": "Изход от приложението",
@@ -1968,5 +1975,6 @@
   "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "На телефони и таблети докоснете › до канал, за да видите предаванията му и да гледате от архива.",
   "A new window now asks, with Yes and No side by side.": "Сега нов прозорец пита, с „Да“ и „Не“ един до друг.",
   "The selected icon now shows by its colour alone, with no box.": "Избраната икона вече се отличава само с цвета си, без рамка.",
-  "Watch now and More info now open the title the large picture is showing.": "„Гледайте сега“ и „Още информация“ вече отварят заглавието, което голямата картина показва."
+  "Watch now and More info now open the title the large picture is showing.": "„Гледайте сега“ и „Още информация“ вече отварят заглавието, което голямата картина показва.",
+  "Left, centre or right.": "Наляво, В средата, Надясно."
 }
