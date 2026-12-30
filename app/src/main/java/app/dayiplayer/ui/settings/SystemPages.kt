@@ -55,7 +55,7 @@ internal fun GeneralSection() {
             ToggleRow(t("Play the last channel when Dayı Player opens"), settings.resumeOnPhone, { update { it.copy(resumeOnPhone = !it.resumeOnPhone) } }, tag = "setting_resume_phone")
         }
         ToggleRow(
-            t("Show the TV guide"), settings.guideScreen, { update { it.copy(guideScreen = !it.guideScreen) } }, tag = "setting_guide_screen",
+            t("Use the TV guide screen"), settings.guideScreen, { update { it.copy(guideScreen = !it.guideScreen) } }, tag = "setting_guide_screen",
             caption = t("When off, Dayı Player opens fullscreen, Right opens the channel list and Back leaves the app.") +
                 (if (!settings.guideScreen) " " + t("The TV guide is still in the player's options when your playlist has one.") else ""),
         )

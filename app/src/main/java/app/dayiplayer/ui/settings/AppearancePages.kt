@@ -290,6 +290,10 @@ internal fun MenusPage() {
         Caption(t("Turn off what you don't use and it leaves the menus. Nothing is deleted, and you can turn it back on here."))
         ToggleRow(t("Show the home page"), settings.showHome, { update { it.copy(showHome = !it.showHome) } }, tag = "setting_show_home", caption = t("Home in the menu: what's on now, soon and tonight on your favourites and the channels you watched last, and films to go on with."))
         WeatherCityRow(settings) { update(it) }
+        ToggleRow(
+            t("Show the TV guide"), settings.menu.guide, { update { it.copy(menu = it.menu.copy(guide = !it.menu.guide)) } }, tag = "setting_show_guide",
+            caption = t("When off, the TV guide leaves the top and bottom bars. You can still open it from live TV."),
+        )
         ToggleRow(t("Show Sports"), settings.showSports, { update { it.copy(showSports = !it.showSports) } }, tag = "setting_show_sports", caption = t("Off takes Sports out of the menus and the games out of an empty Search. Turn it back on here."))
         ToggleRow(t("Show Radar"), settings.menu.radar, { update { it.copy(menu = it.menu.copy(radar = !it.menu.radar)) } }, tag = "setting_show_radar")
         ToggleRow(t("Show Radio"), settings.menu.radio, { update { it.copy(menu = it.menu.copy(radio = !it.menu.radio)) } }, tag = "setting_show_radio")
