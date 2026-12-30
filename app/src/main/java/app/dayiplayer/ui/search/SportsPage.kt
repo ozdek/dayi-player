@@ -323,7 +323,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
             mode && liveTv -> liveTv = false
             mode && wholePage -> wholePage = false
             mode -> leaveSportsMode()
-            else -> nav.back()
+            else -> nav.leave()
         }
     }
 

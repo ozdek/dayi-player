@@ -44,8 +44,7 @@ class DayiPlayerActivity : ComponentActivity() {
         // leaves Tiviate as Home does (Android 12 and later already do so). Added first, so every screen's own Back wins.
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                val player = graph.player
-                if (app.dayiplayer.player.BackgroundPlayback.wanted(onTv, player.backgroundPlayback, player.engine.state.value.isPlaying, inPip)) {
+                if (soundGoesOn()) {
                     moveTaskToBack(true)
                 } else {
                     isEnabled = false
@@ -217,6 +216,10 @@ class DayiPlayerActivity : ComponentActivity() {
     private var playingInBackground = false
 
     private val onTv get() = app.dayiplayer.ui.forcedFormFactor == app.dayiplayer.ui.FormFactor.TV || app.dayiplayer.ui.isTvDevice(this)
+
+    /** Leaving now would keep the sound going in the background. */
+    internal fun soundGoesOn(): Boolean =
+        app.dayiplayer.player.BackgroundPlayback.wanted(onTv, graph.player.backgroundPlayback, graph.player.engine.state.value.isPlaying, inPip)
 
     /** Picture-in-picture came with Android 7; the legacy build runs on 5.1. */
     private val inPip get() = android.os.Build.VERSION.SDK_INT >= 24 && isInPictureInPictureMode

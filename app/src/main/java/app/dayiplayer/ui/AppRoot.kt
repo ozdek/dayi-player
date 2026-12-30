@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -196,7 +197,23 @@ fun AppRoot() {
         }
     }
 
-    BackHandler(enabled = nav.canGoBack) { nav.back() }
+    // Back on phones and tablets: a section of the menu and the Live screen lead to the home page, and leaving always
+    // asks (unless turned off), also from a first screen with no Back of its own. Composed before the screens: whatever
+    // they close or walk back with Back comes first.
+    var exit by remember { mutableStateOf(false) }
+    val backSettings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
+    SideEffect { nav.backToHome = formFactor != FormFactor.TV && backSettings.showHome }
+    val liveToHome = nav.backToHome && nav.current == Screen.Player
+    BackHandler(enabled = !nav.canGoBack && nav.current != Screen.Loading && (backSettings.confirmExit || liveToHome)) {
+        // Sound that is to go on in the background: the home page would stop it, so the question comes right here.
+        val soundGoesOn = (context as? app.dayiplayer.DayiPlayerActivity)?.soundGoesOn() == true
+        when {
+            liveToHome && !soundGoesOn -> nav.home()
+            backSettings.confirmExit -> exit = true
+            else -> leaveApp(context)
+        }
+    }
+    BackHandler(enabled = nav.canGoBack) { nav.leave() }
     // HD, FHD and 4K copies as one channel: the copies are found when it is turned on, here or by a synced device.
     LaunchedEffect(Unit) {
         graph.settings.settings.map { it.mergeQualities }.distinctUntilChanged().collect { on -> if (on) graph.appScope.launch { graph.playlists.findCopies() } }
@@ -444,6 +461,10 @@ fun AppRoot() {
                 app.dayiplayer.ui.components.TelegramInviteDialog { app.dayiplayer.ui.components.UpdatePrompt.telegramInvite = false }
             }
             app.dayiplayer.ui.components.UpdatePrompt.release?.let { r -> app.dayiplayer.ui.components.UpdateDialog(r) { app.dayiplayer.ui.components.UpdatePrompt.release = null } }
+            if (exit) app.dayiplayer.ui.components.ExitDialog(
+                onLeave = { exit = false; leaveApp(context) },
+                onStay = { exit = false },
+            )
             fun unlock(pin: String): Boolean {
                 if (!app.dayiplayer.data.Parental.matches(appSettings, pin)) return false
                 graph.player.unlock()
@@ -531,4 +552,10 @@ private fun HdrNotice(playing: app.dayiplayer.player.PlaybackState) {
         app.dayiplayer.ui.player.Toast(t("This video is HDR, but your TV doesn't support HDR: the colours may look wrong. Try the HD version of the channel."))
         LaunchedEffect(shown) { kotlinx.coroutines.delay(8_000); shown = null }
     }
+}
+
+/** Out of Dayı Player: with the sound set to go on in the background it goes to the back, as the phone's Home button does. */
+private fun leaveApp(context: android.content.Context) {
+    val activity = context as? android.app.Activity ?: return
+    if ((activity as? app.dayiplayer.DayiPlayerActivity)?.soundGoesOn() == true) activity.moveTaskToBack(true) else activity.finish()
 }
