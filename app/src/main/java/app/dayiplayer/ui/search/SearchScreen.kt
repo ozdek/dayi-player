@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.ui.player.VideoSlot
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.Row
@@ -551,40 +550,28 @@ fun SearchScreen(radar: Boolean = false) {
         }
         if (result.channels.isNotEmpty()) {
             Section(t("Channels"), result.channels.size) {
-                // Columns of three, not one long row (GitHub #46); at most 50 are found, so no lazy list is needed.
-                Row(
-                    Modifier.roomForFocus().horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(FocusRoom),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    // GitHub #52: Down from a column's last channel goes on to the next column's first, so Down reaches them all.
-                    val stops = List(result.channels.size) { FocusRequester() }
-                    result.channels.withIndex().chunked(3).forEach { column ->
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            column.forEach { (i, c) ->
-                                val step = Modifier.focusRequester(stops[i]).focusProperties {
-                                    if (i % 3 == 2 && i + 1 < stops.size) down = stops[i + 1]
-                                    if (i % 3 == 0 && i > 0) up = stops[i - 1]
+                // Opened again (Back), the row starts beside the result opened last.
+                val opened = lastOpened?.takeIf { it.startsWith("search_channel_") }?.removePrefix("search_channel_")?.toIntOrNull()
+                val columns = androidx.compose.foundation.lazy.rememberLazyListState((channelColumn(opened ?: 0) - 1).coerceAtLeast(0))
+                ChannelColumns(result.channels.size, columns) { i, step ->
+                    val c = result.channels[i]
+                    FocusSurface(onClick = { lastOpened = "search_channel_$i"; play(c) }, modifier = Modifier.width(240.dp).then(step).reopenAt("search_channel_$i", reopen).testTag("search_channel_$i"), shape = Tokens.RowShape) {
+                        Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            ChannelLogo(c, 40.dp)
+                            Column {
+                                // GitHub #124 (trmdi): the channel playing gets the guide's green bars, and what's on now its progress.
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text(c.name, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+                                    app.dayiplayer.ui.components.ListMark(c.playlistId)
+                                    if (c.stableKey == current?.stableKey && c.playlistId == current?.playlistId) app.dayiplayer.ui.guide.PlayingBars("search_channel_playing")
                                 }
-                                FocusSurface(onClick = { lastOpened = "search_channel_$i"; play(c) }, modifier = Modifier.width(240.dp).then(step).reopenAt("search_channel_$i", reopen).testTag("search_channel_$i"), shape = Tokens.RowShape) {
-                                    Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        ChannelLogo(c, 40.dp)
-                                        Column {
-                                            // GitHub #124 (trmdi): the channel playing gets the guide's green bars, and what's on now its progress.
-                                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                                Text(c.name, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
-                                                app.dayiplayer.ui.components.ListMark(c.playlistId)
-                                                if (c.stableKey == current?.stableKey && c.playlistId == current?.playlistId) app.dayiplayer.ui.guide.PlayingBars("search_channel_playing")
-                                            }
-                                            c.epgRef?.let { channelsNow[it]?.now }?.let { p ->
-                                                Text(p.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("search_channel_now"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize))
-                                                app.dayiplayer.ui.components.ProgressLine(app.dayiplayer.ui.components.progressOf(p.startMs, p.stopMs, System.currentTimeMillis()), Modifier.padding(top = 3.dp), height = 2.dp)
-                                            }
-                                            // Another playlist's channel says whose it is.
-                                            if (c.playlistId != activePid) playlistsById[c.playlistId]?.let {
-                                                Text(it.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("search_channel_playlist"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
-                                            }
-                                        }
-                                    }
+                                c.epgRef?.let { channelsNow[it]?.now }?.let { p ->
+                                    Text(p.title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("search_channel_now"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize))
+                                    app.dayiplayer.ui.components.ProgressLine(app.dayiplayer.ui.components.progressOf(p.startMs, p.stopMs, System.currentTimeMillis()), Modifier.padding(top = 3.dp), height = 2.dp)
+                                }
+                                // Another playlist's channel says whose it is.
+                                if (c.playlistId != activePid) playlistsById[c.playlistId]?.let {
+                                    Text(it.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("search_channel_playlist"), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
                                 }
                             }
                         }
