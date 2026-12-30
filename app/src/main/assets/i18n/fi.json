@@ -1053,6 +1053,7 @@
 "The TV guide is still in the player's options when your playlist has one.": "TV-opas on yhä soittimen asetuksissa, kun soittolistassasi on sellainen.",
 "The channel's programmes beside the list": "Kanavan ohjelmat listan vieressä",
 "Right goes to them: OK plays an aired one from the archive, the one on now, or sets a reminder for a later one.": "Oikea vie niihin: OK toistaa esitetyn ohjelman arkistosta, nyt näytettävän tai asettaa muistutuksen myöhemmästä.",
+"The › beside a channel shows them: tap an aired one to play it from the archive, or a later one for a reminder. Hold one for its description.": "Kanavan vieressä oleva › näyttää ne: napauta esitettyä ohjelmaa toistaaksesi sen arkistosta tai myöhempää saadaksesi muistutuksen. Pidä painettuna nähdäksesi kuvauksen.",
 "Advanced": "Lisäasetukset",
 "Ask for the PIN": "Kysy PIN-koodia",
 "Backup server addresses (optional)": "Varapalvelinten osoitteet (valinnainen)",
