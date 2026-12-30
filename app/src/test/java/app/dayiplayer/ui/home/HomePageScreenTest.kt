@@ -340,6 +340,51 @@ class HomePageScreenTest {
         assertTrue(!exists("tab_sports") && !exists("tab_guide"))
     }
 
+    /** A TMDB answer as the app keeps it, so the row needs no network. */
+    private fun cache(path: String, json: String) = runBlocking(kotlinx.coroutines.Dispatchers.IO) {
+        for (language in listOf("en-US", "tr-TR")) graph.db.vod().cache(
+            app.dayiplayer.data.db.MetaCacheEntity("tmdb_home", "$path|$language||1", json, System.currentTimeMillis()),
+        )
+    }
+
+    /** The viewer's sections: the banner off, a TMDB list and their own list first, favorites off. */
+    private fun arrange() {
+        cache("movie/popular", """{"results":[{"id":1,"title":"Northern Lights Road"},{"id":2,"title":"Paper Kites"},{"id":3,"title":"Not In The Playlist"}]}""")
+        cache("list/7", """{"name":"Weekend","total_pages":1,"items":[{"id":4,"media_type":"tv","name":"Station Nine"},{"id":5,"title":"Copper Hill"}]}""")
+        runBlocking {
+            graph.settings.update {
+                var home = app.dayiplayer.data.HomeSections().add(app.dayiplayer.data.HomeList(7, "Weekend"))
+                    .toggle("banner").toggle("favorites").toggle("tmdb_popular_films")
+                repeat(30) { home = home.move("tmdb_popular_films", -1) }
+                repeat(30) { home = home.move("list:7", -1) }
+                home = home.move("list:7", 1)
+                it.copy(tmdbKey = "key", menu = it.menu.copy(home = home))
+            }
+        }
+    }
+
+    private fun arranged(device: FormFactor, name: String) {
+        arrange()
+        show(device)
+        waitFor { exists("home_tmdb_popular_films_0") && exists("home_list:7_0") }
+        assertTrue(!exists("home_hero") && !exists("home_favorites_0"))
+        val films = rule.onNodeWithTag("home_tmdb_popular_films_0").getUnclippedBoundsInRoot()
+        val list = rule.onNodeWithTag("home_list:7_0").getUnclippedBoundsInRoot()
+        assertTrue(films.top < list.top)
+        shot(name)
+    }
+
+    @Test
+    fun theViewersSectionsOnATv() = arranged(FormFactor.TV, "tv-arranged")
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun theViewersSectionsOnAPhone() = arranged(FormFactor.PHONE, "phone-arranged")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1200dp-port-xhdpi")
+    fun theViewersSectionsOnATablet() = arranged(FormFactor.TABLET, "tablet-arranged")
+
     @Test
     fun theAccountWindowOpensAndCloses() {
         showAtBanner()

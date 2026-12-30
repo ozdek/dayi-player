@@ -339,6 +339,8 @@ data class MenuSections(
     val tvBottom: Set<String>? = null,
     /** TVs and tablets: the header's menu and buttons kept together on one side; null: the menu in the middle, the buttons after it. */
     val tvTopSide: BarSide? = null,
+    /** The home page's sections: which show and in what order. */
+    val home: HomeSections = HomeSections(),
 )
 
 /** Where the viewer put the top bar. */
@@ -1132,6 +1134,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LIVE_LISTS] = next.menu.live.playlists
             p[LIVE_CLOSED] = next.menu.live.closed
             p.setOrRemove(WEATHER_PLACE, next.menu.weatherPlace)
+            p.setOrRemove(HOME_ORDER, next.menu.home.order.joinToString(",").ifEmpty { null })
+            p[HOME_OFF] = next.menu.home.off
+            p[HOME_ON] = next.menu.home.on
+            p.setOrRemove(HOME_LISTS, HomeSections.encodeLists(next.menu.home.lists))
             p[SHOW_HOME] = next.showHome
             p[LIBRARY_TOGETHER] = next.library.together
             p[LIBRARY_ALL] = next.library.allPlaylists
@@ -1415,7 +1421,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             phoneTop = p[PHONE_TOP],
             phoneTopSide = BarSide.entries.firstOrNull { it.name == p[PHONE_TOP_SIDE] },
             tvBottom = p[TV_BOTTOM],
-            tvTopSide = BarSide.entries.firstOrNull { it.name == p[TV_TOP_SIDE] }),
+            tvTopSide = BarSide.entries.firstOrNull { it.name == p[TV_TOP_SIDE] },
+            home = HomeSections(p[HOME_ORDER]?.split(',')?.filter { it.isNotEmpty() }.orEmpty(), p[HOME_OFF] ?: emptySet(), p[HOME_ON] ?: emptySet(), HomeSections.decodeLists(p[HOME_LISTS]))),
         showHome = p[SHOW_HOME] ?: true,
         library = LibraryPrefs(
             together = p[LIBRARY_TOGETHER] ?: false,
@@ -1734,6 +1741,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SHOW_RECORDINGS = booleanPreferencesKey("show_recordings")
         private val SHOW_RADIO = booleanPreferencesKey("show_radio")
         private val MENU_GUIDE = booleanPreferencesKey("menu_guide")
+        private val HOME_ORDER = stringPreferencesKey("home_order")
+        private val HOME_OFF = stringSetPreferencesKey("home_off")
+        private val HOME_ON = stringSetPreferencesKey("home_on")
+        private val HOME_LISTS = stringPreferencesKey("home_lists")
         private val SHOW_LIBRARY = booleanPreferencesKey("show_library")
         private val STUCK_RESTART = intPreferencesKey("stuck_restart_sec")
         private val GROUP_COUNTS = booleanPreferencesKey("group_counts")
