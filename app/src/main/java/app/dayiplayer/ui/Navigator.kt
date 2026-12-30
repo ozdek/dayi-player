@@ -1,6 +1,8 @@
 package app.dayiplayer.ui
 
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.db.PlaylistType
@@ -82,6 +84,7 @@ class Navigator(initial: Screen) {
         androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot {
             stack.clear()
             stack.add(screen)
+            section = null
         }
     }
 
@@ -99,7 +102,35 @@ class Navigator(initial: Screen) {
     fun back(): Boolean {
         if (stack.size <= 1) return false
         stack.removeAt(stack.lastIndex)
+        if (stack.size == 1) section = null
         return true
+    }
+
+    /** The section of the menu open over the Live screen. */
+    private var section: Screen? = null
+
+    /** Phones and tablets with a home page: Back from a section of the menu, or from the Live screen, goes there. */
+    var backToHome by androidx.compose.runtime.mutableStateOf(false)
+
+    /** The current screen was opened from the menu. */
+    fun openedFromMenu() { section = stack.last() }
+
+    /** The home page over the Live screen. */
+    fun home() {
+        androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot {
+            replaceAll(Screen.Player)
+            push(Screen.Home)
+        }
+    }
+
+    /** The viewer's Back on a screen with nothing open of its own. (The app's own returns use [back].) */
+    fun leave(): Boolean {
+        val top = stack.lastOrNull()
+        if (backToHome && stack.size == 2 && stack.first() == Screen.Player && top == section && top != Screen.Home) {
+            home()
+            return true
+        }
+        return back()
     }
 }
 
