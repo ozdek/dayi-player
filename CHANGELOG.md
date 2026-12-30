@@ -15,6 +15,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - The account button has a new icon, a list with a play mark, on TV, phones and tablets.
 
 ### Fixed
+- Search no longer freezes while showing many matching channels. It now draws only the channels on screen, which matters most with several playlists on a slow TV box.
 - On phones and tablets, Back on Series, Films, Radio and the other menu pages now goes to the home page, and one more Back asks whether to leave. Before, it went to Live TV and the next Back could close Dayı Player without asking.
 
 ## 0.9.86.9 — 2026-12-30
