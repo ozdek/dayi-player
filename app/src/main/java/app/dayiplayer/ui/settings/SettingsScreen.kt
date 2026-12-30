@@ -11,7 +11,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.data.mergeCardOrder
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.guide.railOrder
+import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.phone.menuTabs
+import app.dayiplayer.ui.phone.phoneTop
+import app.dayiplayer.ui.phone.withPhonePlace
 import app.dayiplayer.ui.phone.railTag
 import app.dayiplayer.ui.phone.tabLabel
 import app.dayiplayer.ui.LocalFormFactor
@@ -52,6 +55,34 @@ fun RailOrderScreen() {
             }
         },
     )
+}
+
+/** Settings → Menus and groups on phones: for each button, the top of the home page or the bottom bar. */
+@Composable
+fun BarPlacesScreen() {
+    val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
+    val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val above = phoneTop(settings)
+    // Home stays in the bottom bar: the top buttons are on it.
+    val tabs = menuTabs(settings, top = false, current = null).filter { it != PhoneTab.HOME }
+    app.dayiplayer.ui.organise.ManagerFrame(
+        t("Top and bottom bar buttons"),
+        t("Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom."),
+        "bar_places",
+        actions = { ActionButton(t("Back to the default"), { scope.launch { graph.settings.update { it.copy(menu = it.menu.copy(phoneTop = null)) } } }, tag = "bar_places_reset") },
+    ) {
+        SectionColumn {
+            tabs.forEach { tab ->
+                androidx.compose.runtime.key(tab) {
+                    val top = tab in above
+                    ValueRow(tabLabel(tab, settings.libraryTogether), if (top) t("Top") else t("Bottom"), "place_${tab.name.lowercase()}") {
+                        scope.launch { graph.settings.update { withPhonePlace(it, tab, !top) } }
+                    }
+                }
+            }
+        }
+    }
 }
 
 /** A list of (tag, label) to put in order with the remote or by touch; an empty saved order is the default one. */

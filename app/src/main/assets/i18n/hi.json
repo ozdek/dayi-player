@@ -1957,5 +1957,9 @@
   "The round buttons at the top now show only on the home page.": "ऊपर के गोल बटन अब सिर्फ़ होम पेज पर दिखते हैं।",
   "On phones, the bottom bar now floats over the page like glass.": "फ़ोन पर नीचे की पट्टी अब काँच की तरह पेज के ऊपर तैरती है।",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "“टीवी गाइड दिखाएँ” से अब ऊपर और नीचे की पट्टी से गाइड छिपाई जा सकती है।",
-  "Film and series groups now show which playlist they are from.": "फ़िल्म और सीरीज़ के समूह अब बताते हैं कि वे किस प्लेलिस्ट से हैं।"
+  "Film and series groups now show which playlist they are from.": "फ़िल्म और सीरीज़ के समूह अब बताते हैं कि वे किस प्लेलिस्ट से हैं।",
+  "Top and bottom bar buttons": "ऊपर और नीचे की बार के बटन",
+  "Top buttons side": "ऊपरी बटनों की तरफ़",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "किसी बटन को हटाकर दूसरी जगह रखने के लिए उस पर टैप करें। ऊपर वाले होम पेज पर रहते हैं (होम न हो तो लाइव टीवी पर)। होम नीचे ही रहता है।",
+  "Back to the default": "डिफ़ॉल्ट पर लौटें"
 }

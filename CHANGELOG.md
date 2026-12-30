@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+
+- On phones you can choose which buttons are at the top of the home page and which are in the bottom bar, and which side the top ones are on (Settings → Appearance → Menus and groups).
+
 ## 0.9.86.8 — 2026-12-30
 
 Everything since 0.9.86.7.

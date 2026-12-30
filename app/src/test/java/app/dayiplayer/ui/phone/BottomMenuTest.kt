@@ -329,11 +329,11 @@ class BottomMenuTest {
         rule.waitUntil(15_000) { tabs.all(::exists) }
         for (rail in app.dayiplayer.ui.guide.railOrder(emptyList())) {
             val tab = if (rail == "rail_tv") "tab_live" else rail.replace("rail_", "tab_")
-            // Search, Settings and the assistant are at the top of the home page.
-            if (tab !in topButtons) assertTrue("no tab for $rail", exists(tab))
+            // Search, Settings, the account and the assistant are at the top of the home page.
+            if (tab !in topButtons && rail != "rail_account") assertTrue("no tab for $rail", exists(tab))
         }
         tab("tab_home")
-        rule.waitUntil(15_000) { topButtons.all(::exists) }
+        rule.waitUntil(15_000) { (topButtons + "home_account").all(::exists) }
         tab("tab_assistant")
     }
 
@@ -399,6 +399,78 @@ class BottomMenuTest {
         rule.waitUntil(15_000) { exists("phone_home") }
         assertTrue(!exists("phone_live_title") && !exists("phone_top_bar"))
         shot("top-tablet-upright")
+    }
+
+    /** Every button can be moved: what is at the top leaves the bottom bar, and the other way round. */
+    @Test
+    fun theViewerChoosesWhatIsAtTheTopAndAtTheBottom() {
+        show(FormFactor.PHONE) {
+            it.copy(startFullscreen = false, menu = it.menu.copy(phoneTop = setOf("radar", "live", "account"), phoneTopRight = true))
+        }
+        rule.waitUntil(15_000) { exists("tab_search") && exists("tab_settings") }
+        // On the Live screen (with a home page) there are no top buttons; the bar has what is not at the top.
+        assertTrue(!exists("phone_top_bar") && !exists("tab_radar") && !exists("tab_live") && !exists("home_account"))
+        shot("places-bottom")
+        tab("tab_home")
+        rule.waitUntil(15_000) { exists("home_header") && exists("tab_radar") }
+        val row = hasAnyAncestor(hasTestTag("phone_top_bar"))
+        for (name in listOf("tab_live", "tab_radar", "home_account")) rule.onNodeWithTag(name).assert(row)
+        for (name in listOf("tab_search", "tab_settings")) rule.onNodeWithTag(name).assert(hasAnyAncestor(hasTestTag("phone_bottom_bar")))
+        val header = rule.onNodeWithTag("home_header").fetchSemanticsNode().boundsInRoot
+        val last = rule.onNodeWithTag("tab_radar").fetchSemanticsNode().boundsInRoot
+        assertTrue("at the right end: ${header.right} ${last.right}", header.right - last.right < 4f)
+        shot("places-top-right")
+    }
+
+    /** More buttons than fit beside the date take a row of their own, which scrolls. */
+    @Test
+    fun manyTopButtonsTakeARowOfTheirOwn() {
+        val many = setOf("live", "guide", "search", "sports", "radar", "radio", "settings", "account")
+        show(FormFactor.PHONE) { it.copy(startFullscreen = false, menu = it.menu.copy(phoneTop = many)) }
+        tab("tab_home")
+        rule.waitUntil(15_000) { exists("home_header") && exists("tab_radar") }
+        val header = rule.onNodeWithTag("home_header").fetchSemanticsNode().boundsInRoot
+        val row = rule.onNodeWithTag("phone_top_bar").fetchSemanticsNode().boundsInRoot
+        assertTrue(row.left - header.left < 4f && row.right <= header.right)
+        shot("places-many")
+        rule.onNodeWithTag("home_account").performScrollTo().performClick()
+        rule.waitUntil(10_000) { exists("home_account_dialog") }
+    }
+
+    /** Without a home page the top buttons are beside the Live title, on the chosen side. */
+    @Test
+    fun withoutAHomePageTheChosenButtonsAreBesideTheLiveTitle() {
+        show(FormFactor.PHONE) {
+            it.copy(showHome = false, startFullscreen = false, menu = it.menu.copy(phoneTop = setOf("search", "account"), phoneTopRight = false))
+        }
+        rule.waitUntil(15_000) { exists("phone_live_header") && exists("tab_search") && exists("tab_settings") }
+        rule.onNodeWithTag("tab_settings").assert(hasAnyAncestor(hasTestTag("phone_bottom_bar")))
+        val title = rule.onNodeWithTag("phone_live_title").fetchSemanticsNode().boundsInRoot
+        val search = rule.onNodeWithTag("tab_search").fetchSemanticsNode().boundsInRoot
+        assertTrue(search.left >= title.right && search.left < title.right + 40f)
+        shot("places-live-left")
+        rule.onNodeWithTag("home_account").performClick()
+        rule.waitUntil(10_000) { exists("home_account_dialog") }
+    }
+
+    @Test
+    fun theButtonsAreMovedInSettings() {
+        app.dayiplayer.ui.settings.SettingsPlace.close()
+        show(FormFactor.PHONE)
+        tab("tab_settings")
+        scrollAndClick("section_menus")
+        rule.waitUntil(10_000) { exists("setting_bar_places") }
+        rule.onNodeWithTag("setting_top_side").performScrollTo()
+        shot("places-setting")
+        scrollAndClick("setting_bar_places")
+        rule.waitUntil(10_000) { exists("place_radar") }
+        assertTrue(!exists("place_home"))
+        shot("places-page")
+        scrollAndClick("place_radar")
+        rule.waitUntil(10_000) { "radar" in graph.settings.latest.menu.phoneTop.orEmpty() && !exists("tab_radar") }
+        assertTrue("search" in graph.settings.latest.menu.phoneTop.orEmpty())
+        scrollAndClick("place_search")
+        rule.waitUntil(10_000) { exists("tab_search") }
     }
 
     @Test

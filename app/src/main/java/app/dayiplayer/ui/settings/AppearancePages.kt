@@ -306,6 +306,12 @@ internal fun MenusPage() {
         }
         // A phone calls it "Menu order" (orderTitle). The literal stays first: tools/ai/settings_catalogue.py reads it.
         NavRow(t("Order of the top bar").takeUnless { LocalFormFactor.current == FormFactor.PHONE } ?: t("Menu order"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
+        if (LocalFormFactor.current == FormFactor.PHONE) {
+            NavRow(t("Top and bottom bar buttons"), { nav.push(Screen.BarPlaces) }, tag = "setting_bar_places")
+            // Unset: left on the home page, the right end beside the Live screen's title (without a home page).
+            val right = settings.menu.phoneTopRight ?: !settings.showHome
+            ValueRow(t("Top buttons side"), if (right) t("Right") else t("Left"), "setting_top_side") { update { it.copy(menu = it.menu.copy(phoneTopRight = !right)) } }
+        }
         NavRow(t("Order of the settings menu"), { nav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
         ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))
     }
