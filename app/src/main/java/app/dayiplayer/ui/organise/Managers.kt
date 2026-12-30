@@ -71,7 +71,8 @@ internal fun ManagerFrame(title: String, hint: String, tag: String, actions: @Co
     Column(Modifier.fillMaxSize().pageBackground().padding(Tokens.SafeMargin).testTag(tag), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(title, style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
         Text(hint, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { actions() }
+        // Onto a second line where they don't fit (a phone held upright).
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
         content()
     }
 }

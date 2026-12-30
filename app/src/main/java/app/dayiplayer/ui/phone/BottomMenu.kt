@@ -1,5 +1,6 @@
 package app.dayiplayer.ui.phone
 
+import app.dayiplayer.data.AppSettings
 import app.dayiplayer.data.BarSide
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.Image
@@ -189,9 +190,6 @@ private fun buttonsWidth(count: Int, size: Dp) = if (count == 0) 0.dp else size 
 internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, button: (String) -> Modifier = { Modifier }) {
     val graph = LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
-    val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
-    val weather = weatherNow(place)
-    val date = app.dayiplayer.ui.formatDate("EEEdMMMM", rememberNow(15_000))
     val tabs = topTabs(PhoneTab.HOME)
     val side = settings.menu.phoneTopSide ?: BarSide.LEFT
     val upright = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
@@ -205,31 +203,47 @@ internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, 
         val buttons: @Composable (Modifier) -> Unit = { room ->
             CompositionLocalProvider(LocalPhoneAccounts provides onAccounts) { PhoneButtons(tabs, upright, size, side, room, button) }
         }
-        val day: @Composable (Modifier, Alignment.Horizontal) -> Unit = { room, side ->
-            Column(room, horizontalAlignment = side) {
-                weather?.let { WeatherLine(it, place?.name) }
-                Text(date, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
-            }
-        }
+        val withDay = !settings.menu.dayBottom
+        // Unset: on the side away from the buttons.
+        val dayLeft = (settings.menu.daySide ?: if (side == BarSide.RIGHT) BarSide.LEFT else BarSide.RIGHT) == BarSide.LEFT
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap(size))) {
                 Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(logo))
-                if (!oneRow) day(Modifier.weight(1f), Alignment.End)
-                else if (side == BarSide.RIGHT) {
-                    day(Modifier.weight(1f), Alignment.Start)
-                    buttons(Modifier)
-                } else if (side == BarSide.CENTER) {
-                    // Between the logo and the day, which takes no more than the buttons leave it.
-                    buttons(Modifier.weight(1f))
-                    day(Modifier.widthIn(max = dayRoom), Alignment.End)
+                if (!oneRow) {
+                    if (withDay) PhoneDay(settings, Modifier.weight(1f), if (settings.menu.daySide == BarSide.LEFT) Alignment.Start else Alignment.End)
                 } else {
-                    buttons(Modifier)
-                    day(Modifier.weight(1f), Alignment.End)
+                    // The day takes no more than the buttons leave it.
+                    if (withDay && dayLeft) PhoneDay(settings, Modifier.widthIn(max = dayRoom), Alignment.Start)
+                    buttons(Modifier.weight(1f))
+                    if (withDay && !dayLeft) PhoneDay(settings, Modifier.widthIn(max = dayRoom), Alignment.End)
                 }
             }
             if (!oneRow) buttons(Modifier.fillMaxWidth())
         }
     }
+}
+
+/** The town's weather over the date, on a phone's home page. */
+@Composable
+private fun PhoneDay(settings: AppSettings, modifier: Modifier, align: Alignment.Horizontal) {
+    val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
+    val weather = weatherNow(place)
+    val date = app.dayiplayer.ui.formatDate("EEEdMMMM", rememberNow(15_000))
+    Column(modifier.testTag("phone_day"), horizontalAlignment = align) {
+        weather?.let { WeatherLine(it, place?.name) }
+        Text(date, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+    }
+}
+
+/** The weather and date under the home page, for a viewer who moved them to the bottom; above the bottom bar. */
+@Composable
+internal fun PhoneDayFooter() {
+    val graph = LocalGraph.current
+    val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
+    PhoneDay(
+        settings, Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp + LocalBarRoom.current),
+        if (settings.menu.daySide == BarSide.LEFT) Alignment.Start else Alignment.End,
+    )
 }
 
 /** The Live screen's name over its video on phones; without a home page, the top buttons sit beside it. */

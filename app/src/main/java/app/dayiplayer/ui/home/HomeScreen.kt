@@ -259,7 +259,8 @@ fun HomeScreen() {
         val rowHeight = resumeCard * 9 / 16 + 100.dp * density.fontScale.coerceAtLeast(1f)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val above = side + if (phone) with(density) { headerHeight.toDp() } + 14.dp else 0.dp
-            val barRoom = app.dayiplayer.ui.phone.LocalBarRoom.current
+            // The day under the list takes the floating bar's room itself.
+            val barRoom = if (phone && settings.menu.dayBottom) 0.dp else app.dayiplayer.ui.phone.LocalBarRoom.current
             val room = maxHeight - above - (if (phone) 18.dp else 22.dp) - rowHeight - barRoom
             LazyColumn(
                 state = list,
@@ -356,6 +357,7 @@ fun HomeScreen() {
                 rows.forEach { channelRow(it) }
             }
         }
+        if (phone && settings.menu.dayBottom) app.dayiplayer.ui.phone.PhoneDayFooter()
     }
     }
     // A phone or tablet: Back on the home page leaves the app (it went to the live TV screen under it first). Before

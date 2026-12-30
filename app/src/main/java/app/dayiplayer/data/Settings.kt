@@ -339,6 +339,12 @@ data class MenuSections(
     val tvBottom: Set<String>? = null,
     /** TVs and tablets: the header's menu and buttons kept together on one side; null: the menu in the middle, the buttons after it. */
     val tvTopSide: BarSide? = null,
+    /** The weather and date (on TVs and tablets the clock too) under the page instead of at its top. */
+    /** TVs and tablets: the header's round buttons in the viewer's order, as rail tags; empty: the usual one. */
+    val headerOrder: List<String> = emptyList(),
+    val dayBottom: Boolean = false,
+    /** The side of the weather and date, LEFT or RIGHT; null: the right, on a phone the side away from the top buttons. */
+    val daySide: BarSide? = null,
 )
 
 /** Where the viewer put the top bar. */
@@ -1126,6 +1132,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p.setOrRemove(PHONE_TOP_SIDE, next.menu.phoneTopSide?.name)
             p.setOrRemove(TV_BOTTOM, next.menu.tvBottom)
             p.setOrRemove(TV_TOP_SIDE, next.menu.tvTopSide?.name)
+            p[HEADER_ORDER] = next.menu.headerOrder.joinToString(",")
+            p[DAY_BOTTOM] = next.menu.dayBottom
+            p.setOrRemove(DAY_SIDE, next.menu.daySide?.name)
             p[FULLSCREEN_UPRIGHT] = next.menu.fullscreenUpright
             p.setOrRemove(FOLLOWED_SERIES, next.menu.followedSeries)
             p[LIVE_ALL] = next.menu.live.allPlaylists
@@ -1415,7 +1424,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             phoneTop = p[PHONE_TOP],
             phoneTopSide = BarSide.entries.firstOrNull { it.name == p[PHONE_TOP_SIDE] },
             tvBottom = p[TV_BOTTOM],
-            tvTopSide = BarSide.entries.firstOrNull { it.name == p[TV_TOP_SIDE] }),
+            tvTopSide = BarSide.entries.firstOrNull { it.name == p[TV_TOP_SIDE] },
+                headerOrder = p[HEADER_ORDER]?.split(',')?.filter { it.isNotBlank() }.orEmpty(),
+                dayBottom = p[DAY_BOTTOM] ?: false,
+                daySide = BarSide.entries.firstOrNull { it.name == p[DAY_SIDE] }),
         showHome = p[SHOW_HOME] ?: true,
         library = LibraryPrefs(
             together = p[LIBRARY_TOGETHER] ?: false,
@@ -1720,6 +1732,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val PHONE_TOP_SIDE = stringPreferencesKey("phone_top_side")
         private val TV_BOTTOM = stringSetPreferencesKey("tv_bottom_buttons")
         private val TV_TOP_SIDE = stringPreferencesKey("tv_top_side")
+        private val HEADER_ORDER = stringPreferencesKey("header_order")
+        private val DAY_BOTTOM = booleanPreferencesKey("day_bottom")
+        private val DAY_SIDE = stringPreferencesKey("day_side")
         private val LIBRARY_MERGE = booleanPreferencesKey("library_merge_copies")
         private val FILM_GENRES = booleanPreferencesKey("film_genres")
         private val ASSISTANT_SHOWN = booleanPreferencesKey("assistant_shown")
