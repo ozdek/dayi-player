@@ -269,6 +269,7 @@ internal fun openSection(nav: Navigator, screen: Screen) {
     if (nav.current == screen) return
     nav.replaceAll(if (nav.entries.first() == Screen.NoPlaylist) Screen.NoPlaylist else Screen.Player)
     nav.push(screen)
+    nav.openedFromMenu()
 }
 
 /** Not while the app is being set up ([first]: the screen at the bottom of the stack) or a playlist is loading. */

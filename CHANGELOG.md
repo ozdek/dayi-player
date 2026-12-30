@@ -7,6 +7,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 - **Films and series: holding Left or Right now runs through the film.** The longer you hold, the faster it goes, and it jumps there when you let go, instead of getting stuck on the way.
 
+### Fixed
+- On phones and tablets, Back on Series, Films, Radio and the other menu pages now goes to the home page, and one more Back asks whether to leave. Before, it went to Live TV and the next Back could close Dayı Player without asking.
+
 ## 0.9.86.9 — 2026-12-30
 
 Everything since 0.9.86.8.

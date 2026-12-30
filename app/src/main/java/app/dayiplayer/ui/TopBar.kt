@@ -182,6 +182,7 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
     fun go(to: Screen) {
         nav.replaceAll(if (nav.entries.first() == Screen.NoPlaylist) Screen.NoPlaylist else Screen.Player)
         nav.push(to)
+        nav.openedFromMenu()
     }
 
     var accounts by rememberSaveable { mutableStateOf(false) }

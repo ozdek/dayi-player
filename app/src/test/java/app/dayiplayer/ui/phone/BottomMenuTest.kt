@@ -148,6 +148,55 @@ class BottomMenuTest {
         }
     }
 
+    private fun back() {
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+    }
+
+    /** Back from a menu section goes to Home, and leaving from there asks. */
+    private fun backFromASectionAsksOnHome(device: FormFactor) {
+        show(device) { it.copy(showHome = true) }
+        rule.waitUntil(15_000) { exists(menuTag()) }
+        for (section in listOf("tab_series", "tab_library", "tab_radio")) {
+            tab(section)
+            back()
+            rule.waitUntil(15_000) { exists("home_screen") }
+            assertTrue(!exists("exit_yes"))
+        }
+        back()
+        rule.waitUntil(15_000) { exists("exit_yes") }
+    }
+
+    @Test
+    fun backFromASectionOnAPhoneAsksOnHome() = backFromASectionAsksOnHome(FormFactor.PHONE)
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun backFromASectionOnATabletAsksOnHome() = backFromASectionAsksOnHome(FormFactor.TABLET)
+
+    /** The Live screen is the bottom of the stack: Back there goes on to Home, not out of the app. */
+    @Test
+    fun backOnAPhonesLiveScreenGoesHome() {
+        show(FormFactor.PHONE) { it.copy(showHome = true) }
+        rule.waitUntil(15_000) { exists("phone_bottom_bar") && exists("tab_live") }
+        tab("tab_live")
+        back()
+        rule.waitUntil(15_000) { exists("home_screen") }
+        back()
+        rule.waitUntil(15_000) { exists("exit_yes") }
+    }
+
+    @Test
+    fun withoutAHomePageBackFromASectionGoesToLiveThenAsks() {
+        show(FormFactor.PHONE) { it.copy(showHome = false) }
+        rule.waitUntil(15_000) { exists("phone_bottom_bar") }
+        tab("tab_series")
+        back()
+        assertTrue(!exists("exit_yes"))
+        back()
+        rule.waitUntil(15_000) { exists("exit_yes") }
+    }
+
     @Test
     fun aPhoneKeepsTheMenuOnEveryScreen() {
         show(FormFactor.PHONE)
