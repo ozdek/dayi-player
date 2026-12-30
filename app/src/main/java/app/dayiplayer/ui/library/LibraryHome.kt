@@ -206,7 +206,8 @@ fun LibraryScreen() {
             Crossfade(heroImage, animationSpec = if (ThemeState.animations) tween(450) else snap(), label = "hero") { image ->
                 if (image != null) {
                     Box(Modifier.fillMaxWidth().fillMaxHeight(0.62f).behindTopBar(over).fadeIntoPage(0.45f)) {
-                        RemoteImage(image, Modifier.fillMaxSize().testTag("library_hero_image"))
+                        // Cut at the foot only: the box is wider than the picture, and faces are near its top.
+                        RemoteImage(image, Modifier.fillMaxSize().testTag("library_hero_image"), alignment = Alignment.TopCenter)
                         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Tokens.Background, 0.38f to Tokens.Background.copy(alpha = 0.85f), 1f to Tokens.Background.copy(alpha = 0.15f))))
                         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Tokens.Background.copy(alpha = 0f), 1f to Tokens.Background)))
                         // The header lies over the picture's top.
@@ -548,7 +549,8 @@ private fun HomeRows(
         val playlist = graph.playlists.get(id.first) ?: return@LaunchedEffect
         filmDetails[id] = graph.library.movieDetails(playlist, id.second, offline = saved)
     }
-    val image = shownInfo(shown, shownFilm?.let { filmDetails[it] }).details.backdrop
+    val info = shownInfo(shown, shownFilm?.let { filmDetails[it] })
+    val image = heroPicture(shown?.let(::same), info.details.backdrop, info.settled)
     LaunchedEffect(image) { onHeroImage(image) }
     val highlight = { item: Any -> highlighted = item }
 
@@ -796,8 +798,8 @@ private fun Hero(shown: Any, filmDetails: Map<Pair<Long, Long>, XtreamDetails>, 
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            ActionButton(t("Watch now"), ::watch, playKeys, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
-            ActionButton(t("More info"), ::details, infoKeys, tag = "hero_info", icon = Icons.Rounded.Info)
+            ActionButton(t("Watch now"), { watch() }, playKeys, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
+            ActionButton(t("More info"), { details() }, infoKeys, tag = "hero_info", icon = Icons.Rounded.Info)
             if (pager.count > 1 && pager.at >= 0) HeroDots(pager.count, pager.at, Modifier.padding(start = 8.dp))
         }
     }

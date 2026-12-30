@@ -63,6 +63,7 @@ import app.dayiplayer.ui.components.RemoteImage
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.library.MetaLine
 import app.dayiplayer.ui.library.filmParts
+import app.dayiplayer.ui.library.heroPicture
 import app.dayiplayer.ui.library.shownInfo
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.ThemeState
@@ -93,7 +94,8 @@ internal fun HomeHeroArt(art: HeroArt, phone: Boolean, modifier: Modifier) {
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to clear, 0.72f to page.copy(alpha = 0.82f), 1f to page)))
             } else {
                 // A wide picture fills the space; without one the poster stands on the right, its left side fading out.
-                if (shown.wide != null) RemoteImage(shown.wide, Modifier.fillMaxSize())
+                // Cut at the foot only, as on the Movies and Series pages.
+                if (shown.wide != null) RemoteImage(shown.wide, Modifier.fillMaxSize(), alignment = Alignment.TopCenter)
                 else RemoteImage(
                     shown.poster,
                     Modifier.align(Alignment.CenterEnd).fillMaxHeight().aspectRatio(2f / 3f)
@@ -121,7 +123,7 @@ internal fun HomeHero(
     room: Dp = Dp.Infinity,
     modifier: Modifier = Modifier,
     /** The pictures to draw behind the page ([HomeHeroArt]). */
-    onArt: (HeroArt) -> Unit,
+    onArt: (HeroArt?) -> Unit,
 ) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
@@ -180,7 +182,9 @@ internal fun HomeHero(
         when (shown) { is MovieEntity -> shown.name; is SeriesEntity -> shown.name; else -> "" },
         known.poster, known.details.backdrop,
     )
-    SideEffect { onArt(art) }
+    val title = when (shown) { is MovieEntity -> "movie:$pid:${shown.streamId}"; is SeriesEntity -> "series:$pid:${shown.seriesId}"; else -> null }
+    val picture = heroPicture(title, art.takeIf { it.poster != null || it.wide != null }, known.settled)
+    SideEffect { onArt(picture) }
     // Never so short that the words have no picture above them.
     val upright = uprightArtHeight()?.let { minOf(it, maxOf(room, 300.dp)) }
     Box(
@@ -221,7 +225,7 @@ internal fun HomeHero(
         ) {
             val back = Modifier.pageKey(previousKey) { _ -> (at.mod(titles.size) > 0).also { if (it) turn(-1) } }.then(play)
             val on = Modifier.pageKey(nextKey) { _ -> (titles.size > 1).also { if (it) turn(1) } }.then(info)
-            ActionButton(t("Watch now"), ::watch, if (phone) back.weight(1f) else back, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
+            ActionButton(t("Watch now"), { watch() }, if (phone) back.weight(1f) else back, primary = true, tag = "hero_play", icon = Icons.Rounded.PlayArrow)
             ActionButton(t("More info"), { open() }, if (phone) on.weight(1f) else on, tag = "hero_info", icon = Icons.Rounded.Info)
             if (!phone) {
                 Box(Modifier.weight(1f))

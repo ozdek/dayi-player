@@ -1,6 +1,11 @@
 package app.dayiplayer.ui.library
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import app.dayiplayer.core.meta.Kind
@@ -40,7 +45,7 @@ internal fun handMatch(playlistId: Long, titleKey: String): Long? {
 }
 
 /** What a film or series list says about a title: its picture, facts and story. */
-internal data class Shown(val poster: String?, val details: XtreamDetails)
+internal data class Shown(val poster: String?, val details: XtreamDetails, /** Nothing better is still being looked up. */ val settled: Boolean)
 
 /**
  * The highlighted title's information for the home's large card and the panel beside the lists: TMDB's when there is a
@@ -58,10 +63,28 @@ internal fun shownInfo(item: Any?, film: XtreamDetails?): Shown {
         series?.playlistId ?: movie?.playlistId ?: 0,
         series?.let { LibraryRepository.seriesKey(it.seriesId) } ?: movie?.let { LibraryRepository.movieKey(it.streamId) }.orEmpty(),
     )
-    val tmdb = tmdbInfo(if (series != null) Kind.TV else Kind.MOVIE, name, own.lookupYear(), own.tmdbId, own.originalName, match, pauseMs = 300).second
+    val (asked, tmdb) = tmdbInfo(if (series != null) Kind.TV else Kind.MOVIE, name, own.lookupYear(), own.tmdbId, own.originalName, match, pauseMs = 300)
     val merged = tmdb?.over(own, graph.meta.image(tmdb.backdrop, "w780")) ?: own
     val rating = merged.rating ?: movie?.rating
-    return Shown(graph.meta.image(tmdb?.poster, "w500") ?: poster, merged.copy(rating = rating))
+    return Shown(graph.meta.image(tmdb?.poster, "w500") ?: poster, merged.copy(rating = rating), asked && (movie == null || film != null))
+}
+
+/** How long a banner waits for a title's better picture before it takes the one there is. */
+private const val HERO_WAIT_MS = 1_500L
+
+/**
+ * The banner's picture, one for each [title]: the playlist's picture, then TMDB's a moment later, looked like the banner
+ * was drawn twice. So the picture before stays until [settled] (or for [HERO_WAIT_MS]), and the first one of a title is
+ * kept. A title that had none takes the one that comes.
+ */
+@Composable
+internal fun <T : Any> heroPicture(title: Any?, picture: T?, settled: Boolean): T? {
+    var held by remember { mutableStateOf<Pair<Any?, T?>?>(null) }
+    var late by remember(title) { mutableStateOf(false) }
+    LaunchedEffect(title) { delay(HERO_WAIT_MS); late = true }
+    val kept = held?.takeIf { it.first == title }?.second
+    if (kept == null && (settled || late)) SideEffect { held = title to picture }
+    return held?.second
 }
 
 /** A series' information from the playlist, else from the provider's page [info]. */
