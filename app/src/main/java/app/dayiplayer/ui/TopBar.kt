@@ -53,8 +53,6 @@ import app.dayiplayer.ui.phone.radioFullScreen
 import app.dayiplayer.ui.phone.tabOf
 import app.dayiplayer.ui.phone.tabTag
 import app.dayiplayer.ui.phone.tvBottom
-import app.dayiplayer.ui.player.Choice
-import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.player.tryFocus
 import app.dayiplayer.ui.theme.Tokens
 import app.dayiplayer.ui.theme.pageBackground
@@ -296,15 +294,7 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
         }
         if (exit) {
             fun stay() { exit = false; TopBarState.focus() }
-            ChoiceDialog(
-                t("Exit Dayı Player?"),
-                listOf(
-                    Choice(t("Exit Dayı Player"), false) { (context as? Activity)?.finish() },
-                    Choice(t("Cancel"), false) { stay() },
-                ),
-                tag = "home_exit", onDismiss = { stay() },
-            )
-            BackHandler { stay() }
+            app.dayiplayer.ui.components.ExitDialog(onLeave = { (context as? Activity)?.finish() }, onStay = { stay() })
         }
     }
 

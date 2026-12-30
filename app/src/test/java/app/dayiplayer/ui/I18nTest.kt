@@ -43,7 +43,7 @@ class I18nTest {
     fun europeanPortugueseIsOfferedAndLoads() {
         assertTrue(I18n.LANGUAGES.any { it.first == "pt-PT" })
         I18n.use(context, "pt-PT")
-        assertEquals("Prima Voltar novamente para sair", t("Press Back again to exit"))
+        assertEquals("Ecrã desligado. Prima qualquer botão para recuperar a imagem.", t("Screen off. Press any button to bring the picture back."))
     }
 
     /** Day and month names follow the language chosen in the app, not the device's. */
