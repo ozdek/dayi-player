@@ -117,6 +117,10 @@ internal fun withPhonePlace(settings: app.dayiplayer.data.AppSettings, tab: Phon
 /** The header's own buttons on TVs and tablets; in the bottom bar they are entries like the others. */
 internal val HEADER_BUTTONS = setOf(PhoneTab.SEARCH, PhoneTab.SETTINGS, PhoneTab.ACCOUNT)
 
+/** The header's round buttons in the viewer's order (Settings → Menus and groups → Button order). */
+internal fun headerButtons(saved: List<String>): List<PhoneTab> =
+    listOf(PhoneTab.SETTINGS, PhoneTab.SEARCH, PhoneTab.ACCOUNT).sortedBy { tab -> saved.indexOf(RAIL_OF_TAB[tab]).let { if (it < 0) Int.MAX_VALUE else it } }
+
 /** What a TV or tablet has in its bottom bar instead of the header: nothing until the viewer moves it there. */
 internal fun tvBottom(settings: app.dayiplayer.data.AppSettings): Set<PhoneTab> =
     settings.menu.tvBottom?.let { names -> PhoneTab.entries.filter { it.name.lowercase() in names }.toSet() }.orEmpty()

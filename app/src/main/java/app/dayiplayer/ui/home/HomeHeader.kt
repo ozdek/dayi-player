@@ -46,6 +46,8 @@ import app.dayiplayer.ui.components.FocusSurface
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.components.rememberNow
+import app.dayiplayer.ui.phone.PhoneTab
+import app.dayiplayer.ui.phone.headerButtons
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
@@ -81,23 +83,34 @@ internal fun HomeHeader(
     menu: (@Composable () -> Unit)? = null, selected: String? = null,
     /** False for a button the viewer moved to the bottom bar. */
     settings: Boolean = true, search: Boolean = true,
+    /** The viewer's order of the three buttons ([headerButtons]). */
+    order: List<PhoneTab> = headerButtons(emptyList()),
     /** The [menu] and the buttons together on this side; null: the menu in the middle, the buttons after it. */
     side: BarSide? = null,
+    /** The weather, clock and date: [BarSide.LEFT] beside the logo, else at the right end; false [day]: they are elsewhere. */
+    daySide: BarSide? = null, day: Boolean = true,
 ) {
-    val now = rememberNow(15_000)
-    val date = app.dayiplayer.ui.formatDate("EEEdMMMM", now)
+    val dayLeft = daySide == BarSide.LEFT
+    val dayBlock: @Composable () -> Unit = { HomeDay(weather, town.takeIf { menu == null }, if (dayLeft) Alignment.Start else Alignment.End) }
     Column(Modifier.testTag("home_header"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(42.dp))
+            if (day && dayLeft) dayBlock()
             // With the sections in the header there is no room for the name beside the logo.
             if (menu == null) Text(
                 app.dayiplayer.branded("Dayı Player"), modifier = Modifier.weight(1f), maxLines = 1,
                 style = TextStyle(color = Tokens.Text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold),
             )
             val buttons: @Composable () -> Unit = {
-                if (settings) RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings, selected == "home_settings")
-                if (search) RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
-                if (accounts) RoundButton(app.dayiplayer.ui.components.AccountListIcon, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
+                order.forEach { tab ->
+                    androidx.compose.runtime.key(tab) {
+                        when {
+                            tab == PhoneTab.SETTINGS && settings -> RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings, selected == "home_settings")
+                            tab == PhoneTab.SEARCH && search -> RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
+                            tab == PhoneTab.ACCOUNT && accounts -> RoundButton(app.dayiplayer.ui.components.AccountListIcon, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
+                        }
+                    }
+                }
             }
             when {
                 menu == null -> buttons()
@@ -120,14 +133,23 @@ internal fun HomeHeader(
                     }
                 }
             }
-            if (menu == null) weather?.let { WeatherLine(it, town) }
-            Column(horizontalAlignment = Alignment.End) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (menu != null) weather?.let { WeatherLine(it, null) }
-                    Text(formatTime(now), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
-                }
-                Text(date, maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
+            if (day && !dayLeft) dayBlock()
+        }
+    }
+}
+
+/** The weather, the clock and the date of a TV's or tablet's page. With a [town] the weather stands on its own, else beside the time. */
+@Composable
+internal fun HomeDay(weather: WeatherNow?, town: String?, align: Alignment.Horizontal) {
+    val now = rememberNow(15_000)
+    Row(Modifier.testTag("home_day"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        if (town != null) weather?.let { WeatherLine(it, town) }
+        Column(horizontalAlignment = align) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (town == null) weather?.let { WeatherLine(it, null) }
+                Text(formatTime(now), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Bold))
             }
+            Text(app.dayiplayer.ui.formatDate("EEEdMMMM", now), maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
         }
     }
 }

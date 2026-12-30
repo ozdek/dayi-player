@@ -5,16 +5,17 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.dayiplayer.data.mergeCardOrder
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.guide.railOrder
 import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.phone.menuTabs
 import app.dayiplayer.ui.phone.phoneTop
 import app.dayiplayer.ui.phone.HEADER_BUTTONS
+import app.dayiplayer.ui.phone.headerButtons
 import app.dayiplayer.ui.phone.tvBottom
 import app.dayiplayer.ui.phone.withTvPlace
 import app.dayiplayer.ui.phone.withPhonePlace
@@ -39,25 +40,67 @@ fun SettingsOrderScreen() {
     )
 }
 
-/** A phone has its menu at the bottom of the screen, so it isn't named after the top bar there. */
-internal fun orderTitle(phone: Boolean) = if (phone) t("Menu order") else t("Order of the top bar")
-
-/** Settings → Menus and groups → [orderTitle]: the tabs of the bar, as it shows them now. */
+/**
+ * Settings → Menus and groups → Button order: the buttons of each bar, as it shows them now, in an order of their own. A
+ * phone has its top buttons and its bottom bar; a TV or tablet the header's menu, the header's round buttons and the bar
+ * at the bottom.
+ */
 @Composable
 fun RailOrderScreen() {
     val graph = LocalGraph.current
+    val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
-    val top = LocalFormFactor.current != FormFactor.PHONE
-    val shown = menuTabs(settings, top, current = null, entries = tvBottom(settings)).mapNotNull { tab -> railTag(tab)?.let { it to tabLabel(tab, settings.libraryTogether) } }
-    OrderScreen(
-        orderTitle(phone = !top), "rail_order", shown,
-        // Sections not in the bar now (turned off, or not in this playlist) keep their places.
-        onSave = { order ->
-            graph.settings.update {
-                it.copy(railOrder = if (order.isEmpty()) order else mergeCardOrder(order, railOrder(it.railOrder, top)))
-            }
-        },
+    val kids by graph.profiles.kidsOn.collectAsStateWithLifecycle(false)
+    val phone = LocalFormFactor.current == FormFactor.PHONE
+    val below = tvBottom(settings)
+    val above = phoneTop(settings)
+    val all = menuTabs(settings, top = !phone, current = null, entries = below)
+    fun rows(tabs: List<PhoneTab>) = tabs.mapNotNull { tab -> railTag(tab)?.let { it to tabLabel(tab, settings.libraryTogether) } }
+    val bars = if (phone) listOf(
+        OrderBar("top_buttons", t("Top buttons"), rows(all.filter { it in above })),
+        OrderBar("bottom", t("Bottom bar"), rows(all.filter { it !in above })),
+    ) else listOf(
+        OrderBar("top_menu", t("Top menu"), rows(all.filter { it !in below })),
+        OrderBar("top_buttons", t("Top buttons"), rows(headerButtons(settings.menu.headerOrder).filter { it !in below && (it != PhoneTab.ACCOUNT || !kids || settings.profiles) })),
+        OrderBar("bottom", t("Bottom bar"), rows(all.filter { it in below })),
     )
+    val filled = bars.filter { it.rows.isNotEmpty() }
+    var picked by rememberSaveable { mutableStateOf<String?>(null) }
+    val bar = filled.firstOrNull { it.id == picked } ?: filled.firstOrNull() ?: bars.first()
+    var generation by remember { mutableStateOf(0) }
+    app.dayiplayer.ui.organise.ManagerFrame(
+        t("Button order"), orderHint(), "rail_order",
+        actions = {
+            if (filled.size > 1) filled.forEach { ActionButton(it.name, { picked = it.id }, tag = "order_bar_${it.id}", primary = it.id == bar.id) }
+            ActionButton(t("Back to the default order"), {
+                scope.launch {
+                    graph.settings.update { it.copy(railOrder = emptyList(), menu = it.menu.copy(headerOrder = emptyList())) }
+                    generation++
+                }
+            }, tag = "rail_order_reset")
+        },
+    ) {
+        androidx.compose.runtime.key(bar.id) {
+            // Another bar picked: the focus stays on its button.
+            OrderList(bar.rows, generation, takeFocus = picked == null) { order ->
+                graph.settings.update {
+                    if (!phone && bar.id == "top_buttons") it.copy(menu = it.menu.copy(headerOrder = order))
+                    // The other bars' entries, and those not shown now (turned off, or not in this playlist), keep their places.
+                    else it.copy(railOrder = reordered(railOrder(it.railOrder, !phone), order))
+                }
+            }
+        }
+    }
+}
+
+/** One bar of [RailOrderScreen]: its entries as (rail tag, label). */
+private class OrderBar(val id: String, val name: String, val rows: List<Pair<String, String>>)
+
+/** [full] with the entries of [order] in that order, each in a place one of them had. */
+internal fun reordered(full: List<String>, order: List<String>): List<String> {
+    val next = order.filter { it in full }.iterator()
+    val moved = order.toSet()
+    return full.map { if (it in moved) next.next() else it }
 }
 
 /**
@@ -103,18 +146,24 @@ fun BarPlacesScreen() {
 @Composable
 private fun OrderScreen(title: String, tag: String, current: List<Pair<String, String>>, onSave: suspend (List<String>) -> Unit) {
     val scope = rememberCoroutineScope()
-    val list = remember { androidx.compose.runtime.mutableStateListOf<Pair<String, String>>() }
     var generation by remember { mutableStateOf(0) }
-    // Listed again when the saved order or the sections change under the screen.
-    LaunchedEffect(current, generation) { list.clear(); list.addAll(current) }
     app.dayiplayer.ui.organise.ManagerFrame(
-        title,
-        t("OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down."),
-        tag,
+        title, orderHint(), tag,
         actions = { ActionButton(t("Back to the default order"), { scope.launch { onSave(emptyList()); generation++ } }, tag = "${tag}_reset") },
     ) {
-        app.dayiplayer.ui.organise.ReorderList(list, onDrop = { ordered -> scope.launch { onSave(ordered.map { p -> p.first }) } })
+        OrderList(current, generation, onSave = onSave)
     }
+}
+
+private fun orderHint() = t("OK picks an item; Up/Down move it; Left/Right send it to the start or end; OK again puts it down.")
+
+/** The rows of an order screen; listed again when the saved order or the sections change under it, or [generation] does. */
+@Composable
+private fun OrderList(current: List<Pair<String, String>>, generation: Int, takeFocus: Boolean = true, onSave: suspend (List<String>) -> Unit) {
+    val scope = rememberCoroutineScope()
+    val list = remember { androidx.compose.runtime.mutableStateListOf<Pair<String, String>>() }
+    LaunchedEffect(current, generation) { list.clear(); list.addAll(current) }
+    app.dayiplayer.ui.organise.ReorderList(list, onDrop = { ordered -> scope.launch { onSave(ordered.map { p -> p.first }) } }, takeFocus = takeFocus)
 }
 
 /** One page's rows. */
