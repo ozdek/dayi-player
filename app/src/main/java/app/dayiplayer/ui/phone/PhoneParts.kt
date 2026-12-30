@@ -120,7 +120,7 @@ internal fun menuTabs(settings: app.dayiplayer.data.AppSettings, top: Boolean, c
             PhoneTab.LIVE -> true
             PhoneTab.SEARCH, PhoneTab.SETTINGS -> false
             PhoneTab.HOME -> menu.home
-            // The guide opens below the video, which keeps playing; Settings → Language and start-up → Show the TV guide off: no tab (discussion #42).
+            // The guide opens below the video, which keeps playing; Settings → Menus and groups → Show the TV guide off: no tab (discussion #42).
             PhoneTab.GUIDE -> settings.guideScreen
             PhoneTab.SPORTS -> menu.sports
             PhoneTab.RADAR -> menu.radar

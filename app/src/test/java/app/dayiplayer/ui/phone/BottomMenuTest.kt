@@ -145,6 +145,25 @@ class BottomMenuTest {
         tab("tab_live")
     }
 
+    /** Settings → Menus and groups → Show the TV guide off: no entry in the phone's bar or the tablet's. */
+    private fun noGuideEntry(device: FormFactor) {
+        // A TV and a tablet on its side then open fullscreen, so start on the home page to have the bar on screen.
+        show(device) { it.copy(guideScreen = false, showHome = true, startOnHome = true) }
+        rule.waitUntil(15_000) { exists(menuTag()) && exists("tab_live") }
+        assertTrue(!exists("tab_guide"))
+    }
+
+    @Test
+    fun aPhoneWithTheGuideOffHasNoGuideTab() = noGuideEntry(FormFactor.PHONE)
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aTabletWithTheGuideOffHasNoGuideTab() = noGuideEntry(FormFactor.TABLET)
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvWithTheGuideOffHasNoGuideTab() = noGuideEntry(FormFactor.TV)
+
     @Test
     fun thePagesUnderTheTabsKeepTheMenu() {
         show(FormFactor.PHONE)

@@ -231,6 +231,19 @@ class SettingsHomeTest {
         waitFor { focused("setting_language") }
     }
 
+    /** The TV guide is switched off with the other sections of the menu. */
+    @Test
+    fun theTvGuideIsAmongTheMenuSwitches() {
+        show(language = "tr")
+        rule.runOnUiThread { SettingsPlace.open(Section.MENUS) }
+        waitFor { exists("setting_guide_screen") }
+        rule.onNodeWithTag("setting_guide_screen").performSemanticsAction(SemanticsActions.RequestFocus)
+        waitFor { focused("setting_guide_screen") }
+        press(Key.DirectionCenter)
+        waitFor { !settings.guideScreen }
+        shot("tv-menus-guide-off")
+    }
+
     @Test
     fun everyPageOpensOnATv() {
         show(language = "tr")
