@@ -467,7 +467,7 @@ fun SearchScreen(radar: Boolean = false) {
     }
     val bodyColumn: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { Column(
         // Room on top: the scrolling page cut off the top of a focused chip in its first row (Radar's kinds).
-        Modifier.weight(1f).fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = Tokens.SafeMargin).padding(top = 6.dp, bottom = Tokens.SafeMargin)
+        Modifier.weight(1f).fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = Tokens.SafeMargin).padding(top = 6.dp, bottom = Tokens.SafeMargin + app.dayiplayer.ui.phone.LocalBarRoom.current)
             .focusRequester(body).focusRestorer().focusGroup(),
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
@@ -660,7 +660,7 @@ fun SearchScreen(radar: Boolean = false) {
     // Over the screen, so it shows however far down the rows go.
     toast?.let {
         Text(
-            it, modifier = Modifier.align(Alignment.BottomCenter).padding(24.dp).background(Tokens.Raised, Tokens.PillShape)
+            it, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = app.dayiplayer.ui.phone.LocalBarRoom.current).padding(24.dp).background(Tokens.Raised, Tokens.PillShape)
                 .padding(horizontal = 20.dp, vertical = 10.dp).testTag("search_toast"),
             style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium),
         )

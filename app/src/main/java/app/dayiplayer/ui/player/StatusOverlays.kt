@@ -80,7 +80,7 @@ fun NumberBadge(text: String) {
 @Composable
 fun Toast(text: String, top: Boolean = false) {
     // At the top: clear of the info bar and the phone's bottom menu.
-    val place = if (top) Modifier.padding(horizontal = 16.dp, vertical = 48.dp) else Modifier.padding(bottom = 64.dp)
+    val place = if (top) Modifier.padding(horizontal = 16.dp, vertical = 48.dp) else Modifier.padding(bottom = 64.dp + app.dayiplayer.ui.phone.LocalBarRoom.current)
     Box(Modifier.fillMaxSize().then(place), contentAlignment = if (top) Alignment.TopCenter else Alignment.BottomCenter) {
         Text(text, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, textAlign = TextAlign.Center), modifier = Modifier.widthIn(max = 640.dp).background(Tokens.Raised, Tokens.Shape).padding(horizontal = 20.dp, vertical = 12.dp))
     }

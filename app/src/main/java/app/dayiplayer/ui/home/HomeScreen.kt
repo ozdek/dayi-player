@@ -261,11 +261,12 @@ fun HomeScreen() {
         val rowHeight = resumeCard * 9 / 16 + 100.dp * density.fontScale.coerceAtLeast(1f)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val above = side + if (phone) with(density) { headerHeight.toDp() } + 14.dp else 0.dp
-            val room = maxHeight - above - (if (phone) 18.dp else 22.dp) - rowHeight
+            val barRoom = app.dayiplayer.ui.phone.LocalBarRoom.current
+            val room = maxHeight - above - (if (phone) 18.dp else 22.dp) - rowHeight - barRoom
             LazyColumn(
                 state = list,
                 modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(if (phone) 18.dp else 22.dp),
-                contentPadding = PaddingValues(start = side, end = side, top = if (tv) 12.dp else side, bottom = side),
+                contentPadding = PaddingValues(start = side, end = side, top = if (tv) 12.dp else side, bottom = side + barRoom),
             ) {
                 item(key = "top") {
                     // Up to the banner or the buttons: the whole top of the page shows.

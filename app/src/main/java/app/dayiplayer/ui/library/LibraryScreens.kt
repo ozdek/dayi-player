@@ -20,6 +20,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -260,7 +261,7 @@ internal fun LibraryGrid(
                 modifier = Modifier.weight(1f).then(leftOpens).testTag("library_grid"),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
-                contentPadding = ListFocusRoom,
+                contentPadding = PaddingValues(top = 8.dp, bottom = 8.dp + app.dayiplayer.ui.phone.LocalBarRoom.current),
             ) {
                 if (series) {
                     items(shows.itemCount, key = shows.itemKey { "s${it.playlistId}:${it.seriesId}" }) { i ->

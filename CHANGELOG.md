@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- On phones, the bottom bar now floats over the page like a pane of glass, as the top bar does on the TV, and the page you are on is marked with the same highlighted box.
+
 ## 0.9.86.7 — 2026-12-30
 
 Everything since 0.9.86.6.

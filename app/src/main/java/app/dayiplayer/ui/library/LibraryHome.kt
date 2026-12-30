@@ -341,6 +341,7 @@ internal fun LibraryDrawer(
             }
         }
     }
+    app.dayiplayer.ui.phone.CoversBar()
     Box(
         Modifier.fillMaxSize().background(Tokens.Scrim)
             .onSwipe(enabled = !tv, towardsStart = true, onSwipe = onClose)
@@ -654,7 +655,7 @@ private fun HomeRows(
                     .focusRequester(rowsFocus)
                     .focusRestorer()
                     .focusGroup(),
-                verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)) {
+                verticalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp + app.dayiplayer.ui.phone.LocalBarRoom.current)) {
                 if (resumeHere.isNotEmpty()) item(key = "resume") {
                     Box(Modifier.homeRow("resume")) {
                         ResumeRow(

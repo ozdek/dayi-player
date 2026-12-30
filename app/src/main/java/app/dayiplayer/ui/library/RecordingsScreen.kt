@@ -104,7 +104,8 @@ fun RecordingsScreen() {
 
     asking?.let { KeywordDialogs(it, onAsk = { next -> asking = next }); return }
 
-    Column(Modifier.fillMaxSize().padding(Tokens.SafeMargin).testTag("recordings_screen"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    val barRoom = app.dayiplayer.ui.phone.LocalBarRoom.current
+    Column(Modifier.fillMaxSize().padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, top = Tokens.SafeMargin, bottom = if (barRoom > 0.dp) 0.dp else Tokens.SafeMargin).testTag("recordings_screen"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text(t("Recordings"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
         notice?.let { Text(it, modifier = Modifier.testTag("recordings_notice"), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize)) }
         if (settings.recordingAllowed) FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -118,7 +119,7 @@ fun RecordingsScreen() {
             )
             ActionButton(t("Back"), { nav.back() }, Modifier.focusRequester(first))
         }
-        LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = ListFocusRoom) {
+        LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 8.dp, bottom = 8.dp + barRoom)) {
             itemsIndexed(recordings, key = { _, r -> r.id }) { i, r ->
                 Column(Modifier.fillMaxWidth().testTag("recording_$i"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(r.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium))
