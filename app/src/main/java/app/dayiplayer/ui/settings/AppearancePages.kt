@@ -196,11 +196,11 @@ internal fun ChannelListPage() {
         Heading(t("Programme info"))
         ToggleRow(t("Show what's on in the channel list"), settings.listShowProgramme, { update { it.copy(listShowProgramme = !it.listShowProgramme) } }, tag = "setting_list_programme")
         ToggleRow(t("Show descriptions in the channel list"), settings.listShowDescription, { update { it.copy(listShowDescription = !it.listShowDescription) } }, tag = "setting_list_description")
-        if (LocalFormFactor.current == FormFactor.TV) {
-            ToggleRow(t("The channel's programmes beside the list"), settings.programmesBesideList, { update { it.copy(programmesBesideList = !it.programmesBesideList) } }, tag = "setting_programmes_beside_list", caption = t("Right goes to them: OK plays an aired one from the archive, the one on now, or sets a reminder for a later one."))
-            // Discussion #131 (baloo2): with both off, the Channels action shows the list alone.
-            ToggleRow(t("The channel's details beside the list"), settings.detailsBesideList, { update { it.copy(detailsBesideList = !it.detailsBesideList) } }, tag = "setting_details_beside_list", caption = t("What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens."))
-        }
+        ToggleRow(t("The channel's programmes beside the list"), settings.programmesBesideList, { update { it.copy(programmesBesideList = !it.programmesBesideList) } }, tag = "setting_programmes_beside_list",
+            caption = if (LocalFormFactor.current == FormFactor.TV) t("Right goes to them: OK plays an aired one from the archive, the one on now, or sets a reminder for a later one.")
+            else t("The › beside a channel shows them: tap an aired one to play it from the archive, or a later one for a reminder. Hold one for its description."))
+        // Discussion #131 (baloo2): with both off, the Channels action shows the list alone.
+        ToggleRow(t("The channel's details beside the list"), settings.detailsBesideList, { update { it.copy(detailsBesideList = !it.detailsBesideList) } }, tag = "setting_details_beside_list", caption = t("What's on and next beside the list when its programmes aren't shown. With both off, only the channel list opens."))
     }
 }
 
