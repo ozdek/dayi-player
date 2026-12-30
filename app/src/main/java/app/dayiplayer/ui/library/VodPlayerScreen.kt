@@ -111,6 +111,8 @@ import app.dayiplayer.ui.components.Spinner
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.player.SeekBar
+import app.dayiplayer.ui.player.clock
+import app.dayiplayer.ui.player.rememberSeekScrub
 import app.dayiplayer.ui.player.ofLanguages
 import app.dayiplayer.ui.player.StatsOverlay
 import app.dayiplayer.ui.player.ZOOM_STEPS
@@ -133,6 +135,10 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 
 private const val STEP_MS = 10_000L
+private val SEEK_KEYS = setOf(
+    AndroidKeyEvent.KEYCODE_DPAD_LEFT, AndroidKeyEvent.KEYCODE_DPAD_RIGHT,
+    AndroidKeyEvent.KEYCODE_MEDIA_REWIND, AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD,
+)
 
 /**
  * A film or episode, fullscreen. Remote: Left/Right move 10 s, OK shows the controls (seek bar, pause,
@@ -333,6 +339,12 @@ fun VodPlayerScreen(item: VodPlay) {
     // Seeking keeps the focus on the picture (so Left/Right go on seeking); OK, Up and Down move it to the buttons.
     var toButtons by remember { mutableIntStateOf(0) }
     var rootFocused by remember { mutableStateOf(false) }
+    // Left/Right and the remote's rewind keys: held, they run through the film, and it moves on release.
+    val scrub = rememberSeekScrub(engine)
+    fun press(direction: Int): Boolean {
+        scrub.press(direction) { controls = true; touched() }
+        return true
+    }
     LaunchedEffect(controls) { if (!controls && stillWatching == null) focusSoon(root) }
     LaunchedEffect(toButtons) { if (toButtons > 0) focusSoon(pause) }
     LaunchedEffect(item) { focusSoon(root) } // per item: the next episode comes on in this same screen
@@ -353,17 +365,18 @@ fun VodPlayerScreen(item: VodPlay) {
             .onPreviewKeyEvent { hadInput = true; false }
             .pointerInput(item) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial); hadInput = true } }
             .focusRequester(root)
-            .onFocusChanged { rootFocused = it.isFocused }
+            .onFocusChanged { if (rootFocused && !it.isFocused) scrub.release(); rootFocused = it.isFocused }
             .onKeyEvent { e ->
-                if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
                 val code = e.nativeKeyEvent.keyCode
+                if (e.type == KeyEventType.KeyUp && code in SEEK_KEYS) scrub.release()
+                if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
                 when (code) {
-                    AndroidKeyEvent.KEYCODE_MEDIA_REWIND -> { engine.seekBy(-STEP_MS); controls = true; touched(); true }
-                    AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> { engine.seekBy(STEP_MS); controls = true; touched(); true }
+                    AndroidKeyEvent.KEYCODE_MEDIA_REWIND -> press(-1)
+                    AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> press(1)
                     AndroidKeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, AndroidKeyEvent.KEYCODE_MEDIA_PLAY, AndroidKeyEvent.KEYCODE_MEDIA_PAUSE -> { engine.togglePause(); controls = true; touched(); true }
                     // Left/Right seek while the picture has the focus; on the buttons they move between them.
-                    AndroidKeyEvent.KEYCODE_DPAD_LEFT -> if (rootFocused) { engine.seekBy(-STEP_MS); controls = true; touched(); true } else { touched(); false }
-                    AndroidKeyEvent.KEYCODE_DPAD_RIGHT -> if (rootFocused) { engine.seekBy(STEP_MS); controls = true; touched(); true } else { touched(); false }
+                    AndroidKeyEvent.KEYCODE_DPAD_LEFT -> if (rootFocused) press(-1) else { touched(); false }
+                    AndroidKeyEvent.KEYCODE_DPAD_RIGHT -> if (rootFocused) press(1) else { touched(); false }
                     AndroidKeyEvent.KEYCODE_DPAD_CENTER, AndroidKeyEvent.KEYCODE_ENTER, AndroidKeyEvent.KEYCODE_DPAD_UP, AndroidKeyEvent.KEYCODE_DPAD_DOWN,
                     AndroidKeyEvent.KEYCODE_MENU -> if (rootFocused) { controls = true; touched(); toButtons++; true } else { touched(); false }
                     else -> false
@@ -375,6 +388,13 @@ fun VodPlayerScreen(item: VodPlay) {
     ) {
         VideoSlot(settings.displayModeFor(VOD_DISPLAY), settings.zoomPercent, Modifier.fillMaxSize())
         DoubleTapSeekHint(taps)
+        // A layout without the progress line: the place a held arrow has reached is said over the picture.
+        scrub.targetMs?.takeIf { settings.infoBar.vodItem(VodElement.PROGRESS).place == InfoBarPlace.OFF }?.let {
+            Text(
+                clock(it), style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold),
+                modifier = Modifier.align(Alignment.Center).background(Tokens.Scrim, Tokens.Shape).padding(horizontal = 16.dp, vertical = 10.dp).testTag("vod_scrub"),
+            )
+        }
         sideLevel?.let { (zone, level) -> app.dayiplayer.ui.player.SideLevelIndicator(zone, level, Modifier.align(if (zone < 0) Alignment.CenterStart else Alignment.CenterEnd).padding(horizontal = 48.dp).testTag("vod_side_level")) }
         when {
             playback.issue != null -> Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -431,7 +451,7 @@ fun VodPlayerScreen(item: VodPlay) {
                     .padding(horizontal = Tokens.SafeMargin).padding(top = 28.dp, bottom = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                VodBarGrid(model) { SeekBar(engine, onUse = ::touched, stepButtons = false) }
+                VodBarGrid(model) { SeekBar(engine, scrub, onUse = ::touched, stepButtons = false) }
                 Text(hint, modifier = Modifier.fillMaxWidth().height(18.dp).testTag("vod_hint"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center))
                 // Box instead of SpaceBetween: the transport row stays at the exact horizontal centre whatever the side groups' widths.
                 Box(Modifier.fillMaxWidth()) {

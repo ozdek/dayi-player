@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AcUnit
-import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.Dehaze
@@ -108,7 +107,7 @@ internal fun HomeHeader(
                         when {
                             tab == PhoneTab.SETTINGS && settings -> RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings, selected == "home_settings")
                             tab == PhoneTab.SEARCH && search -> RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
-                            tab == PhoneTab.ACCOUNT && accounts -> RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
+                            tab == PhoneTab.ACCOUNT && accounts -> RoundButton(app.dayiplayer.ui.components.AccountListIcon, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
                         }
                     }
                 }

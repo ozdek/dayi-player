@@ -8,6 +8,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Added
 - Settings → Menus and groups → **Weather and date** puts the weather and date at the top or the bottom of the page, and **Weather and date side** on the left or the right. On TVs and tablets the clock moves with them; on phones this is the home page.
 - Settings → Menus and groups → **Button order** now orders every button of each bar on its own: the top menu, the round buttons at the top and the bottom bar. On TVs and tablets the Settings, Search and account buttons can be reordered too.
+- **Films and series: holding Left or Right now runs through the film.** The longer you hold, the faster it goes, and it jumps there when you let go, instead of getting stuck on the way.
+
+### Changed
+- The account button has a new icon, a list with a play mark, on TV, phones and tablets.
 
 ### Fixed
 - On phones and tablets, Back on Series, Films, Radio and the other menu pages now goes to the home page, and one more Back asks whether to leave. Before, it went to Live TV and the next Back could close Dayı Player without asking.

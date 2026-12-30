@@ -23,10 +23,8 @@ import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,6 +36,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -58,10 +57,7 @@ import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import java.util.Locale
-import android.os.SystemClock
 
 private const val STEP_MS = 10_000L
 
@@ -89,10 +85,26 @@ fun SeekBar(
     programme: Pair<Long, Long>? = null,
     /** Moved with the arrow keys: TVs, and boxes with a remote that count as a tablet. */
     keys: Boolean = LocalFormFactor.current == FormFactor.TV,
+) = SeekBar(engine, rememberSeekScrub(engine), modifier, interactive, onUse, span, onLive, archiveSkipSec, stepButtons, programme, keys)
+
+/** [SeekBar] on a screen that seeks with its own keys too: it shows [scrub]'s place. */
+@Composable
+internal fun SeekBar(
+    engine: PlaybackEngine,
+    scrub: SeekScrub,
+    modifier: Modifier = Modifier,
+    interactive: Boolean = true,
+    onUse: () -> Unit = {},
+    span: Pair<Long, Long>? = null,
+    onLive: (() -> Unit)? = null,
+    archiveSkipSec: Int? = null,
+    stepButtons: Boolean = true,
+    programme: Pair<Long, Long>? = null,
+    keys: Boolean = LocalFormFactor.current == FormFactor.TV,
 ) {
     var info by remember { mutableStateOf(engine.seekInfo()) }
     var dragged by remember { mutableStateOf<Float?>(null) }
-    LaunchedEffect(engine) {
+    LaunchedEffect(engine, scrub.seeks) {
         while (true) { info = engine.seekInfo(); delay(500) }
     }
     val i = info ?: return programme?.let { ProgrammeLine(it, modifier) } ?: Unit
@@ -119,28 +131,10 @@ fun SeekBar(
         info = engine.seekInfo()
     }
     val seekToNow by rememberUpdatedState(::seekTo) // the gestures outlive a redraw, while the window moves on
-    // Holding Left/Right on the remote: the arrows repeat on their own and the step grows with how long
-    // the key is held, so a long hold sweeps the programme instead of inching 10 seconds at a time.
-    val scope = rememberCoroutineScope()
-    var holding by remember { mutableStateOf<Job?>(null) }
-    var heldSince by remember { mutableLongStateOf(0L) }
-    fun holdStep(): Long = holdStepMs(SystemClock.elapsedRealtime() - heldSince, if (span != null) archiveSkipSec else null)
-    fun startHold(direction: Int) {
-        heldSince = SystemClock.elapsedRealtime()
-        jump(direction * holdStep())
-        holding?.cancel()
-        holding = scope.launch {
-            while (true) {
-                delay(300)
-                jump(direction * holdStep())
-            }
-        }
-    }
-    fun stopHold() {
-        holding?.cancel()
-        holding = null
-    }
-    val playing = if (onAir == null) (i.positionMs.toFloat() / total).coerceIn(0f, 1f) else placeOf(windowStart + i.positionMs, onAir.first)
+    // Holding Left/Right on the remote: the thumb and the time run ahead, and the player follows on release.
+    var hadFocus by remember { mutableStateOf(false) }
+    val position = scrub.targetMs ?: i.positionMs
+    val playing = if (onAir == null) (position.toFloat() / total).coerceIn(0f, 1f) else placeOf(windowStart + position, onAir.first)
     // The part of the programme on air that is already there to be watched ends at the live picture.
     val fraction = dragged?.let { if (onAir == null) it else it.coerceAtMost(placeOf(now, onAir.first)) } ?: playing
     val draggedMs = dragged?.let { (it * total).toLong() }
@@ -148,9 +142,9 @@ fun SeekBar(
     val focused by interaction.collectIsFocusedAsState()
     val (left, right) = when {
         // Clock times at both ends, so 20:00–21:00 is what the bar says; the place itself while it is being moved.
-        span != null -> (if (interactive && (!tv || focused || dragged != null)) clockOfDay(span.first + (draggedMs ?: i.positionMs)) else formatTime(span.first)) to formatTime(span.second)
-        onAir != null -> (if (focused || dragged != null) clockOfDay(if (dragged != null) onAir.first + (fraction * total).toLong() else windowStart + i.positionMs) else formatTime(onAir.first)) to formatTime(onAir.second)
-        else -> seekLabels(i, draggedMs)
+        span != null -> (if (interactive && (!tv || focused || dragged != null)) clockOfDay(span.first + (draggedMs ?: position)) else formatTime(span.first)) to formatTime(span.second)
+        onAir != null -> (if (focused || dragged != null) clockOfDay(if (dragged != null) onAir.first + (fraction * total).toLong() else windowStart + position) else formatTime(onAir.first)) to formatTime(onAir.second)
+        else -> seekLabels(i, draggedMs ?: scrub.targetMs)
     }
     // Where the live picture is, when it isn't what plays.
     val liveAt = when {
@@ -172,23 +166,24 @@ fun SeekBar(
                             .onKeyEvent { e ->
                                 // KeyUp matters here: it is what ends a held arrow's stepping.
                                 when (e.key) {
-                                    Key.DirectionLeft -> when (e.type) {
-                                        KeyEventType.KeyDown -> if (e.nativeKeyEvent.repeatCount == 0) { startHold(-1); true } else true
-                                        KeyEventType.KeyUp -> { stopHold(); true }
-                                        else -> true
-                                    }
-                                    Key.DirectionRight -> when (e.type) {
-                                        KeyEventType.KeyDown -> if (e.nativeKeyEvent.repeatCount == 0) { startHold(1); true } else true
-                                        KeyEventType.KeyUp -> { stopHold(); true }
-                                        else -> true
+                                    Key.DirectionLeft, Key.DirectionRight -> {
+                                        if (e.type == KeyEventType.KeyDown) {
+                                            scrub.press(if (e.key == Key.DirectionLeft) -1 else 1, archiveSkipSec.takeIf { span != null }) {
+                                                haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                                onUse()
+                                            }
+                                        } else if (e.type == KeyEventType.KeyUp) scrub.release()
+                                        true
                                     }
                                     // Up/Down leave the line (they go back to changing channel).
                                     Key.DirectionUp, Key.DirectionDown -> {
-                                        if (e.type == KeyEventType.KeyDown) { stopHold(); false } else false
+                                        if (e.type == KeyEventType.KeyDown) scrub.release()
+                                        false
                                     }
                                     else -> false
                                 }
                             }
+                            .onFocusChanged { if (hadFocus && !it.isFocused) scrub.release(); hadFocus = it.isFocused }
                             .focusable(interactionSource = interaction)
                         else -> Modifier
                             .pointerInput(total) { detectTapGestures { seekToNow(it.x / size.width) } }
@@ -242,18 +237,19 @@ internal fun ProgrammeLine(programme: Pair<Long, Long>, modifier: Modifier = Mod
 }
 
 /**
- * How far one Left/Right step on the focused seek line goes, [heldMs] into holding the key. In the archive
+ * How far one step of a held Left/Right goes, [heldMs] into holding the key. In the archive
  * ([archiveSkipSec] set) the step is the one chosen in Settings, growing like the player's own Left/Right;
- * elsewhere 10 s growing to 10 minutes.
+ * elsewhere 10 s growing to 10 minutes, and never more than a fortieth of [durationMs], so that a short
+ * episode isn't crossed in a blink.
  */
-internal fun holdStepMs(heldMs: Long, archiveSkipSec: Int?): Long = when {
+internal fun holdStepMs(heldMs: Long, archiveSkipSec: Int?, durationMs: Long = Long.MAX_VALUE): Long = when {
     archiveSkipSec != null -> archiveStepSec(heldMs, archiveSkipSec) * 1_000L
     heldMs < 1_500 -> STEP_MS
     heldMs < 4_000 -> 30_000L
     heldMs < 9_000 -> 60_000L
     heldMs < 16_000 -> 3 * 60_000L
     else -> 10 * 60_000L
-}
+}.let { if (archiveSkipSec != null) it else it.coerceAtMost(maxOf(STEP_MS, durationMs / 40)) }
 
 /** Behind the live picture: live TV the viewer paused or rewound, or a programme from the archive ([archive]). */
 internal fun behindLive(info: SeekInfo?, archive: Boolean): Boolean = archive || (info != null && info.live && info.rewound)
