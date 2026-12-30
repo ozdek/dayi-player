@@ -116,9 +116,11 @@ internal fun HomeHeader(
 
 @Composable
 internal fun RoundButton(icon: ImageVector, name: String, modifier: Modifier, onClick: () -> Unit, lit: Boolean = false, size: androidx.compose.ui.unit.Dp = 44.dp) {
-    FocusSurface(onClick = onClick, modifier = modifier, shape = CircleShape, scale = 1.08f) {
+    // As the menu's entries: the accent's colour alone shows the focus, without a fill or a frame.
+    FocusSurface(onClick = onClick, modifier = modifier, shape = CircleShape, scale = 1.08f, ring = false, focusedContainer = Tokens.Cell) {
+        val focused = app.dayiplayer.ui.components.LocalSurfaceFocused.current.value
         Box(Modifier.size(size), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = name, tint = if (lit) Tokens.Cyan else Tokens.Text, modifier = Modifier.size(22.dp))
+            Icon(icon, contentDescription = name, tint = if (lit || focused) Tokens.Cyan else Tokens.Text, modifier = Modifier.size(22.dp))
         }
     }
 }

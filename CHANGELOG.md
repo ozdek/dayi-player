@@ -10,6 +10,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - On phones you can choose which buttons are at the top of the home page and which are in the bottom bar, and which side the top ones are on (Settings → Appearance → Menus and groups).
 - TV and tablets have the same choice: any entry of the top bar, Search, Settings and the account too, can move to a bar at the bottom, and those three buttons can sit on the left. Nothing changes until you move something.
 
+### Changed
+- The menu bars now show the selected icon by its colour alone, with no box or frame, on the TV, tablets and phones.
+
 ### Fixed
 - On the Movies and Series pages, "Watch now" and "More info" now open the title the banner is showing, not the one it showed first. The home page's "Watch now" too.
 - The banner's picture is no longer drawn twice while it loads.
