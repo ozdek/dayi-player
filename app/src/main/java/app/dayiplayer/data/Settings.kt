@@ -331,7 +331,18 @@ data class MenuSections(
     val listNames: Boolean = true,
     /** The TV guide's entry in the top and bottom menu bars; off only hides the entry ([AppSettings.guideScreen] turns the screen off). */
     val guide: Boolean = true,
+    /** Phones: the buttons at the top of the home page instead of the bottom bar, by their name ("search"); null: the usual four. */
+    val phoneTop: Set<String>? = null,
+    /** Phones: where the top buttons sit; null: where they were before there was a choice. */
+    val phoneTopSide: BarSide? = null,
+    /** TVs and tablets: the entries and header buttons moved to a bar at the bottom, by their name; null: none. */
+    val tvBottom: Set<String>? = null,
+    /** TVs and tablets: the header's menu and buttons kept together on one side; null: the menu in the middle, the buttons after it. */
+    val tvTopSide: BarSide? = null,
 )
+
+/** Where the viewer put the top bar. */
+enum class BarSide { LEFT, CENTER, RIGHT }
 
 /** Whose groups Live TV lists together; inside [MenuSections] for the same limit. */
 data class LivePrefs(
@@ -1111,6 +1122,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[LIST_BUTTONS] = next.menu.listButtons
             p[LIST_NAMES] = next.menu.listNames
             p[MENU_GUIDE] = next.menu.guide
+            p.setOrRemove(PHONE_TOP, next.menu.phoneTop)
+            p.setOrRemove(PHONE_TOP_SIDE, next.menu.phoneTopSide?.name)
+            p.setOrRemove(TV_BOTTOM, next.menu.tvBottom)
+            p.setOrRemove(TV_TOP_SIDE, next.menu.tvTopSide?.name)
             p[FULLSCREEN_UPRIGHT] = next.menu.fullscreenUpright
             p.setOrRemove(FOLLOWED_SERIES, next.menu.followedSeries)
             p[LIVE_ALL] = next.menu.live.allPlaylists
@@ -1396,7 +1411,11 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES], p[WEATHER_PLACE],
             LivePrefs(p[LIVE_ALL] ?: false, p[LIVE_LISTS] ?: emptySet(), p[LIVE_CLOSED] ?: emptySet()),
             listNames = p[LIST_NAMES] ?: true,
-            guide = p[MENU_GUIDE] ?: true),
+            guide = p[MENU_GUIDE] ?: true,
+            phoneTop = p[PHONE_TOP],
+            phoneTopSide = BarSide.entries.firstOrNull { it.name == p[PHONE_TOP_SIDE] },
+            tvBottom = p[TV_BOTTOM],
+            tvTopSide = BarSide.entries.firstOrNull { it.name == p[TV_TOP_SIDE] }),
         showHome = p[SHOW_HOME] ?: true,
         library = LibraryPrefs(
             together = p[LIBRARY_TOGETHER] ?: false,
@@ -1697,6 +1716,10 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIVE_ALL = booleanPreferencesKey("live_playlists_all")
         private val LIVE_LISTS = stringSetPreferencesKey("live_playlists")
         private val LIVE_CLOSED = stringSetPreferencesKey("live_closed")
+        private val PHONE_TOP = stringSetPreferencesKey("phone_top_buttons")
+        private val PHONE_TOP_SIDE = stringPreferencesKey("phone_top_side")
+        private val TV_BOTTOM = stringSetPreferencesKey("tv_bottom_buttons")
+        private val TV_TOP_SIDE = stringPreferencesKey("tv_top_side")
         private val LIBRARY_MERGE = booleanPreferencesKey("library_merge_copies")
         private val FILM_GENRES = booleanPreferencesKey("film_genres")
         private val ASSISTANT_SHOWN = booleanPreferencesKey("assistant_shown")

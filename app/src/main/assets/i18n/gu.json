@@ -1958,5 +1958,12 @@
   "The round buttons at the top now show only on the home page.": "ઉપરના ગોળ બટન હવે ફક્ત હોમ પેજ પર દેખાય છે.",
   "On phones, the bottom bar now floats over the page like glass.": "ફોન પર, નીચેનો બાર હવે કાચની જેમ પેજ પર તરે છે.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "“ટીવી ગાઇડ બતાવો” હવે ઉપરના અને નીચેના બારમાંથી ગાઇડ છુપાવી શકે છે.",
-  "Film and series groups now show which playlist they are from.": "ફિલ્મ અને સિરીઝ ગ્રૂપ હવે બતાવે છે કે તે કઈ પ્લેલિસ્ટમાંથી છે."
+  "Film and series groups now show which playlist they are from.": "ફિલ્મ અને સિરીઝ ગ્રૂપ હવે બતાવે છે કે તે કઈ પ્લેલિસ્ટમાંથી છે.",
+  "Top and bottom bar buttons": "ઉપર અને નીચેના બારના બટનો",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "ઉપરના બાર અને નીચેના બાર વચ્ચે ખસેડવા માટે બટન પસંદ કરો.",
+  "Top bar alignment": "ઉપરના બારની ગોઠવણી",
+  "Center": "વચ્ચે",
+  "Standard": "સ્ટાન્ડર્ડ",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "ખસેડવા માટે બટન પર ટૅપ કરો. ઉપરનાં બટનો હોમ પેજ પર છે (હોમ ન હોય તો લાઇવ ટીવી પર). હોમ નીચે જ રહે છે.",
+  "Back to the default": "ડિફૉલ્ટ પર પાછા જાઓ"
 }

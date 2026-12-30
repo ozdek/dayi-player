@@ -1958,5 +1958,12 @@
   "The round buttons at the top now show only on the home page.": "Kulatá tlačítka nahoře se teď zobrazují jen na domovské stránce.",
   "On phones, the bottom bar now floats over the page like glass.": "Na telefonech se spodní lišta nyní vznáší nad stránkou jako sklo.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "Volba „Zobrazit TV průvodce“ nyní dokáže skrýt programového průvodce z horní i spodní lišty.",
-  "Film and series groups now show which playlist they are from.": "Skupiny filmů a seriálů nyní ukazují, ze kterého playlistu jsou."
+  "Film and series groups now show which playlist they are from.": "Skupiny filmů a seriálů nyní ukazují, ze kterého playlistu jsou.",
+  "Top and bottom bar buttons": "Tlačítka horní a dolní lišty",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Vyberte tlačítko a přesunete ho mezi horní a dolní lištou.",
+  "Top bar alignment": "Zarovnání horní lišty",
+  "Center": "Na střed",
+  "Standard": "Standardní",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Klepnutím na tlačítko ho přesunete. Horní jsou na domovské stránce (bez ní u živého vysílání). Domů zůstává dole.",
+  "Back to the default": "Obnovit výchozí"
 }

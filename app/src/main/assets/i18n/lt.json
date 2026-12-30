@@ -1958,5 +1958,12 @@
   "The round buttons at the top now show only on the home page.": "Apvalūs mygtukai viršuje dabar rodomi tik pradžios puslapyje.",
   "On phones, the bottom bar now floats over the page like glass.": "Telefonuose apatinė juosta dabar plūduriuoja virš puslapio tarsi stiklas.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "„Rodyti TV programą“ dabar gali paslėpti programų gidą iš viršutinės ir apatinės juostų.",
-  "Film and series groups now show which playlist they are from.": "Filmų ir serialų grupės dabar rodo, iš kurio grojaraščio jos yra."
+  "Film and series groups now show which playlist they are from.": "Filmų ir serialų grupės dabar rodo, iš kurio grojaraščio jos yra.",
+  "Top and bottom bar buttons": "Viršutinės ir apatinės juostos mygtukai",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Pasirinkite mygtuką, kad perkeltumėte jį tarp viršutinės juostos ir juostos apačioje.",
+  "Top bar alignment": "Viršutinės juostos lygiavimas",
+  "Center": "Centre",
+  "Standard": "Įprastas",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Palieskite mygtuką, kad jį perkeltumėte. Viršutiniai yra pradžios puslapyje (be jo – tiesioginėje TV). Pradžia lieka apačioje.",
+  "Back to the default": "Grąžinti numatytuosius"
 }

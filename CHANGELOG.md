@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+
+- On phones you can choose which buttons are at the top of the home page and which are in the bottom bar, and put the top ones on the left, in the middle or on the right (Settings → Appearance → Menus and groups).
+- TV and tablets have the same choice: any entry of the top bar, Search, Settings and the account too, can move to a bar at the bottom, and the top bar can be kept together on the left, in the middle or on the right. Nothing changes until you move something.
 - **Phones and tablets get the programme list beside the channel list.** Tap the › (or the logo) beside a channel to see its programmes without switching to it, and tap an aired one to play it from the archive (channels with catch-up). Tap a later one for a reminder, hold one for its description.
 
 ### Changed

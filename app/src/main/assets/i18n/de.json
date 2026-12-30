@@ -1966,5 +1966,12 @@
   "The round buttons at the top now show only on the home page.": "Die runden Tasten oben erscheinen jetzt nur noch auf der Startseite.",
   "On phones, the bottom bar now floats over the page like glass.": "Auf Smartphones schwebt die untere Leiste jetzt wie Glas über der Seite.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "„TV-Programm anzeigen“ kann den Programmführer jetzt aus der oberen und unteren Leiste ausblenden.",
-  "Film and series groups now show which playlist they are from.": "Film- und Seriengruppen zeigen jetzt, aus welcher Playlist sie stammen."
+  "Film and series groups now show which playlist they are from.": "Film- und Seriengruppen zeigen jetzt, aus welcher Playlist sie stammen.",
+  "Top and bottom bar buttons": "Tasten der oberen und unteren Leiste",
+  "Choose a button to move it between the bar at the top and a bar at the bottom.": "Wähle eine Taste, um sie zwischen der oberen Leiste und einer Leiste unten zu verschieben.",
+  "Top bar alignment": "Ausrichtung der oberen Leiste",
+  "Center": "Mitte",
+  "Standard": "Standard",
+  "Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.": "Taste antippen, um sie zu verschieben. Die oberen stehen auf der Startseite (ohne sie beim Live-TV). Start bleibt unten.",
+  "Back to the default": "Zurück zum Standard"
 }

@@ -486,7 +486,8 @@ internal fun GroupRowContent(icon: ImageVector, label: String, selected: Boolean
  */
 private fun defaultRail(top: Boolean): List<String> =
     (if (top) listOf("rail_home", "rail_tv") else listOf("rail_tv", "rail_home")) + listOf(
-        "rail_guide", "rail_search", "rail_sports", "rail_radar", "rail_radio", "rail_library", "rail_series", "rail_recordings", "rail_assistant",
+        // Settings and the account are only entries of a phone's menus.
+        "rail_guide", "rail_search", "rail_settings", "rail_account", "rail_sports", "rail_radar", "rail_radio", "rail_library", "rail_series", "rail_recordings", "rail_assistant",
     )
 
 /** Every entry in the viewer's order; one the saved order lacks comes in after the entry it follows by default. */
