@@ -11,6 +11,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - **Films and series: holding Left or Right now runs through the film.** The longer you hold, the faster it goes, and it jumps there when you let go, instead of getting stuck on the way.
 
 ### Changed
+- TV and tablets: the top menu bar (and the bottom one, if you use it) is shorter.
 - The account button has a new icon, a list with a play mark, on TV, phones and tablets.
 
 ### Fixed
