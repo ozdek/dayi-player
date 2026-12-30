@@ -14,6 +14,9 @@ import app.dayiplayer.ui.guide.railOrder
 import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.phone.menuTabs
 import app.dayiplayer.ui.phone.phoneTop
+import app.dayiplayer.ui.phone.HEADER_BUTTONS
+import app.dayiplayer.ui.phone.tvBottom
+import app.dayiplayer.ui.phone.withTvPlace
 import app.dayiplayer.ui.phone.withPhonePlace
 import app.dayiplayer.ui.phone.railTag
 import app.dayiplayer.ui.phone.tabLabel
@@ -45,7 +48,7 @@ fun RailOrderScreen() {
     val graph = LocalGraph.current
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     val top = LocalFormFactor.current != FormFactor.PHONE
-    val shown = menuTabs(settings, top, current = null).mapNotNull { tab -> railTag(tab)?.let { it to tabLabel(tab, settings.libraryTogether) } }
+    val shown = menuTabs(settings, top, current = null, entries = tvBottom(settings)).mapNotNull { tab -> railTag(tab)?.let { it to tabLabel(tab, settings.libraryTogether) } }
     OrderScreen(
         orderTitle(phone = !top), "rail_order", shown,
         // Sections not in the bar now (turned off, or not in this playlist) keep their places.
@@ -57,27 +60,38 @@ fun RailOrderScreen() {
     )
 }
 
-/** Settings → Menus and groups on phones: for each button, the top of the home page or the bottom bar. */
+/**
+ * Settings → Menus and groups: for each button, the top or the bottom. A phone's top is the top of its home page; a TV's
+ * or tablet's is the header, and its bottom bar is there only with something in it.
+ */
 @Composable
 fun BarPlacesScreen() {
     val graph = LocalGraph.current
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
+    val phone = LocalFormFactor.current == FormFactor.PHONE
     val above = phoneTop(settings)
-    // Home stays in the bottom bar: the top buttons are on it.
-    val tabs = menuTabs(settings, top = false, current = null).filter { it != PhoneTab.HOME }
+    val below = tvBottom(settings)
+    // A phone's Home stays in the bottom bar: the top buttons are on it.
+    val tabs = if (phone) menuTabs(settings, top = false, current = null).filter { it != PhoneTab.HOME }
+    else menuTabs(settings, top = true, current = null, entries = HEADER_BUTTONS)
     app.dayiplayer.ui.organise.ManagerFrame(
         t("Top and bottom bar buttons"),
-        t("Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom."),
+        if (phone) t("Tap a button to move it. The top ones are on the home page (without it, on live TV). Home stays at the bottom.")
+        else t("Choose a button to move it between the bar at the top and a bar at the bottom."),
         "bar_places",
-        actions = { ActionButton(t("Back to the default"), { scope.launch { graph.settings.update { it.copy(menu = it.menu.copy(phoneTop = null)) } } }, tag = "bar_places_reset") },
+        actions = {
+            ActionButton(t("Back to the default"), {
+                scope.launch { graph.settings.update { it.copy(menu = if (phone) it.menu.copy(phoneTop = null) else it.menu.copy(tvBottom = null)) } }
+            }, tag = "bar_places_reset")
+        },
     ) {
         SectionColumn {
             tabs.forEach { tab ->
                 androidx.compose.runtime.key(tab) {
-                    val top = tab in above
+                    val top = if (phone) tab in above else tab !in below
                     ValueRow(tabLabel(tab, settings.libraryTogether), if (top) t("Top") else t("Bottom"), "place_${tab.name.lowercase()}") {
-                        scope.launch { graph.settings.update { withPhonePlace(it, tab, !top) } }
+                        scope.launch { graph.settings.update { if (phone) withPhonePlace(it, tab, !top) else withTvPlace(it, tab, top) } }
                     }
                 }
             }

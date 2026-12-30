@@ -114,13 +114,26 @@ internal fun withPhonePlace(settings: app.dayiplayer.data.AppSettings, tab: Phon
     return settings.copy(menu = settings.menu.copy(phoneTop = moved.map { it.name.lowercase() }.toSet()))
 }
 
+/** The header's own buttons on TVs and tablets; in the bottom bar they are entries like the others. */
+internal val HEADER_BUTTONS = setOf(PhoneTab.SEARCH, PhoneTab.SETTINGS, PhoneTab.ACCOUNT)
+
+/** What a TV or tablet has in its bottom bar instead of the header: nothing until the viewer moves it there. */
+internal fun tvBottom(settings: app.dayiplayer.data.AppSettings): Set<PhoneTab> =
+    settings.menu.tvBottom?.let { names -> PhoneTab.entries.filter { it.name.lowercase() in names }.toSet() }.orEmpty()
+
+/** [settings] with [tab] moved to the bottom bar of a TV or tablet, or back to the header. */
+internal fun withTvPlace(settings: app.dayiplayer.data.AppSettings, tab: PhoneTab, bottom: Boolean): app.dayiplayer.data.AppSettings {
+    val moved = if (bottom) tvBottom(settings) + tab else tvBottom(settings) - tab
+    return settings.copy(menu = settings.menu.copy(tvBottom = moved.map { it.name.lowercase() }.toSet()))
+}
+
 /**
  * The entries of the menus, in the viewer's order. [current]: the tab of the page on view, which stays even when hidden.
  * A phone has them all, split between its bottom bar and its top buttons ([phoneTop]). [top]: the header's bar of TVs and
- * tablets, where Search, Settings and the account are buttons of the header, not entries.
+ * tablets, where Search, Settings and the account are buttons of the header, not entries, except those in [entries].
  */
 @Composable
-internal fun menuTabs(settings: app.dayiplayer.data.AppSettings, top: Boolean, current: PhoneTab?): List<PhoneTab> {
+internal fun menuTabs(settings: app.dayiplayer.data.AppSettings, top: Boolean, current: PhoneTab?, entries: Set<PhoneTab> = emptySet()): List<PhoneTab> {
     val graph = app.dayiplayer.ui.LocalGraph.current
     val pid = settings.activePlaylistId
     val hasGuide by remember(pid) { pid?.let { graph.db.channels().hasGuide(it) } ?: kotlinx.coroutines.flow.flowOf(false) }.collectAsState(initial = false)
@@ -131,7 +144,7 @@ internal fun menuTabs(settings: app.dayiplayer.data.AppSettings, top: Boolean, c
     val kids by graph.profiles.kidsOn.collectAsState(initial = false)
     val menu = MenuShown(settings, hasGuide, library, kids)
     val together = settings.libraryTogether
-    val buttons = if (top) setOf(PhoneTab.SEARCH, PhoneTab.SETTINGS, PhoneTab.ACCOUNT) else emptySet()
+    val buttons = if (top) HEADER_BUTTONS - entries else emptySet()
     val shown = PhoneTab.entries.filter { it !in buttons }.filter {
         // Settings → Menus and groups: sections the viewer hides; the one on screen keeps its tab until it is left.
         it == current || when (it) {
@@ -219,14 +232,18 @@ object PhoneHomeView {
 internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String) -> Modifier = { Modifier }, onOpen: (String) -> Unit = {},
     /** TVs and tablets: a rounded bar in the header instead, Home first; icons, and the name of one of them. */
     top: Boolean = false,
+    /** TVs and tablets: the same kind of bar at the bottom of the page, with what the viewer moved there ([tvBottom]). */
+    footer: Boolean = false,
 ) {
     val open = tabOpener(upright)
     val graph = app.dayiplayer.ui.LocalGraph.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
     val together = settings.libraryTogether
     val current = if (together && selected == PhoneTab.SERIES) PhoneTab.LIBRARY else selected
-    val all = menuTabs(settings, top, current)
-    val tabs = if (top) all else phoneTop(settings).let { above -> all.filter { it !in above } }
+    val below = if (top) tvBottom(settings) else emptySet()
+    val all = menuTabs(settings, top, current, entries = below)
+    val tabs = if (top) all.filter { (it in below) == footer }
+    else phoneTop(settings).let { above -> all.filter { it !in above } }
     // A newer version to install: before the tabs, where a menu that scrolls shows it too. In the header it is in the
     // accounts panel instead.
     val update = if (top) null else app.dayiplayer.ui.components.newVersion()
@@ -237,7 +254,7 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
     // Equal shares when they fit; otherwise at least 60 dp each and the bar scrolls, the selected tab brought into view.
     androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxWidth().then(
-            if (top) Modifier.testTag("home_top_menu")
+            if (top) Modifier.testTag(if (footer) "home_bottom_menu" else "home_top_menu")
             // A pane of glass floating over the page, like the TV's header pill. No blur (slow phones): the page shows
             // through faintly, dark enough behind the names to read them.
             else Modifier.padding(8.dp).clip(Tokens.PillShape).background(Tokens.Surface.copy(alpha = 0.86f)).background(Tokens.Cell)
@@ -264,10 +281,12 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
             val px = with(density) { itemWidth.toPx() }
             scroll.scrollTo(maxOf(0f, (selectedIndex + 1) * px - with(density) { maxWidth.toPx() } + px / 2).toInt())
         }
+        // The account button of the header lights up for a newer version: so does its entry.
+        val newer = top && app.dayiplayer.ui.components.newVersion() != null
         @Composable
         fun Item(tab: PhoneTab, icon: ImageVector, label: String, tag: String, onClick: () -> Unit) =
             if (top) TopItem(
-                itemWidth, icon, label, current == tab, focusedTag?.let { it == tag } ?: (current == tab), tag,
+                itemWidth, icon, label, current == tab || (newer && tab == PhoneTab.ACCOUNT), focusedTag?.let { it == tag } ?: (current == tab), tag,
                 item(tag).onFocusChanged { if (it.isFocused) focusedTag = tag else if (focusedTag == tag) focusedTag = null },
             ) { onOpen(tag); onClick() }
             else BarItem(itemWidth, icon, label, current == tab, tag, item(tag)) { onOpen(tag); onClick() }

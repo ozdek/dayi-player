@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -44,11 +45,14 @@ import app.dayiplayer.data.WeatherPlace
 import app.dayiplayer.ui.home.HomeAccount
 import app.dayiplayer.ui.home.HomeHeader
 import app.dayiplayer.ui.home.weatherNow
+import app.dayiplayer.ui.phone.LocalPhoneAccounts
 import app.dayiplayer.ui.phone.PhoneBottomBar
 import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.phone.hasMenu
 import app.dayiplayer.ui.phone.radioFullScreen
 import app.dayiplayer.ui.phone.tabOf
+import app.dayiplayer.ui.phone.tabTag
+import app.dayiplayer.ui.phone.tvBottom
 import app.dayiplayer.ui.player.Choice
 import app.dayiplayer.ui.player.ChoiceDialog
 import app.dayiplayer.ui.player.tryFocus
@@ -62,9 +66,13 @@ import kotlinx.coroutines.delay
  * and Down from the bar goes there.
  */
 object TopBarState {
-    /** The bar or one of the header's buttons has the focus. */
-    var focused by mutableStateOf(false)
-        internal set
+    /** The bar, one of the header's buttons or the bottom bar has the focus. */
+    var focused: Boolean
+        get() = inHeader || inFooter
+        internal set(value) { inHeader = value; inFooter = false }
+
+    internal var inHeader by mutableStateOf(false)
+    internal var inFooter by mutableStateOf(false)
 
     /** Set by the guide while it is up: a playlist picked in the account window is shown by the guide itself. */
     var onPlaylist: ((Long) -> Unit)? = null
@@ -84,6 +92,10 @@ object TopBarState {
     /** Asked to take the focus and not there yet. */
     internal var asked by mutableStateOf(false)
 
+    /** Counts the asks: one made again before the screen saw the last one end still has to run. */
+    internal var asks by mutableIntStateOf(0)
+        private set
+
     /** The bar's entry (or header button) of the screen on view. */
     val bar = FocusRequester()
 
@@ -98,6 +110,7 @@ object TopBarState {
         pending = null
         holding = true
         asked = true
+        asks++
     }
 
     /** A screen wants the focus on [target] while the bar holds it. */
@@ -154,10 +167,10 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
     val shown = possible && !(tv && current == Screen.Guide && !TopBarState.focused && !TopBarState.holding)
     SideEffect {
         TopBarState.present = possible
-        if (!shown) TopBarState.focused = false
+        if (!shown) { TopBarState.inHeader = false; TopBarState.inFooter = false }
         if (!possible) { TopBarState.holding = false; TopBarState.asked = false }
     }
-    LaunchedEffect(TopBarState.asked) {
+    LaunchedEffect(TopBarState.asks) {
         if (!TopBarState.asked) return@LaunchedEffect
         // The header can take a frame or more to be there (hidden in the guide, or a screen just opened).
         for (i in 0 until 60) {
@@ -181,49 +194,58 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
     // Composed before the screen: what the screen itself closes with Back comes first.
     BackHandler(enabled = tv && active && possible && isSection(current) && !TopBarState.focused) { TopBarState.focus() }
 
+    // What the viewer moved to the bottom (Settings → Menus and groups); the rest is in the header.
+    val below = tvBottom(settings)
+    // The tab of the page on view; a page without one keeps the tab it was opened from.
+    val tab = nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE
+    val marked = if (tab == PhoneTab.SERIES && settings.libraryTogether) PhoneTab.LIBRARY else tab
+    val entry = when {
+        marked == PhoneTab.SEARCH && marked !in below -> "home_search"
+        marked == PhoneTab.SETTINGS && marked !in below -> "home_settings"
+        else -> tabTag(marked)
+    }
+    // A value, not a local function: the bars keep the lambda they get until what it captures changes.
+    val held: (String) -> Modifier = { if (it == entry) Modifier.focusRequester(TopBarState.bar) else Modifier }
+
+    /** The header, or with [bottom] the bar under the page: how the focus comes into it and leaves it. */
+    fun Modifier.barFocus(bottom: Boolean) = this
+        // Not holding just for having the focus: a list that drops its focused row leaves the focus
+        // here by itself, and the screen has to be able to take it back.
+        .onFocusChanged { if (bottom) TopBarState.inFooter = it.hasFocus else TopBarState.inHeader = it.hasFocus }
+        .onPreviewKeyEvent {
+            val leave = if (bottom) Key.DirectionUp else Key.DirectionDown
+            if (it.type != KeyEventType.KeyDown || it.key != leave) return@onPreviewKeyEvent false
+            // Back to where the screen wanted the focus, else to where it was.
+            TopBarState.holding = false
+            if (TopBarState.takePending()?.tryFocus() != true) content.tryFocus()
+            true
+        }
+        .focusProperties {
+            // From the page it lands on the page's own entry; Left and Right stop at the bar's ends.
+            onEnter = {
+                if (requestedFocusDirection == (if (bottom) FocusDirection.Down else FocusDirection.Up)) {
+                    if (tv) TopBarState.holding = true
+                    if ((marked in below) == bottom) TopBarState.bar.tryFocus()
+                }
+            }
+            onExit = { if (requestedFocusDirection == FocusDirection.Left || requestedFocusDirection == FocusDirection.Right) cancelFocusChange() }
+        }
+        .focusGroup()
+
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             if (shown) {
-                // The tab of the page on view; a page without one keeps the tab it was opened from.
-                val tab = nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE
-                val entry = when {
-                    tab == PhoneTab.SEARCH -> "home_search"
-                    tab == PhoneTab.SETTINGS -> "home_settings"
-                    tab == PhoneTab.SERIES && settings.libraryTogether -> "tab_library"
-                    else -> "tab_" + tab.name.lowercase()
-                }
-                fun held(tag: String) = if (tag == entry) Modifier.focusRequester(TopBarState.bar) else Modifier
                 val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
                 val side = Tokens.SafeMargin
                 Box(
                     Modifier.fillMaxWidth().zIndex(1f).onSizeChanged { TopBarState.height = it.height }
                         // Some pages have their picture behind it.
                         .then(if (hasArtBehind(current)) Modifier else Modifier.pageBackground())
-                        // Not holding just for having the focus: a list that drops its focused row leaves the focus
-                        // here by itself, and the screen has to be able to take it back.
-                        .onFocusChanged { TopBarState.focused = it.hasFocus }
-                        .onPreviewKeyEvent {
-                            if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionDown) return@onPreviewKeyEvent false
-                            // Back to where the screen wanted the focus, else to where it was.
-                            TopBarState.holding = false
-                            if (TopBarState.takePending()?.tryFocus() != true) content.tryFocus()
-                            true
-                        }
-                        .focusProperties {
-                            // Up from the page lands on the page's own entry; Left and Right stop at the header's ends.
-                            onEnter = {
-                                if (requestedFocusDirection == FocusDirection.Up) {
-                                    if (tv) TopBarState.holding = true
-                                    TopBarState.bar.tryFocus()
-                                }
-                            }
-                            onExit = { if (requestedFocusDirection == FocusDirection.Left || requestedFocusDirection == FocusDirection.Right) cancelFocusChange() }
-                        }
-                        .focusGroup()
+                        .barFocus(bottom = false)
                         .padding(start = side, end = side, top = if (tv) 16.dp else 12.dp),
                 ) {
                     HomeHeader(
-                        weather = weatherNow(place), town = place?.name, accounts = !kids || settings.profiles,
+                        weather = weatherNow(place), town = place?.name, accounts = (!kids || settings.profiles) && PhoneTab.ACCOUNT !in below,
                         onSettings = {
                             if (current != Screen.Settings) { if (tv) TopBarState.opening(); go(Screen.Settings) }
                             else app.dayiplayer.ui.settings.SettingsPlace.close()
@@ -233,8 +255,12 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                         button = { (if (it == "home_account") Modifier.focusRequester(accountButton) else held(it)).testTag(it) },
                         selected = entry,
                         menu = {
-                            PhoneBottomBar(tab, upright, item = ::held, onOpen = { if (tv) TopBarState.opening() }, top = true)
+                            CompositionLocalProvider(LocalPhoneAccounts provides { accounts = true }) {
+                                PhoneBottomBar(tab, upright, item = held, onOpen = { if (tv) TopBarState.opening() }, top = true)
+                            }
                         },
+                        settings = PhoneTab.SETTINGS !in below, search = PhoneTab.SEARCH !in below,
+                        buttonsLeft = settings.menu.tvButtonsLeft,
                     )
                 }
             }
@@ -247,6 +273,19 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                     .focusGroup(),
                 content = screen,
             )
+            if (shown && below.isNotEmpty()) {
+                Box(
+                    Modifier.fillMaxWidth().pageBackground().barFocus(bottom = true)
+                        .padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, bottom = if (tv) 8.dp else 6.dp),
+                ) {
+                    CompositionLocalProvider(LocalPhoneAccounts provides { accounts = true }) {
+                        PhoneBottomBar(
+                            tab, upright, onOpen = { if (tv) TopBarState.opening() }, top = true, footer = true,
+                            item = { if (it == "home_account") Modifier.focusRequester(accountButton).then(held(it)) else held(it) },
+                        )
+                    }
+                }
+            }
         }
         if (accounts) {
             HomeAccount(settings, onClose = { accounts = false; if (tv && possible) TopBarState.focus(accountButton) }) { add ->

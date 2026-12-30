@@ -79,6 +79,10 @@ internal fun HomeHeader(
     weather: WeatherNow?, town: String?, accounts: Boolean,
     onSettings: () -> Unit, onSearch: () -> Unit, onAccounts: () -> Unit, button: (String) -> Modifier,
     menu: (@Composable () -> Unit)? = null, selected: String? = null,
+    /** False for a button the viewer moved to the bottom bar. */
+    settings: Boolean = true, search: Boolean = true,
+    /** The buttons beside the logo, before the [menu]. */
+    buttonsLeft: Boolean = false,
 ) {
     val now = rememberNow(15_000)
     val date = app.dayiplayer.ui.formatDate("EEEdMMMM", now)
@@ -90,10 +94,14 @@ internal fun HomeHeader(
                 app.dayiplayer.branded("Dayı Player"), modifier = Modifier.weight(1f), maxLines = 1,
                 style = TextStyle(color = Tokens.Text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold),
             )
+            val buttons: @Composable () -> Unit = {
+                if (settings) RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings, selected == "home_settings")
+                if (search) RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
+                if (accounts) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
+            }
+            if (buttonsLeft) buttons()
             if (menu != null) Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { menu() }
-            RoundButton(Icons.Rounded.Settings, t("Settings"), button("home_settings"), onSettings, selected == "home_settings")
-            RoundButton(Icons.Rounded.Search, t("Search"), button("home_search"), onSearch, selected == "home_search")
-            if (accounts) RoundButton(Icons.Rounded.AccountCircle, t("Account details"), button("home_account"), onAccounts, menu != null && app.dayiplayer.ui.components.newVersion() != null)
+            if (!buttonsLeft) buttons()
             if (menu == null) weather?.let { WeatherLine(it, town) }
             Column(horizontalAlignment = Alignment.End) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

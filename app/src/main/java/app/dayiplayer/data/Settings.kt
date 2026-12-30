@@ -335,6 +335,10 @@ data class MenuSections(
     val phoneTop: Set<String>? = null,
     /** Phones: the top buttons at the right end (true) or the left; null: where they were before there was a choice. */
     val phoneTopRight: Boolean? = null,
+    /** TVs and tablets: the entries and header buttons moved to a bar at the bottom, by their name; null: none. */
+    val tvBottom: Set<String>? = null,
+    /** TVs and tablets: the header's buttons (Search, Settings, account) beside the logo instead of after the menu. */
+    val tvButtonsLeft: Boolean = false,
 )
 
 /** Whose groups Live TV lists together; inside [MenuSections] for the same limit. */
@@ -1117,6 +1121,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[MENU_GUIDE] = next.menu.guide
             p.setOrRemove(PHONE_TOP, next.menu.phoneTop)
             p.setOrRemove(PHONE_TOP_RIGHT, next.menu.phoneTopRight)
+            p.setOrRemove(TV_BOTTOM, next.menu.tvBottom)
+            p[TV_BUTTONS_LEFT] = next.menu.tvButtonsLeft
             p[FULLSCREEN_UPRIGHT] = next.menu.fullscreenUpright
             p.setOrRemove(FOLLOWED_SERIES, next.menu.followedSeries)
             p[LIVE_ALL] = next.menu.live.allPlaylists
@@ -1404,7 +1410,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             listNames = p[LIST_NAMES] ?: true,
             guide = p[MENU_GUIDE] ?: true,
             phoneTop = p[PHONE_TOP],
-            phoneTopRight = p[PHONE_TOP_RIGHT]),
+            phoneTopRight = p[PHONE_TOP_RIGHT],
+            tvBottom = p[TV_BOTTOM],
+            tvButtonsLeft = p[TV_BUTTONS_LEFT] ?: false),
         showHome = p[SHOW_HOME] ?: true,
         library = LibraryPrefs(
             together = p[LIBRARY_TOGETHER] ?: false,
@@ -1707,6 +1715,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val LIVE_CLOSED = stringSetPreferencesKey("live_closed")
         private val PHONE_TOP = stringSetPreferencesKey("phone_top_buttons")
         private val PHONE_TOP_RIGHT = booleanPreferencesKey("phone_top_right")
+        private val TV_BOTTOM = stringSetPreferencesKey("tv_bottom_buttons")
+        private val TV_BUTTONS_LEFT = booleanPreferencesKey("tv_buttons_left")
         private val LIBRARY_MERGE = booleanPreferencesKey("library_merge_copies")
         private val FILM_GENRES = booleanPreferencesKey("film_genres")
         private val ASSISTANT_SHOWN = booleanPreferencesKey("assistant_shown")

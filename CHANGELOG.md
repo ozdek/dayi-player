@@ -8,6 +8,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Added
 
 - On phones you can choose which buttons are at the top of the home page and which are in the bottom bar, and which side the top ones are on (Settings → Appearance → Menus and groups).
+- TV and tablets have the same choice: any entry of the top bar, Search, Settings and the account too, can move to a bar at the bottom, and those three buttons can sit on the left. Nothing changes until you move something.
 
 ## 0.9.86.8 — 2026-12-30
 

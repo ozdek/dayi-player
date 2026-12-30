@@ -15,6 +15,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.performScrollTo
 import androidx.work.Configuration
 import androidx.work.testing.WorkManagerTestInitHelper
@@ -666,5 +668,65 @@ class BottomMenuTest {
         Thread.sleep(1000)
         rule.waitForIdle()
         assertTrue(!exists("phone_bottom_bar"))
+    }
+
+    private fun within(tag: String, bar: String) = rule.onAllNodes(hasTestTag(tag) and hasAnyAncestor(hasTestTag(bar))).fetchSemanticsNodes().isNotEmpty()
+
+    private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes()
+        .any { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Focused) { false } }
+
+    private fun atTheBottom(s: AppSettings) =
+        s.copy(startFullscreen = false, menu = s.menu.copy(tvBottom = setOf("radio", "settings", "account"), tvButtonsLeft = true))
+
+    @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvHasABottomBarWithWhatTheViewerMovedThere() {
+        show(FormFactor.TV, ::atTheBottom)
+        backToTheTopBar()
+        rule.waitUntil(15_000) { exists("home_bottom_menu") && exists("tab_radio") }
+        for (tag in listOf("tab_radio", "tab_settings", "home_account")) assertTrue("$tag at the bottom", within(tag, "home_bottom_menu"))
+        assertTrue("Settings left the header", !exists("home_settings"))
+        assertTrue("Search stays in the header", exists("home_search"))
+        // As with a remote: the focus on the entry, OK, and it stays there while the page opens.
+        rule.onNodeWithTag("tab_radio").performSemanticsAction(SemanticsActions.RequestFocus)
+        fun press(key: androidx.compose.ui.input.key.Key) {
+            rule.onAllNodes(androidx.compose.ui.test.isRoot())[0].performKeyInput { pressKey(key) }
+            rule.waitForIdle()
+        }
+        press(androidx.compose.ui.input.key.Key.DirectionCenter)
+        rule.waitUntil(15_000) { focused("tab_radio") }
+        shot("tv_bottom_bar")
+        // Up leaves the bottom bar for the page, Down and Back both return to the page's own entry.
+        press(androidx.compose.ui.input.key.Key.DirectionUp)
+        assertTrue("Up leaves the bottom bar", !focused("tab_radio"))
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitUntil(15_000) { focused("tab_radio") }
+        press(androidx.compose.ui.input.key.Key.DirectionUp)
+        repeat(6) { if (!focused("tab_radio")) press(androidx.compose.ui.input.key.Key.DirectionDown) }
+        assertTrue("Down reaches the bottom bar", focused("tab_radio"))
+        rule.onNodeWithTag("tab_settings").performClick()
+        rule.waitUntil(15_000) { exists("bar_places") || rule.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aTabletMovesItsButtonsInSettings() {
+        app.dayiplayer.ui.settings.SettingsPlace.close()
+        show(FormFactor.TABLET) { it.copy(startFullscreen = false) }
+        rule.waitUntil(15_000) { exists("home_top_menu") }
+        assertTrue("no bottom bar until something is moved", !exists("home_bottom_menu"))
+        rule.onNodeWithTag("home_settings").performClick()
+        rule.waitUntil(15_000) { exists("section_menus") }
+        scrollAndClick("section_menus")
+        rule.waitUntil(15_000) { exists("setting_bar_places") }
+        scrollAndClick("setting_bar_places")
+        rule.waitUntil(15_000) { exists("place_search") }
+        scrollAndClick("place_search")
+        rule.waitUntil(15_000) { within("tab_search", "home_bottom_menu") }
+        assertTrue("Search left the header", !exists("home_search"))
+        shot("tablet_bar_places")
+        rule.onNodeWithTag("bar_places_reset").performClick()
+        rule.waitUntil(15_000) { !exists("home_bottom_menu") && exists("home_search") }
     }
 }
