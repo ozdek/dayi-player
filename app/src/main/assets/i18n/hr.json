@@ -1958,5 +1958,14 @@
   "The round buttons at the top now show only on the home page.": "Okrugli gumbi na vrhu sada se prikazuju samo na početnoj stranici.",
   "On phones, the bottom bar now floats over the page like glass.": "Na telefonima donja traka sada lebdi iznad stranice poput stakla.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "„Prikaži TV vodič” sada može sakriti TV vodič iz gornje i donje trake.",
-  "Film and series groups now show which playlist they are from.": "Grupe filmova i serija sada pokazuju s kojeg su popisa za reprodukciju."
+  "Film and series groups now show which playlist they are from.": "Grupe filmova i serija sada pokazuju s kojeg su popisa za reprodukciju.",
+  "Menu bars": "Trake izbornika",
+  "Programme list": "Popis emisija",
+  "Leaving the app": "Izlaz iz aplikacije",
+  "Menu icons": "Ikone izbornika",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "U Postavke → Izbornici i grupe odaberite koji su gumbi gore, a koji u donjoj traci.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Na telefonima i tabletima dodirnite › pokraj kanala da vidite njegove emisije i gledate iz arhive.",
+  "A new window now asks, with Yes and No side by side.": "Sada pita novi prozor, s gumbima Da i Ne jedan do drugoga.",
+  "The selected icon now shows by its colour alone, with no box.": "Odabrana ikona sada se prepoznaje samo po boji, bez okvira.",
+  "Watch now and More info now open the title the large picture is showing.": "„Gledaj sada” i „Više informacija” sada otvaraju naslov koji prikazuje velika slika."
 }

@@ -1959,5 +1959,14 @@
   "The round buttons at the top now show only on the home page.": "Круглі кнопки вгорі тепер є лише на головній сторінці.",
   "On phones, the bottom bar now floats over the page like glass.": "На телефонах нижня панель тепер ширяє над сторінкою, мов скло.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "«Показувати телегід» тепер може прибрати телепрограму з верхньої та нижньої панелей.",
-  "Film and series groups now show which playlist they are from.": "Групи фільмів і серіалів тепер показують, з якого вони плейлиста."
+  "Film and series groups now show which playlist they are from.": "Групи фільмів і серіалів тепер показують, з якого вони плейлиста.",
+  "Menu bars": "Панелі меню",
+  "Programme list": "Список передач",
+  "Leaving the app": "Вихід із застосунку",
+  "Menu icons": "Значки меню",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Виберіть, які кнопки будуть угорі, а які на нижній панелі: Налаштування → Меню та групи.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "На телефонах і планшетах торкніться › біля каналу, щоб побачити його передачі й дивитися з архіву.",
+  "A new window now asks, with Yes and No side by side.": "Тепер запитує нове вікно, кнопки «Так» і «Ні» стоять поруч.",
+  "The selected icon now shows by its colour alone, with no box.": "Вибраний значок тепер виділяється лише кольором, без рамки.",
+  "Watch now and More info now open the title the large picture is showing.": "«Дивитися зараз» і «Докладніше» тепер відкривають те, що показано на великому зображенні."
 }

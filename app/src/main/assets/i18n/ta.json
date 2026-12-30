@@ -1958,5 +1958,14 @@
   "The round buttons at the top now show only on the home page.": "மேலே உள்ள வட்டப் பொத்தான்கள் இப்போது முகப்புப் பக்கத்தில் மட்டுமே தெரியும்.",
   "On phones, the bottom bar now floats over the page like glass.": "ஃபோன்களில் கீழ்ப் பட்டை இப்போது கண்ணாடி போல பக்கத்தின் மேல் மிதக்கிறது.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "“டிவி வழிகாட்டியைக் காட்டு” இப்போது மேல், கீழ்ப் பட்டைகளிலிருந்து வழிகாட்டியை மறைக்க முடியும்.",
-  "Film and series groups now show which playlist they are from.": "திரைப்பட, தொடர் குழுக்கள் அவை எந்தப் பிளேலிஸ்ட்டிலிருந்து வந்தவை என இப்போது காட்டுகின்றன."
+  "Film and series groups now show which playlist they are from.": "திரைப்பட, தொடர் குழுக்கள் அவை எந்தப் பிளேலிஸ்ட்டிலிருந்து வந்தவை என இப்போது காட்டுகின்றன.",
+  "Menu bars": "பட்டி பட்டைகள்",
+  "Programme list": "நிகழ்ச்சிப் பட்டியல்",
+  "Leaving the app": "ஆப்பை விட்டு வெளியேறுதல்",
+  "Menu icons": "பட்டி ஐகான்கள்",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "எந்தப் பொத்தான்கள் மேலே, எவை கீழ்ப் பட்டையில் இருக்க வேண்டும் என்பதை அமைப்புகள் → மெனுக்கள் மற்றும் குழுக்கள் பகுதியில் தேர்வு செய்யுங்கள்.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "ஃபோன், டேப்லெட்டில் சேனலுக்கு அருகில் உள்ள › ஐத் தட்டி அதன் நிகழ்ச்சிகளைப் பார்க்கலாம், காப்பகத்திலிருந்தும் பார்க்கலாம்.",
+  "A new window now asks, with Yes and No side by side.": "இப்போது புதிய சாளரம் கேட்கிறது, ஆம் மற்றும் இல்லை அருகருகே இருக்கும்.",
+  "The selected icon now shows by its colour alone, with no box.": "தேர்ந்தெடுத்த ஐகான் இப்போது பெட்டி இல்லாமல் நிறத்தால் மட்டுமே காட்டப்படும்.",
+  "Watch now and More info now open the title the large picture is showing.": "இப்போது பார், மேலும் தகவல் இப்போது பெரிய படம் காட்டும் தலைப்பைத் திறக்கும்."
 }

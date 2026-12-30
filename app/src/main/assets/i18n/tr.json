@@ -2046,5 +2046,14 @@
   "The round buttons at the top now show only on the home page.": "Üstteki yuvarlak düğmeler artık yalnızca ana sayfada görünüyor.",
   "On phones, the bottom bar now floats over the page like glass.": "Telefonlarda alt satır artık sayfanın üzerinde cam gibi duruyor.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "\"TV rehberini göster\" ile rehber artık üst ve alt satırdan gizlenebiliyor.",
-  "Film and series groups now show which playlist they are from.": "Film ve dizi grupları artık hangi oynatma listesinden olduklarını gösteriyor."
+  "Film and series groups now show which playlist they are from.": "Film ve dizi grupları artık hangi oynatma listesinden olduklarını gösteriyor.",
+  "Menu bars": "Menü çubukları",
+  "Programme list": "Program listesi",
+  "Leaving the app": "Uygulamadan çıkış",
+  "Menu icons": "Menü simgeleri",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Hangi düğmelerin üstte, hangilerinin alt satırda duracağını Ayarlar → Menüler ve gruplar bölümünden seçebilirsiniz.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Telefon ve tablette kanalın yanındaki › işaretine dokunup programlarını görebilir, arşivden izleyebilirsiniz.",
+  "A new window now asks, with Yes and No side by side.": "Artık yeni bir pencere soruyor, Evet ve Hayır yan yana.",
+  "The selected icon now shows by its colour alone, with no box.": "Seçili simge artık çerçevesiz, yalnızca rengiyle belli oluyor.",
+  "Watch now and More info now open the title the large picture is showing.": "\"Şimdi izle\" ve \"Daha fazla bilgi\" artık büyük resimde görünen yapımı açıyor."
 }

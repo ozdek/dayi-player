@@ -1958,5 +1958,14 @@
   "The round buttons at the top now show only on the home page.": "Apvalūs mygtukai viršuje dabar rodomi tik pradžios puslapyje.",
   "On phones, the bottom bar now floats over the page like glass.": "Telefonuose apatinė juosta dabar plūduriuoja virš puslapio tarsi stiklas.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "„Rodyti TV programą“ dabar gali paslėpti programų gidą iš viršutinės ir apatinės juostų.",
-  "Film and series groups now show which playlist they are from.": "Filmų ir serialų grupės dabar rodo, iš kurio grojaraščio jos yra."
+  "Film and series groups now show which playlist they are from.": "Filmų ir serialų grupės dabar rodo, iš kurio grojaraščio jos yra.",
+  "Menu bars": "Meniu juostos",
+  "Programme list": "Laidų sąrašas",
+  "Leaving the app": "Išėjimas iš programėlės",
+  "Menu icons": "Meniu piktogramos",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Nustatymai → Meniu ir grupės pasirinkite, kurie mygtukai bus viršuje, o kurie apatinėje juostoje.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Telefonuose ir planšetėse palieskite › šalia kanalo, kad matytumėte jo laidas ir žiūrėtumėte iš archyvo.",
+  "A new window now asks, with Yes and No side by side.": "Dabar klausia naujas langas, „Taip“ ir „Ne“ yra greta.",
+  "The selected icon now shows by its colour alone, with no box.": "Pasirinkta piktograma dabar išsiskiria tik spalva, be rėmelio.",
+  "Watch now and More info now open the title the large picture is showing.": "„Žiūrėti dabar“ ir „Daugiau informacijos“ dabar atveria pavadinimą, kurį rodo didysis paveikslas."
 }

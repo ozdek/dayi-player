@@ -1958,5 +1958,14 @@
   "The round buttons at the top now show only on the home page.": "Ylhäällä olevat pyöreät painikkeet näkyvät nyt vain etusivulla.",
   "On phones, the bottom bar now floats over the page like glass.": "Puhelimissa alapalkki kelluu nyt sivun päällä kuin lasi.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "”Näytä TV-opas” voi nyt piilottaa ohjelmaoppaan ylä- ja alapalkista.",
-  "Film and series groups now show which playlist they are from.": "Elokuva- ja sarjaryhmät näyttävät nyt, mistä soittolistasta ne ovat."
+  "Film and series groups now show which playlist they are from.": "Elokuva- ja sarjaryhmät näyttävät nyt, mistä soittolistasta ne ovat.",
+  "Menu bars": "Valikkopalkit",
+  "Programme list": "Ohjelmaluettelo",
+  "Leaving the app": "Sovelluksesta poistuminen",
+  "Menu icons": "Valikon kuvakkeet",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Valitse kohdassa Asetukset → Valikot ja ryhmät, mitkä painikkeet ovat ylhäällä ja mitkä alapalkissa.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Puhelimissa ja tableteissa napauta kanavan vieressä olevaa ›-merkkiä nähdäksesi sen ohjelmat ja katsoaksesi arkistosta.",
+  "A new window now asks, with Yes and No side by side.": "Uusi ikkuna kysyy nyt, Kyllä ja Ei vierekkäin.",
+  "The selected icon now shows by its colour alone, with no box.": "Valittu kuvake erottuu nyt pelkällä värillään, ilman kehystä.",
+  "Watch now and More info now open the title the large picture is showing.": "”Katso nyt” ja ”Lisätietoja” avaavat nyt sen nimikkeen, jota iso kuva näyttää."
 }

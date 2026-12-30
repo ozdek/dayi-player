@@ -1958,5 +1958,14 @@
   "The round buttons at the top now show only on the home page.": "উপরের গোল বোতামগুলো এখন শুধু হোম পেজে দেখা যায়।",
   "On phones, the bottom bar now floats over the page like glass.": "ফোনে নিচের বারটি এখন কাচের মতো পৃষ্ঠার ওপর ভেসে থাকে।",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "“টিভি গাইড দেখান” দিয়ে এখন ওপরের ও নিচের বার থেকে গাইড লুকানো যায়।",
-  "Film and series groups now show which playlist they are from.": "সিনেমা ও সিরিজের গ্রুপগুলো এখন দেখায় সেগুলো কোন প্লেলিস্টের।"
+  "Film and series groups now show which playlist they are from.": "সিনেমা ও সিরিজের গ্রুপগুলো এখন দেখায় সেগুলো কোন প্লেলিস্টের।",
+  "Menu bars": "মেনু বার",
+  "Programme list": "অনুষ্ঠান তালিকা",
+  "Leaving the app": "অ্যাপ থেকে বের হওয়া",
+  "Menu icons": "মেনু আইকন",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "কোন বোতাম উপরে থাকবে আর কোনটি নিচের বারে থাকবে তা সেটিংস → মেনু ও গ্রুপ থেকে বেছে নিন।",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "ফোন ও ট্যাবলেটে কোনো চ্যানেলের পাশে › চাপলে তার অনুষ্ঠান দেখা যায় এবং আর্কাইভ থেকে দেখা যায়।",
+  "A new window now asks, with Yes and No side by side.": "এখন একটি নতুন উইন্ডো জিজ্ঞেস করে, হ্যাঁ ও না পাশাপাশি থাকে।",
+  "The selected icon now shows by its colour alone, with no box.": "নির্বাচিত আইকন এখন কোনো বাক্স ছাড়াই শুধু রঙ দিয়ে বোঝানো হয়।",
+  "Watch now and More info now open the title the large picture is showing.": "এখনই দেখুন ও আরও তথ্য এখন বড় ছবিতে যে শিরোনাম দেখা যাচ্ছে সেটিই খোলে।"
 }

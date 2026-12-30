@@ -1957,5 +1957,14 @@
   "The round buttons at the top now show only on the home page.": "Apaļās pogas augšpusē tagad redzamas tikai sākumlapā.",
   "On phones, the bottom bar now floats over the page like glass.": "Tālruņos apakšējā josla tagad peld virs lapas kā stikls.",
   "\"Show the TV guide\" can now hide the guide from the top and bottom bars.": "“Rādīt TV programmu” tagad var paslēpt programmu ceļvedi no augšējās un apakšējās joslas.",
-  "Film and series groups now show which playlist they are from.": "Filmu un seriālu grupas tagad rāda, no kura atskaņošanas saraksta tās ir."
+  "Film and series groups now show which playlist they are from.": "Filmu un seriālu grupas tagad rāda, no kura atskaņošanas saraksta tās ir.",
+  "Menu bars": "Izvēlņu joslas",
+  "Programme list": "Raidījumu saraksts",
+  "Leaving the app": "Iziešana no lietotnes",
+  "Menu icons": "Izvēlnes ikonas",
+  "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups.": "Sadaļā Iestatījumi → Izvēlnes un grupas izvēlieties, kuras pogas ir augšā un kuras apakšējā joslā.",
+  "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive.": "Tālruņos un planšetēs pieskarieties › blakus kanālam, lai redzētu tā raidījumus un skatītos no arhīva.",
+  "A new window now asks, with Yes and No side by side.": "Tagad jautā jauns logs, ar „Jā“ un „Nē“ blakus.",
+  "The selected icon now shows by its colour alone, with no box.": "Izvēlētā ikona tagad atšķiras tikai ar krāsu, bez rāmja.",
+  "Watch now and More info now open the title the large picture is showing.": "„Skatīties tūlīt“ un „Vairāk informācijas“ tagad atver nosaukumu, ko rāda lielais attēls."
 }
