@@ -5,6 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+- **Films and series: holding Left or Right now runs through the film.** The longer you hold, the faster it goes, and it jumps there when you let go, instead of getting stuck on the way.
+
 ## 0.9.86.9 — 2026-12-30
 
 Everything since 0.9.86.8.
