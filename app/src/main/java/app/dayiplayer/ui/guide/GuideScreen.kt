@@ -470,8 +470,8 @@ private fun GuideScreenBody() {
         return true
     }
 
-    // Back closes what is open; on the bare guide it leaves the app (after a second press unless turned off).
-    var lastBackAt by remember { mutableStateOf(0L) }
+    // Back closes what is open; on the bare guide it leaves the app (asking first unless turned off).
+    var exit by remember { mutableStateOf(false) }
     var toast by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(toast) { if (toast != null) { kotlinx.coroutines.delay(2_000); toast = null } }
     BackHandler(enabled = LocalScreenActive.current) {
@@ -495,10 +495,9 @@ private fun GuideScreenBody() {
                     }
                     TopBarState.present -> toBar()
                     !settings.confirmExit -> activity?.finish()
-                    else -> { lastBackAt = System.currentTimeMillis(); toast = t("Press Back again to exit") }
+                    else -> exit = true
                 }
             }
-            !TopBarState.present && System.currentTimeMillis() - lastBackAt < 2_000 -> activity?.finish()
             listView || tabsFocused -> { listView = false; tabsFocused = false; tick++ }
             // Moved back (or ahead) in time: Back returns to what is on now first.
             !state.followsNow -> { state.backToNow(System.currentTimeMillis(), rowProgrammes(state.row)); tick++ }
@@ -509,7 +508,7 @@ private fun GuideScreenBody() {
             else -> side = SideNav.GROUPS
         }
     }
-    LaunchedEffect(details, side, sheet, upcoming) { if (details == null && sheet == null && upcoming == null && side == SideNav.GRID && initialised) focusSoon(gridFocus) }
+    LaunchedEffect(details, side, sheet, upcoming, exit) { if (!exit && details == null && sheet == null && upcoming == null && side == SideNav.GRID && initialised) focusSoon(gridFocus) }
     // The group browsed to is saved once the groups column closes (not on every move).
     LaunchedEffect(side) { if (side == SideNav.GRID) vm.rememberGroup() }
 
@@ -762,6 +761,7 @@ private fun GuideScreenBody() {
         )
     }
     toast?.let { app.dayiplayer.ui.player.Toast(it) }
+    if (exit) app.dayiplayer.ui.components.ExitDialog(onLeave = { activity?.finish() }, onStay = { exit = false })
 }
 
 /** OK on a show still to come (the guide, Radar): be reminded, record it (not on a kids profile), or watch the channel now. */

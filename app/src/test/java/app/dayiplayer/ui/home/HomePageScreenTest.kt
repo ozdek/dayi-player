@@ -274,7 +274,7 @@ class HomePageScreenTest {
         waitFor { focused("tab_home") }
         assertTrue(!exists("home_exit"))
         back()
-        waitFor { exists("home_exit") && focused("choice_Exit Dayı Player") }
+        waitFor { exists("home_exit") && focused("exit_yes") }
         assertTrue(!left && !rule.activity.isFinishing)
         press(Key.DirectionCenter)
         rule.waitUntil(10_000) { rule.activity.isFinishing }
