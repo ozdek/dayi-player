@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- TV and tablets: the top menu bar (and the bottom one, if you use it) is shorter.
+
 ## 0.9.86.9 — 2026-12-30
 
 Everything since 0.9.86.8.

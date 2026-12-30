@@ -69,6 +69,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -293,10 +294,15 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
                 lit = newer && tab == PhoneTab.ACCOUNT,
             ) { onOpen(tag); onClick() }
             else BarItem(itemWidth, icon, label, current == tab, tag, item(tag)) { onOpen(tag); onClick() }
+        // The header keeps the height it had with a taller pill, so only the pill shrinks: the logo, the buttons, the clock
+        // and the page under them stay where they are. Sized by two lines of text, which follow the font size.
+        if (top && !footer) Column(Modifier.padding(vertical = 20.dp).clearAndSetSemantics { }) {
+            repeat(2) { Text(" ", maxLines = 1, style = barStyle(false)) }
+        }
         // The header's pill is made like the round buttons beside it, so it follows the theme (glass with its edge).
         Row(
             (if (top) Modifier.background(Tokens.Cell, Tokens.PillShape).glassEdge(Tokens.PillShape) else Modifier)
-                .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 4.dp else 6.dp),
+                .horizontalScroll(scroll).padding(horizontal = inset, vertical = if (top) 2.dp else 6.dp),
         ) {
             update?.let { release -> BarItem(itemWidth, Icons.Rounded.SystemUpdate, t("New version"), true, "tab_update", item("tab_update")) { app.dayiplayer.ui.components.UpdatePrompt.release = release } }
             tabs.forEach { tab ->
@@ -371,8 +377,8 @@ private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
 }
 
 /**
- * One entry of the header's bar: its icon in the middle of the bar, and under it a line that is empty unless [named],
- * with as much room above the icon. A name wider than [width] widens its own entry and moves the others aside.
+ * One entry of the header's bar: its icon in the middle, or, when [named], the icon and its name under it. A name wider
+ * than [width] widens its own entry and moves the others aside.
  *
  * No fill and no frame: the [named] entry alone takes the accent's colour (the one the remote is on, else the page
  * on view).
@@ -383,13 +389,21 @@ private fun TopItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
         onClick = onClick, modifier = modifier.widthIn(min = width).testTag(tag), shape = Tokens.SmallShape, scale = 1f, ring = false,
         container = Color.Transparent, focusedContainer = Color.Transparent,
     ) {
-        Column(Modifier.widthIn(min = width).padding(horizontal = 8.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            // As tall as the name's line, so the icon is in the very middle of the bar.
-            Text(" ", maxLines = 1, style = barStyle(named))
-            Icon(icon, contentDescription = label.takeUnless { named }, tint = if (named || lit) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
+        Column(Modifier.widthIn(min = width).padding(horizontal = 8.dp, vertical = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            val art = @Composable {
+                Icon(icon, contentDescription = label.takeUnless { named }, tint = if (named || lit) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
+            }
             Box(contentAlignment = Alignment.Center) {
-                Text(" ", maxLines = 1, style = barStyle(named))
-                if (named) Text(label, maxLines = 1, softWrap = false, style = barStyle(named), modifier = Modifier.testTag("top_name"))
+                // Always the room of an icon and a name, so the bar is as tall on every page.
+                Column(Modifier.clearAndSetSemantics { }) {
+                    Spacer(Modifier.size(24.dp))
+                    Text(" ", maxLines = 1, style = barStyle(false))
+                }
+                // An icon with no name is in the middle of the bar; the named one moves up to make room under it.
+                if (!named) art() else Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    art()
+                    Text(label, maxLines = 1, softWrap = false, style = barStyle(named), modifier = Modifier.testTag("top_name"))
+                }
             }
         }
     }
