@@ -47,8 +47,9 @@ fun listTags(playlists: List<PlaylistEntity>): Map<Long, ListTag> {
 }
 
 /**
- * The tags to show beside channel names, by playlist id: every playlist's while "Playlist abbreviation beside channel names"
- * is on and two or more playlists are, else none. Provided by AppRoot, so every list of channels reads the same.
+ * The tags to show beside channel names and film and series groups, by playlist id: every playlist's while "Playlist
+ * abbreviation beside channel names" is on and two or more playlists are, else none. Provided by AppRoot, so every list
+ * reads the same.
  */
 val LocalListTags = compositionLocalOf { emptyMap<Long, ListTag>() }
 
@@ -57,6 +58,23 @@ val LocalListTags = compositionLocalOf { emptyMap<Long, ListTag>() }
 fun ListMark(playlistId: Long?, modifier: Modifier = Modifier) {
     LocalListTags.current[playlistId]?.let { ListTagBadge(it, modifier) }
 }
+
+/**
+ * The marks of the playlists a film or series group comes from ([ids], comma separated: same-named groups are one). The
+ * first [MARKS] in the playlists' order, then how many more.
+ */
+@Composable
+fun GroupMarks(ids: String?, modifier: Modifier = Modifier) {
+    val all = LocalListTags.current
+    val tags = ids?.split(',')?.mapNotNull { id -> id.toLongOrNull()?.let { all[it] } }?.sortedBy { it.place }.orEmpty()
+    if (tags.isEmpty()) return
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        tags.take(MARKS).forEach { ListTagBadge(it) }
+        if (tags.size > MARKS) Text("+${tags.size - MARKS}", maxLines = 1, softWrap = false, style = TextStyle(color = Tokens.TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold))
+    }
+}
+
+private const val MARKS = 3
 
 /**
  * A channel's name with its playlist's tag after it. [name] gets the modifier to use: [modifier] itself without a tag, so

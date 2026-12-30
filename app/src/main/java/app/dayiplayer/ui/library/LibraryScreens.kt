@@ -137,9 +137,10 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                 }
                 Text(
                     genre ?: if (everything) (if (series) t("Series") else t("Movies")) else chosen ?: t("Other"),
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis,
                     style = TextStyle(color = Tokens.Text, fontSize = if (phone) Tokens.TitleSize else 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp),
                 )
+                if (genre == null && !everything) app.dayiplayer.ui.components.GroupMarks(categories.firstOrNull { it.name == chosen }?.playlists)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) { // as wide as the row's own room
                 GroupsButton(Modifier.focusRequester(groupsFocus).then(leftOpens)) { openDrawer() }
@@ -155,7 +156,7 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                     if (lists.size == 1) item(key = "manage") { Chip(t("Manage groups"), false, "library_manage_groups") { nav.push(Screen.ManageLibraryGroups(lists[0], series)) } }
                     item(key = "recent") { Chip(t("Recently added"), everything && sort == VodSort.NEWEST, "library_cat_recent") { everything = true; chosen = null; genre = null; sort = VodSort.NEWEST } }
                     items(categories, key = { "c:" + it.name }) { c ->
-                        Chip("${c.name ?: t("Other")}  ${c.count}", !everything && chosen == c.name, "library_cat_${c.name}") { everything = false; chosen = c.name; genre = null }
+                        Chip("${c.name ?: t("Other")}  ${c.count}", !everything && chosen == c.name, "library_cat_${c.name}", playlists = c.playlists) { everything = false; chosen = c.name; genre = null }
                     }
                 }
             }
@@ -341,12 +342,15 @@ internal fun filmParts(d: XtreamDetails) = listOfNotNull(d.year, d.genre, d.dura
 internal fun runtime(seconds: Int): String = app.dayiplayer.ui.components.hoursMinutes((seconds + 30) / 60)
 
 @Composable
-internal fun Chip(label: String, selected: Boolean, tag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun Chip(label: String, selected: Boolean, tag: String, modifier: Modifier = Modifier, playlists: String? = null, onClick: () -> Unit) {
     FocusSurface(
         onClick = onClick, modifier = modifier.testTag(tag), shape = Tokens.PillShape, scale = 1.04f,
         container = if (selected) Tokens.Selected else Tokens.Cell,
     ) {
-        Text(label, modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp), maxLines = 1, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 9.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(label, maxLines = 1, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium))
+            app.dayiplayer.ui.components.GroupMarks(playlists)
+        }
     }
 }
 

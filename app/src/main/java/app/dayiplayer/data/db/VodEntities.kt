@@ -106,7 +106,8 @@ data class TitlePrefEntity(
 @Entity(tableName = "meta_cache", primaryKeys = ["kind", "query"])
 data class MetaCacheEntity(val kind: String, val query: String, val json: String, val fetchedAt: Long)
 
-data class LibraryCategory(val name: String?, val count: Int)
+/** [playlists]: the ids of the playlists the group's titles come from, comma separated. */
+data class LibraryCategory(val name: String?, val count: Int, val playlists: String? = null)
 
 /** A film's or a series' id, name and group, for the adult marks. */
 data class TitleName(val id: Long, val name: String, val category: String?)
@@ -207,10 +208,10 @@ interface VodDao {
     )
     fun libraryPlaylists(): Flow<List<Long>>
 
-    @Query("SELECT category AS name, COUNT(*) AS count FROM movie WHERE playlistId IN (:lists) AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_GROUP_ADULT GROUP BY category ORDER BY $MOVIE_GROUPS_ORDER")
+    @Query("SELECT category AS name, COUNT(*) AS count, GROUP_CONCAT(DISTINCT playlistId) AS playlists FROM movie WHERE playlistId IN (:lists) AND NOT $MOVIE_GROUP_HIDDEN AND NOT $MOVIE_GROUP_ADULT GROUP BY category ORDER BY $MOVIE_GROUPS_ORDER")
     fun movieCategories(lists: List<Long>): Flow<List<LibraryCategory>>
 
-    @Query("SELECT category AS name, COUNT(*) AS count FROM series WHERE playlistId IN (:lists) AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_GROUP_ADULT GROUP BY category ORDER BY $SERIES_GROUPS_ORDER")
+    @Query("SELECT category AS name, COUNT(*) AS count, GROUP_CONCAT(DISTINCT playlistId) AS playlists FROM series WHERE playlistId IN (:lists) AND NOT $SERIES_GROUP_HIDDEN AND NOT $SERIES_GROUP_ADULT GROUP BY category ORDER BY $SERIES_GROUPS_ORDER")
     fun seriesCategories(lists: List<Long>): Flow<List<LibraryCategory>>
 
     @Query("SELECT category AS name, COUNT(*) AS count, $MOVIE_GROUP_HIDDEN AS hidden FROM movie WHERE playlistId = :playlistId GROUP BY category ORDER BY $MOVIE_GROUP_ORDER")

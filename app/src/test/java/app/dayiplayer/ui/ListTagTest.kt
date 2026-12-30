@@ -30,6 +30,9 @@ import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.ui.components.LocalListTags
+import app.dayiplayer.data.db.MovieEntity
+import app.dayiplayer.ui.library.LibraryAllScreen
+import app.dayiplayer.ui.library.LibraryScreen
 import app.dayiplayer.ui.components.listTags
 import app.dayiplayer.ui.components.markedName
 import app.dayiplayer.player.PlaybackState
@@ -176,6 +179,75 @@ class ListTagTest {
             ZapBanner(channel = channels[1], info = null, playback = PlaybackState(), showNumber = true, requestInfo = {})
         }
         picture("etiket-tv-bilgi-cubugu")
+    }
+
+    /** Films and series: a group says which playlists it comes from, on the page, in the groups and on the grid's chips. */
+    private fun library(device: FormFactor, shot: String, on: Boolean = true, home: Boolean = false) {
+        forcedFormFactor = device
+        WorkManagerTestInitHelper.initializeTestWorkManager(RuntimeEnvironment.getApplication(), Configuration.Builder().build())
+        I18n.use(RuntimeEnvironment.getApplication(), "tr")
+        runBlocking(Dispatchers.IO) {
+            val ids = listOf("Ev Listesi", "Spor Paketi").map {
+                graph.db.playlists().insert(PlaylistEntity(name = it, type = PlaylistType.XTREAM, lastSyncAt = System.currentTimeMillis()))
+            }
+            graph.db.vod().upsertMoviesBlocking(
+                listOf(Triple(ids[0], "Aurora", "Action"), Triple(ids[1], "Beacon", "Action"), Triple(ids[1], "Cedar", "Drama")).mapIndexed { i, (pid, name, group) ->
+                    MovieEntity(pid, i + 1L, name, group, null, null, "mp4", addedAt = null, sortIndex = i, syncStamp = 1)
+                },
+            )
+            graph.settings.update {
+                it.copy(
+                    activePlaylistId = ids[0], language = "tr", seenVersion = app.dayiplayer.BuildConfig.VERSION_NAME, groupCounts = true,
+                    menu = it.menu.copy(listNames = on), library = it.library.copy(allPlaylists = true),
+                )
+            }
+        }
+        val s = runBlocking { graph.settings.settings.first() }
+        rule.setContent {
+            DayiPlayerTheme(s) {
+                CompositionLocalProvider(
+                    LocalGraph provides graph, LocalFormFactor provides device, LocalNavigator provides Navigator(Screen.LibraryAll(series = false, category = "Action", all = false)),
+                    LocalListTags provides if (on) listTags(listOf(playlist(1, "Ev Listesi"), playlist(2, "Spor Paketi"))) else emptyMap(),
+                ) {
+                    Column(Modifier.fillMaxSize().pageBackground({ null })) {
+                        if (home) LibraryScreen() else LibraryAllScreen(series = false, category = "Action", all = false)
+                    }
+                }
+            }
+        }
+        if (home) {
+            // The page's own rows carry the marks beside the group's name.
+            rule.waitUntil(15_000) { exists("list_tag") }
+            rule.waitForIdle()
+            picture("$shot-sayfa")
+            return
+        }
+        rule.waitUntil(15_000) { exists("library_groups") }
+        rule.waitForIdle()
+        if (!on) return
+        rule.waitUntil(5_000) { exists("list_tag") }
+        picture("$shot-grup-dugmeleri")
+        rule.onNodeWithTag("library_groups").performClick()
+        rule.waitUntil(5_000) { exists("library_drawer_0") }
+        rule.waitForIdle()
+        picture("$shot-gruplar")
+    }
+
+    @Test
+    fun theTvSaysWhoseEachFilmGroupIs() = library(FormFactor.TV, "etiket-tv")
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xhdpi")
+    fun thePhoneSaysWhoseEachFilmGroupIs() = library(FormFactor.PHONE, "etiket-telefon")
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xhdpi")
+    fun theFilmsPageMarksItsRowsToo() = library(FormFactor.PHONE, "etiket-telefon", home = true)
+
+    @Test
+    fun filmGroupsHaveNoMarksWithTheSettingOff() {
+        library(FormFactor.TV, "etiket-tv", on = false)
+        assertTrue(!exists("list_tag"))
     }
 
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()

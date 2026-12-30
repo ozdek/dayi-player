@@ -7,6 +7,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Changed
 - On phones, the bottom bar now floats over the page like a pane of glass, as the top bar does on the TV, and the page you are on is marked with the same highlighted box.
+- With two or more playlists, film and series groups now carry the short playlist mark, as channels do. It follows the setting "Playlist abbreviation beside channel names".
 
 ## 0.9.86.7 — 2026-12-30
 

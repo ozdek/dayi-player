@@ -218,7 +218,7 @@ internal fun LogosPage() {
             scope.launch { graph.settings.update { it.copy(plainChannelNames = on) }; graph.playlists.applyPlainNames(on) }
         }, tag = "setting_plain_names", caption = t("Styled letters such as ⓋⒾⓅ or ᴿᴬᵂ become plain, symbols go, and rows like \"##### UK SPORTS #####\" that only separate the list are hidden."))
         ToggleRow(t("Two-line channel names"), settings.twoLineNames, { update { it.copy(twoLineNames = !it.twoLineNames) } }, tag = "setting_two_line_names", caption = t("When off, a name that doesn't fit scrolls while its row is selected."))
-        ToggleRow(t("Playlist abbreviation beside channel names"), settings.menu.listNames, { update { it.copy(menu = it.menu.copy(listNames = !it.menu.listNames)) } }, tag = "setting_list_names", caption = t("A short mark shows which playlist a channel is from. Needs two or more playlists."))
+        ToggleRow(t("Playlist abbreviation beside channel names"), settings.menu.listNames, { update { it.copy(menu = it.menu.copy(listNames = !it.menu.listNames)) } }, tag = "setting_list_names", caption = t("A short mark shows which playlist a channel, or a film or series group, is from. Needs two or more playlists."))
         Heading(t("Logos"))
         ToggleRow(t("Bigger channel logos"), settings.bigLogos, { update { it.copy(bigLogos = !it.bigLogos) } }, tag = "setting_big_logos")
         ValueRow(t("Logo style"), settings.logoStyle.label, "setting_logo_style") { update { it.copy(logoStyle = app.dayiplayer.data.LogoStyle.entries.after(it.logoStyle)) } }
