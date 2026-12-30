@@ -62,7 +62,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.flow.map
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -198,7 +197,7 @@ internal fun tabIcon(tab: PhoneTab): ImageVector = when (tab) {
     PhoneTab.RECORDINGS -> Icons.Rounded.FiberManualRecord
     PhoneTab.ASSISTANT -> Icons.Rounded.AutoAwesome
     PhoneTab.SETTINGS -> Icons.Rounded.Settings
-    PhoneTab.ACCOUNT -> Icons.Rounded.AccountCircle
+    PhoneTab.ACCOUNT -> app.dayiplayer.ui.components.AccountListIcon
 }
 
 /** The test tag of [tab]'s button, in whichever bar it is. */
