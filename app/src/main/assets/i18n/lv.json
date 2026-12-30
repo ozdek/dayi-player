@@ -2001,5 +2001,10 @@
   "Top rated films": "Augstāk vērtētās filmas",
   "Top rated series": "Augstāk vērtētie seriāli",
   "Series on air now": "Pašlaik rādītie seriāli",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "Izvēlieties, ko un kādā secībā rāda sākumlapa; pievienojiet sarakstus no TMDB."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "Izvēlieties, ko un kādā secībā rāda sākumlapa; pievienojiet sarakstus no TMDB.",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "Ieslēdziet vai izslēdziet sadaļas, pārvietojiet tās un pievienojiet sarakstus no TMDB.",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "Novietojiet tos augšā vai apakšā, pa kreisi vai pa labi un sakārtojiet katras joslas pogas.",
+  "Hold Left or Right to run through a film or episode.": "Turiet nospiestu Pa kreisi vai Pa labi, lai pārvietotos filmā vai sērijā.",
+  "Showing many matching channels no longer freezes the app.": "Daudzu atrasto kanālu rādīšana vairs neiesaldē lietotni.",
+  "On TVs and tablets the top bar is now shorter.": "Televizoros un planšetdatoros augšējā josla tagad ir zemāka."
 }

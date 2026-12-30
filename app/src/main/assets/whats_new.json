@@ -1,4 +1,16 @@
 {
+  "0.9.87": [
+    {"title": "Home page", "text": "Turn its sections on or off, move them, and add lists from TMDB."},
+    {"title": "Menu bars", "text": "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups."},
+    {"title": "Weather and date", "text": "Put them at the top or bottom, left or right, and set the button order of each bar."},
+    {"title": "Programme list", "text": "On phones and tablets, tap › beside a channel to see its programmes and watch from the archive."},
+    {"title": "Films and series", "text": "Hold Left or Right to run through a film or episode."},
+    {"title": "Films and series", "text": "Watch now and More info now open the title the large picture is showing."},
+    {"title": "Search", "text": "Showing many matching channels no longer freezes the app."},
+    {"title": "Top bar", "text": "On TVs and tablets the top bar is now shorter."},
+    {"title": "Leaving the app", "text": "A new window now asks, with Yes and No side by side."},
+    {"title": "Playlists", "text": "Film and series groups now show which playlist they are from."}
+  ],
   "0.9.86.9": [
     {"title": "Menu bars", "text": "Choose which buttons are at the top and which are in the bottom bar, under Settings → Menus and groups."},
     {"title": "Top bar alignment", "text": "Left, centre or right."},

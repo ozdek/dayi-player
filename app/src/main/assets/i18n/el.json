@@ -2003,5 +2003,10 @@
   "Top rated films": "Ταινίες με την υψηλότερη βαθμολογία",
   "Top rated series": "Σειρές με την υψηλότερη βαθμολογία",
   "Series on air now": "Σειρές που προβάλλονται τώρα",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "Επιλέξτε τι δείχνει η αρχική σελίδα και με ποια σειρά· προσθέστε λίστες από το TMDB."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "Επιλέξτε τι δείχνει η αρχική σελίδα και με ποια σειρά· προσθέστε λίστες από το TMDB.",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "Ενεργοποιήστε ή απενεργοποιήστε τις ενότητες, μετακινήστε τις και προσθέστε λίστες από το TMDB.",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "Βάλτε τα πάνω ή κάτω, αριστερά ή δεξιά, και ορίστε τη σειρά των κουμπιών σε κάθε γραμμή.",
+  "Hold Left or Right to run through a film or episode.": "Κρατήστε πατημένο το Αριστερά ή το Δεξιά για να μετακινηθείτε σε ταινία ή επεισόδιο.",
+  "Showing many matching channels no longer freezes the app.": "Η εμφάνιση πολλών καναλιών στην αναζήτηση δεν παγώνει πια την εφαρμογή.",
+  "On TVs and tablets the top bar is now shorter.": "Σε τηλεοράσεις και tablet η πάνω γραμμή είναι πλέον πιο χαμηλή."
 }

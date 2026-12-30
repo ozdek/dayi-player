@@ -2010,5 +2010,10 @@
   "Top rated films": "الأفلام الأعلى تقييمًا",
   "Top rated series": "المسلسلات الأعلى تقييمًا",
   "Series on air now": "مسلسلات تُعرض الآن",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "اختر ما تعرضه الصفحة الرئيسية وبأي ترتيب؛ وأضف قوائم من TMDB."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "اختر ما تعرضه الصفحة الرئيسية وبأي ترتيب؛ وأضف قوائم من TMDB.",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "شغّل أقسامها أو أوقفها، وغيّر ترتيبها، وأضف قوائم من TMDB.",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "ضعهما في الأعلى أو الأسفل، يسارًا أو يمينًا، ورتّب أزرار كل شريط.",
+  "Hold Left or Right to run through a film or episode.": "اضغط مطولًا على يسار أو يمين للتنقل داخل الفيلم أو الحلقة.",
+  "Showing many matching channels no longer freezes the app.": "لم يعد عرض عدد كبير من القنوات المطابقة يجمّد التطبيق.",
+  "On TVs and tablets the top bar is now shorter.": "أصبح الشريط العلوي أقصر على التلفزيون والأجهزة اللوحية."
 }
