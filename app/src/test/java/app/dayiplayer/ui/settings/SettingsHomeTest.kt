@@ -231,16 +231,17 @@ class SettingsHomeTest {
         waitFor { focused("setting_language") }
     }
 
-    /** The TV guide is switched off with the other sections of the menu. */
+    /** The TV guide is hidden from the menus with the other sections; the guide screen itself stays on. */
     @Test
     fun theTvGuideIsAmongTheMenuSwitches() {
         show(language = "tr")
         rule.runOnUiThread { SettingsPlace.open(Section.MENUS) }
-        waitFor { exists("setting_guide_screen") }
-        rule.onNodeWithTag("setting_guide_screen").performSemanticsAction(SemanticsActions.RequestFocus)
-        waitFor { focused("setting_guide_screen") }
+        waitFor { exists("setting_show_guide") }
+        rule.onNodeWithTag("setting_show_guide").performSemanticsAction(SemanticsActions.RequestFocus)
+        waitFor { focused("setting_show_guide") }
         press(Key.DirectionCenter)
-        waitFor { !settings.guideScreen }
+        waitFor { !settings.menu.guide }
+        assertTrue(settings.guideScreen)
         shot("tv-menus-guide-off")
     }
 

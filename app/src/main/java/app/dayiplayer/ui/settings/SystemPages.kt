@@ -54,6 +54,11 @@ internal fun GeneralSection() {
         if (LocalFormFactor.current != FormFactor.TV) {
             ToggleRow(t("Play the last channel when Dayı Player opens"), settings.resumeOnPhone, { update { it.copy(resumeOnPhone = !it.resumeOnPhone) } }, tag = "setting_resume_phone")
         }
+        ToggleRow(
+            t("Use the TV guide screen"), settings.guideScreen, { update { it.copy(guideScreen = !it.guideScreen) } }, tag = "setting_guide_screen",
+            caption = t("When off, Dayı Player opens fullscreen, Right opens the channel list and Back leaves the app.") +
+                (if (!settings.guideScreen) " " + t("The TV guide is still in the player's options when your playlist has one.") else ""),
+        )
         if (settings.showSports) ToggleRow(t("Open Dayı Player in Sports Mode"), settings.sports.mode, { update { it.copy(sports = it.sports.copy(mode = !it.sports.mode)) } }, tag = "setting_sports_mode", caption = t("Dayı Player starts on Sports: your leagues and teams on the left, the day's games, and the game you pick playing beside them. Live TV is one step away."))
         val context = androidx.compose.ui.platform.LocalContext.current
         // Google Play builds leave out starting with the TV: it needs "Display over other apps", which Play restricts.

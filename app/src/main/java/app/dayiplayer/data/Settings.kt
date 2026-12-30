@@ -329,6 +329,8 @@ data class MenuSections(
     val live: LivePrefs = LivePrefs(),
     /** Each channel name carries its playlist's short mark, while two or more playlists are on. */
     val listNames: Boolean = true,
+    /** The TV guide's entry in the top and bottom menu bars; off only hides the entry ([AppSettings.guideScreen] turns the screen off). */
+    val guide: Boolean = true,
 )
 
 /** Whose groups Live TV lists together; inside [MenuSections] for the same limit. */
@@ -1108,6 +1110,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[WHATS_NEW] = next.menu.whatsNew
             p[LIST_BUTTONS] = next.menu.listButtons
             p[LIST_NAMES] = next.menu.listNames
+            p[MENU_GUIDE] = next.menu.guide
             p[FULLSCREEN_UPRIGHT] = next.menu.fullscreenUpright
             p.setOrRemove(FOLLOWED_SERIES, next.menu.followedSeries)
             p[LIVE_ALL] = next.menu.live.allPlaylists
@@ -1392,7 +1395,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         watchSync = WatchSync(p[SIMKL_CLIENT_ID], p[SIMKL_ACCOUNT]),
         menu = MenuSections(p[SHOW_RADAR] ?: true, p[SHOW_RADIO] ?: true, p[SHOW_LIBRARY] ?: true, p[SHOW_RECORDINGS] ?: true, p[FILM_GENRES] ?: false, p[ASSISTANT_SHOWN] ?: true, p[WHATS_NEW] ?: true, p[FULLSCREEN_UPRIGHT] ?: false, p[LIST_BUTTONS] ?: true, p[FOLLOWED_SERIES], p[WEATHER_PLACE],
             LivePrefs(p[LIVE_ALL] ?: false, p[LIVE_LISTS] ?: emptySet(), p[LIVE_CLOSED] ?: emptySet()),
-            listNames = p[LIST_NAMES] ?: true),
+            listNames = p[LIST_NAMES] ?: true,
+            guide = p[MENU_GUIDE] ?: true),
         showHome = p[SHOW_HOME] ?: true,
         library = LibraryPrefs(
             together = p[LIBRARY_TOGETHER] ?: false,
@@ -1706,6 +1710,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SHOW_RADAR = booleanPreferencesKey("show_radar")
         private val SHOW_RECORDINGS = booleanPreferencesKey("show_recordings")
         private val SHOW_RADIO = booleanPreferencesKey("show_radio")
+        private val MENU_GUIDE = booleanPreferencesKey("menu_guide")
         private val SHOW_LIBRARY = booleanPreferencesKey("show_library")
         private val STUCK_RESTART = intPreferencesKey("stuck_restart_sec")
         private val GROUP_COUNTS = booleanPreferencesKey("group_counts")

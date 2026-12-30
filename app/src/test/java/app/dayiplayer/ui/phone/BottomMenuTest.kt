@@ -145,24 +145,32 @@ class BottomMenuTest {
         tab("tab_live")
     }
 
-    /** Settings → Menus and groups → Show the TV guide off: no entry in the phone's bar or the tablet's. */
+    /** Settings → Menus and groups → Show the TV guide off: no entry in the phone's bar or the header's, the guide screen stays. */
     private fun noGuideEntry(device: FormFactor) {
-        // A TV and a tablet on its side then open fullscreen, so start on the home page to have the bar on screen.
-        show(device) { it.copy(guideScreen = false, showHome = true, startOnHome = true) }
+        // Start on the home page: in the guide the bar keeps the entry of the page on view.
+        show(device) { it.copy(menu = it.menu.copy(guide = false), showHome = true, startOnHome = true) }
         rule.waitUntil(15_000) { exists(menuTag()) && exists("tab_live") }
         assertTrue(!exists("tab_guide"))
     }
 
     @Test
-    fun aPhoneWithTheGuideOffHasNoGuideTab() = noGuideEntry(FormFactor.PHONE)
+    fun aPhoneWithTheGuideHiddenHasNoGuideTab() = noGuideEntry(FormFactor.PHONE)
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
-    fun aTabletWithTheGuideOffHasNoGuideTab() = noGuideEntry(FormFactor.TABLET)
+    fun aTabletWithTheGuideHiddenHasNoGuideTab() = noGuideEntry(FormFactor.TABLET)
 
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
-    fun aTvWithTheGuideOffHasNoGuideTab() = noGuideEntry(FormFactor.TV)
+    fun aTvWithTheGuideHiddenHasNoGuideTab() = noGuideEntry(FormFactor.TV)
+
+    /** The guide screen turned off altogether (Language and start-up) has no entry either. */
+    @Test
+    fun aPhoneWithTheGuideScreenOffHasNoGuideTab() {
+        show(FormFactor.PHONE) { it.copy(guideScreen = false) }
+        rule.waitUntil(15_000) { exists("phone_bottom_bar") && exists("tab_live") }
+        assertTrue(!exists("tab_guide"))
+    }
 
     @Test
     fun thePagesUnderTheTabsKeepTheMenu() {

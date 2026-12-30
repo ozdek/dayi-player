@@ -5,7 +5,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-- "Show the TV guide" is now with the other menu switches, under Settings → Menus and groups (it was under Language and start-up).
+- New switch under Settings → Menus and groups: "Show the TV guide" hides the TV guide from the top and bottom bars, and you can still open it from live TV. The old switch that turns the guide screen off altogether is now called "Use the TV guide screen".
 - With two or more playlists, film and series groups now carry the short playlist mark, as channels do. It follows the setting "Playlist abbreviation beside channel names".
 
 ## 0.9.86.7 — 2026-12-30
