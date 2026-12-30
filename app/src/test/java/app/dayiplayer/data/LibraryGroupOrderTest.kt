@@ -54,6 +54,16 @@ class LibraryGroupOrderTest {
     }
 
     @Test
+    fun aGroupOfSeveralPlaylistsSaysWhichTheyAre() = runBlocking {
+        val first = seed()
+        val second = db.playlists().insert(PlaylistEntity(name = "Q", type = PlaylistType.XTREAM))
+        vod.upsertMoviesBlocking(listOf(MovieEntity(second, 1, "Beta", "Action", null, null, "mp4", addedAt = null, sortIndex = 1, syncStamp = 1)))
+        val groups = vod.movieCategories(listOf(first, second)).first().associate { it.name to it.playlists?.split(',')?.map(String::toLong)?.sorted() }
+        assertEquals(mapOf("Action" to listOf(first, second), "Drama" to listOf(first), null to listOf(first)), groups)
+        assertEquals(listOf("$first", "$first"), vod.seriesCategories(listOf(first, second)).first().map { it.playlists })
+    }
+
+    @Test
     fun aHiddenGroupKeepsItsPlaceAndANewGroupComesLast() = runBlocking {
         val pid = seed()
         repo.reorderGroups(pid, series = true, ordered = listOf("Comedy", "Crime"))

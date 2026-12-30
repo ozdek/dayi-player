@@ -333,10 +333,13 @@ internal fun LibraryDrawer(
     @Composable
     fun Note(text: String) = Text(text, modifier = Modifier.padding(horizontal = 14.dp), style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
     @Composable
-    fun Entry(label: String, count: Int?, tag: String, modifier: Modifier = Modifier, selected: Boolean = false, onClick: () -> Unit) {
+    fun Entry(label: String, count: Int?, tag: String, modifier: Modifier = Modifier, selected: Boolean = false, playlists: String? = null, onClick: () -> Unit) {
         FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), container = if (selected) Tokens.Selected else Color.Transparent, shape = Tokens.SmallShape, scale = 1.02f) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(label, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize))
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(label, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.BodySize))
+                    app.dayiplayer.ui.components.GroupMarks(playlists)
+                }
                 count?.takeIf { settings.groupCounts }?.let { Text("$it", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)) }
             }
         }
@@ -399,7 +402,7 @@ internal fun LibraryDrawer(
                         }
                     }
                     itemsIndexed(categories, key = { _, c -> "c:" + c.name }) { i, c ->
-                        Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", if (i == shownAt) Modifier.focusRequester(first) else Modifier, selected = i == shownAt) {
+                        Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", if (i == shownAt) Modifier.focusRequester(first) else Modifier, selected = i == shownAt, playlists = c.playlists) {
                             onClose(); onPick(c.name, false)
                         }
                     }
@@ -694,7 +697,7 @@ private fun HomeRows(
                     Box(Modifier.homeRow("c:" + c.name)) {
                         when {
                             titles == null -> Box(Modifier.fillMaxWidth().height(card * 1.5f + 100.dp)) // loading: the row's room
-                            titles!!.isNotEmpty() -> TitleRow(c.name ?: t("Other"), c.name ?: "other", titles!!.distinctBy(::same), card, newEpisodes, highlight, id = "c:" + c.name, backTo = backTo, onOpen = ::opened, onRestored = onRestored) {
+                            titles!!.isNotEmpty() -> TitleRow(c.name ?: t("Other"), c.name ?: "other", titles!!.distinctBy(::same), card, newEpisodes, highlight, playlists = c.playlists, id = "c:" + c.name, backTo = backTo, onOpen = ::opened, onRestored = onRestored) {
                                 nav.push(Screen.LibraryAll(series = series, category = c.name, all = false))
                             }
                         }
@@ -807,6 +810,8 @@ private class HeroPager(val count: Int, val at: Int, val previous: () -> Unit, v
 @Composable
 private fun TitleRow(
     name: String, key: String, titles: List<Any>, card: Dp, newEpisodes: Set<Pair<Long, Long>>, onHighlight: (Any) -> Unit, ranked: Boolean = false,
+    /** The playlists a group's row comes from, for their marks beside its name. */
+    playlists: String? = null,
     /** What the focus returns to when coming back: [id] is this row in the list, [backTo] the row and card opened last. */
     id: String = key, backTo: String? = null, onOpen: (String) -> Unit = {}, onRestored: () -> Unit = {},
     showAll: (() -> Unit)?,
@@ -836,7 +841,10 @@ private fun TitleRow(
     val phone = LocalFormFactor.current == FormFactor.PHONE
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(name, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(name, modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold))
+                app.dayiplayer.ui.components.GroupMarks(playlists)
+            }
             if (phone && showAll != null) FocusSurface(onClick = { opened("all"); showAll() }, modifier = Modifier.testTag("library_all_$key").then(allBack), container = Color.Transparent, shape = Tokens.PillShape, scale = 1f) {
                 Text(t("Show all") + "  ›", Modifier.padding(horizontal = 10.dp, vertical = 8.dp), style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
             }
