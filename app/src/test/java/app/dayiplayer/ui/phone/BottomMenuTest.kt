@@ -1,5 +1,7 @@
 package app.dayiplayer.ui.phone
 
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
@@ -109,6 +111,11 @@ class BottomMenuTest {
     }
 
     /** Phones have the menu at the foot, tablets in the top bar. */
+    /** Clicks the row itself: scrolled only just into view it is still under the floating bar, where a tap is the bar's. */
+    private fun scrollAndClick(tag: String) {
+        rule.onNodeWithTag(tag).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+    }
+
     private fun menuTag() = if (forcedFormFactor == FormFactor.PHONE) "phone_bottom_bar" else "home_top_menu"
 
 
@@ -149,7 +156,7 @@ class BottomMenuTest {
     fun thePagesUnderTheTabsKeepTheMenu() {
         show(FormFactor.PHONE)
         tab("tab_settings")
-        rule.onNodeWithTag("section_theme").performScrollTo().performClick()
+        scrollAndClick("section_theme")
         rule.waitForIdle()
         shot("menu-phone-settings-page")
         assertTrue(exists("phone_bottom_bar"))
@@ -372,7 +379,7 @@ class BottomMenuTest {
         app.dayiplayer.ui.settings.SettingsPlace.close()
         show(FormFactor.PHONE)
         tab("tab_settings")
-        rule.onNodeWithTag("section_menus").performScrollTo().performClick()
+        scrollAndClick("section_menus")
         rule.waitUntil(10_000) { exists("setting_order_rail") }
         rule.onNodeWithTag("setting_order_rail").performScrollTo().assert(hasText(I18n.t("Menu order")))
         shot("account-menu-order")
@@ -404,7 +411,7 @@ class BottomMenuTest {
         rule.waitUntil(15_000) { exists("home_settings") }
         rule.onNodeWithTag("home_settings").performClick()
         rule.waitUntil(10_000) { exists("section_menus") }
-        rule.onNodeWithTag("section_menus").performScrollTo().performClick()
+        scrollAndClick("section_menus")
         rule.waitUntil(10_000) { exists("setting_order_rail") }
         rule.onNodeWithTag("setting_order_rail").performScrollTo().performClick()
         // Home first, as in the bar; no Search (the header's button) and nothing that is turned off.
@@ -426,7 +433,7 @@ class BottomMenuTest {
     fun theSectionsAreTurnedOffInSettings() {
         show(FormFactor.PHONE)
         tab("tab_settings")
-        rule.onNodeWithTag("section_menus").performScrollTo().performClick()
+        scrollAndClick("section_menus")
         rule.waitUntil(10_000) { exists("setting_show_recordings") }
         rule.onNodeWithTag("setting_show_recordings").performScrollTo()
         shot("sections-phone-settings")
@@ -436,7 +443,7 @@ class BottomMenuTest {
             "library" to { it.showLibrary }, "recordings" to { it.showRecordings },
         )
         for ((name, on) in shown) {
-            rule.onNodeWithTag("setting_show_$name").performScrollTo().performClick()
+            scrollAndClick("setting_show_$name")
             rule.waitUntil(10_000) { !on(graph.settings.latest) }
             rule.waitForIdle()
         }

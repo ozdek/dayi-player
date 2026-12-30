@@ -28,6 +28,12 @@ import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.MutableIntState
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -80,15 +86,24 @@ fun BottomMenu(upright: Boolean, video: Boolean, screen: @Composable BoxScope.()
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
     var accounts by rememberSaveable { mutableStateOf(false) }
     val menu = !video && !(radioFullScreen && nav.current == Screen.Radio) && hasMenu(nav.current, nav.entries.first()) && !WindowInsets.isImeVisible
+    // The bar floats over the page. Pages with a list of their own go on under it, and end their list with [LocalBarRoom];
+    // the others stop above it.
+    var barHeight by remember { mutableIntStateOf(0) }
+    val covers = remember { mutableIntStateOf(0) }
+    val room = if (menu) with(LocalDensity.current) { barHeight.toDp() } else 0.dp
+    val under = goesUnderBar(nav.current)
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize()) {
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                CompositionLocalProvider(LocalPhoneAccounts provides { accounts = true }) { screen() }
-            }
-            if (menu) {
-                // A page without a tab of its own (recordings, a person…) keeps the tab it was opened from.
-                PhoneBottomBar(nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE, upright)
-            }
+        Box(Modifier.fillMaxSize().padding(bottom = if (under) 0.dp else room)) {
+            CompositionLocalProvider(
+                LocalPhoneAccounts provides { accounts = true },
+                LocalBarRoom provides if (under) room else 0.dp,
+                LocalBarCovers provides covers,
+            ) { screen() }
+        }
+        // Not over a sheet or a drawer of the page ([CoversBar]).
+        if (menu && covers.intValue == 0) Box(Modifier.align(Alignment.BottomCenter).onSizeChanged { barHeight = it.height }) {
+            // A page without a tab of its own (recordings, a person…) keeps the tab it was opened from.
+            PhoneBottomBar(nav.entries.asReversed().firstNotNullOfOrNull { tabOf(it) } ?: PhoneTab.LIVE, upright)
         }
         if (accounts) {
             HomeAccount(settings, onClose = { accounts = false }) { add ->
@@ -98,6 +113,27 @@ fun BottomMenu(upright: Boolean, video: Boolean, screen: @Composable BoxScope.()
             }
         }
     }
+}
+
+/** The room the floating bar takes at the foot of the page: a list that goes on under the bar ends with it. */
+internal val LocalBarRoom = compositionLocalOf { 0.dp }
+
+private val LocalBarCovers = staticCompositionLocalOf<MutableIntState?> { null }
+
+/** Hides the bar while this is on the screen: a sheet or a drawer drawn inside the page would be under it. */
+@Composable
+internal fun CoversBar() {
+    val covers = LocalBarCovers.current ?: return
+    DisposableEffect(covers) {
+        covers.intValue++
+        onDispose { covers.intValue-- }
+    }
+}
+
+private fun goesUnderBar(screen: Screen) = when (screen) {
+    Screen.Player, Screen.Guide, Screen.Home, Screen.Search, Screen.Radar, Screen.Settings, Screen.Library, Screen.Recordings,
+    is Screen.LibraryAll, is Screen.MovieDetails, is Screen.SeriesDetails -> true
+    else -> false
 }
 
 /** Opens the accounts window, which is drawn over the page and the bottom bar ([BottomMenu]). */

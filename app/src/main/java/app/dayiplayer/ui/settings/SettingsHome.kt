@@ -435,7 +435,7 @@ private fun PhoneHome(settings: AppSettings, modifier: Modifier) {
     val query = SettingsPlace.query
     BackHandler(enabled = query.isNotEmpty()) { SettingsPlace.query = "" }
     val sections = remember(settings.settingsSectionOrder) { Section.ordered(settings.settingsSectionOrder) }
-    Column(modifier.verticalScroll(rememberScrollState()).padding(top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier.verticalScroll(rememberScrollState()).padding(top = 4.dp, bottom = 24.dp + app.dayiplayer.ui.phone.LocalBarRoom.current), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(t("Settings"), style = BigTitle.copy(fontSize = 34.sp, lineHeight = 38.sp), modifier = Modifier.padding(start = 4.dp, top = 12.dp))
         SettingsSearchField()
         if (query.isNotBlank()) {

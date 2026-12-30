@@ -909,7 +909,7 @@ private fun DetailsLayout(
                     ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = Tokens.Text, modifier = Modifier.align(Alignment.Center).size(22.dp)) }
                     Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { heading() }
                 }
-                Column(Modifier.padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 28.dp + app.dayiplayer.ui.phone.LocalBarRoom.current), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     body()
                     Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) { extras() }
                 }
@@ -931,7 +931,7 @@ private fun DetailsLayout(
         LazyColumn(
             Modifier.fillMaxSize(),
             state = listState,
-            contentPadding = PaddingValues(horizontal = 40.dp, vertical = 36.dp),
+            contentPadding = PaddingValues(start = 40.dp, end = 40.dp, top = 36.dp, bottom = 36.dp + app.dayiplayer.ui.phone.LocalBarRoom.current),
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             item(key = "head") {
