@@ -285,8 +285,8 @@ internal fun PhoneBottomBar(selected: PhoneTab, upright: Boolean, item: (String)
 // Each entry has the same width (equal shares when they fit, 60 dp minimum otherwise); a long label ends in "…".
 @Composable
 private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, tag: String, modifier: Modifier, boxed: Boolean = selected, onClick: () -> Unit) {
-    // The page on view is marked as on the TV's header: a box in the accent's tint with its edge.
-    val mark = if (boxed) Modifier.background(Tokens.Focused, Tokens.SmallShape).border(Tokens.FocusBorder, Tokens.Cyan, Tokens.SmallShape) else Modifier
+    // The page on view is highlighted in the accent's tint, without a frame, as the TV's header highlights its focus.
+    val mark = if (boxed) Modifier.background(Tokens.Focused, Tokens.SmallShape) else Modifier
     FocusSurface(onClick = onClick, modifier = modifier.width(width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
         Column(Modifier.fillMaxWidth().then(mark).padding(horizontal = 2.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(icon, contentDescription = null, tint = if (selected) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
@@ -297,12 +297,12 @@ private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
 
 /**
  * One entry of the header's bar: its icon in the middle of the bar, and under it a line that is empty unless [named],
- * with as much room above the icon. Icon and name share one focus box. A name wider than [width] widens its own entry and moves the
+ * with as much room above the icon. Icon and name share one highlight. A name wider than [width] widens its own entry and moves the
  * others aside, so the box never covers a neighbour.
  */
 @Composable
 private fun TopItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, selected: Boolean, named: Boolean, tag: String, modifier: Modifier, onClick: () -> Unit) {
-    FocusSurface(onClick = onClick, modifier = modifier.widthIn(min = width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f) {
+    FocusSurface(onClick = onClick, modifier = modifier.widthIn(min = width).testTag(tag), container = Color.Transparent, shape = Tokens.SmallShape, scale = 1f, ring = false) {
         Column(Modifier.widthIn(min = width).padding(horizontal = 8.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             // As tall as the name's line, so the icon is in the very middle of the bar.
             Text(" ", maxLines = 1, style = barStyle(selected))

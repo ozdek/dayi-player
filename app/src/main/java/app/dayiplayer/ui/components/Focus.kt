@@ -43,6 +43,8 @@ fun FocusSurface(
     container: Color = Tokens.Cell,
     focusedContainer: Color = Tokens.Focused,
     scale: Float = Tokens.FocusScale,
+    /** False for the menu bars: the focus is shown by [focusedContainer] alone, without the accent frame. */
+    ring: Boolean = true,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val touch = LocalInputModeManager.current.inputMode == InputMode.Touch
@@ -80,7 +82,7 @@ fun FocusSurface(
         border = ClickableSurfaceDefaults.border(
             // A see-through card gets a thin bright edge, as glass has; other themes have none.
             border = edge?.let { Border(BorderStroke(1.dp, it), shape = shape) } ?: Border.None,
-            focusedBorder = if (touch) Border.None else Border(BorderStroke(Tokens.FocusBorder, Tokens.Cyan), shape = shape),
+            focusedBorder = if (touch || !ring) Border.None else Border(BorderStroke(Tokens.FocusBorder, Tokens.Cyan), shape = shape),
         ),
         // No glow: it is drawn as a shadow, which is expensive on low-end TV GPUs. Border + scale read clearly.
         glow = ClickableSurfaceDefaults.glow(glow = Glow.None, focusedGlow = Glow.None, pressedGlow = Glow.None),
