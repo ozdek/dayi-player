@@ -39,6 +39,7 @@ import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -90,7 +91,7 @@ class GroupsByTouchTest {
                 }
             }
         }
-        rule.waitUntil(10_000) { exists("library_groups") && (exists("library_grid") || exists("library_rows")) }
+        rule.waitTurning(10_000) { exists("library_groups") && (exists("library_grid") || exists("library_rows")) }
         rule.waitForIdle()
     }
 
@@ -118,11 +119,11 @@ class GroupsByTouchTest {
     @Test
     fun aSwipeOverThePostersOpensTheGroupsAndOneBackClosesThem() {
         show()
-        rule.waitUntil(10_000) { exists("library_rows") && rule.onAllNodesWithTag("library_rows").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitTurning(10_000) { exists("library_rows") && rule.onAllNodesWithTag("library_rows").fetchSemanticsNodes().isNotEmpty() }
         shot("phone-home")
         swipe("library_rows", 150)
         assertTrue(exists("library_drawer"))
-        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        rule.waitTurning(5_000) { exists("library_drawer_2") }
         shot("phone-groups")
         swipe("library_drawer", -150, x = 0.8f)
         assertFalse(exists("library_drawer"))
@@ -132,7 +133,7 @@ class GroupsByTouchTest {
     fun aRowThatHasMovedKeepsTheSwipe() {
         show()
         // On the row itself, once it is there: the middle of the page holds nothing while the titles load.
-        rule.waitUntil(10_000) { exists("library_row_Action_item_0") }
+        rule.waitTurning(10_000) { exists("library_row_Action_item_0") }
         swipe("library_row_Action", -250, x = 0.9f)
         val moved = rule.onNodeWithTag("library_row_Action").fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange]
         assertTrue(moved.value() > 0f)
@@ -148,7 +149,7 @@ class GroupsByTouchTest {
             graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
         }
         rule.onNodeWithTag("library_genres_button").performClick()
-        rule.waitUntil(10_000) { exists("library_genre_0") }
+        rule.waitTurning(10_000) { exists("library_genre_0") }
         shot("phone-genres")
         rule.onNodeWithTag("library_genre_0").performClick()
         rule.waitForIdle()
@@ -161,9 +162,9 @@ class GroupsByTouchTest {
     fun filmsWithoutGenresOfferToCollectThem() {
         show()
         rule.onNodeWithTag("library_genres_button").performClick()
-        rule.waitUntil(10_000) { exists("library_genre_collect") }
+        rule.waitTurning(10_000) { exists("library_genre_collect") }
         rule.onNodeWithTag("library_genre_collect").performClick()
-        rule.waitUntil(10_000) { !exists("library_genre_collect") }
+        rule.waitTurning(10_000) { !exists("library_genre_collect") }
         assertTrue(runBlocking { graph.settings.settings.first() }.menu.filmGenres)
         assertTrue(exists("library_drawer"))
     }
@@ -176,20 +177,20 @@ class GroupsByTouchTest {
             graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
         }
         fun titled(title: String) = rule.onAllNodesWithText(title, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-        rule.waitUntil(10_000) { titled("Action film 2") }
+        rule.waitTurning(10_000) { titled("Action film 2") }
         rule.onNodeWithTag("library_genres_button").performClick()
-        rule.waitUntil(10_000) { exists("library_genre_0") }
+        rule.waitTurning(10_000) { exists("library_genre_0") }
         rule.onNodeWithTag("library_genre_0").performClick()
-        rule.waitUntil(10_000) { titled("Action film 1") && !titled("Action film 2") }
+        rule.waitTurning(10_000) { titled("Action film 1") && !titled("Action film 2") }
         rule.onNodeWithTag("library_cat_all").performClick()
-        rule.waitUntil(10_000) { titled("Action film 2") }
+        rule.waitTurning(10_000) { titled("Action film 2") }
     }
 
     @Test
     fun aGroupOpensWithATap() {
         show()
         rule.onNodeWithTag("library_groups").performClick()
-        rule.waitUntil(5_000) { exists("library_drawer_1") }
+        rule.waitTurning(5_000) { exists("library_drawer_1") }
         rule.onNodeWithTag("library_drawer_1").performClick()
         rule.waitForIdle()
         val open = nav.current as Screen.LibraryAll
@@ -212,15 +213,15 @@ class GroupsByTouchTest {
     @Test
     fun aGroupsPageChangesItsGroupInPlace() {
         show(group = "Drama")
-        rule.waitUntil(10_000) { exists("library_item_0") }
+        rule.waitTurning(10_000) { exists("library_item_0") }
         swipe("library_grid", 150)
-        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        rule.waitTurning(5_000) { exists("library_drawer_2") }
         shot("phone-group-page")
         rule.onNodeWithTag("library_drawer_0").performClick()
         rule.waitForIdle()
         assertFalse(exists("library_drawer"))
-        rule.waitUntil(10_000) { rule.onAllNodesWithTag("library_cat_Action").fetchSemanticsNodes().isNotEmpty() }
-        rule.waitUntil(10_000) { runCatching { rule.onNodeWithText("Action film 1").assertExists() }.isSuccess }
+        rule.waitTurning(10_000) { rule.onAllNodesWithTag("library_cat_Action").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitTurning(10_000) { runCatching { rule.onNodeWithText("Action film 1").assertExists() }.isSuccess }
         shot("phone-group-page-after")
         assertEquals(Screen.Library, nav.current)
     }
@@ -231,7 +232,7 @@ class GroupsByTouchTest {
         show(FormFactor.TABLET)
         shot("tablet-home")
         swipe("library_rows", 200)
-        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        rule.waitTurning(5_000) { exists("library_drawer_2") }
         shot("tablet-groups")
     }
 
@@ -263,23 +264,24 @@ class GroupsByTouchTest {
             val pid = graph.db.playlists().all().single().id
             graph.db.vod().upsertFilmGenres(listOf(FilmGenreEntity(pid, 0, "Thriller")))
         }
-        rule.waitUntil(10_000) { exists("library_rows") }
+        rule.waitTurning(10_000) { exists("library_rows") }
         shot("tv-home")
         focus("library_groups")
         press(Key.DirectionCenter)
-        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        rule.waitTurning(5_000) { exists("library_drawer_2") }
         back()
         assertFalse(exists("library_drawer"))
-        rule.waitUntil(5_000) { focused("library_groups") }
+        rule.waitTurning(5_000) { focused("library_groups") }
         // The genres stand beside the groups and open the same way.
         press(Key.DirectionRight)
         assertTrue(focused("library_genres_button"))
         press(Key.DirectionCenter)
-        rule.waitUntil(5_000) { exists("library_genre_0") && focused("library_genre_any") }
+        rule.waitTurning(5_000) { exists("library_genre_0") && focused("library_genre_any") }
         back()
-        rule.waitUntil(5_000) { focused("library_genres_button") }
+        rule.waitTurning(5_000) { focused("library_genres_button") }
         press(Key.DirectionCenter)
-        rule.waitUntil(5_000) { focused("library_genre_any") }
+        // The list of genres is read again each time it opens: Down needs its first row there.
+        rule.waitTurning(5_000) { exists("library_genre_0") && focused("library_genre_any") }
         press(Key.DirectionDown)
         assertTrue(focused("library_genre_0"))
         press(Key.DirectionCenter)
@@ -290,38 +292,38 @@ class GroupsByTouchTest {
     @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
     fun aTvsGroupPageHasTheGroupsButton() {
         show(FormFactor.TV, group = "Drama")
-        rule.waitUntil(5_000) { focused("library_item_0") } // where the remote starts
+        rule.waitTurning(5_000) { focused("library_item_0") } // where the remote starts
         focus("library_groups")
         press(Key.DirectionCenter)
-        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        rule.waitTurning(5_000) { exists("library_drawer_2") }
         shot("tv-group-page")
         back()
         assertFalse(exists("library_drawer"))
-        rule.waitUntil(5_000) { focused("library_groups") }
+        rule.waitTurning(5_000) { focused("library_groups") }
     }
 
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
     fun aTvsLeftInsideAGroupBringsTheGroupsBack() {
         show(FormFactor.TV, group = "Drama")
-        rule.waitUntil(5_000) { focused("library_item_0") }
+        rule.waitTurning(5_000) { focused("library_item_0") }
         // Between posters Left only moves along; from the first one it opens the groups, on the group shown.
         press(Key.DirectionRight)
         press(Key.DirectionLeft)
         assertTrue(focused("library_item_0"))
         assertFalse(exists("library_drawer"))
         press(Key.DirectionLeft)
-        rule.waitUntil(5_000) { focused("library_drawer_2") }
+        rule.waitTurning(5_000) { focused("library_drawer_2") }
         back()
-        rule.waitUntil(5_000) { focused("library_item_0") }
+        rule.waitTurning(5_000) { focused("library_item_0") }
         press(Key.DirectionLeft)
-        rule.waitUntil(5_000) { focused("library_drawer_2") }
+        rule.waitTurning(5_000) { focused("library_drawer_2") }
         press(Key.DirectionDown)
         press(Key.DirectionCenter)
         assertFalse(exists("library_drawer"))
-        rule.waitUntil(10_000) { focused("library_item_0") && exists("library_cat_Family") }
+        rule.waitTurning(10_000) { focused("library_item_0") && exists("library_cat_Family") }
         press(Key.DirectionLeft)
-        rule.waitUntil(5_000) { focused("library_drawer_3") }
+        rule.waitTurning(5_000) { focused("library_drawer_3") }
     }
 
     @Test
@@ -329,7 +331,7 @@ class GroupsByTouchTest {
     fun anUprightTabletHasRoomForBoth() {
         show(FormFactor.TABLET)
         swipe("library_rows", 200)
-        rule.waitUntil(5_000) { exists("library_drawer_2") }
+        rule.waitTurning(5_000) { exists("library_drawer_2") }
         shot("tablet-upright-groups")
     }
 }

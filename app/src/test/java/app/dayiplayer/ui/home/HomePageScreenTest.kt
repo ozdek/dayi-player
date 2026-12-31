@@ -45,6 +45,7 @@ import app.dayiplayer.ui.TopBarFrame
 import app.dayiplayer.ui.TopBarState
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -145,7 +146,7 @@ class HomePageScreenTest {
     private fun press(key: Key, times: Int = 1) = repeat(times) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
-    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000, what)
+    private fun waitFor(what: () -> Boolean) = rule.waitTurning(10_000, what)
 
     private fun shot(name: String) {
         val folder = System.getenv("HOME_SHOTS") ?: return
@@ -216,7 +217,7 @@ class HomePageScreenTest {
         shot("tv-menu-end")
         repeat(8) { if (!focused("tab_guide")) press(Key.DirectionLeft) }
         press(Key.DirectionCenter)
-        rule.waitUntil(10_000) { nav.current == Screen.Guide }
+        rule.waitTurning(10_000) { nav.current == Screen.Guide }
     }
 
     @Test
@@ -247,7 +248,7 @@ class HomePageScreenTest {
         assertTrue(!rule.activity.isFinishing)
         // Without the question, Back closes the app at once.
         runBlocking { graph.settings.update { it.copy(confirmExit = false) } }
-        rule.waitUntil(10_000) { back(); rule.activity.isFinishing }
+        rule.waitTurning(10_000) { back(); rule.activity.isFinishing }
         assertEquals(Screen.Home, nav.current)
     }
 
@@ -277,7 +278,7 @@ class HomePageScreenTest {
         waitFor { exists("home_exit") && focused("exit_yes") }
         assertTrue(!left && !rule.activity.isFinishing)
         press(Key.DirectionCenter)
-        rule.waitUntil(10_000) { rule.activity.isFinishing }
+        rule.waitTurning(10_000) { rule.activity.isFinishing }
         assertTrue(!left)
     }
 

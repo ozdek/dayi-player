@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **Movies and Series:** on slow devices, the “Continue watching” and “Recently added” rows could end up out of sight above the categories. The page now stays at the top and shows them.
+
 ### Added
 - **Eight more logos to choose from** (Settings → Appearance → Theme and colours → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
 

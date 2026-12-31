@@ -16,8 +16,10 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -44,6 +46,7 @@ import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -95,11 +98,13 @@ class HeroPagingTest {
             }
         }
         rule.waitForIdle()
+        // The page puts the focus on its tabs by itself, a few frames in: later than a test's own request, it would take it back.
+        if (device == FormFactor.TV) waitFor { rule.onAllNodes(isFocused()).fetchSemanticsNodes().isNotEmpty() }
     }
 
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().firstOrNull()?.config?.getOrNull(SemanticsProperties.Focused) == true
-    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000, what)
+    private fun waitFor(what: () -> Boolean) = rule.waitTurning(10_000, what)
     private fun press(key: Key) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
 
     private fun heroNames(title: String) = rule.onAllNodes(hasText(title) and hasAnyAncestor(hasTestTag("library_hero"))).fetchSemanticsNodes().isNotEmpty()
@@ -146,7 +151,8 @@ class HeroPagingTest {
         rule.onNodeWithTag("library_resume_0").performSemanticsAction(SemanticsActions.RequestFocus)
         waitFor { heroNames("Old film") }
         LibraryTab.pick(true)
-        waitFor { heroNames("Old show").not() && exists("library_resume_0") }
+        // The series' card itself: the Movies tab, still on the screen for a moment, has a library_resume_0 too.
+        waitFor { rule.onAllNodes(hasTestTag("library_resume_0") and (hasText("Old show", substring = true) or hasAnyDescendant(hasText("Old show", substring = true)))).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithTag("library_resume_0").performSemanticsAction(SemanticsActions.RequestFocus)
         waitFor { heroNames("Old show") }
     }

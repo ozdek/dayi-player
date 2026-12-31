@@ -23,6 +23,7 @@ import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.phone.Rotation
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.waitTurning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -71,7 +72,7 @@ class PlayerSwipeTest {
             }
         }
         // Room answers on its own threads; the rest of the start-up waits on the main looper.
-        rule.waitUntil(20_000) {
+        rule.waitTurning(20_000) {
             shadowOf(Looper.getMainLooper()).idle()
             graph.player.current.value != null
         }
@@ -88,7 +89,7 @@ class PlayerSwipeTest {
         rule.waitForIdle()
     }
 
-    private fun await(what: () -> Boolean) = rule.waitUntil(10_000) { what() }
+    private fun await(what: () -> Boolean) = rule.waitTurning(10_000) { what() }
 
     @Test
     fun swipesOpenTheListThenTheGroupsAndStepBack() {

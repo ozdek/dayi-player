@@ -32,6 +32,7 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -87,7 +88,7 @@ class VodPlayerLayoutTest {
 
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun top(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().first().boundsInRoot.top
-    private fun waitFor(vararg tags: String) = rule.waitUntil(8_000) { tags.all(::exists) }
+    private fun waitFor(vararg tags: String) = rule.waitTurning(8_000) { tags.all(::exists) }
 
     private fun picture(name: String) {
         val folder = System.getenv("SETTINGS_SHOTS") ?: return

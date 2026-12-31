@@ -1,6 +1,9 @@
 package app.dayiplayer.ui.library
 
 import android.app.Application
+import org.robolectric.Shadows.shadowOf
+import androidx.compose.ui.geometry.Offset
+import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,6 +48,7 @@ import app.dayiplayer.ui.home.HomeScreen
 import app.dayiplayer.ui.rememberKeptPlaces
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -122,32 +126,29 @@ class BackToPlaceTest {
     private fun top(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot
 
     private fun openAndComeBack(list: String, index: Int, item: String, film: Int) {
-        rule.waitUntil(10_000) { exists(list) }
-        rule.waitUntil(20_000) {
+        rule.waitTurning(10_000) { exists(list) }
+        rule.waitTurning(20_000) {
             runCatching { rule.onNodeWithTag(list).performScrollToIndex(index) } // until the titles are there
             rule.waitForIdle()
             text(item).contains("Film $film")
         }
         // The viewer's highlight is on it, as with a remote.
         rule.onNodeWithTag(item).performSemanticsAction(SemanticsActions.RequestFocus)
-        rule.waitForIdle()
+        settle()
         val before = top(item)
         rule.onNodeWithTag(item).performClick()
         rule.waitForIdle()
         assertEquals(film.toLong(), (nav.current as Screen.MovieDetails).streamId)
         rule.runOnUiThread { nav.back() }
         awaitFocus(item)
-        rule.waitForIdle()
-        Thread.sleep(500)
-        rule.waitForIdle()
-        assertEquals(before, top(item))
+        assertBackAt(before, item)
     }
 
     /** On the Movies page: down to a row, along it to a poster, open it and Back. */
     private fun openFromRowAndComeBack(row: String, index: Int, film: Int) {
-        rule.waitUntil(10_000) { exists("library_rows") }
+        rule.waitTurning(10_000) { exists("library_rows") }
         val item = "${row}_item_$index"
-        rule.waitUntil(20_000) {
+        rule.waitTurning(20_000) {
             runCatching { rule.onNodeWithTag("library_rows").performScrollToNode(hasTestTag(row)) }
             rule.waitForIdle()
             runCatching { rule.onNodeWithTag(row).performScrollToIndex(index - 2) } // in the middle of the row
@@ -155,19 +156,14 @@ class BackToPlaceTest {
             text(item).contains("Film $film")
         }
         rule.onNodeWithTag(item).performSemanticsAction(SemanticsActions.RequestFocus)
-        rule.waitForIdle()
-        Thread.sleep(500)
-        rule.waitForIdle()
+        settle()
         val before = top(item)
         rule.onNodeWithTag(item).performClick()
         rule.waitForIdle()
         assertEquals(film.toLong(), (nav.current as Screen.MovieDetails).streamId)
         rule.runOnUiThread { nav.back() }
         awaitFocus(item)
-        rule.waitForIdle()
-        Thread.sleep(500)
-        rule.waitForIdle()
-        assertEquals(before, top(item))
+        assertBackAt(before, item)
     }
 
     /** [item] takes the highlight and OK; whatever it opens, Back returns to it, where it was on the screen. */
@@ -179,7 +175,7 @@ class BackToPlaceTest {
         val words = text(item)
         val from = nav.current
         rule.onNodeWithTag(item).performClick()
-        rule.waitUntil(10_000) { nav.current != from }
+        rule.waitTurning(10_000) { nav.current != from }
         assertTrue("opened ${nav.current}", opened(nav.current))
         rule.waitForIdle()
         settle()
@@ -187,27 +183,40 @@ class BackToPlaceTest {
         awaitFocus(item)
         settle()
         assertEquals(words, text(item))
-        assertEquals(before, top(item))
+        assertBackAt(before, item)
     }
 
     /** Waits for the highlight on [item], and says where it is instead if it never comes. */
     private fun awaitFocus(item: String) {
-        runCatching { rule.waitUntil(10_000) { focused(item) } }.onFailure {
+        runCatching { rule.waitTurning(10_000) { focused(item) } }.onFailure {
             val now = rule.onAllNodes(isFocused()).fetchSemanticsNodes().map { n -> n.config.getOrNull(SemanticsProperties.TestTag) }
             throw AssertionError("$item not focused after Back: on ${nav.current}, focused $now, there: ${exists(item)}", it)
         }
     }
 
+    /**
+     * Lets what is on the way arrive: answers from the database (the sleep, then the main looper) and the growth of
+     * the focused card, which moves its top edge. Waiting for idle alone does not run the looper.
+     */
     private fun settle() {
         rule.waitForIdle()
         Thread.sleep(500)
+        shadowOf(Looper.getMainLooper()).idle()
+        rule.mainClock.advanceTimeBy(1_000)
         rule.waitForIdle()
+    }
+
+    /** [item] is back where it was, [before]; on a busy machine its last frames may still be on the way. */
+    private fun assertBackAt(before: Offset, item: String) {
+        settle()
+        runCatching { rule.waitTurning(10_000) { top(item) == before } } // the assert says where it is
+        assertEquals(before, top(item))
     }
 
     /** Waits for [item], scrolling each of [lists] (tag to index) towards it. */
     private fun reach(item: String, vararg lists: Pair<String, Int>) {
         runCatching {
-            rule.waitUntil(20_000) {
+            rule.waitTurning(20_000) {
                 lists.forEach { (tag, index) ->
                     runCatching { rule.onNodeWithTag(tag).performScrollToIndex(index) }
                     rule.waitForIdle()
@@ -267,14 +276,14 @@ class BackToPlaceTest {
 
     private fun anEpisodeOfTheSecondSeason(device: FormFactor) {
         show(Screen.SeriesDetails(1, 7), device) { aSeries(it) }
-        rule.waitUntil(20_000) { exists("series_season_2") }
+        rule.waitTurning(20_000) { exists("series_season_2") }
         rule.onNodeWithTag("series_season_2").performClick()
         settle()
         if (device == FormFactor.TV) {
-            rule.waitUntil(20_000) { exists("series_episode_0") }
+            rule.waitTurning(20_000) { exists("series_episode_0") }
             rule.onNode(hasScrollToIndexAction() and hasAnyChild(hasTestTag("series_episode_0"))).performScrollToIndex(11)
         }
-        rule.waitUntil(20_000) { exists("series_episode_12") }
+        rule.waitTurning(20_000) { exists("series_episode_12") }
         if (device != FormFactor.TV) rule.onNodeWithTag("series_episode_12").performScrollTo()
         settle()
         openBackOn("series_episode_12") { it is Screen.VodPlayer }
@@ -293,9 +302,9 @@ class BackToPlaceTest {
                 graph.db.recordings().insert(RecordingEntity(playlistId = pid, stableKey = "k$i", channelName = "Channel", title = "Show $i", startMs = 100_000L - i, stopMs = 200_000L, status = RecordingStatus.DONE, path = "/nowhere/$i.ts"))
             }
         }
-        rule.waitUntil(20_000) { exists("recording_0") }
+        rule.waitTurning(20_000) { exists("recording_0") }
         rule.onNode(hasScrollToIndexAction()).performScrollToIndex(20)
-        rule.waitUntil(20_000) { exists("recording_play_20") }
+        rule.waitTurning(20_000) { exists("recording_play_20") }
         openBackOn("recording_play_20") { it is Screen.VodPlayer }
     }
 

@@ -48,6 +48,7 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.forcedFormFactor
 import app.dayiplayer.ui.phone.Rotation
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -129,7 +130,7 @@ class LivePlayerTest {
     private fun focused(tag: String) = nodes(tag).any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
     private fun waitFor(what: String, check: () -> Boolean) = try {
         // Saves resume on the main thread, which is this one: it is idled on every look, not only after the press.
-        rule.waitUntil(8_000) { rule.waitForIdle(); check() }
+        rule.waitTurning(8_000) { rule.waitForIdle(); check() }
     } catch (e: Throwable) {
         shot("failed")
         throw AssertionError("waited for $what", e)
@@ -570,7 +571,7 @@ class LivePlayerTest {
         repeat(5) {
             if (!exists("guide_screen")) {
                 back()
-                runCatching { rule.waitUntil(2_000) { rule.waitForIdle(); exists("guide_screen") } }
+                runCatching { rule.waitTurning(2_000) { rule.waitForIdle(); exists("guide_screen") } }
             }
         }
         waitFor("guide_screen") { exists("guide_screen") }
@@ -578,7 +579,7 @@ class LivePlayerTest {
         waitFor("the groups") { exists("group_All channels") }
         back()
         waitFor("tab_home") { exists("tab_home") }
-        rule.waitUntil(5_000) { focused("tab_home") }
+        rule.waitTurning(5_000) { focused("tab_home") }
         assertTrue(!exists("guide_screen"))
         back()
         waitFor("home_exit") { exists("home_exit") }
