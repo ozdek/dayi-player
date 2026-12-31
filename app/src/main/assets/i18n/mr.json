@@ -2038,5 +2038,9 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "उभ्या फोन आणि टॅबलेटवर व्हिडिओखाली आता फक्त गट आणि शोधा आहेत.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "कार्ड दाबून धरल्यास आता सगळीकडे एकच मेनू उघडतो: तपशील, सुरुवातीपासून चालवा, पाहिलेले किंवा काढा.",
   "Eight more logos to choose from, under Theme and background.": "थीम आणि पार्श्वभूमी मध्ये निवडण्यासाठी आणखी आठ लोगो.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "मंद उपकरणांवर पाहणे सुरू ठेवा आणि अलीकडे जोडलेले आता स्क्रीनबाहेर जात नाहीत."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "मंद उपकरणांवर पाहणे सुरू ठेवा आणि अलीकडे जोडलेले आता स्क्रीनबाहेर जात नाहीत.",
+"before update %s": "%s अपडेटपूर्वी",
+"A backup is also saved by itself before the app installs an update.": "ॲपने अपडेट इंस्टॉल करण्यापूर्वी एक बॅकअप आपोआपही जतन केला जातो.",
+"Backup before updating": "अपडेटपूर्वी बॅकअप",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "पुढच्या अपडेटपासून, ॲप अपडेट होण्यापूर्वी तुमचा सेटअप आपोआप जतन होईल. काही बिघडल्यास तो बॅकअप पुनर्संचयित करा."
 }

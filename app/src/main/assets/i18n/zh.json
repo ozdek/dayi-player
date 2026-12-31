@@ -2043,5 +2043,9 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "竖屏手机和平板现在在视频下方只显示“分组”和“搜索”。",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "长按卡片现在在各处打开同一菜单：详情、从头播放、标记已看或移除。",
   "Eight more logos to choose from, under Theme and background.": "“主题和背景”中新增八个可选图标。",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "在较慢的设备上，“继续观看”和“最近添加”不再移出屏幕。"
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "在较慢的设备上，“继续观看”和“最近添加”不再移出屏幕。",
+"before update %s": "更新到 %s 之前",
+"A backup is also saved by itself before the app installs an update.": "应用安装更新之前，也会自动保存一份备份。",
+"Backup before updating": "更新前备份",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "从下一次更新起，应用更新前会自动保存你的设置。如果出了问题，恢复该备份即可。"
 }

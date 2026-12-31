@@ -2038,5 +2038,9 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Telefony a tablety na výšku teď pod videem ukazují jen Skupiny a Hledat.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Podržení karty teď všude otevře stejnou nabídku: podrobnosti, přehrát od začátku, zhlédnuto nebo odebrat.",
   "Eight more logos to choose from, under Theme and background.": "Osm nových log na výběr v části Motiv a pozadí.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Pokračovat ve sledování a Nedávno přidané už na pomalých zařízeních neujíždějí mimo obrazovku."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Pokračovat ve sledování a Nedávno přidané už na pomalých zařízeních neujíždějí mimo obrazovku.",
+"before update %s": "před aktualizací %s",
+"A backup is also saved by itself before the app installs an update.": "Před instalací aktualizace se také sama uloží záloha.",
+"Backup before updating": "Záloha před aktualizací",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Od příští aktualizace se vaše nastavení před aktualizací aplikace samo uloží. Pokud se něco pokazí, obnovte tuto zálohu."
 }

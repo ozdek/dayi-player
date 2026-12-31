@@ -97,6 +97,44 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
     var message by remember { mutableStateOf<String?>(null) }
     val install = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusSoon(install) }
+    var busy by remember { mutableStateOf(false) }
+    fun installUpdate() {
+        if (busy) return
+        busy = true
+        scope.launch {
+            try {
+                downloading = true
+                message = null
+                val apk = try {
+                    graph.updates.apk(release)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w("Dayi Player", "Update download failed", e)
+                    message = downloadFailed(e)
+                    return@launch
+                } finally {
+                    downloading = false
+                }
+                // A backup of what works now, before the new version touches it. A backup that fails doesn't hold the update back.
+                backUpBeforeUpdate(context, graph, release.version)
+                try {
+                    if (!UpdateChecker.install(context, apk)) {
+                        message = t("Allow Dayı Player to install apps, then press Install again.") +
+                            "\n" + t("Fire TV: Settings → My Fire TV → Developer options → Install unknown apps → Dayı Player.")
+                    }
+                } catch (e: Exception) {
+                    Log.w("Dayi Player", "Update installer failed", e)
+                    message = t("Couldn't open the installer") + "\n" + errorLine(e)
+                }
+            } finally {
+                busy = false
+            }
+        }
+    }
+    // Android 9 and older: without it the backup only goes to the app's own folder, which goes with an uninstall.
+    // Asked once here; the update goes on whatever the answer.
+    val storage = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { installUpdate() }
     val body = @Composable {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = Tokens.Cyan)
@@ -114,31 +152,11 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
             message?.let { Text(it, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize)) }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 ActionButton(t("Install"), {
-                    if (downloading) return@ActionButton
-                    scope.launch {
-                        downloading = true
-                        message = null
-                        val apk = try {
-                            graph.updates.apk(release)
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            Log.w("Dayi Player", "Update download failed", e)
-                            message = downloadFailed(e)
-                            return@launch
-                        } finally {
-                            downloading = false
-                        }
-                        try {
-                            if (!UpdateChecker.install(context, apk)) {
-                                message = t("Allow Dayı Player to install apps, then press Install again.") +
-                                    "\n" + t("Fire TV: Settings → My Fire TV → Developer options → Install unknown apps → Dayı Player.")
-                            }
-                        } catch (e: Exception) {
-                            Log.w("Dayi Player", "Update installer failed", e)
-                            message = t("Couldn't open the installer") + "\n" + errorLine(e)
-                        }
-                    }
+                    if (busy) return@ActionButton
+                    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q &&
+                        androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                    ) storage.launch(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                    else installUpdate()
                 }, modifier = Modifier.focusRequester(install), primary = true, tag = "update_install")
                 ActionButton(t("Later"), { later() }, tag = "update_later")
             }
@@ -149,6 +167,20 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
     }
     Box(Modifier.fillMaxSize().background(Tokens.Scrim).testTag("update_dialog").scrimDismiss(later), contentAlignment = Alignment.Center) {
         Column(Modifier.width(620.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body() }
+    }
+}
+
+/** Saves everything the viewer set up to a backup file; nothing to save without a playlist. Failures are only logged. */
+internal suspend fun backUpBeforeUpdate(context: android.content.Context, graph: app.dayiplayer.AppGraph, version: String) {
+    try {
+        if (graph.db.playlists().all().isEmpty()) return
+        val json = app.dayiplayer.data.backup.Backup(graph.db, graph.settings, app.dayiplayer.BuildConfig.VERSION_NAME).toJson()
+        val where = app.dayiplayer.data.backup.BackupFiles.saveBeforeUpdate(context, json, version)
+        app.dayiplayer.data.EventLog.note("Backup", "before update $version: saved to $where")
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        app.dayiplayer.data.EventLog.note("Backup", "before update $version failed: $e")
     }
 }
 

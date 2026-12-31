@@ -2038,5 +2038,9 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "நேராகப் பிடித்த தொலைபேசி, டேப்லெட்டில் வீடியோவின் கீழ் இப்போது குழுக்கள், தேடு மட்டுமே.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "ஒரு அட்டையை அழுத்திப் பிடித்தால் இப்போது எங்கும் அதே மெனு திறக்கும்: விவரங்கள், தொடக்கத்திலிருந்து, பார்த்தது அல்லது அகற்று.",
   "Eight more logos to choose from, under Theme and background.": "தீம் மற்றும் பின்னணி பகுதியில் தேர்வு செய்ய மேலும் எட்டு லோகோக்கள்.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "மெதுவான சாதனங்களில் தொடர்ந்து பார்க்க, சமீபத்தில் சேர்க்கப்பட்டவை இனி திரைக்கு வெளியே போகாது."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "மெதுவான சாதனங்களில் தொடர்ந்து பார்க்க, சமீபத்தில் சேர்க்கப்பட்டவை இனி திரைக்கு வெளியே போகாது.",
+"before update %s": "%s புதுப்பிப்புக்கு முன்",
+"A backup is also saved by itself before the app installs an update.": "ஆப் ஒரு புதுப்பிப்பை நிறுவும் முன் ஒரு காப்புப்பிரதி தானாகவும் சேமிக்கப்படும்.",
+"Backup before updating": "புதுப்பிப்புக்கு முன் காப்புப்பிரதி",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "அடுத்த புதுப்பிப்பிலிருந்து, ஆப் புதுப்பிக்கப்படும் முன் உங்கள் அமைப்பு தானாகவே சேமிக்கப்படும். ஏதாவது தவறானால் அந்தக் காப்புப்பிரதியை மீட்டமைக்கவும்."
 }

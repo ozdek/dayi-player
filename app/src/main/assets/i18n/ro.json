@@ -2033,5 +2033,9 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Telefoanele și tabletele ținute vertical afișează acum sub video doar Grupuri și Căutați.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Apăsarea lungă pe un card deschide acum același meniu peste tot: detalii, redare de la început, văzut sau eliminare.",
   "Eight more logos to choose from, under Theme and background.": "Opt sigle noi la alegere în Temă și fundal.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Continuă vizionarea și Adăugate recent nu mai ies din ecran pe dispozitivele lente."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Continuă vizionarea și Adăugate recent nu mai ies din ecran pe dispozitivele lente.",
+"before update %s": "înainte de actualizarea %s",
+"A backup is also saved by itself before the app installs an update.": "O copie de rezervă se salvează și automat înainte ca aplicația să instaleze o actualizare.",
+"Backup before updating": "Copie de rezervă înainte de actualizare",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "De la următoarea actualizare, configurarea se salvează singură înainte ca aplicația să se actualizeze. Dacă ceva nu merge, restaurează acea copie."
 }

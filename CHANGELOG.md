@@ -10,6 +10,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 Everything since 0.9.87.
 
 ### Added
+- **A backup before every update.** When you press Install on a new version, everything you set up is first saved to **Download/Dayi Player** (playlists, favourites, channel changes, film progress and settings). If an update goes wrong, restore it in **Settings → Backup** or on the first screen. The last two are kept. This starts with updates made from this version onwards, and only for updates installed from inside the app.
 - **EuroLeague in Sports.** Games, scores, the table and your team's season, from the EuroLeague's own data, on TV, phones and tablets. It is on by itself in Türkiye, Spain, Greece, Italy, France, Lithuania, Serbia and Israel; if you picked your leagues yourself, or live elsewhere, turn it on in **Settings → Sports → Leagues**.
 - **Eight more logos to choose from** (Settings → Look and start-up → Theme and background → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
 

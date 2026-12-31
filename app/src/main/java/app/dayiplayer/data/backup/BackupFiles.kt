@@ -30,14 +30,35 @@ object BackupFiles {
     fun newName(nowMs: Long = System.currentTimeMillis()): String =
         PREFIXES.first() + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date(nowMs)) + ".json"
 
+    /** Between the date and the version in the name of a backup made before an update. */
+    private const val BEFORE = "-before-"
+
+    /** The date in a backup's name, and the version it was made before updating to (null: the viewer made it). */
+    fun parts(name: String): Pair<String, String?> {
+        val stamp = name.substringAfter("-backup-").removeSuffix(".json")
+        return stamp.substringBefore(BEFORE) to stamp.substringAfter(BEFORE, "").ifEmpty { null }
+    }
+
+    /**
+     * The backup made by itself before [version] is installed, so a bad update can be undone. Keeps this one and the one
+     * made before the update before it; the viewer's own backups are never touched. Returns where it went.
+     */
+    suspend fun saveBeforeUpdate(context: Context, json: String, version: String): String {
+        val earlier = list(context).filter { parts(it.name).second != null }
+        val where = save(context, json, newName().removeSuffix(".json") + BEFORE + version + ".json")
+        val (same, other) = earlier.partition { parts(it.name).second == version }
+        // The one just written may carry the same name and uri as one of [same] (same minute): that one stays.
+        for (old in same.filter { !where.endsWith("/" + it.name) } + other.drop(1)) delete(context, old.uri)
+        return where
+    }
+
     /**
      * Writes [json]; returns where it went: "Download/Dayi Player/…", else "Documents/Dayi Player/…", else Dayi Player's own folder.
      * Some TVs' media store has no Downloads collection and no permission helps ("Unknown URL
      * content://media/external/downloads", Reddit, 7 Dec 2026); Documents still works on those (GitHub #92, Dune 4K),
      * and a file manager can open it, unlike Dayi Player's own folder (Android/data) on newer Android.
      */
-    suspend fun save(context: Context, json: String): String = withContext(Dispatchers.IO) {
-        val name = newName()
+    suspend fun save(context: Context, json: String, name: String = newName()): String = withContext(Dispatchers.IO) {
         try {
             saveInDownload(context, name, json)
         } catch (e: Exception) {

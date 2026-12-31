@@ -2039,5 +2039,9 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Điện thoại và máy tính bảng để dọc giờ chỉ còn Nhóm và Tìm kiếm dưới video.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Nhấn giữ một thẻ giờ mở cùng một menu ở mọi nơi: chi tiết, phát từ đầu, đã xem hoặc xóa.",
   "Eight more logos to choose from, under Theme and background.": "Thêm tám logo để chọn trong Giao diện và hình nền.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Xem tiếp và Mới thêm gần đây không còn trôi khỏi màn hình trên thiết bị chậm."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Xem tiếp và Mới thêm gần đây không còn trôi khỏi màn hình trên thiết bị chậm.",
+"before update %s": "trước khi cập nhật %s",
+"A backup is also saved by itself before the app installs an update.": "Bản sao lưu cũng được tự động lưu trước khi ứng dụng cài đặt bản cập nhật.",
+"Backup before updating": "Sao lưu trước khi cập nhật",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Từ bản cập nhật tiếp theo, thiết lập của bạn được tự động lưu trước khi ứng dụng cập nhật. Nếu có sự cố, hãy khôi phục bản sao lưu đó."
 }
