@@ -455,6 +455,9 @@ class MoviesSeriesTest {
         Thread.sleep(1_000)
         org.junit.Assert.assertTrue("the menu closed when OK was let go", rule.onAllNodesWithTagExists("library_resume_menu"))
         org.junit.Assert.assertTrue("letting go of OK picked Remove", !isMarked("movie:512", LibraryRepository.REMOVED_FROM_RESUME))
+        // The menu starts on "Go to details"; Remove is the last of the four.
+        repeat(3) { Remote.down() }
+        rule.waitUntil(3_000) { focused("resume_menu_remove") }
         Remote.ok()
         rule.waitUntil(5_000) { isMarked("movie:512", LibraryRepository.REMOVED_FROM_RESUME) && !rule.onAllNodesWithTagExists("library_resume_menu") }
         rule.waitUntil(5_000) { !rule.onAllNodesWithTagExists("library_resume_0") }
