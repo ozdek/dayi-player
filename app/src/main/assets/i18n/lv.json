@@ -2051,5 +2051,8 @@
 "A backup is also saved by itself before the app installs an update.": "Pirms lietotne instalē atjauninājumu, dublējums tiek saglabāts arī automātiski.",
 "Backup before updating": "Dublējums pirms atjaunināšanas",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Sākot ar nākamo atjauninājumu, jūsu iestatījumi tiek automātiski saglabāti, pirms lietotne tiek atjaunināta. Ja kaut kas noiet greizi, atjaunojiet šo dublējumu.",
-"Rotate screen": "Pagriezt ekrānu"
+"Rotate screen": "Pagriezt ekrānu",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Atskaņošanas sarakstus tagad izvēlas sadaļā “Grupas”, tāpat kā tiešraides TV.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Tālruņos un planšetdatoros filmas un seriāli tiek atskaņoti tā, kā turat ierīci. Poga blakus “Aizvērt” pagriež ekrānu.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Šī loga pogas televizoros atkal ir pilnībā redzamas, un “Atpakaļ” sadaļās Filmas un Seriāli atstāj lapu savā vietā."
 }

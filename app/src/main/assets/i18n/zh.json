@@ -2057,5 +2057,8 @@
 "A backup is also saved by itself before the app installs an update.": "应用安装更新之前，也会自动保存一份备份。",
 "Backup before updating": "更新前备份",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "从下一次更新起，应用更新前会自动保存你的设置。如果出了问题，恢复该备份即可。",
-"Rotate screen": "旋转屏幕"
+"Rotate screen": "旋转屏幕",
+"Playlists are now picked under Groups, the same way as on Live TV.": "现在播放列表在“分组”中选择，与直播电视一样。",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "在手机和平板上，电影和剧集会按你握持设备的方向播放。“关闭”旁的按钮可旋转屏幕。",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "此窗口的按钮在电视上重新完整显示，在电影和剧集中按返回时页面保持原位。"
 }

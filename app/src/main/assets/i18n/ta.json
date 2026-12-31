@@ -2052,5 +2052,8 @@
 "A backup is also saved by itself before the app installs an update.": "ஆப் ஒரு புதுப்பிப்பை நிறுவும் முன் ஒரு காப்புப்பிரதி தானாகவும் சேமிக்கப்படும்.",
 "Backup before updating": "புதுப்பிப்புக்கு முன் காப்புப்பிரதி",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "அடுத்த புதுப்பிப்பிலிருந்து, ஆப் புதுப்பிக்கப்படும் முன் உங்கள் அமைப்பு தானாகவே சேமிக்கப்படும். ஏதாவது தவறானால் அந்தக் காப்புப்பிரதியை மீட்டமைக்கவும்.",
-"Rotate screen": "திரையைச் சுழற்று"
+"Rotate screen": "திரையைச் சுழற்று",
+"Playlists are now picked under Groups, the same way as on Live TV.": "நேரலை டிவியைப் போலவே இனி ‘குழுக்கள்’ பகுதியில் பிளேலிஸ்ட்களைத் தேர்ந்தெடுக்கலாம்.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ஃபோன் மற்றும் டேப்லெட்டில், நீங்கள் சாதனத்தைப் பிடிக்கும் விதத்திலேயே திரைப்படங்களும் தொடர்களும் ஓடும். ‘மூடு’ அருகிலுள்ள பட்டன் திரையைத் திருப்பும்.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "இந்தச் சாளரத்தின் பட்டன்கள் டிவிகளில் மீண்டும் முழுமையாகத் தெரியும், திரைப்படங்கள் மற்றும் தொடர்களில் ‘பின்செல்’ அழுத்தினால் பக்கம் அதே இடத்தில் இருக்கும்."
 }

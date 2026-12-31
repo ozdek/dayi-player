@@ -2052,5 +2052,8 @@
 "A backup is also saved by itself before the app installs an update.": "Před instalací aktualizace se také sama uloží záloha.",
 "Backup before updating": "Záloha před aktualizací",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Od příští aktualizace se vaše nastavení před aktualizací aplikace samo uloží. Pokud se něco pokazí, obnovte tuto zálohu.",
-"Rotate screen": "Otočit obrazovku"
+"Rotate screen": "Otočit obrazovku",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Playlisty se nyní vybírají v nabídce Skupiny, stejně jako u živého vysílání.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Na telefonech a tabletech se filmy a seriály přehrávají podle toho, jak zařízení držíte. Tlačítko vedle Zavřít otočí obrazovku.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Tlačítka tohoto okna se na televizorech opět vejdou celá a tlačítko Zpět ve Filmech a Seriálech nechá stránku na místě."
 }

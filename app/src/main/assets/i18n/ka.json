@@ -2053,5 +2053,8 @@
 "A backup is also saved by itself before the app installs an update.": "აპის მიერ განახლების დაყენებამდე სარეზერვო ასლი ავტომატურადაც ინახება.",
 "Backup before updating": "სარეზერვო ასლი განახლებამდე",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "შემდეგი განახლებიდან თქვენი პარამეტრები ავტომატურად შეინახება აპის განახლებამდე. თუ რამე ვერ გამოვა, აღადგინეთ ეს ასლი.",
-"Rotate screen": "ეკრანის შებრუნება"
+"Rotate screen": "ეკრანის შებრუნება",
+"Playlists are now picked under Groups, the same way as on Live TV.": "პლეილისტები ახლა „ჯგუფებიდან“ აირჩევა, ისევე როგორც პირდაპირ ტელევიზიაში.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ტელეფონებსა და პლანშეტებზე ფილმები და სერიალები იმ მიმართულებით იკვრება, როგორც მოწყობილობა გიჭირავთ. „დახურვის“ გვერდით ღილაკი ეკრანს აბრუნებს.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "ამ ფანჯრის ღილაკები ტელევიზორებზე კვლავ მთლიანად ეტევა, ხოლო „უკან“ ფილმებსა და სერიალებში გვერდს ადგილზე ტოვებს."
 }

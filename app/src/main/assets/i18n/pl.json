@@ -2060,5 +2060,8 @@
 "A backup is also saved by itself before the app installs an update.": "Przed zainstalowaniem aktualizacji kopia zapasowa zapisuje się też sama.",
 "Backup before updating": "Kopia przed aktualizacją",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Od następnej aktualizacji ustawienia zapisują się same, zanim aplikacja się zaktualizuje. Jeśli coś pójdzie nie tak, przywróć tę kopię.",
-"Rotate screen": "Obróć ekran"
+"Rotate screen": "Obróć ekran",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Playlisty wybiera się teraz w sekcji Grupy, tak jak w telewizji na żywo.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Na telefonach i tabletach filmy i seriale są odtwarzane tak, jak trzymasz urządzenie. Przycisk obok Zamknij obraca ekran.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Przyciski tego okna znów mieszczą się w całości na telewizorach, a Wstecz w Filmach i Serialach zostawia stronę na miejscu."
 }
