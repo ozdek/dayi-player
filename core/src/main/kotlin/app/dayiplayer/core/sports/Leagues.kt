@@ -135,7 +135,7 @@ object Leagues {
         ),
         League("hockey/nhl", "NHL", US, listOf("nhl"), setOf("US", "CA")),
         League("baseball/mlb", "MLB", US, listOf("mlb"), setOf("US", "CA", "DO")),
-        // Where ESPN has a scoreboard for them, on nowhere until picked. It has none for AHL, KHL, EuroLeague, handball, FIVB
+        // Where ESPN has a scoreboard for them, on nowhere until picked. It has none for AHL, KHL, handball, FIVB
         // volleyball, boxing, wrestling, darts, snooker, cycling, winter sports, Formula E, WRC, WEC and superbikes.
         League("basketball/wnba", "WNBA", US, listOf("wnba"), emptySet(), women = true),
         League("football/cfl", "CFL", US, listOf("cfl"), emptySet()),
@@ -149,6 +149,7 @@ object Leagues {
         League("hockey/mens-college-hockey", "College hockey", US, listOf("college hockey", "ncaa hockey"), emptySet(), guesses = false),
         League("basketball/fiba", "Basketball World Cup", "Basketball", listOf("basketball world cup", "fiba"), emptySet()),
         League("basketball/nbl", "NBL", "Basketball", listOf("nbl"), setOf("AU")),
+        League("basketball/euroleague", "EuroLeague", "Basketball", listOf("euroleague"), setOf("TR", "ES", "GR", "IT", "FR", "LT", "RS", "IL"), notWords = listOf("champions league", "uefa")),
         League("baseball/world-baseball-classic", "World Baseball Classic", "Baseball", listOf("world baseball classic", "wbc"), emptySet()),
         League("baseball/caribbean-series", "Caribbean Series", "Baseball", listOf("caribbean series", "serie del caribe"), emptySet()),
         League("australian-football/afl", "AFL", "Australian football", listOf("afl"), setOf("AU"), homeFirst = true),
