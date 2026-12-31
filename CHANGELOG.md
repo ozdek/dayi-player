@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- **The buttons of the "What's new" window are no longer cut off on TVs.** A long list now scrolls (Up and Down) and the buttons stay whole.
+
 ## 0.9.87.1 — 2026-12-31
 
 Everything since 0.9.87.
