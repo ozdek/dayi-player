@@ -2047,5 +2047,9 @@
 "Only games my channels show: a new switch under Settings → Sports, off by default.": "என் சேனல்கள் காட்டும் போட்டிகள் மட்டும்: அமைப்புகள் → விளையாட்டில் புதிய சுவிட்ச், இயல்பாக அணைந்திருக்கும்.",
 "Many fixes for recordings, frozen pictures, big playlists and lost databases.": "பதிவுகள், உறைந்த படம், பெரிய பிளேலிஸ்ட்கள், தொலைந்த தரவுத்தளங்களுக்கு பல திருத்தங்கள்.",
 "Fixes": "திருத்தங்கள்",
-"Stalker": "Stalker"
+"Stalker": "Stalker",
+"before update %s": "%s புதுப்பிப்புக்கு முன்",
+"A backup is also saved by itself before the app installs an update.": "ஆப் ஒரு புதுப்பிப்பை நிறுவும் முன் ஒரு காப்புப்பிரதி தானாகவும் சேமிக்கப்படும்.",
+"Backup before updating": "புதுப்பிப்புக்கு முன் காப்புப்பிரதி",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "அடுத்த புதுப்பிப்பிலிருந்து, ஆப் புதுப்பிக்கப்படும் முன் உங்கள் அமைப்பு தானாகவே சேமிக்கப்படும். ஏதாவது தவறானால் அந்தக் காப்புப்பிரதியை மீட்டமைக்கவும்."
 }

@@ -2044,5 +2044,9 @@
 "Only games my channels show: a new switch under Settings → Sports, off by default.": "Bara matcher som mina kanaler visar: en ny brytare under Inställningar → Sport, av som standard.",
 "Many fixes for recordings, frozen pictures, big playlists and lost databases.": "Många rättningar för inspelningar, frusen bild, stora spellistor och förlorade databaser.",
 "Fixes": "Rättningar",
-"Stalker": "Stalker"
+"Stalker": "Stalker",
+"before update %s": "före uppdateringen %s",
+"A backup is also saved by itself before the app installs an update.": "En säkerhetskopia sparas också automatiskt innan appen installerar en uppdatering.",
+"Backup before updating": "Säkerhetskopia före uppdatering",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Från och med nästa uppdatering sparas din konfiguration automatiskt innan appen uppdateras. Går något fel kan du återställa den kopian."
 }

@@ -84,4 +84,26 @@ class BackupFilesTest {
             assertEquals("""{"version":1}""", BackupFiles.read(context, found.single().uri))
         }
     }
+
+    @Test
+    fun beforeAnUpdateOnlyTheLastTwoAutomaticBackupsAreKept() {
+        Robolectric.setupContentProvider(NoDownloads::class.java, MediaStore.AUTHORITY)
+        runBlocking {
+            val own = java.io.File(context.getExternalFilesDir(null), app.dayiplayer.APP_PLAIN_NAME).apply { deleteRecursively(); mkdirs() }
+            val prefix = app.dayiplayer.APP_PLAIN_NAME.lowercase() + "-backup-"
+            fun old(name: String, modified: Long) = java.io.File(own, prefix + name + ".json").apply { writeText("{}"); setLastModified(modified) }
+            val mine = old("2026-01-01-1000", 1_000)
+            val first = old("2026-01-02-1000-before-1.0", 2_000)
+            val second = old("2026-01-03-1000-before-1.1", 3_000)
+            BackupFiles.saveBeforeUpdate(context, "{}", "1.2")
+            assertTrue("the viewer's own backup stays", mine.exists())
+            assertTrue("the one before stays", second.exists())
+            assertTrue("older ones go", !first.exists())
+            // Pressing Install again for the same version replaces its backup and keeps the one before.
+            BackupFiles.saveBeforeUpdate(context, "{}", "1.2")
+            assertTrue(second.exists())
+            val versions = BackupFiles.list(context).mapNotNull { BackupFiles.parts(it.name).second }
+            assertEquals(listOf("1.2", "1.1"), versions)
+        }
+    }
 }
