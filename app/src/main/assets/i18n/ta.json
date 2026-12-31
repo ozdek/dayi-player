@@ -2007,5 +2007,13 @@
   "Put them at the top or bottom, left or right, and set the button order of each bar.": "அவற்றை மேலே அல்லது கீழே, இடம் அல்லது வலம் வைத்து, ஒவ்வொரு பட்டியின் பொத்தான் வரிசையையும் அமைக்கவும்.",
   "Hold Left or Right to run through a film or episode.": "திரைப்படம் அல்லது அத்தியாயத்தில் முன்னும் பின்னும் செல்ல இடது அல்லது வலது பொத்தானை அழுத்திப் பிடிக்கவும்.",
   "Showing many matching channels no longer freezes the app.": "பொருந்தும் பல சேனல்களைக் காட்டும்போது செயலி இனி உறையாது.",
-  "On TVs and tablets the top bar is now shorter.": "டிவி மற்றும் டேப்லெட்டில் மேல் பட்டி இப்போது உயரம் குறைந்தது."
+  "On TVs and tablets the top bar is now shorter.": "டிவி மற்றும் டேப்லெட்டில் மேல் பட்டி இப்போது உயரம் குறைந்தது.",
+"Blue ring": "நீல வளையம்",
+"Gold ring": "தங்க வளையம்",
+"Plain blue": "எளிய நீலம்",
+"Green ring": "பச்சை வளையம்",
+"Red ring": "சிவப்பு வளையம்",
+"Plain gold": "எளிய தங்கம்",
+"Blue square": "நீல சதுரம்",
+"Purple hexagon": "ஊதா அறுகோணம்"
 }

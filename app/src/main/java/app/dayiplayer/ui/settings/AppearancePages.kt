@@ -45,7 +45,7 @@ import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/** The launcher icon (TV or player styles); the one picked shows once Dayi Player leaves the screen (see AppIcons). */
+/** The logo: inside the app at once, the launcher icon once Dayi Player leaves the screen (see AppIcons). */
 @Composable
 private fun AppIconPicker() {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -64,7 +64,7 @@ private fun AppIconPicker() {
                 Column(Modifier.width(96.dp).padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(c.preview), contentDescription = null, modifier = Modifier.size(64.dp))
                     Text(
-                        t(c.label), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        t(c.label), maxLines = 2, minLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, overflow = TextOverflow.Ellipsis,
                         style = TextStyle(color = if (selected) Tokens.Cyan else Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal),
                     )
                 }

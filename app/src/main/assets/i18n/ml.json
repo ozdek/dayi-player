@@ -2007,5 +2007,13 @@
   "Put them at the top or bottom, left or right, and set the button order of each bar.": "അവ മുകളിലോ താഴെയോ ഇടത്തോ വലത്തോ വയ്ക്കുക, ഓരോ ബാറിലെയും ബട്ടൺ ക്രമം നിശ്ചയിക്കുക.",
   "Hold Left or Right to run through a film or episode.": "സിനിമയിലോ എപ്പിസോഡിലോ മുന്നോട്ടും പിന്നോട്ടും പോകാൻ ഇടത് അല്ലെങ്കിൽ വലത് ബട്ടൺ അമർത്തിപ്പിടിക്കുക.",
   "Showing many matching channels no longer freezes the app.": "പൊരുത്തപ്പെടുന്ന നിരവധി ചാനലുകൾ കാണിക്കുമ്പോൾ ആപ്പ് ഇനി നിശ്ചലമാകില്ല.",
-  "On TVs and tablets the top bar is now shorter.": "ടിവിയിലും ടാബ്‌ലെറ്റിലും മുകളിലെ ബാർ ഇപ്പോൾ ഉയരം കുറഞ്ഞതാണ്."
+  "On TVs and tablets the top bar is now shorter.": "ടിവിയിലും ടാബ്‌ലെറ്റിലും മുകളിലെ ബാർ ഇപ്പോൾ ഉയരം കുറഞ്ഞതാണ്.",
+"Blue ring": "നീല വളയം",
+"Gold ring": "സ്വർണ്ണ വളയം",
+"Plain blue": "ലളിതമായ നീല",
+"Green ring": "പച്ച വളയം",
+"Red ring": "ചുവന്ന വളയം",
+"Plain gold": "ലളിതമായ സ്വർണ്ണം",
+"Blue square": "നീല ചതുരം",
+"Purple hexagon": "പർപ്പിൾ ഷഡ്ഭുജം"
 }

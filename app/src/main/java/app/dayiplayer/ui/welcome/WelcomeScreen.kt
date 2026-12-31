@@ -60,7 +60,6 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.APP_NAME
-import app.dayiplayer.R
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
@@ -188,7 +187,7 @@ fun WelcomeScreen() {
 
 @Composable
 private fun Logo(size: Dp) {
-    Image(painterResource(R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(size))
+    Image(painterResource(app.dayiplayer.AppIcons.logo()), contentDescription = null, modifier = Modifier.size(size))
 }
 
 @Composable

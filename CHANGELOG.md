@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **Eight more logos to choose from** (Settings → Appearance → Theme and colours → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
+
 ## 0.9.87 — 2026-12-31
 
 Everything since 0.9.86.7.

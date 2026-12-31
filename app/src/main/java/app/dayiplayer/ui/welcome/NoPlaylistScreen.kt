@@ -28,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.dayiplayer.ui.components.Text
-import app.dayiplayer.R
 import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.ActionButton
@@ -50,7 +49,7 @@ fun NoPlaylistScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Image(painterResource(R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(88.dp))
+        Image(painterResource(app.dayiplayer.AppIcons.logo()), contentDescription = null, modifier = Modifier.size(88.dp))
         Spacer(Modifier.height(12.dp))
         Text(t("No playlist yet"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.TitleSize, fontWeight = FontWeight.SemiBold))
         Spacer(Modifier.height(8.dp))

@@ -39,4 +39,15 @@ class AppIconsTest {
         AppIcons.applyPending(context)
         assertEquals(listOf("app.dayiplayer.MainActivity"), launcherEntries())
     }
+
+    @Test
+    fun everyChoiceHasALauncherEntryAndItsOwnLogo() {
+        assertEquals(9, AppIcons.all.size)
+        assertEquals(9, AppIcons.all.map { it.logo }.toSet().size)
+        for (choice in AppIcons.all.drop(1) + AppIcons.all.first()) {
+            AppIcons.choose(context, choice)
+            AppIcons.applyPending(context)
+            assertEquals(listOf(choice.alias), launcherEntries())
+        }
+    }
 }

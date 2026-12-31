@@ -2008,5 +2008,13 @@
   "Put them at the top or bottom, left or right, and set the button order of each bar.": "განათავსეთ ზემოთ ან ქვემოთ, მარცხნივ ან მარჯვნივ, და დაალაგეთ თითოეული ზოლის ღილაკები.",
   "Hold Left or Right to run through a film or episode.": "ფილმში ან სერიაში გადასაადგილებლად დააჭირეთ და არ აუშვათ მარცხენა ან მარჯვენა ღილაკს.",
   "Showing many matching channels no longer freezes the app.": "ბევრი ნაპოვნი არხის ჩვენება აპს აღარ აჭედავს.",
-  "On TVs and tablets the top bar is now shorter.": "ტელევიზორებსა და პლანშეტებზე ზედა ზოლი ახლა უფრო დაბალია."
+  "On TVs and tablets the top bar is now shorter.": "ტელევიზორებსა და პლანშეტებზე ზედა ზოლი ახლა უფრო დაბალია.",
+"Blue ring": "ლურჯი რგოლი",
+"Gold ring": "ოქროს რგოლი",
+"Plain blue": "სადა ლურჯი",
+"Green ring": "მწვანე რგოლი",
+"Red ring": "წითელი რგოლი",
+"Plain gold": "სადა ოქროსფერი",
+"Blue square": "ლურჯი კვადრატი",
+"Purple hexagon": "იისფერი ექვსკუთხედი"
 }

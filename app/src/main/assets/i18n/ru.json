@@ -2015,5 +2015,13 @@
   "Put them at the top or bottom, left or right, and set the button order of each bar.": "Разместите их сверху или снизу, слева или справа и задайте порядок кнопок на каждой панели.",
   "Hold Left or Right to run through a film or episode.": "Удерживайте «Влево» или «Вправо», чтобы перематывать фильм или серию.",
   "Showing many matching channels no longer freezes the app.": "Показ большого числа найденных каналов больше не подвешивает приложение.",
-  "On TVs and tablets the top bar is now shorter.": "На телевизорах и планшетах верхняя панель стала ниже."
+  "On TVs and tablets the top bar is now shorter.": "На телевизорах и планшетах верхняя панель стала ниже.",
+"Blue ring": "Синее кольцо",
+"Gold ring": "Золотое кольцо",
+"Plain blue": "Простой синий",
+"Green ring": "Зелёное кольцо",
+"Red ring": "Красное кольцо",
+"Plain gold": "Простой золотой",
+"Blue square": "Синий квадрат",
+"Purple hexagon": "Фиолетовый шестиугольник"
 }

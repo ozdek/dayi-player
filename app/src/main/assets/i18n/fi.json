@@ -2007,5 +2007,13 @@
   "Put them at the top or bottom, left or right, and set the button order of each bar.": "Sijoita ne ylös tai alas, vasemmalle tai oikealle, ja järjestä kunkin palkin painikkeet.",
   "Hold Left or Right to run through a film or episode.": "Pidä Vasen tai Oikea painettuna kelataksesi elokuvaa tai jaksoa.",
   "Showing many matching channels no longer freezes the app.": "Monen hakua vastaavan kanavan näyttäminen ei enää jumita sovellusta.",
-  "On TVs and tablets the top bar is now shorter.": "Televisioissa ja tableteissa yläpalkki on nyt matalampi."
+  "On TVs and tablets the top bar is now shorter.": "Televisioissa ja tableteissa yläpalkki on nyt matalampi.",
+"Blue ring": "Sininen rengas",
+"Gold ring": "Kultainen rengas",
+"Plain blue": "Pelkkä sininen",
+"Green ring": "Vihreä rengas",
+"Red ring": "Punainen rengas",
+"Plain gold": "Pelkkä kulta",
+"Blue square": "Sininen neliö",
+"Purple hexagon": "Violetti kuusikulmio"
 }
