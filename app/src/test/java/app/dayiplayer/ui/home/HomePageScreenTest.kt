@@ -49,6 +49,7 @@ import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -69,8 +70,9 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
 class HomePageScreenTest {
+    /** Not the rule's own dispatcher: after a database read it composes on in that thread, while the test thread reads the screen. */
     @get:Rule
-    val rule = createAndroidComposeRule<ComponentActivity>()
+    val rule = createAndroidComposeRule<ComponentActivity>(StandardTestDispatcher())
 
     private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
     private val nav = Navigator(Screen.Home)
