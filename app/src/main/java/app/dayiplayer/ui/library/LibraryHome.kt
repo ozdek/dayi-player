@@ -584,8 +584,11 @@ private fun HomeRows(
         topOffset = listState.firstVisibleItemScrollOffset
         onOpen(what)
     }
-    LaunchedEffect(backTo, rowKeys) {
-        val at = rowKeys.indexOf(backTo?.substringBefore(BACK_SEP) ?: return@LaunchedEffect)
+    // Nothing is returned to until the groups are in: with only the rows above them the list is too short to stand
+    // where it stood, and once the focus is back it is not put right again (the row's name stayed cut under the hero).
+    val returnTo = backTo?.takeIf { saved || categories != null }
+    LaunchedEffect(returnTo, rowKeys) {
+        val at = rowKeys.indexOf(returnTo?.substringBefore(BACK_SEP) ?: return@LaunchedEffect)
         if (at < 0) return@LaunchedEffect
         val top = topKey?.let { rowKeys.indexOf(it) } ?: -1
         if (top >= 0) listState.scrollToItem(top, topOffset)
@@ -646,33 +649,33 @@ private fun HomeRows(
                     Box(Modifier.homeRow("resume")) {
                         ResumeRow(
                             resumeHere, if (phone) 200.dp else card * 2.2f, newEpisodes, onResumeHold, highlight,
-                            backTo = backTo?.takeIf { it.substringBefore(BACK_SEP) == "resume" }?.substringAfter(BACK_SEP),
+                            backTo = returnTo?.takeIf { it.substringBefore(BACK_SEP) == "resume" }?.substringAfter(BACK_SEP),
                             onOpen = { opened("resume$BACK_SEP$it") }, onRestored = onRestored,
                         )
                     }
                 }
                 if (saved) {
-                    if (savedMovies.isNotEmpty()) item(key = "mylist_movies") { Box(Modifier.homeRow("mylist_movies")) { TitleRow(t("Movies"), "mylist_movies", savedMovies.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
-                    if (savedSeries.isNotEmpty()) item(key = "mylist_series") { Box(Modifier.homeRow("mylist_series")) { TitleRow(t("Series"), "mylist_series", savedSeries.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                    if (savedMovies.isNotEmpty()) item(key = "mylist_movies") { Box(Modifier.homeRow("mylist_movies")) { TitleRow(t("Movies"), "mylist_movies", savedMovies.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) } }
+                    if (savedSeries.isNotEmpty()) item(key = "mylist_series") { Box(Modifier.homeRow("mylist_series")) { TitleRow(t("Series"), "mylist_series", savedSeries.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) } }
                     return@LazyColumn
                 }
-                if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(t("Top 10 today"), "top10", top10.distinctBy(::same), card, newEpisodes, highlight, ranked = true, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (top10.isNotEmpty()) item(key = "top10") { Box(Modifier.homeRow("top10")) { TitleRow(t("Top 10 today"), "top10", top10.distinctBy(::same), card, newEpisodes, highlight, ranked = true, showAll = null, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) } }
                 because?.let { (name, titles) ->
-                    item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(tf("Because you watched %s", name), "because", titles.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                    item(key = "because") { Box(Modifier.homeRow("because")) { TitleRow(tf("Because you watched %s", name), "because", titles.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) } }
                 }
                 watchlists.forEach { (tracker, titles) ->
                     val key = watchlistKey(tracker)
                     val name = t("Simkl watchlist")
-                    item(key = key) { Box(Modifier.homeRow(key)) { TitleRow(name, key, titles.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                    item(key = key) { Box(Modifier.homeRow(key)) { TitleRow(name, key, titles.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) } }
                 }
                 if (recent.isNotEmpty()) item(key = "recent") {
                     Box(Modifier.homeRow("recent")) {
-                        TitleRow(t("Recently added"), "recent", recent.distinctBy(::same), card, newEpisodes, highlight, backTo = backTo, onOpen = ::opened, onRestored = onRestored) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
+                        TitleRow(t("Recently added"), "recent", recent.distinctBy(::same), card, newEpisodes, highlight, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) { nav.push(Screen.LibraryAll(series = series, category = null, all = true, newest = true)) }
                     }
                 }
-                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(t("Top rated"), "toprated", topRated.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
-                if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(t("My list"), "mylist", myList.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
-                if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(t("Favorites"), "favorites", favorites.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = backTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (topRated.isNotEmpty()) item(key = "toprated") { Box(Modifier.homeRow("toprated")) { TitleRow(t("Top rated"), "toprated", topRated.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (myList.isNotEmpty()) item(key = "mylist") { Box(Modifier.homeRow("mylist")) { TitleRow(t("My list"), "mylist", myList.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) } }
+                if (favorites.isNotEmpty()) item(key = "favorites") { Box(Modifier.homeRow("favorites")) { TitleRow(t("Favorites"), "favorites", favorites.distinctBy(::same), card, newEpisodes, highlight, showAll = null, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) } }
                 if (categories?.isEmpty() == true) item(key = "empty") { EmptyLibrary(pid, series) }
                 items(categories.orEmpty(), key = { "c:" + it.name }) { c ->
                     // Each group's row asks for its own first posters only when it comes into view.
@@ -681,7 +684,7 @@ private fun HomeRows(
                     Box(Modifier.homeRow("c:" + c.name)) {
                         when {
                             titles == null -> Box(Modifier.fillMaxWidth().height(card * 1.5f + 100.dp)) // loading: the row's room
-                            titles!!.isNotEmpty() -> TitleRow(c.name ?: t("Other"), c.name ?: "other", titles!!.distinctBy(::same), card, newEpisodes, highlight, playlists = c.playlists, id = "c:" + c.name, backTo = backTo, onOpen = ::opened, onRestored = onRestored) {
+                            titles!!.isNotEmpty() -> TitleRow(c.name ?: t("Other"), c.name ?: "other", titles!!.distinctBy(::same), card, newEpisodes, highlight, playlists = c.playlists, id = "c:" + c.name, backTo = returnTo, onOpen = ::opened, onRestored = onRestored) {
                                 nav.push(Screen.LibraryAll(series = series, category = c.name, all = false))
                             }
                         }
