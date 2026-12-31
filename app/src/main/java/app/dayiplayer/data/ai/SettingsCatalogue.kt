@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 256 rows, 152 of them it can change. */
+/** Every Settings row the assistant knows: 258 rows, 153 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -237,9 +237,11 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_show_library", "Show Movies & Series", "Menus", "Sections in the menu", null, Change.Switch({ it.menu.library }, { s, v -> s.copy(menu = s.menu.copy(library = v)) })),
     SettingInfo("setting_show_recordings", "Show Recordings", "Menus", "Sections in the menu", null, Change.Switch({ it.menu.recordings }, { s, v -> s.copy(menu = s.menu.copy(recordings = v)) })),
     SettingInfo("setting_library_together", "Movies and series in one entry", "Menus", "Order and layout", "One entry in the menu, with a tab for each. When off, Movies and Series each have their own.", Change.Switch({ it.library.together }, { s, v -> s.copy(library = s.library.copy(together = v)) })),
-    SettingInfo("setting_order_rail", "Order of the top bar", "Menus", "Order and layout", null),
+    SettingInfo("setting_order_rail", "Button order", "Menus", "Order and layout", null),
     SettingInfo("setting_bar_places", "Top and bottom bar buttons", "Menus", "Order and layout", null),
     SettingInfo("setting_top_side", "Top bar alignment", "Menus", "Order and layout", null),
+    SettingInfo("setting_day_place", "Weather and date", "Menus", "Order and layout", null, Change.Switch({ it.menu.dayBottom }, { s, v -> s.copy(menu = s.menu.copy(dayBottom = v)) })),
+    SettingInfo("setting_day_side", "Weather and date side", "Menus", "Order and layout", null),
     SettingInfo("setting_order_sections", "Order of the settings menu", "Menus", "Order and layout", null),
     SettingInfo("setting_home_watch_next", "Continue watching on the TV's home screen", "Menus", "Order and layout", "Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV).", Change.Switch({ it.homeWatchNext }, { s, v -> s.copy(homeWatchNext = v) })),
     SettingInfo("setting_weather_city", "Weather city", "Menus", null, "Shows the weather at the top of the home page. Only the city's position is sent. Weather data by Open-Meteo.com (CC BY 4.0)."),

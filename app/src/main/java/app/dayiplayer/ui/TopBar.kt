@@ -1,5 +1,10 @@
 package app.dayiplayer.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
+import app.dayiplayer.ui.home.HomeDay
+import app.dayiplayer.data.BarSide
 import androidx.compose.ui.layout.layout
 import android.app.Activity
 import androidx.activity.compose.BackHandler
@@ -49,6 +54,7 @@ import app.dayiplayer.ui.phone.LocalPhoneAccounts
 import app.dayiplayer.ui.phone.PhoneBottomBar
 import app.dayiplayer.ui.phone.PhoneTab
 import app.dayiplayer.ui.phone.hasMenu
+import app.dayiplayer.ui.phone.headerButtons
 import app.dayiplayer.ui.phone.radioFullScreen
 import app.dayiplayer.ui.phone.tabOf
 import app.dayiplayer.ui.phone.tabTag
@@ -233,8 +239,11 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
+            // The weather and date: in the header, or under the page with what was moved there.
+            val dayBottom = settings.menu.dayBottom
+            val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
+            val weather = if (shown) weatherNow(place) else null
             if (shown) {
-                val place = remember(settings.menu.weatherPlace) { WeatherPlace.decode(settings.menu.weatherPlace) }
                 val side = Tokens.SafeMargin
                 Box(
                     Modifier.fillMaxWidth().zIndex(1f).onSizeChanged { TopBarState.height = it.height }
@@ -244,7 +253,7 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                         .padding(start = side, end = side, top = if (tv) 16.dp else 12.dp),
                 ) {
                     HomeHeader(
-                        weather = weatherNow(place), town = place?.name, accounts = (!kids || settings.profiles) && PhoneTab.ACCOUNT !in below,
+                        weather = weather, town = place?.name, accounts = (!kids || settings.profiles) && PhoneTab.ACCOUNT !in below,
                         onSettings = {
                             if (current != Screen.Settings) { if (tv) TopBarState.opening(); go(Screen.Settings) }
                             else app.dayiplayer.ui.settings.SettingsPlace.close()
@@ -262,7 +271,8 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                             }
                         },
                         settings = PhoneTab.SETTINGS !in below, search = PhoneTab.SEARCH !in below,
-                        side = settings.menu.tvTopSide,
+                        order = headerButtons(settings.menu.headerOrder),
+                        side = settings.menu.tvTopSide, daySide = settings.menu.daySide, day = !dayBottom,
                     )
                 }
             }
@@ -275,17 +285,23 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
                     .focusGroup(),
                 content = screen,
             )
-            if (shown && below.isNotEmpty()) {
-                Box(
+            if (shown && (below.isNotEmpty() || dayBottom)) {
+                Row(
                     Modifier.fillMaxWidth().pageBackground().barFocus(bottom = true)
                         .padding(start = Tokens.SafeMargin, end = Tokens.SafeMargin, bottom = if (tv) 8.dp else 6.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    CompositionLocalProvider(LocalPhoneAccounts provides { accounts = true }) {
-                        PhoneBottomBar(
-                            tab, upright, onOpen = { if (tv) TopBarState.opening() }, top = true, footer = true,
-                            item = { if (it == "home_account") Modifier.focusRequester(accountButton).then(held(it)) else held(it) },
-                        )
+                    val dayLeft = settings.menu.daySide == BarSide.LEFT
+                    if (dayBottom && dayLeft) HomeDay(weather, null, Alignment.Start)
+                    Box(Modifier.weight(1f)) {
+                        if (below.isNotEmpty()) CompositionLocalProvider(LocalPhoneAccounts provides { accounts = true }) {
+                            PhoneBottomBar(
+                                tab, upright, onOpen = { if (tv) TopBarState.opening() }, top = true, footer = true,
+                                item = { if (it == "home_account") Modifier.focusRequester(accountButton).then(held(it)) else held(it) },
+                            )
+                        }
                     }
+                    if (dayBottom && !dayLeft) HomeDay(weather, null, Alignment.End)
                 }
             }
         }

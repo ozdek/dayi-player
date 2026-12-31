@@ -306,8 +306,7 @@ internal fun MenusPage() {
         if (LocalFormFactor.current != FormFactor.PHONE) {
             ToggleRow(t("Movies and series in one entry"), settings.libraryTogether, { update { it.copy(library = it.library.copy(together = !it.library.together)) } }, tag = "setting_library_together", caption = t("One entry in the menu, with a tab for each. When off, Movies and Series each have their own."))
         }
-        // A phone calls it "Menu order" (orderTitle). The literal stays first: tools/ai/settings_catalogue.py reads it.
-        NavRow(t("Order of the top bar").takeUnless { LocalFormFactor.current == FormFactor.PHONE } ?: t("Menu order"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
+        NavRow(t("Button order"), { nav.push(Screen.RailOrder) }, tag = "setting_order_rail")
         NavRow(t("Top and bottom bar buttons"), { nav.push(Screen.BarPlaces) }, tag = "setting_bar_places")
         val phone = LocalFormFactor.current == FormFactor.PHONE
         // A phone's, unset: left on the home page, the right end beside the Live screen's title (without a home page).
@@ -323,6 +322,14 @@ internal fun MenusPage() {
         ValueRow(t("Top bar alignment"), value, "setting_top_side") {
             val next = sides[(sides.indexOf(side) + 1) % sides.size]
             update { it.copy(menu = if (phone) it.menu.copy(phoneTopSide = next) else it.menu.copy(tvTopSide = next)) }
+        }
+        // Where the weather and date are (on TVs and tablets the clock too); unset, a phone's are away from its top buttons.
+        val dayLeft = (settings.menu.daySide ?: if (phone && side == BarSide.RIGHT) BarSide.LEFT else BarSide.RIGHT) == BarSide.LEFT
+        ValueRow(t("Weather and date"), if (settings.menu.dayBottom) t("Bottom") else t("Top"), "setting_day_place") {
+            update { it.copy(menu = it.menu.copy(dayBottom = !it.menu.dayBottom)) }
+        }
+        ValueRow(t("Weather and date side"), if (dayLeft) t("Left") else t("Right"), "setting_day_side") {
+            update { it.copy(menu = it.menu.copy(daySide = if (dayLeft) BarSide.RIGHT else BarSide.LEFT)) }
         }
         NavRow(t("Order of the settings menu"), { nav.push(Screen.SettingsOrder) }, tag = "setting_order_sections")
         ToggleRow(t("Continue watching on the TV's home screen"), settings.homeWatchNext, { update { it.copy(homeWatchNext = !it.homeWatchNext) } }, tag = "setting_home_watch_next", caption = t("Films and episodes you haven't finished appear in the home screen's Watch Next row (Android TV, not Fire TV)."))

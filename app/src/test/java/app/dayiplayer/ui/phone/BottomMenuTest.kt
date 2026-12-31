@@ -453,6 +453,59 @@ class BottomMenuTest {
         shot("top-tablet-upright")
     }
 
+    /** A town with its weather already known: no request goes out. */
+    private fun withWeather(s: AppSettings, bottom: Boolean, side: BarSide?): AppSettings {
+        val place = app.dayiplayer.data.WeatherPlace("Sampletown", 10.0, 20.0)
+        app.dayiplayer.data.Weather::class.java.getDeclaredField("kept").apply { isAccessible = true }.set(
+            null, Triple(place.encode() + app.dayiplayer.data.Weather.fahrenheit(), System.currentTimeMillis(), app.dayiplayer.data.WeatherNow(21, app.dayiplayer.data.Sky.CLEAR, true)),
+        )
+        return s.copy(startFullscreen = false, menu = s.menu.copy(weatherPlace = place.encode(), dayBottom = bottom, daySide = side))
+    }
+
+    private fun box(tag: String) = rule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+
+    @Test
+    fun aPhonesWeatherAndDateGoToTheBottomOrTheLeft() {
+        show(FormFactor.PHONE) { withWeather(it, bottom = false, side = BarSide.LEFT) }
+        tab("tab_home")
+        rule.waitUntil(15_000) { exists("home_header") && exists("tab_search") && exists("home_weather") }
+        assertTrue("left of the buttons", box("phone_day").right <= box("tab_search").left)
+        shot("day-phone-left")
+        runBlocking { graph.settings.update { it.copy(menu = it.menu.copy(dayBottom = true, daySide = null)) } }
+        rule.waitUntil(10_000) { box("phone_day").top > box("home_header").bottom }
+        assertTrue("above the bar", box("phone_day").bottom <= box("phone_bottom_bar").top + 1f)
+        shot("day-phone-bottom")
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aTabletsWeatherAndDateGoToTheBottomOrTheLeft() {
+        show(FormFactor.TABLET) { withWeather(it, bottom = false, side = BarSide.LEFT) }
+        tab("tab_home")
+        rule.waitUntil(15_000) { exists("home_day") && exists("home_weather") }
+        assertTrue("before the menu", box("home_day").right <= box("home_top_menu").left)
+        shot("day-tablet-left")
+        runBlocking { graph.settings.update { it.copy(menu = it.menu.copy(dayBottom = true, daySide = null)) } }
+        rule.waitUntil(10_000) { box("home_day").top > box("home_header").bottom }
+        assertTrue("at the right", box("home_day").left > box("home_header").center.x)
+        shot("day-tablet-bottom")
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvsWeatherClockAndDateGoUnderThePageBesideTheBottomBar() {
+        show(FormFactor.TV) { withWeather(atTheBottom(it), bottom = true, side = BarSide.LEFT) }
+        backToTheTopBar()
+        rule.waitUntil(15_000) { exists("home_day") && exists("home_weather") && exists("home_bottom_menu") }
+        assertTrue("under the header", box("home_day").top > box("home_header").bottom)
+        assertTrue("left of the bar", box("home_day").right <= box("home_bottom_menu").left)
+        shot("day-tv-bottom-left")
+        // Nothing else down there: the day alone, at the right.
+        runBlocking { graph.settings.update { it.copy(menu = it.menu.copy(tvBottom = null, daySide = null)) } }
+        rule.waitUntil(10_000) { !exists("home_bottom_menu") && box("home_day").left > box("home_header").center.x }
+        shot("day-tv-bottom")
+    }
+
     /** Every button can be moved: what is at the top leaves the bottom bar, and the other way round. */
     @Test
     fun theViewerChoosesWhatIsAtTheTopAndAtTheBottom() {
@@ -523,7 +576,7 @@ class BottomMenuTest {
         tab("tab_settings")
         scrollAndClick("section_menus")
         rule.waitUntil(10_000) { exists("setting_bar_places") }
-        rule.onNodeWithTag("setting_top_side").performScrollTo()
+        rule.onNodeWithTag("setting_day_side").performScrollTo()
         shot("places-setting")
         scrollAndClick("setting_bar_places")
         rule.waitUntil(10_000) { exists("place_radar") }
@@ -543,8 +596,76 @@ class BottomMenuTest {
         tab("tab_settings")
         scrollAndClick("section_menus")
         rule.waitUntil(10_000) { exists("setting_order_rail") }
-        rule.onNodeWithTag("setting_order_rail").performScrollTo().assert(hasText(I18n.t("Menu order")))
+        rule.onNodeWithTag("setting_order_rail").performScrollTo().assert(hasText(I18n.t("Button order")))
         shot("account-menu-order")
+    }
+
+    private fun openButtonOrder() {
+        app.dayiplayer.ui.settings.SettingsPlace.close()
+        tab("tab_settings")
+        scrollAndClick("section_menus")
+        rule.waitUntil(10_000) { exists("setting_order_rail") }
+        scrollAndClick("setting_order_rail")
+        rule.waitUntil(10_000) { exists("reorder_1") }
+    }
+
+    private fun saved() = runBlocking { graph.settings.settings.first() }
+
+    /** Picks the first entry up, moves it one place on and puts it down. */
+    private fun moveFirstOn() {
+        rule.onNodeWithTag("reorder_0").performClick()
+        rule.waitUntil(10_000) { exists("reorder_down") }
+        rule.onNodeWithTag("reorder_down").performClick()
+        // The row itself: on a narrow screen its middle is one of the arrows.
+        rule.onNodeWithTag("reorder_1").performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun aPhonesTopButtonsAndBottomBarAreOrderedApart() {
+        show(FormFactor.PHONE)
+        openButtonOrder()
+        assertTrue(exists("order_bar_top_buttons") && exists("order_bar_bottom"))
+        shot("order-phone-top")
+        moveFirstOn()
+        rule.waitUntil(10_000) { saved().railOrder.isNotEmpty() }
+        val order = saved().railOrder
+        assertTrue(order.toString(), order.indexOf("rail_settings") < order.indexOf("rail_search"))
+        assertTrue("the bottom bar is as it was", order.indexOf("rail_tv") < order.indexOf("rail_home"))
+        rule.onNodeWithTag("order_bar_bottom").performClick()
+        rule.waitUntil(10_000) { rule.onNodeWithTag("reorder_0").fetchSemanticsNode().let { hasText("Live").matches(it) } }
+        shot("order-phone-bottom")
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun aTabletsHeaderButtonsCanBeReordered() {
+        show(FormFactor.TABLET) { it.copy(startFullscreen = false, menu = it.menu.copy(tvBottom = setOf("radio", "sports"))) }
+        rule.waitUntil(15_000) { exists("home_settings") }
+        rule.onNodeWithTag("home_settings").performClick()
+        rule.waitUntil(10_000) { exists("section_menus") }
+        scrollAndClick("section_menus")
+        rule.waitUntil(10_000) { exists("setting_order_rail") }
+        scrollAndClick("setting_order_rail")
+        rule.waitUntil(10_000) { exists("order_bar_top_menu") && exists("order_bar_top_buttons") && exists("order_bar_bottom") }
+        shot("order-tablet-menu")
+        rule.onNodeWithTag("order_bar_top_buttons").performClick()
+        rule.waitUntil(10_000) { hasText("Settings").matches(rule.onNodeWithTag("reorder_0").fetchSemanticsNode()) }
+        moveFirstOn()
+        rule.waitUntil(10_000) { saved().menu.headerOrder.firstOrNull() == "rail_search" }
+        shot("order-tablet-buttons")
+        assertTrue(saved().railOrder.isEmpty())
+        rule.waitUntil(10_000) { box("home_search").left < box("home_settings").left }
+        rule.onNodeWithTag("rail_order_reset").performClick()
+        rule.waitUntil(10_000) { saved().menu.headerOrder.isEmpty() && box("home_settings").left < box("home_search").left }
+    }
+
+    @Test
+    fun reorderingOneBarLeavesTheOthersInPlace() {
+        org.junit.Assert.assertEquals(
+            listOf("c", "b", "a", "d"),
+            app.dayiplayer.ui.settings.reordered(listOf("a", "b", "c", "d"), listOf("c", "a")),
+        )
     }
 
     @Test
