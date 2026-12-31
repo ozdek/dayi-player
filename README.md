@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/icon.png" width="140" alt="Dayı Player logo">
+<img src="docs/banner.png" width="100%" alt="Dayı Player: free, open-source IPTV player for Android TV, Fire TV, phones and tablets">
 
 # Dayı Player
 
