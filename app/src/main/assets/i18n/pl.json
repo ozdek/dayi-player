@@ -2023,5 +2023,21 @@
 "Red ring": "Czerwony pierścień",
 "Plain gold": "Gładki złoty",
 "Blue square": "Niebieski kwadrat",
-"Purple hexagon": "Fioletowy sześciokąt"
+"Purple hexagon": "Fioletowy sześciokąt",
+"Channels, logos and numbers": "Kanały, logo i numery",
+"Groups and channel list": "Grupy i lista kanałów",
+"Audio and subtitles": "Dźwięk i napisy",
+"Catch-up and recordings": "Archiwum i nagrania",
+"Theme and background": "Motyw i tło",
+"Menus and search": "Menu i wyszukiwanie",
+"Connected services and AI": "Połączone usługi i AI",
+"%d pages": "Strony: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Najpierw wybierz usługę AI w Ustawienia → Połączone usługi i AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "Usługa AI nie przyjęła klucza. Sprawdź go w Ustawienia → Połączone usługi i AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter wymaga środków na Twoim koncie dla tego modelu. Modele kończące się na :free działają bez środków: wybierz jeden w Ustawienia → Połączone usługi i AI → Model.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Ten model jest niedostępny. Wybierz inny w Ustawienia → Połączone usługi i AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmy i seriale z tym ograniczeniem wiekowym lub wyższym najpierw proszą o PIN. Kategorie wiekowe pochodzą z TMDB (Ustawienia → Połączone usługi i AI); tytuły bez kategorii nie pytają.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Skonfiguruj OpenSubtitles w Ustawienia → Odtwarzacz → Dźwięk i napisy.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Listy z TMDB wymagają darmowego klucza TMDB (Ustawienia → Połączone usługi i AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Aby tu szukać, dodaj darmowy klucz TMDB lub połącz Simkl w Ustawienia → Połączone usługi i AI."
 }

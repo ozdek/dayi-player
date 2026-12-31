@@ -2014,5 +2014,21 @@
 "Red ring": "Sarkans gredzens",
 "Plain gold": "Vienkārši zelta",
 "Blue square": "Zils kvadrāts",
-"Purple hexagon": "Violets sešstūris"
+"Purple hexagon": "Violets sešstūris",
+"Channels, logos and numbers": "Kanāli, logotipi un numuri",
+"Groups and channel list": "Grupas un kanālu saraksts",
+"Audio and subtitles": "Audio un subtitri",
+"Catch-up and recordings": "Arhīvs un ieraksti",
+"Theme and background": "Motīvs un fons",
+"Menus and search": "Izvēlnes un meklēšana",
+"Connected services and AI": "Savienotie pakalpojumi un MI",
+"%d pages": "Lapas: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Vispirms izvēlieties MI pakalpojumu: Iestatījumi → Savienotie pakalpojumi un MI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "MI pakalpojums nepieņēma atslēgu. Pārbaudiet to: Iestatījumi → Savienotie pakalpojumi un MI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter šim modelim vajag kredītus jūsu kontā. Modeļi, kuru nosaukums beidzas ar :free, darbojas bez kredītiem: izvēlieties vienu sadaļā Iestatījumi → Savienotie pakalpojumi un MI → Modelis.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Šis modelis nav pieejams. Izvēlieties citu: Iestatījumi → Savienotie pakalpojumi un MI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmas un seriāli ar šo vai augstāku vecuma ierobežojumu vispirms prasa PIN. Vērtējumi nāk no TMDB (Iestatījumi → Savienotie pakalpojumi un MI); bez vērtējuma PIN neprasa.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Iestatiet OpenSubtitles: Iestatījumi → Atskaņotājs → Audio un subtitri.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB sarakstiem vajag bezmaksas TMDB atslēgu (Iestatījumi → Savienotie pakalpojumi un MI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Lai meklētu šeit, pievienojiet bezmaksas TMDB atslēgu vai savienojiet Simkl: Iestatījumi → Savienotie pakalpojumi un MI."
 }

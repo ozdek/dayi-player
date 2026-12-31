@@ -37,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -45,9 +46,12 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -175,7 +179,7 @@ fun settingsOpenSection(english: String, id: String? = null) {
 fun settingsOpenPlaylists(add: Boolean) = settingsOpenSection(Section.PLAYLISTS.english, "add_m3u".takeIf { add })
 
 /** Settings opens on the assistant's model row: "Choose another model" on an answer whose model is gone. */
-fun settingsPickModel() = settingsOpenSection(Section.AI.english, "setting_ai_model")
+fun settingsPickModel() = settingsOpenSection(Section.API_KEYS.english, "setting_ai_model")
 
 /** Opens another page from inside one ("Choose an AI service first"). */
 internal val LocalOpenSection = staticCompositionLocalOf<(Section) -> Unit> { {} }
@@ -204,51 +208,82 @@ private fun WideSettings(settings: AppSettings, video: (@Composable (Modifier) -
     }
 }
 
+/**
+ * The first screen on a wide screen, master and detail: the categories down the left, the pages of the one under the
+ * remote on the right, the everyday ones as cards and the rest one line each.
+ */
 @Composable
 private fun WideHome(settings: AppSettings, video: (@Composable (Modifier) -> Unit)?) {
     val tv = LocalFormFactor.current == FormFactor.TV
     val query = SettingsPlace.query
     val hits = remember(query, tv, settings.language) { searchSettings(query, tv) }
     val sections = remember(settings.settingsSectionOrder, tv) { Section.ordered(settings.settingsSectionOrder) }
-    // The card or result the viewer came back from, else the first one.
-    val target = SettingsPlace.card.takeIf { c -> if (query.isBlank()) sections.any { it.tag == c } else hits.any { it.key == c } }
-        ?: if (query.isBlank()) sections.first().tag else hits.firstOrNull()?.key
+    // The page the viewer came back from (none on the first opening), or the search result.
+    val back = sections.firstOrNull { it.tag == SettingsPlace.card }
+    val hit = SettingsPlace.card.takeIf { c -> hits.any { it.key == c } } ?: hits.firstOrNull()?.key
+    var category by rememberSaveable(SettingsPlace.card) { mutableStateOf(back?.category ?: Category.entries.first()) }
+    val rail = remember { Category.entries.associateWith { FocusRequester() } }
+    val top = remember { FocusRequester() }
     val first = remember { FocusRequester() }
-    // The cards are laid out a moment after this starts: ask until one has the focus.
+    // Laid out a moment after this starts: ask until something has the focus.
     LaunchedEffect(Unit) { repeat(60) { if (first.tryFocus()) return@LaunchedEffect; delay(16) } }
     BackHandler(enabled = query.isNotEmpty()) { SettingsPlace.query = "" }
 
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 8.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(t("Settings"), style = BigTitle, modifier = Modifier.padding(start = 4.dp))
-                SettingsSearchField(if (target == null) Modifier.focusRequester(first) else Modifier)
-            }
+        Row(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+            Text(t("Settings"), style = BigTitle, modifier = Modifier.padding(start = 4.dp))
+            Box(Modifier.weight(1f)) { SettingsSearchField(if (query.isNotBlank() && hit == null) Modifier.focusRequester(first) else Modifier) }
             video?.invoke(Modifier.width(160.dp).aspectRatio(16f / 9f))
         }
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val columns = if (maxWidth >= 820.dp) Category.entries.size else 3
+        if (query.isNotBlank()) {
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
                     // Inside the scroll: room for the focused card's zoom and ring, which the scroll's clip would cut flat.
                     .padding(top = 4.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                if (query.isNotBlank()) {
-                    SearchResults(hits, settings, query, columns = 2, target, first)
-                    return@Column
+            ) { SearchResults(hits, settings, query, columns = 2, hit, first) }
+            return@Column
+        }
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val railWidth = minOf(290.dp, maxWidth * 0.36f)
+            Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                Column(Modifier.width(railWidth).fillMaxHeight().verticalScroll(rememberScrollState()).padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Category.entries.forEach { c ->
+                        CategoryRow(
+                            c, sections.count { it.category == c }, c == category,
+                            Modifier.focusRequester(rail.getValue(c))
+                                .then(if (back == null && c == category) Modifier.focusRequester(first) else Modifier)
+                                // Right always goes to the first page of the category, not to whichever is level with it.
+                                .focusProperties { right = top }
+                                .onFocusChanged { if (it.isFocused) category = c },
+                        ) {
+                            category = c
+                            if (tv) top.tryFocus()
+                        }
+                    }
                 }
-                Category.entries.chunked(columns).forEach { line ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        line.forEach { category ->
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                                Text(category.label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = CategoryTitle, modifier = Modifier.padding(start = 4.dp, bottom = 1.dp))
-                                sections.filter { it.category == category }.forEach { s ->
-                                    SectionCard(s, if (s.tag == target) Modifier.focusRequester(first) else Modifier)
+                // Each category starts at its own top.
+                key(category) {
+                    val shown = sections.filter { it.category == category }
+                    val (main, rest) = shown.partition { it.primary }
+                    // Left from the right pane goes back to its own category, not to the one level with the row.
+                    val left = rail.getValue(category)
+                    fun place(s: Section) = Modifier
+                        .then(if (s == (main + rest).first()) Modifier.focusRequester(top) else Modifier)
+                        .then(if (s == back) Modifier.focusRequester(first) else Modifier)
+                    Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        main.chunked(2).forEach { pair ->
+                            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                pair.forEachIndexed { i, s ->
+                                    SectionCard(s, place(s).then(if (i == 0) Modifier.focusProperties { this.left = left } else Modifier).weight(1f).fillMaxHeight())
                                 }
+                                if (pair.size == 1) Box(Modifier.weight(1f))
                             }
                         }
-                        repeat(columns - line.size) { Box(Modifier.weight(1f)) }
+                        if (rest.isNotEmpty()) {
+                            Divider(Modifier.padding(vertical = 4.dp))
+                            rest.forEach { s -> SectionLine(s, place(s).focusProperties { this.left = left }) }
+                        }
                     }
                 }
             }
@@ -256,27 +291,61 @@ private fun WideHome(settings: AppSettings, video: (@Composable (Modifier) -> Un
     }
 }
 
+/** A category on the first screen's left: its pages show on the right while it has the focus. */
 @Composable
-private fun SectionCard(s: Section, modifier: Modifier) {
-    FocusSurface(onClick = { SettingsPlace.open(s) }, modifier = modifier.fillMaxWidth().height(56.dp).testTag(s.tag), shape = Tokens.Shape, scale = 1.02f) {
-        Row(Modifier.fillMaxSize().padding(horizontal = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-            SectionBadge(s, 30.dp)
-            Column(Modifier.weight(1f).heightIn(max = 46.dp)) {
-                Text(s.label, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold))
-                // In the room the name leaves: two lines, or one under a long name.
-                Text(s.hint, Modifier.weight(1f, fill = false), maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = 10.sp, lineHeight = 12.sp))
+private fun CategoryRow(category: Category, pages: Int, open: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    FocusSurface(
+        onClick = onClick, modifier = modifier.fillMaxWidth().heightIn(min = 60.dp).testTag("category_${category.name.lowercase()}"),
+        container = if (open) Tokens.Selected else Tokens.Cell, shape = Tokens.Shape, scale = 1.02f,
+    ) {
+        Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Badge(category.icon, 34.dp, lit = open)
+            Column(Modifier.weight(1f)) {
+                Text(category.label, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (open) Tokens.Cyan else Tokens.Text, fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold))
+                Text(tf("%d pages", pages), maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = 11.sp))
             }
         }
     }
 }
 
+/** An everyday page: its name and what is on it. */
+@Composable
+private fun SectionCard(s: Section, modifier: Modifier) {
+    FocusSurface(onClick = { SettingsPlace.open(s) }, modifier = modifier.heightIn(min = 68.dp).testTag(s.tag), shape = Tokens.Shape, scale = 1.02f) {
+        Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 11.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+            SectionBadge(s, 36.dp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(s.label, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold))
+                Text(s.hint, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = 11.sp, lineHeight = 14.sp))
+            }
+        }
+    }
+}
+
+/** A page that is opened less often: one line. */
+@Composable
+private fun SectionLine(s: Section, modifier: Modifier) {
+    FocusSurface(onClick = { SettingsPlace.open(s) }, modifier = modifier.fillMaxWidth().heightIn(min = 44.dp).testTag(s.tag), shape = Tokens.Shape, scale = 1.01f) {
+        Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 11.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+            Icon(s.icon, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(20.dp))
+            Text(s.label, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 14.sp, fontWeight = FontWeight.Medium))
+        }
+    }
+}
+
+@Composable
+private fun Divider(modifier: Modifier = Modifier) = Box(modifier.fillMaxWidth().height(1.dp).background(Tokens.Outline.copy(alpha = 0.4f)))
+
 /** A page's icon in a tonal circle; filled for the page that is open. */
 @Composable
-private fun SectionBadge(s: Section, size: Dp, lit: Boolean = false) {
+private fun SectionBadge(s: Section, size: Dp, lit: Boolean = false) = Badge(s.icon, size, lit)
+
+@Composable
+private fun Badge(icon: ImageVector, size: Dp, lit: Boolean = false) {
     Box(
         Modifier.size(size).background(if (lit) Tokens.Cyan else Tokens.Cyan.copy(alpha = 0.16f).compositeOver(Tokens.Surface), Tokens.corners(RoundedCornerShape(50))),
         contentAlignment = Alignment.Center,
-    ) { Icon(s.icon, contentDescription = null, tint = if (lit) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(size * 0.56f)) }
+    ) { Icon(icon, contentDescription = null, tint = if (lit) Tokens.Background else Tokens.Cyan, modifier = Modifier.size(size * 0.56f)) }
 }
 
 @Composable
@@ -415,7 +484,7 @@ private fun SearchResults(hits: List<SettingHit>, settings: AppSettings, query: 
 // ---- Phones ----
 
 /**
- * Phones: the pages as tiles under their category; a tap opens one full width, Back (or the edge swipe) returns. The big
+ * Phones: the pages as rows in one card per category; a tap opens one full width, Back (or the edge swipe) returns. The big
  * title scrolls with the page; on a page a small bar keeps Back in reach and takes the page's name once the big title has
  * gone under it (a fixed header took a fifth of the screen and cut the rows off flat below it).
  */
@@ -444,17 +513,21 @@ private fun PhoneHome(settings: AppSettings, modifier: Modifier) {
         }
         Category.entries.forEach { category ->
             Text(category.label, style = CategoryTitle.copy(fontSize = 18.sp), modifier = Modifier.padding(start = 4.dp, top = 10.dp))
-            sections.filter { it.category == category }.chunked(2).forEach { pair ->
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    pair.forEach { s ->
-                        FocusSurface(onClick = { SettingsPlace.open(s) }, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp).testTag(s.tag), shape = Tokens.RowShape, scale = 1f) {
-                            Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                SectionBadge(s, 36.dp)
-                                Text(s.label, Modifier.weight(1f), maxLines = 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold))
+            Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.RowShape).glassEdge(Tokens.RowShape)) {
+                sections.filter { it.category == category }.forEachIndexed { i, s ->
+                    if (i > 0) Divider(Modifier.padding(horizontal = 12.dp))
+                    FocusSurface(
+                        onClick = { SettingsPlace.open(s) }, modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).testTag(s.tag),
+                        container = Color.Transparent, shape = Tokens.RowShape, scale = 1f,
+                    ) {
+                        Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            SectionBadge(s, 36.dp)
+                            Column(Modifier.weight(1f)) {
+                                Text(s.label, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold))
+                                Text(s.hint, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.sp))
                             }
                         }
                     }
-                    if (pair.size == 1) Box(Modifier.weight(1f))
                 }
             }
         }

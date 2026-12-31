@@ -2020,5 +2020,21 @@
 "Red ring": "红色圆环",
 "Plain gold": "纯金",
 "Blue square": "蓝色方形",
-"Purple hexagon": "紫色六边形"
+"Purple hexagon": "紫色六边形",
+"Channels, logos and numbers": "频道、台标和编号",
+"Groups and channel list": "分组和频道列表",
+"Audio and subtitles": "音频和字幕",
+"Catch-up and recordings": "回看和录制",
+"Theme and background": "主题和背景",
+"Menus and search": "菜单和搜索",
+"Connected services and AI": "已连接的服务和 AI",
+"%d pages": "%d 个页面",
+"Choose an AI service first, in Settings → Connected services and AI.": "请先在“设置 → 已连接的服务和 AI”中选择 AI 服务。",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI 服务不接受该密钥。请在 设置 → 已连接的服务和 AI 中检查。",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "此模型需要你的 OpenRouter 账户有余额。名称以 :free 结尾的模型无需余额即可使用：请在 设置 → 已连接的服务和 AI → 模型 中选择一个。",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "该模型不可用。请在 设置 → 已连接的服务和 AI 中选择其他模型。",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "达到或超过此年龄分级的电影和剧集会先要求输入 PIN。分级来自 TMDB（设置 → 已连接的服务和 AI）；没有分级的内容不会询问。",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "请在 设置 → 播放器 → 音频和字幕 中设置 OpenSubtitles。",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB 片单需要免费的 TMDB 密钥（设置 → 已连接的服务和 AI）。",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "要在此搜索，请在 设置 → 已连接的服务和 AI 中添加免费的 TMDB 密钥或连接 Simkl。"
 }

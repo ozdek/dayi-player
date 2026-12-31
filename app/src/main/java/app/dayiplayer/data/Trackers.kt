@@ -329,7 +329,7 @@ class Trackers(
         }
         if (r.code == 401 || (r.code == 400 && "invalid_grant" in r.body)) {
             // Ended on the website, or unused for months: the old token is no good either.
-            EventLog.note(t.label, "the sign-in ended (${r.problem()}); connect again in Settings → API keys")
+            EventLog.note(t.label, "the sign-in ended (${r.problem()}); connect again in Settings → Connected services and AI")
             settings.update { t.withAccount(it, null) }
             return null
         }

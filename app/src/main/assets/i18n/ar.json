@@ -2023,5 +2023,21 @@
 "Red ring": "حلقة حمراء",
 "Plain gold": "ذهبي بسيط",
 "Blue square": "مربع أزرق",
-"Purple hexagon": "سداسي بنفسجي"
+"Purple hexagon": "سداسي بنفسجي",
+"Channels, logos and numbers": "القنوات والشعارات والأرقام",
+"Groups and channel list": "المجموعات وقائمة القنوات",
+"Audio and subtitles": "الصوت والترجمة",
+"Catch-up and recordings": "الأرشيف والتسجيلات",
+"Theme and background": "المظهر والخلفية",
+"Menus and search": "القوائم والبحث",
+"Connected services and AI": "الخدمات المتصلة والذكاء الاصطناعي",
+"%d pages": "عدد الصفحات: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "اختر خدمة ذكاء اصطناعي أولاً من الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "لم تقبل خدمة الذكاء الاصطناعي المفتاح. تحقّق منه في الإعدادات → الخدمات المتصلة والذكاء الاصطناعي.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "يحتاج OpenRouter إلى رصيد في حسابك لهذا النموذج. النماذج التي تنتهي بـ :free تعمل بدون رصيد: اختر واحدًا في الإعدادات → الخدمات المتصلة والذكاء الاصطناعي → النموذج.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "هذا النموذج غير متاح. اختر غيره في الإعدادات → الخدمات المتصلة والذكاء الاصطناعي.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "تطلب الأفلام والمسلسلات المصنفة لهذا العمر أو أكبر رمز PIN أولًا. تأتي التصنيفات من TMDB (الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي)، ولا يُطلب للعناوين غير المصنفة.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "اضبط OpenSubtitles من الإعدادات ← المشغّل ← الصوت والترجمة.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "تحتاج قوائم TMDB إلى مفتاح TMDB مجاني (الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "للبحث هنا، أضف مفتاح TMDB مجانيًا أو اربط Simkl من الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي."
 }

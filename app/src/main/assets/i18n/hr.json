@@ -2015,5 +2015,21 @@
 "Red ring": "Crveni prsten",
 "Plain gold": "Obična zlatna",
 "Blue square": "Plavi kvadrat",
-"Purple hexagon": "Ljubičasti šesterokut"
+"Purple hexagon": "Ljubičasti šesterokut",
+"Channels, logos and numbers": "Kanali, logotipi i brojevi",
+"Groups and channel list": "Grupe i popis kanala",
+"Audio and subtitles": "Zvuk i titlovi",
+"Catch-up and recordings": "Arhiva i snimke",
+"Theme and background": "Tema i pozadina",
+"Menus and search": "Izbornici i pretraga",
+"Connected services and AI": "Povezane usluge i AI",
+"%d pages": "Stranice: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Najprije odaberite AI uslugu u Postavke → Povezane usluge i AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI usluga nije prihvatila ključ. Provjerite ga u Postavke → Povezane usluge i AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter za ovaj model treba kredite na vašem računu. Modeli koji završavaju na :free rade bez kredita: odaberite jedan u Postavke → Povezane usluge i AI → Model.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Taj model nije dostupan. Odaberite drugi u Postavke → Povezane usluge i AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmovi i serije s ovom dobnom oznakom ili višom prvo traže PIN. Oznake dolaze s TMDB-a (Postavke → Povezane usluge i AI); za naslove bez oznake ne pita.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Postavite OpenSubtitles u Postavke → Reproduktor → Zvuk i titlovi.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Popisi s TMDB-a trebaju besplatan TMDB ključ (Postavke → Povezane usluge i AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Za pretraživanje ovdje dodajte besplatni TMDB ključ ili povežite Simkl u Postavke → Povezane usluge i AI."
 }

@@ -135,7 +135,7 @@ internal fun AiSection() {
             Caption(t("What goes to the AI service: your questions, and the names of the channels, programmes, films and settings Dayı Player looks up to answer them. Never your logins, playlist links or PIN. The key stays on this device and isn't in backups."))
         }
     }
-    if (pickingService) {
+    if (pickingService) PageOverlay {
         app.dayiplayer.ui.player.ChoiceDialog(
             t("AI service"),
             app.dayiplayer.data.ai.AiService.entries.map { s ->
@@ -148,7 +148,7 @@ internal fun AiSection() {
             tag = "ai_service_dialog", onDismiss = { pickingService = false },
         )
     }
-    if (pickingModel) {
+    if (pickingModel) PageOverlay {
         app.dayiplayer.ui.player.ChoiceDialog(
             t("Model"),
             models.orEmpty().map { m ->
@@ -164,15 +164,15 @@ internal fun AiSection() {
 
 /** An assistant problem in plain words (also on its screen). */
 internal fun aiProblem(e: app.dayiplayer.data.ai.AiException): String = when (e.kind) {
-    app.dayiplayer.data.ai.AiException.Kind.KEY -> t("The AI service didn't accept the key. Check it in Settings → AI assistant.")
+    app.dayiplayer.data.ai.AiException.Kind.KEY -> t("The AI service didn't accept the key. Check it in Settings → Connected services and AI.")
     // Report 320: OpenRouter's paid models need credits on the account; its ":free" ones don't.
     app.dayiplayer.data.ai.AiException.Kind.CREDIT -> if ("openrouter" in e.detail.lowercase() && "credit" in e.detail.lowercase()) {
-        t("OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → AI assistant → Model.")
+        t("OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.")
     } else {
         t("The AI service says there's no credit left or too many questions at once. Try again later, or check your account there.")
     }
     app.dayiplayer.data.ai.AiException.Kind.BUSY -> t("The AI service is busy. Try again in a moment.")
-    app.dayiplayer.data.ai.AiException.Kind.MODEL -> t("That model isn't available. Choose another in Settings → AI assistant.")
+    app.dayiplayer.data.ai.AiException.Kind.MODEL -> t("That model isn't available. Choose another in Settings → Connected services and AI.")
     app.dayiplayer.data.ai.AiException.Kind.NETWORK -> t("Couldn't reach the AI service. Check the internet connection and the service address.")
     app.dayiplayer.data.ai.AiException.Kind.REFUSED -> t("The AI declined to answer that one.")
     app.dayiplayer.data.ai.AiException.Kind.OTHER -> tf("Something went wrong: %s", e.detail.take(160))
@@ -250,8 +250,8 @@ internal fun ApiKeysSection() {
         Caption(t("This product uses the TMDB API but is not endorsed or certified by TMDB."))
         TrackerRows(settings, onConnect = { connecting = it }, onOwnId = { ownId = it })
     }
-    connecting?.let { TrackerConnectDialog(it) { connecting = null } }
-    ownId?.let { tracker ->
+    connecting?.let { PageOverlay { TrackerConnectDialog(it) { connecting = null } } }
+    ownId?.let { tracker -> PageOverlay {
         TextInputDialog(tf("Your own %s client ID", tracker.label), t("Client ID (empty: Dayı Player's own)"), tracker.ownClientId(settings).orEmpty(), onSave = { typed ->
             ownId = null
             val id = typed.trim().ifEmpty { null }
@@ -261,7 +261,7 @@ internal fun ApiKeysSection() {
                 if (id != null && tracker.account(graph.settings.settings.first()) == null) connecting = tracker
             }
         }, onCancel = { ownId = null }, tag = "tracker_client_id_dialog", keyboardType = KeyboardType.Text, clearable = true)
-    }
+    } }
 }
 
 /** A client ID of the viewer's own for [tracker] (null: none). A sign-in belongs to the client ID that made it, so another ID means connecting again. */

@@ -93,7 +93,7 @@ internal fun MatchDialog(playlistId: Long, titleKey: String, name: String, origi
         }
         when (state) {
             Found.Searching -> Note(t("Searching…"))
-            Found.NoSource -> Note(t("To search here, add a free TMDB key or connect Simkl in Settings → API keys."))
+            Found.NoSource -> Note(t("To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI."))
             Found.NoAnswer -> Note(t("The search didn't answer. Check the connection and try again."))
             is Found.Titles -> if (state.hits.isEmpty() && state.query.isNotEmpty()) Note(tf("Nothing found for “%s”", state.query))
         }

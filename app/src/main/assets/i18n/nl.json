@@ -2016,5 +2016,21 @@
 "Red ring": "Rode ring",
 "Plain gold": "Effen goud",
 "Blue square": "Blauw vierkant",
-"Purple hexagon": "Paarse zeshoek"
+"Purple hexagon": "Paarse zeshoek",
+"Channels, logos and numbers": "Zenders, logo's en nummers",
+"Groups and channel list": "Groepen en zenderlijst",
+"Audio and subtitles": "Audio en ondertitels",
+"Catch-up and recordings": "Terugkijken en opnames",
+"Theme and background": "Thema en achtergrond",
+"Menus and search": "Menu's en zoeken",
+"Connected services and AI": "Verbonden diensten en AI",
+"%d pages": "%d pagina's",
+"Choose an AI service first, in Settings → Connected services and AI.": "Kies eerst een AI-dienst in Instellingen → Verbonden diensten en AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "De AI-dienst accepteerde de sleutel niet. Controleer hem bij Instellingen → Verbonden diensten en AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter heeft voor dit model tegoed op je account nodig. Modellen die eindigen op :free werken zonder tegoed: kies er een bij Instellingen → Verbonden diensten en AI → Model.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Dat model is niet beschikbaar. Kies een ander bij Instellingen → Verbonden diensten en AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Films en series met deze leeftijdsgrens of hoger vragen eerst om de pincode. De classificaties komen van TMDB (Instellingen → Verbonden diensten en AI); titels zonder classificatie worden niet gevraagd.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Stel OpenSubtitles in via Instellingen → Speler → Audio en ondertitels.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "De lijsten van TMDB hebben een gratis TMDB-sleutel nodig (Instellingen → Verbonden diensten en AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Voeg om hier te zoeken een gratis TMDB-sleutel toe of verbind Simkl via Instellingen → Verbonden diensten en AI."
 }

@@ -123,30 +123,54 @@ class SettingsHomeTest {
     fun aCardOpensItsPageAndBackReturnsToTheCard() {
         show()
         waitFor { focused("section_playlists") }
+        press(Key.DirectionLeft)
+        waitFor { focused("category_live") }
+        assertTrue("only the open category's pages", exists("section_playlists") && !exists("section_audio"))
+        press(Key.DirectionDown)
+        waitFor { focused("category_playback") && exists("section_audio") }
         press(Key.DirectionRight)
         waitFor { focused("section_player") }
-        press(Key.DirectionDown, 2)
-        waitFor { focused("section_subtitles") }
+        press(Key.DirectionRight)
+        waitFor { focused("section_audio") }
+        press(Key.DirectionLeft, 2)
+        waitFor { focused("category_playback") }
+        press(Key.DirectionRight)
+        press(Key.DirectionDown)
+        waitFor { focused("section_info_bar") }
+        press(Key.DirectionLeft)
+        waitFor { focused("category_playback") }
+        press(Key.DirectionRight)
+        press(Key.DirectionRight)
+        waitFor { focused("section_audio") }
         press(Key.DirectionCenter)
-        waitFor { focused("setting_subs_all") }
+        waitFor { focused("setting_audio_lang") }
         rule.onNodeWithTag("settings_help").assertIsDisplayed()
+        back()
+        waitFor { focused("section_audio") }
+        assertTrue(exists("category_live"))
+    }
+
+    /** A page that holds two shows both, and its rows and their pickers work as before. */
+    @Test
+    fun aPageOfTwoKeepsBothHalves() {
+        show()
+        rule.runOnUiThread { SettingsPlace.open(Section.AUDIO, "setting_subs_all") }
+        waitFor { focused("setting_subs_all") }
+        assertTrue(exists("setting_audio_lang"))
         press(Key.DirectionCenter)
         waitFor { settings.subtitlesForAll }
         rule.onNodeWithTag("settings_help_value", useUnmergedTree = true).assertTextContains("Now: On")
-        back()
-        waitFor { focused("section_subtitles") }
-        assertTrue(exists("section_theme"))
     }
 
     /** Reddit (Cool_Preference4053, 7 Dec 2026): Left from a page's settings goes to the open page, not to one beside the row. */
     @Test
     fun leftAndUpFromTheRowsGoToTheOpenPagesPill() {
         show()
-        rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES) }
+        rule.runOnUiThread { SettingsPlace.open(Section.AUDIO, "setting_subs_all") }
         waitFor { focused("setting_subs_all") }
         press(Key.DirectionDown, 3)
         press(Key.DirectionLeft)
-        waitFor { focused("section_subtitles") }
+        waitFor { focused("section_audio") }
         press(Key.DirectionRight)
         press(Key.DirectionCenter)
         waitFor { exists("setting_info_bar_layout") }
@@ -158,7 +182,7 @@ class SettingsHomeTest {
     @Test
     fun openSubtitlesIsSetUpOnTheSubtitlesPage() {
         show(language = "tr")
-        rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES, "setting_opensubtitles_guide") }
+        rule.runOnUiThread { SettingsPlace.open(Section.AUDIO, "setting_opensubtitles_guide") }
         waitFor { focused("setting_opensubtitles_guide") }
         shot("tv-subtitles")
         press(Key.DirectionCenter)
@@ -176,7 +200,7 @@ class SettingsHomeTest {
     @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
     fun openSubtitlesIsSetUpOnAPhone() {
         show(FormFactor.PHONE, language = "tr") { it.copy(openSubtitles = OpenSubtitlesPrefs("k", "izleyici", "x")) }
-        rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES) }
+        rule.runOnUiThread { SettingsPlace.open(Section.AUDIO) }
         rule.waitForIdle()
         rule.onNodeWithTag("setting_opensubtitles_guide").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         waitFor { exists("opensubtitles_guide_text") }
@@ -190,7 +214,7 @@ class SettingsHomeTest {
         app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey = "app-key"
         try {
             show(language = "tr")
-            rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES, "setting_opensubtitles_guide") }
+            rule.runOnUiThread { SettingsPlace.open(Section.AUDIO, "setting_opensubtitles_guide") }
             waitFor { focused("setting_opensubtitles_guide") }
             press(Key.DirectionCenter)
             waitFor { exists("opensubtitles_guide_text") }
@@ -214,7 +238,7 @@ class SettingsHomeTest {
         back()
         waitFor { focused("result_setting_subtitle_background") }
         back()
-        waitFor { exists("section_theme") }
+        waitFor { exists("category_look") }
         search("qzxw")
         rule.onNodeWithTag("settings_no_results").assertIsDisplayed()
     }
@@ -318,7 +342,7 @@ class SettingsHomeTest {
     @Test
     fun theNetworkFolderIsSetWithARemote() {
         show(language = "tr")
-        rule.runOnUiThread { SettingsPlace.open(Section.RECORDING, "setting_nas") }
+        rule.runOnUiThread { SettingsPlace.open(Section.ARCHIVE, "setting_nas") }
         waitFor { focused("setting_nas") }
         assertTrue(!exists("setting_nas_host"))
         press(Key.DirectionCenter)
@@ -365,7 +389,7 @@ class SettingsHomeTest {
             runBlocking { graph.settings.update { it.withTheme(theme) } }
             rule.waitForIdle()
             shot("tv-home-${theme.name.lowercase()}")
-            rule.runOnUiThread { SettingsPlace.open(Section.SUBTITLES) }
+            rule.runOnUiThread { SettingsPlace.open(Section.AUDIO, "setting_subs_all") }
             waitFor { focused("setting_subs_all") }
             shot("tv-page-${theme.name.lowercase()}")
             rule.runOnUiThread { SettingsPlace.close() }
@@ -376,7 +400,7 @@ class SettingsHomeTest {
     @Test
     fun aBackgroundOfTheViewersOwn() {
         show(language = "tr") { it.withTheme(AppTheme.LIQUID_GLASS) }
-        rule.runOnUiThread { SettingsPlace.open(Section.BACKGROUND) }
+        rule.runOnUiThread { SettingsPlace.open(Section.THEME, "setting_background") }
         waitFor { focused("setting_background") }
         shot("background-theme")
         press(Key.DirectionDown)
@@ -408,7 +432,7 @@ class SettingsHomeTest {
         rule.runOnUiThread { SettingsPlace.close() }
         rule.waitForIdle()
         shot("background-photo-home-blurred")
-        rule.runOnUiThread { SettingsPlace.open(Section.BACKGROUND) }
+        rule.runOnUiThread { SettingsPlace.open(Section.THEME) }
         waitFor { exists("setting_background_remove") }
         rule.onNodeWithTag("setting_background_remove").performSemanticsAction(SemanticsActions.OnClick)
         waitFor { settings.backgroundKind == BackgroundKind.THEME && settings.backgroundPhoto == 0L }
@@ -420,12 +444,12 @@ class SettingsHomeTest {
     fun aPhoneShowsTilesAndKeepsTheHelpInTheRows() {
         show(FormFactor.PHONE, "tr")
         shot("phone-home")
-        rule.onNodeWithTag("section_subtitles").performSemanticsAction(SemanticsActions.OnClick)
+        rule.onNodeWithTag("section_audio").performSemanticsAction(SemanticsActions.OnClick)
         waitFor { exists("setting_subs_all") }
         shot("phone-subtitles")
         assertTrue("no help panel", !exists("settings_help"))
         rule.onNodeWithTag("settings_back").performClick()
-        waitFor { exists("section_subtitles") }
+        waitFor { exists("section_audio") }
         search("altyazi arka")
         shot("phone-search")
         rule.onNodeWithTag("result_setting_subtitle_background").performClick()
@@ -449,7 +473,8 @@ class SettingsHomeTest {
     fun aWideTouchScreenShowsColumnsAndHelpInTheRows() {
         show(FormFactor.TABLET, "tr")
         shot("wide-home")
-        rule.onNodeWithTag("section_subtitles").performSemanticsAction(SemanticsActions.OnClick)
+        rule.onNodeWithTag("category_playback").performSemanticsAction(SemanticsActions.OnClick)
+        rule.onNodeWithTag("section_audio").performSemanticsAction(SemanticsActions.OnClick)
         waitFor { exists("setting_subs_all") }
         assertTrue(!exists("settings_help"))
         shot("wide-subtitles")

@@ -2016,5 +2016,21 @@
 "Red ring": "Piros gyűrű",
 "Plain gold": "Egyszerű arany",
 "Blue square": "Kék négyzet",
-"Purple hexagon": "Lila hatszög"
+"Purple hexagon": "Lila hatszög",
+"Channels, logos and numbers": "Csatornák, logók és számok",
+"Groups and channel list": "Csoportok és csatornalista",
+"Audio and subtitles": "Hang és felirat",
+"Catch-up and recordings": "Visszanézés és felvételek",
+"Theme and background": "Téma és háttér",
+"Menus and search": "Menük és keresés",
+"Connected services and AI": "Csatlakoztatott szolgáltatások és MI",
+"%d pages": "%d oldal",
+"Choose an AI service first, in Settings → Connected services and AI.": "Előbb válasszon MI-szolgáltatást: Beállítások → Csatlakoztatott szolgáltatások és MI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "Az MI-szolgáltatás nem fogadta el a kulcsot. Ellenőrizd itt: Beállítások → Csatlakoztatott szolgáltatások és MI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "Ehhez a modellhez az OpenRouter kreditet kér a fiókodban. A :free végű modellek kredit nélkül működnek: válassz egyet itt: Beállítások → Csatlakoztatott szolgáltatások és MI → Modell.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Ez a modell nem érhető el. Válassz másikat itt: Beállítások → Csatlakoztatott szolgáltatások és MI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Az ilyen vagy magasabb korhatárú filmek és sorozatok előbb PIN-kódot kérnek. A korhatárok a TMDB-től származnak (Beállítások → Csatlakoztatott szolgáltatások és MI); a besorolás nélkülieknél nem kérdez.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Az OpenSubtitles itt állítható be: Beállítások → Lejátszó → Hang és felirat.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "A TMDB listáihoz ingyenes TMDB-kulcs kell (Beállítások → Csatlakoztatott szolgáltatások és MI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Ha itt keresnél, adj meg egy ingyenes TMDB-kulcsot, vagy csatlakoztasd a Simklt itt: Beállítások → Csatlakoztatott szolgáltatások és MI."
 }

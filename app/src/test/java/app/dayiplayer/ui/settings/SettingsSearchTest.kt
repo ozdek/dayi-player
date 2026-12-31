@@ -92,4 +92,13 @@ class SettingsSearchTest {
         assertTrue(order.indexOf(Section.AUDIO) < order.indexOf(Section.PLAYER))
         assertEquals(Section.entries.toList(), Section.ordered(emptyList()))
     }
+
+    /** A page that now shares one with another is still found by its old name. */
+    @Test
+    fun theOldPageNamesStillFindTheirRows() {
+        listOf("Groups", "Channel list", "Channels and favorites", "Logos and names", "Audio", "Subtitles", "Rewind and catch-up", "Recording and downloads",
+            "Theme and colours", "Background and transparency", "Menus", "Search and history", "Connected services", "AI assistant").forEach {
+            assertTrue(it, searchSettings(it, true).isNotEmpty())
+        }
+    }
 }

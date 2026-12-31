@@ -2103,5 +2103,21 @@
 "Red ring": "Kırmızı halka",
 "Plain gold": "Sade altın",
 "Blue square": "Mavi kare",
-"Purple hexagon": "Mor altıgen"
+"Purple hexagon": "Mor altıgen",
+"Channels, logos and numbers": "Kanallar, logolar ve numaralar",
+"Groups and channel list": "Gruplar ve kanal listesi",
+"Audio and subtitles": "Ses ve altyazı",
+"Catch-up and recordings": "Arşiv ve kayıtlar",
+"Theme and background": "Tema ve arka plan",
+"Menus and search": "Menüler ve arama",
+"Connected services and AI": "Bağlı hizmetler ve yapay zekâ",
+"%d pages": "%d sayfa",
+"Choose an AI service first, in Settings → Connected services and AI.": "Önce Ayarlar → Bağlı hizmetler ve yapay zekâ bölümünden bir yapay zekâ hizmeti seçin.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "Yapay zekâ hizmeti anahtarı kabul etmedi. Ayarlar → Bağlı hizmetler ve yapay zekâ bölümünden kontrol et.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter bu model için hesabınızda kredi istiyor. Sonu :free ile biten modeller kredisiz çalışır: Ayarlar → Bağlı hizmetler ve yapay zekâ → Model bölümünden birini seçin.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Bu model kullanılamıyor. Ayarlar → Bağlı hizmetler ve yapay zekâ bölümünden başka birini seç.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Bu yaş ve üzeri için derecelendirilen film ve diziler önce PIN ister. Dereceler TMDB'den gelir (Ayarlar → Bağlı hizmetler ve yapay zekâ); derecesi olmayanlar için sorulmaz.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitles'ı Ayarlar → Oynatıcı → Ses ve altyazı bölümünden kurun.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB listeleri ücretsiz bir TMDB anahtarı ister (Ayarlar → Bağlı hizmetler ve yapay zekâ).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Burada aramak için Ayarlar → Bağlı hizmetler ve yapay zekâ bölümünde ücretsiz bir TMDB anahtarı ekle ya da Simkl'i bağla."
 }

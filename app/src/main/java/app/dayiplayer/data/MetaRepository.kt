@@ -292,7 +292,7 @@ class MetaRepository(
         }
         when {
             code == 406 -> throw SubtitleRefused("Today's free downloads are used up")
-            (code == 401 || code == 403) && session == null -> throw SubtitleRefused("Set up OpenSubtitles in Settings → Viewing → Subtitles.")
+            (code == 401 || code == 403) && session == null -> throw SubtitleRefused("Set up OpenSubtitles in Settings → Player → Audio and subtitles.")
             code !in 200..299 -> throw SubtitleRefused("HTTP $code")
         }
         val link = OpenSubtitlesJson.downloadLink(buffer(answer)) ?: throw SubtitleRefused("Today's free downloads are used up")

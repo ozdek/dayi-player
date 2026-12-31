@@ -2015,5 +2015,21 @@
 "Red ring": "Punainen rengas",
 "Plain gold": "Pelkkä kulta",
 "Blue square": "Sininen neliö",
-"Purple hexagon": "Violetti kuusikulmio"
+"Purple hexagon": "Violetti kuusikulmio",
+"Channels, logos and numbers": "Kanavat, logot ja numerot",
+"Groups and channel list": "Ryhmät ja kanavaluettelo",
+"Audio and subtitles": "Ääni ja tekstitykset",
+"Catch-up and recordings": "Arkisto ja tallenteet",
+"Theme and background": "Teema ja tausta",
+"Menus and search": "Valikot ja haku",
+"Connected services and AI": "Yhdistetyt palvelut ja tekoäly",
+"%d pages": "Sivuja: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Valitse ensin tekoälypalvelu kohdassa Asetukset → Yhdistetyt palvelut ja tekoäly.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "Tekoälypalvelu ei hyväksynyt avainta. Tarkista se kohdassa Asetukset → Yhdistetyt palvelut ja tekoäly.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter vaatii tälle mallille krediittejä tililläsi. :free-päätteiset mallit toimivat ilman krediittejä: valitse sellainen kohdassa Asetukset → Yhdistetyt palvelut ja tekoäly → Malli.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Malli ei ole käytettävissä. Valitse toinen kohdassa Asetukset → Yhdistetyt palvelut ja tekoäly.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Tämän ikärajan tai korkeamman elokuvat ja sarjat kysyvät ensin PIN-koodin. Ikärajat tulevat TMDB:stä (Asetukset → Yhdistetyt palvelut ja tekoäly); ikärajattomista ei kysytä.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB:n listat vaativat ilmaisen TMDB-avaimen (Asetukset → Yhdistetyt palvelut ja tekoäly).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Jos haluat hakea täällä, lisää ilmainen TMDB-avain tai yhdistä Simkl kohdassa Asetukset → Yhdistetyt palvelut ja tekoäly.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Ota OpenSubtitles käyttöön: Asetukset → Soitin → Ääni ja tekstitykset."
 }

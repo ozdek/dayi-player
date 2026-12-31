@@ -637,7 +637,7 @@ fun VodPlayerScreen(item: VodPlay) {
             }
             "online_setup" -> ChoiceDialog(
                 t("Subtitles from the internet"), emptyList(),
-                empty = t("Set up OpenSubtitles in Settings → Viewing → Subtitles."),
+                empty = t("Set up OpenSubtitles in Settings → Player → Audio and subtitles."),
                 tag = "vod_online_setup", onDismiss = { picker = null },
             )
             "subtitle_sync" -> {

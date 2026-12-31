@@ -2015,5 +2015,21 @@
 "Red ring": "લાલ રિંગ",
 "Plain gold": "સાદો સોનેરી",
 "Blue square": "વાદળી ચોરસ",
-"Purple hexagon": "જાંબલી ષટ્કોણ"
+"Purple hexagon": "જાંબલી ષટ્કોણ",
+"Channels, logos and numbers": "ચેનલો, લોગો અને નંબર",
+"Groups and channel list": "ગ્રૂપ અને ચેનલ સૂચિ",
+"Audio and subtitles": "ઑડિયો અને સબટાઇટલ",
+"Catch-up and recordings": "કૅચ-અપ અને રેકોર્ડિંગ",
+"Theme and background": "થીમ અને બૅકગ્રાઉન્ડ",
+"Menus and search": "મેનૂ અને શોધ",
+"Connected services and AI": "જોડાયેલી સેવાઓ અને AI",
+"%d pages": "%d પેજ",
+"Choose an AI service first, in Settings → Connected services and AI.": "પહેલા સેટિંગ્સ → જોડાયેલી સેવાઓ અને AI માં AI સેવા પસંદ કરો.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI સેવાએ કી સ્વીકારી નથી. તેને સેટિંગ → જોડાયેલી સેવાઓ અને AIમાં તપાસો.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "આ મૉડેલ માટે OpenRouter ને તમારા એકાઉન્ટમાં ક્રેડિટ જોઈએ. :free થી પૂરા થતા મૉડેલ ક્રેડિટ વગર ચાલે છે: સેટિંગ → જોડાયેલી સેવાઓ અને AI → મોડેલ માં એક પસંદ કરો.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "આ મોડેલ ઉપલબ્ધ નથી. સેટિંગ → જોડાયેલી સેવાઓ અને AIમાં બીજું પસંદ કરો.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "આ ઉંમર કે તેથી વધુ રેટિંગવાળી ફિલ્મો અને સિરીઝ પહેલાં PIN પૂછે છે. રેટિંગ TMDB પરથી આવે છે (સેટિંગ → જોડાયેલી સેવાઓ અને AI); રેટિંગ વગરના માટે પૂછાતું નથી.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitles ને સેટિંગ્સ → પ્લેયર → ઑડિયો અને સબટાઇટલમાં સેટ કરો.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB ની યાદીઓ માટે મફત TMDB કી જોઈએ (સેટિંગ્સ → જોડાયેલી સેવાઓ અને AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "અહીં શોધવા માટે સેટિંગ → જોડાયેલી સેવાઓ અને AI માં મફત TMDB કી ઉમેરો અથવા Simkl કનેક્ટ કરો."
 }

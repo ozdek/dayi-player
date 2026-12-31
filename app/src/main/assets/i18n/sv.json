@@ -2012,5 +2012,21 @@
 "Red ring": "Röd ring",
 "Plain gold": "Enkel guld",
 "Blue square": "Blå fyrkant",
-"Purple hexagon": "Lila sexhörning"
+"Purple hexagon": "Lila sexhörning",
+"Channels, logos and numbers": "Kanaler, logotyper och nummer",
+"Groups and channel list": "Grupper och kanallista",
+"Audio and subtitles": "Ljud och undertexter",
+"Catch-up and recordings": "Catch-up och inspelningar",
+"Theme and background": "Tema och bakgrund",
+"Menus and search": "Menyer och sökning",
+"Connected services and AI": "Anslutna tjänster och AI",
+"%d pages": "%d sidor",
+"Choose an AI service first, in Settings → Connected services and AI.": "Välj först en AI-tjänst i Inställningar → Anslutna tjänster och AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI-tjänsten godtog inte nyckeln. Kontrollera den under Inställningar → Anslutna tjänster och AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter kräver krediter på ditt konto för den här modellen. Modeller som slutar på :free fungerar utan krediter: välj en under Inställningar → Anslutna tjänster och AI → Modell.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Den modellen är inte tillgänglig. Välj en annan under Inställningar → Anslutna tjänster och AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmer och serier med denna åldersgräns eller högre kräver PIN först. Åldersgränserna kommer från TMDB (Inställningar → Anslutna tjänster och AI); titlar utan gräns frågas inte.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Ställ in OpenSubtitles under Inställningar → Spelare → Ljud och undertexter.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Listorna från TMDB kräver en gratis TMDB-nyckel (Inställningar → Anslutna tjänster och AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "För att söka här, lägg till en gratis TMDB-nyckel eller anslut Simkl i Inställningar → Anslutna tjänster och AI."
 }

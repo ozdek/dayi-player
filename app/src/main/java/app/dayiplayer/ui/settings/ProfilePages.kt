@@ -184,7 +184,7 @@ internal fun ParentalSection() {
             }
             ValueRow(
                 t("Ask for the PIN for titles rated"), if (settings.pin.ageLimit == 0) t("Off") else "${settings.pin.ageLimit}+", "setting_pin_age",
-                caption = t("Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → API keys); titles without one aren't asked about."),
+                caption = t("Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about."),
             ) { scope.launch { graph.settings.update { it.copy(pin = it.pin.copy(ageLimit = listOf(0, 12, 16, 18).after(it.pin.ageLimit))) } } }
             ToggleRow(t("Pause the PIN after 5 wrong tries"), settings.pin.lockout, { scope.launch { graph.settings.update { it.copy(pin = it.pin.copy(lockout = !it.pin.lockout)) } } }, tag = "setting_pin_lockout")
             NavRow(t("Change PIN"), { note = null; step = PinStep.CHECK_THEN_NEW }, tag = "setting_pin_change")

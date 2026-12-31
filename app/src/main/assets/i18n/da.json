@@ -2010,5 +2010,21 @@
 "Red ring": "Rød ring",
 "Plain gold": "Enkel guld",
 "Blue square": "Blå firkant",
-"Purple hexagon": "Lilla sekskant"
+"Purple hexagon": "Lilla sekskant",
+"Channels, logos and numbers": "Kanaler, logoer og numre",
+"Groups and channel list": "Grupper og kanalliste",
+"Audio and subtitles": "Lyd og undertekster",
+"Catch-up and recordings": "Catch-up og optagelser",
+"Theme and background": "Tema og baggrund",
+"Menus and search": "Menuer og søgning",
+"Connected services and AI": "Tilknyttede tjenester og AI",
+"%d pages": "%d sider",
+"Choose an AI service first, in Settings → Connected services and AI.": "Vælg først en AI-tjeneste i Indstillinger → Tilknyttede tjenester og AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI-tjenesten godtog ikke nøglen. Tjek den under Indstillinger → Tilknyttede tjenester og AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter kræver kreditter på din konto til denne model. Modeller, der ender på :free, virker uden kreditter: vælg en under Indstillinger → Tilknyttede tjenester og AI → Model.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Den model er ikke tilgængelig. Vælg en anden under Indstillinger → Tilknyttede tjenester og AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Film og serier med denne aldersgrænse eller højere kræver først PIN. Aldersgrænserne kommer fra TMDB (Indstillinger → Tilknyttede tjenester og AI); titler uden grænse spørges der ikke om.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Sæt OpenSubtitles op under Indstillinger → Afspiller → Lyd og undertekster.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Listerne fra TMDB kræver en gratis TMDB-nøgle (Indstillinger → Tilknyttede tjenester og AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "For at søge her skal du tilføje en gratis TMDB-nøgle eller forbinde Simkl i Indstillinger → Tilknyttede tjenester og AI."
 }

@@ -2016,5 +2016,21 @@
 "Red ring": "Vòng đỏ",
 "Plain gold": "Vàng trơn",
 "Blue square": "Vuông xanh dương",
-"Purple hexagon": "Lục giác tím"
+"Purple hexagon": "Lục giác tím",
+"Channels, logos and numbers": "Kênh, logo và số kênh",
+"Groups and channel list": "Nhóm và danh sách kênh",
+"Audio and subtitles": "Âm thanh và phụ đề",
+"Catch-up and recordings": "Xem lại và bản ghi",
+"Theme and background": "Giao diện và hình nền",
+"Menus and search": "Menu và tìm kiếm",
+"Connected services and AI": "Dịch vụ đã kết nối và AI",
+"%d pages": "%d trang",
+"Choose an AI service first, in Settings → Connected services and AI.": "Trước tiên hãy chọn dịch vụ AI trong Cài đặt → Dịch vụ đã kết nối và AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "Dịch vụ AI không chấp nhận khóa. Hãy kiểm tra trong Cài đặt → Dịch vụ đã kết nối và AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter cần tín dụng trong tài khoản của bạn cho mô hình này. Các mô hình kết thúc bằng :free chạy không cần tín dụng: chọn một mô hình trong Cài đặt → Dịch vụ đã kết nối và AI → Mô hình.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Mô hình này không khả dụng. Hãy chọn mô hình khác trong Cài đặt → Dịch vụ đã kết nối và AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Phim và series được xếp hạng từ độ tuổi này trở lên sẽ hỏi PIN trước. Xếp hạng lấy từ TMDB (Cài đặt → Dịch vụ đã kết nối và AI); nội dung không có xếp hạng thì không hỏi.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Thiết lập OpenSubtitles trong Cài đặt → Trình phát → Âm thanh và phụ đề.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Danh sách từ TMDB cần khóa TMDB miễn phí (Cài đặt → Dịch vụ đã kết nối và AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Để tìm ở đây, hãy thêm khóa TMDB miễn phí hoặc kết nối Simkl trong Cài đặt → Dịch vụ đã kết nối và AI."
 }

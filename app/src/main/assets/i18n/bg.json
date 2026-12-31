@@ -2016,5 +2016,21 @@
 "Red ring": "Червен кръг",
 "Plain gold": "Обикновено златно",
 "Blue square": "Син квадрат",
-"Purple hexagon": "Лилав шестоъгълник"
+"Purple hexagon": "Лилав шестоъгълник",
+"Channels, logos and numbers": "Канали, лога и номера",
+"Groups and channel list": "Групи и списък с канали",
+"Audio and subtitles": "Звук и субтитри",
+"Catch-up and recordings": "Архив и записи",
+"Theme and background": "Тема и фон",
+"Menus and search": "Менюта и търсене",
+"Connected services and AI": "Свързани услуги и ИИ",
+"%d pages": "Страници: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Първо изберете ИИ услуга в Настройки → Свързани услуги и ИИ.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "ИИ услугата не прие ключа. Проверете го в Настройки → Свързани услуги и ИИ.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter изисква кредити в профила ви за този модел. Моделите, завършващи на :free, работят без кредити: изберете такъв в Настройки → Свързани услуги и ИИ → Модел.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Този модел не е достъпен. Изберете друг в Настройки → Свързани услуги и ИИ.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Филми и сериали с тази възрастова оценка или по-висока първо искат PIN. Оценките идват от TMDB (Настройки → Свързани услуги и ИИ); за заглавия без оценка не се пита.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Настройте OpenSubtitles в Настройки → Плейър → Звук и субтитри.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Списъците от TMDB изискват безплатен TMDB ключ (Настройки → Свързани услуги и ИИ).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "За да търсите тук, добавете безплатен TMDB ключ или свържете Simkl в Настройки → Свързани услуги и ИИ."
 }

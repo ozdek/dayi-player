@@ -2016,5 +2016,21 @@
 "Red ring": "Κόκκινος δακτύλιος",
 "Plain gold": "Απλό χρυσό",
 "Blue square": "Μπλε τετράγωνο",
-"Purple hexagon": "Μοβ εξάγωνο"
+"Purple hexagon": "Μοβ εξάγωνο",
+"Channels, logos and numbers": "Κανάλια, λογότυπα και αριθμοί",
+"Groups and channel list": "Ομάδες και λίστα καναλιών",
+"Audio and subtitles": "Ήχος και υπότιτλοι",
+"Catch-up and recordings": "Catch-up και εγγραφές",
+"Theme and background": "Θέμα και φόντο",
+"Menus and search": "Μενού και αναζήτηση",
+"Connected services and AI": "Συνδεδεμένες υπηρεσίες και ΤΝ",
+"%d pages": "Σελίδες: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Επιλέξτε πρώτα μια υπηρεσία ΤΝ στις Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "Η υπηρεσία ΤΝ δεν δέχτηκε το κλειδί. Ελέγξτε το στο Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "Το OpenRouter χρειάζεται μονάδες στον λογαριασμό σας για αυτό το μοντέλο. Τα μοντέλα που τελειώνουν σε :free λειτουργούν χωρίς μονάδες: επιλέξτε ένα στο Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ → Μοντέλο.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Αυτό το μοντέλο δεν είναι διαθέσιμο. Επιλέξτε άλλο στο Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Ταινίες και σειρές με αυτή την ηλικιακή σήμανση ή μεγαλύτερη ζητούν πρώτα PIN. Οι σημάνσεις προέρχονται από το TMDB (Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ). Τίτλοι χωρίς σήμανση δεν ζητούν.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Ρυθμίστε το OpenSubtitles στις Ρυθμίσεις → Πρόγραμμα αναπαραγωγής → Ήχος και υπότιτλοι.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Οι λίστες του TMDB χρειάζονται δωρεάν κλειδί TMDB (Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Για αναζήτηση εδώ, προσθέστε ένα δωρεάν κλειδί TMDB ή συνδέστε το Simkl στο Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ."
 }

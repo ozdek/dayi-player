@@ -2015,5 +2015,21 @@
 "Red ring": "ਲਾਲ ਛੱਲਾ",
 "Plain gold": "ਸਾਦਾ ਸੁਨਹਿਰੀ",
 "Blue square": "ਨੀਲਾ ਵਰਗ",
-"Purple hexagon": "ਜਾਮਨੀ ਛੇਭੁਜ"
+"Purple hexagon": "ਜਾਮਨੀ ਛੇਭੁਜ",
+"Channels, logos and numbers": "ਚੈਨਲ, ਲੋਗੋ ਅਤੇ ਨੰਬਰ",
+"Groups and channel list": "ਗਰੁੱਪ ਅਤੇ ਚੈਨਲ ਸੂਚੀ",
+"Audio and subtitles": "ਆਡੀਓ ਅਤੇ ਸਬਟਾਈਟਲ",
+"Catch-up and recordings": "ਕੈਚ-ਅੱਪ ਅਤੇ ਰਿਕਾਰਡਿੰਗਾਂ",
+"Theme and background": "ਥੀਮ ਅਤੇ ਬੈਕਗ੍ਰਾਊਂਡ",
+"Menus and search": "ਮੇਨੂ ਅਤੇ ਖੋਜ",
+"Connected services and AI": "ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI",
+"%d pages": "%d ਪੰਨੇ",
+"Choose an AI service first, in Settings → Connected services and AI.": "ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ → ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI ਵਿੱਚ ਇੱਕ AI ਸੇਵਾ ਚੁਣੋ।",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI ਸੇਵਾ ਨੇ ਕੁੰਜੀ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤੀ। ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ → ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI ਵਿੱਚ ਜਾਂਚੋ।",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "ਇਸ ਮਾਡਲ ਲਈ OpenRouter ਨੂੰ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਕ੍ਰੈਡਿਟ ਚਾਹੀਦੇ ਹਨ। :free ਨਾਲ ਖਤਮ ਹੋਣ ਵਾਲੇ ਮਾਡਲ ਕ੍ਰੈਡਿਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦੇ ਹਨ: ਸੈਟਿੰਗਾਂ → ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI → ਮਾਡਲ ਵਿੱਚ ਇੱਕ ਚੁਣੋ।",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "ਇਹ ਮਾਡਲ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਸੈਟਿੰਗਾਂ → ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI ਵਿੱਚ ਕੋਈ ਹੋਰ ਚੁਣੋ।",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "ਇਸ ਉਮਰ ਜਾਂ ਵੱਧ ਰੇਟਿੰਗ ਵਾਲੀਆਂ ਫ਼ਿਲਮਾਂ ਅਤੇ ਸੀਰੀਜ਼ ਪਹਿਲਾਂ PIN ਪੁੱਛਦੀਆਂ ਹਨ। ਰੇਟਿੰਗ TMDB ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ (ਸੈਟਿੰਗਾਂ → ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI); ਬਿਨਾਂ ਰੇਟਿੰਗ ਵਾਲਿਆਂ ਲਈ ਨਹੀਂ ਪੁੱਛਿਆ ਜਾਂਦਾ।",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitles ਨੂੰ ਸੈਟਿੰਗਾਂ → ਪਲੇਅਰ → ਆਡੀਓ ਅਤੇ ਸਬਟਾਈਟਲ ਵਿੱਚ ਸੈੱਟ ਕਰੋ।",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB ਦੀਆਂ ਸੂਚੀਆਂ ਲਈ ਮੁਫ਼ਤ TMDB ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ (ਸੈਟਿੰਗਾਂ → ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI)।",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "ਇੱਥੇ ਖੋਜਣ ਲਈ ਸੈਟਿੰਗਾਂ → ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI ਵਿੱਚ ਮੁਫ਼ਤ TMDB ਕੁੰਜੀ ਜੋੜੋ ਜਾਂ Simkl ਕਨੈਕਟ ਕਰੋ।"
 }
