@@ -16,7 +16,7 @@ class GuideLinksTest {
 
     @Test
     fun aBareHostGetsHttp() {
-        assertEquals("http://epgshare01.online/epgshare01/epg_ripper_ALL.xml.gz", GuideLinks.resolve("epgshare01.online/epgshare01/epg_ripper_ALL.xml.gz", playlist))
+        assertEquals("http://guides.example.org/all/epg_all.xml.gz", GuideLinks.resolve("guides.example.org/all/epg_all.xml.gz", playlist))
         assertEquals("http://epg.example.com:8000/guide.xml", GuideLinks.resolve("epg.example.com:8000/guide.xml", null))
     }
 

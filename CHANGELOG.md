@@ -5,9 +5,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-### Fixed
-- With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
-
 ## 0.9.87.1 — 2026-12-31
 
 Everything since 0.9.87.
@@ -25,6 +22,7 @@ Everything since 0.9.87.
 - **A calmer Settings screen.** Related pages are now one page each (21 instead of 28): Groups and channel list, Channels, logos and numbers, Audio and subtitles, Catch-up and recordings, Theme and background, Menus and search, Connected services and AI. Every setting is still there, and the search still finds the old page names. On TV and tablets the five subjects are down the left, with the everyday pages as cards and the rest one line each. On phones each subject is one list.
 
 ### Fixed
+- With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
 - **Movies and Series:** on slow devices, the “Continue watching” and “Recently added” rows could end up out of sight above the categories. The page now stays at the top and shows them.
 - **A damaged database no longer takes every playlist with it.** Playlists, favourites, groups and watch progress are saved first and come back at the next start.
 - **Recordings** on channels whose server sends each viewer to its own address no longer stop within seconds; a dropped first connection is tried again; a Stalker channel no longer records nothing.

@@ -16,7 +16,7 @@ internal object GuideLinks {
     private fun one(link: String, playlistUrl: String?): String {
         if ("://" in link || link.startsWith(EpgSyncer.PORTAL_GUIDE) || link.startsWith("content:") || link.startsWith("file:")) return link
         val base = playlistUrl?.toHttpUrlOrNull()
-        // "epgshare01.online/guide.xml.gz": a host first, not a path of the playlist's server ("epg.xml.gz" is a file).
+        // "guides.example.org/guide.xml.gz": a host first, not a path of the playlist's server ("epg.xml.gz" is a file).
         if (hostFirst(link)) return "http://$link"
         return base?.resolve(link)?.toString() ?: link
     }
