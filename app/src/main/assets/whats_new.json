@@ -1,4 +1,7 @@
 {
+  "0.9.87.3": [
+    {"title": "Films and series", "text": "The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back."}
+  ],
   "0.9.87.2": [
     {"title": "Films and series", "text": "Playlists are now picked under Groups, the same way as on Live TV."},
     {"title": "Playback", "text": "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen."},

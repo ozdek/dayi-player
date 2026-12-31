@@ -5,6 +5,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.87.3 — 2026-12-31
+
+Everything since 0.9.87.2.
+
+### Changed
 - Films and Series on TVs and tablets no longer have the "All" button at the top. To leave My list, press it again or press Back.
 
 ## 0.9.87.2 — 2026-12-31
