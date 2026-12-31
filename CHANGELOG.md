@@ -7,19 +7,35 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Added
 - **Eight more logos to choose from** (Settings → Appearance → Theme and colours → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
-- Settings → Menus and groups → **Weather and date** puts the weather and date at the top or the bottom of the page, and **Weather and date side** on the left or the right. On TVs and tablets the clock moves with them; on phones this is the home page.
-- Settings → Menus and groups → **Button order** now orders every button of each bar on its own: the top menu, the round buttons at the top and the bottom bar. On TVs and tablets the Settings, Search and account buttons can be reordered too.
+
+## 0.9.87 — 2026-12-31
+
+Everything since 0.9.86.7.
+
+### Added
 - **You can arrange the home page** (Settings → Appearance → Home page sections): turn each section on or off and move it up or down. On TV, phones and tablets.
 - Home page rows from TMDB, off until you turn them on: trending today, films in cinemas, popular and top rated films and series, and series on air. You can also add your own public TMDB list by its link (on TV, from your phone with a QR code). The rows show the titles your playlists have, and need a free TMDB key.
+- **You choose what is in the top and the bottom bar.** On TV, phones and tablets, buttons can move between the top bar and a bar at the bottom, and the top ones can sit on the left, in the middle or on the right (on phones this is the home page). Nothing changes until you move something.
+- Settings → Menus and groups → **Button order** orders every button of each bar: the top menu, the round buttons at the top and the bottom bar.
+- Settings → Menus and groups → **Weather and date** puts the weather and date at the top or the bottom of the page, and **Weather and date side** on the left or the right.
+- **Phones and tablets get the programme list beside the channel list.** Tap the › (or the logo) beside a channel to see its programmes without switching to it, and tap an aired one to play it from the archive (channels with catch-up). Tap a later one for a reminder, hold one for its description.
 - **Films and series: holding Left or Right now runs through the film.** The longer you hold, the faster it goes, and it jumps there when you let go, instead of getting stuck on the way.
+- New switch under Settings → Menus and groups: "Show the TV guide" hides the TV guide from the top and bottom bars, and you can still open it from live TV. The old switch that turns the guide screen off altogether is now called "Use the TV guide screen".
 
 ### Changed
 - TV and tablets: the top menu bar (and the bottom one, if you use it) is shorter.
-- The account button has a new icon, a list with a play mark, on TV, phones and tablets.
+- On phones, the bottom bar now floats over the page like a pane of glass, as the top bar does on the TV.
+- The menu bars now show the selected icon by its colour alone, with no box or frame.
+- Leaving Dayı Player now asks in a new window in the middle of the screen, with Yes and No side by side.
+- With two or more playlists, film and series groups now carry the short playlist mark, as channels do.
+- The account button has a new icon, a list with a play mark.
 
 ### Fixed
 - Search no longer freezes while showing many matching channels. It now draws only the channels on screen, which matters most with several playlists on a slow TV box.
 - On phones and tablets, Back on Series, Films, Radio and the other menu pages now goes to the home page, and one more Back asks whether to leave. Before, it went to Live TV and the next Back could close Dayı Player without asking.
+- On the Movies and Series pages, "Watch now" and "More info" now open the title the banner is showing, not the one it showed first. The home page's "Watch now" too.
+- The banner's picture is no longer drawn twice while it loads.
+- Wide banner pictures are no longer cut off at the top.
 
 ## 0.9.86.9 — 2026-12-30
 
