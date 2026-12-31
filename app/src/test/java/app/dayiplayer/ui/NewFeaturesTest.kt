@@ -21,6 +21,7 @@ import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
+import app.dayiplayer.data.FontSize
 import app.dayiplayer.data.db.SeriesEntity
 import app.dayiplayer.data.update.WhatsNew
 import app.dayiplayer.ui.components.UpdatePrompt
@@ -162,4 +163,33 @@ class NewFeaturesTest {
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
     fun theWindowShowsAndTurnsOffOnATv() = theWindowShowsAndTurnsOff(FormFactor.TV, "tv")
+
+    /** A long list at the largest text size: the buttons keep their full height, the list scrolls instead (they were cut off on TVs). */
+    private fun theButtonsAreNotSquashed(device: FormFactor, name: String) {
+        show(device)
+        runBlocking(Dispatchers.IO) { graph.settings.update { it.copy(fontSize = FontSize.LARGEST) } }
+        rule.waitForIdle()
+        fun heights() = listOf("whats_new_ok", "whats_new_off").map { rule.onNodeWithTag(it).fetchSemanticsNode().size.height }
+        rule.runOnIdle { UpdatePrompt.whatsNew = listOf(WhatsNew.Item("Fixes", "")) }
+        rule.waitTurning(10_000) { exists("whats_new_ok") }
+        val free = heights()
+        rule.runOnIdle { UpdatePrompt.whatsNew = emptyList() }
+        rule.waitTurning(10_000) { !exists("whats_new") }
+        val json = File("src/main/assets/${WhatsNew.ASSET}").readText()
+        rule.runOnIdle { UpdatePrompt.whatsNew = WhatsNew.items(json, "0.9.87.1") }
+        rule.waitTurning(10_000) { exists("whats_new_ok") }
+        shot("whatsnew-long-$name")
+        assertEquals(free, heights())
+    }
+
+    @Test
+    fun theWindowsButtonsStayWholeOnAPhone() = theButtonsAreNotSquashed(FormFactor.PHONE, "phone")
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-xhdpi")
+    fun theWindowsButtonsStayWholeOnATv() = theButtonsAreNotSquashed(FormFactor.TV, "tv")
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun theWindowsButtonsStayWholeOnATablet() = theButtonsAreNotSquashed(FormFactor.TABLET, "tablet")
 }

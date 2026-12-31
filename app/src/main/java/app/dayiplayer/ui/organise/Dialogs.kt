@@ -33,6 +33,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.data.GuideChoice
@@ -56,6 +57,8 @@ fun DialogFrame(
     title: String, tag: String, width: Int = 620, onDismiss: (() -> Unit)? = null,
     /** The list behind can't take the focus, as with the PIN dialog; nor can another dialog on top of this one. */
     holdFocus: Boolean = false,
+    /** Kept free above and below a centred window that may be as tall as the screen. */
+    margin: Dp = 0.dp,
     content: @Composable () -> Unit,
 ) {
     if (app.dayiplayer.ui.components.usesBottomSheets()) {
@@ -69,7 +72,7 @@ fun DialogFrame(
     }
     val hold = if (holdFocus) Modifier.focusProperties { onExit = { cancelFocusChange() } }.focusGroup() else Modifier
     Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag(tag).then(hold).scrimDismiss(onDismiss), contentAlignment = Alignment.Center) {
-        Column(Modifier.width(width.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(vertical = margin).width(width.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(title, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             content()
         }
