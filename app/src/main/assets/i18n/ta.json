@@ -2032,5 +2032,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "இந்த வயது அல்லது அதற்கு மேல் மதிப்பிடப்பட்ட படங்களும் தொடர்களும் முதலில் PIN கேட்கும். மதிப்பீடுகள் TMDB இலிருந்து வருகின்றன (அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI); மதிப்பீடு இல்லாதவற்றுக்குக் கேட்காது.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "அமைப்புகள் → பிளேயர் → ஆடியோ மற்றும் வசனங்கள் என்பதில் OpenSubtitles ஐ அமைக்கவும்.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB பட்டியல்களுக்கு இலவச TMDB விசை தேவை (அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "இங்கே தேட, அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI இல் இலவச TMDB விசையைச் சேர்க்கவும் அல்லது Simkl ஐ இணைக்கவும்."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "இங்கே தேட, அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI இல் இலவச TMDB விசையைச் சேர்க்கவும் அல்லது Simkl ஐ இணைக்கவும்.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "யூரோலீக்கைப் பின்தொடருங்கள்: போட்டிகள், ஸ்கோர்கள், புள்ளிப் பட்டியல், உங்கள் அணியின் சீசன்.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "தொடர்புடைய பக்கங்கள் இப்போது ஒரே பக்கம், எனவே தேடுவது குறைவு. தேடல் இன்னும் அனைத்தையும் கண்டுபிடிக்கும்.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "நேராகப் பிடித்த தொலைபேசி, டேப்லெட்டில் வீடியோவின் கீழ் இப்போது குழுக்கள், தேடு மட்டுமே.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "ஒரு அட்டையை அழுத்திப் பிடித்தால் இப்போது எங்கும் அதே மெனு திறக்கும்: விவரங்கள், தொடக்கத்திலிருந்து, பார்த்தது அல்லது அகற்று.",
+  "Eight more logos to choose from, under Theme and background.": "தீம் மற்றும் பின்னணி பகுதியில் தேர்வு செய்ய மேலும் எட்டு லோகோக்கள்.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "மெதுவான சாதனங்களில் தொடர்ந்து பார்க்க, சமீபத்தில் சேர்க்கப்பட்டவை இனி திரைக்கு வெளியே போகாது."
 }

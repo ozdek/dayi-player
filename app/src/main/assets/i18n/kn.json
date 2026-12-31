@@ -2032,5 +2032,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "ಈ ವಯಸ್ಸು ಅಥವಾ ಹೆಚ್ಚಿನ ರೇಟಿಂಗ್ ಇರುವ ಚಲನಚಿತ್ರ ಮತ್ತು ಸರಣಿಗಳು ಮೊದಲು PIN ಕೇಳುತ್ತವೆ. ರೇಟಿಂಗ್‌ಗಳು TMDB ಯಿಂದ ಬರುತ್ತವೆ (ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI); ರೇಟಿಂಗ್ ಇಲ್ಲದವುಗಳಿಗೆ ಕೇಳುವುದಿಲ್ಲ.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB ಪಟ್ಟಿಗಳಿಗೆ ಉಚಿತ TMDB ಕೀ ಬೇಕು (ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI).",
   "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "ಇಲ್ಲಿ ಹುಡುಕಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI ನಲ್ಲಿ ಉಚಿತ TMDB ಕೀ ಸೇರಿಸಿ ಅಥವಾ Simkl ಸಂಪರ್ಕಿಸಿ.",
-  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitles ಅನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಪ್ಲೇಯರ್ → ಆಡಿಯೊ ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗಳಲ್ಲಿ ಹೊಂದಿಸಿ."
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitles ಅನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಪ್ಲೇಯರ್ → ಆಡಿಯೊ ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗಳಲ್ಲಿ ಹೊಂದಿಸಿ.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "ಯೂರೋಲೀಗ್ ಅನುಸರಿಸಿ: ಪಂದ್ಯಗಳು, ಸ್ಕೋರ್‌ಗಳು, ಅಂಕಪಟ್ಟಿ ಮತ್ತು ನಿಮ್ಮ ತಂಡದ ಸೀಸನ್.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "ಸಂಬಂಧಿತ ಪುಟಗಳು ಈಗ ಒಂದೇ ಪುಟವಾಗಿವೆ, ಹಾಗಾಗಿ ಹುಡುಕಾಡುವುದು ಕಡಿಮೆ. ಹುಡುಕಾಟವು ಈಗಲೂ ಎಲ್ಲವನ್ನೂ ಕಂಡುಹಿಡಿಯುತ್ತದೆ.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "ನೇರವಾಗಿ ಹಿಡಿದ ಫೋನ್ ಮತ್ತು ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳಲ್ಲಿ ವೀಡಿಯೊ ಕೆಳಗೆ ಈಗ ಗುಂಪುಗಳು ಮತ್ತು ಹುಡುಕಿ ಮಾತ್ರ ಇವೆ.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "ಕಾರ್ಡ್ ಒತ್ತಿ ಹಿಡಿದರೆ ಈಗ ಎಲ್ಲೆಡೆ ಒಂದೇ ಮೆನು ತೆರೆಯುತ್ತದೆ: ವಿವರಗಳು, ಆರಂಭದಿಂದ ಪ್ಲೇ, ವೀಕ್ಷಿಸಲಾಗಿದೆ ಅಥವಾ ತೆಗೆದುಹಾಕಿ.",
+  "Eight more logos to choose from, under Theme and background.": "ಥೀಮ್ ಮತ್ತು ಹಿನ್ನೆಲೆ ಅಡಿಯಲ್ಲಿ ಆಯ್ಕೆಗೆ ಇನ್ನೂ ಎಂಟು ಲೋಗೋಗಳು.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ನಿಧಾನ ಸಾಧನಗಳಲ್ಲಿ ವೀಕ್ಷಣೆ ಮುಂದುವರಿಸಿ ಮತ್ತು ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿದವು ಇನ್ನು ಪರದೆಯಿಂದ ಹೊರಗೆ ಜಾರುವುದಿಲ್ಲ."
 }

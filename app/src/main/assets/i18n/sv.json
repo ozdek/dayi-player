@@ -2029,5 +2029,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmer och serier med denna åldersgräns eller högre kräver PIN först. Åldersgränserna kommer från TMDB (Inställningar → Anslutna tjänster och AI); titlar utan gräns frågas inte.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Ställ in OpenSubtitles under Inställningar → Spelare → Ljud och undertexter.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Listorna från TMDB kräver en gratis TMDB-nyckel (Inställningar → Anslutna tjänster och AI).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "För att söka här, lägg till en gratis TMDB-nyckel eller anslut Simkl i Inställningar → Anslutna tjänster och AI."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "För att söka här, lägg till en gratis TMDB-nyckel eller anslut Simkl i Inställningar → Anslutna tjänster och AI.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Följ EuroLeague: matcher, resultat, tabellen och ditt lags säsong.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Besläktade sidor är nu en enda, så det är mindre att gå igenom. Sökningen hittar fortfarande allt.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Stående telefoner och surfplattor visar nu bara Grupper och Sök under videon.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Ett långt tryck på ett kort öppnar nu samma meny överallt: detaljer, spela från början, sedd eller ta bort.",
+  "Eight more logos to choose from, under Theme and background.": "Åtta nya logotyper att välja bland under Tema och bakgrund.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Fortsätt titta och Nyligen tillagda hamnar inte längre utanför skärmen på långsamma enheter."
 }

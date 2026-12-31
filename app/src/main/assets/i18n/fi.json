@@ -2032,5 +2032,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Tämän ikärajan tai korkeamman elokuvat ja sarjat kysyvät ensin PIN-koodin. Ikärajat tulevat TMDB:stä (Asetukset → Yhdistetyt palvelut ja tekoäly); ikärajattomista ei kysytä.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB:n listat vaativat ilmaisen TMDB-avaimen (Asetukset → Yhdistetyt palvelut ja tekoäly).",
   "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Jos haluat hakea täällä, lisää ilmainen TMDB-avain tai yhdistä Simkl kohdassa Asetukset → Yhdistetyt palvelut ja tekoäly.",
-  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Ota OpenSubtitles käyttöön: Asetukset → Soitin → Ääni ja tekstitykset."
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Ota OpenSubtitles käyttöön: Asetukset → Soitin → Ääni ja tekstitykset.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Seuraa Euroliigaa: ottelut, tulokset, sarjataulukko ja joukkueesi kausi.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Toisiinsa liittyvät sivut ovat nyt yhtä sivua, joten selattavaa on vähemmän. Haku löytää yhä kaiken.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Pystyasennossa puhelimet ja tabletit näyttävät videon alla nyt vain Ryhmät ja Haku.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Kortin pitkä painallus avaa nyt saman valikon kaikkialla: tiedot, toista alusta, katsottu tai poista.",
+  "Eight more logos to choose from, under Theme and background.": "Kahdeksan uutta logoa valittavana kohdassa Teema ja tausta.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Jatka katsomista ja Äskettäin lisätyt eivät enää jää näkymättömiin hitailla laitteilla."
 }

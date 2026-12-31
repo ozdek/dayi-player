@@ -2032,5 +2032,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "ഈ പ്രായമോ അതിലധികമോ റേറ്റിങ്ങുള്ള സിനിമകളും സീരീസും ആദ്യം PIN ചോദിക്കും. റേറ്റിങ്ങുകൾ TMDB-യിൽ നിന്നാണ് (ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും); റേറ്റിങ്ങില്ലാത്തവയ്ക്ക് ചോദിക്കില്ല.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "ക്രമീകരണങ്ങൾ → പ്ലെയർ → ഓഡിയോയും സബ്‌ടൈറ്റിലുകളും എന്നതിൽ OpenSubtitles സജ്ജമാക്കുക.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB ലിസ്റ്റുകൾക്ക് സൗജന്യ TMDB കീ വേണം (ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "ഇവിടെ തിരയാൻ ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും എന്നതിൽ സൗജന്യ TMDB കീ ചേർക്കുക അല്ലെങ്കിൽ Simkl ബന്ധിപ്പിക്കുക."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "ഇവിടെ തിരയാൻ ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും എന്നതിൽ സൗജന്യ TMDB കീ ചേർക്കുക അല്ലെങ്കിൽ Simkl ബന്ധിപ്പിക്കുക.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "യൂറോലീഗ് പിന്തുടരൂ: മത്സരങ്ങൾ, സ്കോറുകൾ, പോയിന്റ് പട്ടിക, നിങ്ങളുടെ ടീമിന്റെ സീസൺ.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "ബന്ധപ്പെട്ട പേജുകൾ ഇനി ഒറ്റ പേജാണ്, അതിനാൽ തിരയാൻ കുറവ്. തിരയൽ ഇപ്പോഴും എല്ലാം കണ്ടെത്തും.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "നിവർത്തിപ്പിടിച്ച ഫോണിലും ടാബ്‌ലെറ്റിലും വീഡിയോയ്ക്ക് താഴെ ഇനി ഗ്രൂപ്പുകൾ, തിരയുക മാത്രം.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "ഒരു കാർഡ് അമർത്തിപ്പിടിച്ചാൽ ഇനി എല്ലായിടത്തും ഒരേ മെനു തുറക്കും: വിശദാംശങ്ങൾ, തുടക്കം മുതൽ, കണ്ടു അല്ലെങ്കിൽ നീക്കുക.",
+  "Eight more logos to choose from, under Theme and background.": "തീമും പശ്ചാത്തലവും എന്നതിൽ തിരഞ്ഞെടുക്കാൻ എട്ട് പുതിയ ലോഗോകൾ.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "വേഗം കുറഞ്ഞ ഉപകരണങ്ങളിൽ കാണുന്നത് തുടരുക, അടുത്തിടെ ചേർത്തവ ഇനി സ്ക്രീനിന് പുറത്താകില്ല."
 }

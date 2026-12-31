@@ -2027,5 +2027,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Film og serier med denne aldersgrænse eller højere kræver først PIN. Aldersgrænserne kommer fra TMDB (Indstillinger → Tilknyttede tjenester og AI); titler uden grænse spørges der ikke om.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Sæt OpenSubtitles op under Indstillinger → Afspiller → Lyd og undertekster.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Listerne fra TMDB kræver en gratis TMDB-nøgle (Indstillinger → Tilknyttede tjenester og AI).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "For at søge her skal du tilføje en gratis TMDB-nøgle eller forbinde Simkl i Indstillinger → Tilknyttede tjenester og AI."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "For at søge her skal du tilføje en gratis TMDB-nøgle eller forbinde Simkl i Indstillinger → Tilknyttede tjenester og AI.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Følg EuroLeague: kampe, resultater, stillingen og dit holds sæson.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Beslægtede sider er nu samlet til én, så der er mindre at gå igennem. Søgningen finder stadig alt.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Telefoner og tablets i højformat viser nu kun Grupper og Søg under videoen.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Et langt tryk på et kort åbner nu samme menu overalt: detaljer, afspil forfra, set eller fjern.",
+  "Eight more logos to choose from, under Theme and background.": "Otte nye logoer at vælge imellem under Tema og baggrund.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Se videre og Senest tilføjet glider ikke længere ud af syne på langsomme enheder."
 }

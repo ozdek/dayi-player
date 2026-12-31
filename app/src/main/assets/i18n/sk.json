@@ -2033,5 +2033,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmy a seriály s týmto vekovým obmedzením alebo vyšším si najprv vyžiadajú PIN. Hodnotenia pochádzajú z TMDB (Nastavenia → Pripojené služby a AI); pri tituloch bez hodnotenia sa nepýta.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Nastavte OpenSubtitles v Nastavenia → Prehrávač → Zvuk a titulky.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Zoznamy z TMDB potrebujú bezplatný kľúč TMDB (Nastavenia → Pripojené služby a AI).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Ak tu chcete hľadať, pridajte bezplatný kľúč TMDB alebo pripojte Simkl v Nastavenia → Pripojené služby a AI."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Ak tu chcete hľadať, pridajte bezplatný kľúč TMDB alebo pripojte Simkl v Nastavenia → Pripojené služby a AI.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Sledujte Euroligu: zápasy, výsledky, tabuľku a sezónu svojho tímu.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Súvisiace stránky sú teraz spojené do jednej, takže je toho menej na prechádzanie. Vyhľadávanie stále nájde všetko.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Telefóny a tablety na výšku teraz pod videom ukazujú len Skupiny a Hľadať.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Podržanie karty teraz všade otvorí rovnakú ponuku: podrobnosti, prehrať od začiatku, pozreté alebo odstrániť.",
+  "Eight more logos to choose from, under Theme and background.": "Osem nových lôg na výber v časti Motív a pozadie.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Pokračovať v sledovaní a Nedávno pridané už na pomalých zariadeniach neuchádzajú mimo obrazovky."
 }

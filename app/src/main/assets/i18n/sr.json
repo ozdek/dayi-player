@@ -2033,5 +2033,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Филмови и серије са овом узрасном ознаком или вишом прво траже PIN. Ознаке долазе са TMDB-а (Подешавања → Повезане услуге и AI); за наслове без ознаке не пита.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Подесите OpenSubtitles у Подешавања → Плејер → Звук и титлови.",
   "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "За претрагу овде додајте бесплатан TMDB кључ или повежите Simkl у Подешавања → Повезане услуге и AI.",
-  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Liste sa TMDB-a traže besplatan TMDB ključ (Podešavanja → Povezane usluge i AI)."
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Liste sa TMDB-a traže besplatan TMDB ključ (Podešavanja → Povezane usluge i AI).",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Пратите Евролигу: утакмице, резултате, табелу и сезону свог тима.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Сродне странице су сада по једна, па је мање за прегледање. Претрага и даље све налази.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Усправни телефони и таблети испод видеа сада приказују само Групе и Претрага.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Дуг притисак на картицу сада свуда отвара исти мени: детаљи, од почетка, одгледано или уклони.",
+  "Eight more logos to choose from, under Theme and background.": "Осам нових логотипа на избор под Тема и позадина.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Наставите гледање и Недавно додато више не беже ван екрана на спорим уређајима."
 }

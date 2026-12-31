@@ -2035,5 +2035,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Les films et séries classés pour cet âge ou plus demandent d’abord le PIN. Les classifications viennent de TMDB (Paramètres → Services connectés et IA) ; les titres sans classification ne sont pas concernés.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Configurez OpenSubtitles dans Paramètres → Lecteur → Audio et sous-titres.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Les listes TMDB nécessitent une clé TMDB gratuite (Réglages → Services connectés et IA).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Pour chercher ici, ajoutez une clé TMDB gratuite ou connectez Simkl dans Paramètres → Services connectés et IA."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Pour chercher ici, ajoutez une clé TMDB gratuite ou connectez Simkl dans Paramètres → Services connectés et IA.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Suivez l'EuroLigue : matchs, scores, classement et la saison de votre équipe.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Les pages liées n'en font plus qu'une, il y a donc moins à parcourir. La recherche trouve toujours tout.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Les téléphones et tablettes en mode portrait n'affichent plus que Groupes et Rechercher sous la vidéo.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Un appui long sur une carte ouvre maintenant le même menu partout : détails, lire depuis le début, vu ou retirer.",
+  "Eight more logos to choose from, under Theme and background.": "Huit nouveaux logos au choix dans Thème et arrière-plan.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Reprendre la lecture et Ajoutés récemment ne sortent plus de l'écran sur les appareils lents."
 }

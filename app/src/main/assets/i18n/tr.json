@@ -2120,5 +2120,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Bu yaş ve üzeri için derecelendirilen film ve diziler önce PIN ister. Dereceler TMDB'den gelir (Ayarlar → Bağlı hizmetler ve yapay zekâ); derecesi olmayanlar için sorulmaz.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitles'ı Ayarlar → Oynatıcı → Ses ve altyazı bölümünden kurun.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB listeleri ücretsiz bir TMDB anahtarı ister (Ayarlar → Bağlı hizmetler ve yapay zekâ).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Burada aramak için Ayarlar → Bağlı hizmetler ve yapay zekâ bölümünde ücretsiz bir TMDB anahtarı ekle ya da Simkl'i bağla."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Burada aramak için Ayarlar → Bağlı hizmetler ve yapay zekâ bölümünde ücretsiz bir TMDB anahtarı ekle ya da Simkl'i bağla.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "EuroLeague'i izleyin: maçlar, skorlar, puan durumu ve takımınızın sezonu.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Birbiriyle ilgili sayfalar artık tek sayfa, gezilecek yer azaldı. Arama yine her şeyi bulur.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Dik tutulan telefon ve tabletlerde videonun altında artık yalnızca Gruplar ve Ara var.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Bir karta basılı tutmak her yerde aynı menüyü açıyor: ayrıntılar, baştan oynat, izlendi veya kaldır.",
+  "Eight more logos to choose from, under Theme and background.": "Tema ve arka plan altında seçebileceğiniz sekiz yeni logo.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "İzlemeye devam et ve Son eklenenler satırları yavaş cihazlarda artık ekran dışında kalmıyor."
 }

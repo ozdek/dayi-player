@@ -2033,5 +2033,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Az ilyen vagy magasabb korhatárú filmek és sorozatok előbb PIN-kódot kérnek. A korhatárok a TMDB-től származnak (Beállítások → Csatlakoztatott szolgáltatások és MI); a besorolás nélkülieknél nem kérdez.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Az OpenSubtitles itt állítható be: Beállítások → Lejátszó → Hang és felirat.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "A TMDB listáihoz ingyenes TMDB-kulcs kell (Beállítások → Csatlakoztatott szolgáltatások és MI).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Ha itt keresnél, adj meg egy ingyenes TMDB-kulcsot, vagy csatlakoztasd a Simklt itt: Beállítások → Csatlakoztatott szolgáltatások és MI."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Ha itt keresnél, adj meg egy ingyenes TMDB-kulcsot, vagy csatlakoztasd a Simklt itt: Beállítások → Csatlakoztatott szolgáltatások és MI.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Kövesd az EuroLeague-et: meccsek, eredmények, tabella és a csapatod szezonja.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Az összetartozó oldalak mostantól egy oldalon vannak, így kevesebbet kell lapozni. A keresés továbbra is mindent megtalál.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Álló telefonon és táblagépen a videó alatt már csak Csoportok és Keresés látható.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Egy kártya hosszú nyomása mostantól mindenhol ugyanazt a menüt nyitja: részletek, lejátszás elölről, megnézve vagy eltávolítás.",
+  "Eight more logos to choose from, under Theme and background.": "Nyolc új logó közül választhatsz itt: Téma és háttér.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "A Megtekintés folytatása és a Nemrég hozzáadott sor lassú eszközökön sem csúszik már ki a képből."
 }
