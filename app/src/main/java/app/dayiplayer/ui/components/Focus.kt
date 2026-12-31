@@ -24,6 +24,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import app.dayiplayer.ui.theme.Tokens
+import androidx.compose.foundation.interaction.FocusInteraction
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.collectLatest
 
 /** Whether the [FocusSurface] around has the focus of a remote (never while the screen is touched). Reading it redraws only its reader. */
 val LocalSurfaceFocused = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.runtime.State<Boolean>> { androidx.compose.runtime.mutableStateOf(false) }
@@ -56,11 +63,28 @@ fun FocusSurface(
     val hasFocus = remember { androidx.compose.runtime.mutableStateOf(false) }
     val focused = remember { androidx.compose.runtime.derivedStateOf { hasFocus.value && !touchNow.value } }
     val edge = app.dayiplayer.ui.theme.ThemeState.palette.edge.takeIf { container == Tokens.Cell }
+    // tv-material draws the focus look from what it hears on this source, and starts listening a moment after the card is
+    // made. A card given the focus in that moment (the one Back returns to) stayed small and unmarked, so it is told again.
+    val source = remember { MutableInteractionSource() }
+    LaunchedEffect(Unit) {
+        snapshotFlow { hasFocus.value }.collectLatest { on ->
+            if (!on) return@collectLatest
+            val again = FocusInteraction.Focus()
+            withFrameNanos { }
+            try {
+                source.emit(again)
+                awaitCancellation()
+            } finally {
+                source.tryEmit(FocusInteraction.Unfocus(again))
+            }
+        }
+    }
     Surface(
         onClick = { if (ok.swallowClick) ok.swallowClick = false else click() },
         // The remote's long press is handled by [OkPress], which never lets the TV Surface see a held OK; passing it
         // here keeps the long-click action for TalkBack and Switch Access.
         onLongClick = onLongClick,
+        interactionSource = source,
         modifier = modifier.onFocusChanged { hasFocus.value = it.isFocused }.onPreviewKeyEvent { ok.consume(it.nativeKeyEvent, longClick) }.pointerInput(Unit) {
             detectTapGestures(
                 onTap = { haptics.performHapticFeedback(HapticFeedbackType.VirtualKey); click() },
