@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.87.2 — 2026-12-31
+
+Everything since 0.9.87.1.
+
 ### Changed
 - **Picking playlists for films and series now works like Live TV.** Open **Groups**: the button above the list of groups shows which playlists are in use, and you tick the ones you want there. On TV, phones and tablets.
 - **The row of group buttons on the "Show all" page of Movies and Series is gone.** Groups are picked from **Groups**, where **All** and **Recently added** are too.

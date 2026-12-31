@@ -2053,5 +2053,8 @@
 "A backup is also saved by itself before the app installs an update.": "Πριν η εφαρμογή εγκαταστήσει μια ενημέρωση, αποθηκεύεται και αυτόματα ένα αντίγραφο ασφαλείας.",
 "Backup before updating": "Αντίγραφο πριν από την ενημέρωση",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Από την επόμενη ενημέρωση, οι ρυθμίσεις σας αποθηκεύονται αυτόματα πριν ενημερωθεί η εφαρμογή. Αν κάτι πάει στραβά, επαναφέρετε αυτό το αντίγραφο.",
-"Rotate screen": "Περιστροφή οθόνης"
+"Rotate screen": "Περιστροφή οθόνης",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Οι λίστες αναπαραγωγής επιλέγονται πλέον από τις «Ομάδες», όπως στη Ζωντανή TV.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Σε κινητά και tablet, οι ταινίες και οι σειρές παίζουν όπως κρατάτε τη συσκευή. Ένα κουμπί δίπλα στο «Κλείσιμο» περιστρέφει την οθόνη.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Τα κουμπιά αυτού του παραθύρου χωρούν ξανά ολόκληρα στις τηλεοράσεις και το «Πίσω» στις Ταινίες και τις Σειρές κρατά τη σελίδα στη θέση της."
 }

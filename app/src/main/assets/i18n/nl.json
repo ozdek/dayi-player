@@ -2053,5 +2053,8 @@
 "A backup is also saved by itself before the app installs an update.": "Voordat de app een update installeert, wordt er ook automatisch een back-up opgeslagen.",
 "Backup before updating": "Back-up vóór de update",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Vanaf de volgende update wordt je instelling automatisch opgeslagen voordat de app wordt bijgewerkt. Gaat er iets mis, zet dan die back-up terug.",
-"Rotate screen": "Scherm draaien"
+"Rotate screen": "Scherm draaien",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Afspeellijsten kies je nu onder Groepen, net als bij Live-tv.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Op telefoons en tablets spelen films en series af zoals je het apparaat vasthoudt. Een knop naast Sluiten draait het scherm.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "De knoppen van dit venster passen weer helemaal op tv's, en Terug bij Films en Series houdt de pagina op zijn plaats."
 }

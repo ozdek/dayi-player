@@ -2054,5 +2054,8 @@
 "A backup is also saved by itself before the app installs an update.": "Un backup viene salvato anche automaticamente prima che l’app installi un aggiornamento.",
 "Backup before updating": "Backup prima dell’aggiornamento",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Dal prossimo aggiornamento la tua configurazione viene salvata automaticamente prima che l’app si aggiorni. Se qualcosa va storto, ripristina quel backup.",
-"Rotate screen": "Ruota schermo"
+"Rotate screen": "Ruota schermo",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Le playlist ora si scelgono in Gruppi, come nella TV in diretta.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Su telefoni e tablet, film e serie vengono riprodotti come tieni il dispositivo. Un pulsante accanto a Chiudi ruota lo schermo.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "I pulsanti di questa finestra ora ci stanno di nuovo per intero sulle TV, e Indietro in Film e Serie lascia la pagina al suo posto."
 }

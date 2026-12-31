@@ -2140,5 +2140,8 @@
 "A backup is also saved by itself before the app installs an update.": "Uygulama bir güncelleme kurmadan önce de kendiliğinden bir yedek kaydedilir.",
 "Backup before updating": "Güncelleme öncesi yedek",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Bundan sonraki güncellemelerde, uygulama güncellenmeden önce ayarların kendiliğinden kaydedilir. Bir sorun olursa o yedeği geri yükle.",
-"Rotate screen": "Ekranı döndür"
+"Rotate screen": "Ekranı döndür",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Oynatma listeleri artık Canlı TV'deki gibi Gruplar'dan seçiliyor.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Telefon ve tabletlerde filmler ve diziler cihazı nasıl tutuyorsan öyle oynar. Kapat'ın yanındaki düğme ekranı döndürür.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Bu pencerenin düğmeleri televizyonda yine tam görünüyor; Filmler ve Diziler'de Geri, sayfayı olduğu yerde bırakıyor."
 }

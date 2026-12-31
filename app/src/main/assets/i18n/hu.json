@@ -2053,5 +2053,8 @@
 "A backup is also saved by itself before the app installs an update.": "Mielőtt az alkalmazás frissítést telepít, magától is készül egy biztonsági mentés.",
 "Backup before updating": "Mentés frissítés előtt",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "A következő frissítéstől a beállításaid maguktól mentődnek, mielőtt az alkalmazás frissül. Ha valami elromlik, állítsd vissza azt a mentést.",
-"Rotate screen": "Képernyő elforgatása"
+"Rotate screen": "Képernyő elforgatása",
+"Playlists are now picked under Groups, the same way as on Live TV.": "A lejátszási listákat mostantól a Csoportok alatt lehet kiválasztani, ugyanúgy, mint az élő tévénél.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Telefonon és táblagépen a filmek és sorozatok úgy játszódnak le, ahogy a készüléket tartja. A Bezárás melletti gomb elforgatja a képernyőt.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Az ablak gombjai ismét teljesen kiférnek a tévéken, a Vissza pedig a Filmek és Sorozatok oldalt a helyén hagyja."
 }

@@ -2053,5 +2053,8 @@
 "A backup is also saved by itself before the app installs an update.": "Резервна копија се чува и сама пре него што апликација инсталира ажурирање.",
 "Backup before updating": "Резервна копија пре ажурирања",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Од следећег ажурирања ваша подешавања се сама чувају пре него што се апликација ажурира. Ако нешто крене наопако, вратите ту копију.",
-"Rotate screen": "Ротирај екран"
+"Rotate screen": "Ротирај екран",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Плејлисте се сада бирају под Групе, исто као на ТВ уживо.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "На телефонима и таблетима филмови и серије се приказују онако како држите уређај. Дугме поред Затвори окреће екран.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Дугмад овог прозора поново стају цела на телевизорима, а Назад у Филмовима и Серијама оставља страницу на месту."
 }

@@ -1,4 +1,9 @@
 {
+  "0.9.87.2": [
+    {"title": "Films and series", "text": "Playlists are now picked under Groups, the same way as on Live TV."},
+    {"title": "Playback", "text": "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen."},
+    {"title": "Fixes", "text": "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place."}
+  ],
   "0.9.87.1": [
     {"title": "Sports", "text": "Follow the EuroLeague: games, scores, the table and your team's season."},
     {"title": "Settings", "text": "Related pages are now one page each, so there is less to go through. The search still finds everything."},

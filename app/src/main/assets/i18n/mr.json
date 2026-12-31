@@ -2052,5 +2052,8 @@
 "A backup is also saved by itself before the app installs an update.": "ॲपने अपडेट इंस्टॉल करण्यापूर्वी एक बॅकअप आपोआपही जतन केला जातो.",
 "Backup before updating": "अपडेटपूर्वी बॅकअप",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "पुढच्या अपडेटपासून, ॲप अपडेट होण्यापूर्वी तुमचा सेटअप आपोआप जतन होईल. काही बिघडल्यास तो बॅकअप पुनर्संचयित करा.",
-"Rotate screen": "स्क्रीन फिरवा"
+"Rotate screen": "स्क्रीन फिरवा",
+"Playlists are now picked under Groups, the same way as on Live TV.": "आता लाइव्ह टीव्हीप्रमाणेच ‘गट’ मधून प्लेलिस्ट निवडता येतात.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "फोन आणि टॅबलेटवर तुम्ही डिव्हाइस जसे धरता तसे चित्रपट आणि मालिका चालतात. ‘बंद करा’ शेजारचे बटण स्क्रीन फिरवते.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "या विंडोची बटणे टीव्हीवर पुन्हा पूर्ण दिसतात, आणि चित्रपट व मालिकांमध्ये ‘मागे’ दाबल्यास पान आपल्या जागी राहते."
 }

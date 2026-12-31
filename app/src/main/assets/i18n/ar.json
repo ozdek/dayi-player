@@ -2060,5 +2060,8 @@
 "A backup is also saved by itself before the app installs an update.": "تُحفظ نسخة احتياطية تلقائيًا أيضًا قبل أن يثبّت التطبيق أي تحديث.",
 "Backup before updating": "نسخة احتياطية قبل التحديث",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "بدءًا من التحديث القادم تُحفظ إعداداتك تلقائيًا قبل أن يتحدّث التطبيق. إذا حدث خطأ، استعد تلك النسخة.",
-"Rotate screen": "تدوير الشاشة"
+"Rotate screen": "تدوير الشاشة",
+"Playlists are now picked under Groups, the same way as on Live TV.": "أصبح اختيار قوائم التشغيل من «المجموعات»، كما في التلفزيون المباشر.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "على الهواتف والأجهزة اللوحية، تُعرض الأفلام والمسلسلات حسب طريقة إمساكك للجهاز. زر بجوار «إغلاق» يدير الشاشة.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "عادت أزرار هذه النافذة تظهر كاملة على أجهزة التلفزيون، ويبقى الرجوع في الأفلام والمسلسلات على الصفحة في مكانها."
 }

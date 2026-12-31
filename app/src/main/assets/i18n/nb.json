@@ -2048,5 +2048,8 @@
 "A backup is also saved by itself before the app installs an update.": "Det lagres også automatisk en sikkerhetskopi før appen installerer en oppdatering.",
 "Backup before updating": "Sikkerhetskopi før oppdatering",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Fra neste oppdatering lagres oppsettet ditt automatisk før appen oppdateres. Går noe galt, kan du gjenopprette den kopien.",
-"Rotate screen": "Roter skjermen"
+"Rotate screen": "Roter skjermen",
+"Playlists are now picked under Groups, the same way as on Live TV.": "Spillelister velges nå under Grupper, på samme måte som i Direkte-TV.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "På telefoner og nettbrett spilles filmer og serier slik du holder enheten. En knapp ved siden av Lukk snur skjermen.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Knappene i dette vinduet får plass på TV igjen, og Tilbake i Filmer og Serier holder siden på plass."
 }

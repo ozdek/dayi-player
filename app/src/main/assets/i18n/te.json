@@ -2052,5 +2052,8 @@
 "A backup is also saved by itself before the app installs an update.": "యాప్ అప్‌డేట్‌ను ఇన్‌స్టాల్ చేసే ముందు ఒక బ్యాకప్ దానంతట అదే కూడా సేవ్ అవుతుంది.",
 "Backup before updating": "అప్‌డేట్‌కు ముందు బ్యాకప్",
 "From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "తదుపరి అప్‌డేట్ నుండి, యాప్ అప్‌డేట్ అయ్యే ముందు మీ సెటప్ దానంతట అదే సేవ్ అవుతుంది. ఏదైనా తప్పు జరిగితే ఆ బ్యాకప్‌ను పునరుద్ధరించండి.",
-"Rotate screen": "స్క్రీన్‌ను తిప్పండి"
+"Rotate screen": "స్క్రీన్‌ను తిప్పండి",
+"Playlists are now picked under Groups, the same way as on Live TV.": "ఇప్పుడు లైవ్ టీవీలో లాగానే ‘గ్రూప్‌లు’ నుంచి ప్లేలిస్ట్‌లను ఎంచుకోవచ్చు.",
+"On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ఫోన్లు, టాబ్లెట్లలో మీరు పరికరాన్ని పట్టుకున్న విధంగానే సినిమాలు, సిరీస్ ప్లే అవుతాయి. ‘మూసివేయి’ పక్కన ఉన్న బటన్ స్క్రీన్‌ను తిప్పుతుంది.",
+"The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "ఈ విండో బటన్లు టీవీల్లో మళ్లీ పూర్తిగా కనిపిస్తాయి, సినిమాలు, సిరీస్‌లో ‘వెనుకకు’ నొక్కితే పేజీ అదే చోట ఉంటుంది."
 }
