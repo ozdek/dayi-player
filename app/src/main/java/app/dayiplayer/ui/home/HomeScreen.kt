@@ -232,6 +232,18 @@ fun HomeScreen() {
     val empty = ready && banner.isEmpty() && rows.isEmpty()
     // Gone to a Continue watching card: its row puts the focus back, not the first show.
     val onFilm = focusedTag?.startsWith(FILM) == true
+    // Hold on a Continue watching card: its menu. A card it takes off leaves the focus to its neighbour.
+    var holding by remember { mutableStateOf<app.dayiplayer.data.Resume?>(null) }
+    var gone by remember { mutableStateOf<Pair<app.dayiplayer.data.Resume, Int>?>(null) } // the card and its place
+    LaunchedEffect(gone, holding, films) {
+        val (card, at) = gone ?: return@LaunchedEffect
+        if (holding != null || films.any { it.progress.itemKey == card.progress.itemKey }) return@LaunchedEffect
+        gone = null
+        if (!tv) return@LaunchedEffect
+        val id = app.dayiplayer.ui.library.resumeId(card.progress)
+        val to = films.firstOrNull { app.dayiplayer.ui.library.resumeId(it.progress) == id } ?: films.getOrNull(at) ?: films.lastOrNull()
+        if (to != null) focusedTag = FILM + app.dayiplayer.ui.library.resumeId(to.progress) else { focusedTag = null; delay(50); focusSoon(first) }
+    }
     LaunchedEffect(ready, empty) { if (ready && !onFilm) focusSoon(first) }
     LaunchedEffect(Unit) { if (onFilm) { delay(3_000); if (focusedTag?.startsWith(FILM) == true) { focusedTag = null; delay(50); focusSoon(first) } } } // it is gone
     LaunchedEffect(upcoming, accounts) { if (upcoming == null && !accounts && ready && !onFilm) focusSoon(first) }
@@ -335,12 +347,7 @@ fun HomeScreen() {
                         films, resumeCard, newEpisodes, 
                         backTo = focusedTag?.takeIf { onFilm }?.removePrefix(FILM),
                         onOpen = { focusedTag = FILM + it }, onRestored = { focusedTag = null },
-                        onHold = onHold@{ r ->
-                            val p = r.progress
-                            val series = p.seriesId
-                            focusedTag = FILM + app.dayiplayer.ui.library.resumeId(p)
-                            nav.push(if (series != null) Screen.SeriesDetails(p.playlistId, series) else Screen.MovieDetails(p.playlistId, p.itemKey.removePrefix("movie:").toLongOrNull() ?: return@onHold))
-                        },
+                        onHold = { holding = it },
                     )
                 }
                 fun channelRow(row: Shelf) = item(key = row.tag) {
@@ -414,6 +421,12 @@ fun HomeScreen() {
     upcoming?.let { hit ->
         androidx.activity.compose.BackHandler { upcoming = null }
         UpcomingChoices(hit.channel, hit.programme, onClose = { upcoming = null }, onMessage = { toast = it }, onWatch = { upcoming = null; play(hit.channel) })
+    }
+    holding?.let { card ->
+        app.dayiplayer.ui.library.ResumeMenu(
+            card, onOpen = { focusedTag = FILM + app.dayiplayer.ui.library.resumeId(card.progress) },
+            onGone = { gone = card to films.indexOf(card).coerceAtLeast(0) },
+        ) { holding = null }
     }
     toast?.let { app.dayiplayer.ui.player.Toast(it) }
 }

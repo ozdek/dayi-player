@@ -269,26 +269,7 @@ fun LibraryScreen() {
             onPick = { genre, _ -> nav.push(Screen.LibraryAll(series = seriesTab, category = null, all = true, genre = genre)) },
         ) { genreDrawer = false }
         if (pickList) LibraryPlaylistDialog(settings) { pickList = false }
-        holding?.let { ResumeMenu(it, onRemove = { removing = it.progress.itemKey }) { holding = null } }
-    }
-}
-
-/** A Continue watching card's menu: take it off the row (watching it again brings it back). */
-@Composable
-private fun ResumeMenu(card: Resume, onRemove: () -> Unit, onClose: () -> Unit) {
-    val graph = LocalGraph.current
-    androidx.activity.compose.BackHandler(onBack = onClose)
-    // The rows behind stay out of reach while it is open.
-    Box(Modifier.focusProperties { onExit = { cancelFocusChange() } }.focusGroup()) {
-        ChoiceDialog(
-            card.next?.title ?: card.progress.title,
-            listOf(Choice(t("Remove from Continue watching"), false) {
-                onRemove()
-                graph.appScope.launch { graph.library.removeFromContinueWatching(card.progress) }
-                onClose()
-            }),
-            tag = "library_resume_menu", onDismiss = onClose,
-        )
+        holding?.let { ResumeMenu(it, onOpen = { backTo = resumeId(it.progress) }, onGone = { removing = it.progress.itemKey }) { holding = null } }
     }
 }
 

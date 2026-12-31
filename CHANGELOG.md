@@ -5,6 +5,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+- Holding a Continue watching card (OK on the remote, or a long press) now opens the same menu on TV, phone and tablet, from the home page too: go to details, play from the start, mark as watched (also at Simkl) or remove.
 ### Changed
 - **A calmer Settings screen.** Related pages are now one page each (21 instead of 28): Groups and channel list, Channels, logos and numbers, Audio and subtitles, Catch-up and recordings, Theme and background, Menus and search, Connected services and AI. Every setting is still there, and the search still finds the old page names. On TV and tablets the five subjects are down the left, with the everyday pages as cards and the rest one line each. On phones each subject is one list.
 
