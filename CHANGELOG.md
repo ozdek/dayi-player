@@ -8,6 +8,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - **Picking playlists for films and series now works like Live TV.** Open **Groups**: the button above the list of groups shows which playlists are in use, and you tick the ones you want there. On TV, phones and tablets.
 - **The row of group buttons on the "Show all" page of Movies and Series is gone.** Groups are picked from **Groups**, where **All** and **Recently added** are too.
+- **Films and series no longer turn the screen sideways on phones and tablets.** They play the way you hold the device, upright too. The new button next to Close turns the screen.
 
 ### Fixed
 - **The buttons of the "What's new" window are no longer cut off on TVs.** A long list now scrolls (Up and Down) and the buttons stay whole.

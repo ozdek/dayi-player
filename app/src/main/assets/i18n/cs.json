@@ -2051,5 +2051,6 @@
 "before update %s": "před aktualizací %s",
 "A backup is also saved by itself before the app installs an update.": "Před instalací aktualizace se také sama uloží záloha.",
 "Backup before updating": "Záloha před aktualizací",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Od příští aktualizace se vaše nastavení před aktualizací aplikace samo uloží. Pokud se něco pokazí, obnovte tuto zálohu."
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Od příští aktualizace se vaše nastavení před aktualizací aplikace samo uloží. Pokud se něco pokazí, obnovte tuto zálohu.",
+"Rotate screen": "Otočit obrazovku"
 }

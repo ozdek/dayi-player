@@ -10,6 +10,8 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.AppGraph
 import app.dayiplayer.data.InfoBarPlace
@@ -128,6 +130,30 @@ class VodPlayerLayoutTest {
         show(FormFactor.PHONE)
         checkDefault("vod-player-tablet")
     }
+
+    /** Films don't turn the screen sideways: upright they stay upright, with every button on the screen and none on another. */
+    private fun checkUpright(device: FormFactor, name: String) {
+        show(device)
+        waitFor("vodfield_title", "vod_rotate", "vod_more")
+        picture(name)
+        org.junit.Assert.assertEquals(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED, rule.activity.requestedOrientation)
+        val width = rule.activity.window.decorView.width
+        val buttons = listOf("vod_audio", "vod_subtitles", "vod_back10", "vod_pause", "vod_forward10", "vod_episodes", "vod_intro_set", "vod_more")
+            .map { it to rule.onAllNodesWithTag(it, useUnmergedTree = true).fetchSemanticsNodes().first().boundsInRoot }
+        for ((tag, at) in buttons) assert(at.left >= 0 && at.right <= width) { "$tag off the screen: $at" }
+        for ((i, a) in buttons.withIndex()) for ((tag, at) in buttons.drop(i + 1)) assert(!a.second.overlaps(at)) { "${a.first} lies on $tag" }
+        rule.onNodeWithTag("vod_rotate").performClick()
+        rule.waitForIdle()
+        org.junit.Assert.assertEquals(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE, rule.activity.requestedOrientation)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-xhdpi")
+    fun anUprightPhoneStaysUpright() = checkUpright(FormFactor.PHONE, "vod-player-phone-upright")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi")
+    fun anUprightTabletStaysUpright() = checkUpright(FormFactor.TABLET, "vod-player-tablet-upright")
 
     @Test
     fun whatIsTurnedOffIsNotShown() {

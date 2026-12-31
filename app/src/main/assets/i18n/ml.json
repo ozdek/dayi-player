@@ -2051,5 +2051,6 @@
 "before update %s": "%s അപ്ഡേറ്റിന് മുമ്പ്",
 "A backup is also saved by itself before the app installs an update.": "ആപ്പ് ഒരു അപ്ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് മുമ്പ് ഒരു ബാക്കപ്പ് സ്വയം സംരക്ഷിക്കപ്പെടുന്നു.",
 "Backup before updating": "അപ്ഡേറ്റിന് മുമ്പ് ബാക്കപ്പ്",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "അടുത്ത അപ്ഡേറ്റ് മുതൽ, ആപ്പ് അപ്ഡേറ്റ് ആകുന്നതിന് മുമ്പ് നിങ്ങളുടെ സജ്ജീകരണം സ്വയം സംരക്ഷിക്കപ്പെടും. എന്തെങ്കിലും കുഴപ്പം വന്നാൽ ആ ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക."
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "അടുത്ത അപ്ഡേറ്റ് മുതൽ, ആപ്പ് അപ്ഡേറ്റ് ആകുന്നതിന് മുമ്പ് നിങ്ങളുടെ സജ്ജീകരണം സ്വയം സംരക്ഷിക്കപ്പെടും. എന്തെങ്കിലും കുഴപ്പം വന്നാൽ ആ ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക.",
+"Rotate screen": "സ്ക്രീൻ തിരിക്കുക"
 }

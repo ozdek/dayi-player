@@ -2051,5 +2051,6 @@
 "before update %s": "%s అప్‌డేట్‌కు ముందు",
 "A backup is also saved by itself before the app installs an update.": "యాప్ అప్‌డేట్‌ను ఇన్‌స్టాల్ చేసే ముందు ఒక బ్యాకప్ దానంతట అదే కూడా సేవ్ అవుతుంది.",
 "Backup before updating": "అప్‌డేట్‌కు ముందు బ్యాకప్",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "తదుపరి అప్‌డేట్ నుండి, యాప్ అప్‌డేట్ అయ్యే ముందు మీ సెటప్ దానంతట అదే సేవ్ అవుతుంది. ఏదైనా తప్పు జరిగితే ఆ బ్యాకప్‌ను పునరుద్ధరించండి."
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "తదుపరి అప్‌డేట్ నుండి, యాప్ అప్‌డేట్ అయ్యే ముందు మీ సెటప్ దానంతట అదే సేవ్ అవుతుంది. ఏదైనా తప్పు జరిగితే ఆ బ్యాకప్‌ను పునరుద్ధరించండి.",
+"Rotate screen": "స్క్రీన్‌ను తిప్పండి"
 }

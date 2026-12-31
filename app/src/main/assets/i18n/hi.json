@@ -2052,5 +2052,6 @@
 "before update %s": "%s अपडेट से पहले",
 "A backup is also saved by itself before the app installs an update.": "ऐप के कोई अपडेट इंस्टॉल करने से पहले एक बैकअप अपने-आप भी सहेजा जाता है।",
 "Backup before updating": "अपडेट से पहले बैकअप",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "अगले अपडेट से, ऐप अपडेट होने से पहले आपका सेटअप अपने-आप सहेजा जाएगा। कुछ गड़बड़ हो तो वह बैकअप वापस लाएँ।"
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "अगले अपडेट से, ऐप अपडेट होने से पहले आपका सेटअप अपने-आप सहेजा जाएगा। कुछ गड़बड़ हो तो वह बैकअप वापस लाएँ।",
+"Rotate screen": "स्क्रीन घुमाएँ"
 }
