@@ -30,7 +30,7 @@ import app.dayiplayer.ui.guide.combinedEntries
 import app.dayiplayer.ui.guide.groupEntries
 import app.dayiplayer.ui.guide.shownEntries
 import app.dayiplayer.ui.guide.toggledList
-import app.dayiplayer.ui.phone.GroupChips
+import app.dayiplayer.ui.phone.PhoneGroups
 import app.dayiplayer.ui.phone.LiveGroups
 import app.dayiplayer.ui.player.ChannelPanel
 import app.dayiplayer.ui.player.RailEntry
@@ -151,7 +151,7 @@ class LiveListsTest {
     @Config(qualifiers = "w393dp-h851dp-port-xxhdpi")
     fun thePhonesGroupsSheetShowsATitlePerPlaylist() {
         show(FormFactor.PHONE) {
-            GroupChips(
+            PhoneGroups(
                 all = entries, selected = Category.Group("News", 2), onPick = {}, onSwitch = {}, playlists = playlists, activeId = 1,
                 live = LiveGroups(label, AppSettings(language = language)),
             )

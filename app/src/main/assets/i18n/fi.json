@@ -1652,7 +1652,7 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Kirjoita tähän käyttäjänimi (ei sähköpostiosoitetta) ja salasana ja paina Testaa.",
 "Buttons above the channel list": "Painikkeet kanavaluettelon yläpuolella",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Välilehdet ”TV-opas” ja ”Tämä kanava” ohjelmaoppaan yläpuolella. Näet kanavan ohjelmat pitämällä OK-painiketta sen kohdalla.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Soittolista, näkymät, haku ja ryhmät videon alla. Pois päältä kanavan nimen viereen jäävät pienet ”Ryhmät”- ja ”Haku”-painikkeet.",
+"Groups and Search under the video. Off leaves them as small buttons beside the channel's name.": "Ryhmät ja Haku videon alla. Pois päältä ne jäävät pieninä painikkeina kanavan nimen viereen.",
 "Newly added films": "Uusimmat elokuvat",
 "Newly added series": "Uusimmat sarjat",
 "%d days ago": "%d päivää sitten",

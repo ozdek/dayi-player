@@ -1660,7 +1660,7 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. أدخل هنا اسم المستخدم (وليس البريد الإلكتروني) وكلمة المرور، ثم اضغط اختبار.",
 "Buttons above the channel list": "الأزرار أعلى قائمة القنوات",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "علامتا التبويب \"دليل التلفزيون\" و\"هذه القناة\" أعلى الدليل. اضغط مطولاً على OK فوق قناة لعرض برامجها.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "قائمة التشغيل والعروض والبحث والمجموعات أسفل الفيديو. عند الإيقاف يبقى زران صغيران «المجموعات» و«بحث» بجانب اسم القناة.",
+"Groups and Search under the video. Off leaves them as small buttons beside the channel's name.": "المجموعات والبحث تحت الفيديو. عند الإيقاف يصبحان زرين صغيرين بجانب اسم القناة.",
 "Newly added films": "أفلام مضافة حديثًا",
 "Newly added series": "مسلسلات مضافة حديثًا",
 "%d days ago": "قبل %d أيام",

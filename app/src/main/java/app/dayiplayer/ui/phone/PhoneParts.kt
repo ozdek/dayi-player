@@ -8,7 +8,6 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.SportsSoccer
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.focus.focusRequester
@@ -18,12 +17,10 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,9 +31,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.rounded.CalendarMonth
@@ -421,35 +415,25 @@ data class LiveGroups(val label: String, val settings: app.dayiplayer.data.AppSe
 }
 
 /**
- * The groups as a row of chips to swipe through; the selected one is filled. With several playlists the row starts with
- * the active one's name, a tap lists them all ([onPlaylists], GitHub #70), and the "Playlist: …" chips at the end go.
+ * A phone's way to the groups (and to the other playlists): the Groups button and the sheet it opens. [trailing] sits at
+ * the row's end. No chips beside it: an upright screen keeps just Groups and Search.
  */
 @Composable
-fun GroupChips(
+fun PhoneGroups(
     all: List<GroupEntry>, selected: Category, onPick: (Category) -> Unit, onSwitch: (PlaylistEntity) -> Unit,
-    playlistName: String? = null, onPlaylists: (() -> Unit)? = null,
     /** Settings → Menus and groups → "Playlists as sections": the Groups sheet lists them as sections ([app.dayiplayer.ui.guide.groupTree]). */
     sections: Boolean = false, playlists: List<PlaylistEntity> = emptyList(), activeId: Long? = null,
-    /** The playlists are switched above (the Live screen's [PlaylistSwitcher]): no playlist chips in this row. */
-    playlistsElsewhere: Boolean = false,
     /** The Groups sheet, open or not; hoisted for a button outside the row. */
     sheetOpen: MutableState<Boolean> = remember { mutableStateOf(false) },
     /** False with "Buttons above the channel list" off: only the sheet, when asked for. */
     row: Boolean = true,
     /** Several playlists: the sheet's button that chooses whose groups are listed, and the playlists' folded titles. */
     live: LiveGroups? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val graph = app.dayiplayer.ui.LocalGraph.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val closed = live?.closed.orEmpty()
-    // Several playlists listed together (`combinedEntries`): the chips are the open lists' groups, another list's by name.
-    val combined = all.any { it is GroupEntry.ListHeader }
-    fun listOf(e: GroupEntry.Pick) = (e.category as? Category.Group)?.let { it.playlistId ?: activeId }
-    val entries = when {
-        combined -> all.filter { it is GroupEntry.Pick && (it.category == selected || listOf(it)?.toString().let { id -> id == null || id !in closed }) }
-        onPlaylists != null || playlistsElsewhere -> all.filter { it !is GroupEntry.SwitchPlaylist }
-        else -> all
-    }
     var pickingLists by remember { mutableStateOf(false) }
     val pin by graph.player.pinRequest.collectAsStateWithLifecycle()
     // In a window of its own, as the Groups sheet; the PIN pad is drawn under windows, so it waits while that is up.
@@ -460,10 +444,6 @@ fun GroupChips(
     }
     val sheet = remember(all, sections, playlists, activeId) { if (sections) app.dayiplayer.ui.guide.groupTree(all, playlists, activeId) else all }
     val counts = app.dayiplayer.ui.player.groupCountsShown()
-    val state = rememberLazyListState()
-    val selectedIndex = entries.indexOfFirst { it is GroupEntry.Pick && it.category == selected }
-    // Report #156: Compose can throw "entered drag with non-zero pending scroll" here; the row just stays where it is.
-    LaunchedEffect(selectedIndex) { if (selectedIndex > 0) runCatching { state.animateScrollToItem((selectedIndex - 1).coerceAtLeast(0)) } }
     var listOpen by sheetOpen
     // Beside the row, not in it: the phone's sheet is drawn in the layout, and inside the row it would be squeezed to nothing.
     val nav = LocalNavigator.current
@@ -478,16 +458,11 @@ fun GroupChips(
         onUnlockList = { p -> listOpen = false; graph.player.needsPlaylistPin(p.id) { listOpen = true } },
     ) { listOpen = false }
     if (!row) return
-    Row(Modifier.fillMaxWidth().pageBackground(), verticalAlignment = Alignment.CenterVertically) {
-        // Pinned before the groups: scrolling them to the open group never hides it.
-        if (onPlaylists != null) {
-            val name = playlistName ?: t("Playlists")
-            Pill((if (name.length > 16) name.take(15) + "…" else name) + "  ▾", false, Modifier.padding(start = 12.dp).testTag("phone_playlist_chip"), onPlaylists)
-        }
+    Row(Modifier.fillMaxWidth().pageBackground().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
         // Report #151, owner 11 Dec: with 200+ groups swiping is a chore; Groups lists them all, with a search.
         FocusSurface(
             onClick = { listOpen = true },
-            modifier = Modifier.padding(start = 12.dp).height(48.dp).border(1.dp, Tokens.Raised, Tokens.PillShape).testTag("phone_groups_list"),
+            modifier = Modifier.height(48.dp).border(1.dp, Tokens.Raised, Tokens.PillShape).testTag("phone_groups_list"),
             container = Color.Transparent, shape = Tokens.PillShape, scale = 1f,
         ) {
             Row(Modifier.align(Alignment.Center).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -495,104 +470,11 @@ fun GroupChips(
                 Text(t("Groups"), maxLines = 1, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
             }
         }
-        LazyRow(
-            state = state,
-            modifier = Modifier.weight(1f).testTag("phone_group_chips"),
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            itemsIndexed(entries) { i, e ->
-                val isSelected = i == selectedIndex
-                val label = when (e) {
-                    is GroupEntry.Pick -> e.label +
-                        (if (combined && listOf(e) != activeId) playlists.firstOrNull { it.id == listOf(e) }?.let { " · ${it.name}" }.orEmpty() else "") +
-                        (e.count?.takeIf { counts }?.let { "  $it" } ?: "")
-                    is GroupEntry.SwitchPlaylist -> tf("Playlist: %s", e.playlist.name)
-                    is GroupEntry.Header -> e.playlist?.name ?: t("All playlists") // sections are only in the sheet
-                    is GroupEntry.ListHeader -> e.playlist.name // only in the sheet, as is Find
-                    is GroupEntry.Find -> ""
-                }
-                Pill(label, isSelected) { when (e) { is GroupEntry.Pick -> onPick(e.category); is GroupEntry.SwitchPlaylist -> onSwitch(e.playlist); else -> Unit } }
-            }
-        }
+        trailing?.invoke()
     }
 }
 
-/**
- * The Live screen's playlist, between the video and Channels · This channel · TV guide (owner, 15 Dec: it hid among
- * the groups, and only on Channels): its name; a tap lists the playlists.
- */
-@Composable
-fun PlaylistSwitcher(name: String, onClick: () -> Unit) {
-    // First in the row of views (owner, 15 Dec): a chip like them, the name kept short.
-    FocusSurface(
-        onClick = onClick,
-        modifier = Modifier.height(48.dp).widthIn(max = 150.dp).testTag("phone_playlist_chip"),
-        container = Tokens.Cell, shape = Tokens.PillShape, scale = 1f,
-    ) {
-        Row(Modifier.align(Alignment.Center).padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(Icons.Rounded.PlaylistPlay, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(18.dp))
-            Text(name, modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold))
-            Icon(Icons.Rounded.ExpandMore, contentDescription = t("Playlists"), tint = Tokens.TextSecondary, modifier = Modifier.size(18.dp))
-        }
-    }
-}
-
-/** The phone's playlist chooser (GitHub #70): every enabled playlist, the active one ticked. */
-@Composable
-fun PlaylistPicker(playlists: List<PlaylistEntity>, activeId: Long?, onPick: (PlaylistEntity) -> Unit, onDismiss: () -> Unit) {
-    app.dayiplayer.ui.player.ChoiceDialog(
-        t("Playlists"),
-        playlists.filter { it.enabled }.map { p -> app.dayiplayer.ui.player.Choice(p.name, p.id == activeId) { onDismiss(); if (p.id != activeId) onPick(p) } },
-        tag = "playlist_picker", onDismiss = onDismiss,
-    )
-}
-
-/** A chip; the selected one is filled. */
-@Composable
-private fun Pill(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    FocusSurface(
-        onClick = onClick,
-        modifier = modifier.height(48.dp).then(if (selected) Modifier else Modifier.border(1.dp, Tokens.Raised, Tokens.PillShape)), // 48 dp: the touch-target minimum
-        container = if (selected) Tokens.Cyan else Color.Transparent,
-        shape = Tokens.PillShape,
-        scale = 1f,
-    ) {
-        Text(
-            label, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.Center).padding(horizontal = 16.dp),
-            style = TextStyle(color = if (selected) Tokens.Background else Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold),
-        )
-    }
-}
-
-/** Channels · This channel · TV guide: what the Live screen shows below the video. */
-@Composable
-fun ViewChips(selected: PhoneView, guide: Boolean = true, leading: (@Composable () -> Unit)? = null, onSearch: (() -> Unit)? = null) {
-    // Owner, 15 Dec: the playlist first, then the views, then search. The ends stay put; the views between them
-    // slide sideways when a language's words (or a small phone) don't leave room for all three.
-    Row(Modifier.fillMaxWidth().pageBackground().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        leading?.invoke()
-        Row(Modifier.weight(1f).horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for ((view, label, tag) in listOf(
-                Triple(PhoneView.CHANNELS, t("Channels"), "phone_view_channels"),
-                Triple(PhoneView.PROGRAMMES, t("This channel"), "phone_view_programmes"),
-                Triple(PhoneView.GUIDE, t("TV guide"), "phone_view_guide").takeIf { guide || selected == PhoneView.GUIDE },
-            ).filterNotNull()) {
-                // The view on screen slides into sight: TV guide, picked, sat past the edge where nobody saw it.
-                val bring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-                if (view == selected) androidx.compose.runtime.LaunchedEffect(selected) { runCatching { bring.bringIntoView() } }
-                Pill(label, view == selected, Modifier.testTag(tag).then(if (view == selected) Modifier.bringIntoViewRequester(bring) else Modifier)) {
-                    if (view == PhoneView.PROGRAMMES) PhoneHomeView.showProgrammes(null) else PhoneHomeView.current = view
-                }
-            }
-        }
-        // Owner, 15 Dec: finding a channel right here, the video still playing above.
-        if (onSearch != null) RoundIcon(Icons.Rounded.Search, t("Search"), "phone_channel_search", onSearch)
-    }
-}
-
-/** A round 48 dp button with an icon (the touch-target minimum), outlined like the chips beside it. */
+/** A round 48 dp button with an icon (the touch-target minimum), outlined like the Groups button. */
 @Composable
 internal fun RoundIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String, onClick: () -> Unit) {
     FocusSurface(
@@ -601,7 +483,7 @@ internal fun RoundIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, la
     ) { Icon(icon, contentDescription = label, tint = Tokens.Text, modifier = Modifier.align(Alignment.Center).size(22.dp)) }
 }
 
-/** The Live screen's channel search, in place of Channels · This channel · TV guide: the field, and ✕ to close it. */
+/** The Live screen's channel search, in place of the Groups and Search buttons: the field, and ✕ to close it. */
 @Composable
 fun ChannelSearchBar(query: String, onQuery: (String) -> Unit, onClose: () -> Unit) {
     val field = remember { androidx.compose.ui.focus.FocusRequester() }

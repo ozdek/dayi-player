@@ -1652,7 +1652,7 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. এখানে আপনার ব্যবহারকারীর নাম (ইমেল ঠিকানা নয়) ও পাসওয়ার্ড দিন, তারপর পরীক্ষা চাপুন।",
 "Buttons above the channel list": "চ্যানেল তালিকার উপরের বোতাম",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "গাইডের উপরে \"টিভি গাইড\" ও \"এই চ্যানেল\" ট্যাব। কোনো চ্যানেলের অনুষ্ঠান দেখতে সেটিতে OK চেপে ধরুন।",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "ভিডিওর নিচে প্লেলিস্ট, ভিউ, অনুসন্ধান ও গ্রুপ। বন্ধ করলে চ্যানেলের নামের পাশে ছোট \"গ্রুপ\" ও \"খুঁজুন\" বোতাম থাকে।",
+"Groups and Search under the video. Off leaves them as small buttons beside the channel's name.": "ভিডিওর নিচে গ্রুপ ও অনুসন্ধান। বন্ধ থাকলে এগুলো চ্যানেলের নামের পাশে ছোট বোতাম হিসেবে থাকে।",
 "Newly added films": "নতুন যোগ করা সিনেমা",
 "Newly added series": "নতুন যোগ করা সিরিজ",
 "%d days ago": "%d দিন আগে",

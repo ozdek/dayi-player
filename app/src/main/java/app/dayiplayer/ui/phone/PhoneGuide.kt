@@ -75,13 +75,13 @@ private val LOGO_COLUMN = 72.dp
  * scroll up and down. Tap a programme for its details, tap a logo to watch that channel.
  */
 @Composable
-fun PhoneGuide(modifier: Modifier = Modifier.fillMaxSize(), embedded: Boolean = false) {
+fun PhoneGuide(modifier: Modifier = Modifier.fillMaxSize(), embedded: Boolean = false, trailing: (@Composable () -> Unit)? = null) {
     val settings by LocalGraph.current.settings.screenSettings.collectAsStateWithLifecycle(AppSettings())
-    app.dayiplayer.ui.guide.GuideTextSize(settings) { PhoneGuideBody(modifier, embedded) }
+    app.dayiplayer.ui.guide.GuideTextSize(settings) { PhoneGuideBody(modifier, embedded, trailing) }
 }
 
 @Composable
-private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
+private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean, trailing: (@Composable () -> Unit)?) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val haptics = LocalHapticFeedback.current
@@ -114,10 +114,8 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
     }
 
     Column(modifier.pageBackground().testTag("phone_guide")) {
-        var pickingPlaylist by remember { mutableStateOf(false) }
-        if (pickingPlaylist) PlaylistPicker(playlists, playlist?.id, { vm.switchPlaylist(it.id) }) { pickingPlaylist = false }
         val lists = app.dayiplayer.ui.guide.rememberLiveLists(settings, playlists, playlist?.id)
-        GroupChips(
+        PhoneGroups(
             all = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels, lists, settings.pinHash, settings.lockedGroups) {
                 groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
                     .let { if (lists.isNotEmpty()) app.dayiplayer.ui.guide.combinedEntries(it, lists, playlist?.id, if (settings.pinHash != null) settings.lockedGroups else emptySet()) else it }
@@ -125,12 +123,9 @@ private fun PhoneGuideBody(modifier: Modifier, embedded: Boolean) {
             selected = category,
             onPick = { vm.selectCategory(it) },
             onSwitch = { vm.switchPlaylist(it.id) },
-            playlistName = playlist?.name,
-            // Below the video the Live screen switches playlists above the views; here (the TV guide tab) the chip stays.
-            onPlaylists = if (!embedded && playlists.count { it.enabled } > 1) ({ pickingPlaylist = true }) else null,
-            playlistsElsewhere = embedded,
             sections = settings.playlistSections && lists.isEmpty(), playlists = playlists, activeId = playlist?.id,
             live = if (playlists.count { it.enabled } > 1 && !settings.favoritesOnly) LiveGroups(app.dayiplayer.ui.guide.liveChipLabel(lists, settings, playlist?.name), settings) else null,
+            trailing = trailing,
         )
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             // About an hour and a half fits a phone held upright (Settings → TV guide changes it); wider screens show twice that.

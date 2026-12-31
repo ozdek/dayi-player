@@ -88,8 +88,8 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
- * The phone's Live screen (also tablets held upright): the video on top, what's on, the groups as chips
- * and the channel list below. Turning the phone sideways, or the fullscreen button, plays fullscreen.
+ * The phone's Live screen (also tablets held upright): the video on top, what's on, the Groups and Search
+ * buttons and the channel list below. Turning the phone sideways, or the fullscreen button, plays fullscreen.
  */
 @Composable
 fun PhoneHome() {
@@ -229,15 +229,11 @@ fun PhoneHome() {
 
         // ---- Below the video: the channels, this channel's programmes or the guide (the video keeps playing) ----
         val view = PhoneHomeView.current
-        // The playlist above the three views, for all of them (it was a chip among the groups, on Channels only).
-        var pickingPlaylist by remember { mutableStateOf(false) }
-        if (pickingPlaylist) PlaylistPicker(playlists, playlist?.id, { vm.switchPlaylist(it.id) }) { pickingPlaylist = false }
-
-        // Without the chips, Back is the way from This channel and the guide to the channels.
-        androidx.activity.compose.BackHandler(enabled = !buttons && view != PhoneView.CHANNELS) { PhoneHomeView.current = PhoneView.CHANNELS }
+        // Back is the way from This channel and the guide to the channels.
+        androidx.activity.compose.BackHandler(enabled = view != PhoneView.CHANNELS) { PhoneHomeView.current = PhoneView.CHANNELS }
         androidx.activity.compose.BackHandler(enabled = searching) { closeSearch() }
-        val switcher: (@Composable () -> Unit)? = if (playlists.count { it.enabled } > 1) ({ PlaylistSwitcher(playlist?.name ?: t("Playlists")) { pickingPlaylist = true } }) else null
-        if (searching) ChannelSearchBar(query, { query = it }, ::closeSearch) else if (buttons) ViewChips(view, guide = settings.guideScreen, leading = switcher) { searching = true }
+        if (searching) ChannelSearchBar(query, { query = it }, ::closeSearch)
+        val searchButton: @Composable () -> Unit = { RoundIcon(Icons.Rounded.Search, t("Search"), "phone_channel_search") { searching = true } }
         val lists = app.dayiplayer.ui.guide.rememberLiveLists(settings, playlists, playlist?.id)
         val groupEntries = remember(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, settings.allPlaylistsChannels, lists, settings.pinHash, settings.lockedGroups) {
             groupEntries(groups, playlists, playlist?.id, customGroups, settings.showAllChannels, settings.showFavoritesGroup, settings.showRecentGroup, settings.favoritesOnly, showCatchup, allPlaylistsChannels = settings.allPlaylistsChannels)
@@ -245,17 +241,19 @@ fun PhoneHome() {
         }
         val live = if (playlists.count { it.enabled } > 1 && !settings.favoritesOnly) LiveGroups(app.dayiplayer.ui.guide.liveChipLabel(lists, settings, playlist?.name), settings) else null
         // With the buttons off the sheet opens from every view, and a pick shows that group's channels.
-        @Composable fun groupChips(row: Boolean) = GroupChips(
+        @Composable fun groups(row: Boolean) = PhoneGroups(
             all = groupEntries,
             selected = category,
             onPick = { vm.selectCategory(it); PhoneHomeView.current = PhoneView.CHANNELS; closeSearch() },
             onSwitch = { vm.switchPlaylist(it.id); PhoneHomeView.current = PhoneView.CHANNELS; closeSearch() },
             sections = settings.playlistSections && lists.isEmpty(), playlists = playlists, activeId = playlist?.id,
             live = live,
-            playlistsElsewhere = buttons,
             sheetOpen = groupsOpen, row = row,
+            trailing = searchButton,
         )
-        if (!buttons) groupChips(row = false)
+        if (!buttons) groups(row = false)
+        // The guide has its own Groups button, which stays in the guide.
+        else if (!searching && view != PhoneView.GUIDE) groups(row = true)
         if (searching) {
             val q = query.trim()
             val found by androidx.compose.runtime.produceState(emptyList<app.dayiplayer.data.db.ChannelEntity>(), q, playlist?.id) {
@@ -283,11 +281,10 @@ fun PhoneHome() {
                 }
             }
         } else if (view == PhoneView.GUIDE) {
-            PhoneGuide(Modifier.weight(1f).fillMaxWidth(), embedded = true)
+            PhoneGuide(Modifier.weight(1f).fillMaxWidth(), embedded = true, trailing = searchButton.takeIf { buttons })
         } else if (view == PhoneView.PROGRAMMES) {
             ThisChannel(vm, PhoneHomeView.programmesOf ?: current, current, playlist, settings, now, Modifier.weight(1f).fillMaxWidth())
         } else {
-        if (buttons) groupChips(row = true)
         val listState = rememberLazyListState()
         LaunchedEffect(listState, channels) {
             snapshotFlow { listState.layoutInfo.visibleItemsInfo.map { it.index } }

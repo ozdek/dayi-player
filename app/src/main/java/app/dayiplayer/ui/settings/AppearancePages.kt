@@ -182,7 +182,7 @@ internal fun ChannelListPage() {
         ToggleRow(
             t("Buttons above the channel list"), settings.menu.listButtons, { update { it.copy(menu = it.menu.copy(listButtons = !it.menu.listButtons)) } }, tag = "setting_list_buttons",
             caption = if (!phoneLayout) t("The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.")
-            else t("The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name."),
+            else t("Groups and Search under the video. Off leaves them as small buttons beside the channel's name."),
         )
         ToggleRow(t("Channel list with a small video window"), settings.listPreview, { update { it.copy(listPreview = !it.listPreview) } }, tag = "setting_list_preview")
         ToggleRow(t("Stay on the channel list after switching"), settings.stayOnList, { update { it.copy(stayOnList = !it.stayOnList) } }, tag = "setting_stay_on_list")

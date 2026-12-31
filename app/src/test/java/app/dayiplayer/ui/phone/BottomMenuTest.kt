@@ -291,13 +291,30 @@ class BottomMenuTest {
 
     private fun text(value: String) = rule.onAllNodesWithText(value).fetchSemanticsNodes().isNotEmpty()
 
+    /** No row of groups, playlist button or view buttons on an upright screen, whatever the setting. */
+    private fun assertOnlyGroupsAndSearch() {
+        assertTrue(exists("phone_groups_list") && exists("phone_channel_search"))
+        assertTrue(!exists("phone_view_guide") && !exists("phone_view_channels") && !exists("phone_group_chips") && !exists("phone_playlist_chip"))
+    }
+
+    /** The guide keeps its Groups button; Back returns to the channels. */
+    @Test
+    fun theGuideFromTheMenuGoesBackToTheChannels() {
+        show(FormFactor.PHONE)
+        tab("tab_guide")
+        rule.waitTurning(10_000) { exists("phone_guide") && exists("phone_groups_list") && exists("phone_channel_search") }
+        shot("list-buttons-phone-guide")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitTurning(10_000) { exists("phone_channel_list") }
+    }
+
     private fun noListButtons(s: AppSettings) = s.copy(menu = s.menu.copy(listButtons = false))
 
     @Test
     fun aPhoneShowsTheButtonsAboveTheChannelList() {
         show(FormFactor.PHONE)
         rule.waitTurning(15_000) { exists("phone_channel_0") }
-        assertTrue(exists("phone_view_guide") && exists("phone_group_chips"))
+        assertOnlyGroupsAndSearch()
         shot("list-buttons-phone-on")
     }
 
@@ -305,7 +322,7 @@ class BottomMenuTest {
     fun aPhoneCanHideTheButtonsAndKeepsGroupsAndSearch() {
         show(FormFactor.PHONE, ::noListButtons)
         rule.waitTurning(15_000) { exists("phone_channel_0") && exists("phone_groups_list") }
-        assertTrue(!exists("phone_view_guide") && !exists("phone_group_chips") && !exists("phone_playlist_chip"))
+        assertOnlyGroupsAndSearch()
         shot("list-buttons-phone-off")
         rule.onNodeWithTag("phone_groups_list").performClick()
         rule.waitTurning(10_000) { exists("phone_groups_dialog") }
@@ -335,8 +352,17 @@ class BottomMenuTest {
     fun anUprightTabletCanHideTheButtons() {
         show(FormFactor.TABLET, ::noListButtons)
         rule.waitTurning(15_000) { exists("phone_channel_0") && exists("phone_groups_list") }
-        assertTrue(!exists("phone_view_guide") && !exists("phone_group_chips"))
+        assertOnlyGroupsAndSearch()
         shot("list-buttons-tablet-off")
+    }
+
+    @Test
+    @Config(qualifiers = "w600dp-h960dp-port-xhdpi")
+    fun anUprightTabletShowsOnlyGroupsAndSearch() {
+        show(FormFactor.TABLET)
+        rule.waitTurning(15_000) { exists("phone_channel_0") && exists("phone_groups_list") }
+        assertOnlyGroupsAndSearch()
+        shot("list-buttons-tablet-on")
     }
 
     @Test

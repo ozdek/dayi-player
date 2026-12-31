@@ -1660,7 +1660,7 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Gib hier deinen Benutzernamen (nicht die E-Mail-Adresse) und dein Passwort ein und drücke dann auf Testen.",
 "Buttons above the channel list": "Schaltflächen über der Senderliste",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Die Reiter „TV-Programm“ und „Dieser Sender“ über dem Programmführer. Halte OK auf einem Sender für seine Sendungen gedrückt.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Playlist, Ansichten, Suche und Gruppen unter dem Video. Aus lässt kleine Schaltflächen „Gruppen“ und „Suchen“ neben dem Sendernamen.",
+"Groups and Search under the video. Off leaves them as small buttons beside the channel's name.": "Gruppen und Suche unter dem Video. Aus: Sie bleiben als kleine Tasten neben dem Sendernamen.",
 "Newly added films": "Neu hinzugefügte Filme",
 "Newly added series": "Neu hinzugefügte Serien",
 "%d days ago": "vor %d Tagen",
