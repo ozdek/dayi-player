@@ -5,9 +5,6 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-### Fixed
-- With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
-
 ## 0.9.87.1 — 2026-12-31
 
 Everything since 0.9.87.
@@ -23,6 +20,9 @@ Everything since 0.9.87.
 
 ### Fixed
 - **Movies and Series:** on slow devices, the “Continue watching” and “Recently added” rows could end up out of sight above the categories. The page now stays at the top and shows them.
+- With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
+- On a TV, the card you return to with Back could be left without its highlight. It is now marked as usual.
+- On a phone, the account window could sometimes open without your playlists and buttons.
 
 ## 0.9.87 — 2026-12-31
 
