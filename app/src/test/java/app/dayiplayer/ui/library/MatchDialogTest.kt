@@ -37,6 +37,7 @@ import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
@@ -125,7 +126,7 @@ class MatchDialogTest {
 
     private fun press(key: Key) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
-    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000) { what() }
+    private fun waitFor(what: () -> Boolean) = rule.waitTurning(10_000) { what() }
     private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Focused) { false } }
     private fun search(words: String) { rule.onNodeWithTag("match_search_input", useUnmergedTree = true).performTextReplacement(words); rule.waitForIdle() }
     private fun match(key: String) = runBlocking { graph.library.match(pid, key).first() }

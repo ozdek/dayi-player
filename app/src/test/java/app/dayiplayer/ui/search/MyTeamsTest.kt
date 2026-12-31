@@ -31,6 +31,7 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -129,7 +130,7 @@ class MyTeamsTest {
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     private fun says(text: String) = rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
-    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000) { what() }
+    private fun waitFor(what: () -> Boolean) = rule.waitTurning(10_000) { what() }
     private fun press(key: Key) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
 
     private fun shot(name: String) {

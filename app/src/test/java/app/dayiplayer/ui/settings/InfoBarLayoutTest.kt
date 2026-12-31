@@ -48,6 +48,7 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -105,7 +106,7 @@ class InfoBarLayoutTest {
     private fun press(tag: String) {
         val before = runBlocking { graph.settings.settings.first() }
         tap(tag)
-        rule.waitUntil(5_000) { runBlocking { graph.settings.settings.first() } != before }
+        rule.waitTurning(5_000) { runBlocking { graph.settings.settings.first() } != before }
         rule.waitForIdle()
     }
 
@@ -118,7 +119,7 @@ class InfoBarLayoutTest {
     }
 
     private fun focused(tag: String) {
-        rule.waitUntil(5_000) { runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isSuccess }
+        rule.waitTurning(5_000) { runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isSuccess }
     }
 
     private fun picture(name: String) {
@@ -152,7 +153,7 @@ class InfoBarLayoutTest {
             moveTo(to - from.topLeft)
             up()
         }
-        rule.waitUntil(5_000) { rule.waitForIdle(); runBlocking { graph.settings.settings.first() } != before }
+        rule.waitTurning(5_000) { rule.waitForIdle(); runBlocking { graph.settings.settings.first() } != before }
     }
 
     @Test
@@ -238,7 +239,7 @@ class InfoBarLayoutTest {
         picture("duzen-tv-tasinirken")
         val before = runBlocking { graph.settings.settings.first() }
         key(Key.DirectionCenter)
-        rule.waitUntil(5_000) { rule.waitForIdle(); runBlocking { graph.settings.settings.first() } != before }
+        rule.waitTurning(5_000) { rule.waitForIdle(); runBlocking { graph.settings.settings.first() } != before }
         assertEquals(LayoutSpot(InfoBarPlace.SCREEN, InfoBarAlign.LEFT), spot(InfoBarElement.LOGO))
         focused("infobar_logo")
         // Back leaves it where it was.

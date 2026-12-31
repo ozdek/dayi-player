@@ -99,10 +99,10 @@ class NewFeaturesTest {
 
     private fun theDemoLoads(device: FormFactor, name: String) {
         show(device, playlist = false)
-        rule.waitUntil(15_000) { exists("welcome_demo") }
+        rule.waitTurning(15_000) { exists("welcome_demo") }
         shot("welcome-$name")
         rule.onNodeWithTag("welcome_demo").performScrollTo().performClick()
-        rule.waitUntil(20_000) {
+        rule.waitTurning(20_000) {
             runBlocking(Dispatchers.IO) { graph.db.playlists().all().singleOrNull()?.lastSyncAt != null }
         }
         val demo = runBlocking(Dispatchers.IO) { graph.db.playlists().all().single() }
@@ -120,16 +120,16 @@ class NewFeaturesTest {
 
     private fun aSeriesIsFollowed(device: FormFactor, name: String) {
         show(device)
-        rule.waitUntil(15_000) { settings().activePlaylistId != null }
+        rule.waitTurning(15_000) { settings().activePlaylistId != null }
         graph.openTitle.value = settings().activePlaylistId!! to "series:1"
-        rule.waitUntil(15_000) { exists("details_notify") }
+        rule.waitTurning(15_000) { exists("details_notify") }
         rule.onNodeWithTag("details_notify").performScrollTo().performClick()
-        rule.waitUntil(10_000) { settings().menu.followedSeries != null }
+        rule.waitTurning(10_000) { settings().menu.followedSeries != null }
         val pid = settings().activePlaylistId!!
         assertTrue(Follows.following(settings(), pid, 1))
         shot("notify-$name")
         rule.onNodeWithTag("details_notify").performClick()
-        rule.waitUntil(10_000) { !Follows.following(settings(), pid, 1) }
+        rule.waitTurning(10_000) { !Follows.following(settings(), pid, 1) }
     }
 
     @Test
@@ -144,15 +144,15 @@ class NewFeaturesTest {
         rule.waitForIdle()
         val items = WhatsNew.items(File("src/main/assets/${WhatsNew.ASSET}").readText(), "0.9.83")
         rule.runOnIdle { UpdatePrompt.whatsNew = items }
-        rule.waitUntil(10_000) { exists("whats_new_ok") }
+        rule.waitTurning(10_000) { exists("whats_new_ok") }
         shot("whatsnew-$name")
         rule.onNodeWithTag("whats_new_ok").performClick()
-        rule.waitUntil(10_000) { !exists("whats_new") }
+        rule.waitTurning(10_000) { !exists("whats_new") }
         assertTrue("OK keeps it for the next version", settings().menu.whatsNew)
         rule.runOnIdle { UpdatePrompt.whatsNew = items }
-        rule.waitUntil(10_000) { exists("whats_new_off") }
+        rule.waitTurning(10_000) { exists("whats_new_off") }
         rule.onNodeWithTag("whats_new_off").performClick()
-        rule.waitUntil(10_000) { !settings().menu.whatsNew }
+        rule.waitTurning(10_000) { !settings().menu.whatsNew }
         assertFalse(exists("whats_new"))
     }
 

@@ -43,6 +43,7 @@ import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.ThemeState
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -100,7 +101,7 @@ class SettingsHomeTest {
 
     private fun press(key: Key, times: Int = 1) = repeat(times) { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle() }
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
-    private fun waitFor(what: () -> Boolean) = try { rule.waitUntil(5_000, what) } catch (e: Throwable) {
+    private fun waitFor(what: () -> Boolean) = try { rule.waitTurning(5_000, what) } catch (e: Throwable) {
         val now = rule.onAllNodes(isFocused()).fetchSemanticsNodes().map { it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { "?" } }
         throw AssertionError("focus is on $now, page ${SettingsPlace.page}, row ${SettingsPlace.row}, touch ${rule.activity.window.decorView.isInTouchMode}", e)
     }

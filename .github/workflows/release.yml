@@ -57,6 +57,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Robolectric fetches Android's jar from Maven while the tests run; a refused download failed the whole run.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('app/build.gradle.kts', 'gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
       - run: ./gradlew :core:test :app:testLiteDebugUnitTest --no-daemon
 
   lint:

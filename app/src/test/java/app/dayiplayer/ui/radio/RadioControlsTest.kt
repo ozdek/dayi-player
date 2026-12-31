@@ -22,6 +22,7 @@ import app.dayiplayer.ui.I18n
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.forcedFormFactor
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -103,9 +104,9 @@ class RadioControlsTest {
 
     /** [card]: a phone's small player, where Stop is in its full screen. */
     private fun theButtonsWork(shotName: String, card: Boolean = false) {
-        rule.waitUntil(15_000) { rule.onAllNodesWithText("Radio One").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitTurning(15_000) { rule.onAllNodesWithText("Radio One").fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText("Radio One")[0].performClick()
-        rule.waitUntil(10_000) { exists("radio_next") }
+        rule.waitTurning(10_000) { exists("radio_next") }
         shot(shotName)
         press("radio_next")
         assertEquals("Radio Two", playing())
@@ -132,7 +133,7 @@ class RadioControlsTest {
     @Test
     fun aPhoneHasTheTransportButtons() {
         show(FormFactor.PHONE)
-        rule.waitUntil(15_000) { exists("tab_radio") }
+        rule.waitTurning(15_000) { exists("tab_radio") }
         rule.onNodeWithTag("tab_radio").performScrollTo().performClick()
         theButtonsWork("radio-phone", card = true)
     }
@@ -141,7 +142,7 @@ class RadioControlsTest {
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
     fun aTabletHasTheTransportButtons() {
         show(FormFactor.TABLET)
-        rule.waitUntil(15_000) { exists("tab_radio") }
+        rule.waitTurning(15_000) { exists("tab_radio") }
         rule.onNodeWithTag("tab_radio").performScrollTo().performClick()
         theButtonsWork("radio-tablet")
     }
