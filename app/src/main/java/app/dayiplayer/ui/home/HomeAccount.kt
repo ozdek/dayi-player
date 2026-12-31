@@ -109,9 +109,11 @@ internal fun HomeAccount(settings: AppSettings, onClose: () -> Unit, onPlaylists
         )
         return
     }
+    // Read here, not inside the frame: a phone's sheet composes its content while it is being measured, and a list that
+    // arrived just then was sometimes never drawn, leaving the sheet without its rows and buttons.
+    val showProfiles = settings.profiles && profiles.isNotEmpty()
+    val lists = playlists
     DialogFrame(t("Account details"), "home_account_dialog", width = 640, onDismiss = onClose) {
-        val showProfiles = settings.profiles && profiles.isNotEmpty()
-        val lists = playlists
         val canAll = lists.orEmpty().count { it.enabled } > 1
         val all = canAll && settings.menu.live.allPlaylists && settings.library.allPlaylists
         // The focus starts on what is ticked.

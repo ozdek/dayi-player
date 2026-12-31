@@ -24,6 +24,8 @@ Everything since 0.9.87.
 ### Fixed
 - With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
 - **Movies and Series:** on slow devices, the “Continue watching” and “Recently added” rows could end up out of sight above the categories. The page now stays at the top and shows them.
+- On a TV, the card you return to with Back could be left without its highlight. It is now marked as usual.
+- On a phone, the account window could sometimes open without your playlists and buttons.
 - **A damaged database no longer takes every playlist with it.** Playlists, favourites, groups and watch progress are saved first and come back at the next start.
 - **Recordings** on channels whose server sends each viewer to its own address no longer stop within seconds; a dropped first connection is tried again; a Stalker channel no longer records nothing.
 - **Frozen or missing picture:** a new decoder is tried before the slower software one, a stuck decoder no longer holds up the next channels, and HLS channels that played sound only now show a picture.
