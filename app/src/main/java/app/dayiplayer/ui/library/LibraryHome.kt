@@ -168,13 +168,17 @@ fun LibraryScreen() {
     val first = remember { FocusRequester() }
     // The title opened from a row ("<row>\u001F<title>"): coming back from its page, the focus returns to that row and card.
     var backTo by rememberSaveable { mutableStateOf<String?>(null) }
+    val groupsFocus = remember { FocusRequester() }
+    // Where the remote starts: on the Movies tab, or on a page of one kind (no tabs) on the Groups button.
+    val start = if (phone || together) first else groupsFocus
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // Simkl: its watchlist and what was watched elsewhere, looked at again (one small call when unchanged).
     LaunchedEffect(Unit) { graph.appScope.launch { graph.trackers.pull() } }
     LaunchedEffect(Unit) {
-        if (backTo == null) focusSoon(first)
-        else { kotlinx.coroutines.delay(3_000); if (backTo != null) { backTo = null; focusSoon(first) } } // the card is gone: the tabs
+        if (backTo == null) focusSoon(start)
+        else { kotlinx.coroutines.delay(3_000); if (backTo != null) { backTo = null; focusSoon(start) } } // the card is gone: the header
     }
-    // TV: Left from the rows or the Movies tab opens the groups (like Live TV); closing it goes back there.
+    // TV: Left from the rows or the header's first button opens the groups (like Live TV); closing it goes back there.
     // Phones and tablets: a swipe to the right, or the Groups button.
     var drawer by remember { mutableStateOf(false) }
     var genreDrawer by remember { mutableStateOf(false) }
@@ -182,7 +186,6 @@ fun LibraryScreen() {
     val genresFocus = remember { FocusRequester() }
     var drawerUsed by remember { mutableStateOf(false) }
     var drawerBack by remember { mutableStateOf<FocusRequester?>(null) } // where the remote was when the groups opened
-    val groupsFocus = remember { FocusRequester() }
     val rowsFocus = remember { FocusRequester() }
     val inputMode = LocalInputModeManager.current
     LaunchedEffect(drawer) { if (!drawer && drawerUsed && (tv || inputMode.inputMode != InputMode.Touch)) drawerBack?.let { focusSoon(it) } }
@@ -194,7 +197,7 @@ fun LibraryScreen() {
     LaunchedEffect(holding) { if (holding == null && held) focusSoon(rowsFocus) }
     var removing by remember { mutableStateOf<String?>(null) } // the card taken off, until it has gone
 
-    Box(Modifier.fillMaxSize().onSwipe(enabled = !tv && !drawer) { openDrawer(first) }.testTag("library_screen")) {
+    Box(Modifier.fillMaxSize().onSwipe(enabled = !tv && !drawer) { openDrawer(start) }.testTag("library_screen")) {
         // The highlighted title's picture, behind the top of the screen, fading into the background.
         if (!phone) {
             val over = TopBarState.height
@@ -224,20 +227,22 @@ fun LibraryScreen() {
                         }
                         Text(if (together) t("Movies & Series") else if (seriesTab) t("Series") else t("Movies"), modifier = Modifier.padding(start = 4.dp, end = 12.dp), style = TextStyle(color = Tokens.Text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp))
                     }
-                    // Left on the first tab led nowhere (a viewer's email): it opens the groups too.
-                    val leftOpens = if (tv) Modifier.onPreviewKeyEvent { e ->
-                        (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer(first) }
+                    // Left on the first button led nowhere (a viewer's email): it opens the groups too.
+                    fun leftOpens(back: FocusRequester) = if (tv) Modifier.onPreviewKeyEvent { e ->
+                        (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer(back) }
                     } else Modifier
+                    val myList = !phone && (listed == true || savedTab)
                     // Phones: the bottom bar's Movies and Series tabs pick the tab; the page says which it is.
                     if (phone) Text(if (seriesTab) t("Series") else t("Movies"), modifier = Modifier.padding(top = 4.dp), style = TextStyle(color = Tokens.Text, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.4).sp))
-                    else {
-                        if (!together) Chip(t("All"), !savedTab, "library_tab_all", Modifier.focusRequester(first).then(leftOpens)) { savedChoice = false }
-                        else Chip(t("Movies"), !savedTab && !seriesTab, "library_tab_movies", Modifier.focusRequester(first).then(leftOpens)) { savedChoice = false; seriesTab = false }
-                        if (together) Chip(t("Series"), !savedTab && seriesTab, "library_tab_series") { savedChoice = false; seriesTab = true }
-                        if (listed == true || savedTab) Chip(t("My list"), savedTab, "library_tab_mylist") { savedChoice = true }
+                    else if (together) {
+                        Chip(t("Movies"), !savedTab && !seriesTab, "library_tab_movies", Modifier.focusRequester(first).then(leftOpens(first))) { savedChoice = false; seriesTab = false }
+                        Chip(t("Series"), !savedTab && seriesTab, "library_tab_series") { savedChoice = false; seriesTab = true }
                     }
+                    // My list: pressed again, or Back, shows everything again.
+                    if (myList) Chip(t("My list"), savedTab, "library_tab_mylist", if (together) Modifier else Modifier.focusRequester(first).then(leftOpens(first))) { savedChoice = !savedTab }
                     // The same groups on every screen; a TV's Left opens them too.
-                    GroupsButton(Modifier.focusRequester(if (phone) first else groupsFocus)) { openDrawer(if (phone) first else groupsFocus) }
+                    val groupsHere = if (phone) first else groupsFocus
+                    GroupsButton(Modifier.focusRequester(groupsHere).then(if (!phone && !together && !myList) leftOpens(groupsHere) else Modifier)) { openDrawer(groupsHere) }
                     if (!savedTab) GenresButton(Modifier.focusRequester(genresFocus)) { genreDrawer = true; genresUsed = true }
                     if (phone) SearchButton { nav.push(Screen.Search) }
                 }
@@ -251,6 +256,7 @@ fun LibraryScreen() {
                 )
             }
         }
+        androidx.activity.compose.BackHandler(enabled = savedTab && !drawer && !genreDrawer) { savedChoice = false; scope.launch { focusSoon(start) } }
         if (drawer) LibraryDrawer(
             lists, seriesTab,
             onPick = { category, all -> nav.push(Screen.LibraryAll(series = seriesTab, category = category, all = all, newest = all)) },
