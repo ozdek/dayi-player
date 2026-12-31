@@ -86,6 +86,7 @@ import androidx.compose.ui.layout.ContentScale
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.first
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 
@@ -255,7 +256,6 @@ fun ChannelPanel(
         androidx.compose.ui.platform.LocalInputModeManager.current.inputMode == androidx.compose.ui.input.InputMode.Touch
     // Each row's focus handle, to give the focus back to the row the channel menu was opened on.
     val rowHandles = remember(category) { HashMap<Long, FocusRequester>() }
-    LaunchedEffect(refocus) { if (refocus > 0) focusSoon(focused?.let { rowHandles[it.id] } ?: rowFocus) }
     val now = rememberNow()
     val focusManager = LocalFocusManager.current
     // Autoplay: the channel you rest on starts playing after a short pause.
@@ -273,13 +273,43 @@ fun ChannelPanel(
     // Loop lists (Reddit, a viewer's email): only the press itself wraps; a hold stops at the end as before.
     var focusedIndex by remember { mutableStateOf(-1) }
     val firstStep = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
-    fun wrapTo(index: Int) = holdScope.launch {
-        listState.scrollToItem(index)
-        repeat(30) {
-            val id = channels.peek(index)?.id
-            if (id != null && runCatching { rowHandles.getOrPut(id) { FocusRequester() }.requestFocus() }.isSuccess) return@launch
-            delay(16)
+    /** The row that has the focus this moment; -1 while none has. */
+    var rowInFocus by remember { mutableStateOf(-1) }
+    val wrapping = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
+    // Reddit (Djjubee), Up on the first channel: the last rows load late, and once they are in, the list builds the row again
+    // and its focus falls to the video behind (requestFocus() says neither, Compose 1.11). Asked until the row keeps it, or
+    // the viewer presses the next key.
+    fun wrapTo(index: Int) {
+        wrapping[0]?.cancel()
+        wrapping[0] = holdScope.launch {
+            listState.scrollToItem(index)
+            var kept = 0
+            repeat(180) {
+                // The list can reload meanwhile (report 452: 40 rows left of 9 671); peek past its end throws.
+                if (index >= channels.itemCount) return@launch
+                if (rowInFocus == index) {
+                    if (++kept >= 40) return@launch
+                } else {
+                    kept = 0
+                    channels.peek(index)?.id?.let { id -> runCatching { rowHandles.getOrPut(id) { FocusRequester() }.requestFocus() } }
+                }
+                delay(16)
+            }
         }
+    }
+    LaunchedEffect(refocus) {
+        if (refocus <= 0) return@LaunchedEffect
+        val held = focused
+        val at = focusedIndex
+        focusSoon(held?.let { rowHandles[it.id] } ?: rowFocus)
+        // The held row may have just left the list (Hide channel; Reddit, Tokyotree: Up/Down then started at the top): the
+        // channel now in its place takes the focus.
+        if (held == null || at < 0) return@LaunchedEffect
+        val gone = kotlinx.coroutines.withTimeoutOrNull(2_000) {
+            androidx.compose.runtime.snapshotFlow { channels.itemCount > 0 && channels.peek(at.coerceAtMost(channels.itemCount - 1))?.id.let { it != null && it != held.id } }
+                .first { it }
+        }
+        if (gone == true) wrapTo(at.coerceAtMost(channels.itemCount - 1))
     }
     val hold = remember(wrap, channels, rowHandles) { HoldStepper { delta ->
         val first = firstStep.getAndSet(false)
@@ -399,6 +429,7 @@ fun ChannelPanel(
                 modifier = Modifier
                     .fillMaxSize()
                     .onPreviewKeyEvent { e ->
+                        if (e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount == 0) wrapping[0]?.cancel()
                         val archived = focused?.takeIf { e.key == Key.DirectionLeft && hasArchive(it) }
                         if (archived != null) {
                             when (leftPress.onKey(e.nativeKeyEvent)) {
@@ -454,7 +485,10 @@ fun ChannelPanel(
                         modifier = (if (isTarget) Modifier.focusRequester(rowFocus) else Modifier)
                             .then(if (touch && channel != null && picked?.id == channel.id && !playingThis) Modifier.border(1.dp, Tokens.Outline, RoundedCornerShape(14.dp)) else Modifier)
                             .then(if (channel != null) Modifier.focusRequester(rowHandles.getOrPut(channel.id) { FocusRequester() }) else Modifier)
-                            .onFocusChanged { if (it.isFocused && channel != null) { focused = channel; picked = null; focusedIndex = index } },
+                            .onFocusChanged {
+                                if (it.isFocused) rowInFocus = index else if (rowInFocus == index) rowInFocus = -1
+                                if (it.isFocused && channel != null) { focused = channel; picked = null; focusedIndex = index }
+                            },
                         onClick = { channel?.let { if (touch) picked = it; onTune(it) } },
                         onLongClick = { channel?.let(onRowMenu) },
                     )
@@ -831,6 +865,12 @@ private fun CategoriesRail(
     // A long Left goes to the very top of the list (its first row you can focus; the "All playlists" title is only text).
     val topAt = shown.indexOfFirst { !(it is RailEntry.Header && it.playlist == null) }
     val topFocus = remember { FocusRequester() }
+    // Reddit (Djjubee): the groups loop as the channel list does ("Loop lists"): Up on the first goes to the last, Down on
+    // the last to the first. The press itself only; a hold stops at the end.
+    val graph = app.dayiplayer.ui.LocalGraph.current
+    val bottomIndex = shown.lastIndex
+    val bottomFocus = remember { FocusRequester() }
+    var focusedAt by remember { androidx.compose.runtime.mutableIntStateOf(-1) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val browse = rememberSettledBrowse(onBrowse)
     val leftPress = remember { app.dayiplayer.ui.components.LongPressDetector() }
@@ -866,6 +906,14 @@ private fun CategoriesRail(
                     }
                     e.type != KeyEventType.KeyDown -> false
                     e.key == Key.DirectionRight -> { browse.flush(); onClose(); true }
+                    e.key == Key.DirectionUp && focusedAt == topAt && bottomIndex > topAt && topAt >= 0 && e.nativeKeyEvent.repeatCount == 0 && graph.settings.latest.wrapLists -> {
+                        scope.launch { state.scrollToItem(bottomIndex); focusSoon(bottomFocus) }
+                        true
+                    }
+                    e.key == Key.DirectionDown && focusedAt == bottomIndex && bottomIndex > topAt && topAt >= 0 && e.nativeKeyEvent.repeatCount == 0 && graph.settings.latest.wrapLists -> {
+                        scope.launch { state.scrollToItem(topAt); focusSoon(topFocus) }
+                        true
+                    }
                     else -> false
                 }
             },
@@ -873,9 +921,12 @@ private fun CategoriesRail(
         contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 24.dp, bottom = 8.dp),
     ) {
         // A playlist's title keeps its key as it folds, so the focus stays on it.
-        itemsIndexed(shown, key = { i, e -> if (e is RailEntry.ListHeader) "list-${e.header.playlist.id}" else "$i-${e.hashCode()}" }) { i, entry ->
+        itemsIndexed(shown, key = { i, e -> if (e is RailEntry.ListHeader) "list-${e.header.playlist.id}" else "$i-${if (e is RailEntry.Pick) e.category.hashCode() else e.hashCode()}" }) { i, entry ->
             if (entry is RailEntry.Lists || entry is RailEntry.ListHeader) {
-                val modifier = (if (i == topAt) Modifier.focusRequester(topFocus) else Modifier).fillMaxWidth()
+                val modifier = (if (i == topAt) Modifier.focusRequester(topFocus) else Modifier)
+                    .then(if (i == bottomIndex) Modifier.focusRequester(bottomFocus) else Modifier)
+                    .onFocusChanged { if (it.hasFocus) focusedAt = i }
+                    .fillMaxWidth()
                 if (entry is RailEntry.Lists) {
                     app.dayiplayer.ui.guide.ListsChip(entry.label, null, "rail_lists_chip", modifier) { browse.flush(); onRail(entry) }
                 } else if (entry is RailEntry.ListHeader) {
@@ -928,12 +979,16 @@ private fun CategoriesRail(
                 onLongClick = (entry as? RailEntry.Pick)?.let { p -> { onHold(p.category) } },
                 modifier = (if (i == selectedIndex) Modifier.focusRequester(first) else Modifier)
                     .then(if (i == topAt) Modifier.focusRequester(topFocus) else Modifier)
+                    .then(if (i == bottomIndex) Modifier.focusRequester(bottomFocus) else Modifier)
                     .then(if (entry is RailEntry.SwitchPlaylist) Modifier.testTag("rail_playlist_${entry.playlist.id}") else Modifier)
                     .then(if (entry is RailEntry.Header) Modifier.testTag("rail_header_${entry.playlist?.id}") else Modifier)
                     // A section's lists sit a little in from its title.
                     .padding(start = if (tree && entry is RailEntry.Pick) 12.dp else 0.dp)
                     .fillMaxWidth()
-                    .onFocusChanged { if (it.isFocused && entry is RailEntry.Pick) browse.focus(entry.category) },
+                    .onFocusChanged {
+                        if (it.isFocused) focusedAt = i
+                        if (it.isFocused && entry is RailEntry.Pick) browse.focus(entry.category)
+                    },
                 container = app.dayiplayer.ui.guide.groupRowColor(highlight),
                 shape = Tokens.PillShape,
                 scale = 1.02f,

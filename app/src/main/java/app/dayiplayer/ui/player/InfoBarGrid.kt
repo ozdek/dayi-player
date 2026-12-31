@@ -107,7 +107,8 @@ internal fun infoBarPlaced(
                 // GitHub #229 (upstream): from the archive, the programme being watched, not the one on air now.
                 val title = if (catchup != null) catchup.title ?: t("Catch-up") else current?.title
                 val style = TextStyle(color = if (title != null) Tokens.Text else Tokens.TextSecondary, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium)
-                words(title ?: if (compact) null else t("No programme information"), style)
+                // Discussion #212: a channel with no guide linked at all never gets one: nothing is said there.
+                words(title ?: if (compact || channel.epgRef == null) null else t("No programme information"), style)
             }
             InfoBarElement.NEXT -> words(next?.let { tf("Next: %s  %s", formatTime(it.startMs), it.title) }, secondary)
             InfoBarElement.CLOCK -> if (thin) null else ({ Clock(TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.Medium)) })

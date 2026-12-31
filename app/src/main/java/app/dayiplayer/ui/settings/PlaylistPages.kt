@@ -408,7 +408,12 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
     // The panel is asked again while the page is on screen (connections change), and at once when a stream of this account starts or stops.
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(p.id, p.lastSyncAt, ownStreams, lifecycle) {
-        if (p.type != PlaylistType.XTREAM && p.type != PlaylistType.M3U_URL) return@LaunchedEffect
+        if (p.type == PlaylistType.M3U_FILE) return@LaunchedEffect
+        // A Stalker portal only says when the subscription ends: asked once, not on the panel's clock.
+        if (p.type == PlaylistType.STALKER) {
+            account = graph.playlists.xtreamAccount(p.id)
+            return@LaunchedEffect
+        }
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
                 // A panel that didn't answer leaves the last answer on screen.

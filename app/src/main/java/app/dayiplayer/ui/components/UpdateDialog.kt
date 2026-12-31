@@ -111,6 +111,7 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
                     throw e
                 } catch (e: Exception) {
                     Log.w("Dayi Player", "Update download failed", e)
+                    app.dayiplayer.data.EventLog.problem("Update", "download failed: " + e.javaClass.simpleName)
                     message = downloadFailed(e)
                     return@launch
                 } finally {
@@ -125,6 +126,7 @@ fun UpdateDialog(release: Release, onClose: () -> Unit) {
                     }
                 } catch (e: Exception) {
                     Log.w("Dayi Player", "Update installer failed", e)
+                    app.dayiplayer.data.EventLog.problem("Update", "installer failed: " + e.javaClass.simpleName)
                     message = t("Couldn't open the installer") + "\n" + errorLine(e)
                 }
             } finally {

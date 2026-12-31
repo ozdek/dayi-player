@@ -129,7 +129,115 @@ class Media3Engine(
     /** The source playing reads an HLS list as one TS stream ([HlsAsTsDataSource]); and the channels that failed so. */
     private var allAudioPath = false
     // Kept by channel, not link: a link with a new token each tune would be tried (and waited for) every time.
-    private val allAudioFailed = HashSet<String>()
+    // Kept for a week across restarts, so each start of the app doesn't wait on the same channel again (upstream reports 427, 479).
+    private val allAudioPrefs by lazy { context.getSharedPreferences("hls_all_audio", Context.MODE_PRIVATE) }
+    private val allAudioFailed: MutableSet<String> by lazy {
+        val weekAgo = System.currentTimeMillis() - WEEK_MS
+        allAudioPrefs.getStringSet("failed", emptySet()).orEmpty()
+            .mapNotNull { e -> e.substringBefore('|').toLongOrNull()?.takeIf { it > weekAgo }?.let { e.substringAfter('|') } }.toHashSet()
+    }
+
+    private fun rememberAllAudioFailed(channelKey: String) {
+        allAudioFailed += channelKey
+        val now = System.currentTimeMillis()
+        val kept = allAudioPrefs.getStringSet("failed", emptySet()).orEmpty()
+            .filter { e -> e.substringBefore('|').toLongOrNull()?.let { it > now - WEEK_MS } == true && e.substringAfter('|') != channelKey }
+            .takeLast(500)
+        allAudioPrefs.edit().putStringSet("failed", (kept + "$now|$channelKey").toSet()).apply()
+    }
+
+    /** Bytes the channel's own connections brought, as counted at the last tick. */
+    private var tickBytes = 0L
+    private var requestedAtMs = 0L
+    private val answers = AnswerWatch()
+
+    /** A decoder handed on from the channel before gave no picture on this device: each channel gets its own for this run of the app. */
+    @androidx.annotation.VisibleForTesting
+    @Volatile internal var decoderEachChannel = false
+
+    /** The channel playing now when its stream is HLS. */
+    private var hlsChannelKey: String? = null
+
+    /**
+     * HLS channels whose H.264 has no IDR frames (upstream GitHub #221): Media3's reader then gives the decoder nothing. Their
+     * I-frames count as keyframes, as on plain TS links. Kept between runs.
+     */
+    private val nonIdrPrefs by lazy { context.getSharedPreferences("non_idr_hls", Context.MODE_PRIVATE) }
+    private val nonIdrHlsChannels: MutableSet<String> by lazy {
+        runCatching { nonIdrPrefs.getStringSet("channels", emptySet()).orEmpty().toMutableSet() }.getOrDefault(mutableSetOf())
+    }
+
+    /** True when [key] is newly noted. */
+    private fun noteNonIdr(key: String): Boolean {
+        if (!nonIdrHlsChannels.add(key)) return false
+        // Past 500 channels the list starts again, and those are found once more when they are next watched.
+        if (nonIdrHlsChannels.size > 500) { nonIdrHlsChannels.clear(); nonIdrHlsChannels += key }
+        runCatching { nonIdrPrefs.edit().putStringSet("channels", HashSet(nonIdrHlsChannels)).apply() }
+        return true
+    }
+
+    private fun nonIdrHlsExtractors(): androidx.media3.exoplayer.hls.HlsExtractorFactory =
+        androidx.media3.exoplayer.hls.DefaultHlsExtractorFactory(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES, true)
+            .experimentalSetCodecsToParseWithinGopSampleDependencies(C.VIDEO_CODEC_FLAG_H264 or C.VIDEO_CODEC_FLAG_H265)
+
+    /** Seconds of the stream loaded, the sound decoding, and the picture's decoder given nothing: a stream without IDR frames. */
+    private fun noPictureInput(p: ExoPlayer) {
+        val key = hlsChannelKey ?: return
+        if (key in nonIdrHlsChannels || p.videoFormat == null) return
+        val video = p.videoDecoderCounters?.also { it.ensureUpdated() } ?: return
+        val sound = p.audioDecoderCounters?.also { it.ensureUpdated() } ?: return
+        // Sound sent undecoded (Dolby Digital) counts nothing in, only out.
+        if (video.queuedInputBufferCount != 0 || sound.queuedInputBufferCount + sound.renderedOutputBufferCount == 0) return
+        noteNonIdr(key)
+        app.dayiplayer.data.EventLog.note("Player", "No picture reaches the decoder with ${p.totalBufferedDuration} ms of the stream loaded: the stream's I-frames count as keyframes for this channel")
+        main.removeCallbacks(retryRunnable)
+        reconnector.reset()
+        rebuildAndResume()
+    }
+
+    /** The decoder took a second or more of pictures and gave none: not waited for until the "stuck loading" time. */
+    private fun noPictureOutput() {
+        val video = player.videoDecoderCounters?.also { it.ensureUpdated() } ?: return
+        if (decoderEachChannel || softwareVideo || settings.useTunneling || SystemClock.elapsedRealtime() - requestedAtMs < 5_000) return
+        if (video.queuedInputBufferCount < 30 || video.renderedOutputBufferCount + video.droppedBufferCount + video.skippedOutputBufferCount > 0) return
+        decoderEachChannel = true
+        app.dayiplayer.data.EventLog.note("Player", "The video decoder ${videoDecoder.orEmpty()} took ${video.queuedInputBufferCount} pictures and gave none: a new one, and one for each channel from now on")
+        main.removeCallbacks(retryRunnable)
+        reconnector.reset()
+        rebuildAndResume()
+    }
+
+    /** The playback thread doesn't answer (a decoder that never returned, upstream report 507): the channel goes on with a new player. */
+    private fun playerHung() {
+        app.dayiplayer.data.EventLog.problem("Player", "The player stopped answering ($videoDecoder): a new one")
+        main.removeCallbacks(retryRunnable)
+        reconnector.reset()
+        rebuildOnNewViewAndResume()
+    }
+
+    private fun rebuildOnNewViewAndResume() {
+        val place = player.currentPosition.takeIf { (isFilm() || rewound) && player.playbackState != Player.STATE_ENDED }
+        rebuildPlayerOnNewView()
+        forgetTracks()
+        if (place != null) player.seekTo(place)
+        startCurrent(keepPlace = true)
+    }
+
+    private var refreshNs = 0L
+    private var refreshAskedMs = 0L
+
+    /** How long the screen shows one refresh, asked once a second ("Match refresh rate" changes it); 0 when it doesn't say. Playback thread. */
+    private fun screenRefreshNs(): Long {
+        val now = SystemClock.elapsedRealtime()
+        if (refreshAskedMs == 0L || now - refreshAskedMs >= 1_000) {
+            refreshAskedMs = now
+            val rate = runCatching {
+                (context.getSystemService(Context.DISPLAY_SERVICE) as android.hardware.display.DisplayManager).getDisplay(android.view.Display.DEFAULT_DISPLAY)?.refreshRate
+            }.getOrNull()
+            refreshNs = rate?.takeIf { it >= 20f }?.let { (1_000_000_000 / it).toLong() } ?: 0L
+        }
+        return refreshNs
+    }
     private val bufferScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
 
     /** Reddit (Mi Box S): MPEG-TS streams don't state their frame rate, so "Match refresh rate" measures it. */
@@ -223,12 +331,20 @@ class Media3Engine(
 
     private val tick = object : Runnable {
         override fun run() {
+            // Not elapsedRealtime: a device that slept has kept nobody waiting.
+            if (request == null) answers.reset()
+            else if (answers.onSample(SystemClock.uptimeMillis()) { answer -> Handler(player.playbackLooper).post { answer() } }) playerHung()
             val p = player
+            val bytes = loaded.get()
+            val came = bytes - tickBytes
+            tickBytes = bytes
             if (request != null && pausedAtMs == null) {
                 val buffering = p.playbackState == Player.STATE_BUFFERING
                 // Logged: these restarts were silent, and a loop of them (report #234) left nothing to go on.
                 val picture = p.videoDecoderCounters
-                if (reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, buffering, p.currentPosition) { replaceStuckDecoder(picture) }) {
+                // Data still coming in is a slow start, not a stall.
+                val arriving = came > 0 && p.totalBufferedDuration < 5_000
+                if (reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, buffering, p.currentPosition, arriving) { replaceStuckDecoder(picture) }) {
                     val r = request
                     if (r != null && leaveAllAudioPath(r, "stuck loading for ${settings.stuckRestartSec} s")) Unit
                     else if (r != null && archiveSpan != null && !r.played && r.alternatives.isNotEmpty()) {
@@ -260,7 +376,10 @@ class Media3Engine(
                 if (video != null && !softwareVideo && !settings.preferSoftwareDecoder && !settings.useTunneling) {
                     val counters = p.videoDecoderCounters?.also { it.ensureUpdated() }
                     val shown = counters?.renderedOutputBufferCount?.toLong()
-                    if (shown != null && frozenPicture.onSample(SystemClock.elapsedRealtime(), p.isPlaying, shown, p.currentPosition)) {
+                    // Without a surface (another app on top) no picture can be shown.
+                    val surface = (boundView?.videoSurfaceView as? android.view.SurfaceView)?.holder?.surface?.isValid != false
+                    val leftOut = counters?.let { it.droppedBufferCount.toLong() + it.skippedOutputBufferCount } ?: 0L
+                    if (shown != null && frozenPicture.onSample(SystemClock.elapsedRealtime(), p.isPlaying && surface, shown, p.currentPosition, leftOut)) {
                         val what = "The picture stopped while the sound played (${video.sampleMimeType} ${video.width}×${video.height})"
                         if (!amlogicFailed(what, video)) {
                             val next = request?.let { decoderChoice.onFrozenPicture(it.channelKey, isAmlogicDecoder(videoDecoder), SystemClock.elapsedRealtime()) }
@@ -285,6 +404,13 @@ class Media3Engine(
                 if (video != null && video.frameRate <= 0 && _state.value.frameRate == null) {
                     val frames = p.videoDecoderCounters?.let { it.ensureUpdated(); it.renderedOutputBufferCount.toLong() + it.droppedBufferCount }
                     if (frames != null) countedRate.onSample(SystemClock.elapsedRealtime(), p.isPlaying, frames)?.let { fps -> _state.update { it.copy(frameRate = fps) } }
+                }
+                // Last: either may replace the player.
+                if (p === player && p.playbackState == Player.STATE_BUFFERING && request?.played == false &&
+                    SystemClock.elapsedRealtime() - requestedAtMs >= 3_000 && p.totalBufferedDuration >= 5_000
+                ) {
+                    noPictureInput(p)
+                    noPictureOutput()
                 }
             }
             main.postDelayed(this, 1_000)
@@ -495,7 +621,7 @@ class Media3Engine(
                 super.buildVideoRenderers(context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs, out)
                 val at = out.indexOfFirst { it is androidx.media3.exoplayer.video.MediaCodecVideoRenderer }
                 if (at < 0) return
-                freshDecoderRenderer(context, getCodecAdapterFactory(), mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs, stuck::get)
+                freshDecoderRenderer(context, getCodecAdapterFactory(), mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs, stuck::get, newDecoder = { decoderEachChannel }, refreshNs = ::screenRefreshNs)
                     ?.let { out[at] = it }
             }
 
@@ -575,7 +701,7 @@ class Media3Engine(
             .setWakeMode(C.WAKE_MODE_NETWORK)
             // Report #237 (Vontar X3): the video's decoder let go of the screen slower than Media3's 2 s, which ended
             // playback ("Detaching surface timed out") as the picture moved between the guide's preview and fullscreen.
-            .setDetachSurfaceTimeoutMs(8_000)
+            .setDetachSurfaceTimeoutMs(4_000) // under the 5 s after which Android calls the app frozen
             .build()
             .apply {
                 videoChangeFrameRateStrategy = frameRateStrategy(s)
@@ -659,6 +785,13 @@ class Media3Engine(
         alternatives: List<String>, subtitle: ExternalSubtitle?, quick: Boolean,
     ) {
         main.removeCallbacks(retryRunnable)
+        // Leaving a channel that hung the player: the next one doesn't wait for the 6 s to pass.
+        if (answers.silentMs(SystemClock.uptimeMillis()) >= 2_500) {
+            answers.reset()
+            app.dayiplayer.data.EventLog.note("Player", "The player didn't answer as the channel was left ($videoDecoder): a new one")
+            rebuildPlayerOnNewView()
+        }
+        requestedAtMs = SystemClock.elapsedRealtime()
         silentAudio = false
         plutoSid = java.util.UUID.randomUUID().toString()
         request = Request(
@@ -712,8 +845,9 @@ class Media3Engine(
             archiveLinkAt(r, archiveOffsetMs + player.currentPosition)?.let { request = it; return startCurrent() }
         }
         handingOver = false
-        // A film reconnecting mid-way carries on where it was (at its end it starts again, as before).
-        val place = if (keepPlace && isFilm() && player.playbackState != Player.STATE_ENDED) player.currentPosition
+        // A film reconnecting mid-way carries on where it was (at its end it starts again, as before). So does live TV
+        // the viewer rewound: reconnecting must not throw them back to the live picture.
+        val place = if (keepPlace && (isFilm() || rewound) && player.playbackState != Player.STATE_ENDED) player.currentPosition
             else r.startAtMs.takeIf { it > 0 && !r.played }
                 // An archive starts at the programme's start: some servers hand it as a list the player reads as live, whose
                 // default place is its live end, "now" (GitHub #16, EDEM). 1 ms, not 0: Media3 reads a start of 0 as "no start given".
@@ -771,10 +905,19 @@ class Media3Engine(
             }
             .build()
         val live = archiveSpan == null && !r.channelKey.startsWith(VOD_KEY) && StreamType.lengthIsMadeUp(r.url)
+        // Plain TS links hand the decoder whole pictures (WholePictures.kt) unless Settings → Playback turns it off. A beta
+        // setting puts DVB subtitles on the stream's clock (SubtitleClock.kt). With both off the extractors stay as they are.
+        val syncSubtitles = settings.playback.syncDvbSubtitles
+        val plain = if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS
+        val tsFlags = if (settings.compatVideo) 0 else TS_FLAGS
+        // (The subtitle clock's factory does the FLV fix itself.)
         val extractors = when {
-            // A beta setting: off keeps the extractors exactly as they are; on puts DVB subtitles on the stream's clock (SubtitleClock.kt).
-            settings.playback.syncDvbSubtitles -> SubtitleClockExtractorsFactory(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS, if (settings.compatVideo) 0 else TS_FLAGS, TS_SUBTITLES)
-            else -> FlvFixingExtractors(if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS)
+            settings.playback.wholePictures -> SubtitleClockExtractorsFactory(plain, tsFlags, TS_SUBTITLES) {
+                if (syncSubtitles) SubtitleClockPayloadReaderFactory(tsFlags, TS_SUBTITLES, wholePictures = true)
+                else WholePictureReaders(tsFlags, TS_SUBTITLES)
+            }
+            syncSubtitles -> SubtitleClockExtractorsFactory(plain, tsFlags, TS_SUBTITLES)
+            else -> FlvFixingExtractors(plain)
         }
         val factory = DefaultMediaSourceFactory(if (live) androidx.media3.datasource.DataSource.Factory { LengthUnknown(dataSource.createDataSource()) } else dataSource, extractors)
         r.drm?.let { spec -> val manager = DrmSupport.sessionManager(spec, network); factory.setDrmSessionManagerProvider { manager } }
@@ -784,16 +927,23 @@ class Media3Engine(
             // A live HLS channel read as one TS stream (setting, off by default), so every sound PID is a track. Not archives,
             // films, DRM or the rewind buffer; a channel that failed so before it played goes back to the HLS player.
             allAudioPath = settings.playback.hlsAllAudio && plainHls && live && local == null && r.channelKey !in allAudioFailed
+            hlsChannelKey = r.channelKey.takeIf { plainHls && !allAudioPath }
+            val nonIdr = plainHls && r.channelKey in nonIdrHlsChannels
             if (allAudioPath) {
                 androidx.media3.exoplayer.source.ProgressiveMediaSource.Factory({ HlsAsTsDataSource(dataSource.createDataSource()) }, extractors)
                     .createMediaSource(item.buildUpon().setMimeType(androidx.media3.common.MimeTypes.VIDEO_MP2T).build())
             } else if (hlsReadStream == r.url && plainHls) {
                 androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setAllowChunklessPreparation(false)
-                    .setExtractorFactory(if (settings.playback.syncDvbSubtitles) SubtitleClockHlsExtractorFactory(ignorePlaylistCodecs = true) else HlsIgnoringPlaylistCodecs)
+                    .setExtractorFactory(
+                        if (settings.playback.syncDvbSubtitles) SubtitleClockHlsExtractorFactory(ignorePlaylistCodecs = true, allowNonIdrKeyframes = nonIdr)
+                        else HlsIgnoringPlaylistCodecs(if (nonIdr) nonIdrHlsExtractors() else androidx.media3.exoplayer.hls.HlsExtractorFactory.DEFAULT),
+                    )
                     .createMediaSource(item)
             } else if (settings.playback.syncDvbSubtitles && plainHls && item.localConfiguration?.subtitleConfigurations.isNullOrEmpty()) {
                 // A subtitle file of the viewer's own is only added by the factory below: that one keeps the plain extractors.
-                androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setExtractorFactory(SubtitleClockHlsExtractorFactory()).createMediaSource(item)
+                androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setExtractorFactory(SubtitleClockHlsExtractorFactory(allowNonIdrKeyframes = nonIdr)).createMediaSource(item)
+            } else if (nonIdr && item.localConfiguration?.subtitleConfigurations.isNullOrEmpty()) {
+                androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setExtractorFactory(nonIdrHlsExtractors()).createMediaSource(item)
             } else factory.createMediaSource(item)
         } catch (e: IllegalStateException) {
             val kind = android.net.Uri.parse(r.url).scheme ?: "?"
@@ -906,9 +1056,12 @@ class Media3Engine(
 
     /** A new player with the decoders chosen now; it plays nothing yet. */
     private fun rebuildPlayer() {
+        // The place goes along: a new player for a setting or a speed started a film over.
+        val at = if (player.playbackState == Player.STATE_ENDED) 0L else player.currentPosition
         player.removeListener(listener)
         player.release()
         player = buildPlayer(settings)
+        if (at > 0) player.seekTo(at)
         applyPreferences(settings)
         boundView?.player = player
         freshPlayer = true
@@ -973,7 +1126,7 @@ class Media3Engine(
 
     /** A new player with the decoders chosen now, carrying on where the stream was. */
     private fun rebuildAndResume() {
-        val place = player.currentPosition.takeIf { isFilm() && player.playbackState != Player.STATE_ENDED }
+        val place = player.currentPosition.takeIf { (isFilm() || rewound) && player.playbackState != Player.STATE_ENDED }
         rebuildPlayer()
         forgetTracks()
         if (place != null) player.seekTo(place) // startCurrent reads a film's place from the player, and the new one knows none
@@ -983,7 +1136,7 @@ class Media3Engine(
     /** A list read as one stream failed or stalled before it played: once, the usual HLS player instead. */
     private fun leaveAllAudioPath(r: Request, why: String): Boolean {
         if (!allAudioPath || r.played) return false
-        allAudioFailed += r.channelKey
+        rememberAllAudioFailed(r.channelKey)
         app.dayiplayer.data.EventLog.note("Player", "${app.dayiplayer.data.Logs.archiveForm(r.url)}: every sound track failed (${app.dayiplayer.data.Logs.clean(why).take(160)}); the usual HLS player instead")
         main.removeCallbacks(retryRunnable)
         reconnector.reset()
@@ -1096,7 +1249,9 @@ class Media3Engine(
         }.orEmpty()
         val what = "${app.dayiplayer.data.Logs.archiveForm(r.url)}: ${status?.let { "HTTP $it" } ?: error.errorCodeName} (${issue.name}), played=${r.played}$cause"
         // A stream Dayi Player can't decode is Dayi Player's to fix; dead channels and busy accounts are the provider's.
-        if (issue == PlaybackIssue.UNSUPPORTED_FORMAT) app.dayiplayer.data.EventLog.problem("Player", what) else app.dayiplayer.data.EventLog.note("Player", what)
+        // Nor a picture larger than any of the device's decoders takes (upstream report 558: 4K H.264 on a small box).
+        val beyondDevice = player.currentTracks.groups.any { g -> g.type == C.TRACK_TYPE_VIDEO && (0 until g.length).any { g.getTrackSupport(it) == C.FORMAT_EXCEEDS_CAPABILITIES } }
+        if (issue == PlaybackIssue.UNSUPPORTED_FORMAT && !beyondDevice) app.dayiplayer.data.EventLog.problem("Player", what) else app.dayiplayer.data.EventLog.note("Player", what)
         reconnector.onIssue(issue, status?.let { "HTTP $it" } ?: error.errorCodeName, played = r.played)
     }
 
@@ -1376,6 +1531,7 @@ class Media3Engine(
         // Forward into the live end of a rewind window: back to the live edge (going back always goes back, even in a short window).
         val toEdge = info.live && target >= info.durationMs - LIVE_EDGE_MS && target > info.positionMs
         if (info.live) rewound = !toEdge
+        watchdog.reset() // a held arrow keeps the player loading: each jump starts the "stuck loading" time over
         if (toEdge) player.seekToDefaultPosition() else player.seekTo(target)
     }
 
@@ -1726,6 +1882,7 @@ class Media3Engine(
         private const val FRESH_PLAYER_WAIT_MS = 1_500L
         private const val BUSY_NOTICE = "Your account is busy on another device — waiting for it to free up…"
 
+        private const val WEEK_MS = 7 * 86_400_000L
         private const val TS_FLAGS = DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES or DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS
         // Closed captions ride inside the video, and IPTV streams seldom announce them: offer them anyway, as
         // ExoPlayer once did (Reddit, 5 Dec 2026). A channel without any shows nothing when they are chosen.
@@ -1960,12 +2117,12 @@ internal fun pickSubtitle(languages: List<String?>): Int? =
  * Media3 reads an HLS segment for only the codecs its playlist names: AAC sound in a playlist that names only the video is
  * left out (Raima's TOX3, reports #152 #153). For the second try on such a link, the segments are read for what they hold.
  */
-private object HlsIgnoringPlaylistCodecs : androidx.media3.exoplayer.hls.HlsExtractorFactory by androidx.media3.exoplayer.hls.HlsExtractorFactory.DEFAULT {
+private class HlsIgnoringPlaylistCodecs(private val base: androidx.media3.exoplayer.hls.HlsExtractorFactory) : androidx.media3.exoplayer.hls.HlsExtractorFactory by base {
     override fun createExtractor(
         uri: android.net.Uri, format: androidx.media3.common.Format, muxedCaptionFormats: List<androidx.media3.common.Format>?,
         timestampAdjuster: androidx.media3.common.util.TimestampAdjuster, responseHeaders: Map<String, List<String>>,
         sniffingExtractorInput: androidx.media3.extractor.ExtractorInput, playerId: androidx.media3.exoplayer.analytics.PlayerId,
-    ) = androidx.media3.exoplayer.hls.HlsExtractorFactory.DEFAULT.createExtractor(
+    ) = base.createExtractor(
         uri, format.buildUpon().setCodecs(null).build(), muxedCaptionFormats, timestampAdjuster, responseHeaders, sniffingExtractorInput, playerId,
     )
 }

@@ -64,7 +64,7 @@ class AppGraph(context: Context) {
     /** AI subtitles: text subtitles translated by the viewer's AI service (Settings → AI assistant, off by default). */
     val subtitleTranslator: app.dayiplayer.data.ai.SubtitleTranslator by lazy { app.dayiplayer.data.ai.SubtitleTranslator(this) }
 
-    init { hookLiveCaptions() }
+    init { hookLiveCaptions(); hookStalkerLinks() }
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     private fun hookLiveCaptions() { app.dayiplayer.data.ai.LiveCaptions.graph = this }
@@ -91,7 +91,13 @@ class AppGraph(context: Context) {
     /** Stalker portals; their channels' links are made at play time, on the player's loading thread. */
     val stalker: app.dayiplayer.data.stalker.StalkerPortal by lazy { app.dayiplayer.data.stalker.StalkerPortal(http) }
 
-    val player: PlayerController by lazy {
+    /** GitHub #142: the earlier days of a portal channel's archive, read when its programme list opens. */
+    val stalkerPastDays: app.dayiplayer.data.stalker.StalkerPastDays by lazy { app.dayiplayer.data.stalker.StalkerPastDays(db) { stalker } }
+
+    val player: PlayerController by lazy { PlayerController(appContext, http, settings, channels, appScope) }
+
+    /** At the app's start, not the player's: a recording that starts by itself has no player (report 594). */
+    private fun hookStalkerLinks() {
         app.dayiplayer.data.stalker.StalkerLinks.resolve = { link ->
             app.dayiplayer.data.stalker.StalkerLinks.link(link)?.let { l ->
                 val p = kotlinx.coroutines.runBlocking { db.playlists().get(l.playlistId) }
@@ -118,7 +124,6 @@ class AppGraph(context: Context) {
                 if (p?.url == null || p.xtreamUser == null) null else app.dayiplayer.data.stalker.StalkerLinks.boxHeaders(p.url, p.xtreamUser)
             }.orEmpty()
         }
-        PlayerController(appContext, http, settings, channels, appScope)
     }
 
     val playlists: PlaylistRepository by lazy {
@@ -130,6 +135,7 @@ class AppGraph(context: Context) {
             librarySyncer = app.dayiplayer.data.sync.LibrarySyncer(db, http, stalker = stalker),
             scope = appScope,
             ownFiles = java.io.File(appContext.filesDir, "playlists"),
+            stalker = stalker,
             appUpdatedAt = { appContext.packageManager.getPackageInfo(appContext.packageName, 0).lastUpdateTime },
             plainNames = { settings.settings.first().plainChannelNames },
             onRekeyed = { id, keys ->

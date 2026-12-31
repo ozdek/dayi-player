@@ -175,7 +175,7 @@ interface ChannelDao {
     @RawQuery(observedEntities = [ChannelEntity::class, GroupPrefEntity::class])
     fun pageChannelsRaw(query: SupportSQLiteQuery): PagingSource<Int, ChannelEntity>
 
-    @RawQuery suspend fun idsRaw(query: SupportSQLiteQuery): List<Long>
+    @Transaction @RawQuery suspend fun idsRaw(query: SupportSQLiteQuery): List<Long>
 
     // One transaction: a long list is read in several cursor windows, and a guide update rewriting channel links in
     // between made the windows disagree ("Row too big to fit into CursorWindow", crash report on 9,365 channels).
@@ -276,6 +276,18 @@ interface ChannelDao {
     /** Names matching the LIKE [pattern] anywhere: Chinese, Japanese and Korean names have no spaces for [search]'s word starts (discussion #141). */
     @Query("SELECT c.* FROM channel c WHERE c.playlistId = :playlistId AND ${ChannelQuery.VISIBLE} AND c.name LIKE :pattern ORDER BY c.sortIndex LIMIT :limit")
     suspend fun searchContaining(playlistId: Long, pattern: String, limit: Int = 50): List<ChannelEntity>
+
+    /**
+     * Names holding [compact] (lower-case letters and digits only) once their spaces and marks are taken out: "Sportklub"
+     * for "Sport Klub", "USANetwork" for "USA Network" (report 480). A scan of the list: search asks it only when its index
+     * finds little.
+     */
+    @Query(
+        """SELECT c.* FROM channel c WHERE c.playlistId = :playlistId AND ${ChannelQuery.VISIBLE}
+           AND replace(replace(replace(replace(replace(replace(lower(c.name), ' ', ''), '-', ''), '.', ''), '_', ''), '+', ''), '|', '') LIKE '%' || :compact || '%'
+           ORDER BY length(c.name), c.sortIndex LIMIT :limit""",
+    )
+    suspend fun searchCompact(playlistId: Long, compact: String, limit: Int = 50): List<ChannelEntity>
 
     /** The names of a playlist's visible channels: search checks its index against them (GitHub #52). */
     @Query("SELECT c.name FROM channel c WHERE c.playlistId = :playlistId AND ${ChannelQuery.VISIBLE}")
@@ -579,7 +591,8 @@ interface EpgDao {
     suspend fun categoriesBetween(playlistId: Long, fromMs: Long, toMs: Long, nowMs: Long): List<String>
 
     /** Sports, step 2 (built in SportsFinder: Room's compile-time check of its many LIKEs never finishes). */
-    @RawQuery suspend fun programmesRaw(query: SupportSQLiteQuery): List<ProgrammeEntity>
+    // A transaction, as listRaw: a guide update deleting rows between cursor windows crashed the read (report 442).
+    @Transaction @RawQuery suspend fun programmesRaw(query: SupportSQLiteQuery): List<ProgrammeEntity>
 
     @Query("SELECT COUNT(*) FROM programme WHERE sourceId = :sourceId") suspend fun countProgrammes(sourceId: Long): Int
 

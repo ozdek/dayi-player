@@ -116,13 +116,27 @@ object UpdateChecker {
         return Release(tag, a.getString("browser_download_url"), a.optLong("size"), o.optString("body"), testBuild = o.optBoolean("prerelease"))
     }
 
-    suspend fun latest(http: OkHttpClient, testBuilds: Boolean = false): Release? = withContext(Dispatchers.IO) {
+    /** Reddit (SignificanceWhole512): the check "resets". GitHub answers each address 60 times an hour, shared by all behind one VPN or provider: its release page then, which has no such limit. */
+    private const val PAGE_URL = "https://github.com/ozdek/dayi-player/releases/latest"
+
+    /** The release a link to its page names ("…/releases/tag/v1.6.2", where [PAGE_URL] leads); its size and notes aren't known. */
+    internal fun fromPage(url: String): Release? {
+        val tag = url.substringBefore('?').substringAfter("/releases/tag/", "").takeIf { parts(it) != null } ?: return null
+        return Release(tag.removePrefix("v"), "https://github.com/ozdek/dayi-player/releases/download/$tag/Dayi-Player.apk", 0, "")
+    }
+
+    suspend fun latest(http: OkHttpClient, testBuilds: Boolean = false): Release? = askApi(http, testBuilds) ?: if (app.dayiplayer.BuildConfig.LEGACY) null else withContext(Dispatchers.IO) {
+        runCatching { http.newCall(Request.Builder().url(PAGE_URL).head().build()).execute().use { fromPage(it.request.url.toString()) } }
+            .onFailure { app.dayiplayer.data.EventLog.note("Update", "the release page didn't answer either: ${it.javaClass.simpleName}") }.getOrNull()
+    }
+
+    private suspend fun askApi(http: OkHttpClient, testBuilds: Boolean): Release? = withContext(Dispatchers.IO) {
         runCatching {
             val req = Request.Builder().url(if (testBuilds) RELEASES_URL else LATEST_URL).header("Accept", "application/vnd.github+json").build()
             http.newCall(req).execute().use {
-                if (!it.isSuccessful) null else if (testBuilds) parseNewest(it.body.string(), testBuilds = true) else parseLatest(it.body.string())
+                if (!it.isSuccessful) error("HTTP ${it.code}") else if (testBuilds) parseNewest(it.body.string(), testBuilds = true) else parseLatest(it.body.string())
             }
-        }.getOrNull()
+        }.onFailure { app.dayiplayer.data.EventLog.note("Update", "GitHub's list of releases didn't answer: ${it.javaClass.simpleName} ${it.message.orEmpty().take(60)}") }.getOrNull()
     }
 
     internal fun folder(context: Context) = File(context.cacheDir, "updates")
@@ -135,33 +149,59 @@ object UpdateChecker {
 
     /** Downloads the APK into the app's cache; [onProgress] gets 0–100. While [gently], at about 1 MB a second. */
     suspend fun download(context: Context, http: OkHttpClient, release: Release, gently: () -> Boolean = { false }, onProgress: (Int) -> Unit): File = withContext(Dispatchers.IO) {
-        folder(context).apply { mkdirs(); listFiles()?.forEach { it.delete() } }
         val whole = apkFile(context, release)
         val file = File(whole.path + ".part") // only a whole one gets the name that [downloaded] looks for
-        http.newCall(Request.Builder().url(release.apkUrl).build()).execute().use { resp ->
-            check(resp.isSuccessful) { "HTTP ${resp.code}" }
-            val total = resp.body.contentLength().takeIf { it > 0 } ?: release.apkSize
-            resp.body.byteStream().use { input ->
-                file.outputStream().use { out ->
-                    val buf = ByteArray(64 * 1024)
-                    var done = 0L
-                    var last = -1
-                    while (true) {
-                        val n = input.read(buf)
-                        if (n < 0) break
-                        out.write(buf, 0, n)
-                        done += n
-                        val pct = if (total > 0) (done * 100 / total).toInt().coerceIn(0, 100) else 0
-                        if (pct != last) { last = pct; onProgress(pct) }
-                        ensureActive()
-                        if (gently()) delay(n / 1000L)
-                    }
-                }
-            }
-            if (release.apkSize > 0) check(file.length() == release.apkSize) { "Incomplete download" }
-        }
+        // This version's half download stays: it goes on where it stopped.
+        folder(context).apply { mkdirs(); listFiles()?.forEach { if (it != file) it.delete() } }
+        fetch(http, release, file, gently, onProgress)
         if (!file.renameTo(whole)) throw IOException("Couldn't store the update")
         whole
+    }
+
+    /** A connection that breaks goes on where it stopped; five times without a byte more is the end of it. */
+    internal suspend fun fetch(http: OkHttpClient, release: Release, file: File, gently: () -> Boolean = { false }, onProgress: (Int) -> Unit) = withContext(Dispatchers.IO) {
+        var last = -1
+        var tries = 0
+        while (true) {
+            val have = file.length()
+            if (release.apkSize > 0 && have == release.apkSize) return@withContext onProgress(100)
+            try {
+                val request = Request.Builder().url(release.apkUrl).apply { if (have > 0) header("Range", "bytes=$have-") }.build()
+                http.newCall(request).execute().use { resp ->
+                    if (resp.code == 416) { // nothing after what is there: not this file, or its size isn't known
+                        file.delete()
+                        throw IOException("HTTP 416")
+                    }
+                    check(resp.isSuccessful) { "HTTP ${resp.code}" }
+                    // 206: the rest of it. Anything else is the whole file again.
+                    var done = if (resp.code == 206) have else 0L
+                    val total = release.apkSize.takeIf { it > 0 } ?: resp.body.contentLength().takeIf { it > 0 }?.plus(done) ?: 0
+                    resp.body.byteStream().use { input ->
+                        java.io.FileOutputStream(file, done > 0).use { out ->
+                            val buf = ByteArray(64 * 1024)
+                            while (true) {
+                                val n = input.read(buf)
+                                if (n < 0) break
+                                out.write(buf, 0, n)
+                                done += n
+                                val pct = if (total > 0) (done * 100 / total).toInt().coerceIn(0, 100) else 0
+                                if (pct != last) { last = pct; onProgress(pct) }
+                                ensureActive()
+                                if (gently()) delay(n / 1000L)
+                            }
+                        }
+                    }
+                    check(total <= 0 || done <= total) { "Another file than the release's" }
+                    if (total > 0 && done < total) throw IOException("Incomplete download")
+                }
+                return@withContext
+            } catch (e: IOException) {
+                ensureActive()
+                tries = if (file.length() > have) 1 else tries + 1
+                if (tries >= 5) throw e
+                delay(1_000L * tries)
+            }
+        }
     }
 
     /** What [e], thrown by [download], means. */
@@ -191,6 +231,7 @@ object UpdateChecker {
             for (page in pages) {
                 if (runCatching { context.startActivity(page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) break
             }
+            app.dayiplayer.data.EventLog.note("Update", "Install unknown apps isn't allowed for Dayi Player yet: its settings page opened")
             return false
         }
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", apk)
@@ -200,6 +241,8 @@ object UpdateChecker {
         // The system installer is asked by name; without one, Android chooses as before.
         val named = systemInstaller(context, view)?.let { Intent(view).setComponent(it) }
         if (named == null || runCatching { context.startActivity(named) }.isFailure) context.startActivity(view)
+        // The installer's own answer doesn't come back here: where the update stops, the log shows how far it got (report 477).
+        app.dayiplayer.data.EventLog.note("Update", "installer opened: ${named?.component?.packageName ?: "Android's choice"}")
         return true
     }
 

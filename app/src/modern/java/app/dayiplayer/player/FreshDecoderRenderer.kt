@@ -29,20 +29,55 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener
  *
  * The renderer is used on every box, because a decoder of any make can get stuck: see [onDisabled]. The two cases above
  * only touch the devices and decoders they name.
+ *
+ * On every box, too: each picture gets a refresh of the screen of its own ([OwnRefresh]; [refreshNs] is how long one
+ * takes), and a late picture is still shown now and then. With [newDecoder] each channel gets a decoder of its own: on
+ * some boxes the handed-on one takes pictures in and gives none out.
  */
 @OptIn(UnstableApi::class)
-private class FreshDecoderRenderer(builder: Builder, private val stuck: () -> Boolean) : MediaCodecVideoRenderer(builder) {
+private class FreshDecoderRenderer(
+    builder: Builder,
+    private val stuck: () -> Boolean,
+    private val newDecoder: () -> Boolean,
+    private val refreshNs: () -> Long,
+) : MediaCodecVideoRenderer(builder) {
+    private val ownRefresh = OwnRefresh()
+
     // A stuck decoder can hang in flush() for good (report #113). Media3 flushes when the player lets go of the picture
     // or jumps, so the decoder is closed first and there is nothing left to flush.
     override fun onDisabled() {
         if (stuck()) releaseCodec()
         super.onDisabled()
+        if (newDecoder()) releaseCodec()
     }
 
     override fun onPositionReset(positionUs: Long, joining: Boolean, sampleStreamIsResetToKeyFrame: Boolean) {
         if (stuck()) releaseCodec()
+        // After a seek, a pause or on another surface the first picture is shown at once: what was before doesn't count.
+        ownRefresh.reset()
         super.onPositionReset(positionUs, joining, sampleStreamIsResetToKeyFrame)
     }
+
+    override fun onStarted() {
+        ownRefresh.reset()
+        super.onStarted()
+    }
+
+    override fun handleMessage(messageType: Int, message: Any?) {
+        if (messageType == Renderer.MSG_SET_VIDEO_OUTPUT) ownRefresh.reset()
+        super.handleMessage(messageType, message)
+    }
+
+    /** Media3 would leave out a picture that falls on the refresh of the one before. */
+    override fun shouldSkipBuffersWithIdenticalReleaseTime(): Boolean = false
+
+    override fun renderOutputBufferV21(codec: MediaCodecAdapter, index: Int, presentationTimeUs: Long, releaseTimeNs: Long) {
+        val at = ownRefresh.place(releaseTimeNs, refreshNs())
+        if (at == null) skipOutputBuffer(codec, index, presentationTimeUs) else super.renderOutputBufferV21(codec, index, presentationTimeUs, at)
+    }
+
+    override fun shouldForceRenderOutputBuffer(earlyUs: Long, elapsedSinceLastRenderUs: Long): Boolean =
+        super.shouldForceRenderOutputBuffer(earlyUs, elapsedSinceLastRenderUs) || (earlyUs < LATE_US && elapsedSinceLastRenderUs > SHOW_EVERY_US)
 
     override fun codecNeedsSetOutputSurfaceWorkaround(name: String): Boolean =
         name in REFUSED_SURFACE || super.codecNeedsSetOutputSurfaceWorkaround(name)
@@ -70,6 +105,10 @@ private class FreshDecoderRenderer(builder: Builder, private val stuck: () -> Bo
     }
 
     private companion object {
+        /** From here on Media3 leaves a picture out. */
+        const val LATE_US = -30_000L
+        const val SHOW_EVERY_US = 40_000L
+
         /** Decoders that refused another surface, for as long as the app runs: a new player doesn't have to find out again. */
         val REFUSED_SURFACE: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     }
@@ -80,6 +119,7 @@ private class FreshDecoderRenderer(builder: Builder, private val stuck: () -> Bo
 internal fun freshDecoderRenderer(
     context: Context, codecs: MediaCodecAdapter.Factory, selector: MediaCodecSelector, decoderFallback: Boolean,
     handler: Handler, listener: VideoRendererEventListener, joiningTimeMs: Long, stuck: () -> Boolean = { false },
+    newDecoder: () -> Boolean = { false }, refreshNs: () -> Long = { 0L },
 ): Renderer? = FreshDecoderRenderer(
     MediaCodecVideoRenderer.Builder(context)
         .setCodecAdapterFactory(codecs)
@@ -90,4 +130,6 @@ internal fun freshDecoderRenderer(
         .setEventListener(listener)
         .setMaxDroppedFramesToNotify(DefaultRenderersFactory.MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY),
     stuck,
+    newDecoder,
+    refreshNs,
 )

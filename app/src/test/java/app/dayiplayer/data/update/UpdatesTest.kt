@@ -141,7 +141,8 @@ class UpdatesTest {
 
     @Test
     fun aBrokenDownloadIsNotTakenForAWholeOne() = runBlocking {
-        server.enqueue(MockResponse().setBody("cut short"))
+        // A broken download is gone on with, five times without a byte more: every one of those answers is short.
+        repeat(5) { server.enqueue(MockResponse().setBody("cut short")) }
         val u = updates()
         assertEquals("asked all the same", "0.2.0", u.look(now)?.version)
         assertNull(u.ready(out!!))

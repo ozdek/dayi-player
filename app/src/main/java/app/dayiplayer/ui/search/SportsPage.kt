@@ -72,6 +72,7 @@ import app.dayiplayer.data.ScoreSpoilers
 import app.dayiplayer.data.SportsGame
 import app.dayiplayer.data.SportsNow
 import app.dayiplayer.data.SportsSchedule
+import app.dayiplayer.data.withChannelsOnly
 import app.dayiplayer.data.SportsScores
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.ui.FormFactor
@@ -303,12 +304,14 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
         if (g != null) gameState.detailsFor = g
     }
 
-    val days = schedule?.days.orEmpty()
+    // Settings → Sports can leave out games no channel shows; a notification's game still opens from all of them.
+    val shownSchedule = remember(schedule, settings.sports.sportsWithChannelOnly) { schedule?.let { if (settings.sports.sportsWithChannelOnly) it.withChannelsOnly() else it } }
+    val days = shownSchedule?.days.orEmpty()
     // Every sport picked, with games in these days or not: a missing one looks like a fault.
-    val sports = remember(schedule) { (schedule?.picked.orEmpty() + days.flatMap { it.leagues }.map { it.first }).map { sportOf(it.id) }.distinct() }
+    val sports = remember(shownSchedule) { (shownSchedule?.picked.orEmpty() + days.flatMap { it.leagues }.map { it.first }).map { sportOf(it.id) }.distinct() }
     val reminders = remember(settings.reminders) { Reminders.all(settings).mapNotNullTo(HashSet()) { it.game } }
     val view = SportsView(
-        settings, schedule, now, current, phone, sports, sport?.takeIf { it in sports }, { sport = it; focused[0] = null },
+        settings, shownSchedule, now, current, phone, sports, sport?.takeIf { it in sports }, { sport = it; focused[0] = null },
         RowNotes(current, reminders, recordings), ::hidden,
         open = { g -> place = gameKey(g); if (playsOn(g, current)) fullscreen() else withChannels(g, actions::open) },
         hold = { g -> withChannels(g) { gameState.menu = it } },

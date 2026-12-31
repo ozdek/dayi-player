@@ -1,5 +1,7 @@
 package app.dayiplayer.ui.player
 
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
 import android.content.res.Configuration
 import app.dayiplayer.ui.components.ListFocusRoom
 import androidx.activity.compose.BackHandler
@@ -315,12 +317,17 @@ fun SubtitleSyncDialog(
 
     BackHandler(onBack = onDismiss)
     if (portraitPhone) {
-        // Portrait phone: video is at the top, so dock the control at the bottom with no dimming over the video.
+        // Portrait phone: video is at the top, so dock the control at the bottom with no dimming over the video. GitHub #210
+        // (trmdi): what's under the video is dimmed, as behind the other sheets.
+        var ownTop by remember { mutableStateOf(0.dp) }
+        val density = androidx.compose.ui.platform.LocalDensity.current
         Box(
             Modifier.fillMaxSize().testTag(tag)
+                .onGloballyPositioned { c -> ownTop = with(density) { c.positionOnScreen().y.toDp() } }
                 .pointerInput(onDismiss) { detectTapGestures { onDismiss() } },
             contentAlignment = Alignment.BottomCenter,
         ) {
+            Box(Modifier.fillMaxSize().padding(top = app.dayiplayer.ui.components.sheetTopIn(ownTop)).background(Tokens.ScrimSoft).testTag("${tag}_dim"))
             Column(
                 Modifier
                     .fillMaxWidth()

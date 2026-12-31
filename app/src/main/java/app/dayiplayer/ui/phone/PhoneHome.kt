@@ -1,5 +1,8 @@
 package app.dayiplayer.ui.phone
 
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.foundation.gestures.scrollBy
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import app.dayiplayer.ui.player.seekTaps
@@ -125,6 +128,9 @@ fun PhoneHome() {
     }
     fun fullscreen() { (context as? Activity)?.let { Rotation.fullscreen(it, on = true) } }
 
+    var videoBottom by remember { mutableStateOf(0.dp) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(app.dayiplayer.ui.components.LocalSheetTop provides videoBottom) {
     Column(Modifier.fillMaxSize().testTag("phone_home")) {
         // A tablet held upright has this screen too, under its top bar.
         if (LocalFormFactor.current == FormFactor.PHONE) PhoneLiveTitle()
@@ -162,7 +168,9 @@ fun PhoneHome() {
             onTap = { controls = !controls; touched() },
         )
         Box(
-            Modifier.fillMaxWidth().aspectRatio(16f / 9f).testTag("phone_video").seekTaps(taps),
+            Modifier.fillMaxWidth().aspectRatio(16f / 9f).testTag("phone_video")
+                .onGloballyPositioned { c -> videoBottom = with(density) { (c.positionOnScreen().y + c.size.height).toDp() } } // on the screen: sheets in windows of their own measure from there (#210)
+                .seekTaps(taps),
             contentAlignment = Alignment.Center,
         ) {
             val key = current?.let { "${it.playlistId}:${it.stableKey}" }
@@ -354,6 +362,7 @@ fun PhoneHome() {
         }
     }
     sheet?.let { s -> ChannelSheet(s, onClose = { sheet = null }, onMessage = vm::showToast, onProgrammes = s.channel?.let { c -> { PhoneHomeView.showProgrammes(c) } }) }
+    }
     toast?.let { Toast(it) }
 }
 
@@ -369,8 +378,15 @@ private fun ThisChannel(
     val graph = LocalGraph.current
     val programmes = app.dayiplayer.ui.guide.rememberChannelProgrammes(channel, settings.epgPastDays, now, settings.catchupGuess)
     val state = rememberLazyListState()
-    LaunchedEffect(channel?.stableKey, programmes.isNotEmpty()) {
-        if (programmes.isNotEmpty()) state.scrollToItem((app.dayiplayer.ui.guide.onAirIndex(programmes, System.currentTimeMillis()) - 2).coerceAtLeast(0))
+    // GitHub #213 (yufeilai666): the programme on air in the middle of the list, and the next one when it starts (unless the
+    // viewer is scrolling it).
+    val onAir = if (programmes.isEmpty()) -1 else app.dayiplayer.ui.guide.onAirIndex(programmes, now)
+    LaunchedEffect(channel?.stableKey, onAir) {
+        if (onAir < 0 || state.isScrollInProgress) return@LaunchedEffect
+        state.scrollToItem(onAir)
+        val info = state.layoutInfo
+        val item = info.visibleItemsInfo.firstOrNull { it.index == onAir } ?: return@LaunchedEffect
+        state.scrollBy(-((info.viewportEndOffset - info.viewportStartOffset) / 2f - item.size / 2f))
     }
     var details by remember { mutableStateOf<app.dayiplayer.ui.guide.FocusBlock?>(null) }
     val other = channel != null && channel.stableKey != playing?.stableKey
@@ -392,15 +408,18 @@ private fun ThisChannel(
         }
     }
     val ch = channel ?: return
+    // Its own window over the screen, as the groups: drawn in the column below the video it came out squeezed (GitHub #213).
     details?.let { block ->
-        ProgrammeDetails(ch, block, now, onWatch = {
-            details = null
-            val aired = block.stopMs <= System.currentTimeMillis()
-            if (!aired || !graph.player.playCatchup(ch, playlist, block.programme?.title, block.startMs, block.stopMs)) vm.tune(ch)
-        }, onFromStart = {
-            details = null
-            graph.player.playCatchup(ch, playlist, block.programme?.title, block.startMs, block.stopMs)
-        }, onClose = { details = null })
+        androidx.compose.ui.window.Dialog({ details = null }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+            ProgrammeDetails(ch, block, now, onWatch = {
+                details = null
+                val aired = block.stopMs <= System.currentTimeMillis()
+                if (!aired || !graph.player.playCatchup(ch, playlist, block.programme?.title, block.startMs, block.stopMs)) vm.tune(ch)
+            }, onFromStart = {
+                details = null
+                graph.player.playCatchup(ch, playlist, block.programme?.title, block.startMs, block.stopMs)
+            }, onClose = { details = null })
+        }
     }
 }
 
@@ -439,7 +458,8 @@ private fun NowStrip(vm: PlayerViewModel, now: Long, source: String? = null, des
             Text(t("Catch-up") + "  ·  ${formatTime(a.startMs)} – ${formatTime(a.stopMs)}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))
             return@Column
         }
-        Text(p?.title ?: t("No programme information"), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
+        // Discussion #212: no title line for a channel with no guide linked at all (it never gets one).
+        if (p != null || ch.epgRef != null) Text(p?.title ?: t("No programme information"), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
         if (p != null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("${formatTime(p.startMs)} – ${formatTime(p.stopMs)}", style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize))

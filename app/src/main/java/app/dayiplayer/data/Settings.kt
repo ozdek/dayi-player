@@ -232,6 +232,8 @@ data class PlaybackExtras(
     val channelSubtitleOffsets: Map<String, Int> = emptyMap(),
     /** Skip intro / recap and Next episode at the credits from IntroDB's times (introdb.app; off until the viewer turns it on). */
     val introDb: Boolean = false,
+    /** Plain .ts links hand the decoder each picture in one piece (WholePictures.kt). Off reads them as before. */
+    val wholePictures: Boolean = true,
 ) {
     /** Only what the engine is built with: these three apply without starting the stream again. */
     fun forEngine() = copy(subtitleOffsetMs = 0, channelSubtitleOffsets = emptyMap(), introDb = false)
@@ -242,6 +244,8 @@ data class MultiViewLook(val big: Boolean = false, val two: Boolean = false, val
 
 /** What [AppSettings.sports] holds: its own class for the same limit as [MenuSections]. */
 data class SportsExtras(
+    /** Sports leaves out games none of the viewer's channels shows; results stay (off by default). */
+    val sportsWithChannelOnly: Boolean = false,
     /** Resting on a live game for a moment plays its channel beside the scores. */
     val preview: Boolean = false,
     /** The leagues in the viewer's order (live ones still come first); the rest after, as listed. */
@@ -1102,6 +1106,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[COMPAT_VIDEO] = next.compatVideo
             p[SYNC_DVB_SUBS] = next.playback.syncDvbSubtitles
             p[HLS_ALL_AUDIO] = next.playback.hlsAllAudio
+            p[WHOLE_PICTURES] = next.playback.wholePictures
             p[VOLUME_BOOST] = next.playback.volumeBoostDb
             p[NIGHT_MODE] = next.playback.nightMode
             p[AI_SERVICE] = next.aiService.name
@@ -1161,6 +1166,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[SPORTS_BEST_QUALITY] = next.sportsBestQuality
             p[SPORTS_HIDE_SCORES] = next.sportsHideScores.name
             p[SPORTS_PREVIEW] = next.sports.preview
+            p[SPORTS_WITH_CHANNEL_ONLY] = next.sports.sportsWithChannelOnly
             p[SPORTS_LEAGUE_ORDER] = next.sports.leagueOrder.joinToString(",")
             p[SPORTS_LIVE_ONLY] = next.sportsLiveOnly
             p[GOAL_ALERTS] = next.goalAlerts
@@ -1405,6 +1411,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
                 val k = entry.substringAfter('=', "")
                 if (k.isEmpty()) null else k to ms
             }.toMap(),
+            wholePictures = p[WHOLE_PICTURES] ?: true,
         ),
         aiService = enumOr(p[AI_SERVICE], app.dayiplayer.data.ai.AiService.OFF),
         aiKey = p[AI_KEY],
@@ -1452,6 +1459,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         sportsHideScores = enumOr(p[SPORTS_HIDE_SCORES], ScoreSpoilers.OFF),
         sports = SportsExtras(
             preview = p[SPORTS_PREVIEW] ?: false,
+            sportsWithChannelOnly = p[SPORTS_WITH_CHANNEL_ONLY] ?: false,
             leagueOrder = p[SPORTS_LEAGUE_ORDER]?.split(',')?.filter { it.isNotBlank() } ?: emptyList(),
             picks = p[SPORTS_PICKS] ?: emptySet(),
             countries = p[SPORTS_COUNTRIES] ?: emptySet(),
@@ -1767,6 +1775,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val VIDEO_TEXTURE = booleanPreferencesKey("video_texture_view")
         private val COMPAT_VIDEO = booleanPreferencesKey("compat_video")
         private val SYNC_DVB_SUBS = booleanPreferencesKey("sync_dvb_subtitles")
+        private val WHOLE_PICTURES = booleanPreferencesKey("whole_pictures")
         private val HLS_ALL_AUDIO = booleanPreferencesKey("hls_all_audio")
         private val VOLUME_BOOST = intPreferencesKey("volume_boost_db")
         private val NIGHT_MODE = booleanPreferencesKey("night_mode")
@@ -1798,6 +1807,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val SPORTS_PLAYLIST = longPreferencesKey("sports_playlist")
         private val SPORTS_RECORD_TEAMS = booleanPreferencesKey("sports_record_teams")
         private val SPORTS_MODE = booleanPreferencesKey("sports_mode")
+        private val SPORTS_WITH_CHANNEL_ONLY = booleanPreferencesKey("sports_with_channel_only")
         private val SPORTS_ALERTS_CLOSED = booleanPreferencesKey("sports_alerts_closed")
         private val SPORTS_ALERT_STATE = stringPreferencesKey("sports_alert_state")
         private val ACCENT = stringPreferencesKey("accent")

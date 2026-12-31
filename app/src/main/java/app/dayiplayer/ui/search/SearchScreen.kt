@@ -64,6 +64,7 @@ import app.dayiplayer.data.BoardGame
 import app.dayiplayer.data.ProgrammeHit
 import app.dayiplayer.data.SearchResult
 import app.dayiplayer.data.SportsBoard
+import app.dayiplayer.data.withChannelsOnly
 import app.dayiplayer.data.SportsDay
 import app.dayiplayer.data.SportsGame
 import app.dayiplayer.data.SportsNow
@@ -514,7 +515,8 @@ fun SearchScreen(radar: Boolean = false) {
             val liveOnly = searchSettings.sportsLiveOnly
             val secondary = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.BodySize)
             val withBoard = showBoard && scoresOn == true
-            if (withBoard) SportsBoardRows(board, day, { if (it != day) { day = it; board = null } }, firstCard, todayTab, ::openGame, ::holdGame, { focusedCard[0] = it }, ::hidden) {}
+            val boardShown = if (searchSettings.sports.sportsWithChannelOnly) board?.withChannelsOnly() else board
+            if (withBoard) SportsBoardRows(boardShown, day, { if (it != day) { day = it; board = null } }, firstCard, todayTab, ::openGame, ::holdGame, { focusedCard[0] = it }, ::hidden) {}
             // The guide's own rows are today's; under the board they leave out what it shows as SHOWING IT.
             if (!withBoard || day == SportsDay.TODAY) {
                 val seen = if (withBoard) board?.seenProgrammes.orEmpty() else emptySet()

@@ -89,7 +89,7 @@ import kotlinx.coroutines.launch
 import app.dayiplayer.ui.t
 
 @Composable
-fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
+fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null, draft: app.dayiplayer.data.db.PlaylistEntity? = null) {
     val graph = LocalGraph.current
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -139,7 +139,7 @@ fun AddPlaylistScreen(type: PlaylistType, editId: Long? = null) {
 
     // Editing: start from the saved details (the password field stays masked).
     LaunchedEffect(editId) {
-        val p = editId?.let { graph.playlists.get(it) } ?: return@LaunchedEffect
+        val p = draft ?: editId?.let { graph.playlists.get(it) } ?: return@LaunchedEffect
         name = p.name
         epgUrl = p.epgUrl.orEmpty()
         userAgent = p.userAgent.orEmpty()

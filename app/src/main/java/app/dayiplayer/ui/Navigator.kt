@@ -12,8 +12,8 @@ sealed interface Screen {
     data object Welcome : Screen
     /** No playlist yet and "Set up later" chosen: Radio and Settings work, the rest asks for a playlist. */
     data object NoPlaylist : Screen
-    /** Adds a playlist, or edits the one with [editId]. */
-    data class AddPlaylist(val type: PlaylistType, val editId: Long? = null) : Screen
+    /** Adds a playlist, or edits the one with [editId]. [draft]: what was typed for one that didn't load. */
+    data class AddPlaylist(val type: PlaylistType, val editId: Long? = null, val draft: app.dayiplayer.data.db.PlaylistEntity? = null) : Screen
     /** [isEdit]: reloading a playlist the viewer edited (it must never be deleted from here). */
     data class Syncing(val playlistId: Long, val isEdit: Boolean = false) : Screen
     data object Player : Screen
