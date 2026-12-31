@@ -2041,5 +2041,7 @@
   "Eight more logos to choose from, under Theme and background.": "Вісім нових логотипів на вибір у розділі «Тема й тло».",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "Ряди «Продовжити перегляд» і «Нещодавно додані» більше не виходять за екран на повільних пристроях.",
 "before update %s": "перед оновленням %s",
-"A backup is also saved by itself before the app installs an update.": "Перед встановленням оновлення резервна копія також зберігається автоматично."
+"A backup is also saved by itself before the app installs an update.": "Перед встановленням оновлення резервна копія також зберігається автоматично.",
+"Backup before updating": "Резервна копія перед оновленням",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Починаючи з наступного оновлення налаштування зберігаються самі перед оновленням застосунку. Якщо щось піде не так, відновіть цю копію."
 }

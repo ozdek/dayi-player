@@ -2041,5 +2041,7 @@
   "Eight more logos to choose from, under Theme and background.": "Osem nových lôg na výber v časti Motív a pozadie.",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "Pokračovať v sledovaní a Nedávno pridané už na pomalých zariadeniach neuchádzajú mimo obrazovky.",
 "before update %s": "pred aktualizáciou %s",
-"A backup is also saved by itself before the app installs an update.": "Pred inštaláciou aktualizácie sa záloha uloží aj sama."
+"A backup is also saved by itself before the app installs an update.": "Pred inštaláciou aktualizácie sa záloha uloží aj sama.",
+"Backup before updating": "Záloha pred aktualizáciou",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Od ďalšej aktualizácie sa vaše nastavenie pred aktualizáciou aplikácie uloží samo. Ak sa niečo pokazí, obnovte túto zálohu."
 }

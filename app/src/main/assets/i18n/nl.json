@@ -2041,5 +2041,7 @@
   "Eight more logos to choose from, under Theme and background.": "Acht nieuwe logo's om uit te kiezen onder Thema en achtergrond.",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "Verder kijken en Onlangs toegevoegd schuiven op trage apparaten niet meer uit beeld.",
 "before update %s": "vóór update %s",
-"A backup is also saved by itself before the app installs an update.": "Voordat de app een update installeert, wordt er ook automatisch een back-up opgeslagen."
+"A backup is also saved by itself before the app installs an update.": "Voordat de app een update installeert, wordt er ook automatisch een back-up opgeslagen.",
+"Backup before updating": "Back-up vóór de update",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Vanaf de volgende update wordt je instelling automatisch opgeslagen voordat de app wordt bijgewerkt. Gaat er iets mis, zet dan die back-up terug."
 }

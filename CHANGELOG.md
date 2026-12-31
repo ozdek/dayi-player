@@ -5,17 +5,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-### Added
-- **A backup before every update.** When you press Install on a new version, everything you set up is first saved to **Download/Dayi Player** (playlists, favourites, channel changes, film progress and settings). If an update goes wrong, restore it in **Settings → Backup** or on the first screen. The last two are kept. This starts with updates made from this version onwards, and only for updates installed from inside the app.
-
-### Fixed
-- With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
-
 ## 0.9.87.1 — 2026-12-31
 
 Everything since 0.9.87.
 
 ### Added
+- **A backup before every update.** When you press Install on a new version, everything you set up is first saved to **Download/Dayi Player** (playlists, favourites, channel changes, film progress and settings). If an update goes wrong, restore it in **Settings → Backup** or on the first screen. The last two are kept. This starts with updates made from this version onwards, and only for updates installed from inside the app.
 - **EuroLeague in Sports.** Games, scores, the table and your team's season, from the EuroLeague's own data, on TV, phones and tablets. It is on by itself in Türkiye, Spain, Greece, Italy, France, Lithuania, Serbia and Israel; if you picked your leagues yourself, or live elsewhere, turn it on in **Settings → Sports → Leagues**.
 - **Eight more logos to choose from** (Settings → Look and start-up → Theme and background → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
 
@@ -26,6 +21,9 @@ Everything since 0.9.87.
 
 ### Fixed
 - **Movies and Series:** on slow devices, the “Continue watching” and “Recently added” rows could end up out of sight above the categories. The page now stays at the top and shows them.
+- With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
+- On a TV, the card you return to with Back could be left without its highlight. It is now marked as usual.
+- On a phone, the account window could sometimes open without your playlists and buttons.
 
 ## 0.9.87 — 2026-12-31
 

@@ -2036,5 +2036,7 @@
   "Eight more logos to choose from, under Theme and background.": "Åtte nye logoer å velge mellom under Tema og bakgrunn.",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "Fortsett å se og Nylig lagt til glir ikke lenger ut av syne på trege enheter.",
 "before update %s": "før oppdateringen %s",
-"A backup is also saved by itself before the app installs an update.": "Det lagres også automatisk en sikkerhetskopi før appen installerer en oppdatering."
+"A backup is also saved by itself before the app installs an update.": "Det lagres også automatisk en sikkerhetskopi før appen installerer en oppdatering.",
+"Backup before updating": "Sikkerhetskopi før oppdatering",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Fra neste oppdatering lagres oppsettet ditt automatisk før appen oppdateres. Går noe galt, kan du gjenopprette den kopien."
 }

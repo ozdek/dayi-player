@@ -2040,5 +2040,7 @@
   "Eight more logos to choose from, under Theme and background.": "Kahdeksan uutta logoa valittavana kohdassa Teema ja tausta.",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "Jatka katsomista ja Äskettäin lisätyt eivät enää jää näkymättömiin hitailla laitteilla.",
 "before update %s": "ennen päivitystä %s",
-"A backup is also saved by itself before the app installs an update.": "Varmuuskopio tallennetaan myös itsestään ennen kuin sovellus asentaa päivityksen."
+"A backup is also saved by itself before the app installs an update.": "Varmuuskopio tallennetaan myös itsestään ennen kuin sovellus asentaa päivityksen.",
+"Backup before updating": "Varmuuskopio ennen päivitystä",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Seuraavasta päivityksestä alkaen asetuksesi tallennetaan itsestään ennen sovelluksen päivitystä. Jos jokin menee vikaan, palauta se varmuuskopio."
 }

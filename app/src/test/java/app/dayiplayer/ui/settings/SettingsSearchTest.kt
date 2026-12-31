@@ -9,6 +9,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -17,6 +18,8 @@ import org.robolectric.RuntimeEnvironment
 /** The settings search, and that every setting has a page to be found on. */
 @RunWith(RobolectricTestRunner::class)
 class SettingsSearchTest {
+    // Before too: the language is shared by the whole run, and a screen test can leave it at "en-US" (colour → color).
+    @Before
     @After
     fun english() = I18n.use(RuntimeEnvironment.getApplication(), "en")
 

@@ -2041,5 +2041,7 @@
   "Eight more logos to choose from, under Theme and background.": "שמונה סמלים חדשים לבחירה תחת ערכת נושא ורקע.",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "המשך צפייה ונוספו לאחרונה כבר לא נעלמים מהמסך במכשירים איטיים.",
 "before update %s": "לפני העדכון %s",
-"A backup is also saved by itself before the app installs an update.": "גם נשמר גיבוי באופן אוטומטי לפני שהאפליקציה מתקינה עדכון."
+"A backup is also saved by itself before the app installs an update.": "גם נשמר גיבוי באופן אוטומטי לפני שהאפליקציה מתקינה עדכון.",
+"Backup before updating": "גיבוי לפני עדכון",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "מהעדכון הבא, ההגדרות שלך נשמרות אוטומטית לפני שהאפליקציה מתעדכנת. אם משהו משתבש, אפשר לשחזר את הגיבוי הזה."
 }

@@ -2043,5 +2043,7 @@
   "Eight more logos to choose from, under Theme and background.": "Huit nouveaux logos au choix dans Thème et arrière-plan.",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "Reprendre la lecture et Ajoutés récemment ne sortent plus de l'écran sur les appareils lents.",
 "before update %s": "avant la mise à jour %s",
-"A backup is also saved by itself before the app installs an update.": "Une sauvegarde est aussi enregistrée automatiquement avant que l’application n’installe une mise à jour."
+"A backup is also saved by itself before the app installs an update.": "Une sauvegarde est aussi enregistrée automatiquement avant que l’application n’installe une mise à jour.",
+"Backup before updating": "Sauvegarde avant la mise à jour",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "À partir de la prochaine mise à jour, votre configuration est enregistrée automatiquement avant la mise à jour de l’application. En cas de problème, restaurez cette sauvegarde."
 }

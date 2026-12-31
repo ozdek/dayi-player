@@ -2040,5 +2040,7 @@
   "Eight more logos to choose from, under Theme and background.": "ಥೀಮ್ ಮತ್ತು ಹಿನ್ನೆಲೆ ಅಡಿಯಲ್ಲಿ ಆಯ್ಕೆಗೆ ಇನ್ನೂ ಎಂಟು ಲೋಗೋಗಳು.",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "ನಿಧಾನ ಸಾಧನಗಳಲ್ಲಿ ವೀಕ್ಷಣೆ ಮುಂದುವರಿಸಿ ಮತ್ತು ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿದವು ಇನ್ನು ಪರದೆಯಿಂದ ಹೊರಗೆ ಜಾರುವುದಿಲ್ಲ.",
 "before update %s": "%s ನವೀಕರಣದ ಮೊದಲು",
-"A backup is also saved by itself before the app installs an update.": "ಆ್ಯಪ್ ನವೀಕರಣವನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವ ಮೊದಲು ಬ್ಯಾಕಪ್ ತಾನಾಗಿಯೇ ಉಳಿಸಲಾಗುತ್ತದೆ."
+"A backup is also saved by itself before the app installs an update.": "ಆ್ಯಪ್ ನವೀಕರಣವನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವ ಮೊದಲು ಬ್ಯಾಕಪ್ ತಾನಾಗಿಯೇ ಉಳಿಸಲಾಗುತ್ತದೆ.",
+"Backup before updating": "ನವೀಕರಣದ ಮೊದಲು ಬ್ಯಾಕಪ್",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "ಮುಂದಿನ ನವೀಕರಣದಿಂದ, ಆ್ಯಪ್ ನವೀಕರಣಗೊಳ್ಳುವ ಮೊದಲು ನಿಮ್ಮ ಸೆಟಪ್ ತಾನಾಗಿಯೇ ಉಳಿಸಲಾಗುತ್ತದೆ. ಏನಾದರೂ ತಪ್ಪಾದರೆ ಆ ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ."
 }

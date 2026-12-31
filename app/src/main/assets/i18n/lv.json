@@ -2039,5 +2039,7 @@
   "Eight more logos to choose from, under Theme and background.": "Astoņi jauni logotipi sadaļā Motīvs un fons.",
   "Continue watching and Recently added no longer slip out of sight on slow devices.": "Turpināt skatīties un Nesen pievienotie lēnās ierīcēs vairs nepazūd no ekrāna.",
 "before update %s": "pirms atjauninājuma %s",
-"A backup is also saved by itself before the app installs an update.": "Pirms lietotne instalē atjauninājumu, dublējums tiek saglabāts arī automātiski."
+"A backup is also saved by itself before the app installs an update.": "Pirms lietotne instalē atjauninājumu, dublējums tiek saglabāts arī automātiski.",
+"Backup before updating": "Dublējums pirms atjaunināšanas",
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Sākot ar nākamo atjauninājumu, jūsu iestatījumi tiek automātiski saglabāti, pirms lietotne tiek atjaunināta. Ja kaut kas noiet greizi, atjaunojiet šo dublējumu."
 }
