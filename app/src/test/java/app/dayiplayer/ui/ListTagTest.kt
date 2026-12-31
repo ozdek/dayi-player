@@ -217,18 +217,18 @@ class ListTagTest {
         }
         if (home) {
             // The page's own rows carry the marks beside the group's name.
-            rule.waitUntil(15_000) { exists("list_tag") }
+            rule.waitTurning(15_000) { exists("list_tag") }
             rule.waitForIdle()
             picture("$shot-sayfa")
             return
         }
-        rule.waitUntil(15_000) { exists("library_groups") }
+        rule.waitTurning(15_000) { exists("library_groups") }
         rule.waitForIdle()
         if (!on) return
-        rule.waitUntil(5_000) { exists("list_tag") }
+        rule.waitTurning(5_000) { exists("list_tag") }
         picture("$shot-grup-dugmeleri")
         rule.onNodeWithTag("library_groups").performClick()
-        rule.waitUntil(5_000) { exists("library_drawer_0") }
+        rule.waitTurning(5_000) { exists("library_drawer_0") }
         rule.waitForIdle()
         picture("$shot-gruplar")
     }
@@ -263,10 +263,10 @@ class ListTagTest {
             }
         }
         assertTrue("on by default", runBlocking { graph.settings.settings.first() }.menu.listNames)
-        rule.waitUntil(5_000) { exists("setting_list_names") }
+        rule.waitTurning(5_000) { exists("setting_list_names") }
         picture("etiket-tv-ayar")
         rule.onNodeWithTag("setting_list_names").performClick()
-        rule.waitUntil(5_000) { !runBlocking { graph.settings.settings.first() }.menu.listNames }
+        rule.waitTurning(5_000) { !runBlocking { graph.settings.settings.first() }.menu.listNames }
     }
 
     /** The whole app with two playlists, on the Live screen of a phone or tablet. */
@@ -285,7 +285,7 @@ class ListTagTest {
         }
         val s = runBlocking { graph.settings.settings.first() }
         rule.setContent { DayiPlayerTheme(s) { CompositionLocalProvider(LocalGraph provides graph) { AppRoot() } } }
-        rule.waitUntil(15_000) { exists(if (on) "list_tag" else "phone_channel_0") }
+        rule.waitTurning(15_000) { exists(if (on) "list_tag" else "phone_channel_0") }
         rule.waitForIdle()
     }
 
@@ -293,7 +293,7 @@ class ListTagTest {
     @Config(qualifiers = "w411dp-h891dp-port-xhdpi")
     fun aPhoneMarksTheChannelsOfOnePlaylistToo() {
         app(FormFactor.PHONE, on = true)
-        rule.waitUntil(5_000) { exists("list_tag") }
+        rule.waitTurning(5_000) { exists("list_tag") }
         picture("etiket-telefon-liste")
     }
 
@@ -301,7 +301,7 @@ class ListTagTest {
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
     fun aTabletMarksThemToo() {
         app(FormFactor.TABLET, on = true)
-        rule.waitUntil(5_000) { exists("list_tag") }
+        rule.waitTurning(5_000) { exists("list_tag") }
         picture("etiket-tablet-liste")
     }
 

@@ -31,6 +31,7 @@ import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -98,7 +99,7 @@ class DetailsButtonsTest {
                 }
             }
         }
-        rule.waitUntil(10_000) { exists("details_trailer") && exists("details_sources") && exists("movie_download") }
+        rule.waitTurning(10_000) { exists("details_trailer") && exists("details_sources") && exists("movie_download") }
         rule.waitForIdle()
     }
 
@@ -132,7 +133,7 @@ class DetailsButtonsTest {
     @Test
     fun onTvAllAreOnTwoLinesAndTheRemoteReachesBoth() {
         show(FormFactor.TV)
-        rule.waitUntil(10_000) { focused("movie_play") }
+        rule.waitTurning(10_000) { focused("movie_play") }
         assertEquals(2, lines())
         shot("tv")
         // Down goes to the second line of buttons, then to the TMDB hint under them (no key here), and back the same way.

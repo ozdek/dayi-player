@@ -30,6 +30,7 @@ import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -82,7 +83,7 @@ class PlaylistsPageTest {
                 }
             }
         }
-        rule.waitUntil(5_000) { exists("playlist_refresh_1") }
+        rule.waitTurning(5_000) { exists("playlist_refresh_1") }
     }
 
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
@@ -92,7 +93,7 @@ class PlaylistsPageTest {
     }
 
     /** The switch works in the app's scope: its steps run when the main looper is let run. */
-    private fun waitFor(done: () -> Boolean) = rule.waitUntil(5_000) {
+    private fun waitFor(done: () -> Boolean) = rule.waitTurning(5_000) {
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
         done()
     }

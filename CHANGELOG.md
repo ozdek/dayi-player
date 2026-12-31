@@ -8,6 +8,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - **A calmer Settings screen.** Related pages are now one page each (21 instead of 28): Groups and channel list, Channels, logos and numbers, Audio and subtitles, Catch-up and recordings, Theme and background, Menus and search, Connected services and AI. Every setting is still there, and the search still finds the old page names. On TV and tablets the five subjects are down the left, with the everyday pages as cards and the rest one line each. On phones each subject is one list.
 
+### Fixed
+- **Movies and Series:** on slow devices, the “Continue watching” and “Recently added” rows could end up out of sight above the categories. The page now stays at the top and shows them.
+
 ### Added
 - **Eight more logos to choose from** (Settings → Look and start-up → Theme and background → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
 

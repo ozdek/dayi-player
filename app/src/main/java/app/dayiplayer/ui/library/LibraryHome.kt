@@ -556,14 +556,6 @@ private fun HomeRows(
 
     // Up from a row whose row above has scrolled away went to the hero's Watch now (Sam): the row above instead.
     val listState = rememberLazyListState()
-    // Rows that come late (Continue watching's next episodes, Top 10) go above those shown; the list keeps its
-    // first row in place by default, which hid them. At the top, it stays at the top.
-    val topRow = when { resumeHere.isNotEmpty() -> "resume"; top10.isNotEmpty() -> "top10"; else -> null }
-    val lastTopRow = remember { arrayOfNulls<String>(1) }
-    SideEffect {
-        if (topRow != lastTopRow[0] && listState.firstVisibleItemIndex == 0) listState.requestScrollToItem(0)
-        lastTopRow[0] = topRow
-    }
     // The card taken off Continue watching had the focus: once it has gone, back into the rows (not lost with it).
     LaunchedEffect(removing, resumeHere) {
         if (removing != null && resumeHere.none { it.progress.itemKey == removing }) { onRemoved(); focusSoon(rowsFocus) }
@@ -593,6 +585,14 @@ private fun HomeRows(
         if (favorites.isNotEmpty()) add("favorites")
         if (categories?.isEmpty() == true) add("empty")
         categories.orEmpty().forEach { add("c:" + it.name) }
+    }
+    // Rows that come late (Continue watching, Recently added) go above those shown; the list keeps its first row in
+    // place by default, which hid them: on a slow stick the categories are often there first. At the top, it stays there.
+    val topRow = rowKeys.firstOrNull()
+    val lastTopRow = remember { arrayOfNulls<String>(1) }
+    SideEffect {
+        if (topRow != lastTopRow[0] && listState.firstVisibleItemIndex == 0) listState.requestScrollToItem(0)
+        lastTopRow[0] = topRow
     }
     // Where the list stood when a title was opened. The rows come back one by one, so it is put back by its top row's
     // name once that row and the opened one are there.

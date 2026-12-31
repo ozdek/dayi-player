@@ -35,6 +35,7 @@ import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -143,11 +144,7 @@ class HomeAccountTest {
 
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
-    // The window's own work runs on the main looper, which has to be turned for it.
-    private fun waitFor(what: () -> Boolean) = rule.waitUntil(20_000) {
-        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-        what()
-    }
+    private fun waitFor(what: () -> Boolean) = rule.waitTurning(20_000, what)
     private fun press(key: Key) {
         rule.onRoot().performKeyInput { pressKey(key) }
         rule.waitForIdle()

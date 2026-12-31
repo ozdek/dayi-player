@@ -32,6 +32,7 @@ import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.CountDownLatch
@@ -127,7 +128,7 @@ class SportsFocusTest {
 
     /** The tag of what has the focus. */
     private fun at(): String? = rule.onAllNodes(isFocused()).fetchSemanticsNodes().firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.TestTag) }
-    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000) { what() }
+    private fun waitFor(what: () -> Boolean) = rule.waitTurning(10_000) { what() }
     private fun press(key: Key): String? { rule.onRoot().performKeyInput { pressKey(key) }; rule.waitForIdle(); return at() }
 
     /** Presses [key] until the focus stays where it is; the places it came by. */

@@ -48,6 +48,7 @@ import app.dayiplayer.ui.phone.PhoneHomeView
 import app.dayiplayer.ui.phone.PhoneView
 import app.dayiplayer.ui.phone.Rotation
 import app.dayiplayer.ui.theme.DayiPlayerTheme
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
@@ -183,7 +184,7 @@ class BackToSportsTest {
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
     private fun waitFor(what: String, check: () -> Boolean) = try {
-        rule.waitUntil(15_000) { check() }
+        rule.waitTurning(15_000) { check() }
     } catch (e: Throwable) {
         shot("failed")
         throw AssertionError("waited for $what", e)

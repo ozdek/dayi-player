@@ -40,6 +40,7 @@ import app.dayiplayer.ui.Navigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.theme.DayiPlayerTheme
 import app.dayiplayer.ui.theme.pageBackground
+import app.dayiplayer.ui.waitTurning
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -109,7 +110,7 @@ class CloudSyncScreenTest {
     private fun pressInDialog(key: Key) { rule.onNodeWithTag("sync_device_dialog").performKeyInput { pressKey(key) }; rule.waitForIdle() }
     private fun exists(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun phoneRow() = (0..1).map { "sync_cloud_device_$it" }.firstOrNull(::exists)
-    private fun waitFor(what: () -> Boolean) = rule.waitUntil(10_000, what)
+    private fun waitFor(what: () -> Boolean) = rule.waitTurning(10_000, what)
     private fun focused(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().any { it.config.getOrElse(SemanticsProperties.Focused) { false } }
     private fun downTo(tag: String) { repeat(20) { if (!focused(tag)) press(Key.DirectionDown) }; assertTrue("$tag can't be reached", focused(tag)) }
     private fun tap(tag: String) { rule.onNodeWithTag(tag).performScrollTo().performClick(); rule.waitForIdle() }
