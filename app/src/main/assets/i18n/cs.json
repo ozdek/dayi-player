@@ -1652,7 +1652,7 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Zadejte sem uživatelské jméno (ne e-mail) a heslo a stiskněte Otestovat.",
 "Buttons above the channel list": "Tlačítka nad seznamem kanálů",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Karty „TV průvodce“ a „Tento kanál“ nad programem. Podržením OK na kanálu zobrazíte jeho pořady.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Playlist, zobrazení, hledání a skupiny pod videem. Po vypnutí zůstanou u názvu kanálu malá tlačítka „Skupiny“ a „Hledat“.",
+"Groups and Search under the video. Off leaves them as small buttons beside the channel's name.": "Skupiny a Hledat pod videem. Po vypnutí zůstanou jako malá tlačítka vedle názvu kanálu.",
 "Newly added films": "Nově přidané filmy",
 "Newly added series": "Nově přidané seriály",
 "%d days ago": "před %d dny",

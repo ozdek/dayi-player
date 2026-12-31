@@ -1649,7 +1649,7 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Ange användarnamnet (inte e-postadressen) och lösenordet här och tryck på Testa.",
 "Buttons above the channel list": "Knappar ovanför kanallistan",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Flikarna ”TV-guide” och ”Den här kanalen” ovanför guiden. Håll in OK på en kanal för att se dess program.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Spellistan, vyerna, sökningen och grupperna under videon. Avstängt finns små knappar ”Grupper” och ”Sök” bredvid kanalens namn.",
+"Groups and Search under the video. Off leaves them as small buttons beside the channel's name.": "Grupper och Sök under videon. Av gör dem till små knappar bredvid kanalens namn.",
 "Newly added films": "Nyligen tillagda filmer",
 "Newly added series": "Nyligen tillagda serier",
 "%d days ago": "för %d dagar sedan",

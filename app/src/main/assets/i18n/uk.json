@@ -1653,7 +1653,7 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Введіть тут ім'я користувача (не адресу пошти) і пароль, потім натисніть «Перевірити».",
 "Buttons above the channel list": "Кнопки над списком каналів",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Вкладки «Телегід» і «Цей канал» над телепрограмою. Утримуйте OK на каналі, щоб побачити його передачі.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Плейлист, види, пошук і групи під відео. Якщо вимкнути, біля назви каналу залишаться маленькі кнопки «Групи» і «Пошук».",
+"Groups and Search under the video. Off leaves them as small buttons beside the channel's name.": "Групи та пошук під відео. Якщо вимкнути, вони залишаться маленькими кнопками біля назви каналу.",
 "Newly added films": "Нові фільми",
 "Newly added series": "Нові серіали",
 "%d days ago": "Днів тому: %d",

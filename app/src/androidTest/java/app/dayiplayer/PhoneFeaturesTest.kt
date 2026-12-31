@@ -97,23 +97,26 @@ class PhoneFeaturesTest {
         rule.waitUntil(15_000) { graph.player.current.value?.name == "Aurora News" && graph.player.engine.state.value.isPlaying }
     }
 
+    /** The › at the end of the first row: that channel's programmes, below the video. */
+    private fun openProgrammes() {
+        rule.onNode(hasTestTag("phone_channel_programmes") and hasAnyAncestor(hasTestTag("phone_channel_0")), useUnmergedTree = true).performClick()
+    }
+
     /**
-     * Reddit report (Android phone, two playlists, "tapping does nothing"); GitHub #70 (0.8.6): the row of groups starts
-     * with the playlist's name, and a tap lists the playlists to switch to.
+     * Reddit report (Android phone, two playlists, "tapping does nothing"); GitHub #70: the other playlists are listed in
+     * the Groups sheet, and a tap switches to one.
      */
     @Test
-    fun theOtherPlaylistsChipSwitchesToIt() {
+    fun theGroupsSheetSwitchesToTheOtherPlaylist() {
         start(xtream = false)
         val other = runBlocking {
             graph.playlists.addM3uUrl("Second", fixtures.url("/flussonic.m3u"), null, null).also { id ->
                 graph.playlists.sync(id).first { it is SyncProgress.Done || it is SyncProgress.Failed }
             }
         }
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_playlist_chip") }
-        org.junit.Assert.assertTrue("the old chips at the end are gone", rule.onAllNodes(hasText("Playlist: Second")).fetchSemanticsNodes().isEmpty())
-        rule.onNodeWithTag("phone_playlist_chip").performClick()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("choice_Second") }
-        rule.onNodeWithTag("choice_Second").performClick()
+        rule.onNodeWithTag("phone_groups_list").performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("choice_Playlist: Second") }
+        rule.onNodeWithTag("choice_Playlist: Second").performClick()
         rule.waitUntil(5_000) { runBlocking { graph.settings.settings.first().activePlaylistId } == other }
         rule.waitUntil(15_000) { graph.player.current.value?.playlistId == other }
     }
@@ -123,7 +126,7 @@ class PhoneFeaturesTest {
     fun recordInTheProgrammeSheetRecordsAndThenOffersCancel() {
         start(xtream = false)
         playFirstChannel()
-        rule.onNodeWithTag("phone_view_programmes").performClick()
+        openProgrammes()
         val now = System.currentTimeMillis()
         val ref = graph.player.current.value!!.epgRef!!
         val title = runBlocking { graph.db.epg().programmesFor(listOf(ref), now - 3_600_000L, now + 60_000L) }.first { it.startMs <= now && now < it.stopMs }.title
@@ -230,7 +233,7 @@ class PhoneFeaturesTest {
     fun thisChannelListsItsProgrammesAndPlaysOneThatAiredFromTheArchive() {
         start(xtream = false)
         playFirstChannel()
-        rule.onNodeWithTag("phone_view_programmes").performClick()
+        openProgrammes()
         rule.waitUntil(10_000) { rule.textExists("Aurora News Show 2") }
         rule.onNode(hasText("Aurora News Show 2")).performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_programme_sheet") }
@@ -244,7 +247,7 @@ class PhoneFeaturesTest {
     fun theLiveButtonOnTheProgressBarLeavesTheArchive() {
         start(xtream = false)
         playFirstChannel()
-        rule.onNodeWithTag("phone_view_programmes").performClick()
+        openProgrammes()
         rule.waitUntil(10_000) { rule.textExists("Aurora News Show 2") }
         rule.onNode(hasText("Aurora News Show 2")).performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("phone_programme_sheet") }
@@ -263,7 +266,7 @@ class PhoneFeaturesTest {
     fun theProgrammeOnAirOfThePlayingChannelShowsItsDetails() {
         start(xtream = false)
         playFirstChannel()
-        rule.onNodeWithTag("phone_view_programmes").performClick()
+        openProgrammes()
         // The strip above also names what's on now: the one in the list is meant.
         val onNow = hasText("Aurora News Show 3") and hasAnyAncestor(hasTestTag("guide_channel_programmes"))
         rule.waitUntil(10_000) { rule.onAllNodes(onNow).fetchSemanticsNodes().isNotEmpty() }
@@ -409,9 +412,8 @@ class PhoneFeaturesTest {
         start(xtream = false) { it.copy(guideScreen = false) }
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_channel_0") }
         assertTrue("no guide below the video", !rule.onAllNodesWithTagExists("phone_guide"))
-        // GitHub discussion #42: the setting works on phones, so no TV guide tab or chip either.
+        // GitHub discussion #42: the setting works on phones, so no TV guide tab either.
         assertTrue("no guide tab", !rule.onAllNodesWithTagExists("tab_guide"))
-        assertTrue("no guide chip", !rule.onAllNodesWithTagExists("phone_view_guide"))
     }
 
     /** GitHub discussion #42: "Play the last channel when Dayi Player opens" resumes it upright, below the list, without turning the screen. */
@@ -552,7 +554,7 @@ class PhoneFeaturesTest {
         start(xtream = false) { it.copy(guideDescriptions = true) }
         playFirstChannel()
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("phone_now_description") && rule.textExists("Episode 3 of Aurora News") }
-        rule.onNodeWithTag("phone_view_programmes").performClick()
+        openProgrammes()
         rule.waitUntil(10_000) { rule.onAllNodesWithTagExists("programme_description") }
         InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /sdcard/tiviate-phone-descriptions.png").close()
         Thread.sleep(800)

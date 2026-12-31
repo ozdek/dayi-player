@@ -1652,7 +1652,7 @@
 "2. Enter your username (not the email address) and password here, then press Test.": "2. Ovdje upišite korisničko ime (ne e-adresu) i lozinku, zatim pritisnite Test.",
 "Buttons above the channel list": "Gumbi iznad popisa kanala",
 "The \"TV guide\" and \"This channel\" tabs above the guide. Hold OK on a channel for its programmes.": "Kartice „TV vodič“ i „Ovaj kanal“ iznad vodiča. Držite OK na kanalu za njegove emisije.",
-"The playlist, views, search and groups under the video. Off leaves small Groups and Search buttons beside the channel's name.": "Popis za reprodukciju, prikazi, pretraga i grupe ispod videa. Kad je isključeno, uz naziv kanala ostaju mali gumbi „Grupe“ i „Pretraživanje“.",
+"Groups and Search under the video. Off leaves them as small buttons beside the channel's name.": "Grupe i Pretraga ispod videa. Isključeno, ostaju kao mali gumbi pokraj naziva kanala.",
 "Newly added films": "Nedavno dodani filmovi",
 "Newly added series": "Nedavno dodane serije",
 "%d days ago": "Prije dana: %d",
