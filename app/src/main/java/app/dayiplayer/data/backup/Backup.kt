@@ -20,11 +20,7 @@ import org.json.JSONObject
  */
 class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsStore, private val appVersion: String) {
 
-    /** Tables copied row by row. */
-    private val tables = listOf(
-        "playlist", "favorite", "history", "group_pref", "custom_group", "custom_group_member", "profile", "kids_group",
-        "watch_progress", "vod_mark", "title_pref",
-    )
+    private val tables = TABLES
 
     suspend fun toJson(nowMs: Long = System.currentTimeMillis()): String = withContext(Dispatchers.IO) {
         val sql = db.openHelper.readableDatabase
@@ -229,7 +225,8 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
                 sql.endTransaction()
             }
         }
-        importSettings(root, own)
+        // A setup saved from a damaged database (DamageGuard) has no settings: those were never lost.
+        if (root.has("settings")) importSettings(root, own)
 
         val playlistIds = (0 until (t.optJSONArray("playlist")?.length() ?: 0)).map { t.getJSONArray("playlist").getJSONObject(it).getLong("id") }
         for (id in playlistIds) runCatching { reloadPlaylist(id) }
@@ -347,6 +344,12 @@ class Backup(private val db: DayiPlayerDatabase, private val settings: SettingsS
         )
 
         const val FORMAT = 1
+
+        /** Tables copied row by row (also what [app.dayiplayer.data.db.DamageGuard] saves from a damaged database). */
+        internal val TABLES = listOf(
+            "playlist", "favorite", "history", "group_pref", "custom_group", "custom_group_member", "profile", "kids_group",
+            "watch_progress", "vod_mark", "title_pref",
+        )
 
         internal fun checkHeader(root: JSONObject) {
             // Renaming the app: keep accepting the other names, or their backups (and the Move button) won't restore.

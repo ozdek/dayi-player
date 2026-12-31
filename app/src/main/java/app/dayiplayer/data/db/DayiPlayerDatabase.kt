@@ -32,7 +32,7 @@ abstract class DayiPlayerDatabase : RoomDatabase() {
         fun create(context: Context): DayiPlayerDatabase =
             Room.databaseBuilder(context, DayiPlayerDatabase::class.java, "dayiplayer.db")
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
-                .openHelperFactory(CorruptionNotingFactory())
+                .openHelperFactory(DamageGuard(context.applicationContext))
                 .addMigrations(*Migrations.ALL)
                 // Only a downgrade (older app over newer data) may start fresh; upgrades always migrate.
                 .fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)

@@ -167,8 +167,9 @@ class GoalAlertTest {
             }
         }
         rule.waitForIdle()
-        rule.mainClock.autoAdvance = false
+        // Scrolled to while the clock runs: with it stopped, a row below the screen is never reached.
         rule.onNodeWithTag("setting_goal_alert_test").performScrollTo()
+        rule.mainClock.autoAdvance = false
         rule.mainClock.advanceTimeBy(1_000)
         rule.onNodeWithTag("setting_goal_alert_test").performClick()
         rule.mainClock.advanceTimeBy(100)

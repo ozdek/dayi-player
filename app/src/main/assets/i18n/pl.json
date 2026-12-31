@@ -2046,5 +2046,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Telefony i tablety w pionie pokazują teraz pod obrazem tylko Grupy i Szukaj.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Przytrzymanie karty otwiera teraz wszędzie to samo menu: szczegóły, odtwórz od początku, obejrzane lub usuń.",
   "Eight more logos to choose from, under Theme and background.": "Osiem nowych logo do wyboru w sekcji Motyw i tło.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Oglądaj dalej i Ostatnio dodane nie uciekają już poza ekran na wolnych urządzeniach."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Oglądaj dalej i Ostatnio dodane nie uciekają już poza ekran na wolnych urządzeniach.",
+"Leaves out games none of your channels shows. Results stay.": "Pomija mecze, których nie pokazuje żaden z Twoich kanałów. Wyniki zostają.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "Włączone: obraz kanału .ts trafia do dekodera w jednym kawałku. Wyłącz, jeśli kanał, który działał dobrze, przestał działać.",
+"Only games my channels show": "Tylko mecze pokazywane przez moje kanały",
+"Whole pictures for the video decoder": "Całe obrazy dla dekodera wideo",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "Ustawienia → Listy odtwarzania pokazują teraz, kiedy kończy się abonament, jeśli portal to podaje.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "Tylko mecze pokazywane przez moje kanały: nowy przełącznik w Ustawienia → Sport, domyślnie wyłączony.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "Wiele poprawek dotyczących nagrań, zawieszonego obrazu, dużych list i utraconych baz danych.",
+"Fixes": "Poprawki",
+"Stalker": "Stalker"
 }

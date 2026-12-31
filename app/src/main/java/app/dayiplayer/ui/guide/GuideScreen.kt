@@ -829,7 +829,8 @@ private fun FocusDetails(block: FocusBlock?, channel: app.dayiplayer.data.db.Cha
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             channel?.let { c -> app.dayiplayer.ui.components.MarkedName(c.playlistId) { m -> NameText(c.name, twoLines = app.dayiplayer.ui.theme.ThemeState.twoLineNames, scroll = true, modifier = m, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.SemiBold)) } }
-            Text(p?.title ?: t("No programme information"), maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
+            // Discussion #212: no title line for a channel with no guide linked at all (it never gets one).
+            if (p != null || channel?.epgRef != null) Text(p?.title ?: t("No programme information"), maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             if (block != null) {
                 // Beside the open groups the header is narrow: the badge shows whole or not at all.
                 WholeOrNothingAfter(

@@ -2044,5 +2044,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Celulares e tablets na vertical agora mostram só Grupos e Pesquisar abaixo do vídeo.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Segurar um cartão agora abre o mesmo menu em todo lugar: detalhes, assistir do início, assistido ou remover.",
   "Eight more logos to choose from, under Theme and background.": "Oito novos logotipos para escolher em Tema e plano de fundo.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Continuar assistindo e Adicionados recentemente não ficam mais fora da tela em aparelhos lentos."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Continuar assistindo e Adicionados recentemente não ficam mais fora da tela em aparelhos lentos.",
+"Leaves out games none of your channels shows. Results stay.": "Deixa de fora os jogos que nenhum dos seus canais mostra. Os resultados ficam.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "Ativado: a imagem de um canal .ts chega ao decodificador em uma peça só. Desative se um canal que funcionava bem parar de funcionar.",
+"Only games my channels show": "Só jogos que meus canais mostram",
+"Whole pictures for the video decoder": "Imagens inteiras para o decodificador de vídeo",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "Configurações → Listas agora mostra quando a assinatura termina, se o portal informar.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "Só os jogos que meus canais transmitem: um novo botão em Configurações → Esportes, desativado por padrão.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "Várias correções para gravações, imagens congeladas, listas grandes e bancos de dados perdidos.",
+"Fixes": "Correções",
+"Stalker": "Stalker"
 }

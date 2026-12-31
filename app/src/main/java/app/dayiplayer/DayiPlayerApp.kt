@@ -28,6 +28,14 @@ class DayiPlayerApp : Application(), SingletonImageLoader.Factory {
         graph = AppGraph(this)
         // Owner (0.7.7): useful features on by default, also for earlier installs, once.
         graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { graph.settings.turnOnNewDefaults() }
+        // A database SQLite found damaged started again (reports 337 and 483): the playlists saved from it come back.
+        graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                app.dayiplayer.data.db.DamageGuard.restoreRescued(this@DayiPlayerApp, app.dayiplayer.data.backup.Backup(graph.db, graph.settings, BuildConfig.VERSION_NAME)) { graph.playlists.syncChannels(it) }
+            }
+        }
+        // A playlist deleted just before Dayı Player was closed: its channels, films and guide go now (the playlist went at once).
+        graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { graph.playlists.deleteLeftovers() } }
         // Problems Dayi Player notices go to the developer when the viewer turned automatic reports on (Settings → About).
         app.dayiplayer.data.EventLog.onProblem = { note ->
             graph.appScope.launch(kotlinx.coroutines.Dispatchers.IO) {

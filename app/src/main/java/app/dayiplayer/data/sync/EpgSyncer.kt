@@ -119,7 +119,8 @@ class EpgSyncer(
         // Also what an earlier refresh wrote: days gone by since, aired programmes carried over, links that failed now.
         descriptionDays(clock()).let { db.epg().clearDescriptionsOutside(it.first, it.last) }
         // Discussion #50: a refresh writes the whole guide again; the database's write-ahead log stays that big unless cut back.
-        runCatching { db.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").close() }
+        // Read, not only asked: a query runs when its first row is read, and closed unread this one never ran.
+        runCatching { db.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() } }
         return EpgSyncResult(total, ok, failed)
     }
 
@@ -132,7 +133,8 @@ class EpgSyncer(
     }
 
     private suspend fun ensureAutoSource(playlist: PlaylistEntity) {
-        val url = playlist.epgUrl?.takeIf { it.isNotBlank() } ?: playlist.detectedEpgUrl
+        // Report 448: a playlist naming its guide relative to itself (url-tvg="epg.php?…") or without http:// failed at every update.
+        val url = (playlist.epgUrl?.takeIf { it.isNotBlank() } ?: playlist.detectedEpgUrl)?.let { GuideLinks.resolve(it, playlist.url) }
             // Report 292: an M3U link with the panel's login in it, and no guide named: the panel's own guide.
             ?: playlist.url?.takeIf { playlist.type == app.dayiplayer.data.db.PlaylistType.M3U_URL }
                 ?.let { app.dayiplayer.core.xtream.xtreamCredentialsFromM3uUrl(it) }?.let(app.dayiplayer.core.xtream.XtreamUrls::xmltv)

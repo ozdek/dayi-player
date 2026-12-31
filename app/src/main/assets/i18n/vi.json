@@ -2039,5 +2039,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Điện thoại và máy tính bảng để dọc giờ chỉ còn Nhóm và Tìm kiếm dưới video.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Nhấn giữ một thẻ giờ mở cùng một menu ở mọi nơi: chi tiết, phát từ đầu, đã xem hoặc xóa.",
   "Eight more logos to choose from, under Theme and background.": "Thêm tám logo để chọn trong Giao diện và hình nền.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Xem tiếp và Mới thêm gần đây không còn trôi khỏi màn hình trên thiết bị chậm."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Xem tiếp và Mới thêm gần đây không còn trôi khỏi màn hình trên thiết bị chậm.",
+"Leaves out games none of your channels shows. Results stay.": "Bỏ các trận không kênh nào của bạn chiếu. Kết quả vẫn giữ.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "Bật: hình của kênh .ts đến bộ giải mã nguyên một khối. Tắt nếu một kênh đang phát tốt không còn phát được.",
+"Only games my channels show": "Chỉ các trận kênh của tôi chiếu",
+"Whole pictures for the video decoder": "Hình ảnh nguyên vẹn cho bộ giải mã video",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "Cài đặt → Danh sách phát giờ hiển thị khi nào thuê bao hết hạn, nếu cổng cho biết.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "Chỉ các trận kênh của tôi phát: công tắc mới trong Cài đặt → Thể thao, mặc định tắt.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "Nhiều bản sửa cho ghi hình, hình bị đứng, danh sách lớn và cơ sở dữ liệu bị mất.",
+"Fixes": "Bản sửa lỗi",
+"Stalker": "Stalker"
 }

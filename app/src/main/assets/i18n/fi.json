@@ -2038,5 +2038,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Pystyasennossa puhelimet ja tabletit näyttävät videon alla nyt vain Ryhmät ja Haku.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Kortin pitkä painallus avaa nyt saman valikon kaikkialla: tiedot, toista alusta, katsottu tai poista.",
   "Eight more logos to choose from, under Theme and background.": "Kahdeksan uutta logoa valittavana kohdassa Teema ja tausta.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Jatka katsomista ja Äskettäin lisätyt eivät enää jää näkymättömiin hitailla laitteilla."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Jatka katsomista ja Äskettäin lisätyt eivät enää jää näkymättömiin hitailla laitteilla.",
+"Leaves out games none of your channels shows. Results stay.": "Jättää pois ottelut, joita mikään kanavistasi ei näytä. Tulokset jäävät.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "Päällä: .ts-kanavan kuva tulee dekooderille yhtenä kappaleena. Poista käytöstä, jos hyvin toiminut kanava ei enää toimi.",
+"Only games my channels show": "Vain ottelut, joita kanavani näyttävät",
+"Whole pictures for the video decoder": "Kokonaiset kuvat videodekooderille",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "Asetukset → Soittolistat näyttää nyt, milloin tilaus päättyy, jos portaali kertoo sen.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "Vain kanavillani näkyvät ottelut: uusi kytkin kohdassa Asetukset → Urheilu, oletuksena pois.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "Paljon korjauksia tallennuksiin, jähmettyneeseen kuvaan, suuriin soittolistoihin ja kadonneisiin tietokantoihin.",
+"Fixes": "Korjaukset",
+"Stalker": "Stalker"
 }

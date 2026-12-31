@@ -2039,5 +2039,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "ვერტიკალურ ტელეფონებსა და პლანშეტებზე ვიდეოს ქვეშ ახლა მხოლოდ ჯგუფები და ძიება ჩანს.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "ბარათზე ხანგრძლივი დაჭერა ახლა ყველგან ერთ მენიუს ხსნის: დეტალები, თავიდან დაკვრა, ნანახი ან წაშლა.",
   "Eight more logos to choose from, under Theme and background.": "თემა და ფონი: ასარჩევად რვა ახალი ლოგო.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ყურების გაგრძელება და ბოლოს დამატებული ნელ მოწყობილობებზე აღარ რჩება ეკრანს მიღმა."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ყურების გაგრძელება და ბოლოს დამატებული ნელ მოწყობილობებზე აღარ რჩება ეკრანს მიღმა.",
+"Leaves out games none of your channels shows. Results stay.": "გამოტოვებს თამაშებს, რომლებსაც არცერთი თქვენი არხი არ აჩვენებს. შედეგები რჩება.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "ჩართული: .ts არხის კადრი დეკოდერს ერთ ნაწილად მიეწოდება. გამორთეთ, თუ არხი, რომელიც კარგად მუშაობდა, აღარ მუშაობს.",
+"Only games my channels show": "მხოლოდ თამაშები, რომლებსაც ჩემი არხები აჩვენებს",
+"Whole pictures for the video decoder": "მთლიანი კადრები ვიდეოდეკოდერისთვის",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "პარამეტრები → დასაკრავი სიები ახლა აჩვენებს, როდის სრულდება გამოწერა, თუ პორტალი ამას აცნობებს.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "მხოლოდ ჩემი არხების მატჩები: ახალი გადამრთველი პარამეტრები → სპორტი, ნაგულისხმევად გამორთული.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "ბევრი შესწორება ჩანაწერებისთვის, გაყინული გამოსახულებისთვის, დიდი სიებისა და დაკარგული ბაზებისთვის.",
+"Fixes": "შესწორებები",
+"Stalker": "Stalker"
 }

@@ -15,6 +15,7 @@ import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.DayiPlayerDatabase
 import app.dayiplayer.data.sync.PanelConnections
+import app.dayiplayer.data.db.deleteInBatches
 import app.dayiplayer.data.sync.EpgSyncer
 import app.dayiplayer.data.sync.PlaylistSyncer
 import app.dayiplayer.data.sync.SyncScheduler
@@ -59,6 +60,7 @@ class PlaylistRepository(
     private val onRekeyed: suspend (playlistId: Long, keys: Map<String, String>) -> Unit = { _, _ -> },
     /** Where the app keeps its own copies of playlist files (sent from a phone); they go with their playlist. */
     private val ownFiles: File? = null,
+    private val stalker: app.dayiplayer.data.stalker.StalkerPortal = app.dayiplayer.data.stalker.StalkerPortal(http),
 ) {
     /**
      * Playlists being deleted leave the list at once: a 174,000-channel playlist took long enough to delete that Delete
@@ -483,6 +485,13 @@ class PlaylistRepository(
     }
 
     private suspend fun deleteOnce(playlistId: Long) {
+        // The playlist row first, in one short write: it stays deleted even if Dayi Player is closed a moment later, and a load
+        // still running sees it gone. Its channels, films and guide follow in small writes; what a close cuts off there is
+        // cleared at the next start (deleteLeftovers). GitHub #217: all in one write, a 780 000-channel playlist kept the
+        // database busy (adding a playlist waited) and closing Dayi Player meanwhile brought the playlist back.
+        val guide = db.epg().autoSource(playlistId)?.id
+        val url = db.playlists().get(playlistId)?.url
+        db.playlists().delete(playlistId)
         // tryLock, not lock() inside a timeout: a timeout landing just after lock() succeeded would keep the lock.
         val started = System.nanoTime()
         var locked = syncLock.tryLock()
@@ -492,24 +501,42 @@ class PlaylistRepository(
         }
         if (!locked) EventLog.note("Playlist", "$playlistId deleted while a load was still running")
         try {
-            deleteRows(playlistId)
+            deleteRows(playlistId, guide, url)
         } finally {
             if (locked) syncLock.unlock()
         }
     }
 
-    private suspend fun deleteRows(playlistId: Long) {
-        val url = db.playlists().get(playlistId)?.url
+    /**
+     * What a cut-off delete left (Dayi Player closed while a big playlist's rows were going): rows of playlists and guides that
+     * are gone. Run once at start, in the background. Each is checked again just before it goes: a playlist or guide added
+     * meanwhile keeps its rows.
+     */
+    suspend fun deleteLeftovers() = withContext(Dispatchers.IO) {
+        val sql = db.openHelper.readableDatabase
+        val live = db.playlists().all().mapTo(HashSet()) { it.id }
+        val gone = HashSet<Long>()
+        for (table in listOf("channel", "movie", "series")) distinctIds(sql, table, "playlistId").filterTo(gone) { it > 0 && it !in live }
+        val cleared = gone.count { id -> db.playlists().get(id) == null && run { deleteRows(id, db.epg().autoSource(id)?.id); true } }
+        // A playlist's own guide whose playlist is gone (its delete stopped before the guide went).
+        val autoGuides = ArrayList<Pair<Long, Long>>()
+        sql.query("SELECT id, playlistId FROM epg_source WHERE origin = 'AUTO' AND playlistId IS NOT NULL").use { c -> while (c.moveToNext()) autoGuides += c.getLong(0) to c.getLong(1) }
+        for ((src, owner) in autoGuides) if (owner !in live && db.playlists().get(owner) == null) deleteGuide(src)
+        // Programmes a guide load wrote after its source was deleted.
+        val sources = HashSet<Long>()
+        sql.query("SELECT id FROM epg_source").use { c -> while (c.moveToNext()) sources += c.getLong(0) }
+        for (id in distinctIds(sql, "programme", "sourceId").filter { it !in sources }) if (db.epg().source(id) == null) db.deleteInBatches("programme", "sourceId", id)
+        if (cleared > 0) EventLog.note("Playlist", "Cleared what $cleared deleted playlist(s) left behind")
+    }
+
+    /** The playlist's rows: the big tables a few thousand rows per write, so other writes (a new playlist) get in between. */
+    private suspend fun deleteRows(playlistId: Long, guide: Long?, url: String? = null) = withContext(Dispatchers.IO) {
+        guide?.let { deleteGuide(it) }
+        db.deleteInBatches("channel", "playlistId", playlistId)
+        db.deleteInBatches("movie", "playlistId", playlistId)
+        db.deleteInBatches("series", "playlistId", playlistId)
         db.withTransaction {
-            db.epg().autoSource(playlistId)?.let { src ->
-                db.epg().deleteProgrammes(src.id)
-                db.epg().deleteChannels(src.id)
-                db.epg().deleteSource(src.id)
-            }
-            db.channels().deleteAll(playlistId)
-            db.vod().deleteMovies(playlistId)
             db.vod().deleteFilmGenres(playlistId)
-            db.vod().deleteSeries(playlistId)
             db.vod().clearProgress(playlistId)
             db.vod().clearMarks(playlistId)
             db.vod().uncache(LibraryRepository.NEXT_UP, "$playlistId:")
@@ -548,9 +575,33 @@ class PlaylistRepository(
 
     private suspend fun usedFileNames(): Set<String> = db.playlists().all().mapNotNullTo(HashSet()) { p -> p.url?.let { File(it).name } }
 
-    /** The panel's account details (expiry, connections); Xtream playlists and M3U links that are a panel's get.php. */
+    /** [column]'s values in [table], one index step each (a scan of millions of programmes is seconds on a TV). */
+    private fun distinctIds(sql: androidx.sqlite.db.SupportSQLiteDatabase, table: String, column: String): List<Long> {
+        val out = ArrayList<Long>()
+        var last = Long.MIN_VALUE
+        while (true) {
+            last = sql.query("SELECT `$column` FROM `$table` WHERE `$column` > ? ORDER BY `$column` LIMIT 1", arrayOf<Any?>(last))
+                .use { c -> if (c.moveToFirst()) c.getLong(0) else null } ?: break
+            out += last
+        }
+        return out
+    }
+
+    private suspend fun deleteGuide(sourceId: Long) {
+        db.deleteInBatches("programme", "sourceId", sourceId)
+        db.withTransaction {
+            db.epg().deleteChannels(sourceId)
+            db.epg().deleteSource(sourceId)
+        }
+    }
+
+    /** The panel's account details (expiry, connections); Xtream playlists, Stalker portals and M3U links that are a panel's get.php. */
     suspend fun xtreamAccount(playlistId: Long): XtreamAccount? = withContext(Dispatchers.IO) {
         val p = db.playlists().get(playlistId) ?: return@withContext null
+        if (p.type == PlaylistType.STALKER) {
+            return@withContext stalker.expires(p.url ?: return@withContext null, p.xtreamUser ?: return@withContext null, p.userAgent, p.xtreamPass)
+                ?.let { XtreamAccount(status = null, expiresAtMs = it, maxConnections = null, activeConnections = null, authorized = true, allowedFormats = emptyList()) }
+        }
         val creds = runCatching { LibraryRepository.libraryCreds(p) }.getOrNull() ?: return@withContext null
         runCatching { http.getOrThrow(XtreamUrls.api(creds), p.userAgent, "Account").use { XtreamJson.account(it.body.source()) } }.getOrNull()
     }

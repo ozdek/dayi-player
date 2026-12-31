@@ -70,8 +70,13 @@ enum class PlaybackIssue(val title: String, val body: String, val retry: RetryPo
             httpStatus == 401 || httpStatus == 403 -> ACCESS_DENIED
             httpStatus != null && httpStatus >= 400 -> CHANNEL_UNAVAILABLE
             errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
-                errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ||
-                errorCode == PlaybackException.ERROR_CODE_TIMEOUT -> NO_CONNECTION
+                errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> NO_CONNECTION
+            // The player's own time limit says nothing about the connection.
+            errorCode == PlaybackException.ERROR_CODE_TIMEOUT -> UNKNOWN
+            // A picture that played a moment ago and now can't be decoded or read is a broken stretch of the
+            // stream, not a format this device lacks: it is tried again.
+            played && httpStatus == null && (errorCode == PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED ||
+                errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED) -> UNKNOWN
             played && errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED -> CHANNEL_UNAVAILABLE
             errorCode == PlaybackException.ERROR_CODE_DECODER_INIT_FAILED ||
                 errorCode == PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED ||
@@ -98,11 +103,11 @@ class StallWatchdog(var bufferingLimitMs: Long = 20_000, private val frozenLimit
     private var lastPosition: Long = Long.MIN_VALUE
     private var lastAdvanceAt: Long? = null
 
-    /** Returns true when the stream should be re-prepared. */
-    fun onSample(nowMs: Long, isPlaying: Boolean, isBuffering: Boolean, positionMs: Long): Boolean {
+    /** Returns true when the stream should be re-prepared. [arriving]: data is still coming in, so it gets longer. */
+    fun onSample(nowMs: Long, isPlaying: Boolean, isBuffering: Boolean, positionMs: Long, arriving: Boolean = false): Boolean {
         if (isBuffering) {
             val since = bufferingSince ?: nowMs.also { bufferingSince = it }
-            if (nowMs - since >= bufferingLimitMs) return trigger()
+            if (nowMs - since >= bufferingLimitMs && !(arriving && nowMs - since < ARRIVING_LIMIT_MS)) return trigger()
         } else {
             bufferingSince = null
         }
@@ -130,6 +135,10 @@ class StallWatchdog(var bufferingLimitMs: Long = 20_000, private val frozenLimit
         reset()
         return true
     }
+
+    private companion object {
+        const val ARRIVING_LIMIT_MS = 20_000L
+    }
 }
 
 /**
@@ -143,10 +152,14 @@ class FrozenPictureWatch(private val limitMs: Long = 6_000) {
 
     fun reset() { frames = -1L }
 
-    /** True when no new frame was shown for [limitMs] while playback moved on by about as much. */
-    fun onSample(nowMs: Long, playing: Boolean, framesShown: Long, positionMs: Long): Boolean {
-        if (!playing || framesShown != frames) {
-            frames = framesShown
+    /**
+     * True when no new frame was shown for [limitMs] while playback moved on by about as much. Frames the player
+     * [leftOut] on purpose count as the decoder working.
+     */
+    fun onSample(nowMs: Long, playing: Boolean, framesShown: Long, positionMs: Long, leftOut: Long = 0): Boolean {
+        val given = framesShown + leftOut
+        if (!playing || given != frames) {
+            frames = given
             since = nowMs
             position = positionMs
             return false
@@ -266,8 +279,15 @@ class Reconnector(
     }
 
     /** True when the stream was found stuck (it reconnects, or gives up when the retries are spent). */
-    fun onSample(nowMs: Long, isPlaying: Boolean, isBuffering: Boolean, positionMs: Long, beforeRecovery: () -> Unit = {}): Boolean {
-        if (waiting || !watchdog.onSample(nowMs, isPlaying, isBuffering, positionMs)) return false
+    fun onSample(
+        nowMs: Long,
+        isPlaying: Boolean,
+        isBuffering: Boolean,
+        positionMs: Long,
+        arriving: Boolean = false,
+        beforeRecovery: () -> Unit = {},
+    ): Boolean {
+        if (waiting || !watchdog.onSample(nowMs, isPlaying, isBuffering, positionMs, arriving)) return false
         beforeRecovery() // before anything touches the player again: the reconnect, another link or giving up
         onIssue(PlaybackIssue.NO_CONNECTION, STALL_DETAIL)
         return true

@@ -289,6 +289,7 @@ internal fun SportsSection() {
                 update { it.copy(sportsHideScores = app.dayiplayer.data.ScoreSpoilers.entries.after(it.sportsHideScores)) }
             }
             ToggleRow(t("Best quality first in matches"), settings.sportsBestQuality, { update { it.copy(sportsBestQuality = !it.sportsBestQuality) } }, tag = "setting_sports_best_quality", caption = t("A game's channels list 4K first, then FHD, HD and SD, as their names say."))
+            ToggleRow(t("Only games my channels show"), settings.sports.sportsWithChannelOnly, { update { it.copy(sports = it.sports.copy(sportsWithChannelOnly = !it.sports.sportsWithChannelOnly)) } }, tag = "setting_sports_with_channel_only", caption = t("Leaves out games none of your channels shows. Results stay."))
             ToggleRow(t("Preview a game while choosing"), settings.sports.preview, { update { it.copy(sports = it.sports.copy(preview = !it.sports.preview)) } }, tag = "setting_sports_preview", caption = t("Resting on a live game for a moment plays its channel beside the scores."))
             Heading(t("Alerts and recording"))
             ToggleRow(t("Goal alerts for my teams"), settings.goalAlerts, { update { it.copy(goalAlerts = !it.goalAlerts) } }, tag = "setting_goal_alerts", caption = t("While Dayı Player is open, a goal of a team you follow (football, hockey) shows for a few seconds over any screen."))

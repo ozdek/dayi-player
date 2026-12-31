@@ -12,6 +12,7 @@ import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.PlaylistEntity
 import app.dayiplayer.data.db.PlaylistType
 import app.dayiplayer.data.db.DayiPlayerDatabase
+import app.dayiplayer.data.db.deleteInBatches
 import java.io.InputStream
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -74,16 +75,17 @@ class PlaylistSyncer(
             writer.hideSeparators = plain
             writer.mergeCopies = mergeCopies()
             if (skipHiddenGroups()) writer.skipGroups = db.organise().hiddenGroupNames(playlist.id).toHashSet()
-            val result = when (playlist.type) {
+            // An update runs behind the lists being scrolled (report 501); a first load is what the viewer waits for.
+            val result = behindTheScreen(playlist.lastSyncAt != null) { when (playlist.type) {
                 PlaylistType.M3U_URL -> syncM3uUrl(playlist, writer, keepOneNumber)
                 PlaylistType.M3U_FILE -> openLocal(requireNotNull(playlist.url)).use { syncM3u(it, writer, keepOneNumber) }
                 PlaylistType.XTREAM -> syncXtream(playlist, writer)
                 PlaylistType.STALKER -> syncStalker(playlist, writer)
-            }
+            } }
             writer.flush()
             // Deleted while it loaded (GitHub #90: Delete no longer waits for a load that hangs): leave nothing behind.
             if (db.playlists().get(playlist.id) == null) {
-                db.channels().deleteAll(playlist.id)
+                db.deleteInBatches("channel", "playlistId", playlist.id)
                 throw SyncException("Playlist not found")
             }
             // An empty answer (expired account page, provider hiccup) must not wipe the viewer's channels
@@ -109,7 +111,7 @@ class PlaylistSyncer(
      * panel's JSON API (player_api.php) with the login in the link: TiviMate and other players do the same.
      */
     private fun syncM3uUrl(p: PlaylistEntity, writer: ChannelWriter, keepOneNumber: Boolean): PlaylistSyncResult {
-        val url = requireNotNull(p.url)
+        val url = app.dayiplayer.core.m3u.ShareLinks.direct(requireNotNull(p.url))
         val panel = app.dayiplayer.core.xtream.xtreamCredentialsFromM3uUrl(url)
         return try {
             slowHttp.getOrThrow(url, p.userAgent, "Playlist").use { syncM3u(it.body.byteStream(), writer, keepOneNumber, single = p.name to url) }
@@ -372,4 +374,13 @@ class PlaylistSyncer(
         /** The "#k" StableKeyAssigner gives the k-th row of the same channel (compiled once: lists run to 100,000 rows). */
         val REPEAT_SUFFIX = Regex("""#\d+$""")
     }
+}
+
+/** [work] with less of the processor than the screen gets, as the guide's. Not a suspend block: it must end on its thread. */
+internal fun <T> behindTheScreen(on: Boolean = true, work: () -> T): T {
+    if (!on) return work()
+    val tid = android.os.Process.myTid()
+    val priority = android.os.Process.getThreadPriority(tid)
+    android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+    try { return work() } finally { android.os.Process.setThreadPriority(tid, priority) }
 }

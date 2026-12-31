@@ -490,6 +490,10 @@ internal fun AdvancedPage() {
             caption = t("On: subtitle pages from providers that send them on another clock are put back on the stream's clock. Off keeps the player exactly as before."),
         )
         ToggleRow(
+            t("Whole pictures for the video decoder"), settings.playback.wholePictures, { update { it.copy(playback = it.playback.copy(wholePictures = !it.playback.wholePictures)) } }, tag = "setting_whole_pictures",
+            caption = t("On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more."),
+        )
+        ToggleRow(
             t("Every sound track on HLS channels"), settings.playback.hlsAllAudio,
             { update { it.copy(playback = it.playback.copy(hlsAllAudio = !it.playback.hlsAllAudio)) } },
             tag = "setting_hls_all_audio",

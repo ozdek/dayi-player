@@ -2038,5 +2038,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "उभ्या फोन आणि टॅबलेटवर व्हिडिओखाली आता फक्त गट आणि शोधा आहेत.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "कार्ड दाबून धरल्यास आता सगळीकडे एकच मेनू उघडतो: तपशील, सुरुवातीपासून चालवा, पाहिलेले किंवा काढा.",
   "Eight more logos to choose from, under Theme and background.": "थीम आणि पार्श्वभूमी मध्ये निवडण्यासाठी आणखी आठ लोगो.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "मंद उपकरणांवर पाहणे सुरू ठेवा आणि अलीकडे जोडलेले आता स्क्रीनबाहेर जात नाहीत."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "मंद उपकरणांवर पाहणे सुरू ठेवा आणि अलीकडे जोडलेले आता स्क्रीनबाहेर जात नाहीत.",
+"Leaves out games none of your channels shows. Results stay.": "तुमचे कोणतेही चॅनेल न दाखवणारे सामने वगळते. निकाल राहतात.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "चालू: .ts चॅनेलचे चित्र डीकोडरकडे एका तुकड्यात पोहोचते. नीट चालणारे चॅनेल आता चालत नसेल तर बंद करा.",
+"Only games my channels show": "फक्त माझे चॅनेल दाखवतात ते सामने",
+"Whole pictures for the video decoder": "व्हिडिओ डीकोडरसाठी पूर्ण चित्रे",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "पोर्टलने सांगितल्यास, सदस्यता कधी संपते ते आता सेटिंग्ज → प्लेलिस्टमध्ये दिसते.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "फक्त माझ्या चॅनेलवरील सामने: सेटिंग्ज → खेळ मध्ये नवीन स्विच, मूळात बंद.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "रेकॉर्डिंग, अडकलेले चित्र, मोठ्या प्लेलिस्ट आणि हरवलेल्या डेटाबेससाठी अनेक दुरुस्त्या.",
+"Fixes": "दुरुस्त्या",
+"Stalker": "Stalker"
 }

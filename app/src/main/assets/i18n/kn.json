@@ -2038,5 +2038,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "ನೇರವಾಗಿ ಹಿಡಿದ ಫೋನ್ ಮತ್ತು ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳಲ್ಲಿ ವೀಡಿಯೊ ಕೆಳಗೆ ಈಗ ಗುಂಪುಗಳು ಮತ್ತು ಹುಡುಕಿ ಮಾತ್ರ ಇವೆ.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "ಕಾರ್ಡ್ ಒತ್ತಿ ಹಿಡಿದರೆ ಈಗ ಎಲ್ಲೆಡೆ ಒಂದೇ ಮೆನು ತೆರೆಯುತ್ತದೆ: ವಿವರಗಳು, ಆರಂಭದಿಂದ ಪ್ಲೇ, ವೀಕ್ಷಿಸಲಾಗಿದೆ ಅಥವಾ ತೆಗೆದುಹಾಕಿ.",
   "Eight more logos to choose from, under Theme and background.": "ಥೀಮ್ ಮತ್ತು ಹಿನ್ನೆಲೆ ಅಡಿಯಲ್ಲಿ ಆಯ್ಕೆಗೆ ಇನ್ನೂ ಎಂಟು ಲೋಗೋಗಳು.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ನಿಧಾನ ಸಾಧನಗಳಲ್ಲಿ ವೀಕ್ಷಣೆ ಮುಂದುವರಿಸಿ ಮತ್ತು ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿದವು ಇನ್ನು ಪರದೆಯಿಂದ ಹೊರಗೆ ಜಾರುವುದಿಲ್ಲ."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ನಿಧಾನ ಸಾಧನಗಳಲ್ಲಿ ವೀಕ್ಷಣೆ ಮುಂದುವರಿಸಿ ಮತ್ತು ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿದವು ಇನ್ನು ಪರದೆಯಿಂದ ಹೊರಗೆ ಜಾರುವುದಿಲ್ಲ.",
+"Leaves out games none of your channels shows. Results stay.": "ನಿಮ್ಮ ಯಾವ ಚಾನೆಲ್ ತೋರಿಸದ ಆಟಗಳನ್ನು ಬಿಡುತ್ತದೆ. ಫಲಿತಾಂಶಗಳು ಉಳಿಯುತ್ತವೆ.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "ಆನ್: .ts ಚಾನೆಲ್‌ನ ಚಿತ್ರವು ಡಿಕೋಡರ್‌ಗೆ ಒಂದೇ ತುಣುಕಾಗಿ ತಲುಪುತ್ತದೆ. ಚೆನ್ನಾಗಿ ಪ್ಲೇ ಆಗುತ್ತಿದ್ದ ಚಾನೆಲ್ ಈಗ ಆಗದಿದ್ದರೆ ಆಫ್ ಮಾಡಿ.",
+"Only games my channels show": "ನನ್ನ ಚಾನೆಲ್‌ಗಳು ತೋರಿಸುವ ಆಟಗಳು ಮಾತ್ರ",
+"Whole pictures for the video decoder": "ವೀಡಿಯೊ ಡಿಕೋಡರ್‌ಗೆ ಪೂರ್ಣ ಚಿತ್ರಗಳು",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "ಪೋರ್ಟಲ್ ತಿಳಿಸಿದರೆ, ಚಂದಾದಾರಿಕೆ ಯಾವಾಗ ಮುಗಿಯುತ್ತದೆ ಎಂಬುದು ಈಗ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳಲ್ಲಿ ಕಾಣುತ್ತದೆ.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "ನನ್ನ ಚಾನೆಲ್‌ಗಳಲ್ಲಿ ಬರುವ ಪಂದ್ಯಗಳು ಮಾತ್ರ: ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಕ್ರೀಡೆಯಲ್ಲಿ ಹೊಸ ಸ್ವಿಚ್, ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಆಫ್.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "ರೆಕಾರ್ಡಿಂಗ್, ಸ್ಥಗಿತಗೊಂಡ ಚಿತ್ರ, ದೊಡ್ಡ ಪ್ಲೇಲಿಸ್ಟ್ ಮತ್ತು ಕಳೆದುಹೋದ ಡೇಟಾಬೇಸ್‌ಗೆ ಹಲವು ಸರಿಪಡಿಸುವಿಕೆಗಳು.",
+"Fixes": "ಸರಿಪಡಿಸುವಿಕೆಗಳು",
+"Stalker": "Stalker"
 }

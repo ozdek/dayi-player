@@ -2038,5 +2038,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Uspravni telefoni i tableti ispod videa sada prikazuju samo Grupe i Pretraživanje.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Dugi pritisak na karticu sada svugdje otvara isti izbornik: pojedinosti, od početka, pogledano ili ukloni.",
   "Eight more logos to choose from, under Theme and background.": "Osam novih logotipa na izbor pod Tema i pozadina.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Nastavi gledati i Nedavno dodano više ne bježe izvan zaslona na sporim uređajima."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Nastavi gledati i Nedavno dodano više ne bježe izvan zaslona na sporim uređajima.",
+"Leaves out games none of your channels shows. Results stay.": "Izostavlja utakmice koje ne prikazuje nijedan vaš kanal. Rezultati ostaju.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "Uključeno: slika .ts kanala stiže dekoderu u jednom komadu. Isključite ako kanal koji je dobro radio više ne radi.",
+"Only games my channels show": "Samo utakmice koje prikazuju moji kanali",
+"Whole pictures for the video decoder": "Cijele slike za videodekoder",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "Postavke → Popisi za reprodukciju sada prikazuju kada pretplata istječe, ako portal to javlja.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "Samo utakmice koje prikazuju moji kanali: novi prekidač pod Postavke → Sport, zadano isključen.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "Mnogo popravaka za snimke, zamrznutu sliku, velike popise i izgubljene baze podataka.",
+"Fixes": "Popravci",
+"Stalker": "Stalker"
 }

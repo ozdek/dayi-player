@@ -5,7 +5,10 @@
     {"title": "Live TV", "text": "Upright phones and tablets now show just Groups and Search under the video."},
     {"title": "Continue watching", "text": "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove."},
     {"title": "App icon", "text": "Eight more logos to choose from, under Theme and background."},
-    {"title": "Films and series", "text": "Continue watching and Recently added no longer slip out of sight on slow devices."}
+    {"title": "Films and series", "text": "Continue watching and Recently added no longer slip out of sight on slow devices."},
+    {"title": "Stalker", "text": "Settings → Playlists now shows when the subscription ends, if the portal says so."},
+    {"title": "Sports", "text": "Only games my channels show: a new switch under Settings → Sports, off by default."},
+    {"title": "Fixes", "text": "Many fixes for recordings, frozen pictures, big playlists and lost databases."}
   ],
   "0.9.87": [
     {"title": "Home page", "text": "Turn its sections on or off, move them, and add lists from TMDB."},

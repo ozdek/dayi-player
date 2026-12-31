@@ -2043,5 +2043,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "竖屏手机和平板现在在视频下方只显示“分组”和“搜索”。",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "长按卡片现在在各处打开同一菜单：详情、从头播放、标记已看或移除。",
   "Eight more logos to choose from, under Theme and background.": "“主题和背景”中新增八个可选图标。",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "在较慢的设备上，“继续观看”和“最近添加”不再移出屏幕。"
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "在较慢的设备上，“继续观看”和“最近添加”不再移出屏幕。",
+"Leaves out games none of your channels shows. Results stay.": "不显示你的频道都不播出的比赛。比分结果保留。",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "开启：.ts 频道的画面整幅送达解码器。如果原本播放正常的频道不再正常，请关闭。",
+"Only games my channels show": "只看我的频道播出的比赛",
+"Whole pictures for the video decoder": "为视频解码器提供完整画面",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "如果门户提供，设置 → 播放列表现在会显示订阅到期时间。",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "仅显示我的频道播出的比赛：设置 → 体育中的新开关，默认关闭。",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "针对录制、画面冻结、大型播放列表和数据库丢失的多项修复。",
+"Fixes": "修复",
+"Stalker": "Stalker"
 }

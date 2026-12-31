@@ -266,7 +266,7 @@ private fun AccountRow(p: PlaylistEntity, inUse: Boolean, modifier: Modifier, on
     var account by remember(p.id) { mutableStateOf<XtreamAccount?>(null) }
     var panel by remember(p.id) { mutableStateOf<Int?>(null) }
     LaunchedEffect(p.id, done) {
-        if (p.type == PlaylistType.XTREAM || p.type == PlaylistType.M3U_URL) {
+        if (p.type != PlaylistType.M3U_FILE) {
             account = runCatching { graph.playlists.xtreamAccount(p.id) }.getOrNull()
             if (account?.maxConnections != null) panel = runCatching { graph.playlists.panelConnections(p.id) }.getOrNull()
         }

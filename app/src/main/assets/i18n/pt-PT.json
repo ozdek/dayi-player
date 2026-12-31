@@ -2044,5 +2044,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Os telemóveis e tablets na vertical mostram agora apenas Grupos e Pesquisar por baixo do vídeo.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Manter um cartão premido abre agora o mesmo menu em todo o lado: detalhes, ver do início, visto ou remover.",
   "Eight more logos to choose from, under Theme and background.": "Oito novos logótipos à escolha em Tema e fundo.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Continuar a ver e Adicionados recentemente já não ficam fora do ecrã em dispositivos lentos."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Continuar a ver e Adicionados recentemente já não ficam fora do ecrã em dispositivos lentos.",
+"Leaves out games none of your channels shows. Results stay.": "Deixa de fora os jogos que nenhum dos seus canais mostra. Os resultados ficam.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "Ativado: a imagem de um canal .ts chega ao descodificador numa só peça. Desative se um canal que funcionava bem deixar de funcionar.",
+"Only games my channels show": "Só jogos que os meus canais mostram",
+"Whole pictures for the video decoder": "Imagens inteiras para o descodificador de vídeo",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "Definições → Listas mostra agora quando termina a subscrição, se o portal o indicar.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "Só os jogos que os meus canais transmitem: um novo botão em Definições → Desporto, desligado por predefinição.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "Várias correções para gravações, imagens paradas, listas grandes e bases de dados perdidas.",
+"Fixes": "Correções",
+"Stalker": "Stalker"
 }

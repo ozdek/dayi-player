@@ -2,6 +2,7 @@ package app.dayiplayer.ui.organise
 
 import app.dayiplayer.ui.components.ListFocusRoom
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
@@ -49,7 +52,12 @@ import app.dayiplayer.ui.t
 import app.dayiplayer.ui.tf
 
 @Composable
-fun DialogFrame(title: String, tag: String, width: Int = 620, onDismiss: (() -> Unit)? = null, content: @Composable () -> Unit) {
+fun DialogFrame(
+    title: String, tag: String, width: Int = 620, onDismiss: (() -> Unit)? = null,
+    /** The list behind can't take the focus, as with the PIN dialog; nor can another dialog on top of this one. */
+    holdFocus: Boolean = false,
+    content: @Composable () -> Unit,
+) {
     if (app.dayiplayer.ui.components.usesBottomSheets()) {
         app.dayiplayer.ui.components.BottomSheet(onDismiss, tag) {
             Column(Modifier.fillMaxWidth().weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -59,7 +67,8 @@ fun DialogFrame(title: String, tag: String, width: Int = 620, onDismiss: (() -> 
         }
         return
     }
-    Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag(tag).scrimDismiss(onDismiss), contentAlignment = Alignment.Center) {
+    val hold = if (holdFocus) Modifier.focusProperties { onExit = { cancelFocusChange() } }.focusGroup() else Modifier
+    Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag(tag).then(hold).scrimDismiss(onDismiss), contentAlignment = Alignment.Center) {
         Column(Modifier.width(width.dp).background(Tokens.Surface, Tokens.Shape).panelNoDismiss().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(title, style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
             content()
@@ -102,9 +111,18 @@ fun AssignGuideDialog(channel: ChannelEntity, onDismiss: (() -> Unit)? = null, o
         choices = graph.channels.guideChannels(channel.playlistId, query)
         onNow = graph.channels.nowNext(choices.map { it.ref }).mapNotNull { (ref, nn) -> nn.now?.title?.let { ref to it } }.toMap()
     }
-    LaunchedEffect(Unit) { focusSoon(first) }
-    DialogFrame(tf("Guide for %s", channel.name), "assign_guide_dialog", width = 760, onDismiss = onDismiss) {
-        TvTextField(t("Search the guide"), query, { query = it }, Modifier.focusRequester(first), tag = "assign_guide_search")
+    // Reddit (Djjubee): the focus fell to the channel list behind. Asked until the field has it (requestFocus() doesn't
+    // say when the field isn't there yet, Compose 1.11).
+    var arrived by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        repeat(60) {
+            if (arrived) return@LaunchedEffect
+            runCatching { first.requestFocus() }
+            delay(16)
+        }
+    }
+    DialogFrame(tf("Guide for %s", channel.name), "assign_guide_dialog", width = 760, onDismiss = onDismiss, holdFocus = true) {
+        TvTextField(t("Search the guide"), query, { query = it }, Modifier.focusRequester(first).onFocusChanged { if (it.hasFocus) arrived = true }, tag = "assign_guide_search")
         LazyColumn(Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
             item(key = "auto") {
                 Row(t("Automatic (match by name)"), channel.epgOverride == null) {

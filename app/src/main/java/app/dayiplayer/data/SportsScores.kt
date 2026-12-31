@@ -99,6 +99,18 @@ data class SportsBoard(
 /** One day of the schedule page ([offset] days from today); [loaded] false while some of its leagues are still being asked. */
 data class ScheduleDay(val offset: Int, val dayMs: Long, val leagues: List<Pair<League, List<BoardGame>>>, val loaded: Boolean)
 
+/**
+ * Settings → Sports → Only games my channels show: games looked for and found on no channel of the viewer's go; results
+ * stay, and so do games not looked for yet (more than two days ahead, or still being looked up).
+ */
+private fun BoardGame.onMyChannels() = channels.isNotEmpty() || game.state == GameState.POST || noChannel == null || noChannel == NoChannel.LOOKING
+
+private fun List<Pair<League, List<BoardGame>>>.onMyChannels() = map { (l, games) -> l to games.filter { it.onMyChannels() } }.filter { it.second.isNotEmpty() }
+
+fun SportsBoard.withChannelsOnly(): SportsBoard = copy(mine = mine.filter { it.onMyChannels() }, leagues = leagues.onMyChannels())
+
+fun SportsSchedule.withChannelsOnly(): SportsSchedule = copy(days = days.map { it.copy(leagues = it.leagues.onMyChannels()) })
+
 /** A race series, fight cards or a tournament with nothing on in the schedule's days; [next] null until known, or when none is planned. */
 data class QuietLeague(val league: League, val next: Game?)
 

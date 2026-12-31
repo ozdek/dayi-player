@@ -39,6 +39,8 @@ import java.io.EOFException
 internal class SubtitleClockPayloadReaderFactory(
     flags: Int,
     subtitleFormats: List<Format>,
+    /** H.264 is handed to the decoder in whole pictures, see [WholePictureReaders]. */
+    private val wholePictures: Boolean = false,
 ) : TsPayloadReader.Factory {
 
     private val delegate = DefaultTsPayloadReaderFactory(flags, subtitleFormats)
@@ -49,7 +51,8 @@ internal class SubtitleClockPayloadReaderFactory(
     override fun createInitialPayloadReaders(): SparseArray<TsPayloadReader> = delegate.createInitialPayloadReaders()
 
     override fun createPayloadReader(streamType: Int, esInfo: TsPayloadReader.EsInfo): TsPayloadReader? {
-        val reader = delegate.createPayloadReader(streamType, esInfo) ?: return null
+        val plain = delegate.createPayloadReader(streamType, esInfo) ?: return null
+        val reader = if (wholePictures && streamType == TsExtractor.TS_STREAM_TYPE_H264) WholePictureReader(plain) else plain
         val isSubtitle = streamType == TsExtractor.TS_STREAM_TYPE_DVBSUBS
         return ClockFixingReader(reader, clock, isSubtitle)
     }
@@ -155,6 +158,8 @@ internal class SubtitleClockExtractorsFactory(
     /** The TS settings [inner] was given: they can't be read from it. */
     private val tsPayloadReaderFlags: Int,
     private val tsSubtitleFormats: List<Format>,
+    /** The TS readers to use; by default the ones that guard subtitle times. */
+    private val readers: () -> TsPayloadReader.Factory = { SubtitleClockPayloadReaderFactory(tsPayloadReaderFlags, tsSubtitleFormats) },
 ) : FlvFixingExtractors(inner) {
 
     private var subtitleParserFactory: SubtitleParser.Factory = DefaultSubtitleParserFactory()
@@ -182,7 +187,7 @@ internal class SubtitleClockExtractorsFactory(
         // DefaultExtractorsFactory's defaults repeated: single PMT and the default timestamp search, as the engine uses.
         TsExtractor(
             TsExtractor.MODE_SINGLE_PMT, extractorFlags, parserFactory, TimestampAdjuster(0),
-            SubtitleClockPayloadReaderFactory(tsPayloadReaderFlags, tsSubtitleFormats),
+            readers(),
             TsExtractor.DEFAULT_TIMESTAMP_SEARCH_BYTES,
         )
     }
@@ -197,9 +202,12 @@ internal class SubtitleClockExtractorsFactory(
 internal class SubtitleClockHlsExtractorFactory(
     /** Second try for playlists that name only the video codec; see Media3Engine's HLS retry. */
     private val ignorePlaylistCodecs: Boolean = false,
+    /** For streams without IDR frames: their I-frames count as keyframes (upstream GitHub #221). */
+    private val allowNonIdrKeyframes: Boolean = false,
 ) : HlsExtractorFactory {
 
-    private val fallback = DefaultHlsExtractorFactory()
+    private val fallback =
+        if (allowNonIdrKeyframes) DefaultHlsExtractorFactory(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES, true) else DefaultHlsExtractorFactory()
     private var subtitleParserFactory: SubtitleParser.Factory = DefaultSubtitleParserFactory()
     private var parseSubtitlesDuringExtraction = false
 
@@ -267,6 +275,7 @@ internal class SubtitleClockHlsExtractorFactory(
                 flags = flags or DefaultTsPayloadReaderFactory.FLAG_IGNORE_H264_STREAM
             }
         }
+        if (allowNonIdrKeyframes) flags = flags or DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES
         var extractorFlags = 0
         val parserFactory = if (parseSubtitlesDuringExtraction) {
             subtitleParserFactory

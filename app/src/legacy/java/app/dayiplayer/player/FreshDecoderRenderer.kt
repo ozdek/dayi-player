@@ -15,4 +15,5 @@ import androidx.media3.exoplayer.video.VideoRendererEventListener
 internal fun freshDecoderRenderer(
     context: Context, codecs: MediaCodecAdapter.Factory, selector: MediaCodecSelector, decoderFallback: Boolean,
     handler: Handler, listener: VideoRendererEventListener, joiningTimeMs: Long, stuck: () -> Boolean = { false },
+    newDecoder: () -> Boolean = { false }, refreshNs: () -> Long = { 0L },
 ): Renderer? = null

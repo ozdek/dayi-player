@@ -2034,5 +2034,14 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Stående telefoner og nettbrett viser nå bare Grupper og Søk under videoen.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Et langt trykk på et kort åpner nå samme meny overalt: detaljer, spill fra start, sett eller fjern.",
   "Eight more logos to choose from, under Theme and background.": "Åtte nye logoer å velge mellom under Tema og bakgrunn.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Fortsett å se og Nylig lagt til glir ikke lenger ut av syne på trege enheter."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Fortsett å se og Nylig lagt til glir ikke lenger ut av syne på trege enheter.",
+"Leaves out games none of your channels shows. Results stay.": "Utelater kamper som ingen av kanalene dine viser. Resultater blir.",
+"On: a .ts channel's picture reaches the decoder in one piece. Turn it off if a channel that played well doesn't any more.": "På: bildet fra en .ts-kanal når dekoderen i ett stykke. Slå av hvis en kanal som spilte fint, ikke gjør det lenger.",
+"Only games my channels show": "Bare kamper kanalene mine viser",
+"Whole pictures for the video decoder": "Hele bilder til videodekoderen",
+"Settings → Playlists now shows when the subscription ends, if the portal says so.": "Innstillinger → Spillelister viser nå når abonnementet utløper, hvis portalen oppgir det.",
+"Only games my channels show: a new switch under Settings → Sports, off by default.": "Bare kamper kanalene mine viser: en ny bryter under Innstillinger → Sport, av som standard.",
+"Many fixes for recordings, frozen pictures, big playlists and lost databases.": "Mange rettelser for opptak, fryst bilde, store spillelister og tapte databaser.",
+"Fixes": "Rettelser",
+"Stalker": "Stalker"
 }

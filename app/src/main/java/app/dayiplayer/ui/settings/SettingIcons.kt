@@ -280,6 +280,8 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_show_sports" to Icons.Rounded.SportsSoccer,
     "setting_sports_scores" to Icons.Rounded.Scoreboard,
     "setting_sports_best_quality" to Icons.Rounded.HighQuality,
+    "setting_sports_with_channel_only" to Icons.Rounded.LiveTv,
+    "setting_whole_pictures" to Icons.Rounded.Image,
     "setting_sports_hide_scores" to Icons.Rounded.VisibilityOff,
     "setting_goal_alerts" to Icons.Rounded.NotificationsActive,
     "setting_goal_alert_test" to Icons.Rounded.NotificationsActive,

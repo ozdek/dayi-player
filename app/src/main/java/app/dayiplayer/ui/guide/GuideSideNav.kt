@@ -317,6 +317,12 @@ fun GroupsColumn(
     val leftPress = remember { app.dayiplayer.ui.components.LongPressDetector() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val browse = app.dayiplayer.ui.player.rememberSettledBrowse(onBrowse)
+    // Reddit (Djjubee): the groups loop as the channel list does ("Loop lists"): Up on the first goes to the last, Down on
+    // the last to the first. The press itself only; a hold stops at the end.
+    val graph = app.dayiplayer.ui.LocalGraph.current
+    val bottomIndex = shown.lastIndex
+    val bottomFocus = remember { FocusRequester() }
+    var focusedAt by remember { androidx.compose.runtime.mutableIntStateOf(-1) }
     Column(
         Modifier
             .width(268.dp)
@@ -343,6 +349,14 @@ fun GroupsColumn(
                 true
             }
             .leftRight(onLeft) { browse.flush(); onRight() }
+            .onPreviewKeyEvent { e ->
+                if (e.type != KeyEventType.KeyDown || e.nativeKeyEvent.repeatCount != 0 || topAt < 0 || bottomIndex <= topAt || !graph.settings.latest.wrapLists) return@onPreviewKeyEvent false
+                when {
+                    e.key == Key.DirectionUp && focusedAt == topAt -> { scope.launch { listState.scrollToItem(bottomIndex); focusSoon(bottomFocus) }; true }
+                    e.key == Key.DirectionDown && focusedAt == bottomIndex -> { scope.launch { listState.scrollToItem(topAt); focusSoon(topFocus) }; true }
+                    else -> false
+                }
+            }
             .testTag("guide_groups"),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -401,11 +415,13 @@ fun GroupsColumn(
                     onLongClick = (e as? GroupEntry.Pick)?.let { p -> { onHold(p.category) } },
                     modifier = (if (i == selectedIndex) Modifier.focusRequester(first) else Modifier)
                         .then(if (i == topAt) Modifier.focusRequester(topFocus) else Modifier)
+                        .then(if (i == bottomIndex) Modifier.focusRequester(bottomFocus) else Modifier)
                         // A section's lists sit a little in from its title.
                         .padding(start = if (tree && e is GroupEntry.Pick) 12.dp else 0.dp)
                         .fillMaxWidth()
                         .onFocusChanged {
                             if (it.isFocused) {
+                                focusedAt = i
                                 // A diary line per step: where the focus is when a report says the other playlist can't be reached.
                                 app.dayiplayer.data.EventLog.note("Guide", "groups focus ${i + 1}/${shown.size} " + when (e) { is GroupEntry.Pick -> "group"; is GroupEntry.SwitchPlaylist -> "playlist"; is GroupEntry.Header, is GroupEntry.ListHeader -> "header"; is GroupEntry.Find -> "search" })
                                 if (e is GroupEntry.Pick) browse.focus(e.category)

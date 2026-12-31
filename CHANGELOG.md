@@ -12,6 +12,9 @@ Everything since 0.9.87.
 ### Added
 - **EuroLeague in Sports.** Games, scores, the table and your team's season, from the EuroLeague's own data, on TV, phones and tablets. It is on by itself in Türkiye, Spain, Greece, Italy, France, Lithuania, Serbia and Israel; if you picked your leagues yourself, or live elsewhere, turn it on in **Settings → Sports → Leagues**.
 - **Eight more logos to choose from** (Settings → Look and start-up → Theme and background → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
+- **Stalker portals show when the subscription ends**, in Settings → Playlists, when the portal says so.
+- **Only games my channels show** (Settings → Sports): leaves out games none of your channels shows; results stay. Off unless you turn it on.
+- **Whole pictures for the video decoder** (Settings → Playback → Advanced): `.ts` channels hand the video decoder each picture in one piece, which may cure jerky pictures on some boxes. On by default; turn it off if a channel that played well no longer does.
 
 ### Changed
 - Holding a Continue watching card (OK on the remote, or a long press) now opens the same menu on TV, phone and tablet, from the home page too: go to details, play from the start, mark as watched (also at Simkl) or remove.
@@ -20,6 +23,18 @@ Everything since 0.9.87.
 
 ### Fixed
 - **Movies and Series:** on slow devices, the “Continue watching” and “Recently added” rows could end up out of sight above the categories. The page now stays at the top and shows them.
+- **A damaged database no longer takes every playlist with it.** Playlists, favourites, groups and watch progress are saved first and come back at the next start.
+- **Recordings** on channels whose server sends each viewer to its own address no longer stop within seconds; a dropped first connection is tried again; a Stalker channel no longer records nothing.
+- **Frozen or missing picture:** a new decoder is tried before the slower software one, a stuck decoder no longer holds up the next channels, and HLS channels that played sound only now show a picture.
+- **Fewer channels end with an error:** timeouts, an unreadable sound track and "This device can't play this channel" mid-stream now reconnect.
+- **Crashes and freezes** on very big playlists, when the guide opened or updated, and in search.
+- **Deleted playlists came back** after a restart with very big playlists.
+- **Guides** with a relative address in the playlist, or times written with a colon, now load.
+- **Films** match the screen's refresh rate too, and no longer start over when the player is rebuilt. A long rewind of live TV no longer jumps back to live.
+- **Lists:** typed channel numbers, assigning a guide, Up on the first channel, looping groups and hiding a channel work as they should.
+- **Phones:** sheets no longer cover the video or hide the status bar, and programme details are no longer squeezed.
+- **Updates:** a broken download goes on where it stopped, and a failed one says so.
+- Also: Sync on a fresh install asks for the code once, Dropbox links load as playlists, the AI assistant explains its errors better, and more small fixes.
 
 ## 0.9.87 — 2026-12-31
 
