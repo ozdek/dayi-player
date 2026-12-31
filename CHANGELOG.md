@@ -5,17 +5,21 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-- Holding a Continue watching card (OK on the remote, or a long press) now opens the same menu on TV, phone and tablet, from the home page too: go to details, play from the start, mark as watched (also at Simkl) or remove.
+## 0.9.87.1 — 2026-12-31
+
+Everything since 0.9.87.
+
+### Added
+- **EuroLeague in Sports.** Games, scores, the table and your team's season, from the EuroLeague's own data, on TV, phones and tablets. It is on by itself in Türkiye, Spain, Greece, Italy, France, Lithuania, Serbia and Israel; if you picked your leagues yourself, or live elsewhere, turn it on in **Settings → Sports → Leagues**.
+- **Eight more logos to choose from** (Settings → Look and start-up → Theme and background → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
+
 ### Changed
+- Holding a Continue watching card (OK on the remote, or a long press) now opens the same menu on TV, phone and tablet, from the home page too: go to details, play from the start, mark as watched (also at Simkl) or remove.
 - **A simpler Live screen on upright phones and tablets.** Below the video there are now just **Groups** and **Search**. The row of groups that slid sideways, the playlist button and the Channels, This channel and TV guide buttons are gone. Choose a playlist in **Groups**, open a channel's programmes with the arrow on its row, and find the TV guide in the menu bar. Back returns to the channels.
 - **A calmer Settings screen.** Related pages are now one page each (21 instead of 28): Groups and channel list, Channels, logos and numbers, Audio and subtitles, Catch-up and recordings, Theme and background, Menus and search, Connected services and AI. Every setting is still there, and the search still finds the old page names. On TV and tablets the five subjects are down the left, with the everyday pages as cards and the rest one line each. On phones each subject is one list.
 
 ### Fixed
 - **Movies and Series:** on slow devices, the “Continue watching” and “Recently added” rows could end up out of sight above the categories. The page now stays at the top and shows them.
-
-### Added
-- **EuroLeague in Sports.** Games, scores, the table and your team's season, from the EuroLeague's own data, on TV, phones and tablets. It is on by itself in Türkiye, Spain, Greece, Italy, France, Lithuania, Serbia and Israel; if you picked your leagues yourself, or live elsewhere, turn it on in **Settings → Sports → Leagues**.
-- **Eight more logos to choose from** (Settings → Look and start-up → Theme and background → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
 
 ## 0.9.87 — 2026-12-31
 

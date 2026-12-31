@@ -2040,5 +2040,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Фильмы и сериалы с этим возрастным рейтингом или выше сначала запрашивают PIN. Рейтинги берутся из TMDB (Настройки → Подключённые сервисы и ИИ); для названий без рейтинга PIN не нужен.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Настройте OpenSubtitles в разделе Настройки → Плеер → Звук и субтитры.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Для списков TMDB нужен бесплатный ключ TMDB (Настройки → Подключённые сервисы и ИИ).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Чтобы искать здесь, добавьте бесплатный ключ TMDB или подключите Simkl: Настройки → Подключённые сервисы и ИИ."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Чтобы искать здесь, добавьте бесплатный ключ TMDB или подключите Simkl: Настройки → Подключённые сервисы и ИИ.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Следите за Евролигой: матчи, счёт, таблица и сезон вашей команды.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Связанные страницы объединены, поэтому листать меньше. Поиск по-прежнему находит всё.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "На телефонах и планшетах в вертикальном положении под видео теперь только «Группы» и «Поиск».",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Удержание карточки теперь везде открывает одно меню: подробности, с начала, просмотрено или убрать.",
+  "Eight more logos to choose from, under Theme and background.": "Восемь новых логотипов на выбор в разделе «Тема и фон».",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Ряды «Продолжить просмотр» и «Недавно добавленные» больше не уходят за экран на медленных устройствах."
 }

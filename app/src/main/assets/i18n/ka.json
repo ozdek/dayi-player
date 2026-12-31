@@ -2033,5 +2033,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "ამ ან უფრო მაღალი ასაკობრივი რეიტინგის ფილმები და სერიალები ჯერ PIN-ს ითხოვს. რეიტინგები TMDB-დანაა (პარამეტრები → დაკავშირებული სერვისები და AI); რეიტინგის გარეშე არ ითხოვს.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "დააყენეთ OpenSubtitles: პარამეტრები → დამკვრელი → აუდიო და სუბტიტრები.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB-ის სიებს სჭირდება უფასო TMDB გასაღები (პარამეტრები → დაკავშირებული სერვისები და AI).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "აქ მოსაძებნად დაამატეთ უფასო TMDB გასაღები ან დააკავშირეთ Simkl: პარამეტრები → დაკავშირებული სერვისები და AI."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "აქ მოსაძებნად დაამატეთ უფასო TMDB გასაღები ან დააკავშირეთ Simkl: პარამეტრები → დაკავშირებული სერვისები და AI.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "ადევნეთ თვალი ევროლიგას: მატჩები, ანგარიშები, ცხრილი და თქვენი გუნდის სეზონი.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "დაკავშირებული გვერდები ახლა ერთ გვერდადაა გაერთიანებული. ძიება კვლავ ყველაფერს პოულობს.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "ვერტიკალურ ტელეფონებსა და პლანშეტებზე ვიდეოს ქვეშ ახლა მხოლოდ ჯგუფები და ძიება ჩანს.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "ბარათზე ხანგრძლივი დაჭერა ახლა ყველგან ერთ მენიუს ხსნის: დეტალები, თავიდან დაკვრა, ნანახი ან წაშლა.",
+  "Eight more logos to choose from, under Theme and background.": "თემა და ფონი: ასარჩევად რვა ახალი ლოგო.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ყურების გაგრძელება და ბოლოს დამატებული ნელ მოწყობილობებზე აღარ რჩება ეკრანს მიღმა."
 }

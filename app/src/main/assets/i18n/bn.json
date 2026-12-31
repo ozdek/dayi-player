@@ -2032,5 +2032,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "এই বয়স বা তার বেশি রেটিংয়ের সিনেমা ও সিরিজ আগে PIN চায়। রেটিং আসে TMDB থেকে (সেটিংস → সংযুক্ত পরিষেবা ও AI); রেটিং ছাড়া শিরোনামে চাওয়া হয় না।",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "সেটিংস → প্লেয়ার → অডিও ও সাবটাইটেল থেকে OpenSubtitles সেট করুন।",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB-র তালিকার জন্য বিনামূল্যের TMDB কী লাগে (সেটিংস → সংযুক্ত পরিষেবা ও AI)।",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "এখানে খুঁজতে সেটিংস → সংযুক্ত পরিষেবা ও AI-এ একটি বিনামূল্যের TMDB কী যোগ করুন বা Simkl সংযুক্ত করুন।"
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "এখানে খুঁজতে সেটিংস → সংযুক্ত পরিষেবা ও AI-এ একটি বিনামূল্যের TMDB কী যোগ করুন বা Simkl সংযুক্ত করুন।",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "ইউরোলিগ অনুসরণ করুন: ম্যাচ, স্কোর, পয়েন্ট তালিকা ও আপনার দলের মরসুম।",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "সম্পর্কিত পৃষ্ঠাগুলো এখন একটি করে পৃষ্ঠা, তাই ঘাঁটাঘাঁটি কম। অনুসন্ধান এখনও সবকিছু খুঁজে পায়।",
+  "Upright phones and tablets now show just Groups and Search under the video.": "খাড়া ফোন ও ট্যাবলেটে ভিডিওর নিচে এখন শুধু গ্রুপ ও খুঁজুন।",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "কোনো কার্ড চেপে ধরলে এখন সবখানে একই মেনু খোলে: বিবরণ, শুরু থেকে চালান, দেখা হয়েছে বা সরান।",
+  "Eight more logos to choose from, under Theme and background.": "থিম ও ব্যাকগ্রাউন্ড-এ বেছে নেওয়ার জন্য আরও আটটি লোগো।",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ধীর ডিভাইসে দেখা চালিয়ে যান ও সম্প্রতি যোগ করা আর পর্দার বাইরে চলে যায় না।"
 }

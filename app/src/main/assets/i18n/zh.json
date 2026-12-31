@@ -2037,5 +2037,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "达到或超过此年龄分级的电影和剧集会先要求输入 PIN。分级来自 TMDB（设置 → 已连接的服务和 AI）；没有分级的内容不会询问。",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "请在 设置 → 播放器 → 音频和字幕 中设置 OpenSubtitles。",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB 片单需要免费的 TMDB 密钥（设置 → 已连接的服务和 AI）。",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "要在此搜索，请在 设置 → 已连接的服务和 AI 中添加免费的 TMDB 密钥或连接 Simkl。"
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "要在此搜索，请在 设置 → 已连接的服务和 AI 中添加免费的 TMDB 密钥或连接 Simkl。",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "关注欧洲篮球联赛：比赛、比分、积分榜和您球队的赛季。",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "相关页面现已合并，需要翻找的内容更少。搜索仍能找到所有内容。",
+  "Upright phones and tablets now show just Groups and Search under the video.": "竖屏手机和平板现在在视频下方只显示“分组”和“搜索”。",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "长按卡片现在在各处打开同一菜单：详情、从头播放、标记已看或移除。",
+  "Eight more logos to choose from, under Theme and background.": "“主题和背景”中新增八个可选图标。",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "在较慢的设备上，“继续观看”和“最近添加”不再移出屏幕。"
 }

@@ -2040,5 +2040,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "تطلب الأفلام والمسلسلات المصنفة لهذا العمر أو أكبر رمز PIN أولًا. تأتي التصنيفات من TMDB (الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي)، ولا يُطلب للعناوين غير المصنفة.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "اضبط OpenSubtitles من الإعدادات ← المشغّل ← الصوت والترجمة.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "تحتاج قوائم TMDB إلى مفتاح TMDB مجاني (الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "للبحث هنا، أضف مفتاح TMDB مجانيًا أو اربط Simkl من الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "للبحث هنا، أضف مفتاح TMDB مجانيًا أو اربط Simkl من الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "تابع اليوروليغ: المباريات والنتائج والترتيب وموسم فريقك.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "أصبحت الصفحات المترابطة صفحة واحدة، فصار التنقل أقل. ولا يزال البحث يجد كل شيء.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "تعرض الهواتف والأجهزة اللوحية في الوضع العمودي الآن المجموعات وبحث فقط أسفل الفيديو.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "الضغط المطوّل على بطاقة يفتح الآن القائمة نفسها في كل مكان: التفاصيل أو التشغيل من البداية أو تمت المشاهدة أو الإزالة.",
+  "Eight more logos to choose from, under Theme and background.": "ثمانية شعارات جديدة للاختيار منها ضمن المظهر والخلفية.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "لم يعد صفّا متابعة المشاهدة وأُضيف مؤخرًا يختفيان عن الشاشة على الأجهزة البطيئة."
 }

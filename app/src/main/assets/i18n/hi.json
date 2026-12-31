@@ -2033,5 +2033,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "इस आयु या उससे अधिक रेटिंग वाली फ़िल्में और सीरीज़ पहले PIN पूछती हैं। रेटिंग TMDB से आती हैं (सेटिंग्स → जुड़ी सेवाएँ और AI); बिना रेटिंग वाले शीर्षकों पर नहीं पूछा जाता।",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitles को सेटिंग्स → प्लेयर → ऑडियो और सबटाइटल में सेट करें।",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB की सूचियों के लिए मुफ़्त TMDB कुंजी चाहिए (सेटिंग → जुड़ी सेवाएँ और AI)।",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "यहाँ खोजने के लिए सेटिंग्स → जुड़ी सेवाएँ और AI में मुफ़्त TMDB कुंजी जोड़ें या Simkl कनेक्ट करें।"
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "यहाँ खोजने के लिए सेटिंग्स → जुड़ी सेवाएँ और AI में मुफ़्त TMDB कुंजी जोड़ें या Simkl कनेक्ट करें।",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "यूरोलीग देखें: मैच, स्कोर, अंक तालिका और अपनी टीम का सीज़न।",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "जुड़े हुए पेज अब एक-एक पेज हैं, इसलिए कम घूमना पड़ता है। खोज अब भी सब कुछ ढूँढ लेती है।",
+  "Upright phones and tablets now show just Groups and Search under the video.": "खड़े फ़ोन और टैबलेट पर वीडियो के नीचे अब सिर्फ़ ग्रुप और खोजें हैं।",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "कार्ड को दबाए रखने पर अब हर जगह एक ही मेनू खुलता है: विवरण, शुरू से चलाएँ, देखा गया या हटाएँ।",
+  "Eight more logos to choose from, under Theme and background.": "थीम और बैकग्राउंड में चुनने के लिए आठ और लोगो।",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "धीमे डिवाइस पर देखना जारी रखें और हाल ही में जोड़े गए अब स्क्रीन से बाहर नहीं जाते।"
 }

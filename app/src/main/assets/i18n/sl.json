@@ -2032,5 +2032,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmi in serije s to starostno omejitvijo ali višjo najprej zahtevajo PIN. Ocene so iz TMDB (Nastavitve → Povezane storitve in UI); za naslove brez ocene ne vpraša.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Nastavite OpenSubtitles v Nastavitve → Predvajalnik → Zvok in podnapisi.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Seznami iz TMDB potrebujejo brezplačen ključ TMDB (Nastavitve → Povezane storitve in UI).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Za iskanje tukaj dodajte brezplačni ključ TMDB ali povežite Simkl v Nastavitve → Povezane storitve in UI."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Za iskanje tukaj dodajte brezplačni ključ TMDB ali povežite Simkl v Nastavitve → Povezane storitve in UI.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Spremljajte Evroligo: tekme, rezultate, lestvico in sezono svoje ekipe.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Sorodne strani so zdaj ena sama, zato je manj brskanja. Iskanje še vedno najde vse.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "Pokončni telefoni in tablice pod videom zdaj kažejo le Skupine in Iskanje.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Dolg pritisk na kartico zdaj povsod odpre isti meni: podrobnosti, od začetka, ogledano ali odstrani.",
+  "Eight more logos to choose from, under Theme and background.": "Osem novih logotipov na izbiro pod Tema in ozadje.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Nadaljuj z ogledom in Nedavno dodano na počasnih napravah ne uideta več z zaslona."
 }

@@ -2033,5 +2033,11 @@
   "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Филми и сериали с тази възрастова оценка или по-висока първо искат PIN. Оценките идват от TMDB (Настройки → Свързани услуги и ИИ); за заглавия без оценка не се пита.",
   "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Настройте OpenSubtitles в Настройки → Плейър → Звук и субтитри.",
   "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Списъците от TMDB изискват безплатен TMDB ключ (Настройки → Свързани услуги и ИИ).",
-  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "За да търсите тук, добавете безплатен TMDB ключ или свържете Simkl в Настройки → Свързани услуги и ИИ."
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "За да търсите тук, добавете безплатен TMDB ключ или свържете Simkl в Настройки → Свързани услуги и ИИ.",
+  "Follow the EuroLeague: games, scores, the table and your team's season.": "Следете Евролигата: мачове, резултати, класиране и сезона на вашия отбор.",
+  "Related pages are now one page each, so there is less to go through. The search still finds everything.": "Свързаните страници вече са по една, така че има по-малко за преглеждане. Търсенето пак намира всичко.",
+  "Upright phones and tablets now show just Groups and Search under the video.": "На изправени телефони и таблети под видеото вече са само Групи и Търсене.",
+  "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Задържането на карта вече отваря едно и също меню навсякъде: подробности, пускане от начало, гледано или премахване.",
+  "Eight more logos to choose from, under Theme and background.": "Още осем лога за избор в Тема и фон.",
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Продължете да гледате и Наскоро добавени вече не остават извън екрана на бавни устройства."
 }
