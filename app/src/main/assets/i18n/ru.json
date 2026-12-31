@@ -2010,5 +2010,10 @@
   "Top rated films": "Фильмы с высоким рейтингом",
   "Top rated series": "Сериалы с высоким рейтингом",
   "Series on air now": "Сериалы в эфире",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "Выберите, что и в каком порядке показывать на главной; добавьте списки из TMDB."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "Выберите, что и в каком порядке показывать на главной; добавьте списки из TMDB.",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "Включайте и отключайте разделы, перемещайте их и добавляйте списки из TMDB.",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "Разместите их сверху или снизу, слева или справа и задайте порядок кнопок на каждой панели.",
+  "Hold Left or Right to run through a film or episode.": "Удерживайте «Влево» или «Вправо», чтобы перематывать фильм или серию.",
+  "Showing many matching channels no longer freezes the app.": "Показ большого числа найденных каналов больше не подвешивает приложение.",
+  "On TVs and tablets the top bar is now shorter.": "На телевизорах и планшетах верхняя панель стала ниже."
 }

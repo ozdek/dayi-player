@@ -2003,5 +2003,10 @@
   "Top rated films": "Най-високо оценени филми",
   "Top rated series": "Най-високо оценени сериали",
   "Series on air now": "Сериали в ефир",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "Изберете какво и в какъв ред показва началната страница; добавете списъци от TMDB."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "Изберете какво и в какъв ред показва началната страница; добавете списъци от TMDB.",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "Включвайте или изключвайте разделите, местете ги и добавяйте списъци от TMDB.",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "Поставете ги горе или долу, вляво или вдясно, и подредете бутоните на всяка лента.",
+  "Hold Left or Right to run through a film or episode.": "Задръжте Наляво или Надясно, за да се придвижите във филм или епизод.",
+  "Showing many matching channels no longer freezes the app.": "Показването на много намерени канали вече не блокира приложението.",
+  "On TVs and tablets the top bar is now shorter.": "На телевизори и таблети горната лента вече е по-ниска."
 }

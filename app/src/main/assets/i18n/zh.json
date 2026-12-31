@@ -2007,5 +2007,10 @@
   "Top rated films": "高分电影",
   "Top rated series": "高分剧集",
   "Series on air now": "正在播出的剧集",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "选择首页显示的内容和顺序；添加 TMDB 片单。"
+  "Choose what the home page shows and in what order; add lists from TMDB.": "选择首页显示的内容和顺序；添加 TMDB 片单。",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "开启或关闭各个版块、调整顺序，并添加 TMDB 列表。",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "可放在顶部或底部、左侧或右侧，并设置每个栏的按钮顺序。",
+  "Hold Left or Right to run through a film or episode.": "按住左键或右键即可在电影或剧集中快进快退。",
+  "Showing many matching channels no longer freezes the app.": "显示大量匹配频道时应用不再卡死。",
+  "On TVs and tablets the top bar is now shorter.": "电视和平板上的顶部栏现在更矮了。"
 }

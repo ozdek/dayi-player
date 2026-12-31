@@ -2005,5 +2005,10 @@
   "Top rated films": "Films les mieux notés",
   "Top rated series": "Séries les mieux notées",
   "Series on air now": "Séries en cours de diffusion",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "Choisissez ce qu'affiche l'accueil et dans quel ordre ; ajoutez des listes de TMDB."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "Choisissez ce qu'affiche l'accueil et dans quel ordre ; ajoutez des listes de TMDB.",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "Activez ou désactivez ses sections, déplacez-les et ajoutez des listes TMDB.",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "Placez-les en haut ou en bas, à gauche ou à droite, et ordonnez les boutons de chaque barre.",
+  "Hold Left or Right to run through a film or episode.": "Maintenez Gauche ou Droite pour parcourir un film ou un épisode.",
+  "Showing many matching channels no longer freezes the app.": "Afficher de nombreuses chaînes trouvées ne bloque plus l’application.",
+  "On TVs and tablets the top bar is now shorter.": "Sur les téléviseurs et les tablettes, la barre du haut est désormais plus basse."
 }

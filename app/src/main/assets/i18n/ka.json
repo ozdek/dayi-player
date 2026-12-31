@@ -2003,5 +2003,10 @@
   "Top rated films": "მაღალი შეფასების ფილმები",
   "Top rated series": "მაღალი შეფასების სერიალები",
   "Series on air now": "ახლა გამავალი სერიალები",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "აირჩიეთ, რას და რა თანმიმდევრობით აჩვენებს მთავარი გვერდი; დაამატეთ სიები TMDB-დან."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "აირჩიეთ, რას და რა თანმიმდევრობით აჩვენებს მთავარი გვერდი; დაამატეთ სიები TMDB-დან.",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "ჩართეთ ან გამორთეთ განყოფილებები, გადააადგილეთ და დაამატეთ სიები TMDB-დან.",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "განათავსეთ ზემოთ ან ქვემოთ, მარცხნივ ან მარჯვნივ, და დაალაგეთ თითოეული ზოლის ღილაკები.",
+  "Hold Left or Right to run through a film or episode.": "ფილმში ან სერიაში გადასაადგილებლად დააჭირეთ და არ აუშვათ მარცხენა ან მარჯვენა ღილაკს.",
+  "Showing many matching channels no longer freezes the app.": "ბევრი ნაპოვნი არხის ჩვენება აპს აღარ აჭედავს.",
+  "On TVs and tablets the top bar is now shorter.": "ტელევიზორებსა და პლანშეტებზე ზედა ზოლი ახლა უფრო დაბალია."
 }

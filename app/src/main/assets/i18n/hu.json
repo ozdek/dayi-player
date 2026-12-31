@@ -2003,5 +2003,10 @@
   "Top rated films": "Legjobbra értékelt filmek",
   "Top rated series": "Legjobbra értékelt sorozatok",
   "Series on air now": "Most futó sorozatok",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "Válaszd ki, mit és milyen sorrendben mutasson a kezdőlap; adj hozzá listákat a TMDB-ről."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "Válaszd ki, mit és milyen sorrendben mutasson a kezdőlap; adj hozzá listákat a TMDB-ről.",
+  "Turn its sections on or off, move them, and add lists from TMDB.": "Kapcsolja be vagy ki a részeket, helyezze át őket, és adjon hozzá TMDB-listákat.",
+  "Put them at the top or bottom, left or right, and set the button order of each bar.": "Tegye őket felülre vagy alulra, balra vagy jobbra, és állítsa be minden sáv gombsorrendjét.",
+  "Hold Left or Right to run through a film or episode.": "Tartsa nyomva a Bal vagy Jobb gombot a filmben vagy epizódban való tekeréshez.",
+  "Showing many matching channels no longer freezes the app.": "Sok találat megjelenítése már nem fagyasztja le az alkalmazást.",
+  "On TVs and tablets the top bar is now shorter.": "Tévén és táblagépen a felső sáv mostantól alacsonyabb."
 }
