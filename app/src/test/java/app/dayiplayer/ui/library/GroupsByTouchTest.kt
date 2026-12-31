@@ -347,6 +347,42 @@ class GroupsByTouchTest {
         rule.waitTurning(5_000) { focused("library_drawer_3") }
     }
 
+    /** Films on a page of their own: no "All" tab; My list once a film is on it, left again with Back or a second press. */
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvsFilmPageHasNoAllTabAndItsOwnMyList() {
+        show(FormFactor.TV)
+        rule.waitTurning(10_000) { exists("library_rows") && focused("library_groups") }
+        assertFalse(exists("library_tab_all"))
+        assertFalse(exists("library_tab_mylist"))
+        // Left on the first button opens the groups, and Back returns there.
+        press(Key.DirectionLeft)
+        rule.waitTurning(5_000) { exists("library_drawer_2") }
+        back()
+        rule.waitTurning(5_000) { focused("library_groups") }
+        runBlocking(Dispatchers.IO) {
+            val pid = graph.db.playlists().all().single().id
+            graph.library.toggleMark(pid, app.dayiplayer.data.LibraryRepository.movieKey(0), app.dayiplayer.data.LibraryRepository.MY_LIST)
+        }
+        rule.waitTurning(10_000) { exists("library_tab_mylist") }
+        shot("tv-films")
+        press(Key.DirectionLeft)
+        assertTrue(focused("library_tab_mylist"))
+        press(Key.DirectionCenter)
+        rule.waitTurning(5_000) { !exists("library_genres_button") }
+        shot("tv-films-mylist")
+        back()
+        rule.waitTurning(5_000) { exists("library_genres_button") && focused("library_groups") }
+        focus("library_tab_mylist")
+        press(Key.DirectionCenter)
+        rule.waitTurning(5_000) { !exists("library_genres_button") }
+        press(Key.DirectionCenter)
+        rule.waitTurning(5_000) { exists("library_genres_button") }
+        press(Key.DirectionLeft)
+        rule.waitTurning(5_000) { exists("library_drawer_2") }
+    }
+
     private fun picked() = runBlocking { graph.settings.settings.first() }.library.playlists.size
 
     private fun openPlaylists() {

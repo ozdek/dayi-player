@@ -77,7 +77,7 @@ class LibraryMenuTest {
         start(together = false)
         shot("menu_apart")
         rule.openSection("tab_series")
-        rule.waitUntil(60_000) { exists("library_rows") && focused("library_tab_all") }
+        rule.waitUntil(60_000) { exists("library_rows") && focused("library_groups") }
         assertTrue("on Series", LibraryTab.series)
         assertFalse("no tab for the other", exists("library_tab_movies") || exists("library_tab_series"))
         shot("series_page")
