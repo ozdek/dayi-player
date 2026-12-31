@@ -2046,5 +2046,6 @@
 "before update %s": "før opdateringen %s",
 "A backup is also saved by itself before the app installs an update.": "Der gemmes også automatisk en sikkerhedskopi, før appen installerer en opdatering.",
 "Backup before updating": "Sikkerhedskopi før opdatering",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Fra næste opdatering gemmes din opsætning automatisk, før appen opdateres. Går noget galt, kan du gendanne den kopi."
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Fra næste opdatering gemmes din opsætning automatisk, før appen opdateres. Går noget galt, kan du gendanne den kopi.",
+"Rotate screen": "Roter skærmen"
 }

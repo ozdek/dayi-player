@@ -2051,5 +2051,6 @@
 "before update %s": "pred posodobitvijo %s",
 "A backup is also saved by itself before the app installs an update.": "Preden aplikacija namesti posodobitev, se varnostna kopija shrani tudi samodejno.",
 "Backup before updating": "Varnostna kopija pred posodobitvijo",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Od naslednje posodobitve se vaše nastavitve samodejno shranijo, preden se aplikacija posodobi. Če gre kaj narobe, obnovite to kopijo."
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Od naslednje posodobitve se vaše nastavitve samodejno shranijo, preden se aplikacija posodobi. Če gre kaj narobe, obnovite to kopijo.",
+"Rotate screen": "Zasukaj zaslon"
 }

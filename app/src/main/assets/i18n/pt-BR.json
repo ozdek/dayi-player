@@ -2057,5 +2057,6 @@
 "before update %s": "antes da atualização %s",
 "A backup is also saved by itself before the app installs an update.": "Um backup também é salvo automaticamente antes de o app instalar uma atualização.",
 "Backup before updating": "Backup antes de atualizar",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "A partir da próxima atualização, sua configuração é salva automaticamente antes de o app atualizar. Se algo der errado, restaure esse backup."
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "A partir da próxima atualização, sua configuração é salva automaticamente antes de o app atualizar. Se algo der errado, restaure esse backup.",
+"Rotate screen": "Girar tela"
 }
