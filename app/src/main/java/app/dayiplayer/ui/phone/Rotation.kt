@@ -38,9 +38,22 @@ object Rotation {
         if (o == ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED || o == ActivityInfo.SCREEN_ORIENTATION_SENSOR) free(activity)
     }
 
-    fun fullscreen(activity: Activity, on: Boolean) {
+    /** A film or episode opens and closes as the device is held: nothing left over from a rotate or fullscreen button. */
+    fun reset(activity: Activity) {
+        release()
+        buttonFullscreen = false
+        free(activity)
+    }
+
+    /** The film player's rotate button: turns the screen over, "Fullscreen stays upright" or not. */
+    fun turn(activity: Activity) {
         val portrait = activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
-        if (on && keepUpright && portrait) { uprightFullscreen.value = true; return }
+        fullscreen(activity, on = portrait, mayStayUpright = false)
+    }
+
+    fun fullscreen(activity: Activity, on: Boolean, mayStayUpright: Boolean = true) {
+        val portrait = activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
+        if (on && mayStayUpright && keepUpright && portrait) { uprightFullscreen.value = true; return }
         if (!on && uprightFullscreen.value) {
             uprightFullscreen.value = false
             if (portrait) return // sideways meanwhile: turned back upright, as usual

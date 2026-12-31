@@ -1,7 +1,6 @@
 package app.dayiplayer.ui.library
 
 import android.app.Activity
-import android.content.pm.ActivityInfo
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.rounded.Layers
@@ -31,6 +30,7 @@ import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.VideoLibrary
+import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -42,6 +42,10 @@ import app.dayiplayer.ui.player.rememberDoubleTapSeek
 import app.dayiplayer.ui.player.seekTaps
 import app.dayiplayer.ui.components.FocusSurface
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -200,14 +204,18 @@ fun VodPlayerScreen(item: VodPlay) {
     val closedBy = remember(item) { arrayOf("another screen") }
     fun leave(why: String) { closedBy[0] = why; nav.back() }
 
-    // Phones turn sideways for films; the system bars hide (AppRoot).
-    if (LocalFormFactor.current == FormFactor.PHONE) {
+    // Phones and tablets: a film plays as the device is held, upright too (the rotate button turns it); the system bars hide (AppRoot).
+    if (touch) {
         DisposableEffect(Unit) {
             val activity = context as? Activity
-            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-            onDispose { activity?.let { app.dayiplayer.ui.phone.Rotation.free(it) } }
+            activity?.let { app.dayiplayer.ui.phone.Rotation.reset(it) }
+            onDispose { activity?.let { app.dayiplayer.ui.phone.Rotation.reset(it) } }
         }
     }
+    // Upright, the buttons take two rows and the text keeps clear of a camera notch.
+    val upright = touch && androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
+    // A car's screen never turns upright (GitHub #155): no rotate button there.
+    val canRotate = touch && (upright || app.dayiplayer.ui.phone.Rotation.canTurnUpright(context))
 
     fun save() {
         if (item.itemKey.startsWith("recording:")) return // recordings aren't in Continue watching
@@ -433,12 +441,14 @@ fun VodPlayerScreen(item: VodPlay) {
                 times?.first, times?.second, compact = touch,
             )
             val zones = vodZones(model)
+            val sideMargin = if (upright) 16.dp else Tokens.SafeMargin
             val atTop = zones.any { it.first.place == InfoBarPlace.SCREEN }
             // Modern icon controls: a soft gradient instead of a solid band; the name of the focused (or long-pressed) icon shows above the row.
             if (atTop || touch) {
-                Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).padding(horizontal = Tokens.SafeMargin, vertical = 14.dp)) {
+                Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.7f), Color.Transparent))).then(if (upright) Modifier.windowInsetsPadding(WindowInsets.displayCutout) else Modifier).padding(horizontal = sideMargin, vertical = 14.dp)) {
                     Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Box(Modifier.weight(1f).testTag("vod_top_line")) { app.dayiplayer.ui.player.TopZone(zones, ::vodGroup, VodElement.TITLE, Modifier.fillMaxWidth()) }
+                        if (canRotate) IconControl(Icons.Rounded.ScreenRotation, t("Rotate screen"), { (context as? Activity)?.let { app.dayiplayer.ui.phone.Rotation.turn(it) }; touched() }, tag = "vod_rotate", onHint = { hint = it })
                         if (touch) IconControl(Icons.Rounded.Close, t("Close"), { leave("Close button") }, tag = "vod_close", onHint = { hint = it })
                     }
                 }
@@ -449,37 +459,47 @@ fun VodPlayerScreen(item: VodPlay) {
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                     .onSizeChanged { barHeight = it.height }
                     .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.82f))))
-                    .padding(horizontal = Tokens.SafeMargin).padding(top = 28.dp, bottom = 40.dp),
+                    .then(if (upright) Modifier.windowInsetsPadding(WindowInsets.displayCutout) else Modifier)
+                    .padding(horizontal = sideMargin).padding(top = 28.dp, bottom = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 VodBarGrid(model) { SeekBar(engine, scrub, onUse = ::touched, stepButtons = false) }
                 Text(hint, modifier = Modifier.fillMaxWidth().height(18.dp).testTag("vod_hint"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center))
-                // Box instead of SpaceBetween: the transport row stays at the exact horizontal centre whatever the side groups' widths.
-                Box(Modifier.fillMaxWidth()) {
-                    Row(Modifier.align(Alignment.CenterStart), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        IconControl(Icons.AutoMirrored.Rounded.VolumeUp, t("Audio"), { picker = "audio" }, tag = "vod_audio", onHint = { hint = it })
-                        IconControl(Icons.Rounded.Subtitles, t("Subtitles"), { picker = "subtitles" }, tag = "vod_subtitles", onHint = { hint = it })
+                // Upright there is no room for one row: the play buttons on top, the rest wrapping below.
+                val sound: @Composable () -> Unit = {
+                    IconControl(Icons.AutoMirrored.Rounded.VolumeUp, t("Audio"), { picker = "audio" }, tag = "vod_audio", onHint = { hint = it })
+                    IconControl(Icons.Rounded.Subtitles, t("Subtitles"), { picker = "subtitles" }, tag = "vod_subtitles", onHint = { hint = it })
+                }
+                val transport: @Composable () -> Unit = {
+                    IconControl(Icons.Rounded.Replay10, t("Back 10 seconds"), { engine.seekBy(-STEP_MS); touched() }, tag = "vod_back10", onHint = { hint = it })
+                    IconControl(
+                        if (playback.isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, if (playback.isPaused) t("Play") else t("Pause"),
+                        { engine.togglePause(); touched() }, Modifier.focusRequester(pause), big = true, tag = "vod_pause", onHint = { hint = it },
+                    )
+                    IconControl(Icons.Rounded.Forward10, t("Forward 10 seconds"), { engine.seekBy(STEP_MS); touched() }, tag = "vod_forward10", onHint = { hint = it })
+                }
+                val others: @Composable () -> Unit = {
+                    if (settings.filmSpeed) IconControl(Icons.Rounded.Speed, tf("Speed %s", speedLabel(engine.speed)), { picker = "speed" }, tag = "vod_speed", onHint = { hint = it })
+                    // Any episode of the series, without leaving the player.
+                    if (sources.size > 1) IconControl(Icons.Rounded.Layers, t("Sources"), { picker = "sources" }, tag = "vod_sources", onHint = { hint = it })
+                    if (item.seriesId != null) IconControl(Icons.Rounded.VideoLibrary, t("Episodes"), { picker = "episodes" }, tag = "vod_episodes", onHint = { hint = it })
+                    if (item.seriesId != null) {
+                        IconControl(Icons.Rounded.Flag, t("Intro ends here"), {
+                            engine.seekInfo()?.positionMs?.let { at -> introEnd = at; rememberChoice { it.copy(introEndMs = at) } }
+                            touched()
+                        }, tag = "vod_intro_set", onHint = { hint = it })
                     }
-                    Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        IconControl(Icons.Rounded.Replay10, t("Back 10 seconds"), { engine.seekBy(-STEP_MS); touched() }, tag = "vod_back10", onHint = { hint = it })
-                        IconControl(
-                            if (playback.isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, if (playback.isPaused) t("Play") else t("Pause"),
-                            { engine.togglePause(); touched() }, Modifier.focusRequester(pause), big = true, tag = "vod_pause", onHint = { hint = it },
-                        )
-                        IconControl(Icons.Rounded.Forward10, t("Forward 10 seconds"), { engine.seekBy(STEP_MS); touched() }, tag = "vod_forward10", onHint = { hint = it })
-                    }
-                    Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (settings.filmSpeed) IconControl(Icons.Rounded.Speed, tf("Speed %s", speedLabel(engine.speed)), { picker = "speed" }, tag = "vod_speed", onHint = { hint = it })
-                        // Any episode of the series, without leaving the player.
-                        if (sources.size > 1) IconControl(Icons.Rounded.Layers, t("Sources"), { picker = "sources" }, tag = "vod_sources", onHint = { hint = it })
-                        if (item.seriesId != null) IconControl(Icons.Rounded.VideoLibrary, t("Episodes"), { picker = "episodes" }, tag = "vod_episodes", onHint = { hint = it })
-                        if (item.seriesId != null) {
-                            IconControl(Icons.Rounded.Flag, t("Intro ends here"), {
-                                engine.seekInfo()?.positionMs?.let { at -> introEnd = at; rememberChoice { it.copy(introEndMs = at) } }
-                                touched()
-                            }, tag = "vod_intro_set", onHint = { hint = it })
-                        }
-                        IconControl(Icons.Rounded.MoreHoriz, t("More"), { picker = "more" }, tag = "vod_more", onHint = { hint = it })
+                    IconControl(Icons.Rounded.MoreHoriz, t("More"), { picker = "more" }, tag = "vod_more", onHint = { hint = it })
+                }
+                if (upright) {
+                    Row(Modifier.align(Alignment.CenterHorizontally), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) { transport() }
+                    FlowRow(Modifier.fillMaxWidth().testTag("vod_more_buttons"), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) { sound(); others() }
+                } else {
+                    // Box instead of SpaceBetween: the transport row stays at the exact horizontal centre whatever the side groups' widths.
+                    Box(Modifier.fillMaxWidth()) {
+                        Row(Modifier.align(Alignment.CenterStart), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { sound() }
+                        Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) { transport() }
+                        Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { others() }
                     }
                 }
             }

@@ -2052,5 +2052,6 @@
 "before update %s": "לפני העדכון %s",
 "A backup is also saved by itself before the app installs an update.": "גם נשמר גיבוי באופן אוטומטי לפני שהאפליקציה מתקינה עדכון.",
 "Backup before updating": "גיבוי לפני עדכון",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "מהעדכון הבא, ההגדרות שלך נשמרות אוטומטית לפני שהאפליקציה מתעדכנת. אם משהו משתבש, אפשר לשחזר את הגיבוי הזה."
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "מהעדכון הבא, ההגדרות שלך נשמרות אוטומטית לפני שהאפליקציה מתעדכנת. אם משהו משתבש, אפשר לשחזר את הגיבוי הזה.",
+"Rotate screen": "סיבוב המסך"
 }

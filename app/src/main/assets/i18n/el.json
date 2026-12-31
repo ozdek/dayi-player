@@ -2052,5 +2052,6 @@
 "before update %s": "πριν από την ενημέρωση %s",
 "A backup is also saved by itself before the app installs an update.": "Πριν η εφαρμογή εγκαταστήσει μια ενημέρωση, αποθηκεύεται και αυτόματα ένα αντίγραφο ασφαλείας.",
 "Backup before updating": "Αντίγραφο πριν από την ενημέρωση",
-"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Από την επόμενη ενημέρωση, οι ρυθμίσεις σας αποθηκεύονται αυτόματα πριν ενημερωθεί η εφαρμογή. Αν κάτι πάει στραβά, επαναφέρετε αυτό το αντίγραφο."
+"From the next update on, your setup is saved by itself before the app updates. If something goes wrong, restore that backup.": "Από την επόμενη ενημέρωση, οι ρυθμίσεις σας αποθηκεύονται αυτόματα πριν ενημερωθεί η εφαρμογή. Αν κάτι πάει στραβά, επαναφέρετε αυτό το αντίγραφο.",
+"Rotate screen": "Περιστροφή οθόνης"
 }
