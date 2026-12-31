@@ -195,7 +195,7 @@ class MatchDialogTest {
         show(FormFactor.TABLET, Screen.MovieDetails(pid, 8))
         waitFor { exists("details_match") }
         rule.onNodeWithTag("details_match").performClick()
-        val hint = "To search here, add a free TMDB key or connect Simkl in Settings → API keys."
+        val hint = "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI."
         waitFor { rule.onAllNodes(androidx.compose.ui.test.hasText(hint)).fetchSemanticsNodes().isNotEmpty() }
         assertEquals(null, match(LibraryRepository.movieKey(8)))
     }

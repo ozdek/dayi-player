@@ -176,7 +176,9 @@ class SettingsTest {
     fun leftFromAPagesSettingsGoesToItsPillAndBackToItsCard() {
         launchWith(xtream = false)
         fun focused(tag: String) = rule.waitUntil(5_000) { runCatching { rule.onNodeWithTag(tag).assertIsFocused() }.isSuccess }
-        focused("section_playlists")
+        focused("category_live")
+        Remote.down()
+        focused("category_playback")
         Remote.right()
         focused("section_player")
         Remote.ok()
@@ -187,7 +189,7 @@ class SettingsTest {
         focused("section_player")
         Remote.back()
         focused("section_player")
-        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("section_about") } // the first screen again
+        rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("category_personal") } // the first screen again
     }
 
     /** Typing in the search lists settings by name; one opens its page with the remote on it. */
@@ -226,16 +228,17 @@ class SettingsTest {
         automation.setRotation(android.app.UiAutomation.ROTATION_FREEZE_90)
         try {
             launchWith(xtream = false)
-            rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("section_general") }
-            repeat(12) { Remote.right(); rule.waitForIdle() } // to the last category
+            rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("category_live") }
+            repeat(12) { Remote.down(); rule.waitForIdle() } // to the last category
+            Remote.right()
             repeat(12) { Remote.down(); rule.waitForIdle() } // and its last page
-            val about = rule.onNodeWithTag("section_about").fetchSemanticsNode()
+            val last = rule.onNodeWithTag("section_api_keys").fetchSemanticsNode()
             val screen = rule.onRoot().fetchSemanticsNode().size.height
-            // Squeezed by the sections above, it was 0 px tall: a blank row that still opened "About".
-            org.junit.Assert.assertTrue("About has room for its name (${about.size})", about.size.height > 0)
+            // Squeezed by the sections above, it was 0 px tall: a blank row that still opened its page.
+            org.junit.Assert.assertTrue("the last page has room for its name (${last.size})", last.size.height > 0)
             org.junit.Assert.assertTrue(
-                "About is on screen (bottom ${about.positionInRoot.y + about.size.height} of $screen)",
-                about.positionInRoot.y + about.size.height <= screen,
+                "the last page is on screen (bottom ${last.positionInRoot.y + last.size.height} of $screen)",
+                last.positionInRoot.y + last.size.height <= screen,
             )
         } finally {
             automation.setRotation(android.app.UiAutomation.ROTATION_UNFREEZE)
@@ -461,7 +464,7 @@ class SettingsTest {
     @Test
     fun appearanceAndRecentChoicesPersist() {
         launchWith(xtream = false)
-        rule.openSettingsPage("section_channel_list")
+        rule.openSettingsPage("section_groups")
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("setting_panel_timeout") }
         rule.onNodeWithTag("setting_panel_timeout").activate() // 10 s → 20 s
         rule.onNodeWithTag("setting_list_programme").activate()
@@ -481,7 +484,7 @@ class SettingsTest {
     @Test
     fun recordingPaddingIsChosenInSettings() {
         launchWith(xtream = false)
-        rule.openSettingsPage("section_recording")
+        rule.openSettingsPage("section_archive")
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("setting_record_early") }
         rule.onNodeWithTag("setting_record_early").activate()
         rule.onNodeWithTag("setting_record_late").activate()

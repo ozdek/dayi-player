@@ -2015,5 +2015,21 @@
 "Red ring": "Raudonas žiedas",
 "Plain gold": "Paprasta auksinė",
 "Blue square": "Mėlynas kvadratas",
-"Purple hexagon": "Violetinis šešiakampis"
+"Purple hexagon": "Violetinis šešiakampis",
+"Channels, logos and numbers": "Kanalai, logotipai ir numeriai",
+"Groups and channel list": "Grupės ir kanalų sąrašas",
+"Audio and subtitles": "Garsas ir subtitrai",
+"Catch-up and recordings": "Archyvas ir įrašai",
+"Theme and background": "Tema ir fonas",
+"Menus and search": "Meniu ir paieška",
+"Connected services and AI": "Prijungtos paslaugos ir DI",
+"%d pages": "Puslapiai: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Pirmiausia pasirinkite DI paslaugą: Nustatymai → Prijungtos paslaugos ir DI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "DI paslauga nepriėmė rakto. Patikrinkite jį: Nustatymai → Prijungtos paslaugos ir DI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter šiam modeliui reikia kreditų jūsų paskyroje. Modeliai, kurių pavadinimas baigiasi :free, veikia be kreditų: pasirinkite vieną skiltyje Nustatymai → Prijungtos paslaugos ir DI → Modelis.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Šis modelis neprieinamas. Pasirinkite kitą: Nustatymai → Prijungtos paslaugos ir DI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmai ir serialai su šiuo ar didesniu amžiaus cenzu pirmiausia prašo PIN. Įvertinimai gaunami iš TMDB (Nustatymai → Prijungtos paslaugos ir DI); be įvertinimo PIN neprašoma.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Nustatykite OpenSubtitles: Nustatymai → Grotuvas → Garsas ir subtitrai.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB sąrašams reikia nemokamo TMDB rakto (Nustatymai → Prijungtos paslaugos ir DI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Norėdami čia ieškoti, pridėkite nemokamą TMDB raktą arba prijunkite Simkl: Nustatymai → Prijungtos paslaugos ir DI."
 }

@@ -64,6 +64,45 @@ private class PanelGeometry {
     var lines by mutableStateOf(emptyList<Float>())
 }
 
+/** Set inside a [MergedPage]: where its parts' own lists and dialogs go, over the whole page. */
+internal val LocalPageOverlays = androidx.compose.runtime.compositionLocalOf<androidx.compose.runtime.snapshots.SnapshotStateList<@Composable () -> Unit>?> { null }
+
+/**
+ * Two pages shown as one, each under its own name. Both keep their rows (their [SectionColumn] adds to this one's);
+ * what a page draws over itself is wrapped in [PageOverlay], so it still covers the page and doesn't scroll with it.
+ */
+@Composable
+internal fun MergedPage(firstTitle: String, first: @Composable () -> Unit, secondTitle: String, second: @Composable () -> Unit) {
+    val overlays = remember { androidx.compose.runtime.mutableStateListOf<@Composable () -> Unit>() }
+    Box(Modifier.fillMaxSize()) {
+        SectionColumn {
+            androidx.compose.runtime.CompositionLocalProvider(LocalPageOverlays provides overlays) {
+                PartHeading(firstTitle)
+                first()
+                PartHeading(secondTitle)
+                second()
+            }
+        }
+        overlays.forEach { it() }
+    }
+}
+
+/** A page's list or dialog drawn over the page: in a [MergedPage] it is moved out of the scrolling column. */
+@Composable
+internal fun PageOverlay(content: @Composable () -> Unit) {
+    val overlays = LocalPageOverlays.current ?: return content()
+    val current by androidx.compose.runtime.rememberUpdatedState(content)
+    val entry: @Composable () -> Unit = remember { { current() } }
+    androidx.compose.runtime.DisposableEffect(overlays) {
+        overlays.add(entry)
+        onDispose { overlays.remove(entry) }
+    }
+}
+
+/** The name of one half of a [MergedPage], above its rows and sub-headings. */
+@Composable
+private fun PartHeading(text: String) = Text(text, Modifier.padding(start = 4.dp, top = 18.dp, bottom = 2.dp), style = TextStyle(color = Tokens.Cyan, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold))
+
 /**
  * A section's content, scrolling. Rows next to each other (ToggleRow, ValueRow, NavRow: marked [GroupedRow]) share one
  * rounded panel with thin lines between them (design A); headings, help lines and buttons sit between panels.
@@ -72,6 +111,8 @@ private class PanelGeometry {
  */
 @Composable
 internal fun SectionColumn(content: @Composable () -> Unit) {
+    // A page inside a merged one (MergedPage): its rows go straight into the merged page's column.
+    if (LocalPageOverlays.current != null) return content()
     val geometry = remember { PanelGeometry() }
     // See-through rows bring their own glass; a panel under them would show twice.
     val panel = if (app.dayiplayer.ui.theme.ThemeState.palette.backdrop == null) Tokens.Cell else Color.Transparent

@@ -129,7 +129,7 @@ fun HomeSectionsScreen() {
 
             if (!settings.menu.library) Caption(t("Films and series show here only while Movies & Series is in the menu."))
             if (services?.contains(MetaRepository.Service.TMDB) == false) {
-                Caption(t("The lists from TMDB need a free TMDB key (Settings → API keys)."))
+                Caption(t("The lists from TMDB need a free TMDB key (Settings → Connected services and AI)."))
                 Row { ActionButton(t("Add a free TMDB key"), { settingsOnApiKeys(); nav.back() }, tag = "home_tmdb_key") }
             }
 

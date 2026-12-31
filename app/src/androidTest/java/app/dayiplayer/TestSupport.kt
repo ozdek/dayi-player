@@ -129,10 +129,18 @@ fun androidx.compose.ui.test.junit4.ComposeTestRule.tapPhoneTopButton(tag: Strin
 
 /** In Settings: opens the page whose card has [tag], from the first screen or from any other page. */
 fun androidx.compose.ui.test.junit4.ComposeTestRule.openSettingsPage(tag: String) {
-    waitUntil(10_000) { onAllNodesWithTagExists(tag) || onAllNodesWithTagExists("settings_back") }
+    fun rail() = onAllNodesWithTagExists("category_live") // TVs and tablets: one category's pages show at a time
+    waitUntil(10_000) { onAllNodesWithTagExists(tag) || onAllNodesWithTagExists("settings_back") || rail() }
     if (!onAllNodesWithTagExists(tag)) { // a page of another category
-        onNodeWithTag("settings_back").activate()
-        waitUntil(5_000) { onAllNodesWithTagExists(tag) }
+        if (onAllNodesWithTagExists("settings_back")) {
+            onNodeWithTag("settings_back").activate()
+            waitUntil(5_000) { onAllNodesWithTagExists(tag) || rail() }
+        }
+        if (!onAllNodesWithTagExists(tag)) {
+            val category = app.dayiplayer.ui.settings.Section.entries.first { it.tag == tag }.category
+            onNodeWithTag("category_${category.name.lowercase()}").activate()
+            waitUntil(5_000) { onAllNodesWithTagExists(tag) }
+        }
     }
     onNodeWithTag(tag).activate()
     waitForIdle()

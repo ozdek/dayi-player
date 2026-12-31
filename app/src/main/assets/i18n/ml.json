@@ -2015,5 +2015,21 @@
 "Red ring": "ചുവന്ന വളയം",
 "Plain gold": "ലളിതമായ സ്വർണ്ണം",
 "Blue square": "നീല ചതുരം",
-"Purple hexagon": "പർപ്പിൾ ഷഡ്ഭുജം"
+"Purple hexagon": "പർപ്പിൾ ഷഡ്ഭുജം",
+"Channels, logos and numbers": "ചാനലുകൾ, ലോഗോകൾ, നമ്പറുകൾ",
+"Groups and channel list": "ഗ്രൂപ്പുകളും ചാനൽ ലിസ്റ്റും",
+"Audio and subtitles": "ഓഡിയോയും സബ്‌ടൈറ്റിലുകളും",
+"Catch-up and recordings": "ക്യാച്ച്-അപ്പും റെക്കോർഡിംഗുകളും",
+"Theme and background": "തീമും പശ്ചാത്തലവും",
+"Menus and search": "മെനുകളും തിരയലും",
+"Connected services and AI": "ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും",
+"%d pages": "%d പേജുകൾ",
+"Choose an AI service first, in Settings → Connected services and AI.": "ആദ്യം ക്രമീകരണങ്ങൾ → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും എന്നതിൽ ഒരു AI സേവനം തിരഞ്ഞെടുക്കുക.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI സേവനം കീ സ്വീകരിച്ചില്ല. ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും ൽ പരിശോധിക്കുക.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "ഈ മോഡലിന് OpenRouter-ന് നിങ്ങളുടെ അക്കൗണ്ടിൽ ക്രെഡിറ്റ് വേണം. :free എന്ന് അവസാനിക്കുന്ന മോഡലുകൾ ക്രെഡിറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും: ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും → മോഡൽ എന്നതിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "ഈ മോഡൽ ലഭ്യമല്ല. ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും ൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "ഈ പ്രായമോ അതിലധികമോ റേറ്റിങ്ങുള്ള സിനിമകളും സീരീസും ആദ്യം PIN ചോദിക്കും. റേറ്റിങ്ങുകൾ TMDB-യിൽ നിന്നാണ് (ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും); റേറ്റിങ്ങില്ലാത്തവയ്ക്ക് ചോദിക്കില്ല.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "ക്രമീകരണങ്ങൾ → പ്ലെയർ → ഓഡിയോയും സബ്‌ടൈറ്റിലുകളും എന്നതിൽ OpenSubtitles സജ്ജമാക്കുക.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB ലിസ്റ്റുകൾക്ക് സൗജന്യ TMDB കീ വേണം (ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "ഇവിടെ തിരയാൻ ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും എന്നതിൽ സൗജന്യ TMDB കീ ചേർക്കുക അല്ലെങ്കിൽ Simkl ബന്ധിപ്പിക്കുക."
 }

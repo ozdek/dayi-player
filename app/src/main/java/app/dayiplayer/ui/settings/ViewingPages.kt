@@ -142,11 +142,11 @@ internal fun AudioPage() {
             update { it.copy(audioOffsetMs = listOf(0, 50, 100, 150, 200, 300, 400, 500, -500, -400, -300, -200, -150, -100, -50).after(it.audioOffsetMs)) }
         }
     }
-    pickingSlot?.let { slot ->
+    pickingSlot?.let { slot -> PageOverlay {
         LanguagePicker(tf("Preferred audio %d", slot + 1), settings.audioLanguages.getOrNull(slot)?.ifEmpty { null }, "audio_language_dialog", { pickingSlot = null }) { language ->
             update { it.withAudioLanguage(slot, language) }
         }
-    }
+    } }
 }
 
 /** The languages offered as preferred sound and subtitles. */
@@ -232,12 +232,12 @@ internal fun SubtitlesPage() {
             )
         }
     }
-    pickingSlot?.let { slot ->
+    pickingSlot?.let { slot -> PageOverlay {
         LanguagePicker(tf("Preferred subtitle %d", slot + 1), settings.subtitleLanguages.getOrNull(slot)?.ifEmpty { null }, "subtitle_language_dialog", { pickingSlot = null }) { language ->
             update { it.withSubtitleLanguage(slot, language) }
         }
-    }
-    if (pickingLanguage) {
+    } }
+    if (pickingLanguage) PageOverlay {
         androidx.activity.compose.BackHandler { pickingLanguage = false }
         app.dayiplayer.ui.player.ChoiceDialog(
             t("Translate into"),
@@ -385,8 +385,7 @@ private fun AiSubtitleRows(settings: AppSettings, onChooseLanguage: () -> Unit) 
         }
         return
     }
-    val open = LocalOpenSection.current
-    NavRow(t("Translate subtitles with AI"), { open(Section.AI) }, tag = "setting_ai_subtitles", caption = t("Choose an AI service first, in Settings → AI assistant."))
+    NavRow(t("Translate subtitles with AI"), { settingsOpenSection(Section.API_KEYS.english, "setting_ai_service") }, tag = "setting_ai_subtitles", caption = t("Choose an AI service first, in Settings → Connected services and AI."))
 }
 
 /** Viewing → Rewind, films and series. */

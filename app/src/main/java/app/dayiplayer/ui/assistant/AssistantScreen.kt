@@ -145,7 +145,7 @@ fun AssistantScreen() {
             if (turns.isNotEmpty() && asking == null) ActionButton(t("New conversation"), { assistant.newConversation() }, tag = "assistant_new")
         }
         if (!ready) {
-            SetUp { app.dayiplayer.ui.settings.settingsOpenSection("AI assistant"); nav.push(Screen.Settings) }
+            SetUp { app.dayiplayer.ui.settings.settingsOpenSection("Connected services and AI", "setting_ai_service"); nav.push(Screen.Settings) }
             return@Column
         }
         Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -161,7 +161,7 @@ fun AssistantScreen() {
                     onUndo = { c -> graph.appScope.launch { assistant.undo(c) } },
                     onUndoOther = { u -> graph.appScope.launch { assistant.undo(u) } },
                     onOpen = { s -> app.dayiplayer.ui.settings.settingsOpenSection(s.section, s.id); nav.push(Screen.Settings) },
-                    onSettings = { app.dayiplayer.ui.settings.settingsOpenSection("AI assistant"); nav.push(Screen.Settings) },
+                    onSettings = { app.dayiplayer.ui.settings.settingsOpenSection("Connected services and AI", "setting_ai_service"); nav.push(Screen.Settings) },
                     onPickModel = { app.dayiplayer.ui.settings.settingsPickModel(); nav.push(Screen.Settings) },
                     onProblemReport = {
                         graph.appScope.launch {

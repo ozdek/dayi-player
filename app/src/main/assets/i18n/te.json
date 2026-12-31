@@ -2015,5 +2015,21 @@
 "Red ring": "ఎరుపు వలయం",
 "Plain gold": "సాదా బంగారం",
 "Blue square": "నీలం చతురస్రం",
-"Purple hexagon": "ఊదా షడ్భుజి"
+"Purple hexagon": "ఊదా షడ్భుజి",
+"Channels, logos and numbers": "ఛానెల్‌లు, లోగోలు, నంబర్లు",
+"Groups and channel list": "గ్రూపులు, ఛానెల్ జాబితా",
+"Audio and subtitles": "ఆడియో, ఉపశీర్షికలు",
+"Catch-up and recordings": "క్యాచ్-అప్, రికార్డింగ్‌లు",
+"Theme and background": "థీమ్, నేపథ్యం",
+"Menus and search": "మెనూలు, శోధన",
+"Connected services and AI": "కనెక్ట్ చేసిన సేవలు, AI",
+"%d pages": "%d పేజీలు",
+"Choose an AI service first, in Settings → Connected services and AI.": "ముందుగా సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AIలో ఒక AI సేవను ఎంచుకోండి.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI సేవ కీని అంగీకరించలేదు. దాన్ని సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AI లో తనిఖీ చేయండి.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "ఈ మోడల్‌కు OpenRouter కి మీ ఖాతాలో క్రెడిట్లు కావాలి. :free తో ముగిసే మోడల్‌లు క్రెడిట్లు లేకుండా పని చేస్తాయి: సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AI → మోడల్ లో ఒకదాన్ని ఎంచుకోండి.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "ఈ మోడల్ అందుబాటులో లేదు. సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AI లో వేరొకటి ఎంచుకోండి.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "ఈ వయసు లేదా అంతకంటే ఎక్కువ రేటింగ్ ఉన్న సినిమాలు, సిరీస్‌లు ముందుగా PIN అడుగుతాయి. రేటింగ్‌లు TMDB నుంచి వస్తాయి (సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AI); రేటింగ్ లేని వాటికి అడగదు.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB జాబితాలకు ఉచిత TMDB కీ కావాలి (సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "ఇక్కడ వెతకడానికి సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AIలో ఉచిత TMDB కీని జోడించండి లేదా Simklను కనెక్ట్ చేయండి.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitlesను సెట్టింగ్‌లు → ప్లేయర్ → ఆడియో, ఉపశీర్షికలులో సెటప్ చేయండి."
 }

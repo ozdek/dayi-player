@@ -2016,5 +2016,21 @@
 "Red ring": "წითელი რგოლი",
 "Plain gold": "სადა ოქროსფერი",
 "Blue square": "ლურჯი კვადრატი",
-"Purple hexagon": "იისფერი ექვსკუთხედი"
+"Purple hexagon": "იისფერი ექვსკუთხედი",
+"Channels, logos and numbers": "არხები, ლოგოები და ნომრები",
+"Groups and channel list": "ჯგუფები და არხების სია",
+"Audio and subtitles": "აუდიო და სუბტიტრები",
+"Catch-up and recordings": "არქივი და ჩანაწერები",
+"Theme and background": "თემა და ფონი",
+"Menus and search": "მენიუები და ძიება",
+"Connected services and AI": "დაკავშირებული სერვისები და AI",
+"%d pages": "%d გვერდი",
+"Choose an AI service first, in Settings → Connected services and AI.": "ჯერ აირჩიეთ AI სერვისი: პარამეტრები → დაკავშირებული სერვისები და AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI სერვისმა გასაღები არ მიიღო. შეამოწმეთ აქ: პარამეტრები → დაკავშირებული სერვისები და AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "ამ მოდელისთვის OpenRouter-ს თქვენს ანგარიშზე კრედიტები სჭირდება. :free-ით დამთავრებული მოდელები კრედიტების გარეშე მუშაობს: აირჩიეთ ერთ-ერთი აქ: პარამეტრები → დაკავშირებული სერვისები და AI → მოდელი.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "ეს მოდელი მიუწვდომელია. აირჩიეთ სხვა აქ: პარამეტრები → დაკავშირებული სერვისები და AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "ამ ან უფრო მაღალი ასაკობრივი რეიტინგის ფილმები და სერიალები ჯერ PIN-ს ითხოვს. რეიტინგები TMDB-დანაა (პარამეტრები → დაკავშირებული სერვისები და AI); რეიტინგის გარეშე არ ითხოვს.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "დააყენეთ OpenSubtitles: პარამეტრები → დამკვრელი → აუდიო და სუბტიტრები.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB-ის სიებს სჭირდება უფასო TMDB გასაღები (პარამეტრები → დაკავშირებული სერვისები და AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "აქ მოსაძებნად დაამატეთ უფასო TMDB გასაღები ან დააკავშირეთ Simkl: პარამეტრები → დაკავშირებული სერვისები და AI."
 }

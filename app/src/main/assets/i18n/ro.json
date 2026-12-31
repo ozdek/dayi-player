@@ -2010,5 +2010,21 @@
 "Red ring": "Inel roșu",
 "Plain gold": "Auriu simplu",
 "Blue square": "Pătrat albastru",
-"Purple hexagon": "Hexagon mov"
+"Purple hexagon": "Hexagon mov",
+"Channels, logos and numbers": "Canale, sigle și numere",
+"Groups and channel list": "Grupuri și lista de canale",
+"Audio and subtitles": "Audio și subtitrări",
+"Catch-up and recordings": "Arhivă și înregistrări",
+"Theme and background": "Temă și fundal",
+"Menus and search": "Meniuri și căutare",
+"Connected services and AI": "Servicii conectate și AI",
+"%d pages": "Pagini: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Alege mai întâi un serviciu AI în Setări → Servicii conectate și AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "Serviciul AI nu a acceptat cheia. Verificați-o în Setări → Servicii conectate și AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter are nevoie de credite în contul tău pentru acest model. Modelele care se termină în :free merg fără credite: alege unul în Setări → Servicii conectate și AI → Model.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Acest model nu este disponibil. Alegeți altul în Setări → Servicii conectate și AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Filmele și serialele cu această clasificare de vârstă sau mai mare cer mai întâi PIN-ul. Clasificările vin de la TMDB (Setări → Servicii conectate și AI); titlurile fără clasificare nu îl cer.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Configurați OpenSubtitles în Setări → Player → Audio și subtitrări.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Listele de pe TMDB au nevoie de o cheie TMDB gratuită (Setări → Servicii conectate și AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Pentru a căuta aici, adaugă o cheie TMDB gratuită sau conectează Simkl în Setări → Servicii conectate și AI."
 }

@@ -2015,5 +2015,21 @@
 "Red ring": "சிவப்பு வளையம்",
 "Plain gold": "எளிய தங்கம்",
 "Blue square": "நீல சதுரம்",
-"Purple hexagon": "ஊதா அறுகோணம்"
+"Purple hexagon": "ஊதா அறுகோணம்",
+"Channels, logos and numbers": "சேனல்கள், லோகோக்கள், எண்கள்",
+"Groups and channel list": "குழுக்கள் மற்றும் சேனல் பட்டியல்",
+"Audio and subtitles": "ஆடியோ மற்றும் வசனங்கள்",
+"Catch-up and recordings": "கேட்ச்-அப் மற்றும் பதிவுகள்",
+"Theme and background": "தீம் மற்றும் பின்னணி",
+"Menus and search": "மெனுக்கள் மற்றும் தேடல்",
+"Connected services and AI": "இணைக்கப்பட்ட சேவைகள் மற்றும் AI",
+"%d pages": "%d பக்கங்கள்",
+"Choose an AI service first, in Settings → Connected services and AI.": "முதலில் அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI பகுதியில் AI சேவையைத் தேர்ந்தெடுக்கவும்.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI சேவை சாவியை ஏற்கவில்லை. அதை அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI இல் சரிபார்க்கவும்.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "இந்த மாடலுக்கு OpenRouter-க்கு உங்கள் கணக்கில் கிரெடிட் தேவை. :free என முடியும் மாடல்கள் கிரெடிட் இல்லாமல் இயங்கும்: அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI → மாதிரி இல் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "இந்த மாதிரி கிடைக்கவில்லை. அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI இல் வேறொன்றைத் தேர்ந்தெடுக்கவும்.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "இந்த வயது அல்லது அதற்கு மேல் மதிப்பிடப்பட்ட படங்களும் தொடர்களும் முதலில் PIN கேட்கும். மதிப்பீடுகள் TMDB இலிருந்து வருகின்றன (அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI); மதிப்பீடு இல்லாதவற்றுக்குக் கேட்காது.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "அமைப்புகள் → பிளேயர் → ஆடியோ மற்றும் வசனங்கள் என்பதில் OpenSubtitles ஐ அமைக்கவும்.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB பட்டியல்களுக்கு இலவச TMDB விசை தேவை (அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "இங்கே தேட, அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI இல் இலவச TMDB விசையைச் சேர்க்கவும் அல்லது Simkl ஐ இணைக்கவும்."
 }

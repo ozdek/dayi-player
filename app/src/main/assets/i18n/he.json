@@ -2016,5 +2016,21 @@
 "Red ring": "טבעת אדומה",
 "Plain gold": "זהב חלק",
 "Blue square": "ריבוע כחול",
-"Purple hexagon": "משושה סגול"
+"Purple hexagon": "משושה סגול",
+"Channels, logos and numbers": "ערוצים, לוגואים ומספרים",
+"Groups and channel list": "קבוצות ורשימת ערוצים",
+"Audio and subtitles": "שמע וכתוביות",
+"Catch-up and recordings": "ארכיון והקלטות",
+"Theme and background": "ערכת נושא ורקע",
+"Menus and search": "תפריטים וחיפוש",
+"Connected services and AI": "שירותים מחוברים ו-AI",
+"%d pages": "דפים: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "בחרו קודם שירות AI בהגדרות ← שירותים מחוברים ו-AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "שירות ה-AI לא קיבל את המפתח. בדקו אותו בהגדרות → שירותים מחוברים ו-AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter דורש קרדיטים בחשבון שלך עבור המודל הזה. מודלים שמסתיימים ב-:free עובדים בלי קרדיטים: בחר אחד ב-הגדרות → שירותים מחוברים ו-AI → מודל.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "המודל הזה לא זמין. בחרו אחר בהגדרות → שירותים מחוברים ו-AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "סרטים וסדרות המדורגים לגיל זה ומעלה מבקשים קודם PIN. הדירוגים מגיעים מ-TMDB (הגדרות → שירותים מחוברים ו-AI); לתכנים ללא דירוג לא מבקשים.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "הגדירו את OpenSubtitles בהגדרות ← נגן ← שמע וכתוביות.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "הרשימות מ-TMDB דורשות מפתח TMDB חינמי (הגדרות ← שירותים מחוברים ו-AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "כדי לחפש כאן, הוסיפו מפתח TMDB חינמי או חברו את Simkl דרך הגדרות ← שירותים מחוברים ו-AI."
 }

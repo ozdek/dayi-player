@@ -2015,5 +2015,21 @@
 "Red ring": "ಕೆಂಪು ಉಂಗುರ",
 "Plain gold": "ಸರಳ ಚಿನ್ನ",
 "Blue square": "ನೀಲಿ ಚೌಕ",
-"Purple hexagon": "ನೇರಳೆ ಷಟ್ಕೋನ"
+"Purple hexagon": "ನೇರಳೆ ಷಟ್ಕೋನ",
+"Channels, logos and numbers": "ಚಾನಲ್‌ಗಳು, ಲೋಗೋಗಳು ಮತ್ತು ಸಂಖ್ಯೆಗಳು",
+"Groups and channel list": "ಗುಂಪುಗಳು ಮತ್ತು ಚಾನಲ್ ಪಟ್ಟಿ",
+"Audio and subtitles": "ಆಡಿಯೊ ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗಳು",
+"Catch-up and recordings": "ಕ್ಯಾಚ್-ಅಪ್ ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
+"Theme and background": "ಥೀಮ್ ಮತ್ತು ಹಿನ್ನೆಲೆ",
+"Menus and search": "ಮೆನುಗಳು ಮತ್ತು ಹುಡುಕಾಟ",
+"Connected services and AI": "ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI",
+"%d pages": "%d ಪುಟಗಳು",
+"Choose an AI service first, in Settings → Connected services and AI.": "ಮೊದಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AIದಲ್ಲಿ AI ಸೇವೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI ಸೇವೆ ಕೀಯನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ. ಅದನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "ಈ ಮಾದರಿಗೆ OpenRouter ಗೆ ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಕ್ರೆಡಿಟ್ ಬೇಕು. :free ಎಂದು ಕೊನೆಗೊಳ್ಳುವ ಮಾದರಿಗಳು ಕ್ರೆಡಿಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ: ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI → ಮಾದರಿ ನಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸಿ.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "ಈ ಮಾದರಿ ಲಭ್ಯವಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI ನಲ್ಲಿ ಬೇರೊಂದನ್ನು ಆರಿಸಿ.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "ಈ ವಯಸ್ಸು ಅಥವಾ ಹೆಚ್ಚಿನ ರೇಟಿಂಗ್ ಇರುವ ಚಲನಚಿತ್ರ ಮತ್ತು ಸರಣಿಗಳು ಮೊದಲು PIN ಕೇಳುತ್ತವೆ. ರೇಟಿಂಗ್‌ಗಳು TMDB ಯಿಂದ ಬರುತ್ತವೆ (ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI); ರೇಟಿಂಗ್ ಇಲ್ಲದವುಗಳಿಗೆ ಕೇಳುವುದಿಲ್ಲ.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB ಪಟ್ಟಿಗಳಿಗೆ ಉಚಿತ TMDB ಕೀ ಬೇಕು (ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "ಇಲ್ಲಿ ಹುಡುಕಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI ನಲ್ಲಿ ಉಚಿತ TMDB ಕೀ ಸೇರಿಸಿ ಅಥವಾ Simkl ಸಂಪರ್ಕಿಸಿ.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "OpenSubtitles ಅನ್ನು ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಪ್ಲೇಯರ್ → ಆಡಿಯೊ ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗಳಲ್ಲಿ ಹೊಂದಿಸಿ."
 }

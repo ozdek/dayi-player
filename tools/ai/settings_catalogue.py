@@ -17,19 +17,19 @@ OUT = os.path.join(ROOT, "app/src/main/java/app/dayiplayer/data/ai/SettingsCatal
 
 # The composable of each page and its name, in the order the list is written.
 SECTIONS = {
-    "ProfilesSection": "Profiles", "AiSection": "AI assistant", "ApiKeysSection": "Connected services",
-    "GeneralSection": "Language and start-up", "RemoteSection": "Remote and touch", "GuideSourcesPage": "TV guide", "GuideRefreshRow": "TV guide", "SportsLeaguesPage": "Sports", "SportsTeamsPage": "Sports", "RadioSceneryPage": "Radio", "SceneryLinks": "Radio", "RecordingSection": "Recording and downloads",
-    "ParentalSection": "Parental control", "PlaylistsSection": "Playlists", "ChannelsPage": "Channels and favorites", "GroupsPage": "Groups",
+    "ProfilesSection": "Profiles", "AiSection": "Connected services and AI", "ApiKeysSection": "Connected services and AI",
+    "GeneralSection": "Language and start-up", "RemoteSection": "Remote and touch", "GuideSourcesPage": "TV guide", "GuideRefreshRow": "TV guide", "SportsLeaguesPage": "Sports", "SportsTeamsPage": "Sports", "RadioSceneryPage": "Radio", "SceneryLinks": "Radio", "RecordingSection": "Catch-up and recordings",
+    "ParentalSection": "Parental control", "PlaylistsSection": "Playlists", "ChannelsPage": "Channels, logos and numbers", "GroupsPage": "Groups and channel list",
     "GuideSection": "TV guide", "SportsSection": "Sports",
-    "PlayerPage": "Picture", "AudioPage": "Audio", "SubtitlesPage": "Subtitles", "ArchivePage": "Rewind and catch-up", "FilmsPage": "Films and series",
+    "PlayerPage": "Picture", "AudioPage": "Audio and subtitles", "SubtitlesPage": "Audio and subtitles", "ArchivePage": "Catch-up and recordings", "FilmsPage": "Films and series",
     "AdvancedPage": "Troubleshooting and connection",
-    "ThemePage": "Theme and colours", "BackgroundPage": "Background and transparency", "ChannelListPage": "Channel list",
-    "LogosPage": "Logos and names", "InfoBarPage": "On-screen info", "MenusPage": "Menus",
-    "SearchPage": "Search and history", "RadioPage": "Radio", "AboutSection": "About and help", "BackupRows": "Sync and backup", "CloudBackupRows": "Sync and backup",
+    "ThemePage": "Theme and background", "BackgroundPage": "Theme and background", "ChannelListPage": "Groups and channel list",
+    "LogosPage": "Channels, logos and numbers", "InfoBarPage": "On-screen info", "MenusPage": "Menus and search",
+    "SearchPage": "Menus and search", "RadioPage": "Radio", "AboutSection": "About and help", "BackupRows": "Sync and backup", "CloudBackupRows": "Sync and backup",
     "SyncSection": "Sync and backup",
 }
 # The assistant explains these and opens them, but never changes them (PIN, profiles, keys, its own settings).
-PROTECTED = {"Parental control", "Profiles", "Connected services", "Sync and backup", "AI assistant"}
+PROTECTED = {"Parental control", "Profiles", "Connected services and AI", "Sync and backup"}
 # Its own settings on other pages (AI subtitles are the viewer's own switch), by the start of their tag.
 PROTECTED_ROWS = ("setting_ai_",)
 

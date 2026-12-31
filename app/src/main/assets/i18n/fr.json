@@ -2018,5 +2018,21 @@
 "Red ring": "Anneau rouge",
 "Plain gold": "Doré uni",
 "Blue square": "Carré bleu",
-"Purple hexagon": "Hexagone violet"
+"Purple hexagon": "Hexagone violet",
+"Channels, logos and numbers": "Chaînes, logos et numéros",
+"Groups and channel list": "Groupes et liste des chaînes",
+"Audio and subtitles": "Audio et sous-titres",
+"Catch-up and recordings": "Rattrapage et enregistrements",
+"Theme and background": "Thème et arrière-plan",
+"Menus and search": "Menus et recherche",
+"Connected services and AI": "Services connectés et IA",
+"%d pages": "%d pages",
+"Choose an AI service first, in Settings → Connected services and AI.": "Choisissez d'abord un service d'IA dans Paramètres → Services connectés et IA.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "Le service d'IA n'a pas accepté la clé. Vérifiez-la dans Paramètres → Services connectés et IA.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter demande des crédits sur votre compte pour ce modèle. Les modèles finissant par :free fonctionnent sans crédits : choisissez-en un dans Paramètres → Services connectés et IA → Modèle.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Ce modèle n'est pas disponible. Choisissez-en un autre dans Paramètres → Services connectés et IA.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Les films et séries classés pour cet âge ou plus demandent d’abord le PIN. Les classifications viennent de TMDB (Paramètres → Services connectés et IA) ; les titres sans classification ne sont pas concernés.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Configurez OpenSubtitles dans Paramètres → Lecteur → Audio et sous-titres.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Les listes TMDB nécessitent une clé TMDB gratuite (Réglages → Services connectés et IA).",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Pour chercher ici, ajoutez une clé TMDB gratuite ou connectez Simkl dans Paramètres → Services connectés et IA."
 }

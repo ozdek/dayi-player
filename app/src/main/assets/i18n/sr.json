@@ -2016,5 +2016,21 @@
 "Red ring": "Црвени прстен",
 "Plain gold": "Обична златна",
 "Blue square": "Плави квадрат",
-"Purple hexagon": "Љубичасти шестоугао"
+"Purple hexagon": "Љубичасти шестоугао",
+"Channels, logos and numbers": "Канали, логотипи и бројеви",
+"Groups and channel list": "Групе и листа канала",
+"Audio and subtitles": "Звук и титлови",
+"Catch-up and recordings": "Архива и снимци",
+"Theme and background": "Тема и позадина",
+"Menus and search": "Менији и претрага",
+"Connected services and AI": "Повезане услуге и AI",
+"%d pages": "Странице: %d",
+"Choose an AI service first, in Settings → Connected services and AI.": "Прво изаберите AI услугу у Подешавања → Повезане услуге и AI.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI услуга није прихватила кључ. Проверите га у Подешавања → Повезане услуге и AI.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter za ovaj model traži kredite na vašem nalogu. Modeli koji se završavaju na :free rade bez kredita: izaberite jedan u Подешавања → Повезане услуге и AI → Модел.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Тај модел није доступан. Изаберите други у Подешавања → Повезане услуге и AI.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Филмови и серије са овом узрасном ознаком или вишом прво траже PIN. Ознаке долазе са TMDB-а (Подешавања → Повезане услуге и AI); за наслове без ознаке не пита.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Подесите OpenSubtitles у Подешавања → Плејер → Звук и титлови.",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "За претрагу овде додајте бесплатан TMDB кључ или повежите Simkl у Подешавања → Повезане услуге и AI.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Liste sa TMDB-a traže besplatan TMDB ključ (Podešavanja → Povezane usluge i AI)."
 }

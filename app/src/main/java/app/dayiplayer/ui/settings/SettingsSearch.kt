@@ -7,9 +7,10 @@ import app.dayiplayer.data.ai.Change
 import app.dayiplayer.data.ai.SettingInfo
 import app.dayiplayer.ui.t
 
-/** One thing the settings search finds: a row ([row] is its test tag) or, without one, a whole page. */
-internal data class SettingHit(val section: Section, val label: String, val row: String? = null, val info: SettingInfo? = null) {
-    val key: String get() = row ?: "${section.tag}:$label"
+/** One thing the settings search finds: a row ([row] is its test tag) or, without one, a whole page. [half] is one of
+ *  the two parts of a page, found by its own name and opened at its first row. */
+internal data class SettingHit(val section: Section, val label: String, val row: String? = null, val info: SettingInfo? = null, val half: Boolean = false) {
+    val key: String get() = row?.takeUnless { half } ?: "${section.tag}:$label"
 
     /** Its value now, for a row that has one the list can say in words (a bare number would lack its unit). */
     fun value(settings: AppSettings): String? = when (val change = info?.change) {
@@ -22,8 +23,8 @@ internal data class SettingHit(val section: Section, val label: String, val row:
 /** Rows the catalogue can't read, as their name changes with their state or they are a field: page, tag, English name. */
 private val MORE_ROWS: List<Triple<Section, String?, String>> = listOf(
     Triple(Section.THEME, null, "App icon"),
-    Triple(Section.LOGOS, "setting_logo_folder", "Choose a logos folder"),
-    Triple(Section.LOGOS, "setting_clear_images", "Clear picture cache"),
+    Triple(Section.CHANNELS, "setting_logo_folder", "Choose a logos folder"),
+    Triple(Section.CHANNELS, "setting_clear_images", "Clear picture cache"),
     Triple(Section.ADVANCED, null, "Default User-Agent (optional)"),
     Triple(Section.ADVANCED, null, "UDP proxy (optional)"),
     Triple(Section.PLAYLISTS, "add_m3u", "Add another playlist"),
@@ -42,8 +43,26 @@ private val MORE_ROWS: List<Triple<Section, String?, String>> = listOf(
     Triple(Section.API_KEYS, null, "OMDb"),
     Triple(Section.API_KEYS, null, "OpenSubtitles"),
     Triple(Section.SYNC, null, "Sync now"),
-    Triple(Section.SEARCH, "clear_history", "Clear history"),
+    Triple(Section.MENUS, "clear_history", "Clear history"),
     Triple(Section.ABOUT, "about_check_updates", "Check for updates"),
+)
+
+/** The pages that now share one with another, by their own names (MergedPage's headings): each finds its first row. */
+private val HALVES: List<Triple<Section, String?, String>> = listOf(
+    Triple(Section.GROUPS, "setting_show_all", "Groups"),
+    Triple(Section.GROUPS, "setting_list_buttons", "Channel list"),
+    Triple(Section.CHANNELS, "setting_channel_sort", "Channels and favorites"),
+    Triple(Section.CHANNELS, "setting_plain_names", "Logos and names"),
+    Triple(Section.AUDIO, "setting_audio_lang", "Audio"),
+    Triple(Section.AUDIO, "setting_subs_all", "Subtitles"),
+    Triple(Section.ARCHIVE, "setting_live_rewind", "Rewind and catch-up"),
+    Triple(Section.ARCHIVE, "setting_recording_allowed", "Recording and downloads"),
+    Triple(Section.THEME, "setting_theme", "Theme and colours"),
+    Triple(Section.THEME, "setting_background", "Background and transparency"),
+    Triple(Section.MENUS, "setting_show_home", "Menus"),
+    Triple(Section.MENUS, "setting_search_favorites_first", "Search and history"),
+    Triple(Section.API_KEYS, "apikeys_guide", "Connected services"),
+    Triple(Section.API_KEYS, "setting_ai_service", "AI assistant"),
 )
 
 /** Rows that only phones and tablets have, and only TVs. */
@@ -76,6 +95,8 @@ internal fun searchSettings(query: String, tv: Boolean): List<SettingHit> {
         }
     }
     val hits = pages.map { it to SettingHit(it, it.label) }.mapNotNull { (s, hit) -> rank(hit.label, s.hint)?.let { it to hit } } +
+        // Before the rows: these are names of places, as a page's is.
+        HALVES.mapNotNull { (section, tag, english) -> rank(t(english), section.label)?.let { it to SettingHit(section, t(english), tag, half = true) } } +
         CATALOGUE.mapNotNull { info ->
             val section = Section.named(info.section)?.takeIf { it in pages && info.id !in skip } ?: return@mapNotNull null
             val around = listOfNotNull(section.label, info.heading?.let(::t), info.caption?.let(::t)).joinToString(" ")

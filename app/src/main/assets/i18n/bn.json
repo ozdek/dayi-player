@@ -2015,5 +2015,21 @@
 "Red ring": "লাল বলয়",
 "Plain gold": "সাদামাটা সোনালি",
 "Blue square": "নীল বর্গ",
-"Purple hexagon": "বেগুনি ষড়ভুজ"
+"Purple hexagon": "বেগুনি ষড়ভুজ",
+"Channels, logos and numbers": "চ্যানেল, লোগো ও নম্বর",
+"Groups and channel list": "গ্রুপ ও চ্যানেল তালিকা",
+"Audio and subtitles": "অডিও ও সাবটাইটেল",
+"Catch-up and recordings": "ক্যাচ-আপ ও রেকর্ডিং",
+"Theme and background": "থিম ও ব্যাকগ্রাউন্ড",
+"Menus and search": "মেনু ও অনুসন্ধান",
+"Connected services and AI": "সংযুক্ত পরিষেবা ও AI",
+"%d pages": "%d টি পৃষ্ঠা",
+"Choose an AI service first, in Settings → Connected services and AI.": "প্রথমে সেটিংস → সংযুক্ত পরিষেবা ও AI থেকে একটি AI পরিষেবা বেছে নিন।",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "AI পরিষেবা কী গ্রহণ করেনি। সেটিংস → সংযুক্ত পরিষেবা ও AI-এ দেখে নিন।",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "এই মডেলের জন্য OpenRouter-এ আপনার অ্যাকাউন্টে ক্রেডিট লাগে। :free দিয়ে শেষ হওয়া মডেল ক্রেডিট ছাড়াই চলে: সেটিংস → সংযুক্ত পরিষেবা ও AI → মডেল-এ একটি বেছে নিন।",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "এই মডেলটি পাওয়া যাচ্ছে না। সেটিংস → সংযুক্ত পরিষেবা ও AI-এ অন্য একটি বেছে নিন।",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "এই বয়স বা তার বেশি রেটিংয়ের সিনেমা ও সিরিজ আগে PIN চায়। রেটিং আসে TMDB থেকে (সেটিংস → সংযুক্ত পরিষেবা ও AI); রেটিং ছাড়া শিরোনামে চাওয়া হয় না।",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "সেটিংস → প্লেয়ার → অডিও ও সাবটাইটেল থেকে OpenSubtitles সেট করুন।",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "TMDB-র তালিকার জন্য বিনামূল্যের TMDB কী লাগে (সেটিংস → সংযুক্ত পরিষেবা ও AI)।",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "এখানে খুঁজতে সেটিংস → সংযুক্ত পরিষেবা ও AI-এ একটি বিনামূল্যের TMDB কী যোগ করুন বা Simkl সংযুক্ত করুন।"
 }

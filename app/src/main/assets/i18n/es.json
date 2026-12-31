@@ -2023,5 +2023,21 @@
 "Red ring": "Anillo rojo",
 "Plain gold": "Dorado liso",
 "Blue square": "Cuadrado azul",
-"Purple hexagon": "Hexágono morado"
+"Purple hexagon": "Hexágono morado",
+"Channels, logos and numbers": "Canales, logotipos y números",
+"Groups and channel list": "Grupos y lista de canales",
+"Audio and subtitles": "Audio y subtítulos",
+"Catch-up and recordings": "Archivo y grabaciones",
+"Theme and background": "Tema y fondo",
+"Menus and search": "Menús y búsqueda",
+"Connected services and AI": "Servicios conectados e IA",
+"%d pages": "%d páginas",
+"Choose an AI service first, in Settings → Connected services and AI.": "Elige primero un servicio de IA en Ajustes → Servicios conectados e IA.",
+"The AI service didn't accept the key. Check it in Settings → Connected services and AI.": "El servicio de IA no aceptó la clave. Revísala en Ajustes → Servicios conectados e IA.",
+"OpenRouter needs credits on your account for this model. Models ending in :free work without credits: choose one in Settings → Connected services and AI → Model.": "OpenRouter necesita créditos en tu cuenta para este modelo. Los modelos que terminan en :free funcionan sin créditos: elige uno en Ajustes → Servicios conectados e IA → Modelo.",
+"That model isn't available. Choose another in Settings → Connected services and AI.": "Ese modelo no está disponible. Elige otro en Ajustes → Servicios conectados e IA.",
+  "Films and series rated for this age or older ask for the PIN first. The ratings come from TMDB (Settings → Connected services and AI); titles without one aren't asked about.": "Las películas y series clasificadas para esta edad o más piden primero el PIN. Las clasificaciones vienen de TMDB (Ajustes → Servicios conectados e IA); los títulos sin clasificación no lo piden.",
+  "Set up OpenSubtitles in Settings → Player → Audio and subtitles.": "Configura OpenSubtitles en Ajustes → Reproductor → Audio y subtítulos.",
+  "To search here, add a free TMDB key or connect Simkl in Settings → Connected services and AI.": "Para buscar aquí, añade una clave gratuita de TMDB o conecta Simkl en Ajustes → Servicios conectados e IA.",
+  "The lists from TMDB need a free TMDB key (Settings → Connected services and AI).": "Las listas de TMDB necesitan una clave gratuita de TMDB (Ajustes → Servicios conectados e IA)."
 }
