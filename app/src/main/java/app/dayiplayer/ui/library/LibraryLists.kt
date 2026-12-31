@@ -49,9 +49,9 @@ internal fun rememberCopyKeys(settings: AppSettings): CopyKeys {
     return keys
 }
 
-/** The label of the chip that opens [LibraryPlaylistDialog]. */
+/** What the button above the groups says, as Live TV's. It opens [LibraryPlaylistDialog]. */
 internal fun libraryListsLabel(settings: AppSettings, shown: List<Long>, names: Map<Long, String>): String = when {
-    settings.library.allPlaylists -> t("All playlists")
+    settings.library.allPlaylists -> t("All lists") + " (${shown.size})"
     shown.size > 1 -> tf("%s playlists", shown.size)
     else -> names[shown.firstOrNull()].orEmpty()
 }

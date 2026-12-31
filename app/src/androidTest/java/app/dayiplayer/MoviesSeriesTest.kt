@@ -398,7 +398,9 @@ class MoviesSeriesTest {
         scrollToRow("c:Shows")
         rule.onNodeWithTag("library_all_Shows").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_all_screen") }
-        rule.onNodeWithTag("library_cat_all").activate()
+        rule.onNodeWithTag("library_groups").activate()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_drawer_all") }
+        rule.onNodeWithTag("library_drawer_all").activate()
         rule.onNodeWithTag("library_genres_button").activate()
         val drama = androidx.compose.ui.test.hasText("Drama") and hasAnyAncestor(hasTestTag("library_drawer"))
         rule.waitUntil(5_000) { rule.onAllNodes(drama).fetchSemanticsNodes().isNotEmpty() }
