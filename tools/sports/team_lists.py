@@ -5,19 +5,21 @@ The Release workflow runs this before it builds the APK; run it by hand to renew
 
     python3 tools/sports/team_lists.py
 
-One line per team: league, ESPN id, name, then its other names, tab-separated. The names are read as
-EspnJson.teams reads them. A league whose answer fails, or has far fewer teams than before, keeps the list it had.
+One line per team: league, ESPN id (EuroLeague: its own club code), name, then its other names, tab-separated. The names are read as
+EspnJson.teams reads them (the EuroLeague, which ESPN hasn't, comes from its own API). A league whose answer fails, or has far fewer teams than before, keeps the list it had.
 """
 import json
 import re
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LEAGUES = ROOT / "core/src/main/kotlin/app/dayiplayer/core/sports/Leagues.kt"
 OUT = ROOT / "core/src/main/resources/app/dayiplayer/core/sports/teams.tsv"
 BASE = "https://site.api.espn.com/apis/site/v2/sports"
+EUROLEAGUE = "https://api-live.euroleague.net/v2/competitions/E/seasons"
 NAMES = ("displayName", "shortDisplayName", "name", "location", "nickname", "abbreviation")
 # A list this much shorter than the last one is taken for a cut-off answer.
 KEEP = 0.7
@@ -49,13 +51,29 @@ def parse(answer):
     return sorted(teams.values(), key=lambda t: (t[1], t[0]))
 
 
+def parse_euroleague(answer):
+    """The EuroLeague's own clubs, read as EuroLeague.kt names them: the short name first."""
+    teams = []
+    for club in answer["data"]:
+        names = [clean(club[k]) for k in ("abbreviatedName", "name", "editorialName") if club.get(k) and club[k] != "Real"]
+        ident = clean(club.get("code") or "")
+        if names and ident:
+            teams.append([ident] + list(dict.fromkeys(names)))
+    return sorted(teams, key=lambda t: (t[1], t[0]))
+
+
 def fetch(league):
     ident, query = league
-    request = urllib.request.Request(f"{BASE}/{ident}/teams?limit=1000{query}", headers={"User-Agent": "team-lists"})
+    url, read = f"{BASE}/{ident}/teams?limit=1000{query}", parse
+    if ident == "basketball/euroleague":
+        today = date.today()
+        season = today.year if today.month >= 7 else today.year - 1
+        url, read = f"{EUROLEAGUE}/E{season}/clubs", parse_euroleague
+    request = urllib.request.Request(url, headers={"User-Agent": "team-lists"})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
-                return ident, parse(json.load(response))
+                return ident, read(json.load(response))
         except Exception as e:  # anything wrong keeps the old list
             error = e
     print(f"{ident}: {error}")

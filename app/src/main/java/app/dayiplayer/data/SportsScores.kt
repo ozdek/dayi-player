@@ -9,6 +9,7 @@ import app.dayiplayer.core.match.Seen
 import app.dayiplayer.core.match.SportsDetector
 import app.dayiplayer.core.sports.EspnDays
 import app.dayiplayer.core.sports.EspnJson
+import app.dayiplayer.core.sports.EuroLeague
 import app.dayiplayer.core.sports.Game
 import app.dayiplayer.core.sports.GameState
 import app.dayiplayer.core.sports.League
@@ -55,6 +56,8 @@ object SportsEndpoints {
     @Volatile var cricket = "https://site.web.api.espn.com/apis/site/v2/sports/cricket/scorepanel"
     /** The motor racing calendars ([RaceCalendar]). */
     @Volatile var calendar = "https://raw.githubusercontent.com/sportstimes/f1/main/_db"
+    /** The EuroLeague's own API ([EuroLeague]). */
+    @Volatile var euroleague = "https://api-live.euroleague.net/v2/competitions/E/seasons"
     @Volatile var teams: (league: String) -> List<Team> = TeamLists::of
 }
 
@@ -156,6 +159,8 @@ class SportsScores(
     private val matched = ConcurrentHashMap<String, Matched>()
     /** Each league's teams, once read or asked for. */
     private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
+    /** By season: the EuroLeague's games with their rounds, as last told (its table and team seasons come from them). */
+    private val euroleague = ConcurrentHashMap<String, List<EuroLeague.Played>>()
     /** Each league's table, kept 15 minutes. */
     private val tables = ConcurrentHashMap<String, Pair<Long, Standings>>()
 
@@ -333,6 +338,7 @@ class SportsScores(
         if (!settings.settings.first().sportsScores) return@withContext null
         val key = "$league|$teamId"
         seasons[key]?.takeIf { clock() - it.first < 30 * MIN }?.let { return@withContext it.second }
+        if (league == EuroLeague.LEAGUE) return@withContext euroleagueGames(clock())?.let { EuroLeague.teamSeason(it, teamId) }?.also { seasons[key] = clock() to it }
         val url = "${SportsEndpoints.espn}/$league/teams/$teamId/schedule"
         val asked = get(url) { EspnJson.season(it.source(), league, clock()) } ?: return@withContext null
         // Football's schedule holds only the games played; the coming ones are asked for on their own.
@@ -352,7 +358,7 @@ class SportsScores(
 
     /** A game's page (hold OK → Game details, an imd-tv idea): ESPN's summary, asked only now; null while scores are off or when it can't be had. */
     suspend fun details(game: Game): GameDetails? = withContext(Dispatchers.IO) {
-        if (!settings.settings.first().sportsScores || game.league == Leagues.CRICKET_INTL || RaceCalendar.has(game.league)) return@withContext null
+        if (!settings.settings.first().sportsScores || game.league == Leagues.CRICKET_INTL || RaceCalendar.has(game.league) || game.league == EuroLeague.LEAGUE) return@withContext null
         runCatching {
             http.newCall(Request.Builder().url("${SportsEndpoints.espn}/${game.league}/summary?event=${game.id}").build()).execute().use { r ->
                 check(r.isSuccessful) { "HTTP ${r.code}" }
@@ -370,11 +376,41 @@ class SportsScores(
         val kept = tables[league.id]
         if (kept != null && clock() - kept.first < 15 * MIN) return@withContext kept.second
         runCatching {
+            if (league.id == EuroLeague.LEAGUE) return@runCatching euroleagueTable(clock())
             http.newCall(Request.Builder().url("${SportsEndpoints.standings}/${league.id}/standings").build()).execute().use { r ->
                 check(r.isSuccessful) { "HTTP ${r.code}" }
                 Standings.parse(r.body.string())
             }
         }.getOrNull()?.also { tables[league.id] = clock() to it } ?: kept?.second
+    }
+
+    /** The EuroLeague season under way, from what was last asked or asked now; null when it can't be had. */
+    private suspend fun euroleagueGames(now: Long): List<EuroLeague.Played>? {
+        val key = key(EuroLeague.LEAGUE, EspnDays.covering(now, now + 1).first())
+        refresh(listOf(key), now)
+        return euroleague[key.substringAfter('|')]
+    }
+
+    /** The regular season's table after its latest round; empty before the first. */
+    private suspend fun euroleagueTable(now: Long): Standings {
+        val games = checkNotNull(euroleagueGames(now))
+        val round = EuroLeague.lastRound(games) ?: return Standings(emptyList())
+        val season = EuroLeague.season(EspnDays.covering(now, now + 1).first())
+        val places = http.newCall(Request.Builder().url("${SportsEndpoints.euroleague}/$season/rounds/$round/standings").build()).execute().use { r ->
+            check(r.isSuccessful) { "HTTP ${r.code}" }
+            EuroLeague.standings(r.body.source())
+        }
+        check(places.isNotEmpty())
+        val rows = places.map {
+            val difference = it.scored - it.conceded
+            Standings.Row(
+                it.position, it.teamId, it.team, "${it.played}", "${it.wins}", "", "${it.losses}", if (difference > 0) "+$difference" else "$difference", "",
+                // As ESPN writes its share of games won: ".650".
+                if (it.played == 0) "" else String.format(Locale.US, "%.3f", it.wins.toDouble() / it.played).removePrefix("0"),
+                it.logo.orEmpty(), "${it.scored}", "${it.conceded}",
+            )
+        }
+        return Standings(listOf(Standings.Group("EuroLeague", rows, points = false)))
     }
 
     /**
@@ -436,8 +472,11 @@ class SportsScores(
         val now = clock()
         val ids = follows.mapTo(HashSet()) { Leagues.family(it.league) to it.teamId }
         val games = ArrayList<Game>()
-        for (league in followLeagues(follows)) for (date in EspnDays.covering(now - 4 * HOUR, now + 30 * MIN)) {
-            games += runCatching { fetch("$league|$date", now) }.getOrElse { return@withContext null }
+        val dates = EspnDays.covering(now - 4 * HOUR, now + 30 * MIN)
+        for (league in followLeagues(follows)) for (key in dates.map { key(league, it) }.distinct()) {
+            val got = runCatching { fetch(key, now) }.getOrElse { return@withContext null }
+            // The EuroLeague answers with its whole season: only those days' games, as a scoreboard would.
+            games += if (league != EuroLeague.LEAGUE) got else got.filter { EspnDays.covering(it.startMs, it.startMs + 1).first() in dates }
         }
         games.distinctBy { it.id }.filter { g -> listOfNotNull(g.home?.id, g.away?.id).any { (Leagues.family(g.league) to it) in ids } }
     }
@@ -458,8 +497,12 @@ class SportsScores(
         settings.update { it.copy(sports = it.sports.copy(picks = SportsPicks.remember(it.sports.picks, game, teamId, channel, clock()))) }
     }
 
-    /** What [fetched] keeps [league]'s [date] under: the calendars hold a whole year. */
-    private fun key(league: String, date: String) = "$league|" + if (RaceCalendar.has(league)) date.take(4) else date
+    /** What [fetched] keeps [league]'s [date] under: the calendars hold a whole year, the EuroLeague's API a whole season. */
+    private fun key(league: String, date: String) = "$league|" + when {
+        RaceCalendar.has(league) -> date.take(4)
+        league == EuroLeague.LEAGUE -> EuroLeague.season(date)
+        else -> date
+    }
 
     /** The games of [keys] so far. A Test or a race weekend comes back for every date it spans: once, as last told. */
     private fun games(keys: List<String>, now: Long): List<Game> =
@@ -471,7 +514,7 @@ class SportsScores(
         val tz = zone()
         val dayDates = EspnDays.covering(midnight(now, tz, day.offset), midnight(now, tz, day.offset + 1))
         val allDates = EspnDays.covering(midnight(now, tz, -1), midnight(now, tz, 2))
-        return (orderedLeagues(s, country()).flatMap { l -> dayDates.map { key(l.id, it) } } + followLeagues(followed(s)).flatMap { l -> allDates.map { "$l|$it" } }).distinct()
+        return (orderedLeagues(s, country()).flatMap { l -> dayDates.map { key(l.id, it) } } + followLeagues(followed(s)).flatMap { l -> allDates.map { key(l, it) } }).distinct()
     }
 
     /** The board from what ESPN has answered so far. Without [look], only the channels already found are shown. */
@@ -594,6 +637,7 @@ class SportsScores(
         val league = key.substringBefore('|')
         val date = key.substringAfter('|')
         if (RaceCalendar.has(league)) return calendar(league, date)
+        if (league == EuroLeague.LEAGUE) return euroleagueSeason(date, now)
         val panel = league == Leagues.CRICKET_INTL
         // limit=1000 cuts a college football day to 25 games; 300 keeps them all.
         val url = if (panel) "${SportsEndpoints.cricket}?dates=$date"
@@ -603,6 +647,12 @@ class SportsScores(
             EspnJson.games(r.body.source(), league, now, if (panel) Leagues.CRICKET_CLASSES else null)
         }
     }
+
+    private fun euroleagueSeason(season: String, now: Long): List<Game> =
+        http.newCall(Request.Builder().url("${SportsEndpoints.euroleague}/$season/games").build()).execute().use { r ->
+            check(r.isSuccessful) { "HTTP ${r.code}" }
+            EuroLeague.games(r.body.source(), now).also { euroleague[season] = it }.map { it.game }
+        }
 
     /** A series' year; until the calendars have it, the dates the app knows. */
     private fun calendar(league: String, year: String): List<Game> =

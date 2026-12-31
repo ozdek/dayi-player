@@ -59,6 +59,7 @@ class SportsScoresTest {
     private val shipped = SportsEndpoints.teams
     private val standings = SportsEndpoints.standings
     private val calendar = SportsEndpoints.calendar
+    private val euroleague = SportsEndpoints.euroleague
 
     @Before
     fun setUp() {
@@ -74,6 +75,11 @@ class SportsScoresTest {
                     asked += file
                     return answers[file]?.invoke() ?: MockResponse().setResponseCode(404)
                 }
+                if (url.encodedPath.startsWith("/euroleague/")) {
+                    val path = url.encodedPath.removePrefix("/euroleague/")
+                    asked += path
+                    return answers[path]?.invoke() ?: MockResponse().setResponseCode(404)
+                }
                 val key = url.encodedPath.removePrefix("/espn/").removeSuffix("/scoreboard") + "|" + url.queryParameter("dates")
                 asked += key
                 return answers[key]?.invoke() ?: MockResponse().setBody("""{"events":[]}""")
@@ -85,6 +91,7 @@ class SportsScoresTest {
         SportsEndpoints.teams = { emptyList() } // ask the server; the shipped lists have their own test
         SportsEndpoints.standings = server.url("/standings").toString()
         SportsEndpoints.calendar = server.url("/calendar").toString()
+        SportsEndpoints.euroleague = server.url("/euroleague").toString()
     }
 
     @After
@@ -94,6 +101,7 @@ class SportsScoresTest {
         SportsEndpoints.teams = shipped
         SportsEndpoints.standings = standings
         SportsEndpoints.calendar = calendar
+        SportsEndpoints.euroleague = euroleague
         server.shutdown()
         db.close()
     }
@@ -525,6 +533,35 @@ class SportsScoresTest {
         """{"id":"$id","date":"${iso(from)}","endDate":"${iso(from + 6 * 24 * HOUR)}","name":"ATP Finals","status":{"type":{"state":"$state"}}}"""
 
 @Test
+    fun theEuroLeagueComesFromItsOwnApiAWholeSeasonAtOnce() = runBlocking {
+        scoresOn("basketball/euroleague")
+        fun club(code: String, name: String) = """{"code":"$code","name":"$name","abbreviatedName":"$name"}"""
+        fun game(n: Int, at: Long, played: Boolean, home: Int, away: Int) =
+            """{"identifier":"E2026_$n","phaseType":{"code":"RS"},"round":$n,"played":$played,"utcDate":"${iso(at)}",
+               "local":{"club":${club("ULK", "Fenerbahce")},"score":$home},"road":{"club":${club("BAR", "FC Barcelona")},"score":$away}}"""
+        val games = listOf(game(17, now - 72 * HOUR, true, 90, 80), game(18, now + 90 * MIN, false, 0, 0), game(19, now + 200 * HOUR, false, 0, 0))
+        answers["E2026/games"] = { MockResponse().setBody("""{"data":[${games.joinToString(",")}]}""") }
+        answers["E2026/rounds/17/standings"] = {
+            MockResponse().setBody("""[{"standings":[{"club":${club("ULK", "Fenerbahce")},"data":{"position":1,"gamesPlayed":17,"gamesWon":13,"gamesLost":4,"pointsFavour":1470,"pointsAgainst":1338}}]}]""")
+        }
+
+        val board = scores.board(null, SportsDay.TODAY)!!
+        assertEquals("only today's game", listOf("el-E2026_18"), board.leagues.single().second.map { it.game.id })
+        assertFalse(board.failed)
+        assertEquals("Fenerbahçe", board.leagues.single().second.single().game.home!!.name)
+
+        val season = scores.season("basketball/euroleague", "ULK")!!
+        assertEquals("1-0", season.record)
+        assertEquals(3, season.games.size)
+        val row = scores.standings(Leagues.byId("basketball/euroleague")!!)!!.groups.single().rows.single()
+        assertEquals(listOf("13", "4", ".765", "+132"), listOf(row.wins, row.losses, row.percent, row.difference))
+        assertEquals("the season asked once for all three", listOf("E2026/games", "E2026/rounds/17/standings"), asked.toList())
+
+        assertTrue(scores.toggleFollow(FollowedTeam("basketball/euroleague", "ULK", "Fenerbahçe")))
+        assertEquals(listOf("el-E2026_18"), scores.followedNow()!!.map { it.id })
+    }
+
+    @Test
     fun aLeaguesTeamsAreAskedOnceAndFollowedFromTheList() = runBlocking {
         answers["soccer/tur.1/teams|null"] = { MockResponse().setBody(teamList("436" to "Fenerbahçe", "432" to "Galatasaray")) }
         val league = Leagues.byId("soccer/tur.1")!!
