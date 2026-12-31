@@ -6,6 +6,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ## Unreleased
 
 ### Added
+- **Eight more logos to choose from** (Settings → Appearance → Theme and colours → App icon), including blue and gold rings. The one you pick changes the app's icon, the TV banner and the logo inside the app. The classic logo stays the default. On TV, phones and tablets.
 - **You can arrange the home page** (Settings → Appearance → Home page sections): turn each section on or off and move it up or down. On TV, phones and tablets.
 - Home page rows from TMDB, off until you turn them on: trending today, films in cinemas, popular and top rated films and series, and series on air. You can also add your own public TMDB list by its link (on TV, from your phone with a QR code). The rows show the titles your playlists have, and need a free TMDB key.
 - **Films and series: holding Left or Right now runs through the film.** The longer you hold, the faster it goes, and it jumps there when you let go, instead of getting stuck on the way.

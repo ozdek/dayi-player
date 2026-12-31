@@ -213,7 +213,7 @@ internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, 
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap(size))) {
-                Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(logo))
+                Image(painterResource(app.dayiplayer.AppIcons.logo()), contentDescription = app.dayiplayer.branded("Dayı Player"), modifier = Modifier.size(logo))
                 if (!oneRow) day(Modifier.weight(1f), Alignment.End)
                 else if (side == BarSide.RIGHT) {
                     day(Modifier.weight(1f), Alignment.Start)

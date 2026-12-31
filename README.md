@@ -437,7 +437,7 @@ Sports a made-up scoreboard with made-up clubs.
     <td align="center"><img src="docs/screenshots/17-library-groups.png" alt="Manage groups"><br><sub><b>Manage groups</b> — hide the films and series groups you don't want</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/19-app-icon.png" alt="App icon"><br><sub><b>App icon</b> — eight to choose from</sub></td>
+    <td align="center"><img src="docs/screenshots/19-app-icon.png" alt="App icon"><br><sub><b>App icon</b> — nine to choose from</sub></td>
     <td align="center"><img src="docs/screenshots/21-player-more.png" alt="More in the player"><br><sub><b>More</b> — every player option, in groups</sub></td>
   </tr>
 </table>

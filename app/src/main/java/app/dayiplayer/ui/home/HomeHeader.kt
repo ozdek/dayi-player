@@ -88,7 +88,7 @@ internal fun HomeHeader(
     val date = app.dayiplayer.ui.formatDate("EEEdMMMM", now)
     Column(Modifier.testTag("home_header"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Image(painterResource(app.dayiplayer.R.mipmap.logo_round), contentDescription = null, modifier = Modifier.size(42.dp))
+            Image(painterResource(app.dayiplayer.AppIcons.logo()), contentDescription = null, modifier = Modifier.size(42.dp))
             // With the sections in the header there is no room for the name beside the logo.
             if (menu == null) Text(
                 app.dayiplayer.branded("Dayı Player"), modifier = Modifier.weight(1f), maxLines = 1,

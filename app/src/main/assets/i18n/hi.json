@@ -1999,5 +1999,13 @@
   "Top rated films": "सबसे ऊँची रेटिंग वाली फ़िल्में",
   "Top rated series": "सबसे ऊँची रेटिंग वाली सीरीज़",
   "Series on air now": "अभी प्रसारित सीरीज़",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "चुनें कि होम पेज क्या और किस क्रम में दिखाए; TMDB से सूचियाँ जोड़ें।"
+  "Choose what the home page shows and in what order; add lists from TMDB.": "चुनें कि होम पेज क्या और किस क्रम में दिखाए; TMDB से सूचियाँ जोड़ें।",
+"Blue ring": "नीला घेरा",
+"Gold ring": "सुनहरा घेरा",
+"Plain blue": "सादा नीला",
+"Green ring": "हरा घेरा",
+"Red ring": "लाल घेरा",
+"Plain gold": "सादा सुनहरा",
+"Blue square": "नीला वर्ग",
+"Purple hexagon": "बैंगनी षट्भुज"
 }

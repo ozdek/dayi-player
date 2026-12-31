@@ -146,8 +146,13 @@ object HomeChannels {
             val uri = resolver.insert(TvContractCompat.Channels.CONTENT_URI, channel.toContentValues()) ?: return
             channelId = ContentUris.parseId(uri)
             prefs.edit().putLong(id, channelId).apply()
-            ChannelLogoUtils.storeChannelLogo(context, channelId, logo(context))
+            prefs.edit().remove("logo_$id").apply()
             runCatching { TvContractCompat.requestChannelBrowsable(context, channelId) }
+        }
+        // The row's logo follows the app icon choice; written again only when that changes.
+        val icon = AppIcons.selected(context)
+        if (prefs.getString("logo_$id", null) != icon.key && ChannelLogoUtils.storeChannelLogo(context, channelId, logo(context, icon))) {
+            prefs.edit().putString("logo_$id", icon.key).apply()
         }
         // At most 20 entries: replacing them is simpler than matching them up, and just as quick.
         resolver.query(TvContractCompat.buildPreviewProgramsUriForChannel(channelId), arrayOf(BaseColumns._ID), null, null, null)?.use { c ->
@@ -172,12 +177,14 @@ object HomeChannels {
     }
 
     /** The row's logo: the app icon on its own dark background (the home screen wants it opaque). */
-    private fun logo(context: Context): Bitmap {
+    private fun logo(context: Context, icon: AppIcons.Choice): Bitmap {
         val size = 160
         val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.drawColor(0xFF070E1A.toInt())
-        BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher_foreground)
+        // The classic one's foreground has the launcher's margin built in; the other logos fill their picture.
+        val picture = if (icon == AppIcons.all.first()) R.mipmap.ic_launcher_foreground else icon.logo
+        BitmapFactory.decodeResource(context.resources, picture)
             ?.let { canvas.drawBitmap(it, null, Rect(0, 0, size, size), Paint(Paint.FILTER_BITMAP_FLAG)) }
         return bitmap
     }

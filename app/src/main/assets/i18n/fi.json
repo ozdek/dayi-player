@@ -1998,5 +1998,13 @@
   "Top rated films": "Parhaiksi arvioidut elokuvat",
   "Top rated series": "Parhaiksi arvioidut sarjat",
   "Series on air now": "Nyt esitettävät sarjat",
-  "Choose what the home page shows and in what order; add lists from TMDB.": "Valitse, mitä aloitussivu näyttää ja missä järjestyksessä; lisää listoja TMDB:stä."
+  "Choose what the home page shows and in what order; add lists from TMDB.": "Valitse, mitä aloitussivu näyttää ja missä järjestyksessä; lisää listoja TMDB:stä.",
+"Blue ring": "Sininen rengas",
+"Gold ring": "Kultainen rengas",
+"Plain blue": "Pelkkä sininen",
+"Green ring": "Vihreä rengas",
+"Red ring": "Punainen rengas",
+"Plain gold": "Pelkkä kulta",
+"Blue square": "Sininen neliö",
+"Purple hexagon": "Violetti kuusikulmio"
 }
