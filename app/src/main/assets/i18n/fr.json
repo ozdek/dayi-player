@@ -2041,5 +2041,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Les téléphones et tablettes en mode portrait n'affichent plus que Groupes et Rechercher sous la vidéo.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Un appui long sur une carte ouvre maintenant le même menu partout : détails, lire depuis le début, vu ou retirer.",
   "Eight more logos to choose from, under Theme and background.": "Huit nouveaux logos au choix dans Thème et arrière-plan.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Reprendre la lecture et Ajoutés récemment ne sortent plus de l'écran sur les appareils lents."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Reprendre la lecture et Ajoutés récemment ne sortent plus de l'écran sur les appareils lents.",
+"before update %s": "avant la mise à jour %s",
+"A backup is also saved by itself before the app installs an update.": "Une sauvegarde est aussi enregistrée automatiquement avant que l’application n’installe une mise à jour."
 }

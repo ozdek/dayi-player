@@ -2038,5 +2038,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "నిలువుగా ఉన్న ఫోన్లు, టాబ్లెట్లలో వీడియో కింద ఇప్పుడు గ్రూప్‌లు, వెతుకు మాత్రమే.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "కార్డ్‌ను నొక్కి పట్టుకుంటే ఇప్పుడు అన్నిచోట్లా ఒకే మెనూ తెరుచుకుంటుంది: వివరాలు, మొదటి నుండి, చూసినది లేదా తీసివేయి.",
   "Eight more logos to choose from, under Theme and background.": "థీమ్, నేపథ్యం కింద ఎంచుకోవడానికి మరో ఎనిమిది లోగోలు.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "నెమ్మది పరికరాల్లో చూడటం కొనసాగించండి, ఇటీవల జోడించినవి ఇక స్క్రీన్ బయటకు వెళ్లవు."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "నెమ్మది పరికరాల్లో చూడటం కొనసాగించండి, ఇటీవల జోడించినవి ఇక స్క్రీన్ బయటకు వెళ్లవు.",
+"before update %s": "%s అప్‌డేట్‌కు ముందు",
+"A backup is also saved by itself before the app installs an update.": "యాప్ అప్‌డేట్‌ను ఇన్‌స్టాల్ చేసే ముందు ఒక బ్యాకప్ దానంతట అదే కూడా సేవ్ అవుతుంది."
 }

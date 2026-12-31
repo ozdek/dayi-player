@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- **A backup before every update.** When you press Install on a new version, everything you set up is first saved to **Download/Dayi Player** (playlists, favourites, channel changes, film progress and settings). If an update goes wrong, restore it in **Settings → Backup** or on the first screen. The last two are kept. This starts with updates made from this version onwards, and only for updates installed from inside the app.
+
 ### Fixed
 - With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
 

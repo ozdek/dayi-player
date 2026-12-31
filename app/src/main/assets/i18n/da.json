@@ -2033,5 +2033,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Telefoner og tablets i højformat viser nu kun Grupper og Søg under videoen.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Et langt tryk på et kort åbner nu samme menu overalt: detaljer, afspil forfra, set eller fjern.",
   "Eight more logos to choose from, under Theme and background.": "Otte nye logoer at vælge imellem under Tema og baggrund.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Se videre og Senest tilføjet glider ikke længere ud af syne på langsomme enheder."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Se videre og Senest tilføjet glider ikke længere ud af syne på langsomme enheder.",
+"before update %s": "før opdateringen %s",
+"A backup is also saved by itself before the app installs an update.": "Der gemmes også automatisk en sikkerhedskopi, før appen installerer en opdatering."
 }

@@ -2039,5 +2039,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "На изправени телефони и таблети под видеото вече са само Групи и Търсене.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Задържането на карта вече отваря едно и също меню навсякъде: подробности, пускане от начало, гледано или премахване.",
   "Eight more logos to choose from, under Theme and background.": "Още осем лога за избор в Тема и фон.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Продължете да гледате и Наскоро добавени вече не остават извън екрана на бавни устройства."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Продължете да гледате и Наскоро добавени вече не остават извън екрана на бавни устройства.",
+"before update %s": "преди актуализацията %s",
+"A backup is also saved by itself before the app installs an update.": "Преди приложението да инсталира актуализация, автоматично се запазва и резервно копие."
 }

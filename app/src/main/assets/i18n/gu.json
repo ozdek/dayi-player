@@ -2038,5 +2038,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "ઊભા ફોન અને ટેબ્લેટમાં વિડિયો નીચે હવે ફક્ત ગ્રુપ અને શોધો છે.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "કાર્ડ દબાવી રાખતાં હવે બધે એક જ મેનૂ ખૂલે છે: વિગતો, શરૂઆતથી ચલાવો, જોયેલું કે દૂર કરો.",
   "Eight more logos to choose from, under Theme and background.": "થીમ અને બૅકગ્રાઉન્ડ હેઠળ પસંદ કરવા માટે વધુ આઠ લોગો.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ધીમાં ઉપકરણો પર જોવાનું ચાલુ રાખો અને તાજેતરમાં ઉમેરાયેલ હવે સ્ક્રીનની બહાર જતાં નથી."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ધીમાં ઉપકરણો પર જોવાનું ચાલુ રાખો અને તાજેતરમાં ઉમેરાયેલ હવે સ્ક્રીનની બહાર જતાં નથી.",
+"before update %s": "%s અપડેટ પહેલાં",
+"A backup is also saved by itself before the app installs an update.": "ઍપ અપડેટ ઇન્સ્ટૉલ કરે તે પહેલાં બેકઅપ પણ આપમેળે સાચવાય છે."
 }

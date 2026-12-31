@@ -2046,5 +2046,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "تعرض الهواتف والأجهزة اللوحية في الوضع العمودي الآن المجموعات وبحث فقط أسفل الفيديو.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "الضغط المطوّل على بطاقة يفتح الآن القائمة نفسها في كل مكان: التفاصيل أو التشغيل من البداية أو تمت المشاهدة أو الإزالة.",
   "Eight more logos to choose from, under Theme and background.": "ثمانية شعارات جديدة للاختيار منها ضمن المظهر والخلفية.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "لم يعد صفّا متابعة المشاهدة وأُضيف مؤخرًا يختفيان عن الشاشة على الأجهزة البطيئة."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "لم يعد صفّا متابعة المشاهدة وأُضيف مؤخرًا يختفيان عن الشاشة على الأجهزة البطيئة.",
+"before update %s": "قبل التحديث %s",
+"A backup is also saved by itself before the app installs an update.": "تُحفظ نسخة احتياطية تلقائيًا أيضًا قبل أن يثبّت التطبيق أي تحديث."
 }

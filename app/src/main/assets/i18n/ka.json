@@ -2039,5 +2039,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "ვერტიკალურ ტელეფონებსა და პლანშეტებზე ვიდეოს ქვეშ ახლა მხოლოდ ჯგუფები და ძიება ჩანს.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "ბარათზე ხანგრძლივი დაჭერა ახლა ყველგან ერთ მენიუს ხსნის: დეტალები, თავიდან დაკვრა, ნანახი ან წაშლა.",
   "Eight more logos to choose from, under Theme and background.": "თემა და ფონი: ასარჩევად რვა ახალი ლოგო.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ყურების გაგრძელება და ბოლოს დამატებული ნელ მოწყობილობებზე აღარ რჩება ეკრანს მიღმა."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "ყურების გაგრძელება და ბოლოს დამატებული ნელ მოწყობილობებზე აღარ რჩება ეკრანს მიღმა.",
+"before update %s": "%s განახლებამდე",
+"A backup is also saved by itself before the app installs an update.": "აპის მიერ განახლების დაყენებამდე სარეზერვო ასლი ავტომატურადაც ინახება."
 }

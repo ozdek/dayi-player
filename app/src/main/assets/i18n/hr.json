@@ -2038,5 +2038,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Uspravni telefoni i tableti ispod videa sada prikazuju samo Grupe i Pretraživanje.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Dugi pritisak na karticu sada svugdje otvara isti izbornik: pojedinosti, od početka, pogledano ili ukloni.",
   "Eight more logos to choose from, under Theme and background.": "Osam novih logotipa na izbor pod Tema i pozadina.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Nastavi gledati i Nedavno dodano više ne bježe izvan zaslona na sporim uređajima."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Nastavi gledati i Nedavno dodano više ne bježe izvan zaslona na sporim uređajima.",
+"before update %s": "prije ažuriranja %s",
+"A backup is also saved by itself before the app installs an update.": "Sigurnosna kopija također se sama sprema prije nego što aplikacija instalira ažuriranje."
 }

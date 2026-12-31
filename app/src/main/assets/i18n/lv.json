@@ -2037,5 +2037,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Vertikāli turētos tālruņos un planšetēs zem video tagad ir tikai Grupas un Meklēt.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Turot nospiestu kartīti, tagad visur atveras viena izvēlne: informācija, atskaņot no sākuma, skatīts vai noņemt.",
   "Eight more logos to choose from, under Theme and background.": "Astoņi jauni logotipi sadaļā Motīvs un fons.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Turpināt skatīties un Nesen pievienotie lēnās ierīcēs vairs nepazūd no ekrāna."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Turpināt skatīties un Nesen pievienotie lēnās ierīcēs vairs nepazūd no ekrāna.",
+"before update %s": "pirms atjauninājuma %s",
+"A backup is also saved by itself before the app installs an update.": "Pirms lietotne instalē atjauninājumu, dublējums tiek saglabāts arī automātiski."
 }

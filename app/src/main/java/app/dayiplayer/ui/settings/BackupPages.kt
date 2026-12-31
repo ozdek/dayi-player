@@ -100,6 +100,12 @@ internal fun RestoreBackupDialog(uri: android.net.Uri, onClose: () -> Unit) {
     }
 }
 
+/** A backup in a list: its date, and for one made by itself, the update it was made before. */
+internal fun backupLabel(name: String): String {
+    val (date, version) = app.dayiplayer.data.backup.BackupFiles.parts(name)
+    return if (version == null) date else date + " · " + tf("before update %s", version)
+}
+
 @Composable
 internal fun BackupRows() {
     val graph = LocalGraph.current
@@ -125,6 +131,7 @@ internal fun BackupRows() {
 
     Heading(t("Backup"))
     Caption(t("Backups include your playlist logins — keep the file private."))
+    if (BuildConfig.SELF_UPDATE) Caption(t("A backup is also saved by itself before the app installs an update."))
     // Design A: one panel of rows (back up, restore from a file, each saved backup, move), not a line of buttons.
     NavRow(t("Back up now"), {
             if (busy) return@NavRow
@@ -155,7 +162,7 @@ internal fun BackupRows() {
     NavRow(t("Restore a backup"), { if (onTv) browsing = true else openPicker() }, tag = "backup_pick", caption = t("Choose a file…"))
     if (browsing) app.dayiplayer.ui.welcome.BackupBrowserDialog({ browsing = false; confirm = it }, { browsing = false }) { browsing = false; openPicker() }
     backups.take(5).forEach { f ->
-        NavRow(t("Restore") + ": " + f.name.substringAfter("-backup-").removeSuffix(".json"), { confirm = f.uri }, tag = "backup_restore_${f.name}")
+        NavRow(t("Restore") + ": " + backupLabel(f.name), { confirm = f.uri }, tag = "backup_restore_${f.name}")
     }
     // Moving to the renamed app on Google Play (owner, 8 Dec 2026): the whole backup handed straight to it.
     app.dayiplayer.data.backup.AppMove.newPackage?.let { pkg ->

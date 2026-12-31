@@ -2038,5 +2038,7 @@
   "Upright phones and tablets now show just Groups and Search under the video.": "Vertikaliai laikomuose telefonuose ir planšetėse po vaizdu dabar tik Grupės ir Paieška.",
   "Holding a card now opens the same menu everywhere: details, play from the start, watched or remove.": "Palaikius kortelę dabar visur atsiveria tas pats meniu: išsami informacija, leisti nuo pradžių, žiūrėta arba pašalinti.",
   "Eight more logos to choose from, under Theme and background.": "Aštuoni nauji logotipai skiltyje Tema ir fonas.",
-  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Žiūrėti toliau ir Neseniai pridėti lėtuose įrenginiuose nebedingsta iš ekrano."
+  "Continue watching and Recently added no longer slip out of sight on slow devices.": "Žiūrėti toliau ir Neseniai pridėti lėtuose įrenginiuose nebedingsta iš ekrano.",
+"before update %s": "prieš atnaujinimą %s",
+"A backup is also saved by itself before the app installs an update.": "Prieš programai įdiegiant atnaujinimą, atsarginė kopija taip pat įrašoma automatiškai."
 }
