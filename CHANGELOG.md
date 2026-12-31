@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Fixed
+- With "Start Dayi Player when the TV turns on", a slow TV no longer freezes the app for some seconds right after start-up.
+
 ## 0.9.87.1 — 2026-12-31
 
 Everything since 0.9.87.
