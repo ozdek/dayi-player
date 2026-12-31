@@ -278,9 +278,13 @@ class LibraryTest {
         scrollToRow("c:Films")
         rule.onNodeWithTag("library_all_Films").activate()
         rule.waitUntil(5_000) { shows("library_item_0", "Test Film") }
-        rule.onNodeWithTag("library_cat_recent").activate()
+        rule.onNodeWithTag("library_groups").activate()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_drawer_recent") }
+        rule.onNodeWithTag("library_drawer_recent").activate()
         rule.waitUntil(5_000) { shows("library_item_0", "New Film") && shows("library_item_1", "Tears of Steel") }
-        rule.onNodeWithTag("library_cat_all").activate()
+        rule.onNodeWithTag("library_groups").activate()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("library_drawer_all") }
+        rule.onNodeWithTag("library_drawer_all").activate()
         rule.waitUntil(5_000) { shows("library_item_0", "Test Film") }
     }
 

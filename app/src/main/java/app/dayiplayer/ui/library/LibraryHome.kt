@@ -155,10 +155,6 @@ fun LibraryScreen() {
     val lists = looked.ifEmpty { listOfNotNull(settings.activePlaylistId) }
     val pid = lists.firstOrNull() ?: return
     var seriesTab by LibraryTab::series
-    // More than one playlist has films: a chip names what is shown and switches.
-    val allPlaylists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
-    // The picker lists every enabled playlist, also one whose films have not loaded (it is marked (0)), so it does not vanish.
-    val pickable = remember(allPlaylists) { allPlaylists.filter { it.enabled } }
     // TV, tablets: My list's own tab, once it has titles: them and Continue watching only, nothing asked of the provider.
     // (Phones pick Movies or Series in the bottom bar, each with its My list row.)
     val listed = remember(lists) {
@@ -168,7 +164,6 @@ fun LibraryScreen() {
     // Movies and Series each on a page of its own (the menu switches), or together with a tab for each.
     val together = settings.libraryTogether
     val savedTab = !phone && savedChoice && listed != false
-    var pickList by remember { mutableStateOf(false) }
     var heroImage by remember { mutableStateOf<String?>(null) }
     val first = remember { FocusRequester() }
     // The title opened from a row ("<row>\u001F<title>"): coming back from its page, the focus returns to that row and card.
@@ -218,7 +213,7 @@ fun LibraryScreen() {
         }
         Column(Modifier.fillMaxSize()) {
             Column(Modifier.weight(1f).padding(horizontal = Tokens.SafeMargin).padding(top = Tokens.SafeMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                // On a phone the row scrolls, so a long playlist name never pushes the picker chip off the screen.
+                // On a phone the row scrolls, so long words never push a button off the screen.
                 Row(
                     (if (phone) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -244,10 +239,6 @@ fun LibraryScreen() {
                     // The same groups on every screen; a TV's Left opens them too.
                     GroupsButton(Modifier.focusRequester(if (phone) first else groupsFocus)) { openDrawer(if (phone) first else groupsFocus) }
                     if (!savedTab) GenresButton(Modifier.focusRequester(genresFocus)) { genreDrawer = true; genresUsed = true }
-                    if (pickable.size > 1) {
-                        val shownName = libraryListsLabel(settings, lists, allPlaylists.associate { it.id to it.name })
-                        Chip(shownName, false, "library_playlist_picker") { pickList = true }
-                    }
                     if (phone) SearchButton { nav.push(Screen.Search) }
                 }
                 HomeRows(
@@ -263,12 +254,12 @@ fun LibraryScreen() {
         if (drawer) LibraryDrawer(
             lists, seriesTab,
             onPick = { category, all -> nav.push(Screen.LibraryAll(series = seriesTab, category = category, all = all, newest = all)) },
+            onEverything = { nav.push(Screen.LibraryAll(series = seriesTab, category = null, all = true)) },
         ) { drawer = false }
         if (genreDrawer) LibraryDrawer(
             lists, seriesTab, genres = true,
             onPick = { genre, _ -> nav.push(Screen.LibraryAll(series = seriesTab, category = null, all = true, genre = genre)) },
         ) { genreDrawer = false }
-        if (pickList) LibraryPlaylistDialog(settings) { pickList = false }
         holding?.let { ResumeMenu(it, onOpen = { backTo = resumeId(it.progress) }, onGone = { removing = it.progress.itemKey }) { holding = null } }
     }
 }
@@ -282,6 +273,8 @@ internal fun LibraryDrawer(
     shown: String? = null, showsGroup: Boolean = false,
     /** A group, or (all) the titles added last. */
     onPick: (category: String?, all: Boolean) -> Unit,
+    /** Every title, as listed ([everything]: that is what is shown now). */
+    onEverything: () -> Unit = {}, everything: Boolean = false,
     onClose: () -> Unit,
 ) {
     val graph = LocalGraph.current
@@ -294,13 +287,19 @@ internal fun LibraryDrawer(
     // Groups are managed one playlist at a time: with several, which one is asked first.
     var manage by remember { mutableStateOf(false) }
     val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
+    // Which playlists' films and series, chosen as on Live TV: the button above the groups and its window.
+    var picking by rememberSaveable { mutableStateOf(false) }
+    val listsButton = remember { FocusRequester() }
+    var picked by remember { mutableStateOf(false) }
+    val pin by graph.player.pinRequest.collectAsStateWithLifecycle()
+    LaunchedEffect(picking) { if (!picking && picked) { picked = false; focusSoon(listsButton) } }
     val first = remember { FocusRequester() }
     val list = rememberLazyListState()
     val tv = LocalFormFactor.current == FormFactor.TV
     val inputMode = LocalInputModeManager.current
     val shownAt = if (!showsGroup) -1 else if (genres) genreCounts.indexOfFirst { it.key == shown } else categories.indexOfFirst { it.name == shown }
     LaunchedEffect(categories.isNotEmpty(), genreCounts.isNotEmpty()) {
-        if (shownAt >= 0) list.scrollToItem(shownAt) // two entries come before the groups: it is the third from the top
+        if (shownAt >= 0) list.scrollToItem(shownAt) // a few entries come before the groups, so some stay above it
         if (tv || inputMode.inputMode != InputMode.Touch) focusSoon(first)
     }
     // By touch it slides in, as the finger does.
@@ -342,7 +341,8 @@ internal fun LibraryDrawer(
                 // Right (or Back) closes; focus stays in here otherwise.
                 .focusProperties {
                     onExit = {
-                        when (requestedFocusDirection) {
+                        // The playlists' window and the PIN pad lie over the groups and take the remote.
+                        if (!picking && graph.player.pinRequest.value == null) when (requestedFocusDirection) {
                             FocusDirection.Left -> cancelFocusChange() // nothing there to go to
                             FocusDirection.Right -> { cancelFocusChange(); onClose() }
                             else -> cancelFocusChange()
@@ -354,6 +354,13 @@ internal fun LibraryDrawer(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(if (genres) t("Genres") else if (series) t("Series") else t("Movies"), modifier = Modifier.padding(horizontal = 14.dp), style = TextStyle(color = Tokens.Text, fontSize = Tokens.HeadingSize, fontWeight = FontWeight.SemiBold))
+            // Also a playlist whose films have not loaded counts, so the choice does not vanish.
+            if (!genres && playlists.count { it.enabled } > 1) {
+                app.dayiplayer.ui.guide.ListsChip(
+                    libraryListsLabel(settings, lists, playlists.associate { it.id to it.name }), null, "library_drawer_lists",
+                    Modifier.focusRequester(listsButton),
+                ) { picked = true; picking = true }
+            }
             LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = ListFocusRoom) {
                 if (genres) {
                     item(key = "any") {
@@ -380,9 +387,12 @@ internal fun LibraryDrawer(
                         }
                     }
                     item(key = "recent") {
-                        Entry(t("Recently added"), null, "library_drawer_recent", if (shownAt < 0) Modifier.focusRequester(first) else Modifier) {
+                        Entry(t("Recently added"), null, "library_drawer_recent", if (shownAt < 0 && !everything) Modifier.focusRequester(first) else Modifier) {
                             onClose(); onPick(null, true)
                         }
+                    }
+                    item(key = "all") {
+                        Entry(t("All"), null, "library_drawer_all", if (everything) Modifier.focusRequester(first) else Modifier, selected = everything) { onClose(); onEverything() }
                     }
                     itemsIndexed(categories, key = { _, c -> "c:" + c.name }) { i, c ->
                         Entry(c.name ?: t("Other"), c.count, "library_drawer_$i", if (i == shownAt) Modifier.focusRequester(first) else Modifier, selected = i == shownAt, playlists = c.playlists) {
@@ -394,6 +404,8 @@ internal fun LibraryDrawer(
         }
         }
     }
+    // Not while the PIN pad is up (it would take the remote back); it opens again after, as ticked.
+    if (picking && pin == null) LibraryPlaylistDialog(settings) { picking = false }
     if (manage) {
         androidx.activity.compose.BackHandler { manage = false }
         ChoiceDialog(

@@ -13,9 +13,6 @@ import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.ui.unit.sp
-import app.dayiplayer.ui.components.ListFocusRoom
-import app.dayiplayer.ui.components.roomForFocus
-import app.dayiplayer.ui.components.FocusRoom
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,13 +25,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -77,11 +71,10 @@ import app.dayiplayer.ui.tf
 import app.dayiplayer.ui.theme.Tokens
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.launch
 
 /**
  * "Show all" of a row: every film or series of a group (or all of them, or the most recently added films), as a
- * poster grid with group chips; on the TV, what the highlighted title is about beside it.
+ * poster grid with the groups and genres a button away; on the TV, what the highlighted title is about beside it.
  */
 @Composable
 fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFirst: Boolean = false, onlyGenre: String? = null) {
@@ -100,10 +93,12 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     val categories by remember(lists, series) { if (series) graph.db.vod().seriesCategories(lists) else graph.db.vod().movieCategories(lists) }
         .collectAsStateWithLifecycle(emptyList())
     val sortNames = listOf(t("As listed"), t("Newest"), t("A–Z"), t("Rating"))
-    val first = remember { FocusRequester() }
-    // The poster opened from here: coming back from its page, the focus returns to it (not to the first chip).
+    val groupsFocus = remember { FocusRequester() }
+    // The poster opened from here: coming back from its page, the focus returns to it (not to the Groups button).
     var backTo by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) { if (backTo == null) focusSoon(first) }
+    LaunchedEffect(Unit) { if (backTo == null) focusSoon(groupsFocus) }
+    // Other playlists picked in the groups: a group that is not among theirs gives way to everything.
+    LaunchedEffect(categories) { if (!everything && categories.isNotEmpty() && categories.none { it.name == chosen }) { everything = true; chosen = null } }
     // The groups from the left, as on the Movies and Series pages; OK or a tap shows that group here.
     val touch = LocalFormFactor.current != FormFactor.TV
     var drawer by remember { mutableStateOf(false) }
@@ -111,20 +106,17 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
     var genresUsed by remember { mutableStateOf(false) }
     val genresFocus = remember { FocusRequester() }
     var drawerUsed by remember { mutableStateOf(false) }
-    val groupsFocus = remember { FocusRequester() }
     // A TV inside a group or a genre: the remote starts on the posters, so Left brings the groups straight back.
     var enter by rememberSaveable { mutableStateOf(!touch && (!all || onlyGenre != null)) }
     var leftFrom by remember { mutableStateOf<String?>(null) } // the poster the groups were opened from
     fun openDrawer(from: String? = null) { leftFrom = from; drawer = true; drawerUsed = true }
-    // Left with nothing further left, on the first chip of a row.
+    // Left with nothing further left, on the row's first button.
     val leftOpens = if (touch) Modifier else Modifier.onPreviewKeyEvent { e ->
         (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft).also { if (it) openDrawer() }
     }
     val inputMode = androidx.compose.ui.platform.LocalInputModeManager.current
     LaunchedEffect(drawer) { if (!drawer && drawerUsed && (!touch || inputMode.inputMode != androidx.compose.ui.input.InputMode.Touch)) { if (leftFrom != null) backTo = leftFrom else if (!enter) focusSoon(groupsFocus) } }
     LaunchedEffect(genreDrawer) { if (!genreDrawer && genresUsed && !enter && (!touch || inputMode.inputMode != androidx.compose.ui.input.InputMode.Touch)) focusSoon(genresFocus) }
-    val chips = rememberLazyListState()
-    val scope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize().onSwipe(enabled = touch && !drawer) { drawer = true }) {
     Column(Modifier.fillMaxSize().testTag("library_all_screen")) {
         Column(Modifier.weight(1f).padding(horizontal = Tokens.SafeMargin).padding(top = Tokens.SafeMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -142,25 +134,13 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
                 )
                 if (genre == null && !everything) app.dayiplayer.ui.components.GroupMarks(categories.firstOrNull { it.name == chosen }?.playlists)
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) { // as wide as the row's own room
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 GroupsButton(Modifier.focusRequester(groupsFocus).then(leftOpens)) { openDrawer() }
                 GenresButton(Modifier.focusRequester(genresFocus)) { genreDrawer = true; genresUsed = true }
                 if (phone) SearchButton { nav.push(Screen.Search) }
-                LazyRow(Modifier.weight(1f).roomForFocus(), state = chips, contentPadding = FocusRoom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item(key = "sort") { Chip(tf("Sort: %s", sortNames[sort]), sort != VodSort.PROVIDER, "library_sort") { sort = (sort + 1) % sortNames.size } }
-                    item(key = "all") {
-                        Chip(t("All"), everything && sort != VodSort.NEWEST, "library_cat_all", Modifier.focusRequester(first)) {
-                            everything = true; chosen = null; genre = null; if (sort == VodSort.NEWEST) sort = VodSort.PROVIDER
-                        }
-                    }
-                    if (lists.size == 1) item(key = "manage") { Chip(t("Manage groups"), false, "library_manage_groups") { nav.push(Screen.ManageLibraryGroups(lists[0], series)) } }
-                    item(key = "recent") { Chip(t("Recently added"), everything && sort == VodSort.NEWEST, "library_cat_recent") { everything = true; chosen = null; genre = null; sort = VodSort.NEWEST } }
-                    items(categories, key = { "c:" + it.name }) { c ->
-                        Chip("${c.name ?: t("Other")}  ${c.count}", !everything && chosen == c.name, "library_cat_${c.name}", playlists = c.playlists) { everything = false; chosen = c.name; genre = null }
-                    }
-                }
+                Chip(tf("Sort: %s", sortNames[sort]), sort != VodSort.PROVIDER, "library_sort") { sort = (sort + 1) % sortNames.size }
             }
-            LibraryGrid(lists, series, everything, chosen, sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null }, onGone = { focusSoon(first); backTo = null },
+            LibraryGrid(lists, series, everything, chosen, sort = sort, genre = genre, modifier = Modifier.weight(1f), backTo = backTo, onOpen = { backTo = it }, onRestored = { backTo = null }, onGone = { focusSoon(groupsFocus); backTo = null },
                 enter = enter, onEntered = { enter = false }, onLeft = if (touch) null else ({ openDrawer(it) }))
         }
     }
@@ -170,9 +150,13 @@ fun LibraryAllScreen(series: Boolean, category: String?, all: Boolean, newestFir
             leftFrom = null; enter = !touch
             everything = all; chosen = category; genre = null
             if (all) sort = VodSort.NEWEST else if (sort == VodSort.NEWEST) sort = VodSort.PROVIDER
-            // Its chip into view (four chips stand before the groups).
-            scope.launch { chips.scrollToItem(if (all) 3 else 4 + categories.indexOfFirst { it.name == category }) }
         },
+        onEverything = {
+            leftFrom = null; enter = !touch
+            everything = true; chosen = null; genre = null
+            if (sort == VodSort.NEWEST) sort = VodSort.PROVIDER
+        },
+        everything = everything && genre == null && sort != VodSort.NEWEST,
     ) { drawer = false }
     if (genreDrawer) LibraryDrawer(
         lists, series, genres = true, shown = genre, showsGroup = genre != null,

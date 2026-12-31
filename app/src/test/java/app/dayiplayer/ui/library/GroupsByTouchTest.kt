@@ -5,6 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import app.dayiplayer.ui.components.LocalListTags
+import app.dayiplayer.ui.components.PinDialog
+import app.dayiplayer.ui.components.listTags
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
@@ -12,6 +17,10 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
@@ -71,7 +80,7 @@ class GroupsByTouchTest {
     @After
     fun tearDown() { LibraryTab.pick(false); I18n.use(RuntimeEnvironment.getApplication(), "en") }
 
-    private fun show(device: FormFactor = FormFactor.PHONE, group: String? = null, together: Boolean = false) {
+    private fun show(device: FormFactor = FormFactor.PHONE, group: String? = null, together: Boolean = false, second: Boolean = false, locked: Boolean = false) {
         I18n.use(RuntimeEnvironment.getApplication(), language)
         runBlocking(Dispatchers.IO) {
             val pid = graph.db.playlists().insert(PlaylistEntity(name = "Example", type = PlaylistType.M3U_FILE))
@@ -79,14 +88,25 @@ class GroupsByTouchTest {
             graph.db.vod().upsertMoviesBlocking(
                 groups.flatMapIndexed { g, name -> List(12) { i -> MovieEntity(pid, g * 100L + i, "$name film ${i + 1}", name, null, null, "mp4", null, g * 100 + i, 1) } },
             )
+            if (second) {
+                val other = graph.db.playlists().insert(PlaylistEntity(name = "Other list", type = PlaylistType.M3U_FILE))
+                graph.db.vod().upsertMoviesBlocking(
+                    listOf("Action", "Western").flatMapIndexed { g, name -> List(4) { i -> MovieEntity(other, 900L + g * 10 + i, "$name other ${i + 1}", name, null, null, "mp4", null, g * 10 + i, 1) } },
+                )
+                if (locked) graph.settings.update { it.copy(pinHash = app.dayiplayer.data.Parental.hash("1234"), pin = it.pin.copy(lockedPlaylists = setOf(other.toString()))) }
+            }
             graph.settings.update { it.copy(activePlaylistId = pid, language = language, library = it.library.copy(together = together)) }
         }
         val s = runBlocking { graph.settings.settings.first() }
         rule.setContent {
             DayiPlayerTheme(s) {
-                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device) {
+                val playlists by graph.playlists.playlists.collectAsState(emptyList())
+                CompositionLocalProvider(LocalGraph provides graph, LocalNavigator provides nav, LocalFormFactor provides device, LocalListTags provides listTags(playlists)) {
                     Box(Modifier.fillMaxSize().pageBackground({ null })) {
                         if (group == null) LibraryScreen() else LibraryAllScreen(series = false, category = group, all = false)
+                        // As AppRoot: the PIN pad over the screen.
+                        val pin by graph.player.pinRequest.collectAsState()
+                        if (pin != null) PinDialog("PIN", onPin = { val retry = pin; graph.player.unlock(); graph.player.pinRequest.value = null; retry?.invoke(); true }, onCancel = { graph.player.pinRequest.value = null })
                     }
                 }
             }
@@ -182,7 +202,9 @@ class GroupsByTouchTest {
         rule.waitTurning(10_000) { exists("library_genre_0") }
         rule.onNodeWithTag("library_genre_0").performClick()
         rule.waitTurning(10_000) { titled("Action film 1") && !titled("Action film 2") }
-        rule.onNodeWithTag("library_cat_all").performClick()
+        rule.onNodeWithTag("library_groups").performClick()
+        rule.waitTurning(5_000) { exists("library_drawer_all") }
+        rule.onNodeWithTag("library_drawer_all").performClick()
         rule.waitTurning(10_000) { titled("Action film 2") }
     }
 
@@ -220,7 +242,6 @@ class GroupsByTouchTest {
         rule.onNodeWithTag("library_drawer_0").performClick()
         rule.waitForIdle()
         assertFalse(exists("library_drawer"))
-        rule.waitTurning(10_000) { rule.onAllNodesWithTag("library_cat_Action").fetchSemanticsNodes().isNotEmpty() }
         rule.waitTurning(10_000) { runCatching { rule.onNodeWithText("Action film 1").assertExists() }.isSuccess }
         shot("phone-group-page-after")
         assertEquals(Screen.Library, nav.current)
@@ -229,7 +250,7 @@ class GroupsByTouchTest {
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
     fun aTabletHasTheGroupsDrawer() {
-        show(FormFactor.TABLET)
+        show(FormFactor.TABLET, second = true)
         shot("tablet-home")
         swipe("library_rows", 200)
         rule.waitTurning(5_000) { exists("library_drawer_2") }
@@ -321,9 +342,83 @@ class GroupsByTouchTest {
         press(Key.DirectionDown)
         press(Key.DirectionCenter)
         assertFalse(exists("library_drawer"))
-        rule.waitTurning(10_000) { focused("library_item_0") && exists("library_cat_Family") }
+        rule.waitTurning(10_000) { focused("library_item_0") && rule.onAllNodesWithText("Family").fetchSemanticsNodes().isNotEmpty() }
         press(Key.DirectionLeft)
         rule.waitTurning(5_000) { focused("library_drawer_3") }
+    }
+
+    private fun picked() = runBlocking { graph.settings.settings.first() }.library.playlists.size
+
+    private fun openPlaylists() {
+        rule.onNodeWithTag("library_groups").performClick()
+        rule.waitTurning(5_000) { exists("library_drawer_lists") }
+        rule.onNodeWithTag("library_drawer_lists").performClick()
+        rule.waitTurning(5_000) { exists("library_playlist_dialog") && titled("Other list") }
+    }
+
+    private fun titled(text: String) = rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    /** A playlist's row in the window, by its name. */
+    private fun tick(name: String) {
+        rule.onNode(hasText(name) and hasAnyAncestor(hasTestTag("library_playlist_dialog")) and hasClickAction()).performClick()
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun thePlaylistsArePickedAboveTheGroups() {
+        show(second = true)
+        assertFalse(exists("library_playlist_picker"))
+        openPlaylists()
+        shot("phone-lists-window")
+        tick("Other list")
+        rule.waitTurning(10_000) { picked() == 2 && titled("Western") }
+        back()
+        rule.waitTurning(5_000) { !exists("library_playlist_dialog") }
+        assertTrue(exists("library_drawer"))
+        assertTrue(exists("list_tag"))
+        shot("phone-groups-lists")
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
+    fun aTvPicksALockedPlaylistAboveTheGroups() {
+        show(FormFactor.TV, second = true, locked = true)
+        focus("library_groups")
+        press(Key.DirectionCenter)
+        rule.waitTurning(5_000) { focused("library_drawer_recent") }
+        press(Key.DirectionUp)
+        press(Key.DirectionUp)
+        assertTrue(focused("library_drawer_lists"))
+        shot("tv-groups-lists")
+        press(Key.DirectionCenter)
+        fun on(name: String) = rule.onAllNodes(isFocused() and hasText(name, substring = true)).fetchSemanticsNodes().isNotEmpty()
+        rule.waitTurning(5_000) { exists("library_playlist_dialog") && on(app.dayiplayer.ui.t("The playlist in use")) }
+        repeat(3) { press(Key.DirectionDown) }
+        assertTrue(on("Other list"))
+        shot("tv-lists-window")
+        press(Key.DirectionCenter)
+        rule.waitTurning(5_000) { exists("pin_dialog") && !exists("library_playlist_dialog") }
+        back()
+        rule.waitTurning(5_000) { !exists("pin_dialog") && exists("library_playlist_dialog") && on(app.dayiplayer.ui.t("The playlist in use")) }
+        repeat(3) { press(Key.DirectionDown) }
+        press(Key.DirectionCenter)
+        rule.waitTurning(5_000) { exists("pin_dialog") }
+        repeat(4) { press(Key.DirectionCenter) }
+        rule.waitTurning(10_000) { !exists("pin_dialog") && picked() == 2 && exists("library_playlist_dialog") }
+        back()
+        rule.waitTurning(5_000) { !exists("library_playlist_dialog") && focused("library_drawer_lists") }
+    }
+
+    @Test
+    fun aGroupThatGoesWithItsPlaylistGivesWayToAll() {
+        show(group = "Drama", second = true)
+        openPlaylists()
+        // The other one on, then the first one (which alone has Drama) off.
+        tick("Other list")
+        rule.waitTurning(10_000) { picked() == 2 }
+        tick("Example")
+        back()
+        rule.waitTurning(10_000) { picked() == 1 && !titled("Drama") && exists("library_grid") }
     }
 
     @Test
