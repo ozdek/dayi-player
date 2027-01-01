@@ -170,6 +170,20 @@ class HomePageScreenTest {
         waitFor { focused("hero_play") }
     }
 
+    /** One press at a time, as a slow hand goes up: the banner is whole again, not only its buttons. */
+    @Test
+    fun goingUpToTheBannerShowsTheWholeOfIt() {
+        showAtBanner()
+        fun top() = rule.onNodeWithTag("home_hero").getUnclippedBoundsInRoot().top
+        val whole = top()
+        repeat(3) { press(Key.DirectionDown) }
+        repeat(8) { if (!focused("hero_play")) press(Key.DirectionUp) }
+        waitFor { focused("hero_play") }
+        rule.mainClock.advanceTimeBy(2_000)
+        rule.waitForIdle()
+        assertEquals(whole, top())
+    }
+
     @Test
     fun aRemoteStartsOnHomeInTheMenuAndReachesEveryRow() {
         show(FormFactor.TV)
@@ -190,6 +204,24 @@ class HomePageScreenTest {
         press(Key.DirectionUp)
         shot("tv-top")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+    }
+
+    @Test
+    fun aLongNameAtTheEndOfAFullBarMovesNoIcon() {
+        show(FormFactor.TV)
+        runBlocking {
+            graph.settings.update {
+                it.copy(aiService = app.dayiplayer.data.ai.AiService.entries.last(), menu = it.menu.copy(radar = true, radio = true, recordings = true, assistant = true))
+            }
+        }
+        waitFor { focused("tab_home") && exists("tab_assistant") && exists("home_hero") }
+        fun bounds(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().single().boundsInRoot
+        val home = bounds("tab_home")
+        repeat(14) { if (!focused("tab_assistant")) press(Key.DirectionRight) }
+        waitFor { focused("tab_assistant") }
+        assertEquals(home, bounds("tab_home"))
+        // The name is wider than its button, and whole.
+        assertTrue(bounds("top_name").width > bounds("tab_assistant").width)
     }
 
     @Test
@@ -344,10 +376,8 @@ class HomePageScreenTest {
     }
 
     /** A TMDB answer as the app keeps it, so the row needs no network. */
-    private fun cache(path: String, json: String) = runBlocking(kotlinx.coroutines.Dispatchers.IO) {
-        for (language in listOf("en-US", "tr-TR")) graph.db.vod().cache(
-            app.dayiplayer.data.db.MetaCacheEntity("tmdb_home", "$path|$language||1", json, System.currentTimeMillis()),
-        )
+    private fun cache(path: String, json: String, at: Long = System.currentTimeMillis()) = runBlocking(kotlinx.coroutines.Dispatchers.IO) {
+        for (language in listOf("en-US", "tr-TR")) graph.db.vod().cache(app.dayiplayer.data.db.MetaCacheEntity("tmdb_home", "$path|$language||1", json, at))
     }
 
     /** The viewer's sections: the banner off, a TMDB list and their own list first, favorites off. */
@@ -379,6 +409,25 @@ class HomePageScreenTest {
 
     @Test
     fun theViewersSectionsOnATv() = arranged(FormFactor.TV, "tv-arranged")
+
+    @Test
+    fun anOldTmdbListShowsWhileTmdbCannotBeReachedAndTheRowIsKept() {
+        arrange()
+        // Both lists are long out of date, and nothing answers.
+        cache("movie/popular", """{"results":[{"id":1,"title":"Northern Lights Road"}]}""", at = 0)
+        val tmdb = app.dayiplayer.data.MetaEndpoints.tmdb
+        app.dayiplayer.data.MetaEndpoints.tmdb = "http://127.0.0.1:1"
+        try {
+            show(FormFactor.TV)
+            waitFor { exists("home_tmdb_popular_films_0") }
+            fun kept() = runBlocking(kotlinx.coroutines.Dispatchers.IO) {
+                graph.library.savedHomeRow(listOf(graph.settings.latest.activePlaylistId!!), "tmdb_popular_films")
+            }
+            waitFor { kept().isNotEmpty() }
+        } finally {
+            app.dayiplayer.data.MetaEndpoints.tmdb = tmdb
+        }
+    }
 
     @Test
     @Config(qualifiers = "w400dp-h860dp-port-xhdpi")

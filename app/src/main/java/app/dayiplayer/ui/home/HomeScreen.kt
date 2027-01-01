@@ -50,7 +50,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
 import app.dayiplayer.data.HomeFeed
 import app.dayiplayer.data.HomeSections
-import app.dayiplayer.data.MetaRepository
 import app.dayiplayer.data.LiveHome
 import app.dayiplayer.data.OnNow
 import app.dayiplayer.data.ProgrammeHit
@@ -77,6 +76,7 @@ import app.dayiplayer.ui.components.formatTime
 import app.dayiplayer.ui.components.progressOf
 import app.dayiplayer.ui.components.rememberNow
 import app.dayiplayer.ui.components.roomForFocus
+import app.dayiplayer.ui.components.showWhole
 import app.dayiplayer.ui.guide.UpcomingChoices
 import app.dayiplayer.ui.library.PosterCard
 import app.dayiplayer.ui.library.ResumeRow
@@ -96,6 +96,9 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.mutableFloatStateOf
+
+/** The room over the top of a TV's page. */
+private val TV_TOP = 12.dp
 
 /** In where the focus goes back to: a Continue watching card, not a show's. */
 private const val FILM = "resume:"
@@ -159,19 +162,12 @@ fun HomeScreen() {
     val sections = settings.menu.home
     val sectionIds = sections.shown()
     val showSports = settings.showSports && HomeSections.SPORTS in sectionIds
-    val services by remember { graph.meta.services }.collectAsStateWithLifecycle(emptySet())
-    // TMDB's lists and the viewer's own: the titles of them these playlists have, one section at a time.
-    val tmdbIds = sectionIds.filter(HomeSections::fromTmdb).takeIf { !kids && settings.menu.library && MetaRepository.Service.TMDB in services }.orEmpty()
+    // TMDB's lists and the viewer's own: the titles of them these playlists have. The key is read from the settings, so
+    // that rows shown before don't go while it is looked for.
+    val tmdbIds = sectionIds.filter(HomeSections::fromTmdb).takeIf { !kids && settings.menu.library && !settings.tmdbKey.isNullOrBlank() }.orEmpty()
     val tmdb by produceState(LastHome.tmdb, lists, tmdbIds, settings.language) {
         val ids = lists ?: return@produceState
-        var found = value.filterKeys { it in tmdbIds }
-        value = found
-        for (id in tmdbIds) {
-            val items = runCatching { graph.library.findInLibrary(ids, graph.meta.homeTitles(id), Int.MAX_VALUE).take(20) }.getOrNull() ?: continue
-            found = found + (id to items)
-            value = found
-            LastHome.tmdb = found
-        }
+        tmdbRows(graph, ids, tmdbIds, value) { value = it; LastHome.tmdb = it }
     }
 
     // While on screen: again every half minute, as programmes end and favourites change.
@@ -315,12 +311,12 @@ fun HomeScreen() {
             LazyColumn(
                 state = list,
                 modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(if (phone) 18.dp else 22.dp),
-                contentPadding = PaddingValues(start = side, end = side, top = if (tv) 12.dp else side, bottom = side + barRoom),
+                contentPadding = PaddingValues(start = side, end = side, top = if (tv) TV_TOP else side, bottom = side + barRoom),
             ) {
                 item(key = "top") {
-                    // Up to the banner or the buttons: the whole top of the page shows.
+                    // Up to the banner: the whole top of the page shows.
                     Column(
-                        Modifier.onFocusChanged { if (it.hasFocus && tv) scope.launch { list.animateScrollToItem(0) } },
+                        if (tv) Modifier.showWhole(above = TV_TOP) else Modifier,
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         if (phone) Box(Modifier.onSizeChanged { headerHeight = it.height }) {

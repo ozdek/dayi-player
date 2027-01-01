@@ -94,7 +94,7 @@ internal fun HomeHeader(
     val dayBlock: @Composable () -> Unit = { HomeDay(weather, town.takeIf { menu == null }, if (dayLeft) Alignment.Start else Alignment.End) }
     Column(Modifier.testTag("home_header"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Image(painterResource(app.dayiplayer.AppIcons.logo()), contentDescription = null, modifier = Modifier.size(42.dp))
+            Image(painterResource(app.dayiplayer.AppIcons.logo()), contentDescription = null, modifier = Modifier.size(52.dp))
             if (day && dayLeft) dayBlock()
             // With the sections in the header there is no room for the name beside the logo.
             if (menu == null) Text(
