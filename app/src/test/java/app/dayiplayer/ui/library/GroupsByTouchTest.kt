@@ -421,7 +421,8 @@ class GroupsByTouchTest {
         show(FormFactor.TV, second = true, locked = true)
         focus("library_groups")
         press(Key.DirectionCenter)
-        rule.waitTurning(5_000) { focused("library_drawer_recent") }
+        // The button above the groups comes with the playlists, which can be read after the groups.
+        rule.waitTurning(5_000) { focused("library_drawer_recent") && exists("library_drawer_lists") }
         press(Key.DirectionUp)
         press(Key.DirectionUp)
         assertTrue(focused("library_drawer_lists"))
