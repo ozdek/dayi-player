@@ -609,21 +609,58 @@ class LibraryRepository(
     /** The TMDB titles (Top 10, recommendations, a person's films, a watchlist) that this playlist has, in their order. */
     suspend fun findInLibrary(playlistId: Long, titles: List<TmdbTitle>, limit: Int = 40): List<Any> = findInLibrary(listOf(playlistId), titles, limit)
 
-    suspend fun findInLibrary(lists: List<Long>, titles: List<TmdbTitle>, limit: Int = 40): List<Any> {
+    /** [enough]: stops once this many are found (each name looked up is a search through every film or series). */
+    suspend fun findInLibrary(lists: List<Long>, titles: List<TmdbTitle>, limit: Int = 40, enough: Int = Int.MAX_VALUE): List<Any> {
         fun yearFits(a: Int?, b: Int?) = a == null || b == null || abs(a - b) <= 1
         val found = LinkedHashMap<String, Any>()
+        // A title comes once for each name it goes by: found under one, the others aren't looked up.
+        val done = HashSet<Pair<Kind, Long>>()
         for (t in titles.take(limit)) {
+            if (found.size >= enough) break
+            if ((t.kind to t.id) in done) continue
             when (t.kind) {
                 Kind.MOVIE -> db.vod().moviesNamedLike(lists, SearchText.glob(t.title))
                     .firstOrNull { TitleCleaner.same(it.name, t.title) && yearFits(TitleCleaner.year(it.name), t.year) }
-                    ?.let { found.getOrPut("m${it.playlistId}:${it.streamId}") { it } }
+                    ?.let { found.getOrPut("m${it.playlistId}:${it.streamId}") { it }; done += t.kind to t.id }
                 Kind.TV -> db.vod().seriesNamedLike(lists, SearchText.glob(t.title))
                     .firstOrNull { TitleCleaner.same(it.name, t.title) && yearFits(it.year?.toIntOrNull() ?: TitleCleaner.year(it.name), t.year) }
-                    ?.let { found.getOrPut("s${it.playlistId}:${it.seriesId}") { it } }
+                    ?.let { found.getOrPut("s${it.playlistId}:${it.seriesId}") { it }; done += t.kind to t.id }
             }
         }
         return found.values.toList()
     }
+
+    /** What a home page row from TMDB showed last, kept so that it is there at once when the app is opened again. */
+    suspend fun saveHomeRow(lists: List<Long>, section: String, items: List<Any>) {
+        val array = org.json.JSONArray()
+        for (item in items) {
+            val (series, playlist, id, name) = when (item) {
+                is MovieEntity -> Saved(false, item.playlistId, item.streamId, item.name)
+                is SeriesEntity -> Saved(true, item.playlistId, item.seriesId, item.name)
+                else -> continue
+            }
+            array.put(org.json.JSONArray().put(series).put(playlist).put(id).put(name))
+        }
+        db.vod().cache(app.dayiplayer.data.db.MetaCacheEntity(HOME_ROW, homeRowKey(lists, section), array.toString(), System.currentTimeMillis()))
+    }
+
+    /** [saveHomeRow]'s titles that these playlists still show (not gone, hidden or for adults). */
+    suspend fun savedHomeRow(lists: List<Long>, section: String): List<Any> {
+        val json = db.vod().cached(HOME_ROW, homeRowKey(lists, section))?.json ?: return emptyList()
+        val array = runCatching { org.json.JSONArray(json) }.getOrNull() ?: return emptyList()
+        return (0 until array.length()).mapNotNull { i ->
+            val row = array.optJSONArray(i) ?: return@mapNotNull null
+            val playlist = row.optLong(1)
+            val id = row.optLong(2)
+            // The name too: a library update may give an id to another title.
+            if (row.optBoolean(0)) db.vod().shownSeries(playlist, id)?.takeIf { it.name == row.optString(3) }
+            else db.vod().shownMovie(playlist, id)?.takeIf { it.name == row.optString(3) }
+        }
+    }
+
+    private data class Saved(val series: Boolean, val playlist: Long, val id: Long, val name: String)
+
+    private fun homeRowKey(lists: List<Long>, section: String) = "$section|${lists.joinToString(",")}"
 
     // --- My list and favorites ([kind] MY_LIST or FAVORITE)
     fun isMarked(playlistId: Long, itemKey: String, kind: Int) = db.vod().isMarked(playlistId, itemKey, kind)
@@ -784,6 +821,7 @@ class LibraryRepository(
         private const val NEXT_UP_LOOKUPS = 10
         private const val RESUME_CARDS = 30 // the query reads 40: finished series without a next episode leave room
         const val NEXT_UP = "next_up"
+        private const val HOME_ROW = "tmdb_home_row"
         private const val NEXT_UP_KEPT = 5
         private const val FOLLOWED_TITLES = 40 // Simkl's series being watched that are looked for in the playlists
         fun movieKey(streamId: Long) = "movie:$streamId"
