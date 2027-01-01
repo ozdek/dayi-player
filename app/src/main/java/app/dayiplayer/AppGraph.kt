@@ -72,6 +72,7 @@ class AppGraph(context: Context) {
     /** Movies & Series (Xtream). */
     val library: app.dayiplayer.data.LibraryRepository by lazy { app.dayiplayer.data.LibraryRepository(db, http, stalker, trackers.states.map { it[app.dayiplayer.data.Tracker.SIMKL] }) }
     val profiles: app.dayiplayer.data.Profiles by lazy { app.dayiplayer.data.Profiles(db, settings) }
+    val menuMemory = app.dayiplayer.ui.phone.MenuMemory(this)
     val meta: app.dayiplayer.data.MetaRepository by lazy {
         val version = runCatching { appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName }.getOrNull() ?: "1"
         app.dayiplayer.data.MetaRepository(db, http, settings, "$APP_PLAIN_NAME v$version")

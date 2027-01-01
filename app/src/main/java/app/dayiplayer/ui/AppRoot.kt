@@ -234,6 +234,13 @@ fun AppRoot() {
         val s = graph.settings.settings.first()
         s.activePlaylistId?.let { graph.channels.warmSportsAndRadar(it, s.showSports, s.showRadar) }
     }
+    // The menus' entries asked ahead: after live TV their first bar then has them all at once.
+    LaunchedEffect(Unit) {
+        graph.settings.settings.map { it.activePlaylistId }.distinctUntilChanged().collectLatest { pid ->
+            kotlinx.coroutines.delay(3_000) // the app's start comes first
+            runCatching { graph.menuMemory.warm(pid) }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+        }
+    }
     LaunchedEffect(Unit) {
         graph.longBack.collect { if (nav.current != Screen.Player && nav.current !is Screen.Welcome && nav.current != Screen.NoPlaylist && nav.current !is Screen.AddPlaylist) nav.replaceAll(Screen.Player) }
     }
