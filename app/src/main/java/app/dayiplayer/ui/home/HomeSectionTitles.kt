@@ -21,5 +21,10 @@ internal fun sectionTitle(sections: HomeSections, id: String): String = when (id
     HomeSections.TOP_FILMS -> t("Top rated films")
     HomeSections.TOP_SERIES -> t("Top rated series")
     HomeSections.ON_AIR -> t("Series on air now")
+    HomeSections.SIMKL_FILMS -> t("Simkl watchlist: films")
+    HomeSections.SIMKL_SERIES -> t("Simkl watchlist: series")
+    HomeSections.SIMKL_TRENDING_FILMS -> t("Trending films on Simkl")
+    HomeSections.SIMKL_TRENDING_SERIES -> t("Trending series on Simkl")
+    HomeSections.SIMKL_TRENDING_ANIME -> t("Trending anime on Simkl")
     else -> sections.list(id)?.name.orEmpty()
 }

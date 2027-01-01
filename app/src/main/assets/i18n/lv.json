@@ -2055,5 +2055,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Atskaņošanas sarakstus tagad izvēlas sadaļā “Grupas”, tāpat kā tiešraides TV.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Tālruņos un planšetdatoros filmas un seriāli tiek atskaņoti tā, kā turat ierīci. Poga blakus “Aizvērt” pagriež ekrānu.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Šī loga pogas televizoros atkal ir pilnībā redzamas, un “Atpakaļ” sadaļās Filmas un Seriāli atstāj lapu savā vietā.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizoros un planšetdatoros pogas “Visi” sadaļu Filmas un Seriāli augšā vairs nav. Lai izietu no “Mans saraksts”, nospiediet to vēlreiz vai nospiediet “Atpakaļ”."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizoros un planšetdatoros pogas “Visi” sadaļu Filmas un Seriāli augšā vairs nav. Lai izietu no “Mans saraksts”, nospiediet to vēlreiz vai nospiediet “Atpakaļ”.",
+"Simkl watchlist: films": "Simkl skatīšanās saraksts: filmas",
+"Simkl watchlist: series": "Simkl skatīšanās saraksts: seriāli",
+"Trending films on Simkl": "Populāras filmas vietnē Simkl",
+"Trending series on Simkl": "Populāri seriāli vietnē Simkl",
+"Trending anime on Simkl": "Populāra anime vietnē Simkl",
+"From Simkl": "No Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl skatīšanās saraksta rindām vajadzīgs jūsu Simkl konts (Iestatījumi → Savienotie pakalpojumi un MI). Populārais Simkl darbojas arī bez konta."
 }

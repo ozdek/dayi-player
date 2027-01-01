@@ -2144,5 +2144,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Oynatma listeleri artık Canlı TV'deki gibi Gruplar'dan seçiliyor.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Telefon ve tabletlerde filmler ve diziler cihazı nasıl tutuyorsan öyle oynar. Kapat'ın yanındaki düğme ekranı döndürür.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Bu pencerenin düğmeleri televizyonda yine tam görünüyor; Filmler ve Diziler'de Geri, sayfayı olduğu yerde bırakıyor.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizyon ve tablette Filmler ve Diziler'in üstündeki \"Tümü\" düğmesi kaldırıldı. Listem'den çıkmak için ona tekrar bas ya da Geri'ye bas."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizyon ve tablette Filmler ve Diziler'in üstündeki \"Tümü\" düğmesi kaldırıldı. Listem'den çıkmak için ona tekrar bas ya da Geri'ye bas.",
+"Simkl watchlist: films": "Simkl izleme listesi: filmler",
+"Simkl watchlist: series": "Simkl izleme listesi: diziler",
+"Trending films on Simkl": "Simkl'da trend filmler",
+"Trending series on Simkl": "Simkl'da trend diziler",
+"Trending anime on Simkl": "Simkl'da trend animeler",
+"From Simkl": "Simkl'dan",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl izleme listesi satırları için Simkl hesabın gerekir (Ayarlar → Bağlı hizmetler ve yapay zekâ). Simkl'da trend satırları hesapsız çalışır."
 }

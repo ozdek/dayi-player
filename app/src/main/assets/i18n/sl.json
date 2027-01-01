@@ -2056,5 +2056,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Sezname predvajanja zdaj izberete pod Skupine, enako kot pri TV v živo.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Na telefonih in tablicah se filmi in serije predvajajo tako, kot držite napravo. Gumb poleg Zapri obrne zaslon.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Gumbi tega okna so na televizorjih spet v celoti vidni, Nazaj pri Filmih in Serijah pa pusti stran na mestu.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Gumb Vse na vrhu Filmov in Serij je na televizorjih in tablicah odstranjen. Seznam Moj seznam zapustite tako, da ga znova pritisnete ali pritisnete Nazaj."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Gumb Vse na vrhu Filmov in Serij je na televizorjih in tablicah odstranjen. Seznam Moj seznam zapustite tako, da ga znova pritisnete ali pritisnete Nazaj.",
+"Simkl watchlist: films": "Seznam za ogled Simkl: filmi",
+"Simkl watchlist: series": "Seznam za ogled Simkl: serije",
+"Trending films on Simkl": "Priljubljeni filmi na Simklu",
+"Trending series on Simkl": "Priljubljene serije na Simklu",
+"Trending anime on Simkl": "Priljubljeni anime na Simklu",
+"From Simkl": "Iz Simkla",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Vrstice s seznama za ogled potrebujejo vaš račun Simkl (Nastavitve → Povezane storitve in UI). Trendi na Simklu delujejo tudi brez računa."
 }

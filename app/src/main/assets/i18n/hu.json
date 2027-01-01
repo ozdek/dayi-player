@@ -2057,5 +2057,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "A lejátszási listákat mostantól a Csoportok alatt lehet kiválasztani, ugyanúgy, mint az élő tévénél.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Telefonon és táblagépen a filmek és sorozatok úgy játszódnak le, ahogy a készüléket tartja. A Bezárás melletti gomb elforgatja a képernyőt.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Az ablak gombjai ismét teljesen kiférnek a tévéken, a Vissza pedig a Filmek és Sorozatok oldalt a helyén hagyja.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "A Filmek és Sorozatok tetején lévő Összes gomb eltűnt a tévékről és táblagépekről. A Saját listából úgy léphet ki, hogy újra megnyomja, vagy a Vissza gombot nyomja meg."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "A Filmek és Sorozatok tetején lévő Összes gomb eltűnt a tévékről és táblagépekről. A Saját listából úgy léphet ki, hogy újra megnyomja, vagy a Vissza gombot nyomja meg.",
+"Simkl watchlist: films": "Simkl figyelőlista: filmek",
+"Simkl watchlist: series": "Simkl figyelőlista: sorozatok",
+"Trending films on Simkl": "Felkapott filmek a Simklön",
+"Trending series on Simkl": "Felkapott sorozatok a Simklön",
+"Trending anime on Simkl": "Felkapott animék a Simklön",
+"From Simkl": "A Simklről",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "A Simkl figyelőlista soraihoz a Simkl-fiókod kell (Beállítások → Csatlakoztatott szolgáltatások és MI). A Simkl felkapott listái fiók nélkül is működnek."
 }

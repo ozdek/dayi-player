@@ -2051,5 +2051,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Listele de redare se aleg acum din Grupuri, la fel ca la TV în direct.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Pe telefoane și tablete, filmele și serialele se redau așa cum țineți dispozitivul. Un buton de lângă Închideți rotește ecranul.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Butoanele acestei ferestre încap din nou întregi pe televizoare, iar Înapoi în Filme și Seriale lasă pagina la locul ei.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Butonul „Toate” din partea de sus a secțiunilor Filme și Seriale a dispărut pe televizoare și tablete. Ca să ieșiți din Lista mea, apăsați-o din nou sau apăsați Înapoi."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Butonul „Toate” din partea de sus a secțiunilor Filme și Seriale a dispărut pe televizoare și tablete. Ca să ieșiți din Lista mea, apăsați-o din nou sau apăsați Înapoi.",
+"Simkl watchlist: films": "Lista de urmărit Simkl: filme",
+"Simkl watchlist: series": "Lista de urmărit Simkl: seriale",
+"Trending films on Simkl": "Filme în tendințe pe Simkl",
+"Trending series on Simkl": "Seriale în tendințe pe Simkl",
+"Trending anime on Simkl": "Anime în tendințe pe Simkl",
+"From Simkl": "De pe Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Rândurile din lista Simkl au nevoie de contul tău Simkl (Setări → Servicii conectate și AI). Tendințele Simkl merg și fără cont."
 }

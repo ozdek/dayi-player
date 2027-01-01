@@ -16,9 +16,13 @@ import app.dayiplayer.core.meta.TmdbTitle
 import app.dayiplayer.data.db.MetaCacheEntity
 import app.dayiplayer.data.db.DayiPlayerDatabase
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -252,6 +256,32 @@ class MetaRepository(
         }
     }
 
+    /**
+     * [titles] from elsewhere (Simkl), the first ones also by TMDB's names for them (the app's language and the original),
+     * so that a playlist in another language is matched too; as they are without a TMDB key.
+     */
+    suspend fun withTmdbNames(titles: List<TmdbTitle>): List<TmdbTitle> = withContext(Dispatchers.IO) {
+        val k = key(Service.TMDB) ?: return@withContext titles
+        val lang = language()
+        val turn = Semaphore(4)
+        val named = titles.take(NAMED_TITLES).map { t ->
+            async {
+                if (t.id <= 0) return@async listOf(t)
+                val path = (if (t.kind == Kind.MOVIE) "movie/" else "tv/") + t.id
+                val body = turn.withPermit {
+                    cached("tmdb_name", "$path|$lang", DAYS_14, oldWillDo = true) { get("${MetaEndpoints.tmdb}/$path?api_key=${enc(k)}&language=${enc(lang)}") }
+                }
+                val o = body?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return@async listOf(t)
+                val tv = t.kind == Kind.TV
+                // TMDB's year is the show's first: a list may give a later season's.
+                val year = o.optString(if (tv) "first_air_date" else "release_date").take(4).toIntOrNull() ?: t.year
+                val names = listOf(o.optString(if (tv) "name" else "title"), o.optString(if (tv) "original_name" else "original_title"))
+                listOf(t) + names.filter { it.isNotBlank() && it != t.title }.distinct().map { t.copy(title = it, year = year) }
+            }
+        }.awaitAll().flatten()
+        named + titles.drop(NAMED_TITLES)
+    }
+
     /** The name of the TMDB list [id]; null: no key, no such list (or a private one), or no network. */
     suspend fun listName(id: Long): String? = withContext(Dispatchers.IO) {
         val k = key(Service.TMDB) ?: return@withContext null
@@ -396,6 +426,8 @@ class MetaRepository(
         const val HOURS_6 = 6 * 3_600_000L
         /** TMDB gives 20 a page. A playlist has only some of them, so a home row looks at more than it shows. */
         const val HOME_PAGES = 2
+        /** Titles from elsewhere whose TMDB names are asked: one request each, kept two weeks. */
+        const val NAMED_TITLES = 60
         /** Timings come in from viewers all the time: an episode nobody had timed may have them in a few days. */
         const val DAYS_3 = 3 * 86_400_000L
         const val DAYS_7 = 7 * 86_400_000L

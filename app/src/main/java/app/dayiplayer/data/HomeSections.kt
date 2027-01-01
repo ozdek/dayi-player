@@ -8,8 +8,8 @@ data class HomeList(val id: Long, val name: String)
 
 /**
  * Which sections the home page shows and in what order (Settings → Menus → Home page sections).
- * The app's own sections are on unless turned [off]; TMDB's lists are off until turned [on]; the viewer's
- * [lists] are on unless turned off. [order]: empty = the default order. The banner stays at the top.
+ * The app's own sections are on unless turned [off]; TMDB's and Simkl's lists are off until turned [on]; the
+ * viewer's [lists] are on unless turned off. [order]: empty = the default order. The banner stays at the top.
  */
 data class HomeSections(
     val order: List<String> = emptyList(),
@@ -18,14 +18,14 @@ data class HomeSections(
     val lists: List<HomeList> = emptyList(),
 ) {
     /** Every section under the banner, in the viewer's order; one added later sits where it does by default. */
-    fun ids(): List<String> = mergeCardOrder(order, APP + TMDB + lists.map { listId(it.id) })
+    fun ids(): List<String> = mergeCardOrder(order, APP + TMDB + SIMKL + lists.map { listId(it.id) })
 
-    fun isOn(id: String): Boolean = if (id in TMDB) id in on else id !in off
+    fun isOn(id: String): Boolean = if (optIn(id)) id in on else id !in off
 
     fun shown(): List<String> = ids().filter(::isOn)
 
     fun toggle(id: String): HomeSections = when {
-        id in TMDB -> copy(on = if (id in on) on - id else on + id)
+        optIn(id) -> copy(on = if (id in on) on - id else on + id)
         else -> copy(off = if (id in off) off - id else off + id)
     }
 
@@ -63,9 +63,19 @@ data class HomeSections(
         const val TOP_FILMS = "tmdb_top_films"
         const val TOP_SERIES = "tmdb_top_series"
         const val ON_AIR = "tmdb_on_air"
+        const val SIMKL_FILMS = "simkl_watchlist_films"
+        const val SIMKL_SERIES = "simkl_watchlist_series"
+        const val SIMKL_TRENDING_FILMS = "simkl_trending_films"
+        const val SIMKL_TRENDING_SERIES = "simkl_trending_series"
+        const val SIMKL_TRENDING_ANIME = "simkl_trending_anime"
 
         val APP = listOf(CONTINUE, FAVORITES, NEW_FILMS, NEW_SERIES, RECENT, SPORTS, SOON, TONIGHT)
         val TMDB = listOf(TRENDING, NOW_PLAYING, POPULAR_FILMS, POPULAR_SERIES, TOP_FILMS, TOP_SERIES, ON_AIR)
+        /** The connected account's "Plan to watch". */
+        val SIMKL_WATCHLIST = listOf(SIMKL_FILMS, SIMKL_SERIES)
+        val SIMKL = SIMKL_WATCHLIST + listOf(SIMKL_TRENDING_FILMS, SIMKL_TRENDING_SERIES, SIMKL_TRENDING_ANIME)
+
+        private fun optIn(id: String) = id in TMDB || id in SIMKL
 
         fun listId(id: Long) = "list:$id"
 

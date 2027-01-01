@@ -2062,5 +2062,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Agora as playlists são escolhidas em Grupos, como na TV ao vivo.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Em celulares e tablets, filmes e séries são reproduzidos do jeito que você segura o aparelho. Um botão ao lado de Fechar gira a tela.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Os botões desta janela voltam a caber inteiros nas TVs, e Voltar em Filmes e Séries mantém a página no lugar.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "O botão “Todos” no topo de Filmes e Séries não existe mais nas TVs e tablets. Para sair de Minha lista, pressione-a de novo ou pressione Voltar."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "O botão “Todos” no topo de Filmes e Séries não existe mais nas TVs e tablets. Para sair de Minha lista, pressione-a de novo ou pressione Voltar.",
+"Simkl watchlist: films": "Lista do Simkl: filmes",
+"Simkl watchlist: series": "Lista do Simkl: séries",
+"Trending films on Simkl": "Filmes em alta no Simkl",
+"Trending series on Simkl": "Séries em alta no Simkl",
+"Trending anime on Simkl": "Animes em alta no Simkl",
+"From Simkl": "Do Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "As fileiras da lista do Simkl precisam da sua conta Simkl (Configurações → Serviços conectados e IA). Os em alta do Simkl funcionam sem conta."
 }
