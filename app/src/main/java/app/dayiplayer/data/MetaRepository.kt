@@ -228,7 +228,8 @@ class MetaRepository(
         suspend fun titles(language: String): List<TmdbTitle> {
             val all = ArrayList<TmdbTitle>()
             for (page in 1..HOME_PAGES) {
-                val body = cached("tmdb_home", "$path|$language|$region|$page", HOURS_6) {
+                // An old list is better than an empty row while TMDB can't be reached.
+                val body = cached("tmdb_home", "$path|$language|$region|$page", HOURS_6, oldWillDo = true) {
                     get("${MetaEndpoints.tmdb}/$path?api_key=${enc(k)}&language=${enc(language)}&page=$page$region")
                 } ?: break
                 val found = runCatching {
@@ -362,11 +363,15 @@ class MetaRepository(
         http.newCall(Request.Builder().url(url).header("User-Agent", userAgent).build()).execute().use { if (it.isSuccessful) it.body?.string() else null }
     }.getOrNull()
 
-    /** A stored answer younger than [maxAgeMs], or a fresh one (stored; a failed request isn't). */
-    private suspend fun cached(kind: String, query: String, maxAgeMs: Long, fetch: suspend () -> String?): String? {
+    /**
+     * A stored answer younger than [maxAgeMs], or a fresh one (stored; a failed request isn't). [oldWillDo]: when the
+     * request fails, the stored one however old.
+     */
+    private suspend fun cached(kind: String, query: String, maxAgeMs: Long, oldWillDo: Boolean = false, fetch: suspend () -> String?): String? {
         val now = System.currentTimeMillis()
-        db.vod().cached(kind, query)?.takeIf { now - it.fetchedAt < maxAgeMs }?.let { return it.json }
-        val body = fetch() ?: return null
+        val stored = db.vod().cached(kind, query)
+        if (stored != null && now - stored.fetchedAt < maxAgeMs) return stored.json
+        val body = fetch() ?: return stored?.json?.takeIf { oldWillDo }
         db.vod().cache(MetaCacheEntity(kind, query, body, now))
         return body
     }

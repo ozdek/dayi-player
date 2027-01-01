@@ -1,5 +1,7 @@
 package app.dayiplayer.ui.phone
 
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.focus.onFocusChanged
@@ -375,35 +377,50 @@ private fun BarItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label
 
 /**
  * One entry of the header's bar: its icon in the middle, or, when [named], the icon and its name under it. A name wider
- * than [width] widens its own entry and moves the others aside.
+ * than [width] reaches over its neighbours' room: widening the entry would push the whole bar, and the Home icon into the
+ * logo.
  *
  * No fill and no frame: the [named] entry alone takes the accent's colour (the one the remote is on, else the page
  * on view).
  */
 @Composable
 private fun TopItem(width: androidx.compose.ui.unit.Dp, icon: ImageVector, label: String, named: Boolean, tag: String, modifier: Modifier, lit: Boolean = false, onClick: () -> Unit) {
-    FocusSurface(
-        onClick = onClick, modifier = modifier.widthIn(min = width).testTag(tag), shape = Tokens.SmallShape, scale = 1f, ring = false,
-        container = Color.Transparent, focusedContainer = Color.Transparent,
-    ) {
-        Column(Modifier.widthIn(min = width).padding(horizontal = 8.dp, vertical = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            val art = @Composable {
-                Icon(icon, contentDescription = label.takeUnless { named }, tint = if (named || lit) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
-            }
-            Box(contentAlignment = Alignment.Center) {
-                // Always the room of an icon and a name, so the bar is as tall on every page.
-                Column(Modifier.clearAndSetSemantics { }) {
-                    Spacer(Modifier.size(24.dp))
-                    Text(" ", maxLines = 1, style = barStyle(false))
+    // The name is drawn over the button, not inside it: the button cuts off what is wider than itself, and a name that
+    // made its button wider pushed the other icons aside.
+    Box(contentAlignment = Alignment.BottomCenter) {
+        FocusSurface(
+            onClick = onClick, modifier = modifier.widthIn(min = width).testTag(tag), shape = Tokens.SmallShape, scale = 1f, ring = false,
+            container = Color.Transparent, focusedContainer = Color.Transparent,
+        ) {
+            Column(Modifier.widthIn(min = width).padding(horizontal = 8.dp, vertical = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                val art = @Composable {
+                    Icon(icon, contentDescription = label, tint = if (named || lit) Tokens.Cyan else Tokens.TextSecondary, modifier = Modifier.size(24.dp))
                 }
-                // An icon with no name is in the middle of the bar; the named one moves up to make room under it.
-                if (!named) art() else Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    art()
-                    Text(label, maxLines = 1, softWrap = false, style = barStyle(named), modifier = Modifier.testTag("top_name"))
+                Box(contentAlignment = Alignment.Center) {
+                    // Always the room of an icon and a name, so the bar is as tall on every page.
+                    Column(Modifier.clearAndSetSemantics { }) {
+                        Spacer(Modifier.size(24.dp))
+                        Text(" ", maxLines = 1, style = barStyle(false))
+                    }
+                    // An icon with no name is in the middle of the bar; the named one moves up to make room under it.
+                    if (!named) art() else Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        art()
+                        Text(" ", maxLines = 1, style = barStyle(false), modifier = Modifier.clearAndSetSemantics { })
+                    }
                 }
             }
         }
+        if (named) Text(
+            label, maxLines = 1, softWrap = false, style = barStyle(true),
+            modifier = Modifier.padding(bottom = 2.dp).overBothSides().testTag("top_name").clearAndSetSemantics { },
+        )
     }
+}
+
+/** Drawn as wide as it likes around the middle, taking no width in the layout. */
+private fun Modifier.overBothSides() = layout { measurable, _ ->
+    val placeable = measurable.measure(Constraints())
+    layout(0, placeable.height) { placeable.place(-placeable.width / 2, 0) }
 }
 
 @Composable

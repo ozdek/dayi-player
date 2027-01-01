@@ -5,6 +5,14 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- The Dayı Player logo at the top left of the home page is bigger, on TVs, phones and tablets.
+
+### Fixed
+- On TVs, going back up the home page one press at a time now reaches the big banner with Up.
+- The TMDB rows on the home page appear sooner: the last ones show at once and refresh behind, and a failed connection is tried again instead of leaving the page empty.
+- In a full top bar, the name "Ask Dayı Player" no longer pushes the other icons aside.
+
 ## 0.9.87.3 — 2026-12-31
 
 Everything since 0.9.87.2.
