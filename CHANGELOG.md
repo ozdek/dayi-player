@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- Settings: every card on the first screen is the same size, and About and help comes last.
+
 ### Fixed
 - A TV guide update that never finished on slow boxes, which also held up channel changes.
 - The app closing with very big guides or very long playlists.

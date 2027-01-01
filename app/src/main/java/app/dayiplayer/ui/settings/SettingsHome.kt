@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -210,7 +211,7 @@ private fun WideSettings(settings: AppSettings, video: (@Composable (Modifier) -
 
 /**
  * The first screen on a wide screen, master and detail: the categories down the left, the pages of the one under the
- * remote on the right, the everyday ones as cards and the rest one line each.
+ * remote on the right, all as cards of one size.
  */
 @Composable
 private fun WideHome(settings: AppSettings, video: (@Composable (Modifier) -> Unit)?) {
@@ -265,24 +266,19 @@ private fun WideHome(settings: AppSettings, video: (@Composable (Modifier) -> Un
                 // Each category starts at its own top.
                 key(category) {
                     val shown = sections.filter { it.category == category }
-                    val (main, rest) = shown.partition { it.primary }
                     // Left from the right pane goes back to its own category, not to the one level with the row.
                     val left = rail.getValue(category)
                     fun place(s: Section) = Modifier
-                        .then(if (s == (main + rest).first()) Modifier.focusRequester(top) else Modifier)
+                        .then(if (s == shown.first()) Modifier.focusRequester(top) else Modifier)
                         .then(if (s == back) Modifier.focusRequester(first) else Modifier)
                     Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        main.chunked(2).forEach { pair ->
-                            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        shown.chunked(2).forEach { pair ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 pair.forEachIndexed { i, s ->
-                                    SectionCard(s, place(s).then(if (i == 0) Modifier.focusProperties { this.left = left } else Modifier).weight(1f).fillMaxHeight())
+                                    SectionCard(s, place(s).then(if (i == 0) Modifier.focusProperties { this.left = left } else Modifier).weight(1f))
                                 }
                                 if (pair.size == 1) Box(Modifier.weight(1f))
                             }
-                        }
-                        if (rest.isNotEmpty()) {
-                            Divider(Modifier.padding(vertical = 4.dp))
-                            rest.forEach { s -> SectionLine(s, place(s).focusProperties { this.left = left }) }
                         }
                     }
                 }
@@ -295,23 +291,23 @@ private fun WideHome(settings: AppSettings, video: (@Composable (Modifier) -> Un
 @Composable
 private fun CategoryRow(category: Category, pages: Int, open: Boolean, modifier: Modifier, onClick: () -> Unit) {
     FocusSurface(
-        onClick = onClick, modifier = modifier.fillMaxWidth().heightIn(min = 60.dp).testTag("category_${category.name.lowercase()}"),
+        onClick = onClick, modifier = modifier.fillMaxWidth().height(linesHeight(2 * 18.sp.value + 15f)).testTag("category_${category.name.lowercase()}"),
         container = if (open) Tokens.Selected else Tokens.Cell, shape = Tokens.Shape, scale = 1.02f,
     ) {
         Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Badge(category.icon, 34.dp, lit = open)
             Column(Modifier.weight(1f)) {
                 Text(category.label, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = if (open) Tokens.Cyan else Tokens.Text, fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold))
-                Text(tf("%d pages", pages), maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = 11.sp))
+                Text(tf("%d pages", pages), maxLines = 1, style = TextStyle(color = Tokens.TextSecondary, fontSize = 11.sp, lineHeight = 15.sp))
             }
         }
     }
 }
 
-/** An everyday page: its name and what is on it. */
+/** A page: its name and what is on it. */
 @Composable
 private fun SectionCard(s: Section, modifier: Modifier) {
-    FocusSurface(onClick = { SettingsPlace.open(s) }, modifier = modifier.heightIn(min = 68.dp).testTag(s.tag), shape = Tokens.Shape, scale = 1.02f) {
+    FocusSurface(onClick = { SettingsPlace.open(s) }, modifier = modifier.height(linesHeight(2 * 18.sp.value + 2 * 14.sp.value)).testTag(s.tag), shape = Tokens.Shape, scale = 1.02f) {
         Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 11.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
             SectionBadge(s, 36.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -322,16 +318,9 @@ private fun SectionCard(s: Section, modifier: Modifier) {
     }
 }
 
-/** A page that is opened less often: one line. */
+/** One height for every card of a kind, whatever the length of its words: [sp] of text lines, which grow with the font size, and the padding. */
 @Composable
-private fun SectionLine(s: Section, modifier: Modifier) {
-    FocusSurface(onClick = { SettingsPlace.open(s) }, modifier = modifier.fillMaxWidth().heightIn(min = 44.dp).testTag(s.tag), shape = Tokens.Shape, scale = 1.01f) {
-        Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 11.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-            Icon(s.icon, contentDescription = null, tint = Tokens.Cyan, modifier = Modifier.size(20.dp))
-            Text(s.label, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 14.sp, fontWeight = FontWeight.Medium))
-        }
-    }
-}
+private fun linesHeight(sp: Float): Dp = with(LocalDensity.current) { sp.sp.toDp() } + 20.dp
 
 @Composable
 private fun Divider(modifier: Modifier = Modifier) = Box(modifier.fillMaxWidth().height(1.dp).background(Tokens.Outline.copy(alpha = 0.4f)))
@@ -517,14 +506,14 @@ private fun PhoneHome(settings: AppSettings, modifier: Modifier) {
                 sections.filter { it.category == category }.forEachIndexed { i, s ->
                     if (i > 0) Divider(Modifier.padding(horizontal = 12.dp))
                     FocusSurface(
-                        onClick = { SettingsPlace.open(s) }, modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).testTag(s.tag),
+                        onClick = { SettingsPlace.open(s) }, modifier = Modifier.fillMaxWidth().height(linesHeight(2 * 19.sp.value + 16f)).testTag(s.tag),
                         container = Color.Transparent, shape = Tokens.RowShape, scale = 1f,
                     ) {
                         Row(Modifier.fillMaxWidth().align(Alignment.CenterStart).padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             SectionBadge(s, 36.dp)
                             Column(Modifier.weight(1f)) {
                                 Text(s.label, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold))
-                                Text(s.hint, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.sp))
+                                Text(s.hint, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.TextSecondary, fontSize = 12.sp, lineHeight = 16.sp))
                             }
                         }
                     }
