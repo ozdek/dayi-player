@@ -8,6 +8,7 @@ import androidx.media3.common.Format
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.FormatHolder
 import androidx.media3.exoplayer.Renderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
@@ -43,6 +44,17 @@ private class FreshDecoderRenderer(
 ) : MediaCodecVideoRenderer(builder) {
     private val ownRefresh = OwnRefresh()
 
+    /** Until the channel's first format: another size after that is another quality of the same stream. */
+    private var channelStarts = false
+
+    override fun onEnabled(joining: Boolean, mayRenderStartOfStream: Boolean) {
+        channelStarts = true
+        super.onEnabled(joining, mayRenderStartOfStream)
+    }
+
+    override fun onInputFormatChanged(formatHolder: FormatHolder): DecoderReuseEvaluation? =
+        super.onInputFormatChanged(formatHolder).also { channelStarts = false }
+
     // A stuck decoder can hang in flush() for good (report #113). Media3 flushes when the player lets go of the picture
     // or jumps, so the decoder is closed first and there is nothing left to flush.
     override fun onDisabled() {
@@ -77,7 +89,7 @@ private class FreshDecoderRenderer(
     }
 
     override fun shouldForceRenderOutputBuffer(earlyUs: Long, elapsedSinceLastRenderUs: Long): Boolean =
-        super.shouldForceRenderOutputBuffer(earlyUs, elapsedSinceLastRenderUs) || (earlyUs < LATE_US && elapsedSinceLastRenderUs > SHOW_EVERY_US)
+        super.shouldForceRenderOutputBuffer(earlyUs, elapsedSinceLastRenderUs) || showThoughLate(earlyUs, elapsedSinceLastRenderUs)
 
     override fun codecNeedsSetOutputSurfaceWorkaround(name: String): Boolean =
         name in REFUSED_SURFACE || super.codecNeedsSetOutputSurfaceWorkaround(name)
@@ -95,7 +107,8 @@ private class FreshDecoderRenderer(
     }
 
     override fun canReuseCodec(codecInfo: MediaCodecInfo, oldFormat: Format, newFormat: Format, isAdaptiveFormatChange: Boolean): DecoderReuseEvaluation {
-        if (!isAdaptiveFormatChange && needsNewDecoderPerChannel(codecInfo.name)) {
+        val newSize = channelStarts && (oldFormat.width != newFormat.width || oldFormat.height != newFormat.height)
+        if ((!isAdaptiveFormatChange && needsNewDecoderPerChannel(codecInfo.name)) || (newSize && needsNewDecoderForSize(codecInfo.name))) {
             return DecoderReuseEvaluation(
                 codecInfo.name, oldFormat, newFormat,
                 DecoderReuseEvaluation.REUSE_RESULT_NO, DecoderReuseEvaluation.DISCARD_REASON_APP_OVERRIDE,
@@ -105,10 +118,6 @@ private class FreshDecoderRenderer(
     }
 
     private companion object {
-        /** From here on Media3 leaves a picture out. */
-        const val LATE_US = -30_000L
-        const val SHOW_EVERY_US = 40_000L
-
         /** Decoders that refused another surface, for as long as the app runs: a new player doesn't have to find out again. */
         val REFUSED_SURFACE: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     }

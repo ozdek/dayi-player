@@ -43,7 +43,7 @@ internal class SubtitleClockPayloadReaderFactory(
     private val wholePictures: Boolean = false,
 ) : TsPayloadReader.Factory {
 
-    private val delegate = DefaultTsPayloadReaderFactory(flags, subtitleFormats)
+    private val delegate = DolbyGuardReaders(DefaultTsPayloadReaderFactory(flags, subtitleFormats))
 
     /** One clock for every track of this extractor. */
     private val clock = SubtitleStreamClock()

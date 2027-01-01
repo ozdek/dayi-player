@@ -101,6 +101,7 @@ class AppGraph(context: Context) {
         app.dayiplayer.data.stalker.StalkerLinks.resolve = { link ->
             app.dayiplayer.data.stalker.StalkerLinks.link(link)?.let { l ->
                 val p = kotlinx.coroutines.runBlocking { db.playlists().get(l.playlistId) }
+                if (p?.url != null && p.xtreamUser != null && app.dayiplayer.data.stalker.StalkerLinks.refused.remove(l.playlistId)) stalker.renew(p.url, p.xtreamUser, p.xtreamPass)
                 if (p?.url == null || p.xtreamUser == null) null
                 else when (l.kind) {
                     // GitHub #108 (films and episodes) and #111 (the archive).

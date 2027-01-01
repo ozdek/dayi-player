@@ -8,6 +8,17 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 ### Changed
 - Settings: every card on the first screen is the same size, and About and help comes last.
 
+### Fixed
+- A TV guide update that never finished on slow boxes, which also held up channel changes.
+- The app closing with very big guides or very long playlists.
+- Slow motion that never ended on a box a little too slow for a channel.
+- Rewind mixing in the channel you just left after quick channel changes.
+- Stalker portals that stop after a day or show no channels.
+- Channels ending on damaged Dolby Digital sound: the damaged parts are now left out.
+- Live channels and recordings that stop with some providers.
+- The TV staying in HDR or Dolby Vision in the menus after a film.
+- A player that is only slow to start being taken for a stuck one, and broken pictures after some channel changes.
+
 ## 0.9.87.4 — 2027-01-01
 
 Everything since 0.9.87.3.
