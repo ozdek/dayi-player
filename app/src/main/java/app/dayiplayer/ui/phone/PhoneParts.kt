@@ -136,12 +136,13 @@ internal fun withTvPlace(settings: app.dayiplayer.data.AppSettings, tab: PhoneTa
 internal fun menuTabs(settings: app.dayiplayer.data.AppSettings, top: Boolean, current: PhoneTab?, entries: Set<PhoneTab> = emptySet()): List<PhoneTab> {
     val graph = app.dayiplayer.ui.LocalGraph.current
     val pid = settings.activePlaylistId
-    val hasGuide by remember(pid) { pid?.let { graph.db.channels().hasGuide(it) } ?: kotlinx.coroutines.flow.flowOf(false) }.collectAsState(initial = false)
+    val memory = graph.menuMemory
+    val hasGuide by remember(pid) { memory.hasGuide(pid) }.collectAsState(initial = memory.hasGuide[pid] ?: false)
     // Movies & Series: Xtream accounts that have them.
-    val library by remember(pid) { graph.library.showsEntry(pid) }.collectAsState(initial = false)
+    val library by remember(pid) { memory.library(pid) }.collectAsState(initial = memory.library[pid] ?: false)
     // Series beside Movies (report #159, sofiane): the same Movies & Series screen, on its Series tab.
-    val kinds by remember(pid) { graph.library.shownKinds(pid, graph.playlists.libraryProblems.map { it.keys }) }.collectAsState(initial = app.dayiplayer.data.LibraryKinds())
-    val kids by graph.profiles.kidsOn.collectAsState(initial = false)
+    val kinds by remember(pid) { memory.kinds(pid) }.collectAsState(initial = memory.kinds[pid] ?: app.dayiplayer.data.LibraryKinds())
+    val kids by remember { memory.kidsOn() }.collectAsState(initial = memory.kids)
     val menu = MenuShown(settings, hasGuide, library, kids)
     val together = settings.libraryTogether
     val buttons = if (top) HEADER_BUTTONS - entries else emptySet()
