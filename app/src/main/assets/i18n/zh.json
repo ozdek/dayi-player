@@ -2074,5 +2074,8 @@
 "Trending series on Simkl": "Simkl 热门剧集",
 "Trending anime on Simkl": "Simkl 热门动漫",
 "From Simkl": "来自 Simkl",
-"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl 待看列表栏目需要你的 Simkl 账户（设置 → 已连接的服务和 AI）。Simkl 热门无需账户即可使用。"
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl 待看列表栏目需要你的 Simkl 账户（设置 → 已连接的服务和 AI）。Simkl 热门无需账户即可使用。",
+"There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "电影和剧集页面显示更多评分，简介也可以使用与应用不同的语言。",
+"New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "新增 Simkl 栏目：你的待看清单和本周热门。在“首页板块”中开启。",
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "在电视上，按向上键可以重新到达首页的大横幅，TMDB 栏目也出现得更快。"
 }

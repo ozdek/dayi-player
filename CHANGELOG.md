@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.87.4 — 2027-01-01
+
+Everything since 0.9.87.3.
+
 ### Added
 - Simkl rows on the home page: your Plan to watch films and series, and what is trending on Simkl this week (films, series, anime). Turn them on in Settings → Menus → Home page sections. They show the titles your playlists have; trending needs no Simkl account.
 - More ratings on a film's or series' page: Metacritic (with your OMDb key), and TMDB's score beside IMDb's.

@@ -2070,5 +2070,8 @@
 "Trending series on Simkl": "Felkapott sorozatok a Simklön",
 "Trending anime on Simkl": "Felkapott animék a Simklön",
 "From Simkl": "A Simklről",
-"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "A Simkl figyelőlista soraihoz a Simkl-fiókod kell (Beállítások → Csatlakoztatott szolgáltatások és MI). A Simkl felkapott listái fiók nélkül is működnek."
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "A Simkl figyelőlista soraihoz a Simkl-fiókod kell (Beállítások → Csatlakoztatott szolgáltatások és MI). A Simkl felkapott listái fiók nélkül is működnek.",
+"There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "A filmek és sorozatok oldalán több értékelés látható, és a leírásuk más nyelvű is lehet, mint az alkalmazás.",
+"New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Új Simkl-sorok: a megnézendők listája és a hét felkapott címei. „A kezdőlap részei” alatt kapcsolhatja be őket.",
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Tévéken a fel gomb újra eléri a kezdőlap nagy szalaghirdetését, és a TMDB-sorok hamarabb megjelennek."
 }

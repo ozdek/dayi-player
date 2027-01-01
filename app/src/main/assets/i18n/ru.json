@@ -2077,5 +2077,8 @@
 "Trending series on Simkl": "Популярные сериалы в Simkl",
 "Trending anime on Simkl": "Популярные аниме в Simkl",
 "From Simkl": "Из Simkl",
-"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Для рядов из списка Simkl нужен ваш аккаунт Simkl (Настройки → Подключённые сервисы и ИИ). Популярное в Simkl работает и без него."
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Для рядов из списка Simkl нужен ваш аккаунт Simkl (Настройки → Подключённые сервисы и ИИ). Популярное в Simkl работает и без него.",
+"There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "На страницах фильмов и сериалов стало больше оценок, а описания могут быть не на языке приложения.",
+"New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Новые ряды Simkl: ваш список к просмотру и популярное за неделю. Включите их в «Разделах главной страницы».",
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "На телевизорах кнопка вверх снова доходит до большого баннера на главной странице, а ряды TMDB появляются быстрее."
 }
