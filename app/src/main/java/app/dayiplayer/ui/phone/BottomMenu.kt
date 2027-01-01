@@ -197,7 +197,7 @@ internal fun PhoneTopRow(onAccounts: () -> Unit, modifier: Modifier = Modifier, 
         // A narrow phone: smaller entries, so the weather and date keep their room.
         val narrow = maxWidth < 360.dp
         val size = if (narrow) 38.dp else 44.dp
-        val logo = if (narrow) 38.dp else 48.dp
+        val logo = if (narrow) 48.dp else 64.dp
         val oneRow = logo + gap(size) * 2 + buttonsWidth(tabs.size, size) + 100.dp <= maxWidth
         val dayRoom = maxWidth - logo - gap(size) * 2 - buttonsWidth(tabs.size, size)
         val buttons: @Composable (Modifier) -> Unit = { room ->
