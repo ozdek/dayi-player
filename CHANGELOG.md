@@ -9,6 +9,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 - Settings: every card on the first screen is the same size, and About and help comes last.
 
 ### Fixed
+- Live TV stuck loading with "Rewind live TV" on, until the channel was changed.
 - Back from live TV, the menu has all its entries at once instead of a few first and the rest a moment later.
 - A TV guide update that never finished on slow boxes, which also held up channel changes.
 - The app closing with very big guides or very long playlists.
