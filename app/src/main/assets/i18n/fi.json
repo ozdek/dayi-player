@@ -2069,5 +2069,8 @@
 "Trending series on Simkl": "Suositut sarjat Simklissä",
 "Trending anime on Simkl": "Suosittu anime Simklissä",
 "From Simkl": "Simklistä",
-"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simklin katselulistan rivit vaativat Simkl-tilisi (Asetukset → Yhdistetyt palvelut ja tekoäly). Simklin suosituimmat toimivat ilman tiliä."
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simklin katselulistan rivit vaativat Simkl-tilisi (Asetukset → Yhdistetyt palvelut ja tekoäly). Simklin suosituimmat toimivat ilman tiliä.",
+"There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Elokuvien ja sarjojen sivuilla on enemmän arvosanoja, ja niiden kuvaukset voivat olla eri kielellä kuin sovellus.",
+"New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Uudet Simkl-rivit: katselulistasi ja viikon suositut. Ota ne käyttöön kohdassa Aloitussivun osiot.",
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Televisioissa ylös-painike vie taas etusivun isoon banneriin, ja TMDB-rivit näkyvät nopeammin."
 }

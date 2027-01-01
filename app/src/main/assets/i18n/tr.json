@@ -2157,5 +2157,8 @@
 "Trending series on Simkl": "Simkl'da trend diziler",
 "Trending anime on Simkl": "Simkl'da trend animeler",
 "From Simkl": "Simkl'dan",
-"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl izleme listesi satırları için Simkl hesabın gerekir (Ayarlar → Bağlı hizmetler ve yapay zekâ). Simkl'da trend satırları hesapsız çalışır."
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl izleme listesi satırları için Simkl hesabın gerekir (Ayarlar → Bağlı hizmetler ve yapay zekâ). Simkl'da trend satırları hesapsız çalışır.",
+"There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Film ve dizi sayfalarında daha çok puan var; açıklamaları uygulamadan farklı bir dilde de olabilir.",
+"New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Yeni Simkl satırları: izleme listen ve bu haftanın trendleri. \"Ana sayfa bölümleri\"nden aç.",
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Televizyonda Yukarı tuşu ana sayfadaki büyük görsele yeniden ulaşıyor, TMDB satırları da daha çabuk geliyor."
 }

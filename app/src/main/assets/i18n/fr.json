@@ -2072,5 +2072,8 @@
 "Trending series on Simkl": "Séries tendance sur Simkl",
 "Trending anime on Simkl": "Animes tendance sur Simkl",
 "From Simkl": "De Simkl",
-"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Les rangées de la liste de suivi Simkl demandent votre compte Simkl (Paramètres → Services connectés et IA). Les tendances Simkl fonctionnent sans compte."
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Les rangées de la liste de suivi Simkl demandent votre compte Simkl (Paramètres → Services connectés et IA). Les tendances Simkl fonctionnent sans compte.",
+"There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Les pages des films et séries affichent plus de notes, et leurs descriptions peuvent être dans une autre langue que l’application.",
+"New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Nouvelles rangées Simkl : votre liste à voir et les tendances de la semaine. Activez-les dans « Sections de l'accueil ».",
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Sur les téléviseurs, la touche Haut atteint de nouveau la grande bannière de l’accueil, et les rangées TMDB apparaissent plus vite."
 }

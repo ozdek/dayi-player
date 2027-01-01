@@ -1,4 +1,9 @@
 {
+  "0.9.87.4": [
+    {"title": "Films and series", "text": "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app."},
+    {"title": "Home page", "text": "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections."},
+    {"title": "Fixes", "text": "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner."}
+  ],
   "0.9.87.3": [
     {"title": "Films and series", "text": "The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back."}
   ],
