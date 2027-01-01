@@ -10,6 +10,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Fixed
 - Live TV stuck loading with "Rewind live TV" on, until the channel was changed.
+- Back from live TV, the menu has all its entries at once instead of a few first and the rest a moment later.
 - A TV guide update that never finished on slow boxes, which also held up channel changes.
 - The app closing with very big guides or very long playlists.
 - Slow motion that never ended on a box a little too slow for a channel.

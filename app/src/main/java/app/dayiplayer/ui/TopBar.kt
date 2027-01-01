@@ -163,7 +163,7 @@ internal fun TopBarFrame(upright: Boolean, video: Boolean, screen: @Composable B
     val active = LocalScreenActive.current
     val current = nav.current
     val settings by graph.settings.screenSettings.collectAsState(initial = graph.settings.latest)
-    val kids by graph.profiles.kidsOn.collectAsState(initial = false)
+    val kids by remember { graph.menuMemory.kidsOn() }.collectAsState(initial = graph.menuMemory.kids)
     val menu = MenuShown(settings, hasGuide = false, library = false, kids = kids)
 
     val possible = hasMenu(current, nav.entries.first()) && !video && !(tv && current == Screen.Player) &&
