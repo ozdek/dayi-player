@@ -376,6 +376,27 @@ class Media3EngineTest {
         server.shutdown()
     }
 
+    /** Report 189: the buffer's folder went missing under a playing channel, which then never came back. */
+    @Test
+    fun aRewindBufferWhoseFilesAreGoneIsStartedAgain() {
+        val server = okhttp3.mockwebserver.MockWebServer()
+        val engine = rewinding(server)
+        val dir = java.io.File(ApplicationProvider.getApplicationContext<android.content.Context>().cacheDir, "live")
+        val list = java.io.File(dir, LiveBuffer.PLAYLIST)
+        dir.deleteRecursively()
+        engine.handleError(
+            androidx.media3.common.PlaybackException("gone", java.io.FileNotFoundException(), androidx.media3.common.PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND),
+        )
+        val until = System.currentTimeMillis() + 15_000
+        while (!(list.exists() && engine.rewindBufferAlive && engine.player.currentMediaItem?.localConfiguration?.uri?.scheme == "file")) {
+            assertTrue("waited for a new rewind buffer", System.currentTimeMillis() < until)
+            Thread.sleep(50)
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        }
+        engine.release()
+        server.shutdown()
+    }
+
     /** Report 319: a Pluto TV link from a public list gets a session of its own; other links stay as they are. */
     @Test
     fun aPlutoLinkGetsItsOwnSession() {

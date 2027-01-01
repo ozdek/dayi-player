@@ -1186,6 +1186,17 @@ class Media3Engine(
         val r = request ?: return
         lastError = httpStatus(error)?.let { "HTTP $it" } ?: error.errorCodeName
         if (leaveAllAudioPath(r, generateSequence<Throwable>(error) { it.cause }.last().let { it.message ?: it.javaClass.simpleName })) return
+        // Report 189: the rewind buffer's files were gone from the cache while the channel played. The take-in can't write
+        // into a missing folder, so every retry opened the same missing list until the channel was changed.
+        if (error.errorCode == PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND && bufferedLocal != null &&
+            player.currentMediaItem?.localConfiguration?.uri?.toString() == bufferedLocal
+        ) {
+            app.dayiplayer.data.EventLog.note("Player", "The rewind buffer's files are gone: starting it again")
+            dropBuffer()
+            _state.update { it.copy(isBuffering = true) }
+            startCurrent()
+            return
+        }
         // A portal's link refused before it played (report 305: create_link's answered 404 every time): the channel's own
         // link, or back to create_link's, once each.
         val refused = httpStatus(error)
