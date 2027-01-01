@@ -2072,5 +2072,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl ওয়াচলিস্টের সারিগুলোর জন্য আপনার Simkl অ্যাকাউন্ট লাগে (সেটিংস → সংযুক্ত পরিষেবা ও AI)। Simkl-এর ট্রেন্ডিং অ্যাকাউন্ট ছাড়াই চলে।",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "মুভি ও সিরিজের পাতায় এখন আরও রেটিং আছে, আর সেগুলোর বিবরণ অ্যাপের ভাষা থেকে ভিন্ন ভাষায় হতে পারে।",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "নতুন Simkl সারি: আপনার ওয়াচলিস্ট ও এই সপ্তাহের ট্রেন্ডিং। ‘হোম পেজের বিভাগ’ থেকে চালু করুন।",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "টিভিতে উপরের বোতাম আবার হোম পেজের বড় ব্যানারে পৌঁছায়, আর TMDB সারিগুলো আরও দ্রুত আসে।"
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "টিভিতে উপরের বোতাম আবার হোম পেজের বড় ব্যানারে পৌঁছায়, আর TMDB সারিগুলো আরও দ্রুত আসে।",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "“লাইভ টিভি রিওয়াইন্ড” চালু থাকলে লাইভ টিভি আর লোডিংয়ে আটকে থাকে না।",
+"Every card on the first screen is the same size now, and About and help comes last.": "প্রথম স্ক্রিনের সব কার্ড এখন একই আকারের, আর “সম্পর্কে ও সাহায্য” সবার শেষে।",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "গাইড আপডেট, Stalker পোর্টাল, Dolby Digital শব্দ এবং থেমে যাওয়া লাইভ চ্যানেলের সংশোধন।"
 }

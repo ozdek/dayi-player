@@ -2073,5 +2073,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Οι σειρές της λίστας παρακολούθησης χρειάζονται τον λογαριασμό σας Simkl (Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ). Οι τάσεις του Simkl λειτουργούν και χωρίς λογαριασμό.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Οι σελίδες ταινιών και σειρών έχουν περισσότερες βαθμολογίες και οι περιγραφές τους μπορούν να είναι σε άλλη γλώσσα από της εφαρμογής.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Νέες σειρές Simkl: η λίστα παρακολούθησής σας και οι τάσεις της εβδομάδας. Ενεργοποιήστε τις από τις «Ενότητες αρχικής σελίδας».",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Στις τηλεοράσεις, το πάνω βέλος φτάνει ξανά στο μεγάλο banner της αρχικής σελίδας και οι σειρές TMDB εμφανίζονται πιο γρήγορα."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Στις τηλεοράσεις, το πάνω βέλος φτάνει ξανά στο μεγάλο banner της αρχικής σελίδας και οι σειρές TMDB εμφανίζονται πιο γρήγορα.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "Η ζωντανή TV δεν κολλάει πια στη φόρτωση με ενεργή την «Επιστροφή πίσω στη ζωντανή TV».",
+"Every card on the first screen is the same size now, and About and help comes last.": "Όλες οι κάρτες στην πρώτη οθόνη έχουν πια το ίδιο μέγεθος και το «Σχετικά και βοήθεια» είναι τελευταίο.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Διορθώσεις για την ενημέρωση του οδηγού, τις πύλες Stalker, τον ήχο Dolby Digital και τα ζωντανά κανάλια που σταματούσαν."
 }

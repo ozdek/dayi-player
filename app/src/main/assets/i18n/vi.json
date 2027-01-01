@@ -2073,5 +2073,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Các hàng từ danh sách xem Simkl cần tài khoản Simkl của bạn (Cài đặt → Dịch vụ đã kết nối và AI). Mục thịnh hành trên Simkl dùng được mà không cần tài khoản.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Trang phim lẻ và phim bộ có thêm điểm đánh giá, và phần mô tả có thể bằng ngôn ngữ khác với ứng dụng.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Hàng Simkl mới: danh sách muốn xem của bạn và phim thịnh hành tuần này. Bật trong “Các mục trên trang chủ”.",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Trên TV, nút lên lại đến được biểu ngữ lớn ở trang chủ, và các hàng TMDB hiện nhanh hơn."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Trên TV, nút lên lại đến được biểu ngữ lớn ở trang chủ, và các hàng TMDB hiện nhanh hơn.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "Truyền hình trực tiếp không còn bị kẹt ở màn hình tải khi bật “Tua lại truyền hình trực tiếp”.",
+"Every card on the first screen is the same size now, and About and help comes last.": "Mọi thẻ trên màn hình đầu tiên giờ có cùng kích thước, và “Giới thiệu và trợ giúp” nằm cuối.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Sửa lỗi cập nhật lịch phát sóng, cổng Stalker, âm thanh Dolby Digital và kênh trực tiếp bị dừng."
 }

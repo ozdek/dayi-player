@@ -2080,5 +2080,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "تحتاج صفوف قائمة المشاهدة في Simkl إلى حسابك في Simkl ‏(الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي). أما الرائج على Simkl فيعمل من دون حساب.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "صفحات الأفلام والمسلسلات تعرض تقييمات أكثر، ويمكن أن يكون وصفها بلغة غير لغة التطبيق.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "صفوف Simkl جديدة: قائمة المشاهدة الخاصة بك والأعمال الرائجة هذا الأسبوع. فعّلها من «أقسام الصفحة الرئيسية».",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "على التلفزيون، يصل زر الأعلى من جديد إلى اللافتة الكبيرة في الصفحة الرئيسية، وتظهر صفوف TMDB أسرع."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "على التلفزيون، يصل زر الأعلى من جديد إلى اللافتة الكبيرة في الصفحة الرئيسية، وتظهر صفوف TMDB أسرع.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "لم يعد البث المباشر يعلق على التحميل عند تشغيل «إرجاع البث المباشر».",
+"Every card on the first screen is the same size now, and About and help comes last.": "أصبحت كل البطاقات في الشاشة الأولى بالحجم نفسه، وتأتي «حول التطبيق والمساعدة» في الأخير.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "إصلاحات لتحديث الدليل وبوابات Stalker وصوت Dolby Digital والقنوات المباشرة التي كانت تتوقف."
 }

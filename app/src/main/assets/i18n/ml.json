@@ -2072,5 +2072,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl വാച്ച്‌ലിസ്റ്റ് നിരകൾക്ക് നിങ്ങളുടെ Simkl അക്കൗണ്ട് വേണം (ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും). Simkl ട്രെൻഡിംഗ് അക്കൗണ്ട് ഇല്ലാതെയും പ്രവർത്തിക്കും.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "സിനിമകളുടെയും സീരീസുകളുടെയും പേജുകളിൽ കൂടുതൽ റേറ്റിംഗുകളുണ്ട്, അവയുടെ വിവരണം ആപ്പിന്റേതല്ലാത്ത ഭാഷയിലും ആകാം.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "പുതിയ Simkl വരികൾ: നിങ്ങളുടെ വാച്ച്‌ലിസ്റ്റും ഈ ആഴ്ചയിലെ ട്രെൻഡിംഗും. ‘ഹോം പേജിലെ വിഭാഗങ്ങൾ’ വഴി ഓണാക്കാം.",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "ടിവികളിൽ മുകളിലേക്കുള്ള ബട്ടൺ വീണ്ടും ഹോം പേജിലെ വലിയ ബാനറിൽ എത്തുന്നു, TMDB വരികൾ വേഗം കാണാം."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "ടിവികളിൽ മുകളിലേക്കുള്ള ബട്ടൺ വീണ്ടും ഹോം പേജിലെ വലിയ ബാനറിൽ എത്തുന്നു, TMDB വരികൾ വേഗം കാണാം.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "“ലൈവ് ടിവി റിവൈൻഡ്” ഓണായിരിക്കുമ്പോൾ ലൈവ് ടിവി ഇനി ലോഡിംഗിൽ കുടുങ്ങില്ല.",
+"Every card on the first screen is the same size now, and About and help comes last.": "ആദ്യ സ്ക്രീനിലെ എല്ലാ കാർഡുകൾക്കും ഇപ്പോൾ ഒരേ വലുപ്പമാണ്, “ആപ്പിനെക്കുറിച്ചും സഹായവും” അവസാനം വരുന്നു.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "ഗൈഡ് അപ്ഡേറ്റ്, Stalker പോർട്ടലുകൾ, Dolby Digital ശബ്ദം, നിന്നുപോയിരുന്ന ലൈവ് ചാനലുകൾ എന്നിവയ്ക്കുള്ള പരിഹാരങ്ങൾ."
 }

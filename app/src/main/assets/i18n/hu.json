@@ -2073,5 +2073,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "A Simkl figyelőlista soraihoz a Simkl-fiókod kell (Beállítások → Csatlakoztatott szolgáltatások és MI). A Simkl felkapott listái fiók nélkül is működnek.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "A filmek és sorozatok oldalán több értékelés látható, és a leírásuk más nyelvű is lehet, mint az alkalmazás.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Új Simkl-sorok: a megnézendők listája és a hét felkapott címei. „A kezdőlap részei” alatt kapcsolhatja be őket.",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Tévéken a fel gomb újra eléri a kezdőlap nagy szalaghirdetését, és a TMDB-sorok hamarabb megjelennek."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Tévéken a fel gomb újra eléri a kezdőlap nagy szalaghirdetését, és a TMDB-sorok hamarabb megjelennek.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "Az élő TV már nem ragad be a betöltésbe, ha az „Élő adás visszatekerése” be van kapcsolva.",
+"Every card on the first screen is the same size now, and About and help comes last.": "Az első képernyő minden kártyája egyforma méretű, és a „Névjegy és súgó” került a végére.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Javítások a műsorújság frissítéséhez, a Stalker portálokhoz, a Dolby Digital hanghoz és a leálló élő csatornákhoz."
 }

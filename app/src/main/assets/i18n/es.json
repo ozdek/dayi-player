@@ -2080,5 +2080,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Las filas de la lista de Simkl necesitan tu cuenta de Simkl (Ajustes → Servicios conectados e IA). Las tendencias de Simkl funcionan sin cuenta.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Las páginas de películas y series tienen más puntuaciones, y sus descripciones pueden estar en un idioma distinto al de la app.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Nuevas filas de Simkl: tu lista de pendientes y las tendencias de la semana. Actívalas en «Secciones de la página de inicio».",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "En teles, el botón arriba vuelve a llegar al gran banner de la página de inicio, y las filas de TMDB aparecen antes."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "En teles, el botón arriba vuelve a llegar al gran banner de la página de inicio, y las filas de TMDB aparecen antes.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "La TV en directo ya no se queda cargando con «Retroceder en directo» activado.",
+"Every card on the first screen is the same size now, and About and help comes last.": "Todas las tarjetas de la primera pantalla tienen ahora el mismo tamaño, y «Acerca de y ayuda» va al final.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Correcciones en la actualización de la guía, los portales Stalker, el sonido Dolby Digital y los canales en directo que se paraban."
 }

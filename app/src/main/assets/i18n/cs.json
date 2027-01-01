@@ -2072,5 +2072,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Řádky ze seznamu ke zhlédnutí potřebují váš účet Simkl (Nastavení → Připojené služby a AI). Populární na Simkl funguje i bez účtu.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Na stránkách filmů a seriálů je více hodnocení a jejich popisy mohou být v jiném jazyce než aplikace.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Nové řádky Simkl: váš seznam ke zhlédnutí a trendy tohoto týdne. Zapnete je v „Sekce domovské stránky“.",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Na televizorech tlačítko nahoru opět dojde k velkému banneru na domovské stránce a řádky TMDB se zobrazí dříve."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Na televizorech tlačítko nahoru opět dojde k velkému banneru na domovské stránce a řádky TMDB se zobrazí dříve.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "Živé vysílání se už při zapnuté volbě „Přetáčení živého vysílání“ nezasekne na načítání.",
+"Every card on the first screen is the same size now, and About and help comes last.": "Všechny karty na první obrazovce jsou teď stejně velké a „O aplikaci a nápověda“ je poslední.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Opravy aktualizace programu, portálů Stalker, zvuku Dolby Digital a zastavujících se živých kanálů."
 }

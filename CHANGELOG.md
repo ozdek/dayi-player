@@ -5,6 +5,10 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+## 0.9.87.5 — 2027-01-01
+
+Everything since 0.9.87.4.
+
 ### Changed
 - Settings: every card on the first screen is the same size, and About and help comes last.
 

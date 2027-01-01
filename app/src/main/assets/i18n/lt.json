@@ -2072,5 +2072,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl žiūrėjimo sąrašo eilutėms reikia jūsų Simkl paskyros (Nustatymai → Prijungtos paslaugos ir DI). Populiarūs Simkl veikia ir be jos.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Filmų ir serialų puslapiuose yra daugiau įvertinimų, o jų aprašymai gali būti kita kalba nei programėlės.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Naujos „Simkl“ eilės: jūsų žiūrėtinų sąrašas ir šios savaitės populiariausi. Įjunkite jas skiltyje „Pradžios puslapio skiltys“.",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Televizoriuose mygtukas aukštyn vėl pasiekia didįjį pradžios puslapio reklamjuostį, o TMDB eilės pasirodo greičiau."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Televizoriuose mygtukas aukštyn vėl pasiekia didįjį pradžios puslapio reklamjuostį, o TMDB eilės pasirodo greičiau.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "Tiesioginė TV nebeužstringa įkeliant, kai įjungtas „Tiesioginės TV atsukimas“.",
+"Every card on the first screen is the same size now, and About and help comes last.": "Visos pirmojo ekrano kortelės dabar vienodo dydžio, o „Apie ir pagalba“ yra paskutinė.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Pataisytas programos naujinimas, Stalker portalai, Dolby Digital garsas ir sustodavę tiesioginiai kanalai."
 }
