@@ -10,7 +10,6 @@ import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
-import androidx.media3.exoplayer.audio.ForwardingAudioSink
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
@@ -20,7 +19,6 @@ import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.okhttp.OkHttpDataSource
-import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
@@ -329,6 +327,9 @@ class Media3Engine(
         }
     }
 
+    /** Time counts as loaded and nothing of it reaches the decoders ([RealLoadControl], reports 661, 680, 707). */
+    private val emptyBuffer = EmptyBufferWatch()
+
     private val tick = object : Runnable {
         override fun run() {
             // Not elapsedRealtime: a device that slept has kept nobody waiting.
@@ -344,6 +345,12 @@ class Media3Engine(
                 val picture = p.videoDecoderCounters
                 // Data still coming in is a slow start, not a stall.
                 val arriving = came > 0 && p.totalBufferedDuration < 5_000
+                val ready = p.totalBufferedDuration
+                val given = listOfNotNull(p.videoDecoderCounters, p.audioDecoderCounters).sumOf { it.ensureUpdated(); it.queuedInputBufferCount }
+                if (emptyBuffer.onSample(buffering && request?.played == true && ready >= settings.bufferPreset.restartMs + 2_000, given)) {
+                    loadControl?.untrueMs = ready
+                    app.dayiplayer.data.EventLog.note("Player", "$ready ms count as loaded and nothing of it reaches the decoders: loading goes on (${decoderCounts(p)})")
+                }
                 if (reconnector.onSample(SystemClock.elapsedRealtime(), p.isPlaying, buffering, p.currentPosition, arriving) { replaceStuckDecoder(picture) }) {
                     val r = request
                     if (r != null && leaveAllAudioPath(r, "stuck loading for ${settings.stuckRestartSec} s")) Unit
@@ -529,6 +536,7 @@ class Media3Engine(
         }
 
         override fun onTracksChanged(tracks: Tracks) {
+            answers.reset() // heard from: slow to start is not hung (reports 703, 714)
             noteIcy(tracks)
             // A track switch is asynchronous: the pickers redraw when the list they chose from finally changed.
             _state.update { it.copy(tracksVersion = it.tracksVersion + 1) }
@@ -562,6 +570,9 @@ class Media3Engine(
 
         override fun onPlayerError(error: PlaybackException) = handleError(error)
     }
+
+    /** Before [player]: building the first one sets it. */
+    private var loadControl: RealLoadControl? = null
 
     // Declared after the listener/runnables above: Kotlin initialises properties in order.
     var player: ExoPlayer = buildPlayer(settings)
@@ -630,7 +641,7 @@ class Media3Engine(
                 // The device's passthrough abilities (without a Context the sink claims PCM only, forcing Dolby/DTS decoding).
                 // It is asked about its sound formats only for streams that can be passed through (SelectiveAudioOutputProvider).
                 @Suppress("DEPRECATION")
-                val builder = if (s.audioPassthrough) {
+                val builder = if (s.audioPassthrough && !soundDamaged) {
                     DefaultAudioSink.Builder(context).selectiveOutput(context)
                 } else {
                     // "Audio passthrough" off: the sink claims plain stereo PCM only, so Dolby/DTS are decoded here (FFmpeg if need be).
@@ -651,7 +662,8 @@ class Media3Engine(
                     .enablePlaybackParams(enableAudioOutputPlaybackParams)
                     .setAudioProcessors(processors.toTypedArray())
                     .build()
-                return object : ForwardingAudioSink(sink) {
+                val onHole = { us: Long -> if (soundHoles++ == 0) app.dayiplayer.data.EventLog.note("Player", "Part of the sound is missing (${us / 1000} ms): silence in its place") }
+                return object : SteadySoundSink(sink, onHole) {
                     override fun getCurrentPositionUs(sourceEnded: Boolean): Long {
                         return shiftAudioClock(super.getCurrentPositionUs(sourceEnded), audioOffsetUs)
                     }
@@ -680,14 +692,7 @@ class Media3Engine(
         }
 
         val preset = s.bufferPreset
-        val loadControl = DefaultLoadControl.Builder()
-            .setBufferDurationsMs(preset.minMs, preset.maxMs, preset.startMs, preset.restartMs)
-            // At most a quarter of the heap, and that limit wins over time: a film downloads faster than it plays, and the
-            // time-first buffer (~144 MB) filled a Fire TV's 384 MB heap while a film played (reports 280, 291). Playback
-            // starts once the limit is reached, so nothing waits for time that no longer fits.
-            .setTargetBufferBytes(bufferLimitBytes(Runtime.getRuntime().maxMemory()))
-            .setPrioritizeTimeOverSizeThresholds(false)
-            .build()
+        val loadControl = RealLoadControl(preset, bufferLimitBytes(Runtime.getRuntime().maxMemory())).also { this.loadControl = it }
         val trackSelector = DefaultTrackSelector(context).apply {
             setParameters(buildUponParameters().setTunnelingEnabled(s.useTunneling)) // tunnelling needs a SurfaceView
         }
@@ -724,8 +729,12 @@ class Media3Engine(
                         }
                     }
                     override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) {
+                        answers.reset()
                         videoDecoder = decoderName
                         freshPlayer = false
+                    }
+                    override fun onAudioDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) {
+                        answers.reset()
                     }
                     override fun onVideoInputFormatChanged(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, format: Format, decoderReuseEvaluation: androidx.media3.exoplayer.DecoderReuseEvaluation?) = noteHdr(format)
                 })
@@ -803,8 +812,12 @@ class Media3Engine(
         cancelDecoderRetry()
         tooLargeNoted = false
         decoderChoice.onChannelStart()
+        val damaged = channelKey in damagedSoundChannels
+        // GitHub #241: without IDR frames, a decoder handed on from another channel broke this picture and the next channels' too.
+        val newPlayer = damaged != soundDamaged || channelKey in nonIdrHlsChannels
+        soundDamaged = damaged
         // The software picture decoder is a channel's own: the next one goes back to the box's hardware decoder.
-        if (softwareVideo != decoderChoice.softwareFor(channelKey)) {
+        if (newPlayer || softwareVideo != decoderChoice.softwareFor(channelKey)) {
             noteWatch(force = true) // the last channel's line, while its player is still there
             watch.reset()
             rebuildPlayer()
@@ -865,8 +878,10 @@ class Media3Engine(
         reconnector.onStarted()
         frozenPicture.reset()
         slowPicture.reset()
+        soundHoles = 0
+        loadControl?.untrueMs = 0
         // A player-side client: same pool as the app's, plus the catch-up end tag (see SealCatchupInterceptor).
-        val network = OkHttpDataSource.Factory(http.newBuilder().addInterceptor(SealCatchupInterceptor()).addInterceptor(ManifestTokenInterceptor()).build())
+        val network = OkHttpDataSource.Factory(http.newBuilder().addInterceptor(SealCatchupInterceptor()).addInterceptor(ManifestTokenInterceptor()).addInterceptor(LiveListInterceptor()).build())
             .setUserAgent(r.userAgent)
             // Radios send the song only to a client that asks for it: DefaultHttpDataSource does, OkHttpDataSource does not.
             .setDefaultRequestProperties(if (r.headers.keys.any { it.equals("Icy-MetaData", ignoreCase = true) }) r.headers else r.headers + ("Icy-MetaData" to "1"))
@@ -907,7 +922,8 @@ class Media3Engine(
         val live = archiveSpan == null && !r.channelKey.startsWith(VOD_KEY) && StreamType.lengthIsMadeUp(r.url)
         // Plain TS links hand the decoder whole pictures (WholePictures.kt) unless Settings → Playback turns it off. A beta
         // setting puts DVB subtitles on the stream's clock (SubtitleClock.kt). With both off the extractors stay as they are.
-        val syncSubtitles = settings.playback.syncDvbSubtitles
+        // A channel whose damaged sound ended it once goes through the same readers of ours, which leave such frames out.
+        val syncSubtitles = settings.playback.syncDvbSubtitles || r.channelKey in damagedSoundChannels
         val plain = if (settings.compatVideo) EXTRACTORS_COMPAT else EXTRACTORS
         val tsFlags = if (settings.compatVideo) 0 else TS_FLAGS
         // (The subtitle clock's factory does the FLV fix itself.)
@@ -935,11 +951,11 @@ class Media3Engine(
             } else if (hlsReadStream == r.url && plainHls) {
                 androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setAllowChunklessPreparation(false)
                     .setExtractorFactory(
-                        if (settings.playback.syncDvbSubtitles) SubtitleClockHlsExtractorFactory(ignorePlaylistCodecs = true, allowNonIdrKeyframes = nonIdr)
+                        if (syncSubtitles) SubtitleClockHlsExtractorFactory(ignorePlaylistCodecs = true, allowNonIdrKeyframes = nonIdr)
                         else HlsIgnoringPlaylistCodecs(if (nonIdr) nonIdrHlsExtractors() else androidx.media3.exoplayer.hls.HlsExtractorFactory.DEFAULT),
                     )
                     .createMediaSource(item)
-            } else if (settings.playback.syncDvbSubtitles && plainHls && item.localConfiguration?.subtitleConfigurations.isNullOrEmpty()) {
+            } else if (syncSubtitles && plainHls && item.localConfiguration?.subtitleConfigurations.isNullOrEmpty()) {
                 // A subtitle file of the viewer's own is only added by the factory below: that one keeps the plain extractors.
                 androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource).setExtractorFactory(SubtitleClockHlsExtractorFactory(allowNonIdrKeyframes = nonIdr)).createMediaSource(item)
             } else if (nonIdr && item.localConfiguration?.subtitleConfigurations.isNullOrEmpty()) {
@@ -967,18 +983,25 @@ class Media3Engine(
 
     /** The rewind buffer stops downloading and forgets what it kept: one-connection accounts need the connection back. */
     private fun dropBuffer() {
+        bufferStart?.cancel()
         if (bufferedLink == null && liveBuffer?.alive != true) return
         liveBuffer?.clear()
         bufferedLink = null
         bufferedLocal = null
     }
 
+    /** The buffer being started; what it leads to counts only while it is this one. */
+    private var bufferStart: kotlinx.coroutines.Job? = null
+
     private fun startBuffer(r: Request) {
+        // Asked for again (a retry, the app coming back) while it still starts: one download, and it plays once that is ready.
+        if (bufferStart?.isActive == true && bufferedLink == r.url) return
+        bufferStart?.cancel()
         val window = settings.liveRewindMinutes * 60_000L
-        val buffer = liveBuffer?.takeIf { it.windowMs == window } ?: LiveBuffer(java.io.File(context.cacheDir, "live"), http, window).also { liveBuffer?.clear(); liveBuffer = it }
+        val buffer = liveBuffer?.takeIf { it.windowMs == window } ?: LiveBuffer(java.io.File(context.cacheDir, "live"), http, window).also { liveBuffer?.stop(); liveBuffer = it }
         bufferedLink = r.url
         bufferedLocal = null
-        bufferScope.launch {
+        bufferStart = bufferScope.launch {
             val askedMs = SystemClock.elapsedRealtime()
             val local = buffer.start(r.url, r.userAgent, r.headers)
             if (request?.url != r.url) return@launch // another channel meanwhile
@@ -986,9 +1009,23 @@ class Media3Engine(
                 unbufferable = r.url
                 app.dayiplayer.data.EventLog.note("Player", "The rewind buffer didn't start in ${(SystemClock.elapsedRealtime() - askedMs) / 1000} s (${buffer.failure}): playing without it")
             } else bufferedLocal = local
+            bufferStart = null
             startCurrent()
         }
     }
+
+    /**
+     * Channels whose damaged Dolby Digital sound ended them (reports 649, 663, 678): read by our own readers, and the sound
+     * decoded here, as silence can take the place of what is missing only in decoded sound. For this run of the app.
+     */
+    private val damagedSoundChannels = mutableSetOf<String>()
+    private var soundDamaged = false
+
+    /** Holes filled with silence since the channel started ([SteadySoundSink], on the playback thread). */
+    @Volatile private var soundHoles = 0
+
+    private fun damagedSound(error: PlaybackException) =
+        generateSequence<Throwable>(error) { it.cause }.any { it is IndexOutOfBoundsException || it.message == "Sample MIME type is null." }
 
     /** The box's own sound decoder failed: FFmpeg's from now on, for this run of the app (GitHub #88). */
     private var softwareAudio = false
@@ -1152,6 +1189,8 @@ class Media3Engine(
         // A portal's link refused before it played (report 305: create_link's answered 404 every time): the channel's own
         // link, or back to create_link's, once each.
         val refused = httpStatus(error)
+        // A portal that stops taking a session after a day (upstream GitHub #142): the next connect signs in anew.
+        if (refused != null && refused in 400..499) app.dayiplayer.data.stalker.StalkerLinks.link(r.url)?.let { app.dayiplayer.data.stalker.StalkerLinks.refused += it.playlistId }
         if (!r.played && refused != null && refused in 400..599 && r.url.startsWith(app.dayiplayer.data.stalker.StalkerLinks.SCHEME + "://") &&
             app.dayiplayer.data.stalker.StalkerLinks.failed(r.url)
         ) {
@@ -1160,6 +1199,12 @@ class Media3Engine(
             return
         }
         when {
+            damagedSound(error) && r.drm == null && damagedSoundChannels.add(r.channelKey) -> {
+                soundDamaged = true
+                app.dayiplayer.data.EventLog.note("Player", "The channel's sound comes damaged (${generateSequence<Throwable>(error) { it.cause }.last().message}): what can't be read is left out")
+                rebuildAndResume()
+                return
+            }
             audioDecoderFailed(error) && !softwareAudio && !settings.preferSoftwareAudio -> {
                 // GitHub #88 (Fire TV Stick 4K Max): MPEG Layer 2 sound that the box's decoder can't take. The same
                 // channel again with the software decoder, as "Prefer software audio decoder" would.
@@ -1560,15 +1605,18 @@ class Media3Engine(
         request = null
         pausedAtMs = null
         handingOver = false
+        val hdr = player.videoFormat?.let { HdrSupport.kindOf(it) } != null
         player.stop()
         player.clearMediaItems()
         _state.value = PlaybackState()
-        liveBuffer?.clear()
-        bufferedLink = null
+        dropBuffer()
+        // Some TVs keep the screen in HDR while the old surface lives, and the menus look washed out (#231).
+        if (hdr) rebuildPlayerOnNewView()
     }
 
     override fun release() {
         main.removeCallbacksAndMessages(null)
+        bufferStart?.cancel()
         liveBuffer?.clear()
         player.removeListener(listener)
         player.release()

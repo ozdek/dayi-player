@@ -63,3 +63,24 @@ class AnswerWatch(private val limitMs: Long = 6_000) {
         return true
     }
 }
+
+/**
+ * A picture a little too late is still shown when the last one was [SHOW_EVERY_US] ago. Only up to where Media3 jumps to the
+ * next key frame to catch up: it asks this first, so a decoder slower than 25 pictures a second never caught up, and the
+ * picture went on in slow motion with the sound right (GitHub #224).
+ */
+internal fun showThoughLate(earlyUs: Long, sinceLastUs: Long): Boolean = earlyUs in CATCH_UP_US until LATE_US && sinceLastUs > SHOW_EVERY_US
+
+/** From here on Media3 leaves a picture out. */
+private const val LATE_US = -30_000L
+/** From here on it goes on at the next key frame. */
+private const val CATCH_UP_US = -500_000L
+private const val SHOW_EVERY_US = 40_000L
+
+/**
+ * Decoders that don't survive a picture of another size, without always saying so. Amlogic: they fail, or bring the box down.
+ * Nvidia: green and old pictures. Android's software ones: one took 1123 pictures and gave one (report 717). A new one costs
+ * about 0.1 s. MediaTek's stay: there it is the new decoder on the same surface that fails.
+ */
+internal fun needsNewDecoderForSize(decoder: String): Boolean = decoder.contains("amlogic", ignoreCase = true) ||
+    listOf("OMX.Nvidia", "c2.android.", "OMX.google.").any { decoder.startsWith(it, ignoreCase = true) }

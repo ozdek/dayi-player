@@ -27,6 +27,14 @@ class AudioDecoderFallbackTest {
         assertFalse(hlsTracksMismatch(PlaybackException("x", java.io.IOException("Response code: 403"), PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS)))
     }
 
+    /** Report 645: a decoder couldn't start on a surface the stuck one before it still held: once more on a new one. */
+    @Test
+    fun aPictureDecoderThatCannotStartIsToldApart() {
+        assertTrue(videoDecoderFailed(rendererError(MimeTypes.VIDEO_H264)))
+        assertFalse(videoDecoderFailed(rendererError(MimeTypes.AUDIO_AAC)))
+        assertFalse(videoDecoderFailed(PlaybackException("x", null, PlaybackException.ERROR_CODE_DECODER_INIT_FAILED)))
+    }
+
     @Test
     fun aSoundDecoderThatFailsIsSwappedForTheSoftwareOne() {
         assertTrue(audioDecoderFailed(rendererError(MimeTypes.AUDIO_MPEG_L2)))

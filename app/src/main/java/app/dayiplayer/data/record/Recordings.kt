@@ -413,7 +413,8 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
                 val now = System.currentTimeMillis()
                 if (now - lastSaved > 5_000) { lastSaved = now; kotlinx.coroutines.runBlocking { dao.setFile(id, file?.path, bytes) } }
             }
-            val recorder = StreamRecorder(graph.http)
+            // GitHub #238: a list whose address stops after some minutes is asked for at the channel's link again, as while watching.
+            val recorder = StreamRecorder(graph.http.newBuilder().addInterceptor(app.dayiplayer.player.LiveListInterceptor()).build())
             Recordings.active[id] = recorder
             if (id in Recordings.stopping) throw StoppedByViewer()
             bytes = before + if (download != null && archive) {
@@ -460,8 +461,8 @@ class RecordingWorker(context: Context, params: WorkerParameters) : CoroutineWor
         } catch (e: Exception) {
             val why = e.message?.let(Recordings::reasonForLog)
             val line = "stopped after ${bytes / 1_048_576} MB: ${e.javaClass.simpleName}${why?.let { " ($it)" }.orEmpty()}"
-            // Only what is the app's own to fix goes to the developer by itself: not a protected channel or a server's refusal (report 495).
-            if (why != null && (why.startsWith("HTTP ") || "is encrypted" in why)) app.dayiplayer.data.EventLog.note("Recording", line)
+            // Only what is the app's own to fix goes to the developer by itself: not a protected channel, a server's refusal (report 495) or a full disk (726).
+            if (why != null && (why.startsWith("HTTP ") || "is encrypted" in why || "ENOSPC" in why)) app.dayiplayer.data.EventLog.note("Recording", line)
             else app.dayiplayer.data.EventLog.problem("Recording", line)
             dao.setFile(id, file?.path, bytes)
             dao.setStatus(id, if (bytes > 0 && download == null) RecordingStatus.DONE else RecordingStatus.FAILED, e.message ?: t("Recording failed"))

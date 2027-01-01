@@ -443,15 +443,17 @@ class PlaylistRepository(
      * under [mode], then the guide. At start the guide only updates when [guideOnStart] is on and it
      * is over an hour old, or when a playlist was just reloaded.
      */
-    suspend fun scheduledUpdate(mode: PlaylistUpdate, atStart: Boolean, guideOnStart: Boolean) {
+    suspend fun scheduledUpdate(mode: PlaylistUpdate, atStart: Boolean, guideOnStart: Boolean, again: Boolean = false) {
         val enabled = db.playlists().all().filter { it.enabled }
         val now = clock()
         val due = enabled.filter { SyncScheduler.playlistDue(mode, it.lastSyncAt, now, atStart, appUpdatedAt()) }
         // Only playlists that did reload bring the guide along: one whose server is gone stays due, and its failed reload
         // made every start and every return from the home screen download all the guides again (Fire TV reports 280–295).
         val reloaded = syncLock.withLock { due.filter { p -> runCatching { playlistSyncer.sync(p.id) }.isSuccess } }
-        if (!atStart || reloaded.isNotEmpty() || SyncScheduler.shouldSyncOnStart(guideOnStart, oldestGuideUpdate(enabled), now)) {
-            guideLock.withLock { runCatching { epgSyncer.syncPlaylists(enabled.map { it.id }) } } // shared guide links download once
+        if (!atStart || again || reloaded.isNotEmpty() || SyncScheduler.shouldSyncOnStart(guideOnStart, oldestGuideUpdate(enabled), now)) {
+            // An update that was stopped and goes on leaves what it already loaded (report 734: it never got to the end).
+            val since = if (again && reloaded.isEmpty()) now - SyncScheduler.AGAIN_MS else now
+            guideLock.withLock { runCatching { epgSyncer.syncPlaylists(enabled.map { it.id }, loadedSince = since) } } // shared guide links download once
         }
         libraryLock.withLock { for (p in reloaded) runCatching { librarySyncer?.sync(p.id) } }
     }
