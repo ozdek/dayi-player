@@ -2062,5 +2062,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access-ൽ ഒരു കീ ഉണ്ടാക്കി ഇവിടെ MDBList-ൽ പകർത്തുക. സൗജന്യ കീയ്ക്ക് പ്രതിദിന പരിധിയുണ്ട്.",
 "RT audience %s": "RT പ്രേക്ഷകർ %s",
 "Language of film and series information": "സിനിമ, സീരീസ് വിവരങ്ങളുടെ ഭാഷ",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "നിങ്ങളുടെ TMDB കീ ഉപയോഗിച്ച് TMDB-യിൽ നിന്നുള്ള വിവരണങ്ങൾ, വിഭാഗങ്ങൾ, അഭിനേതാക്കൾ. നിങ്ങളുടെ ദാതാവ് അയക്കുന്നത് അതേപടി തുടരും."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "നിങ്ങളുടെ TMDB കീ ഉപയോഗിച്ച് TMDB-യിൽ നിന്നുള്ള വിവരണങ്ങൾ, വിഭാഗങ്ങൾ, അഭിനേതാക്കൾ. നിങ്ങളുടെ ദാതാവ് അയക്കുന്നത് അതേപടി തുടരും.",
+"Simkl watchlist: films": "Simkl വാച്ച്‌ലിസ്റ്റ്: സിനിമകൾ",
+"Simkl watchlist: series": "Simkl വാച്ച്‌ലിസ്റ്റ്: സീരീസ്",
+"Trending films on Simkl": "Simkl-ൽ ട്രെൻഡിംഗ് സിനിമകൾ",
+"Trending series on Simkl": "Simkl-ൽ ട്രെൻഡിംഗ് സീരീസ്",
+"Trending anime on Simkl": "Simkl-ൽ ട്രെൻഡിംഗ് ആനിമെ",
+"From Simkl": "Simkl-ൽ നിന്ന്",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl വാച്ച്‌ലിസ്റ്റ് നിരകൾക്ക് നിങ്ങളുടെ Simkl അക്കൗണ്ട് വേണം (ക്രമീകരണം → ബന്ധിപ്പിച്ച സേവനങ്ങളും AI-യും). Simkl ട്രെൻഡിംഗ് അക്കൗണ്ട് ഇല്ലാതെയും പ്രവർത്തിക്കും."
 }

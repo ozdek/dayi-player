@@ -2150,5 +2150,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access altında bir anahtar oluşturup buradaki MDBList alanına kopyalayın. Ücretsiz anahtarın günlük sınırı vardır.",
 "RT audience %s": "RT izleyici %s",
 "Language of film and series information": "Film ve dizi bilgilerinin dili",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Açıklamalar, türler ve oyuncular TMDB'den, TMDB anahtarınızla. Sağlayıcınızın gönderdikleri olduğu gibi kalır."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Açıklamalar, türler ve oyuncular TMDB'den, TMDB anahtarınızla. Sağlayıcınızın gönderdikleri olduğu gibi kalır.",
+"Simkl watchlist: films": "Simkl izleme listesi: filmler",
+"Simkl watchlist: series": "Simkl izleme listesi: diziler",
+"Trending films on Simkl": "Simkl'da trend filmler",
+"Trending series on Simkl": "Simkl'da trend diziler",
+"Trending anime on Simkl": "Simkl'da trend animeler",
+"From Simkl": "Simkl'dan",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl izleme listesi satırları için Simkl hesabın gerekir (Ayarlar → Bağlı hizmetler ve yapay zekâ). Simkl'da trend satırları hesapsız çalışır."
 }

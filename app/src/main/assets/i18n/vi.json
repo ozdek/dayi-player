@@ -2063,5 +2063,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Trong API access, tạo một khóa rồi dán vào ô MDBList ở đây. Khóa miễn phí có giới hạn hằng ngày.",
 "RT audience %s": "Khán giả RT %s",
 "Language of film and series information": "Ngôn ngữ thông tin phim",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Mô tả, thể loại và diễn viên từ TMDB, với khóa TMDB của bạn. Nội dung nhà cung cấp gửi được giữ nguyên."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Mô tả, thể loại và diễn viên từ TMDB, với khóa TMDB của bạn. Nội dung nhà cung cấp gửi được giữ nguyên.",
+"Simkl watchlist: films": "Danh sách xem Simkl: phim lẻ",
+"Simkl watchlist: series": "Danh sách xem Simkl: phim bộ",
+"Trending films on Simkl": "Phim lẻ thịnh hành trên Simkl",
+"Trending series on Simkl": "Phim bộ thịnh hành trên Simkl",
+"Trending anime on Simkl": "Anime thịnh hành trên Simkl",
+"From Simkl": "Từ Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Các hàng từ danh sách xem Simkl cần tài khoản Simkl của bạn (Cài đặt → Dịch vụ đã kết nối và AI). Mục thịnh hành trên Simkl dùng được mà không cần tài khoản."
 }

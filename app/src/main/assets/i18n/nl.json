@@ -2063,5 +2063,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Maak onder API access een sleutel en kopieer die hier bij MDBList. Een gratis sleutel heeft een daglimiet.",
 "RT audience %s": "RT-publiek %s",
 "Language of film and series information": "Taal van film- en serie-informatie",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Beschrijvingen, genres en cast van TMDB, met je TMDB-sleutel. Wat je aanbieder stuurt, blijft zoals het is."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Beschrijvingen, genres en cast van TMDB, met je TMDB-sleutel. Wat je aanbieder stuurt, blijft zoals het is.",
+"Simkl watchlist: films": "Simkl-kijklijst: films",
+"Simkl watchlist: series": "Simkl-kijklijst: series",
+"Trending films on Simkl": "Trending films op Simkl",
+"Trending series on Simkl": "Trending series op Simkl",
+"Trending anime on Simkl": "Trending anime op Simkl",
+"From Simkl": "Van Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "De rijen uit de Simkl-kijklijst hebben je Simkl-account nodig (Instellingen → Verbonden diensten en AI). Trending op Simkl werkt ook zonder."
 }

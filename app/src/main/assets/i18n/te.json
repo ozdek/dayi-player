@@ -2062,5 +2062,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API accessలో కీ సృష్టించి ఇక్కడ MDBListలో కాపీ చేయండి. ఉచిత కీకి రోజువారీ పరిమితి ఉంటుంది.",
 "RT audience %s": "RT ప్రేక్షకులు %s",
 "Language of film and series information": "సినిమా, సిరీస్ సమాచారం భాష",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "మీ TMDB కీతో TMDB నుండి వివరణలు, జానర్లు, తారాగణం. మీ ప్రొవైడర్ పంపేది అలాగే ఉంటుంది."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "మీ TMDB కీతో TMDB నుండి వివరణలు, జానర్లు, తారాగణం. మీ ప్రొవైడర్ పంపేది అలాగే ఉంటుంది.",
+"Simkl watchlist: films": "Simkl వాచ్‌లిస్ట్: సినిమాలు",
+"Simkl watchlist: series": "Simkl వాచ్‌లిస్ట్: సిరీస్‌లు",
+"Trending films on Simkl": "Simkl లో ట్రెండింగ్ సినిమాలు",
+"Trending series on Simkl": "Simkl లో ట్రెండింగ్ సిరీస్‌లు",
+"Trending anime on Simkl": "Simkl లో ట్రెండింగ్ అనిమే",
+"From Simkl": "Simkl నుండి",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl వాచ్‌లిస్ట్ వరుసలకు మీ Simkl ఖాతా కావాలి (సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AI). Simkl ట్రెండింగ్ ఖాతా లేకుండానే పనిచేస్తుంది."
 }

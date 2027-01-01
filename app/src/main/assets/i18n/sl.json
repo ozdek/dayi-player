@@ -2062,5 +2062,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Pod API access ustvarite ključ in ga kopirajte sem v MDBList. Brezplačni ključ ima dnevno omejitev.",
 "RT audience %s": "Občinstvo RT %s",
 "Language of film and series information": "Jezik podatkov o filmih in serijah",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Opisi, žanri in igralci s TMDB z vašim ključem TMDB. Kar pošlje ponudnik, ostane nespremenjeno."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Opisi, žanri in igralci s TMDB z vašim ključem TMDB. Kar pošlje ponudnik, ostane nespremenjeno.",
+"Simkl watchlist: films": "Seznam za ogled Simkl: filmi",
+"Simkl watchlist: series": "Seznam za ogled Simkl: serije",
+"Trending films on Simkl": "Priljubljeni filmi na Simklu",
+"Trending series on Simkl": "Priljubljene serije na Simklu",
+"Trending anime on Simkl": "Priljubljeni anime na Simklu",
+"From Simkl": "Iz Simkla",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Vrstice s seznama za ogled potrebujejo vaš račun Simkl (Nastavitve → Povezane storitve in UI). Trendi na Simklu delujejo tudi brez računa."
 }

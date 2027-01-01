@@ -2057,5 +2057,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Opret en nøgle under API access, og kopiér den ind i MDBList her. En gratis nøgle har en daglig grænse.",
 "RT audience %s": "RT-publikum %s",
 "Language of film and series information": "Sprog for film- og serieoplysninger",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Beskrivelser, genrer og medvirkende fra TMDB med din TMDB-nøgle. Det, din udbyder sender, forbliver uændret."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Beskrivelser, genrer og medvirkende fra TMDB med din TMDB-nøgle. Det, din udbyder sender, forbliver uændret.",
+"Simkl watchlist: films": "Simkl-watchliste: film",
+"Simkl watchlist: series": "Simkl-watchliste: serier",
+"Trending films on Simkl": "Populære film på Simkl",
+"Trending series on Simkl": "Populære serier på Simkl",
+"Trending anime on Simkl": "Populær anime på Simkl",
+"From Simkl": "Fra Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Rækkerne med din Simkl-watchliste kræver din Simkl-konto (Indstillinger → Tilknyttede tjenester og AI). Populært på Simkl virker uden."
 }

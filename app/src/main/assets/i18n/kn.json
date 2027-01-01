@@ -2062,5 +2062,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access ನಲ್ಲಿ ಕೀ ರಚಿಸಿ ಇಲ್ಲಿ MDBList ಗೆ ನಕಲಿಸಿ. ಉಚಿತ ಕೀಗೆ ದೈನಂದಿನ ಮಿತಿ ಇದೆ.",
 "RT audience %s": "RT ಪ್ರೇಕ್ಷಕರು %s",
 "Language of film and series information": "ಚಲನಚಿತ್ರ ಮತ್ತು ಸರಣಿ ಮಾಹಿತಿಯ ಭಾಷೆ",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "ನಿಮ್ಮ TMDB ಕೀಯೊಂದಿಗೆ TMDB ಯಿಂದ ವಿವರಣೆಗಳು, ಪ್ರಕಾರಗಳು ಮತ್ತು ಪಾತ್ರವರ್ಗ. ನಿಮ್ಮ ಪೂರೈಕೆದಾರ ಕಳುಹಿಸುವುದು ಹಾಗೆಯೇ ಇರುತ್ತದೆ."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "ನಿಮ್ಮ TMDB ಕೀಯೊಂದಿಗೆ TMDB ಯಿಂದ ವಿವರಣೆಗಳು, ಪ್ರಕಾರಗಳು ಮತ್ತು ಪಾತ್ರವರ್ಗ. ನಿಮ್ಮ ಪೂರೈಕೆದಾರ ಕಳುಹಿಸುವುದು ಹಾಗೆಯೇ ಇರುತ್ತದೆ.",
+"Simkl watchlist: films": "Simkl ವಾಚ್‌ಲಿಸ್ಟ್: ಚಲನಚಿತ್ರಗಳು",
+"Simkl watchlist: series": "Simkl ವಾಚ್‌ಲಿಸ್ಟ್: ಸರಣಿಗಳು",
+"Trending films on Simkl": "Simkl ನಲ್ಲಿ ಟ್ರೆಂಡಿಂಗ್ ಚಲನಚಿತ್ರಗಳು",
+"Trending series on Simkl": "Simkl ನಲ್ಲಿ ಟ್ರೆಂಡಿಂಗ್ ಸರಣಿಗಳು",
+"Trending anime on Simkl": "Simkl ನಲ್ಲಿ ಟ್ರೆಂಡಿಂಗ್ ಅನಿಮೆ",
+"From Simkl": "Simkl ಇಂದ",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl ವಾಚ್‌ಲಿಸ್ಟ್ ಸಾಲುಗಳಿಗೆ ನಿಮ್ಮ Simkl ಖಾತೆ ಬೇಕು (ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಸಂಪರ್ಕಿತ ಸೇವೆಗಳು ಮತ್ತು AI). Simkl ಟ್ರೆಂಡಿಂಗ್ ಖಾತೆ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ."
 }

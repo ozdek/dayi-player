@@ -2063,5 +2063,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access-ში შექმენით გასაღები და ჩააკოპირეთ აქ, MDBList-ში. უფასო გასაღებს დღიური ლიმიტი აქვს.",
 "RT audience %s": "RT მაყურებელი %s",
 "Language of film and series information": "ფილმებისა და სერიალების ინფორმაციის ენა",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "აღწერები, ჟანრები და მსახიობები TMDB-დან, თქვენი TMDB გასაღებით. რასაც პროვაიდერი აგზავნის, უცვლელი რჩება."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "აღწერები, ჟანრები და მსახიობები TMDB-დან, თქვენი TMDB გასაღებით. რასაც პროვაიდერი აგზავნის, უცვლელი რჩება.",
+"Simkl watchlist: films": "Simkl-ის საყურებელი სია: ფილმები",
+"Simkl watchlist: series": "Simkl-ის საყურებელი სია: სერიალები",
+"Trending films on Simkl": "პოპულარული ფილმები Simkl-ზე",
+"Trending series on Simkl": "პოპულარული სერიალები Simkl-ზე",
+"Trending anime on Simkl": "პოპულარული ანიმე Simkl-ზე",
+"From Simkl": "Simkl-დან",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl-ის საყურებელი სიის რიგებს თქვენი Simkl ანგარიში სჭირდება (პარამეტრები → დაკავშირებული სერვისები და AI). Simkl-ის პოპულარული ანგარიშის გარეშეც მუშაობს."
 }

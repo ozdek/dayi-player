@@ -2062,5 +2062,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Skiltyje API access sukurkite raktą ir nukopijuokite jį čia į MDBList. Nemokamas raktas turi dienos limitą.",
 "RT audience %s": "RT žiūrovai %s",
 "Language of film and series information": "Filmų ir serialų informacijos kalba",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Aprašymai, žanrai ir aktoriai iš TMDB su jūsų TMDB raktu. Ką siunčia tiekėjas, lieka nepakeista."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Aprašymai, žanrai ir aktoriai iš TMDB su jūsų TMDB raktu. Ką siunčia tiekėjas, lieka nepakeista.",
+"Simkl watchlist: films": "Simkl žiūrėjimo sąrašas: filmai",
+"Simkl watchlist: series": "Simkl žiūrėjimo sąrašas: serialai",
+"Trending films on Simkl": "Populiarūs filmai Simkl",
+"Trending series on Simkl": "Populiarūs serialai Simkl",
+"Trending anime on Simkl": "Populiarūs anime Simkl",
+"From Simkl": "Iš Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl žiūrėjimo sąrašo eilutėms reikia jūsų Simkl paskyros (Nustatymai → Prijungtos paslaugos ir DI). Populiarūs Simkl veikia ir be jos."
 }

@@ -2070,5 +2070,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. В разделе API access создайте ключ и вставьте его сюда в MDBList. У бесплатного ключа есть дневной лимит.",
 "RT audience %s": "Зрители RT %s",
 "Language of film and series information": "Язык информации о фильмах и сериалах",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Описания, жанры и актёры из TMDB с вашим ключом TMDB. То, что присылает провайдер, остаётся как есть."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Описания, жанры и актёры из TMDB с вашим ключом TMDB. То, что присылает провайдер, остаётся как есть.",
+"Simkl watchlist: films": "Список Simkl: фильмы",
+"Simkl watchlist: series": "Список Simkl: сериалы",
+"Trending films on Simkl": "Популярные фильмы в Simkl",
+"Trending series on Simkl": "Популярные сериалы в Simkl",
+"Trending anime on Simkl": "Популярные аниме в Simkl",
+"From Simkl": "Из Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Для рядов из списка Simkl нужен ваш аккаунт Simkl (Настройки → Подключённые сервисы и ИИ). Популярное в Simkl работает и без него."
 }

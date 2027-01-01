@@ -2062,5 +2062,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access ਵਿੱਚ ਇੱਕ ਕੁੰਜੀ ਬਣਾਓ ਅਤੇ ਇੱਥੇ MDBList ਵਿੱਚ ਕਾਪੀ ਕਰੋ। ਮੁਫ਼ਤ ਕੁੰਜੀ ਦੀ ਰੋਜ਼ਾਨਾ ਹੱਦ ਹੁੰਦੀ ਹੈ।",
 "RT audience %s": "RT ਦਰਸ਼ਕ %s",
 "Language of film and series information": "ਫ਼ਿਲਮ ਅਤੇ ਸੀਰੀਜ਼ ਜਾਣਕਾਰੀ ਦੀ ਭਾਸ਼ਾ",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "ਤੁਹਾਡੀ TMDB ਕੁੰਜੀ ਨਾਲ TMDB ਤੋਂ ਵੇਰਵੇ, ਸ਼੍ਰੇਣੀਆਂ ਅਤੇ ਕਲਾਕਾਰ। ਜੋ ਤੁਹਾਡਾ ਪ੍ਰੋਵਾਈਡਰ ਭੇਜਦਾ ਹੈ, ਉਹ ਉਵੇਂ ਹੀ ਰਹਿੰਦਾ ਹੈ।"
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "ਤੁਹਾਡੀ TMDB ਕੁੰਜੀ ਨਾਲ TMDB ਤੋਂ ਵੇਰਵੇ, ਸ਼੍ਰੇਣੀਆਂ ਅਤੇ ਕਲਾਕਾਰ। ਜੋ ਤੁਹਾਡਾ ਪ੍ਰੋਵਾਈਡਰ ਭੇਜਦਾ ਹੈ, ਉਹ ਉਵੇਂ ਹੀ ਰਹਿੰਦਾ ਹੈ।",
+"Simkl watchlist: films": "Simkl ਵਾਚਲਿਸਟ: ਫ਼ਿਲਮਾਂ",
+"Simkl watchlist: series": "Simkl ਵਾਚਲਿਸਟ: ਲੜੀਆਂ",
+"Trending films on Simkl": "Simkl 'ਤੇ ਰੁਝਾਨ ਵਾਲੀਆਂ ਫ਼ਿਲਮਾਂ",
+"Trending series on Simkl": "Simkl 'ਤੇ ਰੁਝਾਨ ਵਾਲੀਆਂ ਲੜੀਆਂ",
+"Trending anime on Simkl": "Simkl 'ਤੇ ਰੁਝਾਨ ਵਾਲਾ ਐਨੀਮੇ",
+"From Simkl": "Simkl ਤੋਂ",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl ਵਾਚਲਿਸਟ ਦੀਆਂ ਕਤਾਰਾਂ ਲਈ ਤੁਹਾਡਾ Simkl ਖਾਤਾ ਚਾਹੀਦਾ ਹੈ (ਸੈਟਿੰਗਾਂ → ਜੁੜੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ AI)। Simkl ਦੇ ਰੁਝਾਨ ਬਿਨਾਂ ਖਾਤੇ ਦੇ ਚੱਲਦੇ ਹਨ।"
 }

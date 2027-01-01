@@ -2062,5 +2062,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access-இல் ஒரு விசையை உருவாக்கி இங்கே MDBList-இல் நகலெடுக்கவும். இலவச விசைக்கு தினசரி வரம்பு உண்டு.",
 "RT audience %s": "RT பார்வையாளர் %s",
 "Language of film and series information": "திரைப்படம், தொடர் தகவல்களின் மொழி",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "உங்கள் TMDB விசையுடன் TMDB-இலிருந்து விவரங்கள், வகைகள், நடிகர்கள். உங்கள் வழங்குநர் அனுப்புவது அப்படியே இருக்கும்."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "உங்கள் TMDB விசையுடன் TMDB-இலிருந்து விவரங்கள், வகைகள், நடிகர்கள். உங்கள் வழங்குநர் அனுப்புவது அப்படியே இருக்கும்.",
+"Simkl watchlist: films": "Simkl பார்வைப் பட்டியல்: திரைப்படங்கள்",
+"Simkl watchlist: series": "Simkl பார்வைப் பட்டியல்: தொடர்கள்",
+"Trending films on Simkl": "Simkl-இல் பிரபலமான திரைப்படங்கள்",
+"Trending series on Simkl": "Simkl-இல் பிரபலமான தொடர்கள்",
+"Trending anime on Simkl": "Simkl-இல் பிரபலமான அனிமே",
+"From Simkl": "Simkl இலிருந்து",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl பார்வைப் பட்டியல் வரிசைகளுக்கு உங்கள் Simkl கணக்கு தேவை (அமைப்புகள் → இணைக்கப்பட்ட சேவைகள் மற்றும் AI). Simkl பிரபலங்கள் கணக்கு இல்லாமலும் இயங்கும்."
 }

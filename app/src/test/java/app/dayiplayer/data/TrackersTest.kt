@@ -1,5 +1,6 @@
 package app.dayiplayer.data
 
+import app.dayiplayer.core.meta.Kind
 import android.content.Context
 import app.dayiplayer.core.meta.TmdbHit
 import androidx.test.core.app.ApplicationProvider
@@ -54,7 +55,7 @@ class TrackersTest {
         runBlocking { settings.update { Tracker.SIMKL.withClientId(it, simklId) } }
     }
 
-    private fun newTrackers() = Trackers(OkHttpClient(), settings, dir, "1.0", simklApi = "$base/simkl", now = { now }, lockMs = 10)
+    private fun newTrackers() = Trackers(OkHttpClient(), settings, dir, "1.0", simklApi = "$base/simkl", now = { now }, lockMs = 10, simklData = "$base/data")
 
     @After
     fun tearDown() { server.shutdown() }
@@ -420,5 +421,30 @@ class TrackersTest {
         val episode = state.pausedAt(true, "Breaking Bad", 2008, null, null)!!
         assertEquals(Triple(1, 3, 42.5f), Triple(episode.season, episode.episode, episode.percent))
         assertEquals(10f, state.pausedAt(false, "Heat", 1995, null, null)!!.percent)
+    }
+
+    @Test
+    fun trendingIsAPublicFileKeptForSomeHoursAndWhenOffline() = runBlocking {
+        routes["/data/discover/trending/anime/week_100.json"] = answer(
+            """[{"title":"Made Up Saga","title_romaji":"Tsukutta","anime_type":"tv","release_date":"10/03/2026","ids":{"tmdb":"11"},"genres":["Action"]},
+                {"title":"Made Up Film","anime_type":"movie","ids":{}},
+                {"title":"Not For This Page","anime_type":"tv","ids":{"tmdb":"12"},"genres":["Hentai"]}]""",
+        )
+        val found = trackers.trending(HomeSections.SIMKL_TRENDING_ANIME)!!
+        assertEquals(listOf("Made Up Saga", "Tsukutta", "Made Up Film"), found.map { it.title })
+        assertEquals(listOf(11L, 11L, -2L), found.map { it.id })
+        assertEquals(listOf(Kind.TV, Kind.TV, Kind.MOVIE), found.map { it.kind })
+        assertEquals(2026, found.first().year)
+        val asked = requests("/data/").single()
+        assertNull(asked.getHeader("Authorization"))
+        assertTrue("client_id=$simklId" in asked.path!!)
+        // Still fresh: not asked again. Later and out of reach: the kept one.
+        assertEquals(found, trackers.trending(HomeSections.SIMKL_TRENDING_ANIME))
+        assertEquals(1, requests("/data/").size)
+        now += 7 * 3_600_000L
+        routes.clear()
+        assertEquals(found, trackers.trending(HomeSections.SIMKL_TRENDING_ANIME))
+        assertEquals(2, requests("/data/").size)
+        assertNull(trackers.trending(HomeSections.SIMKL_TRENDING_FILMS))
     }
 }

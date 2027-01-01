@@ -2067,5 +2067,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. 在 API access 中创建密钥，并复制到此处的 MDBList。免费密钥有每日上限。",
 "RT audience %s": "RT 观众 %s",
 "Language of film and series information": "影视信息语言",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "使用您的 TMDB 密钥从 TMDB 获取简介、类型和演员。提供商发送的内容保持不变。"
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "使用您的 TMDB 密钥从 TMDB 获取简介、类型和演员。提供商发送的内容保持不变。",
+"Simkl watchlist: films": "Simkl 待看列表：电影",
+"Simkl watchlist: series": "Simkl 待看列表：剧集",
+"Trending films on Simkl": "Simkl 热门电影",
+"Trending series on Simkl": "Simkl 热门剧集",
+"Trending anime on Simkl": "Simkl 热门动漫",
+"From Simkl": "来自 Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl 待看列表栏目需要你的 Simkl 账户（设置 → 已连接的服务和 AI）。Simkl 热门无需账户即可使用。"
 }

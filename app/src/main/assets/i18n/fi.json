@@ -2062,5 +2062,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Luo API access -kohdassa avain ja kopioi se tähän MDBList-kenttään. Ilmaisella avaimella on päiväraja.",
 "RT audience %s": "RT-yleisö %s",
 "Language of film and series information": "Elokuvien ja sarjojen tietojen kieli",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Kuvaukset, lajityypit ja näyttelijät TMDB:stä TMDB-avaimellasi. Palveluntarjoajan lähettämät tiedot pysyvät ennallaan."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Kuvaukset, lajityypit ja näyttelijät TMDB:stä TMDB-avaimellasi. Palveluntarjoajan lähettämät tiedot pysyvät ennallaan.",
+"Simkl watchlist: films": "Simklin katselulista: elokuvat",
+"Simkl watchlist: series": "Simklin katselulista: sarjat",
+"Trending films on Simkl": "Suositut elokuvat Simklissä",
+"Trending series on Simkl": "Suositut sarjat Simklissä",
+"Trending anime on Simkl": "Suosittu anime Simklissä",
+"From Simkl": "Simklistä",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simklin katselulistan rivit vaativat Simkl-tilisi (Asetukset → Yhdistetyt palvelut ja tekoäly). Simklin suosituimmat toimivat ilman tiliä."
 }

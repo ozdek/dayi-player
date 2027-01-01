@@ -2070,5 +2070,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. ضمن API access، أنشئ مفتاحًا وانسخه هنا في MDBList. للمفتاح المجاني حد يومي.",
 "RT audience %s": "جمهور RT %s",
 "Language of film and series information": "لغة معلومات الأفلام والمسلسلات",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "الأوصاف والأنواع والممثلون من TMDB باستخدام مفتاح TMDB الخاص بك. ما يرسله مزودك يبقى كما هو."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "الأوصاف والأنواع والممثلون من TMDB باستخدام مفتاح TMDB الخاص بك. ما يرسله مزودك يبقى كما هو.",
+"Simkl watchlist: films": "قائمة المشاهدة في Simkl: أفلام",
+"Simkl watchlist: series": "قائمة المشاهدة في Simkl: مسلسلات",
+"Trending films on Simkl": "الأفلام الرائجة على Simkl",
+"Trending series on Simkl": "المسلسلات الرائجة على Simkl",
+"Trending anime on Simkl": "الأنمي الرائج على Simkl",
+"From Simkl": "من Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "تحتاج صفوف قائمة المشاهدة في Simkl إلى حسابك في Simkl ‏(الإعدادات ← الخدمات المتصلة والذكاء الاصطناعي). أما الرائج على Simkl فيعمل من دون حساب."
 }

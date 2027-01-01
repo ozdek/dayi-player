@@ -2063,5 +2063,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. V časti API access vytvorte kľúč a skopírujte ho sem do MDBList. Bezplatný kľúč má denný limit.",
 "RT audience %s": "Diváci RT %s",
 "Language of film and series information": "Jazyk informácií o filmoch a seriáloch",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Popisy, žánre a obsadenie z TMDB s vaším kľúčom TMDB. To, čo posiela poskytovateľ, ostáva bez zmeny."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Popisy, žánre a obsadenie z TMDB s vaším kľúčom TMDB. To, čo posiela poskytovateľ, ostáva bez zmeny.",
+"Simkl watchlist: films": "Zoznam na pozretie Simkl: filmy",
+"Simkl watchlist: series": "Zoznam na pozretie Simkl: seriály",
+"Trending films on Simkl": "Populárne filmy na Simkl",
+"Trending series on Simkl": "Populárne seriály na Simkl",
+"Trending anime on Simkl": "Populárne anime na Simkl",
+"From Simkl": "Zo Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Riadky zo zoznamu na pozretie potrebujú váš účet Simkl (Nastavenia → Pripojené služby a AI). Populárne na Simkl funguje aj bez účtu."
 }

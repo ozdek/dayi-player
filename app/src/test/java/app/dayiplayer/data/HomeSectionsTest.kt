@@ -37,6 +37,16 @@ class HomeSectionsTest {
     }
 
     @Test
+    fun simklsRowsStartOff() {
+        val s = HomeSections()
+        HomeSections.SIMKL.forEach { assertFalse(s.isOn(it)) }
+        assertTrue(s.ids().containsAll(HomeSections.SIMKL))
+        val on = s.toggle(HomeSections.SIMKL_TRENDING_FILMS)
+        assertEquals(HomeSections.SIMKL_TRENDING_FILMS, on.shown().last())
+        assertEquals(s, on.toggle(HomeSections.SIMKL_TRENDING_FILMS))
+    }
+
+    @Test
     fun aListIsNamedByItsLinkOrNumber() {
         assertEquals(8201L, HomeSections.listNumber(" https://www.themoviedb.org/list/8201-some-name "))
         assertEquals(8201L, HomeSections.listNumber("themoviedb.org/tr-TR/list/8201"))

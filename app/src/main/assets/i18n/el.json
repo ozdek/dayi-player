@@ -2063,5 +2063,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Στο API access δημιουργήστε ένα κλειδί και αντιγράψτε το εδώ στο MDBList. Το δωρεάν κλειδί έχει ημερήσιο όριο.",
 "RT audience %s": "Κοινό RT %s",
 "Language of film and series information": "Γλώσσα πληροφοριών ταινιών και σειρών",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Περιγραφές, είδη και ηθοποιοί από το TMDB με το κλειδί σας TMDB. Ό,τι στέλνει ο πάροχός σας μένει όπως είναι."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Περιγραφές, είδη και ηθοποιοί από το TMDB με το κλειδί σας TMDB. Ό,τι στέλνει ο πάροχός σας μένει όπως είναι.",
+"Simkl watchlist: films": "Λίστα παρακολούθησης Simkl: ταινίες",
+"Simkl watchlist: series": "Λίστα παρακολούθησης Simkl: σειρές",
+"Trending films on Simkl": "Δημοφιλείς ταινίες στο Simkl",
+"Trending series on Simkl": "Δημοφιλείς σειρές στο Simkl",
+"Trending anime on Simkl": "Δημοφιλή anime στο Simkl",
+"From Simkl": "Από το Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Οι σειρές της λίστας παρακολούθησης χρειάζονται τον λογαριασμό σας Simkl (Ρυθμίσεις → Συνδεδεμένες υπηρεσίες και ΤΝ). Οι τάσεις του Simkl λειτουργούν και χωρίς λογαριασμό."
 }

@@ -14,6 +14,7 @@ import app.dayiplayer.core.meta.TmdbHit
 import app.dayiplayer.core.xtream.XtreamDetails
 import app.dayiplayer.core.meta.TitleCleaner
 import app.dayiplayer.data.db.DayiPlayerDatabase
+import app.dayiplayer.core.meta.TmdbTitle
 import java.io.File
 import java.io.IOException
 import java.net.URLEncoder
@@ -223,6 +224,7 @@ class Trackers(
     private val now: () -> Long = System::currentTimeMillis,
     /** How long a service that said "too soon" is left alone: Simkl takes one scrobble in 20 seconds. */
     private val lockMs: Long = 20_500,
+    private val simklData: String = "https://data.simkl.in",
 ) {
     private val userAgent = "$APP_PLAIN_NAME/$appVersion"
 
@@ -363,6 +365,31 @@ class Trackers(
         }.getOrNull()
         if (!show) return hits("movie")
         return hits("tv")?.ifEmpty { hits("anime") }
+    }
+
+    /**
+     * This week's most watched on Simkl for a home page section ([HomeSections.SIMKL]): a public file, so no account and
+     * nothing from the daily allowance. Kept some hours; an old one will do offline. Null when there is none.
+     */
+    suspend fun trending(section: String): List<TmdbTitle>? = withContext(Dispatchers.IO) {
+        val type = when (section) {
+            HomeSections.SIMKL_TRENDING_FILMS -> "movies"
+            HomeSections.SIMKL_TRENDING_SERIES -> "tv"
+            HomeSections.SIMKL_TRENDING_ANIME -> "anime"
+            else -> return@withContext null
+        }
+        val kept = File(dir, "trending_$type.json")
+        if (!kept.exists() || now() - kept.lastModified() >= TRENDING_MS) {
+            val id = Tracker.SIMKL.clientId(settings.settings.first())
+            val url = "$simklData/discover/trending/$type/week_100.json?client_id=${enc(id)}&app-name=dayi-player&app-version=${enc(appVersion)}"
+            val fresh = attempt { send(Request.Builder().url(url).header("User-Agent", userAgent).build()) }.getOrNull()?.takeIf { it.code == 200 }
+            if (fresh != null && simklTrending(fresh.body, type).isNotEmpty()) {
+                dir.mkdirs()
+                kept.writeText(fresh.body)
+                kept.setLastModified(now())
+            }
+        }
+        kept.takeIf { it.exists() }?.let { simklTrending(it.readText(), type) }?.ifEmpty { null }
     }
 
     // --- Playing and marking
@@ -559,6 +586,7 @@ class Trackers(
         private val JSON = "application/json".toMediaType()
         private const val DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code"
         private const val WEEK_S = 7 * 24 * 3600L
+        private const val TRENDING_MS = 6 * 3_600_000L
         private const val DAY_MS = 24 * 3_600_000L
         private const val PULL_GAP_MS = 15 * 60_000L
         private const val MAX_PENDING = 20
@@ -658,4 +686,22 @@ class TrackerWorker(context: Context, params: WorkerParameters) : CoroutineWorke
             wm.enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.KEEP, request)
         }
     }
+}
+
+private val ADULT_GENRES = setOf("Erotica", "Hentai")
+
+/** Simkl's trending file of [type] (movies, tv, anime), most watched first, without the adult ones. */
+internal fun simklTrending(json: String, type: String): List<TmdbTitle> {
+    val array = runCatching { org.json.JSONArray(json) }.getOrNull() ?: return emptyList()
+    return (0 until array.length()).mapNotNull { i ->
+        val o = array.optJSONObject(i) ?: return@mapNotNull null
+        val genres = o.optJSONArray("genres")
+        if (genres != null && (0 until genres.length()).any { genres.optString(it) in ADULT_GENRES }) return@mapNotNull null
+        val title = o.str("title") ?: return@mapNotNull null
+        val tmdb = o.optJSONObject("ids")?.str("tmdb")?.toLongOrNull()
+        val kind = if (type == "movies" || o.optString("anime_type") == "movie") Kind.MOVIE else Kind.TV
+        // "12/26/2026"
+        val year = o.str("release_date")?.takeLast(4)?.toIntOrNull()
+        TmdbTitle(tmdb ?: -(i + 1L), kind, title, year, o.str("title_romaji"))
+    }.flatMap { t -> listOfNotNull(t, t.originalTitle?.takeIf { it != t.title }?.let { t.copy(title = it) }) }
 }

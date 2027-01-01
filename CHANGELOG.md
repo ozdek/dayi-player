@@ -5,7 +5,8 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
-### New
+### Added
+- Simkl rows on the home page: your Plan to watch films and series, and what is trending on Simkl this week (films, series, anime). Turn them on in Settings → Menus → Home page sections. They show the titles your playlists have; trending needs no Simkl account.
 - More ratings on a film's or series' page: Metacritic (with your OMDb key), and TMDB's score beside IMDb's.
 - A free MDBList key (Settings → API keys) adds Rotten Tomatoes' audience score, Letterboxd and Trakt ratings.
 - Descriptions, genres and cast can be in another language than the app: Settings → Films and series → Language of film and series information.

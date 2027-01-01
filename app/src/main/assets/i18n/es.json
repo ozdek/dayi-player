@@ -2070,5 +2070,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. En API access, crea una clave y cópiala aquí en MDBList. Una clave gratuita tiene un límite diario.",
 "RT audience %s": "Público RT %s",
 "Language of film and series information": "Idioma de la información de películas y series",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Descripciones, géneros y reparto de TMDB, con tu clave de TMDB. Lo que envía tu proveedor queda como está."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Descripciones, géneros y reparto de TMDB, con tu clave de TMDB. Lo que envía tu proveedor queda como está.",
+"Simkl watchlist: films": "Lista de Simkl: películas",
+"Simkl watchlist: series": "Lista de Simkl: series",
+"Trending films on Simkl": "Películas en tendencia en Simkl",
+"Trending series on Simkl": "Series en tendencia en Simkl",
+"Trending anime on Simkl": "Anime en tendencia en Simkl",
+"From Simkl": "De Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Las filas de la lista de Simkl necesitan tu cuenta de Simkl (Ajustes → Servicios conectados e IA). Las tendencias de Simkl funcionan sin cuenta."
 }

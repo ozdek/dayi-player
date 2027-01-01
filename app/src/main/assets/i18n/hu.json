@@ -2063,5 +2063,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Az API access résznél hozzon létre kulcsot, és másolja ide az MDBList mezőbe. Az ingyenes kulcsnak napi korlátja van.",
 "RT audience %s": "RT közönség %s",
 "Language of film and series information": "Film- és sorozatadatok nyelve",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Leírások, műfajok és szereplők a TMDB-ről, az Ön TMDB-kulcsával. Amit a szolgáltató küld, változatlan marad."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Leírások, műfajok és szereplők a TMDB-ről, az Ön TMDB-kulcsával. Amit a szolgáltató küld, változatlan marad.",
+"Simkl watchlist: films": "Simkl figyelőlista: filmek",
+"Simkl watchlist: series": "Simkl figyelőlista: sorozatok",
+"Trending films on Simkl": "Felkapott filmek a Simklön",
+"Trending series on Simkl": "Felkapott sorozatok a Simklön",
+"Trending anime on Simkl": "Felkapott animék a Simklön",
+"From Simkl": "A Simklről",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "A Simkl figyelőlista soraihoz a Simkl-fiókod kell (Beállítások → Csatlakoztatott szolgáltatások és MI). A Simkl felkapott listái fiók nélkül is működnek."
 }

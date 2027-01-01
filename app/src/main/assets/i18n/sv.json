@@ -2059,5 +2059,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Skapa en nyckel under API access och kopiera in den i MDBList här. En gratis nyckel har en daglig gräns.",
 "RT audience %s": "RT-publik %s",
 "Language of film and series information": "Språk för film- och serieinformation",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Beskrivningar, genrer och skådespelare från TMDB med din TMDB-nyckel. Det din leverantör skickar förblir som det är."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Beskrivningar, genrer och skådespelare från TMDB med din TMDB-nyckel. Det din leverantör skickar förblir som det är.",
+"Simkl watchlist: films": "Simkl-bevakningslista: filmer",
+"Simkl watchlist: series": "Simkl-bevakningslista: serier",
+"Trending films on Simkl": "Trendande filmer på Simkl",
+"Trending series on Simkl": "Trendande serier på Simkl",
+"Trending anime on Simkl": "Trendande anime på Simkl",
+"From Simkl": "Från Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Raderna från din Simkl-bevakningslista kräver ditt Simkl-konto (Inställningar → Anslutna tjänster och AI). Trendar på Simkl fungerar utan."
 }

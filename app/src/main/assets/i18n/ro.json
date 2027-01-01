@@ -2057,5 +2057,12 @@
 "2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. La API access creați o cheie și copiați-o aici în MDBList. O cheie gratuită are o limită zilnică.",
 "RT audience %s": "Public RT %s",
 "Language of film and series information": "Limba informațiilor despre filme și seriale",
-"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Descrieri, genuri și distribuție de la TMDB, cu cheia dvs. TMDB. Ce trimite furnizorul rămâne neschimbat."
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Descrieri, genuri și distribuție de la TMDB, cu cheia dvs. TMDB. Ce trimite furnizorul rămâne neschimbat.",
+"Simkl watchlist: films": "Lista de urmărit Simkl: filme",
+"Simkl watchlist: series": "Lista de urmărit Simkl: seriale",
+"Trending films on Simkl": "Filme în tendințe pe Simkl",
+"Trending series on Simkl": "Seriale în tendințe pe Simkl",
+"Trending anime on Simkl": "Anime în tendințe pe Simkl",
+"From Simkl": "De pe Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Rândurile din lista Simkl au nevoie de contul tău Simkl (Setări → Servicii conectate și AI). Tendințele Simkl merg și fără cont."
 }
