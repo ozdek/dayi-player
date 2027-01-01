@@ -422,6 +422,22 @@ internal fun FilmsPage() {
     val scope = rememberCoroutineScope()
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     fun update(transform: (AppSettings) -> AppSettings) = scope.launch { graph.settings.update(transform) }
+    var pickLanguage by remember { mutableStateOf(false) }
+    if (pickLanguage) {
+        androidx.activity.compose.BackHandler { pickLanguage = false }
+        fun pick(tag: String?) {
+            pickLanguage = false
+            update { it.copy(online = it.online.copy(infoLanguage = tag)) }
+        }
+        app.dayiplayer.ui.player.ChoiceDialog(
+            title = t("Language of film and series information"),
+            choices = listOf(app.dayiplayer.ui.player.Choice(t("Same as the app"), settings.online.infoLanguage == null) { pick(null) }) +
+                app.dayiplayer.ui.I18n.LANGUAGES.map { (tag, name) -> app.dayiplayer.ui.player.Choice(name, settings.online.infoLanguage == tag) { pick(tag) } },
+            tag = "info_language_dialog",
+            onDismiss = { pickLanguage = false },
+        )
+        return
+    }
     SectionColumn {
         var pickLists by remember { mutableStateOf(false) }
         val playlists by graph.playlists.playlists.collectAsStateWithLifecycle(emptyList())
@@ -438,6 +454,12 @@ internal fun FilmsPage() {
         ) { pickLists = true }
         if (pickLists) app.dayiplayer.ui.library.LibraryPlaylistDialog(settings) { pickLists = false }
         ToggleRow(t("Merge copies of a film or series"), settings.library.mergeCopies, { update { it.copy(library = it.library.copy(mergeCopies = !it.library.mergeCopies)) } }, tag = "setting_library_merge", caption = t("The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page."))
+        ValueRow(
+            t("Language of film and series information"),
+            settings.online.infoLanguage?.let { tag -> app.dayiplayer.ui.I18n.LANGUAGES.firstOrNull { it.first == tag }?.second } ?: t("Same as the app"),
+            "setting_info_language",
+            caption = t("Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is."),
+        ) { pickLanguage = true }
         ToggleRow(t("Play the next episode automatically"), settings.autoNextEpisode, { update { it.copy(autoNextEpisode = !it.autoNextEpisode) } }, tag = "setting_auto_next")
         ToggleRow(t("Skip intro times from IntroDB"), settings.playback.introDb, { update { it.copy(playback = it.playback.copy(introDb = !it.playback.introDb)) } }, tag = "setting_intro_db", caption = t("Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first."))
         ToggleRow(t("Speed button for films and episodes"), settings.filmSpeed, { update { it.copy(filmSpeed = !it.filmSpeed) } }, tag = "setting_film_speed", caption = t("Play films and episodes from 0.5× to 2×. Live channels always play at normal speed."))

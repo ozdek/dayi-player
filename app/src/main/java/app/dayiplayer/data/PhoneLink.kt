@@ -190,7 +190,7 @@ class PhoneLink(
                 <div id="stalker" class="hide">${field(t("Portal address"), "portal", "url", "http://portal.example/c/")}${field(t("MAC address"), "mac", "text", "00:1A:79:12:34:56")}${field(t("Serial number (optional)"), "sn")}${field(t("Device ID (optional)"), "device_id")}</div>
                 ${field(t("Name (optional)"), "name")}
             """
-            Form.KEYS -> field("TMDB", "tmdb") + field("OMDb", "omdb") + (if (MetaEndpoints.openSubtitlesAppKey.isEmpty()) field("OpenSubtitles", "opensubtitles") else "") + field(t("AI key"), "ai") + field(t("Simkl client ID"), "simkl_id")
+            Form.KEYS -> field("TMDB", "tmdb") + field("OMDb", "omdb") + field("MDBList", "mdblist") + (if (MetaEndpoints.openSubtitlesAppKey.isEmpty()) field("OpenSubtitles", "opensubtitles") else "") + field(t("AI key"), "ai") + field(t("Simkl client ID"), "simkl_id")
             Form.OPENSUBTITLES -> (if (MetaEndpoints.openSubtitlesAppKey.isEmpty()) field(t("API key"), "key") else "") + field(t("Username"), "username") + field(t("Password"), "password", "password")
             Form.SCENERY_KEYS -> field("Pixabay API", "pixabay") + field("Pexels API", "pexels")
             Form.DRIVE_KEY -> field(t("Client ID"), "client_id") + field(t("Client secret"), "client_secret")

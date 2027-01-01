@@ -80,7 +80,7 @@ class SettingsTest {
         rule.onNodeWithTag("apikeys_omdb_input").performTextInput("wrong-key")
         rule.onNodeWithTag("apikeys_check").activate()
         rule.waitUntil(10_000) { rule.textExists("Key works") && rule.textExists("Key not accepted") && rule.textExists("No key") }
-        org.junit.Assert.assertTrue(runBlocking { graph.settings.settings.first() }.let { it.tmdbKey == "good-key" && it.omdbKey == "wrong-key" && it.openSubtitles.key == null })
+        org.junit.Assert.assertTrue(runBlocking { graph.settings.settings.first() }.let { it.tmdbKey == "good-key" && it.online.omdbKey == "wrong-key" && it.openSubtitles.key == null })
         rule.onNodeWithTag("apikeys_guide").activate()
         rule.waitUntil(3_000) { rule.textExists("themoviedb.org") && rule.textExists("omdbapi.com") && rule.textExists("opensubtitles.com") }
     }

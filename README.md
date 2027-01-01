@@ -569,7 +569,7 @@ Every feature is free. There is no premium version, no account, no activation an
 - **Set up later**: the first-run screen can be skipped; without a playlist a home screen offers Radio, Settings and
   *Add a playlist*, and the choice is remembered
 - **Play from another playlist**: a channel that can't play plays from the same channel in your other playlists
-- **Optional extras with your own free keys** ([how to get them](docs/API_KEYS.md)): IMDb and Rotten Tomatoes
+- **Optional extras with your own free keys** ([how to get them](docs/API_KEYS.md)): IMDb, Rotten Tomatoes and other
   ratings, cast pages, **Top 10 today**, **Because you watched…** and subtitles from the internet
 - **Recording**: the channel you watch, or programmes from the TV guide, to the device or a **USB drive**, starting
   early and ending late by the minutes you choose

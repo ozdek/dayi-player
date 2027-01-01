@@ -119,6 +119,7 @@ import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SettingsRemote
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.SlowMotionVideo
 import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.compose.material.icons.rounded.Speaker
@@ -315,6 +316,7 @@ private val SETTING_ICONS: Map<String, ImageVector> = mapOf(
     "setting_repeats_as_sources" to Icons.Rounded.AltRoute,
     "setting_failover_siblings" to Icons.Rounded.AltRoute,
     "setting_film_speed" to Icons.Rounded.Speed,
+    "setting_info_language" to Icons.Rounded.Translate,
     "setting_auto_next" to Icons.Rounded.SkipNext,
     "setting_intro_db" to Icons.Rounded.SkipNext,
     "setting_multiview_layout" to Icons.Rounded.GridView,

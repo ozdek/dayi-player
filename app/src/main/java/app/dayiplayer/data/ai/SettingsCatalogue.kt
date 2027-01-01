@@ -3,7 +3,7 @@ package app.dayiplayer.data.ai
 
 import app.dayiplayer.data.*
 
-/** Every Settings row the assistant knows: 260 rows, 155 of them it can change. */
+/** Every Settings row the assistant knows: 261 rows, 155 of them it can change. */
 internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_profiles", "Profiles", "Profiles", null, "Everyone who watches gets their own favourites, recent channels, Continue watching, My list and teams; Dayı Player asks who's watching when it starts. A kids profile shows only the groups you choose, and leaving it needs the PIN."),
     SettingInfo("setting_add_profile", "Add profile", "Profiles", null, null),
@@ -182,6 +182,7 @@ internal val SETTINGS_CATALOGUE: List<SettingInfo> = listOf(
     SettingInfo("setting_ai_subtitle_language", "Translate into", "Audio and subtitles", "AI assistant", null),
     SettingInfo("setting_library_playlists", "Playlists for films and series", "Films and series", null, "Films and series from one, several or all of your playlists, and sources to choose from."),
     SettingInfo("setting_library_merge", "Merge copies of a film or series", "Films and series", null, "The same title in 4K and HD, or in two playlists, shows once. Pick the source on its page.", Change.Switch({ it.library.mergeCopies }, { s, v -> s.copy(library = s.library.copy(mergeCopies = v)) })),
+    SettingInfo("setting_info_language", "Language of film and series information", "Films and series", null, "Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is."),
     SettingInfo("setting_auto_next", "Play the next episode automatically", "Films and series", null, null, Change.Switch({ it.autoNextEpisode }, { s, v -> s.copy(autoNextEpisode = v) })),
     SettingInfo("setting_intro_db", "Skip intro times from IntroDB", "Films and series", null, "Episodes offer Skip intro, Skip recap and, at the credits, Next episode, from times viewers share on introdb.app. To find the series, IntroDB gets its IMDb id (looked up with your TMDB key), season and episode. Your own \"Intro ends here\" comes first.", Change.Switch({ it.playback.introDb }, { s, v -> s.copy(playback = s.playback.copy(introDb = v)) })),
     SettingInfo("setting_film_speed", "Speed button for films and episodes", "Films and series", null, "Play films and episodes from 0.5× to 2×. Live channels always play at normal speed.", Change.Switch({ it.filmSpeed }, { s, v -> s.copy(filmSpeed = v) })),

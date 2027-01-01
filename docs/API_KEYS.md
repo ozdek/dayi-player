@@ -6,7 +6,8 @@ backdrops, trailers, episodes). With your own **free** keys, it adds more:
 | Service | What it adds | Free limit |
 |---|---|---|
 | **TMDB** (themoviedb.org) | Descriptions and pictures when the provider has none, the cast with photos and their pages, **Top 10 today**, **Because you watched…** | Generous for personal use |
-| **OMDb** (omdbapi.com) | **IMDb** ratings and **Rotten Tomatoes** scores on a title's page (needs TMDB too) | 1,000 lookups a day |
+| **OMDb** (omdbapi.com) | **IMDb**, **Rotten Tomatoes** and **Metacritic** ratings on a title's page (needs TMDB too) | 1,000 lookups a day |
+| **MDBList** (mdblist.com) | Rotten Tomatoes' **audience** score, **Letterboxd** and **Trakt** ratings too (needs TMDB too) | A daily limit |
 | **OpenSubtitles** (opensubtitles.com) | **Subtitles → Search online…** in films and series | A few downloads a day |
 | **Simkl** (simkl.com) | What you watch is marked watched there, what you watched elsewhere is ticked here, and your watchlist shows in Movies & Series | Free |
 
@@ -32,6 +33,10 @@ Use a phone or a computer for the websites.
 1. Open [omdbapi.com/apikey.aspx](https://www.omdbapi.com/apikey.aspx), choose **FREE** (1,000 lookups a day)
    and enter your email.
 2. Open the link in the email to turn the key on, then copy the key into *OMDb*.
+
+### MDBList
+1. Sign in on [mdblist.com](https://mdblist.com/) and open [Preferences](https://mdblist.com/preferences/).
+2. Under **API access**, create a key and copy it into *MDBList*.
 
 ### OpenSubtitles
 The released app has its own OpenSubtitles key, so you only need an account.

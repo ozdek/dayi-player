@@ -186,7 +186,7 @@ private fun MovieDetails(playlistId: Long, streamId: Long, sources: Sources) {
         backdrop = d.backdrop,
         parts = filmParts(d),
         rating = d.rating ?: m.rating,
-        badges = ageBadge(tmdb?.certification) + ratingBadges(ratings) + listOfNotNull(if (seen) "details_watched" to t("Watched") else null),
+        badges = ageBadge(tmdb?.certification) + ratingBadges(ratings, tmdb?.score) + listOfNotNull(if (seen) "details_watched" to t("Watched") else null),
         plot = d.plot,
         director = d.director,
         castNames = d.cast,
@@ -337,7 +337,7 @@ private fun SeriesDetails(playlistId: Long, seriesId: Long, sources: Sources) {
         kicker = s.category,
         poster = graph.meta.image(tmdb?.poster, "w500") ?: s.cover,
         backdrop = d.backdrop,
-        badges = ageBadge(tmdb?.certification) + ratingBadges(ratings),
+        badges = ageBadge(tmdb?.certification) + ratingBadges(ratings, tmdb?.score),
         cast = tmdb?.cast.orEmpty(),
         onPerson = { nav.push(Screen.Person(playlistId, it)) },
         parts = listOfNotNull(d.year, d.genre, if (seasons.isNotEmpty()) tf("%d seasons", seasons.size) else null),
@@ -392,7 +392,7 @@ private fun SeriesDetails(playlistId: Long, seriesId: Long, sources: Sources) {
 private fun onlineInfo(kind: Kind, name: String?, year: Int?, providerId: Long?, original: String?, match: Long?): Triple<TmdbDetails?, Ratings?, Boolean> {
     val graph = LocalGraph.current
     val (looked, tmdb) = tmdbInfo(kind, name, year, providerId, original, match)
-    val ratings by produceState<Ratings?>(null, tmdb?.imdbId) { tmdb?.imdbId?.let { value = graph.meta.ratings(it) } }
+    val ratings by produceState<Ratings?>(null, tmdb?.imdbId) { tmdb?.imdbId?.let { value = graph.meta.ratings(kind, it) } }
     return Triple(tmdb, ratings, looked)
 }
 
@@ -419,7 +419,19 @@ private fun ageFirst(rating: String?, looked: Boolean): Boolean {
     return true
 }
 
-private fun ratingBadges(r: Ratings?) = listOfNotNull(r?.imdb?.let { "details_imdb" to "IMDb $it" }, r?.rottenTomatoes?.let { "details_rt" to "Rotten Tomatoes $it" })
+private fun ratingBadges(r: Ratings?, tmdb: String?): List<Pair<String, String>> {
+    if (r == null) return emptyList()
+    // With other sites' scores on show, TMDB's says whose it is (alone it is the ★).
+    return listOfNotNull(
+        r.imdb?.let { "details_imdb" to "IMDb $it" },
+        tmdb?.let { "details_tmdb" to "TMDB $it" },
+        r.rottenTomatoes?.let { "details_rt" to "Rotten Tomatoes $it" },
+        r.audience?.let { "details_audience" to tf("RT audience %s", it) },
+        r.metacritic?.let { "details_metacritic" to "Metacritic $it" },
+        r.letterboxd?.let { "details_letterboxd" to "Letterboxd $it" },
+        r.trakt?.let { "details_trakt" to "Trakt $it" },
+    )
+}
 
 /** A section's name over its row, as in Search and Settings. */
 @Composable
@@ -843,7 +855,7 @@ private fun DetailsLayout(
                 Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold))
             }
             Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = if (narrow) Tokens.TitleSize else 34.sp, fontWeight = FontWeight.ExtraBold, lineHeight = if (narrow) 30.sp else 40.sp, letterSpacing = (-0.3).sp))
-            MetaLine(parts, if (badges.any { it.first == "details_imdb" }) null else rating, badges)
+            MetaLine(parts, if (badges.any { it.first == "details_imdb" || it.first == "details_tmdb" }) null else rating, badges)
         }
         val body = @Composable {
             plot?.let { Text(it, maxLines = if (narrow) 6 else 3, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, lineHeight = 22.sp)) }

@@ -146,6 +146,20 @@ class MetaJsonTest {
         assertEquals(Ratings("7.4", "76%"), r)
         assertNull(OmdbJson.ratings(src("""{"Response":"False","Error":"Movie not found!"}""")))
         assertEquals(Ratings(null, null), OmdbJson.ratings(src("""{"Response":"True","imdbRating":"N/A"}""")))
+        assertEquals("74", OmdbJson.ratings(src("""{"Response":"True","Ratings":[{"Source":"Metacritic","Value":"74/100"}]}"""))?.metacritic)
+    }
+
+    @Test
+    fun mdbListRatings() {
+        val r = MdbListJson.ratings(
+            src(
+                """{"title":"Sintel","ratings":[{"source":"imdb","value":7.4,"votes":10},{"source":"tomatoes","value":76},{"source":"popcorn","value":81.4},""" +
+                    """{"source":"metacritic","value":66},{"source":"trakt","value":73},{"source":"letterboxd","value":7.2},{"source":"tmdb","value":null},{"source":"myanimelist","value":-1}]}""",
+            ),
+        )
+        assertEquals(Ratings("7.4", "76%", "66", "81%", "3.6", "73%"), r)
+        assertEquals(true, MdbListJson.ratings(src("""{"ratings":[{"source":"imdb","value":null}]}"""))?.isEmpty)
+        assertNull(MdbListJson.ratings(src("""{"error":"Invalid API key!"}""")))
     }
 
     @Test
