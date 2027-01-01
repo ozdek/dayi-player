@@ -354,7 +354,7 @@ class ReadmeScreenshots {
         val pid = runBlocking {
             val id = graph.playlists.addXtream("My IPTV", app.dayiplayer.core.xtream.XtreamCredentials(fixtures.url("/").trimEnd('/'), "u", "p"), preferHls = true)
             graph.playlists.sync(id).first { it is SyncProgress.Done || it is SyncProgress.Failed }
-            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = true, tmdbKey = "good-key", omdbKey = "good-key",
+            graph.settings.update { it.copy(activePlaylistId = id, startFullscreen = true, tmdbKey = "good-key", online = app.dayiplayer.data.OnlinePrefs(omdbKey = "good-key"),
                 // Otherwise a playlist that is already there reads as an update, and the Telegram invitation covers the screen.
                 seenVersion = BuildConfig.VERSION_NAME) }
             id

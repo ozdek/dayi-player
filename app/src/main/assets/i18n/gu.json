@@ -548,7 +548,6 @@
 "Go to episode": "એપિસોડ પર જાઓ",
 "Hide the guide": "ગાઇડ છુપાવો",
 "How to get the keys": "કી કેવી રીતે મેળવવી",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "IMDb અને Rotten Tomatoes રેટિંગ (TMDB સાથે)",
 "In favorites": "મનપસંદમાં",
 "In your playlist": "તમારી પ્લેલિસ્ટમાં",
 "Intro ends here": "ઇન્ટ્રો અહીં પૂરું થાય છે",
@@ -2056,5 +2055,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "હવે લાઇવ ટીવીની જેમ જ ‘ગ્રુપ’માંથી પ્લેલિસ્ટ પસંદ થાય છે.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ફોન અને ટેબ્લેટ પર, તમે ડિવાઇસ જેમ પકડો તેમ મૂવી અને સિરીઝ ચાલે છે. ‘બંધ કરો’ની બાજુનું બટન સ્ક્રીન ફેરવે છે.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "આ વિન્ડોનાં બટન ટીવી પર ફરી આખાં દેખાય છે, અને મૂવી તથા સિરીઝમાં ‘પાછળ’ દબાવતાં પેજ તેની જગ્યાએ રહે છે.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "ટીવી અને ટેબ્લેટ પર મૂવી અને સિરીઝની ઉપરનું ‘બધા’ બટન હવે નથી. ‘મારી સૂચિ’માંથી બહાર નીકળવા તેને ફરી દબાવો અથવા ‘પાછળ’ દબાવો."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "ટીવી અને ટેબ્લેટ પર મૂવી અને સિરીઝની ઉપરનું ‘બધા’ બટન હવે નથી. ‘મારી સૂચિ’માંથી બહાર નીકળવા તેને ફરી દબાવો અથવા ‘પાછળ’ દબાવો.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "IMDb, Rotten Tomatoes અને Metacritic રેટિંગ (TMDB સાથે)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "દર્શકો, Letterboxd અને Trakt રેટિંગ પણ (TMDB સાથે)",
+"1. Sign in on mdblist.com and open Preferences.": "1. mdblist.com પર સાઇન ઇન કરો અને Preferences ખોલો.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access હેઠળ કી બનાવો અને અહીં MDBList માં કૉપિ કરો. મફત કીની દૈનિક મર્યાદા હોય છે.",
+"RT audience %s": "RT દર્શકો %s",
+"Language of film and series information": "ફિલ્મ અને સિરીઝની માહિતીની ભાષા",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "તમારી TMDB કી વડે TMDB માંથી વર્ણનો, પ્રકાર અને કલાકારો. તમારો પ્રોવાઇડર જે મોકલે છે તે જેમનું તેમ રહે છે."
 }

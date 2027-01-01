@@ -551,7 +551,6 @@
 "Go to episode": "跳至指定集",
 "Hide the guide": "隐藏说明",
 "How to get the keys": "如何获取密钥",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "IMDb 和 Rotten Tomatoes 评分（配合 TMDB）",
 "In favorites": "已收藏",
 "In your playlist": "在您的播放列表中",
 "Intro ends here": "片头到此结束",
@@ -2061,5 +2060,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "现在播放列表在“分组”中选择，与直播电视一样。",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "在手机和平板上，电影和剧集会按你握持设备的方向播放。“关闭”旁的按钮可旋转屏幕。",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "此窗口的按钮在电视上重新完整显示，在电影和剧集中按返回时页面保持原位。",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "电视和平板上，电影和剧集顶部的“全部”按钮已移除。要退出“我的片单”，请再按一次它或按返回。"
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "电视和平板上，电影和剧集顶部的“全部”按钮已移除。要退出“我的片单”，请再按一次它或按返回。",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "IMDb、Rotten Tomatoes 和 Metacritic 评分（配合 TMDB）",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "还有观众、Letterboxd 和 Trakt 评分（配合 TMDB）",
+"1. Sign in on mdblist.com and open Preferences.": "1. 登录 mdblist.com 并打开 Preferences。",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. 在 API access 中创建密钥，并复制到此处的 MDBList。免费密钥有每日上限。",
+"RT audience %s": "RT 观众 %s",
+"Language of film and series information": "影视信息语言",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "使用您的 TMDB 密钥从 TMDB 获取简介、类型和演员。提供商发送的内容保持不变。"
 }

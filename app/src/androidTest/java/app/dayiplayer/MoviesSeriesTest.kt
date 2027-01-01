@@ -234,7 +234,7 @@ class MoviesSeriesTest {
     }
 
     /** The viewer's keys (the test server accepts "good-key"). */
-    private fun withKeys() = runBlocking { graph.settings.update { it.copy(tmdbKey = "good-key", omdbKey = "good-key", openSubtitles = app.dayiplayer.data.OpenSubtitlesPrefs("good-key")) } }
+    private fun withKeys() = runBlocking { graph.settings.update { it.copy(tmdbKey = "good-key", online = app.dayiplayer.data.OnlinePrefs("good-key"), openSubtitles = app.dayiplayer.data.OpenSubtitlesPrefs("good-key")) } }
 
     @Test
     fun ratingsAndCastShowWithKeys() {

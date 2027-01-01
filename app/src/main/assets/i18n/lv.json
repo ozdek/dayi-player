@@ -546,7 +546,6 @@
 "Go to episode": "Pāriet uz sēriju",
 "Hide the guide": "Paslēpt instrukciju",
 "How to get the keys": "Kā iegūt atslēgas",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "IMDb un Rotten Tomatoes vērtējumi (ar TMDB)",
 "In favorites": "Izlasē",
 "In your playlist": "Jūsu atskaņošanas sarakstā",
 "Intro ends here": "Šeit beidzas ievads",
@@ -2055,5 +2054,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Atskaņošanas sarakstus tagad izvēlas sadaļā “Grupas”, tāpat kā tiešraides TV.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Tālruņos un planšetdatoros filmas un seriāli tiek atskaņoti tā, kā turat ierīci. Poga blakus “Aizvērt” pagriež ekrānu.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Šī loga pogas televizoros atkal ir pilnībā redzamas, un “Atpakaļ” sadaļās Filmas un Seriāli atstāj lapu savā vietā.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizoros un planšetdatoros pogas “Visi” sadaļu Filmas un Seriāli augšā vairs nav. Lai izietu no “Mans saraksts”, nospiediet to vēlreiz vai nospiediet “Atpakaļ”."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizoros un planšetdatoros pogas “Visi” sadaļu Filmas un Seriāli augšā vairs nav. Lai izietu no “Mans saraksts”, nospiediet to vēlreiz vai nospiediet “Atpakaļ”.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "IMDb, Rotten Tomatoes un Metacritic vērtējumi (ar TMDB)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "Arī skatītāju, Letterboxd un Trakt vērtējumi (ar TMDB)",
+"1. Sign in on mdblist.com and open Preferences.": "1. Pierakstieties mdblist.com un atveriet Preferences.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Sadaļā API access izveidojiet atslēgu un iekopējiet to šeit MDBList laukā. Bezmaksas atslēgai ir dienas ierobežojums.",
+"RT audience %s": "RT skatītāji %s",
+"Language of film and series information": "Filmu un seriālu informācijas valoda",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Apraksti, žanri un aktieri no TMDB ar jūsu TMDB atslēgu. Tas, ko sūta nodrošinātājs, paliek nemainīts."
 }

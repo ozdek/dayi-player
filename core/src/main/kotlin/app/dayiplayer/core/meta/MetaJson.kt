@@ -1,5 +1,6 @@
 package app.dayiplayer.core.meta
 
+import kotlin.math.roundToInt
 import app.dayiplayer.core.xtream.XtreamDetails
 import com.squareup.moshi.JsonReader
 import okio.BufferedSource
@@ -74,7 +75,22 @@ object Certification {
 
 data class TmdbPerson(val id: Long, val name: String, val photo: String?, val biography: String?, val credits: List<TmdbTitle>)
 
-data class Ratings(val imdb: String?, val rottenTomatoes: String?)
+/**
+ * A title's scores elsewhere, each as its site writes it ("8.1", "92%", "74"); null where unknown. [audience]: Rotten
+ * Tomatoes' viewers (its [rottenTomatoes] is the critics).
+ */
+data class Ratings(
+    val imdb: String? = null, val rottenTomatoes: String? = null, val metacritic: String? = null,
+    val audience: String? = null, val letterboxd: String? = null, val trakt: String? = null,
+) {
+    /** These scores, with [other]'s where these have none. */
+    fun plus(other: Ratings?): Ratings = if (other == null) this else Ratings(
+        imdb ?: other.imdb, rottenTomatoes ?: other.rottenTomatoes, metacritic ?: other.metacritic,
+        audience ?: other.audience, letterboxd ?: other.letterboxd, trakt ?: other.trakt,
+    )
+
+    val isEmpty: Boolean get() = this == Ratings()
+}
 
 data class SubHit(val fileId: Long, val language: String, val release: String, val downloads: Int, val hearingImpaired: Boolean)
 
@@ -302,7 +318,42 @@ object TmdbJson {
     }
 }
 
-/** OMDb (omdbapi.com): IMDb's rating and Rotten Tomatoes' score. */
+/** MDBList (mdblist.com): one title's scores from several sites. */
+object MdbListJson {
+    /** Null when the answer holds no scores list (an unknown title, an error). */
+    fun ratings(src: BufferedSource): Ratings? {
+        val r = reader(src)
+        val found = HashMap<String, Double>()
+        var listed = false
+        r.beginObject()
+        while (r.hasNext()) {
+            if (r.nextName() != "ratings" || r.peek() != JsonReader.Token.BEGIN_ARRAY) { r.skipValue(); continue }
+            listed = true
+            array(r) {
+                var source: String? = null
+                var value: Double? = null
+                obj(r) { n -> when (n) { "source" -> { source = string(r); true }; "value" -> { value = string(r)?.toDoubleOrNull(); true }; else -> false } }
+                // A site without a score comes as null, 0 or -1.
+                value?.takeIf { it > 0 }?.let { v -> source?.let { found[it] = v } }
+            }
+        }
+        r.endObject()
+        if (!listed) return null
+        fun percent(v: Double) = "${v.roundToInt()}%"
+        fun one(v: Double) = String.format(Locale.ROOT, "%.1f", v)
+        return Ratings(
+            imdb = found["imdb"]?.let(::one),
+            rottenTomatoes = found["tomatoes"]?.let(::percent),
+            metacritic = found["metacritic"]?.let { it.roundToInt().toString() },
+            audience = (found["popcorn"] ?: found["tomatoesaudience"])?.let(::percent),
+            // Out of 5 in a single title's answer; a number above that is out of 10.
+            letterboxd = found["letterboxd"]?.let { one(if (it > 5) it / 2 else it) },
+            trakt = found["trakt"]?.let(::percent),
+        )
+    }
+}
+
+/** OMDb (omdbapi.com): IMDb's rating, Rotten Tomatoes' score and Metacritic's. */
 object OmdbJson {
     /** Null when OMDb doesn't know the title; "N/A" counts as missing. */
     fun ratings(src: BufferedSource): Ratings? {
@@ -310,6 +361,7 @@ object OmdbJson {
         var ok = false
         var imdb: String? = null
         var rt: String? = null
+        var meta: String? = null
         r.beginObject()
         while (r.hasNext()) {
             when (r.nextName()) {
@@ -320,12 +372,14 @@ object OmdbJson {
                     var value: String? = null
                     obj(r) { n -> when (n) { "Source" -> { source = string(r); true }; "Value" -> { value = string(r); true }; else -> false } }
                     if (source == "Rotten Tomatoes") rt = value?.takeIf { it != "N/A" }
+                    // "74/100"
+                    if (source == "Metacritic") meta = value?.substringBefore('/')?.takeIf { it != "N/A" }
                 }
                 else -> r.skipValue()
             }
         }
         r.endObject()
-        return if (ok) Ratings(imdb, rt) else null
+        return if (ok) Ratings(imdb, rt, meta) else null
     }
 }
 

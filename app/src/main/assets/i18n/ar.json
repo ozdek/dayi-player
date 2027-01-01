@@ -549,7 +549,6 @@
 "Go to episode": "الانتقال إلى حلقة",
 "Hide the guide": "إخفاء الإرشادات",
 "How to get the keys": "كيفية الحصول على المفاتيح",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "تقييمات IMDb وRotten Tomatoes (مع TMDB)",
 "In favorites": "في المفضلة",
 "In your playlist": "في قائمة التشغيل",
 "Intro ends here": "تنتهي المقدمة هنا",
@@ -2064,5 +2063,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "أصبح اختيار قوائم التشغيل من «المجموعات»، كما في التلفزيون المباشر.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "على الهواتف والأجهزة اللوحية، تُعرض الأفلام والمسلسلات حسب طريقة إمساكك للجهاز. زر بجوار «إغلاق» يدير الشاشة.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "عادت أزرار هذه النافذة تظهر كاملة على أجهزة التلفزيون، ويبقى الرجوع في الأفلام والمسلسلات على الصفحة في مكانها.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "أزيل زر «الكل» أعلى الأفلام والمسلسلات على التلفزيون والأجهزة اللوحية. للخروج من «قائمتي»، اضغط عليها مرة أخرى أو اضغط رجوع."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "أزيل زر «الكل» أعلى الأفلام والمسلسلات على التلفزيون والأجهزة اللوحية. للخروج من «قائمتي»، اضغط عليها مرة أخرى أو اضغط رجوع.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "تقييمات IMDb وRotten Tomatoes وMetacritic (مع TMDB)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "وأيضًا تقييمات الجمهور وLetterboxd وTrakt (مع TMDB)",
+"1. Sign in on mdblist.com and open Preferences.": "1. سجّل الدخول في mdblist.com وافتح Preferences.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. ضمن API access، أنشئ مفتاحًا وانسخه هنا في MDBList. للمفتاح المجاني حد يومي.",
+"RT audience %s": "جمهور RT %s",
+"Language of film and series information": "لغة معلومات الأفلام والمسلسلات",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "الأوصاف والأنواع والممثلون من TMDB باستخدام مفتاح TMDB الخاص بك. ما يرسله مزودك يبقى كما هو."
 }

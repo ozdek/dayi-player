@@ -549,7 +549,6 @@
 "Go to episode": "Иди на епизоду",
 "Hide the guide": "Сакриј упутство",
 "How to get the keys": "Како добити кључеве",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "Оцене IMDb и Rotten Tomatoes (уз TMDB)",
 "In favorites": "У омиљенима",
 "In your playlist": "У вашој плејлисти",
 "Intro ends here": "Овде се увод завршава",
@@ -2057,5 +2056,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Плејлисте се сада бирају под Групе, исто као на ТВ уживо.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "На телефонима и таблетима филмови и серије се приказују онако како држите уређај. Дугме поред Затвори окреће екран.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Дугмад овог прозора поново стају цела на телевизорима, а Назад у Филмовима и Серијама оставља страницу на месту.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Дугме Све на врху Филмова и Серија уклоњено је на телевизорима и таблетима. За излаз из Моје листе притисните је поново или притисните Назад."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Дугме Све на врху Филмова и Серија уклоњено је на телевизорима и таблетима. За излаз из Моје листе притисните је поново или притисните Назад.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "Оцене са IMDb, Rotten Tomatoes и Metacritic (уз TMDB)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "И оцене публике, Letterboxd и Trakt (уз TMDB)",
+"1. Sign in on mdblist.com and open Preferences.": "1. Пријавите се на mdblist.com и отворите Preferences.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Под API access направите кључ и копирајте га овде у MDBList. Бесплатан кључ има дневно ограничење.",
+"RT audience %s": "RT публика %s",
+"Language of film and series information": "Језик података о филмовима и серијама",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Описи, жанрови и глумци са TMDB-а, уз ваш TMDB кључ. Оно што шаље провајдер остаје какво јесте."
 }

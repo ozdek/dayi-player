@@ -179,7 +179,7 @@ internal fun aiProblem(e: app.dayiplayer.data.ai.AiException): String = when (e.
 }
 
 /**
- * The viewer's own free keys for Movies & Series extras: TMDB, OMDb, OpenSubtitles. Saved as typed, shown as dots,
+ * The viewer's own free keys for Movies & Series extras: TMDB, OMDb, MDBList, OpenSubtitles. Saved as typed, shown as dots,
  * checked with a request that costs nothing; a guide says how to get each one.
  * OpenSubtitles is left out where the app has its own key: the sign-in is on the Subtitles page.
  */
@@ -190,7 +190,8 @@ internal fun ApiKeysSection() {
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     val appKey = app.dayiplayer.data.MetaEndpoints.openSubtitlesAppKey.isNotEmpty()
     var tmdb by remember(settings.tmdbKey) { mutableStateOf(settings.tmdbKey.orEmpty()) }
-    var omdb by remember(settings.omdbKey) { mutableStateOf(settings.omdbKey.orEmpty()) }
+    var omdb by remember(settings.online.omdbKey) { mutableStateOf(settings.online.omdbKey.orEmpty()) }
+    var mdblist by remember(settings.online.mdblistKey) { mutableStateOf(settings.online.mdblistKey.orEmpty()) }
     var openSubtitles by remember(settings.openSubtitles.key) { mutableStateOf(settings.openSubtitles.key.orEmpty()) }
     var results by remember { mutableStateOf<Map<app.dayiplayer.data.MetaRepository.Service, app.dayiplayer.data.MetaRepository.KeyCheck>>(emptyMap()) }
     var checking by remember { mutableStateOf(false) }
@@ -205,7 +206,7 @@ internal fun ApiKeysSection() {
         if (LocalFormFactor.current == FormFactor.TV) {
             app.dayiplayer.ui.components.PhonePanel(app.dayiplayer.data.PhoneLink.Form.KEYS, { f ->
                 fun given(name: String) = f[name]?.trim()?.ifEmpty { null }
-                graph.settings.update { it.copy(tmdbKey = given("tmdb") ?: it.tmdbKey, omdbKey = given("omdb") ?: it.omdbKey, openSubtitles = it.openSubtitles.copy(key = given("opensubtitles") ?: it.openSubtitles.key), aiKey = given("ai") ?: it.aiKey) }
+                graph.settings.update { it.copy(tmdbKey = given("tmdb") ?: it.tmdbKey, online = it.online.copy(omdbKey = given("omdb") ?: it.online.omdbKey, mdblistKey = given("mdblist") ?: it.online.mdblistKey), openSubtitles = it.openSubtitles.copy(key = given("opensubtitles") ?: it.openSubtitles.key), aiKey = given("ai") ?: it.aiKey) }
                 given("simkl_id")?.let { setClientId(graph, Tracker.SIMKL, it) }
                 checking = true
                 results = app.dayiplayer.data.MetaRepository.Service.entries.associateWith { graph.meta.check(it) }
@@ -215,9 +216,10 @@ internal fun ApiKeysSection() {
         val services = app.dayiplayer.data.MetaRepository.Service.entries
         listOf(
             Triple("TMDB", t("Descriptions, pictures, cast, Top 10 and recommendations"), tmdb to { v: String -> tmdb = v }),
-            Triple("OMDb", t("IMDb and Rotten Tomatoes ratings (with TMDB)"), omdb to { v: String -> omdb = v }),
+            Triple("OMDb", t("IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)"), omdb to { v: String -> omdb = v }),
+            Triple("MDBList", t("Audience, Letterboxd and Trakt ratings too (with TMDB)"), mdblist to { v: String -> mdblist = v }),
             Triple("OpenSubtitles", t("Subtitles from the internet in the film player"), openSubtitles to { v: String -> openSubtitles = v }),
-        ).take(if (appKey && settings.openSubtitles.key.isNullOrEmpty()) 2 else 3).forEachIndexed { i, (name, what, field) ->
+        ).take(if (appKey && settings.openSubtitles.key.isNullOrEmpty()) 3 else 4).forEachIndexed { i, (name, what, field) ->
             val service = services[i]
             // Design A: one panel per key: what it adds and its state on top, the field under them.
             Column(Modifier.fillMaxWidth().background(Tokens.Cell, Tokens.corners(RoundedCornerShape(24.dp))).padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -241,7 +243,7 @@ internal fun ApiKeysSection() {
             checking = true
             scope.launch {
                 graph.settings.update {
-                    it.copy(tmdbKey = tmdb.trim().ifEmpty { null }, omdbKey = omdb.trim().ifEmpty { null }, openSubtitles = it.openSubtitles.copy(key = openSubtitles.trim().ifEmpty { null }))
+                    it.copy(tmdbKey = tmdb.trim().ifEmpty { null }, online = it.online.copy(omdbKey = omdb.trim().ifEmpty { null }, mdblistKey = mdblist.trim().ifEmpty { null }), openSubtitles = it.openSubtitles.copy(key = openSubtitles.trim().ifEmpty { null }))
                 }
                 results = services.associateWith { graph.meta.check(it) }
                 checking = false
@@ -301,6 +303,9 @@ private fun ApiKeysGuide(appKey: Boolean) {
         Text("OMDb", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
         Text(t("1. Open omdbapi.com/apikey.aspx, choose FREE (1,000 lookups a day) and enter your email."), style = step)
         Text(t("2. Open the link in the email to turn the key on, then copy the key into OMDb here."), style = step)
+        Text("MDBList", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
+        Text(t("1. Sign in on mdblist.com and open Preferences."), style = step)
+        Text(t("2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit."), style = step)
         if (!appKey) {
             Text("OpenSubtitles", style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
             Text(t("1. Create a free account on opensubtitles.com."), style = step)

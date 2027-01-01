@@ -549,7 +549,6 @@
 "Go to episode": "এপিসোডে যান",
 "Hide the guide": "নির্দেশিকা লুকান",
 "How to get the keys": "কীগুলো কীভাবে পাবেন",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "IMDb ও Rotten Tomatoes রেটিং (TMDB সহ)",
 "In favorites": "পছন্দের তালিকায় আছে",
 "In your playlist": "আপনার প্লেলিস্টে",
 "Intro ends here": "ইন্ট্রো এখানে শেষ",
@@ -2056,5 +2055,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "এখন লাইভ টিভির মতোই ‘গ্রুপ’ থেকে প্লেলিস্ট বাছা হয়।",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ফোন ও ট্যাবলেটে আপনি যেভাবে ডিভাইস ধরেন, মুভি ও সিরিজ সেভাবেই চলে। ‘বন্ধ করুন’-এর পাশের বোতাম স্ক্রিন ঘোরায়।",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "এই উইন্ডোর বোতামগুলো টিভিতে আবার পুরো দেখা যায়, আর মুভি ও সিরিজে ‘পিছনে’ চাপলে পৃষ্ঠা আগের জায়গায় থাকে।",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "টিভি ও ট্যাবলেটে মুভি ও সিরিজের ওপরের ‘সব’ বোতামটি আর নেই। ‘আমার তালিকা’ থেকে বেরোতে সেটি আবার চাপুন বা ‘পিছনে’ চাপুন।"
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "টিভি ও ট্যাবলেটে মুভি ও সিরিজের ওপরের ‘সব’ বোতামটি আর নেই। ‘আমার তালিকা’ থেকে বেরোতে সেটি আবার চাপুন বা ‘পিছনে’ চাপুন।",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "IMDb, Rotten Tomatoes ও Metacritic রেটিং (TMDB সহ)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "দর্শক, Letterboxd ও Trakt রেটিংও (TMDB সহ)",
+"1. Sign in on mdblist.com and open Preferences.": "১. mdblist.com-এ সাইন ইন করে Preferences খুলুন।",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "২. API access-এ একটি কী তৈরি করে এখানে MDBList-এ কপি করুন। বিনামূল্যের কী-র দৈনিক সীমা আছে।",
+"RT audience %s": "RT দর্শক %s",
+"Language of film and series information": "সিনেমা ও সিরিজের তথ্যের ভাষা",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "আপনার TMDB কী দিয়ে TMDB থেকে বিবরণ, ধরন ও অভিনয়শিল্পী। আপনার প্রোভাইডার যা পাঠায় তা অপরিবর্তিত থাকে।"
 }

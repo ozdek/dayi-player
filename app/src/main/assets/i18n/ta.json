@@ -548,7 +548,6 @@
 "Go to episode": "எபிசோடுக்குச் செல்",
 "Hide the guide": "வழிமுறைகளை மறை",
 "How to get the keys": "விசைகளைப் பெறுவது எப்படி",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "IMDb மற்றும் Rotten Tomatoes மதிப்பீடுகள் (TMDB உடன்)",
 "In favorites": "பிடித்தவையில் உள்ளது",
 "In your playlist": "உங்கள் பிளேலிஸ்ட்டில்",
 "Intro ends here": "அறிமுகம் இங்கே முடிகிறது",
@@ -2056,5 +2055,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "நேரலை டிவியைப் போலவே இனி ‘குழுக்கள்’ பகுதியில் பிளேலிஸ்ட்களைத் தேர்ந்தெடுக்கலாம்.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ஃபோன் மற்றும் டேப்லெட்டில், நீங்கள் சாதனத்தைப் பிடிக்கும் விதத்திலேயே திரைப்படங்களும் தொடர்களும் ஓடும். ‘மூடு’ அருகிலுள்ள பட்டன் திரையைத் திருப்பும்.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "இந்தச் சாளரத்தின் பட்டன்கள் டிவிகளில் மீண்டும் முழுமையாகத் தெரியும், திரைப்படங்கள் மற்றும் தொடர்களில் ‘பின்செல்’ அழுத்தினால் பக்கம் அதே இடத்தில் இருக்கும்.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "டிவி மற்றும் டேப்லெட்டில் திரைப்படங்கள், தொடர்கள் பக்கத்தின் மேலே இருந்த ‘அனைத்தும்’ பட்டன் இனி இல்லை. ‘எனது பட்டியல்’ பகுதியிலிருந்து வெளியேற அதை மீண்டும் அழுத்தவும் அல்லது ‘பின்செல்’ அழுத்தவும்."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "டிவி மற்றும் டேப்லெட்டில் திரைப்படங்கள், தொடர்கள் பக்கத்தின் மேலே இருந்த ‘அனைத்தும்’ பட்டன் இனி இல்லை. ‘எனது பட்டியல்’ பகுதியிலிருந்து வெளியேற அதை மீண்டும் அழுத்தவும் அல்லது ‘பின்செல்’ அழுத்தவும்.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "IMDb, Rotten Tomatoes, Metacritic மதிப்பீடுகள் (TMDB உடன்)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "பார்வையாளர், Letterboxd, Trakt மதிப்பீடுகளும் (TMDB உடன்)",
+"1. Sign in on mdblist.com and open Preferences.": "1. mdblist.com-இல் உள்நுழைந்து Preferences-ஐத் திறக்கவும்.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access-இல் ஒரு விசையை உருவாக்கி இங்கே MDBList-இல் நகலெடுக்கவும். இலவச விசைக்கு தினசரி வரம்பு உண்டு.",
+"RT audience %s": "RT பார்வையாளர் %s",
+"Language of film and series information": "திரைப்படம், தொடர் தகவல்களின் மொழி",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "உங்கள் TMDB விசையுடன் TMDB-இலிருந்து விவரங்கள், வகைகள், நடிகர்கள். உங்கள் வழங்குநர் அனுப்புவது அப்படியே இருக்கும்."
 }

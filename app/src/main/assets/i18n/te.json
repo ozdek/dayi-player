@@ -548,7 +548,6 @@
 "Go to episode": "ఎపిసోడ్‌కు వెళ్లు",
 "Hide the guide": "సూచనలను దాచు",
 "How to get the keys": "కీలను ఎలా పొందాలి",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "IMDb, Rotten Tomatoes రేటింగ్‌లు (TMDBతో)",
 "In favorites": "ఇష్టమైనవాటిలో ఉంది",
 "In your playlist": "మీ ప్లేలిస్ట్‌లో",
 "Intro ends here": "ఇంట్రో ఇక్కడ ముగుస్తుంది",
@@ -2056,5 +2055,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "ఇప్పుడు లైవ్ టీవీలో లాగానే ‘గ్రూప్‌లు’ నుంచి ప్లేలిస్ట్‌లను ఎంచుకోవచ్చు.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ఫోన్లు, టాబ్లెట్లలో మీరు పరికరాన్ని పట్టుకున్న విధంగానే సినిమాలు, సిరీస్ ప్లే అవుతాయి. ‘మూసివేయి’ పక్కన ఉన్న బటన్ స్క్రీన్‌ను తిప్పుతుంది.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "ఈ విండో బటన్లు టీవీల్లో మళ్లీ పూర్తిగా కనిపిస్తాయి, సినిమాలు, సిరీస్‌లో ‘వెనుకకు’ నొక్కితే పేజీ అదే చోట ఉంటుంది.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "టీవీలు, టాబ్లెట్లలో సినిమాలు, సిరీస్ పైన ఉన్న ‘అన్నీ’ బటన్ ఇక లేదు. ‘నా జాబితా’ నుంచి బయటకు రావడానికి దాన్ని మళ్లీ నొక్కండి లేదా ‘వెనుకకు’ నొక్కండి."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "టీవీలు, టాబ్లెట్లలో సినిమాలు, సిరీస్ పైన ఉన్న ‘అన్నీ’ బటన్ ఇక లేదు. ‘నా జాబితా’ నుంచి బయటకు రావడానికి దాన్ని మళ్లీ నొక్కండి లేదా ‘వెనుకకు’ నొక్కండి.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "IMDb, Rotten Tomatoes, Metacritic రేటింగ్‌లు (TMDBతో)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "ప్రేక్షకుల, Letterboxd, Trakt రేటింగ్‌లు కూడా (TMDBతో)",
+"1. Sign in on mdblist.com and open Preferences.": "1. mdblist.comలో సైన్ ఇన్ చేసి Preferences తెరవండి.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API accessలో కీ సృష్టించి ఇక్కడ MDBListలో కాపీ చేయండి. ఉచిత కీకి రోజువారీ పరిమితి ఉంటుంది.",
+"RT audience %s": "RT ప్రేక్షకులు %s",
+"Language of film and series information": "సినిమా, సిరీస్ సమాచారం భాష",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "మీ TMDB కీతో TMDB నుండి వివరణలు, జానర్లు, తారాగణం. మీ ప్రొవైడర్ పంపేది అలాగే ఉంటుంది."
 }

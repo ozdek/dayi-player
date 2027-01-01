@@ -548,7 +548,6 @@
 "Go to episode": "Chuyển đến tập",
 "Hide the guide": "Ẩn hướng dẫn",
 "How to get the keys": "Cách lấy khóa",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "Điểm IMDb và Rotten Tomatoes (cùng TMDB)",
 "In favorites": "Trong Yêu thích",
 "In your playlist": "Trong danh sách phát của bạn",
 "Intro ends here": "Đoạn mở đầu kết thúc tại đây",
@@ -2057,5 +2056,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Giờ đây danh sách phát được chọn trong mục Nhóm, giống như ở Truyền hình trực tiếp.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Trên điện thoại và máy tính bảng, phim lẻ và phim bộ phát theo cách bạn cầm thiết bị. Nút cạnh Đóng sẽ xoay màn hình.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Các nút của cửa sổ này lại hiển thị đầy đủ trên TV, và Quay lại ở Phim lẻ và Phim bộ giữ nguyên vị trí trang.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Nút “Tất cả” ở đầu Phim lẻ và Phim bộ đã được bỏ trên TV và máy tính bảng. Để rời Danh sách của tôi, hãy nhấn lại mục đó hoặc nhấn Quay lại."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Nút “Tất cả” ở đầu Phim lẻ và Phim bộ đã được bỏ trên TV và máy tính bảng. Để rời Danh sách của tôi, hãy nhấn lại mục đó hoặc nhấn Quay lại.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "Điểm IMDb, Rotten Tomatoes và Metacritic (cùng TMDB)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "Thêm điểm khán giả, Letterboxd và Trakt (cùng TMDB)",
+"1. Sign in on mdblist.com and open Preferences.": "1. Đăng nhập mdblist.com và mở Preferences.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Trong API access, tạo một khóa rồi dán vào ô MDBList ở đây. Khóa miễn phí có giới hạn hằng ngày.",
+"RT audience %s": "Khán giả RT %s",
+"Language of film and series information": "Ngôn ngữ thông tin phim",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Mô tả, thể loại và diễn viên từ TMDB, với khóa TMDB của bạn. Nội dung nhà cung cấp gửi được giữ nguyên."
 }

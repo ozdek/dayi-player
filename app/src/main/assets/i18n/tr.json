@@ -578,7 +578,6 @@
 "Go to episode": "Bölüme git",
 "Hide the guide": "Kılavuzu gizle",
 "How to get the keys": "Anahtarlar nasıl alınır",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "IMDb ve Rotten Tomatoes puanları (TMDB ile)",
 "In favorites": "Favorilerde",
 "In your playlist": "Oynatma listenizde",
 "Intro ends here": "Giriş burada bitiyor",
@@ -2144,5 +2143,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Oynatma listeleri artık Canlı TV'deki gibi Gruplar'dan seçiliyor.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Telefon ve tabletlerde filmler ve diziler cihazı nasıl tutuyorsan öyle oynar. Kapat'ın yanındaki düğme ekranı döndürür.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Bu pencerenin düğmeleri televizyonda yine tam görünüyor; Filmler ve Diziler'de Geri, sayfayı olduğu yerde bırakıyor.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizyon ve tablette Filmler ve Diziler'in üstündeki \"Tümü\" düğmesi kaldırıldı. Listem'den çıkmak için ona tekrar bas ya da Geri'ye bas."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizyon ve tablette Filmler ve Diziler'in üstündeki \"Tümü\" düğmesi kaldırıldı. Listem'den çıkmak için ona tekrar bas ya da Geri'ye bas.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "IMDb, Rotten Tomatoes ve Metacritic puanları (TMDB ile)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "İzleyici, Letterboxd ve Trakt puanları da (TMDB ile)",
+"1. Sign in on mdblist.com and open Preferences.": "1. mdblist.com'da oturum açıp Preferences sayfasını açın.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. API access altında bir anahtar oluşturup buradaki MDBList alanına kopyalayın. Ücretsiz anahtarın günlük sınırı vardır.",
+"RT audience %s": "RT izleyici %s",
+"Language of film and series information": "Film ve dizi bilgilerinin dili",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Açıklamalar, türler ve oyuncular TMDB'den, TMDB anahtarınızla. Sağlayıcınızın gönderdikleri olduğu gibi kalır."
 }

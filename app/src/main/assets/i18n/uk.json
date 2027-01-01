@@ -549,7 +549,6 @@
 "Go to episode": "Перейти до серії",
 "Hide the guide": "Сховати інструкцію",
 "How to get the keys": "Як отримати ключі",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "Рейтинги IMDb і Rotten Tomatoes (разом із TMDB)",
 "In favorites": "У вибраному",
 "In your playlist": "У вашому плейлисті",
 "Intro ends here": "Тут закінчується заставка",
@@ -2057,5 +2056,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Плейлисти тепер вибирають у розділі «Групи», як у прямому ефірі.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "На телефонах і планшетах фільми та серіали відтворюються так, як ви тримаєте пристрій. Кнопка поруч із «Закрити» повертає екран.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Кнопки цього вікна знову повністю вміщуються на телевізорах, а «Назад» у фільмах і серіалах залишає сторінку на місці.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Кнопки «Усі» вгорі фільмів і серіалів на телевізорах і планшетах більше немає. Щоб вийти з «Мого списку», натисніть його ще раз або натисніть «Назад»."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Кнопки «Усі» вгорі фільмів і серіалів на телевізорах і планшетах більше немає. Щоб вийти з «Мого списку», натисніть його ще раз або натисніть «Назад».",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "Рейтинги IMDb, Rotten Tomatoes і Metacritic (з TMDB)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "Також оцінки глядачів, Letterboxd і Trakt (з TMDB)",
+"1. Sign in on mdblist.com and open Preferences.": "1. Увійдіть на mdblist.com і відкрийте Preferences.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. У розділі API access створіть ключ і вставте його сюди в MDBList. Безкоштовний ключ має денний ліміт.",
+"RT audience %s": "Глядачі RT %s",
+"Language of film and series information": "Мова інформації про фільми й серіали",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Описи, жанри та актори з TMDB з вашим ключем TMDB. Те, що надсилає провайдер, лишається як є."
 }

@@ -3,6 +3,7 @@ package app.dayiplayer.data
 import app.dayiplayer.core.meta.EpisodeSegments
 import app.dayiplayer.core.meta.IntroDbJson
 import app.dayiplayer.core.meta.Kind
+import app.dayiplayer.core.meta.MdbListJson
 import app.dayiplayer.core.meta.OmdbJson
 import app.dayiplayer.core.meta.OpenSubtitlesJson
 import app.dayiplayer.core.meta.Ratings
@@ -35,6 +36,7 @@ object MetaEndpoints {
     @Volatile var tmdb = "https://api.themoviedb.org/3"
     @Volatile var tmdbImages = "https://image.tmdb.org/t/p"
     @Volatile var omdb = "https://www.omdbapi.com"
+    @Volatile var mdblist = "https://api.mdblist.com"
     @Volatile var openSubtitles = "https://api.opensubtitles.com/api/v1"
     /** Dayı Player's own OpenSubtitles key, empty in a build made without it; the viewer's own key goes first. */
     @Volatile var openSubtitlesAppKey: String = app.dayiplayer.BuildConfig.OPENSUBTITLES_KEY
@@ -49,7 +51,7 @@ class SubtitleRefused(message: String) : Exception(message)
 
 /**
  * Movies & Series extras from online services, each with the viewer's own free key (Settings → API keys):
- * TMDB (descriptions, pictures, cast, Top 10, recommendations), OMDb (IMDb and Rotten Tomatoes ratings) and
+ * TMDB (descriptions, pictures, cast, Top 10, recommendations), OMDb and MDBList (ratings) and
  * OpenSubtitles (with the viewer's sign-in there too, if they enter one, so downloads count on their account).
  * Nothing is sent to a service whose key isn't saved; answers are kept for a while.
  */
@@ -59,7 +61,7 @@ class MetaRepository(
     private val settings: SettingsStore,
     private val userAgent: String,
 ) {
-    enum class Service { TMDB, OMDB, OPENSUBTITLES }
+    enum class Service { TMDB, OMDB, MDBLIST, OPENSUBTITLES }
 
     sealed interface KeyCheck {
         data object Works : KeyCheck
@@ -72,7 +74,8 @@ class MetaRepository(
     val services: Flow<Set<Service>> = settings.settings.map { s ->
         buildSet {
             if (!s.tmdbKey.isNullOrBlank()) add(Service.TMDB)
-            if (!s.omdbKey.isNullOrBlank()) add(Service.OMDB)
+            if (!s.online.omdbKey.isNullOrBlank()) add(Service.OMDB)
+            if (!s.online.mdblistKey.isNullOrBlank()) add(Service.MDBLIST)
             if (!s.openSubtitles.key.isNullOrBlank() || MetaEndpoints.openSubtitlesAppKey.isNotEmpty()) add(Service.OPENSUBTITLES)
         }
     }
@@ -80,12 +83,16 @@ class MetaRepository(
     private suspend fun key(service: Service): String? = settings.settings.first().let {
         when (service) {
             Service.TMDB -> it.tmdbKey
-            Service.OMDB -> it.omdbKey
+            Service.OMDB -> it.online.omdbKey
+            Service.MDBLIST -> it.online.mdblistKey
             Service.OPENSUBTITLES -> it.openSubtitles.key?.ifBlank { null } ?: MetaEndpoints.openSubtitlesAppKey
         }
     }?.trim()?.ifEmpty { null }
 
-    private suspend fun language(): String = settings.settings.first().language ?: Locale.getDefault().toLanguageTag()
+    private suspend fun appLanguage(): String = settings.settings.first().language ?: Locale.getDefault().toLanguageTag()
+
+    /** The language film and series information is shown in (Settings → Films), by default the app's. */
+    private suspend fun language(): String = settings.settings.first().online.infoLanguage ?: appLanguage()
 
     /** Tries the saved key with a request that costs nothing. */
     suspend fun check(service: Service): KeyCheck = withContext(Dispatchers.IO) {
@@ -93,6 +100,8 @@ class MetaRepository(
         val request = when (service) {
             Service.TMDB -> Request.Builder().url("${MetaEndpoints.tmdb}/configuration?api_key=${enc(k)}")
             Service.OMDB -> Request.Builder().url("${MetaEndpoints.omdb}/?apikey=${enc(k)}&i=tt0000001")
+            // The account's own page: costs none of the day's lookups.
+            Service.MDBLIST -> Request.Builder().url("${MetaEndpoints.mdblist}/user?apikey=${enc(k)}")
             // A file that doesn't exist: a known key gets "invalid file", an unknown one 401/403.
             Service.OPENSUBTITLES -> os(k, "/download").post("""{"file_id":1}""".toRequestBody(JSON))
         }.header("User-Agent", userAgent).build()
@@ -102,6 +111,8 @@ class MetaRepository(
                 when {
                     r.code == 401 || r.code == 403 -> KeyCheck.Rejected
                     service == Service.OMDB && body.contains("Invalid API key", ignoreCase = true) -> KeyCheck.Rejected
+                    // Today's lookups used up: the key itself is known.
+                    service == Service.MDBLIST && r.code == 429 -> KeyCheck.Works
                     r.isSuccessful || service == Service.OPENSUBTITLES && r.code in 400..499 -> KeyCheck.Works
                     else -> KeyCheck.Failed("HTTP ${r.code}")
                 }
@@ -122,9 +133,18 @@ class MetaRepository(
         if (matched != null) return@withContext page(k, kind, matched, lang)
         val clean = TitleCleaner.clean(name)
         val y = year ?: TitleCleaner.year(name)
-        providerId?.let { id -> page(k, kind, id, lang)?.takeIf { TmdbJson.fits(it, clean, y) }?.let { return@withContext it } }
+        // Playlists name titles in the viewer's own language, so names are matched in the app's language (then in the
+        // information's, when that is another); only the page shown is in the information's.
+        val matching = listOf(appLanguage(), lang).distinct()
+        providerId?.let { id ->
+            for (l in matching) {
+                val found = page(k, kind, id, l) ?: continue
+                if (TmdbJson.fits(found, clean, y)) return@withContext if (l == lang) found else page(k, kind, id, lang) ?: found
+            }
+        }
         val names = listOfNotNull(clean, originalName?.let(TitleCleaner::clean)).filter { it.isNotBlank() }.distinct()
-        val hit = names.firstNotNullOfOrNull { n -> hits(k, kind, n, lang)?.let { TmdbJson.best(it, n, y) } } ?: return@withContext null
+        val hit = matching.firstNotNullOfOrNull { l -> names.firstNotNullOfOrNull { n -> hits(k, kind, n, l)?.let { TmdbJson.best(it, n, y) } } }
+            ?: return@withContext null
         page(k, kind, hit.id, lang)
     }
 
@@ -167,11 +187,21 @@ class MetaRepository(
         runCatching { IntroDbJson.segments(buffer(body)) }.getOrNull()
     }
 
-    /** IMDb's rating and Rotten Tomatoes' score for an IMDb id (needs the OMDb key). */
-    suspend fun ratings(imdbId: String): Ratings? = withContext(Dispatchers.IO) {
-        val k = key(Service.OMDB) ?: return@withContext null
-        val body = cached("omdb", imdbId, DAYS_7) { get("${MetaEndpoints.omdb}/?apikey=${enc(k)}&i=${enc(imdbId)}") } ?: return@withContext null
-        runCatching { OmdbJson.ratings(buffer(body)) }.getOrNull()
+    /**
+     * The title's scores for an IMDb id, from OMDb and MDBList (each with the viewer's key); OMDb's go first where both
+     * know one. Null without either key or an answer.
+     */
+    suspend fun ratings(kind: Kind, imdbId: String): Ratings? = withContext(Dispatchers.IO) {
+        val omdb = key(Service.OMDB)?.let { k ->
+            cached("omdb", imdbId, DAYS_7) { get("${MetaEndpoints.omdb}/?apikey=${enc(k)}&i=${enc(imdbId)}") }
+                ?.let { runCatching { OmdbJson.ratings(buffer(it)) }.getOrNull() }
+        }
+        val mdbList = key(Service.MDBLIST)?.let { k ->
+            val type = if (kind == Kind.MOVIE) "movie" else "show"
+            cached("mdblist", "$type|$imdbId", DAYS_7) { get("${MetaEndpoints.mdblist}/imdb/$type/${enc(imdbId)}?apikey=${enc(k)}") }
+                ?.let { runCatching { MdbListJson.ratings(buffer(it)) }.getOrNull() }
+        }
+        (omdb?.plus(mdbList) ?: mdbList)?.takeUnless { it.isEmpty }
     }
 
     suspend fun person(personId: Long): TmdbPerson? = withContext(Dispatchers.IO) {
@@ -245,9 +275,11 @@ class MetaRepository(
             return all
         }
         val english = titles("en-US")
-        val local = if (lang.startsWith("en")) emptyMap() else titles(lang).associateBy { it.kind to it.id }
+        // The names a playlist may use: also the app's language when the information is shown in another.
+        val locals = listOf(appLanguage(), lang).distinct().filterNot { it.startsWith("en") }
+            .map { l -> titles(l).associateBy { it.kind to it.id } }
         english.flatMap { t ->
-            listOfNotNull(t.title, t.originalTitle, local[t.kind to t.id]?.title).distinct().map { t.copy(title = it) }
+            (listOfNotNull(t.title, t.originalTitle) + locals.mapNotNull { it[t.kind to t.id]?.title }).distinct().map { t.copy(title = it) }
         }
     }
 

@@ -549,7 +549,6 @@
 "Go to episode": "Μετάβαση σε επεισόδιο",
 "Hide the guide": "Απόκρυψη οδηγιών",
 "How to get the keys": "Πώς θα πάρετε τα κλειδιά",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "Βαθμολογίες IMDb και Rotten Tomatoes (με TMDB)",
 "In favorites": "Στα αγαπημένα",
 "In your playlist": "Στη λίστα αναπαραγωγής σας",
 "Intro ends here": "Η εισαγωγή τελειώνει εδώ",
@@ -2057,5 +2056,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Οι λίστες αναπαραγωγής επιλέγονται πλέον από τις «Ομάδες», όπως στη Ζωντανή TV.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Σε κινητά και tablet, οι ταινίες και οι σειρές παίζουν όπως κρατάτε τη συσκευή. Ένα κουμπί δίπλα στο «Κλείσιμο» περιστρέφει την οθόνη.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Τα κουμπιά αυτού του παραθύρου χωρούν ξανά ολόκληρα στις τηλεοράσεις και το «Πίσω» στις Ταινίες και τις Σειρές κρατά τη σελίδα στη θέση της.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Το κουμπί «Όλα» στο πάνω μέρος των Ταινιών και των Σειρών αφαιρέθηκε σε τηλεοράσεις και tablet. Για έξοδο από τη «Λίστα μου», πατήστε την ξανά ή πατήστε «Πίσω»."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Το κουμπί «Όλα» στο πάνω μέρος των Ταινιών και των Σειρών αφαιρέθηκε σε τηλεοράσεις και tablet. Για έξοδο από τη «Λίστα μου», πατήστε την ξανά ή πατήστε «Πίσω».",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "Βαθμολογίες IMDb, Rotten Tomatoes και Metacritic (με TMDB)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "Επίσης βαθμολογίες κοινού, Letterboxd και Trakt (με TMDB)",
+"1. Sign in on mdblist.com and open Preferences.": "1. Συνδεθείτε στο mdblist.com και ανοίξτε τα Preferences.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Στο API access δημιουργήστε ένα κλειδί και αντιγράψτε το εδώ στο MDBList. Το δωρεάν κλειδί έχει ημερήσιο όριο.",
+"RT audience %s": "Κοινό RT %s",
+"Language of film and series information": "Γλώσσα πληροφοριών ταινιών και σειρών",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Περιγραφές, είδη και ηθοποιοί από το TMDB με το κλειδί σας TMDB. Ό,τι στέλνει ο πάροχός σας μένει όπως είναι."
 }

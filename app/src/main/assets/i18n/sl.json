@@ -547,7 +547,6 @@
 "Go to episode": "Pojdi na epizodo",
 "Hide the guide": "Skrij navodila",
 "How to get the keys": "Kako dobiti ključe",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "Ocene IMDb in Rotten Tomatoes (s TMDB)",
 "In favorites": "Med priljubljenimi",
 "In your playlist": "Na vašem seznamu predvajanja",
 "Intro ends here": "Tukaj se uvod konča",
@@ -2056,5 +2055,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Sezname predvajanja zdaj izberete pod Skupine, enako kot pri TV v živo.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Na telefonih in tablicah se filmi in serije predvajajo tako, kot držite napravo. Gumb poleg Zapri obrne zaslon.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Gumbi tega okna so na televizorjih spet v celoti vidni, Nazaj pri Filmih in Serijah pa pusti stran na mestu.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Gumb Vse na vrhu Filmov in Serij je na televizorjih in tablicah odstranjen. Seznam Moj seznam zapustite tako, da ga znova pritisnete ali pritisnete Nazaj."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Gumb Vse na vrhu Filmov in Serij je na televizorjih in tablicah odstranjen. Seznam Moj seznam zapustite tako, da ga znova pritisnete ali pritisnete Nazaj.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "Ocene IMDb, Rotten Tomatoes in Metacritic (s TMDB)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "Tudi ocene občinstva, Letterboxd in Trakt (s TMDB)",
+"1. Sign in on mdblist.com and open Preferences.": "1. Prijavite se na mdblist.com in odprite Preferences.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Pod API access ustvarite ključ in ga kopirajte sem v MDBList. Brezplačni ključ ima dnevno omejitev.",
+"RT audience %s": "Občinstvo RT %s",
+"Language of film and series information": "Jezik podatkov o filmih in serijah",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Opisi, žanri in igralci s TMDB z vašim ključem TMDB. Kar pošlje ponudnik, ostane nespremenjeno."
 }

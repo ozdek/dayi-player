@@ -5,6 +5,11 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### New
+- More ratings on a film's or series' page: Metacritic (with your OMDb key), and TMDB's score beside IMDb's.
+- A free MDBList key (Settings → API keys) adds Rotten Tomatoes' audience score, Letterboxd and Trakt ratings.
+- Descriptions, genres and cast can be in another language than the app: Settings → Films and series → Language of film and series information.
+
 ## 0.9.87.3 — 2026-12-31
 
 Everything since 0.9.87.2.

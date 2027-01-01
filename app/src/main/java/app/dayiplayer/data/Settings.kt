@@ -308,6 +308,19 @@ data class OpenSubtitlesPrefs(
     val pass: String? = null,
 )
 
+/**
+ * What [AppSettings.online] holds: how films and series are looked up online. Its own class for the same reason as
+ * [MenuSections].
+ */
+data class OnlinePrefs(
+    /** The viewer's own OMDb key (IMDb, Rotten Tomatoes and Metacritic); null = not used. */
+    val omdbKey: String? = null,
+    /** The viewer's own MDBList key (audience scores, Letterboxd, Trakt); null = not used. */
+    val mdblistKey: String? = null,
+    /** The language of film and series information from TMDB; null = the app's. */
+    val infoLanguage: String? = null,
+)
+
 /** What [AppSettings.menu] shows. Its own class because AppSettings is at the JVM's limit of 255 constructor arguments. */
 data class MenuSections(
     /** Radar in the side menus, and its button in a phone's Search (Reddit, WillingObscurity: some never use it). */
@@ -453,7 +466,7 @@ data class AppSettings(
     val autoNextEpisode: Boolean = true,
     /** The viewer's own keys for online extras (Settings → API keys); null = not used. */
     val tmdbKey: String? = null,
-    val omdbKey: String? = null,
+    val online: OnlinePrefs = OnlinePrefs(),
     val openSubtitles: OpenSubtitlesPrefs = OpenSubtitlesPrefs(),
     /** The viewer's own free Pexels key (Radio → Scenery pulls fireplace and nature pictures and videos with it); null = not used. */
     val pexelsKey: String? = null,
@@ -947,7 +960,9 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
             p[ONE_NUMBER_REPEATS] = next.oneNumberForRepeats
             p[AUTO_NEXT_EPISODE] = next.autoNextEpisode
             p.setOrRemove(TMDB_KEY, next.tmdbKey)
-            p.setOrRemove(OMDB_KEY, next.omdbKey)
+            p.setOrRemove(OMDB_KEY, next.online.omdbKey)
+            p.setOrRemove(MDBLIST_KEY, next.online.mdblistKey)
+            p.setOrRemove(INFO_LANGUAGE, next.online.infoLanguage)
             p.setOrRemove(OPENSUBTITLES_KEY, next.openSubtitles.key)
             p.setOrRemove(OPENSUBTITLES_USER, next.openSubtitles.user)
             p.setOrRemove(OPENSUBTITLES_PASS, next.openSubtitles.pass)
@@ -1257,7 +1272,7 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         oneNumberForRepeats = p[ONE_NUMBER_REPEATS] ?: false,
         autoNextEpisode = p[AUTO_NEXT_EPISODE] ?: true,
         tmdbKey = p[TMDB_KEY],
-        omdbKey = p[OMDB_KEY],
+        online = OnlinePrefs(p[OMDB_KEY], p[MDBLIST_KEY], p[INFO_LANGUAGE]),
         openSubtitles = OpenSubtitlesPrefs(p[OPENSUBTITLES_KEY], p[OPENSUBTITLES_USER], p[OPENSUBTITLES_PASS]),
         pexelsKey = p[PEXELS_KEY],
         pixabayKey = p[PIXABAY_KEY],
@@ -1556,6 +1571,8 @@ class SettingsStore private constructor(private val store: DataStore<Preferences
         private val AUTO_NEXT_EPISODE = booleanPreferencesKey("auto_next_episode")
         private val TMDB_KEY = stringPreferencesKey("tmdb_key")
         private val OMDB_KEY = stringPreferencesKey("omdb_key")
+        private val MDBLIST_KEY = stringPreferencesKey("mdblist_key")
+        private val INFO_LANGUAGE = stringPreferencesKey("info_language")
         private val OPENSUBTITLES_KEY = stringPreferencesKey("opensubtitles_key")
         private val OPENSUBTITLES_USER = stringPreferencesKey("opensubtitles_user")
         private val OPENSUBTITLES_PASS = stringPreferencesKey("opensubtitles_pass")

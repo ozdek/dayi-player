@@ -543,7 +543,6 @@
 "Go to episode": "Gå till avsnitt",
 "Hide the guide": "Dölj anvisningarna",
 "How to get the keys": "Så får du nycklarna",
-"IMDb and Rotten Tomatoes ratings (with TMDB)": "Betyg från IMDb och Rotten Tomatoes (med TMDB)",
 "In favorites": "I favoriter",
 "In your playlist": "I din spellista",
 "Intro ends here": "Introt slutar här",
@@ -2053,5 +2052,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Spellistor väljs nu under Grupper, på samma sätt som i Live-TV.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "På telefoner och surfplattor spelas filmer och serier så som du håller enheten. En knapp bredvid Stäng vrider skärmen.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Knapparna i det här fönstret får plats på tv igen, och Tillbaka i Filmer och Serier håller sidan på plats.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Knappen Alla överst i Filmer och Serier är borta på tv och surfplattor. Lämna Min lista genom att trycka på den igen eller trycka Tillbaka."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Knappen Alla överst i Filmer och Serier är borta på tv och surfplattor. Lämna Min lista genom att trycka på den igen eller trycka Tillbaka.",
+"IMDb, Rotten Tomatoes and Metacritic ratings (with TMDB)": "Betyg från IMDb, Rotten Tomatoes och Metacritic (med TMDB)",
+"Audience, Letterboxd and Trakt ratings too (with TMDB)": "Även publikens, Letterboxds och Trakts betyg (med TMDB)",
+"1. Sign in on mdblist.com and open Preferences.": "1. Logga in på mdblist.com och öppna Preferences.",
+"2. Under API access, create a key and copy it into MDBList here. A free key has a daily limit.": "2. Skapa en nyckel under API access och kopiera in den i MDBList här. En gratis nyckel har en daglig gräns.",
+"RT audience %s": "RT-publik %s",
+"Language of film and series information": "Språk för film- och serieinformation",
+"Descriptions, genres and cast from TMDB, with your TMDB key. What your provider sends stays as it is.": "Beskrivningar, genrer och skådespelare från TMDB med din TMDB-nyckel. Det din leverantör skickar förblir som det är."
 }
