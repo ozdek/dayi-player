@@ -438,6 +438,53 @@ class HomePageScreenTest {
         }
     }
 
+    /** Simkl's trending films as the app keeps them, and that row first, with the account's row above it. */
+    private fun arrangeSimkl() {
+        val kept = File(RuntimeEnvironment.getApplication().noBackupFilesDir, "trackers/trending_movies.json")
+        kept.parentFile!!.mkdirs()
+        kept.writeText("""[{"title":"Northern Lights Road","ids":{}},{"title":"Not In The Playlist","ids":{}},{"title":"Paper Kites","ids":{}}]""")
+        runBlocking {
+            graph.settings.update {
+                var home = app.dayiplayer.data.HomeSections().toggle("banner").toggle("favorites").toggle("simkl_trending_films")
+                repeat(30) { home = home.move("simkl_trending_films", -1) }
+                it.copy(menu = it.menu.copy(home = home))
+            }
+        }
+    }
+
+    private fun simkl(device: FormFactor, name: String) {
+        arrangeSimkl()
+        show(device)
+        waitFor { exists("home_simkl_trending_films_1") }
+        assertTrue(!exists("home_simkl_trending_films_2"))
+        shot(name)
+    }
+
+    @Test
+    fun simklsTrendingFilmsOnATv() = simkl(FormFactor.TV, "tv-simkl")
+
+    @Test
+    @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
+    fun simklsTrendingFilmsOnAPhone() = simkl(FormFactor.PHONE, "phone-simkl")
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun simklsTrendingFilmsOnATablet() = simkl(FormFactor.TABLET, "tablet-simkl")
+
+    @Test
+    fun aSimklWatchlistRowShowsWhatThePlaylistHasAndEmptiesWithTheList() {
+        val pid = seed()
+        fun film(name: String) = app.dayiplayer.data.Media(title = name, year = null, tmdb = null, imdb = null, show = false, season = null, episode = null)
+        runBlocking(kotlinx.coroutines.Dispatchers.IO) {
+            val section = app.dayiplayer.data.HomeSections.SIMKL_FILMS
+            var rows = emptyMap<String, List<Any>>()
+            listRows(graph, listOf(pid), listOf(section), listOf(film("Paper Kites"), film("Not There"), film("Copper Hill")), rows) { rows = it }
+            assertEquals(listOf("Paper Kites", "Copper Hill"), rows[section]!!.map { (it as MovieEntity).name })
+            listRows(graph, listOf(pid), listOf(section), emptyList(), emptyMap()) { rows = it }
+            assertTrue(rows[section]!!.isEmpty())
+        }
+    }
+
     @Test
     @Config(qualifiers = "w400dp-h860dp-port-xhdpi")
     fun theViewersSectionsOnAPhone() = arranged(FormFactor.PHONE, "phone-arranged")

@@ -2056,5 +2056,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "এখন লাইভ টিভির মতোই ‘গ্রুপ’ থেকে প্লেলিস্ট বাছা হয়।",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ফোন ও ট্যাবলেটে আপনি যেভাবে ডিভাইস ধরেন, মুভি ও সিরিজ সেভাবেই চলে। ‘বন্ধ করুন’-এর পাশের বোতাম স্ক্রিন ঘোরায়।",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "এই উইন্ডোর বোতামগুলো টিভিতে আবার পুরো দেখা যায়, আর মুভি ও সিরিজে ‘পিছনে’ চাপলে পৃষ্ঠা আগের জায়গায় থাকে।",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "টিভি ও ট্যাবলেটে মুভি ও সিরিজের ওপরের ‘সব’ বোতামটি আর নেই। ‘আমার তালিকা’ থেকে বেরোতে সেটি আবার চাপুন বা ‘পিছনে’ চাপুন।"
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "টিভি ও ট্যাবলেটে মুভি ও সিরিজের ওপরের ‘সব’ বোতামটি আর নেই। ‘আমার তালিকা’ থেকে বেরোতে সেটি আবার চাপুন বা ‘পিছনে’ চাপুন।",
+"Simkl watchlist: films": "Simkl ওয়াচলিস্ট: চলচ্চিত্র",
+"Simkl watchlist: series": "Simkl ওয়াচলিস্ট: সিরিজ",
+"Trending films on Simkl": "Simkl-এ ট্রেন্ডিং চলচ্চিত্র",
+"Trending series on Simkl": "Simkl-এ ট্রেন্ডিং সিরিজ",
+"Trending anime on Simkl": "Simkl-এ ট্রেন্ডিং অ্যানিমে",
+"From Simkl": "Simkl থেকে",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl ওয়াচলিস্টের সারিগুলোর জন্য আপনার Simkl অ্যাকাউন্ট লাগে (সেটিংস → সংযুক্ত পরিষেবা ও AI)। Simkl-এর ট্রেন্ডিং অ্যাকাউন্ট ছাড়াই চলে।"
 }

@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Added
+- Simkl rows on the home page: your Plan to watch films and series, and what is trending on Simkl this week (films, series, anime). Turn them on in Settings → Menus → Home page sections. They show the titles your playlists have; trending needs no Simkl account.
+
 ### Changed
 - The Dayı Player logo at the top left of the home page is bigger, on TVs, phones and tablets.
 

@@ -57,6 +57,7 @@ import app.dayiplayer.data.Reminders
 import app.dayiplayer.data.db.ChannelEntity
 import app.dayiplayer.data.db.MovieEntity
 import app.dayiplayer.data.db.SeriesEntity
+import app.dayiplayer.data.Tracker
 import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.player.ExternalPlayer
 import app.dayiplayer.ui.FormFactor
@@ -110,14 +111,14 @@ private class NewTitles(val films: List<MovieEntity>, val series: List<SeriesEnt
 private object LastHome {
     var of: Pair<Long, LiveHome>? = null
     var titles: NewTitles? = null
-    var tmdb: Map<String, List<Any>> = emptyMap()
+    var listed: Map<String, List<Any>> = emptyMap()
 }
 
 /**
  * The home page: the app's name with settings, search, accounts, weather and clock; a banner of newly added films and
  * series; then the sections the viewer keeps, in their order ([HomeSections]; by default the films to go on with, what's on
  * now on the favourites, the newest films and series, the channels watched last, sport on now, what starts soon and
- * tonight; TMDB's lists and the viewer's own when turned on). OK plays what is on; a show to come can be reminded,
+ * tonight; TMDB's and Simkl's lists and the viewer's own when turned on). OK plays what is on; a show to come can be reminded,
  * recorded or its channel watched. On a TV or tablet the header is the top bar's ([app.dayiplayer.ui.TopBarFrame]).
  */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -162,12 +163,20 @@ fun HomeScreen() {
     val sections = settings.menu.home
     val sectionIds = sections.shown()
     val showSports = settings.showSports && HomeSections.SPORTS in sectionIds
-    // TMDB's lists and the viewer's own: the titles of them these playlists have. The key is read from the settings, so
-    // that rows shown before don't go while it is looked for.
-    val tmdbIds = sectionIds.filter(HomeSections::fromTmdb).takeIf { !kids && settings.menu.library && !settings.tmdbKey.isNullOrBlank() }.orEmpty()
-    val tmdb by produceState(LastHome.tmdb, lists, tmdbIds, settings.language) {
+    // The lists from outside (TMDB's, the viewer's own, Simkl's): the titles of them these playlists have. Key and
+    // account are read from the settings, so that rows shown before don't go while they are looked for.
+    val listIds = sectionIds.filter { id ->
+        when {
+            HomeSections.fromTmdb(id) -> !settings.tmdbKey.isNullOrBlank()
+            id in HomeSections.SIMKL_WATCHLIST -> Tracker.SIMKL.account(settings) != null
+            else -> id in HomeSections.SIMKL
+        }
+    }.takeIf { !kids && settings.menu.library }.orEmpty()
+    val trackerStates by remember { graph.trackers.states }.collectAsStateWithLifecycle(emptyMap())
+    val watchlist = trackerStates[Tracker.SIMKL]?.watchlist.takeIf { listIds.any { it in HomeSections.SIMKL_WATCHLIST } }
+    val listed by produceState(LastHome.listed, lists, listIds, settings.language, watchlist) {
         val ids = lists ?: return@produceState
-        tmdbRows(graph, ids, tmdbIds, value) { value = it; LastHome.tmdb = it }
+        listRows(graph, ids, listIds, watchlist, value) { value = it; LastHome.listed = it }
     }
 
     // While on screen: again every half minute, as programmes end and favourites change.
@@ -222,7 +231,7 @@ fun HomeScreen() {
             HomeSections.TONIGHT -> channels(t("Tonight"), shown.tonight.map(::Cell))
             HomeSections.NEW_FILMS -> posters(t("Newly added films"), newFilms)
             HomeSections.NEW_SERIES -> posters(t("Newly added series"), newSeries)
-            else -> posters(sectionTitle(sections, id), tmdb[id].orEmpty().takeIf { id in tmdbIds }.orEmpty())
+            else -> posters(sectionTitle(sections, id), listed[id].orEmpty().takeIf { id in listIds }.orEmpty())
         }
     }
     val empty = ready && banner.isEmpty() && rows.isEmpty()
@@ -269,7 +278,7 @@ fun HomeScreen() {
 
     // A show that began (or ended) leaves its row, and with it went the focus: to the card in its place. A remote's only: a finger scrolls.
     var focusInside by remember { mutableStateOf(false) }
-    LaunchedEffect(tags.size, home, sports, tmdb) { if (tv && ready && upcoming == null && !accounts && !onFilm) { delay(100); if (!focusInside && !TopBarState.focused) focusSoon(first) } }
+    LaunchedEffect(tags.size, home, sports, listed) { if (tv && ready && upcoming == null && !accounts && !onFilm) { delay(100); if (!focusInside && !TopBarState.focused) focusSoon(first) } }
 
     val list = rememberLazyListState()
     // The banner's picture lies behind the page, header and all: from the page's top to the banner's foot, and it

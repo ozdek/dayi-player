@@ -2056,5 +2056,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Grojaraščiai dabar renkami skiltyje „Grupės“, kaip ir tiesioginėje TV.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Telefonuose ir planšetėse filmai ir serialai rodomi taip, kaip laikote įrenginį. Mygtukas šalia „Uždaryti“ pasuka ekraną.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Šio lango mygtukai televizoriuose vėl telpa visi, o „Atgal“ Filmuose ir Serialuose palieka puslapį savo vietoje.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizoriuose ir planšetėse nebėra mygtuko „Visi“ Filmų ir Serialų viršuje. Norėdami išeiti iš „Mano sąrašo“, paspauskite jį dar kartą arba paspauskite „Atgal“."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Televizoriuose ir planšetėse nebėra mygtuko „Visi“ Filmų ir Serialų viršuje. Norėdami išeiti iš „Mano sąrašo“, paspauskite jį dar kartą arba paspauskite „Atgal“.",
+"Simkl watchlist: films": "Simkl žiūrėjimo sąrašas: filmai",
+"Simkl watchlist: series": "Simkl žiūrėjimo sąrašas: serialai",
+"Trending films on Simkl": "Populiarūs filmai Simkl",
+"Trending series on Simkl": "Populiarūs serialai Simkl",
+"Trending anime on Simkl": "Populiarūs anime Simkl",
+"From Simkl": "Iš Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl žiūrėjimo sąrašo eilutėms reikia jūsų Simkl paskyros (Nustatymai → Prijungtos paslaugos ir DI). Populiarūs Simkl veikia ir be jos."
 }

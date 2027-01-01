@@ -2056,5 +2056,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "ఇప్పుడు లైవ్ టీవీలో లాగానే ‘గ్రూప్‌లు’ నుంచి ప్లేలిస్ట్‌లను ఎంచుకోవచ్చు.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ఫోన్లు, టాబ్లెట్లలో మీరు పరికరాన్ని పట్టుకున్న విధంగానే సినిమాలు, సిరీస్ ప్లే అవుతాయి. ‘మూసివేయి’ పక్కన ఉన్న బటన్ స్క్రీన్‌ను తిప్పుతుంది.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "ఈ విండో బటన్లు టీవీల్లో మళ్లీ పూర్తిగా కనిపిస్తాయి, సినిమాలు, సిరీస్‌లో ‘వెనుకకు’ నొక్కితే పేజీ అదే చోట ఉంటుంది.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "టీవీలు, టాబ్లెట్లలో సినిమాలు, సిరీస్ పైన ఉన్న ‘అన్నీ’ బటన్ ఇక లేదు. ‘నా జాబితా’ నుంచి బయటకు రావడానికి దాన్ని మళ్లీ నొక్కండి లేదా ‘వెనుకకు’ నొక్కండి."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "టీవీలు, టాబ్లెట్లలో సినిమాలు, సిరీస్ పైన ఉన్న ‘అన్నీ’ బటన్ ఇక లేదు. ‘నా జాబితా’ నుంచి బయటకు రావడానికి దాన్ని మళ్లీ నొక్కండి లేదా ‘వెనుకకు’ నొక్కండి.",
+"Simkl watchlist: films": "Simkl వాచ్‌లిస్ట్: సినిమాలు",
+"Simkl watchlist: series": "Simkl వాచ్‌లిస్ట్: సిరీస్‌లు",
+"Trending films on Simkl": "Simkl లో ట్రెండింగ్ సినిమాలు",
+"Trending series on Simkl": "Simkl లో ట్రెండింగ్ సిరీస్‌లు",
+"Trending anime on Simkl": "Simkl లో ట్రెండింగ్ అనిమే",
+"From Simkl": "Simkl నుండి",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl వాచ్‌లిస్ట్ వరుసలకు మీ Simkl ఖాతా కావాలి (సెట్టింగ్‌లు → కనెక్ట్ చేసిన సేవలు, AI). Simkl ట్రెండింగ్ ఖాతా లేకుండానే పనిచేస్తుంది."
 }

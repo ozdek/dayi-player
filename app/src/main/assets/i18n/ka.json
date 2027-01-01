@@ -2057,5 +2057,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "პლეილისტები ახლა „ჯგუფებიდან“ აირჩევა, ისევე როგორც პირდაპირ ტელევიზიაში.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "ტელეფონებსა და პლანშეტებზე ფილმები და სერიალები იმ მიმართულებით იკვრება, როგორც მოწყობილობა გიჭირავთ. „დახურვის“ გვერდით ღილაკი ეკრანს აბრუნებს.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "ამ ფანჯრის ღილაკები ტელევიზორებზე კვლავ მთლიანად ეტევა, ხოლო „უკან“ ფილმებსა და სერიალებში გვერდს ადგილზე ტოვებს.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "ტელევიზორებსა და პლანშეტებზე ფილმებისა და სერიალების ზემოთ ღილაკი „ყველა“ აღარ არის. „ჩემი სიიდან“ გამოსასვლელად კვლავ დააჭირეთ მას ან „უკან“-ს."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "ტელევიზორებსა და პლანშეტებზე ფილმებისა და სერიალების ზემოთ ღილაკი „ყველა“ აღარ არის. „ჩემი სიიდან“ გამოსასვლელად კვლავ დააჭირეთ მას ან „უკან“-ს.",
+"Simkl watchlist: films": "Simkl-ის საყურებელი სია: ფილმები",
+"Simkl watchlist: series": "Simkl-ის საყურებელი სია: სერიალები",
+"Trending films on Simkl": "პოპულარული ფილმები Simkl-ზე",
+"Trending series on Simkl": "პოპულარული სერიალები Simkl-ზე",
+"Trending anime on Simkl": "პოპულარული ანიმე Simkl-ზე",
+"From Simkl": "Simkl-დან",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl-ის საყურებელი სიის რიგებს თქვენი Simkl ანგარიში სჭირდება (პარამეტრები → დაკავშირებული სერვისები და AI). Simkl-ის პოპულარული ანგარიშის გარეშეც მუშაობს."
 }

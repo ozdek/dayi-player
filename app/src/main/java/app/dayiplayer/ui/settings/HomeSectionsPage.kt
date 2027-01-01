@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dayiplayer.data.HomeList
 import app.dayiplayer.data.HomeSections
 import app.dayiplayer.data.MetaRepository
+import app.dayiplayer.data.Tracker
 import app.dayiplayer.ui.FormFactor
 import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.LocalGraph
@@ -106,7 +107,11 @@ fun HomeSectionsScreen() {
                     Row(Modifier.fillMaxWidth().layoutId(GroupedRow).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ToggleRow(
                             name, sections.isOn(id), { pressed = null; change { it.toggle(id) } }, Modifier.weight(1f), tag = "home_section_$id",
-                            caption = if (HomeSections.fromTmdb(id)) t("From TMDB") else null,
+                            caption = when {
+                                HomeSections.fromTmdb(id) -> t("From TMDB")
+                                id in HomeSections.SIMKL -> t("From Simkl")
+                                else -> null
+                            },
                         )
                         @Composable
                         fun button(symbol: String, label: String, tag: String, onClick: () -> Unit) = ActionButton(
@@ -131,6 +136,10 @@ fun HomeSectionsScreen() {
             if (services?.contains(MetaRepository.Service.TMDB) == false) {
                 Caption(t("The lists from TMDB need a free TMDB key (Settings → Connected services and AI)."))
                 Row { ActionButton(t("Add a free TMDB key"), { settingsOnApiKeys(); nav.back() }, tag = "home_tmdb_key") }
+            }
+            if (Tracker.SIMKL.account(settings) == null) {
+                Caption(t("The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one."))
+                Row { ActionButton(t("Connect Simkl"), { settingsOnApiKeys(); nav.back() }, tag = "home_simkl_connect") }
             }
 
             Heading(t("Your own lists"))

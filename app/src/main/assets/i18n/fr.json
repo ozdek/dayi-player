@@ -2059,5 +2059,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "Les playlists se choisissent désormais dans Groupes, comme pour la TV en direct.",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "Sur téléphone et tablette, les films et séries se lisent selon la façon dont vous tenez l'appareil. Un bouton à côté de Fermer fait pivoter l'écran.",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "Les boutons de cette fenêtre tiennent de nouveau en entier sur les téléviseurs, et Retour dans Films et Séries laisse la page en place.",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Le bouton « Tout » en haut de Films et Séries a disparu sur les téléviseurs et les tablettes. Pour quitter Ma liste, appuyez à nouveau dessus ou sur Retour."
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "Le bouton « Tout » en haut de Films et Séries a disparu sur les téléviseurs et les tablettes. Pour quitter Ma liste, appuyez à nouveau dessus ou sur Retour.",
+"Simkl watchlist: films": "Liste de suivi Simkl: films",
+"Simkl watchlist: series": "Liste de suivi Simkl: séries",
+"Trending films on Simkl": "Films tendance sur Simkl",
+"Trending series on Simkl": "Séries tendance sur Simkl",
+"Trending anime on Simkl": "Animes tendance sur Simkl",
+"From Simkl": "De Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Les rangées de la liste de suivi Simkl demandent votre compte Simkl (Paramètres → Services connectés et IA). Les tendances Simkl fonctionnent sans compte."
 }

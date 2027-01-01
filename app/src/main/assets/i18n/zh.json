@@ -2061,5 +2061,12 @@
 "Playlists are now picked under Groups, the same way as on Live TV.": "现在播放列表在“分组”中选择，与直播电视一样。",
 "On phones and tablets, films and series play the way you hold the device. A button next to Close turns the screen.": "在手机和平板上，电影和剧集会按你握持设备的方向播放。“关闭”旁的按钮可旋转屏幕。",
 "The buttons of this window fit on TVs again, and Back on Movies and Series keeps the page in place.": "此窗口的按钮在电视上重新完整显示，在电影和剧集中按返回时页面保持原位。",
-"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "电视和平板上，电影和剧集顶部的“全部”按钮已移除。要退出“我的片单”，请再按一次它或按返回。"
+"The “All” button at the top of Movies and Series is gone on TVs and tablets. To leave My list, press it again or press Back.": "电视和平板上，电影和剧集顶部的“全部”按钮已移除。要退出“我的片单”，请再按一次它或按返回。",
+"Simkl watchlist: films": "Simkl 待看列表：电影",
+"Simkl watchlist: series": "Simkl 待看列表：剧集",
+"Trending films on Simkl": "Simkl 热门电影",
+"Trending series on Simkl": "Simkl 热门剧集",
+"Trending anime on Simkl": "Simkl 热门动漫",
+"From Simkl": "来自 Simkl",
+"The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Simkl 待看列表栏目需要你的 Simkl 账户（设置 → 已连接的服务和 AI）。Simkl 热门无需账户即可使用。"
 }
