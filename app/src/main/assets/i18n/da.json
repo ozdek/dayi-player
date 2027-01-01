@@ -2067,5 +2067,8 @@
 "The Simkl watchlist rows need your Simkl account (Settings → Connected services and AI). Trending on Simkl works without one.": "Rækkerne med din Simkl-watchliste kræver din Simkl-konto (Indstillinger → Tilknyttede tjenester og AI). Populært på Simkl virker uden.",
 "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app.": "Der er flere bedømmelser på siderne for film og serier, og deres beskrivelser kan være på et andet sprog end appen.",
 "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections.": "Nye Simkl-rækker: din watchlist og ugens populære titler. Slå dem til under Forsidens sektioner.",
-"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "På tv når Op igen til det store banner på startsiden, og TMDB-rækkerne vises hurtigere."
+"On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "På tv når Op igen til det store banner på startsiden, og TMDB-rækkerne vises hurtigere.",
+"Live TV no longer gets stuck loading with “Rewind live TV” on.": "Live-TV hænger ikke længere i indlæsning, når “Spol tilbage i live-TV” er slået til.",
+"Every card on the first screen is the same size now, and About and help comes last.": "Alle kort på det første skærmbillede er nu lige store, og “Om og hjælp” står sidst.",
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Rettelser til opdatering af programoversigten, Stalker-portaler, Dolby Digital-lyd og livekanaler, der stoppede."
 }

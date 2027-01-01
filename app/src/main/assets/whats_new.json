@@ -1,4 +1,9 @@
 {
+  "0.9.87.5": [
+    {"title": "Live TV", "text": "Live TV no longer gets stuck loading with “Rewind live TV” on."},
+    {"title": "Settings", "text": "Every card on the first screen is the same size now, and About and help comes last."},
+    {"title": "Fixes", "text": "Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped."}
+  ],
   "0.9.87.4": [
     {"title": "Films and series", "text": "There are more ratings on the pages of films and series, and their descriptions can be in another language than the app."},
     {"title": "Home page", "text": "New Simkl rows: your watchlist and this week's trending titles. Turn them on under Home page sections."},
