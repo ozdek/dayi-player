@@ -70,8 +70,17 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
 class HomePageScreenTest {
+    /**
+     * Runs what is still queued on the main looper once the screen is gone. Robolectric drops it between tests, and
+     * Compose's main dispatcher, which is kept, then waits for it for ever: later screen tests never redraw.
+     */
+    @get:Rule(order = 0)
+    val drain = object : org.junit.rules.ExternalResource() {
+        override fun after() = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+    }
+
     /** Not the rule's own dispatcher: after a database read it composes on in that thread, while the test thread reads the screen. */
-    @get:Rule
+    @get:Rule(order = 1)
     val rule = createAndroidComposeRule<ComponentActivity>(StandardTestDispatcher())
 
     private val graph by lazy { AppGraph(RuntimeEnvironment.getApplication()) }
