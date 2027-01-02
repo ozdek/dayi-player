@@ -12,32 +12,25 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Event
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Router
-import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,6 +59,17 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.tv.material3.Icon
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material.icons.rounded.ToggleOff
+import androidx.compose.material.icons.rounded.ToggleOn
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import app.dayiplayer.ui.components.FocusSurface
+import app.dayiplayer.ui.components.LocalSurfaceFocused
+import app.dayiplayer.ui.components.NameText
+import app.dayiplayer.ui.components.RowIcon
+import app.dayiplayer.ui.components.describedRow
+import app.dayiplayer.ui.components.leftTo
 import app.dayiplayer.BuildConfig
 import app.dayiplayer.core.xtream.XtreamAccount
 import app.dayiplayer.data.ChannelSort
@@ -81,7 +85,6 @@ import app.dayiplayer.ui.LocalNavigator
 import app.dayiplayer.ui.Screen
 import app.dayiplayer.ui.components.ActionButton
 import app.dayiplayer.ui.components.GroupedRow
-import app.dayiplayer.ui.components.InfoChip
 import app.dayiplayer.ui.components.Text
 import app.dayiplayer.ui.components.ToggleRow
 import app.dayiplayer.ui.components.TvTextField
@@ -363,8 +366,9 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
     ) {
         androidx.compose.runtime.CompositionLocalProvider(app.dayiplayer.ui.components.LocalRowLeft provides null) { CountriesDialog(p.id, countries) { choosingCountries = false } }
     }
-    // The rows used now and then fold away.
-    var more by rememberSaveable(p.id) { mutableStateOf(false) }
+    // The actions fold away under the playlist's line.
+    var open by rememberSaveable(p.id) { mutableStateOf(false) }
+    val small = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize)
     // Lock with the PIN: what changes this playlist asks for the PIN first ([pinThen] runs once it is right).
     val settings by graph.settings.settings.collectAsStateWithLifecycle(graph.settings.latest)
     val unlocked by graph.player.unlocked.collectAsStateWithLifecycle()
@@ -439,73 +443,94 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
         val next = others.firstOrNull { !Parental.playlistLocked(settings, it.id) } ?: others.firstOrNull() ?: return@launch
         graph.settings.update { it.copy(activePlaylistId = next.id, lastChannelKey = null, lastGroup = null) }
     }
-    // Design A: the playlist is one panel of rows in the Settings list (they group by themselves): what it is first,
-    // then each action as a row with a › that Down reaches, instead of a block of small buttons.
-    // Over a see-through theme no panel is drawn behind the rows: the card's top gets its own, with the rows' edges.
+    // One line per playlist, as the account window on Home has it; OK opens its actions under it as small buttons.
     val glass = app.dayiplayer.ui.theme.ThemeState.palette.backdrop != null
+    val rowLeft = app.dayiplayer.ui.components.LocalRowLeft.current
+    FocusSurface(
+        onClick = { open = !open },
+        modifier = Modifier.describedRow("playlist_more_$index", p.name, null, null).leftTo(rowLeft).fillMaxWidth().heightIn(min = 56.dp).layoutId(GroupedRow).testTag("playlist_more_$index"),
+        shape = Tokens.RowShape,
+        scale = 1.01f,
+    ) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            RowIcon(typeIcon)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    NameText(p.name, twoLines = false, scroll = LocalSurfaceFocused.current.value, modifier = Modifier.weight(1f, fill = false), style = TextStyle(color = Tokens.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold))
+                    if (active) Text(t("Active"), maxLines = 1, style = TextStyle(color = Tokens.Background, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold), modifier = Modifier.background(Tokens.Cyan, Tokens.PillShape).padding(horizontal = 8.dp))
+                    if (!p.enabled) Text(t("Off"), maxLines = 1, style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold), modifier = Modifier.background(Tokens.TextSecondary.copy(alpha = 0.35f), Tokens.PillShape).padding(horizontal = 8.dp).testTag("playlist_off_$index"))
+                }
+                val type = when (p.type) {
+                    PlaylistType.M3U_URL -> t("M3U link")
+                    PlaylistType.M3U_FILE -> t("Local file")
+                    PlaylistType.XTREAM -> t("Xtream Codes")
+                    PlaylistType.STALKER -> t("Stalker portal")
+                }
+                val count = channels?.let { tf("%s channels", java.text.NumberFormat.getIntegerInstance(app.dayiplayer.ui.I18n.locale).format(it)) }
+                Text(listOfNotNull(count, type).joinToString(" • "), maxLines = 2, style = small)
+                p.lastError?.let { Text(it, maxLines = 2, overflow = TextOverflow.Ellipsis, style = small.copy(color = Tokens.Danger)) }
+            }
+            account?.let { a ->
+                val good = a.status?.equals("Active", ignoreCase = true) != false
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    val connections = a.maxConnections?.let { "${connectionsInUse(listOfNotNull(a.activeConnections, panelCount).maxOrNull(), ownStreams)}/$it" }
+                    val state = listOfNotNull(if (good) a.status?.let { t("Connected") } else a.status, connections).joinToString(" • ")
+                    if (state.isNotEmpty()) Text(state, maxLines = 1, style = small.copy(color = if (good) Tokens.Live else Tokens.Danger))
+                    a.expiresAtMs?.let { end ->
+                        val soon = end - System.currentTimeMillis() < 7 * 86_400_000L
+                        Text(app.dayiplayer.ui.formatDate("ddMMyyyy", end), maxLines = 1, style = small.copy(color = if (soon) Tokens.Danger else Tokens.TextSecondary))
+                    }
+                }
+            }
+            Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, contentDescription = null, tint = Tokens.TextSecondary, modifier = Modifier.size(22.dp))
+        }
+    }
+    if (!open) return
     Column(
         Modifier.fillMaxWidth().layoutId(GroupedRow)
             .then(if (glass) Modifier.background(Tokens.Cell, Tokens.RowShape).glassEdge(Tokens.RowShape) else Modifier)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.size(48.dp).background(Tokens.BrandGradient, CircleShape), contentAlignment = Alignment.Center) {
-                Icon(typeIcon, contentDescription = null, tint = Tokens.Text, modifier = Modifier.size(24.dp))
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(p.name, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = 19.sp, fontWeight = FontWeight.Bold))
-                    if (active) Text(t("Active"), style = TextStyle(color = Tokens.Background, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold), modifier = Modifier.background(Tokens.Cyan, Tokens.PillShape).padding(horizontal = 10.dp, vertical = 2.dp))
-                    if (!p.enabled) Text(t("Off"), style = TextStyle(color = Tokens.Text, fontSize = Tokens.CaptionSize, fontWeight = FontWeight.Bold), modifier = Modifier.background(Tokens.TextSecondary.copy(alpha = 0.35f), Tokens.PillShape).padding(horizontal = 10.dp, vertical = 2.dp).testTag("playlist_off_$index"))
-                }
-                Text(
-                    when (p.type) {
-                        PlaylistType.M3U_URL -> t("M3U link")
-                        PlaylistType.M3U_FILE -> t("Local file")
-                        PlaylistType.XTREAM -> t("Xtream Codes")
-                        PlaylistType.STALKER -> t("Stalker portal")
-                    },
-                    style = TextStyle(color = Tokens.TextSecondary, fontSize = Tokens.CaptionSize),
-                )
-            }
+        p.lastSyncAt?.let {
+            Text(tf("Updated %s", DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, app.dayiplayer.ui.I18n.locale).format(Date(it))), style = small)
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            channels?.let { InfoChip(Icons.Rounded.LiveTv, "$it") }
-            p.lastSyncAt?.let { InfoChip(Icons.Rounded.Sync, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, app.dayiplayer.ui.I18n.locale).format(Date(it))) }
-            account?.let { a ->
-                a.status?.let { InfoChip(Icons.Rounded.VerifiedUser, it, if (it.equals("Active", ignoreCase = true)) Tokens.Cyan else Tokens.Danger) }
-                a.expiresAtMs?.let { exp ->
-                    val days = ((exp - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0)
-                    InfoChip(Icons.Rounded.Event, tf("Expires %s", app.dayiplayer.ui.mediumDate(exp)) + "  ·  $days d", if (days < 7) Tokens.Danger else Tokens.TextSecondary)
+            // The first button of the panel: Left from it goes where Left from the rows goes.
+            var first = Modifier.leftTo(rowLeft)
+            fun lead() = first.also { first = Modifier }
+            if (!active && p.enabled) ActionButton(t("Use this playlist"), onUse, lead(), tag = "playlist_use_$index", icon = Icons.Rounded.PlayArrow)
+            if (p.enabled) ActionButton(if (syncing) t("Updating…") else t("Update now"), {
+                if (!syncing) {
+                    syncing = true
+                    graph.appScope.launch {
+                        graph.playlists.sync(p.id).collect { }
+                        syncing = false
+                    }
                 }
-                a.maxConnections?.let { InfoChip(Icons.Rounded.Devices, "${connectionsInUse(listOfNotNull(a.activeConnections, panelCount).maxOrNull(), ownStreams)}/$it") }
+            }, lead(), tag = "playlist_refresh_$index", icon = Icons.Rounded.Refresh)
+            // The only list that is on cannot be turned off: there would be nothing to watch.
+            if (!p.enabled || others.isNotEmpty()) SwitchButton(t("Playlist on"), p.enabled, "playlist_enabled_$index", lead()) { guarded { setOn(!p.enabled) } }
+            ActionButton(t("Edit"), { nav.push(Screen.AddPlaylist(p.type, editId = p.id)) }, lead(), tag = "playlist_edit_$index", icon = Icons.Rounded.Edit)
+            ActionButton(t("Names editor"), { guarded { namesEditor = !namesEditor } }, tag = "playlist_names_$index", icon = Icons.Rounded.TextFields)
+            if (hasLibrary) ActionButton(t("What to load"), { guarded { loadChoices = !loadChoices } }, tag = "playlist_load_$index", icon = Icons.Rounded.Tune)
+            if (countries.size > 1) ActionButton(t("Choose countries"), { guarded { choosingCountries = true } }, tag = "playlist_countries_$index", icon = Icons.Rounded.Public)
+            SwitchButton(t("Lock with the PIN"), locked, "playlist_lock_$index") {
+                when {
+                    settings.pinHash == null -> newPin = ""
+                    locked -> guarded { setLocked(false) }
+                    else -> setLocked(true)
+                }
             }
-        }
-        p.lastError?.let { Text(it, style = TextStyle(color = Tokens.Danger, fontSize = Tokens.CaptionSize)) }
-    }
-    if (!active && p.enabled) NavRow(t("Use this playlist"), onUse, tag = "playlist_use_$index", icon = Icons.Rounded.PlayArrow)
-    if (p.enabled) NavRow(if (syncing) t("Updating…") else t("Update now"), {
-        if (!syncing) {
-            syncing = true
-            graph.appScope.launch {
-                graph.playlists.sync(p.id).collect { }
-                syncing = false
+            if (movable) {
+                // Always shown (a no-op at the ends) so the focused button never vanishes on TV.
+                ActionButton(t("Move up"), { scope.launch { graph.playlists.move(p.id, up = true) } }, tag = "playlist_up_$index", icon = Icons.Rounded.ArrowUpward)
+                ActionButton(t("Move down"), { scope.launch { graph.playlists.move(p.id, up = false) } }, tag = "playlist_down_$index", icon = Icons.Rounded.ArrowDownward)
             }
+            ActionButton(t("Delete"), { guarded(onDelete) }, tag = "playlist_delete_$index", icon = Icons.Rounded.Delete, danger = true)
         }
-    }, tag = "playlist_refresh_$index", icon = Icons.Rounded.Refresh)
-    // In sight, not folded away. The only list that is on cannot be turned off: there would be nothing to watch.
-    if (!p.enabled || others.isNotEmpty()) ToggleRow(
-        t("Playlist on"), p.enabled, { guarded { setOn(!p.enabled) } }, tag = "playlist_enabled_$index", icon = Icons.Rounded.PowerSettingsNew,
-        caption = t("Turn it off to hide its channels, movies and series without deleting it."),
-    )
-    NavRow(if (more) t("Fewer choices") else t("More choices"), { more = !more }, tag = "playlist_more_$index", icon = if (more) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore)
-    if (!more) {
-        Box(Modifier) // ends this playlist's panel: the next playlist gets its own
-        return
+        pinNote?.let { Text(it, style = small) }
     }
-    NavRow(t("Edit"), { nav.push(Screen.AddPlaylist(p.type, editId = p.id)) }, tag = "playlist_edit_$index", icon = Icons.Rounded.Edit)
-    NavRow(t("Names editor"), { guarded { namesEditor = !namesEditor } }, tag = "playlist_names_$index", icon = Icons.Rounded.TextFields)
     if (namesEditor) {
         Caption(t("Remove these from the start and end of channel names, separated by commas — for example \"UK:, IN |\" and \"| FHD, HEVC\"."))
         TvTextField(t("Prefixes to remove"), prefixes, { prefixes = it }, tag = "names_prefixes_$index")
@@ -515,37 +540,17 @@ private fun PlaylistCard(index: Int, p: PlaylistEntity, ownStreams: Int, active:
             scope.launch { graph.playlists.setNameEditor(p.id, prefixes, suffixes) }
         }, primary = true, tag = "names_apply_$index")
     }
-    if (hasLibrary) {
-        NavRow(
-            t("What to load"), { guarded { loadChoices = !loadChoices } }, tag = "playlist_load_$index", icon = Icons.Rounded.Tune,
-            caption = if (loadChoices) t("Turn off what you don't watch from this account: it loads faster and uses less storage. The playlist updates now.") else null,
-        )
-        if (loadChoices) {
-            ToggleRow(t("Live TV"), p.loadLive, { setLoad(live = !p.loadLive) }, tag = "playlist_load_live_$index")
-            ToggleRow(t("Movies"), p.loadMovies, { setLoad(movies = !p.loadMovies) }, tag = "playlist_load_movies_$index")
-            ToggleRow(t("Series"), p.loadSeries, { setLoad(series = !p.loadSeries) }, tag = "playlist_load_series_$index")
-        }
+    if (hasLibrary && loadChoices) {
+        Caption(t("Turn off what you don't watch from this account: it loads faster and uses less storage. The playlist updates now."))
+        ToggleRow(t("Live TV"), p.loadLive, { setLoad(live = !p.loadLive) }, tag = "playlist_load_live_$index")
+        ToggleRow(t("Movies"), p.loadMovies, { setLoad(movies = !p.loadMovies) }, tag = "playlist_load_movies_$index")
+        ToggleRow(t("Series"), p.loadSeries, { setLoad(series = !p.loadSeries) }, tag = "playlist_load_series_$index")
     }
-    if (countries.size > 1) NavRow(t("Choose countries"), { guarded { choosingCountries = true } }, tag = "playlist_countries_$index", icon = Icons.Rounded.Public)
-    ToggleRow(
-        t("Lock with the PIN"), locked,
-        {
-            when {
-                settings.pinHash == null -> newPin = ""
-                locked -> guarded { setLocked(false) }
-                else -> setLocked(true)
-            }
-        },
-        tag = "playlist_lock_$index", icon = Icons.Rounded.Lock,
-        caption = if (settings.pinHash == null) t("You choose a PIN first. Then switching to this playlist, playing its channels and changing it here ask for the PIN.")
-        else t("Switching to this playlist, playing its channels and changing it here ask for the PIN."),
-    )
-    pinNote?.let { Caption(it) }
-    if (movable) {
-        // Always shown (a no-op at the ends) so the focused row never vanishes on TV.
-        NavRow(t("Move up"), { scope.launch { graph.playlists.move(p.id, up = true) } }, tag = "playlist_up_$index", icon = Icons.Rounded.ArrowUpward)
-        NavRow(t("Move down"), { scope.launch { graph.playlists.move(p.id, up = false) } }, tag = "playlist_down_$index", icon = Icons.Rounded.ArrowDownward)
-    }
-    NavRow(t("Delete"), { guarded(onDelete) }, tag = "playlist_delete_$index", icon = Icons.Rounded.Delete, danger = true)
-    Box(Modifier) // ends this playlist's panel: the next playlist gets its own
+}
+
+/** An on/off choice of a playlist as a small button: the switch in its icon shows which. */
+@Composable
+private fun SwitchButton(label: String, on: Boolean, tag: String, modifier: Modifier = Modifier, onToggle: () -> Unit) {
+    val state = if (on) t("On") else t("Off")
+    ActionButton(label, onToggle, modifier.semantics { stateDescription = state }, tag = tag, icon = if (on) Icons.Rounded.ToggleOn else Icons.Rounded.ToggleOff)
 }
