@@ -22,27 +22,27 @@ class SportsPicksTest {
     @Test
     fun aGamesPickIsForThatGameOnly() {
         val picks = SportsPicks.remember(emptySet(), game("1"), null, channel("TSN 1"), start - 60_000)
-        assertEquals("TSN 1", SportsPicks.of(picks, game("1"))?.stableKey)
-        assertNull(SportsPicks.of(picks, game("2")))
+        assertEquals("TSN 1", SportsPicks.of(picks, game("1"), start)?.stableKey)
+        assertNull(SportsPicks.of(picks, game("2"), start))
     }
 
     @Test
     fun aTeamsPickIsForEveryGameOfTheTeamAndTheGamesOwnComesFirst() {
         var picks = SportsPicks.remember(emptySet(), game("1"), "10", channel("TSN 2"), start)
-        assertEquals("TSN 2", SportsPicks.of(picks, game("2"))?.stableKey)
+        assertEquals("TSN 2", SportsPicks.of(picks, game("2"), start)?.stableKey)
         picks = SportsPicks.remember(picks, game("3"), null, channel("Sportsnet"), start)
-        assertEquals("Sportsnet", SportsPicks.of(picks, game("3"))?.stableKey)
-        assertEquals("TSN 2", SportsPicks.of(picks, game("4"))?.stableKey)
+        assertEquals("Sportsnet", SportsPicks.of(picks, game("3"), start)?.stableKey)
+        assertEquals("TSN 2", SportsPicks.of(picks, game("4"), start)?.stableKey)
         picks = SportsPicks.remember(picks, game("3"), "10", channel("RDS"), start)
-        assertEquals("the team's new pick replaces both", "RDS", SportsPicks.of(picks, game("3"))?.stableKey)
+        assertEquals("the team's new pick replaces both", "RDS", SportsPicks.of(picks, game("3"), start)?.stableKey)
         assertEquals(1, picks.size)
     }
 
     @Test
     fun anEventChannelIsOnlyRememberedForItsGame() {
         val picks = SportsPicks.remember(emptySet(), game("1"), "10", channel("NHL 04: Leafs @ Habs 19:00", "LIVE EVENTS"), start)
-        assertEquals("NHL 04: Leafs @ Habs 19:00", SportsPicks.of(picks, game("1"))?.stableKey)
-        assertNull("tomorrow it carries another game", SportsPicks.of(picks, game("2")))
+        assertEquals("NHL 04: Leafs @ Habs 19:00", SportsPicks.of(picks, game("1"), start)?.stableKey)
+        assertNull("tomorrow it carries another game", SportsPicks.of(picks, game("2"), start))
     }
 
     @Test
@@ -50,7 +50,25 @@ class SportsPicksTest {
         val old = SportsPicks.remember(setOf("junk", "g\u001Fx\u001Fnot-a-number\u001Fk\u001F0"), game("1"), null, channel("TSN 1"), start)
         assertEquals(1, old.size)
         val later = SportsPicks.remember(old, game("2"), null, channel("TSN 3"), start + 3 * 24 * 3_600_000L)
-        assertNull("two days after its start", SportsPicks.of(later, game("1")))
-        assertEquals(SportsPick("2", null, 1, "TSN 3", start + 2 * 24 * 3_600_000L), SportsPicks.decode(later.single()))
+        assertNull("two days after its start", SportsPicks.of(later, game("1"), start))
+        assertEquals(SportsPick("2", null, 1, "TSN 3", start + 3 * 24 * 3_600_000L + SportsPicks.KEEP_MS), SportsPicks.decode(later.single()))
+    }
+
+    @Test
+    fun aGamesPickIsForgottenSomeHoursAfterItsStart() {
+        val picks = SportsPicks.remember(emptySet(), game("1"), null, channel("TSN 1"), start - 2 * 24 * 3_600_000L)
+        assertEquals("TSN 1", SportsPicks.of(picks, game("1"), start + SportsPicks.KEEP_MS - 1)?.stableKey)
+        assertNull(SportsPicks.of(picks, game("1"), start + SportsPicks.KEEP_MS))
+    }
+
+    @Test
+    fun aGuideGamesPickLastsFromWhenItWasMade() {
+        val late = start + 3_600_000L
+        val picks = SportsPicks.rememberGuide(emptySet(), "epg:final@$start", start, channel("TSN 1"), late)
+        assertEquals("TSN 1", SportsPicks.ofGuide(picks, "epg:final@$start", late + SportsPicks.KEEP_MS - 1)?.stableKey)
+        assertNull(SportsPicks.ofGuide(picks, "epg:final@$start", late + SportsPicks.KEEP_MS))
+        assertNull(SportsPicks.ofGuide(picks, "epg:other@$start", late))
+        val again = SportsPicks.rememberGuide(picks, "epg:final@$start", start, channel("TSN 2"), late)
+        assertEquals("TSN 2", SportsPicks.decode(again.single())?.stableKey)
     }
 }

@@ -598,7 +598,7 @@ class ChannelRepositoryTest {
     }
 
     @Test
-    fun anotherPlaylistsChannelsNeverAppear() = runBlocking {
+    fun gamesAreFoundInEveryPlaylist() = runBlocking {
         val (pid, src) = sportsPlaylist()
         val other = db.playlists().insert(PlaylistEntity(name = "Other", type = PlaylistType.M3U_URL, url = "o"))
         db.channels().insertAll(
@@ -609,9 +609,8 @@ class ChannelRepositoryTest {
             ),
         )
         db.epg().insertProgrammes(listOf(game("$src:a", "Lakers at Celtics"), game("$src:o", "Bulls at Knicks")))
-        val game = sports.sports(pid).onNow.single()
-        assertEquals("Lakers at Celtics", game.programme.title)
-        assertEquals(listOf("Alpha Sports"), game.channels.map { it.name })
+        val games = sports.sports(pid).onNow.associate { g -> g.programme.title to g.channels.map { it.name } }
+        assertEquals(mapOf("Lakers at Celtics" to listOf("Alpha Sports", "Other Alpha Sports"), "Bulls at Knicks" to listOf("Other Sports")), games)
     }
 
     @Test

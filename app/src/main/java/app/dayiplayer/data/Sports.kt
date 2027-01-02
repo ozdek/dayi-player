@@ -8,6 +8,7 @@ import app.dayiplayer.data.db.ProgrammeEntity
 import app.dayiplayer.data.db.DayiPlayerDatabase
 import app.dayiplayer.data.db.chunkedIn
 import androidx.sqlite.db.SimpleSQLiteQuery
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -21,28 +22,37 @@ data class SportsGame(val programme: ProgrammeEntity, val channels: List<Channel
  */
 data class SportsNow(val onNow: List<SportsGame>, val later: List<SportsGame>, val events: List<ChannelEntity> = emptyList())
 
+/** What several playlists' guides show, as one: a game both list keeps the first's programme and both's channels. */
+internal fun mergeSports(found: List<SportsNow>): SportsNow {
+    found.singleOrNull()?.let { return it }
+    fun merged(games: List<SportsGame>) = games.groupBy { SportsDetector.gameKey(it.programme.title) to it.programme.startMs }.values
+        .map { same -> SportsGame(same.first().programme, same.flatMap { it.channels }.distinctBy { it.id }) }
+        .sortedWith(compareBy({ it.programme.startMs }, { !SportsDetector.isMatchup(it.programme.title, sportsChannel = true) }))
+    return SportsNow(merged(found.flatMap { it.onNow }), merged(found.flatMap { it.later }), found.flatMap { it.events })
+}
+
 /**
  * Sports from the viewer's own guide (no account, key or online service), on the playlist's visible channels.
  * Kept for five minutes, or until a guide refresh swaps in new programmes.
  */
 internal class SportsFinder(private val db: DayiPlayerDatabase, private val clock: () -> Long, private val version: suspend (playlistId: Long) -> Long) {
 
-    private class Found(val playlistId: Long, val version: Long, val atMs: Long, val games: List<SportsGame>)
+    private class Found(val version: Long, val atMs: Long, val games: List<SportsGame>)
 
-    @Volatile private var cache: Found? = null
-    @Volatile private var lastEvents: Pair<Long, List<ChannelEntity>>? = null
+    private val cache = ConcurrentHashMap<Long, Found>()
+    private val lastEvents = ConcurrentHashMap<Long, List<ChannelEntity>>()
 
     /**
      * What [find] found last for [playlistId], as of now, without reading the database: Sports shows it the moment it
      * opens (it was loaded in the background, [ChannelRepository.warmSportsAndRadar]), then [find] brings it up to date.
      */
     fun peek(playlistId: Long): SportsNow? {
-        val c = cache?.takeIf { it.playlistId == playlistId && clock() - it.atMs < KEEP_MS } ?: return null
+        val c = cache[playlistId]?.takeIf { clock() - it.atMs < KEEP_MS } ?: return null
         val now = clock()
         return SportsNow(
             onNow = c.games.filter { it.programme.startMs <= now && it.programme.stopMs > now },
             later = c.games.filter { it.programme.startMs > now && it.programme.startMs < now + WINDOW_MS },
-            events = lastEvents?.takeIf { it.first == playlistId }?.second.orEmpty(),
+            events = lastEvents[playlistId].orEmpty(),
         )
     }
 
@@ -50,14 +60,14 @@ internal class SportsFinder(private val db: DayiPlayerDatabase, private val cloc
     suspend fun find(playlistId: Long, on: kotlinx.coroutines.CoroutineDispatcher = Dispatchers.Default): SportsNow = withContext(on) {
         val now = clock()
         val version = version(playlistId)
-        val games = cache?.takeIf { it.playlistId == playlistId && it.version == version && now - it.atMs < KEEP_MS }?.games
-            ?: load(playlistId, now).also { cache = Found(playlistId, version, now, it) }
+        val games = cache[playlistId]?.takeIf { it.version == version && now - it.atMs < KEEP_MS }?.games
+            ?: load(playlistId, now).also { cache[playlistId] = Found(version, now, it) }
         SportsNow(
             onNow = games.filter { it.programme.startMs <= now && it.programme.stopMs > now },
             later = games.filter { it.programme.startMs > now && it.programme.startMs < now + WINDOW_MS },
             events = db.channels().eventCandidates(playlistId)
                 .filter { EventChannels.isEventGroup(it.groupName) && EventChannels.isEvent(it.name) }.take(EVENTS)
-                .also { lastEvents = playlistId to it },
+                .also { lastEvents[playlistId] = it },
         )
     }
 

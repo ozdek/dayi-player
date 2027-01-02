@@ -137,8 +137,8 @@ fun SearchScreen(radar: Boolean = false) {
     val radarBack = rememberReturnTo()
     // OK on a show still to come: the guide's choices (remind, record, watch the channel now).
     var upcoming by remember { mutableStateOf<app.dayiplayer.data.ProgrammeHit?>(null) }
-    // "Choose a channel": each row's label and channel, for a game in the guide or on the board alike.
-    var choosing by remember { mutableStateOf<List<Pair<String, ChannelEntity>>?>(null) }
+    // A guide game's "Choose a channel".
+    var choosing by remember { mutableStateOf<SportsGame?>(null) }
     // A board game's channels, its hold menu, its page and hidden scores (shared with the Sports page).
     val gameState = remember { GameActionsState() }
     // Radar: the show with the focus has its details on the right.
@@ -318,12 +318,18 @@ fun SearchScreen(radar: Boolean = false) {
         delay(2_500)
         if (!reopened) { reopened = true; focusSoon(field) }
     }
-    // A game on several channels asks which one first.
-    fun choose(rows: List<Pair<String, ChannelEntity>>) {
-        if (rows.size > 1) choosing = rows else play(rows.first().second)
+    // A game on several channels asks which one first, unless one was picked for it.
+    fun watch(game: SportsGame) {
+        opener[0] = null
+        scope.launch {
+            val picked = pickedChannel(graph, game)
+            when {
+                picked != null -> play(picked)
+                game.channels.size == 1 -> play(game.channels.first())
+                else -> choosing = game
+            }
+        }
     }
-
-    fun watch(game: SportsGame) { opener[0] = null; choose(game.channels.map { it.name to it }) }
 
     // The dialog's rows had the focus: it goes back to the card that opened it (a board card by its own requester:
     // the body's focusRestorer lost cards inside the board's rows and fell back to the day tabs).
@@ -523,7 +529,7 @@ fun SearchScreen(radar: Boolean = false) {
                 if (found != null) {
                         val onNow = found.onNow.filter { it.programme.id !in seen }
                         val later = if (liveOnly) emptyList() else found.later.filter { it.programme.id !in seen }
-                        ProgrammeSection(t("Sports on now"), hits(onNow), "sports_now", withDay = false) { hit -> watch(onNow.first { it.programme.id == hit.programme.id }) }
+                        ProgrammeSection(t("Sports on now"), hits(onNow), "sports_now", withDay = false, onHold = { hit -> opener[0] = null; choosing = onNow.first { it.programme.id == hit.programme.id } }) { hit -> watch(onNow.first { it.programme.id == hit.programme.id }) }
                         EventRow(found.events, onPlay = ::play)
                         ProgrammeSection(t("Sports later today"), hits(later), "sports_later", withDay = false, dayAfterMidnight = true, reminds = true) { hit ->
                             val game = later.first { it.programme.id == hit.programme.id }
@@ -654,12 +660,8 @@ fun SearchScreen(radar: Boolean = false) {
             style = TextStyle(color = Tokens.Cyan, fontSize = Tokens.BodySize, fontWeight = FontWeight.Medium),
         )
     }
-    choosing?.let { rows ->
-        ChoiceDialog(
-            t("Choose a channel"), rows.map { (label, c) -> Choice(label, c.stableKey == current?.stableKey) { closeChoice(); play(c) } },
-            tag = "sports_channels", onDismiss = ::closeChoice,
-        )
-        BackHandler { closeChoice() }
+    choosing?.let { game ->
+        GuideGameDialog(graph, game, current, ::play, ::closeChoice)
     }
     upcoming?.let { hit ->
         fun close() { upcoming = null; scope.launch { focusSoon(radarBody) } }
@@ -687,6 +689,8 @@ internal fun ProgrammeSection(
     onFocus: (app.dayiplayer.data.ProgrammeHit) -> Unit = {},
     /** What else goes on a card (Sports remembers the one stood on). */
     each: @Composable (app.dayiplayer.data.ProgrammeHit) -> Modifier = { Modifier },
+    /** Held OK, where it means something else than OK. */
+    onHold: ((app.dayiplayer.data.ProgrammeHit) -> Unit)? = null,
     onClick: (app.dayiplayer.data.ProgrammeHit) -> Unit,
 ) {
     if (hits.isEmpty()) return
@@ -708,6 +712,7 @@ internal fun ProgrammeSection(
                     modifier = (if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier).reopenAt("${tag}_$i", reopen).then(each(hit)).onFocusChanged { if (it.isFocused) onFocus(hit) },
                     played = if (live) ((now - p.startMs).toFloat() / (p.stopMs - p.startMs).coerceAtLeast(1)).coerceIn(0f, 1f) else null,
                     bell = reminds && p.startMs > now,
+                    onHold = onHold?.let { hold -> { lastOpened = "${tag}_$i"; hold(hit) } },
                 ) { lastOpened = "${tag}_$i"; onClick(hit) }
             }
         }
@@ -728,9 +733,9 @@ private fun rowAtOpened(prefix: String) = androidx.compose.foundation.lazy.remem
 @Composable
 private fun ProgrammeCard(
     channel: app.dayiplayer.data.db.ChannelEntity?, channelName: String, title: String, whenText: String, tag: String,
-    modifier: Modifier = Modifier, played: Float? = null, bell: Boolean = false, onClick: () -> Unit,
+    modifier: Modifier = Modifier, played: Float? = null, bell: Boolean = false, onHold: (() -> Unit)? = null, onClick: () -> Unit,
 ) {
-    FocusSurface(onClick = onClick, modifier = modifier.width(290.dp).testTag(tag), shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp)) {
+    FocusSurface(onClick = onClick, onLongClick = onHold, modifier = modifier.width(290.dp).testTag(tag), shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp)) {
         Column(Modifier.padding(horizontal = 15.dp, vertical = 13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 channel?.let { ChannelLogo(it, 30.dp) }

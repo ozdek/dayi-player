@@ -48,6 +48,16 @@ import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
+/**
+ * The playlists Sports looks in: [chosen] (Settings → Sports → Look for games in) while it is there and on, else every one
+ * that is on, [active] first.
+ */
+internal suspend fun sportsPlaylists(db: DayiPlayerDatabase, chosen: Long?, active: Long): List<Long> {
+    val on = db.playlists().all().filter { it.enabled }.map { it.id }
+    if (chosen != null && chosen in on) return listOf(chosen)
+    return (listOf(active).filter { it in on } + (on - active)).ifEmpty { listOf(active) }
+}
+
 /** Where ESPN's public scoreboards live, and the team lists shipped instead of asking it (tests replace both). */
 object SportsEndpoints {
     @Volatile var espn = "https://site.api.espn.com/apis/site/v2/sports"
@@ -146,7 +156,7 @@ data class ListedTeam(val team: FollowedTeam, val other: List<String>) {
 /**
  * Scores and fixtures of the viewer's leagues from ESPN's public scoreboards, matched to the playlist's channels.
  * Off by default: until Settings → Sports turns it on nothing at all is sent. Asked only while Sports is on screen
- * (the screen calls [board]); answers stay in memory, per league and US-Eastern day, until stale (see [ttl]).
+ * (the screen calls [board]) and once after the app starts ([warm]); answers stay in memory, per league and US-Eastern day, until stale (see [ttl]).
  */
 class SportsScores(
     private val db: DayiPlayerDatabase,
@@ -163,11 +173,12 @@ class SportsScores(
     private class Fetched(val atMs: Long, val games: List<Game>, val error: Throwable?) {
         val ok get() = error == null
     }
-    private class Matched(val atMs: Long, val channels: List<GameChannel>, val none: NoChannel?)
+    /** [key] is the [matchKey] it was looked up for. */
+    private class Matched(val atMs: Long, val channels: List<GameChannel>, val none: NoChannel?, val key: List<Any> = emptyList())
 
     /** By "league|yyyyMMdd". */
     private val fetched = ConcurrentHashMap<String, Fetched>()
-    /** By "gameId|state", for [matchedFor] (playlist, guide version). */
+    /** By "gameId|state"; each holds what it was looked up for. */
     private val matched = ConcurrentHashMap<String, Matched>()
     /** Each league's teams, once read or asked for. */
     private val teamLists = ConcurrentHashMap<String, List<ListedTeam>>()
@@ -178,7 +189,6 @@ class SportsScores(
 
     /** By league: why its teams couldn't be had the last time. */
     private val teamErrors = ConcurrentHashMap<String, Throwable>()
-    @Volatile private var matchedFor: List<Any>? = null
     // One look through the guide at a time. Never held while ESPN is asked: a screen would wait for another's requests.
     private val lock = Mutex()
     /** By "league|date": held while it is asked, so two screens never ask for the same one. */
@@ -190,7 +200,7 @@ class SportsScores(
         if (!s.sportsScores) return@withContext null
         val now = clock()
         refresh(boardKeys(s, day, now), now)
-        build(s, playlistToLookIn(s, playlistId), day, now, loading = false, look = true)
+        build(s, playlistsToLookIn(s, playlistId), day, now, loading = false, look = true)
     }
 
     /**
@@ -203,15 +213,23 @@ class SportsScores(
             emit(null)
             return@flow
         }
-        val pid = playlistToLookIn(s, playlistId)
+        val pids = playlistsToLookIn(s, playlistId)
         val now = clock()
-        refreshing(boardKeys(s, day, now), now) { asked -> emit(build(s, pid, day, now, loading = !asked, look = false)) }
-        if (pid != null) emit(build(s, pid, day, now, loading = false, look = true))
+        refreshing(boardKeys(s, day, now), now) { asked -> emit(build(s, pids, day, now, loading = !asked, look = false)) }
+        if (pids.isNotEmpty()) emit(build(s, pids, day, now, loading = false, look = true))
     }.flowOn(Dispatchers.IO)
 
-    /** Settings → Sports → the playlist to look in, while it is there and on; else [playlistId]. */
-    private suspend fun playlistToLookIn(s: AppSettings, playlistId: Long?): Long? =
-        playlistId?.let { s.sports.playlistId?.takeIf { id -> db.playlists().get(id)?.enabled == true } ?: it }
+    /** The playlists to look in ([sportsPlaylists]); none without an active one. */
+    private suspend fun playlistsToLookIn(s: AppSettings, playlistId: Long?): List<Long> =
+        playlistId?.let { sportsPlaylists(db, s.sports.playlistId, it) }.orEmpty()
+
+    /**
+     * Once after the app starts: the schedule asked and its channels looked up, so Sports opens with them ready instead
+     * of after a wait. Nothing while scores are off.
+     */
+    suspend fun warm(playlistId: Long) {
+        if (settings.settings.first().sportsScores) schedule(playlistId).collect {}
+    }
 
     /**
      * The picked leagues' games (of another competition a followed team plays in, only the team's), yesterday to six days
@@ -230,7 +248,7 @@ class SportsScores(
             lastSchedule = shownFor to schedule
             emit(schedule)
         }
-        val pid = playlistToLookIn(s, playlistId)
+        val pids = playlistsToLookIn(s, playlistId)
         val now = clock()
         val tz = zone()
         val picked = orderedLeagues(s, country())
@@ -268,9 +286,9 @@ class SportsScores(
                 )
             }
             val shown = days.flatMap { d -> d.second.flatMap { it.second } }.distinctBy { it.id }
-            val channels = pid?.let { channels(it, shown.filter { g -> matchable(g, now) }, now, s, look) }.orEmpty()
+            val channels = if (pids.isEmpty()) emptyMap() else channels(pids, shown.filter { g -> matchable(g, now) }, now, s, look)
             val picks = HashMap<String, List<GameChannel>>()
-            if (pid != null) for (g in shown) if (g.state != GameState.POST) withPick(s, g, channels[g.id]?.channels.orEmpty())?.let { picks[g.id] = it }
+            if (pids.isNotEmpty()) for (g in shown) if (g.state != GameState.POST) withPick(s, g, channels[g.id]?.channels.orEmpty())?.let { picks[g.id] = it }
             return SportsSchedule(
                 days.mapIndexed { i, (offset, rows, loaded) ->
                     ScheduleDay(
@@ -301,7 +319,7 @@ class SportsScores(
             refresh(without, now)
         }
         tell(snapshot(true))
-        if (pid != null) tell(snapshot(true, look = true))
+        if (pids.isNotEmpty()) tell(snapshot(true, look = true))
     }.flowOn(Dispatchers.IO)
 
     @Volatile private var lastSchedule: Pair<List<Any?>, SportsSchedule>? = null
@@ -328,7 +346,7 @@ class SportsScores(
     suspend fun withChannels(playlistId: Long?, g: BoardGame): BoardGame = withContext(Dispatchers.IO) {
         val s = settings.settings.first()
         if (playlistId == null || !s.sportsScores) return@withContext g
-        val found = channels(playlistToLookIn(s, playlistId)!!, listOf(g.game), clock(), s, look = true)[g.game.id]
+        val found = channels(playlistsToLookIn(s, playlistId), listOf(g.game), clock(), s, look = true)[g.game.id]
         val list = withPick(s, g.game, found?.channels.orEmpty()) ?: found?.channels.orEmpty()
         g.copy(channels = list, noChannel = found?.none?.takeIf { list.isEmpty() })
     }
@@ -495,7 +513,8 @@ class SportsScores(
 
     /** The player's "This game": the game [channel] shows now or within 15 minutes, on today's board; null while scores are off. */
     suspend fun gameOn(channel: ChannelEntity): BoardGame? {
-        val b = board(channel.playlistId, SportsDay.TODAY) ?: return null
+        // The active playlist first, as Sports looks them up: another order would look everything up again.
+        val b = board(settings.settings.first().activePlaylistId ?: channel.playlistId, SportsDay.TODAY) ?: return null
         val now = clock()
         // By key: the same channel in another playlist (Settings → Sports → Look for games in) has the same one.
         return (b.mine + b.leagues.flatMap { it.second }).firstOrNull { g ->
@@ -530,7 +549,7 @@ class SportsScores(
     }
 
     /** The board from what ESPN has answered so far. Without [look], only the channels already found are shown. */
-    private suspend fun build(s: AppSettings, playlistId: Long?, day: SportsDay, now: Long, loading: Boolean, look: Boolean): SportsBoard {
+    private suspend fun build(s: AppSettings, playlistIds: List<Long>, day: SportsDay, now: Long, loading: Boolean, look: Boolean): SportsBoard {
         val tz = zone()
         val picked = orderedLeagues(s, country())
         val follows = followed(s)
@@ -556,9 +575,9 @@ class SportsScores(
             .sortedBy { (_, games) -> games.none { it.state == GameState.LIVE } }
 
         val toMatch = (mine + rows.flatMap { it.second }).distinctBy { it.id }.filter { matchable(it, now) }
-        val channels = playlistId?.let { channels(it, toMatch, now, s, look) }.orEmpty()
+        val channels = if (playlistIds.isEmpty()) emptyMap() else channels(playlistIds, toMatch, now, s, look)
         val withPicks = HashMap<String, List<GameChannel>>()
-        if (playlistId != null) for (g in (mine + rows.flatMap { it.second }).distinctBy { it.id }) {
+        if (playlistIds.isNotEmpty()) for (g in (mine + rows.flatMap { it.second }).distinctBy { it.id }) {
             if (g.state != GameState.POST) withPick(s, g, channels[g.id]?.channels.orEmpty())?.let { withPicks[g.id] = it }
         }
         fun card(g: Game): BoardGame {
@@ -578,7 +597,8 @@ class SportsScores(
 
     /** [list] with the viewer's pick for [g] first; null without a pick, or when its channel is no longer there. */
     private suspend fun withPick(s: AppSettings, g: Game, list: List<GameChannel>): List<GameChannel>? {
-        val pick = SportsPicks.of(s.sports.picks, g) ?: return null
+        val pick = SportsPicks.of(s.sports.picks, g, clock()) ?: return null
+        if (db.playlists().get(pick.playlistId)?.enabled != true) return null
         val same = list.firstOrNull { it.channel.playlistId == pick.playlistId && it.channel.stableKey == pick.stableKey }
         val chosen = same ?: GameChannel(db.channels().byKey(pick.playlistId, pick.stableKey) ?: return null, Seen.MAYBE, null)
         return listOf(chosen.copy(why = Why.PICKED)) + list.filter { it.channel.id != chosen.channel.id }
@@ -675,30 +695,29 @@ class SportsScores(
         }
 
     /** [match]; without [look], what it found before (a game it hasn't looked for yet: [NoChannel.LOOKING]). */
-    private suspend fun channels(playlistId: Long, games: List<Game>, now: Long, s: AppSettings, look: Boolean): Map<String, Matched> {
-        if (look) return lock.withLock { match(playlistId, games, now, s) }
-        val same = matchedFor == matchKey(playlistId, s)
+    private suspend fun channels(playlistIds: List<Long>, games: List<Game>, now: Long, s: AppSettings, look: Boolean): Map<String, Matched> {
+        if (look) return lock.withLock { match(playlistIds, games, now, s) }
+        // What was found before stays on screen while it is looked up again (a new guide, ten minutes on).
+        val owner = matchKey(playlistIds, s).take(OWNER)
         return games.associate { g ->
-            g.id to ((if (same) matched["${g.id}|${g.state}"] ?: matched["${g.id}|${GameState.PRE}"] else null) ?: Matched(now, emptyList(), NoChannel.LOOKING))
+            val kept = (matched["${g.id}|${g.state}"] ?: matched["${g.id}|${GameState.PRE}"])?.takeIf { it.key.take(OWNER) == owner }
+            g.id to (kept ?: Matched(now, emptyList(), NoChannel.LOOKING))
         }
     }
 
-    private suspend fun matchKey(playlistId: Long, s: AppSettings): List<Any> = listOf(playlistId, guideVersion(), s.sportsBestQuality, s.sports.countries)
+    /** The playlists and the profile first: what was found for others is never shown. */
+    private suspend fun matchKey(playlistIds: List<Long>, s: AppSettings): List<Any> =
+        listOf(playlistIds, s.activeProfileId.toString(), guideVersion(), s.sportsBestQuality, s.sports.countries)
 
-    /** The channels for each of [games] (by id): kept 10 minutes per game and state, while the playlist, guide and order stay the same. */
-    private suspend fun match(playlistId: Long, games: List<Game>, now: Long, s: AppSettings): Map<String, Matched> {
-        val key = matchKey(playlistId, s)
-        if (matchedFor != key) {
-            matched.clear()
-            matchedFor = key
-        }
-        matched.values.removeAll { now - it.atMs >= 10 * MIN }
-        val todo = games.filter { !matched.containsKey("${it.id}|${it.state}") }
+    /** The channels for each of [games] (by id): kept 10 minutes per game and state, while the playlists, guide and order stay the same. */
+    private suspend fun match(playlistIds: List<Long>, games: List<Game>, now: Long, s: AppSettings): Map<String, Matched> {
+        val key = matchKey(playlistIds, s)
+        val todo = games.filter { g -> matched["${g.id}|${g.state}"].let { it == null || it.key != key || now - it.atMs >= 10 * MIN } }
         if (todo.isNotEmpty()) {
-            val found = channelsFor(playlistId, todo, now, s)
-            for (g in todo) matched["${g.id}|${g.state}"] = found[g.id] ?: Matched(now, emptyList(), null)
+            val found = channelsFor(playlistIds, todo, now, s)
+            for (g in todo) found[g.id].let { matched["${g.id}|${g.state}"] = Matched(now, it?.channels.orEmpty(), it?.none, key) }
         }
-        return games.associateWith { matched.getValue("${it.id}|${it.state}") }.mapKeys { it.key.id }
+        return games.associate { it.id to matched.getValue("${it.id}|${it.state}") }
     }
 
     /**
@@ -706,14 +725,15 @@ class SportsScores(
      * countries ([SportsExtras.countries]), then ([AppSettings.sportsBestQuality]) 4K before FHD, HD and SD. Copies of
      * one channel ("TSN 1 4K", "TSN 1 HD") count once for the first 12; the other copies follow them.
      */
-    private suspend fun channelsFor(playlistId: Long, games: List<Game>, now: Long, s: AppSettings): Map<String, Matched> {
+    private suspend fun channelsFor(playlistIds: List<Long>, games: List<Game>, now: Long, s: AppSettings): Map<String, Matched> {
         val found = HashMap<String, MutableList<GameChannel>>()
         fun add(g: Game, c: ChannelEntity, seen: Seen, why: Why, p: ProgrammeEntity? = null, network: String? = null) {
             found.getOrPut(g.id) { ArrayList() } += GameChannel(c, seen, p, why, network)
         }
 
-        val hits = guideHits(playlistId, games, now, hidden = false)
-        val byRef = chunkedIn(hits.map { it.second.epgRef }.distinct()) { db.channels().byEpgRefs(playlistId, it) }.groupBy { it.epgRef }
+        val hits = guideHits(playlistIds, games, now, hidden = false)
+        val refs = hits.map { it.second.epgRef }.distinct()
+        val byRef = playlistIds.flatMap { pid -> chunkedIn(refs) { db.channels().byEpgRefs(pid, it) } }.groupBy { it.epgRef }
         for ((g, p, seen) in hits) byRef[p.epgRef].orEmpty().forEach { add(g, it, seen, Why.GUIDE, p) }
 
         // Providers' event channels named after the game ("NFL 05: Saints @ Bengals"): live, or starting within 6 hours.
@@ -723,7 +743,7 @@ class SportsScores(
                 // A college team's shortest name is its mascot ("Bulldogs"), which other schools share: its own name instead.
                 val pool = if (league(g).guesses) side.names else listOf(side.short)
                 val fts = pool.filter { n -> n.count(Char::isLetter) >= 3 }.minByOrNull { it.length }?.let(ChannelRepository::ftsQuery) ?: continue
-                db.channels().search(playlistId, fts, limit = 50).filter { GameMatcher.channelNamesGame(g, it.name) }.forEach { add(g, it, Seen.SURE, Why.NAMED) }
+                playlistIds.flatMap { db.channels().search(it, fts, limit = 50) }.filter { GameMatcher.channelNamesGame(g, it.name) }.forEach { add(g, it, Seen.SURE, Why.NAMED) }
             }
         }
 
@@ -736,7 +756,7 @@ class SportsScores(
             for (network in wanted) {
                 val candidates = byNetwork.getOrPut(network) {
                     val all = GameMatcher.networkTerms(network).mapNotNull(ChannelRepository::ftsQuery).distinct()
-                        .flatMap { db.channels().searchShortest(playlistId, it) }.distinctBy { it.id }
+                        .flatMap { term -> playlistIds.flatMap { db.channels().searchShortest(it, term) } }.distinctBy { it.id }
                         .filter { GameMatcher.network(network, it.name, it.groupName) }
                     all.filterNot { Networks.westFeed(network, it.name) }.ifEmpty { all }
                 }
@@ -755,21 +775,22 @@ class SportsScores(
             if (wanted.isNotEmpty() && !any) noBroadcaster += g.id
         }
 
-        val favorites = db.favorites().observeKeys(playlistId).first().toSet()
+        val favorites = playlistIds.flatMap { pid -> db.favorites().observeKeys(pid).first().map { pid to it } }.toHashSet()
         val countries = s.sports.countries
         val lists = found.mapValues { (_, list) ->
             topCopies(
                 list.sortedWith(
                     compareBy(
                         { it.seen != Seen.SURE }, { countries.isNotEmpty() && ChannelCountry.of(it.channel.name, it.channel.groupName) !in countries },
-                        { if (s.sportsBestQuality) -QualityTag.rank(it.channel.name) else 0 }, { it.channel.stableKey !in favorites }, { it.channel.sortIndex },
+                        { if (s.sportsBestQuality) -QualityTag.rank(it.channel.name) else 0 }, { (it.channel.playlistId to it.channel.stableKey) !in favorites },
+                        { playlistIds.indexOf(it.channel.playlistId) }, { it.channel.sortIndex },
                     ),
                 ).distinctBy { it.channel.id },
             )
         }
         // Nothing found: is it only on a channel the viewer hid?
         val empty = games.filter { lists[it.id].isNullOrEmpty() && it.state != GameState.POST }
-        val hiddenOnly = if (empty.isEmpty()) emptySet() else guideHits(playlistId, empty, now, hidden = true).mapTo(HashSet()) { it.first.id }
+        val hiddenOnly = if (empty.isEmpty()) emptySet() else guideHits(playlistIds, empty, now, hidden = true).mapTo(HashSet()) { it.first.id }
         return games.associate { g ->
             val list = lists[g.id].orEmpty()
             val none = when {
@@ -783,7 +804,7 @@ class SportsScores(
     }
 
     /** The guide's programmes showing [games]: what is on now for live games; for later ones (a query per half-hour of kick-off) what starts around it. */
-    private suspend fun guideHits(playlistId: Long, games: List<Game>, now: Long, hidden: Boolean): List<Triple<Game, ProgrammeEntity, Seen>> {
+    private suspend fun guideHits(playlistIds: List<Long>, games: List<Game>, now: Long, hidden: Boolean): List<Triple<Game, ProgrammeEntity, Seen>> {
         val hits = ArrayList<Triple<Game, ProgrammeEntity, Seen>>()
         val (live, later) = games.partition { it.state == GameState.LIVE }
         for (group in listOf(live).filter { it.isNotEmpty() } + later.groupBy { it.startMs / (30 * MIN) }.values) {
@@ -793,7 +814,7 @@ class SportsScores(
             val until = if (onNow) now else group.minOf { it.startMs } + 20 * MIN
             val terms = group.flatMap { GameMatcher.terms(it, league(it)) }.distinct()
             // 400 terms (800 arguments) stay under SQLite's 999 on Fire OS 7.
-            val rows = terms.chunked(400).flatMap { db.epg().programmesRaw(guide(playlistId, from, to, until, it, hidden)) }.distinctBy { it.id }
+            val rows = terms.chunked(400).flatMap { db.epg().programmesRaw(guide(playlistIds, from, to, until, it, hidden)) }.distinctBy { it.id }
             for (p in rows) for (g in group) {
                 val fits = onNow || (p.startMs in g.startMs - 120 * MIN..g.startMs + league(g).lateMin * MIN && p.stopMs > g.startMs + 20 * MIN)
                 if (fits) GameMatcher.programme(g, league(g), p.title, p.subtitle)?.let { hits += Triple(g, p, it) }
@@ -803,19 +824,21 @@ class SportsScores(
     }
 
     /**
-     * Programmes on the playlist's visible channels ([hidden]: only on channels or groups the viewer hid) that start in
+     * Programmes on the playlists' visible channels ([hidden]: only on channels or groups the viewer hid) that start in
      * [[from], [to]], are still on at [until] and name one of [terms].
      */
-    private fun guide(playlistId: Long, from: Long, to: Long, until: Long, terms: List<String>, hidden: Boolean = false) = SimpleSQLiteQuery(
+    private fun guide(playlistIds: List<Long>, from: Long, to: Long, until: Long, terms: List<String>, hidden: Boolean = false) = SimpleSQLiteQuery(
         """SELECT p.* FROM programme p JOIN epg_source s ON s.id = p.sourceId AND p.generation = s.activeGeneration
            WHERE p.startMs >= ? AND p.startMs <= ? AND p.stopMs > ?
-             AND p.epgRef IN (SELECT c.epgRef FROM channel c WHERE c.playlistId = ? AND ${if (hidden) HIDDEN else ChannelQuery.VISIBLE})
+             AND p.epgRef IN (SELECT c.epgRef FROM channel c WHERE c.playlistId IN (${playlistIds.joinToString { "?" }}) AND ${if (hidden) HIDDEN else ChannelQuery.VISIBLE})
              AND (${terms.joinToString(" OR ") { "p.title LIKE ? OR p.subtitle LIKE ?" }})""",
-        (listOf<Any>(from, to, until, playlistId) + terms.flatMap { listOf(it, it) }).toTypedArray(),
+        (listOf<Any>(from, to, until) + playlistIds + terms.flatMap { listOf(it, it) }).toTypedArray(),
     )
 
     companion object {
         private const val SEP = "\u001F"
+        /** The parts of a match key that say whose channels they are. */
+        private const val OWNER = 2
         /** Channels the viewer hid, or in groups they hid (a kids profile still sees only its own). */
         private const val HIDDEN = "(c.hidden = 1 OR c.groupName IN (SELECT gp.name FROM group_pref gp WHERE gp.playlistId = c.playlistId AND gp.hidden = 1)) AND " + ChannelQuery.KIDS_OK
 

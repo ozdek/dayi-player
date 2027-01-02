@@ -283,7 +283,7 @@ internal fun SportsSection() {
             return@SectionColumn
         }
         Heading(t("Scores"))
-        ToggleRow(t("Scores and fixtures from the internet"), settings.sportsScores, { update { it.copy(sportsScores = !it.sportsScores) } }, tag = "setting_sports_scores", caption = t("Downloads public scores and schedules from ESPN for the leagues below, only while Sports is open. ESPN sees your IP address, the app and Android versions, and which leagues and days are asked for. Nothing about your channels or playlists is sent.") + " " + t("The MotoGP, Formula 2 and Formula 3 calendars come from GitHub, which then sees your IP address.") + " " + t("On phones, Sports is at the top of Search, so scores load there too."))
+        ToggleRow(t("Scores and fixtures from the internet"), settings.sportsScores, { update { it.copy(sportsScores = !it.sportsScores) } }, tag = "setting_sports_scores", caption = t("Downloads public scores and schedules from ESPN for the leagues below, while Sports is open and once shortly after the app starts. ESPN sees your IP address, the app and Android versions, and which leagues and days are asked for. Nothing about your channels or playlists is sent.") + " " + t("The MotoGP, Formula 2 and Formula 3 calendars come from GitHub, which then sees your IP address.") + " " + t("On phones, Sports is at the top of Search, so scores load there too."))
         if (settings.sportsScores) {
             ValueRow(t("Hide scores"), settings.sportsHideScores.label, "setting_sports_hide_scores", caption = t("Spoiler-free: scores stay hidden until you ask. OK on a finished game, or hold OK on any game, shows its score.")) {
                 update { it.copy(sportsHideScores = app.dayiplayer.data.ScoreSpoilers.entries.after(it.sportsHideScores)) }
@@ -317,7 +317,7 @@ internal fun SportsSection() {
             val enabled = playlists.filter { it.enabled }
             if (enabled.size > 1) {
                 val chosen = enabled.firstOrNull { it.id == settings.sports.playlistId }
-                ValueRow(t("Look for games in"), chosen?.name ?: t("The playlist in use"), "setting_sports_playlist") {
+                ValueRow(t("Look for games in"), chosen?.name ?: t("All playlists"), "setting_sports_playlist") {
                     update { s -> s.copy(sports = s.sports.copy(playlistId = (listOf<Long?>(null) + enabled.map { it.id }).after(enabled.firstOrNull { it.id == s.sports.playlistId }?.id))) }
                 }
             }

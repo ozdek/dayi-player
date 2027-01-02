@@ -126,6 +126,8 @@ class ChannelRepository(
     private val plainNames: Flow<Boolean> = flowOf(false),
     /** Settings → Playlists → Sort favorites (Reddit, r/Dayi Player): "My order" keeps them as added or moved. */
     private val favoritesSort: Flow<ChannelSort> = flowOf(ChannelSort.MANUAL),
+    /** Settings → Sports → Look for games in; null: every playlist that is on. */
+    private val sportsPlaylist: Flow<Long?> = flowOf(null),
 ) {
 
     private suspend fun sort() = sortSetting.first()
@@ -546,11 +548,22 @@ class ChannelRepository(
     private val sportsFinder = SportsFinder(db, clock, ::foundVersion)
 
     /** Sport on now and in the next 12 hours on the playlist's visible channels, from its guide. */
-    suspend fun sports(playlistId: Long): SportsNow = sportsFinder.find(playlistId)
+    /** Sports from the guides of [sportsPlaylists] for [playlistId], the active one. */
+    suspend fun sports(playlistId: Long): SportsNow {
+        val ids = sportsIds(playlistId)
+        return mergeSports(ids.map { sportsFinder.find(it) })
+    }
 
     /** Sports and Radar as last found, at once (null: not loaded yet); their screens then bring them up to date. */
-    fun sportsPeek(playlistId: Long): SportsNow? = sportsFinder.peek(playlistId)
+    fun sportsPeek(playlistId: Long): SportsNow? =
+        lastSportsIds[playlistId]?.mapNotNull(sportsFinder::peek)?.takeIf { it.isNotEmpty() }?.let(::mergeSports)
     fun radarPeek(playlistId: Long): RadarNow? = radarFinder.peek(playlistId)
+
+    /** By active playlist: the playlists its Sports was last found in. */
+    private val lastSportsIds = java.util.concurrent.ConcurrentHashMap<Long, List<Long>>()
+
+    private suspend fun sportsIds(playlistId: Long): List<Long> =
+        sportsPlaylists(db, sportsPlaylist.first(), playlistId).also { lastSportsIds[playlistId] = it }
 
     /**
      * Sports and Radar loaded in the background, from the guide on the device (no network), so their screens open at
@@ -562,7 +575,7 @@ class ChannelRepository(
         // result is fresh.
         if (!warming.tryLock()) return
         try {
-            runCatching { if (sports) sportsFinder.find(playlistId, warmThread) }
+            runCatching { if (sports) sportsIds(playlistId).forEach { sportsFinder.find(it, warmThread) } }
             runCatching { if (radar) radarFinder.find(playlistId, warmThread) }
         } finally {
             warming.unlock()
