@@ -210,6 +210,8 @@ class SettingsTest {
         runBlocking { repeat(2) { n -> graph.playlists.addM3uUrl("Other $n", fixtures.url("/list.m3u"), null, null) } }
         launchWith(xtream = false)
         rule.openSettingsPage("section_playlists")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("playlist_more_1") }
+        rule.onNodeWithTag("playlist_more_1").activate()
         rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("playlist_use_1") }
         rule.waitForIdle()
         rule.downUntilFocused("Organise from your phone", tries = 25)
@@ -350,6 +352,9 @@ class SettingsTest {
             }
         }
         rule.openSettingsPage("section_playlists")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTagExists("playlist_more_1") }
+        rule.onNodeWithTag("playlist_more_0").activate()
+        rule.onNodeWithTag("playlist_more_1").activate()
         rule.waitUntil(3_000) { rule.onAllNodesWithTagExists("playlist_use_0") || rule.onAllNodesWithTagExists("playlist_use_1") }
         val use = if (rule.onAllNodesWithTagExists("playlist_use_0")) "playlist_use_0" else "playlist_use_1"
         rule.onNodeWithTag(use).activate()

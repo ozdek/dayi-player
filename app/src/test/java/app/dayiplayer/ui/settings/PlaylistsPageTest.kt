@@ -83,10 +83,10 @@ class PlaylistsPageTest {
                 }
             }
         }
-        rule.waitTurning(5_000) { exists("playlist_refresh_1") }
+        rule.waitTurning(5_000) { exists("playlist_more_1") }
     }
 
-    private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+    private fun exists(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun click(tag: String) {
         rule.onNodeWithTag(tag).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
@@ -114,6 +114,10 @@ class PlaylistsPageTest {
     fun turningOffTheListInUseHandsOverToTheOtherOne() {
         show()
         shot("tv-on")
+        assertFalse(exists("playlist_enabled_0"))
+        click("playlist_more_0")
+        click("playlist_more_1")
+        shot("tv-open")
         click("playlist_enabled_0")
         waitFor { !playlist(1).enabled && settings.activePlaylistId == 2L }
         // The only list still on has no switch: something must stay on to watch.
@@ -131,6 +135,8 @@ class PlaylistsPageTest {
     fun turkish() {
         show(language = "tr")
         shot("tv")
+        click("playlist_more_0")
+        shot("tv-open")
     }
 
     @Test
@@ -144,6 +150,8 @@ class PlaylistsPageTest {
     fun tablet() {
         show(FormFactor.TABLET, "tr")
         shot("tablet")
+        click("playlist_more_0")
+        shot("tablet-open")
     }
 
     @Test
@@ -151,5 +159,7 @@ class PlaylistsPageTest {
     fun phone() {
         show(FormFactor.PHONE, "tr")
         shot("phone")
+        click("playlist_more_0")
+        shot("phone-open")
     }
 }
