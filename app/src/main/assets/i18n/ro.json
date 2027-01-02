@@ -2068,5 +2068,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Pe televizoare, butonul Sus ajunge din nou la bannerul mare de pe pagina de pornire, iar rândurile TMDB apar mai repede.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "TV în direct nu mai rămâne blocată la încărcare când „Derulare înapoi în direct” este activă.",
 "Every card on the first screen is the same size now, and About and help comes last.": "Toate cardurile de pe primul ecran au acum aceeași mărime, iar „Despre și ajutor” este ultimul.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Remedieri pentru actualizarea ghidului, portalurile Stalker, sunetul Dolby Digital și canalele în direct care se opreau."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Remedieri pentru actualizarea ghidului, portalurile Stalker, sunetul Dolby Digital și canalele în direct care se opreau.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Alegeți din oricare listă a dumneavoastră canalul pe care vedeți un meci. Alegerea este reținută, iar canalele sunt găsite mai repede.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "În Setări, fiecare listă este acum un singur rând compact. Apăsați OK pe ea pentru a-i vedea butoanele.",
+"The exit window is smaller, with smaller text.": "Fereastra de ieșire este mai mică, cu text mai mic.",
+"Exit window": "Fereastra de ieșire"
 }

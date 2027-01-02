@@ -2072,5 +2072,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Televizoros poga uz augšu atkal sasniedz lielo sākumlapas baneri, un TMDB rindas parādās ātrāk.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "Tiešraides TV vairs neiestrēgst ielādē, kad ieslēgta “Tiešraides TV attīšana”.",
 "Every card on the first screen is the same size now, and About and help comes last.": "Visas pirmā ekrāna kartītes tagad ir vienāda izmēra, un “Par lietotni un palīdzība” ir pēdējā.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Labojumi programmas atjaunināšanai, Stalker portāliem, Dolby Digital skaņai un tiešraides kanāliem, kas apstājās."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Labojumi programmas atjaunināšanai, Stalker portāliem, Dolby Digital skaņai un tiešraides kanāliem, kas apstājās.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Izvēlieties no jebkura sava atskaņošanas saraksta, kurā kanālā skatīties spēli. Izvēle tiek atcerēta, un kanāli atrodami ātrāk.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "Iestatījumos katrs atskaņošanas saraksts tagad ir viena kompakta rinda. Nospiediet OK, lai redzētu tā pogas.",
+"The exit window is smaller, with smaller text.": "Iziešanas logs ir mazāks, ar mazāku tekstu.",
+"Exit window": "Iziešanas logs"
 }

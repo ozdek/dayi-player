@@ -2161,5 +2161,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Televizyonda Yukarı tuşu ana sayfadaki büyük görsele yeniden ulaşıyor, TMDB satırları da daha çabuk geliyor.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "“Canlı TV'yi geri sar” açıkken canlı TV artık yüklemede takılı kalmıyor.",
 "Every card on the first screen is the same size now, and About and help comes last.": "İlk ekrandaki tüm kartlar artık aynı boyda, “Hakkında ve yardım” da en sonda.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "TV rehberi güncellemesi, Stalker portalları, Dolby Digital sesi ve duran canlı kanallar için düzeltmeler."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "TV rehberi güncellemesi, Stalker portalları, Dolby Digital sesi ve duran canlı kanallar için düzeltmeler.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Bir maçı hangi kanaldan izleyeceğinizi, istediğiniz oynatma listesinden seçin. Seçiminiz hatırlanır, kanallar da daha çabuk bulunur.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "Ayarlar'da her oynatma listesi artık tek bir küçük satır. Düğmelerini görmek için üzerinde OK'e basın.",
+"The exit window is smaller, with smaller text.": "Çıkış penceresi ve yazıları küçüldü.",
+"Exit window": "Çıkış penceresi"
 }

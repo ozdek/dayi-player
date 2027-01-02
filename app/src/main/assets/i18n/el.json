@@ -2074,5 +2074,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Στις τηλεοράσεις, το πάνω βέλος φτάνει ξανά στο μεγάλο banner της αρχικής σελίδας και οι σειρές TMDB εμφανίζονται πιο γρήγορα.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "Η ζωντανή TV δεν κολλάει πια στη φόρτωση με ενεργή την «Επιστροφή πίσω στη ζωντανή TV».",
 "Every card on the first screen is the same size now, and About and help comes last.": "Όλες οι κάρτες στην πρώτη οθόνη έχουν πια το ίδιο μέγεθος και το «Σχετικά και βοήθεια» είναι τελευταίο.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Διορθώσεις για την ενημέρωση του οδηγού, τις πύλες Stalker, τον ήχο Dolby Digital και τα ζωντανά κανάλια που σταματούσαν."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Διορθώσεις για την ενημέρωση του οδηγού, τις πύλες Stalker, τον ήχο Dolby Digital και τα ζωντανά κανάλια που σταματούσαν.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Επιλέξτε από όποια λίστα σας σε ποιο κανάλι θα δείτε έναν αγώνα. Η επιλογή θυμάται και τα κανάλια βρίσκονται πιο γρήγορα.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "Στις Ρυθμίσεις, κάθε λίστα είναι πλέον μία συμπαγής γραμμή. Πατήστε OK πάνω της για να δείτε τα κουμπιά της.",
+"The exit window is smaller, with smaller text.": "Το παράθυρο εξόδου είναι μικρότερο, με μικρότερο κείμενο.",
+"Exit window": "Παράθυρο εξόδου"
 }

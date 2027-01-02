@@ -2078,5 +2078,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "在电视上，按向上键可以重新到达首页的大横幅，TMDB 栏目也出现得更快。",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "开启“直播回退”时，直播电视不再一直卡在加载中。",
 "Every card on the first screen is the same size now, and About and help comes last.": "首屏的所有卡片现在大小一致，“关于与帮助”排在最后。",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "修复了节目单更新、Stalker 门户、Dolby Digital 声音以及直播频道中断的问题。"
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "修复了节目单更新、Stalker 门户、Dolby Digital 声音以及直播频道中断的问题。",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "从任意播放列表中选择观看比赛的频道。您的选择会被记住，频道也能更快找到。",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "在设置中，每个播放列表现在只占一行。在上面按 OK 即可看到按钮。",
+"The exit window is smaller, with smaller text.": "退出窗口更小了，文字也更小。",
+"Exit window": "退出窗口"
 }

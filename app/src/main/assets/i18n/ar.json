@@ -2081,5 +2081,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "على التلفزيون، يصل زر الأعلى من جديد إلى اللافتة الكبيرة في الصفحة الرئيسية، وتظهر صفوف TMDB أسرع.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "لم يعد البث المباشر يعلق على التحميل عند تشغيل «إرجاع البث المباشر».",
 "Every card on the first screen is the same size now, and About and help comes last.": "أصبحت كل البطاقات في الشاشة الأولى بالحجم نفسه، وتأتي «حول التطبيق والمساعدة» في الأخير.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "إصلاحات لتحديث الدليل وبوابات Stalker وصوت Dolby Digital والقنوات المباشرة التي كانت تتوقف."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "إصلاحات لتحديث الدليل وبوابات Stalker وصوت Dolby Digital والقنوات المباشرة التي كانت تتوقف.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "اختر القناة التي تشاهد عليها المباراة من أي قائمة تشغيل لديك. يُحفظ اختيارك، ويُعثر على القنوات أسرع.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "في الإعدادات، أصبحت كل قائمة تشغيل سطرًا واحدًا مدمجًا. اضغط OK عليها لرؤية أزرارها.",
+"The exit window is smaller, with smaller text.": "أصبحت نافذة الخروج أصغر، بنص أصغر.",
+"Exit window": "نافذة الخروج"
 }

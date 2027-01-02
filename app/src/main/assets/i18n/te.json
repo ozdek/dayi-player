@@ -2073,5 +2073,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "టీవీల్లో పైకి బటన్ మళ్లీ హోమ్ పేజీలోని పెద్ద బ్యానర్‌ను చేరుతుంది, TMDB వరుసలు త్వరగా కనిపిస్తాయి.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "“లైవ్ టీవీని రివైండ్ చేయి” ఆన్‌లో ఉన్నప్పుడు లైవ్ టీవీ ఇక లోడింగ్‌లో ఆగిపోదు.",
 "Every card on the first screen is the same size now, and About and help comes last.": "మొదటి స్క్రీన్‌లోని అన్ని కార్డులు ఇప్పుడు ఒకే పరిమాణంలో ఉన్నాయి, “గురించి మరియు సహాయం” చివర వస్తుంది.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "గైడ్ అప్‌డేట్, Stalker పోర్టల్‌లు, Dolby Digital ధ్వని మరియు ఆగిపోయే లైవ్ ఛానెల్‌ల కోసం సవరణలు."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "గైడ్ అప్‌డేట్, Stalker పోర్టల్‌లు, Dolby Digital ధ్వని మరియు ఆగిపోయే లైవ్ ఛానెల్‌ల కోసం సవరణలు.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "మీ ఏ ప్లేలిస్ట్ నుంచైనా మ్యాచ్ చూడాల్సిన ఛానల్‌ను ఎంచుకోండి. ఎంపిక గుర్తుంటుంది, ఛానల్‌లు త్వరగా దొరుకుతాయి.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "సెట్టింగ్‌లలో ప్రతి ప్లేలిస్ట్ ఇప్పుడు ఒక చిన్న వరుస. దాని బటన్‌లు చూడటానికి దానిపై OK నొక్కండి.",
+"The exit window is smaller, with smaller text.": "నిష్క్రమణ విండో చిన్నదిగా, చిన్న అక్షరాలతో ఉంది.",
+"Exit window": "నిష్క్రమణ విండో"
 }

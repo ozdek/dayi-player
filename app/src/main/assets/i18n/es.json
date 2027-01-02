@@ -2081,5 +2081,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "En teles, el botón arriba vuelve a llegar al gran banner de la página de inicio, y las filas de TMDB aparecen antes.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "La TV en directo ya no se queda cargando con «Retroceder en directo» activado.",
 "Every card on the first screen is the same size now, and About and help comes last.": "Todas las tarjetas de la primera pantalla tienen ahora el mismo tamaño, y «Acerca de y ayuda» va al final.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Correcciones en la actualización de la guía, los portales Stalker, el sonido Dolby Digital y los canales en directo que se paraban."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Correcciones en la actualización de la guía, los portales Stalker, el sonido Dolby Digital y los canales en directo que se paraban.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Elige en qué canal ver un partido, de cualquiera de tus listas. Tu elección se recuerda y los canales se encuentran antes.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "En Ajustes, cada lista ocupa ahora una sola línea compacta. Pulsa OK sobre ella para ver sus botones.",
+"The exit window is smaller, with smaller text.": "La ventana de salida es más pequeña, con el texto más pequeño.",
+"Exit window": "Ventana de salida"
 }

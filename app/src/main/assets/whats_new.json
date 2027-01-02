@@ -1,4 +1,9 @@
 {
+  "0.9.87.6": [
+    {"title": "Sports", "text": "Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner."},
+    {"title": "Playlists", "text": "In Settings, each playlist is now one compact line. Press OK on it to see its buttons."},
+    {"title": "Exit window", "text": "The exit window is smaller, with smaller text."}
+  ],
   "0.9.87.5": [
     {"title": "Live TV", "text": "Live TV no longer gets stuck loading with “Rewind live TV” on."},
     {"title": "Settings", "text": "Every card on the first screen is the same size now, and About and help comes last."},

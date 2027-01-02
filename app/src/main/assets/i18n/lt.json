@@ -2073,5 +2073,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Televizoriuose mygtukas aukštyn vėl pasiekia didįjį pradžios puslapio reklamjuostį, o TMDB eilės pasirodo greičiau.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "Tiesioginė TV nebeužstringa įkeliant, kai įjungtas „Tiesioginės TV atsukimas“.",
 "Every card on the first screen is the same size now, and About and help comes last.": "Visos pirmojo ekrano kortelės dabar vienodo dydžio, o „Apie ir pagalba“ yra paskutinė.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Pataisytas programos naujinimas, Stalker portalai, Dolby Digital garsas ir sustodavę tiesioginiai kanalai."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Pataisytas programos naujinimas, Stalker portalai, Dolby Digital garsas ir sustodavę tiesioginiai kanalai.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Pasirinkite iš bet kurio savo grojaraščio, kuriuo kanalu žiūrėti rungtynes. Pasirinkimas įsimenamas, o kanalai randami greičiau.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "Nustatymuose kiekvienas grojaraštis dabar yra viena glausta eilutė. Paspauskite OK, kad pamatytumėte jo mygtukus.",
+"The exit window is smaller, with smaller text.": "Išėjimo langas mažesnis, su mažesniu tekstu.",
+"Exit window": "Išėjimo langas"
 }
