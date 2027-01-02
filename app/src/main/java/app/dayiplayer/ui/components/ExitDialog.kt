@@ -38,6 +38,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.dayiplayer.ui.FormFactor
+import app.dayiplayer.ui.LocalFormFactor
 import app.dayiplayer.ui.player.focusSoon
 import app.dayiplayer.ui.t
 import app.dayiplayer.ui.theme.Tokens
@@ -70,20 +72,20 @@ fun ExitDialog(onLeave: () -> Unit, onStay: () -> Unit) {
     val button = if (light) lerp(panel, Tokens.Blue, 0.20f) else lerp(panel, Tokens.Text, 0.16f)
     Box(Modifier.fillMaxSize().background(Tokens.ScrimSoft).testTag("home_exit").scrimDismiss(onStay), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.padding(24.dp).widthIn(max = if (phone) 360.dp else 560.dp).fillMaxWidth()
-                .background(panel, Tokens.corners(RoundedCornerShape(28.dp)))
+            Modifier.padding(24.dp).widthIn(max = if (phone) 320.dp else 440.dp).fillMaxWidth()
+                .background(panel, Tokens.corners(RoundedCornerShape(24.dp)))
                 .panelNoDismiss()
-                .padding(start = if (phone) 18.dp else 35.dp, end = if (phone) 18.dp else 35.dp, top = if (phone) 26.dp else 40.dp, bottom = if (phone) 15.dp else 19.dp)
+                .padding(start = if (phone) 16.dp else 26.dp, end = if (phone) 16.dp else 26.dp, top = if (phone) 20.dp else 26.dp, bottom = if (phone) 12.dp else 16.dp)
                 .onFocusChanged { holdsFocus = it.hasFocus }
                 // The arrows stay between the two buttons.
                 .focusProperties { onExit = { cancelFocusChange() } }
                 .focusGroup(),
-            verticalArrangement = Arrangement.spacedBy(if (phone) 21.dp else 35.dp),
+            verticalArrangement = Arrangement.spacedBy(if (phone) 16.dp else 22.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
                 t("Exit Dayı Player?"),
-                style = TextStyle(color = Tokens.Text, fontSize = if (phone) 21.sp else 25.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+                style = TextStyle(color = Tokens.Text, fontSize = if (phone) 18.sp else 19.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 ExitButton(t("Yes"), button, phone, Modifier.weight(1f), Modifier.focusRequester(yes).testTag("exit_yes"), onLeave)
@@ -108,8 +110,8 @@ private fun ExitButton(label: String, color: Color, phone: Boolean, modifier: Mo
             scale = 1f,
             ring = false,
         ) {
-            Box(Modifier.fillMaxWidth().heightIn(min = if (phone) 52.dp else 56.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
-                Text(label, style = TextStyle(color = Tokens.Text, fontSize = if (phone) 18.sp else 20.sp, fontWeight = FontWeight.SemiBold))
+            Box(Modifier.fillMaxWidth().heightIn(min = if (LocalFormFactor.current == FormFactor.TV) 42.dp else 48.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+                Text(label, style = TextStyle(color = Tokens.Text, fontSize = if (phone) 16.sp else 15.sp, fontWeight = FontWeight.SemiBold))
             }
         }
     }

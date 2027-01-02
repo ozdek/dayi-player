@@ -5,6 +5,9 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ## Unreleased
 
+### Changed
+- The exit window is smaller, with smaller text, on TV, phone and tablet.
+
 ## 0.9.87.5 — 2027-01-01
 
 Everything since 0.9.87.4.
