@@ -7,6 +7,12 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Changed
 - Settings > Playlists: each playlist is now one compact line. Press OK on it for its buttons (update, on/off, edit and so on), which are now small and side by side.
+- Sports looks for a match's channels in all your playlists, not just one (unless you pick one in Settings → Sports).
+- With Sports scores on, the channels are looked up shortly after the app starts, so there is less waiting when you open Sports.
+
+### Added
+- "Choose a channel" for a match lists the channels the app recognised first, and "All channels" lets you pick any channel from any playlist.
+- The channel you choose for a match is remembered until a few hours after it starts.
 
 ## 0.9.87.5 — 2027-01-01
 

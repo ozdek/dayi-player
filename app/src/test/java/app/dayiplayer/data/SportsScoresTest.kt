@@ -427,7 +427,27 @@ class SportsScoresTest {
         store.update { it.copy(sports = it.sports.copy(playlistId = other)) }
         assertEquals(listOf("Zinc Sports"), scores.board(pid, SportsDay.TODAY)!!.leagues.single().second.single().channels.map { it.channel.name })
         store.update { it.copy(sports = it.sports.copy(playlistId = 999)) }
-        assertEquals("a playlist that is gone: the one in use", 3, scores.board(pid, SportsDay.TODAY)!!.leagues.single().second.single().channels.size)
+        assertEquals("a playlist that is gone: every playlist", 4, scores.board(pid, SportsDay.TODAY)!!.leagues.single().second.single().channels.size)
+    }
+
+    @Test
+    fun channelsAreFoundInEveryPlaylistThatIsOn() = runBlocking {
+        scoresOn("soccer/eng.1")
+        val (pid, src) = playlist()
+        channels(pid, "Beacon Sports" to "$src:b")
+        val other = db.playlists().insert(PlaylistEntity(name = "Q", type = PlaylistType.M3U_URL, url = "v"))
+        channels(other, "Zinc Sports" to "$src:z")
+        db.epg().insertProgrammes(listOf("b", "z").map { programme("$src:$it", "Premier League", now - 40 * MIN, subtitle = "Arsenal v Chelsea") })
+        answers["soccer/eng.1|20261129"] = day(event("1", at = now - 30 * MIN, home = ARSENAL, away = CHELSEA, state = "in"))
+        fun names(b: SportsBoard) = b.leagues.single().second.single().channels.map { it.channel.name }
+        scores.warm(pid)
+        assertEquals(listOf("Beacon Sports", "Zinc Sports"), names(scores.board(pid, SportsDay.TODAY)!!))
+        val game = scores.board(other, SportsDay.TODAY)!!.leagues.single().second.single().game
+        scores.rememberPick(game, null, db.channels().allInPlaylist(other).single())
+        assertEquals("a pick from another playlist than the one in use", listOf("Zinc Sports", "Beacon Sports"), names(scores.board(pid, SportsDay.TODAY)!!))
+        now += SportsPicks.KEEP_MS
+        answers["soccer/eng.1|20261129"] = day(event("1", at = now - SportsPicks.KEEP_MS - 30 * MIN, home = ARSENAL, away = CHELSEA, state = "in"))
+        assertTrue("forgotten hours later", scores.board(pid, SportsDay.TODAY)!!.leagues.single().second.single().channels.none { it.why == Why.PICKED })
     }
 
     /** Standings and a team's season: only with scores on, kept a while, none for a league without a table. */

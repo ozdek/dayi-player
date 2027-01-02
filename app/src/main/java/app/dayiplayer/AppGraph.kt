@@ -36,7 +36,7 @@ class AppGraph(context: Context) {
             // e.g. storage full while saving watch history: log it, keep playing.
             kotlinx.coroutines.CoroutineExceptionHandler { _, e -> android.util.Log.w("Dayi Player", "Background task failed", e) },
     )
-    val channels: ChannelRepository by lazy { ChannelRepository(db, sortSetting = settings.settings.map { it.channelSort }, favoritesSort = settings.settings.map { it.favoritesSort }, repeatsAsSources = settings.settings.map { it.repeatsAsSources }, mergeQualities = settings.settings.map { it.mergeQualities }, plainNames = settings.settings.map { it.plainChannelNames }) }
+    val channels: ChannelRepository by lazy { ChannelRepository(db, sortSetting = settings.settings.map { it.channelSort }, favoritesSort = settings.settings.map { it.favoritesSort }, repeatsAsSources = settings.settings.map { it.repeatsAsSources }, mergeQualities = settings.settings.map { it.mergeQualities }, plainNames = settings.settings.map { it.plainChannelNames }, sportsPlaylist = settings.settings.map { it.sports.playlistId }) }
     /** Long press of Back: return to fullscreen from anywhere (TiviMate's "Long Back"). */
     /** A channel picked on the TV home screen (playlist id, channel key), until the app opens it. */
     val openChannel = kotlinx.coroutines.flow.MutableStateFlow<Pair<Long, String>?>(null)

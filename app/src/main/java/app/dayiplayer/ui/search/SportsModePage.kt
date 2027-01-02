@@ -127,15 +127,15 @@ private fun ModeGames(view: SportsView, live: List<BoardGame>, next: List<BoardG
         item(key = "header|$id") { GamesHeader(name, list.size, star = false) }
         items(list.size, key = { "${list[it].game.league}|${list[it].game.id}" }) { i -> ViewRow(view, list[i], narrow = true, first.takeIf { leads && i == 0 }) }
     }
-    fun LazyListScope.guide(id: String, name: String, list: List<SportsGame>, onClick: (SportsGame) -> Unit) {
+    fun LazyListScope.guide(id: String, name: String, list: List<SportsGame>, onHold: ((SportsGame) -> Unit)? = null, onClick: (SportsGame) -> Unit) {
         if (list.isEmpty()) return
         item(key = "header|$id") { GamesHeader(name, list.size, star = false) }
-        items(list.size, key = { "$id|${list[it].programme.id}" }) { i -> GuideRow(list[i], "${id}_$i", Modifier.remembersPlace(view, "guide:$id:${list[i].programme.id}")) { onClick(list[i]) } }
+        items(list.size, key = { "$id|${list[it].programme.id}" }) { i -> GuideRow(list[i], "${id}_$i", Modifier.remembersPlace(view, "guide:$id:${list[i].programme.id}"), onHold?.let { hold -> { hold(list[i]) } }) { onClick(list[i]) } }
     }
     LazyColumn(modifier.testTag("sports_mode_games"), verticalArrangement = Arrangement.spacedBy(7.dp), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 2.dp, bottom = Tokens.SafeMargin)) {
         games("live", t("Live now"), live, leads = true)
         games("next", t("Coming up"), next, leads = live.isEmpty())
-        guide("sports_now", t("Live now"), guideNow, view.watch)
+        guide("sports_now", t("Live now"), guideNow, view.choose, view.watch)
         guide("sports_later", t("Coming up"), guideLater) { view.remind(app.dayiplayer.data.ProgrammeHit(it.programme, it.channels.first())) }
         if (live.isEmpty() && next.isEmpty() && guideNow.isEmpty() && guideLater.isEmpty()) item(key = "empty") {
             Text(
@@ -147,8 +147,8 @@ private fun ModeGames(view: SportsView, live: List<BoardGame>, next: List<BoardG
 }
 
 @Composable
-private fun GuideRow(g: SportsGame, tag: String, modifier: Modifier, onClick: () -> Unit) {
-    FocusSurface(onClick = onClick, modifier = modifier.fillMaxWidth().testTag(tag), shape = Tokens.corners(RoundedCornerShape(16.dp)), scale = 1.02f) {
+private fun GuideRow(g: SportsGame, tag: String, modifier: Modifier, onHold: (() -> Unit)?, onClick: () -> Unit) {
+    FocusSurface(onClick = onClick, onLongClick = onHold, modifier = modifier.fillMaxWidth().testTag(tag), shape = Tokens.corners(RoundedCornerShape(16.dp)), scale = 1.02f) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(g.programme.title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = TextStyle(color = Tokens.Text, fontSize = Tokens.BodySize, fontWeight = FontWeight.SemiBold))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

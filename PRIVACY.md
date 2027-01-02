@@ -79,7 +79,7 @@ its calendar is a public file of the f1calendar.com project on GitHub (raw.githu
 address and which series and year is asked for.
 
 Today's scoreboard is also asked for when the player's options or multi-view look for the game on a channel ("This
-game", "Live now") and when a game's reminder looks for the best channel. Two settings, both off until you turn them on,
+game", "Live now"), once shortly after the app starts so the channels are ready, and when a game's reminder looks for the best channel. Two settings, both off until you turn them on,
 ask for the leagues your followed teams play in without Sports being open:
 
 - **Record my teams' games**: when Dayı Player opens, every hour while it is open, and at each background guide update.
