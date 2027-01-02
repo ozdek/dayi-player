@@ -2073,5 +2073,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Na televizorech tlačítko nahoru opět dojde k velkému banneru na domovské stránce a řádky TMDB se zobrazí dříve.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "Živé vysílání se už při zapnuté volbě „Přetáčení živého vysílání“ nezasekne na načítání.",
 "Every card on the first screen is the same size now, and About and help comes last.": "Všechny karty na první obrazovce jsou teď stejně velké a „O aplikaci a nápověda“ je poslední.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Opravy aktualizace programu, portálů Stalker, zvuku Dolby Digital a zastavujících se živých kanálů."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Opravy aktualizace programu, portálů Stalker, zvuku Dolby Digital a zastavujících se živých kanálů.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Vyberte si z kteréhokoli playlistu kanál, na kterém chcete zápas sledovat. Volba se zapamatuje a kanály se najdou dříve.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "V nastavení je nyní každý playlist na jednom kompaktním řádku. Stisknutím OK zobrazíte jeho tlačítka.",
+"The exit window is smaller, with smaller text.": "Okno pro ukončení je menší a má menší text.",
+"Exit window": "Okno ukončení"
 }

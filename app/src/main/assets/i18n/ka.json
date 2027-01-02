@@ -2074,5 +2074,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "ტელევიზორებზე ზემოთ ღილაკი კვლავ აღწევს მთავარი გვერდის დიდ ბანერს, ხოლო TMDB-ის რიგები უფრო სწრაფად ჩნდება.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "პირდაპირი ტელევიზია აღარ იჭედება ჩატვირთვაზე, როცა ჩართულია „პირდაპირი ეთერის უკან გადახვევა“.",
 "Every card on the first screen is the same size now, and About and help comes last.": "პირველი ეკრანის ყველა ბარათი ახლა ერთი ზომისაა, „შესახებ და დახმარება“ კი ბოლოშია.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "შესწორებები გიდის განახლებისთვის, Stalker პორტალებისთვის, Dolby Digital ხმისა და შეჩერებული პირდაპირი არხებისთვის."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "შესწორებები გიდის განახლებისთვის, Stalker პორტალებისთვის, Dolby Digital ხმისა და შეჩერებული პირდაპირი არხებისთვის.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "აირჩიეთ თქვენი ნებისმიერი სიიდან, რომელ არხზე უყუროთ მატჩს. არჩევანი დამახსოვრდება, არხები კი უფრო სწრაფად იპოვება.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "პარამეტრებში თითოეული სია ახლა ერთი კომპაქტური ხაზია. ღილაკების სანახავად დააჭირეთ OK-ს.",
+"The exit window is smaller, with smaller text.": "გასვლის ფანჯარა უფრო პატარაა, ტექსტიც უფრო წვრილია.",
+"Exit window": "გასვლის ფანჯარა"
 }

@@ -2074,5 +2074,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Trên TV, nút lên lại đến được biểu ngữ lớn ở trang chủ, và các hàng TMDB hiện nhanh hơn.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "Truyền hình trực tiếp không còn bị kẹt ở màn hình tải khi bật “Tua lại truyền hình trực tiếp”.",
 "Every card on the first screen is the same size now, and About and help comes last.": "Mọi thẻ trên màn hình đầu tiên giờ có cùng kích thước, và “Giới thiệu và trợ giúp” nằm cuối.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Sửa lỗi cập nhật lịch phát sóng, cổng Stalker, âm thanh Dolby Digital và kênh trực tiếp bị dừng."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Sửa lỗi cập nhật lịch phát sóng, cổng Stalker, âm thanh Dolby Digital và kênh trực tiếp bị dừng.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Chọn kênh để xem trận đấu từ bất kỳ danh sách phát nào của bạn. Lựa chọn được ghi nhớ và kênh được tìm thấy sớm hơn.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "Trong Cài đặt, mỗi danh sách phát giờ là một dòng gọn. Nhấn OK trên đó để xem các nút.",
+"The exit window is smaller, with smaller text.": "Cửa sổ thoát nhỏ hơn, chữ cũng nhỏ hơn.",
+"Exit window": "Cửa sổ thoát"
 }

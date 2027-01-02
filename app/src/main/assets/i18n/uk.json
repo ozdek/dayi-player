@@ -2074,5 +2074,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "На телевізорах кнопка вгору знову доходить до великого банера на головній сторінці, а ряди TMDB з’являються швидше.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "Прямий ефір більше не зависає на завантаженні з увімкненим «Перемотуванням прямого ефіру».",
 "Every card on the first screen is the same size now, and About and help comes last.": "Усі картки на першому екрані тепер однакового розміру, а «Про застосунок і довідка» — в кінці.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Виправлення оновлення телепрограми, порталів Stalker, звуку Dolby Digital і прямих каналів, що зупинялися."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Виправлення оновлення телепрограми, порталів Stalker, звуку Dolby Digital і прямих каналів, що зупинялися.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Обирайте, на якому каналі дивитися матч, з будь-якого свого плейлиста. Вибір запам’ятовується, а канали знаходяться швидше.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "У налаштуваннях кожен плейлист тепер займає один компактний рядок. Натисніть OK на ньому, щоб побачити кнопки.",
+"The exit window is smaller, with smaller text.": "Вікно виходу стало меншим, із дрібнішим текстом.",
+"Exit window": "Вікно виходу"
 }

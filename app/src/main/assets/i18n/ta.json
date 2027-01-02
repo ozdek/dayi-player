@@ -2073,5 +2073,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "டிவியில் மேல் பட்டன் மீண்டும் முகப்புப் பக்கத்தின் பெரிய பேனரை அடைகிறது, TMDB வரிசைகள் விரைவாகத் தோன்றுகின்றன.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "“நேரலை டிவியைப் பின்னோக்கிச் செல்” இயக்கத்தில் இருக்கும்போது நேரலை டிவி இனி ஏற்றுதலில் சிக்காது.",
 "Every card on the first screen is the same size now, and About and help comes last.": "முதல் திரையில் உள்ள அனைத்து அட்டைகளும் இப்போது ஒரே அளவில் உள்ளன, “பற்றி மற்றும் உதவி” கடைசியில் வருகிறது.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "வழிகாட்டி புதுப்பிப்பு, Stalker போர்ட்டல்கள், Dolby Digital ஒலி மற்றும் நின்றுபோன நேரலை சேனல்களுக்கான திருத்தங்கள்."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "வழிகாட்டி புதுப்பிப்பு, Stalker போர்ட்டல்கள், Dolby Digital ஒலி மற்றும் நின்றுபோன நேரலை சேனல்களுக்கான திருத்தங்கள்.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "உங்கள் எந்தப் பிளேலிஸ்டிலிருந்தும் ஆட்டத்தைப் பார்க்கும் சேனலைத் தேர்ந்தெடுங்கள். தேர்வு நினைவில் இருக்கும், சேனல்கள் விரைவாகக் கிடைக்கும்.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "அமைப்புகளில் ஒவ்வொரு பிளேலிஸ்ட்டும் இப்போது ஒரு சிறிய வரி. அதன் பட்டன்களைக் காண அதில் OK அழுத்துங்கள்.",
+"The exit window is smaller, with smaller text.": "வெளியேறும் சாளரம் சிறியதாக, சிறிய எழுத்துகளுடன் உள்ளது.",
+"Exit window": "வெளியேறும் சாளரம்"
 }

@@ -2070,5 +2070,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "På tv når Upp återigen den stora bannern på startsidan, och TMDB-raderna visas snabbare.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "Live-TV fastnar inte längre i laddning när ”Spola tillbaka live-TV” är på.",
 "Every card on the first screen is the same size now, and About and help comes last.": "Alla kort på den första skärmen är nu lika stora, och ”Om och hjälp” kommer sist.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Rättningar för uppdatering av tv-guiden, Stalker-portaler, Dolby Digital-ljud och livekanaler som stannade."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Rättningar för uppdatering av tv-guiden, Stalker-portaler, Dolby Digital-ljud och livekanaler som stannade.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Välj vilken kanal du vill se en match på, från vilken som helst av dina spellistor. Valet kommer ihåg och kanalerna hittas snabbare.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "I Inställningar är varje spellista nu en kompakt rad. Tryck OK på den för att se knapparna.",
+"The exit window is smaller, with smaller text.": "Avslutningsfönstret är mindre, med mindre text.",
+"Exit window": "Avslutningsfönster"
 }

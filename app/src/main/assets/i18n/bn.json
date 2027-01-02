@@ -2073,5 +2073,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "টিভিতে উপরের বোতাম আবার হোম পেজের বড় ব্যানারে পৌঁছায়, আর TMDB সারিগুলো আরও দ্রুত আসে।",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "“লাইভ টিভি রিওয়াইন্ড” চালু থাকলে লাইভ টিভি আর লোডিংয়ে আটকে থাকে না।",
 "Every card on the first screen is the same size now, and About and help comes last.": "প্রথম স্ক্রিনের সব কার্ড এখন একই আকারের, আর “সম্পর্কে ও সাহায্য” সবার শেষে।",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "গাইড আপডেট, Stalker পোর্টাল, Dolby Digital শব্দ এবং থেমে যাওয়া লাইভ চ্যানেলের সংশোধন।"
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "গাইড আপডেট, Stalker পোর্টাল, Dolby Digital শব্দ এবং থেমে যাওয়া লাইভ চ্যানেলের সংশোধন।",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "আপনার যেকোনো প্লেলিস্ট থেকে ম্যাচ দেখার চ্যানেল বেছে নিন। পছন্দটি মনে রাখা হয়, আর চ্যানেল আরও দ্রুত পাওয়া যায়।",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "সেটিংসে এখন প্রতিটি প্লেলিস্ট একটি ছোট লাইনে থাকে। বোতামগুলো দেখতে তার ওপর OK চাপুন।",
+"The exit window is smaller, with smaller text.": "বেরিয়ে যাওয়ার উইন্ডোটি এখন ছোট, লেখাও ছোট।",
+"Exit window": "বেরোনোর উইন্ডো"
 }

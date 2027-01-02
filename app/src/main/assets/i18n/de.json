@@ -2081,5 +2081,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "Auf Fernsehern erreicht „Hoch“ wieder das große Banner der Startseite, und die TMDB-Reihen erscheinen schneller.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "Live-TV bleibt mit „Live-TV zurückspulen“ nicht mehr beim Laden hängen.",
 "Every card on the first screen is the same size now, and About and help comes last.": "Alle Karten auf dem ersten Bildschirm sind jetzt gleich groß, und „Info und Hilfe“ steht am Ende.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Korrekturen für Programmführer-Updates, Stalker-Portale, Dolby-Digital-Ton und abbrechende Live-Sender."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "Korrekturen für Programmführer-Updates, Stalker-Portale, Dolby-Digital-Ton und abbrechende Live-Sender.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "Wähle aus allen deinen Wiedergabelisten, auf welchem Sender du ein Spiel sehen möchtest. Die Wahl wird gemerkt, und Sender werden schneller gefunden.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "In den Einstellungen ist jede Wiedergabeliste jetzt eine kompakte Zeile. Drücke OK darauf, um ihre Tasten zu sehen.",
+"The exit window is smaller, with smaller text.": "Das Fenster zum Beenden ist kleiner und hat kleineren Text.",
+"Exit window": "Beenden-Fenster"
 }

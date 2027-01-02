@@ -2074,5 +2074,9 @@
 "On TVs, Up reaches the big banner on the home page again, and the TMDB rows appear sooner.": "בטלוויזיות, לחצן למעלה שוב מגיע לבאנר הגדול בדף הבית, ושורות TMDB מופיעות מהר יותר.",
 "Live TV no longer gets stuck loading with “Rewind live TV” on.": "שידור חי כבר לא נתקע בטעינה כשהאפשרות „החזרה אחורה בשידור חי” פעילה.",
 "Every card on the first screen is the same size now, and About and help comes last.": "כל הכרטיסים במסך הראשון באותו גודל עכשיו, ו„אודות ועזרה” מופיע אחרון.",
-"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "תיקונים לעדכון מדריך השידורים, לפורטלי Stalker, לשמע Dolby Digital ולערוצים חיים שנעצרו."
+"Fixes for guide updates, Stalker portals, Dolby Digital sound and live channels that stopped.": "תיקונים לעדכון מדריך השידורים, לפורטלי Stalker, לשמע Dolby Digital ולערוצים חיים שנעצרו.",
+"Choose which channel to watch a match on, from any of your playlists. Your choice is remembered, and channels are found sooner.": "בחרו באיזה ערוץ לצפות במשחק, מכל אחת מרשימות ההשמעה שלכם. הבחירה נשמרת, והערוצים נמצאים מהר יותר.",
+"In Settings, each playlist is now one compact line. Press OK on it to see its buttons.": "בהגדרות, כל רשימת השמעה היא עכשיו שורה קומפקטית אחת. לחצו OK עליה כדי לראות את הלחצנים שלה.",
+"The exit window is smaller, with smaller text.": "חלון היציאה קטן יותר, עם טקסט קטן יותר.",
+"Exit window": "חלון היציאה"
 }
