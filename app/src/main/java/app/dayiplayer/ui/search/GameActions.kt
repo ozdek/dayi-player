@@ -75,6 +75,11 @@ internal class GameActions(
         }
         val best = g.channels.firstOrNull()
         when {
+            // On now with nothing found: any channel can still be picked.
+            best == null && (game.state == GameState.LIVE || game.allDay || game.startMs - System.currentTimeMillis() <= 10 * 60_000L) -> {
+                state.forTeam = false
+                state.choosing = g
+            }
             best == null -> toast(noChannelText(g) ?: t("None of your channels lists this game yet"))
             // A tournament's start is only a date: no reminder at midnight in New York, its channels play.
             // The viewer's pick plays at once.
@@ -128,7 +133,7 @@ internal fun GameDialogs(actions: GameActions, current: ChannelEntity?, hidden: 
                     graph.appScope.launch { graph.scores.rememberPick(g.game, null, c.channel); actions.changed() }
                     actions.play(c.channel)
                 },
-                choose = { state.forTeam = false; state.choosing = g }.takeIf { g.channels.size > 1 && g.game.state != GameState.POST },
+                choose = { state.forTeam = false; state.choosing = g }.takeIf { g.game.state != GameState.POST },
                 remind = best?.takeIf { g.game.state == GameState.PRE && !g.game.allDay }?.let {
                     { graph.appScope.launch { actions.toast(toggleReminder(context, graph, it.channel, gameName(g), g.game.startMs, "${g.game.league}|${g.game.id}")) } }
                 },
@@ -146,20 +151,19 @@ internal fun GameDialogs(actions: GameActions, current: ChannelEntity?, hidden: 
     state.choosing?.let { g ->
         // "Always use TSN 1 for the Canadiens": the followed side's, else the home side's.
         val team = sides(g).filter { it.id != null }.let { s -> s.firstOrNull { it.id in g.followed } ?: g.game.home?.takeIf { it.id != null } }
-        ChoiceDialog(
-            t("Choose a channel"),
-            g.channels.map { c ->
-                Choice(channelLabel(c), c.channel.stableKey == current?.stableKey, detail = whyText(c), playlistId = c.channel.playlistId) {
-                    closeChoice()
-                    val teamId = team?.id?.takeIf { state.forTeam }
-                    graph.appScope.launch { graph.scores.rememberPick(g.game, teamId, c.channel); actions.changed() }
-                    actions.play(c.channel)
-                }
+        SportsChannelDialog(
+            graph, t("Choose a channel"), g.channels.map { c -> Found(channelLabel(c), c.channel, whyText(c)) },
+            ticked = { it.stableKey == current?.stableKey },
+            onPick = { c ->
+                closeChoice()
+                val teamId = team?.id?.takeIf { state.forTeam }
+                graph.appScope.launch { graph.scores.rememberPick(g.game, teamId, c); actions.changed() }
+                actions.play(c)
             },
+            onDismiss = ::closeChoice,
             toggle = team?.let { side -> app.dayiplayer.ui.player.ToggleChoice(tf("Always use it for %s", side.name), state.forTeam) { state.forTeam = it } },
-            tag = "sports_channels", onDismiss = ::closeChoice,
+            message = if (g.channels.isEmpty()) noChannelText(g) ?: t("None of your channels lists this game yet") else null,
         )
-        BackHandler { closeChoice() }
     }
     state.menu?.let { g ->
         ChoiceDialog(
@@ -172,7 +176,7 @@ internal fun GameDialogs(actions: GameActions, current: ChannelEntity?, hidden: 
                 }
             } + Choice(t("Game details"), false) { state.menu = null; state.detailsFor = g } +
                 // A remembered pick plays at once on OK: here it can be changed (or another channel tried).
-                (if (g.channels.size > 1) listOf(Choice(t("Choose a channel"), false) { state.menu = null; state.forTeam = false; state.choosing = g }) else emptyList()) +
+                (if (g.game.state != GameState.POST) listOf(Choice(t("Choose a channel"), false) { state.menu = null; state.forTeam = false; state.choosing = g }) else emptyList()) +
                 // The best channel, from kick-off to its usual end (Settings → Recording's late minutes on top).
                 (if (canRecord(g, settings, kids)) listOf(
                     Choice(t("Record this game"), false) {

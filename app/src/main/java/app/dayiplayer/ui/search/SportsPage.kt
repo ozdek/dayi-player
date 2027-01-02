@@ -116,6 +116,8 @@ internal class SportsView(
     val play: (ChannelEntity) -> Unit,
     val fullscreen: () -> Unit,
     val watch: (SportsGame) -> Unit,
+    /** Held OK on a guide game: pick its channel. */
+    val choose: (SportsGame) -> Unit,
     val remind: (ProgrammeHit) -> Unit,
     /** The game the focus rests on. */
     val rest: (BoardGame) -> Unit,
@@ -316,7 +318,17 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
         open = { g -> place = gameKey(g); if (playsOn(g, current)) fullscreen() else withChannels(g, actions::open) },
         hold = { g -> withChannels(g) { gameState.menu = it } },
         ::play, ::fullscreen,
-        watch = { if (it.channels.size == 1) play(it.channels.first()) else choosing = it },
+        watch = { game ->
+            scope.launch {
+                val picked = pickedChannel(graph, game)
+                when {
+                    picked != null -> play(picked)
+                    game.channels.size == 1 -> play(game.channels.first())
+                    else -> choosing = game
+                }
+            }
+        },
+        choose = { choosing = it },
         ::remind, rest = { resting = it; place = gameKey(it) }, stand = { resting = null; place = it }, focused, teams, backTo, back,
     )
 
@@ -360,12 +372,7 @@ fun SportsScreen(start: SportsTab = SportsTab.GAMES) {
     }
     TeamsDialogs(teams, settings.sportsHideScores != ScoreSpoilers.OFF, ::refocus)
     choosing?.let { game ->
-        fun close() { choosing = null; refocus() }
-        ChoiceDialog(
-            game.programme.title, game.channels.map { c -> Choice(c.name, sameChannel(c, current), playlistId = c.playlistId) { close(); play(c) } },
-            tag = "sports_channels", onDismiss = ::close,
-        )
-        BackHandler { close() }
+        GuideGameDialog(graph, game, current, ::play) { choosing = null; refocus() }
     }
 }
 
@@ -532,7 +539,7 @@ private fun GuideGames(view: SportsView, seen: Set<Long>, first: FocusRequester?
     Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // The choice is kept: it leaves out what starts later.
         Chip(t("Live events only") + ": " + (if (liveOnly) t("On") else t("Off")), liveOnly, "sports_live_only", onClick = onLiveOnly)
-        ProgrammeSection(t("Sports on now"), hits(onNow), "sports_now", withDay = false, first = first, each = { Modifier.remembersPlace(view, GUIDE_PLACE + "now:" + it.programme.id) }) { hit -> view.watch(onNow.first { it.programme.id == hit.programme.id }) }
+        ProgrammeSection(t("Sports on now"), hits(onNow), "sports_now", withDay = false, first = first, each = { Modifier.remembersPlace(view, GUIDE_PLACE + "now:" + it.programme.id) }, onHold = { hit -> view.choose(onNow.first { it.programme.id == hit.programme.id }) }) { hit -> view.watch(onNow.first { it.programme.id == hit.programme.id }) }
         EventRow(found.events, first.takeIf { onNow.isEmpty() }, each = { Modifier.remembersPlace(view, GUIDE_PLACE + "event:" + it.id) }, onPlay = view.play)
         if (!liveOnly) ProgrammeSection(t("Sports later today"), hits(later), "sports_later", withDay = false, dayAfterMidnight = true, first = first.takeIf { onNow.isEmpty() && found.events.isEmpty() }, reminds = true, each = { Modifier.remembersPlace(view, GUIDE_PLACE + "later:" + it.programme.id) }) { hit ->
             val game = later.first { it.programme.id == hit.programme.id }

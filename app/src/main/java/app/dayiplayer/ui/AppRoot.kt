@@ -233,6 +233,8 @@ fun AppRoot() {
         kotlinx.coroutines.delay(20_000)
         val s = graph.settings.settings.first()
         s.activePlaylistId?.let { graph.channels.warmSportsAndRadar(it, s.showSports, s.showRadar) }
+        // With scores on, the online games and their channels too, so the page doesn't start with looking them up.
+        if (s.showSports) s.activePlaylistId?.let { runCatching { graph.scores.warm(it) }.onFailure { e -> if (e is kotlinx.coroutines.CancellationException) throw e } }
     }
     // The menus' entries asked ahead: after live TV their first bar then has them all at once.
     LaunchedEffect(Unit) {
