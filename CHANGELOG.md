@@ -7,6 +7,7 @@ All notable changes to Dayı Player. Versions follow `versionName` in `app/build
 
 ### Changed
 - The exit window is smaller, with smaller text, on TV, phone and tablet.
+- Settings > Playlists: each playlist is now one compact line. Press OK on it for its buttons (update, on/off, edit and so on), which are now small and side by side.
 
 ## 0.9.87.5 — 2027-01-01
 
